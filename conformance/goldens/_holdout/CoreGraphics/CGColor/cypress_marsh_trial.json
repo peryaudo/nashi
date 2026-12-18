@@ -1,0 +1,38 @@
+{
+  "probe": "CoreGraphics/CGColor/cypress_marsh_trial",
+  "records": [
+    {
+      "key": "0",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "accepted-0",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "1",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "accepted-1",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "2",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "accepted-2",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a96ac6052f3934a7e63b2cba7ceb0854f05e659b30de174e380d387ebfbd84d6"
+}

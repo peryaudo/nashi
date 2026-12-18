@@ -1,0 +1,13 @@
+{
+  "probe": "CoreGraphics/CGColor/compile_CGColorSpaceModel_rgb",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4a262d9732405b334915e20bdf7e8c2eb690825600c2797fab24ab3b997f638c"
+}

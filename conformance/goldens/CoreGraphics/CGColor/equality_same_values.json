@@ -1,0 +1,38 @@
+{
+  "probe": "CoreGraphics/CGColor/equality_same_values",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "reverse",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "hashEqual",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "setCount",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "firstBits",
+      "kind": "value",
+      "value": ["3fc999999999999a", "3fd999999999999a", "3fe3333333333333", "3fe999999999999a"]
+    },
+    {
+      "key": "secondBits",
+      "kind": "value",
+      "value": ["3fc999999999999a", "3fd999999999999a", "3fe3333333333333", "3fe999999999999a"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "23ee17ce3dbbf609f52c5f2364eca5cea439adffa6d5ab3f6c7c7c881548291a"
+}

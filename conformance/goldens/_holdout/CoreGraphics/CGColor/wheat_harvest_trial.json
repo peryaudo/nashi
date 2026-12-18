@@ -1,0 +1,58 @@
+{
+  "probe": "CoreGraphics/CGColor/wheat_harvest_trial",
+  "records": [
+    {
+      "key": "value.present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "value.components",
+      "kind": "value",
+      "value": [0.0, 1.0]
+    },
+    {
+      "key": "value.bits",
+      "kind": "value",
+      "value": ["0", "3ff0000000000000"]
+    },
+    {
+      "key": "value.alpha",
+      "kind": "value",
+      "value": 1.0
+    },
+    {
+      "key": "value.alphaBits",
+      "kind": "value",
+      "value": "3ff0000000000000"
+    },
+    {
+      "key": "value.count",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "value.spaceName",
+      "kind": "value",
+      "value": "kCGColorSpaceGenericGrayGamma2_2"
+    },
+    {
+      "key": "value.spaceModel",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "value.spaceCount",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "sameSpace",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e82c28f1ee7b7395fdce66a56813722362ba96a31f1e0f2807e2af30031dd095"
+}

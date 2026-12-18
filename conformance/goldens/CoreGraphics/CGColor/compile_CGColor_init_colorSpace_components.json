@@ -1,0 +1,13 @@
+{
+  "probe": "CoreGraphics/CGColor/compile_CGColor_init_colorSpace_components",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2f3c030cc7d5f37ff1f206b575838e97968118fe42749de7380897ae32223830"
+}

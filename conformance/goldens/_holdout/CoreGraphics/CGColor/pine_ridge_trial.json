@@ -1,0 +1,128 @@
+{
+  "probe": "CoreGraphics/CGColor/pine_ridge_trial",
+  "records": [
+    {
+      "key": "0.identical",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "0.equal",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "0.destinationEqual",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "0.present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "0.components",
+      "kind": "value",
+      "value": [0.23, 0.63]
+    },
+    {
+      "key": "0.bits",
+      "kind": "value",
+      "value": ["3fcd70a3d70a3d71", "3fe428f5c28f5c29"]
+    },
+    {
+      "key": "0.alpha",
+      "kind": "value",
+      "value": 0.63
+    },
+    {
+      "key": "0.alphaBits",
+      "kind": "value",
+      "value": "3fe428f5c28f5c29"
+    },
+    {
+      "key": "0.count",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "0.spaceName",
+      "kind": "value",
+      "value": "kCGColorSpaceGenericGrayGamma2_2"
+    },
+    {
+      "key": "0.spaceModel",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "0.spaceCount",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "1.identical",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "1.equal",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "1.destinationEqual",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "1.present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "1.components",
+      "kind": "value",
+      "value": [0.72, 0.63]
+    },
+    {
+      "key": "1.bits",
+      "kind": "value",
+      "value": ["3fe70a3d70a3d70a", "3fe428f5c28f5c29"]
+    },
+    {
+      "key": "1.alpha",
+      "kind": "value",
+      "value": 0.63
+    },
+    {
+      "key": "1.alphaBits",
+      "kind": "value",
+      "value": "3fe428f5c28f5c29"
+    },
+    {
+      "key": "1.count",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "1.spaceName",
+      "kind": "value",
+      "value": "kCGColorSpaceGenericGrayGamma2_2"
+    },
+    {
+      "key": "1.spaceModel",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "1.spaceCount",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "97f4879d5d4519c5169efb3dacbd78eb4aecce3ae4fb09418589bdfe48f6ce34"
+}

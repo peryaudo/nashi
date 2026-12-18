@@ -1,0 +1,13 @@
+{
+  "probe": "CoreGraphics/CGColor/compile_CGColorSpaceModel_conforms_Equatable",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "395470852e315520c4b588a0fdbc63b36813c41add6bcc45f21b9168adcd9527"
+}

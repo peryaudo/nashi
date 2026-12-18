@@ -1,0 +1,28 @@
+{
+  "probe": "CoreGraphics/CGColor/space_equality_device_gray",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "hashEqual",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "identical",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "setCount",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1fbed9dc0887ec3b6a8956d121c07efe22d2c40c09e79a64ec5718c4d058c0d7"
+}

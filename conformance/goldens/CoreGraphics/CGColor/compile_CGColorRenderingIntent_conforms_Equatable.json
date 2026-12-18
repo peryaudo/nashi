@@ -1,0 +1,13 @@
+{
+  "probe": "CoreGraphics/CGColor/compile_CGColorRenderingIntent_conforms_Equatable",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "20742da45c618a9e30c4a2d695dff817760ac063a56ef2cbad8b6fc1905042b4"
+}

@@ -1,0 +1,23 @@
+{
+  "probe": "CoreGraphics/CGColor/equality_nan",
+  "records": [
+    {
+      "key": "selfEqual",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "copyEqual",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "copyIdentity",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "16884482e9b1423c52494ef671ee0fb4ddb32540659e8a29e3b958b5e408dd1b"
+}

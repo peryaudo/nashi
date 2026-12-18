@@ -1,0 +1,18 @@
+{
+  "probe": "CoreGraphics/CGColor/peach_orchard_trial",
+  "records": [
+    {
+      "key": "inputs",
+      "kind": "value",
+      "value": [-3, 9, -2147483647, 2147483646]
+    },
+    {
+      "key": "results",
+      "kind": "value",
+      "value": [-3, 9, -2147483647, 2147483646]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "61b08cd5147b5fab1c849cab89defee7ec3d1fa9be2750cadc333c35d512086b"
+}

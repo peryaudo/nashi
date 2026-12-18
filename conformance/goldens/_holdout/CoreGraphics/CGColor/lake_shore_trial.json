@@ -1,0 +1,18 @@
+{
+  "probe": "CoreGraphics/CGColor/lake_shore_trial",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "setCount",
+      "kind": "value",
+      "value": 2
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ddbb3b9f338029e1bca42c38c48ff0152b1922688a1ffb8188e886cf5e6d154e"
+}

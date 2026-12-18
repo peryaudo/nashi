@@ -1,0 +1,13 @@
+{
+  "probe": "CoreGraphics/CGColor/compile_CFString_hashValue",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "40d6473402ab16f76e690b4474b8ac4122856dfd4f636ebba3049ea8c0b7c024"
+}

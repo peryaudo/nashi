@@ -1,0 +1,58 @@
+{
+  "probe": "CoreGraphics/CGColor/create_extended_gray_opposite_range",
+  "records": [
+    {
+      "key": "value.present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "value.components",
+      "kind": "value",
+      "value": [1.5, 0.0]
+    },
+    {
+      "key": "value.bits",
+      "kind": "value",
+      "value": ["3ff8000000000000", "0"]
+    },
+    {
+      "key": "value.alpha",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "value.alphaBits",
+      "kind": "value",
+      "value": "0"
+    },
+    {
+      "key": "value.count",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "value.spaceName",
+      "kind": "value",
+      "value": "kCGColorSpaceExtendedGray"
+    },
+    {
+      "key": "value.spaceModel",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "value.spaceCount",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "sameSpace",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5a8e7206f792290bc418241def3fdff524e2d574186e48600880306689160e13"
+}

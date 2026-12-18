@@ -1,0 +1,13 @@
+{
+  "probe": "CoreGraphics/CGColor/reflect_CFString",
+  "records": [
+    {
+      "key": "name",
+      "kind": "value",
+      "value": "__C.CFStringRef"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "84ce91eded4f606c348c477b7b4fae58de8d0385ad7d5f1080415e1665087a05"
+}

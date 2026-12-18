@@ -1,0 +1,13 @@
+{
+  "probe": "CoreGraphics/CGColor/compile_type_CGColorSpace",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2787a4e3a9b67d859a38b067afacde4a9bc406864f3a543aac905aee8dc9759e"
+}

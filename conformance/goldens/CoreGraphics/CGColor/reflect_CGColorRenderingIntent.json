@@ -1,0 +1,13 @@
+{
+  "probe": "CoreGraphics/CGColor/reflect_CGColorRenderingIntent",
+  "records": [
+    {
+      "key": "name",
+      "kind": "value",
+      "value": "__C.CGColorRenderingIntent"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "369c6797d87c24f674d4ed84bf3680c68722269545fc1ea90a822b0b9f8efbc9"
+}

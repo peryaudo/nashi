@@ -1,0 +1,58 @@
+{
+  "probe": "CoreGraphics/CGColor/create_extended_gray_precision",
+  "records": [
+    {
+      "key": "value.present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "value.components",
+      "kind": "value",
+      "value": [0.1, 0.333333]
+    },
+    {
+      "key": "value.bits",
+      "kind": "value",
+      "value": ["3fb999999999999a", "3fd5555555555555"]
+    },
+    {
+      "key": "value.alpha",
+      "kind": "value",
+      "value": 0.333333
+    },
+    {
+      "key": "value.alphaBits",
+      "kind": "value",
+      "value": "3fd5555555555555"
+    },
+    {
+      "key": "value.count",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "value.spaceName",
+      "kind": "value",
+      "value": "kCGColorSpaceExtendedGray"
+    },
+    {
+      "key": "value.spaceModel",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "value.spaceCount",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "sameSpace",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ad18c134f9b4033bf45fd3ef6640dafb905bfc84a3bb2eed57c3bc8a08824443"
+}

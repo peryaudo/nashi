@@ -1,0 +1,13 @@
+{
+  "probe": "CoreGraphics/CGColor/compile_CGColor_init_gray_alpha",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ae918f5a3027f243655741042aa167b6cbd1b1a9942ada72adcbfe9335b6b3d3"
+}

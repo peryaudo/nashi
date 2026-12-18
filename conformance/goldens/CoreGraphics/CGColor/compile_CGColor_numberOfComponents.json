@@ -1,0 +1,13 @@
+{
+  "probe": "CoreGraphics/CGColor/compile_CGColor_numberOfComponents",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "932bbac383a9a6def9ecb7ff6322618d43ef45f5fb87e7b674e578790e7f6aa5"
+}

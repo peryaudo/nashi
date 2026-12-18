@@ -1,0 +1,48 @@
+{
+  "probe": "CoreGraphics/CGColor/space_name_srgb",
+  "records": [
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "kCGColorSpaceSRGB"
+    },
+    {
+      "key": "cfEqual",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "cfHashEqual",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "cfSetCount",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "literalMatches",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "literalAccepted",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "accepted",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4bc6c4fef2af6d101baeac9a6001243327553b25b338510c2683c0bf09955ee9"
+}

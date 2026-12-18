@@ -1,0 +1,13 @@
+{
+  "probe": "CoreGraphics/CGColor/compile_CGColorRenderingIntent_conforms_BitwiseCopyable",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ac024d2697e4e20d73e0f72fac6eb218c4ca3a73321fd7edf63711a2ec62c64b"
+}

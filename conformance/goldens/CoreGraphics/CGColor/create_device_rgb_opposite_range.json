@@ -1,0 +1,58 @@
+{
+  "probe": "CoreGraphics/CGColor/create_device_rgb_opposite_range",
+  "records": [
+    {
+      "key": "value.present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "value.components",
+      "kind": "value",
+      "value": [1.0, 0.0, 0.3, 0.0]
+    },
+    {
+      "key": "value.bits",
+      "kind": "value",
+      "value": ["3ff0000000000000", "0", "3fd3333333333333", "0"]
+    },
+    {
+      "key": "value.alpha",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "value.alphaBits",
+      "kind": "value",
+      "value": "0"
+    },
+    {
+      "key": "value.count",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "value.spaceName",
+      "kind": "value",
+      "value": "kCGColorSpaceDeviceRGB"
+    },
+    {
+      "key": "value.spaceModel",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "value.spaceCount",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "sameSpace",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6b9e90cc7c8691be5c531a8f836a75b4183d800cd0e51170ad9b8c91c01311f4"
+}

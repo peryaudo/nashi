@@ -1,0 +1,368 @@
+{
+  "probe": "CoreGraphics/CGColor/create_device_rgb_nonfinite",
+  "records": [
+    {
+      "key": "0-component.present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "0-component.components",
+      "kind": "value",
+      "value": ["NaN", 0.3, 0.6, 0.5]
+    },
+    {
+      "key": "0-component.bits",
+      "kind": "value",
+      "value": ["7ff8000000000000", "3fd3333333333333", "3fe3333333333333", "3fe0000000000000"]
+    },
+    {
+      "key": "0-component.alpha",
+      "kind": "value",
+      "value": 0.5
+    },
+    {
+      "key": "0-component.alphaBits",
+      "kind": "value",
+      "value": "3fe0000000000000"
+    },
+    {
+      "key": "0-component.count",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "0-component.spaceName",
+      "kind": "value",
+      "value": "kCGColorSpaceDeviceRGB"
+    },
+    {
+      "key": "0-component.spaceModel",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "0-component.spaceCount",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "0-alpha.present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "0-alpha.components",
+      "kind": "value",
+      "value": [0.3, 0.4, 0.6, "NaN"]
+    },
+    {
+      "key": "0-alpha.bits",
+      "kind": "value",
+      "value": ["3fd3333333333333", "3fd999999999999a", "3fe3333333333333", "7ff8000000000000"]
+    },
+    {
+      "key": "0-alpha.alpha",
+      "kind": "value",
+      "value": "NaN"
+    },
+    {
+      "key": "0-alpha.alphaBits",
+      "kind": "value",
+      "value": "7ff8000000000000"
+    },
+    {
+      "key": "0-alpha.count",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "0-alpha.spaceName",
+      "kind": "value",
+      "value": "kCGColorSpaceDeviceRGB"
+    },
+    {
+      "key": "0-alpha.spaceModel",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "0-alpha.spaceCount",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "1-component.present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "1-component.components",
+      "kind": "value",
+      "value": [1.0, 0.3, 0.6, 0.5]
+    },
+    {
+      "key": "1-component.bits",
+      "kind": "value",
+      "value": ["3ff0000000000000", "3fd3333333333333", "3fe3333333333333", "3fe0000000000000"]
+    },
+    {
+      "key": "1-component.alpha",
+      "kind": "value",
+      "value": 0.5
+    },
+    {
+      "key": "1-component.alphaBits",
+      "kind": "value",
+      "value": "3fe0000000000000"
+    },
+    {
+      "key": "1-component.count",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "1-component.spaceName",
+      "kind": "value",
+      "value": "kCGColorSpaceDeviceRGB"
+    },
+    {
+      "key": "1-component.spaceModel",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "1-component.spaceCount",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "1-alpha.present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "1-alpha.components",
+      "kind": "value",
+      "value": [0.3, 0.4, 0.6, 1.0]
+    },
+    {
+      "key": "1-alpha.bits",
+      "kind": "value",
+      "value": ["3fd3333333333333", "3fd999999999999a", "3fe3333333333333", "3ff0000000000000"]
+    },
+    {
+      "key": "1-alpha.alpha",
+      "kind": "value",
+      "value": 1.0
+    },
+    {
+      "key": "1-alpha.alphaBits",
+      "kind": "value",
+      "value": "3ff0000000000000"
+    },
+    {
+      "key": "1-alpha.count",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "1-alpha.spaceName",
+      "kind": "value",
+      "value": "kCGColorSpaceDeviceRGB"
+    },
+    {
+      "key": "1-alpha.spaceModel",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "1-alpha.spaceCount",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "2-component.present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "2-component.components",
+      "kind": "value",
+      "value": [0.0, 0.3, 0.6, 0.5]
+    },
+    {
+      "key": "2-component.bits",
+      "kind": "value",
+      "value": ["0", "3fd3333333333333", "3fe3333333333333", "3fe0000000000000"]
+    },
+    {
+      "key": "2-component.alpha",
+      "kind": "value",
+      "value": 0.5
+    },
+    {
+      "key": "2-component.alphaBits",
+      "kind": "value",
+      "value": "3fe0000000000000"
+    },
+    {
+      "key": "2-component.count",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "2-component.spaceName",
+      "kind": "value",
+      "value": "kCGColorSpaceDeviceRGB"
+    },
+    {
+      "key": "2-component.spaceModel",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "2-component.spaceCount",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "2-alpha.present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "2-alpha.components",
+      "kind": "value",
+      "value": [0.3, 0.4, 0.6, 0.0]
+    },
+    {
+      "key": "2-alpha.bits",
+      "kind": "value",
+      "value": ["3fd3333333333333", "3fd999999999999a", "3fe3333333333333", "0"]
+    },
+    {
+      "key": "2-alpha.alpha",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "2-alpha.alphaBits",
+      "kind": "value",
+      "value": "0"
+    },
+    {
+      "key": "2-alpha.count",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "2-alpha.spaceName",
+      "kind": "value",
+      "value": "kCGColorSpaceDeviceRGB"
+    },
+    {
+      "key": "2-alpha.spaceModel",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "2-alpha.spaceCount",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "3-component.present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "3-component.components",
+      "kind": "value",
+      "value": [0.0, 0.3, 0.6, 0.5]
+    },
+    {
+      "key": "3-component.bits",
+      "kind": "value",
+      "value": ["8000000000000000", "3fd3333333333333", "3fe3333333333333", "3fe0000000000000"]
+    },
+    {
+      "key": "3-component.alpha",
+      "kind": "value",
+      "value": 0.5
+    },
+    {
+      "key": "3-component.alphaBits",
+      "kind": "value",
+      "value": "3fe0000000000000"
+    },
+    {
+      "key": "3-component.count",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "3-component.spaceName",
+      "kind": "value",
+      "value": "kCGColorSpaceDeviceRGB"
+    },
+    {
+      "key": "3-component.spaceModel",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "3-component.spaceCount",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "3-alpha.present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "3-alpha.components",
+      "kind": "value",
+      "value": [0.3, 0.4, 0.6, 0.0]
+    },
+    {
+      "key": "3-alpha.bits",
+      "kind": "value",
+      "value": ["3fd3333333333333", "3fd999999999999a", "3fe3333333333333", "8000000000000000"]
+    },
+    {
+      "key": "3-alpha.alpha",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "3-alpha.alphaBits",
+      "kind": "value",
+      "value": "8000000000000000"
+    },
+    {
+      "key": "3-alpha.count",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "3-alpha.spaceName",
+      "kind": "value",
+      "value": "kCGColorSpaceDeviceRGB"
+    },
+    {
+      "key": "3-alpha.spaceModel",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "3-alpha.spaceCount",
+      "kind": "value",
+      "value": 3
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b70f6197abcc29eed3c582931492734d1dc7aed7f571301b0090d2ca43bced6b"
+}

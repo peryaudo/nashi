@@ -1,0 +1,33 @@
+{
+  "probe": "CoreGraphics/CGColor/equality_generic_gamma",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "reverse",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "setCount",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "firstBits",
+      "kind": "value",
+      "value": ["3fd999999999999a", "3fe6666666666666"]
+    },
+    {
+      "key": "secondBits",
+      "kind": "value",
+      "value": ["3fd999999999999a", "3fe6666666666666"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b969eb3fa6c3fd29a51b5f7353a117cbcba2a86779b7ac75313b5c3595b7ef2f"
+}

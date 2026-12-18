@@ -1,0 +1,13 @@
+{
+  "probe": "CoreGraphics/CGColor/compile_CGColorRenderingIntent_perceptual",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a049000a40a0cf8de9616d4aef49b98ebae1c87dc0ef8872c5f524e9ec71899f"
+}

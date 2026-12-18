@@ -1,0 +1,13 @@
+{
+  "probe": "CoreGraphics/CGColor/compile_CGColor_init_srgbRed_green_blue_alpha",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "29589e872be562809514265f456b3f814ab50da5144ccb7ae1f089410f6c0912"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "CoreGraphics/CGColor/compile_type_CGColorRenderingIntent",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a9ccc50c7a2e5ffafe1f3a60fd2008afef8d7d4639ca54c3602a7a7492f5c8ae"
+}

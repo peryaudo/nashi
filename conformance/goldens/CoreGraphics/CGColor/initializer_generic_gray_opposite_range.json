@@ -1,0 +1,53 @@
+{
+  "probe": "CoreGraphics/CGColor/initializer_generic_gray_opposite_range",
+  "records": [
+    {
+      "key": "value.present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "value.components",
+      "kind": "value",
+      "value": [1.0, 0.0]
+    },
+    {
+      "key": "value.bits",
+      "kind": "value",
+      "value": ["3ff0000000000000", "0"]
+    },
+    {
+      "key": "value.alpha",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "value.alphaBits",
+      "kind": "value",
+      "value": "0"
+    },
+    {
+      "key": "value.count",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "value.spaceName",
+      "kind": "value",
+      "value": "kCGColorSpaceGenericGray"
+    },
+    {
+      "key": "value.spaceModel",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "value.spaceCount",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "293734f3a28c4a0ca3f13a163a7fecfea019d5eaf7d9a298429f69a001bbf1bf"
+}

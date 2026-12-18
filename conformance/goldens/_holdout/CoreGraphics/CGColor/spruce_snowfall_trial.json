@@ -1,0 +1,58 @@
+{
+  "probe": "CoreGraphics/CGColor/spruce_snowfall_trial",
+  "records": [
+    {
+      "key": "value.present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "value.components",
+      "kind": "value",
+      "value": [-0.25, 1.75, 0.6, 1.0]
+    },
+    {
+      "key": "value.bits",
+      "kind": "value",
+      "value": ["bfd0000000000000", "3ffc000000000000", "3fe3333333333333", "3ff0000000000000"]
+    },
+    {
+      "key": "value.alpha",
+      "kind": "value",
+      "value": 1.0
+    },
+    {
+      "key": "value.alphaBits",
+      "kind": "value",
+      "value": "3ff0000000000000"
+    },
+    {
+      "key": "value.count",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "value.spaceName",
+      "kind": "value",
+      "value": "kCGColorSpaceExtendedSRGB"
+    },
+    {
+      "key": "value.spaceModel",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "value.spaceCount",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "sameSpace",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b5d562d35623701bd645d144e7c5947fe214d9ef2c0a9cab922dff66da6fbc6a"
+}

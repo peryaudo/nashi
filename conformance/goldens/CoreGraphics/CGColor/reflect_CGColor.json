@@ -1,0 +1,13 @@
+{
+  "probe": "CoreGraphics/CGColor/reflect_CGColor",
+  "records": [
+    {
+      "key": "name",
+      "kind": "value",
+      "value": "__C.CGColorRef"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "220cd81371e0c9878a7023a4ce0687aa1fe58173299331d20db9e21d3497381d"
+}

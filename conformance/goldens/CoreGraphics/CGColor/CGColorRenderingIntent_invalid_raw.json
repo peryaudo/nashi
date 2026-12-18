@@ -1,0 +1,18 @@
+{
+  "probe": "CoreGraphics/CGColor/CGColorRenderingIntent_invalid_raw",
+  "records": [
+    {
+      "key": "inputs",
+      "kind": "value",
+      "value": [-1, 5, -2147483648, 2147483647]
+    },
+    {
+      "key": "results",
+      "kind": "value",
+      "value": [-1, 5, -2147483648, 2147483647]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b6d2e2aab51c872914b023f7d32e31648a84c6e68d1e100f6e960e2a66453aba"
+}

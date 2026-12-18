@@ -1,0 +1,18 @@
+{
+  "probe": "CoreGraphics/CGColor/willow_stream_trial",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "setCount",
+      "kind": "value",
+      "value": 2
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d1f7fbad1c3019c2e15dbdee040bfad39541e837d8404322ba82b81583649218"
+}

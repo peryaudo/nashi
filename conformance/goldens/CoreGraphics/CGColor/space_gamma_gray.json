@@ -1,0 +1,23 @@
+{
+  "probe": "CoreGraphics/CGColor/space_gamma_gray",
+  "records": [
+    {
+      "key": "name",
+      "kind": "value",
+      "value": "kCGColorSpaceGenericGrayGamma2_2"
+    },
+    {
+      "key": "model",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "993d0975ea8f664d078213703f276febef64bb608b897b8d90ccacb105cff5fa"
+}

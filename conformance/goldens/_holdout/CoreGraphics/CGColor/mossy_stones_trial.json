@@ -1,0 +1,128 @@
+{
+  "probe": "CoreGraphics/CGColor/mossy_stones_trial",
+  "records": [
+    {
+      "key": "0.identical",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "0.equal",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "0.destinationEqual",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "0.present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "0.components",
+      "kind": "value",
+      "value": [-0.258533, 0.37]
+    },
+    {
+      "key": "0.bits",
+      "kind": "value",
+      "value": ["bfd08bce80000000", "3fd7ae147ae147ae"]
+    },
+    {
+      "key": "0.alpha",
+      "kind": "value",
+      "value": 0.37
+    },
+    {
+      "key": "0.alphaBits",
+      "kind": "value",
+      "value": "3fd7ae147ae147ae"
+    },
+    {
+      "key": "0.count",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "0.spaceName",
+      "kind": "value",
+      "value": "kCGColorSpaceExtendedGray"
+    },
+    {
+      "key": "0.spaceModel",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "0.spaceCount",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "1.identical",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "1.equal",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "1.destinationEqual",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "1.present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "1.components",
+      "kind": "value",
+      "value": [0.471797, 0.37]
+    },
+    {
+      "key": "1.bits",
+      "kind": "value",
+      "value": ["3fde31ec80000000", "3fd7ae147ae147ae"]
+    },
+    {
+      "key": "1.alpha",
+      "kind": "value",
+      "value": 0.37
+    },
+    {
+      "key": "1.alphaBits",
+      "kind": "value",
+      "value": "3fd7ae147ae147ae"
+    },
+    {
+      "key": "1.count",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "1.spaceName",
+      "kind": "value",
+      "value": "kCGColorSpaceExtendedGray"
+    },
+    {
+      "key": "1.spaceModel",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "1.spaceCount",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3b1f07428c91ad1d1c003a8424e211023c0997b2a379327df0404c60d2b6e91c"
+}

@@ -1,0 +1,313 @@
+{
+  "probe": "CoreGraphics/CGColor/poppy_hillside_trial",
+  "records": [
+    {
+      "key": "0.identical",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "0.equal",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "0.sameSpace",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "0.present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "0.components",
+      "kind": "value",
+      "value": [0.2, 0.333333, 0.8, 0.2]
+    },
+    {
+      "key": "0.bits",
+      "kind": "value",
+      "value": ["3fc999999999999a", "3fd5555555555555", "3fe999999999999a", "3fc999999999999a"]
+    },
+    {
+      "key": "0.alpha",
+      "kind": "value",
+      "value": 0.2
+    },
+    {
+      "key": "0.alphaBits",
+      "kind": "value",
+      "value": "3fc999999999999a"
+    },
+    {
+      "key": "0.count",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "0.spaceName",
+      "kind": "value",
+      "value": "kCGColorSpaceGenericRGB"
+    },
+    {
+      "key": "0.spaceModel",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "0.spaceCount",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "1.identical",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "1.equal",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "1.sameSpace",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "1.present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "1.components",
+      "kind": "value",
+      "value": [0.2, 0.333333, 0.8, 0.6]
+    },
+    {
+      "key": "1.bits",
+      "kind": "value",
+      "value": ["3fc999999999999a", "3fd5555555555555", "3fe999999999999a", "3fe3333333333333"]
+    },
+    {
+      "key": "1.alpha",
+      "kind": "value",
+      "value": 0.6
+    },
+    {
+      "key": "1.alphaBits",
+      "kind": "value",
+      "value": "3fe3333333333333"
+    },
+    {
+      "key": "1.count",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "1.spaceName",
+      "kind": "value",
+      "value": "kCGColorSpaceGenericRGB"
+    },
+    {
+      "key": "1.spaceModel",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "1.spaceCount",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "2.identical",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "2.equal",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "2.sameSpace",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "2.present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "2.components",
+      "kind": "value",
+      "value": [0.2, 0.333333, 0.8, -0.25]
+    },
+    {
+      "key": "2.bits",
+      "kind": "value",
+      "value": ["3fc999999999999a", "3fd5555555555555", "3fe999999999999a", "bfd0000000000000"]
+    },
+    {
+      "key": "2.alpha",
+      "kind": "value",
+      "value": -0.25
+    },
+    {
+      "key": "2.alphaBits",
+      "kind": "value",
+      "value": "bfd0000000000000"
+    },
+    {
+      "key": "2.count",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "2.spaceName",
+      "kind": "value",
+      "value": "kCGColorSpaceGenericRGB"
+    },
+    {
+      "key": "2.spaceModel",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "2.spaceCount",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "3.identical",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "3.equal",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "3.sameSpace",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "3.present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "3.components",
+      "kind": "value",
+      "value": [0.2, 0.333333, 0.8, 1.25]
+    },
+    {
+      "key": "3.bits",
+      "kind": "value",
+      "value": ["3fc999999999999a", "3fd5555555555555", "3fe999999999999a", "3ff4000000000000"]
+    },
+    {
+      "key": "3.alpha",
+      "kind": "value",
+      "value": 1.25
+    },
+    {
+      "key": "3.alphaBits",
+      "kind": "value",
+      "value": "3ff4000000000000"
+    },
+    {
+      "key": "3.count",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "3.spaceName",
+      "kind": "value",
+      "value": "kCGColorSpaceGenericRGB"
+    },
+    {
+      "key": "3.spaceModel",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "3.spaceCount",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "4.identical",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "4.equal",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "4.sameSpace",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "4.present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "4.components",
+      "kind": "value",
+      "value": [0.2, 0.333333, 0.8, "NaN"]
+    },
+    {
+      "key": "4.bits",
+      "kind": "value",
+      "value": ["3fc999999999999a", "3fd5555555555555", "3fe999999999999a", "7ff8000000000000"]
+    },
+    {
+      "key": "4.alpha",
+      "kind": "value",
+      "value": "NaN"
+    },
+    {
+      "key": "4.alphaBits",
+      "kind": "value",
+      "value": "7ff8000000000000"
+    },
+    {
+      "key": "4.count",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "4.spaceName",
+      "kind": "value",
+      "value": "kCGColorSpaceGenericRGB"
+    },
+    {
+      "key": "4.spaceModel",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "4.spaceCount",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "originalAlpha",
+      "kind": "value",
+      "value": 0.6
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a08b7d618c26abe9e4f00edd98f99803331687adc7c115d0e745b199c31ae157"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "CoreGraphics/CGColor/compile_type_CFString",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "17d38149e7b248c3d1eaba2076c267b0586040e544a2b573581527634ef65a4a"
+}

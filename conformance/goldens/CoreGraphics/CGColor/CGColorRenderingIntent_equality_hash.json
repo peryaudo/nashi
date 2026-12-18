@@ -1,0 +1,63 @@
+{
+  "probe": "CoreGraphics/CGColor/CGColorRenderingIntent_equality_hash",
+  "records": [
+    {
+      "key": "equal-0",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "hashEqual-0",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "equal-1",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "hashEqual-1",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "equal-2",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "hashEqual-2",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "equal-3",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "hashEqual-3",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "equal-4",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "hashEqual-4",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "distinct",
+      "kind": "value",
+      "value": 5
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "76640d1bb193a45828024967a6311484ad674211bfd19bcd273a724ff886feea"
+}

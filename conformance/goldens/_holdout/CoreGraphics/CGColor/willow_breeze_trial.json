@@ -1,0 +1,53 @@
+{
+  "probe": "CoreGraphics/CGColor/willow_breeze_trial",
+  "records": [
+    {
+      "key": "value.present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "value.components",
+      "kind": "value",
+      "value": [1.0, 1.0]
+    },
+    {
+      "key": "value.bits",
+      "kind": "value",
+      "value": ["3ff0000000000000", "3ff0000000000000"]
+    },
+    {
+      "key": "value.alpha",
+      "kind": "value",
+      "value": 1.0
+    },
+    {
+      "key": "value.alphaBits",
+      "kind": "value",
+      "value": "3ff0000000000000"
+    },
+    {
+      "key": "value.count",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "value.spaceName",
+      "kind": "value",
+      "value": "kCGColorSpaceGenericGray"
+    },
+    {
+      "key": "value.spaceModel",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "value.spaceCount",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "60a21a82a6949a5c34734b577b7212bae7e7347cd50aeff5c034de43fd72692b"
+}

@@ -1,0 +1,28 @@
+{
+  "probe": "CoreGraphics/CGColor/space_equality_srgb",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "hashEqual",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "identical",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "setCount",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "605afac96160b4f8e8a3d60c53e47739a3d72ed1f0521d6da03171beb7bbd077"
+}

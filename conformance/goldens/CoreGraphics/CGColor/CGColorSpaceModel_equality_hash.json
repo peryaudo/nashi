@@ -1,0 +1,103 @@
+{
+  "probe": "CoreGraphics/CGColor/CGColorSpaceModel_equality_hash",
+  "records": [
+    {
+      "key": "equal-0",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "hashEqual-0",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "equal-1",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "hashEqual-1",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "equal-2",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "hashEqual-2",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "equal-3",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "hashEqual-3",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "equal-4",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "hashEqual-4",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "equal-5",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "hashEqual-5",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "equal-6",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "hashEqual-6",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "equal-7",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "hashEqual-7",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "equal-8",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "hashEqual-8",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "distinct",
+      "kind": "value",
+      "value": 9
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b08d90083cca62b18c45dab8e62c1dadafb9cd5d4b452bf4dfd6ea1cccc8b487"
+}

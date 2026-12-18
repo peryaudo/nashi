@@ -1,0 +1,28 @@
+{
+  "probe": "CoreGraphics/CGColor/space_device_name_lookup",
+  "records": [
+    {
+      "key": "accepted-0",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "equal-0",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "accepted-1",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "equal-1",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0636c9b4ed733a1d3cc70e5c338b7abd087e56bfc01d6bacee2a38c9ddac8050"
+}

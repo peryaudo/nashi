@@ -1,0 +1,18 @@
+{
+  "probe": "CoreGraphics/CGColor/space_gray_cross_equality",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "setCount",
+      "kind": "value",
+      "value": 2
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e956f4a2ec44dae837ff02e1fe3ec10c89764318c03b3009cb794aa3d6c5e3ab"
+}

@@ -1,0 +1,58 @@
+{
+  "probe": "CoreGraphics/CGColor/create_gamma_gray_opposite_range",
+  "records": [
+    {
+      "key": "value.present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "value.components",
+      "kind": "value",
+      "value": [1.0, 0.0]
+    },
+    {
+      "key": "value.bits",
+      "kind": "value",
+      "value": ["3ff0000000000000", "0"]
+    },
+    {
+      "key": "value.alpha",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "value.alphaBits",
+      "kind": "value",
+      "value": "0"
+    },
+    {
+      "key": "value.count",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "value.spaceName",
+      "kind": "value",
+      "value": "kCGColorSpaceGenericGrayGamma2_2"
+    },
+    {
+      "key": "value.spaceModel",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "value.spaceCount",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "sameSpace",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "69ad0893bdda8b66565a5010c2bb747d612092d7b66478de00a0fdebb1898fc0"
+}

@@ -1,0 +1,53 @@
+{
+  "probe": "CoreGraphics/CGColor/initializer_generic_rgb_precision",
+  "records": [
+    {
+      "key": "value.present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "value.components",
+      "kind": "value",
+      "value": [0.1, 0.333333, 0.7, 0.333333]
+    },
+    {
+      "key": "value.bits",
+      "kind": "value",
+      "value": ["3fb999999999999a", "3fd5555555555555", "3fe6666666666666", "3fd5555555555555"]
+    },
+    {
+      "key": "value.alpha",
+      "kind": "value",
+      "value": 0.333333
+    },
+    {
+      "key": "value.alphaBits",
+      "kind": "value",
+      "value": "3fd5555555555555"
+    },
+    {
+      "key": "value.count",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "value.spaceName",
+      "kind": "value",
+      "value": "kCGColorSpaceGenericRGB"
+    },
+    {
+      "key": "value.spaceModel",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "value.spaceCount",
+      "kind": "value",
+      "value": 3
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "238982757791dd19f7f192cb6b55fceea82ac4a0735622d05796540dda6232b3"
+}

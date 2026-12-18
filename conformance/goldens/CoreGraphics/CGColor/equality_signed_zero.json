@@ -1,0 +1,33 @@
+{
+  "probe": "CoreGraphics/CGColor/equality_signed_zero",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "reverse",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "setCount",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "firstBits",
+      "kind": "value",
+      "value": ["0", "3fe6666666666666"]
+    },
+    {
+      "key": "secondBits",
+      "kind": "value",
+      "value": ["8000000000000000", "3fe6666666666666"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "13e6a0dd2a6db67f76bf01ae080ccde455dce94d20f9b7bb3e854d2a8fd0e3be"
+}

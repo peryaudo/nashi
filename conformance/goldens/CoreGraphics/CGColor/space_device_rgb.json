@@ -1,0 +1,23 @@
+{
+  "probe": "CoreGraphics/CGColor/space_device_rgb",
+  "records": [
+    {
+      "key": "name",
+      "kind": "value",
+      "value": "kCGColorSpaceDeviceRGB"
+    },
+    {
+      "key": "model",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 3
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3fc79db175422526bd09a5225616799abfd21e16d8098e48b154855185db2b42"
+}

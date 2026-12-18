@@ -1,0 +1,98 @@
+{
+  "probe": "CoreGraphics/CGColor/convert_extended_roundtrip",
+  "records": [
+    {
+      "key": "forward.present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "forward.components",
+      "kind": "value",
+      "value": [0.0, 0.4, 1.0, 0.7]
+    },
+    {
+      "key": "forward.bits",
+      "kind": "value",
+      "value": ["0", "3fd99999c0000000", "3ff0000000000000", "3fe6666666666666"]
+    },
+    {
+      "key": "forward.alpha",
+      "kind": "value",
+      "value": 0.7
+    },
+    {
+      "key": "forward.alphaBits",
+      "kind": "value",
+      "value": "3fe6666666666666"
+    },
+    {
+      "key": "forward.count",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "forward.spaceName",
+      "kind": "value",
+      "value": "kCGColorSpaceSRGB"
+    },
+    {
+      "key": "forward.spaceModel",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "forward.spaceCount",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "back.present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "back.components",
+      "kind": "value",
+      "value": [0.0, 0.4, 1.0, 0.7]
+    },
+    {
+      "key": "back.bits",
+      "kind": "value",
+      "value": ["0", "3fd99999c0000000", "3ff0000000000000", "3fe6666666666666"]
+    },
+    {
+      "key": "back.alpha",
+      "kind": "value",
+      "value": 0.7
+    },
+    {
+      "key": "back.alphaBits",
+      "kind": "value",
+      "value": "3fe6666666666666"
+    },
+    {
+      "key": "back.count",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "back.spaceName",
+      "kind": "value",
+      "value": "kCGColorSpaceExtendedSRGB"
+    },
+    {
+      "key": "back.spaceModel",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "back.spaceCount",
+      "kind": "value",
+      "value": 3
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6c7fe6a7951b9ac79e7d0e3616fe711918ad56a329095cdf34140952f6fc34e1"
+}

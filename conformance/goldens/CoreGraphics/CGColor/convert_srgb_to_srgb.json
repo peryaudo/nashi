@@ -1,0 +1,428 @@
+{
+  "probe": "CoreGraphics/CGColor/convert_srgb_to_srgb",
+  "records": [
+    {
+      "key": "0.identical",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "0.equal",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "0.destinationEqual",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "0.present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "0.components",
+      "kind": "value",
+      "value": [1.0, 0.0, 0.0, 0.37]
+    },
+    {
+      "key": "0.bits",
+      "kind": "value",
+      "value": ["3ff0000000000000", "0", "0", "3fd7ae147ae147ae"]
+    },
+    {
+      "key": "0.alpha",
+      "kind": "value",
+      "value": 0.37
+    },
+    {
+      "key": "0.alphaBits",
+      "kind": "value",
+      "value": "3fd7ae147ae147ae"
+    },
+    {
+      "key": "0.count",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "0.spaceName",
+      "kind": "value",
+      "value": "kCGColorSpaceSRGB"
+    },
+    {
+      "key": "0.spaceModel",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "0.spaceCount",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "1.identical",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "1.equal",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "1.destinationEqual",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "1.present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "1.components",
+      "kind": "value",
+      "value": [0.0, 1.0, 0.0, 0.37]
+    },
+    {
+      "key": "1.bits",
+      "kind": "value",
+      "value": ["0", "3ff0000000000000", "0", "3fd7ae147ae147ae"]
+    },
+    {
+      "key": "1.alpha",
+      "kind": "value",
+      "value": 0.37
+    },
+    {
+      "key": "1.alphaBits",
+      "kind": "value",
+      "value": "3fd7ae147ae147ae"
+    },
+    {
+      "key": "1.count",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "1.spaceName",
+      "kind": "value",
+      "value": "kCGColorSpaceSRGB"
+    },
+    {
+      "key": "1.spaceModel",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "1.spaceCount",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "2.identical",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "2.equal",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "2.destinationEqual",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "2.present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "2.components",
+      "kind": "value",
+      "value": [0.0, 0.0, 1.0, 0.37]
+    },
+    {
+      "key": "2.bits",
+      "kind": "value",
+      "value": ["0", "0", "3ff0000000000000", "3fd7ae147ae147ae"]
+    },
+    {
+      "key": "2.alpha",
+      "kind": "value",
+      "value": 0.37
+    },
+    {
+      "key": "2.alphaBits",
+      "kind": "value",
+      "value": "3fd7ae147ae147ae"
+    },
+    {
+      "key": "2.count",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "2.spaceName",
+      "kind": "value",
+      "value": "kCGColorSpaceSRGB"
+    },
+    {
+      "key": "2.spaceModel",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "2.spaceCount",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "3.identical",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "3.equal",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "3.destinationEqual",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "3.present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "3.components",
+      "kind": "value",
+      "value": [0.0, 0.0, 0.0, 0.37]
+    },
+    {
+      "key": "3.bits",
+      "kind": "value",
+      "value": ["0", "0", "0", "3fd7ae147ae147ae"]
+    },
+    {
+      "key": "3.alpha",
+      "kind": "value",
+      "value": 0.37
+    },
+    {
+      "key": "3.alphaBits",
+      "kind": "value",
+      "value": "3fd7ae147ae147ae"
+    },
+    {
+      "key": "3.count",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "3.spaceName",
+      "kind": "value",
+      "value": "kCGColorSpaceSRGB"
+    },
+    {
+      "key": "3.spaceModel",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "3.spaceCount",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "4.identical",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "4.equal",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "4.destinationEqual",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "4.present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "4.components",
+      "kind": "value",
+      "value": [1.0, 1.0, 1.0, 0.37]
+    },
+    {
+      "key": "4.bits",
+      "kind": "value",
+      "value": ["3ff0000000000000", "3ff0000000000000", "3ff0000000000000", "3fd7ae147ae147ae"]
+    },
+    {
+      "key": "4.alpha",
+      "kind": "value",
+      "value": 0.37
+    },
+    {
+      "key": "4.alphaBits",
+      "kind": "value",
+      "value": "3fd7ae147ae147ae"
+    },
+    {
+      "key": "4.count",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "4.spaceName",
+      "kind": "value",
+      "value": "kCGColorSpaceSRGB"
+    },
+    {
+      "key": "4.spaceModel",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "4.spaceCount",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "5.identical",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "5.equal",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "5.destinationEqual",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "5.present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "5.components",
+      "kind": "value",
+      "value": [0.5, 0.5, 0.5, 0.37]
+    },
+    {
+      "key": "5.bits",
+      "kind": "value",
+      "value": ["3fe0000000000000", "3fe0000000000000", "3fe0000000000000", "3fd7ae147ae147ae"]
+    },
+    {
+      "key": "5.alpha",
+      "kind": "value",
+      "value": 0.37
+    },
+    {
+      "key": "5.alphaBits",
+      "kind": "value",
+      "value": "3fd7ae147ae147ae"
+    },
+    {
+      "key": "5.count",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "5.spaceName",
+      "kind": "value",
+      "value": "kCGColorSpaceSRGB"
+    },
+    {
+      "key": "5.spaceModel",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "5.spaceCount",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "6.identical",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "6.equal",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "6.destinationEqual",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "6.present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "6.components",
+      "kind": "value",
+      "value": [0.2, 0.4, 0.6, 0.37]
+    },
+    {
+      "key": "6.bits",
+      "kind": "value",
+      "value": ["3fc999999999999a", "3fd999999999999a", "3fe3333333333333", "3fd7ae147ae147ae"]
+    },
+    {
+      "key": "6.alpha",
+      "kind": "value",
+      "value": 0.37
+    },
+    {
+      "key": "6.alphaBits",
+      "kind": "value",
+      "value": "3fd7ae147ae147ae"
+    },
+    {
+      "key": "6.count",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "6.spaceName",
+      "kind": "value",
+      "value": "kCGColorSpaceSRGB"
+    },
+    {
+      "key": "6.spaceModel",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "6.spaceCount",
+      "kind": "value",
+      "value": 3
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "19766541a63263ebb0aa65565ab5914916c64fb456c1710b70020b1fa38d13da"
+}

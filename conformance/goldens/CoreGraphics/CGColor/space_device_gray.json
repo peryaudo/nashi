@@ -1,0 +1,23 @@
+{
+  "probe": "CoreGraphics/CGColor/space_device_gray",
+  "records": [
+    {
+      "key": "name",
+      "kind": "value",
+      "value": "kCGColorSpaceDeviceGray"
+    },
+    {
+      "key": "model",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "77bb6f8bb25c4235270a101ff13f24138ded621d172f1035f35b8c5b5bd1e8f9"
+}

@@ -1,0 +1,33 @@
+{
+  "probe": "CoreGraphics/CGColor/acacia_grove_trial",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "reverse",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "setCount",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "firstBits",
+      "kind": "value",
+      "value": ["3fd0000000000000", "3fe999999999999a"]
+    },
+    {
+      "key": "secondBits",
+      "kind": "value",
+      "value": ["3fd0000000000000", "3fe999999999999a"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4651c1b1cd83e032f6ce71beb4649d63769ba47fe46c10997c7b58f8165b6da3"
+}

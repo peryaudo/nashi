@@ -1,0 +1,18 @@
+{
+  "probe": "CoreGraphics/CGColor/CGColorSpaceModel_invalid_raw",
+  "records": [
+    {
+      "key": "inputs",
+      "kind": "value",
+      "value": [-2, 8, -2147483648, 2147483647]
+    },
+    {
+      "key": "results",
+      "kind": "value",
+      "value": [-2, 8, -2147483648, 2147483647]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "492cbea61b38d2aa32a5f4d46017e93c858af870f39ea17a3b56b3ab1c4e78c4"
+}

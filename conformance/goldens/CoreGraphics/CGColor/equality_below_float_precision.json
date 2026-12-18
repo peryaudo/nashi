@@ -1,0 +1,33 @@
+{
+  "probe": "CoreGraphics/CGColor/equality_below_float_precision",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "reverse",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "setCount",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "firstBits",
+      "kind": "value",
+      "value": ["3fe0000000000000", "3fe6666666666666"]
+    },
+    {
+      "key": "secondBits",
+      "kind": "value",
+      "value": ["3fe00000000dbe70", "3fe6666666666666"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "988a92ac5b8c0850b406e15421a685a4bc980b34f0511d2a34354f6130c6c2a6"
+}

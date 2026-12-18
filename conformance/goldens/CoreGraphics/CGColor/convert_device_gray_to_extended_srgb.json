@@ -1,0 +1,248 @@
+{
+  "probe": "CoreGraphics/CGColor/convert_device_gray_to_extended_srgb",
+  "records": [
+    {
+      "key": "0.identical",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "0.equal",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "0.destinationEqual",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "0.present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "0.components",
+      "kind": "value",
+      "value": [0.0, 0.0, 0.0, 0.37]
+    },
+    {
+      "key": "0.bits",
+      "kind": "value",
+      "value": ["0", "0", "0", "3fd7ae147ae147ae"]
+    },
+    {
+      "key": "0.alpha",
+      "kind": "value",
+      "value": 0.37
+    },
+    {
+      "key": "0.alphaBits",
+      "kind": "value",
+      "value": "3fd7ae147ae147ae"
+    },
+    {
+      "key": "0.count",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "0.spaceName",
+      "kind": "value",
+      "value": "kCGColorSpaceExtendedSRGB"
+    },
+    {
+      "key": "0.spaceModel",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "0.spaceCount",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "1.identical",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "1.equal",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "1.destinationEqual",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "1.present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "1.components",
+      "kind": "value",
+      "value": [0.18, 0.18, 0.18, 0.37]
+    },
+    {
+      "key": "1.bits",
+      "kind": "value",
+      "value": ["3fc70a3d80000000", "3fc70a3d80000000", "3fc70a3d80000000", "3fd7ae147ae147ae"]
+    },
+    {
+      "key": "1.alpha",
+      "kind": "value",
+      "value": 0.37
+    },
+    {
+      "key": "1.alphaBits",
+      "kind": "value",
+      "value": "3fd7ae147ae147ae"
+    },
+    {
+      "key": "1.count",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "1.spaceName",
+      "kind": "value",
+      "value": "kCGColorSpaceExtendedSRGB"
+    },
+    {
+      "key": "1.spaceModel",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "1.spaceCount",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "2.identical",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "2.equal",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "2.destinationEqual",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "2.present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "2.components",
+      "kind": "value",
+      "value": [0.5, 0.5, 0.5, 0.37]
+    },
+    {
+      "key": "2.bits",
+      "kind": "value",
+      "value": ["3fe0000000000000", "3fe0000000000000", "3fe0000000000000", "3fd7ae147ae147ae"]
+    },
+    {
+      "key": "2.alpha",
+      "kind": "value",
+      "value": 0.37
+    },
+    {
+      "key": "2.alphaBits",
+      "kind": "value",
+      "value": "3fd7ae147ae147ae"
+    },
+    {
+      "key": "2.count",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "2.spaceName",
+      "kind": "value",
+      "value": "kCGColorSpaceExtendedSRGB"
+    },
+    {
+      "key": "2.spaceModel",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "2.spaceCount",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "3.identical",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "3.equal",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "3.destinationEqual",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "3.present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "3.components",
+      "kind": "value",
+      "value": [1.0, 1.0, 1.0, 0.37]
+    },
+    {
+      "key": "3.bits",
+      "kind": "value",
+      "value": ["3ff0000020000000", "3ff0000020000000", "3ff0000020000000", "3fd7ae147ae147ae"]
+    },
+    {
+      "key": "3.alpha",
+      "kind": "value",
+      "value": 0.37
+    },
+    {
+      "key": "3.alphaBits",
+      "kind": "value",
+      "value": "3fd7ae147ae147ae"
+    },
+    {
+      "key": "3.count",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "3.spaceName",
+      "kind": "value",
+      "value": "kCGColorSpaceExtendedSRGB"
+    },
+    {
+      "key": "3.spaceModel",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "3.spaceCount",
+      "kind": "value",
+      "value": 3
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7551bd7c1821f0eaca543d764ff9ad77e2911762167990c3f2897e2255eb514d"
+}

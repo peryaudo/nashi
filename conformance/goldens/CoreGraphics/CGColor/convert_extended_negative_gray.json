@@ -1,0 +1,128 @@
+{
+  "probe": "CoreGraphics/CGColor/convert_extended_negative_gray",
+  "records": [
+    {
+      "key": "0.identical",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "0.equal",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "0.destinationEqual",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "0.present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "0.components",
+      "kind": "value",
+      "value": [-0.362287, 0.37]
+    },
+    {
+      "key": "0.bits",
+      "kind": "value",
+      "value": ["bfd72fb4c0000000", "3fd7ae147ae147ae"]
+    },
+    {
+      "key": "0.alpha",
+      "kind": "value",
+      "value": 0.37
+    },
+    {
+      "key": "0.alphaBits",
+      "kind": "value",
+      "value": "3fd7ae147ae147ae"
+    },
+    {
+      "key": "0.count",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "0.spaceName",
+      "kind": "value",
+      "value": "kCGColorSpaceExtendedGray"
+    },
+    {
+      "key": "0.spaceModel",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "0.spaceCount",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "1.identical",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "1.equal",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "1.destinationEqual",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "1.present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "1.components",
+      "kind": "value",
+      "value": [0.52879, 0.37]
+    },
+    {
+      "key": "1.bits",
+      "kind": "value",
+      "value": ["3fe0ebd9e0000000", "3fd7ae147ae147ae"]
+    },
+    {
+      "key": "1.alpha",
+      "kind": "value",
+      "value": 0.37
+    },
+    {
+      "key": "1.alphaBits",
+      "kind": "value",
+      "value": "3fd7ae147ae147ae"
+    },
+    {
+      "key": "1.count",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "1.spaceName",
+      "kind": "value",
+      "value": "kCGColorSpaceExtendedGray"
+    },
+    {
+      "key": "1.spaceModel",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "1.spaceCount",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7513bd516b7f3e6db0b3027a383610032132c0105eac95aad1df1c0497ee3997"
+}

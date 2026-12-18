@@ -1,0 +1,38 @@
+{
+  "probe": "CoreGraphics/CGColor/cloud_forest_trial",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "reverse",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "hashEqual",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "setCount",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "firstBits",
+      "kind": "value",
+      "value": ["3fd3333333333333", "3fe0000000000000", "3fe6666666666666", "3feccccccccccccd"]
+    },
+    {
+      "key": "secondBits",
+      "kind": "value",
+      "value": ["3fd3333333333333", "3fe0000000000000", "3fe6666666666666", "3feccccccccccccd"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3f848abccdd77f0aa35b8729df2f4372e7a3adea9b8e2f17cbcd7835e91cf179"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "CoreGraphics/CGColor/initializer_space_comparison",
+  "records": [
+    {
+      "key": "graySpaceEqual",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "rgbSpaceEqual",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "697dcde3a2119dcf87965fdec327406d2c12064cd2136b170b4cbb8d76826e74"
+}

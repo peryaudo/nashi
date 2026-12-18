@@ -1,0 +1,53 @@
+{
+  "probe": "CoreGraphics/CGColor/cherry_blossom_trial",
+  "records": [
+    {
+      "key": "converted.present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "converted.components",
+      "kind": "value",
+      "value": [0.393864, 0.393864, 0.393864, 0.8]
+    },
+    {
+      "key": "converted.bits",
+      "kind": "value",
+      "value": ["3fd9351240000000", "3fd9351240000000", "3fd9351240000000", "3fe999999999999a"]
+    },
+    {
+      "key": "converted.alpha",
+      "kind": "value",
+      "value": 0.8
+    },
+    {
+      "key": "converted.alphaBits",
+      "kind": "value",
+      "value": "3fe999999999999a"
+    },
+    {
+      "key": "converted.count",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "converted.spaceName",
+      "kind": "value",
+      "value": "kCGColorSpaceSRGB"
+    },
+    {
+      "key": "converted.spaceModel",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "converted.spaceCount",
+      "kind": "value",
+      "value": 3
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1d5c17488a9955ff1333016fd9faed55cc82892ce1d2cfb847304565c4149ff4"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "CoreGraphics/CGColor/lilac_thicket_trial",
+  "records": [
+    {
+      "key": "inputs",
+      "kind": "value",
+      "value": [-2, 6, -2147483647, 2147483646]
+    },
+    {
+      "key": "results",
+      "kind": "value",
+      "value": [-2, 6, -2147483647, 2147483646]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0626900d76015200619dadd7acc28dcc8964863784dcf6948dd5e5f98145a22b"
+}

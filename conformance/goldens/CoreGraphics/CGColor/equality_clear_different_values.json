@@ -1,0 +1,33 @@
+{
+  "probe": "CoreGraphics/CGColor/equality_clear_different_values",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "reverse",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "setCount",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "firstBits",
+      "kind": "value",
+      "value": ["3fd999999999999a", "0"]
+    },
+    {
+      "key": "secondBits",
+      "kind": "value",
+      "value": ["3fe6666666666666", "0"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "811115fada9b17260ebec3dd19adcfd51d0b7db76343a99f9dbf94dff56d8904"
+}

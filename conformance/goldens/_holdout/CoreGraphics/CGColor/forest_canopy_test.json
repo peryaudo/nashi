@@ -1,0 +1,58 @@
+{
+  "probe": "CoreGraphics/CGColor/forest_canopy_test",
+  "records": [
+    {
+      "key": "value.present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "value.components",
+      "kind": "value",
+      "value": [0.27, 0.81, 0.13, 0.62]
+    },
+    {
+      "key": "value.bits",
+      "kind": "value",
+      "value": ["3fd147ae147ae148", "3fe9eb851eb851ec", "3fc0a3d70a3d70a4", "3fe3d70a3d70a3d7"]
+    },
+    {
+      "key": "value.alpha",
+      "kind": "value",
+      "value": 0.62
+    },
+    {
+      "key": "value.alphaBits",
+      "kind": "value",
+      "value": "3fe3d70a3d70a3d7"
+    },
+    {
+      "key": "value.count",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "value.spaceName",
+      "kind": "value",
+      "value": "kCGColorSpaceExtendedSRGB"
+    },
+    {
+      "key": "value.spaceModel",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "value.spaceCount",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "sameSpace",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d46bdebef81bb8cebd51592e9513c3b606930b35609528a0316a8336001fd3d3"
+}

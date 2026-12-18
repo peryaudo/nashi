@@ -1,0 +1,98 @@
+{
+  "probe": "CoreGraphics/CGColor/palm_canopy_trial",
+  "records": [
+    {
+      "key": "forward.present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "forward.components",
+      "kind": "value",
+      "value": [0.0, 0.3, 1.0, 0.6]
+    },
+    {
+      "key": "forward.bits",
+      "kind": "value",
+      "value": ["0", "3fd3333340000000", "3ff0000000000000", "3fe3333333333333"]
+    },
+    {
+      "key": "forward.alpha",
+      "kind": "value",
+      "value": 0.6
+    },
+    {
+      "key": "forward.alphaBits",
+      "kind": "value",
+      "value": "3fe3333333333333"
+    },
+    {
+      "key": "forward.count",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "forward.spaceName",
+      "kind": "value",
+      "value": "kCGColorSpaceSRGB"
+    },
+    {
+      "key": "forward.spaceModel",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "forward.spaceCount",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "back.present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "back.components",
+      "kind": "value",
+      "value": [0.0, 0.3, 1.0, 0.6]
+    },
+    {
+      "key": "back.bits",
+      "kind": "value",
+      "value": ["0", "3fd3333340000000", "3ff0000000000000", "3fe3333333333333"]
+    },
+    {
+      "key": "back.alpha",
+      "kind": "value",
+      "value": 0.6
+    },
+    {
+      "key": "back.alphaBits",
+      "kind": "value",
+      "value": "3fe3333333333333"
+    },
+    {
+      "key": "back.count",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "back.spaceName",
+      "kind": "value",
+      "value": "kCGColorSpaceExtendedSRGB"
+    },
+    {
+      "key": "back.spaceModel",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "back.spaceCount",
+      "kind": "value",
+      "value": 3
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4ed9b86ccf60d1a37b540698e0b6b2343d4624d8ec83788acf35f5d6b7d4ebd4"
+}

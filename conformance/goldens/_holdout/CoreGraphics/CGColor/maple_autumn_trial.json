@@ -1,0 +1,58 @@
+{
+  "probe": "CoreGraphics/CGColor/maple_autumn_trial",
+  "records": [
+    {
+      "key": "sameSpace",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "copy.present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "copy.components",
+      "kind": "value",
+      "value": [0.27, -0.25]
+    },
+    {
+      "key": "copy.bits",
+      "kind": "value",
+      "value": ["3fd147ae147ae148", "bfd0000000000000"]
+    },
+    {
+      "key": "copy.alpha",
+      "kind": "value",
+      "value": -0.25
+    },
+    {
+      "key": "copy.alphaBits",
+      "kind": "value",
+      "value": "bfd0000000000000"
+    },
+    {
+      "key": "copy.count",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "copy.spaceName",
+      "kind": "value",
+      "value": "kCGColorSpaceGenericGray"
+    },
+    {
+      "key": "copy.spaceModel",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "copy.spaceCount",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7341f4a4bc9d44e9ccb1b83fca5a9865b41f630f67b538a8ce0fceaee060830d"
+}

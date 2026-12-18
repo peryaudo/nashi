@@ -1,0 +1,23 @@
+{
+  "probe": "CoreGraphics/CGColor/space_extended_gray",
+  "records": [
+    {
+      "key": "name",
+      "kind": "value",
+      "value": "kCGColorSpaceExtendedGray"
+    },
+    {
+      "key": "model",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "208c81d635bf8d6794bc5aa29dd15f35896a989c120d287ff663626fdd33779d"
+}

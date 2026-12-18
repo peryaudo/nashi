@@ -1,0 +1,58 @@
+{
+  "probe": "CoreGraphics/CGColor/create_srgb_precision",
+  "records": [
+    {
+      "key": "value.present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "value.components",
+      "kind": "value",
+      "value": [0.1, 0.333333, 0.7, 0.1]
+    },
+    {
+      "key": "value.bits",
+      "kind": "value",
+      "value": ["3fb999999999999a", "3fd5555555555555", "3fe6666666666666", "3fb999999999999a"]
+    },
+    {
+      "key": "value.alpha",
+      "kind": "value",
+      "value": 0.1
+    },
+    {
+      "key": "value.alphaBits",
+      "kind": "value",
+      "value": "3fb999999999999a"
+    },
+    {
+      "key": "value.count",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "value.spaceName",
+      "kind": "value",
+      "value": "kCGColorSpaceSRGB"
+    },
+    {
+      "key": "value.spaceModel",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "value.spaceCount",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "sameSpace",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4c65889c061fe1e1657f686ac6b4b2c459e826165287d08ea168bffe3413d403"
+}

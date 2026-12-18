@@ -1,0 +1,18 @@
+{
+  "probe": "CoreGraphics/CGColor/CGColorSpaceModel_raw_domain",
+  "records": [
+    {
+      "key": "rawValues",
+      "kind": "value",
+      "value": [-1, 0, 1, 2, 3, 4, 5, 6, 7]
+    },
+    {
+      "key": "roundTrips",
+      "kind": "value",
+      "value": [true, true, true, true, true, true, true, true, true]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3dc4ced16f91445376037f3253a9a1ca6311ab190e46e128635a70f17918ea2d"
+}

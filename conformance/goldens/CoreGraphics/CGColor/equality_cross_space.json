@@ -1,0 +1,33 @@
+{
+  "probe": "CoreGraphics/CGColor/equality_cross_space",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "reverse",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "setCount",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "firstBits",
+      "kind": "value",
+      "value": ["3fc999999999999a", "3fd999999999999a", "3fe3333333333333", "3fe999999999999a"]
+    },
+    {
+      "key": "secondBits",
+      "kind": "value",
+      "value": ["3fc999999999999a", "3fd999999999999a", "3fe3333333333333", "3fe999999999999a"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9573b4514c2d3e5a14518212e14db5bb887319ed3c99054dcee92cee99746bed"
+}

@@ -1,0 +1,53 @@
+{
+  "probe": "CoreGraphics/CGColor/ash_tree_trial",
+  "records": [
+    {
+      "key": "converted.present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "converted.components",
+      "kind": "value",
+      "value": [0.388451, 0.576577, 0.753043, 0.8]
+    },
+    {
+      "key": "converted.bits",
+      "kind": "value",
+      "value": ["3fd8dc62a0000000", "3fe27352a0000000", "3fe818eda0000000", "3fe999999999999a"]
+    },
+    {
+      "key": "converted.alpha",
+      "kind": "value",
+      "value": 0.8
+    },
+    {
+      "key": "converted.alphaBits",
+      "kind": "value",
+      "value": "3fe999999999999a"
+    },
+    {
+      "key": "converted.count",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "converted.spaceName",
+      "kind": "value",
+      "value": "kCGColorSpaceSRGB"
+    },
+    {
+      "key": "converted.spaceModel",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "converted.spaceCount",
+      "kind": "value",
+      "value": 3
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "58c26909cc6a5ebd724f7b6dd16d1f6d2d329d00bfa3d667a87ea23ee31a8f73"
+}

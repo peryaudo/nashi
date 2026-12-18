@@ -1,0 +1,48 @@
+{
+  "probe": "CoreGraphics/CGColor/space_name_extended_gray",
+  "records": [
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "kCGColorSpaceExtendedGray"
+    },
+    {
+      "key": "cfEqual",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "cfHashEqual",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "cfSetCount",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "literalMatches",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "literalAccepted",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "accepted",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ecd6c451a63f4a4960944064091ace5e97c45750c4295944bd5e98f627c281d6"
+}

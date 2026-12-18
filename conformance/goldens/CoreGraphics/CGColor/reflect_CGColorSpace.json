@@ -1,0 +1,13 @@
+{
+  "probe": "CoreGraphics/CGColor/reflect_CGColorSpace",
+  "records": [
+    {
+      "key": "name",
+      "kind": "value",
+      "value": "__C.CGColorSpaceRef"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "72cba82f0ef47d03549219df6c4061b183cd84b93d85b133d467083b7f618cf9"
+}

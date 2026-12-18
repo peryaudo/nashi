@@ -1,0 +1,53 @@
+{
+  "probe": "CoreGraphics/CGColor/convert_initializer_generic_rgb",
+  "records": [
+    {
+      "key": "converted.present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "converted.components",
+      "kind": "value",
+      "value": [0.227213, 0.480085, 0.664917, 0.7]
+    },
+    {
+      "key": "converted.bits",
+      "kind": "value",
+      "value": ["3fcd155200000000", "3fdeb9b4c0000000", "3fe546ff60000000", "3fe6666666666666"]
+    },
+    {
+      "key": "converted.alpha",
+      "kind": "value",
+      "value": 0.7
+    },
+    {
+      "key": "converted.alphaBits",
+      "kind": "value",
+      "value": "3fe6666666666666"
+    },
+    {
+      "key": "converted.count",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "converted.spaceName",
+      "kind": "value",
+      "value": "kCGColorSpaceSRGB"
+    },
+    {
+      "key": "converted.spaceModel",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "converted.spaceCount",
+      "kind": "value",
+      "value": 3
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fdaab36025624d0ec0c42febfcc2e0012038c87aa1e3743839c7c626fca261ec"
+}

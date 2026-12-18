@@ -1,0 +1,58 @@
+{
+  "probe": "CoreGraphics/CGColor/harbor_morning_trial",
+  "records": [
+    {
+      "key": "value.present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "value.components",
+      "kind": "value",
+      "value": [0.27, 0.81, 0.13, 0.62]
+    },
+    {
+      "key": "value.bits",
+      "kind": "value",
+      "value": ["3fd147ae147ae148", "3fe9eb851eb851ec", "3fc0a3d70a3d70a4", "3fe3d70a3d70a3d7"]
+    },
+    {
+      "key": "value.alpha",
+      "kind": "value",
+      "value": 0.62
+    },
+    {
+      "key": "value.alphaBits",
+      "kind": "value",
+      "value": "3fe3d70a3d70a3d7"
+    },
+    {
+      "key": "value.count",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "value.spaceName",
+      "kind": "value",
+      "value": "kCGColorSpaceSRGB"
+    },
+    {
+      "key": "value.spaceModel",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "value.spaceCount",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "sameSpace",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7456b4fe9e6352dc7dd850e7a92eb82a7168594bf0d860829c972defc77deb62"
+}

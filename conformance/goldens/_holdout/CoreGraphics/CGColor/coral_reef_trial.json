@@ -1,0 +1,33 @@
+{
+  "probe": "CoreGraphics/CGColor/coral_reef_trial",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "reverse",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "setCount",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "firstBits",
+      "kind": "value",
+      "value": ["3fd3333333333333", "3fe0000000000000", "3fe6666666666666", "3feccccccccccccd"]
+    },
+    {
+      "key": "secondBits",
+      "kind": "value",
+      "value": ["3fd3333333333333", "3fe0000000000000", "3fe6666666666666", "3feccccccccccccd"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3122c40259ff3d00a623697fe8ec5b6c920af4b1f2316c48c9765a75155f970f"
+}

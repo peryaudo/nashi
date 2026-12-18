@@ -1,0 +1,28 @@
+{
+  "probe": "CoreGraphics/CGColor/space_cross_equality",
+  "records": [
+    {
+      "key": "deviceStandard",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "standardExtended",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "deviceExtended",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "setCount",
+      "kind": "value",
+      "value": 3
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "920ec4b5086c25ac4d28971eede26c56b099795f7fd1e399a84ef5d73de92897"
+}

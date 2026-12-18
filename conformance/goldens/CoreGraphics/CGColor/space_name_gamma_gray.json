@@ -1,0 +1,48 @@
+{
+  "probe": "CoreGraphics/CGColor/space_name_gamma_gray",
+  "records": [
+    {
+      "key": "text",
+      "kind": "value",
+      "value": "kCGColorSpaceGenericGrayGamma2_2"
+    },
+    {
+      "key": "cfEqual",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "cfHashEqual",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "cfSetCount",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "literalMatches",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "literalAccepted",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "accepted",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "600ad73963455d9b845eea5e4301f7866a97ca94c9789d90e763a651bdcd89e3"
+}

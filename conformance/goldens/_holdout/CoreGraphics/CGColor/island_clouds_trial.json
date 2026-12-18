@@ -1,0 +1,128 @@
+{
+  "probe": "CoreGraphics/CGColor/island_clouds_trial",
+  "records": [
+    {
+      "key": "0.identical",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "0.equal",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "0.destinationEqual",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "0.present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "0.components",
+      "kind": "value",
+      "value": [0.23, 0.23, 0.23, 0.63]
+    },
+    {
+      "key": "0.bits",
+      "kind": "value",
+      "value": ["3fcd70a3c0000000", "3fcd70a3c0000000", "3fcd70a3c0000000", "3fe428f5c28f5c29"]
+    },
+    {
+      "key": "0.alpha",
+      "kind": "value",
+      "value": 0.63
+    },
+    {
+      "key": "0.alphaBits",
+      "kind": "value",
+      "value": "3fe428f5c28f5c29"
+    },
+    {
+      "key": "0.count",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "0.spaceName",
+      "kind": "value",
+      "value": "kCGColorSpaceExtendedSRGB"
+    },
+    {
+      "key": "0.spaceModel",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "0.spaceCount",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "1.identical",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "1.equal",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "1.destinationEqual",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "1.present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "1.components",
+      "kind": "value",
+      "value": [0.72, 0.72, 0.72, 0.63]
+    },
+    {
+      "key": "1.bits",
+      "kind": "value",
+      "value": ["3fe70a3d60000000", "3fe70a3d60000000", "3fe70a3d60000000", "3fe428f5c28f5c29"]
+    },
+    {
+      "key": "1.alpha",
+      "kind": "value",
+      "value": 0.63
+    },
+    {
+      "key": "1.alphaBits",
+      "kind": "value",
+      "value": "3fe428f5c28f5c29"
+    },
+    {
+      "key": "1.count",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "1.spaceName",
+      "kind": "value",
+      "value": "kCGColorSpaceExtendedSRGB"
+    },
+    {
+      "key": "1.spaceModel",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "1.spaceCount",
+      "kind": "value",
+      "value": 3
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "62a6a5847ef84b5cbebbfa383e5cc1e4e7c5469fae99d5c779021678b1252a08"
+}

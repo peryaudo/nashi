@@ -1,0 +1,63 @@
+{
+  "probe": "CoreGraphics/CGColor/copy_rgb",
+  "records": [
+    {
+      "key": "identical",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "copy.present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "copy.components",
+      "kind": "value",
+      "value": [0.1, 0.333333, 0.7, 0.4]
+    },
+    {
+      "key": "copy.bits",
+      "kind": "value",
+      "value": ["3fb999999999999a", "3fd5555555555555", "3fe6666666666666", "3fd999999999999a"]
+    },
+    {
+      "key": "copy.alpha",
+      "kind": "value",
+      "value": 0.4
+    },
+    {
+      "key": "copy.alphaBits",
+      "kind": "value",
+      "value": "3fd999999999999a"
+    },
+    {
+      "key": "copy.count",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "copy.spaceName",
+      "kind": "value",
+      "value": "kCGColorSpaceGenericRGB"
+    },
+    {
+      "key": "copy.spaceModel",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "copy.spaceCount",
+      "kind": "value",
+      "value": 3
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9f2b592f8d52b734e8ea6b21d9be7968d3f86a91005f0d023bb674174ee4b6b2"
+}

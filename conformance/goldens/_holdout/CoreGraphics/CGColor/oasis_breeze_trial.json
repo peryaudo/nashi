@@ -1,0 +1,33 @@
+{
+  "probe": "CoreGraphics/CGColor/oasis_breeze_trial",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "reverse",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "setCount",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "firstBits",
+      "kind": "value",
+      "value": ["3fd0000000000000", "3fe6666666666666"]
+    },
+    {
+      "key": "secondBits",
+      "kind": "value",
+      "value": ["3fd00000001b7ce0", "3fe6666666666666"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e8e5def99cc7ad4e2bd5d16b009a47bbc0ab187a6b433e5af041b1daa37606b2"
+}

@@ -1,0 +1,58 @@
+{
+  "probe": "CoreGraphics/CGColor/create_device_rgb_range",
+  "records": [
+    {
+      "key": "value.present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "value.components",
+      "kind": "value",
+      "value": [0.0, 1.0, 0.3, 1.0]
+    },
+    {
+      "key": "value.bits",
+      "kind": "value",
+      "value": ["0", "3ff0000000000000", "3fd3333333333333", "3ff0000000000000"]
+    },
+    {
+      "key": "value.alpha",
+      "kind": "value",
+      "value": 1.0
+    },
+    {
+      "key": "value.alphaBits",
+      "kind": "value",
+      "value": "3ff0000000000000"
+    },
+    {
+      "key": "value.count",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "value.spaceName",
+      "kind": "value",
+      "value": "kCGColorSpaceDeviceRGB"
+    },
+    {
+      "key": "value.spaceModel",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "value.spaceCount",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "sameSpace",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8c856acc40f91accb1571b869dd8f7f115bc0d77e1dd5bc8f53e998c0d907bf8"
+}

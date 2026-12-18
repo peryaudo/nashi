@@ -1,0 +1,33 @@
+{
+  "probe": "CoreGraphics/CGColor/alpine_slope_trial",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "reverse",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "setCount",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "firstBits",
+      "kind": "value",
+      "value": ["3fd0000000000000", "0"]
+    },
+    {
+      "key": "secondBits",
+      "kind": "value",
+      "value": ["3fe999999999999a", "0"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4e53a75d89118717d481afca6ea54e3cc7f027ea6ecaa31a7a02bd2c4a1d647b"
+}

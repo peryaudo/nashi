@@ -1,0 +1,38 @@
+{
+  "probe": "CoreGraphics/CGColor/space_invalid_names",
+  "records": [
+    {
+      "key": "0",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "accepted-0",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "1",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "accepted-1",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "2",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "accepted-2",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "23583511515bc157390ac7df9f2a061b08bda166307cfe571edb34c8153333f8"
+}
