@@ -175,7 +175,7 @@ open class Bundle: NSObject {
     open var infoDictionary: [String: Any]? { metadata }
 
     open var localizedInfoDictionary: [String: Any]? {
-        path(forResource: "InfoPlist", ofType: "strings").flatMap(Self.readDictionary)
+        path(forResource: "InfoPlist", ofType: "strings").flatMap { Self.readDictionary($0) }
     }
 
     open func object(forInfoDictionaryKey key: String) -> Any? {
@@ -230,10 +230,21 @@ open class Bundle: NSObject {
         return stat(path, &status) == 0 && status.st_mode & S_IFMT == S_IFREG
     }
 
-    private static func readDictionary(_ path: String) -> [String: Any]? {
+    private static func readDictionary(_ path: String, allowOpenStep: Bool = true) -> [String: Any]? {
         guard isRegularFile(path), let data = try? Data(contentsOf: URL(fileURLWithPath: path)) else { return nil }
-        return (try? PropertyListSerialization.propertyList(from: data, format: nil)) as? [String: Any]
+        var format = PropertyListSerialization.PropertyListFormat.xml
+        guard let dictionary = (try? PropertyListSerialization.propertyList(from: data, format: &format)) as? [String: Any],
+              allowOpenStep || format != .openStep else { return nil }
+        return dictionary
     }
+
+    // Entitlements in Nashi's unsigned bundles (NSUbiquitousKeyValueStore memo T3–T4).
+    internal var entitlements: [String: Any] {
+        guard let executableURL else { return [:] }
+        return Self.readDictionary(Self.child(executableURL.lastPathComponent + ".entitlements",
+                                              of: bundlePath), allowOpenStep: false) ?? [:]
+    }
+
     // MARK: Resource lookup
 
     private enum SearchLanguage {

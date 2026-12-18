@@ -169,7 +169,7 @@ open class UserDefaults: NSObject {
     }
 
     open func set(_ value: Any?, forKey defaultName: String) {
-        var snapshot = DefaultsSnapshot()
+        var snapshot = PropertyListSnapshot(context: "UserDefaults")
         update(value.map { snapshot.copy($0 as AnyObject) }, forKey: defaultName)
     }
 
@@ -403,18 +403,21 @@ private struct DefaultsStore {
 }
 
 private func defaultsSnapshot(_ values: [String: Any]) -> [String: Any] {
-    var snapshot = DefaultsSnapshot()
+    var snapshot = PropertyListSnapshot(context: "UserDefaults")
     return values.mapValues { snapshot.copy($0 as AnyObject) }
 }
 
-private struct DefaultsSnapshot {
+internal struct PropertyListSnapshot {
+    let context: String
+
+    init(context: String) { self.context = context }
     private var path: Set<ObjectIdentifier> = []
     private var copies: [ObjectIdentifier: (original: AnyObject, copy: Any)] = [:]
 
     mutating func copy(_ object: AnyObject) -> Any {
         let id = ObjectIdentifier(object)
         if let entry = copies[id] { return entry.copy }
-        precondition(path.insert(id).inserted, "UserDefaults values cannot contain recursive containers")
+        precondition(path.insert(id).inserted, "\(context) values cannot contain recursive containers")
         defer { path.remove(id) }
 
         let result: Any
@@ -425,7 +428,7 @@ private struct DefaultsSnapshot {
             var values: [String: Any] = [:]
             for (key, value) in entries(of: dictionary) {
                 guard let key = key as? String else {
-                    preconditionFailure("UserDefaults dictionary keys must be strings")
+                    preconditionFailure("\(context) dictionary keys must be strings")
                 }
                 values[key] = copy(value)
             }
@@ -439,7 +442,7 @@ private struct DefaultsSnapshot {
         case .boolean, .date:
             result = object
         case .uid, .other:
-            preconditionFailure("UserDefaults values must be property-list objects")
+            preconditionFailure("\(context) values must be property-list objects")
         }
         copies[id] = (object, result)
         return result

@@ -303,10 +303,13 @@ of local storage without an active account. T2 of "Target model" is this configu
   of a writable store.
 - U13. `key_spelling` records zero for every spelling, including both canonical
   spellings. It cannot establish equivalence of stored keys.
-- U14. `quota_key_count`, the three `quota_data_*` probes, and `quota_combined`
-  show no retained values, false synchronization, and no posts. D16's quota
+- U14. `quota_key_count`, the four `quota_data_*` probes, and `quota_combined`
+  show no retained values, false synchronization, and no posts where observed. D16's quota
   notification does not occur for these attempts; they do not establish the byte
-  limit of a writable store.
+  limit of a writable store. `quota_data_1000001` records nil length and false
+  synchronization; `quota_array_bytes`, `quota_dictionary_bytes` and `quota_string_bytes`
+  record nil at the attempted limit and after the excess write. `quota_replace_at_capacity`
+  records zero before replacement, for the replacement and after it.
 - U15. `notification_write`, `notification_repeat`, `notification_remove`, and
   `notification_sync` each record no posts. The four `notification_payload_*`
   probes demonstrate the constants in manually constructed notifications only.
@@ -328,6 +331,12 @@ of local storage without an active account. T2 of "Target model" is this configu
 - Numeric and string conversion, copying, key length and quotas in a writable store: the public
   probes of U6–U14 ask for them, and an app with a working entitlement would have to run them.
 - Concurrent use from several threads. No page calls the class thread-safe.
+- Canonically equivalent keys in a writable store, such as `é` and `e\u{301}`: write both,
+  then read each and count the keys. The target uses Swift string equality (T5).
+- Conversion of text with trailing whitespace or an overflowing decimal integer: write `"7 "`,
+  `"9223372036854775808"`, and `" YES "`, then read with `longLong` and `bool`. The target
+  requires the whole integer after leading whitespace, returns zero for an overflowing text
+  integer, and uses only the case-insensitive Boolean spellings of T13.
 
 ## Probe coverage
 
@@ -364,7 +373,7 @@ returned, object presence, and the exact getter bit pattern as a string.
 Additional public probes ask for the decimal-megabyte boundary just above
 1,000,000 bytes, UTF-8 string size, aggregate array and dictionary value size
 (including nested dictionary keys), and replacement when 1024 keys have been
-attempted. The holdout also samples nested dictionary quota accounting. These
-probes are awaiting oracle results. They can establish whether the attempted
-writes remain ineffective without the entitlement. With the entitlement they
-would distinguish the quota accounting and replacement choices in T8.
+attempted. The holdout also samples nested dictionary quota accounting. The additional
+public goldens establish that the attempted writes remain ineffective without the
+entitlement (U14). With the entitlement they would distinguish the quota accounting
+and replacement choices in T8.
