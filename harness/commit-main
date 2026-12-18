@@ -101,7 +101,7 @@ if [ -n "$nightly" ]; then
                 }
                 if [ "$path" = BACKLOG.md ]; then backlog=1; else readme=1; fi
                 continue ;;
-            conformance/STATUS.json|conformance/PASSING.txt|conformance/VARYING.txt|"$holdout_records"/PASSING.txt|"$holdout_records"/VARYING.txt) ;;
+            docs/api-coverage.md|conformance/STATUS.json|conformance/PASSING.txt|conformance/VARYING.txt|"$holdout_records"/PASSING.txt|"$holdout_records"/VARYING.txt) ;;
             *) echo "commit-main: unexpected path in the nightly record" >&2; exit 2 ;;
         esac
         [ -f "$nightly/$path" ] && [ ! -L "$nightly/$path" ] || {

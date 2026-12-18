@@ -405,7 +405,9 @@ The nightly installs the record with
 Under the main commit lock, the installer requires a clean root and a measured worktree
 HEAD that is an ancestor of main. It copies requested record files only if their paths
 have the same contents and mode at both commits. The path list also includes `README.md`
-to regenerate its status block on main after installing the record. When a regression
+to regenerate its status block on main after installing the record. After recording the
+public passing list, the nightly also generates `docs/api-coverage.md` using the pinned
+app tally (see `tools/api-usage/README.md`) and installs it as part of the record. When a regression
 line is supplied, the path list includes `BACKLOG.md`. The installer removes lines with
 the same regression prefix, through the ` -- ` separator, and inserts the supplied line
 before the first item in main's backlog. The commit message identifies the measured

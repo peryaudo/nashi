@@ -57,6 +57,75 @@ class UsageCoverage(unittest.TestCase):
         self.assertEqual(result.stdout, "")
         return result.stderr
 
+    def report_cli(self, status=0):
+        result = subprocess.run([TOOL.with_name("report"), self.tally, "--root", self.root],
+                                capture_output=True, text=True, timeout=10)
+        self.assertEqual(result.returncode, status, result.stderr)
+        self.assertEqual(result.stdout, "")
+        return result.stderr
+
+    def test_markdown_report_all_modules_prefix_shares_and_causes(self):
+        self.docs(symbol("Value", "struct"), symbol("Value.stub", "property", compileProbe=None),
+                  symbol("Value.tail", "property", compileProbe=None))
+        self.put(TARGETS, "Kit/Main\nOther/Main\n")
+        self.put("api-docs/Other.json", json.dumps(dict(module="Other", symbols=[
+            symbol("Second", "struct", area="Other/Main", compileProbe=None)])))
+        self.put("Sources/Kit/stub.swift", 'nashiUnimplemented("Value.stub")\n')
+        self.usage({"Value": 90, "Second": 7}, {"Value.stub": 5, "Value.tail": 5, ".unknown": 1000})
+        output = self.put("docs/api-coverage.md", "old report\n")
+        self.assertEqual(self.report_cli(), "")
+        report = output.read_text()
+        self.assertIn("| Kit | 100 | 95 | 90 | 94.7% | 1/2 | 50.0% |\n", report)
+        self.assertIn("| Other | 7 | 7 | 0 | 0.0% | 0/1 | 0.0% |\n", report)
+        self.assertIn("| Value.stub | members | 5 | Kit/Main: an unimplemented trap names Value.stub<br>Kit/Main: api-docs names no compile probe |\n", report)
+        self.assertIn("| Second | types | 7 | Other/Main: api-docs names no compile probe |\n", report)
+        self.assertIn("Unattributed member references excluded: 1000.", report)
+        self.assertNotIn("Value.tail", report)
+        self.assertNotIn("old report", report)
+        self.assertEqual(self.report_cli(), "")
+        self.assertEqual(output.read_text(), report)
+        self.tally.write_text("{}")
+        self.assertIn("version 1", self.report_cli(status=3))
+        self.assertEqual(output.read_text(), report)
+
+    def test_markdown_report_empty_population_and_missing_module(self):
+        self.usage({"Foreign": 1})
+        output = self.put("docs/api-coverage.md", "old report\n")
+        self.assertEqual(self.report_cli(), "")
+        report = output.read_text()
+        self.assertIn("| Kit | 0 | 0 | 0 | N/A | 0/0 | N/A |\n", report)
+        self.assertIn("Unimplemented rows in the top 95% (0).\n\nNone.", report)
+        self.put(TARGETS, "Kit/Main\nOther/Main\n")
+        self.assertIn("api-docs/Other.json does not exist", self.report_cli(status=3))
+        self.assertEqual(output.read_text(), report)
+
+    def test_markdown_report_rejects_nonregular_or_case_ambiguous_destination(self):
+        self.usage({"Value": 1})
+        docs = self.root / "docs"
+        docs.mkdir()
+        output = docs / "api-coverage.md"
+        other = self.put("outside.md", "keep\n")
+        for kind in ("symlink", "fifo", "directory", "case"):
+            with self.subTest(kind=kind):
+                if kind == "symlink":
+                    output.symlink_to(other)
+                elif kind == "fifo":
+                    os.mkfifo(output)
+                elif kind == "directory":
+                    output.mkdir()
+                else:
+                    (docs / "API-coverage.md").touch()
+                self.assertIn("api-coverage.md", self.report_cli(status=3))
+                if kind == "directory":
+                    output.rmdir()
+                elif kind == "case":
+                    (docs / "API-coverage.md").unlink()
+                else:
+                    output.unlink()
+                self.assertEqual(other.read_text(), "keep\n")
+        self.assertEqual(self.report_cli(), "")
+        self.assertIn("| Kit | 1 | 1 | 1 | 100.0% | 1/1 | 100.0% |", output.read_text())
+
     def test_population_includes_all_owner_kinds_and_missing_names(self):
         self.docs(symbol("Reference", "class"), symbol("Value", "struct", membersTranscribed=False),
                   symbol("Choice", "enum"), symbol("Contract", "protocol"),

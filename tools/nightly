@@ -21,6 +21,7 @@ import os
 import re
 import subprocess
 import sys
+import tempfile
 import time
 import uuid
 
@@ -31,6 +32,7 @@ RECORD = ["conformance/STATUS.json"] + [
     for directory in ("conformance", "conformance/goldens/_holdout")
     for filename in ("PASSING.txt", "VARYING.txt")
 ]
+API_REPORT = "docs/api-coverage.md"
 AREA = re.compile(r"[A-Za-z][A-Za-z0-9_]*/[A-Za-z][A-Za-z0-9_]*")
 sys.dont_write_bytecode = True
 sys.path.insert(0, os.path.join(ROOT, "harness"))
@@ -58,7 +60,8 @@ def due():
     ended, commit = last_run()
     if not commit or git("ls-tree", "main", "--", "tools/nightly") != git("ls-tree", commit, "--", "tools/nightly"):
         return True
-    paths = ("Sources", "conformance", "toolchain")
+    paths = ("Sources", "conformance", "toolchain", "api-docs", "apps/PINS.json",
+             "tools/api-usage", "tools/api-coverage")
     return time.time() - ended > DAY and git("ls-tree", "main", "--", *paths) != git("ls-tree", commit, "--", *paths)
 
 
@@ -97,6 +100,24 @@ def conform(wt, selected=None):
     return decision["regressed"], decision["varying"], taken_off
 
 
+def api_report(wt):
+    # The fresh nightly worktree has the pins, but not the ignored app clones.
+    with tempfile.TemporaryDirectory(prefix="api-coverage-", dir=wt) as scratch:
+        tally = os.path.join(scratch, "tally.json")
+        commands = [
+            ["tools/clone-apps"],
+            ["tools/clone-apps", "--verify"],
+            ["tools/api-usage/run", "--json", tally, "--out", os.path.join(scratch, "usage.md")],
+            ["tools/api-usage/report", tally],
+        ]
+        for command in commands:
+            done = subprocess.run(command, cwd=wt, stdout=sys.stderr)
+            if done.returncode:
+                sys.exit(f"nightly: {command[0]} exited with status {done.returncode}")
+            if command[0] == "tools/clone-apps" and git("diff", "--name-only", "HEAD", "--", "apps/PINS.json", where=wt):
+                sys.exit("nightly: app cloning changed the measured pins")
+
+
 def main():
     if sys.argv[1:] == ["--due"]:
         print("due" if due() else "not due")
@@ -130,7 +151,8 @@ def main():
         if commit != git("rev-parse", "refs/heads/main") or git("status", "--porcelain", where=wt):
             sys.exit("nightly: the worktree must be clean and at main's tip")
         regressed, varying, taken_off = conform(wt, selected)
-        paths = list(RECORD)
+        api_report(wt)
+        paths = list(RECORD) + [API_REPORT]
         install = [os.path.join(ROOT, "harness", "commit-main"), "--from-nightly", wt]
         good = git("rev-parse", "--short", "-q", "--verify", "nightly-good^{commit}", ok=(0, 1))
         if regressed:

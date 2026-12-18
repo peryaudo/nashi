@@ -143,3 +143,20 @@ format described here.
 Exit status is 0 for a report, or 1 with `--complete` when a prefix row is unimplemented.
 A wrong command line exits 2, an unusable input exits 3, and a report that cannot be written
 exits 4. Run the CLI tests with `python3 -B tools/api-usage/Tests/test_coverage.py`.
+
+## Nightly Markdown report
+
+    tools/api-usage/report tally.json
+
+Writes `docs/api-coverage.md` atomically using the same version 1 tally and cumulative
+coverage rules above. For every module listed in `conformance/TARGET_AREAS.txt`, it
+reports the implemented share of both the rows and the reference counts in the 95%
+prefix, and every unimplemented row with its count and all causes. A module without
+attributed references has an undefined share (N/A). `--root <tree>` selects another
+checkout, including the destination. A failure leaves any earlier report intact.
+
+The nightly clones and verifies the pinned apps in its measured worktree, generates
+the full tally after recording the public passing list, and installs the generated
+report alongside the nightly record. The temporary tally is discarded. The report
+records the measured commit's coverage and is refreshed by the next nightly or
+scoped confirmation.
