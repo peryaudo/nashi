@@ -1,0 +1,13 @@
+{
+  "probe": "CoreGraphics/Geometry/garden_nettle_lantern",
+  "records": [
+    {
+      "key": "result",
+      "kind": "value",
+      "value": ["4000000000000000", "c000000000000000", "4024000000000000", "402c000000000000"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c2e018df6664e9f8d28523d73e74fced55ed9acb40cbd59d251a243aecd11929"
+}

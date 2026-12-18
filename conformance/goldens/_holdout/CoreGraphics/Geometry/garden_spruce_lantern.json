@@ -1,0 +1,13 @@
+{
+  "probe": "CoreGraphics/Geometry/garden_spruce_lantern",
+  "records": [
+    {
+      "key": "result",
+      "kind": "value",
+      "value": ["4008000000000000", "4000000000000000", "4020000000000000", "4018000000000000"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8d620d8700761b4ef8f2d1ca1d0f692c8368c582e705b294e02fc0eb5b0232aa"
+}

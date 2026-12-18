@@ -1,0 +1,13 @@
+{
+  "probe": "CoreGraphics/Geometry/garden_oak_lantern",
+  "records": [
+    {
+      "key": "result",
+      "kind": "value",
+      "value": ["4014000000000000", "4008000000000000", "4010000000000000", "4010000000000000"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f8fb8bdba893abd75dc1a24e3dc4a44201879a427bff8c0488dbadaf7c3bf2ae"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "CoreGraphics/Geometry/garden_juniper_lantern",
+  "records": [
+    {
+      "key": "result",
+      "kind": "value",
+      "value": ["4008000000000000", "4000000000000000", "4020000000000000", "4018000000000000"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "86c4b599a72b63660813127c5f10bfddb1768d0b2d1aed7c35fd5c575dec093f"
+}

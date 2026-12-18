@@ -1,0 +1,13 @@
+{
+  "probe": "CoreGraphics/Geometry/garden_birch_shelter",
+  "records": [
+    {
+      "key": "result",
+      "kind": "value",
+      "value": ["3ff199999999999a", "bfeccccccccccccd", "3fc9999999999998", "3fc999999999999c"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c0aef8b086d4cdbba8eb1c0dbc327d92bbefc39a6809236f1b9745afd575c6d7"
+}

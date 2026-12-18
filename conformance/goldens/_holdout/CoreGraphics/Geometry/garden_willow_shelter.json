@@ -1,0 +1,18 @@
+{
+  "probe": "CoreGraphics/Geometry/garden_willow_shelter",
+  "records": [
+    {
+      "key": "json",
+      "kind": "value",
+      "value": "[[1e+20,-1e-20],[1,2]]"
+    },
+    {
+      "key": "stored",
+      "kind": "value",
+      "value": ["4415af1d78b58c40", "bbc79ca10c924223", "3ff0000000000000", "4000000000000000"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "135aebb3603f539abe21ac1950ff74bbc1fda18ed1b370964034af147670f4ac"
+}

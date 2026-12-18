@@ -1,0 +1,13 @@
+{
+  "probe": "CoreGraphics/Geometry/garden_willow_lantern",
+  "records": [
+    {
+      "key": "result",
+      "kind": "value",
+      "value": ["4026000000000000", "4008000000000000", "0", "4000000000000000"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "094d05d11d9ff21dac0e8496865d1a946221cbfdab029f18cfc4cb85af8557b4"
+}

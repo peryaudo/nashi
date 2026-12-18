@@ -1,0 +1,13 @@
+{
+  "probe": "CoreGraphics/Geometry/garden_pine_lantern",
+  "records": [
+    {
+      "key": "result",
+      "kind": "value",
+      "value": ["4008000000000000", "4000000000000000", "4026000000000000", "4020000000000000"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3ada574edb00cd4f20471e4df77f5e75a8907a95f4e590291013ecab541f3ccf"
+}

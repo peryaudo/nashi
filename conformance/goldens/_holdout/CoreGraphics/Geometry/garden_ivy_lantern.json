@@ -1,0 +1,13 @@
+{
+  "probe": "CoreGraphics/Geometry/garden_ivy_lantern",
+  "records": [
+    {
+      "key": "result",
+      "kind": "value",
+      "value": ["4018000000000000", "c000000000000000", "4020000000000000", "4018000000000000"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "70a7c246bfc39689091575b13d2fceb1abd0dbf6bdc9316b404539017cb52cb7"
+}

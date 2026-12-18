@@ -1,0 +1,13 @@
+{
+  "probe": "CoreGraphics/Geometry/garden_ginkgo_lantern",
+  "records": [
+    {
+      "key": "integral",
+      "kind": "value",
+      "value": ["4008000000000000", "4000000000000000", "4020000000000000", "4018000000000000"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ba90c58249063dee7bf451ffd078683bfc51b682b5d8e4b95a9eb684d6a8f9a8"
+}

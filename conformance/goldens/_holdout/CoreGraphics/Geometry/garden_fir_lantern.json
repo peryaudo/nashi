@@ -1,0 +1,13 @@
+{
+  "probe": "CoreGraphics/Geometry/garden_fir_lantern",
+  "records": [
+    {
+      "key": "integral",
+      "kind": "value",
+      "value": ["4008000000000000", "4000000000000000", "4020000000000000", "4018000000000000"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "31fdbc3f5e18fcce676d8ab1fb03866cf7a1e17ce71338eb7a9123f45e6a0471"
+}

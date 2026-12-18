@@ -1,0 +1,28 @@
+{
+  "probe": "CoreGraphics/Geometry/garden_dogwood_lantern",
+  "records": [
+    {
+      "key": "dimensions",
+      "kind": "value",
+      "value": ["4020000000000000", "4018000000000000"]
+    },
+    {
+      "key": "coordinates",
+      "kind": "value",
+      "value": ["4010000000000000", "4020000000000000", "4028000000000000", "4000000000000000", "4014000000000000", "4020000000000000"]
+    },
+    {
+      "key": "standardized",
+      "kind": "value",
+      "value": ["4010000000000000", "4000000000000000", "4020000000000000", "4018000000000000"]
+    },
+    {
+      "key": "empty",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "40f83ace65a73da25803456fff13b9edb5a7fa005f5de7b71ec52ecc74a9ab99"
+}

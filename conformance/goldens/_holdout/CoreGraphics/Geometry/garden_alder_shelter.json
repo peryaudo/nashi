@@ -1,0 +1,13 @@
+{
+  "probe": "CoreGraphics/Geometry/garden_alder_shelter",
+  "records": [
+    {
+      "key": "result",
+      "kind": "value",
+      "value": ["7ff0000000000000", "7ff0000000000000", "0", "0"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "56f30deb1143d64f7431f6496e959b1b407d5d385101403520b1b01fc4008133"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "CoreGraphics/Geometry/garden_tamarack_lantern",
+  "records": [
+    {
+      "key": "result",
+      "kind": "value",
+      "value": ["4020000000000000", "4018000000000000", "4008000000000000", "4000000000000000"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b5279264f9b9a444a2cab530bd70f6d9decc7d454a15645131443a7ce7257bc1"
+}

@@ -1,0 +1,28 @@
+{
+  "probe": "CoreGraphics/Geometry/garden_birch_lantern",
+  "records": [
+    {
+      "key": "dimensions",
+      "kind": "value",
+      "value": ["4020000000000000", "4018000000000000"]
+    },
+    {
+      "key": "coordinates",
+      "kind": "value",
+      "value": ["4008000000000000", "401c000000000000", "4026000000000000", "4000000000000000", "4014000000000000", "4020000000000000"]
+    },
+    {
+      "key": "standardized",
+      "kind": "value",
+      "value": ["4008000000000000", "4000000000000000", "4020000000000000", "4018000000000000"]
+    },
+    {
+      "key": "empty",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1be6d29deb807636e0ee1284ba4c1882f0e390802d0e1bea64b5220db4ca54a6"
+}

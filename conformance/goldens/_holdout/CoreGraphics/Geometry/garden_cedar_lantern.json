@@ -1,0 +1,28 @@
+{
+  "probe": "CoreGraphics/Geometry/garden_cedar_lantern",
+  "records": [
+    {
+      "key": "dimensions",
+      "kind": "value",
+      "value": ["4020000000000000", "4018000000000000"]
+    },
+    {
+      "key": "coordinates",
+      "kind": "value",
+      "value": ["4008000000000000", "401c000000000000", "4026000000000000", "4000000000000000", "4014000000000000", "4020000000000000"]
+    },
+    {
+      "key": "standardized",
+      "kind": "value",
+      "value": ["4008000000000000", "4000000000000000", "4020000000000000", "4018000000000000"]
+    },
+    {
+      "key": "empty",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c3f8f2d1410408b28914a58b807bbeb2f135829021064503b418d5720a5a00e4"
+}

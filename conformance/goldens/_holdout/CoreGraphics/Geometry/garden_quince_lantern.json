@@ -1,0 +1,13 @@
+{
+  "probe": "CoreGraphics/Geometry/garden_quince_lantern",
+  "records": [
+    {
+      "key": "result",
+      "kind": "value",
+      "value": ["4008000000000000", "4000000000000000", "4034000000000000", "4033000000000000"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "702d0b5f2a4fd716ccacc980fb30db74a56269e64b0c8d75f1db217ec56268db"
+}

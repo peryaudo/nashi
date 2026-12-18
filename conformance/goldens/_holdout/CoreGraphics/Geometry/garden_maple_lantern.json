@@ -1,0 +1,13 @@
+{
+  "probe": "CoreGraphics/Geometry/garden_maple_lantern",
+  "records": [
+    {
+      "key": "result",
+      "kind": "value",
+      "value": ["7ff0000000000000", "7ff0000000000000", "0", "0"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "55267c297c036ff8b93a4e35bd2d345dd6d6a7adaac46b477b234627f3719bbc"
+}

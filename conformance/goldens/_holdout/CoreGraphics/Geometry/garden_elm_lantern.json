@@ -1,0 +1,28 @@
+{
+  "probe": "CoreGraphics/Geometry/garden_elm_lantern",
+  "records": [
+    {
+      "key": "dimensions",
+      "kind": "value",
+      "value": ["3fc999999999999a", "3fd3333333333333"]
+    },
+    {
+      "key": "coordinates",
+      "kind": "value",
+      "value": ["3ff199999999999a", "3ff3333333333334", "3ff4cccccccccccd", "bfe999999999999a", "bfe4cccccccccccd", "bfe0000000000000"]
+    },
+    {
+      "key": "standardized",
+      "kind": "value",
+      "value": ["3ff199999999999a", "bfe999999999999a", "3fc999999999999a", "3fd3333333333333"]
+    },
+    {
+      "key": "empty",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "94359839cc5f9c87bc37b13263cca949463cbb12ed8eb06d0a1a31546d89cbea"
+}

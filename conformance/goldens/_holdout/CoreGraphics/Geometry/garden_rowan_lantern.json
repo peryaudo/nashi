@@ -1,0 +1,13 @@
+{
+  "probe": "CoreGraphics/Geometry/garden_rowan_lantern",
+  "records": [
+    {
+      "key": "result",
+      "kind": "value",
+      "value": ["0", "0", "4026000000000000", "4020000000000000"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "983bf13d4c3814a7985344f07d45f7c8f53454777e5af28bfd4f2e9ce2520a83"
+}

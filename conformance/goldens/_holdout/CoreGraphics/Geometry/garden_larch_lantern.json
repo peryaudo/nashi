@@ -1,0 +1,13 @@
+{
+  "probe": "CoreGraphics/Geometry/garden_larch_lantern",
+  "records": [
+    {
+      "key": "result",
+      "kind": "value",
+      "value": ["4014000000000000", "4008000000000000", "4010000000000000", "4010000000000000"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "847158cbcafa3410651164adecad8464ed52f9a8329d416a774e151eb020b2a7"
+}

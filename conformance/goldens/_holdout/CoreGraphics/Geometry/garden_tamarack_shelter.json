@@ -1,0 +1,18 @@
+{
+  "probe": "CoreGraphics/Geometry/garden_tamarack_shelter",
+  "records": [
+    {
+      "key": "json",
+      "kind": "value",
+      "value": "[[-1.5,2],[-4.25,5]]"
+    },
+    {
+      "key": "stored",
+      "kind": "value",
+      "value": ["bff8000000000000", "4000000000000000", "c011000000000000", "4014000000000000"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d9c4489abbfed49e9b3f4ba1ac66b696d3874bfc0c13caa9012b870885ba951b"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "CoreGraphics/Geometry/garden_hazel_lantern",
+  "records": [
+    {
+      "key": "integral",
+      "kind": "value",
+      "value": ["bff0000000000000", "bff0000000000000", "4014000000000000", "3ff0000000000000"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cbd90ba31db3bdbb6aa6609fc5162e70e669505aa5d9a56d685cebe0a963eabc"
+}
