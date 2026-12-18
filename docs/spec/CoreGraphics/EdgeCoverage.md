@@ -294,7 +294,9 @@ ellipses over rectangles. Other inputs cover the interaction of the two antialia
 the persistence of the context-wide setting across graphics-state restoration. Follow-up coverage
 includes alternate fractional offsets and slanted-edge translations, unequal corner radii,
 fractional color channels and alpha, unequal shared-edge coverages, repeated translucent fills,
-and a clip created with antialiasing off and filled with antialiasing on.
+and a clip created with antialiasing off and filled with antialiasing on. The per-probe
+golden observations and remaining questions for this set are in the protected memo appendix
+under `conformance/holdout/` for this area.
 
 ## Follow-up probes
 
@@ -327,7 +329,7 @@ inputs that would settle it, except where the cell says that another golden answ
 | `b2_rect_quarters_half` | B1's alpha halved, ties up: 96, 16, 64, 48; full pixel [128, 51, 0, 128] | U9: alphas other than a half (answered by `u9_*`) |
 | `b3_rect_tenths_opaque` | Edges 229, 222, 178, 86 | U4: where the steps lie (answered by `u4_rect_direct_*`) |
 | `b4_rect_tenths_path` | Edges 230, 222, 179, 87, not B3's | U5: path edges on multiples of 1/256 |
-| `b5_rotated_rect_opaque` | Slanted edges with 40 distinct bytes, each less than 1 from the exact area | U6: what decides the last unit |
+| `b5_rotated_rect_opaque` | Slanted edges with 38 distinct intermediate alpha bytes, each less than 1 from the exact area | U6: what decides the last unit |
 | `b6_rotated_rect_half` | B5's alpha halved, ties up; a pixel of alpha 1 is [1, 0, 0, 1] | U6, as B5; nothing further on color |
 | `b7_rounded_rect_opaque` | Top row 38, 174, 242, four of 255, 242, 174, 38 | U7: control points and subdivision |
 | `b8_rounded_rect_half` | B7 halved, ties up: 19, 87, 121, four of 128 | U7, as B7; nothing further on color |
