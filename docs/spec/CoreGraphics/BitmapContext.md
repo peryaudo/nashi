@@ -173,7 +173,8 @@ Paths [path] [P] [M] [rule]
   it with the kind `.sample` (tolerance 2/255 per component, PROMPT.md §7.3). The values are the
   stored, premultiplied ones; they are not divided by alpha.
 - The context is RGBA, 8 bits per component, device RGB, `premultipliedLast`, from 20 to 64 pixels
-  on a side (128 for the unequal-corner probe, to separate the curves by enough pixels), except
+  on a side (up to 168 for the unequal-corner and clamping probes, to separate the curves by
+  enough pixels), except
   where the probe is about the size or the format; it is kept alive while `data` is read.
 - The center of a sampled pixel keeps at least 1.5 points from every edge, and each probe
   takes some inside and some outside. Corner points of rounded shapes need the same distance from the curve.
@@ -297,17 +298,27 @@ Paths
   does not move the path); `path_survives_state` (the path is kept by a restore, and emptied by
   the fill).
 
+## Unspecified: probes awaiting oracle
+
+- `rounded_one_dimension_above_half` uses a 120-point square and radii 96 by 24. Its corner
+  samples distinguish clamping just the horizontal radius to 60 from scaling both radii by 60/96.
+  `rounded_both_dimensions_above_half` uses a 160 by 80 rectangle with radii 120 by 80 to
+  distinguish independent clamping (80 by 40) from common scaling (60 by 40).
+  `rounded_equal_radii_oblong` uses the same rectangle and radii 70 by 70 to distinguish
+  independent clamping (70 by 40) from clamping both radii to the shorter half-side (40).
+- `context_rect_absolute_winding`, `context_ellipse_absolute_winding`,
+  `rect_initializer_absolute_winding`, `ellipse_initializer_absolute_winding`,
+  `rounded_initializer_absolute_winding` and `mutable_rounded_absolute_winding` use the
+  explicit counterclockwise enclosing polygon of U25. The center is sampled to distinguish
+  matching winding from opposite winding.
+- `empty_rect_height` and `empty_ellipse` sample the region around a zero-sized dimension.
+  `clip_empty_rect` starts with a restricted clip and samples within and outside that clip
+  after clipping to a zero-width rectangle.
+
 ## Not probed
 
 Each is "Unspecified: confirm with a probe"; the inputs named would settle it.
 
-- Corners of which only one dimension exceeds half its side, or both by different factors, as 48 by
-  12 in a 60-point square or 60 by 40 in an 80 by 40 rectangle: samples that tell a clamp of each
-  dimension on its own from a common scaling of both. Equal radii above half of only the shorter
-  side of an oblong rectangle, which tell a clamp of each dimension from one to the shorter side.
-- The direction of `CGContext.addRect` and `addEllipse`, of the `CGPath` initializers and of
-  rounded rectangles: each inside an explicit counterclockwise polygon, as in U25.
-- A rectangle of height 0 with a width, and an ellipse or a clip of an empty rectangle.
 - The rule that rounds a component to a byte. The goldens hold single values: 0.25, 0.5 and 0.75
   are stored as 64, 128 and 191 (`gray_fill`), and a half-opaque 0 over an opaque 1 as 127
   (`normal_blend`, red). The tolerance of 2/255 does not hold an implementation to them. Exact
@@ -349,5 +360,6 @@ address the items above (names relative to the public area):
 The holdout covers RGB filling, combined alpha, normal and copy blend modes, rectangle clearing,
 translation, scaling, mirroring, rotation, concatenation, rectangle and ellipse-path clipping,
 rounded rectangle and ellipse paths, even-odd nested rectangles, the CTM at path addition,
-open triangular paths, and nested graphics state. It uses different component values or sample
-positions from the corresponding public observations.
+open triangular paths, and nested graphics state. It also covers one-dimension corner clamping,
+clipping to an empty rectangle after a restricted clip, and context ellipse winding. It uses
+different component values, shape inputs or sample positions from the corresponding public observations.
