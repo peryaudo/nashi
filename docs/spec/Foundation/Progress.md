@@ -889,3 +889,14 @@ failing at the records described above; neither has an earlier passing
 entry. The focused ProgressTests run passed all nine target checks,
 including recovery of the exact seventh half-completion ratio and
 the two-child overflow case finishing at exactly 1.0.
+
+The parent-count override and last-child rewind probes now ask these follow-up
+questions in both finish orders. For each of the first, third and final
+finishes, an independently initialized tree reaches the checkpoint before any
+parent-count overrides. Each replacement (0, 1, 6 or 7) is followed by a
+record of the parent's fraction bits, actual count, finished and indeterminate
+flags and descriptions; restoring the original count is also recorded before
+the next replacement. Fresh trees keep changes at an earlier checkpoint from
+altering the state at a later one. Separate runs record the parent and last
+child at the final half-completion, finish, rewind to half and refinish.
+The new probes await the oracle.
