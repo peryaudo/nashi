@@ -6514,6 +6514,30 @@ class DispatcherWatchTest(Scratch):
         self.assert_report(self.collect(timings=short + busy + [current]), "slow-Land:current",
                            {"interval": current, "comparable": short, "typical_seconds": 4})
 
+    def test_slow_alarms_use_longest_comparable_duration(self):
+        for kind in ("Land", "failure-origin"):
+            short, busy, current = self.timings(kind, 1467)
+            baseline = [row | dict(seconds=seconds, end=seconds)
+                        for row, seconds in zip(short, (408, 410, 450, 480, 2984))]
+            busy = [row | dict(seconds=10000, end=10000) for row in busy]
+            start = 11000
+            for done in (False, True):
+                for duration in (1467, 8951, 8952, 9000):
+                    with self.subTest(kind=kind, done=done, duration=duration):
+                        interval = current | dict(start=start, end=start + duration, seconds=duration,
+                                                  done=done, outcome=short[0]["outcome"] if done else None)
+                        alarms = self.collect(timings=baseline + busy + [interval])
+                        if duration < 8952:
+                            self.assertEqual(alarms, {})
+                        else:
+                            key = "slow-" + kind + ":current"
+                            self.assertEqual(list(alarms), [key])
+                            evidence = alarms[key]["evidence"]
+                            self.assertEqual(evidence["comparable"], baseline)
+                            self.assertEqual(evidence["interval"], interval)
+                            self.assertEqual(evidence["typical_seconds"], 2984)
+                            self.assertEqual(list(self.watch.evidence_times(alarms[key], {})), [start + 8952])
+
     def test_watch_raises_an_interval_that_becomes_slow_after_start(self):
         short, _, interval = self.timings("Land", 12)
         # The interval begins at 30 and reaches three times the usual four seconds at 42.

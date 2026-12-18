@@ -847,8 +847,8 @@ def detect(now, events, changes, nightlies, status, timings, work, load, results
             baseline = [sample for sample in peers if abs(sample["peers"] - row["peers"]) == distance]
             if len(baseline) < MIN_TIMING_SAMPLES:
                 continue
-            typical = median(sample["seconds"] for sample in baseline)
-            if typical > 0 and row["seconds"] >= SLOW_RATIO * typical:
+            slowest = max(sample["seconds"] for sample in baseline)
+            if slowest > 0 and row["seconds"] >= SLOW_RATIO * slowest:
                 alarm("slow-" + row["kind"], row["attempt"], interval=row, comparable=baseline,
-                      typical_seconds=typical, ratio=SLOW_RATIO)
+                      typical_seconds=slowest, ratio=SLOW_RATIO)
     return alarms

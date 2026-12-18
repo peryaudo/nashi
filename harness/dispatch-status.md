@@ -248,8 +248,9 @@ each source.
   failure-origin call uses calls that exited successfully. At least five samples must share the nearest peer count, measured by other
   runs overlapping the start. Once an interval is observed complete, its
   peer count is retained for the rest of the interval's lookback. The alarm
-  fires at three times the samples' median duration. Evidence identifies the
-  run log, interval and samples. A slow interval is identified by its start
+  fires at three times the longest sample duration, recorded in the evidence
+  as `typical_seconds`. Evidence identifies the run log, interval and samples.
+  A slow interval is identified by its start
   even if it later completes or the comparison samples change.
 - `varying-unrecorded` identifies an expected observation from a recent
   failure-origin step whose identity is missing from the flaky ledger.
