@@ -1,0 +1,68 @@
+{
+  "probe": "Foundation/DateComponentsFormatter/numbering_override_positional_clock",
+  "records": [
+    {
+      "key": "ar_SA_components",
+      "kind": "value",
+      "value": "١٬٢٣٤:٠٥:٠٦"
+    },
+    {
+      "key": "ar_SA_interval",
+      "kind": "value",
+      "value": "١٬٢٣٤:٠٥:٠٦"
+    },
+    {
+      "key": "ar_SA@numbers=latn_components",
+      "kind": "value",
+      "value": "1,234:05:06"
+    },
+    {
+      "key": "ar_SA@numbers=latn_interval",
+      "kind": "value",
+      "value": "1,234:05:06"
+    },
+    {
+      "key": "ar_SA@numbers=arab_components",
+      "kind": "value",
+      "value": "١٬٢٣٤:٠٥:٠٦"
+    },
+    {
+      "key": "ar_SA@numbers=arab_interval",
+      "kind": "value",
+      "value": "١٬٢٣٤:٠٥:٠٦"
+    },
+    {
+      "key": "fr_CH_components",
+      "kind": "value",
+      "value": "1’234:05:06"
+    },
+    {
+      "key": "fr_CH_interval",
+      "kind": "value",
+      "value": "1’234:05:06"
+    },
+    {
+      "key": "fr_CH@numbers=arab_components",
+      "kind": "value",
+      "value": "١٬٢٣٤:٠٥:٠٦"
+    },
+    {
+      "key": "fr_CH@numbers=arab_interval",
+      "kind": "value",
+      "value": "١٬٢٣٤:٠٥:٠٦"
+    },
+    {
+      "key": "fr_CH@numbers=latn_components",
+      "kind": "value",
+      "value": "1’234:05:06"
+    },
+    {
+      "key": "fr_CH@numbers=latn_interval",
+      "kind": "value",
+      "value": "1’234:05:06"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "98f728f76b5bfe8f27ba2dff70d163d0d8a48df8f49a12b638630081a45e687e"
+}
