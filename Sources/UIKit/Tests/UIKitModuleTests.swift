@@ -38,11 +38,11 @@ struct SymbolGraph: Decodable {
     }
 
     struct Symbol: Decodable {
-        struct Identifier: Decodable {
-            var precise: String
+        struct Location: Decodable {
+            var uri: String
         }
 
-        var identifier: Identifier
+        var location: Location?
 
         struct Names: Decodable {
             var title: String
@@ -264,28 +264,31 @@ final class UIKitAcceptanceTests: XCTestCase {
 }
 
 final class UIKitPublicSymbolTests: XCTestCase {
-    /// UIKit's graph contains the declarations of its re-exported modules. Compare every graph
-    /// with a build containing just those imports to detect any additional declaration or extension.
+    /// Re-exported modules contribute their own symbols to UIKit's graphs. Source locations
+    /// identify the declarations and extensions that originate in UIKit itself.
     func testTheModuleDeclaresNoPublicSymbol() throws {
         let build = try ModuleBuild.made()
-        let imports = try build.build(["Imports.swift": "@_exported import Foundation\n@_exported import QuartzCore\n"], name: "reexports-graph")
-        XCTAssertTrue(imports.ended.silentSuccess, imports.ended.everything)
-        let (files, graph) = try SymbolGraph.read(build.module)
-        let expected = try SymbolGraph.read(imports.out)
-        XCTAssertEqual(files, expected.files)
+        let (_, graph) = try SymbolGraph.read(build.module)
         XCTAssertEqual(graph.module.name, "UIKit")
+        XCTAssertTrue(graph.symbols.contains { $0.names.title == "CATransform3D" })
+        XCTAssertEqual(try declaredSymbols(in: build.module, sources: repository.appendingPathComponent("Sources/UIKit")), [])
+    }
+
+    private func declaredSymbols(in output: URL, sources: URL) throws -> [String] {
+        let (files, _) = try SymbolGraph.read(output)
+        let prefix = sources.standardizedFileURL.path + "/"
+        var names: [String] = []
         for file in files {
-            func identifiers(in output: URL) throws -> [String] {
-                let path = output.appendingPathComponent("symbols").appendingPathComponent(file)
-                let graph = try JSONDecoder().decode(SymbolGraph.self, from: Data(contentsOf: path))
-                return graph.symbols.map(\.identifier.precise).sorted()
+            let path = output.appendingPathComponent("symbols").appendingPathComponent(file)
+            let graph = try JSONDecoder().decode(SymbolGraph.self, from: Data(contentsOf: path))
+            for symbol in graph.symbols {
+                if let uri = symbol.location?.uri, let location = URL(string: uri), location.isFileURL,
+                   location.standardizedFileURL.path.hasPrefix(prefix) {
+                    names.append(symbol.names.title)
+                }
             }
-            let actual = try identifiers(in: build.module)
-            let baseline = try identifiers(in: imports.out)
-            XCTAssertEqual(actual.count, baseline.count, file)
-            XCTAssertEqual(Set(actual).subtracting(baseline), [], file)
-            XCTAssertEqual(Set(baseline).subtracting(actual), [], file)
         }
+        return names.sorted()
     }
 
     /// The graph does show a public declaration when there is one, and an extension of a type of
@@ -297,12 +300,14 @@ final class UIKitPublicSymbolTests: XCTestCase {
         let one = try SymbolGraph.read(declared.out)
         XCTAssertEqual(one.files, ["UIKit.symbols.json"])
         XCTAssertEqual(one.graph.symbols.map(\.names.title), ["nashiDeclared()"])
+        XCTAssertEqual(try declaredSymbols(in: declared.out, sources: declared.out.deletingLastPathComponent().appendingPathComponent("sources")), ["nashiDeclared()"])
 
         let extended = try build.build(["Two.swift": "extension Int { public func nashiExtended() {} }\n"], name: "extended")
         XCTAssertTrue(extended.ended.silentSuccess, extended.ended.everything)
         let two = try SymbolGraph.read(extended.out)
         XCTAssertEqual(two.files, ["UIKit.symbols.json", "UIKit@Swift.symbols.json"])
         XCTAssertEqual(two.graph.symbols.map(\.names.title), [])
+        XCTAssertEqual(try declaredSymbols(in: extended.out, sources: extended.out.deletingLastPathComponent().appendingPathComponent("sources")), ["nashiExtended()"])
     }
 }
 
