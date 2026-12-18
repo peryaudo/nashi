@@ -857,6 +857,14 @@ Left open under PROMPT.md §4.4 (a process item is queued only when a judge is w
     `rounded_above_half`, `rounded_half`, `rounded_mutable`, `rounded_negative`,
     `rounded_radii`, `rounded_unequal`, `rounded_zero` require the missing path construction and
     fill APIs.
-  - Added after that run, and owed likewise: `clear_normal_alpha`,
-    `clip_empty_array_restricted`, `clip_empty_path_restricted`,
-    `mutable_ellipse_absolute_winding`, `mutable_rect_absolute_winding` (165 public probes in all).
+  - Added after that run, and owed likewise (177 public probes in all):
+    - `clear_normal_alpha`, `empty_rect_height`, `empty_ellipse` require context rasterization.
+    - `clip_empty_array_restricted`, `clip_empty_path_restricted`, `clip_empty_rect` require
+      context clipping.
+    - `rounded_one_dimension_above_half`, `rounded_both_dimensions_above_half`,
+      `rounded_equal_radii_oblong` require rounded rectangle path construction and radius clamping.
+    - `mutable_ellipse_absolute_winding`, `mutable_rect_absolute_winding`,
+      `context_rect_absolute_winding`, `context_ellipse_absolute_winding`,
+      `rect_initializer_absolute_winding`, `ellipse_initializer_absolute_winding`,
+      `rounded_initializer_absolute_winding`, `mutable_rounded_absolute_winding` require the
+      missing path construction and nonzero winding fill APIs.
