@@ -159,4 +159,6 @@ The nightly clones and verifies the pinned apps in its measured worktree, genera
 the full tally after recording the public passing list, and installs the generated
 report alongside the nightly record. The temporary tally is discarded. The report
 records the measured commit's coverage and is refreshed by the next nightly or
-scoped confirmation.
+scoped confirmation. A report generation failure is diagnosed on standard error and
+leaves the earlier report in place (or absent on the first run). The probe record,
+regression backlog entry and clean-run tag are installed as usual.

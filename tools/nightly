@@ -19,6 +19,7 @@ import hashlib
 import json
 import os
 import re
+import stat
 import subprocess
 import sys
 import tempfile
@@ -101,21 +102,30 @@ def conform(wt, selected=None):
 
 
 def api_report(wt):
-    # The fresh nightly worktree has the pins, but not the ignored app clones.
-    with tempfile.TemporaryDirectory(prefix="api-coverage-", dir=wt) as scratch:
-        tally = os.path.join(scratch, "tally.json")
-        commands = [
-            ["tools/clone-apps"],
-            ["tools/clone-apps", "--verify"],
-            ["tools/api-usage/run", "--json", tally, "--out", os.path.join(scratch, "usage.md")],
-            ["tools/api-usage/report", tally],
-        ]
-        for command in commands:
-            done = subprocess.run(command, cwd=wt, stdout=sys.stderr)
-            if done.returncode:
-                sys.exit(f"nightly: {command[0]} exited with status {done.returncode}")
-            if command[0] == "tools/clone-apps" and git("diff", "--name-only", "HEAD", "--", "apps/PINS.json", where=wt):
-                sys.exit("nightly: app cloning changed the measured pins")
+    """Generate the optional planning report; failures must leave the probe record installable."""
+    try:
+        # The fresh nightly worktree has the pins, but not the ignored app clones.
+        with tempfile.TemporaryDirectory(prefix="api-coverage-", dir=wt) as scratch:
+            tally = os.path.join(scratch, "tally.json")
+            commands = [
+                ["tools/clone-apps"],
+                ["tools/clone-apps", "--verify"],
+                ["git", "diff", "--quiet", "HEAD", "--", "apps/PINS.json"],
+                ["tools/api-usage/run", "--json", tally, "--out", os.path.join(scratch, "usage.md")],
+                ["tools/api-usage/report", tally],
+            ]
+            for command in commands:
+                done = subprocess.run(command, cwd=wt, stdout=sys.stderr)
+                if done.returncode:
+                    if command[0] == "git" and done.returncode == 1:
+                        raise ValueError("app cloning changed the measured pins")
+                    raise ValueError(f"{command[0]} exited with status {done.returncode}")
+            if not stat.S_ISREG(os.lstat(os.path.join(wt, API_REPORT)).st_mode):
+                raise ValueError(f"{API_REPORT} is not a regular file")
+    except (OSError, ValueError) as error:
+        print(f"nightly: API coverage report failed: {error}; retaining the earlier report", file=sys.stderr)
+        return False
+    return True
 
 
 def main():
@@ -151,8 +161,10 @@ def main():
         if commit != git("rev-parse", "refs/heads/main") or git("status", "--porcelain", where=wt):
             sys.exit("nightly: the worktree must be clean and at main's tip")
         regressed, varying, taken_off = conform(wt, selected)
-        api_report(wt)
-        paths = list(RECORD) + [API_REPORT]
+        report_written = api_report(wt)
+        paths = list(RECORD)
+        if report_written:
+            paths.append(API_REPORT)
         install = [os.path.join(ROOT, "harness", "commit-main"), "--from-nightly", wt]
         good = git("rev-parse", "--short", "-q", "--verify", "nightly-good^{commit}", ok=(0, 1))
         if regressed:
@@ -184,7 +196,8 @@ def main():
     finally:
         subprocess.run([os.path.join(ROOT, "harness", "item"), "abandon", item], cwd=ROOT, check=True)
     result = dict(status="regressed" if regressed else "clean", item=item, commit=commit[:8],
-                  areas=regressed, varying=varying)
+                  areas=regressed, varying=varying,
+                  api_coverage="written" if report_written else "failed")
     if selected is not None:
         result["taken_off"] = taken_off
     print(json.dumps(result))
