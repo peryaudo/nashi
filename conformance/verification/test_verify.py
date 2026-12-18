@@ -637,6 +637,16 @@ class MacRuns(Case):
 # ---- what it writes, and what stops it ----
 
 class Files(Case):
+    def test_a_moved_holdout_probe_is_verified_without_naming_it(self):
+        self.tree.healthy()
+        probe = "Mod/Area/" + SECRET
+        os.remove(self.tree.path(*verify.source_parts(HOLDOUT, probe)))
+        self.tree.probe(probe)
+        self.tree.write(self.tree.path(*judge.PASSING_FILES[HOLDOUT]), probe + "\n")
+        verification = self.tree.verify()
+        self.assertTrue(verification.ok(), self.said(verification))
+        self.assertNotIn(SECRET, self.said(verification))
+
     def test_everything_is_written_below_a_closed_path_and_removed_again(self):
         self.tree.healthy()
         before = self.tree.files()

@@ -241,6 +241,17 @@ class Retraction(unittest.TestCase):
         self.assertIn(SECRET, self.account())
         self.assertIn("conformance/holdout/" + retract.ACCOUNT, "\n".join(self.lines))
 
+    def test_a_failed_public_comparison_of_a_pending_move_is_sealed(self):
+        os.remove(self.tree.source(HELD, HOLDOUT))
+        self.tree.probe(HELD, PUBLIC, golden=PASS_VALUE, actual=None)
+        self.ids = [(PUBLIC if probe_id == HELD else kind, probe_id) for kind, probe_id in self.ids]
+        self.tree.listing(PUBLIC, self.tree.listed() + [HELD])
+        self.script[HELD] = lambda pinned, number: FAIL_VALUE
+        status, before = self.retract()
+        self.assertNothingWritten(status, before)
+        self.assertIn("a holdout probe of M/A", "\n".join(self.lines))
+        self.assertIn(SECRET, self.account())
+
     def test_a_listed_probe_whose_source_is_gone_is_no_chance_pass(self):
         # Gone on main, so that the unit itself changes no probe (condition 2 is not what refuses).
         self.git("checkout", "-q", "main")

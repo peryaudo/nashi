@@ -116,6 +116,17 @@ class Record(Case):
         self.assertEqual(self.tree.listed(), sorted([stable, "T/B/fine"]))
         self.assertEqual(self.tree.listed(HOLDOUT), [mixed])
 
+    def test_nightly_excuses_a_quarantined_moved_probe(self):
+        probe = "M/A/" + SECRET
+        self.tree.probe(probe, HOLDOUT)
+        os.remove(self.tree.source(probe, HOLDOUT))
+        self.probe(probe, "PPP")
+        self.tree.listing(HOLDOUT, [probe])
+        self.tree.write(self.tree.path(*self.command.judge.QUARANTINE_FILES[HOLDOUT]), probe + "\n")
+        self.assertEqual(self.decision(0), {"version": 1, "regressed": [], "varying": []})
+        self.assertEqual(self.tree.listed(), ["T/B/fine"])
+        self.assertEqual(self.tree.listed(HOLDOUT), [])
+
     def test_listed_mixed_results_in_either_order_vary_and_a_steady_failure_still_regresses(self):
         self.probe("M/A/early", "PFF", True)
         self.probe("M/A/late", "FFP", True)

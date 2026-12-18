@@ -87,6 +87,7 @@ def sweep(root, areas, run, sealed, runs=RUNS, say=print):
         say("seed-sweep: conformance/TARGET_AREAS.txt lists no area; nothing was run")
         return STEADY
     pinned, random = [], []
+    held_passing = judge.held_passing_ids(root)
 
     def one_run(seed_pinned):
         found = {}
@@ -116,7 +117,8 @@ def sweep(root, areas, run, sealed, runs=RUNS, say=print):
         raise
     write_account(sealed, ["2 runs under the pinned hash seed and %d under a random one, of %s" % (runs, ", ".join(areas))]
                   + account_lines(pinned, random))
-    found = findings(pinned, random)
+    found = [(label, (judge.reporting_kind(kind, probe_id, held_passing), probe_id), first, others)
+             for label, (kind, probe_id), first, others in findings(pinned, random)]
     for label, (kind, probe_id), first, others in found:
         if kind == judge.PUBLIC:
             say("%s %s: pinned %s; random seeds %s" % (label, probe_id, ", ".join(first), tally(others)))

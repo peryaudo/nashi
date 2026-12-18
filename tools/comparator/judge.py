@@ -835,7 +835,7 @@ def run(root, prefix=None, holdout=False, results_dir=None, mode="plain", write=
     # The ratchet (§2.3.4): a listed probe must still exist and pass, unless it is quarantined.
     everywhere = mode in ("ratchet", "gate")
     for probe_id in sorted(report.pending_moves):
-        if not (everywhere or in_scope(probe_id, prefix)):
+        if probe_id in quarantine or not (everywhere or in_scope(probe_id, prefix)):
             continue
         if verdict(PUBLIC, probe_id)[0] == PASS and unchanged_holdout_source(root, probe_id):
             report.moves.add(probe_id)
@@ -1037,7 +1037,7 @@ def rebaseline(root, listed, launch, requested=()):
             varying[kind].pop(probe_id, None)
     regressed = {area_of(v["id"]) for v in report.ratchet
                  if PASS not in outcomes.get((v["set"], v["id"]), ())}
-    regressed.update(area_of(i) for i in report.pending_moves - report.moves if (PUBLIC, i) in outcomes)
+    regressed.update(area_of(i) for i in report.pending_moves - report.moves - quarantine if (PUBLIC, i) in outcomes)
     report.target_areas = target
     record(root, report, None, sets, quarantine, probes, target,
            rebaseline=(before, previous, passing, varying), scope=requested)
@@ -1117,6 +1117,15 @@ def passing_lists(root, status, secret=False):
                                    % "/".join(PASSING_FILES[kind]))
             listed[kind] = set()
     return listed
+
+
+def reporting_kind(kind, probe_id, held_passing):
+    """An id remains sealed in diagnostics until its holdout passing line is transferred."""
+    return HOLDOUT if probe_id in held_passing else kind
+
+
+def held_passing_ids(root):
+    return read_id_list(root, PASSING_FILES[HOLDOUT], secret=True) or set()
 
 
 def read_status(root):

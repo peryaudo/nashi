@@ -105,9 +105,9 @@ def target_areas(root, base):
     return areas
 
 
-def shown(kind, probe_id):
+def shown(kind, probe_id, held_passing):
     """How a probe is named on standard output: a public id, or only the area of a holdout one."""
-    return probe_id if kind == judge.PUBLIC else "a holdout probe of %s" % judge.area_of(probe_id)
+    return probe_id if judge.reporting_kind(kind, probe_id, held_passing) == judge.PUBLIC else "a holdout probe of %s" % judge.area_of(probe_id)
 
 
 def judged(root, results, prefix):
@@ -130,6 +130,7 @@ def retract(root, number, run, sealed, say=print, base="main", unpinned_runs=MAX
     `close`). `sealed` is the directory, below a path the hooks close, for the full account.
     Returns the exit status; a ConformError or the runner's Stop is the caller's to report."""
     name = adr_name(root, number)
+    held_passing = judge.held_passing_ids(root)
     closed = closed_changes(unit_paths(root, base))
     listed_areas = target_areas(root, base)
     account = []
@@ -194,7 +195,7 @@ def retract(root, number, run, sealed, say=print, base="main", unpinned_runs=MAX
             raise Refusal(refusals)
     except Refusal as refusal:
         for kind, probe_id, why in refusal.args[0]:
-            say("conform: nothing is retracted: %s %s" % (shown(kind, probe_id), why))
+            say("conform: nothing is retracted: %s %s" % (shown(kind, probe_id, held_passing), why))
             account.append("%s refused: %s %s %s" % (name, kind, probe_id, why))
         write_account(sealed, account)
         say("conform: the full account is in %s" % os.path.relpath(os.path.join(sealed, ACCOUNT), root))
@@ -203,14 +204,15 @@ def retract(root, number, run, sealed, say=print, base="main", unpinned_runs=MAX
     for kind, probe_id in candidates:
         account.append("%s retracted %s %s" % (name, kind, probe_id))
     write_account(sealed, account)
-    for kind, probe_id in candidates:
+    reported = [(judge.reporting_kind(kind, probe_id, held_passing), probe_id) for kind, probe_id in candidates]
+    for kind, probe_id in reported:
         if kind == judge.PUBLIC:
             say("RETRACTED %s" % probe_id)
-    for area in sorted({judge.area_of(probe_id) for kind, probe_id in candidates if kind == judge.HOLDOUT}):
-        count = sum(1 for kind, probe_id in candidates if kind == judge.HOLDOUT and judge.area_of(probe_id) == area)
+    for area in sorted({judge.area_of(probe_id) for kind, probe_id in reported if kind == judge.HOLDOUT}):
+        count = sum(1 for kind, probe_id in reported if kind == judge.HOLDOUT and judge.area_of(probe_id) == area)
         say("RETRACTED %d holdout probe%s of %s" % (count, "" if count == 1 else "s", area))
     say("conform: retracted under %s: %d public and %d holdout probes that passed by chance; the full account is in %s"
-        % (name, sum(1 for kind, _ in candidates if kind == judge.PUBLIC), sum(1 for kind, _ in candidates if kind == judge.HOLDOUT),
+        % (name, sum(1 for kind, _ in reported if kind == judge.PUBLIC), sum(1 for kind, _ in reported if kind == judge.HOLDOUT),
            os.path.relpath(os.path.join(sealed, ACCOUNT), root)))
     return DONE
 

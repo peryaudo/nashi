@@ -168,6 +168,17 @@ class Sweep(unittest.TestCase):
         self.assertNotIn(SECRET, self.said())
         self.assertIn("holdout %s SEED-SENSITIVE: pinned PASS, PASS; random seeds FAIL, PASS" % HELD, self.s.account())
 
+    def test_a_moved_holdout_probe_that_changes_stays_sealed_until_recorded(self):
+        os.remove(self.s.tree.source(HELD, HOLDOUT))
+        self.s.tree.probe(HELD, PUBLIC, golden=PASS_VALUE, actual=None)
+        self.s.ids = [(PUBLIC if probe_id == HELD else kind, probe_id) for kind, probe_id in self.s.ids]
+        self.s.script[HELD] = lambda n: FAIL_VALUE if n == 1 else PASS_VALUE
+        self.assertEqual(self.sweep(runs=2), sweep.CHANGED)
+        self.assertIn("SEED-SENSITIVE 1 holdout probe of T/B", self.lines)
+        self.assertIn("0 public and 1 holdout probes SEED-SENSITIVE", self.said())
+        self.assertNotIn(SECRET, self.said())
+        self.assertIn("public %s SEED-SENSITIVE: pinned PASS, PASS; random seeds FAIL, PASS" % HELD, self.s.account())
+
     def test_an_unsteady_holdout_probe_is_shown_by_area_and_count_only(self):
         self.s.pinned[HELD] = lambda n: FAIL_VALUE if n == 1 else PASS_VALUE
         self.assertEqual(self.sweep(runs=2), sweep.CHANGED)

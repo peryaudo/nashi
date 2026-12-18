@@ -810,6 +810,7 @@ def goldens_check(args):
     """The --goldens command. Returns its exit code."""
     root = os.path.abspath(args.root) if args.root else os.path.dirname(HERE)
     try:
+        held_passing = judge.held_passing_ids(root)
         total, lacking = judge.without_golden(root)
     except judge.ConformError as error:
         print("conform: %s" % one_line(error), file=sys.stderr)
@@ -819,7 +820,7 @@ def goldens_check(args):
         return 2
     held = collections.Counter()
     for kind, probe_id, result, details in lacking:
-        if kind == judge.HOLDOUT:
+        if judge.reporting_kind(kind, probe_id, held_passing) == judge.HOLDOUT:
             held[judge.area_of(probe_id), result] += 1
         else:
             print("%s %s: %s" % (result, probe_id, one_line("; ".join(details) or "there is no golden; it needs an oracle run")))
@@ -1304,6 +1305,7 @@ def same_as_serial(args, root):
     areas and counts (.claude/agents/nashi-reviewer.md R56). Exits 0 when they are the same, 1 when
     not."""
     listed = read_target_areas(root)
+    held_passing = judge.held_passing_ids(root)
     runs = []
     # Each run builds and runs every probe: neither takes the other's results for a session's.
     os.environ.pop(runner.SESSION, None)
@@ -1340,7 +1342,7 @@ def same_as_serial(args, root):
     for key in sorted(set(first) | set(second)):
         if first.get(key) != second.get(key):
             differs += 1
-            if key[0] == judge.PUBLIC:
+            if judge.reporting_kind(*key, held_passing) == judge.PUBLIC:
                 print("DIFFERS %s: %s serially, %s at once" % (key[1], first.get(key), second.get(key)))
             else:
                 held[judge.area_of(key[1])] = held.get(judge.area_of(key[1]), 0) + 1

@@ -1659,11 +1659,23 @@ class Ratchet(Case):
 
     def test_move_without_a_public_golden_fails(self):
         probe = self.moved_probe(golden=None)
+        code, out = self.tree.conform("--goldens")
+        self.assertEqual(code, 1, out)
+        self.assertNotIn(SECRET, out)
+        self.assertIn("NO_GOLDEN M/A: 1 holdout probe", out.splitlines())
         code, out = self.tree.conform("--record", "--holdout", "--json")
         self.assertEqual(code, 1, out)
         self.assertNotIn(SECRET, out)
         self.assertIn(probe, self.tree.listed(HOLDOUT))
         self.assertNotIn(probe, self.tree.listed())
+
+    def test_public_only_run_excuses_a_quarantined_moved_probe(self):
+        probe = self.moved_probe(golden=None)
+        self.tree.write(self.tree.path(*judge.QUARANTINE_FILES[HOLDOUT]), probe + "\n")
+        for args in (("--no-write",), ("--holdout", "--no-write"), ("--ratchet",)):
+            code, out = self.tree.conform(*args)
+            self.assertEqual(code, 0, out)
+            self.assertNotIn(SECRET, out)
 
     def test_public_only_record_transfers_verified_move(self):
         probe = self.moved_probe()
@@ -1672,6 +1684,24 @@ class Ratchet(Case):
         self.assertNotIn(SECRET, out)
         self.assertEqual(self.tree.listed(HOLDOUT), ["M/A/h"])
         self.assertEqual(self.tree.listed(), sorted(["M/A/p", "M/A/q", probe]))
+
+    def test_serial_comparison_reports_a_pending_move_only_by_area(self):
+        from test_retract import load_conform
+        command = load_conform()
+        probe = self.moved_probe()
+        self.tree.write(self.tree.path("conformance", "TARGET_AREAS.txt"), "M/A\n")
+
+        def run(*args, **kwargs):
+            actual = 1 if os.environ.get(command.runner.SERIAL) else 2
+            self.tree.document(self.tree.result_path(probe), probe, status="ok", records=records(actual))
+            return SimpleNamespace(results=self.tree.results, left_out=(), close=lambda: None), None
+
+        out = io.StringIO()
+        with unittest.mock.patch.object(command, "run_probes", side_effect=run), \
+                unittest.mock.patch.dict(os.environ), redirect_stdout(out):
+            self.assertEqual(command.same_as_serial(SimpleNamespace(), self.tree.root), 1)
+        self.assertIn("DIFFERS 1 holdout probe of M/A", out.getvalue().splitlines())
+        self.assertNotIn(SECRET, out.getvalue())
 
     def test_every_way_of_not_passing_violates_it(self):
         for change in (dict(actual=2), dict(golden=None), dict(status="trap"), dict(actual=None), dict(status="crash"), dict(source_sha256="0" * 64)):

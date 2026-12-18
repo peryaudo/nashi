@@ -236,6 +236,7 @@ class Tree:
         self.root, self.results = root, results
         judge.check_layout(root)
         self.quarantine = judge.read_quarantine(root)
+        self.held_passing = judge.held_passing_ids(root)
         self.probes = [(kind, probe_id) for kind in SETS for probe_id in judge.discover(root, kind)]
         self._clean = None
         self._worked = False
@@ -290,12 +291,12 @@ class Tree:
         return read(self.results, judge.RESULT_DIRS[key[0]] + document_parts(key[1]))
 
 
-def named(keys):
+def named(keys, held_passing):
     """Probes for a message anyone may read: the public ones by id, the holdout's by area."""
-    public = sorted(probe_id for kind, probe_id in keys if kind == PUBLIC)
+    public = sorted(probe_id for kind, probe_id in keys if judge.reporting_kind(kind, probe_id, held_passing) == PUBLIC)
     held = {}
     for kind, probe_id in keys:
-        if kind == HOLDOUT:
+        if judge.reporting_kind(kind, probe_id, held_passing) == HOLDOUT:
             held[judge.area_of(probe_id)] = held.get(judge.area_of(probe_id), 0) + 1
     words = public[:MAX_NAMED] + (["%d more public probes" % (len(public) - MAX_NAMED)] if len(public) > MAX_NAMED else [])
     words += ["%d holdout probes of %s" % (held[area], area) for area in sorted(held)]
@@ -364,7 +365,7 @@ def mac_runs(tree):
                        ("no_golden", "have no golden of their source as it is, so no three runs of it are known to agree"),
                        ("unusable", "have a golden that cannot be used")):
         if found[name]:
-            problems.append("%s probes %s: %s" % (sizes(found[name]), what, named(found[name])))
+            problems.append("%s probes %s: %s" % (sizes(found[name]), what, named(found[name], tree.held_passing)))
     return {"name": "mac_runs", "claim": "all probes agree over 3 runs on the Mac", "holds": not problems, "problems": problems,
             "summary": "%s probes have the golden of three agreeing runs, of %s" % (sizes(found["agreed"]), sizes(tree.probes))}
 
@@ -407,15 +408,15 @@ def broken_implementation(tree, command, entry):
     verdicts = tree.verdicts(directory)
     undetected = [key for key in broken if verdicts[key][0] != required]
     if undetected:
-        problems.append("UNDETECTED: %s broken probes are not %s: %s" % (sizes(undetected), required, named(undetected)))
+        problems.append("UNDETECTED: %s broken probes are not %s: %s" % (sizes(undetected), required, named(undetected, tree.held_passing)))
     # A verdict that rests on no comparison (a document the comparator could not use) would be
     # FAIL whatever the judge compares, and proves nothing about the break.
     unseen = [key for key in broken if verdicts[key][0] == required and not verdicts[key][2]]
     if unseen:
-        problems.append("%s broken probes are %s for another reason than the break: %s" % (sizes(unseen), required, named(unseen)))
+        problems.append("%s broken probes are %s for another reason than the break: %s" % (sizes(unseen), required, named(unseen, tree.held_passing)))
     disturbed = [key for key in tree.probes if key not in broken and verdicts[key][0] != clean[key]]
     if disturbed:
-        problems.append("%s probes that were not broken changed their verdict: %s" % (sizes(disturbed), named(disturbed)))
+        problems.append("%s probes that were not broken changed their verdict: %s" % (sizes(disturbed), named(disturbed, tree.held_passing)))
     status, report = conform(command, ["--root", tree.root, "--results", directory, "--holdout", "--no-write"], "on the results of the break %s" % name)
     if status != 1:
         problems.append("UNDETECTED: tools/conform exits with status %d on the broken results" % status)
@@ -424,9 +425,11 @@ def broken_implementation(tree, command, entry):
         areas = report["areas"]
     except (KeyError, TypeError):
         raise VerifyError("tools/conform printed a report without its probes and areas on the results of the break %s" % name)
-    wrong = [(PUBLIC, probe_id) for kind, probe_id in tree.probes if kind == PUBLIC and printed.get(probe_id) != expected[(kind, probe_id)]]
-    if wrong or len(printed) != sum(1 for kind, _ in tree.probes if kind == PUBLIC):
-        problems.append("UNDETECTED: tools/conform does not report the public probes as broken: %s" % (named(wrong) or "it reports other probes"))
+    visible = {probe_id: expected[(kind, probe_id)] for kind, probe_id in tree.probes
+               if judge.reporting_kind(kind, probe_id, tree.held_passing) == PUBLIC}
+    wrong = [(PUBLIC, probe_id) for probe_id, verdict in visible.items() if printed.get(probe_id) != verdict]
+    if wrong or set(printed) != set(visible):
+        problems.append("UNDETECTED: tools/conform does not report the public probes as broken: %s" % (named(wrong, tree.held_passing) or "it reports other probes"))
     wanted = expected_areas(expected)
     differing = sorted(area for area in set(wanted) | set(areas) if wanted.get(area) != areas.get(area))
     if differing:
@@ -543,7 +546,7 @@ def broken_probes(tree, command):
         except (KeyError, TypeError):
             raise VerifyError("tools/conform --ratchet printed a report without its violations")
         wanted = ([(victim, outcome)], []) if kind == PUBLIC else ([], [judge.area_of(victim)])
-        shown = victim if kind == PUBLIC else "a holdout probe of %s" % judge.area_of(victim)
+        shown = victim if judge.reporting_kind(kind, victim, tree.held_passing) == PUBLIC else "a holdout probe of %s" % judge.area_of(victim)
         result["summary"] = "%s, %s" % (shown, DONE_TO[outcome])
         if status != 1 or report.get("ok") is not False:
             result["problems"].append("UNDETECTED: tools/conform --ratchet exits with status %d though %s was broken" % (status, shown))
