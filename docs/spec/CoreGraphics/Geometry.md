@@ -203,6 +203,10 @@ Equality, hashing, text and coding
   area, so their qualified names begin with that module and not with `__C` (U3, U24). The 19 public
   probes that record those names stay unchanged and failing; `docs/known-gaps.md` names each with
   both names. Do not rename or wrap a type to print `__C`.
+  Separate `*_memory_layout` and `*_mirror_structure_*` probes record their other observations:
+  size, stride, alignment, mirror child labels, display style, and subject and child type identity
+  by metatype equality. This keeps those observations independently checkable while the qualified
+  names await the representation change.
 - `CoreGraphics/GeometryCTypes` later declares the types in a C header of the module, which also lets
   them pass by value through Objective-C methods. `Foundation/KVCGeometryValues` waits for that item
   (ADR-0248).
@@ -216,6 +220,10 @@ with ordinary, reversed, empty, null, infinite and non-finite inputs. Component 
 as hexadecimal strings where the numerical representation matters. Text probes observe the process's standing locale, without changing shared settings. Holdout coverage for this area samples
 construction, mutation, equality, text, mirrors, coding and rectangle operations with alternate
 inputs. Oracle answers are summarized below.
+
+Additional public probes cover memory layout for all five types and mirror structure and type
+identity for the four structures, using the original reflected-name probe inputs. Holdout mirror
+structure checks use alternate inputs. These additional observations await an oracle run.
 
 The first and second oracle compile results establish that `formattedDescription` is unavailable
 in the tested geometry API imports. The existing text probes cover the available debug and
