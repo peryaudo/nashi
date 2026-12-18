@@ -614,13 +614,23 @@ negative one-day interval and negative one-day components produced `0d`
 for NaN and negative infinity and `-1d` for positive infinity
 (`nonfinite_date_reference_backward_*`).
 
+### Explicit numbering systems
+
+The `numbering_override_abbreviated_single`,
+`numbering_override_positional_single`, `numbering_override_abbreviated_clock`
+and `numbering_override_positional_clock` probes compare `ar_SA` and `fr_CH`
+with their explicit `@numbers=latn` and `@numbers=arab` variants. They record
+complete strings from both interval and component overloads, for 1234 seconds
+alone and for 1234 hours, 5 minutes and 6 seconds. These inputs distinguish
+the choice of digits, grouping separators, unit labels and padding of clock
+fields. Oracle answers for these new probes are pending.
+
 ## Not probed
 
 - Arbitrary locale keywords and unit combinations outside the inventory
   masks. The list inputs exercise script fallback where the formatter
-  produces it. Numbering-system overrides would
-  distinguish number symbols from unit-label fallback, including the grouping
-  separator for `fr_CH` and the Fulah regions.
+  produces it. Explicit numbering-system overrides in the Fulah regions
+  remain unprobed in abbreviated and positional styles.
 - Spell-out counts outside the inventories for the locales with lunar day rules.
   A Bengali formatter spelling zero, 16, 31 and 100 would distinguish ICU's
   behavior outside the recorded counts, including beyond the lunar month.
