@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/NumberFormatter/reducing_matched_quantities",
+  "records": [
+    {
+      "key": "resultString",
+      "kind": "value",
+      "value": "0"
+    },
+    {
+      "key": "resultDecimal",
+      "kind": "value",
+      "value": "0"
+    },
+    {
+      "key": "operandsBefore",
+      "kind": "value",
+      "value": ["3.75", "3.75", "3.75", "3.75"]
+    },
+    {
+      "key": "operandsAfter",
+      "kind": "value",
+      "value": ["3.75", "3.75", "3.75", "3.75"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3f6d2016a021d806e1d49b68da5c5006bc7faf7fd9924f724a1f53d073deaa6b"
+}

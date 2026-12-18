@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NumberFormatter/compile_NSDecimalNumber_multiplying",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "548bb4c1acff14ee9985012daec1ea54934665b87aff3a3a18b28a0bbe2c415d"
+}

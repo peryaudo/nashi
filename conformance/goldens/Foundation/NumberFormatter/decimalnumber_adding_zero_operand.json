@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/NumberFormatter/decimalnumber_adding_zero_operand",
+  "records": [
+    {
+      "key": "resultString",
+      "kind": "value",
+      "value": "1"
+    },
+    {
+      "key": "resultDecimal",
+      "kind": "value",
+      "value": "1"
+    },
+    {
+      "key": "operandsBefore",
+      "kind": "value",
+      "value": ["1", "1", "0", "0"]
+    },
+    {
+      "key": "operandsAfter",
+      "kind": "value",
+      "value": ["1", "1", "0", "0"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8970ad683f52cee08408384dcd9b61e754dd68f726f1afe3b142af07187eb11e"
+}

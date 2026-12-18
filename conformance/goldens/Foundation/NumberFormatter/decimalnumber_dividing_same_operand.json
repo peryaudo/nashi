@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/NumberFormatter/decimalnumber_dividing_same_operand",
+  "records": [
+    {
+      "key": "resultString",
+      "kind": "value",
+      "value": "1"
+    },
+    {
+      "key": "resultDecimal",
+      "kind": "value",
+      "value": "1"
+    },
+    {
+      "key": "operandsBefore",
+      "kind": "value",
+      "value": ["1.25", "1.25", "1.25", "1.25"]
+    },
+    {
+      "key": "operandsAfter",
+      "kind": "value",
+      "value": ["1.25", "1.25", "1.25", "1.25"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b3fe89778756d12ba0555a2f3325585638c799ec9230126dd8c7e047fc3995b1"
+}

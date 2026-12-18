@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/NumberFormatter/decimalnumber_division_nonzero_neighbor",
+  "records": [
+    {
+      "key": "resultString",
+      "kind": "value",
+      "value": "1"
+    },
+    {
+      "key": "resultDecimal",
+      "kind": "value",
+      "value": "1"
+    },
+    {
+      "key": "operandsBefore",
+      "kind": "value",
+      "value": ["1", "1", "1", "1"]
+    },
+    {
+      "key": "operandsAfter",
+      "kind": "value",
+      "value": ["1", "1", "1", "1"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e0024eed7ed4d8672b664e8191f97a246673636e0415986d05b77270c15b6767"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NumberFormatter/compile_NSDecimalNumber_dividing",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e9e571345b7ad28c3bce9c06636221ceebb665a2ecfc55a752955666d7067bf4"
+}

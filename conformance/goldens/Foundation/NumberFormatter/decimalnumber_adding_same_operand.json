@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/NumberFormatter/decimalnumber_adding_same_operand",
+  "records": [
+    {
+      "key": "resultString",
+      "kind": "value",
+      "value": "2.5"
+    },
+    {
+      "key": "resultDecimal",
+      "kind": "value",
+      "value": "2.5"
+    },
+    {
+      "key": "operandsBefore",
+      "kind": "value",
+      "value": ["1.25", "1.25", "1.25", "1.25"]
+    },
+    {
+      "key": "operandsAfter",
+      "kind": "value",
+      "value": ["1.25", "1.25", "1.25", "1.25"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c085e33d8b5d31a1c06e540ea3201715791c35eedfc22d4bc174e3a771efe1dd"
+}

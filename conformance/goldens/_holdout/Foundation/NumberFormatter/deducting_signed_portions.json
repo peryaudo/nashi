@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/NumberFormatter/deducting_signed_portions",
+  "records": [
+    {
+      "key": "resultString",
+      "kind": "value",
+      "value": "-6.325"
+    },
+    {
+      "key": "resultDecimal",
+      "kind": "value",
+      "value": "-6.325"
+    },
+    {
+      "key": "operandsBefore",
+      "kind": "value",
+      "value": ["-3.825", "-3.825", "2.5", "2.5"]
+    },
+    {
+      "key": "operandsAfter",
+      "kind": "value",
+      "value": ["-3.825", "-3.825", "2.5", "2.5"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c06a45762d420ee1bd74e14168dc557dca30986241ed1699b8a83b380a60191c"
+}

@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/NumberFormatter/decimalnumber_subtracting_same_operand",
+  "records": [
+    {
+      "key": "resultString",
+      "kind": "value",
+      "value": "0"
+    },
+    {
+      "key": "resultDecimal",
+      "kind": "value",
+      "value": "0"
+    },
+    {
+      "key": "operandsBefore",
+      "kind": "value",
+      "value": ["1.25", "1.25", "1.25", "1.25"]
+    },
+    {
+      "key": "operandsAfter",
+      "kind": "value",
+      "value": ["1.25", "1.25", "1.25", "1.25"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c328a6a2fa929b5506cb410883765169d369f82de13e8e51d20e77c7cd03bb71"
+}

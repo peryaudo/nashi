@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/NumberFormatter/repeating_fractional_portions",
+  "records": [
+    {
+      "key": "resultString",
+      "kind": "value",
+      "value": "0.28571428571428571428571428571428571428"
+    },
+    {
+      "key": "resultDecimal",
+      "kind": "value",
+      "value": "0.28571428571428571428571428571428571428"
+    },
+    {
+      "key": "operandsBefore",
+      "kind": "value",
+      "value": ["2", "2", "7", "7"]
+    },
+    {
+      "key": "operandsAfter",
+      "kind": "value",
+      "value": ["2", "2", "7", "7"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5c3b50c8e29273582df42fcfefc1002474958b858c5dbc24d2442f4625b24e60"
+}

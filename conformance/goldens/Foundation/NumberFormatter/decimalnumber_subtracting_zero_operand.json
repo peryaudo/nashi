@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/NumberFormatter/decimalnumber_subtracting_zero_operand",
+  "records": [
+    {
+      "key": "resultString",
+      "kind": "value",
+      "value": "1"
+    },
+    {
+      "key": "resultDecimal",
+      "kind": "value",
+      "value": "1"
+    },
+    {
+      "key": "operandsBefore",
+      "kind": "value",
+      "value": ["1", "1", "0", "0"]
+    },
+    {
+      "key": "operandsAfter",
+      "kind": "value",
+      "value": ["1", "1", "0", "0"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ca88860585b99abae1a993d2b29dddccc54cc3e86961b85e7f98dede2492d023"
+}

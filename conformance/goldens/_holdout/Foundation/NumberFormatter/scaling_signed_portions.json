@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/NumberFormatter/scaling_signed_portions",
+  "records": [
+    {
+      "key": "resultString",
+      "kind": "value",
+      "value": "-9.5625"
+    },
+    {
+      "key": "resultDecimal",
+      "kind": "value",
+      "value": "-9.5625"
+    },
+    {
+      "key": "operandsBefore",
+      "kind": "value",
+      "value": ["-3.825", "-3.825", "2.5", "2.5"]
+    },
+    {
+      "key": "operandsAfter",
+      "kind": "value",
+      "value": ["-3.825", "-3.825", "2.5", "2.5"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "84a675891f462093b89c70a2067c1f9df3e0d9920344e4dfe8f8de964739051f"
+}

@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/NumberFormatter/combining_matched_quantities",
+  "records": [
+    {
+      "key": "resultString",
+      "kind": "value",
+      "value": "7.5"
+    },
+    {
+      "key": "resultDecimal",
+      "kind": "value",
+      "value": "7.5"
+    },
+    {
+      "key": "operandsBefore",
+      "kind": "value",
+      "value": ["3.75", "3.75", "3.75", "3.75"]
+    },
+    {
+      "key": "operandsAfter",
+      "kind": "value",
+      "value": ["3.75", "3.75", "3.75", "3.75"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d59b169b8f929b7aedb44cb1d153462d534d14192161cb500ea4ef0c73fab361"
+}

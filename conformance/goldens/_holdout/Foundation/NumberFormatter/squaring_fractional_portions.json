@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/NumberFormatter/squaring_fractional_portions",
+  "records": [
+    {
+      "key": "resultString",
+      "kind": "value",
+      "value": "14.0625"
+    },
+    {
+      "key": "resultDecimal",
+      "kind": "value",
+      "value": "14.0625"
+    },
+    {
+      "key": "operandsBefore",
+      "kind": "value",
+      "value": ["3.75", "3.75", "3.75", "3.75"]
+    },
+    {
+      "key": "operandsAfter",
+      "kind": "value",
+      "value": ["3.75", "3.75", "3.75", "3.75"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "90664db2c458e9fc61b87cf36d84db92541ebbe6088ea1615d468d0addfc40a6"
+}

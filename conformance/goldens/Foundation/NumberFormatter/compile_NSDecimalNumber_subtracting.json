@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NumberFormatter/compile_NSDecimalNumber_subtracting",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d7cc8c66d3aff13a34f22e97978e8b7cbc1367ec4a3fea8b48c077ab852408e4"
+}

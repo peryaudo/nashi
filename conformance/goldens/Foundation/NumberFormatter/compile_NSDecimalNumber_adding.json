@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NumberFormatter/compile_NSDecimalNumber_adding",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9bc910906607edecd40b5fb86aea5bcc7e5201f57d68f4802d7f74450166aa98"
+}

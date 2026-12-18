@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/NumberFormatter/decimalnumber_multiplying_zero_operand",
+  "records": [
+    {
+      "key": "resultString",
+      "kind": "value",
+      "value": "0"
+    },
+    {
+      "key": "resultDecimal",
+      "kind": "value",
+      "value": "0"
+    },
+    {
+      "key": "operandsBefore",
+      "kind": "value",
+      "value": ["1", "1", "0", "0"]
+    },
+    {
+      "key": "operandsAfter",
+      "kind": "value",
+      "value": ["1", "1", "0", "0"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8fc8884cc064a6560e3ffaab3ce3c20f5902cefdc003437a5b65261c9a856962"
+}

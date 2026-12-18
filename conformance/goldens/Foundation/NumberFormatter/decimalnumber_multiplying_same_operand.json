@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/NumberFormatter/decimalnumber_multiplying_same_operand",
+  "records": [
+    {
+      "key": "resultString",
+      "kind": "value",
+      "value": "1.5625"
+    },
+    {
+      "key": "resultDecimal",
+      "kind": "value",
+      "value": "1.5625"
+    },
+    {
+      "key": "operandsBefore",
+      "kind": "value",
+      "value": ["1.25", "1.25", "1.25", "1.25"]
+    },
+    {
+      "key": "operandsAfter",
+      "kind": "value",
+      "value": ["1.25", "1.25", "1.25", "1.25"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "773ae27ff586d637540046e345a45dfd8fd4d8258b8a6f786508f4db66d07d3b"
+}
