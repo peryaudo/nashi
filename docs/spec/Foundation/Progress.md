@@ -715,3 +715,9 @@ before subsequent callbacks and applies them after the callbacks, retaining
 the lock-free observation and reentrant count planning from the review.
 The focused regression test now also asserts the two intermediate parent
 states from the oracle.
+
+The reentrant-observation rebuild completed with zero errors and zero
+warnings. The public Progress judge reported 293/293 passing, with
+10/10 regression cases passing. The focused `ProgressTests` run also
+passed `testReentrantObservationAndUnlockedCallbacks`, including its
+intermediate parent-state assertions and all seven target checks.
