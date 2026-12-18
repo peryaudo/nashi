@@ -685,3 +685,17 @@ The review NSItemProvider run again reported 234/236 public probes passing,
 with the two previously documented payload traps
 (`activity_protocol_round_trip` and `attributed_protocol_round_trip`) and
 all 10 regression cases passing.
+
+### Reentrant observation
+
+Q28 and Q29 now also have two public reentrancy probes. A single observer is
+registered for totalUnitCount, completedUnitCount and fractionCompleted on
+both a parent of total 10 and its child of total 10 assigned 4 pending units.
+In each probe the outer setter advances the child to 5. In one probe the
+child's subsequent completed-count notification advances it to 10. In the
+other, its prior completed-count notification changes the child's total to 20.
+Each performs the nested mutation only once. The ordered log records the
+receiver, key, prior flag, old and new values, both objects' total and completed
+counts and fractions, and the entry and return of both setters. The single
+observer makes the notification sequence independent of delivery order among
+different observers.
