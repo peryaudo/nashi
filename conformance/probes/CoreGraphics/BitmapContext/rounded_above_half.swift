@@ -12,8 +12,8 @@ func probe_CoreGraphics_BitmapContext_rounded_above_half(_ r: Recorder) {
         }
     }
     c.setFillColor(red: 1, green: 0.25, blue: 0, alpha: 1)
-    c.addPath(CGPath(roundedRect: CGRect(x: 2, y: 2, width: 60, height: 60), cornerWidth: 40, cornerHeight: 40, transform: nil))
+    c.addPath(CGPath(roundedRect: CGRect(x: 2, y: 2, width: 60, height: 60), cornerWidth: 48, cornerHeight: 48, transform: nil))
     c.fillPath()
-    r.record("pixels", pixels([(7, 7), (7, 56), (32, 32), (32, 7), (0, 32)]), as: .sample)
+    r.record("pixels", pixels([(7, 7), (7, 56), (13, 13), (32, 32), (32, 7), (0, 32)]), as: .sample)
     withExtendedLifetime(c) {}
 }

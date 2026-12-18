@@ -3,7 +3,7 @@ import CoreGraphics
 import ProbeKit
 
 func probe_CoreGraphics_BitmapContext_rounded_unequal(_ r: Recorder) {
-    let c = CGContext(data: nil, width: 64, height: 64, bitsPerComponent: 8, bytesPerRow: 0, space: CGColorSpaceCreateDeviceRGB(), bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue)!
+    let c = CGContext(data: nil, width: 128, height: 128, bitsPerComponent: 8, bytesPerRow: 0, space: CGColorSpaceCreateDeviceRGB(), bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue)!
     func pixels(_ points: [(Int, Int)]) -> [[Double]] {
         let bytes = c.data!.assumingMemoryBound(to: UInt8.self)
         return points.map { x, row in
@@ -12,8 +12,8 @@ func probe_CoreGraphics_BitmapContext_rounded_unequal(_ r: Recorder) {
         }
     }
     c.setFillColor(red: 1, green: 0.25, blue: 0, alpha: 1)
-    c.addPath(CGPath(roundedRect: CGRect(x: 2, y: 2, width: 60, height: 60), cornerWidth: 24, cornerHeight: 12, transform: nil))
+    c.addPath(CGPath(roundedRect: CGRect(x: 4, y: 4, width: 120, height: 120), cornerWidth: 60, cornerHeight: 24, transform: nil))
     c.fillPath()
-    r.record("pixels", pixels([(7, 7), (7, 56), (32, 32), (32, 7), (0, 32)]), as: .sample)
+    r.record("pixels", pixels([(27, 6), (6, 27), (64, 64), (64, 6), (0, 64)]), as: .sample)
     withExtendedLifetime(c) {}
 }

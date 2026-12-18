@@ -166,7 +166,8 @@ Paths [path] [P] [M] [rule]
   it with the kind `.sample` (tolerance 2/255 per component, PROMPT.md §7.3). The values are the
   stored, premultiplied ones; they are not divided by alpha.
 - The context is RGBA, 8 bits per component, device RGB, `premultipliedLast`, from 20 to 64 pixels
-  on a side, and is kept alive while `data` is read.
+  on a side (128 for the unequal-corner probe, to separate the curves by enough pixels),
+  and is kept alive while `data` is read.
 - Sample points keep at least 2 pixels from every edge, and each probe takes some inside and some
   outside. Corner points of rounded shapes need the same distance from the curve.
 - Counts, booleans, `ctm` and `boundingBoxOfClipPath` are recorded as values.
@@ -271,7 +272,11 @@ address the open items (names relative to the public area):
 - U22: `clip_rect_union`, `clip_empty_array`, `clip_empty_path`,
   `clip_bounds_transformed`, and `reset_clip`.
 - U23–U24: `rounded_radii`, `rounded_half`, `rounded_zero`, `rounded_unequal`,
-  `rounded_above_half`, and `rounded_negative`.
+  `rounded_above_half`, and `rounded_negative`. The unequal-corner probe uses a 120-point
+  square with corners 60 by 24 and transposed off-diagonal samples to distinguish the axes.
+  The negative case uses -24 to distinguish square corners from the absolute radius.
+  The above-half case uses 48 with an intermediate corner sample to distinguish a clamp
+  at 30 from the requested radius.
 - U25–U27: the four nested rectangle/ellipse winding and even-odd probes,
   `path_transform_order`, and `line_without_point`.
 
