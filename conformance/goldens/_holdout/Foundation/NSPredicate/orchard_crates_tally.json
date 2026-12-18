@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSPredicate/orchard_crates_tally",
+  "records": [
+    {
+      "key": "matches",
+      "kind": "value",
+      "value": [false, true, false]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ff977b153af4435705d8b63ba134f61e67e7b09af6e81847ce6f9de80fc14d38"
+}
