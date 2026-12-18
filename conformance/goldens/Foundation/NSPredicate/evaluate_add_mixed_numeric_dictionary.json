@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSPredicate/evaluate_add_mixed_numeric_dictionary",
+  "records": [
+    {
+      "key": "matches",
+      "kind": "value",
+      "value": [false, true, false]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "dfcfb9a065e13bd106a200b34505c1f4f797ab8867c569cb1ea395d8d15ebef8"
+}
