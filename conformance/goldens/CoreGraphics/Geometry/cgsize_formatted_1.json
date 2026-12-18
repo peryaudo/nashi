@@ -1,0 +1,13 @@
+{
+  "probe": "CoreGraphics/Geometry/cgsize_formatted_1",
+  "records": [
+    {
+      "key": "reflectiveText",
+      "kind": "value",
+      "value": "(1.23456789, -1.2345e-05)"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "07d6b3d6372bd0dd6060dfff48a5af8386dc8192b75f648cd2f3c1dfdea0cad0"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "CoreGraphics/Geometry/cgpoint_formatted_0",
+  "records": [
+    {
+      "key": "reflectiveText",
+      "kind": "value",
+      "value": "(2.0, -3.0)"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9fc08ef27a96205a80635eb8d4f4198351f229783e6035f45d040d49d6b6100f"
+}

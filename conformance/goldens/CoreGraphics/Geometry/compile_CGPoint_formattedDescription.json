@@ -1,0 +1,13 @@
+{
+  "probe": "CoreGraphics/Geometry/compile_CGPoint_formattedDescription",
+  "records": [
+    {
+      "key": "reflectiveStringConversionCompiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "855955beb568711306534d9bb32af9f0f56ed3da48f06c6670a9b09d2baf907d"
+}

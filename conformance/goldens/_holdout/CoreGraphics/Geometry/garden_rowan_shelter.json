@@ -1,0 +1,13 @@
+{
+  "probe": "CoreGraphics/Geometry/garden_rowan_shelter",
+  "records": [
+    {
+      "key": "reflectiveText",
+      "kind": "value",
+      "value": "(2.23456789, -1.000123456, -3.5, 1e+30)"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ee7e59c076e42cac7d7b16ff22d416f4016b91e24f43ef1a0ecb2ce621bd6755"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "CoreGraphics/Geometry/compile_CGSize_formattedDescription",
+  "records": [
+    {
+      "key": "reflectiveStringConversionCompiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f0b46cf416eb7afa121e85b77986cb01e5fdcae832695d9ae2703ef0b280eb7b"
+}

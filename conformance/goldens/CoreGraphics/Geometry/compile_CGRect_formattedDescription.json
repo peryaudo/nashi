@@ -1,0 +1,13 @@
+{
+  "probe": "CoreGraphics/Geometry/compile_CGRect_formattedDescription",
+  "records": [
+    {
+      "key": "reflectiveStringConversionCompiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "240ba4850f742d8240403606b9fa24a92e7586d216864a937fdb237799d86af8"
+}

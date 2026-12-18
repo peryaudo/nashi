@@ -1,0 +1,13 @@
+{
+  "probe": "CoreGraphics/Geometry/cgsize_formatted_2",
+  "records": [
+    {
+      "key": "reflectiveText",
+      "kind": "value",
+      "value": "(inf, nan)"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bac323dcd3caf31baef9db3791e33622069b6f604bbcf7be824921205d88db9a"
+}

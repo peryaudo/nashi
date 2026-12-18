@@ -1,0 +1,13 @@
+{
+  "probe": "CoreGraphics/Geometry/garden_quince_shelter",
+  "records": [
+    {
+      "key": "reflectiveText",
+      "kind": "value",
+      "value": "(3.0, -4.0, 4.0, 5.0)"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "02c7b3ee9d5b51f162500667fce7c7851a5561ada99ab2d4d69723ac6fc23fc2"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "CoreGraphics/Geometry/rect_formatted_4",
+  "records": [
+    {
+      "key": "reflectiveText",
+      "kind": "value",
+      "value": "(-8.988465674311579e+307, -8.988465674311579e+307, 1.7976931348623157e+308, 1.7976931348623157e+308)"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "181ce6d8478aa9716bcef39c2cb41acf9e41e8724e98a6244cbb0c2410a91b8a"
+}
