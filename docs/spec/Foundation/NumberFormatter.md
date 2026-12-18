@@ -65,8 +65,9 @@ In this area, 135 entries of `api-docs/Foundation.json` with `"area":
   and [NSDecimalNumber.notANumber](https://developer.apple.com/documentation/foundation/nsdecimalnumber/notanumber)
   to supply decimal inputs. Four currency probes also call
   `NSDecimalNumber.multiplying(by:)` to prepare the second input.
-  That arithmetic method is outside the three entries above. The probes
-  record the formatted strings only, without inspecting the product.
+  Those currency probes record the formatted strings without inspecting the
+  product. The later decimal arithmetic extension covers the four
+  arithmetic methods directly.
 
 Not in this area:
 
@@ -1481,3 +1482,43 @@ The answers above refer to the repaired probes under the same ids.
 - `multiplier_nonfinite_parse` set the multiplier to positive infinity
   and parsed "5", then repeated with NaN. The run did not identify
   which call timed out.
+
+## Decimal number arithmetic extension
+
+The fuzzer requires the reference-type methods themselves. The four API
+entries and compile probes use these public method names:
+[adding(_:)](https://developer.apple.com/documentation/foundation/nsdecimalnumber/adding(_:)),
+[subtracting(_:)](https://developer.apple.com/documentation/foundation/nsdecimalnumber/subtracting(_:)),
+[multiplying(by:)](https://developer.apple.com/documentation/foundation/nsdecimalnumber/multiplying(by:)),
+and [dividing(by:)](https://developer.apple.com/documentation/foundation/nsdecimalnumber/dividing(by:)).
+Their declarations await confirmation by the oracle compiler. The earlier
+currency probes already exercise multiplication as input preparation.
+
+### Unspecified: confirm with a probe
+
+- For each method, the Cartesian product of the fuzzer's generated left
+  operands (-7.25, 0, 15.5, 123456.125) and right operands (0.5, 2, -4, 8)
+  distinguishes sign, scale and rounding behavior. Record result stringValue
+  and decimalValue.description and both operands' values before and after
+  the call. Construct exact operands using the mantissa initializer to avoid
+  locale-dependent parsing. The four `decimalnumber_*_generated_operands`
+  probes cover these pairs.
+- The `decimalnumber_*_same_operand` probes pass the receiver itself as the
+  argument. Zero as the argument is covered for addition, subtraction and
+  multiplication. Division of 1 by 3 tests whether precision loss returns a
+  rounded result or ends the process.
+- Each method separately receives notANumber as receiver and as argument.
+  Division by zero, multiplication of 1e127 by itself, and multiplication
+  of 1e-128 by 0.1 each have a separate probe because a default arithmetic
+  error may end the process. Nearby finite cases use the same receiver with
+  an argument of one, recording the same values. These observations are
+  pending oracle confirmation, including which errors, if any, return a
+  decimal result under the process's standing default behavior.
+
+The probes leave the default arithmetic behavior untouched. The fuzzer
+currently restricts decimal input to bounded base-ten literals and excludes
+a zero divisor. NaN and the extreme exponent cases are outside that input
+domain. The oracle will establish whether the precision-loss case also
+requires a restriction. The holdout repeats signed fractional arithmetic,
+same-object arithmetic, and inexact division with other inputs, all covered
+in public probes.

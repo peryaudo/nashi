@@ -135228,6 +135228,46 @@
       "url": "https://developer.apple.com/documentation/foundation/progress/resigncurrent()",
       "area": "Foundation/Progress",
       "compileProbe": "Foundation/Progress/compile_Progress_resignCurrent"
+    },
+    {
+      "name": "NSDecimalNumber.adding(_:)",
+      "kind": "method",
+      "declaration": "func adding(_ decimalNumber: NSDecimalNumber) -> NSDecimalNumber",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsdecimalnumber/adding(_:)",
+      "area": "Foundation/NumberFormatter",
+      "compileProbe": "Foundation/NumberFormatter/compile_NSDecimalNumber_adding"
+    },
+    {
+      "name": "NSDecimalNumber.subtracting(_:)",
+      "kind": "method",
+      "declaration": "func subtracting(_ decimalNumber: NSDecimalNumber) -> NSDecimalNumber",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsdecimalnumber/subtracting(_:)",
+      "area": "Foundation/NumberFormatter",
+      "compileProbe": "Foundation/NumberFormatter/compile_NSDecimalNumber_subtracting"
+    },
+    {
+      "name": "NSDecimalNumber.multiplying(by:)",
+      "kind": "method",
+      "declaration": "func multiplying(by decimalNumber: NSDecimalNumber) -> NSDecimalNumber",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsdecimalnumber/multiplying(by:)",
+      "area": "Foundation/NumberFormatter",
+      "compileProbe": "Foundation/NumberFormatter/compile_NSDecimalNumber_multiplying"
+    },
+    {
+      "name": "NSDecimalNumber.dividing(by:)",
+      "kind": "method",
+      "declaration": "func dividing(by decimalNumber: NSDecimalNumber) -> NSDecimalNumber",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nsdecimalnumber/dividing(by:)",
+      "area": "Foundation/NumberFormatter",
+      "compileProbe": "Foundation/NumberFormatter/compile_NSDecimalNumber_dividing"
     }
   ]
 }
