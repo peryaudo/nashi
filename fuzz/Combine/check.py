@@ -13,13 +13,15 @@ INT_MIN = -2 ** 63
 SMALL = 20
 HUGE_VALUES = (INT_MAX, INT_MIN, 2 ** 62, -(2 ** 62), 2 ** 53, INT_MAX - 1)
 SEEDS = 1000
+EXTRA_RANGES = (1000, 2000, 3000)
 OPERATORS = (
     "map", "scale", "filter", "compactMap", "tryMap", "removeDuplicates", "dropFirst", "dropWhile", "prefix", "prefixWhile",
     "first", "firstWhere", "last", "lastWhere", "outputAt", "count", "min", "max", "reduce", "scan", "replaceEmpty",
     "replaceError", "catch", "append", "prepend", "collect", "flatMap", "buffer", "retry", "allSatisfy", "contains", "merge",
-    "zip", "combineLatest",
+    "zip", "combineLatest", "share", "multicast", "makeConnectable", "autoconnect", "switchToLatest",
+    "appendPublisher", "prependPublisher", "dropUntilOutput", "prefixUntilOutput",
 )
-EVENTS = ("subscribe", "send", "finish", "fail", "request", "cancel")
+EVENTS = ("subscribe", "send", "finish", "fail", "request", "cancel", "connect", "disconnect")
 SETUP = ("source", "demand", "subscriber")
 SOURCES = ("passthrough", "current", "published", "assignPublished", "future", "deferred", "just", "empty", "fail", "record", "sequence")
 SUBSCRIBERS = ("recording", "sink", "assign")
@@ -139,6 +141,41 @@ FIXED += [
      ["> send", "assigned 2", "> fail", "assigned 0"]),
     ("assign", [event("subscriber", kind="assign"), send(2), CANCEL, send(3)],
      ["> send", "assigned 2", "> cancel", "> send"]),
+]
+
+# Connectable.md, Combining.md, Flattening.md and SequenceOperators.md,
+# respectively the public subject, value, and completion observations.
+FIXED += [
+    ("numbered_share", [op("share"), event("subscriber", subscriber=1, kind="recording"),
+                        event("demand", subscriber=1, initial=1), send(1), send(2),
+                        event("request", subscriber=1, count=1), send(3),
+                        event("cancel", subscriber=1), send(4)],
+     ["subscriber 0", "subscription", "> send", "value 1", "> send", "value 2",
+      "> request subscriber 1", "> send", "value 3", "> cancel subscriber 1", "> send", "value 4",
+      "subscriber 1", "subscription", "> send", "value 1", "> send",
+      "> request subscriber 1", "> send", "value 3", "> cancel subscriber 1", "> send"]),
+    ("multicast_connect", [op("multicast"), send(1), event("connect"), send(2), event("disconnect"), send(3)],
+     ["subscription", "> send", "> connect", "> send", "value 2", "> disconnect", "> send"]),
+    ("make_connectable", [op("makeConnectable"), send(1), event("connect"), send(2)],
+     ["subscription", "> send", "> connect", "> send", "value 2"]),
+    ("autoconnect", [op("autoconnect"), send(1), FINISH],
+     ["subscription", "> send", "value 1", "> finish", "finished"]),
+    ("switch_latest", [op("switchToLatest", sides=[1, 2]), send(1), send(5, 1), send(2), send(6, 1), send(7, 2)],
+     ["subscription", "> send", "> send", "value 5", "> send", "> send", "> send", "value 7"]),
+    ("merge_three", [op("merge", sides=[1, 2]), send(1), send(2, 1), send(3, 2)],
+     ["subscription", "> send", "value 1", "> send", "value 2", "> send", "value 3"]),
+    ("zip_four", [op("zip", sides=[1, 2, 3]), send(1), send(2, 1), send(3, 2), send(4, 3)],
+     ["subscription", "> send", "> send", "> send", "> send", "value 10"]),
+    ("latest_three", [op("combineLatest", sides=[1, 2]), send(1), send(2, 1), send(3, 2), send(4)],
+     ["subscription", "> send", "> send", "> send", "value 6", "> send", "value 9"]),
+    ("append_publisher", [op("appendPublisher"), send(1), FINISH, send(2, 1), event("finish", to=1)],
+     ["subscription", "> send", "value 1", "> finish", "> send", "value 2", "> finish", "finished"]),
+    ("prepend_publisher", [op("prependPublisher"), send(1), send(2, 1), event("finish", to=1), send(3)],
+     ["subscription", "> send", "> send", "value 2", "> finish", "> send", "value 3"]),
+    ("drop_until", [op("dropUntilOutput"), send(1), send(2, 1), send(3)],
+     ["subscription", "> send", "> send", "> send", "value 3"]),
+    ("prefix_until", [op("prefixUntilOutput"), send(1), send(2, 1), send(3)],
+     ["subscription", "> send", "value 1", "> send", "finished", "> send"]),
 ]
 
 # Batches the interpreter must refuse: (what is unknown in it, operations).
@@ -421,6 +458,7 @@ TASKS = [
 ] + [{"batch": {"fuzz": 1, "module": "Combine", "cases": [{"id": "unknown_" + what, "ops": ops}]}, "refused": True} for what, ops in REFUSED]
 # The seeds of FUZZ_RUNS again, each alone: what the generator makes of them now.
 TASKS += [{"seeds": (int(name[3:]), 1)} for name, _, _ in FUZZ_RUNS]
+TASKS += [{"seeds": (start, SEEDS)} for start in EXTRA_RANGES]
 
 
 def numbers(value):
@@ -442,7 +480,7 @@ def beyond_valid(case):
     ops = case["ops"]
     for item in ops:
         kind, name = item["op"], item.get("name")
-        if kind == "subscribe":
+        if kind == "subscribe" and "subscriber" not in item:
             found.append("an explicit subscribe")
         if kind == "demand" and (item.get("initial") == 0 or not 1 <= item.get("initial", 1) <= 4 or not 0 <= item.get("each", 0) <= 2):
             found.append("a demand outside 1...4 and 0...2")
@@ -458,8 +496,13 @@ def beyond_valid(case):
         found.append("a number beyond %d" % SMALL)
     if sum(is_upstream_end(item) for item in ops) > 1:
         found.append("a second end of the upstream")
-    if sum(item["op"] == "cancel" for item in ops) > 1:
-        found.append("a second cancel")
+    cancelled = set()
+    for item in ops:
+        if item["op"] == "cancel":
+            subscriber = item.get("subscriber", 0)
+            if subscriber in cancelled:
+                found.append("a second cancel of subscriber %d" % subscriber)
+            cancelled.add(subscriber)
     return found
 
 
@@ -530,8 +573,8 @@ def excluded(case):
             found.append("X2 or X5: a count of %s below zero" % name)
         if name == "outputAt" and item.get("count", 0) > INT_MAX - 2:
             found.append("X3: an index of outputAt above the greatest Int less two")
-        if item["op"] == "request" and item.get("count") == 0 and ("flatMap" in names or "catch" in names):
-            found.append("X4: a request of zero through flatMap or catch")
+        if item["op"] == "request" and item.get("count") == 0 and any(name in names for name in ("flatMap", "catch", "switchToLatest")):
+            found.append("X4: a request of zero through flatMap, catch or switchToLatest")
         if item["op"] == "subscribe":
             attached = True
         if item["op"] == "cancel":
@@ -600,14 +643,15 @@ COVERED = {
     "a huge operator count": lambda ops: any(item["op"] == "operator" and item.get("count") in (INT_MAX, 2 ** 62) for item in ops),
     "an empty array": lambda ops: any(item.get("values") == [] for item in ops),
     "no initial demand": lambda ops: any(item["op"] == "demand" and item.get("initial") == 0 for item in ops),
-    "two subscribe events": lambda ops: sum(item["op"] == "subscribe" for item in ops) > 1,
-    "an event before a subscribe": lambda ops: after(ops, lambda item: item["op"] in EVENTS, lambda item: item["op"] == "subscribe"),
+    "two subscribe events": lambda ops: sum(item["op"] == "subscribe" and item.get("subscriber", 0) == 0 for item in ops) > 1,
+    "an event before a subscribe": lambda ops: after(ops, lambda item: item["op"] in EVENTS,
+                                                     lambda item: item["op"] == "subscribe" and item.get("subscriber", 0) == 0),
     "a request of zero": lambda ops: any(item["op"] == "request" and item.get("count") == 0 for item in ops),
     "a collect with a count of zero": lambda ops: any(item.get("name") == "collect" and item.get("count") == 0 for item in ops),
     "a flatMap with a count of zero": lambda ops: any(item.get("name") == "flatMap" and item.get("count") == 0 for item in ops),
     "a buffer with a count of zero": lambda ops: any(item.get("name") == "buffer" and item.get("count") == 0 for item in ops),
     "a second end of the upstream": lambda ops: after(ops, is_upstream_end, is_upstream_end),
-    "a second cancel": lambda ops: after(ops, is_cancel, is_cancel),
+    "a second cancel": lambda ops: sum(is_cancel(item) and item.get("subscriber", 0) == 0 for item in ops) > 1,
 }
 # What some valid case must hold, and the least share of the valid cases that must, in percent.
 COVERED_VALID = {
@@ -645,7 +689,9 @@ def rules_against_the_record():
 def verify(answers):
     problems = []
     (first, outcomes), (second, _), (third, _), (fixed, logs) = answers[:4]
-    refusals, again = answers[4:4 + len(REFUSED)], answers[4 + len(REFUSED):]
+    refusals = answers[4:4 + len(REFUSED)]
+    again = answers[4 + len(REFUSED):4 + len(REFUSED) + len(FUZZ_RUNS)]
+    extra = answers[4 + len(REFUSED) + len(FUZZ_RUNS):]
     problems += rules_against_the_record()
 
     # The generator: deterministic, a case by its seed alone, one seed in five a boundary case.
@@ -710,6 +756,42 @@ def verify(answers):
             problems.append("no case of %d seeds holds %s %s" % (SEEDS, label, name))
         for name in sorted(seen - expected):
             problems.append("the generator made %s %s, which README.md does not list" % (label, name))
+    expanded = list(generated)
+    if len(extra) != len(EXTRA_RANGES):
+        problems.append("missing supplementary generator ranges")
+    for start, (batch, records) in zip(EXTRA_RANGES, extra):
+        cases = batch["cases"]
+        if len(cases) != SEEDS or set(records) != {case["id"] for case in cases}:
+            problems.append("incomplete supplementary generator range %d" % start)
+        for seed, case in enumerate(cases, start):
+            if case.get("id") != "s%d" % seed or case.get("seed") != seed or case.get("class") != ("boundary" if seed % 5 == 4 else "valid"):
+                problems.append("wrong case of seed %d" % seed)
+            if (case.get("class") == "boundary") != bool(beyond_valid(case)):
+                problems.append("wrong boundary classification of seed %d" % seed)
+            problems += ["the case %s breaks an exclusion rule: %s" % (case["id"], rule) for rule in excluded(case)]
+            expanded.append(case["ops"])
+    subscriber_variants = {
+        "three subscribers": lambda ops: sum(item["op"] == "subscriber" and "subscriber" in item for item in ops) >= 2,
+        "numbered request": lambda ops: any(item["op"] == "request" and "subscriber" in item for item in ops),
+        "numbered cancel": lambda ops: any(item["op"] == "cancel" and "subscriber" in item for item in ops),
+        "independent requests and cancels": lambda ops: all(
+            {item.get("subscriber") for item in ops if item["op"] == event} >= {1, 2}
+            for event in ("request", "cancel")),
+        "independent demand setup": lambda ops: {item.get("subscriber") for item in ops if item["op"] == "demand" and "initial" in item} >= {1, 2},
+        "autoconnect after an upstream send": lambda ops: any(item.get("name") == "autoconnect" for item in ops)
+        and after(ops, lambda item: item["op"] == "send", lambda item: item["op"] == "subscribe" and "subscriber" not in item),
+        "late numbered subscribe": lambda ops: any(item["op"] == "subscribe" and "subscriber" in item for item in ops),
+        "connect after send": lambda ops: after(ops, lambda item: item["op"] == "send", lambda item: item["op"] == "connect"),
+        "disconnect": lambda ops: any(item["op"] == "disconnect" for item in ops),
+    }
+    for name in ("merge", "zip", "combineLatest"):
+        for arity in (range(3, 10) if name == "merge" else (3, 4)):
+            subscriber_variants[f"{name} of {arity}"] = lambda ops, name=name, arity=arity: any(
+                item.get("name") == name and len(item.get("sides", [])) == arity - 1 for item in ops)
+    subscriber_variants["merge many"] = lambda ops: any(item.get("name") == "merge" and len(item.get("sides", [])) >= 8 for item in ops)
+    for description, matches in subscriber_variants.items():
+        if not any(matches(ops) for ops in expanded):
+            problems.append("no generated case holds " + description)
     source_variants = {
         "pending future": lambda item: item["kind"] == "future" and "value" not in item and "code" not in item,
         "successful future": lambda item: item["kind"] == "future" and "value" in item,
@@ -720,7 +802,7 @@ def verify(answers):
         "failed record": lambda item: item["kind"] == "record" and "code" in item,
     }
     for description, matches in source_variants.items():
-        if not any(matches(item) for ops in generated for item in ops if item["op"] == "source"):
+        if not any(matches(item) for ops in expanded for item in ops if item["op"] == "source"):
             problems.append("no generated source is a " + description)
     if set(outcomes) != set(by_id):
         problems.append("the interpreter gave no outcome for %d generated cases" % len(set(by_id) - set(outcomes)))

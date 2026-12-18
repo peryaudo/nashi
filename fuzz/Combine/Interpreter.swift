@@ -35,6 +35,9 @@ private struct CombineFuzzOp: Decodable {
     var initial: Int?
     var each: Int?
     var side: Int?
+    var sides: [Int]?
+    var subscriber: Int?
+    var connection: Int?
     var to: Int?
     var prefetch: String?
     var whenFull: String?
@@ -161,16 +164,22 @@ private enum CombineFuzzInterpreter {
         return total
     }
 
-    static func apply(_ op: CombineFuzzOp, to up: Stream, sides: inout [Int: Side]) -> Stream {
+    static func apply(_ op: CombineFuzzOp, to up: Stream, sides: inout [Int: Side], connections: inout [Int: () -> any Cancellable]) -> Stream {
         let k = op.k ?? 0
         let test = predicate(op)
-        func side() -> Side {
+        func side(_ number: Int) -> Side {
             let subject = Side()
-            let number = op.side ?? 1
             if sides[number] == nil {
                 sides[number] = subject
             }
             return subject
+        }
+        let number = op.side ?? 1
+        let sideNumbers = op.sides ?? [number]
+        func connectable<P: ConnectablePublisher>(_ publisher: P) -> Stream
+            where P.Output == Int, P.Failure == CombineFuzzFailure {
+            connections[op.connection ?? 1] = { publisher.connect() }
+            return publisher.eraseToAnyPublisher()
         }
         switch op.name ?? "" {
         case "map":
@@ -260,12 +269,49 @@ private enum CombineFuzzInterpreter {
             return up.allSatisfy(test).map { $0 ? 1 : 0 }.eraseToAnyPublisher()
         case "contains":
             return up.contains(k).map { $0 ? 1 : 0 }.eraseToAnyPublisher()
-        case "merge":
-            return up.merge(with: side()).eraseToAnyPublisher()
-        case "zip":
-            return up.zip(side()).map { $0.0 &+ $0.1 }.eraseToAnyPublisher()
-        case "combineLatest":
-            return up.combineLatest(side()).map { $0.0 &+ $0.1 }.eraseToAnyPublisher()
+        case "share":
+            return up.share().eraseToAnyPublisher()
+        case "multicast":
+            return connectable(up.multicast(subject: Side()))
+        case "makeConnectable":
+            let publisher = up.replaceError(with: 0).makeConnectable()
+            connections[op.connection ?? 1] = { publisher.connect() }
+            return publisher.setFailureType(to: CombineFuzzFailure.self).eraseToAnyPublisher()
+        case "autoconnect":
+            return up.multicast(subject: Side()).autoconnect().eraseToAnyPublisher()
+        case "appendPublisher":
+            return up.append(side(number)).eraseToAnyPublisher()
+        case "prependPublisher":
+            return up.prepend(side(number)).eraseToAnyPublisher()
+        case "dropUntilOutput":
+            return up.drop(untilOutputFrom: side(number)).eraseToAnyPublisher()
+        case "prefixUntilOutput":
+            return up.prefix(untilOutputFrom: side(number)).eraseToAnyPublisher()
+        case "switchToLatest":
+            var inner: [Int: Side] = [:]
+            for number in sideNumbers { inner[number] = side(number) }
+            return up.map { inner[$0]?.eraseToAnyPublisher() ?? Empty<Int, CombineFuzzFailure>().eraseToAnyPublisher() }
+                .switchToLatest().eraseToAnyPublisher()
+        case "merge", "zip", "combineLatest":
+            let others = sideNumbers.map { side($0) }
+            switch (op.name, others.count) {
+            case ("merge", 1): return up.merge(with: others[0]).eraseToAnyPublisher()
+            case ("merge", 2): return up.merge(with: others[0], others[1]).eraseToAnyPublisher()
+            case ("merge", 3): return up.merge(with: others[0], others[1], others[2]).eraseToAnyPublisher()
+            case ("merge", 4): return up.merge(with: others[0], others[1], others[2], others[3]).eraseToAnyPublisher()
+            case ("merge", 5): return up.merge(with: others[0], others[1], others[2], others[3], others[4]).eraseToAnyPublisher()
+            case ("merge", 6): return up.merge(with: others[0], others[1], others[2], others[3], others[4], others[5]).eraseToAnyPublisher()
+            case ("merge", 7): return up.merge(with: others[0], others[1], others[2], others[3], others[4], others[5], others[6]).eraseToAnyPublisher()
+            case ("merge", _):
+                return Publishers.MergeMany([up] + others.map { $0.eraseToAnyPublisher() }).eraseToAnyPublisher()
+            case ("zip", 1): return up.zip(others[0]).map { $0.0 &+ $0.1 }.eraseToAnyPublisher()
+            case ("zip", 2): return up.zip(others[0], others[1]).map { $0.0 &+ $0.1 &+ $0.2 }.eraseToAnyPublisher()
+            case ("zip", 3): return up.zip(others[0], others[1], others[2]).map { $0.0 &+ $0.1 &+ $0.2 &+ $0.3 }.eraseToAnyPublisher()
+            case ("combineLatest", 1): return up.combineLatest(others[0]).map { $0.0 &+ $0.1 }.eraseToAnyPublisher()
+            case ("combineLatest", 2): return up.combineLatest(others[0], others[1]).map { $0.0 &+ $0.1 &+ $0.2 }.eraseToAnyPublisher()
+            case ("combineLatest", 3): return up.combineLatest(others[0], others[1], others[2]).map { $0.0 &+ $0.1 &+ $0.2 &+ $0.3 }.eraseToAnyPublisher()
+            default: unusable("the combining operator arity")
+            }
         default:
             unusable("the operator \(op.name ?? "")")
         }
@@ -275,7 +321,7 @@ private enum CombineFuzzInterpreter {
     /// between them what the subscriber received.
     static func run(_ item: CombineFuzzCase) -> [String] {
         let source = item.ops.first { $0.op == "source" }
-        let demands = item.ops.first { $0.op == "demand" }
+        let demands = item.ops.first { $0.op == "demand" && ($0.subscriber ?? 0) == 0 }
         // An initial demand of 0 requests nothing; an absent one requests everything.
         let initial: Subscribers.Demand?
         if let demands, let count = demands.initial {
@@ -323,11 +369,28 @@ private enum CombineFuzzInterpreter {
         }
         var stream = streamSource
         var sides: [Int: Side] = [:]
+        var connections: [Int: () -> any Cancellable] = [:]
+        var connected: [Int: any Cancellable] = [:]
         for op in item.ops where op.op == "operator" {
-            stream = apply(op, to: stream, sides: &sides)
+            stream = apply(op, to: stream, sides: &sides, connections: &connections)
+        }
+        var subscribers = [0: subscriber]
+        for setup in item.ops where setup.op == "subscriber" && setup.subscriber != nil {
+            let id = setup.subscriber ?? 0
+            guard id > 0, subscribers[id] == nil, setup.kind == nil || setup.kind == "recording" else {
+                unusable("the numbered subscriber")
+            }
+            let config = item.ops.first { $0.op == "demand" && $0.subscriber == id }
+            let count = config?.initial
+            subscribers[id] = CombineFuzzSubscriber(initial: count == 0 ? nil : demand(count), each: .max(config?.each ?? 0))
+        }
+        let ids = subscribers.keys.sorted()
+        var attachedIDs = Set<Int>()
+        func attachNumbered(_ id: Int) {
+            if let target = subscribers[id], attachedIDs.insert(id).inserted { stream.subscribe(target) }
         }
 
-        let subscriberKind = item.ops.first { $0.op == "subscriber" }?.kind ?? "recording"
+        let subscriberKind = item.ops.first { $0.op == "subscriber" && $0.subscriber == nil }?.kind ?? "recording"
         guard ["recording", "sink", "assign"].contains(subscriberKind) else {
             unusable("the subscriber \(subscriberKind)")
         }
@@ -353,15 +416,16 @@ private enum CombineFuzzInterpreter {
             }
         }
         // Without a `subscribe` among the events the subscriber is attached before the first.
-        if !item.ops.contains(where: { $0.op == "subscribe" }) {
-            attach()
+        for id in ids where !item.ops.contains(where: { $0.op == "subscribe" && ($0.subscriber ?? 0) == id }) {
+            if id == 0 { attach() } else { attachNumbered(id) }
         }
         for op in item.ops {
             switch op.op {
             case "source", "demand", "subscriber", "operator":
                 continue
-            case "subscribe", "send", "finish", "fail", "request", "cancel":
-                subscriber.log.append("> " + op.op)
+            case "subscribe", "send", "finish", "fail", "request", "cancel", "connect", "disconnect":
+                let label = "> " + op.op + (op.subscriber.map { " subscriber \($0)" } ?? "")
+                for id in ids { subscribers[id]?.log.append(label) }
             default:
                 unusable("the operation \(op.op)")
             }
@@ -372,7 +436,12 @@ private enum CombineFuzzInterpreter {
             }
             switch op.op {
             case "subscribe":
-                attach()
+                if let id = op.subscriber, id != 0 { attachNumbered(id) } else { attach() }
+            case "connect":
+                let id = op.connection ?? 1
+                if connected[id] == nil { connected[id] = connections[id]?() }
+            case "disconnect":
+                connected.removeValue(forKey: op.connection ?? 1)?.cancel()
             case "send":
                 let value = op.value ?? 0
                 if let side {
@@ -407,14 +476,16 @@ private enum CombineFuzzInterpreter {
                     }
                 }
             case "request":
-                subscriber.subscription?.request(demand(op.count))
+                subscribers[op.subscriber ?? 0]?.subscription?.request(demand(op.count))
             default:
-                subscriber.subscription?.cancel()
-                cancellable?.cancel()
+                subscribers[op.subscriber ?? 0]?.subscription?.cancel()
+                if (op.subscriber ?? 0) == 0 { cancellable?.cancel() }
             }
         }
         if kind == "deferred" { subscriber.log.append("factory calls \(factoryCalls)") }
         withExtendedLifetime((willChange, cancellable, object)) {}
-        return subscriber.log
+        withExtendedLifetime(connected) {}
+        if ids.count == 1 { return subscriber.log }
+        return ids.flatMap { id in ["subscriber \(id)"] + (subscribers[id]?.log ?? []) }
     }
 }

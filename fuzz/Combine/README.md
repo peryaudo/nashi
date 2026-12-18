@@ -15,10 +15,10 @@ tools/conform --fuzz Combine --check              the self-check, part of `make 
 
 ## A case
 
-The interpreter builds one pipeline, attaches one subscriber, and plays the events in order.
+The interpreter builds one pipeline, attaches one or more subscribers, and plays the events in order.
 Elements are `Int`; the failure is one error type that carries an integer code. Arithmetic wraps.
 
-Setup operations, each read once (the first of its kind), wherever they stand:
+Setup operations, each read once (the first of its kind for each subscriber), wherever they stand:
 
 | `op` | Members | Meaning |
 |---|---|---|
@@ -31,7 +31,8 @@ Setup operations, each read once (the first of its kind), wherever they stand:
 | `source` | `kind`: `fail`; `code` | a `Fail` with the failure code |
 | `source` | `kind`: `record`; `values`, `code` | a `Record` with those outputs and a failure if a code is present, otherwise finished |
 | `subscriber` | `kind`: `recording`, `sink`, `assign` | the demand-controlled subscriber (default), a completion-and-value `sink`, or `assign(to:on:)` to a recording writable property after replacing errors with 0 |
-| `demand` | `initial`, `each` | what the subscriber requests when it gets its subscription (absent: unlimited; 0: nothing) and what it returns from each element (absent: 0) |
+| `subscriber` | `subscriber` (positive ID), `kind`: `recording` | an additional recording subscriber; subscriber 0 is the original subscriber |
+| `demand` | `initial`, `each`, optional `subscriber` (absent: 0) | what the subscriber requests when it gets its subscription (absent: unlimited; 0: nothing) and what it returns from each element (absent: 0) |
 
 Operators, applied in the order they stand in, each `{"op": "operator", "name": ...}`:
 
@@ -51,7 +52,13 @@ Operators, applied in the order they stand in, each `{"op": "operator", "name": 
 | `collect` | `count` (absent: all) | `collect`, then the sum of each array |
 | `flatMap` | `values`, `count` | each element becomes the publisher of `values` plus the element; `count` is `maxPublishers` (absent: unlimited) |
 | `buffer` | `count`, `prefetch`: `keepFull` or `byRequest` (absent: `byRequest`), `whenFull`: `dropNewest` or `dropOldest` (absent: `dropNewest`) | `buffer(size:prefetch:whenFull:)` |
-| `merge`, `zip`, `combineLatest` | `side` | with a second `PassthroughSubject` of the operator's own, known to the events by the number `side`; `zip` and `combineLatest` give the sum of the pair |
+| `merge`, `zip`, `combineLatest` | `side` or `sides` | combine with one or more distinct numbered passthrough subjects; zip and combineLatest sum the tuple. Three and four inputs select the corresponding fixed-arity overload; merge supports fixed arities through eight inputs and uses MergeMany beyond that |
+| `share` | | shares the upstream |
+| `multicast`, `makeConnectable` | `connection` (absent: 1) | retain a connectable publisher for explicit connection; makeConnectable replaces failure with 0 before making the publisher connectable and adapts its failure type back |
+| `autoconnect` | | autoconnects a multicast publisher |
+| `switchToLatest` | `sides` | each upstream element selects the inner subject of that number; unknown numbers select an empty publisher |
+| `appendPublisher`, `prependPublisher` | `side` | concatenate with a numbered subject using the publisher overload |
+| `dropUntilOutput`, `prefixUntilOutput` | `side` | gate the upstream using a numbered subject |
 
 A predicate is `pred`: `lt` (the element is below `k`), `even`, `always`, or `never`.
 
@@ -59,18 +66,26 @@ Events, played in order:
 
 | `op` | Members | What the interpreter does |
 |---|---|---|
-| `subscribe` | | attaches the subscriber. Without a `subscribe` among the events it is attached before the first event; a second one does nothing |
+| `subscribe` | optional `subscriber` (absent: 0) | attaches that subscriber. Without a matching event it attaches before the first event; a second one does nothing |
+| `connect`, `disconnect` | `connection` (absent: 1) | connects or cancels the retained connection; repeated connect while connected and unknown connections do nothing |
 | `send` | `value`, `to` | sends the element into the upstream, or into the side subject `to` |
 | `finish`, `fail` | `code`, `to` | completes the upstream, or the side subject `to`, normally or with the failure `code` |
-| `request` | `count` (absent: unlimited) | calls `request(_:)` on the subscription the subscriber got, if it got one |
-| `cancel` | | calls `cancel()` on it, if it got one |
+| `request` | `count` (absent: unlimited), optional `subscriber` (absent: 0) | calls `request(_:)` on the subscription the subscriber got, if it got one |
+| `cancel` | optional `subscriber` (absent: 0) | calls `cancel()` on it, if it got one |
 
 The interpreter refuses, as `fuzz/minimize/README.md` ("Input") says of an operation it does not
 know, an `op`, an operator `name`, a `pred`, a source or subscriber `kind`, a `prefetch`, and a `whenFull` that
 is none of those above. One thing is no such refusal: an event whose `to` names a side subject
-that no operator of the chain has is logged and does nothing else. The minimizer leaves operations
+that no operator of the chain has is logged and does nothing else. Likewise, a subscriber event
+for a number with no setup has no effect. The minimizer leaves operations
 out one by one, the operator that made a side subject among them, and what is left must still be
 a case the interpreter runs.
+
+With additional numbered subscribers, the record concatenates their individual logs in ascending
+ID order, each headed by `subscriber <id>`. Every log carries the same event markers, with
+` subscriber <id>` appended for explicitly targeted subscriber events. This preserves the order
+of callbacks within each subscriber and their relation to events. Cross-subscriber callback order
+is unobserved by the public probes (Connectable.md, "Not probed").
 
 The record of a case is its log, an array of strings: `> <op>` before each event, and between
 those lines what the subscriber received: `subscription`, `value <element>`, `finished`,
@@ -119,18 +134,18 @@ inside an operation as well as the operations selectable by the generator.
 | Reducing | `Collect`, `CollectByCount`, `Reduce`, `Count`, `Comparison`, `Contains`, `AllSatisfy` | `collect` with and without count, `reduce`, `count`, `min`, `max`, `contains`, `allSatisfy`. `min`/`max` use natural ordering; comparator overloads are absent. |
 | Reducing | `IgnoreOutput`, `ContainsWhere` | No `ignoreOutput()` or `contains(where:)` operation. |
 | Reducing | `TryReduce`, `TryComparison`, `TryContainsWhere`, `TryAllSatisfy` | No throwing reduction, comparison or predicate (`tryReduce`, `tryMin`, `tryMax`, `tryContains`, `tryAllSatisfy`). |
-| SequenceOperators | `First`, `FirstWhere`, `Last`, `LastWhere`, `Drop`, `DropWhile`, `Output`, `PrefixWhile`, `Concatenate` | `first`, `firstWhere`, `last`, `lastWhere`, `dropFirst`, `dropWhile`, `prefix`, `outputAt`, `prefixWhile`, `append`, `prepend`. `output(in:)`, variadic and publisher append/prepend overloads are absent. |
+| SequenceOperators | `First`, `FirstWhere`, `Last`, `LastWhere`, `Drop`, `DropWhile`, `Output`, `PrefixWhile`, `Concatenate` | `first`, `firstWhere`, `last`, `lastWhere`, `dropFirst`, `dropWhile`, `prefix`, `outputAt`, `prefixWhile`, `append`, `prepend`. `output(in:)`, variadic overloads are absent; appendPublisher and prependPublisher select publisher overloads. |
 | SequenceOperators | `TryFirstWhere`, `TryLastWhere`, `TryDropWhile`, `TryPrefixWhile` | No throwing predicate variants. |
-| SequenceOperators | `DropUntilOutput`, `PrefixUntilOutput` | No side-triggered gating operations. |
+| SequenceOperators | `DropUntilOutput`, `PrefixUntilOutput` | `dropUntilOutput`, `prefixUntilOutput` use numbered trigger subjects. |
 | Combining | `CombineLatest`, `Merge`, `Zip` | `combineLatest`, `merge`, `zip` each combine with one side subject; tuple results are summed with a subsequent `map`, not a combining transform overload. |
-| Combining | `CombineLatest3`, `CombineLatest4`, `Merge3`, `Merge4`, `Merge5`, `Merge6`, `Merge7`, `Merge8`, `MergeMany`, `Zip3`, `Zip4` | The operations have exactly two differently typed inputs, so larger arities and the homogeneous merge overload are absent. |
+| Combining | `CombineLatest3`, `CombineLatest4`, `Merge3`, `Merge4`, `Merge5`, `Merge6`, `Merge7`, `Merge8`, `MergeMany`, `Zip3`, `Zip4` | The `sides` array selects three or four inputs for zip and combineLatest, three through eight for fixed-arity merge, and nine for MergeMany. |
 | Flattening | `FlatMap` | `flatMap` uses an inner sequence adapted to the common failure type, with finite or unlimited `maxPublishers`; Never-failure overloads are absent. |
-| Flattening | `SwitchToLatest` | No publisher-valued output in the case format. |
+| Flattening | `SwitchToLatest` | `switchToLatest` maps upstream integers to numbered inner subjects before switching. |
 | ErrorHandling | `Catch`, `Retry` | `catch`, `retry` (finite count). |
 | ErrorHandling | `TryCatch`, `AssertNoFailure` | Recovery never throws; intentional process-ending assertions are excluded. |
 | Schedulers | `ReceiveOn`, `SubscribeOn` | No scheduler or execution-context operations for `receive(on:options:)` or `subscribe(on:options:)`. |
 | Timing | `Debounce`, `Throttle`, `Delay`, `Timeout`, `MeasureInterval` | No clock, time advance, or scheduler in the case format. |
-| Connectable | `ConnectablePublisher`, `MakeConnectable`, `Multicast`, `Share`, `Autoconnect` | No connect/disconnect event or multiple subscribers; `makeConnectable`, `multicast`, `share`, `autoconnect` are absent. |
+| Connectable | `ConnectablePublisher`, `MakeConnectable`, `Multicast`, `Share`, `Autoconnect` | `makeConnectable`, `multicast`, `share`, `autoconnect`, numbered subscribers, and explicit `connect` and `disconnect` events. |
 | Future | `Future`, `Deferred` | `source: future` (pending or resolved, success or failure), `source: deferred` (factory calls logged). |
 | Debugging | `HandleEvents`, `Print`, `Breakpoint` | No `handleEvents`, `print`, `breakpoint`, `breakpointOnError`; upstream requests, diagnostics and debugger effects are outside the recorded log. |
 | Buffering | `Buffer`, `buffer(size:prefetch:whenFull:)` | `buffer` with both prefetch strategies and both drop strategies; no `customError` overflow strategy. |
@@ -149,16 +164,23 @@ inspection of their stored properties.
 One seed in five (seed mod 5 = 4) gives a boundary case, the other four a valid one; the case
 says which in `class`.
 
-A valid case has: no `subscribe`; an initial demand that is absent or 1 to 4 and a returned
+A valid case has: no unnumbered `subscribe`; an initial demand that is absent or 1 to 4 and a returned
 demand of 0 to 2; counts of 1 to 3 (`outputAt` 0 to 3, `flatMap` 1 to 2, `retry` 0 to 2, or
 absent where that is allowed); arrays of 1 to 3 values; requests that are unlimited or 1 to 3; no
 number beyond 20 in magnitude; at most one `finish` or `fail` of the upstream; and at most one
-`cancel`. The end of the upstream and the cancel stand anywhere among the events, each of them
+`cancel` per subscriber. The end of the upstream and the cancel stand anywhere among the events, each of them
 last of the events made before it half of the time, so sends, requests, a cancel, and an end of
 the upstream follow them: about a third of the valid cases hold an event after the end of the
 upstream and about a tenth one after a cancel.
 
-Cases whose original chain has no operators select among the standalone sources and subscriber
+A portion of cases whose original chain has no operators instead build an independently driven
+subject chain with two or three subscribers. Their numbered subscriptions may attach late in
+valid cases, and each has independent demand and cancellation. Boundary cases give subscriber 1
+no initial demand, and delay every attachment for autoconnect until after an upstream send. Requests are positive (Flattening.md S23). Inner subjects cannot send beyond demand or complete
+before handing over their subscription (X16). All callbacks complete before the next event, so
+no subscriber attaches from within an autoconnect's connect call (X17).
+
+The remaining cases whose original chain has no operators select among the standalone sources and subscriber
 kinds, with an optional map projection. They use the original event sequence, and only the
 recording subscriber gets a demand setup. Their boundary cases use an empty source array or an
 explicit subscribe. These cases generate no requests of zero: `Just` and `Future` terminate on
@@ -430,7 +452,10 @@ before the `flatMap` that hands every element on, with the rest as in s83169.
 requires: the same cases both times, a case that depends on its seed alone, exactly one boundary
 case in five, every valid case within the bounds above and every boundary case beyond them, no
 case that breaks an exclusion rule, and every setup operation, source and subscriber kind, operator name and event of the
-case-format tables in some case of seeds 0 to 999. It requires what the bounds leave open to be there: a least share of the valid cases with
+case-format tables in some case of seeds 0 to 999. Three supplementary ranges of 1000 seeds each
+also check classification, exclusions, interpreter outcomes, source variants, independent subscriber
+demand and cancellation, delayed attachment, connection events and each new combining arity.
+It requires what the bounds leave open to be there: a least share of the valid cases with
 an event after a cancel, with one after the end of the upstream (and a send, a request, and the
 other of the two among them), with either as the last event, and with neither; and some case
 of the boundary class for each mutation kind: an operator count of zero, a huge operand or send value,
@@ -448,7 +473,6 @@ logs; and it requires the interpreter to refuse each of the seven things it does
 
 ## Not here yet
 
-- Scheduling operators (`delay`, `debounce`, `throttle`, `timeout`, `receive(on:)`), `share` and
-  the connectable publishers, `switchToLatest`, and more than one subscriber are not generated.
+- Scheduling operators (`delay`, `debounce`, `throttle`, `timeout`, `receive(on:)`) are not generated.
 - What the upstream is asked for (the demand an operator passes on, its `cancel`) is not logged;
   only what the subscriber received is.

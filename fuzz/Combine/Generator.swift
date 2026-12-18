@@ -8,7 +8,7 @@
 //
 // Exclusion rules. An input that ends the simulator's process is not generated (§7.7); each rule
 // names where the precondition is recorded. `breaksRule` decides X4 and X6 to X15 for a whole
-// case; the others hold by the numbers a case is made of. X14 keeps out an input whose runs in
+// case; the others hold by the numbers and event semantics a case is made of. X14 keeps out an input whose runs in
 // the simulator did not record the same, which no record can be compared with.
 //   X1  no demand below zero, as an initial demand, a returned demand, or a request
 //       (docs/spec/Combine/Protocols.md: `Subscribers.Demand.max(_:)` with a negative count).
@@ -16,8 +16,8 @@
 //       (docs/spec/Combine/SequenceOperators.md, "Ended the process"; Reducing.md and
 //       Buffering.md, a limited request with a negative count).
 //   X3  no index of outputAt above the greatest Int less two (SequenceOperators.md).
-//   X4  no request of zero through a chain that holds flatMap or catch
-//       (docs/spec/Combine/Flattening.md F27, ErrorHandling.md C19).
+//   X4  no request of zero through a chain that holds flatMap, catch or switchToLatest
+//       (docs/spec/Combine/Flattening.md F27, ErrorHandling.md C19, Flattening.md S23).
 //   X5  no count of retry below zero: such a retry never runs out (ErrorHandling.md), and a
 //       subject that has failed fails every new subscriber, so the case would not end.
 //   X6  no request of zero that reaches a subscription which does not take one
@@ -63,6 +63,11 @@
 //       it is being subscribed (docs/spec/Combine/Combining.md). The same operators over a
 //       PassthroughSubject (s76174) and the two without the zip over a CurrentValueSubject
 //       (s78172) ran to their end.
+//   X16 no latest inner publisher that sends an element beyond demand, or ends before giving
+//       its subscription (Flattening.md, "Ended the process", switchToLatest). Inner publishers
+//       in this format are passthrough subjects; their subscriptions enforce those conditions.
+//   X17 no attachment to an autoconnect during its own connect call (Connectable.md,
+//       "Ended the process"). Events are sequential and subscribers never attach from a callback.
 import Foundation
 import ProbeKit
 
@@ -167,7 +172,12 @@ private enum CombineFuzzGenerator {
         var ops = validCase(&random)
         let boundary = isBoundary(seed: seed)
         if !ops.contains(where: { kind($0) == "operator" }) {
-            ops = sourceCase(ops, boundary: boundary, &random)
+            var family = random
+            if family.chance(50) {
+                ops = subscriberCase(boundary: boundary, &random)
+            } else {
+                ops = sourceCase(ops, boundary: boundary, &random)
+            }
         } else if boundary {
             // The first mutation always applies; a second one sometimes joins it.
             mutate(&ops, &random)
@@ -333,6 +343,74 @@ private enum CombineFuzzGenerator {
         return ops
     }
 
+    /// Independently driven subject chains. Sequential events cannot reenter autoconnect's
+    /// connect(), and requests are positive (Flattening.md S23).
+    static func subscriberCase(boundary: Bool, _ random: inout CombineFuzzRandom) -> [Op] {
+        let name = random.pick(["map", "share", "multicast", "makeConnectable", "autoconnect",
+                                "switchToLatest", "merge", "zip", "combineLatest", "appendPublisher",
+                                "prependPublisher", "dropUntilOutput", "prefixUntilOutput"])
+        var op: Op = ["op": "operator", "name": name]
+        var events: [Op] = []
+        func send(_ value: Int, to: Int = 0) -> Op {
+            ["op": "send", "value": value, "to": to]
+        }
+        func finish(_ to: Int = 0) -> Op {
+            to == 0 ? ["op": "finish"] : ["op": "finish", "to": to]
+        }
+        let a = random.between(1, 9)
+        let b = random.between(1, 9)
+        switch name {
+        case "multicast", "makeConnectable":
+            events = [send(a), ["op": "connect"], send(b)]
+        case "switchToLatest":
+            op["sides"] = [1, 2]
+            events = [send(1), send(a, to: 1), send(2), send(a, to: 1), send(b, to: 2), finish(2)]
+        case "merge", "zip", "combineLatest":
+            let arity = random.between(3, name == "merge" ? 9 : 4)
+            let sides = Array(1..<arity)
+            op["sides"] = sides
+            events = [send(a)] + sides.map { send(b, to: $0) }
+            events += [send(b)] + sides.map { send(a, to: $0) }
+        case "appendPublisher":
+            events = [send(a, to: 1), send(b), finish(), send(a, to: 1), finish(1)]
+        case "prependPublisher":
+            events = [send(a), send(b, to: 1), finish(1), send(a)]
+        case "dropUntilOutput", "prefixUntilOutput":
+            events = [send(a), send(b, to: 1), send(b)]
+        default:
+            op["k"] = random.between(-3, 5)
+            events = [send(a), send(b)]
+        }
+        // Each trace has its own event markers so cross-subscriber ordering is not compared.
+        var ops: [Op] = [["op": "subscriber", "subscriber": 1, "kind": "recording"],
+                         ["op": "demand", "subscriber": 1, "initial": boundary ? 0 : random.between(1, 4),
+                          "each": random.between(0, 2)], op]
+        let third = random.chance(50)
+        if third {
+            ops.append(["op": "subscriber", "subscriber": 2, "kind": "recording"])
+            ops.append(["op": "demand", "subscriber": 2, "initial": random.between(1, 4), "each": random.between(0, 2)])
+        }
+        if boundary && name == "autoconnect" {
+            // No subscriber is attached for the first send.
+            events.insert(["op": "subscribe"], at: 1)
+            events.insert(["op": "subscribe", "subscriber": 1], at: 2)
+            if third { events.insert(["op": "subscribe", "subscriber": 2], at: 3) }
+        } else if random.chance(50) {
+            events.insert(["op": "subscribe", "subscriber": 1], at: 1)
+        }
+        events += [["op": "request", "subscriber": 1, "count": 2], send(a),
+                   ["op": "cancel", "subscriber": 1], send(b)]
+        if third {
+            events += [["op": "request", "subscriber": 2, "count": 1], send(a),
+                       ["op": "cancel", "subscriber": 2], send(b)]
+        }
+        if name == "multicast" || name == "makeConnectable" {
+            events += [["op": "disconnect"], send(a)]
+        }
+        if name != "appendPublisher" && random.chance(70) { events.append(["op": "finish"]) }
+        return ops + events
+    }
+
     static func place(_ random: inout CombineFuzzRandom, in events: [Op]) -> Int {
         random.chance(50) ? events.count : random.between(0, events.count)
     }
@@ -460,7 +538,7 @@ private enum CombineFuzzGenerator {
                 break
             }
         }
-        if zero && !operators(ops, among: ["flatMap", "catch"]).isEmpty {
+        if zero && !operators(ops, among: ["flatMap", "catch", "switchToLatest"]).isEmpty {
             return true  // X4
         }
         if chain.contains(where: { name($0) == "buffer" && count($0) == 0 && $0["whenFull"] as? String == "dropOldest" }) {
@@ -610,7 +688,7 @@ private enum CombineFuzzGenerator {
                 ops.insert(["op": "subscribe"], at: random.between(firstEvent(ops), ops.count))
             }
         default:  // a request of zero where a subscription takes it (X4, X6)
-            guard operators(ops, among: ["flatMap", "catch"]).isEmpty else { return false }
+            guard operators(ops, among: ["flatMap", "catch", "switchToLatest"]).isEmpty else { return false }
             var places = placesOfRequestOfZero(ops)
             if places.isEmpty {
                 let chain = ops.filter { kind($0) == "operator" }
