@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/TypeIndex/compile_Progress_init_totalUnitCount",
+  "records": [
+    {
+      "key": "total",
+      "kind": "value",
+      "value": 12
+    },
+    {
+      "key": "completed",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3b5a62c53d698c6a89023aacb283ed84fc9089812fc15f72587ed76658b275a7"
+}

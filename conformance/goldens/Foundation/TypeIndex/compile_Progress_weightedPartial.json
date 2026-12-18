@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/TypeIndex/compile_Progress_weightedPartial",
+  "records": [
+    {
+      "key": "parentFraction",
+      "kind": "value",
+      "value": 0.1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8f4bf067881f742cdc02ba3df1b0314bd19540784cfcffe0704e05916e7ba996"
+}

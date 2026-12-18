@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/TypeIndex/tally_moves_after_assignment",
+  "records": [
+    {
+      "key": "total",
+      "kind": "value",
+      "value": 8
+    },
+    {
+      "key": "completed",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "fraction",
+      "kind": "value",
+      "value": 0.5
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "91b3753d3f12ed38c4f761024c50354b6c5a844c540959e7ec07d71552975cd1"
+}

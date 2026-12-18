@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/TypeIndex/compile_Progress_unitCounts",
+  "records": [
+    {
+      "key": "total",
+      "kind": "value",
+      "value": 6
+    },
+    {
+      "key": "completed",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "fraction",
+      "kind": "value",
+      "value": 0.5
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "78f3ca3774656e8ac433d44c6e44df3f5358221a2e724a8f9547f3ef9e2452a7"
+}
