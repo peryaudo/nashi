@@ -1635,6 +1635,40 @@ class StartRebaseTest(Scratch):
             git(self.root, "branch", "-f", self.branch, main)
         return prior if kept else None, main
 
+    def test_park_removes_the_rest_of_a_worktree_git_has_forgotten(self):
+        # A build still writing while git removes the worktree makes it leave a directory it no longer knows.
+        for command, kept in (("park", True), ("abandon", False)):
+            with self.subTest(command=command):
+                subprocess.run(["harness/item", "start", ITEM], cwd=self.root, check=True, capture_output=True)
+                git(self.root, "worktree", "remove", "--force", str(self.wt))
+                write(self.wt / ".build/out/late.d", "late\n")
+                subprocess.run(["harness/item", command, ITEM], cwd=self.root, check=True, capture_output=True)
+                self.assertFalse(self.wt.exists())
+                self.assertEqual(bool(git(self.root, "branch", "--list", self.branch).strip()), kept)
+
+    def test_park_survives_a_removal_that_git_leaves_unfinished(self):
+        subprocess.run(["harness/item", "start", ITEM], cwd=self.root, check=True, capture_output=True)
+        real = shutil.which("git")
+        bin_dir = Path(self.root, "late-writer")
+        write(bin_dir / "git", f"""#!/bin/sh
+"{real}" "$@"
+code=$?
+case " $* " in *" worktree remove "*) mkdir -p "{self.wt}/.build" && echo late > "{self.wt}/.build/late.d"; exit 255 ;; esac
+exit $code
+""", 0o755)
+        env = dict(os.environ, PATH=f"{bin_dir}:{os.environ['PATH']}")
+        subprocess.run(["harness/item", "park", ITEM], cwd=self.root, check=True, capture_output=True, env=env)
+        self.assertFalse(self.wt.exists())
+        self.assertTrue(git(self.root, "branch", "--list", self.branch).strip())
+
+    def test_park_keeps_a_worktree_that_git_refuses_to_remove(self):
+        subprocess.run(["harness/item", "start", ITEM], cwd=self.root, check=True, capture_output=True)
+        write(self.wt / "unsaved", "work\n")
+        git(self.root, "worktree", "lock", str(self.wt))
+        done = subprocess.run(["harness/item", "park", ITEM], cwd=self.root, capture_output=True)
+        self.assertNotEqual(done.returncode, 0)
+        self.assertEqual((self.wt / "unsaved").read_text(), "work\n")
+
     def run_kind(self, kind):
         self.flow_commit = git(self.root, "rev-parse", "main").strip()
         return self.flow("area" if kind == "baseline" else kind, dict(ARGS, kind=kind))

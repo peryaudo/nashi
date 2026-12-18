@@ -18,6 +18,12 @@ case "$id" in ''|*[!A-Za-z0-9_./+-]*) echo "usage: harness/item start|park|aband
 root="$(cd "$(git rev-parse --git-common-dir)/.." && pwd)"
 slug="${id//\//_}"; wt="$root/.worktrees/$slug"; branch="item/$slug"
 open_points="/conformance/goldens/_holdout/.open-points"
+registered() { # whether git lists the directory $wt as a worktree
+  local list real
+  list="$(git -C "$root" worktree list --porcelain)" || exit 1
+  real="$(cd "$wt" && pwd -P)" || exit 1
+  grep -qxF -- "worktree $real" <<<"$list"
+}
 case "$cmd" in
   start)
     exclude="$(git -C "$root" rev-parse --path-format=absolute --git-common-dir)/info/exclude"
@@ -47,7 +53,12 @@ case "$cmd" in
     fi
     echo "$wt" ;;
   park|abandon)
-    [ ! -d "$wt" ] || git -C "$root" worktree remove --force "$wt"
+    # A build that outlives its run can write into the worktree while git removes it. Git then
+    # forgets the worktree and leaves the directory, which it refuses to remove afterwards.
+    if [ -d "$wt" ] && ! { registered && git -C "$root" worktree remove --force "$wt"; }; then
+      if registered; then exit 1; fi
+      rm -rf -- "$wt"
+    fi
     git -C "$root" worktree prune
     [ "$cmd" = park ] || git -C "$root" branch -q -D "$branch" 2>/dev/null || true ;;
   *) echo "usage: harness/item start|park|abandon <id>" >&2; exit 2 ;;
