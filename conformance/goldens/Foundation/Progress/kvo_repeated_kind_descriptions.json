@@ -1,0 +1,225 @@
+{
+  "probe": "Foundation/Progress/kvo_repeated_kind_descriptions",
+  "records": [
+    {
+      "key": "locale",
+      "kind": "value",
+      "value": "en_US_POSIX"
+    },
+    {
+      "key": "languages",
+      "kind": "value",
+      "value": ["en"]
+    },
+    {
+      "key": "initial",
+      "kind": "value",
+      "value": ["25% completed", "25 of 100"]
+    },
+    {
+      "key": "first_kind",
+      "kind": "value",
+      "value": [
+        {
+          "additionalDescription": "25 of 100",
+          "description": "25% completed",
+          "kind": "<null>",
+          "new": "<absent>",
+          "old": "<null>",
+          "prior": "true"
+        },
+        {
+          "additionalDescription": "25 bytes of 100 bytes",
+          "description": "Copying 3 files…",
+          "kind": "NSProgressKindFile",
+          "new": "NSProgressKindFile",
+          "old": "<null>",
+          "prior": "false"
+        }
+      ]
+    },
+    {
+      "key": "first_localizedDescription",
+      "kind": "value",
+      "value": [
+        {
+          "additionalDescription": "25 of 100",
+          "description": "25% completed",
+          "kind": "<null>",
+          "new": "<absent>",
+          "old": "25% completed",
+          "prior": "true"
+        },
+        {
+          "additionalDescription": "25 bytes of 100 bytes",
+          "description": "Copying 3 files…",
+          "kind": "NSProgressKindFile",
+          "new": "Copying 3 files…",
+          "old": "25% completed",
+          "prior": "false"
+        }
+      ]
+    },
+    {
+      "key": "first_localizedAdditionalDescription",
+      "kind": "value",
+      "value": [
+        {
+          "additionalDescription": "25 of 100",
+          "description": "25% completed",
+          "kind": "<null>",
+          "new": "<absent>",
+          "old": "25 of 100",
+          "prior": "true"
+        },
+        {
+          "additionalDescription": "25 bytes of 100 bytes",
+          "description": "Copying 3 files…",
+          "kind": "NSProgressKindFile",
+          "new": "25 bytes of 100 bytes",
+          "old": "25 of 100",
+          "prior": "false"
+        }
+      ]
+    },
+    {
+      "key": "first_kindValue",
+      "kind": "value",
+      "value": "NSProgressKindFile"
+    },
+    {
+      "key": "first_descriptions",
+      "kind": "value",
+      "value": ["Copying 3 files…", "25 bytes of 100 bytes"]
+    },
+    {
+      "key": "same_kind",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "same_localizedDescription",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "same_localizedAdditionalDescription",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "same_kindValue",
+      "kind": "value",
+      "value": "NSProgressKindFile"
+    },
+    {
+      "key": "same_descriptions",
+      "kind": "value",
+      "value": ["Copying 3 files…", "25 bytes of 100 bytes"]
+    },
+    {
+      "key": "removed_kind",
+      "kind": "value",
+      "value": [
+        {
+          "additionalDescription": "25 bytes of 100 bytes",
+          "description": "Copying 3 files…",
+          "kind": "NSProgressKindFile",
+          "new": "<absent>",
+          "old": "NSProgressKindFile",
+          "prior": "true"
+        },
+        {
+          "additionalDescription": "25 of 100",
+          "description": "25% completed",
+          "kind": "<null>",
+          "new": "<null>",
+          "old": "NSProgressKindFile",
+          "prior": "false"
+        }
+      ]
+    },
+    {
+      "key": "removed_localizedDescription",
+      "kind": "value",
+      "value": [
+        {
+          "additionalDescription": "25 bytes of 100 bytes",
+          "description": "Copying 3 files…",
+          "kind": "NSProgressKindFile",
+          "new": "<absent>",
+          "old": "Copying 3 files…",
+          "prior": "true"
+        },
+        {
+          "additionalDescription": "25 of 100",
+          "description": "25% completed",
+          "kind": "<null>",
+          "new": "25% completed",
+          "old": "Copying 3 files…",
+          "prior": "false"
+        }
+      ]
+    },
+    {
+      "key": "removed_localizedAdditionalDescription",
+      "kind": "value",
+      "value": [
+        {
+          "additionalDescription": "25 bytes of 100 bytes",
+          "description": "Copying 3 files…",
+          "kind": "NSProgressKindFile",
+          "new": "<absent>",
+          "old": "25 bytes of 100 bytes",
+          "prior": "true"
+        },
+        {
+          "additionalDescription": "25 of 100",
+          "description": "25% completed",
+          "kind": "<null>",
+          "new": "25 of 100",
+          "old": "25 bytes of 100 bytes",
+          "prior": "false"
+        }
+      ]
+    },
+    {
+      "key": "removed_kindValue",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "removed_descriptions",
+      "kind": "value",
+      "value": ["25% completed", "25 of 100"]
+    },
+    {
+      "key": "sameNil_kind",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "sameNil_localizedDescription",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "sameNil_localizedAdditionalDescription",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "sameNil_kindValue",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "sameNil_descriptions",
+      "kind": "value",
+      "value": ["25% completed", "25 of 100"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "619bf19f39223d752ad9b51e85f3fde7faff7fe1c1021c4a13ddbf485bb3c664"
+}
