@@ -643,8 +643,13 @@ last two fields fixed at 5 and 6. The four-digit values distinguish a minimum
 grouping size of one from two, while the five-digit values establish whether
 grouping occurs at the next threshold. Comparing the complete strings across
 both styles and field arrangements tests whether labelled and positional
-numbers follow different grouping rules. Oracle answers are pending, so the
-grouping threshold in these configurations is still unsettled.
+numbers follow different grouping rules. All four goldens agree on the
+threshold in all six locales: the three- and four-digit hour counts have no
+grouping separator, and the five-digit counts are grouped. Spanish and Italian
+use a period, while Polish, Portuguese, Hungarian and Bulgarian use U+00A0.
+Apple's locale resources for these locales set `NumberElements/minimumGroupingDigits`
+to `2`. This minimum applies to both labelled numbers and positional clock
+fields, with the trailing positional fields still padded to two digits.
 
 ## Not probed
 

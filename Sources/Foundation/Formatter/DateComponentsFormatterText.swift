@@ -244,8 +244,8 @@ internal struct DurationText {
             if swift_unum_getAttribute(formatter, UNUM_GROUPING_SIZE) == 0 {
                 swift_unum_setAttribute(formatter, UNUM_GROUPING_SIZE, 3)
             }
-            swift_unum_setAttribute(formatter, UNUM_MINIMUM_GROUPING_DIGITS, 1)
-        } else if let minimum = AppleICULocaleData.localeString(locale: locale.identifier, path: "NumberElements/minimumGroupingDigits"),
+        }
+        if let minimum = AppleICULocaleData.localeString(locale: locale.identifier, path: "NumberElements/minimumGroupingDigits"),
            let count = Int32(minimum) {
             swift_unum_setAttribute(formatter, UNUM_MINIMUM_GROUPING_DIGITS, count)
         }
