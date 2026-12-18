@@ -1,0 +1,458 @@
+{
+  "probe": "Foundation/Progress/weighted_many_children_finish_reverse",
+  "records": [
+    {
+      "key": "locale",
+      "kind": "value",
+      "value": "en_US_POSIX"
+    },
+    {
+      "key": "languages",
+      "kind": "value",
+      "value": ["en"]
+    },
+    {
+      "key": "initial_bits",
+      "kind": "value",
+      "value": "0"
+    },
+    {
+      "key": "initial_completed",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "initial_finished",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "initial_description",
+      "kind": "value",
+      "value": "0% completed"
+    },
+    {
+      "key": "attached_0_bits",
+      "kind": "value",
+      "value": "0"
+    },
+    {
+      "key": "attached_0_completed",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "attached_0_finished",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "attached_0_description",
+      "kind": "value",
+      "value": "0% completed"
+    },
+    {
+      "key": "attached_1_bits",
+      "kind": "value",
+      "value": "0"
+    },
+    {
+      "key": "attached_1_completed",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "attached_1_finished",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "attached_1_description",
+      "kind": "value",
+      "value": "0% completed"
+    },
+    {
+      "key": "attached_2_bits",
+      "kind": "value",
+      "value": "0"
+    },
+    {
+      "key": "attached_2_completed",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "attached_2_finished",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "attached_2_description",
+      "kind": "value",
+      "value": "0% completed"
+    },
+    {
+      "key": "attached_3_bits",
+      "kind": "value",
+      "value": "0"
+    },
+    {
+      "key": "attached_3_completed",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "attached_3_finished",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "attached_3_description",
+      "kind": "value",
+      "value": "0% completed"
+    },
+    {
+      "key": "attached_4_bits",
+      "kind": "value",
+      "value": "0"
+    },
+    {
+      "key": "attached_4_completed",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "attached_4_finished",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "attached_4_description",
+      "kind": "value",
+      "value": "0% completed"
+    },
+    {
+      "key": "attached_5_bits",
+      "kind": "value",
+      "value": "0"
+    },
+    {
+      "key": "attached_5_completed",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "attached_5_finished",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "attached_5_description",
+      "kind": "value",
+      "value": "0% completed"
+    },
+    {
+      "key": "attached_6_bits",
+      "kind": "value",
+      "value": "0"
+    },
+    {
+      "key": "attached_6_completed",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "attached_6_finished",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "attached_6_description",
+      "kind": "value",
+      "value": "0% completed"
+    },
+    {
+      "key": "half_0_bits",
+      "kind": "value",
+      "value": "3fb249235f80d568"
+    },
+    {
+      "key": "half_0_completed",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "half_0_finished",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "half_0_description",
+      "kind": "value",
+      "value": "7% completed"
+    },
+    {
+      "key": "half_1_bits",
+      "kind": "value",
+      "value": "3fc249235f80e983"
+    },
+    {
+      "key": "half_1_completed",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "half_1_finished",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "half_1_description",
+      "kind": "value",
+      "value": "14% completed"
+    },
+    {
+      "key": "half_2_bits",
+      "kind": "value",
+      "value": "3fcb6db50f417c6d"
+    },
+    {
+      "key": "half_2_completed",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "half_2_finished",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "half_2_description",
+      "kind": "value",
+      "value": "21% completed"
+    },
+    {
+      "key": "half_3_bits",
+      "kind": "value",
+      "value": "3fd249235f800000"
+    },
+    {
+      "key": "half_3_completed",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "half_3_finished",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "half_3_description",
+      "kind": "value",
+      "value": "28% completed"
+    },
+    {
+      "key": "half_4_bits",
+      "kind": "value",
+      "value": "3fd6db6c37605d90"
+    },
+    {
+      "key": "half_4_completed",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "half_4_finished",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "half_4_description",
+      "kind": "value",
+      "value": "35% completed"
+    },
+    {
+      "key": "half_5_bits",
+      "kind": "value",
+      "value": "3fdb6db50f400000"
+    },
+    {
+      "key": "half_5_completed",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "half_5_finished",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "half_5_description",
+      "kind": "value",
+      "value": "42% completed"
+    },
+    {
+      "key": "half_6_bits",
+      "kind": "value",
+      "value": "3fdffffde72071aa"
+    },
+    {
+      "key": "half_6_completed",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "half_6_finished",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "half_6_description",
+      "kind": "value",
+      "value": "49% completed"
+    },
+    {
+      "key": "finished_6_bits",
+      "kind": "value",
+      "value": "3fe24923ac324924"
+    },
+    {
+      "key": "finished_6_completed",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "finished_6_finished",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "finished_6_description",
+      "kind": "value",
+      "value": "57% completed"
+    },
+    {
+      "key": "finished_5_bits",
+      "kind": "value",
+      "value": "3fe4924864d45e7b"
+    },
+    {
+      "key": "finished_5_completed",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "finished_5_finished",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "finished_5_description",
+      "kind": "value",
+      "value": "64% completed"
+    },
+    {
+      "key": "finished_4_bits",
+      "kind": "value",
+      "value": "3fe6db6d1d56db6d"
+    },
+    {
+      "key": "finished_4_completed",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "finished_4_finished",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "finished_4_description",
+      "kind": "value",
+      "value": "71% completed"
+    },
+    {
+      "key": "finished_3_bits",
+      "kind": "value",
+      "value": "3fe92491d5f8fad1"
+    },
+    {
+      "key": "finished_3_completed",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "finished_3_finished",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "finished_3_description",
+      "kind": "value",
+      "value": "78% completed"
+    },
+    {
+      "key": "finished_2_bits",
+      "kind": "value",
+      "value": "3feb6db68e7b6db7"
+    },
+    {
+      "key": "finished_2_completed",
+      "kind": "value",
+      "value": 5
+    },
+    {
+      "key": "finished_2_finished",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "finished_2_description",
+      "kind": "value",
+      "value": "85% completed"
+    },
+    {
+      "key": "finished_1_bits",
+      "kind": "value",
+      "value": "3fedb6db471d9728"
+    },
+    {
+      "key": "finished_1_completed",
+      "kind": "value",
+      "value": 6
+    },
+    {
+      "key": "finished_1_finished",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "finished_1_description",
+      "kind": "value",
+      "value": "92% completed"
+    },
+    {
+      "key": "finished_0_bits",
+      "kind": "value",
+      "value": "3fefffffffc00001"
+    },
+    {
+      "key": "finished_0_completed",
+      "kind": "value",
+      "value": 7
+    },
+    {
+      "key": "finished_0_finished",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "finished_0_description",
+      "kind": "value",
+      "value": "99% completed"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "52a560021afb2103b5d43ab78cb82d02f1cd1909ddf17290e76ff66d877c51d4"
+}
