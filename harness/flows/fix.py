@@ -506,7 +506,7 @@ class Item(ItemStart):
             self.defect("the repeated fuzz command changed its module or case count")
         stats = self.planner["fuzz"] = dict(module=module, cases=cases, diffs=diffs, minimized=0, passed=None)
         if not diffs:
-            if previous is None and not getattr(self, "kept", False):
+            if not self.steps.branch_changes(self.wt, []):
                 self.finish_fuzz("the fuzz run found zero diffs")
             return None
         regressions = []
@@ -578,7 +578,7 @@ class Item(ItemStart):
                 if task := self.judge_fuzz_regressions(stats):
                     return task
             command = re.search(r"`([^`]+)`", self.goal)[1]
-            ran = self.run(self.wt, command, capture=True)
+            ran = self.run(self.wt, "export NASHI_FUZZ_RECHECK_DIFFS=1 && " + command, capture=True)
             self.fuzz_status(ran, "the fuzz command", (0, 1), oracle=True)
             self.planner.update(exit=ran["exit"], result=ran.get("json") or utf16_tail(ran["tail"], 1500))
             if task := self.fuzz_work(ran):

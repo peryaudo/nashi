@@ -117,7 +117,10 @@ A diff file is `{"fuzz": 1, "module", "case", "mac", "linux", "differences", "in
 keeps one record for each batch judged, so a run that was stopped goes on where it was: a batch
 judged on the same tree (the commit, what differs from it, and what git does not track, below the
 sources, ProbeKit, the fuzzers, `tools`, and `oracle`) is not run again, and one judged on another
-tree is, after its diff files are removed. A run takes long: start it with `harness/long-run`.
+tree is, after its diff files are removed. The repair flow sets
+`NASHI_FUZZ_RECHECK_DIFFS=1` on reruns to judge batches with recorded diffs anew
+even on the same tree. Clean batches on that tree are still reused. A run takes
+long: start it with `harness/long-run`.
 
 ```
 fuzz/minimize/minimize --module <Module> [--work <dir>] <diff file>...

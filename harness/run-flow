@@ -268,7 +268,7 @@ class Driver:
         self.journal.finish(kind, result.pop("_end_failure", result["reason"]))
 
     def branch_changes(self, directory, paths):
-        """Whether the committed branch diff from main touches any of these paths."""
+        """Whether the committed branch diff from main touches these paths, or any path if empty."""
         command = ["git", "diff", "--quiet", "--no-ext-diff", "main...HEAD", "--", *paths]
         try:
             done = subprocess.run(command, cwd=ROOT / directory, capture_output=True,

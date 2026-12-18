@@ -9,6 +9,7 @@ from phase_resume import valid_work_result
 
 ITEM = "Foundation/fuzz-test"
 RUN = "fuzz/Foundation/run --seeds 0 19"
+RERUN = "export NASHI_FUZZ_RECHECK_DIFFS=1 && " + RUN
 RECORD_RUN = RUN + " --record-only"
 MINIMIZE = "fuzz/minimize/minimize --module Foundation --"
 JUDGE = "tools/conform --regressions --modules Foundation"
@@ -29,7 +30,7 @@ def reply(report, *, code=0):
 
 
 class FuzzSteps(Steps):
-    def __init__(self, diffs, stale=(), verdicts=(), *, summary=None, resume=None, reruns=((),), kept=False):
+    def __init__(self, diffs, stale=(), verdicts=(), *, summary=None, resume=None, reruns=((),), kept=False, changes=False):
         super().__init__(Path(__file__).resolve().parents[1] / "flows/fix.py")
         self.diffs = diffs
         self.stale = stale
@@ -41,12 +42,18 @@ class FuzzSteps(Steps):
         self.reruns = iter(reruns)
         self.ran = False
         self.kept = kept
+        self.changes = changes
 
     def kept_branch(self, slug):
         return self.kept
 
     def behind_main(self, directory):
         return False
+
+    def branch_changes(self, directory, paths):
+        if not paths:
+            return self.changes
+        return super().branch_changes(directory, paths)
 
     def resume_from(self, directory, kept):
         if self.resume is not None:
@@ -65,8 +72,10 @@ class FuzzSteps(Steps):
         return super().answer(role, prompt)
 
     def command(self, directory, command):
-        if command in (RUN, RECORD_RUN):
+        if command in (RUN, RERUN, RECORD_RUN):
             if self.ran:
+                if command != RERUN:
+                    raise AssertionError("rerun must recheck cached batches with diffs")
                 indexes = next(self.reruns)
                 self.diffs = len(indexes)
                 self.summary = dict(module="Foundation", cases=20, diffs=self.diffs,
@@ -83,6 +92,8 @@ class FuzzSteps(Steps):
         if command == JUDGE:
             code = next(self.verdicts)
             return dict(exit=code, tail="FAIL regression Foundation/s0" if code else "conform: regression cases PASS")
+        if command.startswith("git add -- "):
+            self.changes = True
         return super().command(directory, command)
 
     def run_fuzz(self, *, record_only=False):
@@ -105,7 +116,7 @@ class FuzzFlowTests(unittest.TestCase):
                 actions.append(event["type"])
                 continue
             command = event["command"]
-            if command in (RUN, JUDGE) or command.startswith((MINIMIZE, "git add -- ", "harness/land ")):
+            if command in (RUN, RERUN, JUDGE) or command.startswith((MINIMIZE, "git add -- ", "harness/land ")):
                 if not command.startswith("harness/land "):
                     self.assertEqual(event["dir"], ".worktrees/Foundation_fuzz-test")
                 actions.append(command)
@@ -119,8 +130,8 @@ class FuzzFlowTests(unittest.TestCase):
         commit = actions[4]
         self.assertEqual(actions, [RUN, *(f"{MINIMIZE} '{diff_file(i)}'" for i in range(3)), commit,
                                    "nashi-implementer", JUDGE, "nashi-implementer", JUDGE,
-                                   RUN, f"{MINIMIZE} '{diff_file(4)}'", actions[11],
-                                   "nashi-implementer", JUDGE, RUN, "nashi-reviewer", f"harness/land {ITEM}"])
+                                   RERUN, f"{MINIMIZE} '{diff_file(4)}'", actions[11],
+                                   "nashi-implementer", JUDGE, RERUN, "nashi-reviewer", f"harness/land {ITEM}"])
         self.assertTrue(commit.startswith(f"git add -- '{regression(0)}' '{regression(2)}' && "), commit)
         self.assertIn(f" -- '{regression(0)}' '{regression(2)}';", commit)
         self.assertNotIn(regression(1), commit)
@@ -147,9 +158,16 @@ class FuzzFlowTests(unittest.TestCase):
         self.assertEqual(run["result"]["forPlanner"]["result"], reply(steps.summary)["tail"])
 
     def test_clean_run_on_kept_repair_branch_is_landed(self):
-        run = FuzzSteps(0, kept=True).run_fuzz()
+        run = FuzzSteps(0, kept=True, changes=True).run_fuzz()
         self.assert_landed(run, 0, 0, None)
-        self.assertEqual(self.actions(run), [RUN, RUN, "nashi-reviewer", f"harness/land {ITEM}"])
+        self.assertEqual(self.actions(run), [RUN, RERUN, "nashi-reviewer", f"harness/land {ITEM}"])
+
+    def test_clean_run_on_kept_branch_without_changes_is_abandoned(self):
+        run = FuzzSteps(0, kept=True, changes=False).run_fuzz()
+        self.assert_landed(run, 0, 0, None)
+        self.assertEqual(self.actions(run), [RUN])
+        self.assertEqual(run["events"][-1], dict(type="nashi-runner", dir=".",
+                                                 command=f"harness/item abandon {ITEM}"))
 
     def test_record_only_command_is_refused(self):
         for diffs in (0, 3):
@@ -182,15 +200,17 @@ class FuzzFlowTests(unittest.TestCase):
         run = FuzzSteps(2, stale=(0, 1), verdicts=(0,)).run_fuzz()
         self.assert_landed(run, 0, 0, None)
         self.assertEqual(self.actions(run), [RUN, *(f"{MINIMIZE} '{diff_file(i)}'" for i in range(2)),
-                                             JUDGE, RUN, "nashi-reviewer", f"harness/land {ITEM}"])
+                                             JUDGE, RERUN])
+        self.assertEqual(run["events"][-1], dict(type="nashi-runner", dir=".",
+                                                 command=f"harness/item abandon {ITEM}"))
 
     def test_repeated_stale_diffs_cannot_land(self):
         run = FuzzSteps(1, stale=(0,), verdicts=(0, 0), reruns=((0,), (0,))).run_fuzz()
         self.assertEqual(run["result"]["status"], "stuck")
         self.assertIn("keeps reporting diffs", run["result"]["reason"])
         self.assertEqual(self.actions(run), [RUN, f"{MINIMIZE} '{diff_file(0)}'", JUDGE,
-                                             RUN, f"{MINIMIZE} '{diff_file(0)}'", JUDGE,
-                                             RUN, f"{MINIMIZE} '{diff_file(0)}'"])
+                                             RERUN, f"{MINIMIZE} '{diff_file(0)}'", JUDGE,
+                                             RERUN, f"{MINIMIZE} '{diff_file(0)}'"])
 
     def test_invalid_manifest_stops_before_minimizing(self):
         for paths in ([diff_file(0)], [diff_file(0)] * 2, ["../other.json", diff_file(0)]):

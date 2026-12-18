@@ -8600,6 +8600,31 @@ echo '%s' > "$NASHI_RUN_DIR/result.json"
         notice, = loop.inbox()
         self.assertEqual((notice["from"], notice["forPlanner"]), (ITEM, result["forPlanner"]))
 
+    def test_clean_fuzz_after_oracle_wait_abandons_unchanged_branch(self):
+        summary = dict(module="Foundation", cases=20, diffs=0, diff_files=[])
+        command = "sh waiting-fuzz"
+        write(Path(self.root, "waiting-fuzz"),
+              "#!/bin/sh\nset -e\n[ -f ../../.git/fuzz-online ] || exit 6\n"
+              f"printf '%s\\n' '{json.dumps(summary)}'\n")
+        git(self.root, "add", "--", "waiting-fuzz")
+        git(self.root, "commit", "-q", "-m", "queue a fuzz run awaiting the oracle")
+        before = git(self.root, "rev-parse", "main").strip()
+        args = dict(ARGS, kind="fuzz", goal=f"Run `{command}`")
+        first = self.flow("fix", args)
+        self.assertEqual(first["status"], "waiting-for-oracle", first)
+        subprocess.run(["harness/item", "park", ITEM], cwd=self.root, env=scratch_env(),
+                       check=True, capture_output=True, timeout=15)
+        self.assertEqual(git(self.root, "rev-parse", "item/Foundation_Demo").strip(), before)
+        write(Path(self.root, ".git/fuzz-online"), "online\n")
+
+        result = self.flow("fix", args)
+        self.assertEqual(result["status"], "landed", result)
+        self.assertEqual(json.loads(result["forPlanner"]["result"]), summary)
+        self.assertEqual(self.calls(), [])
+        self.assertEqual(git(self.root, "rev-parse", "main").strip(), before)
+        self.assertFalse(Path(self.root, ".worktrees/Foundation_Demo").exists())
+        self.assertEqual(git(self.root, "for-each-ref", "refs/heads/item/Foundation_Demo"), "")
+
     def test_a_stuck_item_is_parked_and_marked(self):
         self.scenario({"implementer": {"write": "conformance/PASSING.txt"}})
         self.start()

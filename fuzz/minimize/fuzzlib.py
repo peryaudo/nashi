@@ -390,10 +390,11 @@ def brief(outcome):
     return dict(outcome, detail=outcome["detail"][-2000:]) if "detail" in outcome else outcome
 
 
-def run_seeds(sides, first, last, size, signature, say):
+def run_seeds(sides, first, last, size, signature, say, *, recheck_diffs=False):
     """Runs the seeds first...last in batches and returns the summary of the run. What an
     earlier run of the same seeds left in the work directory is kept for a batch judged on the
-    same tree, and removed otherwise."""
+    same tree, and removed otherwise. A repair rerun also judges batches that
+    recorded differences anew, even if the tree did not change."""
     work = sides.work
     os.makedirs(os.path.join(work, "diffs"), exist_ok=True)
     summary = {"module": sides.module, "seeds": [first, last], "cases": 0, "same": 0, "diffs": 0, "diff_files": [],
@@ -410,7 +411,11 @@ def run_seeds(sides, first, last, size, signature, say):
                     kept = None
             except Unusable:
                 kept = None
-            if kept is None:
+            if kept is not None and recheck_diffs and any(finding["result"] == "diff" for finding in kept["findings"]):
+                say("the batch %s had diffs; it is judged again" % name)
+                kept = None
+                os.remove(kept_path)
+            elif kept is None:
                 say("the batch %s was judged on another tree; it is judged again" % name)
                 os.remove(kept_path)
         if kept is None:
@@ -495,7 +500,9 @@ def main_run(module, argv, root=REPO):
         work = os.path.abspath(args.work) if args.work else os.path.join(root, ".build", "fuzz", module, "seeds-%d-%d" % (first, last))
         os.makedirs(work, exist_ok=True)
         sides = Sides(root, module, work)
-        summary = run_seeds(sides, first, last, args.batch, tree_signature(root, module), lambda line: sys.stderr.write("%s: %s\n" % (command, line)))
+        summary = run_seeds(sides, first, last, args.batch, tree_signature(root, module),
+                            lambda line: sys.stderr.write("%s: %s\n" % (command, line)),
+                            recheck_diffs=os.environ.get("NASHI_FUZZ_RECHECK_DIFFS") == "1")
         print(json.dumps(summary, indent=1, sort_keys=True))
         return EXIT_DIFFS if summary["diffs"] else EXIT_SAME
 

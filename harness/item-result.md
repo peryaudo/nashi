@@ -43,7 +43,7 @@ identifies the step for the [dispatcher event journal](dispatch-journal.md).
 ## Fuzz results
 
 A fuzz item uses the run and minimizer reports in [the differential fuzzer
-contract](../fuzz/minimize/README.md). An initial run on a fresh branch reporting zero diffs
+contract](../fuzz/minimize/README.md). A run reporting zero diffs on a branch with no changes against main
 ends at Work. The flow removes the worktree and item branch and returns
 `landed` with the command result so the dispatcher closes the backlog line. For a
 run with diffs, Work reads the diff paths in report order
@@ -52,7 +52,8 @@ are written or the list is exhausted. A case that no longer differs does not
 count toward the limit. The flow commits the reported regression paths before
 handing them to the implementer and judges the resulting source repair with
 `tools/conform --regressions --modules <Module>`. Once the regression cases pass,
-Work repeats the same fuzz command over its entire seed range and repairs any
+Work repeats the same fuzz command over its entire seed range, setting
+`NASHI_FUZZ_RECHECK_DIFFS=1` so cached batches with diffs are judged anew, and repairs any
 remaining differences. Work completes and proceeds to Review and Land only
 after the command reports zero diffs. A kept branch with repairs also proceeds
 to Review and Land when the run is clean.

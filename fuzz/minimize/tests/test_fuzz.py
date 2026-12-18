@@ -63,7 +63,7 @@ for case in cases:
     elif "linux-trap" in values:
         outcomes[case["id"]] = {"status": "trap", "trap": "Fake.api()", "detail": "nashi: unimplemented API reached"}
     else:
-        outcomes[case["id"]] = {"status": "ok", "record": {"kind": "value", "value": values + (["bug"] if 3 in values and 7 in values else [])}}
+        outcomes[case["id"]] = {"status": "ok", "record": {"kind": "value", "value": values + (["bug"] if mode != "fixed" and 3 in values and 7 in values else [])}}
 if mode == "drop-outcome":
     outcomes.pop(cases[0]["id"])
 with open(output, "w") as f:
@@ -435,6 +435,28 @@ class FuzzRun(SidesCase):
         self.mode("conform", "other-ids")
         with self.assertRaises(fuzzlib.Failed):
             self.run_seeds(0, 3)
+
+    def test_repair_rerun_rejudges_diff_batches_on_unchanged_tree(self):
+        self.git_tree()
+        args = ["--seeds", "0", "7", "--batch", "4", "--work", self.work]
+        signature = fuzzlib.tree_signature(self.root, "Model")
+        status, out, _ = self.command(fuzzlib.main_run, "Model", args, self.root)
+        self.assertEqual(status, 1)
+        self.assertEqual(json.loads(out)["diff_files"], ["work/diffs/s7.json"])
+        self.mode("conform", "fixed")
+        self.assertEqual(fuzzlib.tree_signature(self.root, "Model"), signature)
+        with unittest.mock.patch.dict(os.environ, {"NASHI_FUZZ_RECHECK_DIFFS": "1"}):
+            status, out, err = self.command(fuzzlib.main_run, "Model", args, self.root)
+        self.assertEqual(status, 0)
+        summary = json.loads(out)
+        self.assertEqual((summary["cases"], summary["same"], summary["diffs"], summary["diff_files"]), (8, 8, 0, []))
+        self.assertEqual([call[-3:] for call in self.lines("conform")],
+                         [["--seeds", "0", "4"], ["--seeds", "4", "4"], ["--seeds", "4", "4"]])
+        self.assertEqual([call["ids"] for call in self.lines("oracle")],
+                         [["s0", "s1", "s2", "s3"], ["s4", "s5", "s6", "s7"], ["s4", "s5", "s6", "s7"]])
+        self.assertIn("batch 0-4: kept", err)
+        self.assertIn("batch 4-4 had diffs; it is judged again", err)
+        self.assertEqual(os.listdir(os.path.join(self.work, "diffs")), [])
 
     def command(self, function, *arguments):
         out, err = io.StringIO(), io.StringIO()
