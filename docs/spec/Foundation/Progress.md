@@ -968,3 +968,52 @@ after restoring the original count, and after rewinding and refinishing
 the last child. These observations will establish which finish orders
 produce persistent zero, and the smallest tested child count for which
 it occurs. The results await the oracle.
+
+### Completion-order boundaries
+
+The subsequent `weighted_completion_*` probes record the final fraction
+and count overrides for three through six children in forward and reverse
+order, and four additional seven-child permutations. Three children in
+both orders finish with fraction one. Four in forward order, five in
+reverse order, six in either order, seven in alternating-ends order and
+seven in reverse order with the final pair swapped enter the persistent
+zero state. The other orders retain nonzero fractions at completion:
+
+| Public probe | Final fraction bits |
+| --- | --- |
+| `weighted_completion_4_children_reverse` | 3fefffffffe00000 |
+| `weighted_completion_5_children_forward` | 3fefffffffe00000 |
+| `weighted_completion_first_child_last` | 3fefffffffc00001 |
+| `weighted_completion_swap_final_pair` | 3fefffffffbfffff |
+
+The target matches every intermediate record and all nonzero final
+cases. The judge reports 333/342 public probes and 10/10 regression cases
+passing; the nine failing probes are listed in `docs/known-gaps.md`.
+
+[CL] at the cited tag uses a signed rational and first attempts
+common-denominator arithmetic, then simplifies both operands and retries
+when that denominator cannot be represented. Its floating fallback uses
+2^-17 quantization and carries a persistent overflow marker. That differs
+from the observed iOS 2^-32 precision and its return to exact rational
+addition. [CL] also returns zero for a negative numerator or denominator,
+and describes its remove/add/remove child accounting in `Progress.swift`.
+The negative-partial fallback alone does not establish iOS's persistent
+zero behavior: the boundary probes distinguish completion orders with
+identical exact negative differences before the final grid conversion.
+The signed/unsigned denominator range and signed Euclidean simplification
+in [CL] do not alone account for that distinction either.
+
+Not probed: isolate the operation that invalidates the accumulated
+fraction. Use the original forward and reverse seven-child trees, completing
+six children in their respective orders. Instead of finishing the last
+child directly, set its completedUnitCount to zero. Record the parent
+fraction bits, count and flags, then set the parent completed count to
+zero and seven and restore the previous count. Next finish the last child
+and repeat the records. Separately, in fresh trees, set the last child's
+completed count to total minus one before finishing it; record the same
+parent state at both steps. These additional transitions separate removal
+of the old share from addition and transfer of the full share. Finally,
+after reaching the persistent zero state, change the parent's total to
+8 and back to 7, and add a new child with pending count 1 progressing
+from zero to half and then full; record fractions, counts and flags to
+establish whether there is a recovery operation.

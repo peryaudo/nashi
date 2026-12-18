@@ -781,12 +781,15 @@ Left open under PROMPT.md §4.4 (a process item is queued only when a judge is w
 
 - 2026-12-18 (implementation, unresolved oracle arithmetic):
   `weighted_many_children_finish_forward`,
-  `weighted_many_children_parent_override_forward`, and
-  `weighted_many_children_rewind_last_forward` remain failing. The target
-  matches the intermediate fractions and the reverse completion order.
-  At the final forward completion, the oracle records a persistent zero
-  fraction and "0% completed" even after completed-count assignments and
-  child rewind/refinish. The target retains a finite partial ratio and
-  records 3fefffffffc00001 at completion. The condition that invalidates
-  the forward fraction awaits further observations, as described in
-  `docs/spec/Foundation/Progress.md`.
+  `weighted_many_children_parent_override_forward`,
+  `weighted_many_children_rewind_last_forward`,
+  `weighted_completion_4_children_forward`,
+  `weighted_completion_5_children_reverse`,
+  `weighted_completion_6_children_forward`,
+  `weighted_completion_6_children_reverse`,
+  `weighted_completion_alternating_ends`, and
+  `weighted_completion_reverse_swap_final_pair` remain failing. Their
+  intermediate fractions agree. The oracle records a persistent zero
+  fraction after the final completion, while the target retains a finite
+  partial ratio. These are unresolved oracle discrepancies requiring
+  further observations, described in `docs/spec/Foundation/Progress.md`.
