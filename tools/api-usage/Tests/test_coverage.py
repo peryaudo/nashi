@@ -3,6 +3,7 @@
 import json
 import os
 from pathlib import Path
+import resource
 import subprocess
 import sys
 import tempfile
@@ -11,6 +12,16 @@ import unittest
 TOOL = Path(__file__).resolve().parents[1] / "coverage"
 PROBE = "Kit/Main/compile"
 TARGETS = "conformance/TARGET_AREAS.txt"
+# Processor seconds each process of a command may use. Wall clock would measure the machine's load.
+CPU_SECONDS = 600
+
+
+def run(command):
+    def bound():
+        _, hard = resource.getrlimit(resource.RLIMIT_CPU)
+        limit = CPU_SECONDS if hard == resource.RLIM_INFINITY else min(CPU_SECONDS, hard)
+        resource.setrlimit(resource.RLIMIT_CPU, (limit, limit))
+    return subprocess.run(command, capture_output=True, text=True, preexec_fn=bound)
 
 
 def symbol(name, kind, **changes):
@@ -45,11 +56,11 @@ class UsageCoverage(unittest.TestCase):
             apps.append(dict(name="Second", types=second, members={}))
         self.put(self.tally, json.dumps(dict(version=1, apps=apps, removed=[])))
 
-    def cli(self, *args, status=0, as_json=True, timeout=10):
+    def cli(self, *args, status=0, as_json=True):
         command = [TOOL, "Kit", self.tally, "--root", self.root, *args]
         if as_json:
             command.append("--json")
-        result = subprocess.run(command, capture_output=True, text=True, timeout=timeout)
+        result = run(command)
         self.assertEqual(result.returncode, status, result.stderr)
         if status in (0, 1):
             self.assertEqual(result.stderr, "")
@@ -58,8 +69,7 @@ class UsageCoverage(unittest.TestCase):
         return result.stderr
 
     def report_cli(self, status=0):
-        result = subprocess.run([TOOL.with_name("report"), self.tally, "--root", self.root],
-                                capture_output=True, text=True, timeout=10)
+        result = run([TOOL.with_name("report"), self.tally, "--root", self.root])
         self.assertEqual(result.returncode, status, result.stderr)
         self.assertEqual(result.stdout, "")
         return result.stderr
@@ -288,8 +298,7 @@ def check(event, args):
 sys.addaudithook(check)
 sys.exit(module["main"]())
 """
-        result = subprocess.run([sys.executable, "-B", "-c", guard, TOOL, self.root, self.tally],
-                                capture_output=True, text=True, timeout=10)
+        result = run([sys.executable, "-B", "-c", guard, TOOL, self.root, self.tally])
         self.assertEqual(result.returncode, 0, result.stderr)
         self.assertTrue(json.loads(result.stdout)["complete"])
 
@@ -404,7 +413,7 @@ sys.exit(module["main"]())
                   symbol("Indirect", "typealias", declaration="typealias Indirect = External"),
                   symbol("Local", "typealias", declaration="typealias Local = Kit.Value"))
         self.usage({"External": 10}, {"External.init(_:)": 50, "Indirect.init(_:)": 25, "Local.init()": 10})
-        result = self.cli("--complete", timeout=60)
+        result = self.cli("--complete")
         local = dict(name="Local.init()", kind="members", count=10)
         self.assertEqual(result["top95"], [dict(name="External", kind="types", count=10), local])
         self.assertEqual(result["total"], 20)
@@ -474,7 +483,7 @@ sys.exit(module["main"]())
         self.docs(symbol("Alias", "typealias", declaration="struct Alias {}"))
         self.usage({}, {"Alias.init()": 1})
         self.assertIn("invalid API-docs type alias declaration: struct Alias {}",
-                      self.cli(status=3, timeout=60))
+                      self.cli(status=3))
 
     def test_invalid_members_transcribed_refuses_to_report(self):
         self.docs(symbol("Value", "struct", membersTranscribed="false"))
