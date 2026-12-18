@@ -53,9 +53,9 @@ areas; this memo cites their pages only for what the bitmaps rest on.
 
 This is a baseline area: nothing is declared under `Sources/` by this item.
 On 2026-12-18, `make conform FILTER=CoreGraphics/EdgeCoverage` reported
-`public 0/29 PASS (29 FAIL)`, with build errors because the CoreGraphics module
-is absent on the target. That run was before the 27 follow-up probes were added; they import the
-same module. All probes await `CGContext` and, where used, `CGPath`
+`public 0/56 PASS (56 FAIL)`, with build errors because the CoreGraphics module
+is absent on the target. This run includes all 27 follow-up probes.
+All probes await `CGContext` and, where used, `CGPath`
 from the later bitmap drawing implementation. See `docs/known-gaps.md`.
 
 Out of scope: strokes, line caps and joins, text, images, gradients, shadows, blend modes other

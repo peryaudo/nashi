@@ -10,10 +10,10 @@ Things Nashi does not do, with the reason. Entries are added by the decision rul
 ## CoreGraphics/EdgeCoverage
 
 - 2026-12-18 (baseline): `make conform FILTER=CoreGraphics/EdgeCoverage` reported
-  `public 0/29 PASS (29 FAIL)`. All public probes failed with `build_error`
+  `public 0/56 PASS (56 FAIL)`. All public probes failed with `build_error`
   (`no such module 'CoreGraphics'`). They await the later bitmap drawing area
   supplying `CGContext` and, where used, `CGPath`. The affected public probes
-  are B1–B17, A1–A10 and both compile probes in
+  are B1–B17, A1–A10, the 27 follow-up probes and both compile probes in
   [the memo](spec/CoreGraphics/EdgeCoverage.md):
 
   - `b1_rect_quarters_opaque`, `b2_rect_quarters_half`, `b3_rect_tenths_opaque`,
@@ -27,6 +27,15 @@ Things Nashi does not do, with the reason. Entries are added by the decision rul
     `a5_allows_false`, `a6_allows_false_should_true`, `a7_should_restored`,
     `a8_allows_not_restored`, `a9_should_false_tie`, `a10_should_false_clip`.
   - `compile_CGContext_setShouldAntialias`, `compile_CGContext_setAllowsAntialiasing`.
+  - `u10_color_opaque_reference`, `u12_shared_edge_wide_clip`, `u12_shared_edge_wide_shape`,
+    `u13_circle_over_opaque_three_quarters`, `u13_circle_over_opaque_three_tenths`, `u14_repeated_translucent_three_quarters`,
+    `u14_repeated_translucent_three_tenths`, `u17_clip_false_fill_true`, `u17_clip_true_fill_false`,
+    `u4_rect_direct_minus_1`, `u4_rect_direct_minus_2`, `u4_rect_direct_plus_1`,
+    `u4_rect_direct_plus_2`, `u4_rect_path_minus_1`, `u4_rect_path_minus_2`,
+    `u4_rect_path_plus_1`, `u4_rect_path_plus_2`, `u6_rotated_translation_1`,
+    `u6_rotated_translation_2`, `u6_rotated_translation_3`, `u6_rotated_translation_4`,
+    `u7_rounded_radii_2_4`, `u7_rounded_radii_4_2`, `u8_circle_explicit_path`,
+    `u9_color_quarter`, `u9_color_three_quarters`, `u9_color_three_tenths`.
 
 ## Foundation/NumberFormatter
 
