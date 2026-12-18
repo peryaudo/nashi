@@ -11,11 +11,13 @@ together with Nashi's own sources of it.
 
 ## What was taken
 
-`LocaleData/unit/` and `LocaleData/rbnf/` hold the unmodified
-`icu/icu4c/source/data/unit/` and `icu/icu4c/source/data/rbnf/` directories from that tag
-(ADR-0197). The unit resources hold patterns by width and plural category. RBNF resources
-hold rules for spellout, ordinals and duration. The build uses the host ICU tools `genrb` and
-`pkgdata` (`icu-devtools` on Ubuntu) to embed both resource bundles in `libFoundation.so`.
+`LocaleData/unit/`, `LocaleData/rbnf/` and `LocaleData/locales/` hold the unmodified
+`icu/icu4c/source/data/unit/`, `icu/icu4c/source/data/rbnf/` and
+`icu/icu4c/source/data/locales/` directories from that tag (ADR-0197 and ADR-0241).
+The unit resources hold patterns by width and plural category. RBNF resources
+hold rules for spellout, ordinals and duration. The general locale resources include list
+patterns and number symbols. The build uses the host ICU tools `genrb` and
+`pkgdata` (`icu-devtools` on Ubuntu) to embed the three resource bundles in `libFoundation.so`.
 The existing Swift toolchain ICU reads those bundles from memory (ADR-0199).
 
 The Vietnamese and nine Hindu calendars of iOS (ADR-0083). In `Sources/FoundationInternationalization/`, from `icu/icu4c/source/i18n/`:

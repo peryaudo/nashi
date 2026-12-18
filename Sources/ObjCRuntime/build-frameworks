@@ -778,7 +778,7 @@ def build_apple_icu_data(third_party, objects, command, target, timeout):
     work = os.path.join(objects, "apple-icu")
     os.mkdir(work)
     assembly = ['.section .rodata,"a",%progbits']
-    for kind in ("unit", "rbnf"):
+    for kind in ("unit", "rbnf", "locales"):
         name = "nashi_apple_" + kind
         directory = os.path.join(source, kind)
         files = apple_icu_locale_sources(directory)

@@ -4,7 +4,7 @@ internal import _FoundationICU
 
 @_silgen_name("nashi_apple_icu_resource")
 private func appleICUResource(
-    _ locale: UnsafePointer<CChar>, _ path: UnsafePointer<CChar>, _ spellout: Int32
+    _ locale: UnsafePointer<CChar>, _ path: UnsafePointer<CChar>, _ kind: Int32
 ) -> OpaquePointer?
 
 package enum AppleICULocaleData {
@@ -18,15 +18,25 @@ package enum AppleICULocaleData {
         locale: String, width: Width, category: String, unit: String, plural: String
     ) -> String? {
         let path = [width.rawValue, category, unit, plural].joined(separator: "/")
-        return unitString(locale: locale, path: path)
+        return resourceString(locale: locale, path: path, kind: .unit)
     }
 
     static func durationClockPattern(locale: String, key: String) -> String? {
-        unitString(locale: locale, path: "durationUnits/\(key)")
+        resourceString(locale: locale, path: "durationUnits/\(key)", kind: .unit)
     }
 
-    private static func unitString(locale: String, path: String) -> String? {
-        guard let resource = appleICUResource(locale, path, 0) else { return nil }
+    package static func localeString(locale: String, path: String) -> String? {
+        resourceString(locale: locale, path: path, kind: .locales)
+    }
+
+    private enum ResourceKind: Int32 {
+        case unit = 0
+        case rbnf = 1
+        case locales = 2
+    }
+
+    private static func resourceString(locale: String, path: String, kind: ResourceKind) -> String? {
+        guard let resource = appleICUResource(locale, path, kind.rawValue) else { return nil }
         defer { swift_ures_close(resource) }
         var status = U_ZERO_ERROR
         var length: Int32 = 0
@@ -35,7 +45,7 @@ package enum AppleICULocaleData {
     }
 
     package static func spelloutRules(locale: String) -> String? {
-        guard let resource = appleICUResource(locale, "RBNFRules/SpelloutRules", 1) else { return nil }
+        guard let resource = appleICUResource(locale, "RBNFRules/SpelloutRules", ResourceKind.rbnf.rawValue) else { return nil }
         defer { swift_ures_close(resource) }
         var localeStatus = U_ZERO_ERROR
         if let resolved = swift_ures_getLocaleByType(resource, ULOC_ACTUAL_LOCALE, &localeStatus),

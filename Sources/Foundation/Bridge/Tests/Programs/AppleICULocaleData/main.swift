@@ -60,4 +60,17 @@ guard let rules = AppleICULocaleData.spelloutRules(locale: "bn_BD") else {
 }
 expect(spellTwoAsTithi(using: rules), "কৃষ্ণ দ্বিতীয়া", "Bengali tithi spellout of 2")
 expect(spellTwoAsTithi(using: nil), nil, "the toolchain ICU lacks Bengali tithi rules")
+// Values are from the pinned general locale bundles, including nested fallback and aliases.
+expect(AppleICULocaleData.localeString(locale: "en_GB", path: "listPattern/standard/end"),
+       "{0} and {1}", "British English list ending")
+expect(AppleICULocaleData.localeString(locale: "en_GB", path: "listPattern/standard/2"),
+       "{0} and {1}", "inherited British English pair")
+expect(AppleICULocaleData.localeString(locale: "fr_FR", path: "NumberElements/latn/symbols/group"),
+       "\u{202F}", "French grouping symbol")
+expect(AppleICULocaleData.localeString(locale: "ar", path: "NumberElements/default"),
+       "latn", "Arabic default numbering system")
+expect(AppleICULocaleData.localeString(locale: "zz_ZZ", path: "listPattern/or-narrow/2"),
+       "{0} or {1}", "root list alias")
+expect(AppleICULocaleData.localeString(locale: "en", path: "listPattern/nonexistent"),
+       nil, "missing list pattern")
 print("checks: \(checks)")
