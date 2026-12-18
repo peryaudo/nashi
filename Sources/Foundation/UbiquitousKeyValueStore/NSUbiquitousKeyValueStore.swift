@@ -11,18 +11,22 @@ internal import Synchronization
 public let NSUbiquitousKeyValueStoreChangeReasonKey: String = "NSUbiquitousKeyValueStoreChangeReasonKey"
 public let NSUbiquitousKeyValueStoreChangedKeysKey: String = "NSUbiquitousKeyValueStoreChangedKeysKey"
 
+// docs/spec/Foundation/NSUbiquitousKeyValueStore.md U1 (value_ServerChange).
 public var NSUbiquitousKeyValueStoreServerChange: Int {
     0
 }
 
+// docs/spec/Foundation/NSUbiquitousKeyValueStore.md U1 (value_InitialSyncChange).
 public var NSUbiquitousKeyValueStoreInitialSyncChange: Int {
     1
 }
 
+// docs/spec/Foundation/NSUbiquitousKeyValueStore.md U1 (value_QuotaViolationChange).
 public var NSUbiquitousKeyValueStoreQuotaViolationChange: Int {
     2
 }
 
+// docs/spec/Foundation/NSUbiquitousKeyValueStore.md U1 (value_AccountChange).
 public var NSUbiquitousKeyValueStoreAccountChange: Int {
     3
 }
