@@ -11,6 +11,7 @@ the events in order), not Combine.
 INT_MAX = 2 ** 63 - 1
 INT_MIN = -2 ** 63
 SMALL = 20
+HUGE_VALUES = (INT_MAX, INT_MIN, 2 ** 62, -(2 ** 62), 2 ** 53, INT_MAX - 1)
 SEEDS = 1000
 OPERATORS = (
     "map", "scale", "filter", "compactMap", "tryMap", "removeDuplicates", "dropFirst", "dropWhile", "prefix", "prefixWhile",
@@ -19,6 +20,7 @@ OPERATORS = (
     "zip", "combineLatest",
 )
 EVENTS = ("subscribe", "send", "finish", "fail", "request", "cancel")
+SETUP = ("source", "demand")
 # The most a count may be in a valid case, and the least, by operator.
 VALID_COUNTS = {"prefix": (1, 3), "dropFirst": (1, 3), "outputAt": (0, 3), "collect": (1, 3), "flatMap": (1, 2), "buffer": (1, 3), "retry": (0, 2)}
 
@@ -551,8 +553,14 @@ def is_cancel(item):
     return item["op"] == "cancel"
 
 
-# What some case of the seeds must hold, valid or boundary, so that the generator makes it at all.
+# What some boundary case of the seeds must hold. Each mutation kind in Generator.swift
+# is checked by its effect on the resulting case (a mutation can be overwritten by another).
 COVERED = {
+    "an operator count of zero": lambda ops: any(item["op"] == "operator" and item.get("name") in ("prefix", "dropFirst", "collect", "flatMap", "buffer") and item.get("count") == 0 for item in ops),
+    "a huge value": lambda ops: any(item.get(key) in HUGE_VALUES for item in ops for key in ("value", "k")),
+    "a huge operator count": lambda ops: any(item["op"] == "operator" and item.get("count") in (INT_MAX, 2 ** 62) for item in ops),
+    "an empty array": lambda ops: any(item.get("values") == [] for item in ops),
+    "no initial demand": lambda ops: any(item["op"] == "demand" and item.get("initial") == 0 for item in ops),
     "two subscribe events": lambda ops: sum(item["op"] == "subscribe" for item in ops) > 1,
     "an event before a subscribe": lambda ops: after(ops, lambda item: item["op"] in EVENTS, lambda item: item["op"] == "subscribe"),
     "a request of zero": lambda ops: any(item["op"] == "request" and item.get("count") == 0 for item in ops),
@@ -611,7 +619,6 @@ def verify(answers):
         if case["id"] in by_id and case != by_id[case["id"]]:
             problems.append("the case %s depends on the range it was generated in" % case["id"])
     boundary = 0
-    seen = set()
     for number, case in enumerate(first["cases"] + third["cases"][7:]):
         if case.get("id") != "s%d" % number or case.get("seed") != number or case.get("class") != ("boundary" if number % 5 == 4 else "valid"):
             problems.append("the case of the seed %d is %r of the class %r" % (number, case.get("id"), case.get("class")))
@@ -621,7 +628,6 @@ def verify(answers):
         if (case["class"] == "boundary") != bool(beyond):
             problems.append("the %s case %s holds %s" % (case["class"], case["id"], "; ".join(beyond) or "nothing a valid case does not hold"))
         problems += ["the case %s breaks an exclusion rule: %s" % (case["id"], rule) for rule in excluded(case)]
-        seen.update(item["name"] if item["op"] == "operator" else item["op"] for item in case["ops"])
     # The seeds of the fuzz runs: a case the rules keep out is no longer made, and one that ran to
     # its end and that no rule keeps out still is, so that a rule keeps out no more than it says.
     # (A seed whose case a later change of the generator replaces leaves FUZZ_RUNS with that change.)
@@ -644,18 +650,23 @@ def verify(answers):
         problems.append("%d of %d cases are boundary cases, not one in five" % (boundary, SEEDS))
     generated = [case["ops"] for case in first["cases"] if isinstance(case.get("ops"), list)]
     valid = [case["ops"] for case in first["cases"] if case.get("class") == "valid" and case.get("ops")]
+    boundaries = [case["ops"] for case in first["cases"] if case.get("class") == "boundary" and isinstance(case.get("ops"), list)]
     for what, holds in COVERED.items():
-        if not any(holds(ops) for ops in generated):
-            problems.append("no case of %d seeds holds %s" % (SEEDS, what))
+        if not any(holds(ops) for ops in boundaries):
+            problems.append("no boundary case of %d seeds holds %s" % (SEEDS, what))
     for what, (least, holds) in COVERED_VALID.items():
         share = sum(bool(holds(ops)) for ops in valid) * 100 / max(len(valid), 1)
         if share < least:
             problems.append("%.1f%% of the valid cases hold %s, not %d%% or more" % (share, what, least))
-    for name in OPERATORS + EVENTS + ("source", "demand"):
-        if name not in seen:
-            problems.append("no case of %d seeds holds %s" % (SEEDS, name))
-    for name in sorted(seen - set(OPERATORS + EVENTS + ("source", "demand"))):
-        problems.append("the generator made %s, which README.md does not list" % name)
+    # Count only the fixed range, and distinguish operator names from top-level operations.
+    seen_ops = {item["op"] for ops in generated for item in ops}
+    seen_operators = {item["name"] for ops in generated for item in ops if item["op"] == "operator"}
+    for expected, seen, label in ((set(SETUP + EVENTS + ("operator",)), seen_ops, "operation"),
+                                  (set(OPERATORS), seen_operators, "operator")):
+        for name in sorted(expected - seen):
+            problems.append("no case of %d seeds holds %s %s" % (SEEDS, label, name))
+        for name in sorted(seen - expected):
+            problems.append("the generator made %s %s, which README.md does not list" % (label, name))
     if set(outcomes) != set(by_id):
         problems.append("the interpreter gave no outcome for %d generated cases" % len(set(by_id) - set(outcomes)))
 

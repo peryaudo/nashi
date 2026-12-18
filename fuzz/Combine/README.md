@@ -68,6 +68,65 @@ The record of a case is its log, an array of strings: `> <op>` before each event
 those lines what the subscriber received: `subscription`, `value <element>`, `finished`,
 `failure <code>`.
 
+## API coverage
+
+The inventory below follows `api-docs/Combine.json` (by area). Type names in the operator rows
+are in the `Publishers` namespace unless qualified otherwise. Coverage means the interpreter
+constructs or uses that API in a generated case; it does not imply every overload, initializer,
+property, or conformance is tested. Operators run on `AnyPublisher<Int, CombineFuzzFailure>`;
+only the subscriber's log is compared. The table includes incidental publisher construction
+inside an operation as well as the operations selectable by the generator.
+
+| Area | Publisher, subject, subscriber or operator | Operations or missing coverage |
+|---|---|---|
+| Protocols | `Publisher`, `Subscriber` | Every case subscribes and receives through the protocols; `demand`, `request`, `cancel`, `subscribe`, `send`, `finish`, `fail` exercise the subscription and callbacks. |
+| Protocols | `AnySubscriber` | The interpreter uses its own recording subscriber without subscriber erasure. |
+| Sink | `Subscribers.Sink`, `sink(receiveCompletion:receiveValue:)`, `sink(receiveValue:)` | The recording subscriber controls demand instead of using a sink. |
+| Sink | `Subscribers.Assign`, `assign(to:on:)` | No object or writable key path in the case format. |
+| Sink | `Just` | `catch` creates a single recovery value. Its specialized `retry` is not called. |
+| Sink | `Empty`, `Fail` | No standalone empty or failing publisher source; finishing or failing a subject tests the subject path. |
+| Subjects | `Subject`, `PassthroughSubject`, `CurrentValueSubject` | `source` (default passthrough or explicit current), `send`, `finish`, `fail`; the combining operators create passthrough side subjects. `send(subscription:)` and the Void `send()` overload are outside the Int event format. |
+| Subjects | `AnyPublisher`, `eraseToAnyPublisher()` | Every source and operator result is erased. `Publisher.subscribe(_:)` with a subscriber is used; its subject overload is not. |
+| Published | `Published.Publisher`, `ObservableObjectPublisher`, `assign(to:)` | No published property or observable object in a case. |
+| Sequence | `Publishers.Sequence`, `Sequence.publisher` | `append`, `prepend` use sequences, `flatMap` constructs a shifted array publisher. No sequence source or specialized sequence operator overloads, except `setFailureType(to:)` in `flatMap`. |
+| Sequence | `Optional.Publisher`, `Optional.publisher`, `Result.Publisher`, `Result.publisher` | No optional or result source, so their specialized operators are also absent. |
+| Sequence | `Record` | Events are sent live; no recorded publisher source. |
+| Mapping | `Map`, `map(_:)` (closure) | `map`, `scale`; also array, Boolean and tuple projection in `collect`, `allSatisfy`, `contains`, `zip`, `combineLatest`. |
+| Mapping | `TryMap`, `MapError`, `tryMap(_:)`, `mapError(_:)` | `tryMap` throws a coded error and maps it back to the common failure type. |
+| Mapping | `Scan`, `scan(_:_:)` | `scan`. |
+| Mapping | `SetFailureType`, `setFailureType(to:)` | `replaceError` and `catch` adapt a Never failure type to the common failure type. `flatMap` uses the specialized sequence `setFailureType(to:)`, which returns `Publishers.Sequence`. |
+| Mapping | `MapKeyPath`, `MapKeyPath2`, `MapKeyPath3`, key-path `map` overloads | No key-path operands. |
+| Mapping | `replaceNil(with:)`, `TryScan`, `tryScan(_:_:)` | No optional output or throwing accumulator. |
+| Filtering | `Filter`, `CompactMap`, `RemoveDuplicates`, `ReplaceEmpty`, `ReplaceError` | `filter`, `compactMap`, `removeDuplicates`, `replaceEmpty`, `replaceError`; duplicates use equality, not the `by:` overload. |
+| Filtering | `TryFilter`, `TryCompactMap`, `TryRemoveDuplicates` | No throwing predicates or duplicate comparison; only `tryMap` throws. |
+| Reducing | `Collect`, `CollectByCount`, `Reduce`, `Count`, `Comparison`, `Contains`, `AllSatisfy` | `collect` with and without count, `reduce`, `count`, `min`, `max`, `contains`, `allSatisfy`. `min`/`max` use natural ordering; comparator overloads are absent. |
+| Reducing | `IgnoreOutput`, `ContainsWhere` | No `ignoreOutput()` or `contains(where:)` operation. |
+| Reducing | `TryReduce`, `TryComparison`, `TryContainsWhere`, `TryAllSatisfy` | No throwing reduction, comparison or predicate (`tryReduce`, `tryMin`, `tryMax`, `tryContains`, `tryAllSatisfy`). |
+| SequenceOperators | `First`, `FirstWhere`, `Last`, `LastWhere`, `Drop`, `DropWhile`, `Output`, `PrefixWhile`, `Concatenate` | `first`, `firstWhere`, `last`, `lastWhere`, `dropFirst`, `dropWhile`, `prefix`, `outputAt`, `prefixWhile`, `append`, `prepend`. `output(in:)`, variadic and publisher append/prepend overloads are absent. |
+| SequenceOperators | `TryFirstWhere`, `TryLastWhere`, `TryDropWhile`, `TryPrefixWhile` | No throwing predicate variants. |
+| SequenceOperators | `DropUntilOutput`, `PrefixUntilOutput` | No side-triggered gating operations. |
+| Combining | `CombineLatest`, `Merge`, `Zip` | `combineLatest`, `merge`, `zip` each combine with one side subject; tuple results are summed with a subsequent `map`, not a combining transform overload. |
+| Combining | `CombineLatest3`, `CombineLatest4`, `Merge3`, `Merge4`, `Merge5`, `Merge6`, `Merge7`, `Merge8`, `MergeMany`, `Zip3`, `Zip4` | The operations have exactly two differently typed inputs, so larger arities and the homogeneous merge overload are absent. |
+| Flattening | `FlatMap` | `flatMap` uses an inner sequence adapted to the common failure type, with finite or unlimited `maxPublishers`; Never-failure overloads are absent. |
+| Flattening | `SwitchToLatest` | No publisher-valued output in the case format. |
+| ErrorHandling | `Catch`, `Retry` | `catch`, `retry` (finite count). |
+| ErrorHandling | `TryCatch`, `AssertNoFailure` | Recovery never throws; intentional process-ending assertions are excluded. |
+| Schedulers | `ReceiveOn`, `SubscribeOn` | No scheduler or execution-context operations for `receive(on:options:)` or `subscribe(on:options:)`. |
+| Timing | `Debounce`, `Throttle`, `Delay`, `Timeout`, `MeasureInterval` | No clock, time advance, or scheduler in the case format. |
+| Connectable | `ConnectablePublisher`, `MakeConnectable`, `Multicast`, `Share`, `Autoconnect` | No connect/disconnect event or multiple subscribers; `makeConnectable`, `multicast`, `share`, `autoconnect` are absent. |
+| Future | `Future`, `Deferred` | No promise resolution or deferred publisher factory operation. |
+| Debugging | `HandleEvents`, `Print`, `Breakpoint` | No `handleEvents`, `print`, `breakpoint`, `breakpointOnError`; upstream requests, diagnostics and debugger effects are outside the recorded log. |
+| Buffering | `Buffer`, `buffer(size:prefetch:whenFull:)` | `buffer` with both prefetch strategies and both drop strategies; no `customError` overflow strategy. |
+| Buffering | `Encode`, `Decode` | No coder or encoded output in the Int pipeline. |
+| AsyncValues | `AsyncPublisher`, `AsyncThrowingPublisher`, `Publisher.values` | No async iteration or task events. |
+
+All API facts in this table about the available declarations are from the official documentation
+URLs in `api-docs/Combine.json`; the coverage descriptions come from `Interpreter.swift` and
+`Generator.swift`. The specialized operators on `Optional.Publisher`, `Result.Publisher` and
+`Publishers.Sequence` are not selected on those concrete types because the chain is erased before
+applying an operator. The same limitation applies to direct construction of the operator types and
+inspection of their stored properties.
+
 ## Valid and boundary cases
 
 One seed in five (seed mod 5 = 4) gives a boundary case, the other four a valid one; the case
@@ -346,12 +405,15 @@ before the `flatMap` that hands every element on, with the rest as in s83169.
 `check.py` has the generator make the seeds 0 to 999 twice and a range that overlaps them, and
 requires: the same cases both times, a case that depends on its seed alone, exactly one boundary
 case in five, every valid case within the bounds above and every boundary case beyond them, no
-case that breaks an exclusion rule, and every operator and event of the tables above in some
-case. It requires what the bounds leave open to be there: a least share of the valid cases with
+case that breaks an exclusion rule, and every setup operation, operator name and event of the
+case-format tables in some case of seeds 0 to 999. It requires what the bounds leave open to be there: a least share of the valid cases with
 an event after a cancel, with one after the end of the upstream (and a send, a request, and the
 other of the two among them), with either as the last event, and with neither; and some case
-with two `subscribe` events, with a request of zero, with a `collect`, a `flatMap`, and a `buffer`
-whose count is zero, with a second end of the upstream, and with a second cancel. It requires its
+of the boundary class for each mutation kind: an operator count of zero, a huge operand or send value,
+a huge operator count, an empty array, zero initial demand, a repeated upstream end or cancel,
+an explicit subscription and a request of zero. It also requires two `subscribe` events, an event
+before a `subscribe`, each of `collect`, `flatMap` and `buffer` with count zero, and both a repeated
+upstream end and a repeated cancel. It requires its
 own statement of the rules X4 and X6 to X15 to keep out every case of the sections above that
 ended the simulator's host or was unstable and none of the others but those of `KEPT_OUT`. It has
 the generator make each seed of `FUZZ_RUNS` again and requires that a case a rule keeps out is no
