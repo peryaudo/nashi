@@ -3,6 +3,7 @@
 // The geometry types of Core Graphics (docs/spec/CoreGraphics/Geometry.md).
 import NashiRuntime
 
+@frozen
 public struct CGPoint: Sendable, BitwiseCopyable {
     public var x: CGFloat
     public var y: CGFloat
@@ -72,6 +73,7 @@ extension CGPoint: Codable {
     }
 }
 
+@frozen
 public struct CGSize: Sendable, BitwiseCopyable {
     public var width: CGFloat
     public var height: CGFloat
@@ -141,6 +143,7 @@ extension CGSize: Codable {
     }
 }
 
+@frozen
 public struct CGVector: Sendable, BitwiseCopyable {
     public var dx: CGFloat
     public var dy: CGFloat
@@ -200,6 +203,7 @@ extension CGVector: Codable {
     }
 }
 
+@frozen
 public struct CGRect: Sendable, BitwiseCopyable {
     public var origin: CGPoint
     public var size: CGSize
