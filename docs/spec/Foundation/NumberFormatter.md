@@ -1513,8 +1513,8 @@ The earlier currency probes already exercise multiplication as input preparation
 
 ### Oracle observations
 
-Source: oracle request 001797636646892-7db36dda and the public goldens of
-this extension.
+Source: oracle requests 001797636646892-7db36dda and
+001797636924880-186ec9cd and the public goldens of this extension.
 
 - All 16 generated pairs for each method returned, preserving both
   operands' stringValue and decimalValue.description.
@@ -1525,10 +1525,14 @@ this extension.
   preserving the inputs (`decimalnumber_product_underflow`).
   Multiplication by one instead returns 1e-128
   (`decimalnumber_product_small_neighbor`).
+- The preparation probes returned the operand representations, including
+  NaN as "NaN" in both representations. Each finite NaN neighbor
+  returned with inputs one and two unchanged. Their sums were 3,
+  differences -1 and 1, products 2, and quotients 0.5 and 2.
 
 ### Ended the process
 
-Source: the same oracle request. The default arithmetic behavior was
+Source: the same oracle requests. The default arithmetic behavior was
 left at the process's standing settings throughout.
 
 - Each of adding(_:), subtracting(_:), multiplying(by:) and dividing(by:)
@@ -1549,15 +1553,26 @@ left at the process's standing settings throughout.
   `decimalnumber_division_nonzero_neighbor` (divisor 1).
 - multiplying(by:) on an NSDecimalNumber receiver constructed from
   mantissa 1 and exponent 127 with an identically constructed argument
-  ended the process with NSDecimalNumberOverflowException. Precondition:
-  the product's magnitude must lie within the representable upper bound.
+  ended the process with NSDecimalNumberOverflowException.
   The discarded `decimalnumber_product_overflow` is bounded by
   `decimalnumber_overflow_operands_prepared`, the existing
-  `decimalnumber_product_large_neighbor` (argument 1), and
-  `decimalnumber_product_largest_power_neighbor` (argument 1e38, the
-  boundary power of ten inferred from the Decimal constants golden).
+  `decimalnumber_product_large_neighbor` (argument 1).
+- The follow-up request 001797636924880-186ec9cd also ended the process
+  with NSDecimalNumberOverflowException for multiplying(by:) on an
+  NSDecimalNumber receiver with mantissa 1 and exponent 127, with an
+  NSDecimalNumber argument of mantissa 1 and exponent 38. The mathematical
+  product 1e165 lies within the magnitude of Decimal.greatestFiniteMagnitude
+  recorded by Foundation/Decimal/constants_magnitudes. Magnitude alone
+  therefore gives an insufficient precondition. The fuzzer's bounded
+  literals keep operand and product exponents far from these extremes.
+  These observations give no exact general overflow precondition.
+  The discarded `decimalnumber_product_largest_power_neighbor`
+  is bounded by `decimalnumber_product_exponent_sum_prepared` (identical
+  operands, stopping before the call),
+  `decimalnumber_product_exponent_sum_127` (1e126 times 10), and
+  `decimalnumber_product_exponent_127_double` (1e127 times 2).
 
-The new preparation and neighbor probes await oracle results.
+The three exponent boundary probes await oracle results.
 
 The probes leave the default arithmetic behavior untouched. The fuzzer
 currently restricts decimal input to bounded base-ten literals and excludes
