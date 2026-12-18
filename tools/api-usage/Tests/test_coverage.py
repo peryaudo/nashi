@@ -345,6 +345,35 @@ sys.exit(module["main"]())
         ]))
         self.assertEqual(result["rowClasses"]["typeFallback"], dict(total=10, rows=[local]))
 
+    def test_missing_members_of_unavailable_types_are_excluded(self):
+        self.docs(symbol("Rect", "struct", availability={"iOS": None}),
+                  symbol("Rect", "typealias", availability={"iOS": None}),
+                  symbol("Value", "struct", compileProbe=None),
+                  symbol("Value", "typealias", availability={"iOS": None}),
+                  symbol("Unknown", "struct", availability={}, membersTranscribed=False))
+        self.usage({}, {"Rect.init(x:y:width:height:)": 200, "Value.init()": 10,
+                        "Unknown.member": 10})
+        result = self.cli("--complete", status=1)
+        rect = dict(name="Rect.init(x:y:width:height:)", kind="members", count=200)
+        value = dict(name="Value.init()", kind="members", count=10)
+        unknown = dict(name="Unknown.member", kind="members", count=10)
+        self.assertEqual((result["total"], result["top95Count"]), (20, 20))
+        self.assertEqual(result["top95"], [unknown, value])
+        self.assertEqual(result["rowClasses"]["unavailable"], dict(total=200, rows=[rect]))
+        self.assertEqual(result["rowClasses"]["typeFallback"], dict(total=10, rows=[value]))
+        self.assertEqual(result["rowClasses"]["noMemberEntry"], dict(total=10, rows=[unknown]))
+        self.assertEqual(result["unimplemented"], [
+            dict(unknown, gaps=[dict(area=None, reason="no api-docs entry")]),
+            dict(value, gaps=[dict(area="Kit/Main", reason="api-docs names no compile probe")]),
+        ])
+        self.assertEqual(self.cli("--complete", status=1, as_json=False).splitlines()[-6:], [
+            "Unavailable on iOS (excluded): 1 rows, 200 references",
+            "  200  Rect.init(x:y:width:height:) (members)",
+            "Judged by their type entries: 1 rows, 10 references", "  10  Value.init() (members)",
+            "Missing member entry without an eligible type fallback: 1 rows, 10 references",
+            "  10  Unknown.member (members)",
+        ])
+
     def test_missing_members_follow_their_type_verdict_only_with_eligible_entries(self):
         self.docs(symbol("Value", "struct"),
                   symbol("Value.Nested", "struct", compileProbe=None, membersTranscribed=True),

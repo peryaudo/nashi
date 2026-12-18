@@ -221,7 +221,11 @@ def report(root, module, tally, verdicts_path):
         if selected and all(entry["deprecated"] for entry in selected):
             classes["deprecatedOnly"].append(row)
         if receiver and not matches:
-            receiver_entries = relevant_entries(types.get(receiver, []))
+            receiver_types = types.get(receiver, [])
+            receiver_entries = relevant_entries(receiver_types)
+            if receiver_types and not receiver_entries:
+                classes["unavailable"].append(row)
+                continue
             if receiver_entries and all(entry["area"] in targets and entry.get("membersTranscribed") is not False
                                         for entry in receiver_entries):
                 selected = receiver_entries

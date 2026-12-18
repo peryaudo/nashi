@@ -109,8 +109,9 @@ written argument label in order. This accommodates omitted default arguments and
 closures. The tally does not resolve overloads or establish which parameters can be omitted, so
 coverage checks every candidate. Other names are checked as written.
 
-Rows with only explicitly unavailable iOS entries and member rows of aliases to types outside
-the module are excluded before the prefix is computed. The API-docs type index resolves alias
+Rows with only explicitly unavailable iOS entries, member rows without a matching entry whose
+receiver type has only explicitly unavailable iOS entries, and member rows of aliases to types
+outside the module are excluded before the prefix is computed. The API-docs type index resolves alias
 targets. The tool uses the SwiftSyntax-backed tally executable to parse type alias declarations.
 Missing iOS availability is treated as unspecified. When every iOS-available entry is deprecated,
 the row is judged by those entries. A member without a matching entry follows the verdict of its
