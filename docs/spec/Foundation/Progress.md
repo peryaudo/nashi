@@ -355,6 +355,10 @@ progress has a fraction of 1.0 (`compile_ProgressReporter_previous`).
   then record the typed getter, dictionary number and additional description.
   For the integer properties store a number outside Int's range through userInfo
   and record the getter or process result.
+- Count overflow when a pending portion is credited: set completedUnitCount to
+  Int64.max, then become current with a pending count of one and resign, or
+  attach a finished child for one unit. Record the resulting count or process
+  result. The implementation currently uses checked Swift integer addition.
 - Notification dependencies of the individual user-info keys (Q27): observe
   both descriptions while setting and removing a file operation, URL, file
   counts, rate and remaining time, recording prior and subsequent values.
@@ -473,3 +477,15 @@ are exercised by the repaired probes.
   run, including the string types, protocol, and subclass overrides.
 - Q33: `description_masked` establishes a tree description with parent address,
   portion, fraction to four places, and counts on each line.
+
+
+## Target checks
+
+The second `make build` completed with zero errors and zero warnings.
+`make conform FILTER=Foundation/Progress` judged 231/255 public probes passing
+and 10/10 regression cases passing. The 24 differences are the reflected
+private class names in the probes listed in `docs/known-gaps.md`; all their
+other records matched. The separate `Foundation/NSItemProvider` target run
+judged 234/236 public probes passing and 10/10 regression cases passing, with
+its two previously recorded payload traps (`activity_protocol_round_trip`
+and `attributed_protocol_round_trip`).
