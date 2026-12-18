@@ -344,31 +344,17 @@ progress has a fraction of 1.0 (`compile_ProgressReporter_previous`).
 - Texts of the descriptions in languages other than the simulator's. Inputs that would settle
   them: Q22 to Q24 with the app's language set to each one.
 - Behavior of the macOS-only members.
-- Fraction precision beyond the recorder's decimal values (Q3): record
-  `fractionCompleted.bitPattern` for a plain 1 of 3, for the same ratio
-  contributed through children with portions 3 and 7, and for the first two
-  intermediate values of a child with total Int64.max and portion Int64.max - 1.
-- Re-finishing a child after a rewind (Q4): complete, rewind to half, and finish
-  again, recording both parent counts and fraction after each step.
-- Whether the user-info number properties retain nonfinite values (Q19, Q24):
-  set estimatedTimeRemaining to NaN, positive infinity and negative infinity,
-  then record the typed getter, dictionary number and additional description.
-  For the integer properties store a number outside Int's range through userInfo
-  and record the getter or process result.
-- Count overflow when a pending portion is credited: set completedUnitCount to
-  Int64.max, then become current with a pending count of one and resign, or
-  attach a finished child for one unit. Record the resulting count or process
-  result. The implementation currently uses checked Swift integer addition.
-- Notification dependencies of the individual user-info keys (Q27): observe
-  both descriptions while setting and removing a file operation, URL, file
-  counts, rate and remaining time, recording prior and subsequent values.
-- Handler timing (Q13): the immediate observation after an asynchronous call
-  races delivery on an unrelated thread. The observed delivery thread and
-  eventual delivery can establish asynchronous behavior without fixing the
-  scheduling outcome of that observation.
-- The tree after a self or ancestor attachment returns (Q10): record counts and
-  fractions after the call and after advancing either object. The implementation
-  preserves an acyclic tree for now.
+- Exact transition between reduced rational arithmetic and the fixed-point
+  representation: vary the reduced weighted numerator and denominator around
+  the signed 64-bit limit, recording fraction bit patterns. The current
+  implementation uses that representation's limit as the transition.
+- Count overflow when a finished child is attached to a parent with
+  Int64.max completed units. Pending unit credit on resign wraps; child
+  completion uses the same addition.
+- The state and fraction of a self-child after advancing either object.
+  The oracle ended the process without pinpointing which operation did so.
+  The behavior of state propagation and description generation in a cyclic
+  graph has no public golden.
 
 ## Probe coverage
 
@@ -511,7 +497,7 @@ and `attributed_protocol_round_trip`).
   negative infinity. The getter has separate probes so its observations survive
   if formatting the value ends the process. Integer user-info conversion is
   queried above Int.max and below Int.min, and a completed Int64.max progress
-  receives an additional pending unit. These inputs require oracle verification.
+  receives an additional pending unit. The follow-up oracle answers these cases below.
 - Each file user-info key has its own description-observation probe. Prior and
   subsequent notifications from the two descriptions have separate logs with
   old/new values and values read from the object, on both insertion and removal.
@@ -538,3 +524,39 @@ and `attributed_protocol_round_trip`).
   probe reads counts and totals immediately after attachment, before any
   post-attachment fraction read or increment. A separate probe attaches a
   distinct child with pending 1 and records the full sequence.
+
+
+### Follow-up oracle answers
+
+- All repaired public type-membership and handler-delivery probes passed on the
+  target in the first follow-up run. The class-cluster identity checks and
+  scheduling-dependent immediate delivery checks have been superseded.
+- Q3: `plain_ratio_bit_patterns` records ordinary Double division for
+  bare counts. `weighted_ratio_bit_patterns` records the rounded results
+  of reduced rational sums (4/33, 58/231 and 86/231). In
+  `large_weighted_ratio_bit_patterns` the four recorded fractions equal the
+  sums of individually truncated weighted contributions on a grid of
+  2^-32. The exact transition to that representation is unspecified.
+- Q4: `finished_child_rewind_refinish` records completed count 4 and
+  fraction 0.4 at the first finish, count 4 and fraction 0.2 on rewind,
+  then count 8 and fraction 0.4 on re-finishing. Completion credits each
+  transition to finished.
+- Q10: `ancestor_child_counts` records feedback through the cycle: after
+  advancing the child its parent has fraction 0.020408 and the child has
+  fraction 0.102041; advancing the parent next gives 0.224490 and 0.122449.
+  `distinct_child_counts` gives 0.02 and 0.1, then 0.22 and 0.1, for an
+  acyclic counterpart. `self_child_counts` establishes that attachment
+  returns with both counts zero and both totals unchanged.
+- Q19: `range_fileCompletedCount_unsigned`, `range_fileTotalCount_unsigned`
+  and `range_throughput_unsigned` retain the UInt64.max dictionary number
+  and return -1 from the typed property. Their decimal-negative counterparts
+  retain -9223372036854775809 and return Int64.max. The three
+  `remaining_value_*` probes preserve the nonfinite values; the formatting
+  precondition is recorded above. `pending_count_overflow` wraps the count
+  from Int64.max to Int64.min and changes the fraction from one to zero.
+- Q27: `description_notifications_operation`, `description_notifications_total`
+  and `description_notifications_completed` report both descriptions on
+  insertion and removal, including unchanged text. `description_notifications_url`
+  reports only the main description. `description_notifications_rate` and
+  `description_notifications_time` report only the additional description.
+  The old and new values are captured on the mutating thread.

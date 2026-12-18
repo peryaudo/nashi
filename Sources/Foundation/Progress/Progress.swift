@@ -13,6 +13,109 @@ import FoundationEssentials
 import Dispatch
 internal import NashiRuntime
 
+// Exact reduced ratios preserve the rounding of the count and weighted-fraction
+// observations. The large weighted ratios use a 32-bit fractional grid when
+// their reduced numerator or denominator exceeds the signed count representation.
+private struct ProgressRatio: Sendable {
+    private let terms: (numerator: Int128, denominator: Int128)?
+    let value: Double
+    private let fixedPoint: Bool
+
+    init(_ numerator: Int128, _ denominator: Int128 = 1, fixedPoint: Bool = false) {
+        let divisor = Self.gcd(numerator, denominator)
+        let n = numerator / divisor
+        let d = denominator / divisor
+        terms = (n, d)
+        value = Double(n) / Double(d)
+        self.fixedPoint = fixedPoint
+    }
+
+    private init(approximate: Double) {
+        terms = nil
+        value = approximate
+        fixedPoint = true
+    }
+
+    private static func gcd(_ numerator: Int128, _ denominator: Int128) -> Int128 {
+        var a = denominator
+        var b = abs(numerator % denominator)
+        while b != 0 {
+            (a, b) = (b, a % b)
+        }
+        return a
+    }
+
+    static let zero = ProgressRatio(0)
+    static let one = ProgressRatio(1)
+
+    static func + (lhs: Self, rhs: Self) -> Self {
+        guard let l = lhs.terms, let r = rhs.terms else {
+            return Self(approximate: lhs.value + rhs.value)
+        }
+        let divisor = gcd(l.denominator, r.denominator)
+        let lScale = r.denominator / divisor
+        let rScale = l.denominator / divisor
+        let (left, leftOverflow) = l.numerator.multipliedReportingOverflow(by: lScale)
+        let (right, rightOverflow) = r.numerator.multipliedReportingOverflow(by: rScale)
+        let (numerator, sumOverflow) = left.addingReportingOverflow(right)
+        let (denominator, denominatorOverflow) = l.denominator.multipliedReportingOverflow(by: lScale)
+        if leftOverflow || rightOverflow || sumOverflow || denominatorOverflow {
+            return Self(approximate: lhs.value + rhs.value)
+        }
+        return Self(numerator, denominator, fixedPoint: lhs.fixedPoint || rhs.fixedPoint)
+    }
+
+    static func - (lhs: Self, rhs: Self) -> Self {
+        lhs + rhs.multiplied(by: Self(-1))
+    }
+
+    func multiplied(by other: Self) -> Self {
+        guard let l = terms, let r = other.terms else {
+            return Self(approximate: value * other.value)
+        }
+        let leftDivisor = Self.gcd(l.numerator, r.denominator)
+        let rightDivisor = Self.gcd(r.numerator, l.denominator)
+        let (n, nOverflow) = (l.numerator / leftDivisor).multipliedReportingOverflow(by: r.numerator / rightDivisor)
+        let (d, dOverflow) = (l.denominator / rightDivisor).multipliedReportingOverflow(by: r.denominator / leftDivisor)
+        if nOverflow || dOverflow {
+            return Self(approximate: value * other.value)
+        }
+        return Self(n, d, fixedPoint: fixedPoint || other.fixedPoint)
+    }
+
+    var clampedToUnit: Self {
+        if let terms {
+            if terms.numerator <= 0 { return .zero }
+            if terms.numerator >= terms.denominator { return .one }
+            return self
+        }
+        if value <= 0 { return .zero }
+        return value >= 1 ? .one : self
+    }
+
+    func fittingCountRange() -> Self {
+        if !fixedPoint, let terms,
+           Int64(exactly: terms.numerator) != nil,
+           Int64(exactly: terms.denominator) != nil {
+            return self
+        }
+        let denominator = Int128(1) << 32
+        if let terms, terms.numerator >= 0 {
+            let numerator = UInt128(terms.numerator).multipliedFullWidth(by: UInt128(denominator))
+            let divisor = UInt128(terms.denominator)
+            if numerator.high < divisor,
+               let truncated = Int128(exactly: divisor.dividingFullWidth(numerator).quotient) {
+                return Self(truncated, denominator, fixedPoint: true)
+            }
+        }
+        let scaled = (value * Double(denominator)).rounded(.towardZero)
+        if let numerator = Int128(exactly: scaled) {
+            return Self(numerator, denominator, fixedPoint: true)
+        }
+        return Self(approximate: scaled / Double(denominator))
+    }
+}
+
 @objc(NSProgress)
 open class Progress: NSObject, @unchecked Sendable {
     // https://developer.apple.com/documentation/foundation/progress/fileoperationkind-swift.struct
@@ -45,11 +148,10 @@ open class Progress: NSObject, @unchecked Sendable {
 
     private var total: Int64 = 0
     private var completed: Int64 = 0
-    private var partial: Double = 0
+    private var partial = ProgressRatio.zero
     private weak var parent: Progress?
     private var hasParent = false
     private var portion: Int64 = 0
-    private var credited = false
     private var children: [Progress] = []
     private var info: [ProgressUserInfoKey: Any] = [:]
     private var descriptionOverride: String?
@@ -111,7 +213,7 @@ open class Progress: NSObject, @unchecked Sendable {
         }
         Self.frame = frame.previous
         if !frame.claimed {
-            Self.treeLock.held { completedUnitCount += frame.pending }
+            Self.treeLock.held { completedUnitCount &+= frame.pending }
         }
     }
 
@@ -120,16 +222,11 @@ open class Progress: NSObject, @unchecked Sendable {
         Self.treeLock.lock()
         defer { Self.treeLock.unlock() }
         precondition(!child.hasParent)
-        var ancestor: Progress? = self
-        while let node = ancestor {
-            if node === child { return }
-            ancestor = node.parent
-        }
         child.hasParent = true
         child.parent = self
         child.portion = inUnitCount
         children.append(child)
-        childChanged(child, previous: 0)
+        childChanged(child, previous: .zero, wasFinished: false)
         if isCancelled { child.cancel() }
         if isPaused { child.pause() }
     }
@@ -148,15 +245,15 @@ open class Progress: NSObject, @unchecked Sendable {
 
     private static let descriptionKeys = ["localizedDescription", "localizedAdditionalDescription"]
 
-    private func updateCounts(total newTotal: Int64, completed newCompleted: Int64, partial newPartial: Double) {
-        let oldFraction = fractionCompleted
+    private func updateCounts(total newTotal: Int64, completed newCompleted: Int64, partial newPartial: ProgressRatio) {
+        let oldRatio = Self.fraction(total: total, completed: completed, partial: partial)
         let oldFinished = isFinished
         let oldIndeterminate = isIndeterminate
         let newIndeterminate = newTotal < 0 || newCompleted < 0 || (newTotal == 0 && newCompleted == 0)
-        let newFraction = Self.fraction(total: newTotal, completed: newCompleted, partial: newPartial)
+        let newRatio = Self.fraction(total: newTotal, completed: newCompleted, partial: newPartial)
         let newFinished = !newIndeterminate && newCompleted >= newTotal
         var keys: [String] = []
-        if oldFraction != newFraction { keys += ["fractionCompleted"] + Self.descriptionKeys }
+        if oldRatio.value != newRatio.value { keys += ["fractionCompleted"] + Self.descriptionKeys }
         if total != newTotal { keys += ["totalUnitCount"] + Self.descriptionKeys }
         if completed != newCompleted { keys += ["completedUnitCount"] + Self.descriptionKeys }
         if oldFinished != newFinished { keys.append("finished") }
@@ -166,21 +263,30 @@ open class Progress: NSObject, @unchecked Sendable {
             completed = newCompleted
             partial = newPartial
         }
-        if oldFraction != newFraction || oldFinished != newFinished {
-            parent?.childChanged(self, previous: oldFraction)
+        if oldRatio.value != newRatio.value || oldFinished != newFinished {
+            parent?.childChanged(self, previous: oldRatio, wasFinished: oldFinished)
         }
     }
 
-    private func childChanged(_ child: Progress, previous: Double) {
-        let portion = Double(child.portion)
-        let oldContribution = max(0, min(previous, 1) * portion)
-        let newContribution = max(0, min(child.fractionCompleted, 1) * portion)
+    private func contribution(_ ratio: ProgressRatio, portion: Int64) -> ProgressRatio {
+        guard portion > 0, ratio.value > 0 else { return .zero }
+        let units = ratio.clampedToUnit.multiplied(by: ProgressRatio(Int128(portion)))
+        guard total > 0 else { return units }
+        let normalized = units.multiplied(by: ProgressRatio(1, Int128(total))).fittingCountRange()
+        return normalized.multiplied(by: ProgressRatio(Int128(total)))
+    }
+
+    private func childChanged(_ child: Progress, previous: ProgressRatio, wasFinished: Bool) {
+        let oldContribution = contribution(previous, portion: child.portion)
+        let current = Self.fraction(total: child.total, completed: child.completed, partial: child.partial)
+        let newContribution = contribution(current, portion: child.portion)
+        let finishes = child.isFinished && !wasFinished
+        if oldContribution.value == newContribution.value && !finishes { return }
         var nextPartial = partial + newContribution - oldContribution
         var nextCompleted = completed
-        if child.isFinished && !child.credited {
-            child.credited = true
-            nextCompleted += child.portion
-            nextPartial -= newContribution
+        if finishes {
+            nextCompleted &+= child.portion
+            nextPartial = nextPartial - newContribution
             children.removeAll { $0 === child }
         }
         updateCounts(total: total, completed: nextCompleted, partial: nextPartial)
@@ -246,6 +352,7 @@ open class Progress: NSObject, @unchecked Sendable {
     }
 
     private static func remaining(_ time: Double) -> String? {
+        precondition(time.isFinite, "Progress remaining time must be finite")
         guard let seconds = Int64(exactly: time.rounded(.towardZero)) else { return nil }
         var rest = seconds
         var parts: [String] = []
@@ -353,15 +460,16 @@ open class Progress: NSObject, @unchecked Sendable {
         @objc(isIndeterminate) get { Self.treeLock.held { total < 0 || completed < 0 || (total == 0 && completed == 0) } }
     }
 
-    private static func fraction(total: Int64, completed: Int64, partial: Double) -> Double {
-        guard total >= 0, completed >= 0 else { return 0 }
-        if total == 0 { return completed > 0 ? 1 : 0 }
-        return max(0, (Double(completed) + partial) / Double(total))
+    private static func fraction(total: Int64, completed: Int64, partial: ProgressRatio) -> ProgressRatio {
+        guard total >= 0, completed >= 0 else { return .zero }
+        if total == 0 { return completed > 0 ? .one : .zero }
+        let result = (ProgressRatio(Int128(completed)) + partial).multiplied(by: ProgressRatio(1, Int128(total)))
+        return result.value > 0 ? result : .zero
     }
 
     @objc(fractionCompleted)
     open var fractionCompleted: Double {
-        Self.treeLock.held { Self.fraction(total: total, completed: completed, partial: partial) }
+        Self.treeLock.held { Self.fraction(total: total, completed: completed, partial: partial).value }
     }
 
     @objc(finished)
@@ -406,11 +514,11 @@ open class Progress: NSObject, @unchecked Sendable {
     open func setUserInfoObject(_ objectOrNil: Any?, forKey key: ProgressUserInfoKey) {
         let keys: [String]
         switch key {
-        case .fileOperationKindKey, .fileURLKey:
+        case .fileURLKey:
             keys = ["localizedDescription"]
-        case .fileTotalCountKey:
+        case .fileOperationKindKey, .fileTotalCountKey, .fileCompletedCountKey:
             keys = Self.descriptionKeys
-        case .fileCompletedCountKey, .throughputKey, .estimatedTimeRemainingKey:
+        case .throughputKey, .estimatedTimeRemainingKey:
             keys = ["localizedAdditionalDescription"]
         default:
             keys = []
@@ -458,23 +566,34 @@ open class Progress: NSObject, @unchecked Sendable {
         return nil
     }
 
+    private func integerInfo(_ key: ProgressUserInfoKey) -> Int? {
+        guard let number = number(key) else { return nil }
+        if let decimal = number as? NSDecimalNumber, decimal.decimalValue.isFinite {
+            let value = decimal.decimalValue
+            let magnitude = NSDecimalNumber(decimal: value.magnitude).uint64Value
+            let bits = value < 0 ? UInt64(0) &- magnitude : magnitude
+            return Int(truncatingIfNeeded: bits)
+        }
+        return number.intValue
+    }
+
     public var estimatedTimeRemaining: TimeInterval? {
         get { number(.estimatedTimeRemainingKey)?.doubleValue }
         set { setUserInfoObject(newValue.map { NSNumber(value: $0) }, forKey: .estimatedTimeRemainingKey) }
     }
 
     public var throughput: Int? {
-        get { number(.throughputKey)?.intValue }
+        get { integerInfo(.throughputKey) }
         set { setUserInfoObject(newValue.map { NSNumber(value: $0) }, forKey: .throughputKey) }
     }
 
     public var fileTotalCount: Int? {
-        get { number(.fileTotalCountKey)?.intValue }
+        get { integerInfo(.fileTotalCountKey) }
         set { setUserInfoObject(newValue.map { NSNumber(value: $0) }, forKey: .fileTotalCountKey) }
     }
 
     public var fileCompletedCount: Int? {
-        get { number(.fileCompletedCountKey)?.intValue }
+        get { integerInfo(.fileCompletedCountKey) }
         set { setUserInfoObject(newValue.map { NSNumber(value: $0) }, forKey: .fileCompletedCountKey) }
     }
 
