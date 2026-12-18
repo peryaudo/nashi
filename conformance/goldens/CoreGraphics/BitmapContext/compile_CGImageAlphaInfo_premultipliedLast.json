@@ -1,0 +1,13 @@
+{
+  "probe": "CoreGraphics/BitmapContext/compile_CGImageAlphaInfo_premultipliedLast",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "810f4ebcd6abfa111ff11169f30766669ed2c24cb86c788fca6b1870f03204cf"
+}

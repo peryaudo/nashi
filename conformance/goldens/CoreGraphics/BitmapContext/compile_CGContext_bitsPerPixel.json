@@ -1,0 +1,13 @@
+{
+  "probe": "CoreGraphics/BitmapContext/compile_CGContext_bitsPerPixel",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8fd36b322d32f98ca5c9628e75322914ffc50810356cd9ea6ffc2e278273aa8f"
+}

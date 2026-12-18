@@ -1,0 +1,19 @@
+{
+  "probe": "CoreGraphics/BitmapContext/empty_rect_array",
+  "records": [
+    {
+      "key": "pixels",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "288b531ed5558d0b4758a20e14606a2cfb2479bcde07aceb6862f8ff08cea351"
+}

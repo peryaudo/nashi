@@ -1,0 +1,13 @@
+{
+  "probe": "CoreGraphics/BitmapContext/compile_conformances_CGMutablePath",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d31b805523a094e0830e1e5869d75c619a6b1281961a4eb8af5980713e06a572"
+}

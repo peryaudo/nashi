@@ -1,0 +1,13 @@
+{
+  "probe": "CoreGraphics/BitmapContext/compile_CGContext_colorSpace",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2749be34f70fdbfedfc3c34aa519999b3b5c039a6f0c3d67b642e9c8366f8664"
+}

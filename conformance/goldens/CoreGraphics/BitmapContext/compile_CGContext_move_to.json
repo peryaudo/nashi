@@ -1,0 +1,13 @@
+{
+  "probe": "CoreGraphics/BitmapContext/compile_CGContext_move_to",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c84287930e23b59485c4b0cd8cd5c54405a31a9710ca0826c64ae7b8e8a802a4"
+}

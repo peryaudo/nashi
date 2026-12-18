@@ -1,0 +1,19 @@
+{
+  "probe": "CoreGraphics/BitmapContext/copy_blend",
+  "records": [
+    {
+      "key": "pixels",
+      "kind": "sample",
+      "value": [
+        [1.0, 0.25098, 0.0, 1.0],
+        [1.0, 0.25098, 0.0, 1.0],
+        [0.0, 0.12549, 0.501961, 0.501961],
+        [1.0, 0.25098, 0.0, 1.0],
+        [1.0, 0.25098, 0.0, 1.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "337d535fd2f64740ce45775fd8e1d8e944a395c3149dda436ed7cbc4867762d8"
+}

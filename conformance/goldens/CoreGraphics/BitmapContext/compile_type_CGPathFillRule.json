@@ -1,0 +1,13 @@
+{
+  "probe": "CoreGraphics/BitmapContext/compile_type_CGPathFillRule",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "95a9ae667ff279a3336d6ca2852a5d9d21bbe4892d86c66320f5a40fc60af78e"
+}

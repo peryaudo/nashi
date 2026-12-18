@@ -1,0 +1,19 @@
+{
+  "probe": "CoreGraphics/BitmapContext/orchard_harvest_basket",
+  "records": [
+    {
+      "key": "pixels",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.25098, 1.0, 0.501961, 1.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4b48a627ed6f5f2b89cb8a2168f8195c674002c4d9c50568690c06e2ef892a6d"
+}

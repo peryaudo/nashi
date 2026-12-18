@@ -1,0 +1,13 @@
+{
+  "probe": "CoreGraphics/BitmapContext/compile_CGContext_setFillColor_gray_alpha",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0d7be12089dfc39fbfd1a0ce9a4d35556437c0bede29bf1a4eaed721804d12f6"
+}

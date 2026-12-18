@@ -1,0 +1,13 @@
+{
+  "probe": "CoreGraphics/BitmapContext/compile_conforms_CGBitmapInfo_CustomReflectable",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4c624bd95f61535bbee9f57e5cf6817c2fa0037f64f96e31bdf8640b9e8066a7"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "CoreGraphics/BitmapContext/create_gray_space",
+  "records": [
+    {
+      "key": "created",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8527d94acd30daa075609c58476ade582ba28244645c10b8e70774363ce4633a"
+}

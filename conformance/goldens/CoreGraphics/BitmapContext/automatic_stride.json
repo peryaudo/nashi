@@ -1,0 +1,83 @@
+{
+  "probe": "CoreGraphics/BitmapContext/automatic_stride",
+  "records": [
+    {
+      "key": "width_1",
+      "kind": "value",
+      "value": [1, 20, 32, 32, 8, 1, 1]
+    },
+    {
+      "key": "space_1",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "data_1",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "width_10",
+      "kind": "value",
+      "value": [10, 20, 64, 32, 8, 1, 1]
+    },
+    {
+      "key": "space_10",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "data_10",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "width_16",
+      "kind": "value",
+      "value": [16, 20, 64, 32, 8, 1, 1]
+    },
+    {
+      "key": "space_16",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "data_16",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "width_17",
+      "kind": "value",
+      "value": [17, 20, 96, 32, 8, 1, 1]
+    },
+    {
+      "key": "space_17",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "data_17",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "width_100",
+      "kind": "value",
+      "value": [100, 20, 416, 32, 8, 1, 1]
+    },
+    {
+      "key": "space_100",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "data_100",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9402a1a6f65a218e2f4af2f1f857450452753f1ab9551353abb6024a3fc8ad68"
+}

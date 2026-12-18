@@ -1,0 +1,19 @@
+{
+  "probe": "CoreGraphics/BitmapContext/quiet_valley_breeze",
+  "records": [
+    {
+      "key": "pixels",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.25098, 1.0, 0.501961, 1.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "87195c3fe632edc05c4cbb95136d74135b8f30f8f31f1bbea60b080bfb5a4c92"
+}

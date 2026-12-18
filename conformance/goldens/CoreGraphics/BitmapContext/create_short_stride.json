@@ -1,0 +1,13 @@
+{
+  "probe": "CoreGraphics/BitmapContext/create_short_stride",
+  "records": [
+    {
+      "key": "created",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "62ca214bf3c621f5c315997bdf806b604de34ab2010e3f17cb13cf9cb644b53b"
+}

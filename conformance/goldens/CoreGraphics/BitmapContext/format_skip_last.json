@@ -1,0 +1,17 @@
+{
+  "probe": "CoreGraphics/BitmapContext/format_skip_last",
+  "records": [
+    {
+      "key": "pixels",
+      "kind": "sample",
+      "value": [
+        [0.25098, 0.501961, 1.0, 1.0],
+        [0.501961, 0.12549, 0.25098, 0.501961],
+        [0.0, 0.0, 0.0, 0.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8fe051510cb9fcbea948605d35c5f5a61de0ce11746c556794213b1080d481a6"
+}

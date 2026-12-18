@@ -1,0 +1,13 @@
+{
+  "probe": "CoreGraphics/BitmapContext/compile_CGContext_boundingBoxOfClipPath",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5fe2472923f1cc70f1dfc3c2899a8d14f6ff02054b17428dfd362d112bd731be"
+}

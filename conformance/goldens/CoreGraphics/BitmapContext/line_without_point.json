@@ -1,0 +1,19 @@
+{
+  "probe": "CoreGraphics/BitmapContext/line_without_point",
+  "records": [
+    {
+      "key": "pixels",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e6eb3b6ec614d6ecef759ee7ebb32c84755dbe16584d876280ecee7267c7c134"
+}

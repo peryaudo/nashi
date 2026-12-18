@@ -1,0 +1,19 @@
+{
+  "probe": "CoreGraphics/BitmapContext/scale",
+  "records": [
+    {
+      "key": "pixels",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [1.0, 0.25098, 0.0, 1.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "513de6c393ed19a81aa119e5659fe9e75b9345d8b1daf1f70e6570867452c162"
+}

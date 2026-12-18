@@ -1,0 +1,19 @@
+{
+  "probe": "CoreGraphics/BitmapContext/copper_kettle_song",
+  "records": [
+    {
+      "key": "pixels",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.25098, 1.0, 0.501961, 1.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "12f010db9a93ad1e7f241622a38d3a7a572a9b91e18d0dab49ce43bba3a6a24b"
+}

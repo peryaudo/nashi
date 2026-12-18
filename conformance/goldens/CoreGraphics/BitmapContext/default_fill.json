@@ -1,0 +1,19 @@
+{
+  "probe": "CoreGraphics/BitmapContext/default_fill",
+  "records": [
+    {
+      "key": "pixels",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 1.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f2e6cc110e1e2c044e7e4fe3be9ec5254415a85b7422ff12f6eb2c515d612228"
+}

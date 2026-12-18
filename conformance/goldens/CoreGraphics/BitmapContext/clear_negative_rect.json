@@ -1,0 +1,19 @@
+{
+  "probe": "CoreGraphics/BitmapContext/clear_negative_rect",
+  "records": [
+    {
+      "key": "pixels",
+      "kind": "sample",
+      "value": [
+        [1.0, 0.25098, 0.0, 1.0],
+        [1.0, 0.25098, 0.0, 1.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [1.0, 0.25098, 0.0, 1.0],
+        [1.0, 0.25098, 0.0, 1.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6ccd610e1b586e6814019ecb4247299d78201b0853103c7db27ec4d8c145cf08"
+}

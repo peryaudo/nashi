@@ -1,0 +1,19 @@
+{
+  "probe": "CoreGraphics/BitmapContext/rect_path_init",
+  "records": [
+    {
+      "key": "pixels",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.501961, 0.74902, 1.0, 1.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "677f3b53bc32f6a2d08e5dd271417a6b132aa52cf1cef09b25b1265470e42ac8"
+}

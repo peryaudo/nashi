@@ -1,0 +1,19 @@
+{
+  "probe": "CoreGraphics/BitmapContext/marble_river_pebbles",
+  "records": [
+    {
+      "key": "pixels",
+      "kind": "sample",
+      "value": [
+        [0.623529, 0.25098, 0.313725, 1.0],
+        [0.623529, 0.25098, 0.313725, 1.0],
+        [0.686275, 0.031373, 0.188235, 0.87451],
+        [0.560784, 0.0, 0.188235, 0.74902],
+        [0.560784, 0.0, 0.188235, 0.74902]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "390e140f386d0da797ccff4db6c4de8210d10b6ccccbb0b8d75e8229d8a76b96"
+}

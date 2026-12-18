@@ -1,0 +1,19 @@
+{
+  "probe": "CoreGraphics/BitmapContext/nested_rect_winding",
+  "records": [
+    {
+      "key": "pixels",
+      "kind": "sample",
+      "value": [
+        [1.0, 0.25098, 0.0, 1.0],
+        [1.0, 0.25098, 0.0, 1.0],
+        [1.0, 0.25098, 0.0, 1.0],
+        [1.0, 0.25098, 0.0, 1.0],
+        [1.0, 0.25098, 0.0, 1.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6c642848709960b26fe4d84409fc08c6f4f2e283acc2e5b5939b91c0f952e8ab"
+}

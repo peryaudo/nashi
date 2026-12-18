@@ -1,0 +1,13 @@
+{
+  "probe": "CoreGraphics/BitmapContext/create_negative_width",
+  "records": [
+    {
+      "key": "created",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "951fdde12db27c095526b0635a46b30366732fd63b66b56ea520ae734d74153f"
+}

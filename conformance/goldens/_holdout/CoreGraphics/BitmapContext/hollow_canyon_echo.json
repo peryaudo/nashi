@@ -1,0 +1,19 @@
+{
+  "probe": "CoreGraphics/BitmapContext/hollow_canyon_echo",
+  "records": [
+    {
+      "key": "pixels",
+      "kind": "sample",
+      "value": [
+        [0.25098, 1.0, 0.501961, 1.0],
+        [0.25098, 1.0, 0.501961, 1.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.25098, 1.0, 0.501961, 1.0],
+        [0.25098, 1.0, 0.501961, 1.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1f8d96d4ab92ecda6759080fc279d92ae88efb3b196d1784e712d05f5bd16f1f"
+}

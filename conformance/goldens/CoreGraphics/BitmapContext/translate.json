@@ -1,0 +1,19 @@
+{
+  "probe": "CoreGraphics/BitmapContext/translate",
+  "records": [
+    {
+      "key": "pixels",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [1.0, 0.25098, 0.0, 1.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3c1380286a4e46f753b1fd97a0b6b3e98ee6ac03ccaa514aa6a4a6da8ca8739f"
+}

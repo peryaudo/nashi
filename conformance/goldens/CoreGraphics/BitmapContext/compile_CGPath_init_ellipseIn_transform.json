@@ -1,0 +1,13 @@
+{
+  "probe": "CoreGraphics/BitmapContext/compile_CGPath_init_ellipseIn_transform",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c62f2ff593c5e36f45f0e0e92de41b11e02796aae7e5d19c2cbcd65ca5e1836b"
+}

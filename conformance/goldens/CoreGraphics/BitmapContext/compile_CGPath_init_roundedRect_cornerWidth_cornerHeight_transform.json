@@ -1,0 +1,13 @@
+{
+  "probe": "CoreGraphics/BitmapContext/compile_CGPath_init_roundedRect_cornerWidth_cornerHeight_transform",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "17d5349ead7f86ccc0b548f491715f333f0ae670e901996f3f58767bf71a86a0"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "CoreGraphics/BitmapContext/create_zero_width",
+  "records": [
+    {
+      "key": "created",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "dd1078159f8c8c6764a208348e0f9930b63247a3446dd6b9e6242d3f7332248c"
+}

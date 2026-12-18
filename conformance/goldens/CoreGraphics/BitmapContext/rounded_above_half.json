@@ -1,0 +1,19 @@
+{
+  "probe": "CoreGraphics/BitmapContext/rounded_above_half",
+  "records": [
+    {
+      "key": "pixels",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [1.0, 0.25098, 0.0, 1.0],
+        [1.0, 0.25098, 0.0, 1.0],
+        [0.0, 0.0, 0.0, 0.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6102065279028b85bfb13bbc2c8ea9fcef99c4ab76a995f7119886671772a284"
+}

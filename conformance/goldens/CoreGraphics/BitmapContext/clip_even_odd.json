@@ -1,0 +1,19 @@
+{
+  "probe": "CoreGraphics/BitmapContext/clip_even_odd",
+  "records": [
+    {
+      "key": "pixels",
+      "kind": "sample",
+      "value": [
+        [0.501961, 0.74902, 1.0, 1.0],
+        [0.501961, 0.74902, 1.0, 1.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.501961, 0.74902, 1.0, 1.0],
+        [0.501961, 0.74902, 1.0, 1.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f06477909683546185fd463245602652e870cb1ff5c5832ff2e13bdb1f651fe8"
+}

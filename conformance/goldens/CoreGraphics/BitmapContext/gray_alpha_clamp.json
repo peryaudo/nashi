@@ -1,0 +1,19 @@
+{
+  "probe": "CoreGraphics/BitmapContext/gray_alpha_clamp",
+  "records": [
+    {
+      "key": "pixels",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.0, 0.0, 1.0],
+        [0.0, 0.0, 0.0, 1.0],
+        [0.501961, 0.501961, 0.501961, 0.501961],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fb44bd35d3af094499c34a1c8065485798d4031c6162168806ba7f7832f7f7d4"
+}

@@ -1,0 +1,24 @@
+{
+  "probe": "CoreGraphics/BitmapContext/clip_discards_path",
+  "records": [
+    {
+      "key": "pathEmpty",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "pixels",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.501961, 0.74902, 1.0, 1.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ae86e9e756b72cae9fe85b1843e69b95ab905f104fb1e1836edd64aa66a7cb6b"
+}

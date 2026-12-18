@@ -1,0 +1,19 @@
+{
+  "probe": "CoreGraphics/BitmapContext/path_fixed_at_add",
+  "records": [
+    {
+      "key": "pixels",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [1.0, 0.25098, 0.0, 1.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "91e2b5f9a5643e5db8eb7a4563807ba223b7f1f59c474f949d6b0790bc73360c"
+}

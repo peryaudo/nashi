@@ -1,0 +1,19 @@
+{
+  "probe": "CoreGraphics/BitmapContext/rounded_mutable",
+  "records": [
+    {
+      "key": "pixels",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [1.0, 0.25098, 0.0, 1.0],
+        [1.0, 0.25098, 0.0, 1.0],
+        [0.0, 0.0, 0.0, 0.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cc6a6e2d43df46a8c9a0536d680b3ae2fef70adfeab12dcd30b67f4b75adb542"
+}

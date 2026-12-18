@@ -1,0 +1,13 @@
+{
+  "probe": "CoreGraphics/BitmapContext/compile_CGContext_scaleBy_x_y",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6d8aac6a2453b7c5a264158e98b36d5ecb7dce4652b0670c0d1c06107c3dad21"
+}

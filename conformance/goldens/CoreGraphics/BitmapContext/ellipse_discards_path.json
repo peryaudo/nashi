@@ -1,0 +1,24 @@
+{
+  "probe": "CoreGraphics/BitmapContext/ellipse_discards_path",
+  "records": [
+    {
+      "key": "pathEmpty",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "pixels",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.501961, 0.74902, 1.0, 1.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f48ec194595cf1b73d588142d317c7c54d8029497bb0969bbfba731eac0a28da"
+}

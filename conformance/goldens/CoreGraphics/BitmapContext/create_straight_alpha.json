@@ -1,0 +1,13 @@
+{
+  "probe": "CoreGraphics/BitmapContext/create_straight_alpha",
+  "records": [
+    {
+      "key": "created",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e42e070f1d326b753c1764ab6674c783b62860f8df3de80f811d499ce225f4f0"
+}

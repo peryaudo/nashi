@@ -1,0 +1,24 @@
+{
+  "probe": "CoreGraphics/BitmapContext/empty_fill_path",
+  "records": [
+    {
+      "key": "pathEmpty",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "pixels",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "875a94a47dc7a08d35e64ad368a6c8d5691432d60196fde19bbf1872c731aa08"
+}

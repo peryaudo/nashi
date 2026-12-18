@@ -1,0 +1,19 @@
+{
+  "probe": "CoreGraphics/BitmapContext/rounded_unequal",
+  "records": [
+    {
+      "key": "pixels",
+      "kind": "sample",
+      "value": [
+        [1.0, 0.25098, 0.0, 1.0],
+        [1.0, 0.25098, 0.0, 1.0],
+        [1.0, 0.25098, 0.0, 1.0],
+        [1.0, 0.25098, 0.0, 1.0],
+        [0.0, 0.0, 0.0, 0.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7d87caf82982d6781dd6d24ddba3e1a3792d0ee424a18b404e433b73b1b5833c"
+}

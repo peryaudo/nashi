@@ -1,0 +1,13 @@
+{
+  "probe": "CoreGraphics/BitmapContext/create_zero_height",
+  "records": [
+    {
+      "key": "created",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "84e02cf1524770b15ed0713a398e0c258d16ca98701ddf6355c52fd7a28b3743"
+}

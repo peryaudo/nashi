@@ -1,0 +1,13 @@
+{
+  "probe": "CoreGraphics/BitmapContext/create_odd_stride",
+  "records": [
+    {
+      "key": "created",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7009fb7ae2d63b68f576d47311fc97a6c828760495f89ec94cbb3f2693bdb405"
+}

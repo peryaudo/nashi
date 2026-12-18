@@ -1,0 +1,19 @@
+{
+  "probe": "CoreGraphics/BitmapContext/morning_cloud_bank",
+  "records": [
+    {
+      "key": "pixels",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.25098, 1.0, 0.501961, 1.0],
+        [0.25098, 1.0, 0.501961, 1.0],
+        [0.0, 0.0, 0.0, 0.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "02ba05d61f260a50ef72f9fe2fddedb9618d1650455342ff4f8b7e6ab5ea6b83"
+}

@@ -1,0 +1,24 @@
+{
+  "probe": "CoreGraphics/BitmapContext/willow_pond_ripple",
+  "records": [
+    {
+      "key": "pathEmpty",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "pixels",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.25098, 1.0, 0.501961, 1.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "918609fc721db80279df8ab6bdc5e227d71a191da1be630e88541cb55f637522"
+}

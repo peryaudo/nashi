@@ -1,0 +1,13 @@
+{
+  "probe": "CoreGraphics/BitmapContext/compile_conforms_CGImageAlphaInfo_CaseIterable",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "453b40c4f3774a6436fef791b7cb0ae61ac389722773a5b5f683b901cfb39021"
+}

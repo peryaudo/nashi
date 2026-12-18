@@ -1,0 +1,13 @@
+{
+  "probe": "CoreGraphics/BitmapContext/compile_CGBitmapInfo_byteOrder32Big",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8b71c04cd2a38e02fba64a8a8847b16ac76c15dbf5c2f55f4391dc4f8d163c1e"
+}

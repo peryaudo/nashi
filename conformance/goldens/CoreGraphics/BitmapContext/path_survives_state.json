@@ -1,0 +1,29 @@
+{
+  "probe": "CoreGraphics/BitmapContext/path_survives_state",
+  "records": [
+    {
+      "key": "beforeFill",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "afterFill",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "pixels",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [1.0, 0.25098, 0.0, 1.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4998bc6f4ec5c5f1ac8f671e51be9c513a55cfd558f15e2a5538938b50c14359"
+}

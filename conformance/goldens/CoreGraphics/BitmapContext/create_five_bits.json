@@ -1,0 +1,13 @@
+{
+  "probe": "CoreGraphics/BitmapContext/create_five_bits",
+  "records": [
+    {
+      "key": "created",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "49074bb62ae74a5faa318a29f9a4d4a940303c3d57b19a252ecff5a9e3167119"
+}

@@ -1,0 +1,19 @@
+{
+  "probe": "CoreGraphics/BitmapContext/mirror",
+  "records": [
+    {
+      "key": "pixels",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [1.0, 0.25098, 0.0, 1.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "617f2945f30896f7217939e61f74a2ab345116df8014cd8fb0f4af7295e412d9"
+}

@@ -1,0 +1,17 @@
+{
+  "probe": "CoreGraphics/BitmapContext/format_first",
+  "records": [
+    {
+      "key": "pixels",
+      "kind": "sample",
+      "value": [
+        [1.0, 0.25098, 0.501961, 1.0],
+        [0.501961, 0.501961, 0.12549, 0.25098],
+        [0.0, 0.0, 0.0, 0.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d847861c2eb187e355d522471d6b952d372624567aa1f62f55e5c2135a7c1e1e"
+}

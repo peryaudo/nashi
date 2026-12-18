@@ -1,0 +1,19 @@
+{
+  "probe": "CoreGraphics/BitmapContext/silver_lantern_glow",
+  "records": [
+    {
+      "key": "pixels",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.282353, 0.0, 0.094118, 0.376471],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3bfb7cca4a55cdbb93aed447a4cc4b0ce2fcbee30eb1fb08e1c64bd39d2c44e9"
+}

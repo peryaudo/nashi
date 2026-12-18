@@ -1,0 +1,19 @@
+{
+  "probe": "CoreGraphics/BitmapContext/alpha_replacement",
+  "records": [
+    {
+      "key": "pixels",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.501961, 0.12549, 0.0, 0.501961],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a08dc569de0f920042f24303a08da37917e3605a14824e953e28405798f36146"
+}

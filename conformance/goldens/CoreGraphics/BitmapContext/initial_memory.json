@@ -1,0 +1,19 @@
+{
+  "probe": "CoreGraphics/BitmapContext/initial_memory",
+  "records": [
+    {
+      "key": "pixels",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cff7ec85e1d5ed3e4272a260fb852c4cbeae3beaf2b7466d451e25d995be2604"
+}

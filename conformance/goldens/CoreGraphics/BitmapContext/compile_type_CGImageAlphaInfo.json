@@ -1,0 +1,13 @@
+{
+  "probe": "CoreGraphics/BitmapContext/compile_type_CGImageAlphaInfo",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1eb56bca35c20c6c2d5e968cc3574ea8caa37a9e97b0086ad3ecbdb242d96214"
+}

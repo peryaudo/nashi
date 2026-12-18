@@ -1,0 +1,13 @@
+{
+  "probe": "CoreGraphics/BitmapContext/compile_CGPathFillRule_evenOdd",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b1aac125aa2df5d7a4890e2f60f0a57f74eb4b6ad14a49ac96f9ce7d6a3f2184"
+}

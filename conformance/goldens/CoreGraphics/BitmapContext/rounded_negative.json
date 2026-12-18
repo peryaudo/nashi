@@ -1,0 +1,19 @@
+{
+  "probe": "CoreGraphics/BitmapContext/rounded_negative",
+  "records": [
+    {
+      "key": "pixels",
+      "kind": "sample",
+      "value": [
+        [1.0, 0.25098, 0.0, 1.0],
+        [1.0, 0.25098, 0.0, 1.0],
+        [1.0, 0.25098, 0.0, 1.0],
+        [1.0, 0.25098, 0.0, 1.0],
+        [0.0, 0.0, 0.0, 0.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ee6ee24b3298b1f82cbd5b75e5fb53d37bb158e1ce0f5345a62568c876f6a00d"
+}

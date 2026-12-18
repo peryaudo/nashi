@@ -1,0 +1,19 @@
+{
+  "probe": "CoreGraphics/BitmapContext/overlapping_rects",
+  "records": [
+    {
+      "key": "pixels",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.12549, 0.501961, 0.501961],
+        [0.0, 0.12549, 0.501961, 0.501961],
+        [0.0, 0.12549, 0.501961, 0.501961],
+        [0.0, 0.12549, 0.501961, 0.501961],
+        [0.0, 0.12549, 0.501961, 0.501961]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "06d7a7688e18dbb5cfc70ecabb0a992777678342807f52189366c4a475d6ae1d"
+}

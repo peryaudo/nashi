@@ -1,0 +1,19 @@
+{
+  "probe": "CoreGraphics/BitmapContext/alpha_product",
+  "records": [
+    {
+      "key": "pixels",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.062745, 0.25098, 0.25098],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "497382608d56ca544ae3876ffda8554b6ae666fee23fd1bafa2390e81ba2d47b"
+}

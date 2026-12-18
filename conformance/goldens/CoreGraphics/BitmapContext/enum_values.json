@@ -1,0 +1,43 @@
+{
+  "probe": "CoreGraphics/BitmapContext/enum_values",
+  "records": [
+    {
+      "key": "alpha",
+      "kind": "value",
+      "value": [1, 2, 5, 3]
+    },
+    {
+      "key": "roundTrip",
+      "kind": "value",
+      "value": [true, true, true, true]
+    },
+    {
+      "key": "invalid",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "order",
+      "kind": "value",
+      "value": 16384
+    },
+    {
+      "key": "bitmapRoundTrip",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "blend",
+      "kind": "value",
+      "value": [0, 17]
+    },
+    {
+      "key": "rule",
+      "kind": "value",
+      "value": [0, 1]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0f7c417f09bf414ca4c703edfad52964b87a5291592d2e1d219a2f5e5ed80a6f"
+}

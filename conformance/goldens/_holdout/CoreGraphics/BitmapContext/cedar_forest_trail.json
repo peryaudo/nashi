@@ -1,0 +1,19 @@
+{
+  "probe": "CoreGraphics/BitmapContext/cedar_forest_trail",
+  "records": [
+    {
+      "key": "pixels",
+      "kind": "sample",
+      "value": [
+        [0.25098, 1.0, 0.501961, 1.0],
+        [0.25098, 1.0, 0.501961, 1.0],
+        [0.560784, 0.0, 0.188235, 0.74902],
+        [0.25098, 1.0, 0.501961, 1.0],
+        [0.25098, 1.0, 0.501961, 1.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b282b964bc994e16d461ff7dd82cc9c3e5d2fc3aa2ed85f13850b86f1158f816"
+}

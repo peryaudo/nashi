@@ -1,0 +1,13 @@
+{
+  "probe": "CoreGraphics/BitmapContext/compile_CGBlendMode_copy",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a98e38cc5a353951fbabece4a6ecb53e740dd7b6a4f9d4e6983809a1151e0bed"
+}

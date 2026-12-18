@@ -1,0 +1,13 @@
+{
+  "probe": "CoreGraphics/BitmapContext/compile_CGMutablePath_addEllipse_in_transform",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "feaab33cb9834a5f1f9e19cf4e4c28c18831df5c80ffa936c61bd84136687f00"
+}

@@ -1,0 +1,31 @@
+{
+  "probe": "CoreGraphics/BitmapContext/caller_memory",
+  "records": [
+    {
+      "key": "samePointer",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "stride",
+      "kind": "value",
+      "value": 96
+    },
+    {
+      "key": "before",
+      "kind": "sample",
+      "value": [0.12549, 0.25098, 0.376471, 1.0]
+    },
+    {
+      "key": "after",
+      "kind": "sample",
+      "value": [
+        [0.564706, 0.12549, 0.188235, 1.0],
+        [0.12549, 0.25098, 0.376471, 1.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3dee84d7d89911b0d48a35f83a5d98abdb76d30163a43406dd828f24a566445f"
+}

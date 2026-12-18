@@ -1,0 +1,19 @@
+{
+  "probe": "CoreGraphics/BitmapContext/color_device_to_srgb",
+  "records": [
+    {
+      "key": "pixels",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.141176, 0.34902, 0.560784, 0.701961],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "388c1757d814f7399e3916a6aacaa6a1b185605b8e992a6fe46a70a6d66723fe"
+}
