@@ -207,6 +207,7 @@ The operating system constants that `operatingSystem()` answers with
 - `performActivity(options:reason:using:)` runs the block synchronously as an activity that ends
   when the block returns.
 - `performExpiringActivity(withReason:using:)` queues the block on a concurrent queue and returns.
+  The documentation does not specify the relative order of block entry and the method's return.
   In the background it tries to take a task assertion: if it gets one, the block runs with
   `false`; if it cannot, or the time runs out, the block runs with `true`. A block still running
   when the process is to be suspended is called a second time with `true`.
