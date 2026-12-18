@@ -809,12 +809,63 @@ separately from the child's current completion state.
 `compile_Progress_finishedChildSameCount` establishes that assigning the same completed
 count twice to an already finished child leaves the parent unchanged. With parent total 10,
 completed 1, pending 4, and child total 4, both assignments of child completed count 4
-produce parent completed count 5 and fraction 0.5. Together with the second-completion
-observation, this confirms the transition-based credit rule for the sampled assignments.
+produce parent completed count 5 and fraction 0.5. This establishes no extra credit for an
+unchanged fraction. It does not distinguish a credit on every changed finished fraction from
+credit requiring an incomplete-to-complete transition.
 
-Not probed: negative pending units, addition overflowing the Int64 count domain, and the precision of
-weighted fraction comparisons immediately below one at the Int64 limits remain for the full
-Progress area. All observed current scopes are balanced. An unmatched or wrong-receiver `resignCurrent()`
+### Unspecified parent-child interactions
+
+The following new public probes await oracle answers. Each records the parent's total,
+completed count, fraction, and indeterminate flag; the probes with children also record
+child state. The same member references above document the counts, weighted fraction and
+current scope. Apple's official OSS `Progress.swift` (`_updateFractionCompleted`, `_updateChild`)
+provides another possible rule for finished fractions: a changed child fraction propagates to
+its parent, and the pending units are credited when the new fraction is finished. The simulator
+observations above establish continued propagation after completion, but do not settle the
+finished-to-finished case.
+
+- `compile_Progress_finishedChildCountIncreases` and
+  `compile_Progress_finishedChildTotalDecreases`: parent total 10, completed 1, pending 4,
+  child total 4 and completed 4. In the first probe increase child completed count to 5;
+  in the second reduce child total to 3. Observe whether the parent's completed count rises
+  again when the child remains finished at a different fraction.
+- `compile_Progress_grandchildFinishesTwice`: parent total 10, completed 1, pending 4, middle
+  total 4 with pending 4, grandchild total 4. Complete the grandchild, reduce its completed
+  count to 2, and complete it again. Record all three objects at each stage to distinguish
+  recursive credit and fraction propagation from propagation terminating at the middle object.
+- `compile_Progress_parentCompletedCountAfterCredit` and
+  `compile_Progress_parentTotalCountAfterCredit`: parent total 10, completed 1, pending 4,
+  child total 4 and completed 4. Assign parent completed count 2 or total 20 respectively,
+  then reduce child completed count to 2. Determine whether the assignment replaces existing
+  credit accounting or changes only the assigned count, and how later child work contributes.
+- `compile_Progress_parentCompletedCountWhilePartial` and
+  `compile_Progress_parentTotalCountWhilePartial`: the same setup with child completed count 2
+  instead of 4. Assign parent completed count 2 or total 20, then finish the child. Determine
+  whether the partially completed child retains its contribution and whether finishing credits
+  the parent based on the new counts.
+- `compile_Progress_negativeParentPartialChild`, `compile_Progress_zeroTotalParentPartialChild`,
+  and `compile_Progress_zeroTotalPositiveParentPartialChild`: parent (total, completed) of
+  (10, -2), (0, 0), and (0, 1), respectively, with pending 4 and child total 4, completed 2.
+  Determine whether the parent's own indeterminate counts suppress the child's fraction or
+  whether the accumulated child fraction influences the parent's fraction and flag; also
+  distinguish behavior at zero total with zero and positive completed counts.
+- `compile_Progress_childBecomesIndeterminate`: parent total 10, completed 1, pending 4,
+  child total 4. Reduce child completed count from 2 to -1. Determine whether the previous
+  weighted partial contribution remains, vanishes, or makes the parent's fraction indeterminate.
+- `compile_Progress_zeroPendingWithChild`, `compile_Progress_negativePendingWithChild`,
+  `compile_Progress_zeroPendingWithoutChild`, and `compile_Progress_negativePendingWithoutChild`:
+  parent total 10, completed 1, pending 0 or -4. In the child cases create a child of total 4
+  and complete 2 then 4 units. In the no-child cases resign the current scope without creating
+  a child. Determine whether zero and negative pending amounts are accepted and how they affect
+  partial fraction, completion credit, and credit on resignation.
+
+The protected set additionally samples changed finished fractions, parent assignment while a
+child is partly done, and a negative parent count with a partly done child. The new oracle
+goldens are needed before the memo can state observed rules for these interactions.
+
+Not probed: addition overflowing the Int64 count domain and the precision of weighted fraction
+comparisons immediately below one at the Int64 limits remain for the full Progress area.
+All observed current scopes are balanced. An unmatched or wrong-receiver `resignCurrent()`
 remains a trap. Cancellation and other members belong to the full Progress area.
 
 The original name-lookup probes establish only the presence of
@@ -867,8 +918,8 @@ the rest of the domain is not recorded, and the memo states no rule for it beyon
 
 ## Probe files
 
-- Public: 340 files `conformance/probes/Foundation/TypeIndex/compile_<name>.swift`. Most record
+- Public: 355 files `conformance/probes/Foundation/TypeIndex/compile_<name>.swift`. Most record
   `compiled` = true, one per entry with an iOS version; 52 record a printed type name, 3 record
-  runtime presence, 23 record Progress behavior. The current count includes three redundant declaration
+  runtime presence, 38 record Progress behavior. The current count includes three redundant declaration
   probes for the stream classes indexed in Foundation/PropertyList.
 - Holdout: files under the protected holdout path.
