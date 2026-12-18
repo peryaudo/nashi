@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/ByteOrder/NSSwappedFloat_mutating_copy",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": "ffffffff"
+    },
+    {
+      "key": "copy",
+      "kind": "value",
+      "value": "1020304"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a2f2b678001d5d2857882cca89c9cc4b209bdb4368eebbc6ed93d726e3356c04"
+}

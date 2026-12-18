@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ByteOrder/compile_struct_NSSwappedFloat",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ec6fbe6c23df13fa6a5be602c56a2de7fd72972fe9d2a5ea39206fd4927fa417"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ByteOrder/host_order_native_bytes",
+  "records": [
+    {
+      "key": "matches_native_bytes",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c7ce57e6dec2323a842303261308478b2b6da150aba19013c3b0c29bf808c27a"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ByteOrder/NSSwapBigFloatToHost_nan",
+  "records": [
+    {
+      "key": "results",
+      "kind": "value",
+      "value": ["4523c17f", "4523c1ff", "4523817f", "7fc12345", "ffc12345", "7f812345"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "dde1a5aa4b751aaab102b16451e8bb81a9e449c5aa172e5ac8cef9731b06ee07"
+}

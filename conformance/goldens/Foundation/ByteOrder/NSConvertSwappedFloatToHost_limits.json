@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ByteOrder/NSConvertSwappedFloatToHost_limits",
+  "records": [
+    {
+      "key": "results",
+      "kind": "value",
+      "value": ["80000000", "7f800000", "7f7fffff", "1", "80", "807f", "ffff7f7f", "1000000"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ad991db63d125b85ccef9b4ab1115a72b797d8e6236d5ad31735dadf21a1f43a"
+}

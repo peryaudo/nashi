@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ByteOrder/NSSwapHostFloatToLittle_limits",
+  "records": [
+    {
+      "key": "results",
+      "kind": "value",
+      "value": ["80000000", "7f800000", "7f7fffff", "1"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "df667e5d27f12b43d7451317ae31b455aa2a892b185a75946c627cd0ebe249a7"
+}

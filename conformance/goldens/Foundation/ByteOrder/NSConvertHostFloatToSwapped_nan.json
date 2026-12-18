@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ByteOrder/NSConvertHostFloatToSwapped_nan",
+  "records": [
+    {
+      "key": "results",
+      "kind": "value",
+      "value": ["7fc12345", "ffc12345", "7f812345"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "70554d742514717a81003f04db6a69181aaf265c349667def0cd3d28ca86d8cd"
+}

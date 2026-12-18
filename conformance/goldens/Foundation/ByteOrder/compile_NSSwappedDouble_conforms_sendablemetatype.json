@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ByteOrder/compile_NSSwappedDouble_conforms_sendablemetatype",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "eaeb929c18bd77d5c155edc68e3d383d355e65a18996306fde5f405b198a6333"
+}

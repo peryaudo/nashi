@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/ByteOrder/orchard_birch_maple",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": "0"
+    },
+    {
+      "key": "copy",
+      "kind": "value",
+      "value": "c1200000"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "97e2c2ee2cbe17165c7a995c06d12f6d1326b2324b71f06a9b002076a573afdf"
+}

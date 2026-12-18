@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ByteOrder/orchard_amber_amber",
+  "records": [
+    {
+      "key": "results",
+      "kind": "value",
+      "value": ["19a4"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fe92aaba205baccc8910c278c50fd6a14c06ff0ee0b41fdeb6928a0aa7f4e9e1"
+}

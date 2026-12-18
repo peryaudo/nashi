@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/ByteOrder/NSSwappedFloat_layout",
+  "records": [
+    {
+      "key": "size",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "stride",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "alignment",
+      "kind": "value",
+      "value": 4
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a5e5ba5ed0449126736457226927971094268e0d22019695156e3ed4a0be5793"
+}

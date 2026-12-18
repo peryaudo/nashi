@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ByteOrder/compile_func_NSSwapLong",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "156fae4b45ff51c5ad77a228774aaa8486f28673402edf32a42533d14d76024a"
+}

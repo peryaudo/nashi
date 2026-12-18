@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ByteOrder/compile_NSSwappedFloat_conforms_sendable",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e380896790707e6c9966411e1f4534c6eba8c041e48ac6fc7e81a1b5067783ff"
+}

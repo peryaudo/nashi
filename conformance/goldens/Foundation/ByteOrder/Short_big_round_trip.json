@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ByteOrder/Short_big_round_trip",
+  "records": [
+    {
+      "key": "results",
+      "kind": "value",
+      "value": ["102", "80ff", "1", "ffff"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e83501c648adeba9317e94e848aa729f50dac9ccfc5eae6c8a5b3ca6f552c238"
+}

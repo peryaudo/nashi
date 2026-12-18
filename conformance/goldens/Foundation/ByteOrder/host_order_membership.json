@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/ByteOrder/host_order_membership",
+  "records": [
+    {
+      "key": "big",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "unknown",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "known",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7ab0acbebf073d7485291d2d382c41ae624e775128095b686a644f19eb311fe3"
+}

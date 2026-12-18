@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ByteOrder/NSSwapFloat_limits",
+  "records": [
+    {
+      "key": "results",
+      "kind": "value",
+      "value": ["0", "1000000", "ffffffff"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "65f61c2b5f52004ce760062e336579e93150cdb13c34d36d5f497af2580314be"
+}

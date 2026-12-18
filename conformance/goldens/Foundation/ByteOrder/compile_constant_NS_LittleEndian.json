@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ByteOrder/compile_constant_NS_LittleEndian",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6bf1d9286e720516e172e82b98fee8ec7dc27325e3ceede536194319f3df15b7"
+}

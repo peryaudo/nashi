@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ByteOrder/orchard_birch_reed",
+  "records": [
+    {
+      "key": "results",
+      "kind": "value",
+      "value": ["c024000000000000", "24c0"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "03aa0d8f6fb06e4eaadb1c2d5fec29ead05ef1e0a1a9386b7107ab9185dea29b"
+}

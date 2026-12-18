@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ByteOrder/NSSwapShort_pattern",
+  "records": [
+    {
+      "key": "results",
+      "kind": "value",
+      "value": ["201", "ff80"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "448fd26d750ef49e59cf4e7e62b2d0d0379f0a0417cc508e9e4c70d0172c906e"
+}

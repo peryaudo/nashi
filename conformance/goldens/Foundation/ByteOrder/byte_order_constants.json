@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/ByteOrder/byte_order_constants",
+  "records": [
+    {
+      "key": "unknown",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "little",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "big",
+      "kind": "value",
+      "value": 2
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1a8638e53fa3a25288945e609198ca4ed6070101fca5e1b73796e5b063088149"
+}

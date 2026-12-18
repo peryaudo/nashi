@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ByteOrder/NSSwapHostDoubleToLittle_nan",
+  "records": [
+    {
+      "key": "results",
+      "kind": "value",
+      "value": ["7ff8123456789abc", "fff8123456789abc", "7ff0123456789abc"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "df91bfc5a5d605c9e409d741b1c9d97fb5726e8b3c9f290ddee49916e3359ee2"
+}

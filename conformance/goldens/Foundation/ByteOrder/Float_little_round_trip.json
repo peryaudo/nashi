@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ByteOrder/Float_little_round_trip",
+  "records": [
+    {
+      "key": "results",
+      "kind": "value",
+      "value": ["3fc00000", "80000000", "7f800000", "7f7fffff", "1", "7fc12345", "ffc12345", "7f812345"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e911aca1ea7f5d8a1cec894bff8ebbbc65ccd21b279e8887598a744c97ead1cc"
+}

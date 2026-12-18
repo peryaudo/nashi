@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ByteOrder/orchard_cedar_amber",
+  "records": [
+    {
+      "key": "results",
+      "kind": "value",
+      "value": ["c024000000000000", "24c0"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2bad6c0aed8f1f66fd4bd2c2089e98188a6d90c9ceb870565e0fb4d7a7bb71c3"
+}

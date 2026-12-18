@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/ByteOrder/NSSwappedDouble_layout",
+  "records": [
+    {
+      "key": "size",
+      "kind": "value",
+      "value": 8
+    },
+    {
+      "key": "stride",
+      "kind": "value",
+      "value": 8
+    },
+    {
+      "key": "alignment",
+      "kind": "value",
+      "value": 8
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e1b5d4cca5888a1640804643e2aabd3a751875d5d6c7896746f47a3920b37ac7"
+}

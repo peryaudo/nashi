@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ByteOrder/compile_NSSwappedFloat_conforms_bitwisecopyable",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "098d298dc6ddd5a468c6f65e81c51bba6ae07459d5cef9d954681ecfccbff6d1"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ByteOrder/NSSwapInt_pattern",
+  "records": [
+    {
+      "key": "results",
+      "kind": "value",
+      "value": ["4030201", "7f01ff80"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9ff7cd3dcdbcbbdbfae74bd9f64d74676c9c9836c3504d29dfec4a640185e7c0"
+}

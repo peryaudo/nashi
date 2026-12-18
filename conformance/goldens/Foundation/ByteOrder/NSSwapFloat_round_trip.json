@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ByteOrder/NSSwapFloat_round_trip",
+  "records": [
+    {
+      "key": "results",
+      "kind": "value",
+      "value": ["1020304", "3fc00000", "ffffffff"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "92cf45abb2b4eefbeda5fabeb771ba504a1b664526d03b6f08566ccb62f311f5"
+}

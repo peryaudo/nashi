@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ByteOrder/NSSwapHostShortToBig_limits",
+  "records": [
+    {
+      "key": "results",
+      "kind": "value",
+      "value": ["0", "100", "ffff"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1d893411f3cd68d3535acd2f57abaefcd62db7da60821f161ffc13a9dc29ef29"
+}

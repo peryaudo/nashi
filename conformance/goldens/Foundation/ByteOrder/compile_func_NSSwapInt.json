@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ByteOrder/compile_func_NSSwapInt",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5169edb5f25dbecc68be46a9a37136dd9685e5d003372b7572d932f027d0794c"
+}

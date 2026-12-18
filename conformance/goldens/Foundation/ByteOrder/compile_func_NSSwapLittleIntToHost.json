@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ByteOrder/compile_func_NSSwapLittleIntToHost",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d30661d71582ca1f5bfc8e58641e713a5b9dc3902ad17c710a8c1c55d48de239"
+}

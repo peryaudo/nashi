@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/ByteOrder/host_order",
+  "records": [
+    {
+      "key": "host",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "little",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "80f9835c4501a6f24f151dba505065a4b536ee040997b0c2f962297911b43ec6"
+}

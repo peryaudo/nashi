@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/ByteOrder/NSSwappedDouble_type_description",
+  "records": [
+    {
+      "key": "describing",
+      "kind": "value",
+      "value": "NSSwappedDouble"
+    },
+    {
+      "key": "reflecting",
+      "kind": "value",
+      "value": "__C.NSSwappedDouble"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3613ebff4796a4b703a93afc8ca773cacb88ed9f73d1c1345ba5030de18b95ec"
+}

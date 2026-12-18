@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ByteOrder/NSSwapBigShortToHost_pattern",
+  "records": [
+    {
+      "key": "results",
+      "kind": "value",
+      "value": ["201", "ff80"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a9373e2f56d4843a3a343c1f11769cd9703c9995e9a65aece17b5dcb0042a304"
+}

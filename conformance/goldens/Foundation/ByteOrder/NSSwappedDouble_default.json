@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ByteOrder/NSSwappedDouble_default",
+  "records": [
+    {
+      "key": "field",
+      "kind": "value",
+      "value": "0"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2e47a7303caa1c7fa461f29e422edb842bc70cb86f53d65d0fe22b517bc6060a"
+}

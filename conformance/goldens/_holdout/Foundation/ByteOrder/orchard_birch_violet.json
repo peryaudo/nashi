@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ByteOrder/orchard_birch_violet",
+  "records": [
+    {
+      "key": "results",
+      "kind": "value",
+      "value": ["24c0", "c024000000000000"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b80a15964284502cdcd0e4c42d00660d45e25a38abe6ed64b9084ad5b55cf242"
+}

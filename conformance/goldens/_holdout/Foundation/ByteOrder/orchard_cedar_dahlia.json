@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/ByteOrder/orchard_cedar_dahlia",
+  "records": [
+    {
+      "key": "labels",
+      "kind": "value",
+      "value": ["v"]
+    },
+    {
+      "key": "values",
+      "kind": "value",
+      "value": ["42"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "beedeaae244b55ac068e843932c5889203db6f5f5999ac6505b233c0d7044820"
+}

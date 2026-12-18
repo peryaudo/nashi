@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/ByteOrder/NSSwappedFloat_description",
+  "records": [
+    {
+      "key": "describing",
+      "kind": "value",
+      "value": "NSSwappedFloat(v: 1)"
+    },
+    {
+      "key": "reflecting",
+      "kind": "value",
+      "value": "__C.NSSwappedFloat(v: 1)"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "13ee82e200bdda4bef3268dffdb18fb3fd0a1095efe20813be86d909b2eb982a"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ByteOrder/Double_little_round_trip",
+  "records": [
+    {
+      "key": "results",
+      "kind": "value",
+      "value": ["3ff8000000000000", "8000000000000000", "7ff0000000000000", "7fefffffffffffff", "1", "7ff8123456789abc", "fff8123456789abc", "7ff0123456789abc"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "364bf793525baf214f29ff12f347a82cd363fe5ea73a2a0d02c316b963c3e434"
+}

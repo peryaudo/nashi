@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ByteOrder/compile_struct_NSSwappedDouble",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "953378d6be4aedbc78bedd1e5525670b2704716064fe2d9d3a04b4b86a0d4f3f"
+}

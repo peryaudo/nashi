@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ByteOrder/NSSwapDouble_pattern",
+  "records": [
+    {
+      "key": "results",
+      "kind": "value",
+      "value": ["807060504030201", "f83f"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "deaa319362b4124caffec57fb5bab9dea41f7c769df9af16863cc575a4395130"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/ByteOrder/orchard_birch_nutmeg",
+  "records": [
+    {
+      "key": "labels",
+      "kind": "value",
+      "value": ["v"]
+    },
+    {
+      "key": "values",
+      "kind": "value",
+      "value": ["42"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2a789a4a2ad06638ff113184da7061c5909628dd721bc542139e8152ebe16dfb"
+}

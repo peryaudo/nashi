@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/ByteOrder/NSSwappedFloat_mirror",
+  "records": [
+    {
+      "key": "labels",
+      "kind": "value",
+      "value": ["v"]
+    },
+    {
+      "key": "values",
+      "kind": "value",
+      "value": ["1"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "942726a6998512194b62b8672e0b049f3148994375257d2b5c817cdcc0c66507"
+}

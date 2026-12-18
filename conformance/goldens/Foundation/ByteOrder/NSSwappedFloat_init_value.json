@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ByteOrder/NSSwappedFloat_init_value",
+  "records": [
+    {
+      "key": "fields",
+      "kind": "value",
+      "value": ["0", "1", "1020304", "ffffffff"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4e5291ad45a83a9e45befe62fe407ef2c4a00c403c15bceaed9d3d607785b264"
+}

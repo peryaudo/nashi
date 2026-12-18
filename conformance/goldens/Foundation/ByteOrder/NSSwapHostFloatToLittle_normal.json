@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ByteOrder/NSSwapHostFloatToLittle_normal",
+  "records": [
+    {
+      "key": "results",
+      "kind": "value",
+      "value": ["3fc00000"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d4591d632316b837e1cdd5b8100f1c2f6161d23cc89e7496507ca66bc96155dc"
+}

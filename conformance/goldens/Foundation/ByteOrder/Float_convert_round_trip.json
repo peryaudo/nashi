@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ByteOrder/Float_convert_round_trip",
+  "records": [
+    {
+      "key": "results",
+      "kind": "value",
+      "value": ["3fc00000", "80000000", "7f800000", "7f7fffff", "1", "7fc12345", "ffc12345", "7f812345"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2507f87f4d78c90be744275a09052c0b27a0ffce9c2f9d70f125d7126caf3ed6"
+}

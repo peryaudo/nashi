@@ -1,0 +1,18 @@
+{
+  "probe": "Foundation/ByteOrder/NSSwappedDouble_mirror",
+  "records": [
+    {
+      "key": "labels",
+      "kind": "value",
+      "value": ["v"]
+    },
+    {
+      "key": "values",
+      "kind": "value",
+      "value": ["1"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fd730f9982a2544ecdab99181d535575e1e1ff998dec0ec947deee1d3671de5d"
+}

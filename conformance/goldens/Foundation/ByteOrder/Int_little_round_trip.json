@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ByteOrder/Int_little_round_trip",
+  "records": [
+    {
+      "key": "results",
+      "kind": "value",
+      "value": ["1020304", "80ff017f", "1", "ffffffff"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "30a47448618aca59ac834109e46123d087951d5a6c659a783ec6b3f803f98058"
+}

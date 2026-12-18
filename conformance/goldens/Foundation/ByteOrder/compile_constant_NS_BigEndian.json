@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ByteOrder/compile_constant_NS_BigEndian",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "27de9e6632036fd9deb0610ac485e9c4ef13d9354da4a9e3a037939b9d7f393a"
+}

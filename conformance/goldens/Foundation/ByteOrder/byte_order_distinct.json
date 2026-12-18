@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/ByteOrder/byte_order_distinct",
+  "records": [
+    {
+      "key": "distinct",
+      "kind": "value",
+      "value": 3
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bbfb1ca8f6fdb1347c533b80ff809b221aca8e2e7d7121c46727b177ae517fe8"
+}
