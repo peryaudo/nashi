@@ -1003,17 +1003,26 @@ identical exact negative differences before the final grid conversion.
 The signed/unsigned denominator range and signed Euclidean simplification
 in [CL] do not alone account for that distinction either.
 
-Not probed: isolate the operation that invalidates the accumulated
-fraction. Use the original forward and reverse seven-child trees, completing
-six children in their respective orders. Instead of finishing the last
-child directly, set its completedUnitCount to zero. Record the parent
-fraction bits, count and flags, then set the parent completed count to
-zero and seven and restore the previous count. Next finish the last child
-and repeat the records. Separately, in fresh trees, set the last child's
-completed count to total minus one before finishing it; record the same
-parent state at both steps. These additional transitions separate removal
-of the old share from addition and transfer of the full share. Finally,
-after reaching the persistent zero state, change the parent's total to
-8 and back to 7, and add a new child with pending count 1 progressing
-from zero to half and then full; record fractions, counts and flags to
-establish whether there is a recovery operation.
+### Last-child transitions and recovery
+
+To isolate removal of the former share from addition and transfer of the
+full share, separate public probes use each of the completion
+configurations with failing final records: four children forward, five
+reverse, six forward and reverse, seven forward, alternating ends and
+reverse with the final pair swapped. The original seven-child reverse
+order serves as a nonzero comparison. For each configuration a fresh
+tree finishes the preceding children, changes the last child from its
+integer half-total to zero, then finishes it. Another fresh tree
+changes the last child to total minus one before finishing it.
+Each probe records the parent's exact fraction bit pattern, total and
+completed counts and flags and the last child's completed count at
+each step. After the intermediate and final transitions it also records
+the effect of temporarily assigning the parent's completed count to zero
+and to its total, restoring its original count.
+
+Separate recovery probes for the original forward and reverse
+seven-child trees record the parent after completion, changing its total
+to eight and back to seven, adding a new child with pending count one,
+and advancing the new child from zero to half and full. This tests
+whether new work or a changed total can recover a persistent-zero state.
+These probe results await the oracle.
