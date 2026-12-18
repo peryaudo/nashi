@@ -46,6 +46,13 @@ private struct FoundationFuzzOperation: Decodable {
         case dictSet, dictRemove, dictGet
         case stringSet, stringAppend, stringFind, stringUnit
         case kvcSet, kvcGet, observe, unobserve
+        case arrayRange, arrayReplace, arrayEnumerate, arraySort, arrayCopy
+        case dictionaryReplace, dictionaryEnumerate, dictionarySort, dictionaryCopy
+        case setReplace, setEnumerate, setCopy
+        case orderedRange, orderedReplace, orderedEnumerate, orderedSort, orderedCopy
+        case indexRange, indexReplace, indexEnumerate, indexCopy
+        case stringRange, stringReplace, stringCompare, stringCase, stringComponents, stringEnumerate
+        case numberConvert, numberCompare, decimalConvert, decimalCompare, decimalArithmetic
     }
 
     let op: Name
@@ -55,9 +62,14 @@ private struct FoundationFuzzOperation: Decodable {
     let key: String?
     let initial: Bool?
     let prior: Bool?
+    let items: [FuzzValue]?
+    let offset: Int?
+    let length: Int?
+    let operand: String?
+    let option: Int?
 
     private enum CodingKeys: CodingKey {
-        case op, text, index, id, key, initial, prior
+        case op, text, index, id, key, initial, prior, items, offset, length, operand, option
     }
 
     init(from decoder: Decoder) throws {
@@ -65,6 +77,8 @@ private struct FoundationFuzzOperation: Decodable {
         op = try fields.decode(Name.self, forKey: .op)
         switch op {
         case .arrayAdd, .arrayRemove, .arrayFind, .dictSet, .stringSet, .stringAppend, .stringFind:
+            text = try fields.decode(String.self, forKey: .text)
+        case .stringRange, .stringReplace, .stringCompare, .stringCase, .stringComponents, .stringEnumerate, .decimalConvert, .decimalCompare, .decimalArithmetic:
             text = try fields.decode(String.self, forKey: .text)
         case .kvcSet:
             text = try fields.decode(String?.self, forKey: .text)
@@ -98,7 +112,327 @@ private struct FoundationFuzzOperation: Decodable {
             initial = nil
             prior = nil
         }
+        switch op {
+        case .arrayRange, .arrayReplace, .arrayEnumerate, .arraySort, .arrayCopy,
+             .dictionaryReplace, .dictionaryEnumerate, .dictionarySort, .dictionaryCopy,
+             .setReplace, .setEnumerate, .setCopy,
+             .orderedRange, .orderedReplace, .orderedEnumerate, .orderedSort, .orderedCopy,
+             .numberConvert, .numberCompare:
+            let decoded = try fields.decode([FuzzValue].self, forKey: .items)
+            guard (2...16).contains(decoded.count) else {
+                FoundationFuzzInput.refuse("items must contain 2 through 16 values")
+            }
+            if op == .numberConvert || op == .numberCompare {
+                guard decoded.allSatisfy({ $0.object is NSNumber }) else {
+                    FoundationFuzzInput.refuse("number operations require numbers")
+                }
+            }
+            items = decoded
+        default:
+            items = nil
+        }
+        switch op {
+        case .arrayRange, .arrayReplace, .orderedRange, .orderedReplace,
+             .indexRange, .indexReplace, .indexEnumerate, .indexCopy, .stringRange, .stringReplace:
+            let start = try fields.decode(Int.self, forKey: .offset)
+            let count = try fields.decode(Int.self, forKey: .length)
+            guard (0...16).contains(start), (0...16).contains(count) else {
+                FoundationFuzzInput.refuse("range fields must be in 0...16")
+            }
+            offset = start
+            length = count
+        default:
+            offset = nil
+            length = nil
+        }
+        switch op {
+        case .orderedReplace, .stringReplace, .stringCompare, .stringComponents, .decimalCompare, .decimalArithmetic:
+            operand = try fields.decode(String.self, forKey: .operand)
+        default:
+            operand = nil
+        }
+        if op == .stringCompare {
+            let selected = try fields.decode(Int.self, forKey: .option)
+            guard (0...2).contains(selected) else { FoundationFuzzInput.refuse("invalid compare option") }
+            option = selected
+        } else {
+            option = nil
+        }
+        if op == .decimalConvert || op == .decimalCompare || op == .decimalArithmetic {
+            for input in [text, operand].compactMap({ $0 }) {
+                let digits = input.first == "-" ? input.dropFirst() : input[...]
+                guard (1...14).contains(digits.count),
+                      digits.contains(where: { $0.isASCII && $0.isNumber }),
+                      digits.allSatisfy({ $0 == "." || ($0.isASCII && $0.isNumber) }),
+                      digits.filter({ $0 == "." }).count <= 1,
+                      let decimal = Decimal(string: input), !decimal.isNaN else {
+                    FoundationFuzzInput.refuse("decimal must be a bounded base-10 literal")
+                }
+            }
+            if op == .decimalArithmetic && Decimal(string: operand!) == 0 {
+                FoundationFuzzInput.refuse("decimal division requires a nonzero operand")
+            }
+        }
         index = (op == .arrayGet || op == .stringUnit) ? try fields.decode(Int.self, forKey: .index) : nil
+    }
+}
+
+// Materialize JSON values as Foundation objects, including nested collections.
+private indirect enum FuzzValue: Decodable {
+    case null, string(String), integer(Int), real(Double), array([FuzzValue]), dictionary([String: FuzzValue])
+
+    init(from decoder: Decoder) throws {
+        let field = try decoder.singleValueContainer()
+        if field.decodeNil() { self = .null }
+        else if let value = try? field.decode(String.self) { self = .string(value) }
+        else if let value = try? field.decode(Int.self), (-1_000_000...1_000_000).contains(value) {
+            self = .integer(value)
+        }
+        else if let value = try? field.decode(Double.self), (-1_000_000...1_000_000).contains(value) {
+            self = .real(value)
+        }
+        else if let value = try? field.decode([FuzzValue].self) { self = .array(value) }
+        else if let value = try? field.decode([String: FuzzValue].self) { self = .dictionary(value) }
+        else { FoundationFuzzInput.refuse("invalid collection value") }
+    }
+
+    var object: NSObject {
+        switch self {
+        case .null: return NSNull()
+        case .string(let value): return value as NSString
+        case .integer(let value): return NSNumber(value: value)
+        case .real(let value): return NSNumber(value: value)
+        case .array(let values): return NSArray(array: values.map(\.object))
+        case .dictionary(let values): return NSDictionary(dictionary: values.mapValues(\.object))
+        }
+    }
+}
+
+// Canonical, type-tagged records preserve order in arrays and remove incidental
+// enumeration order in dictionaries and sets. Numeric hash values can vary
+// between processes, so record the equal-objects hash invariant instead.
+private func token(_ object: Any) -> String {
+    if object is NSNull { return "null" }
+    if let value = object as? NSNumber { return "number:" + value.stringValue }
+    if let value = object as? NSString { return "string:" + String(value.length) + ":" + (value as String) }
+    if let value = object as? NSArray {
+        return "array:[" + (0..<value.count).map { token(value.object(at: $0)) }.joined(separator: ",") + "]"
+    }
+    if let value = object as? NSDictionary {
+        return "dictionary:{" + value.allKeys.map { key in
+            token(key) + "=" + token(value.object(forKey: key)!)
+        }.sorted().joined(separator: ",") + "}"
+    }
+    FoundationFuzzInput.refuse("unexpected Foundation value in collection")
+}
+
+private func compareTokens(_ lhs: Any, _ rhs: Any) -> ComparisonResult {
+    let a = Array(token(lhs).utf8), b = Array(token(rhs).utf8)
+    if a == b { return .orderedSame }
+    return a.lexicographicallyPrecedes(b) ? .orderedAscending : .orderedDescending
+}
+
+private func copyRecord(_ object: NSObject, _ copy: NSObject, _ mutable: NSObject) -> [Bool] {
+    [object.isEqual(copy), object.isEqual(mutable), copy.isEqual(mutable),
+     object.hash == copy.hash, object.hash == mutable.hash]
+}
+
+private func boundedRange(_ step: FoundationFuzzOperation, _ count: Int) -> NSRange {
+    let start = min(step.offset!, count)
+    return NSRange(location: start, length: min(step.length!, count - start))
+}
+
+private func interpretExtended(_ step: FoundationFuzzOperation) -> Any {
+    let items = step.items?.map(\.object) ?? []
+    switch step.op {
+    case .arrayRange, .arrayReplace, .arrayEnumerate, .arraySort, .arrayCopy:
+        let array = NSArray(array: items)
+        let mutable = array.mutableCopy() as! NSMutableArray
+        switch step.op {
+        case .arrayRange:
+            return array.subarray(with: boundedRange(step, array.count)).map(token)
+        case .arrayReplace:
+            mutable.replaceObjects(in: boundedRange(step, mutable.count), withObjectsFrom: [items.last!])
+            return (0..<mutable.count).map { token(mutable.object(at: $0)) }
+        case .arrayEnumerate:
+            var result: [String] = []
+            array.enumerateObjects(options: .reverse) { object, index, _ in
+                result.append("\(index):" + token(object))
+            }
+            return result
+        case .arraySort:
+            mutable.sort(comparator: compareTokens)
+            return [array.sortedArray(comparator: compareTokens).map(token),
+                    (0..<mutable.count).map { token(mutable.object(at: $0)) }]
+        default:
+            let copy = mutable.copy() as! NSArray
+            let result = copyRecord(array, copy, mutable)
+            mutable.add(NSNull())
+            return ["checks": result, "copyCount": copy.count, "mutableCount": mutable.count,
+                    "originalCount": array.count, "equalAfterMutation": copy.isEqual(mutable)]
+        }
+    case .dictionaryReplace, .dictionaryEnumerate, .dictionarySort, .dictionaryCopy:
+        let entries = Dictionary(uniqueKeysWithValues: items.enumerated().map { ("k\($0.offset)", $0.element) })
+        let dictionary = NSDictionary(dictionary: entries)
+        let mutable = dictionary.mutableCopy() as! NSMutableDictionary
+        switch step.op {
+        case .dictionaryReplace:
+            mutable.setObject(items.last!, forKey: "k0" as NSString)
+            mutable.removeObject(forKey: "k1" as NSString)
+            return token(mutable)
+        case .dictionaryEnumerate:
+            var result: [String] = []
+            dictionary.enumerateKeysAndObjects { key, object, _ in
+                result.append(token(key) + "=" + token(object))
+            }
+            return result.sorted()
+        case .dictionarySort:
+            // Values may tie. Record the ordered values, whose tie order is immaterial.
+            let keys = dictionary.keysSortedByValue(comparator: compareTokens)
+            return keys.map { token(dictionary.object(forKey: $0)!) }
+        default:
+            let copy = mutable.copy() as! NSDictionary
+            let result = copyRecord(dictionary, copy, mutable)
+            mutable.removeAllObjects()
+            return ["checks": result, "copyCount": copy.count, "mutableCount": mutable.count,
+                    "originalCount": dictionary.count, "equalAfterMutation": copy.isEqual(mutable)]
+        }
+    case .setReplace, .setEnumerate, .setCopy:
+        let set = NSSet(array: items)
+        let mutable = set.mutableCopy() as! NSMutableSet
+        switch step.op {
+        case .setReplace:
+            mutable.remove(items[0])
+            mutable.add(items[1])
+            return mutable.allObjects.map(token).sorted()
+        case .setEnumerate:
+            var result: [String] = []
+            set.enumerateObjects { object, _ in result.append(token(object)) }
+            return result.sorted()
+        default:
+            let copy = mutable.copy() as! NSSet
+            let result = copyRecord(set, copy, mutable)
+            mutable.removeAllObjects()
+            return ["checks": result, "copyCount": copy.count, "mutableCount": mutable.count,
+                    "originalCount": set.count, "equalAfterMutation": copy.isEqual(mutable)]
+        }
+    case .orderedRange, .orderedReplace, .orderedEnumerate, .orderedSort, .orderedCopy:
+        let set = NSOrderedSet(array: items)
+        let mutable = set.mutableCopy() as! NSMutableOrderedSet
+        switch step.op {
+        case .orderedRange:
+            let range = boundedRange(step, set.count)
+            return set.objects(at: IndexSet(integersIn: range.location..<(range.location + range.length))).map(token)
+        case .orderedReplace:
+            let range = boundedRange(step, mutable.count)
+            let replacement = step.operand! as NSString
+            // Never replace an element with a different, already present member.
+            if range.length > 0 && !mutable.contains(replacement) {
+                mutable.replaceObject(at: range.location, with: replacement)
+                mutable.removeObjects(in: NSRange(location: range.location + 1, length: range.length - 1))
+            } else {
+                mutable.removeObjects(in: range)
+                if !mutable.contains(replacement) { mutable.insert(replacement, at: range.location) }
+            }
+            return mutable.array.map(token)
+        case .orderedEnumerate:
+            var result: [String] = []
+            set.enumerateObjects(options: .reverse) { object, index, _ in
+                result.append("\(index):" + token(object))
+            }
+            return result
+        case .orderedSort:
+            mutable.sort(comparator: compareTokens)
+            return [set.sortedArray(comparator: compareTokens).map(token), mutable.array.map(token)]
+        default:
+            let copy = mutable.copy() as! NSOrderedSet
+            let result = copyRecord(set, copy, mutable)
+            mutable.removeAllObjects()
+            return ["checks": result, "copyCount": copy.count, "mutableCount": mutable.count,
+                    "originalCount": set.count, "equalAfterMutation": copy.isEqual(mutable)]
+        }
+    case .indexRange, .indexReplace, .indexEnumerate, .indexCopy:
+        let range = NSRange(location: step.offset!, length: step.length!)
+        let set = NSIndexSet(indexesIn: range)
+        let mutable = set.mutableCopy() as! NSMutableIndexSet
+        switch step.op {
+        case .indexRange:
+            return [set.contains(in: range) ? 1 : 0, set.countOfIndexes(in: range)]
+        case .indexReplace:
+            mutable.remove(in: NSRange(location: range.location, length: 1))
+            mutable.add(in: NSRange(location: range.location + range.length, length: 2))
+            var indexes: [Int] = []
+            mutable.enumerate { index, _ in indexes.append(index) }
+            return indexes
+        case .indexEnumerate:
+            mutable.add(range.location + range.length + 2)
+            var ranges: [[Int]] = []
+            mutable.enumerateRanges { range, _ in ranges.append([range.location, range.length]) }
+            return ranges
+        default:
+            let copy = mutable.copy() as! NSIndexSet
+            let result = copyRecord(set, copy, mutable)
+            mutable.removeAllIndexes()
+            return ["checks": result, "copyCount": copy.count, "mutableCount": mutable.count,
+                    "originalCount": set.count, "equalAfterMutation": copy.isEqual(mutable)]
+        }
+    case .stringRange, .stringReplace, .stringCompare, .stringCase, .stringComponents, .stringEnumerate:
+        let text = step.text!
+        let string = NSString(string: text)
+        switch step.op {
+        case .stringRange, .stringReplace:
+            // Choose ranges at composed character boundaries, avoiding split surrogates.
+            let characters = Array(text)
+            let range = boundedRange(step, characters.count)
+            let start = String(characters.prefix(range.location)).utf16.count
+            let length = String(characters.dropFirst(range.location).prefix(range.length)).utf16.count
+            let utf16Range = NSRange(location: start, length: length)
+            if step.op == .stringRange { return string.substring(with: utf16Range) }
+            let mutable = NSMutableString(string: text)
+            mutable.replaceCharacters(in: utf16Range, with: step.operand!)
+            return ["immutable": string.replacingCharacters(in: utf16Range, with: step.operand!),
+                    "mutable": mutable as String]
+        case .stringCompare:
+            let options: [NSString.CompareOptions] = [[], .caseInsensitive, .numeric]
+            return string.compare(step.operand!, options: options[step.option!]).rawValue
+        case .stringCase:
+            return [string.lowercased, string.uppercased, string.capitalized]
+        case .stringComponents:
+            return string.components(separatedBy: step.operand!)
+        default:
+            var pieces: [String] = []
+            text.enumerateSubstrings(in: text.startIndex..<text.endIndex, options: .byComposedCharacterSequences) {
+                substring, _, _, _ in pieces.append(substring!)
+            }
+            return pieces
+        }
+    case .numberConvert, .numberCompare:
+        let first = items[0] as! NSNumber
+        let second = items[1] as! NSNumber
+        if step.op == .numberCompare {
+            return ["order": first.compare(second).rawValue, "equal": first.isEqual(second),
+                    "equalHash": !first.isEqual(second) || first.hash == second.hash]
+        }
+        return ["integer": String(first.int64Value), "double": first.doubleValue,
+                "int8": Int(first.int8Value), "uint8": Int(first.uint8Value),
+                "bool": first.boolValue, "text": first.stringValue]
+    case .decimalConvert, .decimalCompare, .decimalArithmetic:
+        let first = NSDecimalNumber(string: step.text!)
+        if step.op == .decimalConvert {
+            return ["integer": String(first.int64Value), "double": first.doubleValue, "text": first.stringValue]
+        }
+        let second = NSDecimalNumber(string: step.operand!)
+        if step.op == .decimalCompare { return first.compare(second).rawValue }
+        var lhs = first.decimalValue, rhs = second.decimalValue
+        var sum = Decimal(), difference = Decimal(), product = Decimal(), quotient = Decimal()
+        let errors = [NSDecimalAdd(&sum, &lhs, &rhs, .plain),
+                      NSDecimalSubtract(&difference, &lhs, &rhs, .plain),
+                      NSDecimalMultiply(&product, &lhs, &rhs, .plain),
+                      NSDecimalDivide(&quotient, &lhs, &rhs, .plain)]
+        return ["values": [sum, difference, product, quotient].map { NSDecimalNumber(string: $0.description).stringValue },
+                "errors": errors.map { $0.rawValue }]
+    default:
+        FoundationFuzzInput.refuse("unhandled extended operation")
     }
 }
 
@@ -216,6 +550,8 @@ private func interpretFoundationFuzzCase(_ ops: [FoundationFuzzOperation]) -> [[
             if active[id].remove(key) != nil {
                 model.removeObserver(observers[id], forKeyPath: key)
             }
+        default:
+            value = interpretExtended(step)
         }
         if let value {
             log.entries.append(["value": value])

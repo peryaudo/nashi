@@ -12,17 +12,17 @@ discovers the self-check through `check.py`.
 
 | Scope area | Generated operations or reason for omission |
 |---|---|
-| Root class and protocols (`NSObject`, copying, equality, hashing) | The model and observers are `NSObject` subclasses, exercised indirectly by `kvcSet`, `kvcGet`, `observe`, and `unobserve`. Direct root-class and protocol tests are outside the collection, string, and KVC/KVO operation sequences specified by §7.7. |
-| Strings | `stringSet`, `stringAppend`, `stringFind`, `stringUnit` exercise mutable strings, UTF-16 indexing and search. |
-| Collections | `arrayAdd`, `arrayRemove`, `arrayFind`, `arrayGet`, `dictSet`, `dictRemove`, `dictGet` exercise mutable arrays and dictionaries. Other collection types would require extending the case state, which currently holds only a mutable array and dictionary. |
-| Numbers | Direct numeric operations are outside the §7.7 Foundation input scope. The numeric fields in these cases serve as indices, counts and observation flags. |
+| Root class and protocols (`NSObject`, copying, equality, hashing) | The model and observers are `NSObject` subclasses. Collection copy operations exercise NSCopying, NSMutableCopying, NSObject equality and the equal-object hash invariant. |
+| Strings | `stringSet`, `stringAppend`, `stringFind`, `stringUnit`, `stringRange`, `stringReplace`, `stringCompare`, `stringCase`, `stringComponents`, `stringEnumerate` cover mutable and immutable strings, UTF-16 indexing, search, ranges, replacement, comparison options, case mapping, components and composed-character enumeration. |
+| Collections | The legacy mutable array and dictionary operations plus the array, dictionary, set, ordered set and index set experiments below exercise mixed graphs, range selection and mutation, enumeration, sorting where ordered output exists, copying, mutable copying, equality and equal-object hash consistency. |
+| Numbers | `numberConvert`, `numberCompare`, `decimalConvert`, `decimalCompare`, `decimalArithmetic` exercise NSNumber creation, conversion, comparison, and NSDecimalNumber creation from decimal strings, conversion, comparison and arithmetic through its decimalValue and the NSDecimal functions. |
 | `NSCoding` and archivers | Archive round trips are outside the §7.7 collection, string, and KVC/KVO input scope and would need a separate archive and decoding operation sequence. |
 | KVC/KVO | `kvcSet`, `kvcGet`, `observe`, `unobserve` exercise string-valued properties and synchronous change delivery, including observer order. |
 | Notifications | `NotificationCenter` registration and posting are outside the §7.7 Foundation input scope. Coverage would require notification-center state and posting operations. |
 | RunLoop and timers | Omitted because real run-loop scheduling and timer firing depend on timing. No virtual-time operations yet. |
 | Errors | Error construction and propagation are outside the §7.7 Foundation input scope. The current operations produce collection and string results or KVO changes. |
-| `NSPredicate` and `NSSortDescriptor` | The current collection operations use direct lookup and mutation. Predicate evaluation and descriptor-based sorting would require inputs for predicates, descriptors and their evaluation subjects. |
-| Bridging | The collection operations bridge Swift strings to `NSString`, and collection and KVC lookups bridge results back. Other bridging types would require extending the string-valued case inputs and state. |
+| `NSPredicate` and `NSSortDescriptor` | The current collection operations use direct lookup, mutation and comparator sorting. Predicate evaluation and descriptor-based sorting would require inputs for predicates, descriptors and their evaluation subjects. |
+| Bridging | The collection operations bridge Swift strings to `NSString`, and collection and KVC lookups bridge results back. Mixed collections also bridge numbers and recursively constructed Foundation arrays and dictionaries. Dedicated round-trip bridging operations are future coverage. |
 | Value-type Foundation (§6.1) | The existing M1 conformance probes cover types such as `Date`, `URL` and `Data`. Dedicated value-type testing is outside the ObjC-layer operation sequences specified by §7.7. |
 
 Threads and their scheduling, run loops and timer firing, the network, and the current time
@@ -52,6 +52,81 @@ for each operation with a result.
 | `kvcGet` | `key` | String or null |
 | `observe` | `key`, observer `id` (0 or 1), booleans `initial` and `prior` | — |
 | `unobserve` | `key`, observer `id` (0 or 1) | — |
+
+The extended operations create fresh immutable objects from their input fields and use
+mutable copies for mutations. They do not depend on earlier steps and can be minimized
+independently. `items` is a list of 2–16 JSON values, including strings, integers,
+finite floating-point numbers, null, nested arrays and string-keyed dictionaries. Numeric payload values must lie within ±1,000,000.
+Booleans are excluded from this payload (the observation flags remain booleans).
+The generator supplies every mixed value kind on each collection experiment and
+varies the order and duplicate members. Dictionary keys are derived from the item
+positions as `k0`, `k1`, and so on.
+
+| Operation | Inputs besides `op` | Result |
+|---|---|---|
+| `arrayRange` | `items`, `offset`, `length` | Selected elements |
+| `arrayReplace` | same | Array after replacing the range with the last input item |
+| `arrayEnumerate` | `items` | Reverse enumeration, including indices |
+| `arraySort` | `items` | Immutable sorted result and mutable sorted contents |
+| `arrayCopy` | `items` | Equality/hash checks and copy counts after mutation |
+| `dictionaryReplace` | `items` | Dictionary after setting k0 to the last item and removing k1 |
+| `dictionaryEnumerate` | `items` | Key/value pairs in canonical order |
+| `dictionarySort` | `items` | Values in the order of keys sorted by value |
+| `dictionaryCopy` | `items` | Equality/hash checks and copy counts after clearing mutable copy |
+| `setReplace` | `items` | Members after removing first and adding second item |
+| `setEnumerate` | `items` | Enumerated members in canonical order |
+| `setCopy` | `items` | Equality/hash checks and copy counts after clearing mutable copy |
+| `orderedRange` | `items`, `offset`, `length` | Selected ordered members |
+| `orderedReplace` | same plus `operand` string | Members after replacing range with operand, subject to uniqueness |
+| `orderedEnumerate` | `items` | Reverse enumeration with indices |
+| `orderedSort` | `items` | Immutable sorted result and mutable sorted contents |
+| `orderedCopy` | `items` | Equality/hash checks and copy counts after clearing mutable copy |
+| `indexRange` | `offset`, `length` | Range containment (0 or 1) and index count in range |
+| `indexReplace` | same | Indices after removing the first index and adding two after the range |
+| `indexEnumerate` | same | Enumerated ranges after adding a disjoint index |
+| `indexCopy` | same | Equality/hash checks and copy counts after clearing mutable copy |
+| `stringRange` | `text`, `offset`, `length` | Substring |
+| `stringReplace` | same plus `operand` string | Immutable and mutable replacement results |
+| `stringCompare` | `text`, `operand`, `option` (0 plain, 1 case-insensitive, 2 numeric) | Comparison result |
+| `stringCase` | `text` | Lowercase, uppercase, capitalized strings |
+| `stringComponents` | `text`, `operand` separator | Components |
+| `stringEnumerate` | `text` | Composed character substrings |
+| `numberConvert` | numeric `items` | First item's signed integer string, double, signed and unsigned 8-bit integers, bool and stringValue |
+| `numberCompare` | numeric `items` | Comparison, equality and equal-object hash invariant for first two numbers |
+| `decimalConvert` | `text` decimal literal | Signed integer string, double and stringValue |
+| `decimalCompare` | `text`, `operand` decimal literals | Comparison result |
+| `decimalArithmetic` | same | Sum, difference, product, quotient strings and calculation error codes |
+
+Mixed collection result values use type-tagged tokens with recursive arrays and
+sorted dictionary entries. Comparator sorting uses the UTF-8 bytes of these
+tokens, so different types have a total ordering without sending a numeric
+comparison selector to a string or collection object. Unordered results are
+canonicalized after enumeration. Copy checks record equality of the original,
+copy and mutable copy pairwise, and whether both copies have the original's
+hash. The result also includes the original, copy and mutated counts and whether the copy equals the mutated object. Numeric hash values themselves need not be stable between executions.
+
+The extended generator excludes out-of-bounds collection ranges by clamping
+offset and length to the constructed collection count. String ranges use
+composed-character positions converted to UTF-16 offsets, so neither endpoint
+splits a surrogate or composed sequence. Ordered set range replacement avoids
+replacing with another existing member. No collection is mutated while being
+enumerated. Sorting uses a comparator valid for every generated value, including
+nested collections and null. Index ranges are bounded to small nonnegative
+integers. Decimal arithmetic takes bounded base-10 literals with at most 14
+characters excluding the sign and a nonzero divisor. Generated operands are
+small finite values, with divisors 0.5, 2, -4 or 8. Exponents, nonfinite values
+and large decimal magnitudes are excluded. The arithmetic calls use the
+public NSDecimal functions on NSDecimalNumber.decimalValue because the target
+currently declares those functions but lacks the NSDecimalNumber arithmetic
+methods. The simulator trial checks the generated input domain in the oracle.
+
+The corresponding API descriptions are in
+[NSSet](../../docs/spec/Foundation/NSSet.md),
+[NSOrderedSet](../../docs/spec/Foundation/NSOrderedSet.md),
+[NSIndexSet](../../docs/spec/Foundation/NSIndexSet.md),
+[NSNumber](../../docs/spec/Foundation/NSNumber.md), and
+[Decimal](../../docs/spec/Foundation/Decimal.md), in addition to the original
+collection and string memos linked below.
 
 An observer subscribes with `.old` and `.new` and the requested `.initial` and `.prior`
 options. The log includes the observer ID, key path, change kind, prior flag when present,
@@ -83,8 +158,7 @@ Foundation API behavior used by the fixed self-check is documented in
 [NSString](../../docs/spec/Foundation/NSString.md),
 [KVC](../../docs/spec/Foundation/KVC.md), and [KVO](../../docs/spec/Foundation/KVO.md).
 The KVO expectations use the public goldens named in `check.py`. Generated cases preserve
-the callback order delivered by Foundation, including when two observers watch the same key.
-The first differential run will measure which generated interactions match the simulator.
+the callback order delivered by Foundation, including when two observers watch the same key. The differential trial measures which generated interactions match the simulator.
 
 ## Coverage self-check
 
@@ -102,5 +176,5 @@ invalid input, with exactly one such operation in every fifth case and none in t
 The check requires exactly 20 percent of cases, as specified by §7.7. Indices outside the
 interpreter's valid lookup range are safe invalid inputs under the case format above. Malformed
 requests are separately checked for explicit refusal. The fixed interpreter checks and regression
-case format retain their existing expected logs. The existing `make check` fuzzer discovery runs
+case format retain their existing expected logs. The self-check additionally requires a fixed expected result for every inventory operation, all comparison options and every mixed-collection operation to receive a full mixed graph in the seed range. The existing `make check` fuzzer discovery runs
 this self-check for changes under `fuzz/` and in full checks.

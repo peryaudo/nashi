@@ -65,8 +65,76 @@ AFTER_OPS = {
     "empty": [],
 }
 
+# Mixed graph, with distinct values so the order and resulting contents of
+# mutations are observable. The expected results follow the collection and
+# string API contracts in the linked README and the Decimal spec memo.
+MIXED = ["b", 2, None, ["a"], {"x": 3}, "a"]
+TOKENS = ["string:1:b", "number:2", "null", "array:[string:1:a]",
+          "dictionary:{string:1:x=number:3}", "string:1:a"]
+SORTED = sorted(TOKENS)
+COPY_CHECKS = [True] * 5
+
+
+def copy_result(count, mutable_count=0):
+    return {"checks": COPY_CHECKS, "copyCount": count, "mutableCount": mutable_count,
+            "originalCount": count, "equalAfterMutation": count == mutable_count}
+
+
+EXTENDED = [
+    (op("arrayRange", items=MIXED, offset=1, length=2), TOKENS[1:3]),
+    (op("arrayReplace", items=MIXED, offset=1, length=2), [TOKENS[0], TOKENS[-1], *TOKENS[3:]]),
+    (op("arrayEnumerate", items=MIXED), [f"{i}:{TOKENS[i]}" for i in reversed(range(6))]),
+    (op("arraySort", items=MIXED), [SORTED, SORTED]),
+    (op("arrayCopy", items=MIXED), copy_result(6, 7)),
+    (op("dictionaryReplace", items=MIXED),
+     "dictionary:{string:2:k0=string:1:a,string:2:k2=null,string:2:k3=array:[string:1:a],"
+     "string:2:k4=dictionary:{string:1:x=number:3},string:2:k5=string:1:a}"),
+    (op("dictionaryEnumerate", items=MIXED), [f"string:2:k{i}={token}" for i, token in enumerate(TOKENS)]),
+    (op("dictionarySort", items=MIXED), SORTED),
+    (op("dictionaryCopy", items=MIXED), copy_result(6)),
+    (op("setReplace", items=MIXED), sorted(TOKENS[1:])),
+    (op("setEnumerate", items=MIXED), SORTED),
+    (op("setCopy", items=MIXED), copy_result(6)),
+    (op("orderedRange", items=MIXED, offset=1, length=2), TOKENS[1:3]),
+    (op("orderedReplace", items=MIXED, offset=1, length=2, operand="z"),
+     [TOKENS[0], "string:1:z", *TOKENS[3:]]),
+    (op("orderedEnumerate", items=MIXED), [f"{i}:{TOKENS[i]}" for i in reversed(range(6))]),
+    (op("orderedSort", items=MIXED), [SORTED, SORTED]),
+    (op("orderedCopy", items=MIXED), copy_result(6)),
+    (op("indexRange", offset=3, length=2), [1, 2]),
+    (op("indexReplace", offset=3, length=2), [4, 5, 6]),
+    (op("indexEnumerate", offset=3, length=2), [[3, 2], [7, 1]]),
+    (op("indexCopy", offset=3, length=2), copy_result(2)),
+    (op("indexCopy", offset=3, length=0), copy_result(0)),
+    (op("stringRange", text="a😀b", offset=1, length=1), "😀"),
+    (op("stringReplace", text="a😀b", offset=1, length=1, operand="é"), {"immutable": "aéb", "mutable": "aéb"}),
+    (op("stringCompare", text="a", operand="A", option=1), 0),
+    (op("stringCompare", text="2", operand="10", option=2), -1),
+    (op("stringCase", text="aBc"), ["abc", "ABC", "Abc"]),
+    (op("stringComponents", text="a--b-", operand="-"), ["a", "", "b", ""]),
+    (op("stringEnumerate", text="aé😀"), ["a", "é", "😀"]),
+    (op("numberConvert", items=[3.5, 2]), {"integer": "3", "double": 3.5, "int8": 3, "uint8": 3, "bool": True, "text": "3.5"}),
+    (op("numberCompare", items=[2, 2.0]), {"order": 0, "equal": True, "equalHash": True}),
+    (op("numberCompare", items=[2, 3.5]), {"order": -1, "equal": False, "equalHash": True}),
+    (op("decimalConvert", text="3.5"), {"integer": "3", "double": 3.5, "text": "3.5"}),
+    (op("decimalCompare", text="3.5", operand="3.25"), 1),
+    (op("decimalArithmetic", text="3.5", operand="2"), {"values": ["5.5", "1.5", "7", "1.75"], "errors": [0, 0, 0, 0]}),
+]
+FIXED["cases"].append(check_case("extended", *(step for step, _ in EXTENDED)))
+AFTER_OPS["extended"] = [[value(expected)] for _, expected in EXTENDED]
+
 REFUSED = [
     op("unknown"),
+    op("arrayRange", items=MIXED, offset=-1, length=1),
+    op("arrayRange", items=MIXED, offset=0, length=1 << 63),
+    op("arraySort", items=[True, 2]),
+    op("numberConvert", items=["1", 2]),
+    op("numberConvert", items=[1e100, 2]),
+    op("numberConvert", items=[1_000_001, 2]),
+    op("stringCompare", text="a", operand="b", option=3),
+    op("decimalConvert", text="NaN"),
+    op("decimalArithmetic", text="1", operand="0"),
+    op("decimalConvert", text="1e999999999"),
     op("arrayAdd"),
     op("kvcSet", key="label"),
     op("kvcGet", key="unknown"),
@@ -132,6 +200,8 @@ def verify(answers):
     if len({repr(case["ops"]) for case in generated["cases"]}) != SEED_COUNT:
         yield "different seeds produced identical sequences in the check range"
     seen_names = set()
+    mixed_names = set()
+    compare_options = set()
     seen_boundaries = set()
     boundary_cases = 0
     for seed, case in enumerate(generated["cases"]):
@@ -143,6 +213,13 @@ def verify(answers):
             yield f"incorrect seed or boundary operation count for seed {seed}"
         names = {step["op"] for step in steps}
         seen_names.update(names)
+        for step in steps:
+            items = step.get("items", [])
+            kinds = {type(item) for item in items}
+            if {str, int, float, type(None), list, dict} <= kinds:
+                mixed_names.add(step["op"])
+            if step["op"] == "stringCompare":
+                compare_options.add(step["option"])
         if not {"observe", "kvcSet", "kvcGet", "arrayAdd", "arrayGet", "stringUnit", "stringSet"} <= names:
             yield f"{identifier} lacks required operations"
         outcome = outcomes.get(identifier, {})
@@ -151,6 +228,12 @@ def verify(answers):
         elif 31 <= seed < 51 and repeat_outcomes.get(identifier) != outcome:
             yield f"{identifier} produced different results when run again"
 
+    expected_mixed = {step["op"] for step, _ in EXTENDED
+                      if "items" in step and not step["op"].startswith("number")}
+    if expected_mixed - mixed_names:
+        yield f"operations without generated mixed graphs: {sorted(expected_mixed - mixed_names)}"
+    if compare_options != {0, 1, 2}:
+        yield f"generated string comparison options: {sorted(compare_options)}"
     if boundary_cases * 5 != len(generated["cases"]):
         yield f"{boundary_cases} of {len(generated['cases'])} cases contain boundary inputs, expected 20 percent"
     for kind in sorted(BOUNDARY_KINDS - seen_boundaries, key=repr):
@@ -165,6 +248,9 @@ def verify(answers):
             or not all(isinstance(name, str) for name in names) or len(set(names)) != len(names)):
         yield f"invalid interpreter operation inventory: {inventory!r}"
     else:
+        fixed_names = {step["op"] for case in FIXED["cases"] for step in case["ops"]}
+        for name in sorted(set(names) - fixed_names):
+            yield f"interpreter operation {name} lacks a fixed expected result"
         for name in sorted(set(names) - seen_names):
             yield f"interpreter operation {name} is never generated in seeds 0...{SEED_COUNT - 1}"
         for name in sorted(seen_names - set(names)):

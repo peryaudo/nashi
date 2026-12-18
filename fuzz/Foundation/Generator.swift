@@ -62,6 +62,36 @@ private func foundationFuzzCase(_ seed: Int) -> [[String: Any]] {
         ])
         ops.insert(edge, at: random.pick(Array(0...ops.count)))
     }
+    // Append independent experiments so legacy operation sequences and boundary
+    // placement keep their original random stream.
+    let mixed: [Any] = [
+        random.pick(words), random.pick([-3, 0, 7]), random.pick([0.5, 2.25, -1.5]),
+        JSONValue.null, [random.pick(words), 2, JSONValue.null] as [Any],
+        ["nested": [random.pick(words), 3] as [Any]], random.pick(words),
+    ]
+    let items = mixed.map { _ in random.pick(mixed) } + mixed
+    let offset = random.pick(Array(0...8))
+    let length = random.pick(Array(0...5))
+    for name in [
+        random.pick(["arrayRange", "arrayReplace", "arrayEnumerate", "arraySort", "arrayCopy"]),
+        random.pick(["dictionaryReplace", "dictionaryEnumerate", "dictionarySort", "dictionaryCopy"]),
+        random.pick(["setReplace", "setEnumerate", "setCopy"]),
+        random.pick(["orderedRange", "orderedReplace", "orderedEnumerate", "orderedSort", "orderedCopy"]),
+        random.pick(["indexRange", "indexReplace", "indexEnumerate", "indexCopy"]),
+    ] {
+        ops.append(["op": name, "items": items, "offset": offset, "length": length, "operand": "replacement-" + random.pick(words)])
+    }
+    ops.append([
+        "op": random.pick(["stringRange", "stringReplace", "stringCompare", "stringCase", "stringComponents", "stringEnumerate"]),
+        "text": random.pick(words) + random.pick(["-a", " 2", "10", ""]), "operand": random.pick(words),
+        "offset": offset, "length": length, "option": random.pick([0, 1, 2]),
+    ])
+    let numericValues: [Any] = [-7, 0, 15, -2.5, 0.5, 8.25]
+    let numbers = [random.pick(numericValues), random.pick(numericValues)]
+    ops.append(["op": random.pick(["numberConvert", "numberCompare"]), "items": numbers])
+    ops.append(["op": random.pick(["decimalConvert", "decimalCompare", "decimalArithmetic"]),
+                "text": random.pick(["-7.25", "0", "15.5", "123456.125"]),
+                "operand": random.pick(["0.5", "2", "-4", "8"])])
     return ops
 }
 
