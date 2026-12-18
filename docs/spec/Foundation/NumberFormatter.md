@@ -1062,8 +1062,8 @@ The names below use the abbreviations in the public probe index above.
   and negative infinity are "+big" and "-big" after assigning those
   symbols in percent style. In `combo_string_from_decimal_number_percent_de_DE`,
   a maximum of twelve fraction digits gives "12,345678901234 %" for
-  the decimal input 0.123456789012345. This agrees with multiplying in
-  decimal arithmetic before rounding the scaled value to twelve places.
+  the decimal input 0.123456789012345. Both decimal arithmetic and a Double
+  conversion followed by decimal rounding can produce this text.
 - With six fraction digits allowed in en_US,
   `decimalNumber_large_fraction_decimal_style` writes
   "12,345,678,901,234,567.123456" for 12345678901234567.123456.
@@ -1359,6 +1359,18 @@ formatted text and a parse of that text.
   same formatter, recording each amount's `stringValue` before formatting.
   The target's Formatters unit program checks the direct string
   construction for each style.
+- Does percent style preserve NSDecimalNumber digits past Double precision?
+  Three public probes await oracle observations. In en_US percent style,
+  `decimalNumber_large_fraction_percent` and
+  `decimalNumber_large_fraction_percent_negative` format the directly
+  constructed amounts 12345678901234567.123456 and -12345678901234567.123456
+  with a maximum of six fraction digits. Exact multiplication by 100 would
+  retain the fractional digits .3456 and the full integer ending in 712.
+  `decimalNumber_long_fraction_percent` formats 0.1234567890123456789012345
+  with a maximum of thirty fraction digits. The exact product would be
+  12.34567890123456789012345. The recorded strings distinguish these
+  predictions from a conversion to Double before scaling. Record the
+  observed precision when the oracle answers.
 - What separates the exact digits in `decimalNumber_large_fraction_decimal_style`
   from the rounded result in `string_from_decimal_number`? Cross the two
   amounts with both maxima (6 and 30) in decimal style. The target uses
