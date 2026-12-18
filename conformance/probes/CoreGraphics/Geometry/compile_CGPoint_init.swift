@@ -4,6 +4,6 @@ import Foundation
 import ProbeKit
 
 func probe_CoreGraphics_Geometry_compile_CGPoint_init(_ r: Recorder) {
-    let _: () -> CGPoint = CGPoint.init()
+    let _: () -> CGPoint = { CGPoint() }
     r.record("compiled", true)
 }

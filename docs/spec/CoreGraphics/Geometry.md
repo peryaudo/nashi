@@ -215,3 +215,8 @@ as hexadecimal strings where the numerical representation matters. Formatting pr
 process's standing locale, without changing shared settings. Holdout coverage for this area samples
 construction, mutation, equality, text, mirrors, coding and rectangle operations with alternate
 inputs. Oracle answers remain pending.
+
+The first oracle compile reported that `formattedDescription` was absent on all three types with
+`CoreGraphics` and `Foundation` imported. Its documented declaration is on the CoreFoundation
+pages cited above. The repaired probes import `CoreFoundation` explicitly to test whether that
+is the missing module. U23 remains open until the repaired sources compile on the oracle.

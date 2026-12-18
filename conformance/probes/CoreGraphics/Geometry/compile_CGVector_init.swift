@@ -4,6 +4,6 @@ import Foundation
 import ProbeKit
 
 func probe_CoreGraphics_Geometry_compile_CGVector_init(_ r: Recorder) {
-    let _: () -> CGVector = CGVector.init()
+    let _: () -> CGVector = { CGVector() }
     r.record("compiled", true)
 }

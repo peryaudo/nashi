@@ -4,6 +4,6 @@ import Foundation
 import ProbeKit
 
 func probe_CoreGraphics_Geometry_compile_CGSize_init(_ r: Recorder) {
-    let _: () -> CGSize = CGSize.init()
+    let _: () -> CGSize = { CGSize() }
     r.record("compiled", true)
 }
