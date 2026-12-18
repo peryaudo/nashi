@@ -94,6 +94,27 @@ class CoverageTest(Tree):
         self.assertIs(report["complete"], True)
         self.assertEqual(report["areas"], {"Kit/Area": {"current": 1, "covered": 1, "noCompileProbe": 0, "traps": 0, "fewProbes": 1}})
 
+    def test_type_index_is_never_covered_even_with_a_passing_compile_probe(self):
+        probe = "Kit/TypeIndex/compile_indexed"
+        self.probe(probe)
+        self.passing("Kit/Area/compile_x", probe)
+        self.docs(symbol("T.a()"), symbol("Indexed", kind="struct", area="Kit/TypeIndex", probe=probe))
+        verdicts = self.put("verdicts.json", json.dumps({"probes": [
+            {"id": name, "result": "PASS"} for name in ("Kit/Area/compile_x", probe)
+        ]}))
+        for listed in (True, False):
+            self.put("conformance/TARGET_AREAS.txt", "Kit/Area\n" + ("Kit/TypeIndex\n" if listed else ""))
+            for arguments in ((), ("--verdicts", verdicts)):
+                with self.subTest(listed=listed, arguments=arguments):
+                    report = self.report("--complete", *arguments, status=1)
+                    self.assertEqual((report["current"], report["covered"], report["coverage"]), (2, 1, "50.0"))
+                    self.assertEqual(report["areas"]["Kit/TypeIndex"]["covered"], 0)
+                    self.assertEqual(report["areas"]["Kit/Area"]["covered"], 1)
+                    self.assertEqual(self.names(report["noCompileProbe"]), ["Indexed"])
+                    self.assertEqual(report["noCompileProbe"][0]["reason"],
+                                     "its passing compile probe only establishes a TypeIndex declaration")
+                    self.assertFalse(report["complete"])
+
     def test_deprecated_symbols_and_symbols_ios_lacks_are_not_in_the_denominator(self):
         self.docs(symbol("T.a()"), symbol("T.old()", deprecated=True, probe=None),
                   symbol("T.mac()", availability={"iOS": None, "macOS": "10.15"}, probe=None))

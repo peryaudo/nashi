@@ -117,9 +117,10 @@ the row is judged by those entries. A member without a matching entry follows th
 receiver type when the type's applicable entries are in listed areas and none has
 `membersTranscribed: false`. Otherwise it is unimplemented with no area.
 
-Every applicable entry for the row must be in an area listed in
+Every applicable entry for the row must be outside `<Module>/TypeIndex` and in an area listed in
 `conformance/TARGET_AREAS.txt`, have a public compile probe that passes on Linux, and have no
-unimplemented trap naming the entry. The entry, verdict, and trap rules are those of
+unimplemented trap naming the entry. A passing TypeIndex compile probe cannot establish
+implementation even when the area is listed. The entry, verdict, and trap rules are those of
 `tools/api-coverage`. Unrelated traps and the number of behavioral probes do not enter this
 condition. Use `--root <tree>` to read another checkout and `--verdicts <file>` to use the public
 verdicts from `tools/conform --json` in place of the tree's public passing list. The command only

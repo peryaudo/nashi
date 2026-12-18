@@ -12,7 +12,9 @@ A symbol is *current* when it is not deprecated and api-docs does not say that i
 (`availability.iOS` is null). An entry whose availability does not name iOS at all is counted as
 current, and named, so that a gap in api-docs cannot shrink the denominator.
 
-A current symbol is *covered* (§7.5 item 4) when both hold:
+A current symbol is *covered* (§7.5 item 4) when all hold:
+- its area is not `<Module>/TypeIndex`, which indexes declarations only, regardless of whether
+  that area is listed in conformance/TARGET_AREAS.txt;
 - its `compileProbe` is a public probe of the tree that passes on Linux: it is listed in
   conformance/PASSING.txt, the record the merge queue keeps (tools/comparator/README.md), or,
   with --verdicts, it is PASS in that document, which is what `tools/conform --json` printed for
@@ -24,7 +26,7 @@ API coverage is covered / current.
 
 Printed, each list by area and for current symbols only:
 - the coverage, and the counts of every area;
-- every symbol without a compile probe passing on Linux, with what is missing;
+- every symbol without a qualifying compile probe passing on Linux, with what is missing;
 - every symbol that is an unimplemented trap, with the place of the call; and, for the module's
   own directory Sources/<Module>, every such call whose text is no symbol of api-docs and every
   other mention of the two words (a call whose argument is not one string literal cannot be
@@ -374,7 +376,11 @@ def compile_gap(entry, public, why_not_passing):
     if probe not in public:
         return "its compile probe %s is not a public probe of the tree" % probe
     reason = why_not_passing(probe)
-    return reason and "its compile probe %s %s" % (probe, reason)
+    if reason:
+        return "its compile probe %s %s" % (probe, reason)
+    if entry["area"].endswith("/TypeIndex"):
+        return "its passing compile probe only establishes a TypeIndex declaration"
+    return None
 
 
 def audit(root, module, verdicts_path):
@@ -475,7 +481,7 @@ def render(report):
                      % (module, report["coverage"], report["covered"], report["current"], module, report["symbols"]))
     lines.append("Linux verdicts: %s" % report["verdicts"])
     lines.append("")
-    lines.append("Areas (current, covered, no compile probe passing, traps, fewer than %d probes):" % ENOUGH_PROBES)
+    lines.append("Areas (current, covered, no qualifying compile probe passing, traps, fewer than %d probes):" % ENOUGH_PROBES)
     for area, counts in sorted(report["areas"].items()):
         lines.append("  %s: %d, %d, %d, %d, %d" % (area, counts["current"], counts["covered"], counts["noCompileProbe"], counts["traps"], counts["fewProbes"]))
     if report["availabilityNotStated"]:
@@ -484,7 +490,7 @@ def render(report):
         for area, items in by_area(report["availabilityNotStated"]):
             lines.extend("  %s: %s" % (area, item["shown"]) for item in items)
     lines.append("")
-    lines.append("No compile probe passing on Linux (%d):" % len(report["noCompileProbe"]))
+    lines.append("No qualifying compile probe passing on Linux (%d):" % len(report["noCompileProbe"]))
     for area, items in by_area(report["noCompileProbe"]):
         lines.extend("  %s: %s: %s" % (area, item["shown"], item["reason"]) for item in items)
     lines.append("")

@@ -79,6 +79,29 @@ class UsageCoverage(unittest.TestCase):
         self.assertEqual(result["unimplemented"], [dict(name="Value.undocumented", count=10, kind="members",
                          gaps=[dict(area=None, reason="no api-docs entry")])])
 
+    def test_type_index_is_never_implemented_even_with_a_passing_compile_probe(self):
+        probe = "Kit/TypeIndex/compile_indexed"
+        self.put("conformance/probes/" + probe + ".swift", "public probe fixture\n")
+        self.put("conformance/PASSING.txt", PROBE + "\n" + probe + "\n")
+        self.docs(symbol("Value", "struct"),
+                  symbol("Indexed", "struct", area="Kit/TypeIndex", compileProbe=probe))
+        self.usage({"Indexed": 10, "Value": 10}, {"Indexed.init()": 10})
+        reason = "its passing compile probe only establishes a TypeIndex declaration"
+        index_gap = dict(area="Kit/TypeIndex", reason=reason)
+        for listed in (True, False):
+            with self.subTest(listed=listed):
+                self.put(TARGETS, "Kit/Main\n" + ("Kit/TypeIndex\n" if listed else ""))
+                result = self.cli("--complete", status=1)
+                self.assertEqual(result["total"], 30)
+                self.assertEqual(result["top95Count"], 30)
+                self.assertEqual(result["unimplemented"], [
+                    dict(name="Indexed", count=10, kind="types", gaps=[index_gap] if listed else [
+                        dict(area="Kit/TypeIndex", reason=f"area is not listed in {TARGETS}"), index_gap]),
+                    dict(name="Indexed.init()", count=10, kind="members", gaps=[index_gap] if listed else [
+                        dict(area=None, reason="no api-docs entry")]),
+                ])
+                self.assertFalse(result["complete"])
+
     def test_shortest_prefix_stops_at_exact_boundary_and_breaks_ties_by_name(self):
         self.docs(symbol("Value", "struct"), symbol("Value.a", "property"))
         self.usage({"Value": 90}, {"Value.z": 5, "Value.a": 5})
