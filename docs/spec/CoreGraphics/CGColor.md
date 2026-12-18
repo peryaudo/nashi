@@ -199,6 +199,37 @@ Constants, only if U1 finds them
 Not safe to probe: an array shorter than n + 1 given to `init(colorSpace:components:)`. It reads past
 the end of the caller's memory [CSC], so its result means nothing.
 
-## Not probed
+## Oracle status
 
-Everything above: no golden of this area exists yet.
+No golden of this area exists yet.
+
+## Probe coverage awaiting oracle
+
+The 76 compile probes reference the declarations and conformances in the API list.
+The behavioral probes cover the following groups, with component and alpha bits
+written as hexadecimal strings alongside their numerical values:
+
+- U1–U5: isolated constant references, separate reflected type names, Sendable
+  captures, all enumerated raw values and round trips, and invalid raw values.
+- U6–U11: all six space descriptors, name constants and string bridges, candidate
+  literal names, invalid and device-reported names, initializer space comparisons,
+  same-name and cross-space equality, identity and equal-hash checks.
+- U12–U17: precision, range and nonfinite inputs for component creation in the six
+  spaces and all four convenience initializers, copies and alpha overrides,
+  and color equality including signed zero, NaN, transparent colors and values
+  differing below Float precision. Hashes are compared only for equal values,
+  and sets record their counts.
+- U18–U23: all 36 ordered pairs of the six spaces, including each space converted
+  to itself, the extended-range round trip, negative extended values, close and
+  near-zero samples of the transfer curves, the five intents at varying alpha
+  on representative RGB and gray conversions, and both generic initializers
+  converted to sRGB.
+- U24: each constant's values, repeated access, equality, alpha copy and conversion
+  in separate public probes, conditional on the declarations compiling on iOS.
+
+The holdout repeats public behaviors with other inputs for component creation,
+range handling, copies and alpha changes, color and space equality, invalid name
+and raw-value lookup, conversion between spaces, extended-range round trips,
+rounding, rendering intent and conversion from the generic initializers. The
+compile probes and reflected-name checks are public. No oracle observation has
+been made yet.
