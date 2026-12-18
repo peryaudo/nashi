@@ -1,0 +1,273 @@
+{
+  "probe": "Foundation/Progress/weighted_completion_reverse_swap_final_pair",
+  "records": [
+    {
+      "key": "finishOrder",
+      "kind": "value",
+      "value": [6, 5, 4, 3, 2, 0, 1]
+    },
+    {
+      "key": "half_bits",
+      "kind": "value",
+      "value": "3fdffffde72071aa"
+    },
+    {
+      "key": "half_completed",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "half_finished",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "half_indeterminate",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "finished_6_bits",
+      "kind": "value",
+      "value": "3fe24923ac324924"
+    },
+    {
+      "key": "finished_6_completed",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "finished_6_finished",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "finished_6_indeterminate",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "finished_5_bits",
+      "kind": "value",
+      "value": "3fe4924864d45e7b"
+    },
+    {
+      "key": "finished_5_completed",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "finished_5_finished",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "finished_5_indeterminate",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "finished_4_bits",
+      "kind": "value",
+      "value": "3fe6db6d1d56db6d"
+    },
+    {
+      "key": "finished_4_completed",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "finished_4_finished",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "finished_4_indeterminate",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "finished_3_bits",
+      "kind": "value",
+      "value": "3fe92491d5f8fad1"
+    },
+    {
+      "key": "finished_3_completed",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "finished_3_finished",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "finished_3_indeterminate",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "finished_2_bits",
+      "kind": "value",
+      "value": "3feb6db68e7b6db7"
+    },
+    {
+      "key": "finished_2_completed",
+      "kind": "value",
+      "value": 5
+    },
+    {
+      "key": "finished_2_finished",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "finished_2_indeterminate",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "finished_0_bits",
+      "kind": "value",
+      "value": "3fedb6db471d9c2e"
+    },
+    {
+      "key": "finished_0_completed",
+      "kind": "value",
+      "value": 6
+    },
+    {
+      "key": "finished_0_finished",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "finished_0_indeterminate",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "finished_1_bits",
+      "kind": "value",
+      "value": "0"
+    },
+    {
+      "key": "finished_1_completed",
+      "kind": "value",
+      "value": 7
+    },
+    {
+      "key": "finished_1_finished",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "finished_1_indeterminate",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "countZero_bits",
+      "kind": "value",
+      "value": "0"
+    },
+    {
+      "key": "countZero_completed",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "countZero_finished",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "countZero_indeterminate",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "countTotal_bits",
+      "kind": "value",
+      "value": "0"
+    },
+    {
+      "key": "countTotal_completed",
+      "kind": "value",
+      "value": 7
+    },
+    {
+      "key": "countTotal_finished",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "countTotal_indeterminate",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "countRestored_bits",
+      "kind": "value",
+      "value": "0"
+    },
+    {
+      "key": "countRestored_completed",
+      "kind": "value",
+      "value": 7
+    },
+    {
+      "key": "countRestored_finished",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "countRestored_indeterminate",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "rewound_bits",
+      "kind": "value",
+      "value": "0"
+    },
+    {
+      "key": "rewound_completed",
+      "kind": "value",
+      "value": 7
+    },
+    {
+      "key": "rewound_finished",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "rewound_indeterminate",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "refinished_bits",
+      "kind": "value",
+      "value": "0"
+    },
+    {
+      "key": "refinished_completed",
+      "kind": "value",
+      "value": 8
+    },
+    {
+      "key": "refinished_finished",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "refinished_indeterminate",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "368c2b83cf6f306e3c4565965c60e884923258f67525966ec0ca06b3a29e1f32"
+}
