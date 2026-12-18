@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NumberFormatter/decimalnumber_dividing_exponent_minus_91_prepared",
+  "records": [
+    {
+      "key": "operands",
+      "kind": "value",
+      "value": ["0.0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001", "0.0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001", "1", "1"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "36155d687068d2d6570078cbfc6fc91e3e10423901d4966b490a5899cded6f1d"
+}
