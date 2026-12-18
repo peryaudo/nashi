@@ -294,9 +294,11 @@ thrown error. A stream used by the parser should report no more bytes than
 its requested length. The two timed-out probes were discarded. The existing
 `read_stream_open` and `read_stream_negative_with_error` probes observe an
 ordinary successful read and a failed read with an underlying error.
-For an over-reported read, Nashi uses the stream-read failure path rather
-than trapping, attaching a supplied underlying error. The simulator has
-not provided a result for the invalid count.
+For an over-reported read, Nashi throws `NSCocoaErrorDomain` error 3840
+before consuming the reported bytes. Its user info contains
+`NSUnderlyingErrorKey` when the stream supplies an error and is empty
+otherwise. This is the stream-read failure fallback for the item, since
+the simulator has not provided a result for the invalid count.
 
 ## Ended the process
 

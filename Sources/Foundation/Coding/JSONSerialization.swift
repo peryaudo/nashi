@@ -94,6 +94,7 @@ open class JSONSerialization: NSObject {
                 ])
             }
             guard count <= buffer.count else {
+                // The oracle timed out on an oversized read count. Fail before consuming bytes.
                 var userInfo: [String: Any] = [:]
                 if let cause = stream.streamError {
                     userInfo[NSUnderlyingErrorKey] = cause as NSError
