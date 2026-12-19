@@ -7,12 +7,15 @@ Apple font files are involved.
 
 ## Required oracle observations
 
-Not yet recorded. The public area `UIKit/SystemFontMetrics` needs a probe for
+Pending the oracle run. The public area `UIKit/SystemFontMetrics` has a probe for
 each of the SwiftUI styles title, headline, callout, caption, caption2, footnote
 and body, using the corresponding UIKit preferred font (`.title1`, `.headline`,
 `.callout`, `.caption1`, `.caption2`, `.footnote`, `.body`) at default content
 size (`.large`, using compatible traits explicitly). Measure each string with
 `(string as NSString).size(withAttributes: [.font: font])`.
+
+The seven public probes are the complete input to this measurement trial.
+They use explicit `.large` traits and leave process-wide content size unchanged.
 
 Official API references:
 
