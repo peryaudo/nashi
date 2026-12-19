@@ -336,10 +336,18 @@ creation and sizing, and incremental status transitions. The holdout set samples
 same source, property, decode, thumbnail and incremental-final behaviors with alternate
 dimensions and encodings. Its full account is under `conformance/holdout/`.
 
-Coverage still needs expansion for some of the detailed unspecified cases. These include
-embedded JPEG thumbnail precedence, conflicting Exif resolution and dimensions, GIF
-canvas and color-map variants, the complete set of animation disposal and blend modes,
-and the remaining incremental update permutations.
+Public probes now distinguish the embedded JPEG thumbnail from the full image by color,
+with maximum sizes below and above the embedded dimensions. They cover conflicting Exif
+resolution and dimensions, JPEG without JFIF, GIF without a global color map, and offset
+GIF and WebP frames. Animation probes sample inside the middle patch, inside the final
+patch, and outside both. Explicit APNG and GIF frame rectangles leave the middle patch
+untouched by the last frame and exercise background and previous disposal. Translucent
+APNG and WebP patches distinguish source and over blending. Odd JPEG and PNG dimensions
+exercise subsampling rounding at factors 2, 4 and 8. Progressive JPEG and two-frame GIF
+prefix probes cover every length, fresh and growing. The partial PNG cuts include complete
+scanlines (all even rows for Adam7), and the JPEG cut is inside the entropy scan after
+received bands. These additions await oracle observations; the remaining incremental
+update permutations still need coverage.
 
 ## Oracle results
 

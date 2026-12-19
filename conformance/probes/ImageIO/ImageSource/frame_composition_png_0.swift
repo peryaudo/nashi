@@ -23,7 +23,7 @@ func probe_ImageIO_ImageSource_frame_composition_png_0(_ r: Recorder) {
         r.record(label + "_layout", [w, h, image.bitsPerComponent, image.bitsPerPixel, image.bytesPerRow, Int(image.alphaInfo.rawValue), Int(image.bitmapInfo.rawValue)])
         r.record(label + "_space", image.colorSpace.flatMap { $0.name }.map { String(describing: $0) })
         r.record(label + "_model", image.colorSpace?.model.rawValue)
-        let points = [(w/4, h/4), (3*w/4, h/4), (w/4, 3*h/4), (3*w/4, 3*h/4)]
+        let points = [(w/4, h/4), (3*w/4, h/4), (w/4, 3*h/4), (3*w/4, 3*h/4), (w/2, 3*h/8), (w/2, 5*h/8), (5*w/6, 5*h/8), (w/12, h/8)]
         if let bytes = image.dataProvider?.data {
             let length = CFDataGetLength(bytes)
             if let base = CFDataGetBytePtr(bytes) {

@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: Apache-2.0
-// Pillow on Linux, 48 x 32, flat quadrants RGB (210,35,70), (40,180,90), (25,80,220), (230,170,35).
+// Pillow Linux, 48 x 96, six opaque 16-row bands; cut two thirds into the entropy scan.
 import Foundation
 import func CoreFoundation.CFGetTypeID
 import func CoreFoundation.CFBooleanGetTypeID
@@ -10,7 +10,7 @@ import ImageIO
 import ProbeKit
 
 func probe_ImageIO_ImageSource_partial_retained_jpeg(_ r: Recorder) {
-    let data = Data(base64Encoded: "/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAIBAQEBAQIBAQECAgICAgQDAgICAgUEBAMEBgUGBgYFBgYGBwkIBgcJBwYGCAsICQoKCgoKBggLDAsKDAkKCgr/2wBDAQICAgICAgUDAwUKBwYHCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgoKCgr/wAARCAAgADADAREAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwD5rr48/wBVAoAKAPpSvmz/AJrwoAKAPmuvpD/pQCgAoA+lK+bP+a8KACgD4/r/AGQP2AKACgD9dK/5iz/UAKACgD8i6/6dD/L8KACgD9dK/wCYs/1ACgAoA//Z")!
+    let data = Data(base64Encoded: "/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAAMCAgMCAgMDAwMEAwMEBQgFBQQEBQoHBwYIDAoMDAsKCwsNDhIQDQ4RDgsLEBYQERMUFRUVDA8XGBYUGBIUFRT/2wBDAQMEBAUEBQkFBQkUDQsNFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBQUFBT/wAARCABgADADAREAAhEBAxEB/8QAHwAAAQUBAQEBAQEAAAAAAAAAAAECAwQFBgcICQoL/8QAtRAAAgEDAwIEAwUFBAQAAAF9AQIDAAQRBRIhMUEGE1FhByJxFDKBkaEII0KxwRVS0fAkM2JyggkKFhcYGRolJicoKSo0NTY3ODk6Q0RFRkdISUpTVFVWV1hZWmNkZWZnaGlqc3R1dnd4eXqDhIWGh4iJipKTlJWWl5iZmqKjpKWmp6ipqrKztLW2t7i5usLDxMXGx8jJytLT1NXW19jZ2uHi4+Tl5ufo6erx8vP09fb3+Pn6/8QAHwEAAwEBAQEBAQEBAQAAAAAAAAECAwQFBgcICQoL/8QAtREAAgECBAQDBAcFBAQAAQJ3AAECAxEEBSExBhJBUQdhcRMiMoEIFEKRobHBCSMzUvAVYnLRChYkNOEl8RcYGRomJygpKjU2Nzg5OkNERUZHSElKU1RVVldYWVpjZGVmZ2hpanN0dXZ3eHl6goOEhYaHiImKkpOUlZaXmJmaoqOkpaanqKmqsrO0tba3uLm6wsPExcbHyMnK0tPU1dbX2Nna4uPk5ebn6Onq8vP09fb3+Pn6/9oADAMBAAIRAxEAPwDxyvnz+4woAKACgAoAKACgAoAKACgAoAKAPY68c/x0CgAoAKACgAoAKACgAoAKACgAoA+f6/0LP0AKACgAoAKACgAoAKACgAoAKACgD74r/Fw/tUKACgAoAKACgAoAKACgAoAKACgD4ir/AFlPqwoAKACgAoAKACgAoAKACgAoAKAPo2vz8/yPCgAoAKACgAoAKACgAoAKACgAoA//2Q==")!
     func observe(_ image: CGImage?, _ label: String) {
         guard let image else { r.record(label, nil); return }
         let w = image.width
@@ -18,7 +18,7 @@ func probe_ImageIO_ImageSource_partial_retained_jpeg(_ r: Recorder) {
         r.record(label + "_layout", [w, h, image.bitsPerComponent, image.bitsPerPixel, image.bytesPerRow, Int(image.alphaInfo.rawValue), Int(image.bitmapInfo.rawValue)])
         r.record(label + "_space", image.colorSpace.flatMap { $0.name }.map { String(describing: $0) })
         r.record(label + "_model", image.colorSpace?.model.rawValue)
-        let points = [(w/4, h/4), (3*w/4, h/4), (w/4, 3*h/4), (3*w/4, 3*h/4)]
+        let points = [(w/4, h/4), (3*w/4, h/4), (w/4, 3*h/4), (3*w/4, 3*h/4), (w/4, h/12), (w/4, 11*h/12)]
         if let bytes = image.dataProvider?.data {
             let length = CFDataGetLength(bytes)
             if let base = CFDataGetBytePtr(bytes) {
@@ -43,7 +43,7 @@ func probe_ImageIO_ImageSource_partial_retained_jpeg(_ r: Recorder) {
         }, as: .sample)
     }
     let source = CGImageSourceCreateIncremental(nil)
-    CGImageSourceUpdateData(source, Data(data.prefix(data.count/2)) as CFData, false)
+    CGImageSourceUpdateData(source, Data(data.prefix(728)) as CFData, false)
     let partial = CGImageSourceCreateImageAtIndex(source, 0, nil)
     observe(partial, "partial")
     CGImageSourceUpdateData(source, data as CFData, true)
