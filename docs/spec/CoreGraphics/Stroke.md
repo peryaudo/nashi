@@ -151,7 +151,9 @@ State
   edge, and width -12 paints at offsets 0, 4 and 8, consistent with retaining
   width 20. The subsequent line stroke still paints 6 points off the path
   (`u02_rect_width_zero`, `u02_rect_width_positive`,
-  `u02_rect_width_negative`).
+  `u02_rect_width_negative`). The revised negative-width probe samples
+  12 points inward and outward to distinguish width 20 from greater extents;
+  its new observations await the oracle.
 - U3. Width 0.25 centered on a row yields alpha 63/255 and premultiplied
   RGB (50,19,6)/255, while width 1 gives opaque ink. Other sampled rows
   are clear (`u03_width_quarter`, `u03_width_one`).
@@ -202,7 +204,9 @@ Caps and joins
   10.5, 12, 16 (`u14_default_limit_2`, `u14_default_limit_4`,
   `u14_default_limit_8`, `u14_default_limit_9_5`,
   `u14_default_limit_10_5`, `u14_default_limit_12`, `u14_default_limit_16`).
-  The limit lies in the bracket 9.5 to 10.5.
+  The limit lies in the bracket 9.5 to 10.5. The new probes at ratios
+  9.99, 10 and 10.01 refine this bracket (`u14_default_limit_9_99`,
+  `u14_default_limit_10`, `u14_default_limit_10_01`); oracle answers pending.
 - U15. After limit 10, small, zero and negative limits produce bevels
   at the tested right angle (`u15_limit_small`, `u15_limit_zero`,
   `u15_limit_negative`).
@@ -294,7 +298,12 @@ Transformations and clips
 - U38. Rect and ellipse clips cut coverage while retaining dash
   alignment to the original path. A line outside the clip paints
   where its width reaches in. Sampled gaps and outside points
-  remain clear (`u38_clip_rect`, `u38_clip_ellipse`).
+  remain clear (`u38_clip_rect`, `u38_clip_ellipse`). New round- and
+  square-cap variants use a 16-point dash and 40-point gap. The first dash
+  ends outside the clip, but its cap reaches inside. Samples capture that
+  cap, the gap, the next cap and the unpainted region outside the clip.
+  Oracle answers pending (`u38_clip_rect_round`, `u38_clip_rect_square`,
+  `u38_clip_ellipse_round`, `u38_clip_ellipse_square`).
 
 Drawing modes and enumerations
 - U39. Open fillStroke subpath closes for fill only: outer sample
@@ -309,18 +318,15 @@ Drawing modes and enumerations
   bevel=2; fill=0, eoFill=1, stroke=2, fillStroke=3, eoFillStroke=4.
   Named cases all round-trip. Each init(rawValue:) returns non-nil
   for all tested inputs (0 through 5, -1, Int32.max), including
-  unnamed values. The probes only record non-nil status for unnamed
-  inputs (`u41_values_cglinecap`, `u41_values_cglinejoin`,
+  unnamed values. The revised probes also record the returned raw value
+  for each input; those new observations await the oracle
+  (`u41_values_cglinecap`, `u41_values_cglinejoin`,
   `u41_values_cgpathdrawingmode`).
 
 ## Not probed
 
 The inputs named below would settle the remaining questions.
 
-- Exact default miter limit within the U14 bracket, by testing ratios around 10.
-- Returned raw values of the three enum initializers for unnamed inputs 5, -1 and Int32.max.
-- Exact extent of the negative rectangle-width overload: sample beyond half the state width of 20 after passing -12.
-- Whether clipping a stroke introduces caps at the cut: repeat U38 with square or round caps and sample just inside a clip containing only the end of a dash.
 - `NaN` and infinite widths, limits, phases, lengths and coordinates; `.infinite` in `stroke(_:)`.
 - Patterns with a very large number of dashes along a path (a tiny pattern on a long line).
 - The pixels on the edges of strokes, and how a circle's inner and outer outline are approximated:
@@ -340,7 +346,7 @@ Public behavior probes use the `uNN_` prefix corresponding to U1–U41 above:
 | U11–U17 | Horizontal and slanted cap extents (including axial and diagonal offsets from the slanted endpoint), right-angle joins, miter threshold and default, unusual limits, reversal and closure seams. |
 | U18–U22 | Degenerate paths and segment pairs, with axial and diagonal samples that distinguish an axis-aligned square from a rotated square, empty draw modes, odd and empty point arrays, direct outlines with unusual rectangles, and an outline narrower than its stroke. |
 | U23–U31 | Pattern repetition, phases, zero and negative lengths, caps at dash ends, restart across subpaths, corners and seams, and pattern origins on direct and built outlines, sampling both sides of each side midpoint as well as near corners. |
-| U32–U38 | Late CTM changes, nonuniform scaling, miter under scaling, rotation, mirroring, singular CTM and rect/path clips with butt-capped dashes and sampled gaps. |
+| U32–U38 | Late CTM changes, nonuniform scaling, miter under scaling, rotation, mirroring, singular CTM and rect/path clips with butt, round and square caps and sampled gaps. |
 | U39–U41 | Open fill-and-stroke, nested outlines in all five modes with separate fill/stroke references, and the enum raw values, round trips and unnamed input checks. |
 
 The holdout set samples cap and join extents, dash phases, direct rectangular and elliptical outlines, and nested outlines in the drawing modes with other inputs. Its individual files are under `conformance/holdout/`.
