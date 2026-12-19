@@ -622,7 +622,17 @@ Publisher under test: `upstream.timeout(50, scheduler: clock, options: Options(3
   `.max(1)` or `.unlimited` in separate runs. At 1025 request `.max(2)` in each run, with no
   upstream elements. The scheduled dates, timer cancellations, upstream requests and completion
   time distinguish a timer that restarts on subsequent finite requests from one that keeps the
-  original deadline of 1050. A restarted timer is due at 1075. Awaiting oracle observation.
+  original deadline of 1050. A restarted timer is due at 1075.
+- T26. First request is zero: the manual upstream hands over its subscription at 1000. The
+  downstream requests `.none` at 1010 and `.max(1)` at 1025, with no elements. Timer scheduling,
+  cancellations, upstream requests and completion distinguish a restart at zero demand (due
+  1060) from a restart only when positive demand arrives (due 1075), or neither (due 1050).
+  Awaiting oracle observation.
+- T27. An element before any request: the manual upstream hands over its subscription at 1000
+  and sends an element at 1010. The downstream first requests `.max(1)` at 1025. Timer scheduling,
+  cancellations and completion distinguish a restart on that request (due 1075) from leaving
+  the timer restarted by the element in place (due 1060). The returned demand and downstream
+  delivery are logged to show the exchange. Awaiting oracle observation.
 
 ### M: measureInterval
 
@@ -803,11 +813,13 @@ are the counters of `now` and `minimumTolerance`.
   `delay_two_subscribers`).
 - T2, T3: the repeating form is called with `now + interval`, the interval, `minimumTolerance`
   and the options when the subscription arrives, before the downstream gets it, and again on the first
-  request, where the new timer is scheduled before the old one is cancelled and the request then
-  passes on (`timeout_first_period`, `timeout_subscription_demand`).
+  positive request before any element arrives. The new timer is scheduled before the old one is
+  cancelled and the request then passes on (`timeout_first_period`, `timeout_subscription_demand`).
   `timeout_repeated_demand` records that both initial `.max(1)` and initial `.unlimited`
   restart the timer at 1000 for a deadline of 1050. A subsequent `.max(2)` at 1025 passes
   upstream without scheduling or cancelling a timer, and completion arrives at 1050 in both cases.
+  Whether a zero request counts as the first request and whether a first request after an upstream
+  element restarts the timer await the oracle observations in T26 and T27.
   The oracle regression `conformance/regressions/Combine/s19183.json` records that after initial
   unlimited demand, a further finite request during silence does not postpone completion to the
   requested time plus the interval.
@@ -975,6 +987,8 @@ upstream, so that no element is sent without the operator's demand.
 - T23: `timeout_downstream_demand`.
 - T24: `timeout_send_inside_closure`.
 - T25: `timeout_repeated_demand`.
+- T26: `timeout_none_then_finite`.
+- T27: `timeout_element_before_request`.
 - M1: `measure_properties_init`, `measure_properties_operator`.
 - M2: `measure_options_never_used`.
 - M3: `measure_first_element`, and a holdout probe.
