@@ -146,7 +146,10 @@ Combining
   `f = 1 + 2^-26`, `e*e - f*1` is 0 when each product is rounded, and 2^-54 when `e*e` enters the
   sum exactly (a fused operation). Give both products each role, once with `e*e` first and once
   second, in the components `a`, `b`, `c`, `d`, `tx`, `ty` of `concatenating`, in `translatedBy`, and
-  in `applying` for a point and a size. Record bits.
+  in `applying` for a point and a size. Record bits. When there is a stored
+  translation, use two cancellation cases per API, with the large product
+  in each position and a nonzero translation that cancels it on both axes.
+  Also record general `rotated(by:)` matrix bits for rounding of its products.
 
 Inverting
 - U10. What cannot be inverted: `D` zero by a zero scale, by proportional rows, and by underflow
@@ -339,3 +342,20 @@ computes shear before flipping the scale signs and shifting the rotation.
 - U21: `component_composition_rounding` gives matrix bits matching
   multiplication of scale.height by horizontalShear, then fusing that
   product times cosine or sine into the scaled rotation row.
+
+## U9 translation placement awaiting oracle observations
+
+- `point_translation_cancellation_first/second`,
+  `concatenation_translation_cancellation_first/second`, and
+  `translated_cancellation_first/second` record both axes with a stored
+  translation of (-1e16, -2e16). The large products equal the negated
+  translation, and the small products are 1 and -1. Each API is sampled
+  with the large products in the first and second positions. Combining the
+  products before adding the translation gives zero on both axes; cancelling
+  the large product with the translation first preserves the small products.
+  The two placements distinguish which product can enter a fused sum with
+  the translation already included.
+- `rotated_general_rounding` records all six matrix component bits for
+  (1.3, 2.7, -3.1, 5.9, 7, -11) rotated by -0.4 radians. The nonintegral
+  coefficients distinguish the rounding of the two products in each
+  linear component.
