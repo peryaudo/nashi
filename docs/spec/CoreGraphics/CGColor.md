@@ -543,3 +543,25 @@ component bits. The low curve and bounded endpoint continue to agree with the nu
 generic-gray conversion probes. This candidate does not reproduce the other exact conversion
 outputs. The 78 non-C-import conversion failures are still blocking the item goal, and their
 names are recorded in `docs/known-gaps.md`.
+
+## Inverse generic transfer curve (U36)
+
+The previous conversions into generic spaces started in encoded spaces. New public probes
+use the extended linear gray and extended linear RGB sources accepted by the oracle in U30
+and the generic destinations obtained from the component initializers. The gray source probes
+convert each sample to both generic destinations. The RGB source probes convert neutral
+colors and individual primary ramps to both generic destinations. All include the earlier
+ramp grid, samples below and above zero and one, and five neighboring Float values centered
+on 1/512, the linear-space breakpoint predicted by the forward generic curve, and 1/32.
+The probes record source and destination names, numeric outputs, and exact input and output
+component bit patterns, including alpha. Additional holdout coverage uses different inputs
+for linear-gray encoding and linear RGB primary conversion into generic spaces.
+
+The gray-to-gray case can reveal the inverse encoding without a color matrix. Gray-to-RGB
+and neutral RGB can test whether the same encoding yields the same bits for equal linear
+channels. The primary ramps can then constrain the inverse matrix and linear luminance
+arithmetic separately from that encoding. The competing inverse formulas are division by
+the forward linear slope below 1/512 (equivalently multiplication by 16), and the reciprocal
+power above it, evaluated with Float or Double intermediates and different rounding at the
+transition. The extended inputs also test clipping to the bounded generic destination.
+The oracle answers are pending.
