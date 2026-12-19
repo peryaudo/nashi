@@ -323,8 +323,7 @@ quantization and rounding observable beyond that threshold (U15, U17, U21).
   have N*t about 61.000511 and give byte 198 instead of about 201.06.
   At length 128, the diagonal linear and radial samples with offset
   (49, 49) have N*t about 68.000765 and likewise use the lower cell.
-  (`quantization_spatial_radial_48`, `quantization_spatial_radial_64`,
-  `quantization_spatial_radial_128`, `quantization_spatial_diagonal_128`)
+  (`quantization_spatial_radial_*`, `quantization_spatial_diagonal_*`)
   The fractional probes position the start or center so N*t equals an
   integer plus a small offset, sampling four adjacent positions with
   integer translations of the gradient to preserve t. In both geometries
@@ -349,6 +348,12 @@ quantization and rounding observable beyond that threshold (U15, U17, U21).
 - U16. Device RGB and sRGB both interpolate the encoded components. Black-to-white
   samples at t = 11.5/32 are approximately 0.357 in both spaces.
   (`black_white_device`, `black_white_srgb`)
+  The basic probes draw one opaque ramp, from (0.15, 0.35, 0.8) to
+  (0.85, 0.65, 0.2), once for each pair of space (device RGB, sRGB) and older
+  initializer. In a device RGB context the four gradients give identical
+  sample arrays, both for the linear axis of U19 and for the concentric circles
+  of U21. (`linear_device_*`, `linear_srgb_*`, `radial_device_*`,
+  `radial_srgb_*`)
 - U17. Both initializers' samples support interpolation of the unpremultiplied
   components and alpha, followed by premultiplication. For opaque red to
   transparent blue, the t = 3.5/32 sample is approximately
