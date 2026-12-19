@@ -238,9 +238,12 @@ probes. Both must identify a probe still listed.
 
 A covered public probe stays out of the repair queue across later judgments
 if the repair leaves its source and all of `Sources/` unchanged and the
-repaired tree names it in `docs/known-gaps.md`. A gap entry is a top-level
-list item, table row, or paragraph that names the full probe ID or pairs
-the short name with the area or repair ID in the same entry. Sync compares
+repaired tree names it in `docs/known-gaps/<Module>/<Area>.md` for the
+affected area. Sync also reads legacy entries in `docs/known-gaps.md`.
+A gap entry is a top-level list item, table row, or paragraph that names
+the full probe ID, or names the short name in the area's own file.
+In the legacy file a short name must be paired with the area or repair ID
+in the same entry. Sync compares
 the matching entries and the probe's source and golden with the repaired
 tree. Changing any of them makes the probe eligible again. An unchanged
 explanation also survives a later repair for another probe in the area.

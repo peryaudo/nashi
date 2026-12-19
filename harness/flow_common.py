@@ -25,7 +25,7 @@ INITIAL_AUTHOR_GOAL = AUTHOR_GOAL + " The oracle has not run. Missing goldens an
 IMPLEMENTER_GOAL = UNMET + " In open, list any points of the item's goal that only the landing's judges can verify."
 PUBLIC_PROBE_GOAL = ("Make every public probe of the area pass except those the item goal names as left failing "
                      "or the four known-gap cases below cover. "
-                     "Name the probes left failing in your summary and in `docs/known-gaps.md`. "
+                     "Name the probes left failing in your summary and in `docs/known-gaps/<Module>/<Area>.md` for the area. "
                      "Use `unmet` only for work the goal requires that you could not do.")
 
 
@@ -40,7 +40,7 @@ KNOWN_GAP_CASES = ("A public probe can stay failing in four cases. "
                    "(3) It names a type from another area that the target does not declare yet. "
                    "(4) It records Swift's reflected name of a class whose Objective-C name differs. "
                    "Leave the probe unskipped and unedited. Leave any missing member undeclared or as `nashiUnimplemented`, without a stand-in. "
-                   "Name the probe and what it waits for in `docs/known-gaps.md`. "
+                   "Name the probe and what it waits for in `docs/known-gaps/<Module>/<Area>.md` for the area. "
                    "Never leave a probe listed in `conformance/PASSING.txt` failing under this rule.")
 KNOWN_GAP_IMPLEMENTER = ("Report the known gap in your summary and continue the run. "
                          "Omit it from `unmet` and `probeFindings`. "

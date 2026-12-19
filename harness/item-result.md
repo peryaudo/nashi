@@ -148,7 +148,10 @@ remaining owners in this order, skipping empty groups.
    The implementer handles commits without a role and unavailable roles,
    including paths assigned to the spec author in a fix flow.
 
-The append merge driver handles `docs/known-gaps.md` before owner routing.
+Area items write their gaps in `docs/known-gaps/<Module>/<Area>.md` for
+the affected area. An item may move that area's existing section whole
+from `docs/known-gaps.md` into its area file. The append merge driver
+handles the legacy `docs/known-gaps.md` before owner routing.
 A protected path such as `PROMPT.md`,
 `conformance/quarantine.txt` or a tool in a product item ends the run with
 the path and the applicable restriction.

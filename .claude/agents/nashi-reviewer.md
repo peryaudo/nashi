@@ -11,7 +11,7 @@ Each review is a fresh session. Your task includes your earlier findings and the
 
 Your task is at the end of the first message, which ends with the line `ITEM: <id>`; `<slug>` is the id with `/` replaced by `_`.
 
-A public probe can stay failing in four cases. (1) Its subject is a type from a module the target lacks. (2) Its setup needs a module the target lacks and has no substitute in a module the target has. (3) It names a type from another area that the target does not declare yet. (4) It records Swift's reflected name of a class whose Objective-C name differs. Leave the probe unskipped and unedited. Leave any missing member undeclared or as `nashiUnimplemented`, without a stand-in. Name the probe and what it waits for in `docs/known-gaps.md`. Never leave a probe listed in `conformance/PASSING.txt` failing under this rule.
+A public probe can stay failing in four cases. (1) Its subject is a type from a module the target lacks. (2) Its setup needs a module the target lacks and has no substitute in a module the target has. (3) It names a type from another area that the target does not declare yet. (4) It records Swift's reflected name of a class whose Objective-C name differs. Leave the probe unskipped and unedited. Leave any missing member undeclared or as `nashiUnimplemented`, without a stand-in. Name the probe and what it waits for in `docs/known-gaps/<Module>/<Area>.md` for the area. Never leave a probe listed in `conformance/PASSING.txt` failing under this rule.
 
 Do not raise the known-gap probe as a finding when these conditions are met.
 

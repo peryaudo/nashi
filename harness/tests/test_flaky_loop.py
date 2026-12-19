@@ -347,7 +347,7 @@ class ProbeLoopTest(dispatch_tests.Scratch):
                     self.commit(VARYING, f"{PROBE} 2026-12-14 2 3\n")
                 self.assertEqual(self.tick(), [])
                 line, = self.repair_lines("Varying")
-                self.assertIn("`docs/known-gaps.md`", line)
+                self.assertIn(f"`docs/known-gaps/{AREA}.md`", line)
                 item = AREA + "Varying"
                 self.now += self.dispatcher.CONFIRM_INTERVAL_NS
                 self.end(item.replace("/", "_"), dict(flow="fix", id=item), dict(status="landed", item=item))
@@ -382,6 +382,7 @@ class ProbeLoopTest(dispatch_tests.Scratch):
         line, = self.repair_lines("Quarantined")
         self.assertIn(f"{AREA}/different", line)
         self.assertIn("§7.2", line)
+        self.assertIn(f"`docs/known-gaps/{AREA}.md`", line)
         self.assertEqual(self.backlog().count("Quarantined -- "), 1)
         self.assertEqual(self.repair_lines("Varying"), [])
 
@@ -479,7 +480,8 @@ class ProbeLoopTest(dispatch_tests.Scratch):
     def sync_probes(self):
         self.assertEqual(json.loads(self.run_scratch("harness/flaky", "sync")), [])
 
-    def land_repair(self, suffix, after_queue=None, *, explanation=None, repair_change=None):
+    def land_repair(self, suffix, after_queue=None, *, explanation=None, repair_change=None,
+                    notes="docs/known-gaps.md"):
         self.sync_probes()
         line, = self.repair_lines(suffix)
         scope = self.git("rev-parse", "HEAD")
@@ -488,7 +490,6 @@ class ProbeLoopTest(dispatch_tests.Scratch):
         base = self.git("rev-parse", "HEAD")
         item = AREA + suffix
         worktree = self.run_scratch("harness/item", "start", item).strip()
-        notes = "docs/known-gaps.md"
         dispatch_tests.write(Path(worktree, notes), explanation or "Repeated observations still disagree.\n")
         paths = [notes]
         if repair_change:
@@ -746,6 +747,62 @@ class ProbeLoopTest(dispatch_tests.Scratch):
         self.commit(notes, explanation.replace("disagree", "vary") + "- Unrelated gap.\n")
         self.sync_probes()
         self.assertEqual(self.repair_lines("Varying"), [line])
+
+    def test_area_file_and_legacy_file_both_explain_probes(self):
+        other = AREA + "/legacy_gap"
+        name = PROBE.rsplit("/", 1)[1]
+        notes = f"docs/known-gaps/{AREA}.md"
+        legacy = "docs/known-gaps.md"
+        entry = f"- `{other}`: Legacy explanation.\n"
+        self.commit(legacy, entry)
+        self.commit(VARYING, f"{PROBE} 2026-12-14 2 3\n{other} 2026-12-14 2 3\n")
+        explanation = f"- `{name}`: Observations disagree.\n"
+        self.land_repair("Varying", explanation=explanation, notes=notes)
+        self.record_nightly()
+        self.assert_no_requeue("Varying")
+        self.assert_probe_status("Varying", "explained")
+        # Moving the existing entry whole into its area file preserves the explanation.
+        self.commit(notes, explanation + entry)
+        self.commit(legacy, "# Known gaps\n")
+        self.commit("docs/known-gaps/Foundation/Other.md", explanation)
+        self.assert_probe_status("Varying", "explained")
+        self.commit(notes, entry)
+        self.sync_probes()
+        line, = self.repair_lines("Varying")
+        self.assertIn(f"`{PROBE}`", line)
+        self.assertNotIn(f"`{other}`", line)
+
+    def test_invalid_committed_area_gap_file_reports_failure(self):
+        self.commit(VARYING, f"{PROBE} 2026-12-14 2 3\n")
+        self.land_repair("Varying", explanation=f"- `{PROBE}`: Observations disagree.\n")
+        notes = f"docs/known-gaps/{AREA}.md"
+        file = self.path / notes
+        file.parent.mkdir(parents=True)
+        hidden = file.with_name("." + file.name)
+        os.mkfifo(hidden)
+        self.assert_probe_status("Varying", "explained")
+        for kind in ("symlink", "directory", "wrong-case", "invalid-utf8"):
+            with self.subTest(kind=kind):
+                path = notes
+                if kind == "symlink":
+                    file.symlink_to("../Other.md")
+                elif kind == "directory":
+                    dispatch_tests.write(file / "entry", "irrelevant\n")
+                elif kind == "wrong-case":
+                    path = str(file.with_name(file.name.lower()).relative_to(self.path))
+                    dispatch_tests.write(self.path / path, "")
+                else:
+                    file.write_bytes(b"\xff")
+                self.git("add", "--", path)
+                self.git("commit", "-qm", "invalid area gap file", "--", path)
+                head = self.git("rev-parse", "HEAD")
+                status = self.dispatch("status", "--json")
+                self.assertEqual((status.returncode, status.stdout), (1, ""))
+                self.assertIn(notes + ":", status.stderr)
+                self.assertEqual(self.tick(), [])
+                self.assertEqual(self.git("rev-parse", "HEAD"), head)
+                self.git("rm", "-r", "--", path)
+                self.git("commit", "-qm", "remove invalid area gap file", "--", path)
 
     def test_repair_that_changes_sources_still_requeues_after_a_nightly(self):
         self.commit(VARYING, f"{PROBE} 2026-12-14 2 3\n")

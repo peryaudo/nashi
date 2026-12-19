@@ -616,7 +616,7 @@ class ClaudemdCheckTest(ScratchDirectory):
                           if line.startswith("Make every public probe of the area pass"))
         for replacement in (
             "Make every public probe of the area pass.",
-            original_line.replace("`docs/known-gaps.md`", "the memo"),
+            original_line.replace("`docs/known-gaps/<Module>/<Area>.md` for the area", "the memo"),
             original_line.replace("only for work the goal requires", "for any public probe failure"),
             original_line + "\n" + original_line,
         ):
@@ -722,7 +722,7 @@ class RunFlowTest(Scratch):
 
     def assert_work_probe_goal(self, flow):
         probe = f"{ITEM}/p"
-        goal = f"Leave {probe} failing and document it in `docs/known-gaps.md`."
+        goal = f"Leave {probe} failing and document it in `docs/known-gaps/<Module>/<Area>.md` for the area."
         self.scenario({"implementer": {"summary": f"{probe} stays failing as directed.", "unmet": ""}})
         result = self.flow(flow, dict(ARGS, kind=flow, goal=goal))
         self.assertEqual(result["status"], "landed", result)
@@ -730,7 +730,7 @@ class RunFlowTest(Scratch):
         self.assertEqual(worker["phase"], "Work")
         guidance = ("Make every public probe of the area pass except those the item goal names as left failing "
                     "or the four known-gap cases below cover. "
-                    "Name the probes left failing in your summary and in `docs/known-gaps.md`. "
+                    "Name the probes left failing in your summary and in `docs/known-gaps/<Module>/<Area>.md` for the area. "
                     "Use `unmet` only for work the goal requires that you could not do.")
         self.assertIn(guidance, worker["handoff"].splitlines())
         self.assertIn(guidance, worker["delta"].splitlines())
@@ -742,7 +742,7 @@ class RunFlowTest(Scratch):
             "(4) It records Swift's reflected name of a class whose Objective-C name differs. "
             "Leave the probe unskipped and unedited. Leave any missing member undeclared or as "
             "`nashiUnimplemented`, without a stand-in. Name the probe and what it waits for in "
-            "`docs/known-gaps.md`. Never leave a probe listed in `conformance/PASSING.txt` failing under this rule."
+            "`docs/known-gaps/<Module>/<Area>.md` for the area. Never leave a probe listed in `conformance/PASSING.txt` failing under this rule."
         )
         known_gap_answer = (
             "Report the known gap in your summary and continue the run. Omit it from `unmet` and `probeFindings`. "
@@ -2656,6 +2656,24 @@ git commit -qm "oracle observed $answer" -- {path}
         self.assertEqual([call["role"] for call in self.calls()], ["implementer", "reviewer"])
         self.assert_rebases((prior, self.assert_build(main)))
         self.assertEqual(git(root, "show", f"main:{path}"), base + main_entry + item_entry)
+
+    def test_area_gap_files_rebase_without_conflict(self):
+        root = Path(self.root)
+        item_path = f"docs/known-gaps/{ITEM}.md"
+        main_path = "docs/known-gaps/Foundation/Other.md"
+        subprocess.run(["harness/item", "start", ITEM], cwd=root, check=True, capture_output=True)
+        write(self.wt / item_path, "- Item gap\n")
+        prior = self.commit(self.wt, "item area gap", item_path)
+        subprocess.run(["harness/item", "park", ITEM], cwd=root, check=True, capture_output=True)
+        write(root / main_path, "- Other area gap\n")
+        write(root / "main-file", "from main\n")
+        main = self.commit(root, "other area gap", main_path, "main-file")
+        result = self.run_kind("fix")
+        self.assertEqual(result["status"], "landed", result)
+        self.assertEqual([call["role"] for call in self.calls()], ["implementer", "reviewer"])
+        self.assert_rebases((prior, self.assert_build(main)))
+        self.assertEqual(git(root, "show", f"main:{item_path}"), "- Item gap\n")
+        self.assertEqual(git(root, "show", f"main:{main_path}"), "- Other area gap\n")
 
     def test_malformed_api_docs_replay_gives_owner_the_driver_diagnostic(self):
         from test_api_docs_merge import entry, text

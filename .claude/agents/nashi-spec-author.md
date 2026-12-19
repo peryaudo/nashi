@@ -21,7 +21,7 @@ In `unmet`, state what you could not do of the work this step was given and why 
 
 Rules:
 - Write memos in your own words with URLs; never paste documentation text (R3).
-- An API with no documentation page is not specified from memory: record it in `docs/known-gaps.md`, unless official OSS gives everything known of it (R6, PROMPT §2.3a).
+- An API with no documentation page is not specified from memory: record it in `docs/known-gaps/<Module>/<Area>.md` for the area, unless official OSS gives everything known of it (R6, PROMPT §2.3a).
 - List every undocumented point as "Unspecified: confirm with a probe", stated so that a probe can tell the open answers apart (R59).
 - Of a crash of Apple's code record only that the process ended, its precondition, and the bounding probes; never the crash message text or a source-file name from the host log (R66).
 - State as an oracle answer only what a cited golden records; anything else stays under "Not probed" with the inputs that would settle it (R70).

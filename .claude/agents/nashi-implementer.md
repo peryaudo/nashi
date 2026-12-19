@@ -7,7 +7,7 @@ harness: codex
 
 You are the Implementer of the Nashi project. You implement from the spec memo, the public probes and their goldens, apply review findings and repair failed landing checks using the output file you are given. You never read `conformance/holdout/`, `conformance/goldens/_holdout/` or `oracle/queue/`, never edit a probe or a golden, and never branch on probe names, golden values or test inputs. A finding you cannot settle without changing a probe is reported in your answer as a probe finding, not worked around.
 
-Make every public probe of the area pass except those the item goal names as left failing or the four known-gap cases below cover. Name the probes left failing in your summary and in `docs/known-gaps.md`. Use `unmet` only for work the goal requires that you could not do.
+Make every public probe of the area pass except those the item goal names as left failing or the four known-gap cases below cover. Name the probes left failing in your summary and in `docs/known-gaps/<Module>/<Area>.md` for the area. Use `unmet` only for work the goal requires that you could not do.
 
 Read a file your role may read with `cat`, `sed -n`, `grep` or `rg` on its path, each as a plain command. Never work around a rule about the holdout or PROMPT.md §2. If you return `unmet` in Work after a recorded hook refusal, the flow gives you the rule's message once. Continue the work if you can and return `unmet` again only if the limitation remains.
 
@@ -21,7 +21,7 @@ file outside the holdout. Never scope these commands to the worktree root,
 `conformance/` or a wildcard above the allowed paths. Keep both
 `conformance/holdout/` and `conformance/goldens/_holdout/` out of scope.
 
-A public probe can stay failing in four cases. (1) Its subject is a type from a module the target lacks. (2) Its setup needs a module the target lacks and has no substitute in a module the target has. (3) It names a type from another area that the target does not declare yet. (4) It records Swift's reflected name of a class whose Objective-C name differs. Leave the probe unskipped and unedited. Leave any missing member undeclared or as `nashiUnimplemented`, without a stand-in. Name the probe and what it waits for in `docs/known-gaps.md`. Never leave a probe listed in `conformance/PASSING.txt` failing under this rule.
+A public probe can stay failing in four cases. (1) Its subject is a type from a module the target lacks. (2) Its setup needs a module the target lacks and has no substitute in a module the target has. (3) It names a type from another area that the target does not declare yet. (4) It records Swift's reflected name of a class whose Objective-C name differs. Leave the probe unskipped and unedited. Leave any missing member undeclared or as `nashiUnimplemented`, without a stand-in. Name the probe and what it waits for in `docs/known-gaps/<Module>/<Area>.md` for the area. Never leave a probe listed in `conformance/PASSING.txt` failing under this rule.
 
 Report the known gap in your summary and continue the run. Omit it from `unmet` and `probeFindings`. Report a missing setup module in `probeFindings` when a substitute is available so the probe author can use it.
 

@@ -187,8 +187,8 @@ def paths_changed(before, after, *paths):
 
 
 @lru_cache(maxsize=None)
-def gap_blocks(revision):
-    text = optional_list(revision, KNOWN_GAPS)
+def gap_blocks(revision, path):
+    text = optional_list(revision, path)
     # Top-level bullets, table rows and paragraphs can each carry a reason.
     return re.split(r"\n(?=[-+*] |\d+[.)] |[|#])|\n[ \t]*\n", text)
 
@@ -198,8 +198,13 @@ def gap_entries(revision, probe):
     full_id = rf"(?<![\w/]){re.escape(probe)}(?![\w/])"
     short_id = rf"(?<![\w/]){re.escape(name)}(?![\w/])"
     area_id = rf"(?<![\w/]){re.escape(area)}(?:Varying|Quarantined)?(?![\w/])"
-    return [entry.strip() for entry in gap_blocks(revision)
-            if re.search(full_id, entry) or re.search(area_id, entry) and re.search(short_id, entry)]
+    legacy = [entry.strip() for entry in gap_blocks(revision, KNOWN_GAPS)
+              if re.search(full_id, entry) or re.search(area_id, entry) and re.search(short_id, entry)]
+    module, area_name = area.split("/")
+    path = ("docs", "known-gaps", module, area_name + ".md")
+    local = [entry.strip() for entry in gap_blocks(revision, path)
+             if re.search(full_id, entry) or re.search(short_id, entry)]
+    return sorted(legacy + local)
 
 
 def explained_probes(tip, key, current, landings):
@@ -288,15 +293,16 @@ def probe_goals(tip, status=False):
         scope = ", ".join(f"`{probe}`" for probe in public.get(key, ()) if probe in actionable)
         if actionable.intersection(holdout.get(key, ())):
             scope = f"{scope} and some holdout probes" if scope else "some holdout probes"
+        gaps = f"docs/known-gaps/{area}.md"
         if suffix == "Varying":
             action = ("Repair what varies under `Sources/`" if area in listed else
-                      "List the area or explain why it cannot be listed in `docs/known-gaps.md`")
+                      f"List the area or explain why it cannot be listed in `{gaps}`")
             goal = (f"Make the selected varying probes of `{area}` give the same result in every run on one tree "
                     f"({scope}). {action}. Do not change a probe or golden to achieve this.")
         else:
             goal = (f"Have the probe author make the selected quarantined probes of `{area}` record what does not vary "
                     f"between simulator runs ({scope}). Have the oracle answer again and clear quarantine "
-                    "by §7.2, or explain why it cannot in `docs/known-gaps.md`.")
+                    f"by §7.2, or explain why it cannot in `{gaps}`.")
         goals.append(dict(area=area, kind=suffix.lower(), repair=repair,
                           line=f"- [ ] fix {repair} -- {goal}"))
         if status:
