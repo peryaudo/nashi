@@ -7,11 +7,19 @@ enum LoadPhase {
 
 struct Frame: ViewModifier {
     let title: String
+    @Environment(\.heading) private var heading
+    @State private var decorated = false
+
+    init(title: String) { self.title = title }
+
     func body(content: ModifierContent) -> some View {
-        Label("<" + title + ">")
+        let tag = decorated ? heading + ":" + title : title
+        Label("<" + tag + ">")
         content
-        Label("</" + title + ">")
+        Label("</" + tag + ">")
     }
+
+    func toggleDecoration() { decorated.toggle() }
 }
 
 struct Detail: View {
@@ -80,7 +88,12 @@ struct Trial {
         check(Detail(expanded: flag.projectedValue, subtitle: nil).render(), "closed")
         check(Group().render(), "")
         check(Group(Label("1"), Label("2"), Label("3")).render(), "123")
-        print("all 8 checks passed")
+        let frame = Frame(title: "detail")
+        let framed = Label("item").modifier(frame)
+        check(framed.render(), "<detail>item</detail>")
+        frame.toggleDecoration()
+        check(framed.render(), "<Library:detail>item</Library:detail>")
+        print("all 10 checks passed")
     }
 
     static func check(_ actual: String, _ expected: String) {
