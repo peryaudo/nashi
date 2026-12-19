@@ -30,3 +30,11 @@ and zero caller stride return nil.
 
 Blend modes other than normal and copy trap at `setBlendMode(_:)`. These modes
 await their own implementation and observations.
+
+The API inventory is partial. `tools/api-docs-check --check` rejects target
+activation because the type entries for CGBitmapInfo, CGBlendMode, CGContext,
+CGImageAlphaInfo, CGMutablePath and CGPath have `membersTranscribed: false`.
+Completing the documented member inventory and adding compile probes for the
+current symbols under PROMPT.md §7.5 and ADR-0186 are needed before the target
+area can land. The existing partial-inventory flags accurately describe the
+scope of the current declarations and must remain until that work is done.
