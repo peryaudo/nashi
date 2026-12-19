@@ -505,7 +505,13 @@ order inside each callback. The pseudonyms below are the probe's view labels.
   destination's subviews before release and immediately after the nested
   move, then compare its subviews and sublayers after release ends. These
   distinguish whether the rest of teardown processes a child which has
-  already moved away. Their oracle answers are pending.
+  already moved away. Both goldens record ten callbacks, including four on B.
+  The nested move sees B still attached to the releasing parent and invokes
+  its willRemove callback. The destination contains both its existing child
+  and B immediately after the move. Teardown subsequently removes B from
+  that destination, invoking its willRemove and B's willSuper(nil) and
+  didSuper callbacks. Both retained children end detached, and the
+  destination's view and layer lists contain only its original child.
 
 ### Appearance
 

@@ -83,12 +83,52 @@ declaration only.
 ## Target structural snapshots
 
 The hierarchy, layout pass and layer-backed model are present on the target.
-`make conform FILTER=UIKit/UIView` reported **483/596 PASS (113 FAIL)**.
+`make conform FILTER=UIKit/UIView` reported **483/598 PASS (115 FAIL)**.
 The seven structural snapshots `snapshot_clips`, `snapshot_order`,
 `snapshot_transform`, `snapshot_subclass`, `snapshot_visibility`, `snapshot_nested`
 and `snapshot_tint` passed. Focused runs of `init_subclass` and
 `callbacks_parent_release` each reported 1/1 PASS. All 30 additional runtime probes and the 48 formerly trapping compile
 probes passed. All remaining failures are listed below.
+
+## Callback mutation, teardown and non-finite geometry
+
+The item leaves these boundary probes and their goldens intact.
+
+- `callbacks_parent_release_will_reparent_sibling` and
+  `callbacks_parent_release_did_reparent_sibling` both fail. The oracle
+  records ten callbacks (four on B), B detached from both its view and
+  layer parent, and only the original child in the destination after
+  release. The target records six callbacks (two on B), B's view and layer
+  parent as the destination, and two children remaining in its subviews.
+  The target skips children already moved away during teardown.
+- `callbacks_parent_release` and `callbacks_window_release` pass. The
+  target matches the oracle's detachment and callback sequence for the
+  retained child and the retained window subtree respectively.
+- `will_move_add_sibling`, `will_move_remove_earlier_sibling`,
+  `will_move_reparent`, `did_add_remove` and `did_add_reorder` pass. The
+  target matches the recorded nested hierarchy operations and final view
+  and layer orders, including the cached intermediate destination list in
+  `will_move_reparent`.
+- `alpha_nan`, `alpha_infinity`, `alpha_infinity_negative`,
+  `frame_infinity`, `frame_infinity_x_negative`, `frame_infinity_y_positive`,
+  `frame_infinity_y_negative`, `bounds_infinity`, `bounds_infinity_x_negative`,
+  `bounds_infinity_y_positive`, `bounds_infinity_y_negative`,
+  `bounds_infinity_width_positive`, `bounds_infinity_width_negative`,
+  `bounds_infinity_height_positive`, `bounds_infinity_height_negative`,
+  `center_infinity`, `center_infinity_x_negative`, `center_infinity_y_positive`,
+  `center_infinity_y_negative` pass. The target matches the recorded
+  non-finite opacity, origins and sizes and accompanying layer values.
+- `transform_infinity`, `transform_infinity_a_negative`,
+  `transform_infinity_b_positive`, `transform_infinity_b_negative`,
+  `transform_infinity_c_positive`, `transform_infinity_c_negative`,
+  `transform_infinity_d_positive`, `transform_infinity_d_negative`,
+  `transform_infinity_tx_positive`, `transform_infinity_tx_negative`,
+  `transform_infinity_ty_positive`, `transform_infinity_ty_negative`,
+  `transform_nan`, `transform_nan_b`, `transform_nan_c`, `transform_nan_d`,
+  `transform_nan_tx` and `transform_nan_ty` pass. The target matches the
+  oracle's retained non-finite affine components and infinite frame sentinel.
+- `convert_point_singular` passes. Both record the finite point (125,80)
+  when converting into the zero-scale view.
 
 ## Target dependencies
 
