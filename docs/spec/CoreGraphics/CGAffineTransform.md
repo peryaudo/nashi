@@ -142,6 +142,9 @@ Combining
 - U8. The side of the added operation: `t.translatedBy(x:y:)` against
   `CGAffineTransform(translationX:y:).concatenating(t)` and against `t.concatenating(...)`, with `t`
   a rotation and a nonuniform scale with translation; the same for `scaledBy` and `rotated`.
+  Distinguish direct row multiplication in `scaledBy` from prepended matrix
+  multiplication by observing signed zeros, their decomposition angle, and
+  an infinite entry in the second row.
 - U9. Whether a sum of products is rounded once or twice. With `e = 1 + 2^-27` and
   `f = 1 + 2^-26`, `e*e - f*1` is 0 when each product is rounded, and 2^-54 when `e*e` enters the
   sum exactly (a fused operation). Give both products each role, once with `e*e` first and once
@@ -325,9 +328,9 @@ computes shear before flipping the scale signs and shifting the rotation.
 - U23: `decomposition_mirror_negative_quarter_turn` and
   `decomposition_mirror_negative_oblique` give positive rotation after
   shifting a negative initial angle by pi. The oblique case gives width
-  one representable step below -5, agreeing with reconstruction of the
-  first-row scale by dividing its larger-magnitude entry by the corresponding
-  sine or cosine.
+  one representable step below -5, agreeing with reconstructing the
+  first-row scale by dividing b by sine when |b| > |a|. Those inputs leave
+  the choice for |a| >= |b| unresolved.
 - U24: `decomposition_zero_height_nonzero_numerator` and
   `decomposition_zero_first_row_horizontal_second` give zero shear even
   with nonzero horizontal numerator and zero height.
@@ -368,3 +371,23 @@ computes shear before flipping the scale signs and shifting the rotation.
   bits 0x3c90000000000000 (2^-54) on both axes, confirming that the first
   product is fused with the stored translation. Both products in
   `translatedBy(x:y:)` are therefore fused into the running translation.
+
+## Scale arithmetic awaiting public oracle observations
+
+- U22: `decomposition_scale_recovery_three_half_turns` uses a rotation of
+  3*pi, where a is close to -1 and b is a tiny nonzero residual.
+  Recovering width from a/cos(angle) gives one; using b/sin(angle) instead
+  can give a much smaller value. `decomposition_scale_recovery_cosine`
+  uses first row (3, 1), where the two divisions differ by one representable
+  step. `decomposition_scale_recovery_tie` uses (1, 1), where the divisions
+  also give distinct bits. These component bit records establish the branch
+  for |a| > |b| and the equality boundary; the earlier oblique observations
+  establish the branch for |b| > |a|.
+- U8–U9: `scaled_negative_identity_bits` records all component bits and
+  the decomposition angle after scaling identity by (-1, -1). Direct row
+  multiplication retains negative zero in b and c, whereas adding zero
+  products in matrix multiplication can make them positive. The sign of b
+  distinguishes the two half-turn angles. `scaled_infinite_second_row`
+  scales (2, 3, infinity, 5, 7, -11) by (2, 3). Direct row multiplication
+  keeps a finite; the zero times infinity term in matrix multiplication
+  can instead make a NaN. The oracle must establish both rules.
