@@ -515,20 +515,31 @@ rule, with the larger allowed t winning when two circles cover a point.
   gives the same sample arrays as separately created gradients.
   (`reuse_across_contexts`)
 
+## Pending oracle observations
+
+- U5. Exact repeated-stop ties. `repeated_interior_tie` uses constant red and
+  blue on either side of the repeated location 0.25. The length-24 ramp puts
+  this location at a pixel center and at an interpolation-cell midpoint
+  according to U15 (7.5/30 = 0.25). Its three samples distinguish the
+  incoming and outgoing colors and any blend. `repeated_start_tie` and
+  `repeated_end_tie` put the repeated endpoint on a pixel center and compare
+  its color with the interior and the extended region. The exact endpoint
+  samples observe drawing coverage and color together; the bitmap API does
+  not expose the interpolation parameter directly.
+- U20 and U26. Degenerate geometry boundaries. `coincident_linear_boundary`
+  puts the coincident point and its vertical line on pixel centers.
+  `identical_radial_boundary` puts all four cardinal points on the shared
+  rim at pixel centers. `internally_tangent_boundary` puts the common
+  leftmost point of two internally tangent circles on a pixel center.
+  Each probe repeats the draw with all four extension-option combinations
+  and records the boundary and nearby comparison pixels. Antialiasing is
+  disabled deliberately for these boundary observations, including the
+  repeated-stop probes. Whether drawing covers the ambiguous points and
+  which color it selects remain open until the oracle runs.
+
 ## Not probed
 
 Each needs further oracle observation; the inputs named would settle it.
-
-- Exact repeated-stop ties: sample a ramp with two differently colored stops
-  at the same interior location, and repeated zero and one locations, with
-  the effective interpolation parameter exactly on the tie. The arithmetic
-  uses the outgoing interior color and the incoming final color, consistent
-  with the one-sided samples in U5.
-- Degenerate geometry boundaries: sample coincident linear endpoints at the
-  same x coordinate as the endpoint, identical circles on their common rim,
-  and internally tangent circles at their common tangent point. The arithmetic
-  leaves these ambiguous points uncovered. Nonfinite coordinates, radii,
-  locations, or components have no arithmetic result pending observation.
 
 
 - U15. The exact grid transition for fractional device-space lengths:
