@@ -38,7 +38,15 @@ It records premultiplied RGBA bitmap bytes using the convention in
 [BitmapContext](../CoreGraphics/BitmapContext.md#how-the-probes-record) and the sample tolerance
 of PROMPT.md §7.3. The input and output schema is in the ProbeKit README.
 
-Not probed yet: the simulator baseline must sample the interior and exterior of a half-transparent
-blue subview of a red root view, with a requested size different from its initial size. Asymmetric
-sample positions distinguish top-left from bottom-left coordinates. A separate translucent root
-and a nonzero bounds origin would settle the stored alpha and bounds-origin behavior.
+The public `sample_translucent_child` probe records ordered samples inside and outside a
+half-transparent blue subview of a red root. The root grows from 20 by 18 to 64 by 48 points,
+and the subview is wholly outside the initial root. The asymmetric positions distinguish
+vertical orientation and exercise the resized extent.
+
+The public `sample_offset_bounds` probe records samples from a root with a half-transparent
+background color and a bounds origin of (11, 13). An opaque green subview provides a position
+marker. The samples distinguish premultiplied from straight color components and test whether
+sample coordinates account for the bounds origin and vertical orientation.
+
+Both sample probes await their simulator goldens. Their observed RGBA values, including the
+stored alpha and coordinate behavior, remain to be established by those oracle results.
