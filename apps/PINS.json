@@ -6,14 +6,103 @@
       "name": "syncups",
       "repository": "pointfreeco/syncups",
       "status": "pinned",
-      "commit": "170bc1ad7b0ec1e64606d7c45c54456a0f26b04c"
+      "commit": "170bc1ad7b0ec1e64606d7c45c54456a0f26b04c",
+      "packages": [
+        {
+          "name": "combine-schedulers",
+          "url": "https://github.com/pointfreeco/combine-schedulers",
+          "commit": "dcccb979a2183b8df3334237e3dc1ae2b4116a86"
+        },
+        {
+          "name": "swift-case-paths",
+          "url": "https://github.com/pointfreeco/swift-case-paths",
+          "commit": "206cbce3882b4de9aee19ce62ac5b7306cadd45b"
+        },
+        {
+          "name": "swift-clocks",
+          "url": "https://github.com/pointfreeco/swift-clocks",
+          "commit": "cc46202b53476d64e824e0b6612da09d84ffde8e"
+        },
+        {
+          "name": "swift-collections",
+          "url": "https://github.com/apple/swift-collections",
+          "commit": "fea17c02d767f46b23070fdfdacc28a03a39232a"
+        },
+        {
+          "name": "swift-concurrency-extras",
+          "url": "https://github.com/pointfreeco/swift-concurrency-extras",
+          "commit": "a90e2e40a7a840a853dd29e57cbef5dbb72c9d5b"
+        },
+        {
+          "name": "swift-custom-dump",
+          "url": "https://github.com/pointfreeco/swift-custom-dump",
+          "commit": "b9b59eb58c946236d6f16305c576ad194c36444e"
+        },
+        {
+          "name": "swift-debug-snapshots",
+          "url": "https://github.com/pointfreeco/swift-debug-snapshots",
+          "commit": "4a2d7562e78caf0296a995660d2b042054d44ab7"
+        },
+        {
+          "name": "swift-dependencies",
+          "url": "https://github.com/pointfreeco/swift-dependencies",
+          "commit": "16f7dd14ee28d04617090f2a73198b8b316ffa12"
+        },
+        {
+          "name": "swift-identified-collections",
+          "url": "https://github.com/pointfreeco/swift-identified-collections",
+          "commit": "322d9ffeeba85c9f7c4984b39422ec7cc3c56597"
+        },
+        {
+          "name": "swift-navigation",
+          "url": "https://github.com/pointfreeco/swift-navigation",
+          "commit": "32f35241b8be0719c4c7f00eb27713b1cadb6248"
+        },
+        {
+          "name": "swift-perception",
+          "url": "https://github.com/pointfreeco/swift-perception",
+          "commit": "25ac73741c3436605d61eceb5207e896973918e7"
+        },
+        {
+          "name": "swift-sharing",
+          "url": "https://github.com/pointfreeco/swift-sharing",
+          "commit": "bc27f8322bc30f6ce7d864d137dc77a6de8b57eb"
+        },
+        {
+          "name": "swift-syntax",
+          "url": "https://github.com/swiftlang/swift-syntax",
+          "commit": "4799286537280063c85a32f09884cfbca301b1a1"
+        },
+        {
+          "name": "swift-tagged",
+          "url": "https://github.com/pointfreeco/swift-tagged",
+          "commit": "3907a9438f5b57d317001dc99f3f11b46882272b"
+        },
+        {
+          "name": "xctest-dynamic-overlay",
+          "url": "https://github.com/pointfreeco/xctest-dynamic-overlay",
+          "commit": "dfd70507def84cb5fb821278448a262c6ff2bbad"
+        }
+      ]
     },
     {
       "index": 2,
       "name": "clean-architecture-swiftui",
       "repository": "nalexn/clean-architecture-swiftui",
       "status": "pinned",
-      "commit": "9eca97b8cfff96a14084b564b1fefd949c93d232"
+      "commit": "9eca97b8cfff96a14084b564b1fefd949c93d232",
+      "packages": [
+        {
+          "name": "environmentoverrides",
+          "url": "https://github.com/nalexn/EnvironmentOverrides",
+          "commit": "d0b763a678d254e51c74c48e83119bd063250ba3"
+        },
+        {
+          "name": "viewinspector",
+          "url": "https://github.com/nalexn/ViewInspector",
+          "commit": "4d5e732cb5f49d8d819262acaab783efca172e0b"
+        }
+      ]
     },
     {
       "index": 3,
@@ -27,7 +116,44 @@
       "name": "dimeApp",
       "repository": "rarfell/dimeApp",
       "status": "pinned",
-      "commit": "300b6286b9a74e7d9d7ca5aa63902f540a9b20fe"
+      "commit": "300b6286b9a74e7d9d7ca5aa63902f540a9b20fe",
+      "packages": [
+        {
+          "name": "alamofire",
+          "url": "https://github.com/Alamofire/Alamofire",
+          "commit": "b2fa556e4e48cbf06cf8c63def138c98f4b811fa"
+        },
+        {
+          "name": "cloudkitsyncmonitor",
+          "url": "https://github.com/ggruen/CloudKitSyncMonitor.git",
+          "commit": "8f8de8e71928df27bf023cc6ed808a8b6270a0d3"
+        },
+        {
+          "name": "confettiswiftui",
+          "url": "https://github.com/simibac/ConfettiSwiftUI",
+          "commit": "8d3a15d0aa2991e0761749b767ef8d89bca6275a"
+        },
+        {
+          "name": "crookedtext",
+          "url": "https://github.com/duemunk/CrookedText",
+          "commit": "70ae8691bdfb62698571e69bd855acf4030795ea"
+        },
+        {
+          "name": "isscrolling",
+          "url": "https://github.com/fatbobman/IsScrolling.git",
+          "commit": "7def8d8f789a326b6f725a76cee8ec3fa69511df"
+        },
+        {
+          "name": "popovers",
+          "url": "https://github.com/aheze/Popovers",
+          "commit": "de44c4dd7271ec6413fe350f7efadb14e5e18dce"
+        },
+        {
+          "name": "swiftui-introspect",
+          "url": "https://github.com/siteline/SwiftUI-Introspect",
+          "commit": "807f73ce09a9b9723f12385e592b4e0aaebd3336"
+        }
+      ]
     },
     {
       "index": 5,
@@ -41,42 +167,494 @@
       "name": "Hackers",
       "repository": "weiran/Hackers",
       "status": "pinned",
-      "commit": "bac24ea7bd86307c3fef26626dd348d71f38aae6"
+      "commit": "bac24ea7bd86307c3fef26626dd348d71f38aae6",
+      "packages": [
+        {
+          "name": "swiftsoup",
+          "url": "https://github.com/scinfu/SwiftSoup.git",
+          "commit": "8397a860c6955924b584c50c5265c6aac0970015"
+        }
+      ]
     },
     {
       "index": 7,
       "name": "nos",
       "repository": "planetary-social/nos",
       "status": "pinned",
-      "commit": "0ea8218450de1000e75bf12e21dccbfbbbdb4913"
+      "commit": "0ea8218450de1000e75bf12e21dccbfbbbdb4913",
+      "packages": [
+        {
+          "name": "bech32",
+          "url": "https://github.com/0xdeadp00l/bech32.git",
+          "commit": "791fcda8a2010d3c6a22f1654eaa6303185925c0"
+        },
+        {
+          "name": "cocoalumberjack",
+          "url": "https://github.com/CocoaLumberjack/CocoaLumberjack.git",
+          "commit": "4b8714a7fb84d42393314ce897127b3939885ec3"
+        },
+        {
+          "name": "combine-schedulers",
+          "url": "https://github.com/pointfreeco/combine-schedulers",
+          "commit": "ec62f32d21584214a4b27c8cee2b2ad70ab2c38a"
+        },
+        {
+          "name": "cryptoswift",
+          "url": "https://github.com/krzyzanowskim/CryptoSwift.git",
+          "commit": "c9c3df6ab812de32bae61fc0cd1bf6d45170ebf0"
+        },
+        {
+          "name": "inject",
+          "url": "https://github.com/krzysztofzablocki/Inject.git",
+          "commit": "728c56639ecb3df441d51d5bc6747329afabcfc9"
+        },
+        {
+          "name": "libwebp-xcode",
+          "url": "https://github.com/SDWebImage/libwebp-Xcode.git",
+          "commit": "b2b1d20a90b14d11f6ef4241da6b81c1d3f171e4"
+        },
+        {
+          "name": "logger-ios",
+          "url": "https://github.com/planetary-social/logger-ios",
+          "commit": "d25fb7d95d76953b8bbbc2ce167b26914bc5264b"
+        },
+        {
+          "name": "nostr-sdk-ios",
+          "url": "https://github.com/nostr-sdk/nostr-sdk-ios",
+          "commit": "8968ec00caa51d03d48bd2e91e70f121950fa05d"
+        },
+        {
+          "name": "posthog-ios",
+          "url": "https://github.com/PostHog/posthog-ios.git",
+          "commit": "08b53e64abd503ca3e5f0eebd6b89a32fbe33850"
+        },
+        {
+          "name": "sdwebimage",
+          "url": "https://github.com/SDWebImage/SDWebImage.git",
+          "commit": "be0bcd7823ce56629948491f2eaeaa19979514f7"
+        },
+        {
+          "name": "sdwebimageswiftui",
+          "url": "https://github.com/SDWebImage/SDWebImageSwiftUI",
+          "commit": "5aa947356f4ea49a0c3b9968564267f6ea5abea7"
+        },
+        {
+          "name": "sdwebimagewebpcoder",
+          "url": "https://github.com/SDWebImage/SDWebImageWebPCoder.git",
+          "commit": "f534cfe830a7807ecc3d0332127a502426cfa067"
+        },
+        {
+          "name": "secp256k1.swift",
+          "url": "https://github.com/GigaBitcoin/secp256k1.swift",
+          "commit": "9683e8e311c76d8114cd308b697dad2f9fc58fed"
+        },
+        {
+          "name": "sentry-cocoa",
+          "url": "https://github.com/getsentry/sentry-cocoa.git",
+          "commit": "8fd4e804f2e72e0b9c1b189ce4e8349c4d10b6a2"
+        },
+        {
+          "name": "starscream",
+          "url": "https://github.com/daltoniam/Starscream.git",
+          "commit": "c6bfd1af48efcc9a9ad203665db12375ba6b145a"
+        },
+        {
+          "name": "swift-case-paths",
+          "url": "https://github.com/pointfreeco/swift-case-paths",
+          "commit": "fc45e7b2cfece9dd80b5a45e6469ffe67fe67984"
+        },
+        {
+          "name": "swift-clocks",
+          "url": "https://github.com/pointfreeco/swift-clocks",
+          "commit": "0fbaebfc013715dab44d715a4d350ba37f297e4d"
+        },
+        {
+          "name": "swift-collections",
+          "url": "https://github.com/apple/swift-collections.git",
+          "commit": "ee97538f5b81ae89698fd95938896dec5217b148"
+        },
+        {
+          "name": "swift-concurrency-extras",
+          "url": "https://github.com/pointfreeco/swift-concurrency-extras",
+          "commit": "479750bd98fac2e813fffcf2af0728b5b0085795"
+        },
+        {
+          "name": "swift-custom-dump",
+          "url": "https://github.com/pointfreeco/swift-custom-dump",
+          "commit": "0a5bff05fe01dcd513932ed338a4efad8268b803"
+        },
+        {
+          "name": "swift-dependencies",
+          "url": "https://github.com/pointfreeco/swift-dependencies",
+          "commit": "16fd42ae04c6e7f74a6a86395d04722c641cccee"
+        },
+        {
+          "name": "swift-log",
+          "url": "https://github.com/apple/swift-log",
+          "commit": "9cb486020ebf03bfa5b5df985387a14a98744537"
+        },
+        {
+          "name": "swiftgenplugin-329844c5c62b97de",
+          "url": "https://github.com/BookBeat/SwiftGenPlugin",
+          "commit": "1228d5a43ca791db0719d42f641c34a00b9c32f3"
+        },
+        {
+          "name": "swiftgenplugin-46467f2489e07edc",
+          "url": "https://github.com/SwiftGen/SwiftGenPlugin",
+          "commit": "879b85a470cacd70c19e22eb7e11a3aed66f4068"
+        },
+        {
+          "name": "swiftsoup",
+          "url": "https://github.com/scinfu/SwiftSoup",
+          "commit": "3c2c7e1e72b8abd96eafbae80323c5c1e5317437"
+        },
+        {
+          "name": "swiftui-navigation",
+          "url": "https://github.com/pointfreeco/swiftui-navigation",
+          "commit": "2aa885e719087ee19df251c08a5980ad3e787f12"
+        },
+        {
+          "name": "viewinspector",
+          "url": "https://github.com/nalexn/ViewInspector",
+          "commit": "5acfa0a3c095ac9ad050abe51c60d1831e8321da"
+        },
+        {
+          "name": "xcstrings-tool-plugin",
+          "url": "https://github.com/liamnichols/xcstrings-tool-plugin.git",
+          "commit": "90eb3bd0e3ccf89f13ac01c6cac85b0ac04d7831"
+        },
+        {
+          "name": "xctest-dynamic-overlay",
+          "url": "https://github.com/pointfreeco/xctest-dynamic-overlay",
+          "commit": "50843cbb8551db836adec2290bb4bc6bac5c1865"
+        }
+      ]
     },
     {
       "index": 8,
       "name": "IceCubesApp",
       "repository": "Dimillian/IceCubesApp",
       "status": "pinned",
-      "commit": "98098b9c4b5928f89f338203193c2bf40ab7f38c"
+      "commit": "98098b9c4b5928f89f338203193c2bf40ab7f38c",
+      "packages": [
+        {
+          "name": "bodega",
+          "url": "https://github.com/mergesort/Bodega",
+          "commit": "bfd8871e9c2590d31b200e54c75428a71483afdf"
+        },
+        {
+          "name": "buttonkit",
+          "url": "https://github.com/Dean151/ButtonKit",
+          "commit": "8ea442e22cc396960aba246bf03d967842aeedb9"
+        },
+        {
+          "name": "emojitext",
+          "url": "https://github.com/Dimillian/EmojiText",
+          "commit": "3b11459a19c9406176a08b0f0599b98f88113296"
+        },
+        {
+          "name": "gifu",
+          "url": "https://github.com/kaishin/Gifu.git",
+          "commit": "f19726eaf0dfa4dbce4d3f80293c9d38c2acba53"
+        },
+        {
+          "name": "keychain-swift",
+          "url": "https://github.com/evgenyneu/keychain-swift",
+          "commit": "5e1b02b6a9dac2a759a1d5dbc175c86bd192a608"
+        },
+        {
+          "name": "lrucache",
+          "url": "https://github.com/nicklockwood/LRUCache",
+          "commit": "f0570e943ea4445d258113ba73f50cb2b7e564ac"
+        },
+        {
+          "name": "nuke",
+          "url": "https://github.com/kean/Nuke",
+          "commit": "30f7a7e72e0607d304fbf69c799474bd5fb6d1ce"
+        },
+        {
+          "name": "purchases-ios-spm",
+          "url": "https://github.com/RevenueCat/purchases-ios-spm",
+          "commit": "1b65c3baa951ad5ef4ab46f3b96a6e1dcc5cf015"
+        },
+        {
+          "name": "sfsafesymbols",
+          "url": "https://github.com/SFSafeSymbols/SFSafeSymbols",
+          "commit": "e01b3d4f861412f8dcee8d93c417d2c2b0cdfd77"
+        },
+        {
+          "name": "sqlite.swift",
+          "url": "https://github.com/stephencelis/SQLite.swift.git",
+          "commit": "964c300fb0736699ce945c9edb56ecd62eba27a3"
+        },
+        {
+          "name": "swift-cmark",
+          "url": "https://github.com/swiftlang/swift-cmark.git",
+          "commit": "924936d0427cb25a61169739a7660230bffa6ea6"
+        },
+        {
+          "name": "swift-markdown",
+          "url": "https://github.com/swiftlang/swift-markdown",
+          "commit": "3c6f9523da3a1ec2fd829673e472d95b8097a3b8"
+        },
+        {
+          "name": "swiftsdk",
+          "url": "https://github.com/TelemetryDeck/SwiftSDK",
+          "commit": "58f436299d3f6710bcedc18aff26480aaf1879fc"
+        },
+        {
+          "name": "swiftsoup",
+          "url": "https://github.com/scinfu/SwiftSoup.git",
+          "commit": "18b80329749eca5ea29fc50211dca5c7eff5bfec"
+        },
+        {
+          "name": "swiftui-introspect",
+          "url": "https://github.com/siteline/swiftui-introspect",
+          "commit": "dd0888ef99d2809863b04e46cad52d1dfd8fc840"
+        },
+        {
+          "name": "wishkit-ios",
+          "url": "https://github.com/wishkit/wishkit-ios.git",
+          "commit": "3660cbeb7fe4b6a1960a30d1db4518f123dcd617"
+        },
+        {
+          "name": "wishkit-ios-shared",
+          "url": "https://github.com/wishkit/wishkit-ios-shared.git",
+          "commit": "cd184932bcdbdc8766137ef8ecac63c424be93a7"
+        },
+        {
+          "name": "wrappinghstack",
+          "url": "https://github.com/dkk/WrappingHStack",
+          "commit": "425d9488ba55f58f0b34498c64c054c77fc2a44b"
+        }
+      ]
     },
     {
       "index": 9,
       "name": "damus",
       "repository": "damus-io/damus",
       "status": "pinned",
-      "commit": "4a94f666d7e159e380e10b4dbbb2967d1688709e"
+      "commit": "4a94f666d7e159e380e10b4dbbb2967d1688709e",
+      "packages": [
+        {
+          "name": "codescanner",
+          "url": "https://github.com/twostraws/CodeScanner.git",
+          "commit": "9fa582f4b36c69c2a55bff5fb3377eb170ae273c"
+        },
+        {
+          "name": "cryptoswift",
+          "url": "https://github.com/krzyzanowskim/CryptoSwift.git",
+          "commit": "e74bbbfbef939224b242ae7c342a90e60b88b5ce"
+        },
+        {
+          "name": "emojikit",
+          "url": "https://github.com/tyiu/EmojiKit",
+          "commit": "47a4b1402de26be0299dcb4d667c1faaf21a7874"
+        },
+        {
+          "name": "emojipicker",
+          "url": "https://github.com/tyiu/EmojiPicker.git",
+          "commit": "3f48903721eae223238ff0af17c22d6373d33813"
+        },
+        {
+          "name": "faviconfinder",
+          "url": "https://github.com/will-lumley/FaviconFinder.git",
+          "commit": "9279f4371f4877ca302ba3bf1015f3f58ae4a56c"
+        },
+        {
+          "name": "gsplayer",
+          "url": "https://github.com/wxxsw/GSPlayer",
+          "commit": "aa6dad7943d52f5207f7fcc2ad3e4274583443b8"
+        },
+        {
+          "name": "kingfisher",
+          "url": "https://github.com/onevcat/Kingfisher",
+          "commit": "4c6b067f96953ee19526e49e4189403a2be21fb3"
+        },
+        {
+          "name": "negentropy-swift",
+          "url": "https://github.com/damus-io/negentropy-swift",
+          "commit": "181789fb0842f5666020db87ffea0d120cc5aa5d"
+        },
+        {
+          "name": "nostr-sdk-swift",
+          "url": "https://github.com/rust-nostr/nostr-sdk-swift",
+          "commit": "42fe7d379b326583ae8282a5fd7232745f195906"
+        },
+        {
+          "name": "secp256k1.swift",
+          "url": "https://github.com/jb55/secp256k1.swift.git",
+          "commit": "40b4b38b3b1c83f7088c76189a742870e0ca06a9"
+        },
+        {
+          "name": "sentry-cocoa",
+          "url": "https://github.com/getsentry/sentry-cocoa/",
+          "commit": "a49e7c2148ac9e38bd35ef4f13bc9d6ea3ff0b81"
+        },
+        {
+          "name": "swift-collections",
+          "url": "https://github.com/apple/swift-collections.git",
+          "commit": "ee97538f5b81ae89698fd95938896dec5217b148"
+        },
+        {
+          "name": "swift-markdown-ui",
+          "url": "https://github.com/damus-io/swift-markdown-ui",
+          "commit": "76bb7971da7fbf429de1c84f1244adf657242fee"
+        },
+        {
+          "name": "swift-snapshot-testing",
+          "url": "https://github.com/pointfreeco/swift-snapshot-testing",
+          "commit": "5b356adceabff6ca027f6574aac79e9fee145d26"
+        },
+        {
+          "name": "swift-syntax",
+          "url": "https://github.com/apple/swift-syntax.git",
+          "commit": "74203046135342e4a4a627476dd6caf8b28fe11b"
+        },
+        {
+          "name": "swift-trie",
+          "url": "https://github.com/tyiu/swift-trie",
+          "commit": "4c50bff6c168f74425f70476be62a072980d2da7"
+        },
+        {
+          "name": "swiftsoup",
+          "url": "https://github.com/scinfu/SwiftSoup.git",
+          "commit": "bba848db50462894e7fc0891d018dfecad4ef11e"
+        },
+        {
+          "name": "swiftycrop",
+          "url": "https://github.com/benedom/SwiftyCrop",
+          "commit": "454d0a0d4faf6f3a19c8d817ab9d7d27524bd79f"
+        },
+        {
+          "name": "swipeactions",
+          "url": "https://github.com/damus-io/SwipeActions.git",
+          "commit": "33d99756c3112e1a07c1732e3cddc5ad5bd0c5f4"
+        }
+      ]
     },
     {
       "index": 10,
       "name": "mlem",
       "repository": "mlemgroup/mlem",
       "status": "pinned",
-      "commit": "69e3081344c59805c167db92522cacd206c9ff6a"
+      "commit": "69e3081344c59805c167db92522cacd206c9ff6a",
+      "packages": [
+        {
+          "name": "collectionconcurrencykit",
+          "url": "https://github.com/JohnSundell/CollectionConcurrencyKit.git",
+          "commit": "b4f23e24b5a1bff301efc5e70871083ca029ff95"
+        },
+        {
+          "name": "combine-schedulers",
+          "url": "https://github.com/pointfreeco/combine-schedulers",
+          "commit": "ec62f32d21584214a4b27c8cee2b2ad70ab2c38a"
+        },
+        {
+          "name": "highlightswift",
+          "url": "https://github.com/appstefan/highlightswift.git",
+          "commit": "784ca3ccfc8a2cf724fbb2f06cb6ec3329424da3"
+        },
+        {
+          "name": "keychainaccess",
+          "url": "https://github.com/kishikawakatsumi/KeychainAccess.git",
+          "commit": "e0c7eebc5a4465a3c4680764f26b7a61f567cdaf"
+        },
+        {
+          "name": "lemmymarkdownui",
+          "url": "https://github.com/mlemgroup/LemmyMarkdownUI",
+          "commit": "4cdf38c516d5b943038972946f7b583891c54360"
+        },
+        {
+          "name": "libwebp-xcode",
+          "url": "https://github.com/SDWebImage/libwebp-Xcode.git",
+          "commit": "0d60654eeefd5d7d2bef3835804892c40225e8b2"
+        },
+        {
+          "name": "nuke-7ba5169020accfce",
+          "url": "https://github.com/kean/Nuke",
+          "commit": "8e431251dea0081b6ab154dab61a6ec74e4b6577"
+        },
+        {
+          "name": "nuke-9848e0cb8a75b6be",
+          "url": "https://github.com/kean/Nuke",
+          "commit": "0ead44350d2737db384908569c012fe67c421e4d"
+        },
+        {
+          "name": "opengraph",
+          "url": "https://github.com/satoshi-takano/OpenGraph",
+          "commit": "15fa71b31cf85695cf7035a077aaa624f679f53a"
+        },
+        {
+          "name": "sdwebimage-1a904eb15e6f4242",
+          "url": "https://github.com/SDWebImage/SDWebImage.git",
+          "commit": "8a1be70a625683bc04d6903e2935bf23f3c6d609"
+        },
+        {
+          "name": "sdwebimage-c209fe0235f2d05f",
+          "url": "https://github.com/SDWebImage/SDWebImage.git",
+          "commit": "cac9a55a3ae92478a2c95042dcc8d9695d2129ca"
+        },
+        {
+          "name": "sdwebimagewebpcoder",
+          "url": "https://github.com/SDWebImage/SDWebImageWebPCoder",
+          "commit": "f534cfe830a7807ecc3d0332127a502426cfa067"
+        },
+        {
+          "name": "semaphore-52cd313ca4a05734",
+          "url": "https://github.com/groue/Semaphore",
+          "commit": "f1c4a0acabeb591068dea6cffdd39660b86dec28"
+        },
+        {
+          "name": "semaphore-f7d638188c1c71f7",
+          "url": "https://github.com/groue/Semaphore",
+          "commit": "2543679282aa6f6c8ecf2138acd613ed20790bc2"
+        },
+        {
+          "name": "swift-clocks",
+          "url": "https://github.com/pointfreeco/swift-clocks",
+          "commit": "0fbaebfc013715dab44d715a4d350ba37f297e4d"
+        },
+        {
+          "name": "swift-concurrency-extras",
+          "url": "https://github.com/pointfreeco/swift-concurrency-extras",
+          "commit": "a46265bb4f75808b0e15d971eebc408f557870a3"
+        },
+        {
+          "name": "swift-dependencies",
+          "url": "https://github.com/pointfreeco/swift-dependencies",
+          "commit": "16fd42ae04c6e7f74a6a86395d04722c641cccee"
+        },
+        {
+          "name": "swiftui-flow",
+          "url": "https://github.com/tevelee/SwiftUI-Flow",
+          "commit": "d227f999b2894ab737ef5786d9b14d02d3e5362e"
+        },
+        {
+          "name": "swiftui-introspect",
+          "url": "https://github.com/siteline/SwiftUI-Introspect",
+          "commit": "a37eca1db7bebc9437ee89508e7b4433ff34adb4"
+        },
+        {
+          "name": "xctest-dynamic-overlay",
+          "url": "https://github.com/pointfreeco/xctest-dynamic-overlay",
+          "commit": "50843cbb8551db836adec2290bb4bc6bac5c1865"
+        }
+      ]
     },
     {
       "index": 11,
       "name": "Tofu",
       "repository": "calleluks/Tofu",
       "status": "pinned",
-      "commit": "efacfc52a01db20d299cfa67e2c5e98a4f7d0896"
+      "commit": "efacfc52a01db20d299cfa67e2c5e98a4f7d0896",
+      "packages": [
+        {
+          "name": "localized-strings-symbols",
+          "url": "https://github.com/iKenndac/localized-strings-symbols",
+          "commit": "1a2c0aa0a0eb2a333491796e2393a13544ad2db5"
+        }
+      ]
     },
     {
       "index": 12,
@@ -90,56 +668,1122 @@
       "name": "Bark",
       "repository": "Finb/Bark",
       "status": "pinned",
-      "commit": "a5c1cf5e0ff273c04d252d71c78b58f149e7c274"
+      "commit": "a5c1cf5e0ff273c04d252d71c78b58f149e7c274",
+      "packages": [
+        {
+          "name": "swift-cmark",
+          "url": "https://github.com/swiftlang/swift-cmark.git",
+          "commit": "5d9bdaa4228b381639fff09403e39a04926e2dbe"
+        },
+        {
+          "name": "swift-markdown",
+          "url": "https://github.com/swiftlang/swift-markdown",
+          "commit": "7d9a5ce307528578dfa777d505496bd5f544ad94"
+        }
+      ]
     },
     {
       "index": 14,
       "name": "nextcloud-ios",
       "repository": "nextcloud/ios",
       "status": "pinned",
-      "commit": "21dd058f29c4caf83847cc7486e8b3168e2b9294"
+      "commit": "21dd058f29c4caf83847cc7486e8b3168e2b9294",
+      "packages": [
+        {
+          "name": "abseil-cpp-binary",
+          "url": "https://github.com/google/abseil-cpp-binary.git",
+          "commit": "26509120768c4add61cc1a63059f15f4fb49edb4"
+        },
+        {
+          "name": "alamofire",
+          "url": "https://github.com/Alamofire/Alamofire",
+          "commit": "bda9ed57d72988a3a2ada33d824583541f86eac6"
+        },
+        {
+          "name": "app-check",
+          "url": "https://github.com/google/app-check.git",
+          "commit": "b7c71458b70284cc0f5a87103f66f0b1d98b1873"
+        },
+        {
+          "name": "codescanner",
+          "url": "https://github.com/twostraws/CodeScanner.git",
+          "commit": "5e886430238944c7200fc9e10dbf2d9550dba865"
+        },
+        {
+          "name": "dropdown",
+          "url": "https://github.com/AssistoLab/DropDown",
+          "commit": "2ab6f6ce19f0117d1a76ea043ef8f57722c65d16"
+        },
+        {
+          "name": "easytipview",
+          "url": "https://github.com/marinofaggiana/EasyTipView",
+          "commit": "bb25a13c8fa5d65144c8e5b5d31237b80a001b07"
+        },
+        {
+          "name": "firebase-ios-sdk",
+          "url": "https://github.com/firebase/firebase-ios-sdk",
+          "commit": "dc6dfd442b1f3ec215ed62b8beb2623ffab010d6"
+        },
+        {
+          "name": "google-ads-on-device-conversion-ios-sdk",
+          "url": "https://github.com/googleads/google-ads-on-device-conversion-ios-sdk",
+          "commit": "0208e2681ec81f8a9c81084696f60fcce26cb7ee"
+        },
+        {
+          "name": "googleappmeasurement",
+          "url": "https://github.com/google/GoogleAppMeasurement.git",
+          "commit": "1a3546fb9189292e9d64db9e72add7a286c0f85a"
+        },
+        {
+          "name": "googledatatransport",
+          "url": "https://github.com/google/GoogleDataTransport.git",
+          "commit": "ba3358d3c3dbae8ef230b58a46b97ad65e84e974"
+        },
+        {
+          "name": "googleutilities",
+          "url": "https://github.com/google/GoogleUtilities.git",
+          "commit": "5459ee5603def3db0fe14ca522185f42c48d978e"
+        },
+        {
+          "name": "grdb.swift",
+          "url": "https://github.com/groue/GRDB.swift",
+          "commit": "92a554cd0d5e8d67cb18993c6054e73fe42c066c"
+        },
+        {
+          "name": "grpc-binary",
+          "url": "https://github.com/google/grpc-binary.git",
+          "commit": "9d5e9f05670c9eab8d8c22731ddd5d4d9cf867a8"
+        },
+        {
+          "name": "gtm-session-fetcher",
+          "url": "https://github.com/google/gtm-session-fetcher.git",
+          "commit": "724a52eea6329b7e12d3ad8300d76ca9f3895fcc"
+        },
+        {
+          "name": "gzipswift",
+          "url": "https://github.com/1024jp/GzipSwift",
+          "commit": "41d37421fe2cbbfae4a5593dc29d12999fb73cd7"
+        },
+        {
+          "name": "interop-ios-for-google-sdks",
+          "url": "https://github.com/google/interop-ios-for-google-sdks.git",
+          "commit": "040d087ac2267d2ddd4cca36c757d1c6a05fdbfe"
+        },
+        {
+          "name": "keychainaccess",
+          "url": "https://github.com/kishikawakatsumi/KeychainAccess",
+          "commit": "84e546727d66f1adc5439debad16270d0fdd04e7"
+        },
+        {
+          "name": "leveldb",
+          "url": "https://github.com/firebase/leveldb.git",
+          "commit": "a0bc79961d7be727d258d33d5a6b2f1023270ba1"
+        },
+        {
+          "name": "lucidbanner",
+          "url": "https://github.com/marinofaggiana/LucidBanner",
+          "commit": "408af8b2ff2451f055ff17042d8b9fb5c822d5fd"
+        },
+        {
+          "name": "mantis",
+          "url": "https://github.com/marinofaggiana/Mantis",
+          "commit": "d145ce2403e0d94d4926eb8510bc4966fbf1bfca"
+        },
+        {
+          "name": "markdownkit",
+          "url": "https://github.com/bmoliveira/MarkdownKit",
+          "commit": "39ea7a3fc7e65bcafe55152592b834859be574a5"
+        },
+        {
+          "name": "nanopb",
+          "url": "https://github.com/firebase/nanopb.git",
+          "commit": "3851d94a41890dea16dc3db34caf60e585cb4163"
+        },
+        {
+          "name": "nextcloudkit",
+          "url": "https://github.com/nextcloud/NextcloudKit",
+          "commit": "5302228493cc4e62dfce9457beab58737b558495"
+        },
+        {
+          "name": "openssl-package",
+          "url": "https://github.com/krzyzanowskim/OpenSSL-Package",
+          "commit": "4ac3f9a68731cb3cf736a591814bad9a7a2008c8"
+        },
+        {
+          "name": "popupview",
+          "url": "https://github.com/exyte/PopupView.git",
+          "commit": "38fe3de1d9b455a77dd119794e2fa22bdea3ba7f"
+        },
+        {
+          "name": "promises",
+          "url": "https://github.com/google/promises.git",
+          "commit": "f4a19a3c313dc2616c70bb49d29a799fb16be837"
+        },
+        {
+          "name": "qrcodereader.swift",
+          "url": "https://github.com/yannickl/QRCodeReader.swift",
+          "commit": "5020b5a47199d8ba80c83a4b4fafd70e9dc9dc7f"
+        },
+        {
+          "name": "realm-core",
+          "url": "https://github.com/realm/realm-core.git",
+          "commit": "b4192c46305570577c4d08df790fddec5ab3aa04"
+        },
+        {
+          "name": "realm-swift",
+          "url": "https://github.com/realm/realm-swift",
+          "commit": "a40ced79265b644a896e393b0f3a37e7916e7de3"
+        },
+        {
+          "name": "swift-collections",
+          "url": "https://github.com/apple/swift-collections.git",
+          "commit": "88754449ab766a739610b660e117762115fabc9c"
+        },
+        {
+          "name": "swifter",
+          "url": "https://github.com/httpswift/swifter.git",
+          "commit": "1e4f51c92d7ca486242d8bf0722b99de2c3531aa"
+        },
+        {
+          "name": "swiftrichstring",
+          "url": "https://github.com/malcommac/SwiftRichString",
+          "commit": "9bf4b5af6bb4386865636fc504d6c588c2b65040"
+        },
+        {
+          "name": "swiftyjson",
+          "url": "https://github.com/SwiftyJSON/SwiftyJSON",
+          "commit": "af76cf3ef710b6ca5f8c05f3a31307d44a3c5828"
+        },
+        {
+          "name": "swiftyxmlparser",
+          "url": "https://github.com/yahoojapan/SwiftyXMLParser",
+          "commit": "d7a1d23f04c86c1cd2e8f19247dd15d74e0ea8be"
+        },
+        {
+          "name": "taglistview",
+          "url": "https://github.com/ElaWorkshop/TagListView",
+          "commit": "b30b61826736f4d9ec04aef5df891f3914423f16"
+        },
+        {
+          "name": "tlphotopicker",
+          "url": "https://github.com/tilltue/TLPhotoPicker",
+          "commit": "4e948c4eecae0a164b746767701ed805a6e904d0"
+        },
+        {
+          "name": "vlckit-spm",
+          "url": "https://github.com/tylerjonesio/vlckit-spm",
+          "commit": "e932bbd488872fdb74f6654d28c2f291eae03daf"
+        }
+      ]
     },
     {
       "index": 15,
       "name": "mastodon-ios",
       "repository": "mastodon/mastodon-ios",
       "status": "pinned",
-      "commit": "2c165fcf91318b2b95643fcdd3c6f2dc3ca8dfd0"
+      "commit": "2c165fcf91318b2b95643fcdd3c6f2dc3ca8dfd0",
+      "packages": [
+        {
+          "name": "alamofire",
+          "url": "https://github.com/Alamofire/Alamofire.git",
+          "commit": "e2b7fd322870326a017e5612c99d66862e4256d2"
+        },
+        {
+          "name": "alamofireimage",
+          "url": "https://github.com/Alamofire/AlamofireImage.git",
+          "commit": "490f71307cd48f81d8cc2efd50aeed93e412ff98"
+        },
+        {
+          "name": "bodega",
+          "url": "https://github.com/mastodon/Bodega.git",
+          "commit": "8421649c0177e0cd77d124316ef7d23ff539be6a"
+        },
+        {
+          "name": "flanimatedimage",
+          "url": "https://github.com/Flipboard/FLAnimatedImage.git",
+          "commit": "d4f07b6f164d53c1212c3e54d6460738b1981e9f"
+        },
+        {
+          "name": "kanna",
+          "url": "https://github.com/tid-kijyun/Kanna.git",
+          "commit": "3c73af6d3859d9240db60aef233941a715387744"
+        },
+        {
+          "name": "keychainaccess",
+          "url": "https://github.com/kishikawakatsumi/KeychainAccess.git",
+          "commit": "e0c7eebc5a4465a3c4680764f26b7a61f567cdaf"
+        },
+        {
+          "name": "lightchart",
+          "url": "https://github.com/Bearologics/LightChart.git",
+          "commit": "a7e724e9ec3cdcaa2d0840b95780e66b870dbf1e"
+        },
+        {
+          "name": "mastoparse",
+          "url": "https://github.com/mastodon/MastoParse.git",
+          "commit": "ce10e6999a6ad886a400863429e4b3f3ca004bdd"
+        },
+        {
+          "name": "metatextkit",
+          "url": "https://github.com/mastodon/MetaTextKit.git",
+          "commit": "2959963fbcb77808bd9a167ea35d21e25304c358"
+        },
+        {
+          "name": "nextlevelsessionexporter",
+          "url": "https://github.com/NextLevel/NextLevelSessionExporter.git",
+          "commit": "4a9336d79344370ffbdd215a6744b2e003ec78e3"
+        },
+        {
+          "name": "sdwebimage",
+          "url": "https://github.com/SDWebImage/SDWebImage.git",
+          "commit": "c3ad5e1a9bf55c9b76d4c362430b5fcded96c502"
+        },
+        {
+          "name": "sdwebimageswiftui",
+          "url": "https://github.com/SDWebImage/SDWebImageSwiftUI.git",
+          "commit": "d1f7b2b48ef9dfbcea42c27dccff55f3eac5a28f"
+        },
+        {
+          "name": "swift-collections",
+          "url": "https://github.com/apple/swift-collections.git",
+          "commit": "c423e344e9d88520855da70b8e51c38624895e8b"
+        },
+        {
+          "name": "swift-nio",
+          "url": "https://github.com/apple/swift-nio.git",
+          "commit": "6323f1689970aba0c20c5b8c531e610e478c5a05"
+        },
+        {
+          "name": "uitextview-placeholder",
+          "url": "https://github.com/MainasuK/UITextView-Placeholder.git",
+          "commit": "f90ce9a6698258852a463e74a4fb3c5895e1408b"
+        }
+      ]
     },
     {
       "index": 16,
       "name": "BookPlayer",
       "repository": "TortugaPower/BookPlayer",
       "status": "pinned",
-      "commit": "ef291a71670cd6cb8b68e4715acb6b4f36659538"
+      "commit": "ef291a71670cd6cb8b68e4715acb6b4f36659538",
+      "packages": [
+        {
+          "name": "devicekit",
+          "url": "https://github.com/devicekit/DeviceKit.git",
+          "commit": "e1c258c6070ddd6465265fe4692f29717404aede"
+        },
+        {
+          "name": "directorywatcher",
+          "url": "https://github.com/GianniCarlo/DirectoryWatcher.git",
+          "commit": "2d5ce5ec1e7d0ea6b21faf3dbd665a148b69bda6"
+        },
+        {
+          "name": "get",
+          "url": "https://github.com/kean/Get.git",
+          "commit": "31249885da1052872e0ac91a2943f62567c0d96d"
+        },
+        {
+          "name": "idzswiftcommoncrypto",
+          "url": "https://github.com/iosdevzone/IDZSwiftCommonCrypto.git",
+          "commit": "47f9747d12137cd59d783ab376e3ccab7206319b"
+        },
+        {
+          "name": "jellyfin-sdk-swift",
+          "url": "https://github.com/jellyfin/jellyfin-sdk-swift.git",
+          "commit": "f747d4a5cde823cde457aec0f99e4f569e031671"
+        },
+        {
+          "name": "kingfisher",
+          "url": "https://github.com/onevcat/Kingfisher.git",
+          "commit": "410984bf301f4fa224fe56277b3f8672cc465c79"
+        },
+        {
+          "name": "marqueelabel",
+          "url": "https://github.com/cbpowell/MarqueeLabel.git",
+          "commit": "ae3cf7c647dd7f67f1946658285f5f0ce2476caf"
+        },
+        {
+          "name": "purchases-ios",
+          "url": "https://github.com/RevenueCat/purchases-ios.git",
+          "commit": "4b28e6817c746be6bb710f2bcc0a7e8d9f9e3afa"
+        },
+        {
+          "name": "sentry-cocoa",
+          "url": "https://github.com/getsentry/sentry-cocoa.git",
+          "commit": "5575af93efb776414f243e93d6af9f6258dc539a"
+        },
+        {
+          "name": "swiftbrowserdrop",
+          "url": "https://github.com/TortugaPower/SwiftBrowserDrop.git",
+          "commit": "bda9d95e9ea5b6185be01a4d6b31362037cd831b"
+        },
+        {
+          "name": "themeable",
+          "url": "https://github.com/GianniCarlo/Themeable.git",
+          "commit": "7e11c9771e4c3a9ea41a4dfb24b492a2e787e436"
+        },
+        {
+          "name": "urlqueryencoder",
+          "url": "https://github.com/CreateAPI/URLQueryEncoder",
+          "commit": "4ce950479707ea109f229d7230ec074a133b15d7"
+        },
+        {
+          "name": "ziparchive",
+          "url": "https://github.com/GianniCarlo/ZipArchive.git",
+          "commit": "57b6c4814fa8608c10bfb059df651e1cba320524"
+        }
+      ]
     },
     {
       "index": 17,
       "name": "NetNewsWire",
       "repository": "Ranchero-Software/NetNewsWire",
       "status": "pinned",
-      "commit": "cea2aeccf088020179e8455382a9b7728c7ff4f5"
+      "commit": "cea2aeccf088020179e8455382a9b7728c7ff4f5",
+      "packages": [
+        {
+          "name": "plcrashreporter",
+          "url": "https://github.com/microsoft/plcrashreporter.git",
+          "commit": "0254f941c646b1ed17b243654723d0f071e990d0"
+        },
+        {
+          "name": "sparkle",
+          "url": "https://github.com/sparkle-project/Sparkle.git",
+          "commit": "79bc9e872948e47877e76f194cb0c8e0412b0b90"
+        },
+        {
+          "name": "tidemark",
+          "url": "https://github.com/brentsimmons/Tidemark",
+          "commit": "2a5cd8a715ad1145d36009f5d3f146704d3f7ec0"
+        },
+        {
+          "name": "zip",
+          "url": "https://github.com/marmelroy/Zip.git",
+          "commit": "bca30f6d6c7d37cbc4aa8f6b0002e281dcc36195"
+        }
+      ]
     },
     {
       "index": 18,
       "name": "pocket-casts-ios",
       "repository": "Automattic/pocket-casts-ios",
       "status": "pinned",
-      "commit": "5090c4447bca907efe4d72101293f0ba4c1214a2"
+      "commit": "5090c4447bca907efe4d72101293f0ba4c1214a2",
+      "packages": [
+        {
+          "name": "abseil-cpp-binary",
+          "url": "https://github.com/google/abseil-cpp-binary.git",
+          "commit": "194a6706acbd25e4ef639bcaddea16e8758a3e27"
+        },
+        {
+          "name": "agrume",
+          "url": "https://github.com/Automattic/Agrume",
+          "commit": "c2090b3387729965fa0bdbc61adc2ec7af1753f9"
+        },
+        {
+          "name": "app-check",
+          "url": "https://github.com/google/app-check.git",
+          "commit": "3b62f154d00019ae29a71e9738800bb6f18b236d"
+        },
+        {
+          "name": "appauth-ios",
+          "url": "https://github.com/openid/AppAuth-iOS.git",
+          "commit": "2781038865a80e2c425a1da12cc1327bcd56501f"
+        },
+        {
+          "name": "automattic-tracks-ios",
+          "url": "https://github.com/Automattic/Automattic-Tracks-iOS",
+          "commit": "5b648ab79fc1857d4a8fecc78b73505c2be6fbdd"
+        },
+        {
+          "name": "differencekit",
+          "url": "https://github.com/ra1028/DifferenceKit",
+          "commit": "073b9671ce2b9b5b96398611427a1f929927e428"
+        },
+        {
+          "name": "dsfregex",
+          "url": "https://github.com/dagronf/DSFRegex",
+          "commit": "e0e64805519b23b08dcca9c83ca2d4a2b3de4c33"
+        },
+        {
+          "name": "firebase-ios-sdk",
+          "url": "https://github.com/firebase/firebase-ios-sdk.git",
+          "commit": "eca84fd638116dd6adb633b5a3f31cc7befcbb7d"
+        },
+        {
+          "name": "fuse-swift",
+          "url": "https://github.com/krisk/fuse-swift",
+          "commit": "26ba868691b2d8b7bf2b1322951eb591be70ccca"
+        },
+        {
+          "name": "google-cast",
+          "url": "https://github.com/Automattic/google-cast",
+          "commit": "b553f49f8507a524c8857638ba8fe38c9568978b"
+        },
+        {
+          "name": "googleappmeasurement",
+          "url": "https://github.com/google/GoogleAppMeasurement.git",
+          "commit": "fe727587518729046fc1465625b9afd80b5ab361"
+        },
+        {
+          "name": "googledatatransport",
+          "url": "https://github.com/google/GoogleDataTransport.git",
+          "commit": "a637d318ae7ae246b02d7305121275bc75ed5565"
+        },
+        {
+          "name": "googlesignin-ios",
+          "url": "https://github.com/google/GoogleSignIn-iOS",
+          "commit": "a7965d134c5d3567026c523e0a8a583f73b62b0d"
+        },
+        {
+          "name": "googleutilities",
+          "url": "https://github.com/google/GoogleUtilities.git",
+          "commit": "57a1d307f42df690fdef2637f3e5b776da02aad6"
+        },
+        {
+          "name": "grdb.swift",
+          "url": "https://github.com/groue/GRDB.swift.git",
+          "commit": "36e30a6f1ef10e4194f6af0cff90888526f0c115"
+        },
+        {
+          "name": "grpc-binary",
+          "url": "https://github.com/google/grpc-binary.git",
+          "commit": "e9fad491d0673bdda7063a0341fb6b47a30c5359"
+        },
+        {
+          "name": "gtm-session-fetcher",
+          "url": "https://github.com/google/gtm-session-fetcher.git",
+          "commit": "a2ab612cb980066ee56d90d60d8462992c07f24b"
+        },
+        {
+          "name": "gtmappauth",
+          "url": "https://github.com/google/GTMAppAuth.git",
+          "commit": "5d7d66f647400952b1758b230e019b07c0b4b22a"
+        },
+        {
+          "name": "interop-ios-for-google-sdks",
+          "url": "https://github.com/google/interop-ios-for-google-sdks.git",
+          "commit": "2d12673670417654f08f5f90fdd62926dc3a2648"
+        },
+        {
+          "name": "jlroutes",
+          "url": "https://github.com/joeldev/JLRoutes",
+          "commit": "d9f74895e37e0a33a40d39637ede75de3a2d6b66"
+        },
+        {
+          "name": "kingfisher",
+          "url": "https://github.com/onevcat/Kingfisher",
+          "commit": "2ef543ee21d63734e1c004ad6c870255e8716c50"
+        },
+        {
+          "name": "leveldb",
+          "url": "https://github.com/firebase/leveldb.git",
+          "commit": "a0bc79961d7be727d258d33d5a6b2f1023270ba1"
+        },
+        {
+          "name": "lottie-ios",
+          "url": "https://github.com/airbnb/lottie-ios.git",
+          "commit": "0cb03fd7564d27345bcd96144b811e56212949c6"
+        },
+        {
+          "name": "nanopb",
+          "url": "https://github.com/firebase/nanopb.git",
+          "commit": "b7e1104502eca3a213b46303391ca4d3bc8ddec1"
+        },
+        {
+          "name": "pocket-casts-client-dependencies",
+          "url": "https://github.com/Automattic/pocket-casts-client-dependencies",
+          "commit": "485bf043704696b8b90ad509fc7ef3d58fc471e6"
+        },
+        {
+          "name": "pocket-casts-ios-fingerprint",
+          "url": "https://github.com/Automattic/pocket-casts-ios-fingerprint",
+          "commit": "88abde829e54002e8d3a9428c7f0acce8fd72304"
+        },
+        {
+          "name": "promises",
+          "url": "https://github.com/google/promises.git",
+          "commit": "540318ecedd63d883069ae7f1ed811a2df00b6ac"
+        },
+        {
+          "name": "sentry-cocoa",
+          "url": "https://github.com/getsentry/sentry-cocoa",
+          "commit": "05d3ce8332097ff0b2347231ac66476fd7d2f4d8"
+        },
+        {
+          "name": "swift-protobuf",
+          "url": "https://github.com/apple/swift-protobuf.git",
+          "commit": "a008af1a102ff3dd6cc3764bb69bf63226d0f5f6"
+        },
+        {
+          "name": "swift-sodium",
+          "url": "https://github.com/jedisct1/swift-sodium",
+          "commit": "e7e799cd1eaa4d0f6d3eab56832e7f4b377f4a4f"
+        },
+        {
+          "name": "swiftgenplugin",
+          "url": "https://github.com/SwiftGen/SwiftGenPlugin",
+          "commit": "879b85a470cacd70c19e22eb7e11a3aed66f4068"
+        },
+        {
+          "name": "swiftlintplugins",
+          "url": "https://github.com/SimplyDanny/SwiftLintPlugins",
+          "commit": "ef7d692fc6706e8f5628e26bcafaefa445c58a97"
+        },
+        {
+          "name": "swiftsoup",
+          "url": "https://github.com/scinfu/SwiftSoup.git",
+          "commit": "49dcadd93161f4a44b4994d3a3e8de9f085aface"
+        },
+        {
+          "name": "swiftsubtitles",
+          "url": "https://github.com/dagronf/SwiftSubtitles",
+          "commit": "2c3d282cda97ce49adb196700404d8e46df9778c"
+        },
+        {
+          "name": "swime",
+          "url": "https://github.com/danielebogo/Swime",
+          "commit": "6a507c6480de4603bc5b6f178d4b1855b9c05a8c"
+        },
+        {
+          "name": "swipecellkit",
+          "url": "https://github.com/shiftyjelly/SwipeCellKit",
+          "commit": "3395be59bf5f60d55fb8298170ad0e3db3a99e18"
+        },
+        {
+          "name": "tinycsv",
+          "url": "https://github.com/dagronf/TinyCSV",
+          "commit": "05d691ee7bab64f5ff075b97f47ef41d36a81f6f"
+        },
+        {
+          "name": "uideviceidentifier",
+          "url": "https://github.com/squarefrog/UIDeviceIdentifier",
+          "commit": "4699794b08bb79a4d77785edaba6ea739e298e4b"
+        },
+        {
+          "name": "wrappinghstack",
+          "url": "https://github.com/ksemianov/WrappingHStack",
+          "commit": "3300f68b6bf5f8a75ee7ca8a40f136a558053d10"
+        }
+      ]
     },
     {
       "index": 19,
       "name": "kickstarter-ios-oss",
       "repository": "kickstarter/ios-oss",
       "status": "pinned",
-      "commit": "2c710dec9ec2e96f3739a42078c77c7306d1f066"
+      "commit": "2c710dec9ec2e96f3739a42078c77c7306d1f066",
+      "packages": [
+        {
+          "name": "abseil-cpp-binary",
+          "url": "https://github.com/google/abseil-cpp-binary.git",
+          "commit": "bbe8b69694d7873315fd3a4ad41efe043e1c07c5"
+        },
+        {
+          "name": "alamofire-4950820e5fd6bb28",
+          "url": "https://github.com/Alamofire/Alamofire.git",
+          "commit": "e938f8c66708e7352fc7e3512647fa54255b267a"
+        },
+        {
+          "name": "alamofire-a1d10f74b4ed5bd0",
+          "url": "https://github.com/Alamofire/Alamofire.git",
+          "commit": "7be73f6c2b5cd90e40798b06ebd5da8f9f79cf88"
+        },
+        {
+          "name": "alamofire-c3b005a4914987db",
+          "url": "https://github.com/Alamofire/Alamofire.git",
+          "commit": "513364f870f6bfc468f9d2ff0a95caccc10044c5"
+        },
+        {
+          "name": "alamofireimage-df72ff6f53dba54a",
+          "url": "https://github.com/Alamofire/AlamofireImage",
+          "commit": "4cf73d601c482b7d77bae47de3ef1b8bcf328ec1"
+        },
+        {
+          "name": "alamofireimage-e9d3716a1e6977de",
+          "url": "https://github.com/Alamofire/AlamofireImage",
+          "commit": "1eaf3b6c6882bed10f6e7b119665599dd2329aa1"
+        },
+        {
+          "name": "analytics-swift-3d6e376d0ae8a2fc",
+          "url": "https://github.com/segmentio/analytics-swift",
+          "commit": "5d3a762da5412d324205a58358b95e1da334c21e"
+        },
+        {
+          "name": "analytics-swift-b960b481b31d6a47",
+          "url": "https://github.com/segmentio/analytics-swift",
+          "commit": "f604cef21bb7269f76136c68bd664c6c993f8e28"
+        },
+        {
+          "name": "analytics-swift-f47ee29a7b4f3c5c",
+          "url": "https://github.com/segmentio/analytics-swift",
+          "commit": "acfd5fc1baaf78520d962884672ce1224745c5d1"
+        },
+        {
+          "name": "apollo-ios-833e5d7d8ade4ec8",
+          "url": "https://github.com/apollographql/apollo-ios.git",
+          "commit": "1abd62f6cbc8c1f4405919d7eb6cd8e96967b07c"
+        },
+        {
+          "name": "apollo-ios-9aba85e6c22ce72a",
+          "url": "https://github.com/apollographql/apollo-ios.git",
+          "commit": "eedde2151859011a44bb7cb05388deb2bf532644"
+        },
+        {
+          "name": "app-check",
+          "url": "https://github.com/google/app-check.git",
+          "commit": "61b85103a1aeed8218f17c794687781505fbbef5"
+        },
+        {
+          "name": "braze-segment-swift",
+          "url": "https://github.com/braze-inc/braze-segment-swift",
+          "commit": "6579644caad51c099a3067f5516e7b70f496282e"
+        },
+        {
+          "name": "braze-swift-sdk",
+          "url": "https://github.com/braze-inc/braze-swift-sdk",
+          "commit": "c630122e490fb156be2971b1f24d790488d33ac5"
+        },
+        {
+          "name": "facebook-ios-sdk",
+          "url": "https://github.com/facebook/facebook-ios-sdk",
+          "commit": "e14f349945ba3f9516e3292107f42be19fe9fbe5"
+        },
+        {
+          "name": "firebase-ios-sdk",
+          "url": "https://github.com/firebase/firebase-ios-sdk.git",
+          "commit": "fdc352fabaf5916e7faa1f96ad02b1957e93e5a5"
+        },
+        {
+          "name": "google-ads-on-device-conversion-ios-sdk",
+          "url": "https://github.com/googleads/google-ads-on-device-conversion-ios-sdk",
+          "commit": "a2d0f1f1666de591eb1a811f40b1706f5c63a2ed"
+        },
+        {
+          "name": "googleappmeasurement",
+          "url": "https://github.com/google/GoogleAppMeasurement.git",
+          "commit": "45ce435e9406d3c674dd249a042b932bee006f60"
+        },
+        {
+          "name": "googledatatransport",
+          "url": "https://github.com/google/GoogleDataTransport.git",
+          "commit": "617af071af9aa1d6a091d59a202910ac482128f9"
+        },
+        {
+          "name": "googleutilities",
+          "url": "https://github.com/google/GoogleUtilities.git",
+          "commit": "60da361632d0de02786f709bdc0c4df340f7613e"
+        },
+        {
+          "name": "grpc-binary",
+          "url": "https://github.com/google/grpc-binary.git",
+          "commit": "75b31c842f664a0f46a2e590a570e370249fd8f6"
+        },
+        {
+          "name": "gtm-session-fetcher-7f47d49af442bf75",
+          "url": "https://github.com/google/gtm-session-fetcher.git",
+          "commit": "5cfe5f090c982de9c58605d2a82a4fc77b774fbd"
+        },
+        {
+          "name": "gtm-session-fetcher-cd2d36dc4009d882",
+          "url": "https://github.com/google/gtm-session-fetcher.git",
+          "commit": "c756a29784521063b6a1202907e2cc47f41b667c"
+        },
+        {
+          "name": "interop-ios-for-google-sdks",
+          "url": "https://github.com/google/interop-ios-for-google-sdks.git",
+          "commit": "040d087ac2267d2ddd4cca36c757d1c6a05fdbfe"
+        },
+        {
+          "name": "jsonsafeencoding-swift",
+          "url": "https://github.com/segmentio/jsonsafeencoding-swift.git",
+          "commit": "af6a8b360984085e36c6341b21ecb35c12f47ebd"
+        },
+        {
+          "name": "kickstarter-prelude",
+          "url": "https://github.com/kickstarter/Kickstarter-Prelude.git",
+          "commit": "f3a2dc432e8d5fea7acddb90d57adb2e9d421f7e"
+        },
+        {
+          "name": "kickstarter-reactiveextensions",
+          "url": "https://github.com/kickstarter/Kickstarter-ReactiveExtensions",
+          "commit": "36984ccbdbf1874728f801f29bc0e41706efdd0a"
+        },
+        {
+          "name": "kingfisher-448cf2693eb4e023",
+          "url": "https://github.com/onevcat/Kingfisher",
+          "commit": "2015fda791daa72c8058619545a593bf8c1dd59f"
+        },
+        {
+          "name": "kingfisher-c1d0d0848bfe862a",
+          "url": "https://github.com/onevcat/Kingfisher",
+          "commit": "c152c1915f60c51e4afa0752656993ee5b3c63db"
+        },
+        {
+          "name": "kingfisher-fa12eff38d0a6e7e",
+          "url": "https://github.com/onevcat/Kingfisher",
+          "commit": "d30a5fad881137e2267f96a8e3fc35c58999bb94"
+        },
+        {
+          "name": "kingfisherwebp-64034534d2577f15",
+          "url": "https://github.com/yeatse/KingfisherWebP.git",
+          "commit": "917513a49391052d94da59697aae0e65c68d35bc"
+        },
+        {
+          "name": "kingfisherwebp-8f52d800febcb70f",
+          "url": "https://github.com/yeatse/KingfisherWebP.git",
+          "commit": "dccea7e92e77b0aa9ae5955c0d8f78c88ac0a950"
+        },
+        {
+          "name": "kingfisherwebp-c8551cf37451e236",
+          "url": "https://github.com/yeatse/KingfisherWebP.git",
+          "commit": "6939874df4417cc37a05893ac2f27332e6668460"
+        },
+        {
+          "name": "leveldb-80b0c0da3cddeb9e",
+          "url": "https://github.com/firebase/leveldb.git",
+          "commit": "a0bc79961d7be727d258d33d5a6b2f1023270ba1"
+        },
+        {
+          "name": "leveldb-de201f18409826c3",
+          "url": "https://github.com/firebase/leveldb.git",
+          "commit": "0706abcc6b0bd9cedfbb015ba840e4a780b5159b"
+        },
+        {
+          "name": "libwebp-xcode-31e6c9bb00893555",
+          "url": "https://github.com/SDWebImage/libwebp-Xcode.git",
+          "commit": "b2b1d20a90b14d11f6ef4241da6b81c1d3f171e4"
+        },
+        {
+          "name": "libwebp-xcode-567f2932808396a0",
+          "url": "https://github.com/SDWebImage/libwebp-Xcode.git",
+          "commit": "0d60654eeefd5d7d2bef3835804892c40225e8b2"
+        },
+        {
+          "name": "lottie-ios-859be28d968c0577",
+          "url": "https://github.com/airbnb/lottie-ios.git",
+          "commit": "047aa81b77adcbf583a966dfef620d17650cc656"
+        },
+        {
+          "name": "lottie-ios-aa16406d1bb2dae1",
+          "url": "https://github.com/airbnb/lottie-ios.git",
+          "commit": "0cb03fd7564d27345bcd96144b811e56212949c6"
+        },
+        {
+          "name": "lrucache-094e40cae376ab2f",
+          "url": "https://github.com/nicklockwood/LRUCache.git",
+          "commit": "cb5b2bd0da83ad29c0bec762d39f41c8ad0eaf3e"
+        },
+        {
+          "name": "lrucache-dc8a2ef5c06a039d",
+          "url": "https://github.com/nicklockwood/LRUCache.git",
+          "commit": "0d91406ecd4d6c1c56275866f00508d9aeacc92a"
+        },
+        {
+          "name": "nanopb",
+          "url": "https://github.com/firebase/nanopb.git",
+          "commit": "b7e1104502eca3a213b46303391ca4d3bc8ddec1"
+        },
+        {
+          "name": "promises",
+          "url": "https://github.com/google/promises.git",
+          "commit": "540318ecedd63d883069ae7f1ed811a2df00b6ac"
+        },
+        {
+          "name": "reactiveswift-6b84c526e4d5f992",
+          "url": "https://github.com/ReactiveCocoa/ReactiveSwift",
+          "commit": "40c465af19b993344e84355c00669ba2022ca3cd"
+        },
+        {
+          "name": "reactiveswift-994155604120a72a",
+          "url": "https://github.com/ReactiveCocoa/ReactiveSwift",
+          "commit": "a44317ce38b5bcce173b03f5d36cfdc939e1768b"
+        },
+        {
+          "name": "sdwebimage-1c8d0c8312c47f6d",
+          "url": "https://github.com/SDWebImage/SDWebImage.git",
+          "commit": "36e79ba485e9bb4d3cd4e3318908866dac5e7b51"
+        },
+        {
+          "name": "sdwebimage-268ea9a7e3ec70f7",
+          "url": "https://github.com/SDWebImage/SDWebImage.git",
+          "commit": "34cf2423a2c4088d06a3b08655603b5bc3eeeb3a"
+        },
+        {
+          "name": "sdwebimage-d1be7385bd9bfe44",
+          "url": "https://github.com/SDWebImage/SDWebImage.git",
+          "commit": "2de3a496eaf6df9a1312862adcfd54acd73c39c0"
+        },
+        {
+          "name": "sovran-swift",
+          "url": "https://github.com/segmentio/sovran-swift.git",
+          "commit": "24867f3e4ac62027db9827112135e6531b6f4051"
+        },
+        {
+          "name": "sqlite.swift-6bbb2f041870dd7c",
+          "url": "https://github.com/stephencelis/SQLite.swift.git",
+          "commit": "0c08856385fe24f7b76d8c51842d78a196e8e817"
+        },
+        {
+          "name": "sqlite.swift-918fde70d66f8655",
+          "url": "https://github.com/stephencelis/SQLite.swift.git",
+          "commit": "392dd6058624d9f6c5b4c769d165ddd8c7293394"
+        },
+        {
+          "name": "statsig-kit-68a3465f9a533a52",
+          "url": "https://github.com/statsig-io/statsig-kit.git",
+          "commit": "8c28267e3fecb07ea5dba9893bbbf001483203d4"
+        },
+        {
+          "name": "statsig-kit-9fd3c6dbfb706f78",
+          "url": "https://github.com/statsig-io/statsig-kit.git",
+          "commit": "ffe36d6d070b6f0c23524cc06eeb20d4100d258b"
+        },
+        {
+          "name": "stripe-ios-spm",
+          "url": "https://github.com/stripe/stripe-ios-spm",
+          "commit": "653fc8cfc40b33740401f9bd9faa8588f9a53e5f"
+        },
+        {
+          "name": "swift-atomics",
+          "url": "https://github.com/apple/swift-atomics.git",
+          "commit": "b601256eab081c0f92f059e12818ac1d4f178ff7"
+        },
+        {
+          "name": "swift-custom-dump-35fbf7a5843578de",
+          "url": "https://github.com/pointfreeco/swift-custom-dump",
+          "commit": "2a2a938798236b8fa0bc57c453ee9de9f9ec3ab0"
+        },
+        {
+          "name": "swift-custom-dump-79ee6134f00c9d43",
+          "url": "https://github.com/pointfreeco/swift-custom-dump",
+          "commit": "82645ec760917961cfa08c9c0c7104a57a0fa4b1"
+        },
+        {
+          "name": "swift-protobuf-1a4cb749dbbeaf2c",
+          "url": "https://github.com/apple/swift-protobuf.git",
+          "commit": "c169a5744230951031770e27e475ff6eefe51f9d"
+        },
+        {
+          "name": "swift-protobuf-a0f0dc56603a488b",
+          "url": "https://github.com/apple/swift-protobuf.git",
+          "commit": "81558271e243f8f47dfe8e9fdd55f3c2b5413f68"
+        },
+        {
+          "name": "swift-protobuf-ef0fa30fc8e43342",
+          "url": "https://github.com/apple/swift-protobuf.git",
+          "commit": "f25867a208f459d3c5a06935dceb9083b11cd539"
+        },
+        {
+          "name": "swift-snapshot-testing-968d8ab5d1e8044c",
+          "url": "https://github.com/pointfreeco/swift-snapshot-testing.git",
+          "commit": "bf8d8c27f0f0c6d5e77bff0db76ab68f2050d15d"
+        },
+        {
+          "name": "swift-snapshot-testing-d6a1f07b3420ede9",
+          "url": "https://github.com/pointfreeco/swift-snapshot-testing.git",
+          "commit": "a8b7c5e0ed33d8ab8887d1654d9b59f2cbad529b"
+        },
+        {
+          "name": "swift-snapshot-testing-e50671888912fe10",
+          "url": "https://github.com/pointfreeco/swift-snapshot-testing.git",
+          "commit": "d7e40607dcd6bc26543f5d9433103f06e0b28f8f"
+        },
+        {
+          "name": "swift-syntax-4e38346106f67a5f",
+          "url": "https://github.com/swiftlang/swift-syntax",
+          "commit": "4799286537280063c85a32f09884cfbca301b1a1"
+        },
+        {
+          "name": "swift-syntax-7d54109c2b6ee9fd",
+          "url": "https://github.com/swiftlang/swift-syntax",
+          "commit": "f99ae8aa18f0cf0d53481901f88a0991dc3bd4a2"
+        },
+        {
+          "name": "swift-toolchain-sqlite",
+          "url": "https://github.com/swiftlang/swift-toolchain-sqlite",
+          "commit": "b626d3002773b1a1304166643e7f118f724b2132"
+        },
+        {
+          "name": "swiftsoup-43284d913697ae08",
+          "url": "https://github.com/scinfu/SwiftSoup",
+          "commit": "d86f244ed497d48012782e2f59c985a55e77b3f5"
+        },
+        {
+          "name": "swiftsoup-8d021831d2d8de07",
+          "url": "https://github.com/scinfu/SwiftSoup",
+          "commit": "0e96a20ffd37a515c5c963952d4335c89bed50a6"
+        },
+        {
+          "name": "viewinspector",
+          "url": "https://github.com/nalexn/ViewInspector",
+          "commit": "e9a06346499a3a889165647e3f23f8a7b2609a1c"
+        },
+        {
+          "name": "xctest-dynamic-overlay-16ed7e7e75f7c767",
+          "url": "https://github.com/pointfreeco/xctest-dynamic-overlay",
+          "commit": "dfd70507def84cb5fb821278448a262c6ff2bbad"
+        },
+        {
+          "name": "xctest-dynamic-overlay-17244df0f3d47899",
+          "url": "https://github.com/pointfreeco/xctest-dynamic-overlay",
+          "commit": "34e463e98ab8541c604af706c99bed7160f5ec70"
+        },
+        {
+          "name": "xctest-dynamic-overlay-2d8a4e605e4feccc",
+          "url": "https://github.com/pointfreeco/xctest-dynamic-overlay",
+          "commit": "b2ed9eabefe56202ee4939dd9fc46b6241c88317"
+        }
+      ]
     },
     {
       "index": 20,
       "name": "firefox-ios",
       "repository": "mozilla-mobile/firefox-ios",
       "status": "pinned",
-      "commit": "d1d60f1066993896af9778130ce3fb56ee87cfdd"
+      "commit": "d1d60f1066993896af9778130ce3fb56ee87cfdd",
+      "packages": [
+        {
+          "name": "a-star",
+          "url": "https://github.com/Dev1an/A-Star",
+          "commit": "036256f9a8d1dda44085a2b92fa58199446a8339"
+        },
+        {
+          "name": "danger-swift-coverage",
+          "url": "https://github.com/f-meloni/danger-swift-coverage",
+          "commit": "6a21a6e595e2b13443428942ce128b3ba6b827ee"
+        },
+        {
+          "name": "dip",
+          "url": "https://github.com/AliSoftware/Dip.git",
+          "commit": "c3b601df0ff22b06b6d5ff4943faf05c0bd3f9bb"
+        },
+        {
+          "name": "down",
+          "url": "https://github.com/johnxnguyen/Down.git",
+          "commit": "f34b166be1f1db4aa8f573067e901d72f2a6be57"
+        },
+        {
+          "name": "fuzi",
+          "url": "https://github.com/nbhasin2/Fuzi.git",
+          "commit": "04170682baf5c013a41270963c689c87ba0d1374"
+        },
+        {
+          "name": "gcdwebserver-7ccf3b9a0e570407",
+          "url": "https://github.com/nbhasin2/GCDWebServer.git",
+          "commit": "7674c93e79ee5aac17681acace324761325e7346"
+        },
+        {
+          "name": "gcdwebserver-a3ae2e9eb424faff",
+          "url": "https://github.com/nbhasin2/GCDWebServer.git",
+          "commit": "0039b4d377874784258154c2c551d146320a8985"
+        },
+        {
+          "name": "glean-swift",
+          "url": "https://github.com/mozilla/glean-swift",
+          "commit": "69cfeb8513a17d86c560e6df6dfefd97aa5cc700"
+        },
+        {
+          "name": "kif",
+          "url": "https://github.com/kif-framework/KIF.git",
+          "commit": "6c3ff27d9449eab614dae63e571596e4982a5205"
+        },
+        {
+          "name": "kingfisher",
+          "url": "https://github.com/onevcat/Kingfisher.git",
+          "commit": "21caad71af5d1cb34ab174786e75c864fd2417bd"
+        },
+        {
+          "name": "logger",
+          "url": "https://github.com/shibapm/Logger",
+          "commit": "53c3ecca5abe8cf46697e33901ee774236d94cce"
+        },
+        {
+          "name": "mappamundi",
+          "url": "https://github.com/mozilla-mobile/MappaMundi.git",
+          "commit": "f56a6e483163a761adc8cd25c337db0ed1eac524"
+        },
+        {
+          "name": "modifiedcopymacro",
+          "url": "https://github.com/WilhelmOks/ModifiedCopyMacro.git",
+          "commit": "d020bf8c6432d0c6aa8428b5ca1c3225a0545b3b"
+        },
+        {
+          "name": "octokit.swift",
+          "url": "https://github.com/nerdishbynature/octokit.swift",
+          "commit": "44192458beb89180c3a3a1245d904aacac8be0ae"
+        },
+        {
+          "name": "requestkit",
+          "url": "https://github.com/nerdishbynature/RequestKit.git",
+          "commit": "e4d905fed938807e36d87f28375f88b7c1c26840"
+        },
+        {
+          "name": "sentry-cocoa-5a70bde93d650c45",
+          "url": "https://github.com/getsentry/sentry-cocoa.git",
+          "commit": "4e1e4ba9ce329f91ad6bfb63bab6da576a3f348c"
+        },
+        {
+          "name": "sentry-cocoa-6798b5af5818f775",
+          "url": "https://github.com/getsentry/sentry-cocoa.git",
+          "commit": "5575af93efb776414f243e93d6af9f6258dc539a"
+        },
+        {
+          "name": "snapkit",
+          "url": "https://github.com/SnapKit/SnapKit",
+          "commit": "e74fe2a978d1216c3602b129447c7301573cc2d8"
+        },
+        {
+          "name": "swift",
+          "url": "https://github.com/danger/swift.git",
+          "commit": "53887414329bbf7deecde31f7d1d20bb15e6c4d3"
+        },
+        {
+          "name": "swift-asn1",
+          "url": "https://github.com/apple/swift-asn1.git",
+          "commit": "eb50cbd14606a9161cbc5d452f18797c90ef0bab"
+        },
+        {
+          "name": "swift-certificates",
+          "url": "https://github.com/apple/swift-certificates.git",
+          "commit": "89fbc3714264cce8db8e4ec51b64e01c3e28c6c5"
+        },
+        {
+          "name": "swift-crypto",
+          "url": "https://github.com/apple/swift-crypto.git",
+          "commit": "95ba0316a9b733e92bb6b071255ff46263bbe7dc"
+        },
+        {
+          "name": "swift-syntax",
+          "url": "https://github.com/swiftlang/swift-syntax.git",
+          "commit": "79e4b74a295b6eb74a8b585e3a39d29e70c1dbd1"
+        },
+        {
+          "name": "swiftdraw",
+          "url": "https://github.com/swhitty/SwiftDraw",
+          "commit": "82699f4bdf2f075793cfa0d392eb27c59b41a3fe"
+        },
+        {
+          "name": "swiftformat",
+          "url": "https://github.com/nicklockwood/SwiftFormat",
+          "commit": "c4d0bc2ec8aa41d4fe622771935247d74ff2e718"
+        },
+        {
+          "name": "swiftybeaver-2d634308c5facabc",
+          "url": "https://github.com/SwiftyBeaver/SwiftyBeaver.git",
+          "commit": "8cba041db09596183331d123f337d0eb2e6e8e91"
+        },
+        {
+          "name": "swiftybeaver-9fd6980069e0ee74",
+          "url": "https://github.com/SwiftyBeaver/SwiftyBeaver.git",
+          "commit": "1080914828ef1c9ca9cd2bad50667b3d847dabff"
+        },
+        {
+          "name": "version",
+          "url": "https://github.com/mxcl/Version",
+          "commit": "1fe824b80d89201652e7eca7c9252269a1d85e25"
+        }
+      ]
     }
   ]
 }

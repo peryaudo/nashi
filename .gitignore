@@ -3,6 +3,7 @@
 .harness/
 .nashi/
 apps/*/src/
+apps/*/packages/
 oracle/results/
 oracle/cache/
 harness/state/

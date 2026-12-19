@@ -1037,3 +1037,8 @@ Other gaps:
 
 - 2026-12-18 Color literals: no documentation page was found under `UIColor`. Apple's official overlay (swift-5.0-RELEASE, `stdlib/public/SDK/UIKit/UIKit.swift`) shows the conformance to `_ExpressibleByColorLiteral`, whose initializer passes its `Float` values to `init(red:green:blue:alpha:)`, and the alias `_ColorLiteralType`. Not declared yet.
 - 2026-12-18 `init(dynamicProvider:)`, `resolvedColor(with:)` and the adaptable colors are declared and trap. `UITraitCollection` is a name without members.
+
+## Target app package acquisition
+
+- `raivo-otp/ios-application` at its pinned commit has unresolved merge conflict markers in the Xcode workspace's `Package.resolved`. `tools/clone-apps` reports the invalid JSON and leaves the app's existing pin intact. Package acquisition awaits a valid upstream lock file and a decision about the app pin.
+- `Dimillian/IceCubesApp` pins Gifu at a commit whose tree includes the `GifuDocs` gitlink without a corresponding `.gitmodules` URL. The package checkout and the other package pins are obtainable. Full verification awaits an upstream submodule location or a decision about the package pin.
