@@ -79,8 +79,10 @@ with a registered item ID.
 Dispatcher-started area and fix runs also record `supervisor`, the PID of
 a dedicated Linux child subreaper. The existing `pid` remains the flow
 process ID for checkpoints. The supervisor stays alive until the flow and
-all its descendants have exited and been reaped, including processes that
-changed sessions or process groups. Cancellation signals the supervisor
+all its item-owned descendants have exited and been reaped, including
+processes that changed sessions or process groups. The shared root oracle
+daemon continues to serve the queue independently of the item
+([oracle/README.md](../oracle/README.md#one-queue)). Cancellation signals the supervisor
 and waits for cleanup before parking the item. Stopping or replacing the
 dispatcher leaves the supervisor running with its item.
 

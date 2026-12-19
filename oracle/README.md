@@ -26,6 +26,16 @@ of the root worktree, whichever worktree asks. `harness/oracle-request` of any o
 (an item worktree, `.worktrees/<slug>`) writes its job there and names its own worktree in it.
 The daemon holds `harness/state/oracle.lock`, which holds its process id.
 
+### Shared service launch, version 1
+
+The request launches the shared service with `bash -c '. "$1" && exec "$2"'`
+and the arguments `oracle-daemon`, the absolute root `harness/env.sh` path,
+and the absolute root `harness/oracle-daemon` path. After sourcing the
+environment the launcher execs the daemon with no additional arguments.
+Item supervisors recognize both forms when draining adopted descendants
+and leave the shared service running across item completion and cancellation.
+A daemon command with arguments such as `--forget` belongs to its caller.
+
 ## Job
 
 `oracle/queue/<id>.json`:

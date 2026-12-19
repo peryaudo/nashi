@@ -9022,6 +9022,112 @@ time.sleep(60)
                 self.assertTrue(target.is_dir())
                 entry.unlink()
 
+    def exercise_shared_oracle(self, cancel, starting=False):
+        request = Path(self.root, "harness/oracle-request")
+        shutil.copy2(Path(HARNESS, "oracle-request"), request)
+        write(Path(self.root, "harness/oracle-daemon"), """#!/usr/bin/env python3
+import fcntl, json, os, time
+from pathlib import Path
+root = Path.cwd()
+lock = (root / "harness/state/oracle.lock").open("a+")
+try:
+    fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+except BlockingIOError:
+    raise SystemExit(0)
+ready = root / ".git/oracle-ready"
+pending = ready.with_suffix(".tmp")
+pending.write_text(str(os.getpid()))
+pending.rename(ready)
+while True:
+    if (root / ".git/oracle-release").exists():
+        for job in sorted((root / "oracle" / "queue").glob("*.json")):
+            result = root / "oracle" / "results" / job.name
+            temp = result.with_suffix(".tmp")
+            temp.write_text(json.dumps({"ok": True, "daemon_pid": os.getpid()}))
+            temp.rename(result)
+            job.unlink()
+    time.sleep(0.02)
+""", 0o755)
+        release = Path(self.root, ".git/oracle-release")
+        start_release = Path(self.root, ".git/oracle-start-release")
+        if starting:
+            write(Path(self.root, "harness/env.sh"), """printf '%s' "$$" > .git/oracle-starting.tmp
+mv .git/oracle-starting.tmp .git/oracle-starting
+while [ ! -e .git/oracle-start-release ]; do sleep 0.02; done
+""")
+        if not cancel:
+            release.touch()
+        dispatcher = self.load_script("tools/dispatch")
+        slug = ITEM.replace("/", "_")
+        argv = [str(request), "--kind", "ping", "--timeout", "10"]
+        wrapper = Path(self.root, "harness/with-oracle")
+        write(wrapper, """#!/usr/bin/env python3
+from pathlib import Path
+import subprocess, sys
+child = subprocess.Popen([sys.executable, "-c", "import time; time.sleep(60)"], start_new_session=True)
+Path(".git/oracle-item-child").write_text(str(child.pid))
+raise SystemExit(subprocess.run(sys.argv[1:]).returncode)
+""", 0o755)
+        children = []
+        popen = subprocess.Popen
+
+        def capture_child(*args, **kwargs):
+            child = popen(*args, **kwargs)
+            children.append(child)
+            return child
+
+        with patch.object(dispatcher.subprocess, "Popen", side_effect=capture_child):
+            pid = dispatcher.start(slug, {"id": ITEM, "flow": "fix"}, [str(wrapper), *argv])
+        supervisor, = children
+        ready = Path(self.root, ".git/oracle-starting" if starting else ".git/oracle-ready")
+        deadline = time.monotonic() + 5
+        while not ready.exists() and time.monotonic() < deadline:
+            time.sleep(0.01)
+        daemon = int(ready.read_text())
+        detached = int(Path(self.root, ".git/oracle-item-child").read_text())
+        run = dispatcher.runs()[slug]
+        if cancel:
+            self.assertTrue(run["alive"])
+            self.assertEqual(os.getpgid(detached), detached)
+            dispatcher.Loop().cancel_item(ITEM, run)
+            self.assertFalse(any(event["event"] == "cancel-failed" for event in self.events()))
+            self.assertTrue(any(event["event"] == "item-cancelled" for event in self.events()))
+            release.touch()
+        else:
+            deadline = time.monotonic() + 10
+            while dispatcher.runs()[slug]["alive"] and time.monotonic() < deadline:
+                time.sleep(0.01)
+            self.assertFalse(dispatcher.runs()[slug]["alive"])
+            output = Path(run["dir"], "out").read_text()
+            self.assertEqual(json.loads(output), {"ok": True, "daemon_pid": daemon})
+        self.assertEqual(supervisor.wait(timeout=5), 143 if cancel else 0)
+        for process in (pid, detached):
+            with self.assertRaises(ProcessLookupError):
+                os.kill(process, 0)
+        self.assertTrue(dispatcher.alive(daemon))
+        if starting:
+            start_release.touch()
+            ready = Path(self.root, ".git/oracle-ready")
+            deadline = time.monotonic() + 5
+            while not ready.exists() and time.monotonic() < deadline:
+                time.sleep(0.01)
+            self.assertEqual(int(ready.read_text()), daemon)
+        # A second client must get a response from the same daemon, not a replacement.
+        second = subprocess.run(argv, cwd=self.root, env=scratch_env(), capture_output=True,
+                                text=True, timeout=15)
+        self.assertEqual((second.returncode, second.stderr), (0, ""))
+        self.assertEqual(json.loads(second.stdout), {"ok": True, "daemon_pid": daemon})
+        self.assertTrue(dispatcher.alive(daemon))
+
+    def test_oracle_service_survives_normal_item_end(self):
+        self.exercise_shared_oracle(cancel=False)
+
+    def test_oracle_service_survives_item_cancellation(self):
+        self.exercise_shared_oracle(cancel=True)
+
+    def test_oracle_service_startup_survives_item_cancellation(self):
+        self.exercise_shared_oracle(cancel=True, starting=True)
+
     def test_cancel_reaps_a_child_that_started_its_own_session(self):
         write(Path(self.root, "harness/run-flow"), """#!/usr/bin/env python3
 import os, signal, time

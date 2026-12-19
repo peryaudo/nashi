@@ -2,12 +2,31 @@
 # SPDX-License-Identifier: Apache-2.0
 """Keep each item run's descendants together, including detached processes."""
 import os
+from pathlib import Path
 import signal
 import subprocess
 import sys
 
 sys.dont_write_bytecode = True
 from long_run_worker import enable_subreaper, reap_children
+
+
+ROOT = Path(__file__).resolve().parent.parent
+
+
+def shared_oracle(pid):
+    """Recognize the root service and launcher (oracle/README.md, Shared service launch, version 1)."""
+    try:
+        arguments = Path(f"/proc/{pid}/cmdline").read_bytes().rstrip(b"\0").split(b"\0")
+    except (FileNotFoundError, ProcessLookupError):
+        return False
+    daemon = os.fsencode(ROOT / "harness/oracle-daemon")
+    env = os.fsencode(ROOT / "harness/env.sh")
+    return (arguments == [daemon]
+            or arguments == [b"/usr/bin/env", b"python3", daemon]
+            or (len(arguments) == 2 and os.path.basename(arguments[0]) == b"python3"
+                and arguments[1] == daemon)
+            or arguments == [b"bash", b"-c", b'. "$1" && exec "$2"', b"oracle-daemon", env, daemon])
 
 
 def main(reply_fd, argv):
@@ -38,7 +57,7 @@ def main(reply_fd, argv):
             pass
         return 143
     finally:
-        reap_children(child)
+        reap_children(child, preserve=shared_oracle)
 
 
 if __name__ == "__main__":

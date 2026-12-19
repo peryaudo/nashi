@@ -25,25 +25,42 @@ def enable_subreaper():
         raise OSError(error, os.strerror(error))
 
 
-def kill_children():
+def child_pids():
+    return set(map(int, Path("/proc/thread-self/children").read_text().split()))
+
+
+def kill_children(preserve):
     # After a parent dies, its children are adopted here even if they called setsid.
-    for pid in map(int, Path("/proc/thread-self/children").read_text().split()):
+    killed, preserved = set(), set()
+    for pid in child_pids():
+        if preserve is not None and preserve(pid):
+            preserved.add(pid)
+            continue
         try:
             os.kill(pid, signal.SIGKILL)
         except ProcessLookupError:
             continue
+        killed.add(pid)
+    return killed, preserved
 
 
-def reap_children(child):
+def reap_children(child, preserve=None):
+    pending = set()
     while True:
-        kill_children()
+        killed, preserved = kill_children(preserve)
+        pending.update(killed)
         try:
             pid, status = os.waitpid(-1, os.WNOHANG)
         except ChildProcessError:
             return
+        pending.discard(pid)
         if pid == child.pid:
             child.returncode = os.waitstatus_to_exitcode(status)
         elif pid == 0:
+            # If a shared service remains, let it be adopted outside this
+            # supervisor. Check again after waitpid in case new orphans arrived.
+            if not pending and preserved and child_pids() <= preserved:
+                return
             time.sleep(0.01)
 
 
