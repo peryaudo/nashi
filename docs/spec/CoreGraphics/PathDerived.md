@@ -4,8 +4,7 @@
 Spec memo for the paths `CGPath` derives from a path: the transformed, stroked and dashed copies,
 and the operations added in iOS 16 (PROMPT.md §7.6, a baseline area: nothing under `Sources/`).
 "Documented behavior" is an own-words summary of the cited pages. "Candidate rules" is Nashi's own
-derivation, to be checked. No oracle run of this area is incorporated yet: every answer to the
-units U1–U62 is open.
+derivation, evaluated against the public oracle recordings below.
 
 ## Sources
 
@@ -78,8 +77,8 @@ Copies
   filling the result paints what stroking the original with the dashes would, though the call takes no
   line width. [dash] [cDash]
 - D5. The order of the transform is told in two ways: the Swift pages apply it to the path before the
-  work [stroke] [dash], the C pages to the elements of the converted path [cStroke] [cDash]. U11 and
-  U25 decide.
+  work [stroke] [dash], the C pages to the elements of the converted path [cStroke] [cDash]. U11 and U25 show conversion followed by transformation, consistent with the C pages and
+  contrary to the Swift pages.
 
 Operations from iOS 16
 - D6. Each takes a fill rule, nonzero winding by default, except `flattened`, whose only argument is a
@@ -103,7 +102,7 @@ What SwiftUI documents for `Path`, as an expectation
 
 ## Candidate rules
 
-To compare the recordings with; none is an oracle answer.
+The following proposed rules are evaluated against the recordings in the answers below.
 
 - Stroke: the outline is at half the width on both sides, with the caps, joins and miter limit that
   `Stroke` U11–U18 recorded for painted strokes.
@@ -138,7 +137,7 @@ To compare the recordings with; none is an oracle answer.
   made with `CGPath(ellipseIn:transform:)`; "line p–q" is a move and a line. "Winding" and "even-odd"
   are the two rules, winding where none is named.
 
-## Unspecified: confirm with a probe
+## Oracle questions and inputs
 
 Transformed copy
 - U1. `copy(using:)` of `A`, of `C` and of an empty path, with nil, a pointer to the identity, a
@@ -318,6 +317,240 @@ All derived paths
 - U62. The results do not follow later changes of a mutable receiver or other operand, and the operands
   are left unchanged. One stroked copy and one union are enough.
 
+## Recorded oracle answers
+
+All citations in this section are public golden basenames under
+`conformance/goldens/CoreGraphics/PathDerived/` (suffix `.json`).
+A brace list expands to the indicated basenames. Counts are ordered move, line,
+quadratic, cubic, close. The goldens retain the full numerical records.
+
+### Copies and stroke
+
+- U1. All twelve results exist and equal the corresponding mutable copy. Nil and
+  identity equal the input; rotation and singular scale differ except for empty
+  paths. The singular scale retains element types and collapses x to zero.
+  `transform_{rectangle,circle,empty}_{nil,identity,rotation,singular}`.
+- U2. The before and after records of the translated mutable copy agree.
+  Infinite rectangle yields the finite extreme rectangle with width and height
+  equal to Double's greatest finite magnitude; a NaN transform returns nil.
+  `transform_independence`, `transform_infinite`, `transform_nan`.
+- U3. The three predicted boxes hold. All start at (0,5), travel toward positive
+  x and explicitly return to the start before closing. Butt has four lines,
+  square eight, round two lines and four cubics. `outline_cap_{butt,square,round}`.
+- U4. All three point predictions hold under both rules. Miter, bevel and round
+  have respectively nine lines, eight lines, seven lines and one cubic.
+  `outline_join_{miter,bevel,round}`.
+- U5. The inner join runs through (100,10) and (90,0), crossing the offset sides
+  instead of trimming them at (90,10). Both rules contain the sampled (95,5).
+  `outline_join_{miter,bevel,round}`.
+- U6. Limit 1.4, zero and negative select the bevel; 1.42 selects the miter.
+  At ratio 1.25 the equal and above cases have the apex (0,15), below has only
+  the bevel at y=9.6. This supports the candidate ratio and inclusive limit.
+  `outline_limit_{below,above,zero,negative}`, `outline_exact_limit_{below,equal,above}`.
+- U7. Rectangle and explicit close have identical two-outline lists, inner
+  starting (0,10), outer (0,-10), with opposite traversal and twenty total
+  lines. The returned but unclosed square has one contour with nineteen lines;
+  (-8,-8) is outside. Both rules agree at the sampled points.
+  `outline_square_{rect,closed,returned}`.
+- U8. Wide rectangle contains its center under winding only; wide ellipse
+  excludes it under both rules. Both have box (-12,-12,32,32).
+  `outline_wide_{rect,ellipse}`.
+- U9. Crossings are retained, with winding true and even-odd false at the
+  crossing. One crossing path has one contour and fourteen lines; two crossing
+  subpaths have two contours and eight lines. `outline_{self_crossing,subpath_crossing}`.
+- U10. Circle offsets have eight cubics in two closed contours and box
+  (-110,-110,220,220); at both angles only radii 90.1 and 109.9 are inside.
+  Quadratic, cubic and cusp offsets have two lines and respectively four, two
+  and sixteen cubics in one closed contour. Cusp containment differs by rule
+  at the second sampled point. `outline_curve_{circle,quadratic,cubic,cusp}`.
+- U11. Vertical box (-16,0,32,10), horizontal (0,-4,40,8), singular
+  (0,-4,0,8) and translation (7,7,100,8) show that the outline is transformed
+  after stroking. `outline_transform_{vertical,horizontal,singular,translation}`.
+- U12. Empty and move-only give empty outlines for all caps. Zero line and
+  closed move give empty for butt, a four-cubic disc for round and a diamond
+  of three lines and close for square, with extent ±16.970563.
+  `outline_degenerate_{empty,move,zero,closed_move}_{butt,round,square}`.
+- U13. Bevel and miter end at x=50 with the same repeated contour; round
+  extends to x=62 with one cubic. `outline_reversal_{bevel,miter,round}`.
+- U14. Contrary to D2's positive-width requirement, zero produces a collapsed
+  outline, negative 10 behaves like positive 10, and NaN and infinity retain
+  four line elements with NaN points and null boxes. Small positive width
+  gives height .001. `outline_width_{zero,negative,nan,infinite,small}`.
+- U15. Two line outlines precede the inner and outer rectangle outlines;
+  the last lone move contributes nothing. `outline_subpath_order`.
+- U16. The half-width, caps and joins candidate is supported by U3–U7;
+  winding containment agrees with the earlier Stroke observations for the
+  wide rectangle and ellipse (U8). Even-odd can differ for overlapping outlines
+  (U8–U9), so filling equivalence must account for the fill rule.
+  `outline_join_{miter,round,bevel}`, `outline_square_rect`,
+  `outline_wide_{rect,ellipse}`, `outline_self_crossing`.
+
+### Dash
+
+- U17. Open center-line pieces 0–30, 40–70, 80–100, with six elements and
+  zero height. This resolves the misleading filling wording in D4.
+  `pattern_regular`.
+- U18. Phase 5 starts at 0–25, phase 30 at 10–40, phase 40 repeats phase 0.
+  Phases 35, 75 and -5 all yield 5–35, 45–75, 85–100.
+  `pattern_phase_{five,boundary,period,gap,large,negative}`.
+- U19. No extra piece at the start or end boundary. `pattern_{dash_end,gap_end,gap_start}`.
+- U20. Both odd-count predictions hold, supporting the doubled-period rule.
+  `pattern_lengths_{single,odd}`.
+- U21. Empty lengths retain the single line's elements with a false equality
+  record. `pattern_lengths_empty`.
+- U22. Zero dash yields five tiny dashes of recorded length .000015; zero
+  gap gives five abutting separate pieces; all zero gives empty.
+  `pattern_lengths_{zero_dash,zero_gap,all_zero}`.
+- U23. Negative lengths behave as their magnitudes. NaN dash, infinite dash
+  and NaN phase retain a single whole line; infinite gap retains 0–20. Infinite
+  phase has no golden (discard recorded above).
+  `pattern_lengths_{negative_dash,negative_gap,nan,infinite_dash,infinite_gap}`,
+  `pattern_phase_nan`.
+- U24. The corner dash retains both lines through the corner. The closed
+  square has five separate open pieces, and a dash longer than the perimeter
+  gives one open piece returning to its start. `pattern_{corner,closed,long_closed}`.
+- U25. The recorded pieces 0–16, 32–48, 64–80 establish dashing before
+  transformation, consistent with the C page. `pattern_transform`.
+- U26. The pattern restarts on each line. Empty, lone move and zero-length
+  line all give empty. `pattern_subpaths`, `pattern_degenerate_{empty,move,zero}`.
+- U27. Circle has four pieces with five cubics, first endpoint
+  (53.990088,84.1874). Cubic has four cubic pieces, first endpoint
+  (6.453039,39.266974), last (99.99999,.053629). The arc length approximation
+  is not determined by these samples. `pattern_{circle,cubic}`.
+- U28. Line outlines have three closed contours; corner outlines five. Each
+  piece receives its own caps and the corner piece retains its join. Butt
+  corner box (0,-5,105,95), round and square (-5,-5,110,100).
+  `pattern_outline_{line,corner}_{butt,round,square}`.
+
+### Normalization and set operations
+
+- U29. All four squares become a rectangle starting at (100,100), then
+  (0,100), (0,0), (100,0), close, positive signed area. Extra collinear
+  point disappears; all equality records with input are false.
+  `normalize_{rect,clockwise,open,extra}`.
+- U30. Two positive-area triangles meet at (50,50), right first, left second;
+  both rules contain the sampled lobes. `normalize_crossing`.
+- U31. Winding gives one ten-vertex outline containing center; even-odd gives
+  two contours with repeated vertices and an excluded center. Their sampled
+  containment agrees under both output rules. `normalize_star_{winding,evenOdd}`.
+- U32. Nested same-direction winding removes inner rectangle; even-odd and
+  opposite direction under either rule give a negative-area hole. Overlapping
+  rectangles give one contour for winding, two for even-odd. Equal rectangles
+  give one for winding and empty for even-odd.
+  `normalize_nested_{same,opposite}_{winding,evenOdd}`,
+  `normalize_{overlap,equal}_{winding,evenOdd}`.
+- U33. All five degenerates produce empty. `normalize_degenerate_{empty,move,line,reversal,zero_width}`.
+- U34. Circle has four cubics; quadratic becomes one cubic and one line;
+  crossing cubic has three cubics and one line, all closed. None equals input.
+  `normalize_curve_{circle,quadratic,crossing_cubic}`.
+- U35. Both recorded second normalizations equal the first.
+  `normalize_stability_{crossing,star}`.
+  E1 is supported on these specimens: output containment agrees and polygon
+  lobes are separated or touch at vertices, with the hole oppositely oriented.
+- U36. All four boxes and sampled containment match the set predictions.
+  Union, intersection, subtraction and symmetric difference have respectively
+  seven, three, five and ten lines; difference has two contours. The three
+  commutative operations commute exactly here. Reverse subtraction has the
+  other lobe. `set_{union,intersection,subtracting,symmetricDifference}_{overlap,reverse}`.
+- U37. Disjoint union lists A first then the smaller rectangle; intersection
+  is empty, subtraction is normalized A with false equality.
+  `set_{union,intersection,subtracting,symmetricDifference}_disjoint`.
+- U38. Subtraction and symmetric difference have opposite-direction hole
+  excluded under both rules; reverse subtraction empty; union outer and
+  intersection inner. `set_{union,intersection,subtracting,symmetricDifference}_{contained,inside}`.
+- U39. Equal and same-object operands give normalized A for union and
+  intersection (false equality), empty for subtraction and symmetric difference.
+  `set_{union,intersection,subtracting,symmetricDifference}_{equal,same_object}`.
+- U40. Intersection is empty for all three touches. Union along a full side
+  makes a four-vertex rectangle, partial side an eight-vertex outline, corner
+  touch two rectangles. `set_{union,intersection,subtracting,symmetricDifference}_{side,partial_side,corner}`.
+- U41. Empty, lone move and line contribute no filled region; union with A
+  gives normalized A. Intersection is empty.
+  `set_{union,intersection,subtracting,symmetricDifference}_{empty_left,empty_right,move,line}`.
+- U42. Open square yields the same four recorded paths as closed square.
+  `set_{union,intersection,subtracting,symmetricDifference}_open`.
+- U43. The chosen rule affects both operands, as shown by the nested and
+  role-reversed samples. Both output rules agree at every recorded point.
+  `set_{union,intersection,subtracting,symmetricDifference}_nested_{winding,evenOdd,reverse_winding,reverse_evenOdd}`.
+- U44. Clockwise B gives the same records of geometry as B.
+  `set_{union,intersection,subtracting,symmetricDifference}_clockwise`.
+  E2 and the Boolean containment rule are supported for these recorded samples.
+- U45. Half-plane intersection has two cubics and one line, subtraction
+  two cubics and close, union two cubics and four lines, symmetric difference
+  four cubics and five lines. Two-circle result cubic counts in that same
+  operation order are 4, 6, 8, 12. Intersection box (0,-86.512562,100,173.025124)
+  differs from the ideal-circle prediction. `set_{union,intersection,subtracting,symmetricDifference}_{half_plane,circles}`.
+- U46. All four subtraction slivers are nonempty, including nano whose
+  width rounds to zero in the golden. Union has four lines for nano and micro,
+  three for milli and tenth; scaled overlap retains the topology at both sizes.
+  `set_{union,subtracting}_sliver_{nano,micro,milli,tenth}`,
+  `set_{union,intersection,subtracting,symmetricDifference}_scale_{small,large}`.
+- U47. Union with the NaN or null operand yields normalized A; infinite
+  operand gives the finite extreme rectangle. `set_union_{nan,null,infinite}`.
+
+### Line operations, components and flattening
+
+- U48. Crossing yields the interior segment and two exterior pieces in
+  receiver traversal order; reversing reverses the lists. Wholly inside or
+  outside keeps only the corresponding operation's segment.
+  `clip_{lineIntersection,lineSubtracting}_{cross,reverse,inside,outside}`.
+- U49. Intersection is the predicted open corner. Subtraction joins round
+  the original start, from (50,100) through (0,100), (0,0), (100,0) to
+  (100,50). `clip_{lineIntersection,lineSubtracting}_closed`.
+- U50. Kept wholly inside/outside closed subpaths retain close, but their
+  equality records are false. `clip_{lineIntersection,lineSubtracting}_{closed_inside,closed_outside}`.
+- U51. Side and extended side are entirely excluded from intersection,
+  retained by subtraction; corner touch alone also has empty intersection.
+  `clip_{lineIntersection,lineSubtracting}_{side,extended_side,corner}`.
+- U52. Winding keeps 0–100, even-odd keeps 0–25 and 75–100; subtraction
+  retains complementary intervals. Repeat and self-crossing paths retain
+  traversal and crossing without normalization (repeat subtraction includes
+  a zero-length piece at x=100). `clip_{lineIntersection,lineSubtracting}_{nested_winding,nested_evenOdd,repeat,self_crossing}`.
+- U53. Circle halves retain two cubics each. Quadratic halves become one
+  cubic each, meeting at (50,50). Circle mask cuts straight line at ±100.
+  `clip_{lineIntersection,lineSubtracting}_{circle,quadratic,mask_circle}`.
+- U54. All four degenerate cases produce empty for both operations, including
+  subtraction with empty or line mask. This last result contradicts E3's
+  complementary clipping expectation; U48–U53 support it for the area masks.
+  `clip_{lineIntersection,lineSubtracting}_{empty_left,empty_right,move,mask_line}`.
+- U55. Disjoint yields two components, A first; single yields one normalized
+  rectangle unequal to A. Empty, move and line yield zero.
+  `components_{disjoint,single,empty,move,line}`.
+- U56. Same direction winding gives one solid component; the other nested
+  cases give one component with hole. Island yields two, island first then
+  outer with hole. `components_nested_{same,opposite}_{winding,evenOdd}`,
+  `components_island`.
+- U57. Overlap and side touch merge; corner touch gives two (upper right
+  first); crossing splits right then left; disjoint circles give two
+  four-cubic normalized components. `components_{overlap,side,corner,crossing,circles}`.
+- U58. Circle thresholds 10, 1, .1, .01 give 8, 32, 128, 256 lines with
+  deviations from the ideal circle 7.612047, .50423, .031942, .019694.
+  The last exceeds its threshold, so the ideal-circle error bound is refuted;
+  the cubic-to-chord error bound itself remains unmeasured. Threshold 10
+  retains the four original joints. `flatten_circle_{ten,one,tenth,hundredth}`.
+- U59. Quadratic gets 8 and 32 lines, cubic 16 and 64, at thresholds 1 and
+  .1. Recorded vertices occur at uniform parameter subdivisions for these
+  curves. Straight cubic still gets four lines, small circle four.
+  `flatten_{quadratic,cubic}_{one,tenth}`, `flatten_{straight,small_circle}`.
+- U60. Square retains rectangle status and elements but records false equality;
+  open, final move and empty paths record true equality. Circle thresholds
+  zero, negative, NaN and infinity produce respectively 524288, 32, 4 and 4
+  lines, all closed. `flatten_{square,open,move,empty}`,
+  `flatten_threshold_{zero,negative,nan,infinite}`.
+- U61. Overlap, contained, equal and winding hole cases are true in both
+  orders. Disjoint, side or corner touch, overlapping boxes alone, crossing
+  lines, across and inside line, move, one or both empty, and even-odd hole
+  cases are false in both orders. All three tiny overlaps are true and their
+  corresponding separations false. `meeting_{overlap,contained,equal,hole_winding,disjoint,side,corner,box_overlap,crossing_lines,across,inside_line,move,empty,both_empty,hole_evenOdd,tolerance_nano,tolerance_micro,tolerance_milli}`.
+- U62. Stroke and union preserve the recorded operands through the operation,
+  and the result records before and after later mutations agree.
+  `independence_{stroke,union}`.
+
+## Ended the process
+
+No recorded golden reports a process ending. The discarded infinite-phase dash
+timed out, as noted in U23; no trapping precondition follows from that outcome.
+
 ## Domain to record
 
 The answers follow from geometry and a tolerance; no table of values has to be recorded whole. The one
@@ -331,6 +564,9 @@ stands for its input only.
 - Paths with very many elements, very long dash patterns, and thresholds above 0 and below 1e-3: their
   cost is not bounded by anything documented.
 - Whether SwiftUI's `Path` operations give the same results: that belongs to SwiftUI.
+- Infinite dash phase on a 100-point line with lengths [30,10] needs an oracle result; the earlier run timed out.
+- The unrounded nano sliver of U46 needs a higher-precision box or element bits.
+- The curve-to-chord error in U58–U59 needs measurement against the input Bézier itself; the ideal-circle comparison includes the input approximation error.
 - Use from several threads.
 
 ## Holdout coverage
