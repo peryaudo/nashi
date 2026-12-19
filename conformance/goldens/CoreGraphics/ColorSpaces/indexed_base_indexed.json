@@ -1,0 +1,48 @@
+{
+  "probe": "CoreGraphics/ColorSpaces/indexed_base_indexed",
+  "records": [
+    {
+      "key": "accepted",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "name",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "model",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "count",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "baseName",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "baseEqual",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "baseIdentical",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "table",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "31b4a26659bef468ef77a8b26225f1954f486b997d3ce6e12de0ce532f72c30b"
+}

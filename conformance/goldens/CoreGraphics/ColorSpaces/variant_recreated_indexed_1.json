@@ -1,0 +1,73 @@
+{
+  "probe": "CoreGraphics/ColorSpaces/variant_recreated_indexed_1",
+  "records": [
+    {
+      "key": "accepted",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "name",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "model",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "count",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "identical",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "wide",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "output",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "hdr",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "extended",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "itur",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "pq",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "hlg",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cef7d2c5b9ae97c49e3ab428fb0036abaf9f433faa9e71097956ea7c40f35051"
+}

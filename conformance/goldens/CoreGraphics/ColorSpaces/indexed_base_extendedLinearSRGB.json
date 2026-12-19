@@ -1,0 +1,48 @@
+{
+  "probe": "CoreGraphics/ColorSpaces/indexed_base_extendedLinearSRGB",
+  "records": [
+    {
+      "key": "accepted",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "name",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "model",
+      "kind": "value",
+      "value": 5
+    },
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "baseName",
+      "kind": "value",
+      "value": "kCGColorSpaceExtendedLinearSRGB"
+    },
+    {
+      "key": "baseEqual",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "baseIdentical",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "table",
+      "kind": "value",
+      "value": [17, 54, 91, 128, 165, 202, 239, 20, 57]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d5d95d604285765b3adf372875356d5c0ae06d159137c55a438f01eb5d2e4e7b"
+}

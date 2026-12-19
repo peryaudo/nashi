@@ -1,0 +1,48 @@
+{
+  "probe": "CoreGraphics/ColorSpaces/indexed_base_icc",
+  "records": [
+    {
+      "key": "accepted",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "name",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "model",
+      "kind": "value",
+      "value": 5
+    },
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "baseName",
+      "kind": "value",
+      "value": "kCGColorSpaceSRGB"
+    },
+    {
+      "key": "baseEqual",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "baseIdentical",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "table",
+      "kind": "value",
+      "value": [17, 54, 91, 128, 165, 202, 239, 20, 57]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "aa1cee187030badd552d4578a7f822e59c7d9ba482520ebccdf42efa9fc9d64b"
+}

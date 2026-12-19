@@ -1,0 +1,13 @@
+{
+  "probe": "CoreGraphics/ColorSpaces/base_copy_variant_deviceCMYK",
+  "records": [
+    {
+      "key": "deviceCMYK.present",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c9057e2d6254090efea7e318152d8b2e02de6379b98fdfecba51f2ab106f0c7e"
+}

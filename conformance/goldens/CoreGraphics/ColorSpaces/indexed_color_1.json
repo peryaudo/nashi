@@ -1,0 +1,18 @@
+{
+  "probe": "CoreGraphics/ColorSpaces/indexed_color_1",
+  "records": [
+    {
+      "key": "components",
+      "kind": "value",
+      "value": [1.0, 1.0]
+    },
+    {
+      "key": "converted",
+      "kind": "color",
+      "value": [0.937255, 0.078431, 0.223529, 1.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b62d3625b2cd8d07c91dee5a57f087ae8147a320c2c21bffd897791d0075b407"
+}

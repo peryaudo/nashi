@@ -1,0 +1,28 @@
+{
+  "probe": "CoreGraphics/ColorSpaces/base_copy_variant_2",
+  "records": [
+    {
+      "key": "extendedLinearGray.present",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "genericRGBLinear.present",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "acescgLinear.present",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "adobeRGB1998.present",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2a3f03c100d5b4d782d22b74c4a78eb5c38e3302af61dc8c51f89850f975be69"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "CoreGraphics/ColorSpaces/base_copy_variant_deviceGray",
+  "records": [
+    {
+      "key": "deviceGray.present",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "262196d38bfdb361fec4ba4e35a4a9d879c77fa30722883a80382f659e39cb1d"
+}

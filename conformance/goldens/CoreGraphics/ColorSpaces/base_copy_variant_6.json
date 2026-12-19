@@ -1,0 +1,28 @@
+{
+  "probe": "CoreGraphics/ColorSpaces/base_copy_variant_6",
+  "records": [
+    {
+      "key": "genericGrayGamma2_2.present",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "extendedGray.present",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "genericRGB.present",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "genericGray.present",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "95cda540abd39026a5a13cc04d389262a22f75fdefe75414a0e2a3a7cf1ea360"
+}

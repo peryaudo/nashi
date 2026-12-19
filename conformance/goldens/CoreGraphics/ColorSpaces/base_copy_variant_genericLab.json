@@ -1,0 +1,13 @@
+{
+  "probe": "CoreGraphics/ColorSpaces/base_copy_variant_genericLab",
+  "records": [
+    {
+      "key": "genericLab.present",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "93f0fd3ccce5efebad0972b7d87a91733d315edc70709dcc9755760884c60464"
+}

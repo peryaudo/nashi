@@ -1,0 +1,33 @@
+{
+  "probe": "CoreGraphics/ColorSpaces/indexed_last_1",
+  "records": [
+    {
+      "key": "accepted",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "name",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "model",
+      "kind": "value",
+      "value": 5
+    },
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "tableLength",
+      "kind": "value",
+      "value": 6
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1d71ff0b722f5d8100f109028d9af4762407c37a1345c9ef6cf1ea92045e89e2"
+}

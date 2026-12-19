@@ -1,0 +1,18 @@
+{
+  "probe": "CoreGraphics/ColorSpaces/frosty_hill_lantern",
+  "records": [
+    {
+      "key": "components",
+      "kind": "value",
+      "value": [2.0, 1.0]
+    },
+    {
+      "key": "converted",
+      "kind": "color",
+      "value": [0.231373, 0.376471, 0.521569, 1.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "85ea8512feebed30493c4cfad0d815768bcbcf1b37ef121cff9ead8573f01b43"
+}

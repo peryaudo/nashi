@@ -1,0 +1,43 @@
+{
+  "probe": "CoreGraphics/ColorSpaces/frosty_island_lantern",
+  "records": [
+    {
+      "key": "sameEqual",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "sameIdentical",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "sameHash",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "shorterEqual",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "differentBaseEqual",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "changedEqual",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "baseEqual",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c2aedafa5926cb10666ae6bdd728a58db9a50f1f58599f9062e59f8736601fc9"
+}

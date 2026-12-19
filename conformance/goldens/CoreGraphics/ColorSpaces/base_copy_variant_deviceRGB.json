@@ -1,0 +1,13 @@
+{
+  "probe": "CoreGraphics/ColorSpaces/base_copy_variant_deviceRGB",
+  "records": [
+    {
+      "key": "deviceRGB.present",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "53bcde8d458454ca8ccd7fc5af0f2a5f353632a42b022675276cb931c081258f"
+}

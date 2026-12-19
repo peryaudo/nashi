@@ -1,0 +1,48 @@
+{
+  "probe": "CoreGraphics/ColorSpaces/indexed_traits_displayP3",
+  "records": [
+    {
+      "key": "wide",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "output",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "hdr",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "extended",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "itur",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "pq",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "hlg",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "icc",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "41c3e6ab8e2a6d8c0b5aabcac441f6ebdb5682c57a8fd897cff055bf8e7416d8"
+}

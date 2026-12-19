@@ -1,0 +1,18 @@
+{
+  "probe": "CoreGraphics/ColorSpaces/frosty_grove_lantern",
+  "records": [
+    {
+      "key": "components",
+      "kind": "value",
+      "value": [1.0, 1.0]
+    },
+    {
+      "key": "converted",
+      "kind": "color",
+      "value": [0.231373, 0.376471, 0.521569, 1.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5581cdb4d936bcddc26a12458c10e3f06f952040d2ebe82560bc5108a8643b90"
+}

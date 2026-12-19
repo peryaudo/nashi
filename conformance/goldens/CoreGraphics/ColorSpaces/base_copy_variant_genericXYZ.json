@@ -1,0 +1,13 @@
+{
+  "probe": "CoreGraphics/ColorSpaces/base_copy_variant_genericXYZ",
+  "records": [
+    {
+      "key": "genericXYZ.present",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "19a30f5bc33c4494bf3f86af23c2db443d9b5e1329a6d988cbb1ed9889898f9d"
+}

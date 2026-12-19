@@ -1,0 +1,18 @@
+{
+  "probe": "CoreGraphics/ColorSpaces/frosty_fern_lantern",
+  "records": [
+    {
+      "key": "components",
+      "kind": "value",
+      "value": [1.0, 1.0]
+    },
+    {
+      "key": "converted",
+      "kind": "color",
+      "value": [0.231373, 0.376471, 0.521569, 1.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2da1e6099c99725606c24b04ba68de2e4ccbf81f6fdc1d605263d7e64b8d8227"
+}

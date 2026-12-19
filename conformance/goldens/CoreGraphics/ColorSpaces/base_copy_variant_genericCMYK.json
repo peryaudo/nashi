@@ -1,0 +1,13 @@
+{
+  "probe": "CoreGraphics/ColorSpaces/base_copy_variant_genericCMYK",
+  "records": [
+    {
+      "key": "genericCMYK.present",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1a4d386c5260c020953afa3e58f7b1cceff8e8dcb2243ff16a97c7e12cf7bb98"
+}

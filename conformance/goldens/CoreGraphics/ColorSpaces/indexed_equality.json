@@ -1,0 +1,43 @@
+{
+  "probe": "CoreGraphics/ColorSpaces/indexed_equality",
+  "records": [
+    {
+      "key": "sameEqual",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "sameIdentical",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "sameHash",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "shorterEqual",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "differentBaseEqual",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "changedEqual",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "baseEqual",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "83cd0df60da5a0ad291561dbdc885a3cc23e133af7b562f7a4042ea60d90da43"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "CoreGraphics/ColorSpaces/frosty_elm_lantern",
+  "records": [
+    {
+      "key": "components",
+      "kind": "value",
+      "value": [0.0, 1.0]
+    },
+    {
+      "key": "converted",
+      "kind": "color",
+      "value": [0.364706, 0.509804, 0.654902, 1.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0d5ae6e38aaae58a1c6b6688816555e81bab57fcda04f0b3bf9830335af8deb3"
+}
