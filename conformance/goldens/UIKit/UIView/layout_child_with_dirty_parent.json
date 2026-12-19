@@ -1,0 +1,33 @@
+{
+  "probe": "UIKit/UIView/layout_child_with_dirty_parent",
+  "records": [
+    {
+      "key": "parentDirtyCallChild",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "parentDirtyCallParent",
+      "kind": "value",
+      "value": ["parent"]
+    },
+    {
+      "key": "bothDirtyCallChild",
+      "kind": "value",
+      "value": ["child"]
+    },
+    {
+      "key": "bothDirtyCallParent",
+      "kind": "value",
+      "value": ["parent"]
+    },
+    {
+      "key": "clean",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ca48b1bd1a6a7d18b4e90c66814ae18fd09b7eee7ddc365cf93a6ab151ccb9d1"
+}

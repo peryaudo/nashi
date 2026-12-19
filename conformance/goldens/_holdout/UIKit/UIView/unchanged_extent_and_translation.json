@@ -1,0 +1,53 @@
+{
+  "probe": "UIKit/UIView/unchanged_extent_and_translation",
+  "records": [
+    {
+      "key": "equalBoundsImmediate",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "equalBoundsLayout",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "equalBoundsRepeat",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "frameOriginImmediate",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "frameOriginLayout",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "frameOriginRepeat",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "frameSizeImmediate",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "frameSizeLayout",
+      "kind": "value",
+      "value": ["parent"]
+    },
+    {
+      "key": "frameSizeRepeat",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "22612eec17c57ad92b5c1a5c7045a91efee0ee08fc429119a0b33352c32d8b9d"
+}

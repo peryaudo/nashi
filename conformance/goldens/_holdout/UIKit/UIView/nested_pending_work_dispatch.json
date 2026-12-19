@@ -1,0 +1,33 @@
+{
+  "probe": "UIKit/UIView/nested_pending_work_dispatch",
+  "records": [
+    {
+      "key": "parentDirtyCallChild",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "parentDirtyCallParent",
+      "kind": "value",
+      "value": ["parent"]
+    },
+    {
+      "key": "bothDirtyCallChild",
+      "kind": "value",
+      "value": ["child"]
+    },
+    {
+      "key": "bothDirtyCallParent",
+      "kind": "value",
+      "value": ["parent"]
+    },
+    {
+      "key": "clean",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3fa1af85abf28024e221f3b882a1d41f551e7c13bf8db528b0f43c9ffd46ab0e"
+}

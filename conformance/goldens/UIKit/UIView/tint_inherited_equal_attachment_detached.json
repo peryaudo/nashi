@@ -1,0 +1,44 @@
+{
+  "probe": "UIKit/UIView/tint_inherited_equal_attachment_detached",
+  "records": [
+    {
+      "key": "destinationTint",
+      "kind": "value",
+      "value": [1.0, 0.0, 0.533333, 1.0, 1.0]
+    },
+    {
+      "key": "before",
+      "kind": "value",
+      "value": [
+        [1.0, 0.0, 0.533333, 1.0, 1.0],
+        [1.0, 0.0, 0.533333, 1.0, 1.0]
+      ]
+    },
+    {
+      "key": "order",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "callbackColors",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "after",
+      "kind": "value",
+      "value": [
+        [1.0, 0.0, 0.533333, 1.0, 1.0],
+        [1.0, 0.0, 0.533333, 1.0, 1.0]
+      ]
+    },
+    {
+      "key": "inWindow",
+      "kind": "value",
+      "value": [false, false]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "dfa96b2120479ba526a2766ad627826e470873d953a7807338cf04f28b5d6de5"
+}

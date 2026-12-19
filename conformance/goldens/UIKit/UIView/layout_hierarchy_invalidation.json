@@ -1,0 +1,168 @@
+{
+  "probe": "UIKit/UIView/layout_hierarchy_invalidation",
+  "records": [
+    {
+      "key": "addImmediate",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "addLayout",
+      "kind": "value",
+      "value": ["parent"]
+    },
+    {
+      "key": "addOrder",
+      "kind": "value",
+      "value": ["a", "b", "c"]
+    },
+    {
+      "key": "addRepeat",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "readdImmediate",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "readdLayout",
+      "kind": "value",
+      "value": ["parent"]
+    },
+    {
+      "key": "readdOrder",
+      "kind": "value",
+      "value": ["b", "c", "a"]
+    },
+    {
+      "key": "readdRepeat",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "alreadyFrontImmediate",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "alreadyFrontLayout",
+      "kind": "value",
+      "value": ["parent"]
+    },
+    {
+      "key": "alreadyFrontOrder",
+      "kind": "value",
+      "value": ["b", "c", "a"]
+    },
+    {
+      "key": "alreadyFrontRepeat",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "insertExistingImmediate",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "insertExistingLayout",
+      "kind": "value",
+      "value": ["parent"]
+    },
+    {
+      "key": "insertExistingOrder",
+      "kind": "value",
+      "value": ["a", "b", "c"]
+    },
+    {
+      "key": "insertExistingRepeat",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "frontImmediate",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "frontLayout",
+      "kind": "value",
+      "value": ["parent"]
+    },
+    {
+      "key": "frontOrder",
+      "kind": "value",
+      "value": ["b", "c", "a"]
+    },
+    {
+      "key": "frontRepeat",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "backImmediate",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "backLayout",
+      "kind": "value",
+      "value": ["parent"]
+    },
+    {
+      "key": "backOrder",
+      "kind": "value",
+      "value": ["a", "b", "c"]
+    },
+    {
+      "key": "backRepeat",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "exchangeImmediate",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "exchangeLayout",
+      "kind": "value",
+      "value": ["parent"]
+    },
+    {
+      "key": "exchangeOrder",
+      "kind": "value",
+      "value": ["c", "b", "a"]
+    },
+    {
+      "key": "exchangeRepeat",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "removeImmediate",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "removeLayout",
+      "kind": "value",
+      "value": ["parent"]
+    },
+    {
+      "key": "removeOrder",
+      "kind": "value",
+      "value": ["c", "a"]
+    },
+    {
+      "key": "removeRepeat",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6acd430de560c66a71d4900e55858641170c9b50bf219535405abf3cf1efcf44"
+}

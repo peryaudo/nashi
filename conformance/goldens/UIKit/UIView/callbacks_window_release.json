@@ -1,0 +1,46 @@
+{
+  "probe": "UIKit/UIView/callbacks_window_release",
+  "records": [
+    {
+      "key": "windowsBefore",
+      "kind": "value",
+      "value": [true, true]
+    },
+    {
+      "key": "released",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": [
+        ["window", "willRemove", "child", "nil", "nil"],
+        ["child", "willSuper", "nil", "window", "nil", "child"],
+        ["child", "willWindow", "nil", "window", "nil", "child"],
+        ["grandchild", "willWindow", "nil", "child", "nil", "grandchild"],
+        ["grandchild", "didWindow", "nil", "child", "nil", "grandchild"],
+        ["child", "didWindow", "nil", "nil", "nil"],
+        ["child", "didSuper", "nil", "nil", "nil"]
+      ]
+    },
+    {
+      "key": "parentsAfter",
+      "kind": "value",
+      "value": ["nil", "child"]
+    },
+    {
+      "key": "windowsAfter",
+      "kind": "value",
+      "value": ["nil", "nil"]
+    },
+    {
+      "key": "childrenAfter",
+      "kind": "value",
+      "value": ["grandchild"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "842a2e1f6cb2940c7dc295a9fad59cfc5615b599e27fd2ab665ef46807a9d689"
+}

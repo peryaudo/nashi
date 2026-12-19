@@ -1,0 +1,53 @@
+{
+  "probe": "UIKit/UIView/layout_geometry_invalidation",
+  "records": [
+    {
+      "key": "equalBoundsImmediate",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "equalBoundsLayout",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "equalBoundsRepeat",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "frameOriginImmediate",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "frameOriginLayout",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "frameOriginRepeat",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "frameSizeImmediate",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "frameSizeLayout",
+      "kind": "value",
+      "value": ["parent"]
+    },
+    {
+      "key": "frameSizeRepeat",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "91aa367cc2f499c8c2cc988e163f0b97ac490715b6ca4cea908748064fcac4be"
+}
