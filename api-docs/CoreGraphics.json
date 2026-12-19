@@ -13036,6 +13036,332 @@
       "url": "https://developer.apple.com/documentation/coregraphics/cgcolorspacecopybasecolorspace(_:)",
       "area": "CoreGraphics/ColorSpaces",
       "compileProbe": "CoreGraphics/ColorSpaces/compile_CGColorSpaceCopyBaseColorSpace"
+    },
+    {
+      "name": "CGPattern",
+      "kind": "class",
+      "declaration": "class CGPattern",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgpattern",
+      "area": "CoreGraphics/Patterns",
+      "compileProbe": "CoreGraphics/Patterns/compile_type_CGPattern"
+    },
+    {
+      "name": "CGPattern:Equatable",
+      "kind": "conformance",
+      "declaration": "extension CGPattern : Equatable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgpattern",
+      "area": "CoreGraphics/Patterns",
+      "compileProbe": "CoreGraphics/Patterns/compile_conformances_CGPattern"
+    },
+    {
+      "name": "CGPattern:Hashable",
+      "kind": "conformance",
+      "declaration": "extension CGPattern : Hashable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgpattern",
+      "area": "CoreGraphics/Patterns",
+      "compileProbe": "CoreGraphics/Patterns/compile_conformances_CGPattern"
+    },
+    {
+      "name": "CGPattern.init(info:bounds:matrix:xStep:yStep:tiling:isColored:callbacks:)",
+      "kind": "init",
+      "declaration": "init?(info: UnsafeMutableRawPointer?, bounds: CGRect, matrix: CGAffineTransform, xStep: CGFloat, yStep: CGFloat, tiling: CGPatternTiling, isColored: Bool, callbacks: UnsafePointer<CGPatternCallbacks>)",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgpattern/init(info:bounds:matrix:xstep:ystep:tiling:iscolored:callbacks:)",
+      "area": "CoreGraphics/Patterns",
+      "compileProbe": "CoreGraphics/Patterns/compile_CGPattern_init_info_bounds_matrix_xStep_yStep_tiling_isColored_callbacks"
+    },
+    {
+      "name": "CGPattern.typeID",
+      "kind": "property",
+      "declaration": "class var typeID: CFTypeID { get }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.2",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgpattern/typeid",
+      "area": "CoreGraphics/Patterns",
+      "compileProbe": "CoreGraphics/Patterns/compile_CGPattern_typeID"
+    },
+    {
+      "name": "CGPatternTiling",
+      "kind": "enum",
+      "declaration": "enum CGPatternTiling",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgpatterntiling",
+      "area": "CoreGraphics/Patterns",
+      "compileProbe": "CoreGraphics/Patterns/compile_type_CGPatternTiling"
+    },
+    {
+      "name": "CGPatternTiling:BitwiseCopyable",
+      "kind": "conformance",
+      "declaration": "extension CGPatternTiling : BitwiseCopyable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgpatterntiling",
+      "area": "CoreGraphics/Patterns",
+      "compileProbe": "CoreGraphics/Patterns/compile_conformances_CGPatternTiling"
+    },
+    {
+      "name": "CGPatternTiling:Equatable",
+      "kind": "conformance",
+      "declaration": "extension CGPatternTiling : Equatable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgpatterntiling",
+      "area": "CoreGraphics/Patterns",
+      "compileProbe": "CoreGraphics/Patterns/compile_conformances_CGPatternTiling"
+    },
+    {
+      "name": "CGPatternTiling:Hashable",
+      "kind": "conformance",
+      "declaration": "extension CGPatternTiling : Hashable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgpatterntiling",
+      "area": "CoreGraphics/Patterns",
+      "compileProbe": "CoreGraphics/Patterns/compile_conformances_CGPatternTiling"
+    },
+    {
+      "name": "CGPatternTiling:RawRepresentable",
+      "kind": "conformance",
+      "declaration": "extension CGPatternTiling : RawRepresentable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgpatterntiling",
+      "area": "CoreGraphics/Patterns",
+      "compileProbe": "CoreGraphics/Patterns/compile_conformances_CGPatternTiling"
+    },
+    {
+      "name": "CGPatternTiling:Sendable",
+      "kind": "conformance",
+      "declaration": "extension CGPatternTiling : Sendable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgpatterntiling",
+      "area": "CoreGraphics/Patterns",
+      "compileProbe": "CoreGraphics/Patterns/compile_conformances_CGPatternTiling"
+    },
+    {
+      "name": "CGPatternTiling.noDistortion",
+      "kind": "case",
+      "declaration": "case noDistortion",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgpatterntiling/nodistortion",
+      "area": "CoreGraphics/Patterns",
+      "compileProbe": "CoreGraphics/Patterns/compile_CGPatternTiling_noDistortion"
+    },
+    {
+      "name": "CGPatternTiling.constantSpacingMinimalDistortion",
+      "kind": "case",
+      "declaration": "case constantSpacingMinimalDistortion",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgpatterntiling/constantspacingminimaldistortion",
+      "area": "CoreGraphics/Patterns",
+      "compileProbe": "CoreGraphics/Patterns/compile_CGPatternTiling_constantSpacingMinimalDistortion"
+    },
+    {
+      "name": "CGPatternTiling.constantSpacing",
+      "kind": "case",
+      "declaration": "case constantSpacing",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgpatterntiling/constantspacing",
+      "area": "CoreGraphics/Patterns",
+      "compileProbe": "CoreGraphics/Patterns/compile_CGPatternTiling_constantSpacing"
+    },
+    {
+      "name": "CGPatternTiling.init(rawValue:)",
+      "kind": "init",
+      "declaration": "init?(rawValue: Int32)",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgpatterntiling/init(rawvalue:)",
+      "area": "CoreGraphics/Patterns",
+      "compileProbe": "CoreGraphics/Patterns/compile_CGPatternTiling_init_rawValue"
+    },
+    {
+      "name": "CGPatternTiling.rawValue",
+      "kind": "property",
+      "declaration": "var rawValue: Int32 { get }",
+      "requirementOf": "RawRepresentable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/rawrepresentable/rawvalue-swift.property",
+      "area": "CoreGraphics/Patterns",
+      "compileProbe": "CoreGraphics/Patterns/compile_CGPatternTiling_rawValue"
+    },
+    {
+      "name": "CGPatternCallbacks",
+      "kind": "struct",
+      "declaration": "struct CGPatternCallbacks",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgpatterncallbacks",
+      "area": "CoreGraphics/Patterns",
+      "compileProbe": "CoreGraphics/Patterns/compile_type_CGPatternCallbacks"
+    },
+    {
+      "name": "CGPatternCallbacks:BitwiseCopyable",
+      "kind": "conformance",
+      "declaration": "extension CGPatternCallbacks : BitwiseCopyable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgpatterncallbacks",
+      "area": "CoreGraphics/Patterns",
+      "compileProbe": "CoreGraphics/Patterns/compile_conformances_CGPatternCallbacks"
+    },
+    {
+      "name": "CGPatternCallbacks:Sendable",
+      "kind": "conformance",
+      "declaration": "extension CGPatternCallbacks : Sendable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgpatterncallbacks",
+      "area": "CoreGraphics/Patterns",
+      "compileProbe": "CoreGraphics/Patterns/compile_conformances_CGPatternCallbacks"
+    },
+    {
+      "name": "CGPatternCallbacks.init()",
+      "kind": "init",
+      "declaration": "init()",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgpatterncallbacks/init()",
+      "area": "CoreGraphics/Patterns",
+      "compileProbe": "CoreGraphics/Patterns/compile_CGPatternCallbacks_init"
+    },
+    {
+      "name": "CGPatternCallbacks.init(version:drawPattern:releaseInfo:)",
+      "kind": "init",
+      "declaration": "init(version: UInt32, drawPattern: CGPatternDrawPatternCallback?, releaseInfo: CGPatternReleaseInfoCallback?)",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgpatterncallbacks/init(version:drawpattern:releaseinfo:)",
+      "area": "CoreGraphics/Patterns",
+      "compileProbe": "CoreGraphics/Patterns/compile_CGPatternCallbacks_init_version_drawPattern_releaseInfo"
+    },
+    {
+      "name": "CGPatternCallbacks.version",
+      "kind": "property",
+      "declaration": "var version: UInt32",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgpatterncallbacks/version",
+      "area": "CoreGraphics/Patterns",
+      "compileProbe": "CoreGraphics/Patterns/compile_CGPatternCallbacks_version"
+    },
+    {
+      "name": "CGPatternCallbacks.drawPattern",
+      "kind": "property",
+      "declaration": "var drawPattern: CGPatternDrawPatternCallback?",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgpatterncallbacks/drawpattern",
+      "area": "CoreGraphics/Patterns",
+      "compileProbe": "CoreGraphics/Patterns/compile_CGPatternCallbacks_drawPattern"
+    },
+    {
+      "name": "CGPatternCallbacks.releaseInfo",
+      "kind": "property",
+      "declaration": "var releaseInfo: CGPatternReleaseInfoCallback?",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgpatterncallbacks/releaseinfo",
+      "area": "CoreGraphics/Patterns",
+      "compileProbe": "CoreGraphics/Patterns/compile_CGPatternCallbacks_releaseInfo"
+    },
+    {
+      "name": "CGPatternDrawPatternCallback",
+      "kind": "typealias",
+      "declaration": "typealias CGPatternDrawPatternCallback = (UnsafeMutableRawPointer?, CGContext) -> Void",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgpatterndrawpatterncallback",
+      "area": "CoreGraphics/Patterns",
+      "compileProbe": "CoreGraphics/Patterns/compile_type_CGPatternDrawPatternCallback"
+    },
+    {
+      "name": "CGPatternReleaseInfoCallback",
+      "kind": "typealias",
+      "declaration": "typealias CGPatternReleaseInfoCallback = (UnsafeMutableRawPointer?) -> Void",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgpatternreleaseinfocallback",
+      "area": "CoreGraphics/Patterns",
+      "compileProbe": "CoreGraphics/Patterns/compile_type_CGPatternReleaseInfoCallback"
+    },
+    {
+      "name": "CGColorSpace.init(patternBaseSpace:)",
+      "kind": "init",
+      "declaration": "init?(patternBaseSpace baseSpace: CGColorSpace?)",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgcolorspace/init(patternbasespace:)",
+      "area": "CoreGraphics/Patterns",
+      "compileProbe": "CoreGraphics/Patterns/compile_CGColorSpace_init_patternBaseSpace"
+    },
+    {
+      "name": "CGColor.init(patternSpace:pattern:components:)",
+      "kind": "init",
+      "declaration": "init?(patternSpace space: CGColorSpace, pattern: CGPattern, components: UnsafePointer<CGFloat>)",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.3",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgcolor/init(patternspace:pattern:components:)",
+      "area": "CoreGraphics/Patterns",
+      "compileProbe": "CoreGraphics/Patterns/compile_CGColor_init_patternSpace_pattern_components"
+    },
+    {
+      "name": "CGColor.pattern",
+      "kind": "property",
+      "declaration": "var pattern: CGPattern? { get }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.3",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgcolor/pattern",
+      "area": "CoreGraphics/Patterns",
+      "compileProbe": "CoreGraphics/Patterns/compile_CGColor_pattern"
     }
   ]
 }

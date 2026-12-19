@@ -50,9 +50,10 @@ methods of `CGContext`. The entries of those methods are in `CoreGraphics/CGCont
 - Pixels on the antialiased edge of a stroke are not recorded. `CoreGraphics/EdgeCoverage` covers
   the edges of fills only.
 - Not covered here, with their entries in `CoreGraphics/CGContext`:
-  `setStrokeColor(_:)` taking a pointer to components [comp], `setStrokeColorSpace(_:)`,
+  `setStrokeColor(_:)` taking a pointer to components [comp],
   `setStrokeColor(cyan:magenta:yellow:black:alpha:)`, `replacePathWithStrokedPath()` [repl] and
-  `setFlatness(_:)`. `setStrokePattern(_:colorComponents:)` belongs to `CoreGraphics/Patterns`;
+  `setFlatness(_:)`. The behavior of `setStrokeColorSpace(_:)` and
+  `setStrokePattern(_:colorComponents:)` belongs to `CoreGraphics/Patterns`;
   `CGPath.copy(strokingWithWidth:lineCap:lineJoin:miterLimit:transform:)` and the dashed copy to
   `CoreGraphics/PathDerived`.
 - Curves and arcs added by `addCurve`, `addQuadCurve` and `addArc` are not stroked here; the curved
