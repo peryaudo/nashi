@@ -277,13 +277,15 @@ equality, components, reflection and coding behaviors with other values. The pub
   a large finite shear, and the NaN case (15) gives NaN scales and rotation
   with zero shear.
 
-## Not probed
+## Follow-up probes awaiting oracle observations
 
-- Rectangle extent arithmetic when transformed edge subtraction differs from
-  direct width scaling, for example x=1e16, width=1, scale=2. Record origin and
-  width bits.
-- Decomposition of a zero first row with a nonzero off-diagonal second row,
-  e.g. (0, 0, 3, 4, 5, 6). Record each component and recomposed matrix.
-- Exact residuals of the reflected decomposition: `decomposition_7/8`
-  record rounded components and an unequal recomposition. Record raw bits of
-  each component and the recomposed transform for scale (-1, 1) and (1, -1).
+- U15: `rectangle_large_origin_extent` records the raw transformed origin and
+  extent bits with x = 1e16, width = 1 and scale = 2. At this magnitude the
+  two candidate width calculations differ: transformed-edge subtraction
+  gives zero, while direct extent scaling gives two.
+- U24: `decomposition_zero_first_row` records the components and recomposed
+  matrix of (0, 0, 3, 4, 5, 6), including whether recomposition equals the source.
+- U23: `decomposition_reflected_x_bits` and `decomposition_reflected_y_bits`
+  record raw bits for every component and every recomposed matrix entry for
+  scales (-1, 1) and (1, -1). These reveal residuals and signed zeros hidden
+  by the six-decimal observations in `decomposition_7/8`.
