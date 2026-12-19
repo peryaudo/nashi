@@ -1,0 +1,19 @@
+// SPDX-License-Identifier: Apache-2.0
+import CoreGraphics
+import Foundation
+import ProbeKit
+
+func probe_CoreGraphics_CGImage_crop_bit_tall_two_rows(_ r: Recorder) {
+    let sourceBytes = Data((0..<192).map { UInt8(truncatingIfNeeded: 17 + $0 * 5) })
+    let provider = CGDataProvider(data: sourceBytes as CFData)!
+    let source = CGImage(width: 13, height: 24, bitsPerComponent: 1, bitsPerPixel: 1, bytesPerRow: 8, space: CGColorSpaceCreateDeviceGray(), bitmapInfo: CGBitmapInfo(rawValue: CGImageAlphaInfo.none.rawValue), provider: provider, decode: nil, shouldInterpolate: false, intent: .defaultIntent)
+    r.record("sourceExists", source != nil)
+    let image = source?.cropping(to: CGRect(x: 2, y: 0, width: 5, height: 2))
+    r.record("exists", image != nil)
+    guard let image else { return }
+    r.record("size", [image.width, image.height])
+    r.record("layout", [image.bitsPerComponent, image.bitsPerPixel, image.bytesPerRow])
+    let bytes = image.dataProvider?.data.map { Array($0 as Data) }
+    r.record("count", bytes?.count)
+    r.record("bytes", bytes)
+}

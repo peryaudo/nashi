@@ -245,13 +245,21 @@ Copies and crops
   row, or are all those of the source, with their count. The same for a crop of a crop, a crop of a
   1-bit image starting inside a byte, and a crop of a mask. For sub-byte samples, distinguish
   the returned row count from the requested height, and check whether byte-aligned origins
-  and the left edge keep the source stride. The `crop_bit_*`, `crop_mask_*` and
+  and the left edge keep the source stride. The initial `crop_bit_*`, `crop_mask_*` and
   `crop_four_bit_*` cases use a 13-by-5 source with stride 8 and distinct bytes in each row.
   For each layout they compare a one-row and a three-row crop starting inside a byte,
   a three-row byte-aligned crop, a three-row crop at x 0, and crops starting at y 1
   with both unaligned and aligned x origins. The recorded size, layout, byte count and
   bytes distinguish truncation to one row, omission of the last row, and full row readback,
   as well as the source versus packed stride and the row from which the bytes come.
+  The `*_tall` cases extend the sources to 24 rows with the same initial bytes. Each
+  `*_tall_wide_stride`, `*_tall_wide_crop`, `*_tall_other_origin` and `*_tall_two_rows`
+  changes just one argument from that case: stride 10 instead of 8, crop width 7 instead
+  of 5, a different unaligned x, or crop height 2 instead of 3. For 4-bit samples there
+  is only one unaligned bit offset, so the other x moves one byte farther into the row.
+  The source has at most 240 bytes, with distinct byte values; the `*_tall_distinct_pattern`
+  cases change only the byte sequence to distinguish candidate source positions that
+  yield the same shifted bits in the original sequence.
 - U17. `copy(colorSpace:)` from device RGB to sRGB and from device gray to gamma 2.2 gray: bytes
   unchanged or converted, and the space returned. To a space with another number of components and on a
   mask: nil, as documented. On an `alphaOnly` image: nil or not.
@@ -421,9 +429,21 @@ Copies and crops
   layout [1,1,1] at size 5-by-2, returning only [4]; `crop_mask` repacks to [2,2,2] at
   size 5-by-2, returning only [4,8]. Both byte counts are smaller than stride times height:
   the returned bytes contain only the first packed row, shifted left from the source's first
-  row. These two-row crops alone cannot distinguish an always-one-row readback from a
-  readback omitting the last row. The additional one-row, three-row, aligned, left-edge,
-  and nonzero-y cases described in U16 await oracle answers.
+  row. The later one-row, three-row, aligned, left-edge and nonzero-y goldens show two
+  distinct cases. For each of the 1-, 2- and 4-bit layouts, `*_aligned`, `*_left_edge`
+  and `*_aligned_offset` keep stride 8 and return respectively 17, 18 and 19 bytes by
+  depth, starting at the addressed byte and ending with the last crop row's bytes.
+  Unaligned crops have packed strides 1, 2 and 3. Their `*_one_row` goldens return
+  one full packed row. The `*_three_rows` goldens instead return [68,136],
+  [68,88,78,96] and [17,97,176,152,152], with counts 2, 4 and 5. Their `*_offset_row`
+  counterparts return [228,40], [228,248,239,0] and [147,228,48,27,27]. The first
+  packed row comes from the requested source row, but subsequent output does not
+  match consecutive source rows. Candidate zero-based source offsets for the next
+  output are 29, 26 and 24 respectively, and the y=1 results are consistent with
+  advancing those offsets by 8. The position rule and the cause of the short counts
+  remain unspecified. The tall-source variations in U16 test whether the count is
+  limited by available source bytes and how the positions depend on stride, width,
+  unaligned x and crop height. They await oracle answers.
 - U17. `copy_srgb` and `copy_gray` change the name to kCGColorSpaceSRGB and
   kCGColorSpaceGenericGrayGamma2_2 respectively, preserving the samples and layout.
   `copy_mismatch` and `copy_mask_space` give nil. `copy_alpha` has no source;
