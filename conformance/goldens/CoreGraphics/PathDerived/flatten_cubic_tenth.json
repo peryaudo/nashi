@@ -406,9 +406,14 @@
         "subpaths": 1,
         "winding": [true, true]
       }
+    },
+    {
+      "key": "sampledBezierDeviation",
+      "kind": "value",
+      "value": 0.018311
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "d242366231a3e0b534f06bd88d4a236173a6420115999f186311312e5f1bbb64"
+  "source_sha256": "5f3585ff5a7b643f83736c30f7170533e92317ae1127a4f7fbf7a6831bca4fc1"
 }

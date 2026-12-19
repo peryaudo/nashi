@@ -60,9 +60,14 @@
       "key": "rectangle",
       "kind": "value",
       "value": false
+    },
+    {
+      "key": "sampledBezierDeviation",
+      "kind": "value",
+      "value": 0.292893
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "d9a5737d0f43174cbc787d3932dec7592c73449aaf7299aeaef7c5c41777d7d0"
+  "source_sha256": "d1ba02492a3271b3c74a7ce1a8c1aade0b411485d1861e96c368fe91679d24c0"
 }

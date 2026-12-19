@@ -19,9 +19,14 @@
       "key": "largestMidpointDeviation",
       "kind": "value",
       "value": 0.031942
+    },
+    {
+      "key": "sampledBezierDeviation",
+      "kind": "value",
+      "value": 0.032592
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "3d3af31c6518df14894eae44860c4b5fd0dfd853d4bcadd0570bfddd182546fc"
+  "source_sha256": "a001b5c04f7587d264e71d9f658458f587a8978f804be7b49e99eb4ae4f47788"
 }

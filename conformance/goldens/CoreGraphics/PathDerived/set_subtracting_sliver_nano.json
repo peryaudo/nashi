@@ -46,6 +46,16 @@
       }
     },
     {
+      "key": "widthInBillionths",
+      "kind": "value",
+      "value": 94.991229
+    },
+    {
+      "key": "widthBits",
+      "kind": "value",
+      "value": "3e797fbf60000000"
+    },
+    {
       "key": "equalsFirst",
       "kind": "value",
       "value": false
@@ -58,5 +68,5 @@
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "4be682418816d54def4ae9d3cf18c93a61bcf80ca592b2d6659ce16809f525da"
+  "source_sha256": "d41a8e20fc6e12f4a2c3fa7002f1cddd3b808c7d2f835d0af6ce53a70cc91320"
 }
