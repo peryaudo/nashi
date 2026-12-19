@@ -119,7 +119,11 @@ if raw := os.environ.get("NASHI_REBASE_PATHS"):
     paths = json.loads(raw)
     inputs = json.loads(os.environ["NASHI_REBASE_INPUTS"])
     assert os.path.basename(inputs[0]) == "main.diff", inputs
-    assert inputs[0] in task, task
+    assert inputs[0] in handoff, handoff
+    if task.startswith("Resolve this rebase stop") or mode == "fresh":
+        assert inputs[0] in task, task
+    else:
+        assert task.startswith("The answer named a holdout probe. Say the same by area only."), task
     with open(inputs[0]) as stream:
         main_diff = stream.read()
     if expected := how.get("mainDiff"):
