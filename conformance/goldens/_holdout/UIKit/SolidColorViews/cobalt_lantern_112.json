@@ -1,0 +1,77 @@
+{
+  "probe": "UIKit/SolidColorViews/cobalt_lantern_112",
+  "records": [
+    {
+      "key": "tree",
+      "kind": "snapshot",
+      "value": {
+        "alpha": 1.0,
+        "backgroundColor": [0.2, 0.4, 0.6, 1.0],
+        "bounds": [0.0, 0.0, 128.0, 106.0],
+        "children": [
+          {
+            "alpha": 1.0,
+            "backgroundColor": [1.0, 0.0, 0.0, 0.5],
+            "bounds": [0.0, 0.0, 60.0, 48.0],
+            "children": [],
+            "class": "UIView",
+            "frame": [23.0, 20.0, 60.0, 48.0],
+            "isHidden": false,
+            "layer": {
+              "bounds": [0.0, 0.0, 60.0, 48.0],
+              "cornerRadius": 0.0,
+              "opacity": 1.0,
+              "position": [53.0, 44.0],
+              "transform": [1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0]
+            },
+            "rootFrame": [23.0, 20.0, 60.0, 48.0],
+            "tintColor": [0.0, 0.0, 0.0, 1.0]
+          },
+          {
+            "alpha": 1.0,
+            "backgroundColor": [0.0, 0.0, 1.0, 0.5],
+            "bounds": [0.0, 0.0, 60.0, 48.0],
+            "children": [],
+            "class": "UIView",
+            "frame": [45.0, 35.0, 60.0, 48.0],
+            "isHidden": false,
+            "layer": {
+              "bounds": [0.0, 0.0, 60.0, 48.0],
+              "cornerRadius": 0.0,
+              "opacity": 1.0,
+              "position": [75.0, 59.0],
+              "transform": [1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0]
+            },
+            "rootFrame": [45.0, 35.0, 60.0, 48.0],
+            "tintColor": [0.0, 0.0, 0.0, 1.0]
+          }
+        ],
+        "class": "UIView",
+        "frame": [0.0, 0.0, 128.0, 106.0],
+        "isHidden": false,
+        "layer": {
+          "bounds": [0.0, 0.0, 128.0, 106.0],
+          "cornerRadius": 0.0,
+          "opacity": 1.0,
+          "position": [64.0, 53.0],
+          "transform": [1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0]
+        },
+        "rootFrame": [0.0, 0.0, 128.0, 106.0],
+        "tintColor": [0.0, 0.0, 0.0, 1.0]
+      }
+    },
+    {
+      "key": "rgba",
+      "kind": "sample",
+      "value": [
+        [0.2, 0.4, 0.6, 1.0],
+        [0.6, 0.2, 0.298039, 1.0],
+        [0.298039, 0.098039, 0.65098, 1.0],
+        [0.098039, 0.2, 0.8, 1.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4858a5902ee752884888ce5a677b4e5673c2d62069cefcc01d96cbdc41022b62"
+}

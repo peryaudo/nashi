@@ -1,0 +1,116 @@
+{
+  "probe": "UIKit/SolidColorViews/cobalt_lantern_012",
+  "records": [
+    {
+      "key": "tree",
+      "kind": "snapshot",
+      "value": {
+        "alpha": 1.0,
+        "backgroundColor": [0.2, 0.4, 0.6, 1.0],
+        "bounds": [0.0, 0.0, 128.0, 106.0],
+        "children": [
+          {
+            "alpha": 1.0,
+            "backgroundColor": [1.0, 0.0, 0.0, 1.0],
+            "bounds": [0.0, 0.0, 32.0, 80.0],
+            "children": [
+              {
+                "alpha": 1.0,
+                "backgroundColor": [0.0, 0.0, 1.0, 1.0],
+                "bounds": [0.0, 0.0, 24.0, 18.0],
+                "children": [],
+                "class": "UIView",
+                "frame": [4.0, 5.0, 24.0, 18.0],
+                "isHidden": false,
+                "layer": {
+                  "bounds": [0.0, 0.0, 24.0, 18.0],
+                  "cornerRadius": 0.0,
+                  "opacity": 1.0,
+                  "position": [16.0, 14.0],
+                  "transform": [1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0]
+                },
+                "rootFrame": [12.0, 17.0, 24.0, 18.0],
+                "tintColor": [0.0, 0.0, 0.0, 1.0]
+              }
+            ],
+            "class": "UIView",
+            "frame": [8.0, 12.0, 32.0, 80.0],
+            "isHidden": false,
+            "layer": {
+              "bounds": [0.0, 0.0, 32.0, 80.0],
+              "cornerRadius": 0.0,
+              "opacity": 1.0,
+              "position": [24.0, 52.0],
+              "transform": [1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0]
+            },
+            "rootFrame": [8.0, 12.0, 32.0, 80.0],
+            "tintColor": [0.0, 0.0, 0.0, 1.0]
+          },
+          {
+            "alpha": 1.0,
+            "backgroundColor": [0.0, 1.0, 0.0, 1.0],
+            "bounds": [0.0, 0.0, 32.0, 80.0],
+            "children": [
+              {
+                "alpha": 1.0,
+                "backgroundColor": [1.0, 1.0, 0.0, 1.0],
+                "bounds": [0.0, 0.0, 24.0, 18.0],
+                "children": [],
+                "class": "UIView",
+                "frame": [4.0, 5.0, 24.0, 18.0],
+                "isHidden": false,
+                "layer": {
+                  "bounds": [0.0, 0.0, 24.0, 18.0],
+                  "cornerRadius": 0.0,
+                  "opacity": 1.0,
+                  "position": [16.0, 14.0],
+                  "transform": [1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0]
+                },
+                "rootFrame": [49.0, 17.0, 24.0, 18.0],
+                "tintColor": [0.0, 0.0, 0.0, 1.0]
+              }
+            ],
+            "class": "UIView",
+            "frame": [45.0, 12.0, 32.0, 80.0],
+            "isHidden": false,
+            "layer": {
+              "bounds": [0.0, 0.0, 32.0, 80.0],
+              "cornerRadius": 0.0,
+              "opacity": 1.0,
+              "position": [61.0, 52.0],
+              "transform": [1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0]
+            },
+            "rootFrame": [45.0, 12.0, 32.0, 80.0],
+            "tintColor": [0.0, 0.0, 0.0, 1.0]
+          }
+        ],
+        "class": "UIView",
+        "frame": [0.0, 0.0, 128.0, 106.0],
+        "isHidden": false,
+        "layer": {
+          "bounds": [0.0, 0.0, 128.0, 106.0],
+          "cornerRadius": 0.0,
+          "opacity": 1.0,
+          "position": [64.0, 53.0],
+          "transform": [1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0]
+        },
+        "rootFrame": [0.0, 0.0, 128.0, 106.0],
+        "tintColor": [0.0, 0.0, 0.0, 1.0]
+      }
+    },
+    {
+      "key": "rgba",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.0, 1.0, 1.0],
+        [1.0, 0.0, 0.0, 1.0],
+        [1.0, 1.0, 0.0, 1.0],
+        [0.0, 1.0, 0.0, 1.0],
+        [0.2, 0.4, 0.6, 1.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c41695fd54bcb200a683203518cdc1d9fe32c2267d127647115adcd8633f642e"
+}

@@ -1,0 +1,38 @@
+{
+  "probe": "UIKit/SolidColorViews/radius_root_16",
+  "records": [
+    {
+      "key": "tree",
+      "kind": "snapshot",
+      "value": {
+        "alpha": 1.0,
+        "backgroundColor": [1.0, 1.0, 1.0, 1.0],
+        "bounds": [0.0, 0.0, 120.0, 100.0],
+        "children": [],
+        "class": "UIView",
+        "frame": [0.0, 0.0, 120.0, 100.0],
+        "isHidden": false,
+        "layer": {
+          "bounds": [0.0, 0.0, 120.0, 100.0],
+          "cornerRadius": 16.0,
+          "opacity": 1.0,
+          "position": [60.0, 50.0],
+          "transform": [1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0]
+        },
+        "rootFrame": [0.0, 0.0, 120.0, 100.0],
+        "tintColor": [0.0, 0.0, 0.0, 1.0]
+      }
+    },
+    {
+      "key": "rgba",
+      "kind": "sample",
+      "value": [
+        [1.0, 1.0, 1.0, 1.0],
+        [0.0, 0.0, 0.0, 0.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9a4a3c0d6d80c07abbfcd292dfd0e7574e2151f2987714ff74483b67b0f25c49"
+}

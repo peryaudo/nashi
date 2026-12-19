@@ -1,0 +1,83 @@
+{
+  "probe": "UIKit/SolidColorViews/cobalt_lantern_228",
+  "records": [
+    {
+      "key": "clip_1",
+      "kind": "value",
+      "value": [true, true]
+    },
+    {
+      "key": "tree",
+      "kind": "snapshot",
+      "value": {
+        "alpha": 1.0,
+        "backgroundColor": [0.2, 0.4, 0.6, 1.0],
+        "bounds": [0.0, 0.0, 128.0, 106.0],
+        "children": [
+          {
+            "alpha": 1.0,
+            "backgroundColor": [1.0, 0.0, 0.0, 1.0],
+            "bounds": [0.0, 0.0, 60.0, 48.0],
+            "children": [
+              {
+                "alpha": 1.0,
+                "backgroundColor": [0.0, 0.0, 1.0, 1.0],
+                "bounds": [0.0, 0.0, 38.0, 34.0],
+                "children": [],
+                "class": "UIView",
+                "frame": [-14.0, -14.0, 38.0, 34.0],
+                "isHidden": false,
+                "layer": {
+                  "bounds": [0.0, 0.0, 38.0, 34.0],
+                  "cornerRadius": 0.0,
+                  "opacity": 1.0,
+                  "position": [5.0, 3.0],
+                  "transform": [1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0]
+                },
+                "rootFrame": [19.0, 13.0, 38.0, 34.0],
+                "tintColor": [0.0, 0.0, 0.0, 1.0]
+              }
+            ],
+            "class": "UIView",
+            "frame": [33.0, 27.0, 60.0, 48.0],
+            "isHidden": false,
+            "layer": {
+              "bounds": [0.0, 0.0, 60.0, 48.0],
+              "cornerRadius": 0.0,
+              "opacity": 1.0,
+              "position": [63.0, 51.0],
+              "transform": [1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0]
+            },
+            "rootFrame": [33.0, 27.0, 60.0, 48.0],
+            "tintColor": [0.0, 0.0, 0.0, 1.0]
+          }
+        ],
+        "class": "UIView",
+        "frame": [0.0, 0.0, 128.0, 106.0],
+        "isHidden": false,
+        "layer": {
+          "bounds": [0.0, 0.0, 128.0, 106.0],
+          "cornerRadius": 0.0,
+          "opacity": 1.0,
+          "position": [64.0, 53.0],
+          "transform": [1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0]
+        },
+        "rootFrame": [0.0, 0.0, 128.0, 106.0],
+        "tintColor": [0.0, 0.0, 0.0, 1.0]
+      }
+    },
+    {
+      "key": "rgba",
+      "kind": "sample",
+      "value": [
+        [0.2, 0.4, 0.6, 1.0],
+        [0.0, 0.0, 1.0, 1.0],
+        [1.0, 0.0, 0.0, 1.0],
+        [0.2, 0.4, 0.6, 1.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0810e73a82976b6681f2df632850deb0a99dfd9b5d77b2f7f2842de24db45205"
+}

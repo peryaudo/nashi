@@ -1,0 +1,58 @@
+{
+  "probe": "UIKit/SolidColorViews/cobalt_lantern_188",
+  "records": [
+    {
+      "key": "tree",
+      "kind": "snapshot",
+      "value": {
+        "alpha": 1.0,
+        "backgroundColor": [0.2, 0.4, 0.6, 1.0],
+        "bounds": [0.0, 0.0, 128.0, 106.0],
+        "children": [
+          {
+            "alpha": 1.0,
+            "backgroundColor": [1.0, 0.0, 0.0, 1.0],
+            "bounds": [0.0, 0.0, 40.0, 40.0],
+            "children": [],
+            "class": "UIView",
+            "frame": [29.0, 22.0, 40.0, 40.0],
+            "isHidden": false,
+            "layer": {
+              "bounds": [0.0, 0.0, 40.0, 40.0],
+              "cornerRadius": 14.0,
+              "opacity": 1.0,
+              "position": [49.0, 42.0],
+              "transform": [1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0]
+            },
+            "rootFrame": [29.0, 22.0, 40.0, 40.0],
+            "tintColor": [0.0, 0.0, 0.0, 1.0]
+          }
+        ],
+        "class": "UIView",
+        "frame": [0.0, 0.0, 128.0, 106.0],
+        "isHidden": false,
+        "layer": {
+          "bounds": [0.0, 0.0, 128.0, 106.0],
+          "cornerRadius": 0.0,
+          "opacity": 1.0,
+          "position": [64.0, 53.0],
+          "transform": [1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0]
+        },
+        "rootFrame": [0.0, 0.0, 128.0, 106.0],
+        "tintColor": [0.0, 0.0, 0.0, 1.0]
+      }
+    },
+    {
+      "key": "rgba",
+      "kind": "sample",
+      "value": [
+        [0.2, 0.4, 0.6, 1.0],
+        [1.0, 0.0, 0.0, 1.0],
+        [0.2, 0.4, 0.6, 1.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "caf849c8ac3447eba226160e2fa68e58b0229c6d587d2d47a3bfeecc8e227b53"
+}

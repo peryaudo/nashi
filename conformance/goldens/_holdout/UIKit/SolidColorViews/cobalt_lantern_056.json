@@ -1,0 +1,120 @@
+{
+  "probe": "UIKit/SolidColorViews/cobalt_lantern_056",
+  "records": [
+    {
+      "key": "tree",
+      "kind": "snapshot",
+      "value": {
+        "alpha": 1.0,
+        "backgroundColor": [0.2, 0.4, 0.6, 1.0],
+        "bounds": [0.0, 0.0, 128.0, 106.0],
+        "children": [
+          {
+            "alpha": 1.0,
+            "backgroundColor": [1.0, 0.0, 0.0, 1.0],
+            "bounds": [0.0, 0.0, 68.0, 68.0],
+            "children": [
+              {
+                "alpha": 1.0,
+                "backgroundColor": [0.0, 0.0, 1.0, 1.0],
+                "bounds": [0.0, 0.0, 48.0, 44.0],
+                "children": [
+                  {
+                    "alpha": 1.0,
+                    "backgroundColor": [0.0, 1.0, 0.0, 1.0],
+                    "bounds": [0.0, 0.0, 48.0, 44.0],
+                    "children": [],
+                    "class": "UIView",
+                    "frame": [8.0, 6.0, 48.0, 44.0],
+                    "isHidden": false,
+                    "layer": {
+                      "bounds": [0.0, 0.0, 48.0, 44.0],
+                      "cornerRadius": 0.0,
+                      "opacity": 1.0,
+                      "position": [32.0, 28.0],
+                      "transform": [1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0]
+                    },
+                    "rootFrame": [31.0, 26.0, 48.0, 44.0],
+                    "tintColor": [0.0, 0.0, 0.0, 1.0]
+                  }
+                ],
+                "class": "UIView",
+                "frame": [8.0, 6.0, 48.0, 44.0],
+                "isHidden": false,
+                "layer": {
+                  "bounds": [0.0, 0.0, 48.0, 44.0],
+                  "cornerRadius": 0.0,
+                  "opacity": 1.0,
+                  "position": [32.0, 28.0],
+                  "transform": [1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0]
+                },
+                "rootFrame": [23.0, 20.0, 48.0, 44.0],
+                "tintColor": [0.0, 0.0, 0.0, 1.0]
+              }
+            ],
+            "class": "UIView",
+            "frame": [15.0, 14.0, 68.0, 68.0],
+            "isHidden": false,
+            "layer": {
+              "bounds": [0.0, 0.0, 68.0, 68.0],
+              "cornerRadius": 0.0,
+              "opacity": 1.0,
+              "position": [49.0, 48.0],
+              "transform": [1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0]
+            },
+            "rootFrame": [15.0, 14.0, 68.0, 68.0],
+            "tintColor": [0.0, 0.0, 0.0, 1.0]
+          },
+          {
+            "alpha": 1.0,
+            "backgroundColor": [1.0, 1.0, 0.0, 1.0],
+            "bounds": [0.0, 0.0, 64.0, 54.0],
+            "children": [],
+            "class": "UIView",
+            "frame": [41.0, 32.0, 64.0, 54.0],
+            "isHidden": false,
+            "layer": {
+              "bounds": [0.0, 0.0, 64.0, 54.0],
+              "cornerRadius": 0.0,
+              "opacity": 1.0,
+              "position": [73.0, 59.0],
+              "transform": [1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0]
+            },
+            "rootFrame": [41.0, 32.0, 64.0, 54.0],
+            "tintColor": [0.0, 0.0, 0.0, 1.0]
+          }
+        ],
+        "class": "UIView",
+        "frame": [0.0, 0.0, 128.0, 106.0],
+        "isHidden": false,
+        "layer": {
+          "bounds": [0.0, 0.0, 128.0, 106.0],
+          "cornerRadius": 0.0,
+          "opacity": 1.0,
+          "position": [64.0, 53.0],
+          "transform": [1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0]
+        },
+        "rootFrame": [0.0, 0.0, 128.0, 106.0],
+        "tintColor": [0.0, 0.0, 0.0, 1.0]
+      }
+    },
+    {
+      "key": "rgba",
+      "kind": "sample",
+      "value": [
+        [1.0, 0.0, 0.0, 1.0],
+        [0.0, 0.0, 1.0, 1.0],
+        [0.0, 1.0, 0.0, 1.0],
+        [1.0, 1.0, 0.0, 1.0],
+        [1.0, 1.0, 0.0, 1.0],
+        [0.0, 1.0, 0.0, 1.0],
+        [1.0, 1.0, 0.0, 1.0],
+        [1.0, 1.0, 0.0, 1.0],
+        [0.2, 0.4, 0.6, 1.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "772db7fbc0e4a1790560c92084f3476b095475c86b8ac8a7c045f4f3d03981ac"
+}
