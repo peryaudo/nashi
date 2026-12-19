@@ -4,8 +4,9 @@
 Spec memo for shadows in a bitmap `CGContext` (PROMPT.md §7.6 step 2, a baseline area: nothing
 under `Sources/`). Documentation statements are own-words summaries of the cited pages.
 
-State of this memo (2026-12-19): no probe of this area has run on the oracle. Everything under
-"Unspecified" is a question; the numbers there are arithmetic on the inputs, not expectations.
+State of this memo (2026-12-19): all 116 public probes have oracle goldens. The questions below
+describe the inputs and alternatives; the oracle observations give the answers and cite the
+public goldens by basename under `conformance/goldens/CoreGraphics/Shadows/`.
 Facts cited as `BitmapContext` U*n* or `BlendModes` U*n* are oracle answers recorded in
 [BitmapContext.md](BitmapContext.md) and [BlendModes.md](BlendModes.md) with their goldens.
 
@@ -92,7 +93,7 @@ the clip, nor of blur values outside the stated range.
 
 ## Unspecified: zero blur
 
-Each is "Unspecified: confirm with a probe". All use blur 0.
+These are questions the documentation leaves unspecified. All use blur 0; see the observations below.
 
 - **U1. Default state and default color.** Whether a new context has no shadow: Apart with no
   shadow call. The bytes D3 gives: Apart with `setShadow(offset:blur:)` on a transparent bitmap,
@@ -120,7 +121,7 @@ Each is "Unspecified: confirm with a probe". All use blur 0.
 - **U5. Alpha of the object and the global alpha.** Overlap on a transparent bitmap with K, for: O;
   H; O under `setAlpha(0.5)`; H under `setAlpha(0.5)`. Where the shadow is alone its alpha is 0.6 if it
   ignores the object, 0.3 if it is multiplied once by 0.5, and 0.15 if by both. A fifth probe sets
-  the global alpha before the shadow, a sixth after it, to tell whether the order counts.
+  the global alpha before the shadow, compared with the fourth (after it), to tell whether the order counts.
 - **U6. Under a translucent object.** In the four probes of U5 the sample (34, 34) tells whether the
   shadow shows through. For H, if the shadow's alpha is 0.3, the pixel has alpha 0.65 when the
   object is laid over the shadow and 0.5 when the shadow is cut away beneath it.
@@ -213,7 +214,7 @@ its upper and lower edges may reach the recorded row too.
 | M7 | a horizontal line stroked with width 4 from (8, 32) to (40, 32) in a 112×64 bitmap, offset (56, 0) | 4 | alpha of column x = 80, all y, and of row y = 32, all x from 48 |
 | M8 | a 16×16 opaque image at (8, 24), 96×64 bitmap, offset (48, 0) | 4 | alpha of row y = 32, all x from 32; and the same from a filled rectangle |
 
-Questions, each "Unspecified: confirm with a probe":
+Questions answered by the measurements below:
 
 - **U20. What the blur measures.** M1 gives the width of the transition and M2 the kernel: whether the
   reach is the blur, twice or half of it, and whether the profile is that of a Gaussian (and which standard
@@ -240,9 +241,145 @@ Questions, each "Unspecified: confirm with a probe":
 - **U28. A large blur.** M1 with blurs 64, 100, 500 and 1000: whether the blur is limited to a
   maximum, from which on the rows no longer change. Alpha of row y = 32, all x from 56.
 
+## Oracle observations: zero blur
+
+All numbers here are stored premultiplied RGBA bytes, recovered by rounding each normalized
+sample times 255. K at full object opacity is [0,31,153,153], O is [255,102,0,255], and empty
+pixels are [0,0,0,0]. The observations apply to the tested bitmap format and samples.
+
+- **U1** (`u1_initial`, `u1_plain`, `u1_plain_ground`): initially the shadow sample is empty.
+  The plain overload gives [0,0,0,85] on transparent and [136,102,34,255] over G, confirming D3.
+- **U2** (`u2_left_down`, `u2_left_up`, `u2_right_down`, `u2_right_up`): only the corresponding
+  candidate center has K; the other three are empty. Positive y points up, positive x right (D6).
+- **U3–U4** (`u3_colored_*`, `u3_plain_*`, `u4_colored_*`, `u4_plain_*`): both overloads place
+  the shadow in device coordinates in every tested CTM. Under scale the sample (22,28) is the
+  shadow and (40,46) empty; under reflection (34,50) is the shadow and (34,18) empty; under
+  rotation (48,22) is the shadow and (26,36) empty. Translation gives the shadow at (44,36).
+  Before scale and after undoing scale, the same device sample (22,28) is painted. Colored
+  samples have K and plain samples black alpha 85. The simulator follows [color] and [Qsh]
+  on base-space displacement for both overloads, contrary to a user-space reading of [plain].
+- **U5–U6** (`u5_object_opaque_global_opaque`, `u5_object_half_global_opaque`,
+  `u5_object_opaque_global_half`, `u5_object_half_global_half`, `u5_alpha_before`): the
+  shadow-only alpha is respectively 153, 77, 77, 38, 38. At the overlap the bytes are O,
+  [128,58,38,166], [128,58,38,166], [64,32,28,92], [64,32,28,92]. The object and global
+  alphas both affect the shadow, and the shadow shows through the translucent object. Setting
+  global alpha before or after the shadow gives identical recorded samples for H under 0.5.
+- **U7** (`u7_coincident`, `u7_reference`): zero offset with zero blur still paints a shadow
+  beneath H: [128,58,38,166] versus [128,51,0,128] without it.
+- **U8**: the modes apply separately to shadow and object (`u8_copy` gives object alpha 128
+  in the overlap and shadow alpha 77 alone; `u8_sourceIn` gives overlap alpha 39). The three
+  samples in order object alone, overlap, shadow alone are as follows. In every case the
+  uncovered sample is G, [204,153,51,255].
+
+  | Golden | Object | Both | Shadow |
+  |---|---|---|---|
+  | `u8_normal` | 230,127,25,255 | 199,112,56,255 | 142,122,113,255 |
+  | `u8_multiply` | 204,107,25,255 | 142,81,25,255 | 142,116,51,255 |
+  | `u8_copy` | 128,51,0,128 | 128,51,0,128 | 0,15,77,77 |
+  | `u8_clear` | 0,0,0,0 | 0,0,0,0 | 0,0,0,0 |
+  | `u8_destinationOver` | 204,153,51,255 | 204,153,51,255 | 204,153,51,255 |
+  | `u8_sourceIn` | 128,51,0,128 | 39,15,0,39 | 0,15,77,77 |
+  | `u8_xor` | 102,76,25,127 | 109,69,18,127 | 142,107,36,178 |
+
+- **U9** (`u9_clip_right`, `u9_clip_before`, `u9_clip_left`, `u9_outside_bitmap`): an object
+  outside the clip or bitmap still casts K inside it. The left clip keeps O and removes the
+  shadow sample. Setting the right clip before or after the shadow gives identical samples.
+- **U10** (`u10_restore_initial`, `u10_restore_plain`, `u10_nested`, `u10_unmatched`): restore
+  returns to no shadow or to the original black alpha 85, respectively. Nested restores put
+  K at (10,48) after the first and (40,60) after the second, with (42,34) empty. Unmatched restore
+  returns and preserves K at (42,34).
+- **U11** (`u11_nil`, `u11_transparent`, `u11_plain`, `u11_nil_then_plain`,
+  `u11_nil_then_colored`): nil and transparent remove the shadow sample. Plain replaces the
+  color with black alpha 85 and uses the new offset; after nil either overload re-enables its
+  own shadow at the new offset. The old offset sample stays empty.
+- **U12** (`u12_gray`, `u12_srgb`, `u12_opaque`): gray gives [49,49,49,153], rather than
+  the approximately 38 gray byte of a direct 0.25 × 0.6 product. The tested sRGB color gives
+  K and opaque device RGB gives [0,51,255,255]. The gray conversion rule is still open.
+- **U13** (`u13_array_forward`, `u13_array_reverse`, `u13_separate_forward`,
+  `u13_separate_reverse`): both array orders and forward separate fills give O at (34,14).
+  Reverse separate fills give [102,72,153,255] there. Both array orders put all the tested
+  objects above their shadows in one call.
+- **U14** (`u14_hole`): K shows through the hole at (26,26) and lies beyond the fill at
+  (56,26); the shadow's hole at (47,26) is empty.
+- **U15** (`u15_rect`, `u15_line`, `u15_scaled_line`, `u15_crossing`): the rectangle's
+  stroked shadow is K at (40,30), empty in the middle; the line has K at (42,32). The scaled
+  line casts at (26,30), empty at (36,44), consistent with device offset. Crossing and single
+  portions of the translucent stroke both record [0,15,77,77] in the shadow.
+- **U16** (`u16_opaque`, `u16_half`): combined fill/stroke does cast a stroke shadow onto
+  the fill. At (24,24) opaque gives [102,72,153,255] and half gives [89,55,104,193]. At
+  (46,24) the shadow alone is [0,43,214,214] or [0,25,131,131], evidence of separate shadow
+  contributions in the combined draw.
+- **U17** (`u17_opaque`, `u17_enlarged`, `u17_scaled`, `u17_half_mask`, `u17_half_alpha`,
+  `u17_global`, `u17_plain`): opaque and enlarged images cast K at their expected shadow
+  centers. Scaled image casts K at (22,28) and nothing at (40,46). The half mask casts K
+  only from the opaque half. Half-alpha image gives [128,51,0,128], [128,59,38,166],
+  [0,16,77,77] at object, overlap and shadow alone. Global alpha 0.5 gives [0,15,77,77]
+  at shadow alone; plain gives black alpha 85. The one-byte green differences from U5 are real.
+- **U18** (`u18_clear`, `u18_zero_width`, `u18_empty_path`): clear removes both object and
+  displaced shadow regions over G, leaving them empty, with G at (6,50). It therefore does
+  affect the shadow region. Empty path and zero-width rectangle leave every sample empty,
+  including the adjacent pixels.
+- **U19** (`u19_layer`, `u19_separate`, `u19_clipped_layer`, `u19_inside_shadow`,
+  `u19_restored`, `u19_alpha`, `u19_scale_inside`, `u19_scale_outside`): a layer gives O at
+  (34,23) versus [102,72,153,255] in separate draws, with K at (46,24) in both. The tested
+  clip preserves the layer result. An explicit inner shadow gives K at (24,48) and its outer
+  shadow [0,19,92,92] at (46,48). Post-layer fill gives K at (26,50), confirming restoration.
+  Alpha 0.5 before the layer gives [128,51,0,128] on the object, [128,58,38,166] at overlap
+  and [0,15,77,77] at shadow alone. Both inside and outside scales give K at (22,28) and
+  empty at (40,46), supporting device-space displacement also for layers.
+
+## Oracle observations: measured blur
+
+The full arrays in the named public goldens are the measures. The following summaries describe
+them without replacing any measured point.
+
+- **U20–U21 / M1** (`m1_blur_0`, `m1_blur_1`, `m1_blur_2`, `m1_blur_3`, `m1_blur_4`,
+  `m1_blur_5`, `m1_blur_8`, `m1_blur_10`, `m1_blur_16`): all rows are mirror-symmetric
+  about x = 103.5, with a maximum of 255. Their nonzero intervals are respectively 80–127,
+  79–128, 78–129, 77–130, 76–131, 75–132, 72–135, 70–137, 64–143. At blur 4 the
+  eight intermediate left-edge bytes are 7,24,55,101,153,199,231,248. The observed reach at
+  these integer blurs equals the blur in pixels. The exact kernel and parameterization remain open.
+- **U20–U21 / M2** (`m2_impulse_2`, `m2_impulse_4`, `m2_impulse_8`): the 33×33 recorded
+  grids sum to 253, 245 and 243, with centers 41, 11 and 3. At blur 2 the middle row and
+  column have nonzero bytes 6,25,41,25,6. At blur 4 they differ: 1,3,7,9,11,9,7,3,1
+  horizontally and 1,3,6,9,11,9,6,3,1 vertically. At blur 8 both have
+  1,1,1,2,2,2,3,3,3,2,2,2,1,1,1. The quantized grids do not establish an exact
+  separable or isotropic continuous kernel; at blur 4 even the axes differ by one byte.
+- **M3** (`m3_corner_4`, `m3_corner_10`): the 64×64 corner arrays have maximum 255 and
+  sums 146712 and 146848, respectively. They record the transition in two dimensions,
+  including the corners, and do not establish an analytic corner rule.
+- **U22 / M4** (`m4_scale_4_72`, `m4_scale_8_72`): both rows exactly equal their respective
+  M1 rows at blur 4 and 8. `m4_scale_4_36` and `m4_scale_8_36` record the corresponding
+  right-edge profiles 36 pixels to the left, truncated to the recorded range. Neither blur
+  nor offset doubles under the tested CTM.
+- **U23 / M5** (`m5_plain`, `m5_colored`, `m5_half`): plateau alphas are 85,153,128;
+  plateau RGBA for K is [0,31,153,153]. At x = 76 M1 alpha is 7 and the three measured
+  alphas are 2,4,4; at x = 79 M1 alpha 101 gives 34,61,51. These are consistent with
+  scaling the filter profile by the shadow color or object alpha, to byte rounding. The
+  measurements do not distinguish the order of alpha multiplication and filtering in general.
+- **U24 / M6** (`m6_fractional_0`, `m6_fractional_4`): both rows are the corresponding
+  M1 rows shifted one pixel right, including x = 80 at blur 0, which is empty. The sampled
+  half-pixel x displacement rounds up here; the row does not resolve vertical displacement.
+- **U25 / M7** (`m7_line`): the column's nonzero bytes are
+  7,24,55,101,146,175,175,146,101,55,24,7; row peak is 175. Both profiles are consistent
+  with the measured edge smoothing of a finite-width stroke. **M8** (`m8_image`, `m8_rect`):
+  both row arrays coincide exactly, including M1's blur-4 edge bytes and peak 255.
+- **U26** (`m1_blur_negative_4`, `u26_replacement`): blur -4 gives the exact blur-0 row.
+  It replaces the old shadow, with K at the new offset and an empty old offset sample.
+  This is an observed extension beyond the documented nonnegative range (D5).
+- **U27** (`u27_nan_blur`, `u27_infinite_blur`, `u27_nan_offset`, `u27_infinite_offset`):
+  all return and record O at (18,18), transparent at (42,34) and (6,50). No process ends.
+  These samples establish no shadow at the tested points. The state of other pixels and
+  whether a previous shadow survives an invalid call remain open.
+- **U28** (`m1_blur_64`, `m1_blur_100`, `m1_blur_500`, `m1_blur_1000`): row maxima are
+  83,38,2,0; all 104 samples are 2 at blur 500 and 0 at 1000. The top-left alpha is 0,3,1,0
+  respectively. The rows change at every tested blur, so they furnish no evidence of a
+  fixed maximum through 1000.
+
 ## Probe coverage
 
-Public compile probes check both overloads. Public drawing probes record the questions U1–U28
+Both public compile goldens record `compiles: true` for the overloads named in Scope.
+Public drawing probes record the questions U1–U28
 and the measures M1–M8. Records use lower-left coordinates, with measure rows in increasing y
 and their entries in increasing x. The image source is explicitly cleared before it is painted.
 
@@ -257,6 +394,25 @@ public counterparts with different inputs. Full sources are in the protected
 ## Not probed
 
 Each is "Unspecified: confirm with a probe"; the inputs named would settle it.
+
+- U12: shadow gray conversion at gray values 0, 0.5 and 0.75 in the Apart layout.
+- U20–U21: the exact blur kernel, including fractional blur values and rounding. Repeat M1 and
+  M2 at 0.5, 2.5 and 4.5, and with several adjacent opaque pixels to distinguish rounding and
+  separability. The existing measures cover only stated samples and integer blur values.
+- U23: the order of filtering and multiplying by object alpha. Repeat M2 with a half-alpha
+  impulse and mixed adjacent opaque and half-alpha pixels, recording the full alpha grid.
+- U24: the rounding of other positive and negative fractional offsets, and of the y offset.
+  Repeat M6 at x offsets 72.25, 72.75, -72.5 (with the object moved to the right), and record
+  vertical as well as horizontal edge profiles for fractional y.
+- U25: equality of stroke and fill filters over the whole bitmap. Compare M7 against a filled
+  rectangle matching the stroked segment, recording both full alpha grids.
+- U27: whether invalid inputs replace a previous shadow and whether there is any shadow elsewhere.
+  Repeat each invalid call after setting K at (-8,30), recording the full bitmap; also test
+  negative infinity for blur and each offset component, as well as NaN and positive infinity
+  in the y component (the offset probes tested x).
+- U28: whether there is a maximum beyond the measured values. Repeat M1 at intermediate large
+  blurs and on a larger opaque rectangle so that a nonzero peak can distinguish a cap from
+  quantization to zero.
 
 - Shadows of text, gradients, shadings and patterns: Apart with each of them clipped to the object's rectangle, and
   whether the clip then hides the shadow.
