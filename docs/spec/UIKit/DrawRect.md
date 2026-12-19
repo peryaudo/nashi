@@ -304,17 +304,22 @@ D12 and D13 expressly permit unpredictable results in these cases.
   second fill, all four opacity and clearing combinations draw twice. The
   interior of the second fill is blue, and every sampled original patch
   outside it shows the green parent when nonopaque or black when opaque,
-  with either clearing setting (`repaint_pattern_*`, suffixes are clears
-  then opaque). The uniform first-drawing control with the same intervening
-  render and offset fill also shows the green parent outside the blue fill
-  (`repaint_uniform_offset_false_false`). These observations leave the
-  independent effects of fill location and intervening render unsettled.
-  Two matched comparisons await the oracle: `repaint_uniform_origin_render_false_false`
-  adds an intervening sample render to `repaint_smaller_false_false`, and
-  `repaint_uniform_offset_no_render_false_false` omits the intervening render
-  from `repaint_uniform_offset_false_false`. Each pair keeps the view, first
-  drawing, second fill and final sample points the same. The log and final
-  samples show whether rendering the first backing store changes the result.
+  with either clearing setting (the four `repaint_pattern_<clears>_<opaque>`
+  probes). For a uniform first drawing with both clearing and opacity false,
+  the matched origin and offset fill pairs establish the effect of the
+  intervening sample render. Without it, every interior sample is blue
+  (`repaint_smaller_false_false`, `repaint_uniform_offset_no_render_false_false`).
+  With it, the sample inside the second fill is blue and every outside
+  sample shows the green parent (`repaint_uniform_origin_render_false_false`,
+  `repaint_uniform_offset_false_false`). Each of the four records two calls
+  with the whole bounds, and the sample renders add no further calls.
+  Thus the difference is associated with intervening rendering in both of
+  these uniform-first-drawing cases. Whether a nonuniform first drawing
+  has the same outcome without intervening rendering remains open.
+  The four `repaint_pattern_no_render_<clears>_<opaque>` probes omit only the
+  intermediate sample render from the corresponding four-patch cases,
+  preserving the first and second drawings and final sample points. Their
+  retention results await the oracle.
 - Q38. With clearing false the empty partial redraw retains the first magenta
   fill everywhere sampled; with clearing true all sampled points show parent
   green, and render adds a third call after the two display calls
