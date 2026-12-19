@@ -4,6 +4,12 @@ import Foundation
 import XCTest
 
 final class PathCoreTests: FrameworkTestCase {
+    func testBitmapPathCoverage() throws {
+        let target = try frameworks()
+        let programs = URL(fileURLWithPath: #filePath).deletingLastPathComponent().appendingPathComponent("Programs")
+        try expectChecks(11, of: target.program("BitmapPathCoverage", in: programs))
+    }
+
     func testPathArithmetic() throws {
         let target = try frameworks()
         let work = try target.fresh("path-core")

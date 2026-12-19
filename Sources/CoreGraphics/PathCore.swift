@@ -82,7 +82,9 @@ struct PathCore {
         return path
     }
 
-    static func roundedRectangle(_ rect: CGRect, radiusX: CGFloat, radiusY: CGFloat) -> PathCore {
+    static func roundedRectangle(_ rect: CGRect, radiusX: CGFloat, radiusY: CGFloat,
+                                 allowingNonfiniteRadii: Bool = false) -> PathCore {
+        precondition(allowingNonfiniteRadii || (radiusX.isFinite && radiusY.isFinite))
         let rx = radiusX.isNaN ? radiusX : min(max(0, radiusX), rect.width / 2)
         let ry = radiusY.isNaN ? radiusY : min(max(0, radiusY), rect.height / 2)
         if rx <= 0 || ry <= 0 { return rectangle(rect) }
@@ -93,7 +95,7 @@ struct PathCore {
             (CGPoint(x: rect.minX + rx, y: rect.maxY - ry), CGFloat.pi / 2),
             (CGPoint(x: rect.minX + rx, y: rect.minY + ry), CGFloat.pi)
         ] {
-            path.addArc(center: center, radiusX: rx, radiusY: ry, start: start, sweep: .pi / 2)
+            path.addArc(center: center, radiusX: rx, radiusY: ry, start: start, sweep: .pi / 2, allowingNonfiniteGeometry: allowingNonfiniteRadii)
         }
         path.elements.append(.close)
         return path
@@ -102,7 +104,8 @@ struct PathCore {
     // A signed sweep of at most one revolution, split into cubic Béziers of
     // at most a quarter turn. The tangent factor is 4/3 tan(sweep/4).
     mutating func addArc(center: CGPoint, radiusX: CGFloat, radiusY: CGFloat,
-                         start: CGFloat, sweep: CGFloat) {
+                         start: CGFloat, sweep: CGFloat, allowingNonfiniteGeometry: Bool = false) {
+        precondition(allowingNonfiniteGeometry || (center.x.isFinite && center.y.isFinite && radiusX.isFinite && radiusY.isFinite))
         precondition(start.isFinite && sweep.isFinite && abs(sweep) <= 2 * .pi)
         precondition(!(radiusX < 0) && !(radiusY < 0))
         func direction(_ angle: CGFloat) -> CGPoint {
@@ -202,11 +205,11 @@ struct PathCore {
         return result
     }
 
-    func flattened(tolerance: CGFloat) -> [Polyline] {
+    func flattened(tolerance: CGFloat, near region: CGRect? = nil) -> [Polyline] {
         precondition(tolerance.isFinite && tolerance > 0)
         return subpaths.map { subpath in
             var points = [subpath.start]
-            for curve in subpath.curves { curve.flatten(tolerance: tolerance, into: &points) }
+            for curve in subpath.curves { curve.flatten(tolerance: tolerance, near: region, into: &points) }
             return Polyline(points: points, closed: subpath.closed)
         }
     }
@@ -285,8 +288,17 @@ private struct Bezier {
 
     // The distance of every control point to the chord bounds the distance
     // of the entire Bézier to that segment, by convexity.
-    func flatten(tolerance: CGFloat, into output: inout [CGPoint]) {
+    func flatten(tolerance: CGFloat, near region: CGRect?, into output: inout [CGPoint]) {
         let a = points[0], b = points.last!
+        // A curve whose control hull is outside one side of the region can
+        // be replaced by its chord without changing winding inside it.
+        if let region, points.allSatisfy({ $0.x < region.minX }) ||
+            points.allSatisfy({ $0.x > region.maxX }) ||
+            points.allSatisfy({ $0.y < region.minY }) ||
+            points.allSatisfy({ $0.y > region.maxY }) {
+            output.append(b)
+            return
+        }
         var offsets = points.map { CGPoint(x: $0.x - a.x, y: $0.y - a.y) }
         var scale: CGFloat = 1
         if offsets.contains(where: { !$0.x.isFinite || !$0.y.isFinite }) {
@@ -310,7 +322,7 @@ private struct Bezier {
         for part in [left, right] {
             // Stop if subdivision can no longer change floating-point coordinates.
             if part.points == points { output.append(part.points.last!) }
-            else { part.flatten(tolerance: tolerance, into: &output) }
+            else { part.flatten(tolerance: tolerance, near: region, into: &output) }
         }
     }
 

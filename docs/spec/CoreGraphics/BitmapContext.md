@@ -409,9 +409,15 @@ rasterizer selected in ADR-0252, with pixman compositing. The current path is
 stored in device coordinates and the saved graphics state carries the clip mask.
 The U22 intersection observations are satisfied by multiplying the masks; U23–U27
 use the existing counterclockwise shapes, independent rounded radius clamps and
-implicit subpath closure. The fill and clip calls consume the current path. For the shape constructors,
-path equality and agreeing hashes follow the same-construction comparisons in
-the CGPath memo, U54. The separate EdgeCoverage memo describes the remaining questions about fractional
+implicit subpath closure. The fill and clip calls consume the current path.
+For the shape constructors, path equality and agreeing hashes follow the
+same-construction comparisons in the CGPath memo, U54. Large finite outlines
+are flattened near each raster tile and clipped as oriented contours before
+fixed-point conversion when they exceed FreeType’s outline range. This preserves
+the winding rule without restricting the stored path geometry. Finite rectangle
+clips apply the device-space bounding rectangle rule before raster clipping,
+including when the input extends outside the bitmap.
+The separate EdgeCoverage memo describes the remaining questions about fractional
 rasterization and edge quantization.
 
 ### Additional path and clipping oracle answers
@@ -445,27 +451,17 @@ rasterization and edge quantization.
   path afterward and opaque interior pixels. A singular CTM applied after
   path construction does not suppress the existing device-space path fill.
 
-Unspecified, awaiting the oracle:
-
-- `path_construction_singular_ctm` first scales a fresh context by (0, 1).
-  It constructs a rectangle, ellipse and prebuilt immutable path in separate
-  current paths, recording `isPathEmpty` for each. It also records emptiness
-  after a move and after a subsequent line. This distinguishes rejecting a
-  shape from retaining a collapsed path or individual points.
-- `clip_singular_ctm` compares clipping after adding a rectangle as a path
-  and clipping directly to the same rectangle under a singular CTM.
-  It records emptiness, clip bounds and their null flags before and after
-  clipping, and samples a full finite-rectangle fill and a fill of
-  `CGRect.infinite`. The latter tests whether the infinite-rectangle case
-  paints through a clip even with a singular CTM. Bounds are recorded again
-  after restoring the graphics state, with full-fill samples as a control.
-  The documented CTM property is read-only [ctm]. Each public CTM-changing
-  operation multiplies the current transform, which cannot increase the rank
-  of a singular matrix [Qaff]. Restoring a saved invertible CTM also restores
-  its clip [gs]. Thus a full fill with an invertible CTM while retaining the
-  clip established under a singular CTM cannot be arranged by these public
-  operations. The bounds and fills under the singular CTM test the clip
-  without restoring it, and the restored-state fill checks the control.
+- `path_construction_singular_ctm` records a nonempty current path for each
+  rectangle, ellipse, prebuilt path, move and line under a zero horizontal
+  scale. The collapsed geometry is retained in the current path.
+- `clip_singular_ctm` records [0, 0, 64, 64] before either clip operation
+  under the same singular CTM. Both operations consume the path and return
+  the nonnull bounds [0, 16, 0, 32], consistent with reporting device-space
+  bounds when the CTM cannot be inverted. The samples after both finite and
+  infinite rectangle fills are transparent. Restoring the saved graphics
+  state restores the original clip bounds and makes the subsequent full
+  rectangle fill opaque. The recorded transparent fills do not establish
+  the coverage of a singular clip independently of the singular CTM.
 
 ### Additional public oracle answers
 

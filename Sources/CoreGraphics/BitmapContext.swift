@@ -92,7 +92,8 @@ public final class CGContext: Hashable {
     public var ctm: CGAffineTransform { state.transform }
     private var deviceBounds: CGRect { CGRect(x: 0, y: 0, width: width, height: height) }
     public var boundingBoxOfClipPath: CGRect {
-        (state.clipBounds ?? deviceBounds).applying(ctm.inverted())
+        let bounds = state.clipBounds ?? deviceBounds
+        return transformDeterminant == 0 ? bounds : bounds.applying(ctm.inverted())
     }
     public var isPathEmpty: Bool { path.elements.isEmpty }
 
@@ -142,23 +143,27 @@ public final class CGContext: Hashable {
     public func fill(_ rects: [CGRect]) { drawRectangles(rects, clear: false) }
     public func clear(_ rect: CGRect) { drawRectangles([rect], clear: true) }
 
+    private var finiteTransform: Bool {
+        [ctm.a, ctm.b, ctm.c, ctm.d, ctm.tx, ctm.ty].allSatisfy { $0.isFinite }
+    }
+    private var transformDeterminant: CGFloat { (-ctm.b * ctm.c).addingProduct(ctm.a, ctm.d) }
     private var validTransform: Bool {
-        let determinant = ctm.a * ctm.d - ctm.b * ctm.c
-        return determinant.isFinite && determinant != 0 && ctm.tx.isFinite && ctm.ty.isFinite
+        finiteTransform && transformDeterminant.isFinite && transformDeterminant != 0
     }
 
-    private func rectangles(_ rects: [CGRect]) -> PathCore {
-        guard validTransform else { return PathCore() }
-        let viewport = deviceBounds.applying(ctm.inverted())
+    private func rectangles(_ rects: [CGRect], clippedToViewport: Bool = true) -> PathCore {
+        guard clippedToViewport ? validTransform : finiteTransform else { return PathCore() }
+        let viewport = validTransform ? deviceBounds.applying(ctm.inverted()) : deviceBounds
         var result = PathCore()
         for rect in rects {
-            if rect.isInfinite {
-                return PathCore.rectangle(deviceBounds)
-            }
+            if rect.isInfinite && validTransform { return PathCore.rectangle(deviceBounds) }
             guard rect.origin.x.isFinite, rect.origin.y.isFinite,
                   !rect.size.width.isNaN, !rect.size.height.isNaN,
                   rect.size.width != -.infinity, rect.size.height != -.infinity else { continue }
-            let visible = rect.intersection(viewport)
+            // Infinite extents need a finite outline for rasterization. Finite
+            // input geometry is retained for the clip's reported bounds.
+            let visible = clippedToViewport || !rect.size.width.isFinite || !rect.size.height.isFinite
+                ? rect.intersection(viewport) : rect
             guard !visible.isEmpty else { continue }
             result.elements += PathCore.rectangle(visible).applying(ctm).elements
         }
@@ -279,7 +284,7 @@ public final class CGContext: Hashable {
     public func clip(to rects: [CGRect]) {
         beginPath()
         guard !rects.isEmpty else { return }
-        intersectClip(rectangles(rects), rule: .winding)
+        intersectClip(rectangles(rects, clippedToViewport: false), rule: .winding)
     }
 
     public func beginTransparencyLayer(auxiliaryInfo: CFDictionary?) {
@@ -340,7 +345,6 @@ public final class CGContext: Hashable {
         }
         state.clip = mask
         state.clipBounds = (state.clipBounds ?? deviceBounds).intersection(finiteShape.controlBounds)
-
     }
     public func resetClip() { state.clip = nil; state.clipBounds = nil }
     public func beginPath() { path = PathCore() }
@@ -361,7 +365,7 @@ public final class CGContext: Hashable {
     }
     public func addEllipse(in rect: CGRect) { addPath(CGPath(ellipseIn: rect, transform: nil)) }
     public func addPath(_ path: CGPath) {
-        guard validTransform else { return }
+        guard finiteTransform else { return }
         self.path.elements += path.core.applying(ctm).elements
     }
     public func closePath() {
@@ -400,7 +404,7 @@ public class CGPath: Hashable {
 
     fileprivate func addRounded(_ rect: CGRect, width: CGFloat, height: CGFloat, transform: CGAffineTransform) {
         append(rect, transform: transform) {
-            PathCore.roundedRectangle($0, radiusX: width, radiusY: height)
+            PathCore.roundedRectangle($0, radiusX: width, radiusY: height, allowingNonfiniteRadii: true)
         }
     }
 
