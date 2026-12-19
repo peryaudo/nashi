@@ -1387,3 +1387,28 @@ The new public goldens record these demand and failure states.
   at 1070. `debounce_failure_then_cancel_pending` cancels the waiting repeating
   action at 1020 and delivers only the failure at 1020. Neither cancellation after
   upstream failure cancels the upstream subscription or the scheduled completion.
+
+### Pending throttle deadline observations
+
+For the `latest: false` cases above, the request occurs before the retained
+element's interval ends. The following public probes distinguish expiry on
+request at the interval boundary from expiry strictly after the boundary.
+Each requests one element and advances to 2000 with no further sends.
+
+- `throttle_initial_first_request_{at,after}_deadline`: the downstream
+  requests nothing initially, upstream sends 1 at 1000, and the downstream
+  requests at 1050 or 1051.
+- `throttle_exhausted_inside_first_request_{at,after}_deadline`: delivery
+  of 1 at 1000 exhausts demand; 2 arrives at 1010, within the interval
+  ending at 1050. Request at 1050 or 1051.
+- `throttle_exhausted_outside_first_request_{at,after}_deadline`: delivery
+  of 1 at 1000 exhausts demand; 2 arrives at 1100 after the preceding
+  interval, with the new interval ending at 1150. Request at 1150 or 1151.
+
+The ordered logs record the scheduler's calls, arguments and execution
+times, as well as downstream deliveries. The open answer in each case is
+whether the request discards the retained element or schedules its delivery.
+The additional `throttle_exhausted_inside_first_request_after_arrival_interval`
+probe requests at 1070, after both the preceding emission's interval and
+50 ticks from the retained element's arrival, to distinguish those expiry
+anchors.
