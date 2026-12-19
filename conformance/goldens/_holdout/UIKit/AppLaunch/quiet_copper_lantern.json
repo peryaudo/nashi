@@ -1,0 +1,38 @@
+{
+  "probe": "UIKit/AppLaunch/quiet_copper_lantern",
+  "records": [
+    {
+      "key": "loaded",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "sameView",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "attached",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "parented",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "subviewCount",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "frame",
+      "kind": "geometry",
+      "value": [11.0, 3.0, 67.0, 29.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a5ad54661ca5d775be4e21ac2a2d752c3d5f11ab26a48fd19871a7361bcd8a52"
+}

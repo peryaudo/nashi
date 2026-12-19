@@ -1,0 +1,28 @@
+{
+  "probe": "UIKit/AppLaunch/root_replacement_hidden",
+  "records": [
+    {
+      "key": "firstLoaded",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "replacementLoaded",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "isReplacement",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "subviewCount",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5c524b873e7e702fe4f3200ca2e9830f949703758a4332b7ff7f0b984d06e087"
+}

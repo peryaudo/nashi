@@ -1,0 +1,38 @@
+{
+  "probe": "UIKit/AppLaunch/root_assignment_preloaded",
+  "records": [
+    {
+      "key": "loaded",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "sameView",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "attached",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "parented",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "subviewCount",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "frame",
+      "kind": "geometry",
+      "value": [4.0, 8.0, 38.0, 52.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "290f9d7ddfbfa5ab9b5cf83c49e1fd23bf0e38d52b4076a714b5fd6e18b8c47f"
+}
