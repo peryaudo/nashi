@@ -5,12 +5,596 @@
       "name": "CATransform3D",
       "kind": "struct",
       "declaration": "struct CATransform3D",
-      "availability": {},
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/quartzcore/catransform3d",
       "area": "QuartzCore/CATransform3D",
-      "membersTranscribed": false,
-      "compileProbe": null
+      "compileProbe": "QuartzCore/CATransform3D/compile_type_CATransform3D"
+    },
+    {
+      "name": "CATransform3D:BitwiseCopyable",
+      "kind": "conformance",
+      "declaration": "extension CATransform3D : BitwiseCopyable",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/quartzcore/catransform3d",
+      "area": "QuartzCore/CATransform3D",
+      "compileProbe": "QuartzCore/CATransform3D/compile_CATransform3D_conforms_BitwiseCopyable"
+    },
+    {
+      "name": "CATransform3D:Sendable",
+      "kind": "conformance",
+      "declaration": "extension CATransform3D : Sendable",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/quartzcore/catransform3d",
+      "area": "QuartzCore/CATransform3D",
+      "compileProbe": "QuartzCore/CATransform3D/compile_CATransform3D_conforms_Sendable"
+    },
+    {
+      "name": "CATransform3D.init()",
+      "kind": "init",
+      "declaration": "init()",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/quartzcore/catransform3d/init()",
+      "area": "QuartzCore/CATransform3D",
+      "compileProbe": "QuartzCore/CATransform3D/compile_CATransform3D_init"
+    },
+    {
+      "name": "CATransform3D.init(m11:m12:m13:m14:m21:m22:m23:m24:m31:m32:m33:m34:m41:m42:m43:m44:)",
+      "kind": "init",
+      "declaration": "init(m11: CGFloat, m12: CGFloat, m13: CGFloat, m14: CGFloat, m21: CGFloat, m22: CGFloat, m23: CGFloat, m24: CGFloat, m31: CGFloat, m32: CGFloat, m33: CGFloat, m34: CGFloat, m41: CGFloat, m42: CGFloat, m43: CGFloat, m44: CGFloat)",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/quartzcore/catransform3d/init(m11:m12:m13:m14:m21:m22:m23:m24:m31:m32:m33:m34:m41:m42:m43:m44:)",
+      "area": "QuartzCore/CATransform3D",
+      "compileProbe": "QuartzCore/CATransform3D/compile_CATransform3D_init_memberwise"
+    },
+    {
+      "name": "CATransform3D.m11",
+      "kind": "property",
+      "declaration": "var m11: CGFloat",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/quartzcore/catransform3d/m11",
+      "area": "QuartzCore/CATransform3D",
+      "compileProbe": "QuartzCore/CATransform3D/compile_CATransform3D_m11"
+    },
+    {
+      "name": "CATransform3D.m12",
+      "kind": "property",
+      "declaration": "var m12: CGFloat",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/quartzcore/catransform3d/m12",
+      "area": "QuartzCore/CATransform3D",
+      "compileProbe": "QuartzCore/CATransform3D/compile_CATransform3D_m12"
+    },
+    {
+      "name": "CATransform3D.m13",
+      "kind": "property",
+      "declaration": "var m13: CGFloat",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/quartzcore/catransform3d/m13",
+      "area": "QuartzCore/CATransform3D",
+      "compileProbe": "QuartzCore/CATransform3D/compile_CATransform3D_m13"
+    },
+    {
+      "name": "CATransform3D.m14",
+      "kind": "property",
+      "declaration": "var m14: CGFloat",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/quartzcore/catransform3d/m14",
+      "area": "QuartzCore/CATransform3D",
+      "compileProbe": "QuartzCore/CATransform3D/compile_CATransform3D_m14"
+    },
+    {
+      "name": "CATransform3D.m21",
+      "kind": "property",
+      "declaration": "var m21: CGFloat",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/quartzcore/catransform3d/m21",
+      "area": "QuartzCore/CATransform3D",
+      "compileProbe": "QuartzCore/CATransform3D/compile_CATransform3D_m21"
+    },
+    {
+      "name": "CATransform3D.m22",
+      "kind": "property",
+      "declaration": "var m22: CGFloat",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/quartzcore/catransform3d/m22",
+      "area": "QuartzCore/CATransform3D",
+      "compileProbe": "QuartzCore/CATransform3D/compile_CATransform3D_m22"
+    },
+    {
+      "name": "CATransform3D.m23",
+      "kind": "property",
+      "declaration": "var m23: CGFloat",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/quartzcore/catransform3d/m23",
+      "area": "QuartzCore/CATransform3D",
+      "compileProbe": "QuartzCore/CATransform3D/compile_CATransform3D_m23"
+    },
+    {
+      "name": "CATransform3D.m24",
+      "kind": "property",
+      "declaration": "var m24: CGFloat",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/quartzcore/catransform3d/m24",
+      "area": "QuartzCore/CATransform3D",
+      "compileProbe": "QuartzCore/CATransform3D/compile_CATransform3D_m24"
+    },
+    {
+      "name": "CATransform3D.m31",
+      "kind": "property",
+      "declaration": "var m31: CGFloat",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/quartzcore/catransform3d/m31",
+      "area": "QuartzCore/CATransform3D",
+      "compileProbe": "QuartzCore/CATransform3D/compile_CATransform3D_m31"
+    },
+    {
+      "name": "CATransform3D.m32",
+      "kind": "property",
+      "declaration": "var m32: CGFloat",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/quartzcore/catransform3d/m32",
+      "area": "QuartzCore/CATransform3D",
+      "compileProbe": "QuartzCore/CATransform3D/compile_CATransform3D_m32"
+    },
+    {
+      "name": "CATransform3D.m33",
+      "kind": "property",
+      "declaration": "var m33: CGFloat",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/quartzcore/catransform3d/m33",
+      "area": "QuartzCore/CATransform3D",
+      "compileProbe": "QuartzCore/CATransform3D/compile_CATransform3D_m33"
+    },
+    {
+      "name": "CATransform3D.m34",
+      "kind": "property",
+      "declaration": "var m34: CGFloat",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/quartzcore/catransform3d/m34",
+      "area": "QuartzCore/CATransform3D",
+      "compileProbe": "QuartzCore/CATransform3D/compile_CATransform3D_m34"
+    },
+    {
+      "name": "CATransform3D.m41",
+      "kind": "property",
+      "declaration": "var m41: CGFloat",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/quartzcore/catransform3d/m41",
+      "area": "QuartzCore/CATransform3D",
+      "compileProbe": "QuartzCore/CATransform3D/compile_CATransform3D_m41"
+    },
+    {
+      "name": "CATransform3D.m42",
+      "kind": "property",
+      "declaration": "var m42: CGFloat",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/quartzcore/catransform3d/m42",
+      "area": "QuartzCore/CATransform3D",
+      "compileProbe": "QuartzCore/CATransform3D/compile_CATransform3D_m42"
+    },
+    {
+      "name": "CATransform3D.m43",
+      "kind": "property",
+      "declaration": "var m43: CGFloat",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/quartzcore/catransform3d/m43",
+      "area": "QuartzCore/CATransform3D",
+      "compileProbe": "QuartzCore/CATransform3D/compile_CATransform3D_m43"
+    },
+    {
+      "name": "CATransform3D.m44",
+      "kind": "property",
+      "declaration": "var m44: CGFloat",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/quartzcore/catransform3d/m44",
+      "area": "QuartzCore/CATransform3D",
+      "compileProbe": "QuartzCore/CATransform3D/compile_CATransform3D_m44"
+    },
+    {
+      "name": "CATransform3DIdentity",
+      "kind": "property",
+      "declaration": "let CATransform3DIdentity: CATransform3D",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/quartzcore/catransform3didentity",
+      "area": "QuartzCore/CATransform3D",
+      "compileProbe": "QuartzCore/CATransform3D/compile_CATransform3DIdentity"
+    },
+    {
+      "name": "CATransform3DMakeTranslation(_:_:_:)",
+      "kind": "function",
+      "declaration": "func CATransform3DMakeTranslation(_ tx: CGFloat, _ ty: CGFloat, _ tz: CGFloat) -> CATransform3D",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/quartzcore/catransform3dmaketranslation(_:_:_:)",
+      "area": "QuartzCore/CATransform3D",
+      "compileProbe": "QuartzCore/CATransform3D/compile_CATransform3DMakeTranslation"
+    },
+    {
+      "name": "CATransform3DMakeScale(_:_:_:)",
+      "kind": "function",
+      "declaration": "func CATransform3DMakeScale(_ sx: CGFloat, _ sy: CGFloat, _ sz: CGFloat) -> CATransform3D",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/quartzcore/catransform3dmakescale(_:_:_:)",
+      "area": "QuartzCore/CATransform3D",
+      "compileProbe": "QuartzCore/CATransform3D/compile_CATransform3DMakeScale"
+    },
+    {
+      "name": "CATransform3DMakeRotation(_:_:_:_:)",
+      "kind": "function",
+      "declaration": "func CATransform3DMakeRotation(_ angle: CGFloat, _ x: CGFloat, _ y: CGFloat, _ z: CGFloat) -> CATransform3D",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/quartzcore/catransform3dmakerotation(_:_:_:_:)",
+      "area": "QuartzCore/CATransform3D",
+      "compileProbe": "QuartzCore/CATransform3D/compile_CATransform3DMakeRotation"
+    },
+    {
+      "name": "CATransform3DTranslate(_:_:_:_:)",
+      "kind": "function",
+      "declaration": "func CATransform3DTranslate(_ t: CATransform3D, _ tx: CGFloat, _ ty: CGFloat, _ tz: CGFloat) -> CATransform3D",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/quartzcore/catransform3dtranslate(_:_:_:_:)",
+      "area": "QuartzCore/CATransform3D",
+      "compileProbe": "QuartzCore/CATransform3D/compile_CATransform3DTranslate"
+    },
+    {
+      "name": "CATransform3DScale(_:_:_:_:)",
+      "kind": "function",
+      "declaration": "func CATransform3DScale(_ t: CATransform3D, _ sx: CGFloat, _ sy: CGFloat, _ sz: CGFloat) -> CATransform3D",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/quartzcore/catransform3dscale(_:_:_:_:)",
+      "area": "QuartzCore/CATransform3D",
+      "compileProbe": "QuartzCore/CATransform3D/compile_CATransform3DScale"
+    },
+    {
+      "name": "CATransform3DRotate(_:_:_:_:_:)",
+      "kind": "function",
+      "declaration": "func CATransform3DRotate(_ t: CATransform3D, _ angle: CGFloat, _ x: CGFloat, _ y: CGFloat, _ z: CGFloat) -> CATransform3D",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/quartzcore/catransform3drotate(_:_:_:_:_:)",
+      "area": "QuartzCore/CATransform3D",
+      "compileProbe": "QuartzCore/CATransform3D/compile_CATransform3DRotate"
+    },
+    {
+      "name": "CATransform3DConcat(_:_:)",
+      "kind": "function",
+      "declaration": "func CATransform3DConcat(_ a: CATransform3D, _ b: CATransform3D) -> CATransform3D",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/quartzcore/catransform3dconcat(_:_:)",
+      "area": "QuartzCore/CATransform3D",
+      "compileProbe": "QuartzCore/CATransform3D/compile_CATransform3DConcat"
+    },
+    {
+      "name": "CATransform3DInvert(_:)",
+      "kind": "function",
+      "declaration": "func CATransform3DInvert(_ t: CATransform3D) -> CATransform3D",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/quartzcore/catransform3dinvert(_:)",
+      "area": "QuartzCore/CATransform3D",
+      "compileProbe": "QuartzCore/CATransform3D/compile_CATransform3DInvert"
+    },
+    {
+      "name": "CATransform3DIsIdentity(_:)",
+      "kind": "function",
+      "declaration": "func CATransform3DIsIdentity(_ t: CATransform3D) -> Bool",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/quartzcore/catransform3disidentity(_:)",
+      "area": "QuartzCore/CATransform3D",
+      "compileProbe": "QuartzCore/CATransform3D/compile_CATransform3DIsIdentity"
+    },
+    {
+      "name": "CATransform3DEqualToTransform(_:_:)",
+      "kind": "function",
+      "declaration": "func CATransform3DEqualToTransform(_ a: CATransform3D, _ b: CATransform3D) -> Bool",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/quartzcore/catransform3dequaltotransform(_:_:)",
+      "area": "QuartzCore/CATransform3D",
+      "compileProbe": "QuartzCore/CATransform3D/compile_CATransform3DEqualToTransform"
+    },
+    {
+      "name": "CATransform3DIsAffine(_:)",
+      "kind": "function",
+      "declaration": "func CATransform3DIsAffine(_ t: CATransform3D) -> Bool",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/quartzcore/catransform3disaffine(_:)",
+      "area": "QuartzCore/CATransform3D",
+      "compileProbe": "QuartzCore/CATransform3D/compile_CATransform3DIsAffine"
+    },
+    {
+      "name": "CATransform3DMakeAffineTransform(_:)",
+      "kind": "function",
+      "declaration": "func CATransform3DMakeAffineTransform(_ m: CGAffineTransform) -> CATransform3D",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/quartzcore/catransform3dmakeaffinetransform(_:)",
+      "area": "QuartzCore/CATransform3D",
+      "compileProbe": "QuartzCore/CATransform3D/compile_CATransform3DMakeAffineTransform"
+    },
+    {
+      "name": "CATransform3DGetAffineTransform(_:)",
+      "kind": "function",
+      "declaration": "func CATransform3DGetAffineTransform(_ t: CATransform3D) -> CGAffineTransform",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/quartzcore/catransform3dgetaffinetransform(_:)",
+      "area": "QuartzCore/CATransform3D",
+      "compileProbe": "QuartzCore/CATransform3D/compile_CATransform3DGetAffineTransform"
     },
     {
       "name": "CALayer",
