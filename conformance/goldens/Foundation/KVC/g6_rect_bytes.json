@@ -1,0 +1,38 @@
+{
+  "probe": "Foundation/KVC/g6_rect_bytes",
+  "records": [
+    {
+      "key": "is_value",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "objc_type",
+      "kind": "value",
+      "value": "{CGRect={CGPoint=dd}{CGSize=dd}}"
+    },
+    {
+      "key": "x",
+      "kind": "value",
+      "value": -5.5
+    },
+    {
+      "key": "y",
+      "kind": "value",
+      "value": 2.25
+    },
+    {
+      "key": "width",
+      "kind": "value",
+      "value": 13.75
+    },
+    {
+      "key": "height",
+      "kind": "value",
+      "value": 9.5
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "377a1fb2a0456a49378e3fced5a7c971d22beee41062beffba4cbdaeb55f9eac"
+}

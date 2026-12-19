@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/KVC/g6_size_bytes",
+  "records": [
+    {
+      "key": "is_value",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "objc_type",
+      "kind": "value",
+      "value": "{CGSize=dd}"
+    },
+    {
+      "key": "width",
+      "kind": "value",
+      "value": 3.5
+    },
+    {
+      "key": "height",
+      "kind": "value",
+      "value": 11.25
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ed1edac465591bfe2a4b76f051ad82a0c0042946be18db300d060a483407ce62"
+}

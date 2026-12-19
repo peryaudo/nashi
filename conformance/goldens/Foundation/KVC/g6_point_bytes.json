@@ -1,0 +1,28 @@
+{
+  "probe": "Foundation/KVC/g6_point_bytes",
+  "records": [
+    {
+      "key": "is_value",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "objc_type",
+      "kind": "value",
+      "value": "{CGPoint=dd}"
+    },
+    {
+      "key": "x",
+      "kind": "value",
+      "value": -2.5
+    },
+    {
+      "key": "y",
+      "kind": "value",
+      "value": 7.25
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a47dbe9fd3b806e9fbaadab4dbf5758e6a0c774b34dd8b72a007990c00c49ff4"
+}
