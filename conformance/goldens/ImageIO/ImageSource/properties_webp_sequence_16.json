@@ -1,0 +1,63 @@
+{
+  "probe": "ImageIO/ImageSource/properties_webp_sequence_16",
+  "records": [
+    {
+      "key": "created",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "container",
+      "kind": "value",
+      "value": {
+        "FileSize": 284,
+        "{WebP}": {
+          "CanvasPixelHeight": 32,
+          "CanvasPixelWidth": 48,
+          "FrameInfo": [
+            {
+              "DelayTime": 0.016,
+              "UnclampedDelayTime": 0.016
+            },
+            {
+              "DelayTime": 0.11,
+              "UnclampedDelayTime": 0.11
+            }
+          ],
+          "LoopCount": 3
+        }
+      }
+    },
+    {
+      "key": "frame_0",
+      "kind": "value",
+      "value": {
+        "ColorModel": "RGB",
+        "Depth": 8,
+        "PixelHeight": 32,
+        "PixelWidth": 48,
+        "{WebP}": {
+          "DelayTime": 0.016,
+          "UnclampedDelayTime": 0.016
+        }
+      }
+    },
+    {
+      "key": "frame_1",
+      "kind": "value",
+      "value": {
+        "ColorModel": "RGB",
+        "Depth": 8,
+        "PixelHeight": 32,
+        "PixelWidth": 48,
+        "{WebP}": {
+          "DelayTime": 0.11,
+          "UnclampedDelayTime": 0.11
+        }
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e5a6c30b38e1f2441ff4aa132678caa8ad4571e7859fb7e806ebe37fa4a65d2c"
+}
