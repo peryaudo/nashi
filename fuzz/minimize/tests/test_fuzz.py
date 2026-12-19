@@ -621,6 +621,23 @@ class FuzzRun(SidesCase):
         self.assertGreater(left[0][0]["diffs"], 0)
         self.assertEqual(left[0], left[1])
 
+    def test_every_part_of_a_batch_is_run_on_linux_before_the_simulator_is_asked(self):
+        steps = []
+
+        class Noting(fuzzlib.Sides):
+            def linux(self, name, cases=None, seeds=None):
+                steps.append(("linux", seeds))
+                return super().linux(name, cases, seeds)
+
+            def simulator(self, cases):
+                steps.append(("simulator", len(cases)))
+                return super().simulator(cases)
+
+        self.mode("conform", "large-result")
+        sides = Noting(self.root, "Model", self.work, conform=self.sides.conform, oracle=self.sides.oracle)
+        self.assertEqual(len(sides.both("0-1000", seeds=(0, 1000))), 1000)
+        self.assertEqual(steps, [("linux", (0, 1000)), ("linux", (0, 500)), ("linux", (500, 500)), ("simulator", 500), ("simulator", 500)])
+
     def test_a_failed_batch_fails_the_run_and_keeps_the_batches_before_it(self):
         class Failing(fuzzlib.Sides):
             def simulator(self, cases):

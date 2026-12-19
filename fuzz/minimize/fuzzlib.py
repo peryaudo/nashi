@@ -42,8 +42,9 @@ MAX_FILE = 16 * 1024 * 1024
 MAX_SEED = 2 ** 62
 MAX_ROUNDS = 64
 ORACLE_TIMEOUT = 7200
-# Batches of a fuzz run under way at once: one on Linux, the others waiting for the simulator.
-BATCHES_AT_ONCE = 4
+# Batches of a fuzz run under way at once: one on Linux, the others waiting for the simulator. A
+# job of an area can hold the simulator for minutes, in which Linux gets this far ahead.
+BATCHES_AT_ONCE = 12
 EXIT_SAME, EXIT_DIFFS, EXIT_UNUSABLE, EXIT_FAILED, EXIT_UNREACHABLE = 0, 1, 2, 4, 6
 # What a case can be on one side: recorded, or the status with which it ended the host.
 OK = "ok"
@@ -371,7 +372,8 @@ class Sides:
         """The findings of one batch, halving seed ranges whose Linux result is too large. A range
         as large as one that was too large in an earlier batch is halved without being run."""
         found, refused = [], []
-        for part, linux in self.linux_parts(name, cases, seeds, self.too_large, refused):
+        # Every part is run on Linux first, so that none waits there for the simulator's turn.
+        for part, linux in list(self.linux_parts(name, cases, seeds, self.too_large, refused)):
             found += judge(part, linux, self.simulator(part))
         if refused:
             with self.lock:
