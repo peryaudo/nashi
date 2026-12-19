@@ -1,0 +1,41 @@
+{
+  "probe": "UIKit/DrawRect/geometry_left_size",
+  "records": [
+    {
+      "key": "first",
+      "kind": "value",
+      "value": [
+        [0.0, 0.0, 60.0, 40.0]
+      ]
+    },
+    {
+      "key": "before",
+      "kind": "value",
+      "value": [
+        [0.0, 0.0, 60.0, 40.0]
+      ]
+    },
+    {
+      "key": "marked",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "calls",
+      "kind": "value",
+      "value": [
+        [0.0, 0.0, 60.0, 40.0]
+      ]
+    },
+    {
+      "key": "contexts",
+      "kind": "value",
+      "value": [
+        [1.0, 0.0, 0.0, -1.0, 0.0, 40.0, 0.0, 0.0, 60.0, 40.0, 0.0, 0.0, 0.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8842dc48af2db864c9142408aabf9187a82671acd32a62b1ddd62380cf5791c3"
+}

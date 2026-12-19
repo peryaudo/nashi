@@ -1,0 +1,38 @@
+{
+  "probe": "UIKit/DrawRect/rounded_drawing_false",
+  "records": [
+    {
+      "key": "calls",
+      "kind": "value",
+      "value": [
+        [0.0, 0.0, 60.0, 40.0]
+      ]
+    },
+    {
+      "key": "contexts",
+      "kind": "value",
+      "value": [
+        [1.0, 0.0, 0.0, -1.0, 0.0, 40.0, 0.0, 0.0, 60.0, 40.0, 0.0, 0.0, 0.0]
+      ]
+    },
+    {
+      "key": "rgba",
+      "kind": "sample",
+      "value": [
+        [0.8, 0.2, 0.4, 1.0],
+        [0.8, 0.2, 0.4, 1.0],
+        [0.8, 0.2, 0.4, 1.0]
+      ]
+    },
+    {
+      "key": "afterRender",
+      "kind": "value",
+      "value": [
+        [0.0, 0.0, 60.0, 40.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "771d382e7dbd8e8f87d3c69db278c73239930e341ac376955819dd747d055e32"
+}

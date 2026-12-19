@@ -1,0 +1,32 @@
+{
+  "probe": "UIKit/DrawRect/scale_zero",
+  "records": [
+    {
+      "key": "scale",
+      "kind": "value",
+      "value": 3.0
+    },
+    {
+      "key": "layer",
+      "kind": "value",
+      "value": 3.0
+    },
+    {
+      "key": "calls",
+      "kind": "value",
+      "value": [
+        [0.0, 0.0, 60.0, 40.0]
+      ]
+    },
+    {
+      "key": "contexts",
+      "kind": "value",
+      "value": [
+        [3.0, 0.0, 0.0, -3.0, 0.0, 120.0, 0.0, 0.0, 60.0, 40.0, 0.0, 0.0, 0.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d9571dcc40b910a4b9d012b79e298253f4ef7f93e85e1c04e5bc55c9f52e000e"
+}

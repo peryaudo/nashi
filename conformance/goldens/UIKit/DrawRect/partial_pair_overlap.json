@@ -1,0 +1,54 @@
+{
+  "probe": "UIKit/DrawRect/partial_pair_overlap",
+  "records": [
+    {
+      "key": "first",
+      "kind": "value",
+      "value": [
+        [0.0, 0.0, 60.0, 40.0]
+      ]
+    },
+    {
+      "key": "marked",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "calls",
+      "kind": "value",
+      "value": [
+        [0.0, 0.0, 60.0, 40.0],
+        [0.0, 0.0, 60.0, 40.0]
+      ]
+    },
+    {
+      "key": "contexts",
+      "kind": "value",
+      "value": [
+        [1.0, 0.0, 0.0, -1.0, 0.0, 40.0, 0.0, 0.0, 60.0, 40.0, 0.0, 0.0, 0.0],
+        [1.0, 0.0, 0.0, -1.0, 0.0, 40.0, 0.0, 0.0, 60.0, 40.0, 0.0, 0.0, 0.0]
+      ]
+    },
+    {
+      "key": "rgba",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.0, 1.0, 1.0],
+        [0.0, 0.0, 1.0, 1.0],
+        [0.0, 0.0, 1.0, 1.0],
+        [0.0, 0.0, 1.0, 1.0]
+      ]
+    },
+    {
+      "key": "afterRender",
+      "kind": "value",
+      "value": [
+        [0.0, 0.0, 60.0, 40.0],
+        [0.0, 0.0, 60.0, 40.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a41506be05b6a91edb65b24406d2487ff02ffe13c5f9a6df9a3842a71e800740"
+}

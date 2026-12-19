@@ -1,0 +1,39 @@
+{
+  "probe": "UIKit/DrawRect/pattern_3_zero",
+  "records": [
+    {
+      "key": "calls",
+      "kind": "value",
+      "value": [
+        [0.0, 0.0, 60.0, 40.0]
+      ]
+    },
+    {
+      "key": "contexts",
+      "kind": "value",
+      "value": [
+        [3.0, 0.0, 0.0, -3.0, 0.0, 120.0, 0.0, 0.0, 60.0, 40.0, 0.0, 0.0, 0.0]
+      ]
+    },
+    {
+      "key": "rgba",
+      "kind": "sample",
+      "value": [
+        [1.0, 0.0, 0.0, 1.0],
+        [0.0, 0.0, 1.0, 1.0],
+        [1.0, 1.0, 0.0, 1.0],
+        [0.501961, 0.0, 0.501961, 1.0]
+      ]
+    },
+    {
+      "key": "afterRender",
+      "kind": "value",
+      "value": [
+        [0.0, 0.0, 60.0, 40.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "501838990c8a6b7b7c44d47ede2c97367b1ce2b1788fbbe66dcb0676b0dae606"
+}

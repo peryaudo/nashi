@@ -1,0 +1,41 @@
+{
+  "probe": "UIKit/DrawRect/geometry_redraw_transform",
+  "records": [
+    {
+      "key": "first",
+      "kind": "value",
+      "value": [
+        [0.0, 0.0, 60.0, 40.0]
+      ]
+    },
+    {
+      "key": "before",
+      "kind": "value",
+      "value": [
+        [0.0, 0.0, 60.0, 40.0]
+      ]
+    },
+    {
+      "key": "marked",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "calls",
+      "kind": "value",
+      "value": [
+        [0.0, 0.0, 60.0, 40.0]
+      ]
+    },
+    {
+      "key": "contexts",
+      "kind": "value",
+      "value": [
+        [1.0, 0.0, 0.0, -1.0, 0.0, 40.0, 0.0, 0.0, 60.0, 40.0, 0.0, 0.0, 0.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a60cb8cdc2618a74e139112b22e44254f427866e7a27fd890207d00a89081b38"
+}

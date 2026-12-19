@@ -1,0 +1,23 @@
+{
+  "probe": "UIKit/DrawRect/layer_mapping_scaleToFill",
+  "records": [
+    {
+      "key": "gravity",
+      "kind": "value",
+      "value": "resize"
+    },
+    {
+      "key": "boundsChange",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "modeAfterLayer",
+      "kind": "value",
+      "value": 3
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a4e59d8f2e00fc28cde07845ee9b62ba0583467441f1f920163219af09c04e0a"
+}

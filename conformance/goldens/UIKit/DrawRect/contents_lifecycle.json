@@ -1,0 +1,44 @@
+{
+  "probe": "UIKit/DrawRect/contents_lifecycle",
+  "records": [
+    {
+      "key": "initial",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "displayed",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "invalidated",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "redisplayed",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "calls",
+      "kind": "value",
+      "value": [
+        [0.0, 0.0, 60.0, 40.0],
+        [0.0, 0.0, 60.0, 40.0]
+      ]
+    },
+    {
+      "key": "contexts",
+      "kind": "value",
+      "value": [
+        [1.0, 0.0, 0.0, -1.0, 0.0, 40.0, 0.0, 0.0, 60.0, 40.0, 0.0, 0.0, 0.0],
+        [1.0, 0.0, 0.0, -1.0, 0.0, 40.0, 0.0, 0.0, 60.0, 40.0, 0.0, 0.0, 0.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "564f790b4b7c2eb0e2e69c0fa7fc787db3cb066fcc9d6a0870622c605341cfd9"
+}

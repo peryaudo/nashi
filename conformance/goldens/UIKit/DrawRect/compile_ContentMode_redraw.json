@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/DrawRect/compile_ContentMode_redraw",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4d99b1ecf2c6b1713c722d861141c0ca5b5f81a97e79ded5833e45ef799381f8"
+}

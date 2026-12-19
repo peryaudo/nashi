@@ -1,0 +1,27 @@
+{
+  "probe": "UIKit/DrawRect/first_shown_window_flush",
+  "records": [
+    {
+      "key": "before",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "calls",
+      "kind": "value",
+      "value": [
+        [0.0, 0.0, 60.0, 40.0]
+      ]
+    },
+    {
+      "key": "contexts",
+      "kind": "value",
+      "value": [
+        [3.0, 0.0, 0.0, -3.0, 0.0, 120.0, 0.0, 0.0, 60.0, 40.0, 0.0, 0.0, 0.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "499cb0437ed3ecd2106e21231e6ae53f44159984377ab2b02f975c6bbb18cd12"
+}

@@ -1,0 +1,29 @@
+{
+  "probe": "UIKit/DrawRect/island_pearl_cloud",
+  "records": [
+    {
+      "key": "first",
+      "kind": "value",
+      "value": [
+        [0.0, 0.0, 55.0, 35.0]
+      ]
+    },
+    {
+      "key": "calls",
+      "kind": "value",
+      "value": [
+        [0.0, 0.0, 55.0, 35.0]
+      ]
+    },
+    {
+      "key": "contexts",
+      "kind": "value",
+      "value": [
+        [1.0, 0.0, 0.0, -1.0, 0.0, 35.0, 0.0, 0.0, 55.0, 35.0, 0.0, 0.0, 0.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9826ffe3cd8dddb7b866d92853bc6fe904b0237f08d3e125d6f300923b9f802e"
+}

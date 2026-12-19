@@ -1,0 +1,22 @@
+{
+  "probe": "UIKit/DrawRect/resize_before_first",
+  "records": [
+    {
+      "key": "calls",
+      "kind": "value",
+      "value": [
+        [0.0, 0.0, 90.0, 80.0]
+      ]
+    },
+    {
+      "key": "contexts",
+      "kind": "value",
+      "value": [
+        [1.0, 0.0, 0.0, -1.0, 0.0, 80.0, 0.0, 0.0, 90.0, 80.0, 0.0, 0.0, 0.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fe717453d8225094746c40f8a2af614c9ce3a6d9b20cc74524a9af328813af75"
+}

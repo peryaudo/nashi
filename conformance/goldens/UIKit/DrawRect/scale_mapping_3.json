@@ -1,0 +1,18 @@
+{
+  "probe": "UIKit/DrawRect/scale_mapping_3",
+  "records": [
+    {
+      "key": "layer",
+      "kind": "value",
+      "value": 3.0
+    },
+    {
+      "key": "view",
+      "kind": "value",
+      "value": 1.5
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e244a2e68c4cb70e851951d8bee38b5ab41acdd06b326a9d87f06cdb2407527a"
+}

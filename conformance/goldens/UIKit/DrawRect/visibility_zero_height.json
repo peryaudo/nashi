@@ -1,0 +1,23 @@
+{
+  "probe": "UIKit/DrawRect/visibility_zero_height",
+  "records": [
+    {
+      "key": "first",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "calls",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "contexts",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e8e82f1821a711d28e6583b8f5ee25a7eda60e2f3a04bf2de9e1f660d992a237"
+}

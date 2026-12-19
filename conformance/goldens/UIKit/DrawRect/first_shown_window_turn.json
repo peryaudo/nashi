@@ -1,0 +1,23 @@
+{
+  "probe": "UIKit/DrawRect/first_shown_window_turn",
+  "records": [
+    {
+      "key": "before",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "calls",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "contexts",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2f19d7b4d11125b40b786c3b6475f801d8c991b48bb627666301462c1139471a"
+}

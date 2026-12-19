@@ -1,0 +1,32 @@
+{
+  "probe": "UIKit/DrawRect/scale_half",
+  "records": [
+    {
+      "key": "scale",
+      "kind": "value",
+      "value": 0.5
+    },
+    {
+      "key": "layer",
+      "kind": "value",
+      "value": 0.5
+    },
+    {
+      "key": "calls",
+      "kind": "value",
+      "value": [
+        [0.0, 0.0, 60.0, 40.0]
+      ]
+    },
+    {
+      "key": "contexts",
+      "kind": "value",
+      "value": [
+        [0.5, 0.0, 0.0, -0.5, 0.0, 20.0, 0.0, 0.0, 60.0, 40.0, 0.0, 0.0, 0.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f735f6a9c46bf88ab0682ee6af9819a98c9f7edaa61bea422550d893a5f294ea"
+}

@@ -1,0 +1,39 @@
+{
+  "probe": "UIKit/DrawRect/tundra_anise_breeze",
+  "records": [
+    {
+      "key": "calls",
+      "kind": "value",
+      "value": [
+        [0.0, 0.0, 60.0, 40.0]
+      ]
+    },
+    {
+      "key": "contexts",
+      "kind": "value",
+      "value": [
+        [1.0, 0.0, 0.0, -1.0, 0.0, 40.0, 0.0, 0.0, 60.0, 40.0, 0.0, 0.0, 0.0]
+      ]
+    },
+    {
+      "key": "rgba",
+      "kind": "sample",
+      "value": [
+        [0.12549, 0.32549, 0.74902, 1.0],
+        [0.8, 0.92549, 0.07451, 1.0],
+        [0.8, 0.176471, 0.07451, 1.0],
+        [0.2, 0.701961, 0.301961, 1.0]
+      ]
+    },
+    {
+      "key": "afterRender",
+      "kind": "value",
+      "value": [
+        [0.0, 0.0, 60.0, 40.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "225b8230b74b7694c451c46db8feabf8705352c94f84154fe3f1372140f190dd"
+}

@@ -1,0 +1,23 @@
+{
+  "probe": "UIKit/DrawRect/first_detached_flush",
+  "records": [
+    {
+      "key": "before",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "calls",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "contexts",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0c25ad3d256e131dcea97514c7db7ff7fa4acecf6b0eec1305ffb4ad4146d840"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/DrawRect/compile_ContentMode_scaleAspectFill",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fe9dafd8e18b899cbcb3be70a237f29549bf11ced474540abc8385d133361974"
+}

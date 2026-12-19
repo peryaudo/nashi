@@ -1,0 +1,23 @@
+{
+  "probe": "UIKit/DrawRect/layer_mapping_redraw",
+  "records": [
+    {
+      "key": "gravity",
+      "kind": "value",
+      "value": "resize"
+    },
+    {
+      "key": "boundsChange",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "modeAfterLayer",
+      "kind": "value",
+      "value": 3
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "99654e073e644e0b327adc1e9991adcf5a7189aff085feaa478df92d7dfa9fc5"
+}

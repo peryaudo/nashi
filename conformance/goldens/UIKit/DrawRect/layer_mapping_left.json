@@ -1,0 +1,23 @@
+{
+  "probe": "UIKit/DrawRect/layer_mapping_left",
+  "records": [
+    {
+      "key": "gravity",
+      "kind": "value",
+      "value": "left"
+    },
+    {
+      "key": "boundsChange",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "modeAfterLayer",
+      "kind": "value",
+      "value": 3
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "863b263ce7e4da47b551926605231af3de9e53bb8d13c67ed36538b7ce49ef54"
+}

@@ -1,0 +1,23 @@
+{
+  "probe": "UIKit/DrawRect/layer_mapping_scaleAspectFit",
+  "records": [
+    {
+      "key": "gravity",
+      "kind": "value",
+      "value": "resizeAspect"
+    },
+    {
+      "key": "boundsChange",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "modeAfterLayer",
+      "kind": "value",
+      "value": 3
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9dae824290790c95be94004f7945a5157f7d139a0db546c1270799061085d5c9"
+}

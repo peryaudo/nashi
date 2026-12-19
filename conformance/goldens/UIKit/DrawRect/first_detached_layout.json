@@ -1,0 +1,23 @@
+{
+  "probe": "UIKit/DrawRect/first_detached_layout",
+  "records": [
+    {
+      "key": "before",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "calls",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "contexts",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "abd1b6b34593fd7731a45391fbb54ceef1d78f11126c691e28ae06e4aeee8a0f"
+}

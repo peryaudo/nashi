@@ -1,0 +1,22 @@
+{
+  "probe": "UIKit/DrawRect/clipped_rect_half",
+  "records": [
+    {
+      "key": "calls",
+      "kind": "value",
+      "value": [
+        [0.0, 0.0, 60.0, 40.0]
+      ]
+    },
+    {
+      "key": "contexts",
+      "kind": "value",
+      "value": [
+        [1.0, 0.0, 0.0, -1.0, 0.0, 40.0, 0.0, 0.0, 60.0, 40.0, 0.0, 0.0, 0.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "81ec3bb8dc6077de3776c4d1fb8a8eaabd672d3d840be04d193f49082ade2eb6"
+}

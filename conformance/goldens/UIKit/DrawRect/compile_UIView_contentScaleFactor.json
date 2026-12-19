@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/DrawRect/compile_UIView_contentScaleFactor",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "191af4ca5bb7a52133d4f54fe89c15bde400c3ffe3def85b11cf43f2f171eae1"
+}

@@ -1,0 +1,23 @@
+{
+  "probe": "UIKit/DrawRect/first_shown_window_parent_display",
+  "records": [
+    {
+      "key": "before",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "calls",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "contexts",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e7061ac8e2fd0d569481a0717a506d62b26f143db75a9f6b6bc82ea7677bd259"
+}

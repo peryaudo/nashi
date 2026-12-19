@@ -1,0 +1,18 @@
+{
+  "probe": "UIKit/DrawRect/initial_mark_default",
+  "records": [
+    {
+      "key": "subclass",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "plain",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "26c4b363154a2c182b199e952d215ea86aa8824ec121a4577594a6dc01553c93"
+}

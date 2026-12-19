@@ -1,0 +1,43 @@
+{
+  "probe": "UIKit/DrawRect/dirty_fraction_2",
+  "records": [
+    {
+      "key": "first",
+      "kind": "value",
+      "value": [
+        [0.0, 0.0, 60.0, 40.0]
+      ]
+    },
+    {
+      "key": "before",
+      "kind": "value",
+      "value": [
+        [0.0, 0.0, 60.0, 40.0]
+      ]
+    },
+    {
+      "key": "marked",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "calls",
+      "kind": "value",
+      "value": [
+        [0.0, 0.0, 60.0, 40.0],
+        [0.0, 0.0, 60.0, 40.0]
+      ]
+    },
+    {
+      "key": "contexts",
+      "kind": "value",
+      "value": [
+        [2.0, 0.0, 0.0, -2.0, 0.0, 80.0, 0.0, 0.0, 60.0, 40.0, 0.0, 0.0, 0.0],
+        [2.0, 0.0, 0.0, -2.0, 0.0, 80.0, 0.0, 0.0, 60.0, 40.0, 0.0, 0.0, 0.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e597266cd9e1b51958dc5fe1441c13d311d58c45a82775eff188cfb47f749554"
+}

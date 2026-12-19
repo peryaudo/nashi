@@ -1,0 +1,48 @@
+{
+  "probe": "UIKit/DrawRect/defaults_plain",
+  "records": [
+    {
+      "key": "mode",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "opaque",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "clears",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "scale",
+      "kind": "value",
+      "value": 1.0
+    },
+    {
+      "key": "layerOpaque",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "layerScale",
+      "kind": "value",
+      "value": 1.0
+    },
+    {
+      "key": "gravity",
+      "kind": "value",
+      "value": "resize"
+    },
+    {
+      "key": "boundsChange",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c2bc04b1daadccef56494c4177f36d927bf28e13efd6b4762a2e6ddd8f2e2d26"
+}

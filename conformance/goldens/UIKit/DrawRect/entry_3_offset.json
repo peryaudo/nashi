@@ -1,0 +1,22 @@
+{
+  "probe": "UIKit/DrawRect/entry_3_offset",
+  "records": [
+    {
+      "key": "calls",
+      "kind": "value",
+      "value": [
+        [11.0, 7.0, 60.0, 40.0]
+      ]
+    },
+    {
+      "key": "contexts",
+      "kind": "value",
+      "value": [
+        [3.0, 0.0, 0.0, -3.0, -33.0, 141.0, 11.0, 7.0, 60.0, 40.0, 0.0, 0.0, 0.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "09176d5f9b7f0aba6acd7290d9e1c42971dcd3fb2199c59acae7d42979b06285"
+}

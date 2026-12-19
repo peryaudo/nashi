@@ -1,0 +1,18 @@
+{
+  "probe": "UIKit/DrawRect/plain_contents_lifecycle",
+  "records": [
+    {
+      "key": "initial",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "marked",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "afd8e444f2c790a41675df0daadda7775a7bda133bb5a80fc6d0837fff7c6f77"
+}

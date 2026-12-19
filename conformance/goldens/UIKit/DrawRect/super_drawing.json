@@ -1,0 +1,23 @@
+{
+  "probe": "UIKit/DrawRect/super_drawing",
+  "records": [
+    {
+      "key": "calls",
+      "kind": "value",
+      "value": [
+        [0.0, 0.0, 60.0, 40.0]
+      ]
+    },
+    {
+      "key": "rgba",
+      "kind": "sample",
+      "value": [
+        [0.8, 0.2, 0.4, 1.0],
+        [0.8, 0.2, 0.4, 1.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c59223e949c74324eb0ff2152a9a224fa8bb6fe1933f59e20bdb999cbe33bb04"
+}

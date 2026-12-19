@@ -1,0 +1,32 @@
+{
+  "probe": "UIKit/DrawRect/quarry_slate_meadow",
+  "records": [
+    {
+      "key": "calls",
+      "kind": "value",
+      "value": [
+        [6.0, 9.0, 60.0, 40.0]
+      ]
+    },
+    {
+      "key": "contexts",
+      "kind": "value",
+      "value": [
+        [3.0, 0.0, 0.0, -3.0, -18.0, 147.0, 6.0, 9.0, 60.0, 40.0, 0.0, 0.0, 0.0]
+      ]
+    },
+    {
+      "key": "rgba",
+      "kind": "sample",
+      "value": [
+        [1.0, 0.0, 0.0, 1.0],
+        [0.0, 0.0, 1.0, 1.0],
+        [1.0, 1.0, 0.0, 1.0],
+        [0.501961, 0.0, 0.501961, 1.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "74d7bb3c1fd018ff09ab254a99792778130bc2a0e70ef9378fae531a0fe2e5db"
+}

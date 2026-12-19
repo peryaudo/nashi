@@ -1,0 +1,39 @@
+{
+  "probe": "UIKit/DrawRect/opacity_square_false_translucent",
+  "records": [
+    {
+      "key": "calls",
+      "kind": "value",
+      "value": [
+        [0.0, 0.0, 60.0, 40.0]
+      ]
+    },
+    {
+      "key": "contexts",
+      "kind": "value",
+      "value": [
+        [1.0, 0.0, 0.0, -1.0, 0.0, 40.0, 0.0, 0.0, 60.0, 40.0, 0.0, 0.0, 0.0]
+      ]
+    },
+    {
+      "key": "rgba_unpainted_area",
+      "kind": "sample",
+      "value": [
+        [0.101961, 0.2, 0.901961, 1.0],
+        [0.6, 0.34902, 0.14902, 1.0],
+        [0.6, 0.34902, 0.14902, 1.0],
+        [0.2, 0.701961, 0.301961, 1.0]
+      ]
+    },
+    {
+      "key": "afterRender",
+      "kind": "value",
+      "value": [
+        [0.0, 0.0, 60.0, 40.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e37a229ec7704243b837c06132d75f263b6523c88774232e70c5ab266d941ffb"
+}

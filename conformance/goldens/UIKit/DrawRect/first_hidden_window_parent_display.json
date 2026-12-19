@@ -1,0 +1,23 @@
+{
+  "probe": "UIKit/DrawRect/first_hidden_window_parent_display",
+  "records": [
+    {
+      "key": "before",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "calls",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "contexts",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e84a4fc53355fe7038e17f7e86548f3bdd389fe31bfb9ab47188ad90981e370c"
+}

@@ -1,0 +1,23 @@
+{
+  "probe": "UIKit/DrawRect/visibility_zero_width",
+  "records": [
+    {
+      "key": "first",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "calls",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "contexts",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a603e20c3ef2e334d4e197c54336b8592638aa32fdbf1eab923f788b335e469f"
+}

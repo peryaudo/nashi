@@ -1,0 +1,18 @@
+{
+  "probe": "UIKit/DrawRect/mode_raw_values",
+  "records": [
+    {
+      "key": "values",
+      "kind": "value",
+      "value": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
+    },
+    {
+      "key": "roundTrip",
+      "kind": "value",
+      "value": [true, true, true, true, true, true, true, true, true, true, true, true, true]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "50f2c701533e4ed354b2577f382117924c30116f593837d395609616b6820f1b"
+}

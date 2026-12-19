@@ -1,0 +1,32 @@
+{
+  "probe": "UIKit/DrawRect/quarry_marble_meadow",
+  "records": [
+    {
+      "key": "calls",
+      "kind": "value",
+      "value": [
+        [6.0, 9.0, 60.0, 40.0]
+      ]
+    },
+    {
+      "key": "contexts",
+      "kind": "value",
+      "value": [
+        [2.0, 0.0, 0.0, -2.0, -12.0, 98.0, 6.0, 9.0, 60.0, 40.0, 0.0, 0.0, 0.0]
+      ]
+    },
+    {
+      "key": "rgba",
+      "kind": "sample",
+      "value": [
+        [1.0, 0.0, 0.0, 1.0],
+        [0.0, 0.0, 1.0, 1.0],
+        [1.0, 1.0, 0.0, 1.0],
+        [0.501961, 0.0, 0.501961, 1.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "78e2d48d9a34bde62bc97c47612c4359d9d2cd8e1438897d6481c87c503405bb"
+}

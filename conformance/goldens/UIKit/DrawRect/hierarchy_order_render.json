@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/DrawRect/hierarchy_order_render",
+  "records": [
+    {
+      "key": "order",
+      "kind": "value",
+      "value": [0, 0, 1, 3, 2]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2b6f392d821e17f74fc7a27adda687cf8018af32b0d440030a8554a7fa65f2c7"
+}

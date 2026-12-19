@@ -1,0 +1,18 @@
+{
+  "probe": "UIKit/DrawRect/opacity_mapping_true",
+  "records": [
+    {
+      "key": "layer",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "view",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "410482c6f2fb3793f69a7c57681f04f0cba1bc9479601b2bd68c5436ab847aca"
+}

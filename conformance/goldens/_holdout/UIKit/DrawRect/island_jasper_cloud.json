@@ -1,0 +1,23 @@
+{
+  "probe": "UIKit/DrawRect/island_jasper_cloud",
+  "records": [
+    {
+      "key": "first",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "calls",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "contexts",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c9ce23bb7a8e2d58c6f48410f85260e08e34f49cddc48d152a547b15779d9d54"
+}

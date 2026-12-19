@@ -1,0 +1,23 @@
+{
+  "probe": "UIKit/DrawRect/first_hidden_window_layout",
+  "records": [
+    {
+      "key": "before",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "calls",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "contexts",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5bbbf73f1654fc31f60df7837f3c2172cefb09a3a90f2a09c822e9f553768cec"
+}

@@ -1,0 +1,23 @@
+{
+  "probe": "UIKit/DrawRect/first_hidden_window_turn",
+  "records": [
+    {
+      "key": "before",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "calls",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "contexts",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fe714e7e5efce958508a91f8df6cb51e65673f9ce0a0cb575fccb886b03fad5f"
+}

@@ -1,0 +1,43 @@
+{
+  "probe": "UIKit/DrawRect/partial_offset",
+  "records": [
+    {
+      "key": "first",
+      "kind": "value",
+      "value": [
+        [11.0, 7.0, 60.0, 40.0]
+      ]
+    },
+    {
+      "key": "before",
+      "kind": "value",
+      "value": [
+        [11.0, 7.0, 60.0, 40.0]
+      ]
+    },
+    {
+      "key": "marked",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "calls",
+      "kind": "value",
+      "value": [
+        [11.0, 7.0, 60.0, 40.0],
+        [11.0, 7.0, 60.0, 40.0]
+      ]
+    },
+    {
+      "key": "contexts",
+      "kind": "value",
+      "value": [
+        [1.0, 0.0, 0.0, -1.0, -11.0, 47.0, 11.0, 7.0, 60.0, 40.0, 0.0, 0.0, 0.0],
+        [1.0, 0.0, 0.0, -1.0, -11.0, 47.0, 11.0, 7.0, 60.0, 40.0, 0.0, 0.0, 0.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "72e8901235f9ad67cdcde95049b2396e838fa681d9b56f07a37b383279cfc0ba"
+}

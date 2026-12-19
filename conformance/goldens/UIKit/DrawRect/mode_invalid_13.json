@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/DrawRect/mode_invalid_13",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": 13
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8f633c8e629c3f42b414766ed84ecc5cb080d62b188ed4721a7f2720d9076e49"
+}

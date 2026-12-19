@@ -1,0 +1,23 @@
+{
+  "probe": "UIKit/DrawRect/first_hidden_window_flush",
+  "records": [
+    {
+      "key": "before",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "calls",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "contexts",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "de759dfd3a270753bc18420ff20f5a7740d4e8fbe39c989c4b91049d44e27e7b"
+}

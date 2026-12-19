@@ -1,0 +1,23 @@
+{
+  "probe": "UIKit/DrawRect/island_agate_cloud",
+  "records": [
+    {
+      "key": "first",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "calls",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "contexts",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "aa3790deeae193e188622d0137fc62bf0fa34982be5e09e600b4f257b7d84a86"
+}

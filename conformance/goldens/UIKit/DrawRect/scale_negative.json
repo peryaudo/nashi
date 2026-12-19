@@ -1,0 +1,28 @@
+{
+  "probe": "UIKit/DrawRect/scale_negative",
+  "records": [
+    {
+      "key": "scale",
+      "kind": "value",
+      "value": -1.0
+    },
+    {
+      "key": "layer",
+      "kind": "value",
+      "value": -1.0
+    },
+    {
+      "key": "calls",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "contexts",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "488ddac1e4b27cfc2d1f9c55734e22cc8b4a552903a5168584df9a395a9a0123"
+}

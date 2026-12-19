@@ -1,0 +1,39 @@
+{
+  "probe": "UIKit/DrawRect/pattern_2_offset",
+  "records": [
+    {
+      "key": "calls",
+      "kind": "value",
+      "value": [
+        [11.0, 7.0, 60.0, 40.0]
+      ]
+    },
+    {
+      "key": "contexts",
+      "kind": "value",
+      "value": [
+        [2.0, 0.0, 0.0, -2.0, -22.0, 94.0, 11.0, 7.0, 60.0, 40.0, 0.0, 0.0, 0.0]
+      ]
+    },
+    {
+      "key": "rgba",
+      "kind": "sample",
+      "value": [
+        [1.0, 0.0, 0.0, 1.0],
+        [0.0, 0.0, 1.0, 1.0],
+        [1.0, 1.0, 0.0, 1.0],
+        [0.501961, 0.0, 0.501961, 1.0]
+      ]
+    },
+    {
+      "key": "afterRender",
+      "kind": "value",
+      "value": [
+        [11.0, 7.0, 60.0, 40.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "771a21608f74fcd0bc4c6c9bf5c789e173f4a094eb5c1508da38805ee9655843"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/DrawRect/compile_UIView_setNeedsDisplay",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "31d2cd14d451d418a46295570697a1ca8eb7c2ae9847d6a312be1ceb40246f54"
+}

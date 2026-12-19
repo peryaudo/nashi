@@ -1,0 +1,22 @@
+{
+  "probe": "UIKit/DrawRect/clipped_rect_large",
+  "records": [
+    {
+      "key": "calls",
+      "kind": "value",
+      "value": [
+        [0.0, 0.0, 60.0, 40.0]
+      ]
+    },
+    {
+      "key": "contexts",
+      "kind": "value",
+      "value": [
+        [1.0, 0.0, 0.0, -1.0, 0.0, 40.0, 0.0, 0.0, 60.0, 40.0, 0.0, 0.0, 0.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9aa22e0081b0055cf338c2753f481f3e5eee3c53964a28e559cf6a35a6b8f72a"
+}

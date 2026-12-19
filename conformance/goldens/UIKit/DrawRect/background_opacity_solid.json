@@ -1,0 +1,18 @@
+{
+  "probe": "UIKit/DrawRect/background_opacity_solid",
+  "records": [
+    {
+      "key": "view",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "layer",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f2b352e4fe69d81036c9aaf019e085fc1b007e79bb46f4dcd092c700ddd2f231"
+}

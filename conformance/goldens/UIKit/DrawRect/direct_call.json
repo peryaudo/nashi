@@ -1,0 +1,20 @@
+{
+  "probe": "UIKit/DrawRect/direct_call",
+  "records": [
+    {
+      "key": "calls",
+      "kind": "value",
+      "value": [
+        [0.0, 0.0, 60.0, 40.0]
+      ]
+    },
+    {
+      "key": "contexts",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "124f96097fea1b5bb529adb3ddffc5f2cae623c021b4a92d8c49d72d6336ce97"
+}

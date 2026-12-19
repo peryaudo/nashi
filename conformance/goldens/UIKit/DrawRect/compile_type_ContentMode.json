@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/DrawRect/compile_type_ContentMode",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "aa8b05a3fedecb188658523616cfd8e3ce78fa33ad65796f0484b05f2d4d81c7"
+}

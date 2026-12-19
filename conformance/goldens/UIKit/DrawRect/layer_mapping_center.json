@@ -1,0 +1,23 @@
+{
+  "probe": "UIKit/DrawRect/layer_mapping_center",
+  "records": [
+    {
+      "key": "gravity",
+      "kind": "value",
+      "value": "center"
+    },
+    {
+      "key": "boundsChange",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "modeAfterLayer",
+      "kind": "value",
+      "value": 3
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b9e1a59aef54ce3f8930f0a00ab0a5e5c036398b338e4b1a6942c77c1bd85bc2"
+}

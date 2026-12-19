@@ -1,0 +1,23 @@
+{
+  "probe": "UIKit/DrawRect/layer_mapping_topRight",
+  "records": [
+    {
+      "key": "gravity",
+      "kind": "value",
+      "value": "bottomRight"
+    },
+    {
+      "key": "boundsChange",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "modeAfterLayer",
+      "kind": "value",
+      "value": 3
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8ed0518acf933b9d5e3bff3cfd4d7f442f6038b1b773fc3b3158cfd36864729f"
+}

@@ -1,0 +1,23 @@
+{
+  "probe": "UIKit/DrawRect/island_garnet_cloud",
+  "records": [
+    {
+      "key": "before",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "calls",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "contexts",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ec22e3fcda41dcf6dacd927cc0d5a650bf3dfb0a0f379fcc0dc99044049edcea"
+}

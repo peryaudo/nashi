@@ -1,0 +1,18 @@
+{
+  "probe": "UIKit/DrawRect/background_opacity_translucent",
+  "records": [
+    {
+      "key": "view",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "layer",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8159408263248cc2e729e6c18dd7b432c3a9797484a5e3d76a3f5cd0db15e08a"
+}
