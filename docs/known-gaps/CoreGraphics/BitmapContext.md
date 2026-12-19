@@ -25,9 +25,13 @@ The following public behavioral probes invoke the declared traps:
 - rounded_initializer_absolute_winding, rounded_mutable, rounded_negative, rounded_one_dimension_above_half
 - rounded_radii, rounded_unequal, rounded_zero, row_order, scale, singular_scale, translate, unmatched_restore
 
-All 177 public probe sources typecheck together against the Nashi target.
+All 180 public probe sources typecheck together against the Nashi target.
 The standard conform invocation still runs this area with the official Linux
 toolchain because the area is scheduled for target activation in
-BitmapContextFills. That invocation reports 0/177 passing, with CoreGraphics
-unavailable on the host. This affects the compile probes and enum_values as
-well as the behavioral probes listed above.
+BitmapContextFills. That toolchain lacks CoreGraphics, affecting every probe
+in the area, including the compile probes and the value-type observations.
+
+`alpha_case_collection` records `Swift.Array<__C.CGImageAlphaInfo>` on the oracle.
+The target reports `Swift.Array<CoreGraphics.CGImageAlphaInfo>` and the same
+ordered raw values, so the probe needs a collection type comparison independent
+of the imported C module's name.

@@ -116,7 +116,8 @@ public struct CGImageAlphaInfo: RawRepresentable, Hashable, Sendable, BitwiseCop
     public static let last = Self(rawValue: 3)!
     public static let noneSkipLast = Self(rawValue: 5)!
 
-    public static var allCases: [Self] { nashiUnimplemented("CGImageAlphaInfo.allCases") }
+    // The complete ordered domain is recorded by alpha_case_collection (memo U6).
+    public static var allCases: [Self] { (UInt32(0)...7).map { Self(rawValue: $0)! } }
     public var debugDescription: String { nashiUnimplemented("CGImageAlphaInfo.debugDescription") }
 }
 

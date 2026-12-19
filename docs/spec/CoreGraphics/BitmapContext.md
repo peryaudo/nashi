@@ -205,6 +205,11 @@ Creation and memory
   are 1, 2, 5 and 3. `CGImageAlphaInfo(rawValue: UInt32.max)` is non-nil. `byteOrder32Big`
   is 16384, `normal` and `copy` are 0 and 17, and `winding` and `evenOdd` are 0 and 1
   (`enum_values`).
+  `CGBlendMode.RawValue` is `Swift.Int32` (`blend_raw_type`); initialization with
+  2147483647 succeeds and preserves that raw value (`blend_maximum`).
+  `CGImageAlphaInfo.allCases` returns an array with ordered raw values 0 through 7.
+  Its reflected type on the oracle is `Swift.Array<__C.CGImageAlphaInfo>`
+  (`alpha_case_collection`).
 - U7. `noneSkipLast` stores fourth bytes 255, 128 and 0 for the opaque fill, translucent fill
   and untouched pixel, respectively (`format_skip_last`). The translucent sample is
   [0.501961, 0.12549, 0.25098, 0.501961], as in `format_big_endian` (RGBA with
@@ -350,7 +355,7 @@ address the items above (names relative to the public area):
   `blend_maximum` records whether initialization with the maximum raw value succeeds
   and what raw value it returns. `alpha_case_collection` records the concrete
   `CGImageAlphaInfo.allCases` collection type and the raw values in iteration order.
-  These three additional observations await oracle results.
+  All three oracle answers are recorded in U6.
 - U8–U12: `default_fill`, `rgb_clamp`, `gray_fill`, `color_spaces`,
   `color_device_to_srgb`, `alpha_replacement`, and `alpha_product`.
 - U13–U15: `negative_rect`, `clear_negative_rect`, `clip_negative_rect`,
