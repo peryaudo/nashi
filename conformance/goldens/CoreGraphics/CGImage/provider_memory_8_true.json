@@ -40,9 +40,19 @@
       "key": "afterPool",
       "kind": "value",
       "value": 1
+    },
+    {
+      "key": "afterPoolSize",
+      "kind": "value",
+      "value": 8
+    },
+    {
+      "key": "afterPoolPointerMatches",
+      "kind": "value",
+      "value": true
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "5a8d8ff8fd8af039edbab8691d7b7fc59fbc01aec0ae1d2beff2433ae00d5e3b"
+  "source_sha256": "5b5787d03a67db6bf976b42c14b4a004506a558036636212b35c399a0afd54d5"
 }

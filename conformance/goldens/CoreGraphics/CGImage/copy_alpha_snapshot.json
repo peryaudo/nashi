@@ -1,0 +1,28 @@
+{
+  "probe": "CoreGraphics/CGImage/copy_alpha_snapshot",
+  "records": [
+    {
+      "key": "contextExists",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "sourceAlpha",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "sourceExists",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "exists",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2ab16d1b433fecac0071b657148cbf90f9eb7090e23527934ee967ccb5650711"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "CoreGraphics/CGImage/create_below_last_row",
+  "records": [
+    {
+      "key": "exists",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fedb75583049cdbab028c69b90bfc31bcbd136fb9a5888d712dcccb63b7cd7a5"
+}

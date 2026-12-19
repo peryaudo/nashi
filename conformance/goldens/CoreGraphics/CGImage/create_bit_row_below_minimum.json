@@ -1,0 +1,13 @@
+{
+  "probe": "CoreGraphics/CGImage/create_bit_row_below_minimum",
+  "records": [
+    {
+      "key": "exists",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f8ca17d9b422677be9b49edddac50f39e11f4c013b11356f0b1ca23071bd6126"
+}

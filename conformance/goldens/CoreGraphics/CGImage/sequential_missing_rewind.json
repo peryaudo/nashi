@@ -1,0 +1,48 @@
+{
+  "probe": "CoreGraphics/CGImage/sequential_missing_rewind",
+  "records": [
+    {
+      "key": "exists",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "infoMatches",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "creation",
+      "kind": "value",
+      "value": ["get", "65536", "get", "65528", "release"]
+    },
+    {
+      "key": "first",
+      "kind": "value",
+      "value": [10, 11, 12, 13, 14, 15, 16, 17]
+    },
+    {
+      "key": "firstLog",
+      "kind": "value",
+      "value": ["get", "65536", "get", "65528", "release"]
+    },
+    {
+      "key": "second",
+      "kind": "value",
+      "value": [10, 11, 12, 13, 14, 15, 16, 17]
+    },
+    {
+      "key": "providerGone",
+      "kind": "value",
+      "value": ["get", "65536", "get", "65528", "release"]
+    },
+    {
+      "key": "afterPool",
+      "kind": "value",
+      "value": ["get", "65536", "get", "65528", "release"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "081639142382460c36005bdf8470e663d7a867965f9d243b194b64e330d21fc8"
+}

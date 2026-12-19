@@ -2,6 +2,11 @@
   "probe": "CoreGraphics/CGImage/copy_alpha",
   "records": [
     {
+      "key": "sourceExists",
+      "kind": "value",
+      "value": false
+    },
+    {
       "key": "exists",
       "kind": "value",
       "value": false
@@ -9,5 +14,5 @@
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "301ef9bb37a4319c8dfcd5f56784d358ec64ce0d95f6e5943a18da5aa6278484"
+  "source_sha256": "7de9ed021f19712b45de03569aedba4df0bc1d270d2921aa0ed0c90717221b7a"
 }

@@ -1,0 +1,48 @@
+{
+  "probe": "CoreGraphics/CGImage/sequential_missing_skip",
+  "records": [
+    {
+      "key": "exists",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "infoMatches",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "creation",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "first",
+      "kind": "value",
+      "value": [10, 11, 12, 13, 14, 15, 16, 17]
+    },
+    {
+      "key": "firstLog",
+      "kind": "value",
+      "value": ["rewind", "get", "65536", "get", "65528", "rewind"]
+    },
+    {
+      "key": "second",
+      "kind": "value",
+      "value": [10, 11, 12, 13, 14, 15, 16, 17]
+    },
+    {
+      "key": "providerGone",
+      "kind": "value",
+      "value": ["rewind", "get", "65536", "get", "65528", "rewind", "rewind", "get", "65536", "get", "65528", "rewind", "release"]
+    },
+    {
+      "key": "afterPool",
+      "kind": "value",
+      "value": ["rewind", "get", "65536", "get", "65528", "rewind", "rewind", "get", "65536", "get", "65528", "rewind", "release"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c68d036fb293bc222ffb0010c4bf160c18a6cf093015517cb8ba931f24465d02"
+}
