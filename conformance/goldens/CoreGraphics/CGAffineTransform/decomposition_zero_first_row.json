@@ -1,0 +1,23 @@
+{
+  "probe": "CoreGraphics/CGAffineTransform/decomposition_zero_first_row",
+  "records": [
+    {
+      "key": "components",
+      "kind": "value",
+      "value": [0.0, 4.0, 0.75, 0.0, 5.0, 6.0]
+    },
+    {
+      "key": "matrix",
+      "kind": "value",
+      "value": [0.0, 0.0, 3.0, 4.0, 5.0, 6.0]
+    },
+    {
+      "key": "recomposedEquals",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9a954aa3befee8530585b77adf27ea93cf1ab9fdd155204ce3bb2e182a66a481"
+}

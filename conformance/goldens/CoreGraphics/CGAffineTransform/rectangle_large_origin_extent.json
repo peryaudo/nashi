@@ -1,0 +1,28 @@
+{
+  "probe": "CoreGraphics/CGAffineTransform/rectangle_large_origin_extent",
+  "records": [
+    {
+      "key": "rectangle",
+      "kind": "value",
+      "value": [2e+16, 4.0, 0.0, 8.0]
+    },
+    {
+      "key": "bits",
+      "kind": "value",
+      "value": ["4351c37937e08000", "4010000000000000", "0", "4020000000000000"]
+    },
+    {
+      "key": "widthCandidates",
+      "kind": "value",
+      "value": [0.0, 2.0]
+    },
+    {
+      "key": "widthCandidateBits",
+      "kind": "value",
+      "value": ["0", "4000000000000000"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d3faaa8ec7d41f4dcd038c6471eeb34cca7409eddef4d91392c7ad908aac66d2"
+}
