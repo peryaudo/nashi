@@ -1,0 +1,63 @@
+{
+  "probe": "UIKit/UIImage/png_roundtrip_gray_sixteen",
+  "records": [
+    {
+      "key": "source",
+      "kind": "value",
+      "value": {
+        "alignment": [0.0, 0.0, 0.0, 0.0],
+        "cap": [0.0, 0.0, 0.0, 0.0],
+        "mode": 0,
+        "orientation": 0,
+        "pixels": [40, 24],
+        "resize": 0,
+        "rtl": false,
+        "scale": 2.0,
+        "size": [20.0, 12.0]
+      }
+    },
+    {
+      "key": "sourcePixels",
+      "kind": "sample",
+      "value": [
+        [0.094118, 0.094118, 0.094118, 1.0],
+        [0.313725, 0.313725, 0.313725, 1.0],
+        [0.588235, 0.588235, 0.588235, 1.0],
+        [0.901961, 0.901961, 0.901961, 1.0]
+      ]
+    },
+    {
+      "key": "decoded",
+      "kind": "value",
+      "value": {
+        "alignment": [0.0, 0.0, 0.0, 0.0],
+        "cap": [0.0, 0.0, 0.0, 0.0],
+        "mode": 0,
+        "orientation": 0,
+        "pixels": [40, 24],
+        "resize": 0,
+        "rtl": false,
+        "scale": 1.0,
+        "size": [40.0, 24.0]
+      }
+    },
+    {
+      "key": "decodedBits",
+      "kind": "value",
+      "value": [16, 16]
+    },
+    {
+      "key": "decodedPixels",
+      "kind": "sample",
+      "value": [
+        [0.094118, 0.094118, 0.094118, 1.0],
+        [0.313725, 0.313725, 0.313725, 1.0],
+        [0.588235, 0.588235, 0.588235, 1.0],
+        [0.901961, 0.901961, 0.901961, 1.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7f459c5a1857d59e45082ad6fdb8412961d16b870f37fa3a8d84268aa981364d"
+}

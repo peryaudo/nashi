@@ -1,0 +1,16 @@
+{
+  "probe": "UIKit/UIImage/draw_alpha_positive_infinity",
+  "records": [
+    {
+      "key": "samples",
+      "kind": "sample",
+      "value": [
+        [0.823529, 0.235294, 0.078431, 1.0],
+        [0.705882, 0.392157, 0.078431, 1.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2a785f3c46774f879fba9296a4957909e4c8ecc4d5bd08c75965b113f626f828"
+}

@@ -1,0 +1,44 @@
+{
+  "probe": "UIKit/UIImage/jpeg_quality_positive_infinity",
+  "records": [
+    {
+      "key": "encoded",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "matchesLow",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "matchesHigh",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "header",
+      "kind": "value",
+      "value": {
+        "density": [0, 0, 72, 0, 72],
+        "exif": true,
+        "frame": [8, 0, 24, 0, 40, 3, 1, 17, 0, 2, 17, 1, 3, 17, 1]
+      }
+    },
+    {
+      "key": "samples",
+      "kind": "sample",
+      "value": [
+        [0.819608, 0.235294, 0.078431, 1.0],
+        [0.117647, 0.705882, 0.352941, 1.0],
+        [0.156863, 0.27451, 0.862745, 1.0],
+        [0.847059, 0.694118, 0.533333, 1.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "592c2c8be8e07d48f75702748bceabd1b218cff9e4b28ad0a833937e94018ac5"
+}
