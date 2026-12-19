@@ -4,7 +4,7 @@
 Spec memo for shadows in a bitmap `CGContext` (PROMPT.md §7.6 step 2, a baseline area: nothing
 under `Sources/`). Documentation statements are own-words summaries of the cited pages.
 
-State of this memo (2026-12-19): all 116 public probes have oracle goldens. The questions below
+State of this memo (2026-12-19): all 186 public probes have oracle goldens. The questions below
 describe the inputs and alternatives; the oracle observations give the answers and cite the
 public goldens by basename under `conformance/goldens/CoreGraphics/Shadows/`.
 Facts cited as `BitmapContext` U*n* or `BlendModes` U*n* are oracle answers recorded in
@@ -294,7 +294,8 @@ pixels are [0,0,0,0]. The observations apply to the tested bitmap format and sam
   own shadow at the new offset. The old offset sample stays empty.
 - **U12** (`u12_gray`, `u12_srgb`, `u12_opaque`): gray gives [49,49,49,153], rather than
   the approximately 38 gray byte of a direct 0.25 × 0.6 product. The tested sRGB color gives
-  K and opaque device RGB gives [0,51,255,255]. The gray conversion rule is still open.
+  K and opaque device RGB gives [0,51,255,255]. The additional gray measurements below
+  establish four points of the conversion at alpha 0.6.
 - **U13** (`u13_array_forward`, `u13_array_reverse`, `u13_separate_forward`,
   `u13_separate_reverse`): both array orders and forward separate fills give O at (34,14).
   Reverse separate fills give [102,72,153,255] there. Both array orders put all the tested
@@ -338,7 +339,8 @@ them without replacing any measured point.
   about x = 103.5, with a maximum of 255. Their nonzero intervals are respectively 80–127,
   79–128, 78–129, 77–130, 76–131, 75–132, 72–135, 70–137, 64–143. At blur 4 the
   eight intermediate left-edge bytes are 7,24,55,101,153,199,231,248. The observed reach at
-  these integer blurs equals the blur in pixels. The exact kernel and parameterization remain open.
+  these integer blurs equals the blur in pixels. M9 below establishes quantization of fractional
+  blur at the tested values; the exact continuous kernel remains unspecified.
 - **U20–U21 / M2** (`m2_impulse_2`, `m2_impulse_4`, `m2_impulse_8`): the 33×33 recorded
   grids sum to 253, 245 and 243, with centers 41, 11 and 3. At blur 2 the middle row and
   column have nonzero bytes 6,25,41,25,6. At blur 4 they differ: 1,3,7,9,11,9,7,3,1
@@ -355,26 +357,27 @@ them without replacing any measured point.
 - **U23 / M5** (`m5_plain`, `m5_colored`, `m5_half`): plateau alphas are 85,153,128;
   plateau RGBA for K is [0,31,153,153]. At x = 76 M1 alpha is 7 and the three measured
   alphas are 2,4,4; at x = 79 M1 alpha 101 gives 34,61,51. These are consistent with
-  scaling the filter profile by the shadow color or object alpha, to byte rounding. The
-  measurements do not distinguish the order of alpha multiplication and filtering in general.
+  scaling the filter profile by the shadow color or object alpha, to byte rounding. M10 below
+  compares equal effective alphas and spatially varying masks over entire measured grids.
 - **U24 / M6** (`m6_fractional_0`, `m6_fractional_4`): both rows are the corresponding
-  M1 rows shifted one pixel right, including x = 80 at blur 0, which is empty. The sampled
-  half-pixel x displacement rounds up here; the row does not resolve vertical displacement.
+  M1 rows shifted one pixel right, including x = 80 at blur 0, which is empty. M11 below
+  confirms rounding of positive and negative fractional offsets on both axes.
 - **U25 / M7** (`m7_line`): the column's nonzero bytes are
   7,24,55,101,146,175,175,146,101,55,24,7; row peak is 175. Both profiles are consistent
   with the measured edge smoothing of a finite-width stroke. **M8** (`m8_image`, `m8_rect`):
-  both row arrays coincide exactly, including M1's blur-4 edge bytes and peak 255.
+  both row arrays coincide exactly, including M1's blur-4 edge bytes and peak 255. M12 below
+  also confirms equality of the stroke and equivalent fill grids at four blur values.
 - **U26** (`m1_blur_negative_4`, `u26_replacement`): blur -4 gives the exact blur-0 row.
   It replaces the old shadow, with K at the new offset and an empty old offset sample.
   This is an observed extension beyond the documented nonnegative range (D5).
 - **U27** (`u27_nan_blur`, `u27_infinite_blur`, `u27_nan_offset`, `u27_infinite_offset`):
   all return and record O at (18,18), transparent at (42,34) and (6,50). No process ends.
-  These samples establish no shadow at the tested points. The state of other pixels and
-  whether a previous shadow survives an invalid call remain open.
+  The full-grid follow-up below distinguishes the two cases: invalid blur suppresses the shadow,
+  whereas invalid offset retains a previous shadow if one was set.
 - **U28** (`m1_blur_64`, `m1_blur_100`, `m1_blur_500`, `m1_blur_1000`): row maxima are
   83,38,2,0; all 104 samples are 2 at blur 500 and 0 at 1000. The top-left alpha is 0,3,1,0
   respectively. The rows change at every tested blur, so they furnish no evidence of a
-  fixed maximum through 1000.
+  fixed maximum through 1000. M13 below retains a nonzero signal at 1000 using a larger rectangle.
 
 ## Probe coverage
 
@@ -393,37 +396,149 @@ alpha multiplication, fractional displacement, stroke and rectangle grids, inval
 calls and large blur profiles. Full sources are in the protected
 `conformance/holdout/` tree.
 
-## Additional measurements awaiting oracle
+## Additional measurements and oracle observations
 
 - U12: the Apart layout with gray values 0, 0.5 and 0.75, each at alpha 0.6, supplements
-  the existing gray 0.25 measurement.
+  the existing gray 0.25 measurement. `u12_gray_0`, `u12_gray_0_5` and `u12_gray_0_75`
+  record respectively [0,0,0,153], [88,88,88,153] and [122,122,122,153] at (42,34).
+  Including `u12_gray`, the four gray bytes are 0,49,88,122. The conversion is nonlinear
+  in the tested input gray; the precise transfer function is unspecified.
 - U20–U23 / M9: M1's complete row for blur 0.25, 0.5, 0.75, 1.25, 1.5, 1.75, 2.5,
   3.5, 4.5, 5.5 and 8.5. A matched scaled and unscaled pair at blur 2.5 tests the
-  transformation independently of integer blur values.
+  transformation independently of integer blur values. The following table names each golden
+  and the matching integer-blur M1 row or its measured nonzero interval and peak. In particular,
+  1.25 already produces the blur-2 row, so ordinary nearest-integer rounding alone does not
+  describe quantization. The two CTMs at blur 2.5 produce identical rows.
+
+  | Golden | Measured row |
+  |---|---|
+  | `m9_fractional_blur_0_25` | equals `m1_blur_0` |
+  | `m9_fractional_blur_0_5` | equals `m1_blur_1` |
+  | `m9_fractional_blur_0_75` | equals `m1_blur_1` |
+  | `m9_fractional_blur_1_25` | equals `m1_blur_2` |
+  | `m9_fractional_blur_1_5` | equals `m1_blur_2` |
+  | `m9_fractional_blur_1_75` | equals `m1_blur_2` |
+  | `m9_fractional_blur_2_5` | equals `m1_blur_3` |
+  | `m9_fractional_blur_3_5` | equals `m1_blur_4` |
+  | `m9_fractional_blur_4_5` | equals `m1_blur_5` |
+  | `m9_fractional_blur_5_5` | x 74–133, peak 255, left transition 5,13,28,49,77,110,145,178,206,227,241,250 |
+  | `m9_fractional_blur_8_5` | x 71–136, peak 255, left transition 3,8,15,25,37,53,72,93,116,139,162,183,202,218,230,240,247,252 |
+  | `m9_fractional_blur_scaled` | equals `m1_blur_3` |
+  | `m9_fractional_blur_unscaled` | equals `m1_blur_3` |
 - U20–U23 / M10: M2's full 33×33 shadow grid for an opaque impulse at blur 0.5, 2.5
   and 4.5. At blur 2.5, further impulses vary object, shadow and global alpha independently
   and together. Two adjacent pixels drawn as one image use opaque and half-alpha pixels,
   plus an all-opaque control, with independently varied shadow and global alpha. The
-  grids test separability, rounding and the order of multiplication and filtering.
+  grids test separability, rounding and the order of multiplication and filtering. The measured
+  sums and peaks below describe the entire 33×33 grids in bytes. At 2.5 the object, shadow
+  color and global alpha cases each use 0.5 in one factor and 1 in the other two. All three
+  grids are exactly equal, including the one-byte horizontal/vertical difference at distance
+  3 from the center (horizontal 1, vertical 2). The opaque
+  impulse at 2.5 similarly has horizontal 2 and vertical 3 at distance 3. This supports equal
+  treatment of the three factors for a uniform impulse at the tested alpha, while leaving
+  the internal order and exact rounding of a spatially varying mask unspecified.
+
+  | Golden | Peak | Sum |
+  |---|---:|---:|
+  | `m10_impulse_blur_0_5` | 158 | 254 |
+  | `m10_impulse_blur_4_5` | 7 | 255 |
+  | `m10_impulse_opaque` | 19 | 253 |
+  | `m10_impulse_object` | 10 | 136 |
+  | `m10_impulse_color` | 10 | 136 |
+  | `m10_impulse_global` | 10 | 136 |
+  | `m10_impulse_mixed` | 4 | 50 |
+  | `m10_mask_both_opaque` | 34 | 506 |
+  | `m10_mask_opaque` | 26 | 384 |
+  | `m10_mask_color` | 16 | 235 |
+  | `m10_mask_global` | 19 | 283 |
+  | `m10_mask_mixed` | 12 | 169 |
+
+  For the mixed-alpha image, changing shadow alpha to 0.6 or global alpha to 0.75 reduces the
+  measured grid; using both gives the final row of the table. These are full measured arrays,
+  so a peak or sum alone cannot substitute for the corresponding golden.
 - U24 / M11: in a 96×96 bitmap, a 24×24 rectangle at (8,8) or (64,64) is displaced
   by (+28.25,+28.25), (+28.5,+28.5), (+28.75,+28.75) or their negative counterparts.
   Both blur 0 and 4 are measured at every offset. The horizontal row y=48 and vertical
   column x=48 record every coordinate 24 through 71, separating the two axes' edge rounding.
+  Each row equals its corresponding column. The nonzero intervals below show the displacement
+  rounds to 28 for magnitude 28.25 and to 29 for 28.5 and 28.75, in either direction on both
+  axes. The blur-4 profiles extend four pixels on either side and have sum 6116, compared with
+  6120 for blur 0. Each listed golden has peak 255.
+
+  | Golden | Nonzero coordinates |
+  |---|---|
+  | `m11_fractional_positive_0_25_blur_0` | 36–59 |
+  | `m11_fractional_positive_0_25_blur_4` | 32–63 |
+  | `m11_fractional_positive_0_5_blur_0` | 37–60 |
+  | `m11_fractional_positive_0_5_blur_4` | 33–64 |
+  | `m11_fractional_positive_0_75_blur_0` | 37–60 |
+  | `m11_fractional_positive_0_75_blur_4` | 33–64 |
+  | `m11_fractional_negative_0_25_blur_0` | 36–59 |
+  | `m11_fractional_negative_0_25_blur_4` | 32–63 |
+  | `m11_fractional_negative_0_5_blur_0` | 35–58 |
+  | `m11_fractional_negative_0_5_blur_4` | 31–62 |
+  | `m11_fractional_negative_0_75_blur_0` | 35–58 |
+  | `m11_fractional_negative_0_75_blur_4` | 31–62 |
 - U25 / M12: M7's butt-capped horizontal stroke and a filled rectangle (8,30,32,4)
   have the same geometric bounds. Both record the complete 112×64 alpha grid at each
-  of blur 0, 1.5, 4 and 8, so the whole drawing and shadow can be compared.
+  of blur 0, 1.5, 4 and 8. Each pair is exactly equal over all 7168 pixels, including
+  the object and shadow. The respective sums of the alpha bytes are 65280, 65280, 65172 and
+  65232. This confirms the same measured outcome for the tested stroke and equivalent fill.
+
+  | Stroke golden | Equal fill golden |
+  |---|---|
+  | `m12_stroke_0` | `m12_rectangle_0` |
+  | `m12_stroke_1_5` | `m12_rectangle_1_5` |
+  | `m12_stroke_4` | `m12_rectangle_4` |
+  | `m12_stroke_8` | `m12_rectangle_8` |
 - U27: establish a black shadow at (24,16), then call the colored method with a distinct
   color and offset (16,24). In separate probes substitute NaN, positive infinity or negative
   infinity for blur, x or y. Record every premultiplied RGBA pixel of the 64×64 bitmap
   after filling the Apart rectangle, which distinguishes retention, removal and displacement.
+  `u27_prior_nan_blur`, `u27_prior_infinite_blur` and `u27_prior_negative_infinite_blur`
+  contain just the 12×12 opaque object and transparent pixels elsewhere. In contrast,
+  `u27_prior_nan_x`, `u27_prior_nan_y`, `u27_prior_infinite_x`, `u27_prior_infinite_y`,
+  `u27_prior_negative_infinite_x`, `u27_prior_negative_infinite_y` all contain the object and
+  the earlier opaque black 12×12 shadow at (36,28), with all other pixels transparent.
+  Thus at these invalid values the colored call suppresses the shadow for invalid blur,
+  and preserves the earlier black color and offset for invalid displacement. All nine return.
 - U28 / M13: a 256×384 opaque rectangle at (32,64) in a 1024×512 bitmap, offset (400,0).
   Measure blur 48, 64, 72, 80, 96, 100, 112, 128, 160, 192, 256, 500 and 1000. Record
   alpha at every x from 288 to 1023 on row y=256 and every y in column x=560. The larger
   rectangle keeps a stronger signal when the previous small rectangle quantizes to zero.
+  The row and column peak agree at every measured blur. The full profiles continue changing
+  through 1000, including between 500 and 1000. The nonzero 1000 result demonstrates that a
+  zero row at that blur on the small object is compatible with quantization rather than a cap.
+
+  | Golden | Row and column peak | Row sum | Column sum |
+  |---|---:|---:|---:|
+  | `m13_large_blur_48` | 253 | 64838 | 97174 |
+  | `m13_large_blur_64` | 253 | 64784 | 97152 |
+  | `m13_large_blur_72` | 253 | 64764 | 97114 |
+  | `m13_large_blur_80` | 253 | 64684 | 96982 |
+  | `m13_large_blur_96` | 251 | 64496 | 95990 |
+  | `m13_large_blur_100` | 253 | 64636 | 96460 |
+  | `m13_large_blur_112` | 251 | 64342 | 95394 |
+  | `m13_large_blur_128` | 250 | 64120 | 94196 |
+  | `m13_large_blur_160` | 234 | 64007 | 86458 |
+  | `m13_large_blur_192` | 213 | 63518 | 77200 |
+  | `m13_large_blur_256` | 161 | 56449 | 60740 |
+  | `m13_large_blur_500` | 59 | 30985 | 26316 |
+  | `m13_large_blur_1000` | 16 | 10367 | 7708 |
 
 ## Not probed
 
 Each is "Unspecified: confirm with a probe"; the inputs named would settle it.
+
+- The precise gray transfer function (U12): the four measured gray values establish samples,
+  with other values and alpha combinations outside the measure.
+- Exact analytic kernel, rounding of spatially varying alpha and boundaries of blur quantization
+  (U20–U23): M9 and M10 establish the tested profiles and grids, with unmeasured fractional
+  values between the tested steps and other alpha distributions still unspecified.
+- Other fractional offset magnitudes and fractions closer to integer or half-integer boundaries
+  (U24): M11 establishes the tested offsets on both axes.
+- The behavior beyond blur 1000 (U28): M13 measures up to 1000; larger blur values and a
+  correspondingly larger rectangle would test a maximum beyond that range.
 
 - Shadows of text, gradients, shadings and patterns: Apart with each of them clipped to the object's rectangle, and
   whether the clip then hides the shadow.

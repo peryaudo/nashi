@@ -2,8 +2,8 @@
 # CoreGraphics/Shadows
 
 - 2026-12-19 (baseline): `make conform FILTER=CoreGraphics/Shadows` reported
-  `public 0/116 PASS (116 FAIL)` (exit 2 from make; no TRAP results).
-  All 116 public probes listed below have result FAIL and await CoreGraphics
+  `public 0/186 PASS (186 FAIL)` (exit 2 from make; no TRAP results).
+  All 186 public probes listed below have result FAIL and await CoreGraphics
   on Linux (build_error, `no such module 'CoreGraphics'`). They require
   the bitmap CGContext and the two setShadow overloads; the drawing cases
   additionally require their respective fill, stroke, image, blend, clip
@@ -49,3 +49,30 @@
   `u8_multiply`, `u8_normal`, `u8_sourceIn`,
   `u8_xor`, `u9_clip_before`, `u9_clip_left`,
   `u9_clip_right`, `u9_outside_bitmap`.
+
+  The 70 follow-up probes also have result FAIL and await the same module and APIs:
+
+  `m10_impulse_blur_0_5`, `m10_impulse_blur_4_5`, `m10_impulse_color`,
+  `m10_impulse_global`, `m10_impulse_mixed`, `m10_impulse_object`,
+  `m10_impulse_opaque`, `m10_mask_both_opaque`, `m10_mask_color`,
+  `m10_mask_global`, `m10_mask_mixed`, `m10_mask_opaque`,
+  `m11_fractional_negative_0_25_blur_0`, `m11_fractional_negative_0_25_blur_4`, `m11_fractional_negative_0_5_blur_0`,
+  `m11_fractional_negative_0_5_blur_4`, `m11_fractional_negative_0_75_blur_0`, `m11_fractional_negative_0_75_blur_4`,
+  `m11_fractional_positive_0_25_blur_0`, `m11_fractional_positive_0_25_blur_4`, `m11_fractional_positive_0_5_blur_0`,
+  `m11_fractional_positive_0_5_blur_4`, `m11_fractional_positive_0_75_blur_0`, `m11_fractional_positive_0_75_blur_4`,
+  `m12_rectangle_0`, `m12_rectangle_1_5`, `m12_rectangle_4`,
+  `m12_rectangle_8`, `m12_stroke_0`, `m12_stroke_1_5`,
+  `m12_stroke_4`, `m12_stroke_8`, `m13_large_blur_100`,
+  `m13_large_blur_1000`, `m13_large_blur_112`, `m13_large_blur_128`,
+  `m13_large_blur_160`, `m13_large_blur_192`, `m13_large_blur_256`,
+  `m13_large_blur_48`, `m13_large_blur_500`, `m13_large_blur_64`,
+  `m13_large_blur_72`, `m13_large_blur_80`, `m13_large_blur_96`,
+  `m9_fractional_blur_0_25`, `m9_fractional_blur_0_5`, `m9_fractional_blur_0_75`,
+  `m9_fractional_blur_1_25`, `m9_fractional_blur_1_5`, `m9_fractional_blur_1_75`,
+  `m9_fractional_blur_2_5`, `m9_fractional_blur_3_5`, `m9_fractional_blur_4_5`,
+  `m9_fractional_blur_5_5`, `m9_fractional_blur_8_5`, `m9_fractional_blur_scaled`,
+  `m9_fractional_blur_unscaled`, `u12_gray_0`, `u12_gray_0_5`,
+  `u12_gray_0_75`, `u27_prior_infinite_blur`, `u27_prior_infinite_x`,
+  `u27_prior_infinite_y`, `u27_prior_nan_blur`, `u27_prior_nan_x`,
+  `u27_prior_nan_y`, `u27_prior_negative_infinite_blur`, `u27_prior_negative_infinite_x`,
+  `u27_prior_negative_infinite_y`.
