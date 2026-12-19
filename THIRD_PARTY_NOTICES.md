@@ -58,10 +58,14 @@ inside it, where they show as a diff against the release placed there unmodified
 | giflib (openbsd-reallocarray.c) | system (5.2.2) | ISC | system | Same as libgif | Allocation helper in giflib (ADR-0256) |
 | GJS | system (tested with 1.80.2) | MIT OR LGPL-2.0-or-later | test-only | https://download.gnome.org/sources/gjs/ | Executes the profiler browser page in its tests (ADR-0127) |
 | freetype2 | system (tested with FreeType 2.13.2, pkg-config 26.1.20) | FTL | system | https://freetype.org/; /usr/share/doc/libfreetype-dev/copyright | CoreGraphics outline coverage, ADR-0253 |
+| harfbuzz | system (tested with 8.3.0) | MIT | system | https://github.com/harfbuzz/harfbuzz; /usr/share/doc/libharfbuzz-dev/copyright | CoreText OpenType shaping, ADR-0264 |
+| harfbuzz (hb-ucd.cc) | system (8.3.0) | ISC | system | Same as harfbuzz | Unicode character data lookup, ADR-0264 |
+| harfbuzz (Unicode emoji data) | system (8.3.0) | Unicode-DFS-2016 | system | Same as harfbuzz | Unicode emoji table, ADR-0264 |
 | pixman-1 | system (tested with 0.42.2) | MIT | system | https://www.pixman.org/; /usr/share/doc/libpixman-1-dev/copyright | CoreGraphics compositing, ADR-0253 |
 | Blend2D | 0.11.4 | Zlib | test-only | https://blend2d.com/download/blend2d-0.11.4.zip | Raster trial JIT and no-JIT builds, ADR-0252 |
 | AsmJit | 1.13.0 (bundled in Blend2D 0.11.4) | Zlib | test-only | Blend2D release archive, blend2d/3rdparty/asmjit/LICENSE.md | Blend2D JIT trial, ADR-0252 |
 | BIZ-UDGothic | 1.05 | OFL-1.1 | test-only | Ubuntu package fonts-morisawa-bizud-gothic 1.05-2 (upstream https://github.com/googlefonts/morisawa-biz-ud-gothic) | Test fonts (Regular/Bold) in `conformance/fonts/` |
+| Liberation Sans | 2.1.5 | OFL-1.1 | test-only | Ubuntu package fonts-liberation 1:2.1.5-3 (https://github.com/liberationfonts) | Regular and Bold test fonts in `conformance/fonts/`, license `LiberationSans-OFL.txt`, ADR-0264 |
 
 ## Linked libraries
 

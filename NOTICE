@@ -292,6 +292,9 @@ THIRD_PARTY_NOTICES.md:
 Test fonts (conformance/fonts/, not part of the product):
   BIZ UDGothic, Copyright 2022 The BIZ UDGothic Project Authors,
   SIL Open Font License 1.1 (conformance/fonts/OFL.txt).
+  Liberation Sans Regular and Bold 2.1.5, digitized data copyright (c)
+  2010 Google Corporation, copyright (c) 2012 Red Hat, Inc.;
+  SIL Open Font License 1.1 (conformance/fonts/LiberationSans-OFL.txt).
 
 Profiler page tests only (not bundled):
   GNOME GJS, MIT or LGPL-2.0-or-later, installed by the system.
@@ -317,6 +320,11 @@ comparison aid:
   /usr/share/doc/libfreetype-dev/copyright.
   pixman 0.42.2, contributors listed in
   /usr/share/doc/libpixman-1-dev/copyright, MIT-style license.
+
+System text shaping library (ADR-0264):
+  HarfBuzz 8.3.0, copyright Behdad Esfahbod, Google, Adobe, Red Hat,
+  and contributors listed in /usr/share/doc/libharfbuzz-dev/copyright;
+  MIT, ISC (hb-ucd.cc) and Unicode-DFS-2016 (Unicode emoji data).
 
 Raster comparison aid (tools/raster-trial, ADR-0252):
   Blend2D 0.11.4, Copyright (c) 2017-2024 The Blend2D Authors,

@@ -176,6 +176,19 @@ class FrameworkTestCase: XCTestCase {
 // MARK: - The build
 
 final class FrameworkBuildTests: FrameworkTestCase {
+    func testTextShapingWithLiberationSans() throws {
+        let frameworks = try frameworks()
+        let executable = try frameworks.program("TextShaping", in: runtimePrograms)
+        for weight in ["Regular", "Bold"] {
+            let font = repository.appendingPathComponent("conformance/fonts/LiberationSans-\(weight).ttf")
+            let ended = try execute([executable.path, font.path])
+            XCTAssertEqual(ended.status, 0, ended.everything)
+            XCTAssertFalse(ended.signalled)
+            XCTAssertEqual(ended.output, "shaped and measured AV\n")
+            XCTAssertEqual(ended.errors, "")
+        }
+    }
+
     func testImageCodecsDecodeFixturesAndEncodeJPEG() throws {
         let frameworks = try frameworks()
         let executable = frameworks.built.appendingPathComponent("obj/image-codecs-test")
@@ -194,11 +207,21 @@ final class FrameworkBuildTests: FrameworkTestCase {
         XCTAssertEqual(frameworks.flags.version, 1)
         XCTAssertTrue(frameworks.flags.triple.hasSuffix("-nashi-linux-gnu"), frameworks.flags.triple)
         let resources = built.appendingPathComponent("lib/swift")
+        func pkgConfig(_ option: String, _ package: String) throws -> [String] {
+            let ended = try execute(["/usr/bin/env", "pkg-config", option, package])
+            XCTAssertEqual(ended.status, 0, ended.everything)
+            XCTAssertEqual(ended.errors, "")
+            return ended.output.split(whereSeparator: \.isWhitespace).map(String.init)
+        }
+        let textCFlags = try pkgConfig("--cflags", "harfbuzz") + pkgConfig("--cflags", "freetype2")
+        let textLibraries = try pkgConfig("--libs", "harfbuzz") + pkgConfig("--libs", "freetype2")
         XCTAssertEqual(frameworks.flags.swiftc_flags, [
             "-I", built.appendingPathComponent("include").path,
             "-resource-dir", resources.path,
             "-module-cache-path", built.appendingPathComponent("obj/module-cache").path,
-        ])
+            "-I", repository.appendingPathComponent("Sources/ObjCRuntime/HarfBuzz").path,
+            "-I", repository.appendingPathComponent("Sources/CoreGraphics/FreeType").path,
+        ] + textCFlags.flatMap { ["-Xcc", $0] })
         let arch = try XCTUnwrap(frameworks.flags.triple.split(separator: "-").first)
         for file in ["libobjc.so", "libobjc.so.A", "\(arch)/libobjc.so", "\(arch)/libobjc.so.A", "\(arch)/objcrt.o"] {
             let linked = resources.appendingPathComponent("nashi/\(file)")
@@ -206,9 +229,9 @@ final class FrameworkBuildTests: FrameworkTestCase {
             XCTAssertTrue(FileManager.default.fileExists(atPath: linked.path), file)
             XCTAssertEqual(linked.resolvingSymlinksInPath().path, local.resolvingSymlinksInPath().path, file)
         }
-        XCTAssertEqual(frameworks.flags.clang_flags, ["-isystem", built.appendingPathComponent("include").path])
+        XCTAssertEqual(frameworks.flags.clang_flags, ["-isystem", built.appendingPathComponent("include").path] + textCFlags)
         let lib = built.appendingPathComponent("lib").path
-        XCTAssertEqual(frameworks.flags.link_flags, ["-L", lib, "-Xlinker", "-rpath", "-Xlinker", lib])
+        XCTAssertEqual(frameworks.flags.link_flags, ["-L", lib, "-Xlinker", "-rpath", "-Xlinker", lib] + textLibraries)
     }
 
     func testFoundationHeaderIncludesEveryHeaderOfEveryPart() throws {

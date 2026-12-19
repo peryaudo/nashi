@@ -28,6 +28,7 @@ if ! pkg-config --exists libgif; then
   printf '#include <gif_lib.h>\nint main(void) { int error; return DGifOpenFileName("", &error) != 0; }\n' | cc -x c - -o /dev/null -lgif || miss "giflib (install libgif-dev)"
 fi
 pkg-config --exists freetype2 pixman-1 || miss "FreeType and pixman (install libfreetype-dev and libpixman-1-dev)"
+pkg-config --exists harfbuzz || miss "HarfBuzz (install libharfbuzz-dev)"
 command -v codex >/dev/null || miss "codex (harness/agent-run runs the implementer with it; `codex login` once)"
 if [ -f "$HOME/.nashi.env" ]; then
   [ -n "${ORACLE_HOST:-}" ] && [ -n "${ORACLE_REPO_DIR:-}" ] || miss "ORACLE_HOST and ORACLE_REPO_DIR in ~/.nashi.env"
