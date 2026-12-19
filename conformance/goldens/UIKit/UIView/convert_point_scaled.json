@@ -1,0 +1,68 @@
+{
+  "probe": "UIKit/UIView/convert_point_scaled",
+  "records": [
+    {
+      "key": "to0",
+      "kind": "value",
+      "value": [-45.0, 7.0]
+    },
+    {
+      "key": "from0",
+      "kind": "value",
+      "value": [48.0, 55.0]
+    },
+    {
+      "key": "layerTo0",
+      "kind": "value",
+      "value": [-45.0, 7.0]
+    },
+    {
+      "key": "layerFrom0",
+      "kind": "value",
+      "value": [48.0, 55.0]
+    },
+    {
+      "key": "to1",
+      "kind": "value",
+      "value": [35.0, 57.0]
+    },
+    {
+      "key": "from1",
+      "kind": "value",
+      "value": [8.0, -45.0]
+    },
+    {
+      "key": "layerTo1",
+      "kind": "value",
+      "value": [35.0, 57.0]
+    },
+    {
+      "key": "layerFrom1",
+      "kind": "value",
+      "value": [8.0, -45.0]
+    },
+    {
+      "key": "to2",
+      "kind": "value",
+      "value": [53.0, 63.5]
+    },
+    {
+      "key": "from2",
+      "kind": "value",
+      "value": [-1.0, -58.0]
+    },
+    {
+      "key": "layerTo2",
+      "kind": "value",
+      "value": [53.0, 63.5]
+    },
+    {
+      "key": "layerFrom2",
+      "kind": "value",
+      "value": [-1.0, -58.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d8c15be801dd772413e1a516ede7a98a5eb92497c6b4989c8d68e70f5177e6d0"
+}

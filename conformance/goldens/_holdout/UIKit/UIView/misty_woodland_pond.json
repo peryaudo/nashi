@@ -1,0 +1,18 @@
+{
+  "probe": "UIKit/UIView/misty_woodland_pond",
+  "records": [
+    {
+      "key": "view",
+      "kind": "value",
+      "value": 0.45
+    },
+    {
+      "key": "layer",
+      "kind": "value",
+      "value": 0.45
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "caef43324a93f766fea3cb44c13b181b291b50a8dff31709ada6908b1f337f0a"
+}

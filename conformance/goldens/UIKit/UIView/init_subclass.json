@@ -1,0 +1,23 @@
+{
+  "probe": "UIKit/UIView/init_subclass",
+  "records": [
+    {
+      "key": "argument",
+      "kind": "value",
+      "value": [0.0, 0.0, 0.0, 0.0]
+    },
+    {
+      "key": "frame",
+      "kind": "value",
+      "value": [0.0, 0.0, 0.0, 0.0]
+    },
+    {
+      "key": "layerClassReads",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5f16764c70a890f1cfa8b9da46cc37152ac7ed60a40a375cc544f0437c5415b1"
+}

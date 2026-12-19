@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIView/frozen_lake_shore",
+  "records": [
+    {
+      "key": "matrix",
+      "kind": "value",
+      "value": [2.0, 0.0, 0.0, 0.0, 0.0, 3.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a4aa71b8e83ee5dc0347e46999d8d39f0514b1e99c0a565739b56da873c0d84a"
+}

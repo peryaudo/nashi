@@ -1,0 +1,33 @@
+{
+  "probe": "UIKit/UIView/autumn_wheat_field",
+  "records": [
+    {
+      "key": "inherited",
+      "kind": "value",
+      "value": [0.5, 0.0, 0.5, 1.0]
+    },
+    {
+      "key": "override",
+      "kind": "value",
+      "value": [1.0, 0.5, 0.0, 1.0]
+    },
+    {
+      "key": "reset",
+      "kind": "value",
+      "value": [0.5, 0.0, 0.5, 1.0]
+    },
+    {
+      "key": "moved",
+      "kind": "value",
+      "value": [0.0, 0.0, 0.0, 1.0]
+    },
+    {
+      "key": "detached",
+      "kind": "value",
+      "value": [0.0, 0.533333, 1.0, 1.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7f4cf3a8af8ca2ceb4ff142a43f4b656fce72291bca5f5cabe010fcb47f0aad4"
+}

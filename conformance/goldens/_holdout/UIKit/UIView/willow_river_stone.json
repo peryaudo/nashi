@@ -1,0 +1,128 @@
+{
+  "probe": "UIKit/UIView/willow_river_stone",
+  "records": [
+    {
+      "key": "frame",
+      "kind": "value",
+      "value": [30.0, 40.0, 44.0, 72.0]
+    },
+    {
+      "key": "bounds",
+      "kind": "value",
+      "value": [0.0, 0.0, 44.0, 72.0]
+    },
+    {
+      "key": "center",
+      "kind": "value",
+      "value": [52.0, 76.0]
+    },
+    {
+      "key": "position",
+      "kind": "value",
+      "value": [52.0, 76.0]
+    },
+    {
+      "key": "layerFrame",
+      "kind": "value",
+      "value": [30.0, 40.0, 44.0, 72.0]
+    },
+    {
+      "key": "layerBounds",
+      "kind": "value",
+      "value": [0.0, 0.0, 44.0, 72.0]
+    },
+    {
+      "key": "anchor",
+      "kind": "value",
+      "value": [0.5, 0.5]
+    },
+    {
+      "key": "transform",
+      "kind": "value",
+      "value": [1.0, 0.0, 0.0, 1.0, 0.0, 0.0]
+    },
+    {
+      "key": "layerTransform",
+      "kind": "value",
+      "value": [1.0, 0.0, 0.0, 1.0, 0.0, 0.0]
+    },
+    {
+      "key": "alpha",
+      "kind": "value",
+      "value": 1.0
+    },
+    {
+      "key": "opacity",
+      "kind": "value",
+      "value": 1.0
+    },
+    {
+      "key": "hidden",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "clips",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "layerHidden",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "masks",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "backgroundNil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "layerBackgroundNil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "tag",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "subviews",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "sublayers",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "superviewNil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "windowNil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "layerIdentity",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "delegate",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "075991b6c6595debf967b7c604645f7b08dde712859d46df403f57aeca46987a"
+}

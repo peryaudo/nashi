@@ -1,0 +1,23 @@
+{
+  "probe": "UIKit/UIView/ivory_cloud_bank",
+  "records": [
+    {
+      "key": "view",
+      "kind": "value",
+      "value": 0.65
+    },
+    {
+      "key": "layer",
+      "kind": "value",
+      "value": 0.65
+    },
+    {
+      "key": "child",
+      "kind": "value",
+      "value": 1.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8dfc3d0cd90ce96217f8bc91e85dab55a66f26638cf74ca6df8da3393c4ae1d3"
+}

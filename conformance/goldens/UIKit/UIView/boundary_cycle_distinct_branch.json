@@ -1,0 +1,28 @@
+{
+  "probe": "UIKit/UIView/boundary_cycle_distinct_branch",
+  "records": [
+    {
+      "key": "newParent",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "rootDetached",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "childParent",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "childIsDescendant",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0967a3f1c4a7efa67217515f07b67a97fcc94ca7a49376f51bfdb12235d26fd3"
+}

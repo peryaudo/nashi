@@ -1,0 +1,68 @@
+{
+  "probe": "UIKit/UIView/convert_rect_scaled",
+  "records": [
+    {
+      "key": "to0",
+      "kind": "value",
+      "value": [-45.0, 7.0, 62.0, 9.5]
+    },
+    {
+      "key": "from0",
+      "kind": "value",
+      "value": [48.0, 55.0, 15.5, 38.0]
+    },
+    {
+      "key": "layerTo0",
+      "kind": "value",
+      "value": [-45.0, 7.0, 62.0, 9.5]
+    },
+    {
+      "key": "layerFrom0",
+      "kind": "value",
+      "value": [48.0, 55.0, 15.5, 38.0]
+    },
+    {
+      "key": "to1",
+      "kind": "value",
+      "value": [35.0, 57.0, 62.0, 9.5]
+    },
+    {
+      "key": "from1",
+      "kind": "value",
+      "value": [8.0, -45.0, 15.5, 38.0]
+    },
+    {
+      "key": "layerTo1",
+      "kind": "value",
+      "value": [35.0, 57.0, 62.0, 9.5]
+    },
+    {
+      "key": "layerFrom1",
+      "kind": "value",
+      "value": [8.0, -45.0, 15.5, 38.0]
+    },
+    {
+      "key": "to2",
+      "kind": "value",
+      "value": [53.0, 63.5, 62.0, 9.5]
+    },
+    {
+      "key": "from2",
+      "kind": "value",
+      "value": [-1.0, -58.0, 15.5, 38.0]
+    },
+    {
+      "key": "layerTo2",
+      "kind": "value",
+      "value": [53.0, 63.5, 62.0, 9.5]
+    },
+    {
+      "key": "layerFrom2",
+      "kind": "value",
+      "value": [-1.0, -58.0, 15.5, 38.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8dfb7e0d89ceb8b594c593576dba7d370ada0cb1687d87414c60b704d8e7a53b"
+}

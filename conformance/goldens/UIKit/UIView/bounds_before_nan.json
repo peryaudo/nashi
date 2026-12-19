@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIView/bounds_before_nan",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": [12.0, -8.0, 90.0, 60.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4dd88f41eb6a0f55a09dceee324466934539f0fc39b64c0fc4e5eb93770d6d5f"
+}

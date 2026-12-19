@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIView/frame_before_nan",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": [30.0, 40.0, 90.0, 60.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "78b58ed8406be01f3ff9cd4a219bc7c660d23eef21dac11eaea5da894569480d"
+}

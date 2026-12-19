@@ -1,0 +1,18 @@
+{
+  "probe": "UIKit/UIView/quiet_rainy_afternoon",
+  "records": [
+    {
+      "key": "explicit",
+      "kind": "value",
+      "value": [0.0, 1.0, 0.0, 1.0]
+    },
+    {
+      "key": "inherited",
+      "kind": "value",
+      "value": [0.0, 0.0, 1.0, 1.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "119df2f2a344830e49a85aba1a0505c1247751ff414de53b9cf57a296c7f8862"
+}

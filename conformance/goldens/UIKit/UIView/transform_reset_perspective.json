@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIView/transform_reset_perspective",
+  "records": [
+    {
+      "key": "matrix",
+      "kind": "value",
+      "value": [2.0, 0.0, 0.0, 0.0, 0.0, 3.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "63e925d2c622b6409be29aa425a120f4b9cc54545aa81e7775a3c72b61e8fa79"
+}

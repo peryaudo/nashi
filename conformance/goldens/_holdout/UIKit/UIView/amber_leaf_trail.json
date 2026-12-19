@@ -1,0 +1,18 @@
+{
+  "probe": "UIKit/UIView/amber_leaf_trail",
+  "records": [
+    {
+      "key": "frame",
+      "kind": "value",
+      "value": [9.0, 17.0, 30.0, 20.0]
+    },
+    {
+      "key": "center",
+      "kind": "value",
+      "value": [24.0, 27.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "be1c6968fa349a5514c89d8fe480883f0244a92e81ee650c5387a39111ced49c"
+}

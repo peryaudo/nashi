@@ -1,0 +1,23 @@
+{
+  "probe": "UIKit/UIView/golden_wheat_harvest",
+  "records": [
+    {
+      "key": "detached",
+      "kind": "value",
+      "value": [59.0, 77.0]
+    },
+    {
+      "key": "windows",
+      "kind": "value",
+      "value": [-63.0, -80.0]
+    },
+    {
+      "key": "self",
+      "kind": "value",
+      "value": [12.0, 17.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "71d64f428f78c9c3eb4885bb22dfd4118aa9a96419023edfff08953c8674c2fd"
+}

@@ -1,0 +1,68 @@
+{
+  "probe": "UIKit/UIView/misty_mountain_walk",
+  "records": [
+    {
+      "key": "to0",
+      "kind": "value",
+      "value": [-21.0, 3.0]
+    },
+    {
+      "key": "from0",
+      "kind": "value",
+      "value": [83.0, 71.0]
+    },
+    {
+      "key": "layerTo0",
+      "kind": "value",
+      "value": [-21.0, 3.0]
+    },
+    {
+      "key": "layerFrom0",
+      "kind": "value",
+      "value": [83.0, 71.0]
+    },
+    {
+      "key": "to1",
+      "kind": "value",
+      "value": [59.0, 53.0]
+    },
+    {
+      "key": "from1",
+      "kind": "value",
+      "value": [3.0, 21.0]
+    },
+    {
+      "key": "layerTo1",
+      "kind": "value",
+      "value": [59.0, 53.0]
+    },
+    {
+      "key": "layerFrom1",
+      "kind": "value",
+      "value": [3.0, 21.0]
+    },
+    {
+      "key": "to2",
+      "kind": "value",
+      "value": [68.0, 66.0]
+    },
+    {
+      "key": "from2",
+      "kind": "value",
+      "value": [-6.0, 8.0]
+    },
+    {
+      "key": "layerTo2",
+      "kind": "value",
+      "value": [68.0, 66.0]
+    },
+    {
+      "key": "layerFrom2",
+      "kind": "value",
+      "value": [-6.0, 8.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e629b3daddb5b883bdb7a19a9907e04992697fc68f5987d2f39bbf4cddd37b7f"
+}

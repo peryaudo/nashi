@@ -1,0 +1,18 @@
+{
+  "probe": "UIKit/UIView/tintColor_default",
+  "records": [
+    {
+      "key": "detached",
+      "kind": "value",
+      "value": [0.0, 0.533333, 1.0, 1.0]
+    },
+    {
+      "key": "attached",
+      "kind": "value",
+      "value": [0.0, 0.533333, 1.0, 1.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "70ffeb2384c93da4c2cb5fe0ac974054b95360d9b28e88fc8ea4ee05c918fb4a"
+}

@@ -1,0 +1,48 @@
+{
+  "probe": "UIKit/UIView/convert_rect_special",
+  "records": [
+    {
+      "key": "to0",
+      "kind": "value",
+      "value": [-72.0, -54.0, 30.0, 40.0]
+    },
+    {
+      "key": "layer0",
+      "kind": "value",
+      "value": [-72.0, -54.0, 30.0, 40.0]
+    },
+    {
+      "key": "to1",
+      "kind": "value",
+      "value": [-52.0, -34.0, 0.0, 0.0]
+    },
+    {
+      "key": "layer1",
+      "kind": "value",
+      "value": [-52.0, -34.0, 0.0, 0.0]
+    },
+    {
+      "key": "to2",
+      "kind": "value",
+      "value": ["+Infinity", "+Infinity", 0.0, 0.0]
+    },
+    {
+      "key": "layer2",
+      "kind": "value",
+      "value": ["+Infinity", "+Infinity", 0.0, 0.0]
+    },
+    {
+      "key": "to3",
+      "kind": "value",
+      "value": [-8.988465674311579e+307, -8.988465674311579e+307, 1.7976931348623157e+308, 1.7976931348623157e+308]
+    },
+    {
+      "key": "layer3",
+      "kind": "value",
+      "value": [-8.988465674311579e+307, -8.988465674311579e+307, 1.7976931348623157e+308, 1.7976931348623157e+308]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b4489389e7260c081e9d23e7c636462d9f7256984e53af244e3e9420ed26bdda"
+}

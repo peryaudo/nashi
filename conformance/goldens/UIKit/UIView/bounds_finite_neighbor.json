@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIView/bounds_finite_neighbor",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": [0.0, 20.0, 40.0, 60.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a0e6b92760cecc99ef595da231c46cc4529360bfd0dea836fa2b43c301baa275"
+}

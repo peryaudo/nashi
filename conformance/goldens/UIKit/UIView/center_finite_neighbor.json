@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIView/center_finite_neighbor",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": [0.0, 20.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bf10c107b641e517321b876738ca40fce6ea7124ee4e313c37ad645942305f25"
+}

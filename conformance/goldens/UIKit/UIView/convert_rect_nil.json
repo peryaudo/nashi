@@ -1,0 +1,88 @@
+{
+  "probe": "UIKit/UIView/convert_rect_nil",
+  "records": [
+    {
+      "key": "detachedTo0",
+      "kind": "value",
+      "value": [17.0, 23.0, 31.0, 19.0]
+    },
+    {
+      "key": "detachedFrom0",
+      "kind": "value",
+      "value": [17.0, 23.0, 31.0, 19.0]
+    },
+    {
+      "key": "detachedTo1",
+      "kind": "value",
+      "value": [17.0, 23.0, 31.0, 19.0]
+    },
+    {
+      "key": "detachedFrom1",
+      "kind": "value",
+      "value": [17.0, 23.0, 31.0, 19.0]
+    },
+    {
+      "key": "attachedTo0",
+      "kind": "value",
+      "value": [17.0, 23.0, 31.0, 19.0]
+    },
+    {
+      "key": "attachedFrom0",
+      "kind": "value",
+      "value": [17.0, 23.0, 31.0, 19.0]
+    },
+    {
+      "key": "layerTo0",
+      "kind": "value",
+      "value": [35.0, 46.0, 31.0, 19.0]
+    },
+    {
+      "key": "layerFrom0",
+      "kind": "value",
+      "value": [-1.0, 0.0, 31.0, 19.0]
+    },
+    {
+      "key": "attachedTo1",
+      "kind": "value",
+      "value": [57.0, 98.0, 31.0, 19.0]
+    },
+    {
+      "key": "attachedFrom1",
+      "kind": "value",
+      "value": [-23.0, -52.0, 31.0, 19.0]
+    },
+    {
+      "key": "layerTo1",
+      "kind": "value",
+      "value": [75.0, 121.0, 31.0, 19.0]
+    },
+    {
+      "key": "layerFrom1",
+      "kind": "value",
+      "value": [-41.0, -75.0, 31.0, 19.0]
+    },
+    {
+      "key": "attachedTo2",
+      "kind": "value",
+      "value": [94.0, 127.0, 31.0, 19.0]
+    },
+    {
+      "key": "attachedFrom2",
+      "kind": "value",
+      "value": [-60.0, -81.0, 31.0, 19.0]
+    },
+    {
+      "key": "layerTo2",
+      "kind": "value",
+      "value": [112.0, 150.0, 31.0, 19.0]
+    },
+    {
+      "key": "layerFrom2",
+      "kind": "value",
+      "value": [-78.0, -104.0, 31.0, 19.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e92bfe61ce253b676a89b0eeb8e9f11b8856c4073beccec25754ae7f96dc6a62"
+}

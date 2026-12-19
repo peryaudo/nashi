@@ -1,0 +1,68 @@
+{
+  "probe": "UIKit/UIView/riverbank_pebble_walk",
+  "records": [
+    {
+      "key": "to0",
+      "kind": "value",
+      "value": [-14.267949, 10.411543]
+    },
+    {
+      "key": "from0",
+      "kind": "value",
+      "value": [81.765372, 45.856406]
+    },
+    {
+      "key": "layerTo0",
+      "kind": "value",
+      "value": [-14.267949, 10.411543]
+    },
+    {
+      "key": "layerFrom0",
+      "kind": "value",
+      "value": [81.765372, 45.856406]
+    },
+    {
+      "key": "to1",
+      "kind": "value",
+      "value": [65.732051, 60.411543]
+    },
+    {
+      "key": "from1",
+      "kind": "value",
+      "value": [-12.51666, 42.555136]
+    },
+    {
+      "key": "layerTo1",
+      "kind": "value",
+      "value": [65.732051, 60.411543]
+    },
+    {
+      "key": "layerFrom1",
+      "kind": "value",
+      "value": [-12.51666, 42.555136]
+    },
+    {
+      "key": "to2",
+      "kind": "value",
+      "value": [60.315699, 120.79294]
+    },
+    {
+      "key": "from2",
+      "kind": "value",
+      "value": [-4.50833, 23.185045]
+    },
+    {
+      "key": "layerTo2",
+      "kind": "value",
+      "value": [60.315699, 120.79294]
+    },
+    {
+      "key": "layerFrom2",
+      "kind": "value",
+      "value": [-4.50833, 23.185045]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "39bd3c81450748c16bb010f9bab515cc34a33db853c8e22253d46174453ae044"
+}

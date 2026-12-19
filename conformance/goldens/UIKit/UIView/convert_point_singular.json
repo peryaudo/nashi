@@ -1,0 +1,18 @@
+{
+  "probe": "UIKit/UIView/convert_point_singular",
+  "records": [
+    {
+      "key": "finite",
+      "kind": "value",
+      "value": [true, true]
+    },
+    {
+      "key": "point",
+      "kind": "value",
+      "value": [125.0, 80.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "81e5c4212897aff0e929c27c311387ed2660477313b6b13828653670ed136192"
+}

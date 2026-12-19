@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIView/alpha_infinity",
+  "records": [
+    {
+      "key": "alpha",
+      "kind": "value",
+      "value": "+Infinity"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d2a349d628ae8b01ddd3bf348a00026ee1bc6840a41800604080adb748953945"
+}

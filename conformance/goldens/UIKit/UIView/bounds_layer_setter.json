@@ -1,0 +1,53 @@
+{
+  "probe": "UIKit/UIView/bounds_layer_setter",
+  "records": [
+    {
+      "key": "frame",
+      "kind": "value",
+      "value": [50.0, 20.0, 50.0, 100.0]
+    },
+    {
+      "key": "bounds",
+      "kind": "value",
+      "value": [-30.0, 25.0, 50.0, 100.0]
+    },
+    {
+      "key": "center",
+      "kind": "value",
+      "value": [75.0, 70.0]
+    },
+    {
+      "key": "position",
+      "kind": "value",
+      "value": [75.0, 70.0]
+    },
+    {
+      "key": "layerFrame",
+      "kind": "value",
+      "value": [50.0, 20.0, 50.0, 100.0]
+    },
+    {
+      "key": "layerBounds",
+      "kind": "value",
+      "value": [-30.0, 25.0, 50.0, 100.0]
+    },
+    {
+      "key": "anchor",
+      "kind": "value",
+      "value": [0.5, 0.5]
+    },
+    {
+      "key": "transform",
+      "kind": "value",
+      "value": [1.0, 0.0, 0.0, 1.0, 0.0, 0.0]
+    },
+    {
+      "key": "layerTransform",
+      "kind": "value",
+      "value": [1.0, 0.0, 0.0, 1.0, 0.0, 0.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "806470136ae34f58cbcb0c713b10c1a50bd06d0215d49bc8ea4cf22926359813"
+}

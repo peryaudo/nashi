@@ -1,0 +1,18 @@
+{
+  "probe": "UIKit/UIView/bounds_child_resize",
+  "records": [
+    {
+      "key": "frame",
+      "kind": "value",
+      "value": [9.0, 17.0, 30.0, 20.0]
+    },
+    {
+      "key": "center",
+      "kind": "value",
+      "value": [24.0, 27.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cf1327cbabf8fd1c2b3c98477e380c39251d8c9a0ba9f6de1e95adb61b9a5325"
+}

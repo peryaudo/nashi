@@ -1,0 +1,68 @@
+{
+  "probe": "UIKit/UIView/lavender_field_path",
+  "records": [
+    {
+      "key": "to0",
+      "kind": "value",
+      "value": [-24.0, 25.0, 19.0, 31.0]
+    },
+    {
+      "key": "from0",
+      "kind": "value",
+      "value": [41.0, -24.0, 19.0, 31.0]
+    },
+    {
+      "key": "layerTo0",
+      "kind": "value",
+      "value": [-24.0, 25.0, 19.0, 31.0]
+    },
+    {
+      "key": "layerFrom0",
+      "kind": "value",
+      "value": [41.0, -24.0, 19.0, 31.0]
+    },
+    {
+      "key": "to1",
+      "kind": "value",
+      "value": [56.0, 75.0, 19.0, 31.0]
+    },
+    {
+      "key": "from1",
+      "kind": "value",
+      "value": [-9.0, 56.0, 19.0, 31.0]
+    },
+    {
+      "key": "layerTo1",
+      "kind": "value",
+      "value": [56.0, 75.0, 19.0, 31.0]
+    },
+    {
+      "key": "layerFrom1",
+      "kind": "value",
+      "value": [-9.0, 56.0, 19.0, 31.0]
+    },
+    {
+      "key": "to2",
+      "kind": "value",
+      "value": [43.0, 84.0, 19.0, 31.0]
+    },
+    {
+      "key": "from2",
+      "kind": "value",
+      "value": [-18.0, 43.0, 19.0, 31.0]
+    },
+    {
+      "key": "layerTo2",
+      "kind": "value",
+      "value": [43.0, 84.0, 19.0, 31.0]
+    },
+    {
+      "key": "layerFrom2",
+      "kind": "value",
+      "value": [-18.0, 43.0, 19.0, 31.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b1bc0648e9a69675a021ff3ad1a6feddac4090b59b29ab60f5463245f15ccc3d"
+}

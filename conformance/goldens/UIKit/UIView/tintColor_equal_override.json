@@ -1,0 +1,18 @@
+{
+  "probe": "UIKit/UIView/tintColor_equal_override",
+  "records": [
+    {
+      "key": "explicit",
+      "kind": "value",
+      "value": [1.0, 0.0, 0.0, 1.0]
+    },
+    {
+      "key": "inherited",
+      "kind": "value",
+      "value": [0.0, 0.0, 1.0, 1.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "db3eddf81e883ce116a689d02b30ca9302243f7f9a6bd7db16c4850dc04a24c5"
+}

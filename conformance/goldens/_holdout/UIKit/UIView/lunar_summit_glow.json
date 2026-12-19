@@ -1,0 +1,53 @@
+{
+  "probe": "UIKit/UIView/lunar_summit_glow",
+  "records": [
+    {
+      "key": "frame",
+      "kind": "value",
+      "value": [20.960678, 19.279154, 108.078645, 101.441692]
+    },
+    {
+      "key": "bounds",
+      "kind": "value",
+      "value": [12.0, -8.0, 90.0, 60.0]
+    },
+    {
+      "key": "center",
+      "kind": "value",
+      "value": [75.0, 70.0]
+    },
+    {
+      "key": "position",
+      "kind": "value",
+      "value": [75.0, 70.0]
+    },
+    {
+      "key": "layerFrame",
+      "kind": "value",
+      "value": [20.960678, 19.279154, 108.078645, 101.441692]
+    },
+    {
+      "key": "layerBounds",
+      "kind": "value",
+      "value": [12.0, -8.0, 90.0, 60.0]
+    },
+    {
+      "key": "anchor",
+      "kind": "value",
+      "value": [0.5, 0.5]
+    },
+    {
+      "key": "transform",
+      "kind": "value",
+      "value": [0.809017, 0.587785, -0.587785, 0.809017, 0.0, 0.0]
+    },
+    {
+      "key": "layerTransform",
+      "kind": "value",
+      "value": [0.809017, 0.587785, -0.587785, 0.809017, 0.0, 0.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3ea3409be8c62c836574546ff2e3e97fb9e2a1ac9f66e2fa52ee2b9101c7e7ae"
+}

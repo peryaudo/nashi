@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIView/alpha_nan",
+  "records": [
+    {
+      "key": "alpha",
+      "kind": "value",
+      "value": "NaN"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cf54829eabadfdc22254cd0486f85ceccb5640b74d4ae456d8cfc0af4f118b9d"
+}

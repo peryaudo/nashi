@@ -1,0 +1,43 @@
+{
+  "probe": "UIKit/UIView/backgroundColor_storage",
+  "records": [
+    {
+      "key": "identity0",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "view0",
+      "kind": "value",
+      "value": [0.2, 0.4, 0.7, 0.6]
+    },
+    {
+      "key": "layer0",
+      "kind": "value",
+      "value": [0.2, 0.4, 0.7, 0.6]
+    },
+    {
+      "key": "identity1",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "view1",
+      "kind": "value",
+      "value": [0.35, 0.35, 0.35, 0.8]
+    },
+    {
+      "key": "layer1",
+      "kind": "value",
+      "value": [0.35, 0.8]
+    },
+    {
+      "key": "cleared",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5cdd3abfe7c2928ca998982b16095f662d1d4242a1b0fdc1ff2ff1357e3895be"
+}

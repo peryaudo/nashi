@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIView/transform_read_perspective",
+  "records": [
+    {
+      "key": "affine",
+      "kind": "value",
+      "value": [1.0, 0.0, 0.0, 1.0, 0.0, 0.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "250129809206727a00c2caaea077e0b88e50e7702b83ecf9be815eb5ccd3f384"
+}

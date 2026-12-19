@@ -1,0 +1,18 @@
+{
+  "probe": "UIKit/UIView/moonlit_lagoon_shore",
+  "records": [
+    {
+      "key": "set",
+      "kind": "value",
+      "value": [0.0, 0.0, 1.0, 1.0]
+    },
+    {
+      "key": "clear",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "82863cce0b461c064e4a7f87ac4867500946b299ad0d322097af1bc62749114e"
+}

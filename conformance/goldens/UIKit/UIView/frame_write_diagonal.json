@@ -1,0 +1,68 @@
+{
+  "probe": "UIKit/UIView/frame_write_diagonal",
+  "records": [
+    {
+      "key": "frame",
+      "kind": "value",
+      "value": [-15.0, 35.0, 150.0, 150.0]
+    },
+    {
+      "key": "bounds",
+      "kind": "value",
+      "value": [12.0, -8.0, 162.63456, 49.497475]
+    },
+    {
+      "key": "center",
+      "kind": "value",
+      "value": [60.0, 110.0]
+    },
+    {
+      "key": "position",
+      "kind": "value",
+      "value": [60.0, 110.0]
+    },
+    {
+      "key": "layerFrame",
+      "kind": "value",
+      "value": [-15.0, 35.0, 150.0, 150.0]
+    },
+    {
+      "key": "layerBounds",
+      "kind": "value",
+      "value": [12.0, -8.0, 162.63456, 49.497475]
+    },
+    {
+      "key": "anchor",
+      "kind": "value",
+      "value": [0.5, 0.5]
+    },
+    {
+      "key": "transform",
+      "kind": "value",
+      "value": [0.707107, 0.707107, -0.707107, 0.707107, 0.0, 0.0]
+    },
+    {
+      "key": "layerTransform",
+      "kind": "value",
+      "value": [0.707107, 0.707107, -0.707107, 0.707107, 0.0, 0.0]
+    },
+    {
+      "key": "bareFrame",
+      "kind": "value",
+      "value": [-15.0, 35.0, 150.0, 150.0]
+    },
+    {
+      "key": "bareBounds",
+      "kind": "value",
+      "value": [12.0, -8.0, 162.63456, 49.497475]
+    },
+    {
+      "key": "barePosition",
+      "kind": "value",
+      "value": [60.0, 110.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "db72246d71d63d4c6c0ef4d2df47c70ebcaf9a7ec0307c84d6e8ca4aec4d586e"
+}

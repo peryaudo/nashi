@@ -1,0 +1,23 @@
+{
+  "probe": "UIKit/UIView/boundary_cycle_precondition",
+  "records": [
+    {
+      "key": "rootDetached",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "childParent",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "childIsDescendant",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1e3b3cf171ade2bbc95d1b1e2acf0c0f0bfafe7fa0de0cf05acd1780c378d7db"
+}

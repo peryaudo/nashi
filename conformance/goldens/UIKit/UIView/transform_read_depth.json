@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIView/transform_read_depth",
+  "records": [
+    {
+      "key": "affine",
+      "kind": "value",
+      "value": [1.0, 0.0, 0.0, 1.0, 0.0, 0.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c835d4757610c29b7b640e112513e1a7b1f404f5814aab2e27edccce73a2042c"
+}

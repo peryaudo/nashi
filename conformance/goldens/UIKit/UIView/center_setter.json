@@ -1,0 +1,53 @@
+{
+  "probe": "UIKit/UIView/center_setter",
+  "records": [
+    {
+      "key": "frame",
+      "kind": "value",
+      "value": [-85.0, 100.0, 90.0, 60.0]
+    },
+    {
+      "key": "bounds",
+      "kind": "value",
+      "value": [12.0, -8.0, 90.0, 60.0]
+    },
+    {
+      "key": "center",
+      "kind": "value",
+      "value": [-40.0, 130.0]
+    },
+    {
+      "key": "position",
+      "kind": "value",
+      "value": [-40.0, 130.0]
+    },
+    {
+      "key": "layerFrame",
+      "kind": "value",
+      "value": [-85.0, 100.0, 90.0, 60.0]
+    },
+    {
+      "key": "layerBounds",
+      "kind": "value",
+      "value": [12.0, -8.0, 90.0, 60.0]
+    },
+    {
+      "key": "anchor",
+      "kind": "value",
+      "value": [0.5, 0.5]
+    },
+    {
+      "key": "transform",
+      "kind": "value",
+      "value": [1.0, 0.0, 0.0, 1.0, 0.0, 0.0]
+    },
+    {
+      "key": "layerTransform",
+      "kind": "value",
+      "value": [1.0, 0.0, 0.0, 1.0, 0.0, 0.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b6c40a63bba743892592aeb572c09694cb3599c76b36f26094408713bc06a480"
+}

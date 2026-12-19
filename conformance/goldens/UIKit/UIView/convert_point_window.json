@@ -1,0 +1,68 @@
+{
+  "probe": "UIKit/UIView/convert_point_window",
+  "records": [
+    {
+      "key": "to0",
+      "kind": "value",
+      "value": [-35.0, -11.0]
+    },
+    {
+      "key": "from0",
+      "kind": "value",
+      "value": [69.0, 57.0]
+    },
+    {
+      "key": "layerTo0",
+      "kind": "value",
+      "value": [-35.0, -11.0]
+    },
+    {
+      "key": "layerFrom0",
+      "kind": "value",
+      "value": [69.0, 57.0]
+    },
+    {
+      "key": "to1",
+      "kind": "value",
+      "value": [45.0, 39.0]
+    },
+    {
+      "key": "from1",
+      "kind": "value",
+      "value": [-11.0, 7.0]
+    },
+    {
+      "key": "layerTo1",
+      "kind": "value",
+      "value": [45.0, 39.0]
+    },
+    {
+      "key": "layerFrom1",
+      "kind": "value",
+      "value": [-11.0, 7.0]
+    },
+    {
+      "key": "to2",
+      "kind": "value",
+      "value": [54.0, 52.0]
+    },
+    {
+      "key": "from2",
+      "kind": "value",
+      "value": [-20.0, -6.0]
+    },
+    {
+      "key": "layerTo2",
+      "kind": "value",
+      "value": [54.0, 52.0]
+    },
+    {
+      "key": "layerFrom2",
+      "kind": "value",
+      "value": [-20.0, -6.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bf83f63a034109ca671340f7064bf95123d472e31027b5a9b8847cee191b163b"
+}

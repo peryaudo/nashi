@@ -1,0 +1,53 @@
+{
+  "probe": "UIKit/UIView/birch_winter_trail",
+  "records": [
+    {
+      "key": "frame",
+      "kind": "value",
+      "value": [-100.0, 95.0, 120.0, 70.0]
+    },
+    {
+      "key": "bounds",
+      "kind": "value",
+      "value": [12.0, -8.0, 120.0, 70.0]
+    },
+    {
+      "key": "center",
+      "kind": "value",
+      "value": [-40.0, 130.0]
+    },
+    {
+      "key": "position",
+      "kind": "value",
+      "value": [-40.0, 130.0]
+    },
+    {
+      "key": "layerFrame",
+      "kind": "value",
+      "value": [-100.0, 95.0, 120.0, 70.0]
+    },
+    {
+      "key": "layerBounds",
+      "kind": "value",
+      "value": [12.0, -8.0, 120.0, 70.0]
+    },
+    {
+      "key": "anchor",
+      "kind": "value",
+      "value": [0.5, 0.5]
+    },
+    {
+      "key": "transform",
+      "kind": "value",
+      "value": [1.0, 0.0, 0.0, 1.0, 0.0, 0.0]
+    },
+    {
+      "key": "layerTransform",
+      "kind": "value",
+      "value": [1.0, 0.0, 0.0, 1.0, 0.0, 0.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "eaed668a5efdc306bf2f552810157157bcb1cd2851d136816c7a3673a89dacbf"
+}

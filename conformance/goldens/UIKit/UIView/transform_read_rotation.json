@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIView/transform_read_rotation",
+  "records": [
+    {
+      "key": "affine",
+      "kind": "value",
+      "value": [1.0, 0.0, 0.0, 1.0, 0.0, 0.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "066a11d43b69a5e830aae24e56baba1fdabbae71def1ebb66d397d820c605598"
+}

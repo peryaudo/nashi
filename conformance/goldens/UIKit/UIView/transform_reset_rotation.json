@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIView/transform_reset_rotation",
+  "records": [
+    {
+      "key": "matrix",
+      "kind": "value",
+      "value": [2.0, 0.0, 0.0, 0.0, 0.0, 3.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "81c518f2ee0079196dd11b67b57753f4e39cc0bd2d1e7e56ea1dd5e75555feef"
+}

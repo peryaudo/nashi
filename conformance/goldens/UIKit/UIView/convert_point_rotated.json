@@ -1,0 +1,68 @@
+{
+  "probe": "UIKit/UIView/convert_point_rotated",
+  "records": [
+    {
+      "key": "to0",
+      "kind": "value",
+      "value": [11.0, 15.0]
+    },
+    {
+      "key": "from0",
+      "kind": "value",
+      "value": [25.0, 17.0]
+    },
+    {
+      "key": "layerTo0",
+      "kind": "value",
+      "value": [11.0, 15.0]
+    },
+    {
+      "key": "layerFrom0",
+      "kind": "value",
+      "value": [25.0, 17.0]
+    },
+    {
+      "key": "to1",
+      "kind": "value",
+      "value": [91.0, 65.0]
+    },
+    {
+      "key": "from1",
+      "kind": "value",
+      "value": [-25.0, 97.0]
+    },
+    {
+      "key": "layerTo1",
+      "kind": "value",
+      "value": [91.0, 65.0]
+    },
+    {
+      "key": "layerFrom1",
+      "kind": "value",
+      "value": [-25.0, 97.0]
+    },
+    {
+      "key": "to2",
+      "kind": "value",
+      "value": [78.0, 74.0]
+    },
+    {
+      "key": "from2",
+      "kind": "value",
+      "value": [-34.0, 84.0]
+    },
+    {
+      "key": "layerTo2",
+      "kind": "value",
+      "value": [78.0, 74.0]
+    },
+    {
+      "key": "layerFrom2",
+      "kind": "value",
+      "value": [-34.0, 84.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d2f022f5922bab85aac8466f5e424c7fcc8dedac763394b583b5fa4eecdc7f56"
+}

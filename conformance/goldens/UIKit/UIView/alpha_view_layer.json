@@ -1,0 +1,23 @@
+{
+  "probe": "UIKit/UIView/alpha_view_layer",
+  "records": [
+    {
+      "key": "view",
+      "kind": "value",
+      "value": 0.35
+    },
+    {
+      "key": "layer",
+      "kind": "value",
+      "value": 0.35
+    },
+    {
+      "key": "child",
+      "kind": "value",
+      "value": 1.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1ed52c58c87453d930dc1ea28d067af7f2c31429f7a943e7929da93eea3d9fb1"
+}

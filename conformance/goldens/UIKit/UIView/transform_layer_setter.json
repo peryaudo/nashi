@@ -1,0 +1,53 @@
+{
+  "probe": "UIKit/UIView/transform_layer_setter",
+  "records": [
+    {
+      "key": "frame",
+      "kind": "value",
+      "value": [-18.0, 10.75, 210.0, 82.5]
+    },
+    {
+      "key": "bounds",
+      "kind": "value",
+      "value": [12.0, -8.0, 90.0, 60.0]
+    },
+    {
+      "key": "center",
+      "kind": "value",
+      "value": [75.0, 70.0]
+    },
+    {
+      "key": "position",
+      "kind": "value",
+      "value": [75.0, 70.0]
+    },
+    {
+      "key": "layerFrame",
+      "kind": "value",
+      "value": [-18.0, 10.75, 210.0, 82.5]
+    },
+    {
+      "key": "layerBounds",
+      "kind": "value",
+      "value": [12.0, -8.0, 90.0, 60.0]
+    },
+    {
+      "key": "anchor",
+      "kind": "value",
+      "value": [0.5, 0.5]
+    },
+    {
+      "key": "transform",
+      "kind": "value",
+      "value": [2.0, 0.25, 0.5, 1.0, 12.0, -18.0]
+    },
+    {
+      "key": "layerTransform",
+      "kind": "value",
+      "value": [2.0, 0.25, 0.5, 1.0, 12.0, -18.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f0b1ae9231fdb1af213237ea45a7da775bd96bed031bb7e21fb725c2ab804d80"
+}
