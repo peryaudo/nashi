@@ -17,6 +17,86 @@
       "value": true
     },
     {
+      "key": "sourceSize",
+      "kind": "value",
+      "value": [3, 2]
+    },
+    {
+      "key": "sourceLayout",
+      "kind": "value",
+      "value": [8, 8, 5]
+    },
+    {
+      "key": "sourceBitmap",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "sourceByteOrder",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "sourcePixelFormat",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "sourceSpaceModel",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "sourceSpaceName",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "sourceSpaceComponents",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "sourceMask",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "sourceDecodeNil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "sourceDecode",
+      "kind": "value",
+      "value": [1.0, 0.0]
+    },
+    {
+      "key": "sourceInterpolate",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "sourceIntent",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "sourceType",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "sourceCount",
+      "kind": "value",
+      "value": 10
+    },
+    {
+      "key": "sourceBytes",
+      "kind": "value",
+      "value": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+    },
+    {
       "key": "exists",
       "kind": "value",
       "value": false
@@ -24,5 +104,5 @@
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "2ab16d1b433fecac0071b657148cbf90f9eb7090e23527934ee967ccb5650711"
+  "source_sha256": "0fe8d6eb2b15c1e2c2e552474e788b277487a4bd0ebb655377ea7ace76724e63"
 }

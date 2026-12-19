@@ -1,0 +1,53 @@
+{
+  "probe": "CoreGraphics/CGImage/provider_memory_8_unread",
+  "records": [
+    {
+      "key": "exists",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "infoMatches",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "beforeRelease",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "release",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "releaseSize",
+      "kind": "value",
+      "value": 8
+    },
+    {
+      "key": "pointerMatches",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "afterPool",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "afterPoolSize",
+      "kind": "value",
+      "value": 8
+    },
+    {
+      "key": "afterPoolPointerMatches",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3fb44a5bbbd297a6e58f1f618a8c7c3eb5f3de357e143183eb28e5786ef690c3"
+}
