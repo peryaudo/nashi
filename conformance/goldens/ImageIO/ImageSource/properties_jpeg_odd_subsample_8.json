@@ -1,0 +1,95 @@
+{
+  "probe": "ImageIO/ImageSource/properties_jpeg_odd_subsample_8",
+  "records": [
+    {
+      "key": "baseline_created",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "baseline_container",
+      "kind": "value",
+      "value": {
+        "FileSize": 805
+      }
+    },
+    {
+      "key": "baseline_frame",
+      "kind": "value",
+      "value": {
+        "ColorModel": "RGB",
+        "Depth": 8,
+        "PixelHeight": 31,
+        "PixelWidth": 47,
+        "ProfileName": "sRGB IEC61966-2.1",
+        "{JFIF}": {
+          "DensityUnit": 0,
+          "JFIFVersion": [1, 0, 1],
+          "XDensity": 1,
+          "YDensity": 1
+        }
+      }
+    },
+    {
+      "key": "creation_created",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "creation_container",
+      "kind": "value",
+      "value": {
+        "FileSize": 805
+      }
+    },
+    {
+      "key": "creation_frame",
+      "kind": "value",
+      "value": {
+        "ColorModel": "RGB",
+        "Depth": 8,
+        "PixelHeight": 31,
+        "PixelWidth": 47,
+        "ProfileName": "sRGB IEC61966-2.1",
+        "{JFIF}": {
+          "DensityUnit": 0,
+          "JFIFVersion": [1, 0, 1],
+          "XDensity": 1,
+          "YDensity": 1
+        }
+      }
+    },
+    {
+      "key": "copy_created",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "copy_container",
+      "kind": "value",
+      "value": {
+        "FileSize": 805
+      }
+    },
+    {
+      "key": "copy_frame",
+      "kind": "value",
+      "value": {
+        "ColorModel": "RGB",
+        "Depth": 8,
+        "PixelHeight": 3,
+        "PixelWidth": 5,
+        "ProfileName": "sRGB IEC61966-2.1",
+        "{JFIF}": {
+          "DensityUnit": 0,
+          "JFIFVersion": [1, 0, 1],
+          "XDensity": 1,
+          "YDensity": 1
+        }
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b875cb92d37035d2d8914f29748c72422853a58f386200da7834eb086326d0b1"
+}

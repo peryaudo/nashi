@@ -1,0 +1,83 @@
+{
+  "probe": "ImageIO/ImageSource/properties_png_odd_subsample_4",
+  "records": [
+    {
+      "key": "baseline_created",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "baseline_container",
+      "kind": "value",
+      "value": {
+        "FileSize": 150
+      }
+    },
+    {
+      "key": "baseline_frame",
+      "kind": "value",
+      "value": {
+        "ColorModel": "RGB",
+        "Depth": 8,
+        "PixelHeight": 31,
+        "PixelWidth": 47,
+        "{PNG}": {
+          "InterlaceType": 0
+        }
+      }
+    },
+    {
+      "key": "creation_created",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "creation_container",
+      "kind": "value",
+      "value": {
+        "FileSize": 150
+      }
+    },
+    {
+      "key": "creation_frame",
+      "kind": "value",
+      "value": {
+        "ColorModel": "RGB",
+        "Depth": 8,
+        "PixelHeight": 31,
+        "PixelWidth": 47,
+        "{PNG}": {
+          "InterlaceType": 0
+        }
+      }
+    },
+    {
+      "key": "copy_created",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "copy_container",
+      "kind": "value",
+      "value": {
+        "FileSize": 150
+      }
+    },
+    {
+      "key": "copy_frame",
+      "kind": "value",
+      "value": {
+        "ColorModel": "RGB",
+        "Depth": 8,
+        "PixelHeight": 7,
+        "PixelWidth": 11,
+        "{PNG}": {
+          "InterlaceType": 0
+        }
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8c30557904df0010a1dd5a267db3978ae63081c3603ffbe98bc9b0fdc70a8c30"
+}

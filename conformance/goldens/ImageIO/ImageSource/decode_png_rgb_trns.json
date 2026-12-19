@@ -1,0 +1,48 @@
+{
+  "probe": "ImageIO/ImageSource/decode_png_rgb_trns",
+  "records": [
+    {
+      "key": "created",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "image_layout",
+      "kind": "value",
+      "value": [48, 32, 8, 32, 192, 1, 1]
+    },
+    {
+      "key": "image_space",
+      "kind": "value",
+      "value": "kCGColorSpaceSRGB"
+    },
+    {
+      "key": "image_model",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "image_provider",
+      "kind": "value",
+      "value": [
+        [0, 0, 0, 0],
+        [40, 180, 90, 255],
+        [25, 80, 220, 255],
+        [0, 0, 0, 0]
+      ]
+    },
+    {
+      "key": "image_drawn",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.0, 0.0, 0.0],
+        [0.156863, 0.705882, 0.352941, 1.0],
+        [0.098039, 0.313725, 0.862745, 1.0],
+        [0.0, 0.0, 0.0, 0.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a09939ae4c3b177896a9b644b0dfbc21e763dcb5f9a6a635ca0d4c83e6d0d769"
+}

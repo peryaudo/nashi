@@ -1,0 +1,48 @@
+{
+  "probe": "ImageIO/ImageSource/thumbnail_jpeg_exif_none_max_240",
+  "records": [
+    {
+      "key": "created",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "thumbnail_layout",
+      "kind": "value",
+      "value": [240, 180, 8, 32, 960, 6, 6]
+    },
+    {
+      "key": "thumbnail_space",
+      "kind": "value",
+      "value": "kCGColorSpaceSRGB"
+    },
+    {
+      "key": "thumbnail_model",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "thumbnail_provider",
+      "kind": "value",
+      "value": [
+        [255, 210, 35, 70],
+        [255, 210, 35, 70],
+        [255, 210, 35, 70],
+        [255, 210, 35, 70]
+      ]
+    },
+    {
+      "key": "thumbnail_drawn",
+      "kind": "sample",
+      "value": [
+        [0.823529, 0.137255, 0.27451, 1.0],
+        [0.823529, 0.137255, 0.27451, 1.0],
+        [0.823529, 0.137255, 0.27451, 1.0],
+        [0.823529, 0.137255, 0.27451, 1.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "dad8d2315e6d340a49edd321bf85bc4f8bf8d99d8ccd92ac547358964a7712da"
+}

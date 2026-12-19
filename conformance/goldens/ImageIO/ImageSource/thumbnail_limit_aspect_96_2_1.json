@@ -1,0 +1,18 @@
+{
+  "probe": "ImageIO/ImageSource/thumbnail_limit_aspect_96_2_1",
+  "records": [
+    {
+      "key": "created",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "size",
+      "kind": "value",
+      "value": [1, 1]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ba4f444be06a40c7d4c971b85b393a2c9b1627cea4e09b1a64d67c476e799b45"
+}

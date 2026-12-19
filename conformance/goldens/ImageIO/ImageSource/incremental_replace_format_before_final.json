@@ -1,0 +1,128 @@
+{
+  "probe": "ImageIO/ImageSource/incremental_replace_format_before_final",
+  "records": [
+    {
+      "key": "initial_type",
+      "kind": "value",
+      "value": "public.png"
+    },
+    {
+      "key": "initial_count",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "initial_status",
+      "kind": "value",
+      "value": -1
+    },
+    {
+      "key": "initial_index_status",
+      "kind": "value",
+      "value": -1
+    },
+    {
+      "key": "initial_container",
+      "kind": "value",
+      "value": {
+        "FileSize": 147
+      }
+    },
+    {
+      "key": "initial_frame",
+      "kind": "value",
+      "value": {
+        "ColorModel": "RGB",
+        "Depth": 8,
+        "HasAlpha": true,
+        "PixelHeight": 32,
+        "PixelWidth": 48,
+        "{PNG}": {
+          "InterlaceType": 0
+        }
+      }
+    },
+    {
+      "key": "initial_image",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "replacement_type",
+      "kind": "value",
+      "value": "public.png"
+    },
+    {
+      "key": "replacement_count",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "replacement_status",
+      "kind": "value",
+      "value": -1
+    },
+    {
+      "key": "replacement_index_status",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "replacement_container",
+      "kind": "value",
+      "value": {
+        "FileSize": 714
+      }
+    },
+    {
+      "key": "replacement_frame",
+      "kind": "value",
+      "value": {}
+    },
+    {
+      "key": "replacement_image",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "replacement_final_type",
+      "kind": "value",
+      "value": "public.png"
+    },
+    {
+      "key": "replacement_final_count",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "replacement_final_status",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "replacement_final_index_status",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "replacement_final_container",
+      "kind": "value",
+      "value": {
+        "FileSize": 714
+      }
+    },
+    {
+      "key": "replacement_final_frame",
+      "kind": "value",
+      "value": {}
+    },
+    {
+      "key": "replacement_final_image",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c6b2cb23421cbbe8e2f06d57da67540ce167a86ebc20ef902f34741af32865a5"
+}

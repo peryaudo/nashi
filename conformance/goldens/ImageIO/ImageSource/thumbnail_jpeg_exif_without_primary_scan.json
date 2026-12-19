@@ -1,0 +1,43 @@
+{
+  "probe": "ImageIO/ImageSource/thumbnail_jpeg_exif_without_primary_scan",
+  "records": [
+    {
+      "key": "created",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "primary_layout",
+      "kind": "value",
+      "value": [320, 240, 8, 32, 1280, 5, 5]
+    },
+    {
+      "key": "primary_space",
+      "kind": "value",
+      "value": "kCGColorSpaceSRGB"
+    },
+    {
+      "key": "primary_model",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "primary_drawn",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0]
+      ]
+    },
+    {
+      "key": "thumbnail",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bda98cc58305d56e1b41be2a0a14112fc796668e17f14966e975e87ce2bf9831"
+}

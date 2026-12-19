@@ -1,0 +1,62 @@
+{
+  "probe": "ImageIO/ImageSource/properties_jpeg_exif_thumbnail",
+  "records": [
+    {
+      "key": "created",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "container",
+      "kind": "value",
+      "value": {
+        "FileSize": 3076
+      }
+    },
+    {
+      "key": "frame",
+      "kind": "value",
+      "value": {
+        "ColorModel": "RGB",
+        "DPIHeight": 72.0,
+        "DPIWidth": 72.0,
+        "Depth": 8,
+        "Orientation": 1,
+        "PixelHeight": 240,
+        "PixelWidth": 320,
+        "ProfileName": "sRGB IEC61966-2.1",
+        "{Exif}": {
+          "ColorSpace": 1,
+          "ComponentsConfiguration": [1, 2, 3, 0],
+          "ExifVersion": [2, 3, 2],
+          "FlashPixVersion": [1, 0],
+          "PixelXDimension": 320,
+          "PixelYDimension": 240
+        },
+        "{IPTC}": {
+          "Caption/Abstract": "Red primary"
+        },
+        "{TIFF}": {
+          "ImageDescription": "Red primary",
+          "Orientation": 1,
+          "ResolutionUnit": 2,
+          "XResolution": 72.0,
+          "YResolution": 72.0
+        }
+      }
+    },
+    {
+      "key": "container_thumbnail_metadata",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "frame_thumbnail_metadata",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "31b03ba65d60fd96086540f75f23606d7bca68587f50ce7328654f61cc531382"
+}
