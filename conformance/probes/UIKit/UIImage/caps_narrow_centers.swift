@@ -52,16 +52,19 @@ func probe_UIKit_UIImage_caps_narrow_centers(_ r: Recorder) {
     }
     for scale in [2,3] {
         for center in [1,3] {
-            let capPixels = 8*scale
+            let capPixels = 16*scale
             let image = UIImage(cgImage: bitmap(capPixels,center), scale: CGFloat(scale), orientation: .up)
-            let cap = UIEdgeInsets(top: 0,left: 8,bottom: 0,right: 8)
+            let cap = UIEdgeInsets(top: 0,left: 16,bottom: 0,right: 16)
             let copy = image.resizableImage(withCapInsets: cap, resizingMode: .tile)
-            let drawn = canvas(56,48,2) { _ in copy.draw(in: CGRect(x: 0,y: 0,width: 56,height: 48)) }
+            let drawn = canvas(96,48,2) { _ in copy.draw(in: CGRect(x: 0,y: 0,width: 96,height: 48)) }
             let key = "\(scale)_\(center)"
             r.record("row_"+key, row(copy))
-            // 2x renderer: nominal cap boundaries are x=16 and x=96.
-            // x=8 and 104 are within the caps, others lie deep in the center.
-            r.record("samples_"+key, pixels(drawn, [(8,24),(28,24),(56,24),(84,24),(104,24)]), as: .sample)
+            // In this 192-pixel output the nominal cap boundaries are x=32
+            // and x=160. Wider caps also leave room beyond a displaced
+            // color transition. The previous 8-point caps at scale 3
+            // changed color near the middle of the nominal right cap.
+            // Sample the outermost quarter of the widened right cap.
+            r.record("samples_"+key, pixels(drawn, [(12,24),(52,24),(96,24),(140,24),(185,24)]), as: .sample)
         }
     }
 }

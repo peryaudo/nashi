@@ -419,12 +419,19 @@ alpha-only context attempt. Remaining questions are listed under Not probed.
 
 ## Added probes awaiting the oracle
 
+- U35: `caps_partial_tiles` retains the tile cell centers and now samples
+  separate stretch cell interiors. The earlier stretch sample at (28,28)
+  was blended on both center boundaries.
 - U29: `tint_backing_left` compares the attribute rows, backing identity,
   and direct stored CGImage samples before and after tinting a left-oriented
   scale-2 image with cap and alignment insets.
 - U37: `caps_one_pixel_interiors` repeats the 17-pixel input with interior
   cap samples and a scale-2 renderer. `caps_narrow_centers` varies scale 2
-  and 3 and center widths of one and three pixels.
+  and 3 and center widths of one and three pixels. Its caps are now 16
+  points wide, with an exterior cap sample at x=185 in the 192-pixel
+  destination. The earlier 8-point cap probe returned a blended color at
+  x=104 for the scale-3 one-pixel center, so the wider cap and outer
+  sample provide more margin beyond that displaced color transition.
 - U38: `caps_undersized_cells` uses separate colors for all nine cells,
   with destinations smaller than the caps on both axes. The samples
   distinguish candidate seams away from the color boundaries.

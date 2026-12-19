@@ -48,6 +48,11 @@ func probe_UIKit_UIImage_caps_partial_tiles(_ r: Recorder) {
     for mode: UIImage.ResizingMode in [.tile,.stretch] {
      let copy = image.resizableImage(withCapInsets: inset, resizingMode: mode)
      let drawn = canvas(56,56) { _ in copy.draw(in: CGRect(x: 0,y: 0,width: 56,height: 56)) }
-     r.record("samples_\(mode.rawValue)", pixels(drawn, [(4,4),(12,12),(20,20),(28,28),(36,36),(44,44),(52,52)]), as: .sample)
+     // Tile cells are eight pixels wide. Stretch maps the two interior
+     // cells onto 8..<28 and 28..<48, so use their interiors separately.
+     let points = mode == .tile
+         ? [(4,4),(12,12),(20,20),(28,28),(36,36),(44,44),(52,52)]
+         : [(4,4),(14,14),(20,20),(20,36),(36,20),(36,36),(42,42),(52,52)]
+     r.record("samples_\(mode.rawValue)", pixels(drawn, points), as: .sample)
     }
 }
