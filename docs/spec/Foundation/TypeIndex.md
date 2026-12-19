@@ -3,7 +3,7 @@
 
 Spec memo of the type index of Foundation (ADR-0131, Decision 1). The original inventory
 was a baseline area. The target declaration pass adds the types whose members have not yet been
-transcribed in `Sources/Foundation/TypeIndex/Declarations.swift`. It gives `api-docs/Foundation.json` one entry for each
+transcribed under `Sources/Foundation/TypeIndex/`. It gives `api-docs/Foundation.json` one entry for each
 class, structure, enumeration, protocol, type alias and global function that the Foundation topic
 pages list and that `api-docs` did not hold before this item. With those entries, any Foundation
 name an app writes can be attributed to an entry. Members are generally not transcribed: each entry of a
@@ -927,6 +927,11 @@ The public goldens record these generic forms:
   generic arguments.
 - `compile_NSCache_name` records `NSCache` for the Objective-C class
   `NSCache<NSString, NSString>`, omitting its generic arguments.
+
+The target declares `NSCache`, `NSMapTable` and `NSHashTable` as Objective-C lightweight
+generics using their documented generic class signatures in [S]. Their initializers are
+unimplemented and trap. The `NSCache` name observation requires the imported class metatype
+to omit the type arguments.
 
 Public probes (`compile_<Name>_name`, key `name`), by category: bridged classes `Bundle`,
 `FileManager`, `Progress`, `ByteCountFormatter`, `DateComponentsFormatter`; classes whose Swift

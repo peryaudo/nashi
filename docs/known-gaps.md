@@ -859,20 +859,20 @@ Left open under PROMPT.md §4.4 (a process item is queued only when a judge is w
 ## Foundation/TypeIndex
 
 - After rebasing onto the dedicated Progress area, `make conform FILTER=Foundation/TypeIndex`
-  reports 334/355 PASS (21 FAIL) and 10/10 regression cases PASS. The Progress-area judge
+  reports 335/355 PASS (20 FAIL) and 10/10 regression cases PASS. The Progress-area judge
   reports its existing 336/360 PASS (24 FAIL) and 10/10 regression cases PASS.
   `compile_CFBridgingRetain` waits for CoreFoundation's `CFTypeRef`, which has no target
   declaration. Its documented signature is `CFBridgingRetain(_:) -> CFTypeRef?`.
 - The reflected Objective-C class names differ from the target's Swift type names in
   `compile_Bundle_name`, `compile_ByteCountFormatter_name`,
   `compile_DateComponentsFormatter_name`, `compile_FileManager_name`,
-  `compile_FileWrapper_name`, `compile_HTTPCookieStorage_name`, `compile_NSCache_name`,
+  `compile_FileWrapper_name`, `compile_HTTPCookieStorage_name`,
   `compile_OutputStream_name`, `compile_Pipe_name`, `compile_ProcessInfo_name`,
   `compile_Progress_name`, `compile_Scanner_name`, `compile_URLCache_name`,
   `compile_URLSession_name`, `compile_UndoManager_name`, `compile_UnitAngle_name`,
   `compile_UnitEnergy_name`, `compile_UnitLength_name`, `compile_UnitSpeed_name` and
-  `compile_UserDefaults_name`. The target prints the Swift names, including the generic
-  arguments of `NSCache`, even for classes that carry an Objective-C runtime name.
+  `compile_UserDefaults_name`. The target prints the Swift names even for classes that
+  carry an Objective-C runtime name.
 - The obsolete runtime-presence probes and all thirty-eight `Progress` behavior probes now pass.
   The supported Swift declaration forms of `NSArchiver`, `NSUnarchiver` and
   `NSRealMemoryAvailable()` are still unestablished because the original oracle compiler

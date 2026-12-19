@@ -17,18 +17,6 @@ public class NSDataDetector: NSRegularExpression, @unchecked Sendable {
     public required init?(coder: NSCoder) { nashiUnimplemented("NSDataDetector.init(coder:)") }
 }
 
-public class NSCache<KeyType: AnyObject, ObjectType: AnyObject>: NSObject {
-    private init(unavailable: Void) { nashiUnimplemented("NSCache.init") }
-}
-
-public class NSMapTable<KeyType: AnyObject, ObjectType: AnyObject>: NSObject {
-    private init(unavailable: Void) { nashiUnimplemented("NSMapTable.init") }
-}
-
-public class NSHashTable<ObjectType: AnyObject>: NSObject {
-    private init(unavailable: Void) { nashiUnimplemented("NSHashTable.init") }
-}
-
 public struct URLResource {}
 public struct PersonNameComponents {}
 public struct TermOfAddress {}
