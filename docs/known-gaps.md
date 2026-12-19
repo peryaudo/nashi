@@ -906,6 +906,7 @@ Members with a documentation page that the area of solid colors does not declare
 - 2026-12-18 `CGColor`: `init(genericCMYKCyan:magenta:yellow:black:alpha:)`, `init(patternSpace:pattern:components:)`, `init(headroom:colorSpace:red:green:blue:alpha:)`, `pattern`, `contentHeadroom`, `conversionTRCSize`, `conversionBlackPointCompensation`, `typeID`.
 - 2026-12-18 `CGColorSpace`: every initializer but `init(name:)`, every name constant but `sRGB`, `extendedSRGB`, `genericGrayGamma2_2` and `extendedGray`, `baseColorSpace`, `colorTable`, `copyICCData()`, `iccData`, `copyPropertyList()`, `supportsOutput`, `isWideGamutRGB`, `isHDR()`, `typeID`; and the function `CGColorSpaceCreateDeviceCMYK()`.
 - 2026-12-18 The `Encodable` and `Decodable` conformances the pages of both classes list, and `CVAttachmentValueRepresentable` of `CGColorSpace` (CoreVideo).
+- 2026-12-18 `CGColor.black`, `white` and `clear` are macOS-only in Swift: the oracle compiler finds no such members on iOS. Their `api-docs` entries stay without an iOS version and the target declares none; probes of the same values use the component initializers.
 - 2026-12-18 `CFDictionary` is a name without members or conformances; the functions of `CFString` and `CFDictionary` belong to a module `CoreFoundation`, which the target lacks.
 
 Probes that need the types to be imported from C. They stay unchanged and failing; `fix CoreGraphics/CGColorCTypes` takes them up:
@@ -919,9 +920,19 @@ Probes that need the types to be imported from C. They stay unchanged and failin
 | `reflect_CFString` | `__C.CFStringRef` | `Swift.String` |
 | `space_equality_srgb`, `space_equality_extended_srgb`, `space_equality_gamma_gray`, `space_equality_extended_gray` | `identical` true: two spaces made from one name are one object | `identical` false; equality and hash agree. The initializer of a Swift class cannot return an existing object |
 
-The public judge after the mixed-matrix and linear-decoding correction reported 228/327 PASS
-(99 FAIL). Besides the nine permitted C-import failures above, these 90 conversion probes
-remain failing and block the item goal:
+Probes of `converted(to:intent:options:)` whose components the target does not reproduce exactly.
+They stay unchanged and failing, and the area adds no further probe for conversion; the color
+spaces of M6 take them up (ADR-0251, amendment of 2026-12-19). The public judge after the
+mixed-matrix and linear-decoding correction reported 228/327 PASS (99 FAIL): the nine C-import
+failures above and the 90 probes named below, which are of these kinds:
+
+| Kind | The oracle records | The target gives | Arithmetic tried |
+|---|---|---|---|
+| Transfer curves and matrices, finite samples | `Float` components that carry the error of Apple's own arithmetic; for example gray 1 converted to extended sRGB is 1.0000001192092896 | the same numbers within the tolerance for numbers, other last bits, which the probes record as text and the comparison takes exactly | curves in `Double` and in `Float`, with offset and scale divided, multiplied or fused; a correctly rounded power; a power through a rounded logarithm and exponential, to base 2 and e; fused accumulation of the matrix terms |
+| Very large and infinite components into an encoded space | finite magnitudes, for example about 6.400808e15 for infinite RGB into extended gray | finite magnitudes that differ, 6.400823e15 for that input | decoded channels, or the gray power before its scale, saturated at the largest finite `Float`; luminance weights applied after the saturation |
+| Very large components into a linear space | the plateau, NaN and infinity classes of the memo's U38; 1.3937816212990853e19 for 1e8 | the same classes; four magnitudes one `Float` step lower | a `Float` logarithm and exponential; a correctly rounded exponential |
+
+`docs/spec/CoreGraphics/CGColor.md`, "Last bits" and the answers to U30 to U38, has the details. The probes:
 
 - `conversion_ramp_device_gray_to_extended_gray`, `conversion_ramp_device_gray_to_extended_srgb`,
   `conversion_ramp_device_rgb_to_extended_gray`, `conversion_ramp_device_rgb_to_extended_srgb`,

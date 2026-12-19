@@ -4,8 +4,8 @@
 Spec memo for `CGColor` and `CGColorSpace` as far as solid colors need them (PROMPT.md §7.6 step 2).
 Statements in the documented behavior section are own-words summaries of the cited pages.
 What the pages left open is listed under "Unspecified", and "Oracle answers" says what the goldens
-gave for each point. The two sections "Conversion" give the rules to implement; what is still open
-is under "Not probed".
+gave for each point. The two sections "Conversion" give the rules to implement; what stays open of
+their exact arithmetic is under "Not probed" and is not work of this area ("Bound of the area").
 
 ## Sources
 
@@ -65,6 +65,20 @@ Not in this area, each recorded in `docs/known-gaps.md`: the CMYK initializer an
 patterns, headroom, the two conversion option keys, type identifiers, calibrated, Lab, indexed, ICC
 and property-list spaces, `isWideGamutRGB`, `supportsOutput`, `isHDR()`, every named space but the
 four of [Names], and the `Codable` conformances that [C] and [S] list.
+
+## Bound of the area
+
+Milestone 5 needs solid colors; converting between spaces is color management, which comes with the color
+spaces of M6 (ADR-0251, amendment of 2026-12-19). For this area:
+
+- Creation, the getters, copies, equality and hashing, and the spaces' names, models and equality must
+  match their goldens, except the probes that need types imported from C.
+- `converted(to:intent:options:)` follows the rules of the two sections "Conversion": the space of
+  the result, the object, alpha, and components within the tolerance for numbers. Its last bits,
+  and the saturation of very large and non-finite components, are not required.
+- The probes that fail for either reason stay unchanged and failing, each named in
+  `docs/known-gaps.md`. No further probe is added for conversion, and no further arithmetic is
+  to be tried here.
 
 ## Documented behavior
 
@@ -412,8 +426,16 @@ page or Apple open source read for this memo gives the arithmetic.
 
 ## Not probed
 
-The existing ramps reject every complete decode/encode candidate tried. The additional probes
-below seek separate public observations of those transformations.
+The ramps reject every complete decode and encode candidate tried, and the separate linear stages of
+U30 to U38 did not settle them either. Left for the color spaces of M6, with what would tell the answers apart:
+
+- The `Float` arithmetic of the sRGB decoding and encoding: whether a candidate, the arithmetic of a color
+  management library included, gives the recorded bits of `linear_srgb_decode`, `linear_rgb_encode`
+  and the `conversion_ramp_*` probes. The recorded inputs are enough to reject a wrong one.
+- Whether a direct conversion runs through the same stages as two separate ones.
+  `linear_rgb_staged_conversion` shows that their bits differ for RGB.
+- Where an encoded destination saturates: `convert_large_extended_gray_to_extended_srgb` brackets the
+  start of the plateau between 1.13e16 and 1.14e16. Inputs between the two would narrow it.
 
 ## Further oracle questions
 
@@ -541,8 +563,8 @@ generic gray converted to nongeneric encoded spaces gives 225/312 PASS. In parti
 `convert_initializer_generic_gray` passes, with its original alpha and the oracle's exact
 component bits. The low curve and bounded endpoint continue to agree with the numerical
 generic-gray conversion probes. This candidate does not reproduce the other exact conversion
-outputs. The 78 non-C-import conversion failures are still blocking the item goal, and their
-names are recorded in `docs/known-gaps.md`.
+outputs. The 78 conversion failures of that run, with those the later questions added, are named in
+`docs/known-gaps.md`.
 
 ## Inverse generic transfer curve (U36)
 
@@ -588,12 +610,10 @@ following coefficients:
 | blue | 0.001683750539086759 | 0.001555427210405469 | 0.9967608451843262 |
 
 The negative contributions are clipped at zero by the generic destination, so these ramps
-leave their exact coefficients unresolved. The target uses the inverse of the forward matrix
-for the green row's negative coefficients, and the neutral sum for the red row's negative
-coefficient. `linear_rgb_to_generic_rgb_neutral` shows the Float rounding of the matrix can
+leave their exact coefficients unresolved; U37 measures them. `linear_rgb_to_generic_rgb_neutral` shows the Float rounding of the matrix can
 make neutral components differ by one step. `linear_rgb_to_generic_gray_neutral` likewise
-has a few one-step differences from `linear_gray_to_generic_gray`. The exact inverse curve
-and negative matrix coefficients still need to be determined.
+has a few one-step differences from `linear_gray_to_generic_gray`. U37 constrains the negative
+coefficients; the exact inverse curve stays open.
 
 The public judge after this change reported 225/322 PASS, with all previously passing
 public probes still passing. All ten new inverse-curve probes fail the exact bit comparison.
