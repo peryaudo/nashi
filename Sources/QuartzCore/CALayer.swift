@@ -409,7 +409,7 @@ open class CALayer: NSObject, NSSecureCoding {
         }
         for child in children {
             guard !child.isHidden, child.opacity > 0 else { continue }
-            guard CATransform3DIsAffine(child.transform) else {
+            guard child.zPosition == 0, CATransform3DIsAffine(child.transform) else {
                 nashiUnimplemented("CALayer.render(in:)")
             }
             ctx.saveGState()

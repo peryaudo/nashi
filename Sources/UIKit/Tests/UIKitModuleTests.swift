@@ -293,6 +293,59 @@ final class UIKitImportTests: XCTestCase {
         XCTAssertTrue(ran.silentSuccess, ran.everything)
     }
 
+    func testTransparencyLayerSharesGraphicsStateStack() throws {
+        let build = try ModuleBuild.made()
+        let source = """
+            import CoreGraphics
+            func bitmap() -> CGContext {
+                CGContext(data: nil, width: 16, height: 16, bitsPerComponent: 8,
+                          bytesPerRow: 64, space: CGColorSpaceCreateDeviceRGB(),
+                          bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue)!
+            }
+            func expectAlpha(_ ctx: CGContext, _ expected: Int) {
+                let bytes = ctx.data!.assumingMemoryBound(to: UInt8.self)
+                precondition(abs(Int(bytes[8 * ctx.bytesPerRow + 8 * 4 + 3]) - expected) <= 1)
+            }
+            let rect = CGRect(x: 0, y: 0, width: 16, height: 16)
+            let saved = bitmap()
+            saved.setAlpha(0.5)
+            saved.translateBy(x: 0, y: 1)
+            saved.beginTransparencyLayer(auxiliaryInfo: nil)
+            saved.setAlpha(0.25)
+            saved.translateBy(x: 0, y: 2)
+            saved.saveGState()
+            saved.setAlpha(0.75)
+            saved.translateBy(x: 0, y: 3)
+            saved.fill(rect)
+            saved.endTransparencyLayer()
+            precondition(saved.ctm.ty == 3)
+            expectAlpha(saved, 48)
+            saved.restoreGState()
+            precondition(saved.ctm.ty == 1)
+
+            let restored = bitmap()
+            restored.setAlpha(0.8)
+            restored.translateBy(x: 0, y: 1)
+            restored.saveGState()
+            restored.setAlpha(0.5)
+            restored.translateBy(x: 0, y: 2)
+            restored.beginTransparencyLayer(auxiliaryInfo: nil)
+            restored.translateBy(x: 0, y: 3)
+            restored.restoreGState()
+            precondition(restored.ctm.ty == 3)
+            restored.fill(rect)
+            restored.endTransparencyLayer()
+            precondition(restored.ctm.ty == 1)
+            expectAlpha(restored, 102)
+            restored.restoreGState()
+            precondition(restored.ctm.ty == 1)
+            """
+        let compiled = try build.compile(source, name: "transparency-state", with: build.below)
+        XCTAssertTrue(compiled.ended.silentSuccess, compiled.ended.everything)
+        let ran = try execute([compiled.program.path])
+        XCTAssertTrue(ran.silentSuccess, ran.everything)
+    }
+
     /// The flags the tool states are those of the modules below it with its own search paths added.
     func testFlagsExtendThoseOfTheModulesBelow() throws {
         let build = try ModuleBuild.made()

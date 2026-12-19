@@ -30,7 +30,6 @@ public final class CGContext: Hashable {
 
     private struct TransparencyLayer {
         let storage: UnsafeMutableRawPointer
-        let state: State
     }
 
     private var state = State()
@@ -254,7 +253,8 @@ public final class CGContext: Hashable {
         guard !overflow, pixels <= Int.max / 4, let buffer = calloc(pixels, 4) else {
             nashiUnimplemented("CGContext.beginTransparencyLayer(auxiliaryInfo:)")
         }
-        layers.append(TransparencyLayer(storage: buffer, state: state))
+        layers.append(TransparencyLayer(storage: buffer))
+        saveGState()
         state.alpha = 1
         state.blend = .normal
     }
@@ -262,7 +262,7 @@ public final class CGContext: Hashable {
     public func endTransparencyLayer() {
         guard let layer = layers.popLast() else { return }
         defer { free(layer.storage) }
-        state = layer.state
+        restoreGState()
         let source = layer.storage.assumingMemoryBound(to: UInt8.self)
         let destination = drawingStorage.assumingMemoryBound(to: UInt8.self)
         let pixelBytes = drawingPixelBytes

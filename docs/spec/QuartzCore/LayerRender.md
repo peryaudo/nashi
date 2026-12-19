@@ -22,11 +22,15 @@ U1–U10 and U14–U17.
 - The rectangular clip uses the context's transform at the moment of clipping,
   and intersects previous clips. See [BitmapContext](../CoreGraphics/BitmapContext.md)
   U20 and U22. The group opacity uses a transparent intermediate bitmap, as
-  described in [BlendModes](../CoreGraphics/BlendModes.md), U7–U9.
+  described in [BlendModes](../CoreGraphics/BlendModes.md), U7–U9. Beginning
+  and ending the group push and pop the context graphics-state stack, including
+  intervening saves and restores (BlendModes U20).
 
 This item covers solid backgrounds with affine descendant transforms and
-rectangular clips. Curved bounds, borders, non-affine transforms, and image
-contents require their own rendering work.
+rectangular clips. Curved bounds, borders, non-affine transforms, nonzero
+descendant `zPosition`, and image contents require their own rendering work.
+Rendering a visible child with nonzero `zPosition` traps until depth ordering
+is implemented, as described in [CALayer](CALayer.md).
 
 ## Oracle answers
 
@@ -49,15 +53,19 @@ The following observations come from the public LayerRender goldens.
   (0,125,0,128). All uncovered samples are zero, including the sample
   beyond the receiver's bounds. This agrees with copying the group over
   the entire context clip.
-  For an opaque receiver, U2 remains unspecified. The public probes
+  For an opaque receiver, the public probes
   `context_alpha_opaque_receiver` and `context_copy_opaque_receiver` draw
   a yellow receiver background, a red child at opacity 0.25 and an
   overlapping green child with color alpha 0.5 into a blue destination.
-  The parent-only, first-child, overlap, second-child and outside samples
-  distinguish whether the context state applies to each background or to
-  a composite of the tree, whether the translucent child's opacity replaces
-  or multiplies the context alpha, and how far copy blending clears the
-  destination. Oracle answers for these probes are pending.
+  With global alpha 0.5, the parent-only, first-child, overlap, second-child
+  and outside samples read (129,151,127,255), (161,123,95,255),
+  (121,154,71,255), (97,175,95,255), and (4,51,255,255) in RGBA bytes.
+  These agree with drawing each background under the context alpha, while
+  the translucent child's group replaces that alpha with 0.25. With copy,
+  the first-child sample is (64,10,0,64), both overlap and second-child
+  samples are (0,125,0,128), and the parent-only and outside samples are
+  clear. This agrees with the translucent child's group copying across the
+  context clip, followed by the second child's background copy.
 - U3. Rendering nonfinite opacity. `opacity_nan`,
   `opacity_positive_infinity` and `opacity_negative_infinity` assign the
   respective values after setting opacity to 0.5. All three retain the
