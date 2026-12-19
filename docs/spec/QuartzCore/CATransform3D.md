@@ -292,16 +292,17 @@ The public goldens establish the expected values for these probes.
   eight of sixteen agree for the third. The order of the operations is therefore observable, and a
   candidate must reproduce the bits of all twelve records.
 
-## Not probed
+## Cutoff probes awaiting oracle observations
 
-- The axis cutoff between squared lengths 2e-14 and 9.999999999999998e-13. Axes `(L, 0, 0)` with `L` from
-  1.5e-7 to 9e-7, then one-step neighbors of the length found, settle its place and whether the limit
-  itself is included. `(L, L, 0)` with the same `L` tells a limit on the squared length from one on
-  the largest component.
-- Whether a sine or cosine of exactly the cutoff is suppressed. An angle near `.pi / 2` moves the
-  cosine in steps of 2.2e-16 and cannot hit it; angles around 1e-7 move the sine one step at a time:
-  the sine reaches 1e-7 some thirteen
-  steps above the angle 1e-7, so record the first twenty angles after it.
+- `rotation_axis_cutoff_neighbors` covers the gap between squared lengths 2e-14 and
+  9.999999999999998e-13 with a fixed sweep of coordinate and mixed axes. Bisection of
+  the positive floating-point input encodings locates adjacent lengths on opposite sides of
+  the observed transition. The neighboring length bits, squared length bits and spatial
+  matrix bits distinguish a cutoff on the squared length from one on the largest component.
+- `rotation_sine_cutoff_neighbors` records both signs of the first twenty angles above 1e-7
+  and the angle itself. The recorded sine and cosine entries distinguish suppression of a sine
+  exactly equal to the cutoff from suppression only below it.
+- The holdout also samples both cutoff behaviors using other directions and inputs.
 
 ## Target verification
 
