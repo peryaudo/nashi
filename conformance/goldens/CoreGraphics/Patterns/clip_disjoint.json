@@ -1,0 +1,25 @@
+{
+  "probe": "CoreGraphics/Patterns/clip_disjoint",
+  "records": [
+    {
+      "key": "created",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "samples",
+      "kind": "sample",
+      "value": [
+        [0.901961, 0.2, 0.101961, 1.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.901961, 0.2, 0.101961, 1.0],
+        [0.0, 0.0, 0.0, 0.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ef7a76c48fc9b1a6c0555220c861ce6390688d15b4371ba2416e50bd8d772b18"
+}

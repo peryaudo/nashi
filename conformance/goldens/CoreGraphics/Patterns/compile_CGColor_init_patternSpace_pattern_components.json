@@ -1,0 +1,13 @@
+{
+  "probe": "CoreGraphics/Patterns/compile_CGColor_init_patternSpace_pattern_components",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "362ce51a19294d909bc93f11a39bb4faf12ea3dc75490fa6521db95dfa07facb"
+}

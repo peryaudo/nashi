@@ -1,0 +1,21 @@
+{
+  "probe": "CoreGraphics/Patterns/phase_use_under_scale",
+  "records": [
+    {
+      "key": "created",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "samples",
+      "kind": "sample",
+      "value": [
+        [0.101961, 0.701961, 0.301961, 1.0],
+        [0.901961, 0.2, 0.101961, 1.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f13b23b37b3398da38ce6899c7421687ef4d65105f7bada39bf4cc3aaf517220"
+}

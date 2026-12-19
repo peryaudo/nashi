@@ -1,0 +1,13 @@
+{
+  "probe": "CoreGraphics/Patterns/color_properties_solid_space",
+  "records": [
+    {
+      "key": "created",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "131d0c6b46463232b75ce56c25aeb26c6846381d11331c74378feb58d41d9582"
+}

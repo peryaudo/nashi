@@ -1,0 +1,13 @@
+{
+  "probe": "CoreGraphics/Patterns/compile_CGPatternTiling_constantSpacing",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0a31fca0f2579c494f5b68076e81137367170156450c632cb9d1a7f81e568535"
+}

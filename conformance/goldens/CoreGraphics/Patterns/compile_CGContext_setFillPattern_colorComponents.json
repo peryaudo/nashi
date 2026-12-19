@@ -1,0 +1,13 @@
+{
+  "probe": "CoreGraphics/Patterns/compile_CGContext_setFillPattern_colorComponents",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8e777a9ba280b171776bf618933d6ca56c095dc53af60a877758757b8a5749f5"
+}

@@ -1,0 +1,23 @@
+{
+  "probe": "CoreGraphics/Patterns/oversize_cell",
+  "records": [
+    {
+      "key": "created",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "samples",
+      "kind": "sample",
+      "value": [
+        [0.901961, 0.2, 0.101961, 1.0],
+        [0.101961, 0.701961, 0.301961, 1.0],
+        [0.2, 0.301961, 0.901961, 1.0],
+        [0.0, 0.0, 0.0, 0.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4ebe7170c0994f5004d4fb30b99a48eb22b0dab01f821a6ebdbcd29509a66139"
+}

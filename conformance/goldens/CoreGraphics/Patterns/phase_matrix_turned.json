@@ -1,0 +1,21 @@
+{
+  "probe": "CoreGraphics/Patterns/phase_matrix_turned",
+  "records": [
+    {
+      "key": "created",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "samples",
+      "kind": "sample",
+      "value": [
+        [0.101961, 0.701961, 0.301961, 1.0],
+        [0.0, 0.0, 0.0, 0.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "efb1c39d34dc9bae868653249d4d077837321c67c38d0954dd0221e994f762c6"
+}

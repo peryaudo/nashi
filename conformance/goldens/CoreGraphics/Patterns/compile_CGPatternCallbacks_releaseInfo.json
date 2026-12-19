@@ -1,0 +1,13 @@
+{
+  "probe": "CoreGraphics/Patterns/compile_CGPatternCallbacks_releaseInfo",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0659799d7b1d6ef707eb4bf03a0299721cb653fbff7d7cdad275c4e28e5b5f41"
+}

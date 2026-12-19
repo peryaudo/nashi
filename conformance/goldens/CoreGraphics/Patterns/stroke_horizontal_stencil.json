@@ -1,0 +1,26 @@
+{
+  "probe": "CoreGraphics/Patterns/stroke_horizontal_stencil",
+  "records": [
+    {
+      "key": "created",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "samples",
+      "kind": "sample",
+      "value": [
+        [0.2, 0.6, 0.8, 1.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.2, 0.6, 0.8, 1.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "872399a9e4bd4e53d3d2646f5adada8ccd4eacd6dffad8712d67d060f5f3df5a"
+}

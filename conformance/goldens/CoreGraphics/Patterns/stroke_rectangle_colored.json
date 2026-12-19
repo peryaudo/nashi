@@ -1,0 +1,25 @@
+{
+  "probe": "CoreGraphics/Patterns/stroke_rectangle_colored",
+  "records": [
+    {
+      "key": "created",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "samples",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.0, 0.0, 0.0],
+        [0.901961, 0.2, 0.101961, 1.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.901961, 0.2, 0.101961, 1.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "26d07771bf6c4b9b6fcad5f07e424951cc6314ccc7288ee94711bb7aaa8d203e"
+}

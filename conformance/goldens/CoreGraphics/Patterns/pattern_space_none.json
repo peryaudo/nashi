@@ -1,0 +1,28 @@
+{
+  "probe": "CoreGraphics/Patterns/pattern_space_none",
+  "records": [
+    {
+      "key": "created",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "model",
+      "kind": "value",
+      "value": 6
+    },
+    {
+      "key": "components",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "name",
+      "kind": "value",
+      "value": "kCGColorSpaceColoredPattern"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d9a121d43088d563d88ed78d9165fef432cd243843585f2308348a2184c8298c"
+}

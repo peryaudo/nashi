@@ -1,0 +1,13 @@
+{
+  "probe": "CoreGraphics/Patterns/callback_info_empty",
+  "records": [
+    {
+      "key": "calledWithInfo",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ae04fb85378d50bea147a0a301021eae1b56b5dc531d1ecb3dc8b933b0290a6d"
+}

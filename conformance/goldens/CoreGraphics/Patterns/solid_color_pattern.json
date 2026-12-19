@@ -1,0 +1,13 @@
+{
+  "probe": "CoreGraphics/Patterns/solid_color_pattern",
+  "records": [
+    {
+      "key": "nilPattern",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a8494c53ae7f8776b4b7df931e1cbb4b9c3f5cdc574bed7bc029427d4b8a7eda"
+}

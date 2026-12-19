@@ -1,0 +1,13 @@
+{
+  "probe": "CoreGraphics/Patterns/compile_CGContext_setStrokeColorSpace",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "facbcaea1a77c914b8cee644170c59355ba53b46df5054c76a15edca98e0002f"
+}

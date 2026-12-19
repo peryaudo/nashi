@@ -1,0 +1,18 @@
+{
+  "probe": "CoreGraphics/Patterns/tiling_raw_maximum",
+  "records": [
+    {
+      "key": "accepted",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "raw",
+      "kind": "value",
+      "value": 2147483647
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "60d247c75c993f96e5ca59beed90e14b7ac699ef8fc6dd7ea85d3e0c45148b07"
+}

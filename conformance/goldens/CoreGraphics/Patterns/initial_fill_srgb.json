@@ -1,0 +1,23 @@
+{
+  "probe": "CoreGraphics/Patterns/initial_fill_srgb",
+  "records": [
+    {
+      "key": "created",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "samples",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.0, 0.0, 1.0],
+        [0.0, 0.0, 0.0, 1.0],
+        [0.0, 0.0, 0.0, 1.0],
+        [0.0, 0.0, 0.0, 1.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4613d64ecfbd87a22b6715434dbc9f9747c1085072275ce1de07f539f13c6656"
+}

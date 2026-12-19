@@ -1,0 +1,25 @@
+{
+  "probe": "CoreGraphics/Patterns/transparency_bounded",
+  "records": [
+    {
+      "key": "created",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "samples",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.0, 0.0, 0.0],
+        [0.901961, 0.2, 0.101961, 1.0],
+        [0.101961, 0.701961, 0.301961, 1.0],
+        [0.901961, 0.2, 0.101961, 1.0],
+        [0.101961, 0.701961, 0.301961, 1.0],
+        [0.2, 0.301961, 0.901961, 1.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7899c7d1fa2432f79fe2a5206c160b75098d4a1b377d993eacf10841d763fa1c"
+}

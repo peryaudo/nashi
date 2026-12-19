@@ -1,0 +1,24 @@
+{
+  "probe": "CoreGraphics/Patterns/stroke_segments",
+  "records": [
+    {
+      "key": "created",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "samples",
+      "kind": "sample",
+      "value": [
+        [0.2, 0.301961, 0.901961, 1.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.901961, 0.2, 0.101961, 1.0],
+        [0.101961, 0.701961, 0.301961, 1.0],
+        [0.0, 0.0, 0.0, 0.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d93db1ec7fb26d5682b85cd67153bd44630ab446cbc4f251838154a5f43a7021"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "CoreGraphics/Patterns/release_context_deallocation",
+  "records": [
+    {
+      "key": "afterCallerScope",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "afterPool",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "dc1132cbe0dcfd571e9a334f65bcdff02341d46c4ef1c383259356fd70ff5ff9"
+}

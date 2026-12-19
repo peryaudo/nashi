@@ -1,0 +1,22 @@
+{
+  "probe": "CoreGraphics/Patterns/alpha_overlapping_stencil",
+  "records": [
+    {
+      "key": "created",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "samples",
+      "kind": "sample",
+      "value": [
+        [0.101961, 0.301961, 0.4, 0.501961],
+        [0.101961, 0.301961, 0.4, 0.501961],
+        [0.101961, 0.301961, 0.4, 0.501961]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "196b1cf8528f144bc26b81cd9e244db3b3ca089fa78759da66207093c8d08a56"
+}

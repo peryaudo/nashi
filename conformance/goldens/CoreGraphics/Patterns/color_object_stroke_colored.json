@@ -1,0 +1,28 @@
+{
+  "probe": "CoreGraphics/Patterns/color_object_stroke_colored",
+  "records": [
+    {
+      "key": "created",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "colorCreated",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "samples",
+      "kind": "sample",
+      "value": [
+        [0.2, 0.301961, 0.901961, 1.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.901961, 0.2, 0.101961, 1.0],
+        [0.101961, 0.701961, 0.301961, 1.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "55390bbcff0841b23d0db6f81e6e278518502895df8910934fca420cbe74ed77"
+}

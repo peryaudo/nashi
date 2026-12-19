@@ -1,0 +1,27 @@
+{
+  "probe": "CoreGraphics/Patterns/quartz_survey",
+  "records": [
+    {
+      "key": "created",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "samples",
+      "kind": "sample",
+      "value": [
+        [0.8, 0.4, 0.2, 1.0],
+        [0.301961, 0.8, 0.101961, 1.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.8, 0.4, 0.2, 1.0],
+        [0.301961, 0.8, 0.101961, 1.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fd5e5ad62589283361c103e09e2f1cf7e49b0e6d0681aee7f5f9b3e75920724c"
+}

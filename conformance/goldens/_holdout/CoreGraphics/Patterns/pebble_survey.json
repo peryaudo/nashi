@@ -1,0 +1,25 @@
+{
+  "probe": "CoreGraphics/Patterns/pebble_survey",
+  "records": [
+    {
+      "key": "created",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "samples",
+      "kind": "sample",
+      "value": [
+        [0.8, 0.4, 0.2, 1.0],
+        [0.301961, 0.8, 0.101961, 1.0],
+        [0.8, 0.4, 0.2, 1.0],
+        [0.301961, 0.8, 0.101961, 1.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fd21929b1368137f8b564e865e1f9c26f3c6f4e28c2d270903f41f30466fcc0b"
+}

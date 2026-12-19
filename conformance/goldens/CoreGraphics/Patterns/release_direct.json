@@ -1,0 +1,18 @@
+{
+  "probe": "CoreGraphics/Patterns/release_direct",
+  "records": [
+    {
+      "key": "afterCallerScope",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "afterPool",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "aa6b014498ff68540a06a43e5b3d58d0bab681c33106e446a90152475fbbd55a"
+}

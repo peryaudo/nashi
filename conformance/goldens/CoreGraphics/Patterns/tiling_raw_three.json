@@ -1,0 +1,18 @@
+{
+  "probe": "CoreGraphics/Patterns/tiling_raw_three",
+  "records": [
+    {
+      "key": "accepted",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "raw",
+      "kind": "value",
+      "value": 3
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8ef3242cc36de28b33664d3a9c984e3cd04746915566eeac904066d1ec28514a"
+}

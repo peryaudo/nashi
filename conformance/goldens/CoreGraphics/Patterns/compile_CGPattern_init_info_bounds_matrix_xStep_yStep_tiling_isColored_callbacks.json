@@ -1,0 +1,13 @@
+{
+  "probe": "CoreGraphics/Patterns/compile_CGPattern_init_info_bounds_matrix_xStep_yStep_tiling_isColored_callbacks",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "860005091417338f8fb87c65806e09e11175d6fb73154f7b72085aa1f12557f5"
+}

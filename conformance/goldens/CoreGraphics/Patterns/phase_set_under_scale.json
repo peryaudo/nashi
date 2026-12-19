@@ -1,0 +1,21 @@
+{
+  "probe": "CoreGraphics/Patterns/phase_set_under_scale",
+  "records": [
+    {
+      "key": "created",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "samples",
+      "kind": "sample",
+      "value": [
+        [0.101961, 0.701961, 0.301961, 1.0],
+        [0.901961, 0.2, 0.101961, 1.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "19fa887b27a40f1355a8fbf629fa21f8b9a859f1b6402114ac97ae668e3a1a89"
+}

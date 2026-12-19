@@ -1,0 +1,38 @@
+{
+  "probe": "CoreGraphics/Patterns/color_properties_colored",
+  "records": [
+    {
+      "key": "created",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "samePattern",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "components",
+      "kind": "value",
+      "value": [0.5]
+    },
+    {
+      "key": "alpha",
+      "kind": "value",
+      "value": 0.5
+    },
+    {
+      "key": "sameSpace",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c7c3d26b03df41392823c2650f9b6e6468e0c6a58faba198c449eadaed804917"
+}

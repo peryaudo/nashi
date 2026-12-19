@@ -1,0 +1,38 @@
+{
+  "probe": "CoreGraphics/Patterns/color_properties_clamp_high",
+  "records": [
+    {
+      "key": "created",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "samePattern",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "components",
+      "kind": "value",
+      "value": [1.0]
+    },
+    {
+      "key": "alpha",
+      "kind": "value",
+      "value": 1.0
+    },
+    {
+      "key": "sameSpace",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "331673d39d5f75832f90418172c48f498702bae09d71edd75ca6fa883a3b0709"
+}

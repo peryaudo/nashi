@@ -1,0 +1,18 @@
+{
+  "probe": "CoreGraphics/Patterns/color_equality",
+  "records": [
+    {
+      "key": "samePatternEqual",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "differentPatternEqual",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c02e1d069b3c906f010f3a84a9847ef3be6f86ee5524982dc269da6ffac02fd1"
+}

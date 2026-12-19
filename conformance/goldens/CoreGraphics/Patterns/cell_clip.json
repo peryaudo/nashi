@@ -1,0 +1,25 @@
+{
+  "probe": "CoreGraphics/Patterns/cell_clip",
+  "records": [
+    {
+      "key": "created",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "samples",
+      "kind": "sample",
+      "value": [
+        [0.901961, 0.2, 0.101961, 1.0],
+        [0.901961, 0.2, 0.101961, 1.0],
+        [0.901961, 0.2, 0.101961, 1.0],
+        [0.901961, 0.2, 0.101961, 1.0],
+        [0.901961, 0.2, 0.101961, 1.0],
+        [0.901961, 0.2, 0.101961, 1.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4ade6f0423833be1ad8875fd3482e7c6f33dc9eefb93b2c7d83d56882494afe1"
+}

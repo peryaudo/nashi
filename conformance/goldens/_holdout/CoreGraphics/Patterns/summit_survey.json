@@ -1,0 +1,22 @@
+{
+  "probe": "CoreGraphics/Patterns/summit_survey",
+  "records": [
+    {
+      "key": "created",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "samples",
+      "kind": "sample",
+      "value": [
+        [0.8, 0.4, 0.2, 1.0],
+        [0.8, 0.4, 0.2, 1.0],
+        [0.0, 0.0, 0.0, 0.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "419256ff892c9ffdf24ce877160cdea0fe799511a1761eceb76d21ad5ab2832f"
+}

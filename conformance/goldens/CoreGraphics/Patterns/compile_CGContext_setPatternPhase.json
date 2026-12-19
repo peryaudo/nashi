@@ -1,0 +1,13 @@
+{
+  "probe": "CoreGraphics/Patterns/compile_CGContext_setPatternPhase",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "279c6fcf418c6740893a284a731ee897f37fd934ecb47ad45ee626b1dd57e8b1"
+}

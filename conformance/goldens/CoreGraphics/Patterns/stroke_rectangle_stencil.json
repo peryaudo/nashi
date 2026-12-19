@@ -1,0 +1,25 @@
+{
+  "probe": "CoreGraphics/Patterns/stroke_rectangle_stencil",
+  "records": [
+    {
+      "key": "created",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "samples",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.0, 0.0, 0.0],
+        [0.2, 0.6, 0.8, 1.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.2, 0.6, 0.8, 1.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ecf45feb3d57a217c91700a290786a4af8fb293140bf6aa754f851fa27289fd6"
+}

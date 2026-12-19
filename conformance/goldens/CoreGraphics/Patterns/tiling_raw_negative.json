@@ -1,0 +1,18 @@
+{
+  "probe": "CoreGraphics/Patterns/tiling_raw_negative",
+  "records": [
+    {
+      "key": "accepted",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "raw",
+      "kind": "value",
+      "value": -1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "55df5e6fa50c9841d1a5ae30a9080e14843db9ec6f7d2344049f242edf618540"
+}

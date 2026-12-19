@@ -1,0 +1,21 @@
+{
+  "probe": "CoreGraphics/Patterns/colored_on_gray",
+  "records": [
+    {
+      "key": "samples",
+      "kind": "sample",
+      "value": [
+        [0.482353],
+        [0.607843],
+        [0.360784],
+        [0.0],
+        [0.482353],
+        [0.607843],
+        [0.360784]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a5b133a15421351640b5bb53ceb80abe46db7d35d126777f291e12759a34dfba"
+}

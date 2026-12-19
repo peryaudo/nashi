@@ -1,0 +1,28 @@
+{
+  "probe": "CoreGraphics/Patterns/pattern_space_gray",
+  "records": [
+    {
+      "key": "created",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "model",
+      "kind": "value",
+      "value": 6
+    },
+    {
+      "key": "components",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "name",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3dfff27234197a37b878a719468995f395ea97a96a4c60a0bfb8b719cb776515"
+}

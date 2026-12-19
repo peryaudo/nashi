@@ -1,0 +1,25 @@
+{
+  "probe": "CoreGraphics/Patterns/fill_stroke_pattern_stroke",
+  "records": [
+    {
+      "key": "created",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "samples",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.0, 0.0, 0.0],
+        [0.301961, 0.501961, 0.701961, 1.0],
+        [0.301961, 0.501961, 0.701961, 1.0],
+        [0.301961, 0.501961, 0.701961, 1.0],
+        [0.301961, 0.501961, 0.701961, 1.0],
+        [0.0, 0.0, 0.0, 0.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3d0e32c1b49d97eccfcd5803fe33608d3c7828ce221f86250c6f3c3a3cc0143a"
+}

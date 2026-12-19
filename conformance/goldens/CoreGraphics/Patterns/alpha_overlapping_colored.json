@@ -1,0 +1,22 @@
+{
+  "probe": "CoreGraphics/Patterns/alpha_overlapping_colored",
+  "records": [
+    {
+      "key": "created",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "samples",
+      "kind": "sample",
+      "value": [
+        [0.45098, 0.101961, 0.05098, 0.501961],
+        [0.45098, 0.101961, 0.05098, 0.501961],
+        [0.45098, 0.101961, 0.05098, 0.501961]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "faa1713393d85ad37488eedb653aa5083bfb6a65ba3d66d69c05b125f1c330a3"
+}

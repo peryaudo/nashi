@@ -1,0 +1,13 @@
+{
+  "probe": "CoreGraphics/Patterns/compile_CGPatternTiling_constantSpacingMinimalDistortion",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8c62510846ef6e5f478071a2f6c97d6a9fbb056a5cb5a11dceef6e7b182b58e3"
+}

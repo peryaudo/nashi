@@ -1,0 +1,18 @@
+{
+  "probe": "CoreGraphics/Patterns/pattern_type_identity",
+  "records": [
+    {
+      "key": "pattern",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "color",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "eb5030054dbd7b999c71a7065db22978634ea8b166ab9539112c4d0622d0a1bb"
+}

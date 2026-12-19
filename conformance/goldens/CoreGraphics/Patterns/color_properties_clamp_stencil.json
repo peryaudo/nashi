@@ -1,0 +1,38 @@
+{
+  "probe": "CoreGraphics/Patterns/color_properties_clamp_stencil",
+  "records": [
+    {
+      "key": "created",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "samePattern",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "components",
+      "kind": "value",
+      "value": [1.0, 0.0, 0.5, 1.0]
+    },
+    {
+      "key": "alpha",
+      "kind": "value",
+      "value": 1.0
+    },
+    {
+      "key": "sameSpace",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6b7e5dcce995f6cc58181a2ec63967b12709893531993350732eb0af7027ee6b"
+}

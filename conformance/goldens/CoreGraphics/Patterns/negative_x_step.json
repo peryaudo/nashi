@@ -1,0 +1,24 @@
+{
+  "probe": "CoreGraphics/Patterns/negative_x_step",
+  "records": [
+    {
+      "key": "created",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "samples",
+      "kind": "sample",
+      "value": [
+        [0.901961, 0.2, 0.101961, 1.0],
+        [0.101961, 0.701961, 0.301961, 1.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.901961, 0.2, 0.101961, 1.0],
+        [0.101961, 0.701961, 0.301961, 1.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c35597cf84c891040a97db74f7ef295932343b030cde98b46c4dbed539ea6f11"
+}

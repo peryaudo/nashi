@@ -1,0 +1,23 @@
+{
+  "probe": "CoreGraphics/Patterns/initial_fill_gray",
+  "records": [
+    {
+      "key": "created",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "samples",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.0, 0.0, 1.0],
+        [0.0, 0.0, 0.0, 1.0],
+        [0.0, 0.0, 0.0, 1.0],
+        [0.0, 0.0, 0.0, 1.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "726390fd4ea42712006fcf606d5b2e1c516aad661f5cb981c07e7179c261d624"
+}

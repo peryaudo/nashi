@@ -1,0 +1,13 @@
+{
+  "probe": "CoreGraphics/Patterns/compile_type_CGPatternTiling",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "81cc153a144f4c6947f08fbdc70f4f8b1f19a815c675765fb7ef76399b8de5de"
+}

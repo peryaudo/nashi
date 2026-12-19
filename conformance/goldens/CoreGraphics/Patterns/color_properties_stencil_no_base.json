@@ -1,0 +1,38 @@
+{
+  "probe": "CoreGraphics/Patterns/color_properties_stencil_no_base",
+  "records": [
+    {
+      "key": "created",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "samePattern",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "components",
+      "kind": "value",
+      "value": [0.0, 1.0]
+    },
+    {
+      "key": "alpha",
+      "kind": "value",
+      "value": 1.0
+    },
+    {
+      "key": "sameSpace",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "98da19299359c7cb736460a6622ea7a25cbda5e29098f4544c91e1437d665323"
+}

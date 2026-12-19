@@ -1,0 +1,21 @@
+{
+  "probe": "CoreGraphics/Patterns/clover_survey",
+  "records": [
+    {
+      "key": "created",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "samples",
+      "kind": "sample",
+      "value": [
+        [0.301961, 0.8, 0.101961, 1.0],
+        [0.8, 0.4, 0.2, 1.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8660fef5c5a3d7113733ce40380d8023f3dd2b5aec4150bb77e6dfad7d3c9e7f"
+}

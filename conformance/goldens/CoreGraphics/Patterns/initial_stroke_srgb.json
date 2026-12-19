@@ -1,0 +1,23 @@
+{
+  "probe": "CoreGraphics/Patterns/initial_stroke_srgb",
+  "records": [
+    {
+      "key": "created",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "samples",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.0, 0.0, 1.0],
+        [0.0, 0.0, 0.0, 1.0],
+        [0.0, 0.0, 0.0, 1.0],
+        [0.0, 0.0, 0.0, 1.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4d250dec18e943f7530a22fa0d5ca2fa58dc2919cb2fb89872bd23f601bd930b"
+}

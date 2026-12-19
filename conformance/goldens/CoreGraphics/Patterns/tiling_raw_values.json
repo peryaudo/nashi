@@ -1,0 +1,18 @@
+{
+  "probe": "CoreGraphics/Patterns/tiling_raw_values",
+  "records": [
+    {
+      "key": "raw",
+      "kind": "value",
+      "value": [0, 1, 2]
+    },
+    {
+      "key": "roundTrip",
+      "kind": "value",
+      "value": [true, true, true]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "23045134e6dda583ff98e39f9d8da9934eec51b9d0b02ea95de12329da93cdbf"
+}

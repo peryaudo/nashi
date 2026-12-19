@@ -1,0 +1,13 @@
+{
+  "probe": "CoreGraphics/Patterns/compile_CGContext_setStrokePattern_colorComponents",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "08d2d7932b5a239ce7fd881845a92d1e69a988a189a82989bfc30332e017585b"
+}

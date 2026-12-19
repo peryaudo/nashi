@@ -1,0 +1,23 @@
+{
+  "probe": "CoreGraphics/Patterns/pattern_equality",
+  "records": [
+    {
+      "key": "selfEqual",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "otherEqual",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "selfHash",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "dc2d98f9cacccf9af3a39237852e2632511619c59f6f3a5b123a8ec47930a822"
+}

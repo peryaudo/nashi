@@ -1,0 +1,25 @@
+{
+  "probe": "CoreGraphics/Patterns/cedar_survey",
+  "records": [
+    {
+      "key": "created",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "samples",
+      "kind": "sample",
+      "value": [
+        [0.8, 0.4, 0.2, 1.0],
+        [0.8, 0.4, 0.2, 1.0],
+        [0.8, 0.4, 0.2, 1.0],
+        [0.8, 0.4, 0.2, 1.0],
+        [0.8, 0.4, 0.2, 1.0],
+        [0.8, 0.4, 0.2, 1.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5f2b9799c53f8657142171ddaef4bd783d712d89f4dd80d9f5bfe20cadda07e5"
+}

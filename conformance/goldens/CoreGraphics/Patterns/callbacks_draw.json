@@ -1,0 +1,23 @@
+{
+  "probe": "CoreGraphics/Patterns/callbacks_draw",
+  "records": [
+    {
+      "key": "version",
+      "kind": "value",
+      "value": 7
+    },
+    {
+      "key": "drawNil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "releaseNil",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9c474bc3c11a17d1465a39aba15a401b7d2d226efffff7856dc631c64dd7f08c"
+}
