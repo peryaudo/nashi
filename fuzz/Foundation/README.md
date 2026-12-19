@@ -352,7 +352,9 @@ have at most nine nonnegative indexes. Measurements use compatible length units 
 finite values. The self-check requires broad signed numeric variation, independently
 varying fields, leap-day and year-boundary samples, rounding inputs, multiple URL paths
 and queries, empty and maximum-size data and index lists, and every source/destination
-measurement unit combination. See the memos for
+measurement unit combination. Every generated serialization, formatter and value-type
+operation must produce exactly one nonnull result. Fixed cases check nested property-list
+contents and both options of each formatter. See the memos for
 [NumberFormatter](../../docs/spec/Foundation/NumberFormatter.md),
 [DateFormatter](../../docs/spec/Foundation/DateFormatter.md),
 [Date](../../docs/spec/Foundation/Date.md), [DateComponents](../../docs/spec/Foundation/DateComponents.md),

@@ -244,11 +244,19 @@ VALUE_EXPERIMENTS = [
     (op("jsonRoundTrip", items=MIXED, option=1), {"original": ARRAY_TOKEN, "decoded": ARRAY_TOKEN}),
     (op("plistRoundTrip", items=["a", 2], option=0), {"original": "array:[string:1:a,number:2]", "decoded": "array:[string:1:a,number:2]"}),
     (op("plistRoundTrip", items=["a", 2], option=1), {"original": "array:[string:1:a,number:2]", "decoded": "array:[string:1:a,number:2]"}),
+    (op("plistRoundTrip", items=[["a", -2.5], {"nested": [0, "b"]}], option=0),
+     {"original": "array:[array:[string:1:a,number:-2.5],dictionary:{string:6:nested=array:[number:0,string:1:b]}]",
+      "decoded": "array:[array:[string:1:a,number:-2.5],dictionary:{string:6:nested=array:[number:0,string:1:b]}]"}),
     (op("numberFormat", number=1250, digits=2, option=0), {"text": "1.25", "parsed": 1.25}),
     (op("numberFormat", number=-1256, digits=2, option=0), {"text": "-1.26", "parsed": -1.26}),
+    # NumberFormatter: number_from_percent. ByteCountFormatter: small_counts_binary.
+    # DateComponentsFormatter: string_time_interval_seventy_abbreviated.
+    (op("numberFormat", number=250, digits=0, option=1), {"text": "25%", "parsed": 0.25}),
     (op("dateFormat", number=-307 * 86400, option=1), {"text": "2000-02-29T00:00:00", "parsed": -26524800.0}),
     (op("dateFormat", number=60, option=0), {"text": "2001-01-01 00:01:00", "parsed": 60.0}),
     (op("byteCountFormat", number=1, option=0), "1 byte"),
+    (op("byteCountFormat", number=1024, option=1), "1 KB"),
+    (op("durationFormat", number=70, option=1), "1m 10s"),
     (op("durationFormat", number=3601, option=0), "1:00:01"),
     (op("dateValue", number=60, amount=60), [60.0, 60.0, 978307320.0]),
     (op("dateComponents", fields=[2001, 1, 1, 0, 0]), {"valid": True, "date": 0.0}),
@@ -539,12 +547,18 @@ def verify(answers):
             if 31 <= seed < 51 and repeat_outcomes.get(identifier) != outcome:
                 yield f"{identifier} produced different results when run again"
             records = outcome.get("record", {}).get("value", [])
-            for name in ("jsonRoundTrip", "plistRoundTrip"):
+            for name in sorted(value_names):
                 positions = [i for i, record in enumerate(records) if record == op(name)]
                 if len(positions) != 1 or positions[0] + 1 >= len(records):
                     yield f"{identifier} lacks one result for {name}"
                     continue
-                result = records[positions[0] + 1].get("value")
+                entry = records[positions[0] + 1]
+                if set(entry) != {"value"} or entry["value"] is None:
+                    yield f"{identifier} lacks a successful value for {name}: {entry!r}"
+                    continue
+                if name not in {"jsonRoundTrip", "plistRoundTrip"}:
+                    continue
+                result = entry["value"]
                 if (not isinstance(result, dict) or set(result) != {"original", "decoded"}
                         or result["original"] != result["decoded"]):
                     yield f"{identifier} failed {name}: {result!r}"
