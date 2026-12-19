@@ -222,7 +222,9 @@ Equality, hashing, text and coding
   predicates, including the finite numerical bounds of `infinite`. The non-finite follow-up
   `CoreGraphics/GeometryNonFinite` added oracle coverage for 17 further probes. After implementing
   their division and NaN sign-bit observations, `make conform FILTER=CoreGraphics/Geometry`
-  reported 565/565 PASS.
+  reported 565/565 PASS. The review follow-up applied the same invalid infinite
+  arithmetic rule to all rectangle coordinate sums and differences, and the judge
+  reported 578/578 PASS after the 13 additional interaction probes were recorded.
 
 ## Probe coverage
 
@@ -525,7 +527,7 @@ bit-encoding probe sources.
   (matching infinities compare equal, opposite infinities and NaNs compare unequal),
   and component hashing in stored order for both types.
 
-### Non-finite rectangle interactions awaiting oracle answers
+### Non-finite rectangle interaction oracle answers
 
 - U15, U16 and U18: `rect_nonfinite_paired_union`, `rect_nonfinite_paired_intersection`,
   `rect_nonfinite_paired_contains` and `rect_nonfinite_paired_intersects` test the ordered
@@ -552,8 +554,26 @@ bit-encoding probe sources.
   hashes of the stored components, the standardized components and the standardized
   rectangle, and compares the hashes of that negative-infinite extent pair.
 
-These interactions are unspecified pending the next oracle run. The probes distinguish
-the alternatives above without presupposing which result the oracle will record.
+- U15 and U16: the paired union and intersection goldens record positive quiet NaN
+  when the chosen minimum and maximum on an axis are both negative infinity.
+  Numerical extrema ignore a single NaN endpoint. The paired containment and
+  intersection predicates agree with the existing inclusive containment and
+  separation comparisons, including the false containment and true intersection
+  of the combined negative-infinite-origin and positive-infinite-extent rectangle
+  with itself.
+- U13, U14 and U19: the distance-taking goldens record positive quiet NaN for invalid
+  infinite sums and differences, including the origin when offsetting negative
+  infinity by positive infinity, and the extent when insetting or dividing an
+  infinite extent by positive infinity. The arithmetic helpers apply the same rule
+  across both axes and operations, preserving input NaNs through ordinary arithmetic.
+- U9 and U11: the combined derived and integral probes confirm positive quiet NaN
+  for the affected center, maximum and integral extent. Standardization retains
+  the negative-infinite origin and positive-infinite extent.
+- U20 and U21: the paired equality goldens confirm equality of the standardized
+  components, including the two negative-infinite extents with different finite
+  origins and the corresponding combined rectangle. The standardized hash probe
+  confirms hashes of the standardized components and matching hashes for that pair,
+  with stored-component hashes differing for the tested negative-infinite extents.
 
 ### Additional finite operand oracle answers
 

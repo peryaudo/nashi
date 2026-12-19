@@ -867,6 +867,8 @@ failures above and the 90 probes named below, which are of these kinds:
   distances, point and size equality and hashing. The public Geometry judge reported
   565/565 PASS after correcting division of infinite stored origins and the NaN sign
   in derived values, integral and maximum-edge division. No public probe remains failing.
+  The review follow-up applied the same NaN sign rule to all rectangle coordinate sums
+  and differences, and the expanded public judge reported 578/578 PASS.
 
 ## QuartzCore/CALayer
 

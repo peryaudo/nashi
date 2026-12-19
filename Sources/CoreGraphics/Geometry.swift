@@ -194,7 +194,7 @@ extension CGRect {
     }
 
     public var minX: CGFloat {
-        size.width < 0 ? origin.x + size.width : origin.x
+        size.width < 0 ? geometrySum(origin.x, size.width) : origin.x
     }
 
     public var midX: CGFloat {
@@ -206,7 +206,7 @@ extension CGRect {
     }
 
     public var minY: CGFloat {
-        size.height < 0 ? origin.y + size.height : origin.y
+        size.height < 0 ? geometrySum(origin.y, size.height) : origin.y
     }
 
     public var midY: CGFloat {
@@ -258,28 +258,29 @@ extension CGRect {
 
     public func insetBy(dx: CGFloat, dy: CGFloat) -> CGRect {
         if isNull { return self }
-        let w = width - 2 * dx, h = height - 2 * dy
+        let w = geometryDifference(width, 2 * dx), h = geometryDifference(height, 2 * dy)
         if w < 0 || h < 0 { return .null }
-        return CGRect(x: minX + dx, y: minY + dy, width: w, height: h)
+        return CGRect(x: geometrySum(minX, dx), y: geometrySum(minY, dy), width: w, height: h)
     }
 
     public func offsetBy(dx: CGFloat, dy: CGFloat) -> CGRect {
         if isNull { return self }
-        return CGRect(x: minX + dx, y: minY + dy, width: width, height: height)
+        return CGRect(x: geometrySum(minX, dx), y: geometrySum(minY, dy), width: width, height: height)
     }
 
     public func union(_ r2: CGRect) -> CGRect {
         if isNull { return r2 }
         if r2.isNull { return self }
         let x = CGFloat.minimum(minX, r2.minX), y = CGFloat.minimum(minY, r2.minY)
-        return CGRect(x: x, y: y, width: CGFloat.maximum(maxX, r2.maxX) - x,
-                      height: CGFloat.maximum(maxY, r2.maxY) - y)
+        return CGRect(x: x, y: y, width: geometryDifference(CGFloat.maximum(maxX, r2.maxX), x),
+                      height: geometryDifference(CGFloat.maximum(maxY, r2.maxY), y))
     }
 
     public func intersection(_ r2: CGRect) -> CGRect {
         if isNull || r2.isNull { return .null }
         let x = CGFloat.maximum(minX, r2.minX), y = CGFloat.maximum(minY, r2.minY)
-        let w = CGFloat.minimum(maxX, r2.maxX) - x, h = CGFloat.minimum(maxY, r2.maxY) - y
+        let w = geometryDifference(CGFloat.minimum(maxX, r2.maxX), x)
+        let h = geometryDifference(CGFloat.minimum(maxY, r2.maxY), y)
         if w < 0 || h < 0 { return .null }
         return CGRect(x: x, y: y, width: w, height: h)
     }
@@ -302,18 +303,18 @@ extension CGRect {
         switch fromEdge {
         case .minXEdge:
             slice.size.width = distance
-            remainder.origin.x += distance
-            remainder.size.width -= distance
+            remainder.origin.x = geometrySum(remainder.origin.x, distance)
+            remainder.size.width = geometryDifference(remainder.size.width, distance)
         case .maxXEdge:
-            remainder.size.width -= distance
+            remainder.size.width = geometryDifference(remainder.size.width, distance)
             slice.origin.x = geometrySum(slice.origin.x, remainder.size.width)
             slice.size.width = distance
         case .minYEdge:
             slice.size.height = distance
-            remainder.origin.y += distance
-            remainder.size.height -= distance
+            remainder.origin.y = geometrySum(remainder.origin.y, distance)
+            remainder.size.height = geometryDifference(remainder.size.height, distance)
         default:
-            remainder.size.height -= distance
+            remainder.size.height = geometryDifference(remainder.size.height, distance)
             slice.origin.y = geometrySum(slice.origin.y, remainder.size.height)
             slice.size.height = distance
         }
