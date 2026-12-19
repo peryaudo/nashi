@@ -552,7 +552,7 @@ open class UIView: UIResponder, @preconcurrency NSCoding {
 @MainActor
 @objc(UIWindow)
 open class UIWindow: UIView {
-    private static weak var keyWindow: UIWindow?
+    internal private(set) static weak var keyWindow: UIWindow?
     private var controller: UIViewController?
     private var presentedController: UIViewController?
     private var presentationContainer: UIView?

@@ -2,6 +2,7 @@
 
 // The application object, its delegate and the entry point (docs/spec/UIKit/AppLaunch.md).
 import Foundation
+import Dispatch
 internal import NashiRuntime
 
 public func UIApplicationMain(
@@ -54,6 +55,7 @@ open class UIApplication: UIResponder {
     fileprivate static var instance = UIApplication()
     private var retainedDelegate: (any UIApplicationDelegate)?
     private var state: State = .inactive
+    private var sessionRequests: DispatchSourceRead?
 
     open class var shared: UIApplication { instance }
     open unowned(unsafe) var delegate: (any UIApplicationDelegate)?
@@ -80,11 +82,31 @@ open class UIApplication: UIResponder {
                 NotificationCenter.default.post(name: Self.didBecomeActiveNotification, object: self)
             }
         }
+        startSessionRequests()
         let port = Port()
         RunLoop.main.add(port, forMode: .default)
         while true { RunLoop.main.run() }
     }
 
+    private func startSessionRequests() {
+        do {
+            guard let transport = try SessionTransport(response: { request in
+                MainActor.assumeIsolated { sessionSnapshotResponse(request) }
+            }) else { return }
+            let source = DispatchSource.makeReadSource(fileDescriptor: transport.listener, queue: .main)
+            source.setEventHandler {
+                do {
+                    try transport.serveNextRequest()
+                } catch {
+                    fatalError("Session request failed: \(error)")
+                }
+            }
+            sessionRequests = source
+            source.resume()
+        } catch {
+            fatalError("Session server failed: \(error)")
+        }
+    }
 }
 
 /// The launch options dictionary of the delegate's `@objc` methods needs a key that bridges.

@@ -1,7 +1,9 @@
 # SPDX-License-Identifier: Apache-2.0
+import hashlib
 import json
 import os
 from pathlib import Path
+import runpy
 import shutil
 import signal
 import subprocess
@@ -111,6 +113,42 @@ class BuildTests(unittest.TestCase):
             finally:
                 for pid in pids:
                     os.kill(pid, signal.SIGTERM)
+
+    def test_running_app_tree_matches_oracle(self):
+        fixture = HERE / "fixtures/001797679586372-f1a257b6.json"
+        comparator = runpy.run_path(str(REPOSITORY / "tools/comparator/compare.py"))
+        oracle = comparator["loads"](fixture.read_text())
+        self.assertEqual(oracle["id"], fixture.stem)
+        self.assertEqual(oracle["kind"], "app-tree")
+        self.assertEqual(oracle["schema"], 1)
+        self.assertTrue(oracle["ok"])
+        self.assertEqual(oracle["exit"], 0)
+        source = runpy.run_path(str(REPOSITORY / "harness/tests/test_oracle_app_tree.py"))["app_source"]()
+        self.assertEqual(hashlib.sha256(source.encode()).hexdigest(), oracle["source_sha256"])
+        with tempfile.TemporaryDirectory(prefix="nashi-app-tree-") as scratch:
+            package = self.make_package(scratch)
+            (package / "Sources/MinimalApp/main.swift").write_text(source)
+
+            def command(*arguments):
+                result = subprocess.run([REPOSITORY / "nashi", *arguments, "--json"], cwd=package,
+                                        capture_output=True, text=True, timeout=120)
+                self.assertEqual(result.returncode, 0, result.stderr)
+                return result.stdout
+
+            command("build")
+            session = json.loads(command("run"))["session"]
+            directory = package / ".nashi/sessions" / session
+            pid = int((directory / "pid").read_text())
+            try:
+                for arguments in (("tree",), ("tree", "--session", session)):
+                    actual = comparator["loads"](command(*arguments))
+                    differences = []
+                    pixel = comparator["absolute"](comparator["CONTEXT"].divide(
+                        comparator["Decimal"](1), comparator["DEFAULT_SCALE"]))
+                    comparator["compare_snapshot"](oracle["tree"], actual, "tree", differences, pixel)
+                    self.assertEqual(differences, [])
+            finally:
+                os.kill(pid, signal.SIGTERM)
 
     def test_built_app_sessions(self):
         with tempfile.TemporaryDirectory(prefix="nashi-sessions-") as scratch:

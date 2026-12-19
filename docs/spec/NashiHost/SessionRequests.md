@@ -32,3 +32,24 @@ The CLI selects the latest session by default or an explicit session ID.
 It prints the tree document directly and writes the PNG to the requested
 path. An unavailable provider or session request server produces a diagnostic
 and a failing exit status. Connection retries allow the app time to start.
+
+## Running UIKit apps
+
+UIApplicationMain installs a request source on the main queue when the launcher
+supplies a session directory. A request observes the current key window after
+laying it out. The transport is shared with NashiHost's explicit providers and
+can be built below UIKit without depending on UIKit or PNG encoding.
+
+Tree responses use the snapshot node schema in conformance/ProbeKit/README.md.
+Public view classes are named and other classes are represented by `<private>`.
+The rootFrame is the bounds converted into the key window's coordinate system.
+Geometry and appearance components are emitted as floating-point numbers. A
+non-finite component prevents a successful tree response.
+
+Oracle record `001797679586372-f1a257b6` in
+`Tests/NashiBuildTests/fixtures/001797679586372-f1a257b6.json` records the key
+window after the minimal app launches. Its screen-sized root view and red child
+have the public geometry, appearance and layer attributes captured there. Two
+private containers lie between the window and root view. The comparison uses
+PROMPT.md §7.3 through the existing snapshot comparator, including the
+window-coordinate frame of the public node beneath the containers.
