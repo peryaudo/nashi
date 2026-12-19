@@ -1254,12 +1254,10 @@ What a probe cannot ask, recorded so that the choice is on record as unobserved 
     "live" in T8 means before the upstream's completion was received. Settled by `.finished`
     from the manual upstream, then `request(.max(1))` or the stored timer action run by hand,
     before the stored completion action.
-  - `debounce` and `delay`, failure followed by `cancel()` before scheduled completion: the
-    implementation preserves the scheduled completion as for `.finished`. Record the failure
-    delivery and cancellation log; the regression cases observe normal completion only.
-  - `throttle`, zero demand after at least one emission: the implementation drops incoming
-    elements until demand returns. Compare both values of `latest`, requests before the first
-    emission and after exhausting demand, and arrivals inside and outside the interval.
+  - `throttle`, with `latest: false`, requesting demand at or after the end of an
+    unscheduled element's interval without a subsequent send: Nashi discards the expired
+    element. The regression `s18387.json` records a subsequent send after the request,
+    so it does not distinguish discarding at request time from replacement before delivery.
   - `debounce`, a request after `cancel()` or the completion: the demand is still counted, and
     nothing can use it. Settled only by a request after the end, which earlier memos record near
     an end of the process.
@@ -1350,10 +1348,9 @@ one ordered event log. No holdout coverage is added by these observations.
   initially demandless subscription with `latest: true` can deliver its waiting element
   on request.
 
-### Pending oracle observations for widened timing cases
+### Further oracle answers for widened timing cases
 
-The public probes below distinguish the remaining demand and failure states
-listed under "Not probed". Their answers await an oracle run.
+The new public goldens record these demand and failure states.
 
 - `throttle_initial_zero_demand_{true,false}_{inside,outside}`: no initial
   downstream request. An element arrives at 1000 and two more arrive at
@@ -1376,3 +1373,17 @@ listed under "Not probed". Their answers await an oracle run.
   cancel before running any scheduled completion. Advance to 2000. The
   ordered log distinguishes failure delivery, any pending value delivery,
   upstream cancellation and scheduler cancellation.
+
+- For `latest: true`, all four initial and exhausted demand probes deliver the last
+  arrival (3) on request. Before the first emission or after a quiet interval the
+  request schedules immediately. Within an interval after the first emission it
+  schedules at 1050, with minimum tolerance 7.
+- For `latest: false`, the initial inside case delivers 1 at 1050, and the exhausted
+  inside case delivers 2 at 1050. Both outside cases deliver 2 at 1150. No action is
+  scheduled before the request in any of these four probes. The interval for the
+  unscheduled first element starts with the first arrival when there is no live
+  interval, and otherwise ends at the existing interval boundary.
+- `delay_failure_then_cancel_pending` delivers the queued value at 1050 and failure
+  at 1070. `debounce_failure_then_cancel_pending` cancels the waiting repeating
+  action at 1020 and delivers only the failure at 1020. Neither cancellation after
+  upstream failure cancels the upstream subscription or the scheduled completion.

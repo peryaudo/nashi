@@ -39,11 +39,10 @@ extension Publisher {
 /// its downstream receives.
 ///
 /// The upstream is asked for an unlimited number of elements once the downstream has its
-/// subscription. An element is held (replacing the held one when `latest` is true, kept behind it
-/// otherwise), except when demand is exhausted after an emission. While the downstream has
-/// demand and no emission is scheduled, an emission is
-/// scheduled: at once for the first emission or when an interval has passed since the last one,
-/// otherwise at the end of that interval with the scheduler's minimum tolerance. The emission
+/// subscription. With `latest` true the newest element is retained until demand permits
+/// delivery. With `latest` false, an unscheduled element is retained for its interval,
+/// then replaced by the first arrival in a new interval. With demand, an emission is
+/// scheduled immediately or at the end of the current interval. The emission
 /// records `now` as the time of the last emission and delivers the held element. A completion that
 /// arrives while an emission is scheduled follows that emission; otherwise it is scheduled by
 /// itself. No scheduler options are passed.
@@ -66,6 +65,7 @@ where Downstream: Subscriber, Context: Scheduler {
     private var downstream: Downstream?
     private var demand = Subscribers.Demand.none
     private var held: Input?
+    private var waitingDeadline: Time?
     private var emissionScheduled = false
     private var pendingCompletion: Subscribers.Completion<Failure>?
     private var lastEmission: Time?
@@ -103,9 +103,17 @@ where Downstream: Subscriber, Context: Scheduler {
         let now = scheduler.now
         let plan = lock.withLock { () -> Plan? in
             guard case .subscribed = status else { return nil }
-            guard demand > 0 || lastEmission == nil else { return nil }
+            if let deadline = waitingDeadline, now >= deadline {
+                held = nil
+                waitingDeadline = nil
+            }
             if held == nil || latest {
                 held = input
+                if !latest && demand == 0 && !emissionScheduled {
+                    let previousDeadline = lastEmission?.advanced(by: interval)
+                    waitingDeadline = previousDeadline.flatMap { now < $0 ? $0 : nil }
+                        ?? now.advanced(by: interval)
+                }
             }
             return claimEmission(at: now)
         }
@@ -122,7 +130,14 @@ where Downstream: Subscriber, Context: Scheduler {
         }
         guard waiting else { return }
         let now = scheduler.now
-        let plan = lock.withLock { claimEmission(at: now) }
+        let plan = lock.withLock { () -> Plan? in
+            if let deadline = waitingDeadline, now >= deadline {
+                held = nil
+                waitingDeadline = nil
+                return nil
+            }
+            return claimEmission(at: now)
+        }
         if let plan {
             scheduleEmission(plan)
         }
@@ -132,6 +147,10 @@ where Downstream: Subscriber, Context: Scheduler {
     private func claimEmission(at now: Time) -> Plan? {
         guard held != nil, !emissionScheduled, demand > 0, downstream != nil else { return nil }
         emissionScheduled = true
+        if let deadline = waitingDeadline {
+            waitingDeadline = nil
+            return .after(deadline)
+        }
         guard let lastEmission else { return .now }
         let due = lastEmission.advanced(by: interval)
         return now < due ? .after(due) : .now
