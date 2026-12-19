@@ -2,9 +2,19 @@
   "probe": "CoreGraphics/ColorSpaces/nonindexed_base_2",
   "records": [
     {
+      "key": "extendedLinearGray.present",
+      "kind": "value",
+      "value": false
+    },
+    {
       "key": "extendedLinearGray",
       "kind": "value",
       "value": null
+    },
+    {
+      "key": "genericCMYK.present",
+      "kind": "value",
+      "value": false
     },
     {
       "key": "genericCMYK",
@@ -12,9 +22,19 @@
       "value": null
     },
     {
+      "key": "genericRGBLinear.present",
+      "kind": "value",
+      "value": false
+    },
+    {
       "key": "genericRGBLinear",
       "kind": "value",
       "value": null
+    },
+    {
+      "key": "genericXYZ.present",
+      "kind": "value",
+      "value": false
     },
     {
       "key": "genericXYZ",
@@ -22,14 +42,29 @@
       "value": null
     },
     {
+      "key": "genericLab.present",
+      "kind": "value",
+      "value": false
+    },
+    {
       "key": "genericLab",
       "kind": "value",
       "value": null
     },
     {
+      "key": "acescgLinear.present",
+      "kind": "value",
+      "value": false
+    },
+    {
       "key": "acescgLinear",
       "kind": "value",
       "value": null
+    },
+    {
+      "key": "adobeRGB1998.present",
+      "kind": "value",
+      "value": false
     },
     {
       "key": "adobeRGB1998",
@@ -39,5 +74,5 @@
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "38bbd56e52e8fa77bfd37adf04d126807f90d2b5e45de657963997a76eda2754"
+  "source_sha256": "7850a2470c2aa7e1eab0aad1648e392b0116b99ead4fbd91b43240720fd0fbb2"
 }

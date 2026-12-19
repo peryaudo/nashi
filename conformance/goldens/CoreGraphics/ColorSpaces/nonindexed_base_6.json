@@ -2,9 +2,19 @@
   "probe": "CoreGraphics/ColorSpaces/nonindexed_base_6",
   "records": [
     {
+      "key": "genericGrayGamma2_2.present",
+      "kind": "value",
+      "value": false
+    },
+    {
       "key": "genericGrayGamma2_2",
       "kind": "value",
       "value": null
+    },
+    {
+      "key": "extendedGray.present",
+      "kind": "value",
+      "value": false
     },
     {
       "key": "extendedGray",
@@ -12,9 +22,19 @@
       "value": null
     },
     {
+      "key": "genericRGB.present",
+      "kind": "value",
+      "value": false
+    },
+    {
       "key": "genericRGB",
       "kind": "value",
       "value": null
+    },
+    {
+      "key": "genericGray.present",
+      "kind": "value",
+      "value": false
     },
     {
       "key": "genericGray",
@@ -22,14 +42,29 @@
       "value": null
     },
     {
+      "key": "deviceRGB.present",
+      "kind": "value",
+      "value": false
+    },
+    {
       "key": "deviceRGB",
       "kind": "value",
       "value": null
     },
     {
+      "key": "deviceGray.present",
+      "kind": "value",
+      "value": false
+    },
+    {
       "key": "deviceGray",
       "kind": "value",
       "value": null
+    },
+    {
+      "key": "deviceCMYK.present",
+      "kind": "value",
+      "value": false
     },
     {
       "key": "deviceCMYK",
@@ -39,5 +74,5 @@
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "e693cd702b9e7714803d07c5fa0d1dfae1b2ce1147684049d68bc2a066f4e9be"
+  "source_sha256": "f7d232d02e0941434523e2b819ad70902ea3d57d601902ea8e029673e0884e6a"
 }

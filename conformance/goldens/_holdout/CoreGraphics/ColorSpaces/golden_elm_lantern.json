@@ -5,29 +5,9 @@
       "key": "accepted",
       "kind": "value",
       "value": false
-    },
-    {
-      "key": "name",
-      "kind": "value",
-      "value": null
-    },
-    {
-      "key": "model",
-      "kind": "value",
-      "value": -1
-    },
-    {
-      "key": "equal",
-      "kind": "value",
-      "value": false
-    },
-    {
-      "key": "identical",
-      "kind": "value",
-      "value": false
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "f1acbdf10b9edf4ad9a8d9cc4d9aade3e2093cfbf3c866466fb3bbd894976003"
+  "source_sha256": "5224539f6fdef8aa6d12a58b52e898433d808c5e33f6e4c6e48e8b83ef71d204"
 }

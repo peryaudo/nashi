@@ -5,69 +5,9 @@
       "key": "accepted",
       "kind": "value",
       "value": false
-    },
-    {
-      "key": "name",
-      "kind": "value",
-      "value": null
-    },
-    {
-      "key": "model",
-      "kind": "value",
-      "value": -1
-    },
-    {
-      "key": "count",
-      "kind": "value",
-      "value": 0
-    },
-    {
-      "key": "equal",
-      "kind": "value",
-      "value": false
-    },
-    {
-      "key": "identical",
-      "kind": "value",
-      "value": false
-    },
-    {
-      "key": "wide",
-      "kind": "value",
-      "value": false
-    },
-    {
-      "key": "output",
-      "kind": "value",
-      "value": false
-    },
-    {
-      "key": "hdr",
-      "kind": "value",
-      "value": false
-    },
-    {
-      "key": "extended",
-      "kind": "value",
-      "value": null
-    },
-    {
-      "key": "itur",
-      "kind": "value",
-      "value": null
-    },
-    {
-      "key": "pq",
-      "kind": "value",
-      "value": null
-    },
-    {
-      "key": "hlg",
-      "kind": "value",
-      "value": null
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "47d4553049d18825aa004ea398fd78e7c0532fdb4368792684f451b5f2a0c765"
+  "source_sha256": "666c12606a74cd2051eccc9269b1516617db8b4a03efffab45a1aa67d2b679fe"
 }

@@ -2,9 +2,19 @@
   "probe": "CoreGraphics/ColorSpaces/nonindexed_base_3",
   "records": [
     {
+      "key": "dcip3.present",
+      "kind": "value",
+      "value": false
+    },
+    {
       "key": "dcip3",
       "kind": "value",
       "value": null
+    },
+    {
+      "key": "itur_709.present",
+      "kind": "value",
+      "value": false
     },
     {
       "key": "itur_709",
@@ -12,9 +22,19 @@
       "value": null
     },
     {
+      "key": "rommrgb.present",
+      "kind": "value",
+      "value": false
+    },
+    {
       "key": "rommrgb",
       "kind": "value",
       "value": null
+    },
+    {
+      "key": "itur_2020.present",
+      "kind": "value",
+      "value": false
     },
     {
       "key": "itur_2020",
@@ -22,14 +42,29 @@
       "value": null
     },
     {
+      "key": "itur_2020_HLG.present",
+      "kind": "value",
+      "value": false
+    },
+    {
       "key": "itur_2020_HLG",
       "kind": "value",
       "value": null
     },
     {
+      "key": "itur_2020_PQ_EOTF.present",
+      "kind": "value",
+      "value": false
+    },
+    {
       "key": "itur_2020_PQ_EOTF",
       "kind": "value",
       "value": null
+    },
+    {
+      "key": "extendedLinearITUR_2020.present",
+      "kind": "value",
+      "value": false
     },
     {
       "key": "extendedLinearITUR_2020",
@@ -39,5 +74,5 @@
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "93e2431171cce58ed1e79400ae194fab513612701881d69b6101da6c157bc829"
+  "source_sha256": "f94c27e1a7bbf9ebf712f3b4871e1e5bfafbce74032b8e4c3408abd0724fe45c"
 }
