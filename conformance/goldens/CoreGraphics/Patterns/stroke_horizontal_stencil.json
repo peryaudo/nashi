@@ -10,7 +10,7 @@
       "key": "samples",
       "kind": "sample",
       "value": [
-        [0.2, 0.6, 0.8, 1.0],
+        [0.0, 0.0, 0.0, 0.0],
         [0.0, 0.0, 0.0, 0.0],
         [0.0, 0.0, 0.0, 0.0],
         [0.0, 0.0, 0.0, 0.0],
@@ -22,5 +22,5 @@
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "872399a9e4bd4e53d3d2646f5adada8ccd4eacd6dffad8712d67d060f5f3df5a"
+  "source_sha256": "19d3b4cf0966af7c3ed95437fd873e6cd0f52ea42172ebb1c34c943b9b52f27b"
 }
