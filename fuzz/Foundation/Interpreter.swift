@@ -46,6 +46,8 @@ private struct FoundationFuzzOperation: Decodable {
         case dictSet, dictRemove, dictGet
         case stringSet, stringAppend, stringFind, stringUnit
         case kvcSet, kvcGet, observe, unobserve
+        case kvcPath, kvcOperators, kvcUndefined, kvcNilScalar
+        case kvoPath, kvoDependent, kvoArrayProxy, kvoSetProxy
         case arrayRange, arrayReplace, arrayEnumerate, arraySort, arrayCopy
         case dictionaryReplace, dictionaryEnumerate, dictionarySort, dictionaryCopy
         case setReplace, setEnumerate, setCopy
@@ -80,6 +82,8 @@ private struct FoundationFuzzOperation: Decodable {
             text = try fields.decode(String.self, forKey: .text)
         case .stringRange, .stringReplace, .stringCompare, .stringCase, .stringComponents, .stringEnumerate, .decimalConvert, .decimalCompare, .decimalArithmetic:
             text = try fields.decode(String.self, forKey: .text)
+        case .kvcPath, .kvcOperators, .kvcUndefined, .kvoPath, .kvoDependent, .kvoArrayProxy, .kvoSetProxy:
+            text = try fields.decode(String.self, forKey: .text)
         case .kvcSet:
             text = try fields.decode(String?.self, forKey: .text)
         default:
@@ -105,7 +109,7 @@ private struct FoundationFuzzOperation: Decodable {
         default:
             id = nil
         }
-        if op == .observe {
+        if op == .observe || [.kvoPath, .kvoDependent, .kvoArrayProxy, .kvoSetProxy].contains(op) {
             initial = try fields.decode(Bool.self, forKey: .initial)
             prior = try fields.decode(Bool.self, forKey: .prior)
         } else {
@@ -117,12 +121,12 @@ private struct FoundationFuzzOperation: Decodable {
              .dictionaryReplace, .dictionaryEnumerate, .dictionarySort, .dictionaryCopy,
              .setReplace, .setEnumerate, .setCopy,
              .orderedRange, .orderedReplace, .orderedEnumerate, .orderedSort, .orderedCopy,
-             .numberConvert, .numberCompare:
+             .numberConvert, .numberCompare, .kvcOperators:
             let decoded = try fields.decode([FuzzValue].self, forKey: .items)
             guard (2...16).contains(decoded.count) else {
                 FoundationFuzzInput.refuse("items must contain 2 through 16 values")
             }
-            if op == .numberConvert || op == .numberCompare {
+            if op == .numberConvert || op == .numberCompare || op == .kvcOperators {
                 guard decoded.allSatisfy({ $0.object is NSNumber }) else {
                     FoundationFuzzInput.refuse("number operations require numbers")
                 }
@@ -459,11 +463,14 @@ private final class FoundationFuzzObserver: NSObject {
                                change: [NSKeyValueChangeKey: Any]?, context: UnsafeMutableRawPointer?) {
         var entry: [String: Any] = ["observer": id, "key": keyPath as Any? ?? JSONValue.null]
         for key in [NSKeyValueChangeKey.oldKey, .newKey] {
-            if let value = change?[key] as? String {
-                entry[key.rawValue] = value
-            } else if change?[key] is NSNull {
-                entry[key.rawValue] = JSONValue.null
+            if let value = change?[key] {
+                entry[key.rawValue] = recordedKeyValue(value)
             }
+        }
+        if let indexes = change?[.indexesKey] as? NSIndexSet {
+            var values: [Int] = []
+            indexes.enumerate { index, _ in values.append(index) }
+            entry["indexes"] = values
         }
         if let kind = change?[.kindKey] as? NSNumber {
             entry["kind"] = kind.intValue
@@ -473,6 +480,137 @@ private final class FoundationFuzzObserver: NSObject {
         }
         log.entries.append(entry)
     }
+}
+
+// KVC/KVO experiments have fresh fixtures so deletion of any experiment is safe.
+private final class KeyValueLeaf: NSObject {
+    @objc dynamic var name: String = "a"
+    @objc dynamic var items: NSArray = ["a", "b"]
+    @objc dynamic var tags: NSSet = NSSet(array: ["a", "b"])
+    @objc var number: Int = 5
+    var hooks: [String] = []
+
+    override func value(forUndefinedKey key: String) -> Any? {
+        hooks.append("get:" + key)
+        return "undefined:" + key
+    }
+    override func setValue(_ value: Any?, forUndefinedKey key: String) {
+        hooks.append("set:" + key + ":" + (value as? String ?? "nil"))
+    }
+    override func setNilValueForKey(_ key: String) {
+        hooks.append("nil:" + key)
+        number = -1
+    }
+}
+
+private final class KeyValueRoot: NSObject {
+    @objc dynamic var leaf = KeyValueLeaf()
+    @objc dynamic var first: String = "a"
+    @objc var combined: String { first + ":b" }
+
+    override class func keyPathsForValuesAffectingValue(forKey key: String) -> Set<String> {
+        var result = super.keyPathsForValuesAffectingValue(forKey: key)
+        if key == "combined" { result.insert("first") }
+        return result
+    }
+}
+
+private final class KeyValueItem: NSObject {
+    @objc var name: String
+    init(_ name: String) { self.name = name }
+}
+
+private func recordedKeyValue(_ value: Any?) -> Any {
+    guard let value, !(value is NSNull) else { return JSONValue.null }
+    if let string = value as? String { return string }
+    if let number = value as? NSNumber {
+        let double = number.doubleValue
+        if let integer = Int(exactly: double) { return integer }
+        return double
+    }
+    if let array = value as? NSArray {
+        return (0..<array.count).map { recordedKeyValue(array.object(at: $0)) }
+    }
+    if let set = value as? NSSet {
+        return set.allObjects.map(token).sorted()
+    }
+    FoundationFuzzInput.refuse("unexpected key-value result")
+}
+
+private func interpretKeyValue(_ step: FoundationFuzzOperation, _ log: FoundationFuzzLog) -> Any {
+    let root = KeyValueRoot()
+    let leaf = root.leaf
+    switch step.op {
+    case .kvcPath:
+        let before = recordedKeyValue(root.value(forKeyPath: "leaf.name"))
+        root.setValue(step.text!, forKeyPath: "leaf.name")
+        return [before, recordedKeyValue(root.value(forKeyPath: "leaf.name"))]
+    case .kvcUndefined:
+        leaf.setValue(step.text!, forKey: "missing")
+        let read = recordedKeyValue(leaf.value(forKey: "missing"))
+        return ["read": read, "hooks": leaf.hooks]
+    case .kvcNilScalar:
+        leaf.setValue(nil, forKey: "number")
+        return ["number": recordedKeyValue(leaf.value(forKey: "number")), "hooks": leaf.hooks]
+    case .kvcOperators:
+        let numbers = NSArray(array: step.items!.map(\.object))
+        var result: [String: Any] = [:]
+        for path in ["@count", "@sum.self", "@avg.self", "@min.self", "@max.self"] {
+            result[path] = recordedKeyValue(numbers.value(forKeyPath: path))
+        }
+        let a = KeyValueItem("a"), b = KeyValueItem(step.text!), c = KeyValueItem("b")
+        let objects = NSArray(array: [a, b, b, c])
+        let arrays = NSArray(array: [NSArray(array: [a, b]), NSArray(array: [b, c])])
+        let sets = NSArray(array: [NSSet(array: [a, b]), NSSet(array: [b, c])])
+        for (collection, path, unordered) in [
+            (objects, "@unionOfObjects.name", false), (objects, "@distinctUnionOfObjects.name", true),
+            (arrays, "@unionOfArrays.name", false), (arrays, "@distinctUnionOfArrays.name", true),
+            (sets, "@unionOfSets.name", true), (sets, "@distinctUnionOfSets.name", true),
+        ] {
+            let values = collection.value(forKeyPath: path) as! NSArray
+            let names = (0..<values.count).map { token(values.object(at: $0)) }
+            result[path] = unordered ? names.sorted() : names
+        }
+        return result
+    default:
+        break
+    }
+    let target: NSObject
+    let key: String
+    switch step.op {
+    case .kvoPath: target = root; key = "leaf.name"
+    case .kvoDependent: target = root; key = "combined"
+    case .kvoArrayProxy: target = leaf; key = "items"
+    case .kvoSetProxy: target = leaf; key = "tags"
+    default: FoundationFuzzInput.refuse("unexpected key-value operation")
+    }
+    let observer = FoundationFuzzObserver(id: 0, log: log)
+    var options: NSKeyValueObservingOptions = [.old, .new]
+    if step.initial! { options.insert(.initial) }
+    if step.prior! { options.insert(.prior) }
+    target.addObserver(observer, forKeyPath: key, options: options, context: nil)
+    defer { target.removeObserver(observer, forKeyPath: key) }
+    let replacement = "new:" + step.text!
+    switch step.op {
+    case .kvoPath:
+        root.setValue(replacement, forKeyPath: key)
+        root.leaf = KeyValueLeaf()
+        leaf.name = "detached"
+        root.leaf.name = replacement
+    case .kvoDependent:
+        root.first = replacement
+    case .kvoArrayProxy:
+        let proxy = root.mutableArrayValue(forKeyPath: "leaf.items")
+        proxy.add(replacement)
+        proxy.replaceObject(at: 1, with: replacement)
+        proxy.removeObject(at: 0)
+    case .kvoSetProxy:
+        let proxy = root.mutableSetValue(forKeyPath: "leaf.tags")
+        proxy.add(replacement)
+        proxy.remove("a")
+    default: FoundationFuzzInput.refuse("unexpected observation operation")
+    }
+    return recordedKeyValue(target.value(forKeyPath: key))
 }
 
 private func recordedFoundationFuzzString(_ value: Any?) -> Any {
@@ -551,6 +689,8 @@ private func interpretFoundationFuzzCase(_ ops: [FoundationFuzzOperation]) -> [[
             if active[id].remove(key) != nil {
                 model.removeObserver(observers[id], forKeyPath: key)
             }
+        case .kvcPath, .kvcOperators, .kvcUndefined, .kvcNilScalar, .kvoPath, .kvoDependent, .kvoArrayProxy, .kvoSetProxy:
+            value = interpretKeyValue(step, log)
         default:
             value = interpretExtended(step)
         }

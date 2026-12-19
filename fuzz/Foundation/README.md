@@ -17,7 +17,7 @@ discovers the self-check through `check.py`.
 | Collections | The legacy mutable array and dictionary operations plus the array, dictionary, set, ordered set and index set experiments below exercise mixed graphs, range selection and mutation, enumeration, sorting where ordered output exists, copying, mutable copying, equality and equal-object hash consistency. |
 | Numbers | `numberConvert`, `numberCompare`, `decimalConvert`, `decimalCompare`, `decimalArithmetic` exercise NSNumber creation, conversion, comparison, and NSDecimalNumber creation from decimal strings, conversion, comparison and arithmetic using adding, subtracting, multiplying(by:) and dividing(by:). |
 | `NSCoding` and archivers | Archive round trips are outside the §7.7 collection, string, and KVC/KVO input scope and would need a separate archive and decoding operation sequence. |
-| KVC/KVO | `kvcSet`, `kvcGet`, `observe`, `unobserve` exercise string-valued properties and synchronous change delivery, including observer order. |
+| KVC/KVO | `kvcSet`, `kvcGet`, `observe`, `unobserve` exercise string-valued properties and synchronous change delivery. `kvcPath`, `kvcOperators`, `kvcUndefined`, `kvcNilScalar`, `kvoPath`, `kvoDependent`, `kvoArrayProxy`, `kvoSetProxy` cover key paths, operators, hooks, mutable proxies and indexed/set notifications. |
 | Notifications | `NotificationCenter` registration and posting are outside the §7.7 Foundation input scope. Coverage would require notification-center state and posting operations. |
 | RunLoop and timers | Omitted because real run-loop scheduling and timer firing depend on timing. No virtual-time operations yet. |
 | Errors | Error construction and propagation are outside the §7.7 Foundation input scope. The current operations produce collection and string results or KVO changes. |
@@ -96,6 +96,42 @@ positions as `k0`, `k1`, and so on.
 | `decimalConvert` | `text` decimal literal | Signed integer string, double and stringValue |
 | `decimalCompare` | `text`, `operand` decimal literals | Comparison result |
 | `decimalArithmetic` | same | Sum, difference, product and quotient as stringValue and decimalValue descriptions, plus operand representations before and after |
+
+Each key-value experiment starts with its own root and leaf. The leaf starts with
+name `a`, scalar number 5, array `[a,b]` and set `{a,b}`. The root has a computed
+`combined` property depending on its dynamic `first` property. These experiments
+are appended after the existing operations and can be removed independently.
+
+| Operation | Inputs besides `op` | Result |
+|---|---|---|
+| `kvcPath` | `text` | Leaf name before and after a key-path assignment |
+| `kvcOperators` | numeric `items`, `text` | Count, sum, average, minimum, maximum and projected object/array/set unions, including distinct unions |
+| `kvcUndefined` | `text` | Undefined-key read and ordered setter/getter hook calls |
+| `kvcNilScalar` | none | Scalar after nil assignment and nil-hook calls |
+| `kvoPath` | `text`, `initial`, `prior` | Leaf change, intermediate replacement, detached-leaf mutation and new-leaf change, then final name |
+| `kvoDependent` | same | Dependent key change and final computed value |
+| `kvoArrayProxy` | same | Append, replace and remove through a key-path mutable array proxy, then final array |
+| `kvoSetProxy` | same | Add and remove through a key-path mutable set proxy, then final set |
+
+Each observing experiment registers one observer with old and new options and
+removes it before the fixture is released. Notifications appear in callback order
+before the final value. Ordered collection changes record the affected `indexes`
+and old/new slices when present. Unordered set values use sorted type-tagged
+member tokens. The observer preserves missing fields separately from explicit nulls.
+The union experiments preserve ordinary array order and canonicalize distinct and
+set-derived unions, whose ordering is unspecified. See the KVC memo O10–O16 and
+KVO memo U12–U15 for the oracle observations supporting these experiments.
+
+Key-value generation excludes the process-ending cases in the KVC and KVO memos.
+Only known, nonempty path segments are used, and the missing-key and nil-scalar
+operations use explicit overrides. Operators are dispatched only on the supported
+collection shapes, with nonnil string projections and bounded finite numeric
+operands (two small even integers in generated cases). No unsupported operator,
+missing right path, extreme decimal operand or nil relationship is generated.
+Proxy mutations use a readable nonnil relationship, valid indexes, and nonempty
+arrays for removal. Every observer implements the callback and is removed exactly
+once. Set changes use a prefixed new string and remove a known member. These
+constraints hold even when a minimizer removes entire experiments.
 
 Mixed collection result values use type-tagged tokens with recursive arrays and
 sorted dictionary entries. Comparator sorting uses the UTF-8 bytes of these
@@ -180,4 +216,7 @@ The check requires exactly 20 percent of cases, as specified by §7.7. Indices o
 interpreter's valid lookup range are safe invalid inputs under the case format above. Malformed
 requests are separately checked for explicit refusal. The fixed interpreter checks and regression
 case format retain their existing expected logs. The self-check additionally requires a fixed expected result for every inventory operation, all comparison options and every mixed-collection operation to receive a full mixed graph in the seed range. The existing `make check` fuzzer discovery runs
-this self-check for changes under `fuzz/` and in full checks.
+this self-check for changes under `fuzz/` and in full checks. The key-value experiments
+have fixed expected operation results and callback sequences, and the generator
+check requires all four initial/prior option combinations for each observing
+experiment and bounds the numeric operator inputs.

@@ -92,6 +92,13 @@ private func foundationFuzzCase(_ seed: Int) -> [[String: Any]] {
     ops.append(["op": random.pick(["decimalConvert", "decimalCompare", "decimalArithmetic"]),
                 "text": random.pick(["-7.25", "0", "15.5", "123456.125"]),
                 "operand": random.pick(["0.5", "2", "-4", "8"])])
+    ops.append(["op": "kvcOperators", "text": "name:" + random.pick(words),
+                "items": [random.pick([-8, -2, 0, 4]), random.pick([-4, 0, 2, 8])]])
+    ops.append(["op": "kvcNilScalar"])
+    for name in ["kvcPath", "kvcUndefined", "kvoPath", "kvoDependent", "kvoArrayProxy", "kvoSetProxy"] {
+        ops.append(["op": name, "text": random.pick(words),
+                    "initial": random.pick([true, false]), "prior": random.pick([true, false])])
+    }
     return ops
 }
 

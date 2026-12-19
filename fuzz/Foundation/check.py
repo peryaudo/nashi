@@ -129,8 +129,60 @@ EXTENDED = [
 FIXED["cases"].append(check_case("extended", *(step for step, _ in EXTENDED)))
 AFTER_OPS["extended"] = [[value(expected)] for _, expected in EXTENDED]
 
+# KVC O10–O16, U4–U5, S4 and KVO U12–U15 in the spec memos.
+# Independent experiments record the complete callback sequence before the result.
+def change(key, kind=1, **fields):
+    return dict(fields, observer=0, key=key, kind=kind)
+
+
+KEY_VALUE = [
+    (op("kvcPath", text="z"), [value(["a", "z"])]),
+    (op("kvcUndefined", text="z"), [value({"read": "undefined:missing", "hooks": ["set:missing:z", "get:missing"]})]),
+    (op("kvcNilScalar"), [value({"number": -1, "hooks": ["nil:number"]})]),
+    (op("kvcOperators", text="x", items=[2, 4]), [value({
+        "@count": 2, "@sum.self": 6, "@avg.self": 3, "@min.self": 2, "@max.self": 4,
+        "@unionOfObjects.name": ["string:1:a", "string:1:x", "string:1:x", "string:1:b"],
+        "@unionOfArrays.name": ["string:1:a", "string:1:x", "string:1:x", "string:1:b"],
+        "@distinctUnionOfObjects.name": ["string:1:a", "string:1:b", "string:1:x"],
+        "@distinctUnionOfArrays.name": ["string:1:a", "string:1:b", "string:1:x"],
+        "@unionOfSets.name": ["string:1:a", "string:1:b", "string:1:x", "string:1:x"],
+        "@distinctUnionOfSets.name": ["string:1:a", "string:1:b", "string:1:x"],
+    })]),
+    (op("kvoPath", text="z", initial=True, prior=False), [
+        change("leaf.name", new="a"), change("leaf.name", old="a", new="new:z"),
+        change("leaf.name", old="new:z", new="a"), change("leaf.name", old="a", new="new:z"),
+        value("new:z"),
+    ]),
+    (op("kvoDependent", text="z", initial=True, prior=True), [
+        change("combined", new="a:b"), change("combined", prior=True, old="a:b"),
+        change("combined", old="a:b", new="new:z:b"), value("new:z:b"),
+    ]),
+    (op("kvoArrayProxy", text="z", initial=True, prior=False), [
+        change("items", new=["a", "b"]), change("items", 2, indexes=[2], new=["new:z"]),
+        change("items", 4, indexes=[1], old=["b"], new=["new:z"]),
+        change("items", 3, indexes=[0], old=["a"]), value(["new:z", "new:z"]),
+    ]),
+    (op("kvoArrayProxy", text="z", initial=False, prior=True), [
+        change("items", 2, indexes=[2], prior=True), change("items", 2, indexes=[2], new=["new:z"]),
+        change("items", 4, indexes=[1], prior=True, old=["b"]),
+        change("items", 4, indexes=[1], old=["b"], new=["new:z"]),
+        change("items", 3, indexes=[0], prior=True, old=["a"]),
+        change("items", 3, indexes=[0], old=["a"]), value(["new:z", "new:z"]),
+    ]),
+    (op("kvoSetProxy", text="z", initial=True, prior=False), [
+        change("tags", new=["string:1:a", "string:1:b"]),
+        change("tags", 2, new=["string:5:new:z"]), change("tags", 3, old=["string:1:a"]),
+        value(["string:1:b", "string:5:new:z"]),
+    ]),
+]
+FIXED["cases"].append(check_case("keyValue", *(step for step, _ in KEY_VALUE)))
+AFTER_OPS["keyValue"] = [expected for _, expected in KEY_VALUE]
+
 REFUSED = [
     op("unknown"),
+    op("kvcOperators", text="x", items=["bad", 2]),
+    op("kvoPath", text="x", initial=True),
+    op("kvcPath"),
     op("arrayRange", items=MIXED, offset=-1, length=1),
     op("arrayRange", items=MIXED, offset=0, length=1 << 63),
     op("arraySort", items=[True, 2]),
@@ -209,6 +261,7 @@ def verify(answers):
     mixed_names = set()
     compare_options = set()
     seen_boundaries = set()
+    observation_options = {name: set() for name in ("kvoPath", "kvoDependent", "kvoArrayProxy", "kvoSetProxy")}
     boundary_cases = 0
     for seed, case in enumerate(generated["cases"]):
         identifier, steps = case["id"], case["ops"]
@@ -224,6 +277,11 @@ def verify(answers):
             kinds = {type(item) for item in items}
             if {str, int, float, type(None), list, dict} <= kinds:
                 mixed_names.add(step["op"])
+            if step["op"] in observation_options:
+                observation_options[step["op"]].add((step["initial"], step["prior"]))
+            if step["op"] == "kvcOperators":
+                if len(items) != 2 or any(type(item) is not int or item % 2 or abs(item) > 8 for item in items):
+                    yield f"{identifier} generated numbers outside the key-value operator domain"
             if step["op"] == "stringCompare":
                 compare_options.add(step["option"])
         if not {"observe", "kvcSet", "kvcGet", "arrayAdd", "arrayGet", "stringUnit", "stringSet"} <= names:
@@ -238,6 +296,9 @@ def verify(answers):
                       if "items" in step and not step["op"].startswith("number")}
     if expected_mixed - mixed_names:
         yield f"operations without generated mixed graphs: {sorted(expected_mixed - mixed_names)}"
+    for name, options in observation_options.items():
+        if options != {(False, False), (False, True), (True, False), (True, True)}:
+            yield f"{name} generated observation options: {sorted(options)}"
     if compare_options != {0, 1, 2}:
         yield f"generated string comparison options: {sorted(compare_options)}"
     if boundary_cases * 5 != len(generated["cases"]):
