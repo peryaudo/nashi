@@ -1432,8 +1432,11 @@ class Contract(unittest.TestCase):
     def test_make_check_runs_these_tests(self):
         with open(os.path.join(REPO, "tools", "check")) as f:
             self.assertEqual(f.read().count('"python3 oracle/OracleHost/pytests/test_run.py"'), 1)
+        # test_in_parts.py: every test of each module named here runs.
         with open(os.path.join(REPO, "oracle", "OracleHost", "pytests", "test_run.py")) as f:
-            self.assertIn('unittest.main(module=None, argv=[sys.argv[0], "__main__", "test_daemon"])', f.read())
+            self.assertTrue(f.read().endswith('\n    in_parts.main(("__main__", "test_daemon"))\n'))
+        with open(os.path.join(REPO, "tools", "check")) as f:
+            self.assertEqual(f.read().count('"python3 -B harness/tests/test_in_parts.py"'), 1)
 
     def test_the_versions_are_those_of_the_readme(self):
         self.assertIn("| Job and result | \"Job\", \"Result\", \"Exit statuses\" | `result` 1 |", self.readme)

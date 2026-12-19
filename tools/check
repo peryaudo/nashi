@@ -72,7 +72,7 @@ TOOL_TESTS = ["python3 -B tools/api-usage/Tests/test_coverage.py", "python3 -B h
               "python3 harness/tests/test_role_handoffs.py", "python3 harness/tests/test_flaky_tests.py", "python3 harness/tests/test_flaky_loop.py",
               "python3 -B harness/tests/test_module_cache.py",
               "python3 -B harness/tests/test_check.py", "python3 -B harness/tests/test_fuzz_flow.py",
-              "python3 harness/tests/test_build_tools_silent.py",
+              "python3 harness/tests/test_build_tools_silent.py", "python3 -B harness/tests/test_in_parts.py",
               "python3 oracle/OracleHost/pytests/test_run.py", "tools/conform --selftest"]
 TOOLCHAIN_TESTS = ["python3 toolchain/tests/test_fetch.py", "python3 toolchain/tests/test_build.py", "python3 toolchain/acceptance/runner-tests/test_run.py"]
 FUZZ_TESTS = "python3 -B -m unittest discover -s fuzz/minimize/tests"
