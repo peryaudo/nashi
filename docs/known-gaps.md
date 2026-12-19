@@ -944,3 +944,10 @@ failures above and the 90 probes named below, which are of these kinds:
 - 2026-12-18 After correcting standardized far-edge arithmetic and maximum-edge division, the public target judge records 508/540 PASS (32 FAIL). All six additional finite rounding probes pass. The same 32 representation probes remain failing.
 - 2026-12-18 Following the final four finite operand goldens, the public target judge records 512/544 PASS (32 FAIL). Fractional empty integral rounding, reversed offset rounding, and both reversed containment probes pass. The same 32 representation probes remain failing, with no public non-finite operand mismatch.
 - 2026-12-18 After correcting the intersection predicate for coincident minimum edges, the public target judge records 515/547 PASS (32 FAIL). All three degenerate-edge probes pass. The same 32 representation probes remain failing, with no public non-finite operand mismatch.
+
+## QuartzCore/CALayer
+
+Members with a documentation page that the area of the layer as a model does not declare (`docs/spec/QuartzCore/CALayer.md`, "Scope"); none has an `api-docs` entry:
+
+- 2026-12-18 (spec) `CALayer`, every member its page (https://developer.apple.com/documentation/quartzcore/calayer) lists beyond the entries of this area: animations and actions, `presentation()` and `model()`, the delegate, contents and display, layout, `mask`, `maskedCorners`, `cornerCurve`, shadows, filters, rasterization and edge antialiasing, `isDoubleSided`, `isGeometryFlipped`, `contentsScale`, `name`, `style`, hit testing, scrolling, time conversion, `defaultValue(forKey:)`, dynamic range, `init(layer:)` and `init(coder:)`. `render(in:)` gets its entry from `fix QuartzCore/RenderDeclaration`.
+- 2026-12-18 (spec) The conformances of `CALayer` to `CAMediaTiming` (a protocol of the animation areas), `NSCoding` and `NSSecureCoding`, and the key-value coding extensions of Core Animation (https://developer.apple.com/library/archive/documentation/Cocoa/Conceptual/CoreAnimation_guide/Key-ValueCodingExtensions/Key-ValueCodingExtensions.html).

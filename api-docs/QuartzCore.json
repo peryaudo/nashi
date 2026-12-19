@@ -11,6 +11,636 @@
       "area": "QuartzCore/CATransform3D",
       "membersTranscribed": false,
       "compileProbe": null
+    },
+    {
+      "name": "CALayer",
+      "kind": "class",
+      "declaration": "class CALayer",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/quartzcore/calayer",
+      "area": "QuartzCore/CALayer",
+      "compileProbe": "QuartzCore/CALayer/compile_type_CALayer",
+      "membersTranscribed": false
+    },
+    {
+      "name": "CALayer:CVarArg",
+      "kind": "conformance",
+      "declaration": "extension CALayer : CVarArg",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/quartzcore/calayer",
+      "area": "QuartzCore/CALayer",
+      "compileProbe": "QuartzCore/CALayer/compile_conformances_CALayer"
+    },
+    {
+      "name": "CALayer:CustomDebugStringConvertible",
+      "kind": "conformance",
+      "declaration": "extension CALayer : CustomDebugStringConvertible",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/quartzcore/calayer",
+      "area": "QuartzCore/CALayer",
+      "compileProbe": "QuartzCore/CALayer/compile_conformances_CALayer"
+    },
+    {
+      "name": "CALayer:CustomStringConvertible",
+      "kind": "conformance",
+      "declaration": "extension CALayer : CustomStringConvertible",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/quartzcore/calayer",
+      "area": "QuartzCore/CALayer",
+      "compileProbe": "QuartzCore/CALayer/compile_conformances_CALayer"
+    },
+    {
+      "name": "CALayer:Equatable",
+      "kind": "conformance",
+      "declaration": "extension CALayer : Equatable",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/quartzcore/calayer",
+      "area": "QuartzCore/CALayer",
+      "compileProbe": "QuartzCore/CALayer/compile_conformances_CALayer"
+    },
+    {
+      "name": "CALayer:Hashable",
+      "kind": "conformance",
+      "declaration": "extension CALayer : Hashable",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/quartzcore/calayer",
+      "area": "QuartzCore/CALayer",
+      "compileProbe": "QuartzCore/CALayer/compile_conformances_CALayer"
+    },
+    {
+      "name": "CALayer:NSObjectProtocol",
+      "kind": "conformance",
+      "declaration": "extension CALayer : NSObjectProtocol",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/quartzcore/calayer",
+      "area": "QuartzCore/CALayer",
+      "compileProbe": "QuartzCore/CALayer/compile_conformances_CALayer"
+    },
+    {
+      "name": "CALayer.init()",
+      "kind": "init",
+      "declaration": "init()",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/quartzcore/calayer/init()",
+      "area": "QuartzCore/CALayer",
+      "compileProbe": "QuartzCore/CALayer/compile_CALayer_init"
+    },
+    {
+      "name": "CALayer.frame",
+      "kind": "property",
+      "declaration": "var frame: CGRect { get set }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/quartzcore/calayer/frame",
+      "area": "QuartzCore/CALayer",
+      "compileProbe": "QuartzCore/CALayer/compile_CALayer_frame"
+    },
+    {
+      "name": "CALayer.bounds",
+      "kind": "property",
+      "declaration": "var bounds: CGRect { get set }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/quartzcore/calayer/bounds",
+      "area": "QuartzCore/CALayer",
+      "compileProbe": "QuartzCore/CALayer/compile_CALayer_bounds"
+    },
+    {
+      "name": "CALayer.position",
+      "kind": "property",
+      "declaration": "var position: CGPoint { get set }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/quartzcore/calayer/position",
+      "area": "QuartzCore/CALayer",
+      "compileProbe": "QuartzCore/CALayer/compile_CALayer_position"
+    },
+    {
+      "name": "CALayer.zPosition",
+      "kind": "property",
+      "declaration": "var zPosition: CGFloat { get set }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/quartzcore/calayer/zposition",
+      "area": "QuartzCore/CALayer",
+      "compileProbe": "QuartzCore/CALayer/compile_CALayer_zPosition"
+    },
+    {
+      "name": "CALayer.anchorPointZ",
+      "kind": "property",
+      "declaration": "var anchorPointZ: CGFloat { get set }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/quartzcore/calayer/anchorpointz",
+      "area": "QuartzCore/CALayer",
+      "compileProbe": "QuartzCore/CALayer/compile_CALayer_anchorPointZ"
+    },
+    {
+      "name": "CALayer.anchorPoint",
+      "kind": "property",
+      "declaration": "var anchorPoint: CGPoint { get set }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/quartzcore/calayer/anchorpoint",
+      "area": "QuartzCore/CALayer",
+      "compileProbe": "QuartzCore/CALayer/compile_CALayer_anchorPoint"
+    },
+    {
+      "name": "CALayer.transform",
+      "kind": "property",
+      "declaration": "var transform: CATransform3D { get set }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/quartzcore/calayer/transform",
+      "area": "QuartzCore/CALayer",
+      "compileProbe": "QuartzCore/CALayer/compile_CALayer_transform"
+    },
+    {
+      "name": "CALayer.sublayerTransform",
+      "kind": "property",
+      "declaration": "var sublayerTransform: CATransform3D { get set }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/quartzcore/calayer/sublayertransform",
+      "area": "QuartzCore/CALayer",
+      "compileProbe": "QuartzCore/CALayer/compile_CALayer_sublayerTransform"
+    },
+    {
+      "name": "CALayer.affineTransform()",
+      "kind": "method",
+      "declaration": "func affineTransform() -> CGAffineTransform",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/quartzcore/calayer/affinetransform()",
+      "area": "QuartzCore/CALayer",
+      "compileProbe": "QuartzCore/CALayer/compile_CALayer_affineTransform"
+    },
+    {
+      "name": "CALayer.setAffineTransform(_:)",
+      "kind": "method",
+      "declaration": "func setAffineTransform(_ m: CGAffineTransform)",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/quartzcore/calayer/setaffinetransform(_:)",
+      "area": "QuartzCore/CALayer",
+      "compileProbe": "QuartzCore/CALayer/compile_CALayer_setAffineTransform"
+    },
+    {
+      "name": "CALayer.sublayers",
+      "kind": "property",
+      "declaration": "var sublayers: [CALayer]? { get set }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/quartzcore/calayer/sublayers",
+      "area": "QuartzCore/CALayer",
+      "compileProbe": "QuartzCore/CALayer/compile_CALayer_sublayers"
+    },
+    {
+      "name": "CALayer.superlayer",
+      "kind": "property",
+      "declaration": "var superlayer: CALayer? { get }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/quartzcore/calayer/superlayer",
+      "area": "QuartzCore/CALayer",
+      "compileProbe": "QuartzCore/CALayer/compile_CALayer_superlayer"
+    },
+    {
+      "name": "CALayer.addSublayer(_:)",
+      "kind": "method",
+      "declaration": "func addSublayer(_ layer: CALayer)",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/quartzcore/calayer/addsublayer(_:)",
+      "area": "QuartzCore/CALayer",
+      "compileProbe": "QuartzCore/CALayer/compile_CALayer_addSublayer"
+    },
+    {
+      "name": "CALayer.removeFromSuperlayer()",
+      "kind": "method",
+      "declaration": "func removeFromSuperlayer()",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/quartzcore/calayer/removefromsuperlayer()",
+      "area": "QuartzCore/CALayer",
+      "compileProbe": "QuartzCore/CALayer/compile_CALayer_removeFromSuperlayer"
+    },
+    {
+      "name": "CALayer.insertSublayer(_:at:)",
+      "kind": "method",
+      "declaration": "func insertSublayer(_ layer: CALayer, at idx: UInt32)",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/quartzcore/calayer/insertsublayer(_:at:)",
+      "area": "QuartzCore/CALayer",
+      "compileProbe": "QuartzCore/CALayer/compile_CALayer_insertSublayer_at"
+    },
+    {
+      "name": "CALayer.insertSublayer(_:below:)",
+      "kind": "method",
+      "declaration": "func insertSublayer(_ layer: CALayer, below sibling: CALayer?)",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/quartzcore/calayer/insertsublayer(_:below:)",
+      "area": "QuartzCore/CALayer",
+      "compileProbe": "QuartzCore/CALayer/compile_CALayer_insertSublayer_below"
+    },
+    {
+      "name": "CALayer.insertSublayer(_:above:)",
+      "kind": "method",
+      "declaration": "func insertSublayer(_ layer: CALayer, above sibling: CALayer?)",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/quartzcore/calayer/insertsublayer(_:above:)",
+      "area": "QuartzCore/CALayer",
+      "compileProbe": "QuartzCore/CALayer/compile_CALayer_insertSublayer_above"
+    },
+    {
+      "name": "CALayer.replaceSublayer(_:with:)",
+      "kind": "method",
+      "declaration": "func replaceSublayer(_ oldLayer: CALayer, with newLayer: CALayer)",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/quartzcore/calayer/replacesublayer(_:with:)",
+      "area": "QuartzCore/CALayer",
+      "compileProbe": "QuartzCore/CALayer/compile_CALayer_replaceSublayer_with"
+    },
+    {
+      "name": "CALayer.isHidden",
+      "kind": "property",
+      "declaration": "var isHidden: Bool { get set }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/quartzcore/calayer/ishidden",
+      "area": "QuartzCore/CALayer",
+      "compileProbe": "QuartzCore/CALayer/compile_CALayer_isHidden"
+    },
+    {
+      "name": "CALayer.opacity",
+      "kind": "property",
+      "declaration": "var opacity: Float { get set }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/quartzcore/calayer/opacity",
+      "area": "QuartzCore/CALayer",
+      "compileProbe": "QuartzCore/CALayer/compile_CALayer_opacity"
+    },
+    {
+      "name": "CALayer.backgroundColor",
+      "kind": "property",
+      "declaration": "var backgroundColor: CGColor? { get set }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/quartzcore/calayer/backgroundcolor",
+      "area": "QuartzCore/CALayer",
+      "compileProbe": "QuartzCore/CALayer/compile_CALayer_backgroundColor"
+    },
+    {
+      "name": "CALayer.cornerRadius",
+      "kind": "property",
+      "declaration": "var cornerRadius: CGFloat { get set }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/quartzcore/calayer/cornerradius",
+      "area": "QuartzCore/CALayer",
+      "compileProbe": "QuartzCore/CALayer/compile_CALayer_cornerRadius"
+    },
+    {
+      "name": "CALayer.masksToBounds",
+      "kind": "property",
+      "declaration": "var masksToBounds: Bool { get set }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/quartzcore/calayer/maskstobounds",
+      "area": "QuartzCore/CALayer",
+      "compileProbe": "QuartzCore/CALayer/compile_CALayer_masksToBounds"
+    },
+    {
+      "name": "CALayer.borderWidth",
+      "kind": "property",
+      "declaration": "var borderWidth: CGFloat { get set }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/quartzcore/calayer/borderwidth",
+      "area": "QuartzCore/CALayer",
+      "compileProbe": "QuartzCore/CALayer/compile_CALayer_borderWidth"
+    },
+    {
+      "name": "CALayer.borderColor",
+      "kind": "property",
+      "declaration": "var borderColor: CGColor? { get set }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/quartzcore/calayer/bordercolor",
+      "area": "QuartzCore/CALayer",
+      "compileProbe": "QuartzCore/CALayer/compile_CALayer_borderColor"
+    },
+    {
+      "name": "CALayer.convert(_:from:)",
+      "kind": "method",
+      "declaration": "func convert(_ p: CGPoint, from l: CALayer?) -> CGPoint",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/quartzcore/calayer/convert(_:from:)-8kl76",
+      "area": "QuartzCore/CALayer",
+      "compileProbe": "QuartzCore/CALayer/compile_CALayer_convert_point_from"
+    },
+    {
+      "name": "CALayer.convert(_:to:)",
+      "kind": "method",
+      "declaration": "func convert(_ p: CGPoint, to l: CALayer?) -> CGPoint",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/quartzcore/calayer/convert(_:to:)-7dcke",
+      "area": "QuartzCore/CALayer",
+      "compileProbe": "QuartzCore/CALayer/compile_CALayer_convert_point_to"
+    },
+    {
+      "name": "CALayer.convert(_:from:)",
+      "kind": "method",
+      "declaration": "func convert(_ r: CGRect, from l: CALayer?) -> CGRect",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/quartzcore/calayer/convert(_:from:)-4kx9l",
+      "area": "QuartzCore/CALayer",
+      "compileProbe": "QuartzCore/CALayer/compile_CALayer_convert_rect_from"
+    },
+    {
+      "name": "CALayer.convert(_:to:)",
+      "kind": "method",
+      "declaration": "func convert(_ r: CGRect, to l: CALayer?) -> CGRect",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/quartzcore/calayer/convert(_:to:)-tly5",
+      "area": "QuartzCore/CALayer",
+      "compileProbe": "QuartzCore/CALayer/compile_CALayer_convert_rect_to"
     }
   ]
 }
