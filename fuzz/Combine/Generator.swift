@@ -16,7 +16,7 @@
 //       (docs/spec/Combine/SequenceOperators.md, "Ended the process"; Reducing.md and
 //       Buffering.md, a limited request with a negative count).
 //   X3  no index of outputAt above the greatest Int less two (SequenceOperators.md).
-//   X4  no request of zero through a chain that holds flatMap, catch or switchToLatest
+//   X4  no request of zero through a chain that holds flatMap, catch, tryCatch or switchToLatest
 //       (docs/spec/Combine/Flattening.md F27, ErrorHandling.md C19, Flattening.md S23).
 //   X5  no count of retry below zero: such a retry never runs out (ErrorHandling.md), and a
 //       subject that has failed fails every new subscriber, so the case would not end.
@@ -31,7 +31,7 @@
 //       (docs/spec/Combine/Buffering.md, B38; README.md, the same section).
 //   X10 no buffer with a count of zero that keeps itself full, unless the operators before it
 //       take a request of zero (Buffering.md: it asks the upstream for its size; README.md).
-//   X11 no replaceEmpty before replaceError or catch under a limited demand: it hands on
+//   X11 no replaceEmpty before replaceError, catch or tryCatch under a limited demand: it hands on
 //       elements that were not asked for (docs/spec/Combine/Filtering.md and ErrorHandling.md,
 //       an element without demand; README.md, "An element without demand").
 //   X12 no tryMap before a buffer that asks by request and has an operator after it, over a
@@ -68,6 +68,8 @@
 //       in this format are passthrough subjects; their subscriptions enforce those conditions.
 //   X17 no attachment to an autoconnect during its own connect call (Connectable.md,
 //       "Ended the process"). Events are sequential and subscribers never attach from a callback.
+//   X18 no negative lower bound or reversed bounds for output(in:) (SequenceOperators.md,
+//       "Ended the process" and Swift's range construction).
 import Foundation
 import ProbeKit
 
@@ -178,14 +180,58 @@ private enum CombineFuzzGenerator {
             } else {
                 ops = sourceCase(ops, boundary: boundary, &random)
             }
-        } else if boundary {
-            // The first mutation always applies; a second one sometimes joins it.
-            mutate(&ops, &random)
-            if random.chance(40) {
+        } else {
+            let original = ops
+            if boundary {
+                // The first mutation always applies; a second one sometimes joins it.
                 mutate(&ops, &random)
+                if random.chance(40) {
+                    mutate(&ops, &random)
+                }
+            }
+            if original.filter({ kind($0) == "operator" }).count == 1 &&
+                ops.filter({ kind($0) == "operator" }).count == 1 {
+                ops = variantCase(original, boundary: boundary, &random)
             }
         }
         return ["id": "s\(seed)", "seed": seed, "class": boundary ? "boundary" : "valid", "ops": ops]
+    }
+
+    static let variants = ["stringMap", "mapError", "setFailureType", "tryCatch", "replaceNil",
+        "ignoreOutput", "removeDuplicatesBy", "tryRemoveDuplicates", "tryFilter", "tryCompactMap",
+        "tryDropWhile", "tryPrefixWhile", "tryFirstWhere", "tryLastWhere", "tryAllSatisfy",
+        "tryContains", "tryMin", "tryMax", "tryReduce", "tryScan", "outputIn", "encode", "decode",
+        "handleEvents", "print"]
+
+    /// Isolate the new operators over a passthrough subject while exercising their demand,
+    /// error and completion paths. X4 and X6 exclude requests of zero, and the range is
+    /// nonnegative and ordered (SequenceOperators.md, "Ended the process").
+    static func variantCase(_ original: [Op], boundary: Bool, _ random: inout CombineFuzzRandom) -> [Op] {
+        let name = random.pick(variants)
+        var op: Op = ["op": "operator", "name": name, "k": random.between(-3, 5)]
+        if name == "outputIn" {
+            let lower = random.between(0, 2)
+            op["lower"] = lower
+            op["count"] = random.between(lower, 3)
+        } else {
+            predicate(&random, into: &op)
+            if (name.hasPrefix("try") || name == "encode") && random.chance(60) {
+                op["throwOn"] = random.between(1, 3)
+                op["code"] = random.between(1, 3)
+            }
+        }
+        var ops: [Op] = [op]
+        if let demand = original.first(where: { kind($0) == "demand" }) { ops.insert(demand, at: 0) }
+        let typed = name != "print" && random.chance(30)
+        if typed { ops.insert(["op": "source", "kind": "text"], at: 0) }
+        for var event in original where isEvent(event) && event["to"] == nil {
+            if typed && kind(event) == "send" {
+                event["text"] = random.pick(["", "a", "ab", "abc", "abcd", "hello"])
+            }
+            ops.append(event)
+        }
+        if boundary { ops.insert(["op": "subscribe"], at: random.between(firstEvent(ops), ops.count)) }
+        return ops
     }
 
     // ---- valid cases ----
@@ -528,6 +574,11 @@ private enum CombineFuzzGenerator {
     /// X4 and X6 to X15.
     static func breaksRule(_ ops: [Op]) -> Bool {
         let chain = ops.filter { kind($0) == "operator" }
+        if chain.contains(where: { op in
+            guard name(op) == "outputIn" else { return false }
+            let lower = op["lower"] as? Int ?? 0
+            return lower < 0 || (count(op) ?? 3) < lower
+        }) { return true }  // X18
         var attached = !ops.contains { kind($0) == "subscribe" }
         var cancelled = false
         var zero = false
@@ -565,14 +616,14 @@ private enum CombineFuzzGenerator {
                 break
             }
         }
-        if zero && !operators(ops, among: ["flatMap", "catch", "switchToLatest"]).isEmpty {
+        if zero && !operators(ops, among: ["flatMap", "catch", "tryCatch", "switchToLatest"]).isEmpty {
             return true  // X4
         }
         if chain.contains(where: { name($0) == "buffer" && count($0) == 0 && $0["whenFull"] as? String == "dropOldest" }) {
             return true  // X9
         }
         if ops.contains(where: { kind($0) == "demand" }), let replacing = chain.firstIndex(where: { name($0) == "replaceEmpty" }),
-           chain[replacing...].contains(where: { ["replaceError", "catch"].contains(name($0)) }) {
+           chain[replacing...].contains(where: { ["replaceError", "catch", "tryCatch"].contains(name($0)) }) {
             return true  // X11
         }
         let source = ops.first(where: { kind($0) == "source" })?["kind"] as? String
@@ -715,7 +766,7 @@ private enum CombineFuzzGenerator {
                 ops.insert(["op": "subscribe"], at: random.between(firstEvent(ops), ops.count))
             }
         default:  // a request of zero where a subscription takes it (X4, X6)
-            guard operators(ops, among: ["flatMap", "catch", "switchToLatest"]).isEmpty else { return false }
+            guard operators(ops, among: ["flatMap", "catch", "tryCatch", "switchToLatest"]).isEmpty else { return false }
             var places = placesOfRequestOfZero(ops)
             if places.isEmpty {
                 let chain = ops.filter { kind($0) == "operator" }

@@ -16,13 +16,16 @@ tools/conform --fuzz Combine --check              the self-check, part of `make 
 ## A case
 
 The interpreter builds one pipeline, attaches one or more subscribers, and plays the events in order.
-Elements are `Int`; the failure is one error type that carries an integer code. Arithmetic wraps.
+The event format and chain boundaries use `Int` and a coded error. Variant operations also
+construct publishers of `String`, optional integers, and `Data`, and publishers with a distinct
+coded error type or `Never`. They project their results back to the chain format. Arithmetic wraps.
 
 Setup operations, each read once (the first of its kind for each subscriber), wherever they stand:
 
 | `op` | Members | Meaning |
 |---|---|---|
 | `source` | `kind`: `passthrough`, `current`; `value` | a `PassthroughSubject` or a `CurrentValueSubject` with that value. Without it: `passthrough` |
+| `source` | `kind`: `text` | a `PassthroughSubject<String, CombineFuzzOtherFailure>`; maps text to its character count and adapts the failure to the common coded error |
 | `source` | `kind`: `published`, `assignPublished`; `value` | an observable object's `@Published` property, initialized with that value; `send` sets it directly or through a subject bound with `assign(to:)` respectively |
 | `source` | `kind`: `future`; `value`, `code` | a `Future` resolved immediately with the value or failure code, or pending if both are absent; `send` and `fail` resolve its promise |
 | `source` | `kind`: `deferred`, `sequence`; `values` | a sequence publisher, constructed in a `Deferred` factory for `deferred` |
@@ -42,6 +45,17 @@ Operators, applied in the order they stand in, each `{"op": "operator", "name": 
 | `filter`, `dropWhile`, `prefixWhile`, `firstWhere`, `lastWhere`, `allSatisfy` | predicate | the operator with the predicate; `allSatisfy` gives 1 or 0 |
 | `compactMap` | predicate | keeps the elements the predicate holds for |
 | `tryMap` | predicate, `code` | throws the failure `code` for an element the predicate holds for |
+| `stringMap` | | maps to decimal `String`, then its character count |
+| `mapError`, `setFailureType` | `k` | maps to a distinct error type increasing the code by `k`; or replaces failure with `k` and sets the failure type from `Never` to that distinct type; then adapts back |
+| `tryCatch` | `k`, `throwOn`, `code` | recovers like `catch` unless the incoming error code equals `throwOn`, when it throws `code` |
+| `replaceNil` | predicate, `k` | maps matching elements to nil, then replaces nil with `k` |
+| `ignoreOutput` | | forwards completion only |
+| `removeDuplicatesBy`, `tryRemoveDuplicates` | predicate, optional `throwOn`, `code` | compares successive elements by equality of their predicate results |
+| `tryFilter`, `tryCompactMap`, `tryDropWhile`, `tryPrefixWhile`, `tryFirstWhere`, `tryLastWhere`, `tryAllSatisfy`, `tryContains` | predicate, `throwOn`, `code` | throwing predicate variants; Boolean outputs become 1 or 0 |
+| `tryMin`, `tryMax`, `tryReduce`, `tryScan` | `k`, `throwOn`, `code` | throwing comparison or summation variants |
+| `outputIn` | `lower`, `count` | `output(in:)` over the half-open range from `lower` to `count` |
+| `encode`, `decode` | `throwOn`, `code` for encode; predicate for decode | encodes a decimal string as JSON and projects byte count, throwing `code` if the input equals `throwOn`; decodes JSON integers, passing invalid JSON for matching inputs |
+| `handleEvents`, `print` | | records all five callbacks or the completed lines written to a text stream |
 | `removeDuplicates`, `first`, `last`, `count`, `min`, `max` | | as named |
 | `dropFirst`, `prefix`, `retry` | `count` | as named |
 | `outputAt` | `count` | `output(at:)` with that index |
@@ -60,6 +74,11 @@ Operators, applied in the order they stand in, each `{"op": "operator", "name": 
 | `appendPublisher`, `prependPublisher` | `side` | concatenate with a numbered subject using the publisher overload |
 | `dropUntilOutput`, `prefixUntilOutput` | `side` | gate the upstream using a numbered subject |
 
+For the new throwing variants, an absent `throwOn` never throws. A matching input throws the
+second coded error type, which is adapted back to the common error; coding errors use code -1.
+`handleEvents` logs with the prefix `handle` and `print` with the prefix `print` before forwarding
+callbacks. Debug observations are appended to subscriber 0's log.
+
 A predicate is `pred`: `lt` (the element is below `k`), `even`, `always`, or `never`.
 
 Events, played in order:
@@ -68,7 +87,7 @@ Events, played in order:
 |---|---|---|
 | `subscribe` | optional `subscriber` (absent: 0) | attaches that subscriber. Without a matching event it attaches before the first event; a second one does nothing |
 | `connect`, `disconnect` | `connection` (absent: 1) | each connect calls the publisher and retains the returned connection; disconnect cancels all retained connections for that number. Unknown connections do nothing |
-| `send` | `value`, `to` | sends the element into the upstream, or into the side subject `to` |
+| `send` | `value`, `to`, `text` | sends the element into the upstream, or into the side subject `to`; the text source takes `text` or the decimal representation of `value` |
 | `finish`, `fail` | `code`, `to` | completes the upstream, or the side subject `to`, normally or with the failure `code` |
 | `request` | `count` (absent: unlimited), optional `subscriber` (absent: 0) | calls `request(_:)` on the subscription the subscriber got, if it got one |
 | `cancel` | optional `subscriber` (absent: 0) | calls `cancel()` on it, if it got one |
@@ -105,7 +124,7 @@ mean 0 and absent arrays mean empty.
 The inventory below follows `api-docs/Combine.json` (by area). Type names in the operator rows
 are in the `Publishers` namespace unless qualified otherwise. Coverage means the interpreter
 constructs or uses that API in a generated case; it does not imply every overload, initializer,
-property, or conformance is tested. Operators run on `AnyPublisher<Int, CombineFuzzFailure>`;
+property, or conformance is tested. Operator boundaries use `AnyPublisher<Int, CombineFuzzFailure>`;
 the subscriber and source observations in the case log are compared. The table includes incidental publisher construction
 inside an operation as well as the operations selectable by the generator.
 
@@ -117,39 +136,39 @@ inside an operation as well as the operations selectable by the generator.
 | Sink | `Subscribers.Assign`, `assign(to:on:)` | `subscriber: assign` assigns to a writable property and records each assignment. |
 | Sink | `Just` | `source: just` and `catch` create single values. Its specialized `retry` is not called. |
 | Sink | `Empty`, `Fail` | `source: empty` (both completion modes) and `source: fail`. |
-| Subjects | `Subject`, `PassthroughSubject`, `CurrentValueSubject` | `source` (default passthrough or explicit current), `send`, `finish`, `fail`; the combining operators create passthrough side subjects. `send(subscription:)` and the Void `send()` overload are outside the Int event format. |
+| Subjects | `Subject`, `PassthroughSubject`, `CurrentValueSubject` | `source` (default passthrough, explicit current, or text), `send`, `finish`, `fail`; the combining operators create passthrough side subjects. `send(subscription:)` and the Void `send()` overload are outside the Int event format. |
 | Subjects | `AnyPublisher`, `eraseToAnyPublisher()` | Every source and operator result is erased. `Publisher.subscribe(_:)` with a subscriber is used; its subject overload is not. |
 | Published | `Published.Publisher`, `ObservableObjectPublisher`, `assign(to:)` | `source: published`, `source: assignPublished`; logs notification and property delivery order. |
 | Sequence | `Publishers.Sequence`, `Sequence.publisher` | `append`, `prepend` use sequences, `flatMap` constructs a shifted array publisher. `source: sequence`; no specialized sequence operator overloads, except `setFailureType(to:)` in `flatMap`. |
 | Sequence | `Optional.Publisher`, `Optional.publisher`, `Result.Publisher`, `Result.publisher` | No optional or result source, so their specialized operators are also absent. |
 | Sequence | `Record` | `source: record` with finished or failed recording. |
-| Mapping | `Map`, `map(_:)` (closure) | `map`, `scale`; also array, Boolean and tuple projection in `collect`, `allSatisfy`, `contains`, `zip`, `combineLatest`. |
-| Mapping | `TryMap`, `MapError`, `tryMap(_:)`, `mapError(_:)` | `tryMap` throws a coded error and maps it back to the common failure type. |
+| Mapping | `Map`, `map(_:)` (closure) | `map`, `scale`, `stringMap`; also array, Boolean and tuple projection in `collect`, `allSatisfy`, `contains`, `zip`, `combineLatest`. |
+| Mapping | `TryMap`, `MapError`, `tryMap(_:)`, `mapError(_:)` | `tryMap` throws a coded error; `mapError` changes the coded error type and adapts it back. |
 | Mapping | `Scan`, `scan(_:_:)` | `scan`. |
-| Mapping | `SetFailureType`, `setFailureType(to:)` | `replaceError` and `catch` adapt a Never failure type to the common failure type. `flatMap` uses the specialized sequence `setFailureType(to:)`, which returns `Publishers.Sequence`. |
+| Mapping | `SetFailureType`, `setFailureType(to:)` | `setFailureType`, `replaceError` and `catch` adapt a Never failure type to the common failure type. `flatMap` uses the specialized sequence `setFailureType(to:)`, which returns `Publishers.Sequence`. |
 | Mapping | `MapKeyPath`, `MapKeyPath2`, `MapKeyPath3`, key-path `map` overloads | No key-path operands. |
-| Mapping | `replaceNil(with:)`, `TryScan`, `tryScan(_:_:)` | No optional output or throwing accumulator. |
-| Filtering | `Filter`, `CompactMap`, `RemoveDuplicates`, `ReplaceEmpty`, `ReplaceError` | `filter`, `compactMap`, `removeDuplicates`, `replaceEmpty`, `replaceError`; duplicates use equality, not the `by:` overload. |
-| Filtering | `TryFilter`, `TryCompactMap`, `TryRemoveDuplicates` | No throwing predicates or duplicate comparison; only `tryMap` throws. |
+| Mapping | `replaceNil(with:)`, `TryScan`, `tryScan(_:_:)` | `replaceNil`, `tryScan`. |
+| Filtering | `Filter`, `CompactMap`, `RemoveDuplicates`, `ReplaceEmpty`, `ReplaceError` | `filter`, `compactMap`, `removeDuplicates`, `replaceEmpty`, `replaceError`; `removeDuplicatesBy` selects the `by:` overload. |
+| Filtering | `TryFilter`, `TryCompactMap`, `TryRemoveDuplicates` | `tryFilter`, `tryCompactMap`, `tryRemoveDuplicates`. |
 | Reducing | `Collect`, `CollectByCount`, `Reduce`, `Count`, `Comparison`, `Contains`, `AllSatisfy` | `collect` with and without count, `reduce`, `count`, `min`, `max`, `contains`, `allSatisfy`. `min`/`max` use natural ordering; comparator overloads are absent. |
-| Reducing | `IgnoreOutput`, `ContainsWhere` | No `ignoreOutput()` or `contains(where:)` operation. |
-| Reducing | `TryReduce`, `TryComparison`, `TryContainsWhere`, `TryAllSatisfy` | No throwing reduction, comparison or predicate (`tryReduce`, `tryMin`, `tryMax`, `tryContains`, `tryAllSatisfy`). |
-| SequenceOperators | `First`, `FirstWhere`, `Last`, `LastWhere`, `Drop`, `DropWhile`, `Output`, `PrefixWhile`, `Concatenate` | `first`, `firstWhere`, `last`, `lastWhere`, `dropFirst`, `dropWhile`, `prefix`, `outputAt`, `prefixWhile`, `append`, `prepend`. `output(in:)`, variadic overloads are absent; appendPublisher and prependPublisher select publisher overloads. |
-| SequenceOperators | `TryFirstWhere`, `TryLastWhere`, `TryDropWhile`, `TryPrefixWhile` | No throwing predicate variants. |
+| Reducing | `IgnoreOutput`, `ContainsWhere` | `ignoreOutput`; nonthrowing `contains(where:)` remains absent. |
+| Reducing | `TryReduce`, `TryComparison`, `TryContainsWhere`, `TryAllSatisfy` | `tryReduce`, `tryMin`, `tryMax`, `tryContains`, `tryAllSatisfy`. |
+| SequenceOperators | `First`, `FirstWhere`, `Last`, `LastWhere`, `Drop`, `DropWhile`, `Output`, `PrefixWhile`, `Concatenate` | `first`, `firstWhere`, `last`, `lastWhere`, `dropFirst`, `dropWhile`, `prefix`, `outputAt`, `prefixWhile`, `append`, `prepend`. `outputIn` selects `output(in:)`; variadic overloads are absent; appendPublisher and prependPublisher select publisher overloads. |
+| SequenceOperators | `TryFirstWhere`, `TryLastWhere`, `TryDropWhile`, `TryPrefixWhile` | `tryFirstWhere`, `tryLastWhere`, `tryDropWhile`, `tryPrefixWhile`. |
 | SequenceOperators | `DropUntilOutput`, `PrefixUntilOutput` | `dropUntilOutput`, `prefixUntilOutput` use numbered trigger subjects. |
 | Combining | `CombineLatest`, `Merge`, `Zip` | `combineLatest`, `merge`, `zip` each combine with one side subject; tuple results are summed with a subsequent `map`, not a combining transform overload. |
 | Combining | `CombineLatest3`, `CombineLatest4`, `Merge3`, `Merge4`, `Merge5`, `Merge6`, `Merge7`, `Merge8`, `MergeMany`, `Zip3`, `Zip4` | The `sides` array selects three or four inputs for zip and combineLatest, three through eight for fixed-arity merge, and nine for MergeMany. |
 | Flattening | `FlatMap` | `flatMap` uses an inner sequence adapted to the common failure type, with finite or unlimited `maxPublishers`; Never-failure overloads are absent. |
 | Flattening | `SwitchToLatest` | `switchToLatest` maps upstream integers to numbered inner subjects before switching. |
 | ErrorHandling | `Catch`, `Retry` | `catch`, `retry` (finite count). |
-| ErrorHandling | `TryCatch`, `AssertNoFailure` | Recovery never throws; intentional process-ending assertions are excluded. |
+| ErrorHandling | `TryCatch`, `AssertNoFailure` | `tryCatch` can throw or recover; intentional process-ending assertions are excluded. |
 | Schedulers | `ReceiveOn`, `SubscribeOn` | No scheduler or execution-context operations for `receive(on:options:)` or `subscribe(on:options:)`. |
 | Timing | `Debounce`, `Throttle`, `Delay`, `Timeout`, `MeasureInterval` | No clock, time advance, or scheduler in the case format. |
 | Connectable | `ConnectablePublisher`, `MakeConnectable`, `Multicast`, `Share`, `Autoconnect` | `makeConnectable`, `multicast`, `share`, `autoconnect`, numbered subscribers, and explicit `connect` and `disconnect` events. |
 | Future | `Future`, `Deferred` | `source: future` (pending or resolved, success or failure), `source: deferred` (factory calls logged). |
-| Debugging | `HandleEvents`, `Print`, `Breakpoint` | No `handleEvents`, `print`, `breakpoint`, `breakpointOnError`; upstream requests, diagnostics and debugger effects are outside the recorded log. |
+| Debugging | `HandleEvents`, `Print`, `Breakpoint` | `handleEvents` and `print` record callbacks and diagnostic lines; breakpoint operators are absent. |
 | Buffering | `Buffer`, `buffer(size:prefetch:whenFull:)` | `buffer` with both prefetch strategies and both drop strategies; no `customError` overflow strategy. |
-| Buffering | `Encode`, `Decode` | No coder or encoded output in the Int pipeline. |
+| Buffering | `Encode`, `Decode` | `encode` and `decode` use JSON coders through custom top-level coder conformances. |
 | AsyncValues | `AsyncPublisher`, `AsyncThrowingPublisher`, `Publisher.values` | No async iteration or task events. |
 
 All API facts in this table about the available declarations are from the official documentation
@@ -190,6 +209,11 @@ recording subscriber gets a demand setup. Their boundary cases use an empty sour
 explicit subscribe. These cases generate no requests of zero: `Just` and `Future` terminate on
 that demand (Sink.md and Future.md, "Ended the process"). Other source/chain combinations are
 left to later expansion.
+
+Cases whose chain contains exactly one operator both before and after any boundary mutation select a variant operator over a
+passthrough subject, either integer-valued or text-valued with the second failure type. They retain the original demand setup and main-source events. Their boundary
+cases explicitly attach the subscriber. They generate positive requests only, and `outputIn`
+uses ordered nonnegative bounds (SequenceOperators.md, "Ended the process").
 
 For other chains, a boundary case is a valid one with one or two of these put in: a count of zero; a huge value
 (the greatest and the least `Int`, 2^62, 2^53) sent or as an operand; a huge count; an empty
@@ -459,7 +483,9 @@ case that breaks an exclusion rule, and every setup operation, source and subscr
 case-format tables in some case of seeds 0 to 999. Three supplementary ranges of 1000 seeds each
 also check classification, exclusions, interpreter outcomes, independent subscriber demand and
 cancellation, delayed attachment, each connection ordering for both explicit connectable publishers,
-and each new combining arity. The seven source variants remain required in seeds 0 to 999.
+and each new combining arity. They also require text sends and failures from the text source,
+empty and nonempty output ranges, and presence and absence of `throwOn` for each new throwing
+operator and encoder. The seven standalone source variants remain required in seeds 0 to 999.
 It requires what the bounds leave open to be there: a least share of the valid cases with
 an event after a cancel, with one after the end of the upstream (and a send, a request, and the
 other of the two among them), with either as the last event, and with neither; and some case
@@ -479,5 +505,4 @@ logs; and it requires the interpreter to refuse each of the seven things it does
 ## Not here yet
 
 - Scheduling operators (`delay`, `debounce`, `throttle`, `timeout`, `receive(on:)`) are not generated.
-- What the upstream is asked for (the demand an operator passes on, its `cancel`) is not logged;
-  only what the subscriber received is.
+- Upstream requests and cancellation are observed at the `handleEvents` or `print` stage when present.

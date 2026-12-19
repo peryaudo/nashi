@@ -18,8 +18,44 @@ func probe_Combine_Fuzz_Interpreter(_ r: Recorder) {
     }
 }
 
-private struct CombineFuzzFailure: Error {
+private struct CombineFuzzFailure: Error, CustomStringConvertible {
     let code: Int
+    var description: String { "error \(code)" }
+}
+
+private struct CombineFuzzOtherFailure: Error {
+    let code: Int
+}
+
+private final class CombineFuzzPrintStream: TextOutputStream {
+    let record: (String) -> Void
+    private var pending = ""
+
+    init(record: @escaping (String) -> Void) { self.record = record }
+
+    func write(_ string: String) {
+        pending += string
+        while let newline = pending.firstIndex(of: "\n") {
+            record(String(pending[..<newline]))
+            pending.removeSubrange(...newline)
+        }
+    }
+}
+
+private struct CombineFuzzEncoder: TopLevelEncoder {
+    let throwOn: String?
+    let code: Int
+
+    func encode<T: Encodable>(_ value: T) throws -> Data {
+        if let throwOn, (value as? String) == throwOn { throw CombineFuzzOtherFailure(code: code) }
+        return try JSONEncoder().encode(value)
+    }
+}
+
+private struct CombineFuzzDecoder: TopLevelDecoder {
+    func decode<T: Decodable>(_ type: T.Type, from input: Data) throws -> T {
+        try JSONDecoder().decode(type, from: input)
+    }
 }
 
 private struct CombineFuzzOp: Decodable {
@@ -27,10 +63,13 @@ private struct CombineFuzzOp: Decodable {
     var name: String?
     var kind: String?
     var value: Int?
+    var text: String?
     var k: Int?
     var pred: String?
     var code: Int?
     var count: Int?
+    var lower: Int?
+    var throwOn: Int?
     var values: [Int]?
     var initial: Int?
     var each: Int?
@@ -164,7 +203,7 @@ private enum CombineFuzzInterpreter {
         return total
     }
 
-    static func apply(_ op: CombineFuzzOp, to up: Stream, sides: inout [Int: Side], connections: inout [Int: () -> any Cancellable]) -> Stream {
+    static func apply(_ op: CombineFuzzOp, to up: Stream, sides: inout [Int: Side], connections: inout [Int: () -> any Cancellable], record: @escaping (String) -> Void) -> Stream {
         let k = op.k ?? 0
         let test = predicate(op)
         func side(_ number: Int) -> Side {
@@ -181,7 +220,95 @@ private enum CombineFuzzInterpreter {
             connections[op.connection ?? 1] = { publisher.connect() }
             return publisher.eraseToAnyPublisher()
         }
+        func checked(_ value: Int) throws {
+            if value == op.throwOn { throw CombineFuzzOtherFailure(code: op.code ?? 0) }
+        }
+        func throwingTest(_ value: Int) throws -> Bool {
+            try checked(value)
+            return test(value)
+        }
+        func normalize<P: Publisher>(_ publisher: P) -> Stream where P.Output == Int, P.Failure == any Error {
+            publisher.mapError { error in
+                if let failure = error as? CombineFuzzFailure { return failure }
+                if let failure = error as? CombineFuzzOtherFailure { return CombineFuzzFailure(code: failure.code) }
+                return CombineFuzzFailure(code: -1)
+            }.eraseToAnyPublisher()
+        }
         switch op.name ?? "" {
+        case "stringMap":
+            return up.map { String($0) }.map { $0.count }.eraseToAnyPublisher()
+        case "mapError":
+            return up.mapError { CombineFuzzOtherFailure(code: $0.code &+ k) }
+                .mapError { CombineFuzzFailure(code: $0.code) }.eraseToAnyPublisher()
+        case "setFailureType":
+            return up.replaceError(with: k).setFailureType(to: CombineFuzzOtherFailure.self)
+                .mapError { CombineFuzzFailure(code: $0.code) }.eraseToAnyPublisher()
+        case "tryCatch":
+            return normalize(up.tryCatch { failure -> Stream in
+                try checked(failure.code)
+                return recovered(failure.code &+ k)
+            })
+        case "replaceNil":
+            return up.map { test($0) ? Optional<Int>.none : $0 }.replaceNil(with: k).eraseToAnyPublisher()
+        case "ignoreOutput":
+            return up.ignoreOutput().map { (value: Never) -> Int in switch value {} }.eraseToAnyPublisher()
+        case "removeDuplicatesBy":
+            return up.removeDuplicates(by: { test($0) == test($1) }).eraseToAnyPublisher()
+        case "tryRemoveDuplicates":
+            return normalize(up.tryRemoveDuplicates { previous, value in
+                try checked(value)
+                return test(previous) == test(value)
+            })
+        case "tryFilter": return normalize(up.tryFilter(throwingTest))
+        case "tryCompactMap": return normalize(up.tryCompactMap { try throwingTest($0) ? $0 : nil })
+        case "tryDropWhile": return normalize(up.tryDrop(while: throwingTest))
+        case "tryPrefixWhile": return normalize(up.tryPrefix(while: throwingTest))
+        case "tryFirstWhere": return normalize(up.tryFirst(where: throwingTest))
+        case "tryLastWhere": return normalize(up.tryLast(where: throwingTest))
+        case "tryAllSatisfy": return normalize(up.tryAllSatisfy(throwingTest).map { $0 ? 1 : 0 })
+        case "tryContains": return normalize(up.tryContains(where: throwingTest).map { $0 ? 1 : 0 })
+        case "tryMin", "tryMax":
+            func compare(_ a: Int, _ b: Int) throws -> Bool {
+                try checked(a)
+                try checked(b)
+                return a < b
+            }
+            if op.name == "tryMin" { return normalize(up.tryMin(by: compare)) }
+            return normalize(up.tryMax(by: compare))
+        case "tryReduce":
+            return normalize(up.tryReduce(k) { total, value in
+                try checked(value)
+                return total &+ value
+            })
+        case "tryScan":
+            return normalize(up.tryScan(k) { total, value in
+                try checked(value)
+                return total &+ value
+            })
+        case "outputIn":
+            let lower = op.lower ?? 0
+            let upper = op.count ?? 3
+            guard lower >= 0, upper >= lower else { unusable("the output range") }
+            return up.output(in: lower..<upper).eraseToAnyPublisher()
+        case "encode":
+            let encoder = CombineFuzzEncoder(throwOn: op.throwOn.map { String($0) }, code: op.code ?? 0)
+            return normalize(up.map { String($0) }.encode(encoder: encoder).map { $0.count })
+        case "decode":
+            return normalize(up.map { value in
+                Data((test(value) ? "invalid" : String(value)).utf8)
+            }.decode(type: Int.self, decoder: CombineFuzzDecoder()))
+        case "handleEvents":
+            return up.handleEvents(receiveSubscription: { _ in record("handle subscription") },
+                receiveOutput: { record("handle value \($0)") },
+                receiveCompletion: { completion in
+                    switch completion {
+                    case .finished: record("handle finished")
+                    case .failure(let error): record("handle failure \(error.code)")
+                    }
+                }, receiveCancel: { record("handle cancel") },
+                receiveRequest: { record("handle request \($0)") }).eraseToAnyPublisher()
+        case "print":
+            return up.print("P", to: CombineFuzzPrintStream { record("print " + $0) }).eraseToAnyPublisher()
         case "map":
             return up.map { $0 &+ k }.eraseToAnyPublisher()
         case "scale":
@@ -331,6 +458,7 @@ private enum CombineFuzzInterpreter {
         }
         let subscriber = CombineFuzzSubscriber(initial: initial, each: .max(demands?.each ?? 0))
         let passthrough = PassthroughSubject<Int, CombineFuzzFailure>()
+        let text = PassthroughSubject<String, CombineFuzzOtherFailure>()
         let current = CurrentValueSubject<Int, CombineFuzzFailure>(source?.value ?? 0)
         let kind = source?.kind ?? "passthrough"
         let object = CombineFuzzObject(source?.value ?? 0)
@@ -340,6 +468,8 @@ private enum CombineFuzzInterpreter {
         let streamSource: Stream
         switch kind {
         case "passthrough": streamSource = passthrough.eraseToAnyPublisher()
+        case "text":
+            streamSource = text.map { $0.count }.mapError { CombineFuzzFailure(code: $0.code) }.eraseToAnyPublisher()
         case "current": streamSource = current.eraseToAnyPublisher()
         case "published", "assignPublished":
             streamSource = object.$value.setFailureType(to: CombineFuzzFailure.self).eraseToAnyPublisher()
@@ -372,7 +502,7 @@ private enum CombineFuzzInterpreter {
         var connections: [Int: () -> any Cancellable] = [:]
         var connected: [Int: [any Cancellable]] = [:]
         for op in item.ops where op.op == "operator" {
-            stream = apply(op, to: stream, sides: &sides, connections: &connections)
+            stream = apply(op, to: stream, sides: &sides, connections: &connections, record: { subscriber.log.append($0) })
         }
         var subscribers = [0: subscriber]
         for setup in item.ops where setup.op == "subscriber" && setup.subscriber != nil {
@@ -448,6 +578,7 @@ private enum CombineFuzzInterpreter {
                     side.send(value)
                 } else {
                     switch kind {
+                    case "text": text.send(op.text ?? String(value))
                     case "current": current.send(value)
                     case "passthrough": passthrough.send(value)
                     case "published": object.value = value
@@ -466,6 +597,8 @@ private enum CombineFuzzInterpreter {
                     side.send(completion: completion)
                 } else {
                     switch kind {
+                    case "text":
+                        text.send(completion: op.op == "finish" ? .finished : .failure(CombineFuzzOtherFailure(code: op.code ?? 0)))
                     case "current": current.send(completion: completion)
                     case "passthrough": passthrough.send(completion: completion)
                     case "assignPublished":

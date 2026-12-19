@@ -20,13 +20,17 @@ OPERATORS = (
     "replaceError", "catch", "append", "prepend", "collect", "flatMap", "buffer", "retry", "allSatisfy", "contains", "merge",
     "zip", "combineLatest", "share", "multicast", "makeConnectable", "autoconnect", "switchToLatest",
     "appendPublisher", "prependPublisher", "dropUntilOutput", "prefixUntilOutput",
+    "stringMap", "mapError", "setFailureType", "tryCatch", "replaceNil", "ignoreOutput", "removeDuplicatesBy",
+    "tryRemoveDuplicates", "tryFilter", "tryCompactMap", "tryDropWhile", "tryPrefixWhile", "tryFirstWhere",
+    "tryLastWhere", "tryAllSatisfy", "tryContains", "tryMin", "tryMax", "tryReduce", "tryScan", "outputIn",
+    "encode", "decode", "handleEvents", "print",
 )
 EVENTS = ("subscribe", "send", "finish", "fail", "request", "cancel", "connect", "disconnect")
 SETUP = ("source", "demand", "subscriber")
-SOURCES = ("passthrough", "current", "published", "assignPublished", "future", "deferred", "just", "empty", "fail", "record", "sequence")
+SOURCES = ("passthrough", "current", "published", "assignPublished", "future", "deferred", "just", "empty", "fail", "record", "sequence", "text")
 SUBSCRIBERS = ("recording", "sink", "assign")
 # The most a count may be in a valid case, and the least, by operator.
-VALID_COUNTS = {"prefix": (1, 3), "dropFirst": (1, 3), "outputAt": (0, 3), "collect": (1, 3), "flatMap": (1, 2), "buffer": (1, 3), "retry": (0, 2)}
+VALID_COUNTS = {"prefix": (1, 3), "dropFirst": (1, 3), "outputAt": (0, 3), "collect": (1, 3), "flatMap": (1, 2), "buffer": (1, 3), "retry": (0, 2), "outputIn": (0, 3)}
 
 
 def op(name, **fields):
@@ -185,6 +189,57 @@ FIXED += [
     ("prefix_until", [op("prefixUntilOutput"), send(1), send(2, 1), send(3)],
      ["subscription", "> send", "value 1", "> send", "finished", "> send"]),
 ]
+
+# Variant traces: Mapping.md, Filtering.md, Reducing.md, SequenceOperators.md,
+# ErrorHandling.md, Buffering.md and Debugging.md, "Answers of the oracle run".
+FIXED += [
+    ("typed_source", [event("source", kind="text"), event("send", text="abc"), event("send", text=""), event("fail", code=3)],
+     ["subscription", "> send", "value 3", "> send", "value 0", "> fail", "failure 3"]),
+    ("encode_throw", [op("encode", throwOn=2, code=7), send(2), FINISH],
+     ["subscription", "> send", "failure 7", "> finish"]),
+    ("string_map", [op("stringMap"), send(-12), FINISH],
+     ["subscription", "> send", "value 3", "> finish", "finished"]),
+    ("map_error", [op("mapError", k=2), event("fail", code=3)],
+     ["subscription", "> fail", "failure 5"]),
+    ("set_failure_type", [op("setFailureType", k=4), event("fail", code=3)],
+     ["subscription", "> fail", "value 4", "finished"]),
+    ("try_catch_recover", [op("tryCatch", k=2), event("fail", code=3)],
+     ["subscription", "> fail", "value 5", "finished"]),
+    ("try_catch_throw", [op("tryCatch", throwOn=3, code=7), event("fail", code=3)],
+     ["subscription", "> fail", "failure 7"]),
+    ("replace_nil", [op("replaceNil", pred="even", k=9), send(2), send(3), FINISH],
+     ["subscription", "> send", "value 9", "> send", "value 3", "> finish", "finished"]),
+    ("ignore_output", [op("ignoreOutput"), send(2), FINISH],
+     ["subscription", "> send", "> finish", "finished"]),
+    ("duplicates_by", [op("removeDuplicatesBy", pred="even"), send(2), send(4), send(3)],
+     ["subscription", "> send", "value 2", "> send", "> send", "value 3"]),
+    ("output_in", [op("outputIn", lower=1, count=3), send(2), send(4), send(6), send(8)],
+     ["subscription", "> send", "> send", "value 4", "> send", "value 6", "finished", "> send"]),
+    ("encode", [op("encode"), send(-12), FINISH],
+     ["subscription", "> send", "value 5", "> finish", "finished"]),
+    ("decode", [op("decode", pred="even"), send(3), send(2), FINISH],
+     ["subscription", "> send", "value 3", "> send", "failure -1", "> finish"]),
+    ("handle_events", [op("handleEvents"), send(2), FINISH],
+     ["handle subscription", "subscription", "handle request unlimited", "> send", "handle value 2", "value 2",
+      "> finish", "handle finished", "finished"]),
+    ("print", [op("print"), send(2), FINISH],
+     ["print P: receive subscription: (PassthroughSubject)", "subscription", "print P: request unlimited",
+      "> send", "print P: receive value: (2)", "value 2", "> finish", "print P: receive finished", "finished"]),
+]
+for name in ("tryFilter", "tryCompactMap", "tryDropWhile", "tryPrefixWhile", "tryFirstWhere", "tryLastWhere",
+             "tryAllSatisfy", "tryContains", "tryReduce", "tryScan"):
+    FIXED.append((name + "_throw", [op(name, pred="even", throwOn=2, code=7), send(2), FINISH],
+                  ["subscription", "> send", "failure 7", "> finish"]))
+FIXED += [
+    ("try_duplicates_throw", [op("tryRemoveDuplicates", pred="even", throwOn=4, code=7), send(2), send(4), FINISH],
+     ["subscription", "> send", "value 2", "> send", "failure 7", "> finish"]),
+]
+for name, value in (("tryMin", 2), ("tryMax", 4)):
+    FIXED.append((name + "_success", [op(name), send(2), send(4), FINISH],
+                  ["subscription", "> send", "> send", "> finish", "value %d" % value, "finished"]))
+    FIXED.append((name + "_throw", [op(name, throwOn=4, code=7), send(2), send(4), FINISH],
+                  ["subscription", "> send", "> send", "failure 7", "> finish"]))
+
 
 # Batches the interpreter must refuse: (what is unknown in it, operations).
 REFUSED = [
@@ -579,10 +634,12 @@ def excluded(case):
             found.append("X1: a request below zero")
         if item["op"] == "operator" and item.get("count", 0) < 0:
             found.append("X2 or X5: a count of %s below zero" % name)
+        if name == "outputIn" and (item.get("lower", 0) < 0 or item.get("count", 3) < item.get("lower", 0)):
+            found.append("X18: a negative lower bound or reversed output range")
         if name == "outputAt" and item.get("count", 0) > INT_MAX - 2:
             found.append("X3: an index of outputAt above the greatest Int less two")
-        if item["op"] == "request" and item.get("count") == 0 and any(name in names for name in ("flatMap", "catch", "switchToLatest")):
-            found.append("X4: a request of zero through flatMap, catch or switchToLatest")
+        if item["op"] == "request" and item.get("count") == 0 and any(name in names for name in ("flatMap", "catch", "tryCatch", "switchToLatest")):
+            found.append("X4: a request of zero through flatMap, catch, tryCatch or switchToLatest")
         if item["op"] == "subscribe":
             attached = True
         if item["op"] == "cancel":
@@ -603,8 +660,8 @@ def excluded(case):
         if item["name"] == "buffer" and item.get("prefetch") == "keepFull":
             found.append("X10: a buffer with a count of zero that keeps itself full over operators that take no request of zero")
     if "replaceEmpty" in names and any(item["op"] == "demand" for item in ops) \
-            and any(name in ("replaceError", "catch") for name in names[names.index("replaceEmpty"):]):
-        found.append("X11: a replaceEmpty before replaceError or catch under a limited demand")
+            and any(name in ("replaceError", "catch", "tryCatch") for name in names[names.index("replaceEmpty"):]):
+        found.append("X11: a replaceEmpty before replaceError, catch or tryCatch under a limited demand")
     if any(item["name"] == "buffer" and item.get("count") == 0 and item.get("whenFull") == "dropOldest" for item in chain):
         found.append("X9: a buffer with a count of zero that drops the oldest element")
     source = next((item for item in ops if item["op"] == "source"), {})
@@ -820,6 +877,23 @@ def verify(answers):
                 problems.append("wrong boundary classification of seed %d" % seed)
             problems += ["the case %s breaks an exclusion rule: %s" % (case["id"], rule) for rule in excluded(case)]
             expanded.append(case["ops"])
+    variant_requirements = {
+        "a text source with text sends": lambda ops: any(item.get("kind") == "text" for item in ops)
+        and any(item["op"] == "send" and "text" in item for item in ops),
+        "a text source with failure": lambda ops: any(item.get("kind") == "text" for item in ops)
+        and any(item["op"] == "fail" for item in ops),
+        "an empty output range": lambda ops: any(item.get("name") == "outputIn" and item.get("lower") == item.get("count") for item in ops),
+        "a nonempty output range": lambda ops: any(item.get("name") == "outputIn" and item["lower"] < item["count"] for item in ops),
+    }
+    for name in ("tryCatch", "tryFilter", "tryCompactMap", "tryRemoveDuplicates", "tryDropWhile", "tryPrefixWhile",
+                 "tryFirstWhere", "tryLastWhere", "tryAllSatisfy", "tryContains", "tryMin", "tryMax", "tryReduce", "tryScan", "encode"):
+        for throws in (False, True):
+            variant_requirements[f"{name} with throwOn {'present' if throws else 'absent'}"] = (
+                lambda ops, name=name, throws=throws: any(item.get("name") == name and ("throwOn" in item) == throws for item in ops)
+            )
+    for description, matches in variant_requirements.items():
+        if not any(matches(ops) for ops in expanded):
+            problems.append("no generated case holds " + description)
     subscriber_variants = {
         "three subscribers": lambda ops: sum(item["op"] == "subscriber" and "subscriber" in item for item in ops) >= 2,
         "numbered request": lambda ops: any(item["op"] == "request" and "subscriber" in item for item in ops),
