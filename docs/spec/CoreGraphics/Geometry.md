@@ -437,6 +437,31 @@ bit-encoding probe sources.
   with the existing numerical-edge containment test, differing from the documented
   equality with a union computed from those edges.
 
+### Further finite rounding questions awaiting oracle answers
+
+- U19: `rect_divide_rounding` records the slice and remainder component bits for
+  all four edges with origin (0.1, 0.1), size (0.7, 0.7) and distance 0.3.
+  At the maximum edges, subtracting the distance from the far edge and adding
+  the remaining extent to the near edge give different cut coordinates.
+  Subtracting computed edges can also give a different remaining extent from
+  subtracting the distance from the stored extent. Holdout coverage samples
+  division with alternate finite fractional inputs.
+- U9, U15, U16 and U19: the reversed-rounding probes use origin (0.1, 0.1)
+  and size (-0.7, -0.7). The original origin and the standardized origin plus
+  its positive extent give distinct far edges. `rect_derived_reversed_rounding`
+  records both axes' minimum, middle and maximum coordinates and standardized
+  components. `rect_union_reversed_rounding` uses an ordinary rectangle at
+  (-0.901, -0.901) with size (0.5, 0.5), so these alternative far edges give
+  different union extent bits. `rect_intersection_reversed_rounding` uses an
+  ordinary rectangle at (0, 0) with size (0.25, 0.25), preserving the differing
+  far edges in the intersection extent. `rect_divide_reversed_rounding` records
+  slice and remainder bits from both maximum edges at distance 0.05.
+  Each operation awaits its own oracle answer.
+- U14: `rect_inset_rounding` records the result component bits for origin
+  (0.1, 0.1), size (0.7, 0.7) and inset distances (0.3, 0.3). Subtracting twice
+  the inset from the size and subtracting the moved minimum edge from the
+  moved maximum edge give different extents.
+
 ## Not probed
 
 No golden records the following, and this memo states no answer for them. All are non-finite
