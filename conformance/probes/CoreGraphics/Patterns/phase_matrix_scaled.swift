@@ -30,7 +30,7 @@ func probe_CoreGraphics_Patterns_phase_matrix_scaled(_ r: Recorder) {
         context.setFillPattern(pattern, colorComponents: components)
         context.setPatternPhase(CGSize(width: 8, height: 0))
         context.fill(CGRect(x: -128, y: -128, width: 256, height: 256))
-        let points: [(Int, Int)] = [(4, 12), (12, 12), (24, 12)]
+        let points: [(Int, Int)] = [(4, 12), (12, 12), (30, 12)]
         let samples = points.map { x, y in
             let offset = ((height - 1 - y) * width + x) * 4
             return (0..<4).map { Double(buffer[offset + $0]) / 255 }
