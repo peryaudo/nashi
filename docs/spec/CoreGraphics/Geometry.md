@@ -489,18 +489,21 @@ each point for `CoreGraphics/GeometryNonFinite`.
   rectangle with a finite origin and an infinite width or height, positive or negative: whether the
   standardized origin, the center and the far edge become infinite or NaN.
 
-### Additional finite operand coverage awaiting oracle
+### Additional finite operand oracle answers
 
-- U11: `rect_integral_fractional_empty` records the integral rectangle of a
-  fractional origin with both extents zero. This distinguishes rounding each
-  edge outward from preserving a zero extent for a degenerate input.
+- U11: `rect_integral_fractional_empty` records (-2, 2, 1, 1) for the
+  rectangle at (-1.25, 2.75) with both extents zero. Rounding each edge
+  outward produces nonzero extents even for this degenerate input.
 - U13: `rect_offset_reversed_rounding` uses origin (0.1, 0.1), size (-0.7, -0.7)
-  and offset (0.3, 0.3). Its component bits distinguish translating before
-  standardization from standardizing before translation. Holdout coverage
+  and offset (0.3, 0.3). Both origin components have bits `bfd3333333333333`
+  and both extent components have bits `3fe6666666666666`, agreeing with
+  standardizing before translation. Holdout coverage
   also samples this operation with alternate finite fractional inputs.
 - U17 and U18: `rect_point_contains_reversed_rounding` and
   `rect_contains_reversed_rounding` compare points and rectangles at the
   computed standardized far edge and the original origin. These differ
   after rounding the standardized origin and adding the positive extent.
-  The containment results distinguish which edge calculation governs the
-  predicates, including the point's exclusive upper boundary.
+  The point results are true immediately below the computed edge, false at
+  that edge and false at the original origin. The rectangle results are true
+  when the far edges equal the computed edge and false when they equal the
+  original origin. Both predicates agree with the standardized far edges.
