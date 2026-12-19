@@ -197,9 +197,11 @@ Spaces
 - U11. Equality and hash of two spaces made apart from the same name; of two device RGB spaces; of
   device RGB and sRGB; of sRGB and extended sRGB; of the space a color returns and the one
   it was made with. Identity (`===`) of two spaces made from one name, including
-  GenericRGB, GenericGray, ExtendedLinearSRGB and ExtendedLinearGray. Compare each
-  with the space of a color constructed by the corresponding generic RGB or gray
-  initializer, to distinguish shared objects from distinct instances.
+  GenericRGB, GenericGray, ExtendedLinearSRGB, ExtendedLinearGray, DeviceRGB and
+  DeviceGray. Compare the generic and extended linear spaces with the space of a
+  color constructed by the corresponding generic RGB or gray initializer. Compare
+  each device name lookup with the corresponding device creation function's result
+  to distinguish shared objects from distinct instances.
 
 Components
 - U12. Precision: whether 0.1 and 1.0/3.0 come back with the bits of the `Double`, or of the nearest
@@ -471,6 +473,14 @@ page or Apple open source read for this memo gives the arithmetic.
   `Any`, while `NSStringFromClass` returns the Objective-C name. The two instance
   probes remain failing on the reflected-name exception until CoreFoundation's
   object representation is implemented.
+
+## Additional observations awaiting oracle answers
+
+- U11: `space_identity_device_rgb` and `space_identity_device_gray` record
+  whether both lookups of the corresponding device name succeed, their identity
+  with each other and their identity with the space returned by the device
+  creation function. The existing space descriptor goldens give the device
+  names, and `space_device_name_lookup` records equality with the original space.
 
 ## Not probed
 
