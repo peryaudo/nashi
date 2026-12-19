@@ -2853,8 +2853,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/coregraphics/cgblendmode",
       "area": "CoreGraphics/BitmapContext",
-      "compileProbe": "CoreGraphics/BitmapContext/compile_type_CGBlendMode",
-      "membersTranscribed": false
+      "compileProbe": "CoreGraphics/BitmapContext/compile_type_CGBlendMode"
     },
     {
       "name": "CGBlendMode:BitwiseCopyable",
@@ -7270,6 +7269,338 @@
       "url": "https://developer.apple.com/documentation/swift/rawrepresentable/rawvalue-swift.property",
       "area": "CoreGraphics/Stroke",
       "compileProbe": "CoreGraphics/Stroke/compile_CGPathDrawingMode_rawValue"
+    },
+    {
+      "name": "CGBlendMode.multiply",
+      "kind": "case",
+      "declaration": "case multiply",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgblendmode/multiply",
+      "area": "CoreGraphics/BlendModes",
+      "compileProbe": "CoreGraphics/BlendModes/compile_CGBlendMode_multiply"
+    },
+    {
+      "name": "CGBlendMode.screen",
+      "kind": "case",
+      "declaration": "case screen",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgblendmode/screen",
+      "area": "CoreGraphics/BlendModes",
+      "compileProbe": "CoreGraphics/BlendModes/compile_CGBlendMode_screen"
+    },
+    {
+      "name": "CGBlendMode.overlay",
+      "kind": "case",
+      "declaration": "case overlay",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgblendmode/overlay",
+      "area": "CoreGraphics/BlendModes",
+      "compileProbe": "CoreGraphics/BlendModes/compile_CGBlendMode_overlay"
+    },
+    {
+      "name": "CGBlendMode.darken",
+      "kind": "case",
+      "declaration": "case darken",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgblendmode/darken",
+      "area": "CoreGraphics/BlendModes",
+      "compileProbe": "CoreGraphics/BlendModes/compile_CGBlendMode_darken"
+    },
+    {
+      "name": "CGBlendMode.lighten",
+      "kind": "case",
+      "declaration": "case lighten",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgblendmode/lighten",
+      "area": "CoreGraphics/BlendModes",
+      "compileProbe": "CoreGraphics/BlendModes/compile_CGBlendMode_lighten"
+    },
+    {
+      "name": "CGBlendMode.colorDodge",
+      "kind": "case",
+      "declaration": "case colorDodge",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgblendmode/colordodge",
+      "area": "CoreGraphics/BlendModes",
+      "compileProbe": "CoreGraphics/BlendModes/compile_CGBlendMode_colorDodge"
+    },
+    {
+      "name": "CGBlendMode.colorBurn",
+      "kind": "case",
+      "declaration": "case colorBurn",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgblendmode/colorburn",
+      "area": "CoreGraphics/BlendModes",
+      "compileProbe": "CoreGraphics/BlendModes/compile_CGBlendMode_colorBurn"
+    },
+    {
+      "name": "CGBlendMode.softLight",
+      "kind": "case",
+      "declaration": "case softLight",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgblendmode/softlight",
+      "area": "CoreGraphics/BlendModes",
+      "compileProbe": "CoreGraphics/BlendModes/compile_CGBlendMode_softLight"
+    },
+    {
+      "name": "CGBlendMode.hardLight",
+      "kind": "case",
+      "declaration": "case hardLight",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgblendmode/hardlight",
+      "area": "CoreGraphics/BlendModes",
+      "compileProbe": "CoreGraphics/BlendModes/compile_CGBlendMode_hardLight"
+    },
+    {
+      "name": "CGBlendMode.difference",
+      "kind": "case",
+      "declaration": "case difference",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgblendmode/difference",
+      "area": "CoreGraphics/BlendModes",
+      "compileProbe": "CoreGraphics/BlendModes/compile_CGBlendMode_difference"
+    },
+    {
+      "name": "CGBlendMode.exclusion",
+      "kind": "case",
+      "declaration": "case exclusion",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgblendmode/exclusion",
+      "area": "CoreGraphics/BlendModes",
+      "compileProbe": "CoreGraphics/BlendModes/compile_CGBlendMode_exclusion"
+    },
+    {
+      "name": "CGBlendMode.hue",
+      "kind": "case",
+      "declaration": "case hue",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgblendmode/hue",
+      "area": "CoreGraphics/BlendModes",
+      "compileProbe": "CoreGraphics/BlendModes/compile_CGBlendMode_hue"
+    },
+    {
+      "name": "CGBlendMode.saturation",
+      "kind": "case",
+      "declaration": "case saturation",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgblendmode/saturation",
+      "area": "CoreGraphics/BlendModes",
+      "compileProbe": "CoreGraphics/BlendModes/compile_CGBlendMode_saturation"
+    },
+    {
+      "name": "CGBlendMode.color",
+      "kind": "case",
+      "declaration": "case color",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgblendmode/color",
+      "area": "CoreGraphics/BlendModes",
+      "compileProbe": "CoreGraphics/BlendModes/compile_CGBlendMode_color"
+    },
+    {
+      "name": "CGBlendMode.luminosity",
+      "kind": "case",
+      "declaration": "case luminosity",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgblendmode/luminosity",
+      "area": "CoreGraphics/BlendModes",
+      "compileProbe": "CoreGraphics/BlendModes/compile_CGBlendMode_luminosity"
+    },
+    {
+      "name": "CGBlendMode.clear",
+      "kind": "case",
+      "declaration": "case clear",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgblendmode/clear",
+      "area": "CoreGraphics/BlendModes",
+      "compileProbe": "CoreGraphics/BlendModes/compile_CGBlendMode_clear"
+    },
+    {
+      "name": "CGBlendMode.sourceIn",
+      "kind": "case",
+      "declaration": "case sourceIn",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgblendmode/sourcein",
+      "area": "CoreGraphics/BlendModes",
+      "compileProbe": "CoreGraphics/BlendModes/compile_CGBlendMode_sourceIn"
+    },
+    {
+      "name": "CGBlendMode.sourceOut",
+      "kind": "case",
+      "declaration": "case sourceOut",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgblendmode/sourceout",
+      "area": "CoreGraphics/BlendModes",
+      "compileProbe": "CoreGraphics/BlendModes/compile_CGBlendMode_sourceOut"
+    },
+    {
+      "name": "CGBlendMode.sourceAtop",
+      "kind": "case",
+      "declaration": "case sourceAtop",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgblendmode/sourceatop",
+      "area": "CoreGraphics/BlendModes",
+      "compileProbe": "CoreGraphics/BlendModes/compile_CGBlendMode_sourceAtop"
+    },
+    {
+      "name": "CGBlendMode.destinationOver",
+      "kind": "case",
+      "declaration": "case destinationOver",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgblendmode/destinationover",
+      "area": "CoreGraphics/BlendModes",
+      "compileProbe": "CoreGraphics/BlendModes/compile_CGBlendMode_destinationOver"
+    },
+    {
+      "name": "CGBlendMode.destinationIn",
+      "kind": "case",
+      "declaration": "case destinationIn",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgblendmode/destinationin",
+      "area": "CoreGraphics/BlendModes",
+      "compileProbe": "CoreGraphics/BlendModes/compile_CGBlendMode_destinationIn"
+    },
+    {
+      "name": "CGBlendMode.destinationOut",
+      "kind": "case",
+      "declaration": "case destinationOut",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgblendmode/destinationout",
+      "area": "CoreGraphics/BlendModes",
+      "compileProbe": "CoreGraphics/BlendModes/compile_CGBlendMode_destinationOut"
+    },
+    {
+      "name": "CGBlendMode.destinationAtop",
+      "kind": "case",
+      "declaration": "case destinationAtop",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgblendmode/destinationatop",
+      "area": "CoreGraphics/BlendModes",
+      "compileProbe": "CoreGraphics/BlendModes/compile_CGBlendMode_destinationAtop"
+    },
+    {
+      "name": "CGBlendMode.xor",
+      "kind": "case",
+      "declaration": "case xor",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgblendmode/xor",
+      "area": "CoreGraphics/BlendModes",
+      "compileProbe": "CoreGraphics/BlendModes/compile_CGBlendMode_xor"
+    },
+    {
+      "name": "CGBlendMode.plusDarker",
+      "kind": "case",
+      "declaration": "case plusDarker",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgblendmode/plusdarker",
+      "area": "CoreGraphics/BlendModes",
+      "compileProbe": "CoreGraphics/BlendModes/compile_CGBlendMode_plusDarker"
+    },
+    {
+      "name": "CGBlendMode.plusLighter",
+      "kind": "case",
+      "declaration": "case plusLighter",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgblendmode/pluslighter",
+      "area": "CoreGraphics/BlendModes",
+      "compileProbe": "CoreGraphics/BlendModes/compile_CGBlendMode_plusLighter"
+    },
+    {
+      "name": "CGBlendMode.init(rawValue:)",
+      "kind": "init",
+      "declaration": "init?(rawValue: Int32)",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgblendmode/init(rawvalue:)",
+      "area": "CoreGraphics/BlendModes",
+      "compileProbe": "CoreGraphics/BlendModes/compile_CGBlendMode_init_rawValue"
+    },
+    {
+      "name": "CGBlendMode.rawValue",
+      "kind": "property",
+      "declaration": "var rawValue: Int32 { get }",
+      "requirementOf": "RawRepresentable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/rawrepresentable/rawvalue-swift.property",
+      "area": "CoreGraphics/BlendModes",
+      "compileProbe": "CoreGraphics/BlendModes/compile_CGBlendMode_rawValue"
+    },
+    {
+      "name": "CGContext.beginTransparencyLayer(auxiliaryInfo:)",
+      "kind": "method",
+      "declaration": "func beginTransparencyLayer(auxiliaryInfo: CFDictionary?)",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.3",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgcontext/begintransparencylayer(auxiliaryinfo:)",
+      "area": "CoreGraphics/BlendModes",
+      "compileProbe": "CoreGraphics/BlendModes/compile_CGContext_beginTransparencyLayer_auxiliaryInfo"
+    },
+    {
+      "name": "CGContext.beginTransparencyLayer(in:auxiliaryInfo:)",
+      "kind": "method",
+      "declaration": "func beginTransparencyLayer(in rect: CGRect, auxiliaryInfo auxInfo: CFDictionary?)",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgcontext/begintransparencylayer(in:auxiliaryinfo:)",
+      "area": "CoreGraphics/BlendModes",
+      "compileProbe": "CoreGraphics/BlendModes/compile_CGContext_beginTransparencyLayer_in_auxiliaryInfo"
+    },
+    {
+      "name": "CGContext.endTransparencyLayer()",
+      "kind": "method",
+      "declaration": "func endTransparencyLayer()",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.3",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgcontext/endtransparencylayer()",
+      "area": "CoreGraphics/BlendModes",
+      "compileProbe": "CoreGraphics/BlendModes/compile_CGContext_endTransparencyLayer"
     }
   ]
 }

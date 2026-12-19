@@ -51,10 +51,10 @@ The entries of `api-docs/CoreGraphics.json` with `"area": "CoreGraphics/BitmapCo
 `CGContext`, `CGPath`, `CGMutablePath`, `CGPathFillRule`, `CGBlendMode`, `CGImageAlphaInfo` and
 `CGBitmapInfo`, and the members the tags above name.
 
-- Every type but `CGPathFillRule` is transcribed only as far as this area needs it, so its entry
-  carries `"membersTranscribed": false`. Stroking, curves and arcs, gradients, shadows, images,
-  text, PDF, transparency layers, masks, the other blend modes and the path queries belong to
-  later areas.
+- Every type but `CGPathFillRule` and `CGBlendMode` is transcribed only as far as this area needs
+  it, so its entry carries `"membersTranscribed": false`. The other blend modes and transparency
+  layers belong to `CoreGraphics/BlendModes`. Stroking, curves and arcs, gradients, shadows,
+  images, text, PDF, masks and the path queries belong to later areas.
 - `CGColor`, `CGColorSpace` and `CGColorSpaceCreateDeviceRGB()` belong to `CoreGraphics/CGColor`;
   `CGAffineTransform` to `CoreGraphics/CGAffineTransform`; `CGRect` and `CGPoint` to
   `CoreGraphics/Geometry`. The probes use them without this area listing them.
