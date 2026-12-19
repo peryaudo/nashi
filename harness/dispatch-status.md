@@ -15,6 +15,9 @@ without consulting the queue, processes or load itself.
   percentage, `mem_available_gib` in GiB, the integer count `items`,
   the integer count `waiting` of those that wait for the oracle's answer
   about an area and take no place, and the boolean decision `room`. An empty object means load was unavailable.
+- `usage_limits` is present while a service is at its usage limit: an object
+  from `claude` or `codex` to the reason it gave. No item is started
+  meanwhile (`harness/agent-step.md`, "Usage limits").
 - `runs` is an array. Each entry gives the strings `item`, `flow` and
   `phase`, integer elapsed `minutes`, and boolean `alive`. A run can remain
   listed after it ends. `ended_unrecorded` is then true. `last` is the

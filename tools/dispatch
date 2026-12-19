@@ -96,6 +96,7 @@ DISPATCH, RUNS, HISTORY = os.path.join(STATE, "dispatch"), os.path.join(STATE, "
 TICK_S = float(os.environ.get("NASHI_DISPATCH_TICK_S", "20"))
 FLOW_OF = {"area": "area", "baseline": "area", "fix": "fix", "fuzz": "fix", "app": "fix"}
 ORACLE_HOLD_S, PLANNER_HOLD_S, RUNS_WITHOUT_RESULT = 3600, 600, 3
+USAGE_LIMIT_FRESH_S = 1500  # more than two waits of harness/agent-run
 MAIN_RECHECK = "_main-recheck"
 MAIN_RECHECK_INTERVAL = 300
 PLANNER_UNDERFILLED_S = 30 * 60
@@ -1209,10 +1210,18 @@ class Loop:
         else:
             self.said.discard("disk")
             self.start_main_recheck(found, tip)
+        limits = usage_limits()
+        for harness in ("claude", "codex"):
+            if harness in limits:
+                self.once(("usage-limit", harness), "usage-limit-reached", harness=harness, reason=limits[harness])
+            elif ("usage-limit", harness) in self.said:
+                self.said.discard(("usage-limit", harness))
+                event("usage-limit-over", harness=harness)
         enabled = not control.get("paused") and not planner_pause_active(pause) and not short
-        self.watch(found, work, enabled)
+        self.watch(found, work, enabled and not limits)
         if enabled:
-            for item in work["runnable"]:
+            # The nightly needs no model and goes on.
+            for item in [] if limits else work["runnable"]:
                 slug = item["id"].replace("/", "_")
                 if slug in found or item["id"] in self.memory["hold"]:
                     continue
@@ -1339,6 +1348,22 @@ def apply_planner_override(work, control, tip):
     if pause and "error" not in pause:
         override = control.get("planner_resume")
         pause["active"] = override is None or override != backlog_revision(tip)
+
+
+def usage_limits():
+    """The services at their usage limit: those whose file harness/agent-run has written within
+    USAGE_LIMIT_FRESH_S. Waiting steps write it at each try; with none left it goes stale, and the
+    next item to start finds out."""
+    found = {}
+    for harness in ("claude", "codex"):
+        path = os.path.join(STATE, "usage-limit-" + harness)
+        try:
+            if time.time() - os.stat(path).st_mtime < USAGE_LIMIT_FRESH_S:
+                with open(path, encoding="utf-8", errors="replace") as f:
+                    found[harness] = f.read(400).strip()
+        except OSError:
+            pass
+    return found
 
 
 def planner_pause_active(pause):
@@ -1813,12 +1838,16 @@ def status(as_json):
     pause = work.get("planner_pause")
     if pause:
         answer["planner_pause"] = pause
+    if limits := usage_limits():
+        answer["usage_limits"] = limits
     if as_json:
         print(json.dumps(answer))
         return 0
     print("dispatcher: %s%s" % ("running (pid %s)" % d["pid"] if d["pid"] else "NOT running (tools/dispatch start)", ", paused" if d["paused"] else ""))
     if d["pid"]:
         print("cgroup: " + d["cgroup"])
+    for harness, reason in limits.items():
+        print(f"usage limit of {harness}: no item is started until it ends: {reason}")
     if pause:
         if "error" in pause:
             print(f"planner pause invalid: {pause['error']} ({pause['line']})")

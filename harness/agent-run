@@ -83,6 +83,8 @@ CODEX_HOOK = os.path.join(ROOT, ".claude", "hooks", "codex.py")
 # What a worker session may not start: another agent, a workflow, a scheduled job.
 CLAUDE_DISALLOWED = "Agent,Task,Workflow,CronCreate,RemoteTrigger"
 LIMIT = re.compile(r"usage limit|rate.?limit|limit reached|hit your limit|overloaded|too many requests|\b(429|529|503)\b|quota", re.I)
+# A limit of the plan, which ends at its reset, unlike an overload that passes in minutes.
+USAGE_LIMIT = re.compile(r"usage.?limit|hit your (?:\w+ )?limit|limit reached", re.I)
 SESSION_REFUSED = re.compile(
     r"no (?:conversation|session) found|(?:invalid|unknown) (?:conversation|session)(?: id)?"
     r"|(?:conversation|session)(?: id)? (?:not found|does not exist|cannot be resumed)"
@@ -282,6 +284,39 @@ def unreadable(reason, text, record, stderr=""):
     diagnostic = stderr or ("" if text.lstrip().startswith(("{", "[")) else text)
     limit = LIMIT.search(diagnostic[-400:])
     return None, reason + (": " + limit[0] if limit else ""), record
+
+
+def usage_limit_file(harness):
+    """While this file is fresh the dispatcher starts no item (harness/agent-step.md, "Usage limits")."""
+    return Path(os.environ.get("NASHI_STATE_DIR") or Path(ROOT, "harness", "state"), "usage-limit-" + harness)
+
+
+def note_usage_limit(harness, reason):
+    path = usage_limit_file(harness)
+    try:
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(" ".join(reason.split())[-400:] + "\n", encoding="utf-8")
+    except OSError as error:
+        sys.stderr.write(f"agent-run: cannot record the usage limit of {harness}: {error}\n")
+
+
+def wait_on_limit(role, harness, attempt, reason):
+    sys.stderr.write("agent-run: %s waits on a limit (try %d): %s\n" % (role, attempt, reason))
+    if USAGE_LIMIT.search(reason):
+        note_usage_limit(harness, reason)
+    time.sleep(LIMIT_WAIT_S)
+
+
+def clear_usage_limit(harness, started):
+    """A session that began after the limit was last met and gave an answer shows that it is over."""
+    path = usage_limit_file(harness)
+    try:
+        if path.stat().st_mtime < started:
+            path.unlink()
+    except FileNotFoundError:
+        pass
+    except OSError as error:
+        sys.stderr.write(f"agent-run: cannot clear the usage limit of {harness}: {error}\n")
 
 
 class SessionStopped(Exception):
@@ -1314,7 +1349,12 @@ def main():
         except ContinuationFailed as error:
             reason = str(error)
             note(role, front, cleanup, time.time() - started, False)
-            break
+            if not ("continuation gave no answer" in reason and LIMIT.search(reason)):
+                break
+            # The limit stopped a session that had worked: its changes are in the worktree, and the
+            # step is tried again from there.
+            wait_on_limit(role, harness, attempt, reason)
+            continue
         except subprocess.TimeoutExpired:
             subject = "a descendant process" if cleanup.get("terminated_descendants") else "the session"
             answer, reason, record = None, f"{subject} ran past the {STEP_CAP_S:g}-second step cap", {}
@@ -1324,12 +1364,12 @@ def main():
             reason = "missing or null answer"
         note(role, front, dict(record, **cleanup), time.time() - started, answer is not None)
         if answer is not None:
+            clear_usage_limit(harness, started)
             print(json.dumps(dict(answer=answer, **session_mode) if worker else answer))
             return 0
         if (cleanup.get("continuations") and not replacing_session) or not LIMIT.search(reason):
             break
-        sys.stderr.write("agent-run: %s waits on a limit (try %d): %s\n" % (role, attempt, reason))
-        time.sleep(LIMIT_WAIT_S)
+        wait_on_limit(role, harness, attempt, reason)
         if replacing_session:
             return os.EX_TEMPFAIL
     else:

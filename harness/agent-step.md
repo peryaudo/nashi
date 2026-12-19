@@ -138,6 +138,17 @@ finds after a turn without live descendants. There are at most three
 continuations in all, sharing the original six-hour cap. A required
 continuation that cannot run or supply an answer fails the step.
 
+
+### Usage limits
+
+A session stopped by a limit of the plan, Claude's or Codex's, also one that was being continued,
+is waited for and tried again as above. At each try the runner writes the reason to
+`harness/state/usage-limit-<harness>`. While such a file is younger than 25 minutes the dispatcher
+starts no item, reports `usage-limit-reached` and `usage-limit-over`, and shows the limit in
+`tools/dispatch status`; runs go on as far as they need no session, and so does the nightly. The
+file is removed by the first session of that harness that began after it was written and answered.
+When no step is waiting it goes stale, and the next item to start finds out whether the limit holds.
+
 On a stop signal or cap expiry the runner kills and reaps any remaining
 session processes. In `steps.jsonl`, `continuations` lists the session id,
 `reason`, and `seconds_waited` for each continuation. `descendant_waits`

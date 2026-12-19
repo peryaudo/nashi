@@ -8852,6 +8852,24 @@ class Loop(Loop):
         self.assertEqual(tick["argv"], [str(self.script), "run"])
         return tick
 
+    def test_no_item_starts_while_a_service_is_at_its_usage_limit(self):
+        git(self.root, "commit", "-qm", "count ticks", "--", "tools/dispatch")
+        for harness in ("codex", "claude"):
+            write(self.state / ("usage-limit-" + harness), "You've hit your usage limit.\n")
+        self.start()
+        self.tick("old", 3)
+        self.assertEqual([e["harness"] for e in self.events() if e["event"] == "usage-limit-reached"], ["claude", "codex"])
+        status = subprocess.run([str(self.script), "status"], cwd=self.root, capture_output=True, text=True, check=True).stdout
+        self.assertIn("usage limit of codex: no item is started until it ends: You've hit your usage limit.\n", status)
+        (self.state / "usage-limit-codex").unlink()
+        self.wait_for(lambda e: e["event"] == "usage-limit-over" and e["harness"] == "codex", seconds=5)
+        self.tick("old", max(e["n"] for e in self.events() if e["event"] == "test-tick") + 2)
+        self.assertFalse(any(e["event"] == "item-started" for e in self.events()))
+        # Nobody has met this limit for longer than a waiting step would leave it.
+        os.utime(self.state / "usage-limit-claude", (time.time() - 1600,) * 2)
+        self.wait_for(lambda e: e["event"] == "item-started", seconds=5)
+        self.assertTrue(any(e["event"] == "usage-limit-over" and e["harness"] == "claude" for e in self.events()))
+
     def test_replacement_keeps_the_running_item_and_records_it_once(self):
         write(Path(self.root, "harness/run-flow"), """#!/bin/sh
 set -e
@@ -10109,6 +10127,38 @@ else:
         self.assertEqual(len(turns), 2)
         self.assertEqual(len(step["continuations"]), 1)
         self.assertIs(step["ok"], False)
+
+    def test_a_usage_limit_during_a_codex_continuation_waits_and_is_recorded(self):
+        ran, turns, step = self.codex_turns("""
+if turn == 0:
+    subprocess.Popen([sys.executable, "-c", "import time; time.sleep(0.25)"])
+else:
+    print(json.dumps({"type": "error", "message": "You've hit your usage limit. Try again at Dec 21st, 2026 12:13 AM."}))
+    raise SystemExit(1)
+""", NASHI_LIMIT_TRIES="1", NASHI_LIMIT_WAIT_S="0")
+        self.assertEqual((ran.returncode, ran.stdout), (75, ""), ran.stderr)
+        self.assertIn("agent-run: implementer waits on a limit (try 1): Codex continuation gave no answer", ran.stderr)
+        self.assertEqual(len(turns), 2)
+        self.assertIs(step["ok"], False)
+        self.assertIn("Try again at Dec 21st", Path(self.root, "harness/state/usage-limit-codex").read_text())
+
+    def test_a_usage_limit_file_is_written_at_the_limit_and_removed_by_a_later_answer(self):
+        limit = Path(self.root, "harness/state/usage-limit-codex")
+        env = {"PATH": self.root + os.pathsep + os.environ["PATH"], "NASHI_LIMIT_TRIES": "1", "NASHI_LIMIT_WAIT_S": "0"}
+        for message, recorded in (("overloaded", False), ("You've hit your usage limit.", True)):
+            with self.subTest(message=message):
+                write(Path(self.root, "codex"), f"#!/bin/sh\necho \"{message}\" >&2\nexit 1\n", 0o755)
+                self.assertEqual(self.run_it("implementer", stdin="Work.", env=env).returncode, 75)
+                self.assertEqual(limit.exists(), recorded)
+        answers = '#!/bin/sh\nwhile [ "$1" != -o ]; do shift; done\necho done > "$2"\n'
+        write(Path(self.root, "codex"), answers, 0o755)
+        later = time.time() + 60
+        os.utime(limit, (later, later))  # met by another step after this session began
+        self.assertEqual(self.run_it("implementer", stdin="Work.", env=env).returncode, 0)
+        self.assertTrue(limit.exists())
+        os.utime(limit, (1, 1))
+        self.assertEqual(self.run_it("implementer", stdin="Work.", env=env).returncode, 0)
+        self.assertFalse(limit.exists())
 
     def test_codex_continuation_requires_an_answer_even_if_a_command_is_running(self):
         ran, turns, step = self.codex_turns("""
