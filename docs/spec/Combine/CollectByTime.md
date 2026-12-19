@@ -343,24 +343,22 @@ The following names refer to the public goldens in this area.
 - Elements, requests, and cancellations from several threads at once: every probe runs on one
   thread.
 
-## Additional questions from implementation review (awaiting oracle)
+## Answers to additional questions from implementation review
 
-- Finite requests with zero or negative counts: `request_finite_zero_count` and
-  `request_finite_negative_count` ask for two arrays with counts 0 and -1, respectively.
-  The upstream request log distinguishes zero, unlimited, and no request, or a process-ending
-  call. The latter is possible by analogy with `collect(_:)` (see the Reducing memo).
-- `request_product_overflow` asks for `Int.max` arrays with count 2, and
-  `request_product_near_limit` asks for `Int.max / 2` with the same count. The upstream only
-  records requests and sends no elements, so the observation has bounded cost. The log
-  distinguishes saturation, finite multiplication, and a process-ending call.
+The public goldens from request `001797644954530-96cd8ee6` establish the following.
+
+- `request_finite_zero_count` asks for two arrays with count 0 and forwards `.none` to
+  upstream. The equivalent finite request with count -1 ended the process (below).
+- `request_product_overflow` asks for `Int.max` arrays with count 2 and forwards unlimited
+  demand. `request_product_near_limit` asks for `Int.max / 2` and forwards `.max(Int.max - 1)`.
 - `cancel_pending_full_group` and `failure_pending_full_group` fill a count-three group and
-  end the subscription before running its scheduled action. The downstream log after running
-  due actions distinguishes delivery, suppression, and the ordering of the failure.
+  end the subscription before running its scheduled action. The group is still delivered in
+  both cases, preceding the failure when the stored immediate actions run in scheduling order.
 - `returned_demand_delivered_full` executes the first count-triggered action while the
-  downstream returns `.max(2)`, then sends two further full groups and one extra element.
-  The log records subsequent groups and any additional upstream requests. The existing
+  downstream returns `.max(2)`. It requests six more upstream elements, but sends no further
+  groups when seven more elements arrive and two timed boundaries pass. The existing
   `returned_demand_full` changes the downstream answer before the first scheduled action runs,
-  so it does not establish the effect of positive demand returned by that action.
+  so that probe does not establish the effect of positive demand returned by the action.
 
 ## Probe coverage
 
@@ -402,3 +400,11 @@ The simulator oracle reported a crash for these public calls in request
   when a request is made. The existing `subscription_time` and
   `subscription_count` stop before the request, and `request_twice_time`
   and `request_twice_count` start with the nearest positive demand.
+
+- In request `001797644954530-96cd8ee6`, calling `request(.max(2))` on the live downstream
+  subscription of `Publishers.CollectByTime` with `byTimeOrCount`, count -1, interval 50,
+  options 3 and no prior demand or elements at tick 1000 ended the process. A finite request
+  on a count-based collection subscription requires a nonnegative count. The crashing probe
+  `request_finite_negative_count` was discarded. `count_negative` stops with no request,
+  `request_finite_zero_count` observes the nearest nonnegative count, and `request_amount_count`
+  observes a positive count.
