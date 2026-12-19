@@ -13,6 +13,7 @@ public typealias CGDataProviderSkipForwardCallback = @convention(c) (UnsafeMutab
 public typealias CGDataProviderRewindCallback = @convention(c) (UnsafeMutableRawPointer?) -> Void
 public typealias CGDataProviderReleaseInfoCallback = @convention(c) (UnsafeMutableRawPointer?) -> Void
 
+@frozen
 public struct CGDataProviderDirectCallbacks: Sendable, BitwiseCopyable {
     public var version: UInt32
     public var getBytePointer: CGDataProviderGetBytePointerCallback?
@@ -28,6 +29,7 @@ public struct CGDataProviderDirectCallbacks: Sendable, BitwiseCopyable {
         self.releaseInfo = releaseInfo
     }
 }
+@frozen
 public struct CGDataProviderSequentialCallbacks: Sendable, BitwiseCopyable {
     public var version: UInt32
     public var getBytes: CGDataProviderGetBytesCallback?

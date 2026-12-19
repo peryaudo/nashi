@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: Apache-2.0
 
 // Raw domains observed in the CGImage memo U1–U2.
+@frozen
 public struct CGImageByteOrderInfo: RawRepresentable, Hashable, Sendable, BitwiseCopyable, CaseIterable, CustomDebugStringConvertible {
     public let rawValue: UInt32
     public init?(rawValue: UInt32) { self.rawValue = rawValue }
@@ -23,6 +24,7 @@ public struct CGImageByteOrderInfo: RawRepresentable, Hashable, Sendable, Bitwis
     }
 }
 
+@frozen
 public struct CGImagePixelFormatInfo: RawRepresentable, Hashable, Sendable, BitwiseCopyable, CaseIterable, CustomDebugStringConvertible {
     public let rawValue: UInt32
     public init?(rawValue: UInt32) { self.rawValue = rawValue }
