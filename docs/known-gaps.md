@@ -954,11 +954,13 @@ Members with a documentation page that the area of the view as a hierarchy over 
 - 2026-12-18 (spec) `UIResponder` (https://developer.apple.com/documentation/uikit/uiresponder) and `UIWindow` (https://developer.apple.com/documentation/uikit/uiwindow) have class entries only: none of their own members and none of their conformances is transcribed. `rootViewController` and `makeKeyAndVisible()` are for `UIKit/AppLaunch`.
 
 - 2026-12-18 (baseline): `make conform FILTER=UIKit/UIView` reported
-  `public 0/217 PASS (217 FAIL)`, with zero TRAP. All 217 public probes
+  `public 0/249 PASS (249 FAIL)`, with zero TRAP. All 249 public probes
   (every compile, value, callback, boundary and structural snapshot probe
   of the area) fail on Linux because UIKit is absent
-  (`no such module 'UIKit'`). This includes the final finite-neighbor
-  and finite-all-components geometry probes and negative-index insertion
-  callback probe. They remain unskipped and are owed by
+  (`no such module 'UIKit'`). This includes the finite-neighbor and
+  finite-all-components geometry probes, negative-index insertion callback
+  probe, and the 32 later probes covering signed infinities, window tint
+  callbacks, cross-tree rectangle conversion and window descent.
+  They remain unskipped and are owed by
   `UIKit/UIViewOnTarget`. See the [memo](spec/UIKit/UIView.md#oracle-answers)
   for the oracle observations.
