@@ -241,7 +241,9 @@ the callback and its argument, and, in each, `superview`, `window` and the names
 - V36. What the callbacks receive when the superview is released while it has a subview: whether
   `willRemoveSubview(_:)` or the callbacks of the subview come. For a released window with a retained
   two-level subtree, record the order and arguments of the superview and window callbacks of each
-  level and the window properties after release.
+  level and the window properties after release. For a parent with two retained children,
+  record the reentrant move of the second child to another view from the first child's
+  will-move and did-move callbacks during release.
 
 Appearance and the layer
 - V37. `alpha` set to 0.1 and 1.0/3.0, as bits, in the view and in the layer, whose `opacity` is a `Float`:
@@ -494,10 +496,16 @@ order inside each callback. The pseudonyms below are the probe's view labels.
   on grandchild then child, and the child's didSuper. Both window getters
   already return nil during teardown, even during the will callbacks. The
   child is detached and retains its grandchild after the window dies.
-  The implementation checks each child's current layer parent before beginning
-  its teardown callbacks. Neither release probe observes the case where the
-  first child's will-move or did-move callback reparents a later child to
-  another parent while the original parent is being released.
+  `callbacks_parent_release_will_reparent_sibling` and
+  `callbacks_parent_release_did_reparent_sibling` release a parent with two
+  externally retained children A and B, attached in that order. A's guarded
+  will-move or did-move callback moves B to another view. Both probes record
+  the full callback sequence, B's own callback log, whether the parent
+  released, and the final view and layer parents of B. They read the
+  destination's subviews before release and immediately after the nested
+  move, then compare its subviews and sublayers after release ends. These
+  distinguish whether the rest of teardown processes a child which has
+  already moved away. Their oracle answers are pending.
 
 ### Appearance
 
