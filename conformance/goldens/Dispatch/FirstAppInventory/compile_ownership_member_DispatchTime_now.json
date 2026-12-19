@@ -1,0 +1,13 @@
+{
+  "probe": "Dispatch/FirstAppInventory/compile_ownership_member_DispatchTime_now",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e34a8ed532155314070d88570222124240adc58b764466af328b8d7d2b8ccfab"
+}
