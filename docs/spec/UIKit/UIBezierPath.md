@@ -222,6 +222,10 @@ Elements of the initializers
   `rounded_oblong_30` have collapsed vertical side segments and changed corner controls,
   and `rounded_oblong_90` starts at (100,0) with a quarter circle from (170,0) to
   (200,30). The larger horizontal offset contradicts a uniform clamp to the shorter half-side.
+  Additional full element probes for the 200-by-60 oblong at radii 19, 20, 35, 40, 60, 65 and 66
+  bracket the changes in corner controls and side collapse. The 60-by-200 oblong is sampled
+  at radii 15 through 90 across the same regimes to test whether the behavior is symmetric
+  when the short side is horizontal. Oracle results are pending.
 - Q6. `rounded_zero` has square corners, an explicit return line and another redundant
   line, no close. `rounded_negative_radius` extends outside the input rectangle.
   `rounded_negative_size` traverses the negative-size rectangle with round corners and
@@ -231,6 +235,12 @@ Elements of the initializers
   `corners_diagonal` rounds top-left and bottom-right, `corners_all` matches
   `rounded_normal`, and `corners_none` matches `rounded_zero`. All end with a
   return line instead of a close, contrary to [corners]' closed-path description.
+  Additional public probes on a 160-by-80 rectangle round one corner, two diagonal corners,
+  two corners on the same side, and three corners, each at radii 36, 55 and 120.
+  The radius 36 puts the ordinary corner offset beyond half the short side alone,
+  55 beyond the full short side alone (and half both sides), and 120 beyond both full side lengths. Their full element
+  sequences will show how oversized radii affect both rounded and unrounded corners.
+  Oracle results are pending.
 - Q8. `corners_unequal` uses the width 40 for both axes (start offset 61.1466).
   `corners_zero_x` gives square corners, `corners_zero_y` matches radius 20.
   `corners_clamp` starts (110,20) and has a circular quarter from (130,20) to
