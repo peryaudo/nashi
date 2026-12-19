@@ -1028,3 +1028,11 @@ Files changed: `Sources/FoundationEssentials/AttributedString/AttributeContainer
 `Sources/FoundationEssentials/AttributedString/AttributedStringCodable.swift`,
 `Sources/FoundationEssentials/AttributedString/Conversion.swift`,
 `Sources/FoundationEssentials/String/UnicodeScalar.swift`.
+
+### `gregorian-negative-month-clamp`
+
+Adjust the year used to cap the day when carrying a negative month in Gregorian
+date arithmetic. The oracle regressions and the remaining uncertainty about century
+boundaries are recorded in `docs/spec/Foundation/Calendar.md`.
+
+Files changed: `Sources/FoundationEssentials/Calendar/Calendar_Gregorian.swift`.

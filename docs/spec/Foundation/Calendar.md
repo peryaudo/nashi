@@ -378,6 +378,12 @@ Arithmetic
   `date_byAdding_components_month_and_day_order`,
   `date_byAdding_components_negative_month_and_day`, `date_byAdding_components_year_from_leap_day`,
   `date_byAdding_value_negative_months_clamp`, `date_byAdding_value_twelve_months`.
+  The Foundation regressions `s100627`, `s102537` and `s103645` record February 28 when
+  subtracting 48 months from February 29, 2000. `s103507` records March 1, 2002 when
+  subtracting 24 months from February 29, 2004, and `s104800` records March 1, 1990 when
+  subtracting 47 months from January 29, 1994. These results are consistent with checking
+  the month length two years after the resulting year when carrying a negative month,
+  then constructing the date in the actual resulting year.
 - Days against hours across a daylight-saving change, and a sum that lands in the gap:
   `date_byAdding_components_day_across_spring_forward`,
   `date_byAdding_components_hours_across_spring_forward`, `date_byAdding_components_day_into_gap`,
@@ -536,6 +542,10 @@ Conformances of `Calendar` (no member pages)
 
 ## Not probed
 
+- Gregorian month addition across a century: subtract 72 and 24 months from February 29,
+  2104 in UTC, and record the resulting date components. The negative-month regression
+  cases distinguish leap from common years, but do not distinguish the choice of year for
+  the clamp across a century boundary.
 - The contents of `current` and `autoupdatingCurrent`, and true answers of `isDateInToday`,
   `isDateInYesterday`, `isDateInTomorrow`: they depend on the user's settings and on the clock
   (PROMPT.md §7.1), and the type has no way to inject either.

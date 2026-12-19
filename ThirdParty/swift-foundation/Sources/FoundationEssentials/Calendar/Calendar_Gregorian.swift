@@ -2306,7 +2306,9 @@ package final class _CalendarGregorian: _CalendarProtocol, @unchecked Sendable {
             return
         }
 
-        let daysInMonth = numberOfDaysInMonth(month, year: year)
+        // Month arithmetic checks the day against a different year when the
+        // unnormalized month is negative (Foundation calendar regressions).
+        let daysInMonth = numberOfDaysInMonth(month, year: month < 1 ? year + 2 : year)
         if day > daysInMonth {
             dateComponent.day = daysInMonth
         } else if day < 1 {
