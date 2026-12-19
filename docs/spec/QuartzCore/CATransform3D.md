@@ -199,8 +199,11 @@ The public goldens establish the expected values for these probes.
 
 ## For the implementer
 
-- The target's type is a Swift structure of the module. If U2 shows `__C`, a probe that records the
-  qualified name cannot pass with it; `CoreGraphics/CGAffineTransform` has the same case.
+- U2 records `__C.CATransform3D`. The qualified name remains a conformance observation and
+  `reflected_type` stays unchanged. Following ADR-0248 and the precedent in
+  `CoreGraphics/CGAffineTransform`, matching this name awaits the imported C-type representation;
+  see the area's known gaps. The layout, mirror fields and unqualified value description are
+  observed independently.
 - The public observations below establish the numerical behavior for the implementation.
 
 ## Oracle observations
@@ -245,20 +248,23 @@ The public goldens establish the expected values for these probes.
   `get_affine_nonaffine_fields` confirm direct copying of the six entries, including when the
   input is non-affine and has a nonunit homogeneous coordinate.
 
+## Additional probes awaiting oracle values
+
+- `rotation_normalization_cutoff` records matrix bits of coordinate and mixed axes around the
+  squared-length normal/subnormal and overflow boundaries, and at intermediate lengths up to one.
+- `rotation_small_angle_cutoff` records matrix bits of coordinate and mixed axes at positive and
+  negative small angles around the point where cosine rounds to one. `rotation_cardinal_neighbors`
+  records the exact turns and the adjacent representable angles for coordinate and mixed axes.
+- `concat_nonfinite_affine` records the full matrix bits with infinity, negative infinity and NaN
+  in the linear or translation entry of either or both affine operands.
+- `rotate_nonfinite_zero_angle` records source and result matrix bits for nonfinite affine and
+  spatial inputs, signed zero angles, and zero, unit and mixed axes.
+
 ## Not probed
 
-- The exact normalization cutoff between subnormal and normal squared axis lengths, using
-  vectors around the square root of the least normal value and other lengths between that and one.
-- The exact small-angle cutoff, using angles around the point where cosine rounds to one, and
-  near quarter and half turns with one-ULP perturbations. Record all matrix bits with coordinate
-  and mixed axes.
 - The arithmetic order of general inverses is not uniquely identified by the recorded matrices.
   Record inverses of dense matrices with widely differing magnitudes and cancellation in multiple
   distinct cofactors, with the bits of all entries.
-- Whether concatenating two affine matrices with nonfinite free entries evaluates the fixed zero
-  products as well. Record bits of the 16 entries with infinity in `m11` and `m41` of each operand.
-- Whether rotating a nonfinite matrix by zero (both zero and unit vectors) preserves the source
-  bits or evaluates the identity multiplication. Record the full matrix bits.
 
 ## Target verification
 

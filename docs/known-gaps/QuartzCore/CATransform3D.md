@@ -18,4 +18,7 @@ None of the following is declared or has an `api-docs` entry (`docs/spec/QuartzC
 
 - `reflected_type` records `__C.CATransform3D` on the oracle. The target implements a Swift
   structure declared in QuartzCore, so Swift's qualified reflection name is `QuartzCore.CATransform3D`.
-  This waits for a decision on qualified importer-module names, as in CoreGraphics/CGAffineTransform.
+  Qualified importer-module reflection remains part of the compatibility contract. Following
+  ADR-0248 and the precedent in CoreGraphics/CGAffineTransform, this probe stays unchanged and
+  failing until the imported C-type representation is available for CATransform3D. Its golden
+  records only the qualified name; layout and unqualified description have separate probes.
