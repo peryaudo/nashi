@@ -47,5 +47,5 @@ func probe_ImageIO_ImageSource_thumbnail_orientation_8_false(_ r: Recorder) {
             (0..<4).map { Double(bytes[y*w*4+x*4+$0])/255 }
         }, as: .sample)
     }
-    observe(CGImageSourceCreateThumbnailAtIndex(source, 0, [kCGImageSourceCreateThumbnailFromImageAlways: true, kCGImageSourceThumbnailWithTransform: false, kCGImageSourceThumbnailMaxPixelSize: 32] as CFDictionary), "thumbnail")
+    observe(CGImageSourceCreateThumbnailAtIndex(source, 0, [kCGImageSourceCreateThumbnailFromImageAlways: true, kCGImageSourceCreateThumbnailWithTransform: false, kCGImageSourceThumbnailMaxPixelSize: 32] as CFDictionary), "thumbnail")
 }
