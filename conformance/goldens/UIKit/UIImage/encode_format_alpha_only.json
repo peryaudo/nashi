@@ -2,12 +2,52 @@
   "probe": "UIKit/UIImage/encode_format_alpha_only",
   "records": [
     {
-      "key": "created",
+      "key": "alphaInfo",
       "kind": "value",
-      "value": false
+      "value": 0
+    },
+    {
+      "key": "isMask",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "attributes",
+      "kind": "value",
+      "value": {
+        "alignment": [0.0, 0.0, 0.0, 0.0],
+        "cap": [0.0, 0.0, 0.0, 0.0],
+        "mode": 0,
+        "orientation": 0,
+        "pixels": [40, 24],
+        "resize": 0,
+        "rtl": false,
+        "scale": 1.0,
+        "size": [40.0, 24.0]
+      }
+    },
+    {
+      "key": "header",
+      "kind": "value",
+      "value": [137, 80, 78, 71, 13, 10, 26, 10, 0, 0, 0, 13, 73, 72, 68, 82, 0, 0, 0, 40, 0, 0, 0, 24, 8, 4, 0, 0, 0]
+    },
+    {
+      "key": "chunks",
+      "kind": "value",
+      "value": ["IHDR", "iCCP", "eXIf", "pHYs", "iDOT", "IDAT", "IDAT", "IEND"]
+    },
+    {
+      "key": "repeat",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "jpeg",
+      "kind": "value",
+      "value": true
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "881f04918fab4917a495a2fcb5745ca3c87d7833bcc4a34783e326ee1b648806"
+  "source_sha256": "4bed20da33e3fa1ad039703728af68f2eea7aec2a6230264cbd468f9c55a34ce"
 }

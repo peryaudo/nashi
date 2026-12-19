@@ -1,0 +1,28 @@
+{
+  "probe": "UIKit/UIImage/png_scale_density",
+  "records": [
+    {
+      "key": "density_1.0",
+      "kind": "value",
+      "value": [2835, 2835, 1]
+    },
+    {
+      "key": "dimensions_1.0",
+      "kind": "value",
+      "value": [0, 0, 0, 40, 0, 0, 0, 24]
+    },
+    {
+      "key": "density_2.0",
+      "kind": "value",
+      "value": [5669, 5669, 1]
+    },
+    {
+      "key": "dimensions_2.0",
+      "kind": "value",
+      "value": [0, 0, 0, 40, 0, 0, 0, 24]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "412f8b0a17a0d2c1e2fa4feb2b59c0a5c0a53cda1925d5c549f773d78ea8492f"
+}
