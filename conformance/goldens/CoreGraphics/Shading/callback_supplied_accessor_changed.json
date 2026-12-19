@@ -1,0 +1,60 @@
+{
+  "probe": "CoreGraphics/Shading/callback_supplied_accessor_changed",
+  "records": [
+    {
+      "key": "functionCreation",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "shadingCreation",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "firstDrawing",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "firstSamples",
+      "kind": "sample",
+      "value": [
+        [0.2, 0.141176, 0.0, 1.0],
+        [0.2, 0.380392, 0.0, 1.0],
+        [0.2, 0.705882, 0.0, 1.0],
+        [0.2, 0.878431, 0.0, 1.0],
+        [0.0, 0.0, 0.0, 0.0]
+      ]
+    },
+    {
+      "key": "firstRead",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "secondDrawing",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "secondSamples",
+      "kind": "sample",
+      "value": [
+        [0.2, 0.141176, 0.0, 1.0],
+        [0.2, 0.380392, 0.0, 1.0],
+        [0.2, 0.705882, 0.0, 1.0],
+        [0.2, 0.878431, 0.0, 1.0],
+        [0.0, 0.0, 0.0, 0.0]
+      ]
+    },
+    {
+      "key": "secondRead",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "622dfc6ed3dcc73dda53f51a26bd9a6f7bf113d6dd66c477037de0b5c587fc2e"
+}

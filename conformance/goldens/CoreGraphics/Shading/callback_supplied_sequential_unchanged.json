@@ -1,0 +1,60 @@
+{
+  "probe": "CoreGraphics/Shading/callback_supplied_sequential_unchanged",
+  "records": [
+    {
+      "key": "functionCreation",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "shadingCreation",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "firstDrawing",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "firstSamples",
+      "kind": "sample",
+      "value": [
+        [0.2, 0.141176, 0.0, 1.0],
+        [0.2, 0.380392, 0.0, 1.0],
+        [0.2, 0.705882, 0.0, 1.0],
+        [0.2, 0.878431, 0.0, 1.0],
+        [0.0, 0.0, 0.0, 0.0]
+      ]
+    },
+    {
+      "key": "firstRead",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "secondDrawing",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "secondSamples",
+      "kind": "sample",
+      "value": [
+        [0.2, 0.141176, 0.0, 1.0],
+        [0.2, 0.380392, 0.0, 1.0],
+        [0.2, 0.705882, 0.0, 1.0],
+        [0.2, 0.878431, 0.0, 1.0],
+        [0.0, 0.0, 0.0, 0.0]
+      ]
+    },
+    {
+      "key": "secondRead",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e91cfe439c5e1abc3ff302685a8a7ef352a894959f3c9c71314be778e198d1fe"
+}

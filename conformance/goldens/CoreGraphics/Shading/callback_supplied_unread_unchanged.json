@@ -1,0 +1,28 @@
+{
+  "probe": "CoreGraphics/Shading/callback_supplied_unread_unchanged",
+  "records": [
+    {
+      "key": "functionCreation",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "shadingCreation",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "firstDrawing",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "secondDrawing",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bfb0b2a2e34abcd54bb35478741eb3a4e2441a20b6665b5db385d9a17339f27f"
+}
