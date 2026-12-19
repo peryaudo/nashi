@@ -125,7 +125,7 @@ names, in `CoreGraphics`, below Foundation, which exports the module again.
 
 ## Unspecified: confirm with a probe
 
-The goldens have answered U1 to U24, as far as "Oracle answers" says. U25 to U29 are open.
+The goldens answer U1 to U29 as far as "Oracle answers" says.
 
 Declarations
 - U1. Whether `CGColor.black`, `white` and `clear` compile for iOS. The Swift pages say macOS only,
@@ -227,8 +227,7 @@ macOS-only ones without compile probes, and the target declares none of the thre
 `constant_black*`, `constant_white*` and `constant_clear*` build the same values through the component
 initializers; they say nothing about the three properties. U24 has no answer on iOS.
 
-Every public probe of U1–U24 has a golden. The probes added for U25–U29 await
-the oracle.
+Every public behavioral probe of U1–U29 has a golden.
 
 ## Probe coverage
 
@@ -302,6 +301,26 @@ components and own-space conversion with different inputs.
   `equality_nan` records equality with self and its identity-preserving copy.
   Equal colors have equal hashes and collapse in the set in `equality_same_values`.
 - U18–U22: see "Conversion between the six spaces". U23: see "Conversion from the generic spaces".
+- U25: `generic_gray_low_conversion` records 0.000808, 0.008075 and 0.024225 for
+  0.001, 0.01 and 0.03, agreeing with the generic RGB linear segment.
+- U26: `convert_generic_rgb_to_extended_srgb` records channels beyond both ends of [0, 1],
+  while `convert_generic_rgb_to_extended_gray` records the luminance of the transformed
+  channels. `convert_generic_gray_to_gamma_gray` records the same curve as the RGB destination.
+  The generic source probes support composing the linear transformations before encoding.
+- U27: `convert_srgb_to_generic_rgb` and `convert_srgb_to_generic_gray` retain the requested
+  generic space. Their values agree with the inverse matrix and inverse generic curve,
+  with luminance computed in linear sRGB for generic gray. The gray source probes support
+  the inverse curve on decoded gray.
+- U28: `convert_nonfinite_extended_srgb_to_srgb` preserves NaN in its channel, and clips
+  infinities to the bounded endpoints. `convert_nonfinite_extended_gray_to_extended_srgb`
+  propagates NaN and gives finite magnitudes about 1.134835e16 for infinities. Saturating decoded channels at the Float finite limit
+  before encoding gives about 1.197252e16, so the gray decoding limit or arithmetic remains open.
+  `convert_nonfinite_extended_srgb_to_extended_gray` similarly gives NaN or finite magnitudes
+  about 6.400808e15. Applying the luminance weights after saturation gives about
+  6.400823e15 on the target, leaving the precise arithmetic open.
+- U29: `convert_own_generic_gray` and `convert_own_generic_rgb` return the original object
+  with unchanged Double components. `convert_own_device_gray` and `convert_own_device_rgb`
+  return new, unequal colors with unchanged Double components and the named destination space.
 
 ## Conversion between the six spaces
 
@@ -348,7 +367,7 @@ These rules, computed in `Double`, differ from every component of the goldens of
 
 Source: `generic_rgb_red_ramp`, `generic_rgb_green_ramp`, `generic_rgb_blue_ramp`,
 `generic_rgb_neutral_ramp`, `generic_rgb_mixed_conversion`, `convert_initializer_generic_rgb`,
-`convert_initializer_generic_gray`. The destination was sRGB in all of them.
+`convert_initializer_generic_gray`. The destination was sRGB in these probes. The U26 and U27 probes extend the rule to other destinations.
 
 - The decoding G of a generic RGB channel x is x / 16 below 1/32 and x to the power 1.8 from there
   on. The two pieces meet at 1/32, where both are 2 to the power -9.
@@ -364,7 +383,7 @@ Source: `generic_rgb_red_ramp`, `generic_rgb_green_ramp`, `generic_rgb_blue_ramp
 - Each is clipped to 0 to 1 and encoded with the sRGB curve; the components are exact `Float`
   values and alpha keeps its `Double`.
 - Generic gray 0.18 gives what the power 1.8 and the sRGB encoding give, in all three channels, within
-  3e-8. One sample does not show the part below 1/32 (U25).
+  3e-8. U25 confirms the linear segment below 1/32.
 
 The matrix is a least-squares fit to the unclipped channels of the five generic probes. With it the rule differs
 from every component of these goldens by at most 1.4e-7.
@@ -393,5 +412,8 @@ page or Apple open source read for this memo gives the arithmetic.
 
 ## Not probed
 
-U25 to U29 have new probes awaiting oracle answers. The last bits need no
-further samples of the same kind: the present ramps reject every candidate tried.
+The last bits need no further samples of the same kind: the present ramps reject every candidate tried.
+The arithmetic used for finite values beyond the Float linear range and for nonfinite generic RGB
+channels remains unprobed. Convert extended RGB with a channel above the Float linear range,
+and generic RGB with a NaN channel, to extended sRGB and extended gray, recording the component
+classifications and finite numerical values.

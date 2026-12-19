@@ -55,13 +55,36 @@ public final class CGColor: @unchecked Sendable, Hashable {
     private static func linear(_ value: Double) -> Double {
         let magnitude = abs(value)
         let result = magnitude <= 0.04045 ? magnitude / 12.92 : pow((magnitude + 0.055) / 1.055, 2.4)
-        return copysign(result, value)
+        return copysign(result > Double(Float.greatestFiniteMagnitude) ? Double(Float.greatestFiniteMagnitude) : result, value)
     }
 
     private static func encoded(_ value: Double) -> Double {
         let magnitude = abs(value)
         let result = magnitude <= 0.0031308 ? 12.92 * magnitude : 1.055 * pow(magnitude, 1 / 2.4) - 0.055
         return copysign(result, value)
+    }
+
+    private static func genericLinear(_ value: Double) -> Double {
+        value < 1 / 32 ? value / 16 : pow(value, 1.8)
+    }
+
+    private static func genericEncoded(_ value: Double) -> Double {
+        value < 1 / 512 ? value * 16 : pow(value, 1 / 1.8)
+    }
+
+    // Matrices fitted to the generic RGB conversion observations in the spec memo.
+    private static func fromGenericRGB(_ rgb: [Double]) -> [Double] {
+        let (r, g, b) = (rgb[0], rgb[1], rgb[2])
+        return [1.0252418 * r - 0.0265453 * g + 0.0013036 * b,
+                0.0194008 * r + 0.9480089 * g + 0.0325903 * b,
+                -0.0017621 * r - 0.0014345 * g + 1.0031967 * b]
+    }
+
+    private static func toGenericRGB(_ rgb: [Double]) -> [Double] {
+        let (r, g, b) = (rgb[0], rgb[1], rgb[2])
+        return [0.97485947 * r + 0.02729389 * g - 0.00215346 * b,
+                -0.02000817 * r + 1.05423038 * g - 0.03422220 * b,
+                0.00168372 * r + 0.00155542 * g + 0.99676077 * b]
     }
 
     public func converted(
@@ -76,28 +99,31 @@ public final class CGColor: @unchecked Sendable, Hashable {
             destination = requested
         }
         if space == requested && requested == destination { return self }
-        var components = Array(values.dropLast())
+        let input = values.dropLast().map { Double($0) }
         let sourceGray = space.model == .monochrome
         let destinationGray = destination.model == .monochrome
-        if space == CGColorSpace.genericGray || space == CGColorSpace.genericRGB {
-            components = components.map {
-                let linear = powf(Float($0), 1.8)
-                let encoded: Float = linear <= 0.0031308
-                    ? 12.92 * linear
-                    : 1.055 * powf(linear, 1 / 2.4) - 0.055
-                return linear >= 1 ? 1 : CGFloat(encoded)
-            }
+        let sourceGeneric = space == CGColorSpace.genericRGB || space == CGColorSpace.genericGray
+        let destinationGeneric = destination == CGColorSpace.genericRGB || destination == CGColorSpace.genericGray
+
+        // The device and corresponding bounded named space share their components.
+        if sourceGray == destinationGray && !sourceGeneric && !destinationGeneric &&
+            !space.extended && !destination.extended {
+            return CGColor(space: destination, values: values, clamp: false)
         }
+
+        var channels = input.map(sourceGeneric ? Self.genericLinear : Self.linear)
         if sourceGray && !destinationGray {
-            components = Array(repeating: components[0], count: 3)
-        } else if !sourceGray && destinationGray {
-            let linear = components.map { Self.linear(Double($0)) }
-            components = [CGFloat(Self.encoded(0.222495217 * linear[0] + 0.716895125 * linear[1] + 0.060609758 * linear[2]))]
+            channels = Array(repeating: channels[0], count: 3)
+        } else if space == CGColorSpace.genericRGB {
+            channels = Self.fromGenericRGB(channels)
         }
-        if sourceGray != destinationGray || space.extended != destination.extended ||
-            space == CGColorSpace.genericRGB || space == CGColorSpace.genericGray {
-            components = components.map { CGFloat(Float($0)) }
+        if !sourceGray && destinationGray {
+            channels = [0.222495217 * channels[0] + 0.716895125 * channels[1] + 0.060609758 * channels[2]]
+        } else if destination == CGColorSpace.genericRGB && !sourceGray {
+            channels = Self.toGenericRGB(channels)
         }
+        let encoded = channels.map(destinationGeneric ? Self.genericEncoded : Self.encoded)
+        var components = encoded.map { CGFloat(Float($0)) }
         if !destination.extended { components = components.map(Self.clamp) }
         return CGColor(space: destination, values: components + [alpha], clamp: false)
     }

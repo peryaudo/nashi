@@ -912,14 +912,49 @@ Probes that need the types to be imported from C. They stay unchanged and failin
 
 | Probe | The oracle records | The target gives |
 |---|---|---|
-| `reflect_CGColorSpaceModel` | `__C.CGColorSpaceModel` | the name of a Swift type |
-| `reflect_CGColorRenderingIntent` | `__C.CGColorRenderingIntent` | the name of a Swift type |
-| `reflect_CGColor` | `__C.CGColorRef` | the name of a Swift type |
-| `reflect_CGColorSpace` | `__C.CGColorSpaceRef` | the name of a Swift type |
-| `reflect_CFString` | `__C.CFStringRef` | the name of `String`, which `CFString` is an alias of |
+| `reflect_CGColorSpaceModel` | `__C.CGColorSpaceModel` | `CoreGraphics.CGColorSpaceModel` |
+| `reflect_CGColorRenderingIntent` | `__C.CGColorRenderingIntent` | `CoreGraphics.CGColorRenderingIntent` |
+| `reflect_CGColor` | `__C.CGColorRef` | `CoreGraphics.CGColor` |
+| `reflect_CGColorSpace` | `__C.CGColorSpaceRef` | `CoreGraphics.CGColorSpace` |
+| `reflect_CFString` | `__C.CFStringRef` | `Swift.String` |
 | `space_equality_srgb`, `space_equality_extended_srgb`, `space_equality_gamma_gray`, `space_equality_extended_gray` | `identical` true: two spaces made from one name are one object | `identical` false; equality and hash agree. The initializer of a Swift class cannot return an existing object |
 
-Last bits of converted components. The judge of the target, run before the goldens of `conversion_ramp_*`, `generic_rgb_*` and `gray_luminance_*` existed, gave 184 of 215 public probes. Besides the nine above, 22 `convert_*` probes failed:
+The public judge after the generic matrix and inverse curve implementation reported 214/285 PASS
+(71 FAIL). Besides the nine C-import failures above, these conversion probes remain failing:
 
-- 21 of them convert between the six spaces: `convert_device_gray_to_extended_srgb`, `convert_device_rgb_to_device_gray`, `convert_device_rgb_to_extended_gray`, `convert_device_rgb_to_extended_srgb`, `convert_device_rgb_to_gamma_gray`, `convert_extended_gray_to_extended_srgb`, `convert_extended_roundtrip`, `convert_extended_srgb_to_device_gray`, `convert_extended_srgb_to_device_rgb`, `convert_extended_srgb_to_extended_gray`, `convert_extended_srgb_to_gamma_gray`, `convert_extended_srgb_to_srgb`, `convert_gamma_gray_to_extended_srgb`, `convert_intents_extended_srgb`, `convert_intents_srgb`, `convert_rounding_gamma_gray`, `convert_rounding_srgb`, `convert_srgb_to_device_gray`, `convert_srgb_to_extended_gray`, `convert_srgb_to_extended_srgb`, `convert_srgb_to_gamma_gray`. The results differed mostly by a few `Float` steps, which the probes see because they record the bits as text. The memo ("Last bits") says what is known of the oracle's arithmetic and what was tried; the values agree within the tolerance of PROMPT.md §7.3 when computed by the memo's rules.
-- `convert_initializer_generic_rgb` differed visibly. The memo ("Conversion from the generic spaces") now gives the curve and the matrix, which that run did not have.
+- `conversion_ramp_device_gray_to_extended_gray`, `conversion_ramp_device_gray_to_extended_srgb`,
+  `conversion_ramp_device_rgb_to_extended_gray`, `conversion_ramp_device_rgb_to_extended_srgb`,
+  `conversion_ramp_extended_gray_to_extended_srgb`, `conversion_ramp_extended_gray_to_gamma_gray`,
+  `conversion_ramp_extended_gray_to_srgb`, `conversion_ramp_extended_srgb_to_extended_gray`,
+  `conversion_ramp_extended_srgb_to_gamma_gray`, `conversion_ramp_extended_srgb_to_srgb`,
+  `conversion_ramp_extended_srgb_to_srgb_blue`, `conversion_ramp_extended_srgb_to_srgb_green`,
+  `conversion_ramp_extended_srgb_to_srgb_neutral`, `conversion_ramp_gamma_gray_to_extended_gray`,
+  `conversion_ramp_gamma_gray_to_extended_srgb`, `conversion_ramp_gamma_gray_to_srgb`,
+  `conversion_ramp_srgb_to_extended_gray`, `conversion_ramp_srgb_to_extended_srgb`,
+  `conversion_ramp_srgb_to_extended_srgb_blue`, `conversion_ramp_srgb_to_extended_srgb_green`,
+  `conversion_ramp_srgb_to_extended_srgb_neutral`, `conversion_ramp_srgb_to_gamma_gray`,
+  `generic_rgb_blue_ramp`, `generic_rgb_green_ramp`, `generic_rgb_mixed_conversion`,
+  `generic_rgb_neutral_ramp`, `generic_rgb_red_ramp`,
+  `gray_luminance_mixed_extended_srgb_to_extended_gray`, `gray_luminance_mixed_extended_srgb_to_gamma_gray`,
+  `gray_luminance_mixed_srgb_to_extended_gray`, `gray_luminance_mixed_srgb_to_gamma_gray`,
+  `gray_luminance_near_neutral_extended_srgb_to_extended_gray`, `gray_luminance_near_neutral_extended_srgb_to_gamma_gray`,
+  `gray_luminance_near_neutral_srgb_to_extended_gray`, `gray_luminance_near_neutral_srgb_to_gamma_gray`,
+  `gray_luminance_negative_to_extended_gray`, `gray_luminance_negative_to_gamma_gray`.
+  They compare Float component bits recorded as strings. The arithmetic in the memo
+  reproduces numerical values within the specified tolerance for the finite ramp samples.
+- `convert_device_gray_to_extended_srgb`, `convert_device_rgb_to_device_gray`,
+  `convert_device_rgb_to_extended_gray`, `convert_device_rgb_to_extended_srgb`,
+  `convert_device_rgb_to_gamma_gray`, `convert_extended_gray_to_extended_srgb`,
+  `convert_extended_roundtrip`, `convert_extended_srgb_to_device_gray`,
+  `convert_extended_srgb_to_device_rgb`, `convert_extended_srgb_to_extended_gray`,
+  `convert_extended_srgb_to_gamma_gray`, `convert_extended_srgb_to_srgb`,
+  `convert_gamma_gray_to_extended_srgb`, `convert_initializer_generic_gray`,
+  `convert_initializer_generic_rgb`, `convert_intents_extended_srgb`, `convert_intents_srgb`,
+  `convert_rounding_gamma_gray`, `convert_rounding_srgb`, `convert_srgb_to_device_gray`,
+  `convert_srgb_to_extended_gray`, `convert_srgb_to_extended_srgb`,
+  `convert_srgb_to_gamma_gray`. Exact component bits differ. The generic RGB conversion now
+  gives numerical components [0.227213, 0.480085, 0.664917, 0.7], as the oracle records.
+- `convert_nonfinite_extended_gray_to_extended_srgb` gives magnitudes 1.1972519837827072e16
+  for infinite inputs, where the oracle gives 1.1348349420568576e16.
+  `convert_nonfinite_extended_srgb_to_extended_gray` gives 6400823047225344 where the oracle
+  gives 6400808014839808. The saturation and encoding arithmetic are unresolved.
