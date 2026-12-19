@@ -1,0 +1,38 @@
+{
+  "probe": "CoreGraphics/CGImage/crop_four_bit_offset_row",
+  "records": [
+    {
+      "key": "sourceExists",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "exists",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "size",
+      "kind": "value",
+      "value": [5, 3]
+    },
+    {
+      "key": "layout",
+      "kind": "value",
+      "value": [4, 4, 3]
+    },
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 5
+    },
+    {
+      "key": "bytes",
+      "kind": "value",
+      "value": [147, 228, 48, 27, 27]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b1d6d461fa3d18d4c8711aaeda36453cbdb5cd7d6366c14dfbd919710d907290"
+}

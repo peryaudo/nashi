@@ -1,0 +1,38 @@
+{
+  "probe": "CoreGraphics/CGImage/crop_bit_left_edge",
+  "records": [
+    {
+      "key": "sourceExists",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "exists",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "size",
+      "kind": "value",
+      "value": [5, 3]
+    },
+    {
+      "key": "layout",
+      "kind": "value",
+      "value": [1, 1, 8]
+    },
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 17
+    },
+    {
+      "key": "bytes",
+      "kind": "value",
+      "value": [17, 22, 27, 32, 37, 42, 47, 52, 57, 62, 67, 72, 77, 82, 87, 92, 97]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "613fea917dc119c1386dcc6ac30f568131042ba7cf672f003819bacaf2febd3a"
+}

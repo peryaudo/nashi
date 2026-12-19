@@ -1,0 +1,38 @@
+{
+  "probe": "CoreGraphics/CGImage/crop_four_bit_three_rows",
+  "records": [
+    {
+      "key": "sourceExists",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "exists",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "size",
+      "kind": "value",
+      "value": [5, 3]
+    },
+    {
+      "key": "layout",
+      "kind": "value",
+      "value": [4, 4, 3]
+    },
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 5
+    },
+    {
+      "key": "bytes",
+      "kind": "value",
+      "value": [17, 97, 176, 152, 152]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "98ec88aecd407cb825a4cf3646291d9d018a7bdffccc3212e387d650ea7a7b1a"
+}

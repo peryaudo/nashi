@@ -1,0 +1,38 @@
+{
+  "probe": "CoreGraphics/CGImage/crop_mask_aligned",
+  "records": [
+    {
+      "key": "sourceExists",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "exists",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "size",
+      "kind": "value",
+      "value": [5, 3]
+    },
+    {
+      "key": "layout",
+      "kind": "value",
+      "value": [2, 2, 8]
+    },
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 18
+    },
+    {
+      "key": "bytes",
+      "kind": "value",
+      "value": [22, 27, 32, 37, 42, 47, 52, 57, 62, 67, 72, 77, 82, 87, 92, 97, 102, 107]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6f9cf4bf8d32e463a04c0f2af44bd76241add50230cd5e41875ea9654bcfd0b8"
+}

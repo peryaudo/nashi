@@ -1,0 +1,38 @@
+{
+  "probe": "CoreGraphics/CGImage/crop_bit_aligned_offset",
+  "records": [
+    {
+      "key": "sourceExists",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "exists",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "size",
+      "kind": "value",
+      "value": [5, 3]
+    },
+    {
+      "key": "layout",
+      "kind": "value",
+      "value": [1, 1, 8]
+    },
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 17
+    },
+    {
+      "key": "bytes",
+      "kind": "value",
+      "value": [62, 67, 72, 77, 82, 87, 92, 97, 102, 107, 112, 117, 122, 127, 132, 137, 142]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "832f87f414819d731a1655eb9addfc0cfb20e6c8a642e437cbf90280d42c7660"
+}

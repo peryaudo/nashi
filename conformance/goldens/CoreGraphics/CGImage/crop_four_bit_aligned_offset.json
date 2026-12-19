@@ -1,0 +1,38 @@
+{
+  "probe": "CoreGraphics/CGImage/crop_four_bit_aligned_offset",
+  "records": [
+    {
+      "key": "sourceExists",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "exists",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "size",
+      "kind": "value",
+      "value": [5, 3]
+    },
+    {
+      "key": "layout",
+      "kind": "value",
+      "value": [4, 4, 8]
+    },
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 19
+    },
+    {
+      "key": "bytes",
+      "kind": "value",
+      "value": [62, 67, 72, 77, 82, 87, 92, 97, 102, 107, 112, 117, 122, 127, 132, 137, 142, 147, 152]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f34245b31295d06ed3eb8aa0214cc23a5187eb12e9f09d5c2cd95782add3be25"
+}

@@ -1,0 +1,38 @@
+{
+  "probe": "CoreGraphics/CGImage/crop_mask_aligned_offset",
+  "records": [
+    {
+      "key": "sourceExists",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "exists",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "size",
+      "kind": "value",
+      "value": [5, 3]
+    },
+    {
+      "key": "layout",
+      "kind": "value",
+      "value": [2, 2, 8]
+    },
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 18
+    },
+    {
+      "key": "bytes",
+      "kind": "value",
+      "value": [62, 67, 72, 77, 82, 87, 92, 97, 102, 107, 112, 117, 122, 127, 132, 137, 142, 147]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7ce6622e4fbcdb0ccde6a340fb25f3cbdc84e844c183e68cabbf21a2742c9475"
+}

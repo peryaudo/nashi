@@ -1,0 +1,38 @@
+{
+  "probe": "CoreGraphics/CGImage/crop_four_bit_aligned",
+  "records": [
+    {
+      "key": "sourceExists",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "exists",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "size",
+      "kind": "value",
+      "value": [5, 3]
+    },
+    {
+      "key": "layout",
+      "kind": "value",
+      "value": [4, 4, 8]
+    },
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 19
+    },
+    {
+      "key": "bytes",
+      "kind": "value",
+      "value": [22, 27, 32, 37, 42, 47, 52, 57, 62, 67, 72, 77, 82, 87, 92, 97, 102, 107, 112]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2101982bb8af46e10e54b2820d852444498e450e6c74d09f62a9c9efc6b64146"
+}
