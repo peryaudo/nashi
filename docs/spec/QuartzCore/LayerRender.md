@@ -49,6 +49,15 @@ The following observations come from the public LayerRender goldens.
   (0,125,0,128). All uncovered samples are zero, including the sample
   beyond the receiver's bounds. This agrees with copying the group over
   the entire context clip.
+  For an opaque receiver, U2 remains unspecified. The public probes
+  `context_alpha_opaque_receiver` and `context_copy_opaque_receiver` draw
+  a yellow receiver background, a red child at opacity 0.25 and an
+  overlapping green child with color alpha 0.5 into a blue destination.
+  The parent-only, first-child, overlap, second-child and outside samples
+  distinguish whether the context state applies to each background or to
+  a composite of the tree, whether the translucent child's opacity replaces
+  or multiplies the context alpha, and how far copy blending clears the
+  destination. Oracle answers for these probes are pending.
 - U3. Rendering nonfinite opacity. `opacity_nan`,
   `opacity_positive_infinity` and `opacity_negative_infinity` assign the
   respective values after setting opacity to 0.5. All three retain the
