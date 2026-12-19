@@ -10068,6 +10068,83 @@
       "url": "https://developer.apple.com/documentation/swift/rawrepresentable/rawvalue-swift.property",
       "area": "UIKit/DrawRect",
       "compileProbe": "UIKit/DrawRect/compile_ContentMode_rawValue"
+    },
+    {
+      "name": "UIView.AnimationCurve.rawValue",
+      "kind": "property",
+      "declaration": "var rawValue: Int { get }",
+      "requirementOf": "RawRepresentable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/rawrepresentable/rawvalue-swift.property",
+      "area": "UIKit/UIView",
+      "compileProbe": "UIKit/UIView/AnimationCurve_raw_values"
+    },
+    {
+      "name": "UIView.AnimationTransition.rawValue",
+      "kind": "property",
+      "declaration": "var rawValue: Int { get }",
+      "requirementOf": "RawRepresentable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/rawrepresentable/rawvalue-swift.property",
+      "area": "UIKit/UIView",
+      "compileProbe": "UIKit/UIView/AnimationTransition_raw_values"
+    },
+    {
+      "name": "UIView.SystemAnimation.rawValue",
+      "kind": "property",
+      "declaration": "var rawValue: UInt { get }",
+      "requirementOf": "RawRepresentable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/rawrepresentable/rawvalue-swift.property",
+      "area": "UIKit/UIView",
+      "compileProbe": "UIKit/UIView/SystemAnimation_raw_values"
+    },
+    {
+      "name": "UIView.TintAdjustmentMode.rawValue",
+      "kind": "property",
+      "declaration": "var rawValue: Int { get }",
+      "requirementOf": "RawRepresentable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/rawrepresentable/rawvalue-swift.property",
+      "area": "UIKit/UIView",
+      "compileProbe": "UIKit/UIView/TintAdjustmentMode_raw_values"
+    },
+    {
+      "name": "UIView.AnimationOptions.rawValue",
+      "kind": "property",
+      "declaration": "var rawValue: UInt { get }",
+      "requirementOf": "RawRepresentable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/rawrepresentable/rawvalue-swift.property",
+      "area": "UIKit/UIView",
+      "compileProbe": "UIKit/UIView/AnimationOptions_raw_values"
+    },
+    {
+      "name": "UIView.KeyframeAnimationOptions.rawValue",
+      "kind": "property",
+      "declaration": "var rawValue: UInt { get }",
+      "requirementOf": "RawRepresentable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/rawrepresentable/rawvalue-swift.property",
+      "area": "UIKit/UIView",
+      "compileProbe": "UIKit/UIView/KeyframeAnimationOptions_raw_values"
+    },
+    {
+      "name": "UIView.AutoresizingMask.rawValue",
+      "kind": "property",
+      "declaration": "var rawValue: UInt { get }",
+      "requirementOf": "RawRepresentable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/rawrepresentable/rawvalue-swift.property",
+      "area": "UIKit/UIView",
+      "compileProbe": "UIKit/UIView/AutoresizingMask_raw_values"
     }
   ]
 }

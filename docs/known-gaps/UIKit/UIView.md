@@ -47,7 +47,8 @@ declaration only.
 - Types of UIKit that the members name (`UILayoutGuide`, `NSLayoutConstraint`, `UICornerConfiguration`,
   `UITraitOverrides`, `UIViewInvalidating`, `UIInteraction` and so on) belong to areas of their own and are not
   transcribed here. The requirements a view gets from its protocols, which its page does not list, belong to
-  those protocols.
+  those protocols. The nested raw-value types' `rawValue` requirements are included in the inventory,
+  with the corresponding `*_raw_values` probes recording the getters as well as construction.
 - `UIResponder` and `UIWindow` have class entries only, in the areas `UIKit/UIResponder` and `UIKit/UIWindow`, with
   `membersTranscribed` false. Their compile probes stay in this area.
 

@@ -176,7 +176,8 @@ def build(frameworks, out, sources_directory, timeout, module):
         os.makedirs(directory)
     library = os.path.join(lib, "lib%s.so" % module)
     # Built with library evolution, as the modules below it are (Sources/ObjCRuntime/build-frameworks).
-    run([flags["swiftc"], "-target", flags["triple"], "-module-name", module, "-parse-as-library", "-O", "-enable-library-evolution",
+    # UIKit and QuartzCore share package-only implementation details.
+    run([flags["swiftc"], "-target", flags["triple"], "-module-name", module, "-package-name", "NashiUI", "-parse-as-library", "-O", "-enable-library-evolution",
          "-emit-module", "-emit-module-path", os.path.join(include, module + ".swiftmodule"),
          "-emit-symbol-graph", "-emit-symbol-graph-dir", symbols,
          "-emit-library", "-module-link-name", module, *flags["swiftc_flags"], *flags["link_flags"],

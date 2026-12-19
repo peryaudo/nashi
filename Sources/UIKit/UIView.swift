@@ -3,7 +3,7 @@
 // Model hierarchy and geometry from docs/spec/UIKit/UIView.md.
 import Foundation
 import CoreGraphics
-@_spi(NashiUIKit) import QuartzCore
+import QuartzCore
 internal import NashiRuntime
 
 @MainActor
@@ -130,6 +130,7 @@ open class UIView: UIResponder, @preconcurrency NSCoding {
         tintColorDidChange()
         for child in subviews where child.ownTint == nil { child.notifyTintChange() }
     }
+    // Default callback has no work (docs/spec/UIKit/UIView.md, Appearance).
     open func tintColorDidChange() {}
     open var window: UIWindow? { attachedWindow }
     private func updateWindow(_ newWindow: UIWindow?) {
@@ -148,12 +149,12 @@ open class UIView: UIResponder, @preconcurrency NSCoding {
     open func isDescendant(of view: UIView) -> Bool {
         self === view || superview?.isDescendant(of: view) == true
     }
-    open func didAddSubview(_ subview: UIView) {}
-    open func willRemoveSubview(_ subview: UIView) {}
-    open func willMove(toSuperview newSuperview: UIView?) {}
-    open func didMoveToSuperview() {}
-    open func willMove(toWindow newWindow: UIWindow?) {}
-    open func didMoveToWindow() {}
+    open func didAddSubview(_ subview: UIView) { /* Default callback: docs/spec/UIKit/UIView.md, Callbacks. */ }
+    open func willRemoveSubview(_ subview: UIView) { /* Default callback: docs/spec/UIKit/UIView.md, Callbacks. */ }
+    open func willMove(toSuperview newSuperview: UIView?) { /* Default callback: docs/spec/UIKit/UIView.md, Callbacks. */ }
+    open func didMoveToSuperview() { /* Default callback: docs/spec/UIKit/UIView.md, Callbacks. */ }
+    open func willMove(toWindow newWindow: UIWindow?) { /* Default callback: docs/spec/UIKit/UIView.md, Callbacks. */ }
+    open func didMoveToWindow() { /* Default callback: docs/spec/UIKit/UIView.md, Callbacks. */ }
 
     private func willChangeWindow(_ newWindow: UIWindow?) {
         willMove(toWindow: newWindow)
@@ -338,7 +339,9 @@ open class UIView: UIResponder, @preconcurrency NSCoding {
         get { nashiUnimplemented("UIView.autoresizingMask") }
         set { nashiUnimplemented("UIView.autoresizingMask") }
     }
+    // Default without constraints: https://developer.apple.com/documentation/uikit/uiview/layoutsubviews()
     open func layoutSubviews() {}
+    // docs/spec/UIKit/UIView.md, default_layout_constants.
     open class var requiresConstraintBasedLayout: Bool { false }
     open var translatesAutoresizingMaskIntoConstraints: Bool {
         get { nashiUnimplemented("UIView.translatesAutoresizingMaskIntoConstraints") }
@@ -352,6 +355,7 @@ open class UIView: UIResponder, @preconcurrency NSCoding {
         set { nashiUnimplemented("UIView.contentScaleFactor") }
     }
     open var canBecomeFocused: Bool { nashiUnimplemented("UIView.canBecomeFocused") }
+    // docs/spec/UIKit/UIView.md, animation_enabled_state (outside animation blocks).
     open class var inheritedAnimationDuration: TimeInterval { 0 }
     open var isFocused: Bool { nashiUnimplemented("UIView.isFocused") }
     open var focusGroupIdentifier: String? {
@@ -392,6 +396,7 @@ open class UIView: UIResponder, @preconcurrency NSCoding {
     open class func modifyAnimations(withRepeatCount count: CGFloat, autoreverses: Bool, animations: () -> Void) { nashiUnimplemented("UIView.modifyAnimations(withRepeatCount:autoreverses:animations:)") }
     open class var layoutFittingCompressedSize: CGSize { .zero }
     open class var layoutFittingExpandedSize: CGSize { CGSize(width: 10000, height: 10000) }
+    // docs/spec/UIKit/UIView.md, default_layout_constants.
     open class var noIntrinsicMetric: CGFloat { -1 }
     open class func setAnimationsEnabled(_ enabled: Bool) { UIView.animationsEnabled = enabled }
     open class var areAnimationsEnabled: Bool { UIView.animationsEnabled }

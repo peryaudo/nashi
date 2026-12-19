@@ -82,7 +82,7 @@ open class CALayer: NSObject, NSSecureCoding {
     open func setAffineTransform(_ m: CGAffineTransform) { transform = CATransform3DMakeAffineTransform(m) }
 
     // The backing view is retained by the layer's parent while attached.
-    @_spi(NashiUIKit) public weak var backingView: AnyObject?
+    package weak var backingView: AnyObject?
     private var retainedViews: [ObjectIdentifier: AnyObject] = [:]
     private func retainView(of layer: CALayer) {
         retainedViews[ObjectIdentifier(layer)] = layer.backingView
