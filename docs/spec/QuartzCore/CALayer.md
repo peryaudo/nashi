@@ -329,3 +329,19 @@ geometry and CGFloat values. The repaired probes explicitly record Double
 components of the same values. The compiler also required typed nonfinite
 literals and separately typed matrix arrays. Those repaired sources and the
 new boundary probes still require an oracle answer.
+
+Oracle request 001797651150908-37ebef9d also observed
+`CALayerInvalidGeometry` for these setters, each on a freshly initialized
+model CALayer with zero bounds and position and identity transform:
+
+- `bounds = CGRect(x: 5, y: 6, width: CGFloat.nan, height: 40)`.
+  Bounds components must contain no NaN.
+- `position = CGPoint(x: CGFloat.nan, y: 20)`.
+  Position components must contain no NaN.
+- `frame = CGRect(x: CGFloat.nan, y: 20, width: 40, height: 50)`.
+  The derived position must contain no NaN. The exception reported a
+  resulting position of (NaN, 45).
+
+The probes were discarded. New public probes observe the state immediately
+before the setters and make the same assignments with zero in place of NaN.
+The separate infinity probes already have oracle goldens.
