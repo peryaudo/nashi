@@ -30,8 +30,3 @@ The standard conform invocation still runs this area with the official Linux
 toolchain because the area is scheduled for target activation in
 BitmapContextFills. That toolchain lacks CoreGraphics, affecting every probe
 in the area, including the compile probes and the value-type observations.
-
-`alpha_case_collection` records `Swift.Array<__C.CGImageAlphaInfo>` on the oracle.
-The target reports `Swift.Array<CoreGraphics.CGImageAlphaInfo>` and the same
-ordered raw values, so the probe needs a collection type comparison independent
-of the imported C module's name.
