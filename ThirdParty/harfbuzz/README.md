@@ -6,4 +6,4 @@ The source selection is `src/harfbuzz.cc`, its directly included `.cc` files, an
 
 The upstream `COPYING` file states the principal MIT license. `LICENSE` also preserves the MIT notice from the hashing implementation in `src/hb-algs.hh`. The ISC notice in the Unicode lookup source and the Unicode data permission in `UNICODE-LICENSE.txt` also apply.
 
-The version 1 build output printed by `tools/build-harfbuzz` is a JSON object with exactly two arrays of strings, `swiftc_flags` and `link_flags`. The target build in `tools/build` and the shaping test in `ObjCFrameworkTests.swift` consume these flags privately. The archive's symbols are excluded from the CoreText shared library's exported symbol table.
+The version 1 build output printed by `tools/build-harfbuzz` is a JSON object with exactly two arrays of strings, `swiftc_flags` and `link_flags`. The target build in `tools/build` and the shaping test in `Tests/RasterTests/TextShapingTests.swift` consume these flags privately. The archive's symbols are excluded from the CoreText shared library's exported symbol table.

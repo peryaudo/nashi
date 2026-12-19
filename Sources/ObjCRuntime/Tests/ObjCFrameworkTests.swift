@@ -79,8 +79,7 @@ final class Frameworks: @unchecked Sendable {
     /// and every C source without automatic reference counting, every other Objective-C source
     /// with it, and the Swift sources with `Helpers.h` as their bridging header when there is one.
     /// The compilers must not say a word. Answers the program.
-    func program(_ name: String, in programs: URL, manual: Set<String> = ["manual.m"],
-                 extraSwiftFlags: [String] = [], extraLinkFlags: [String] = []) throws -> URL {
+    func program(_ name: String, in programs: URL, manual: Set<String> = ["manual.m"]) throws -> URL {
         let sources = programs.appendingPathComponent(name)
         let work = try fresh(name)
         let names = try FileManager.default.contentsOfDirectory(atPath: sources.path).sorted()
@@ -97,8 +96,8 @@ final class Frameworks: @unchecked Sendable {
         let swift = names.filter { $0.hasSuffix(".swift") }.map { sources.appendingPathComponent($0).path }
         let header = names.contains("Helpers.h") ? ["-import-objc-header", sources.appendingPathComponent("Helpers.h").path] : []
         let target = work.appendingPathComponent(name)
-        let command = [flags.swiftc, "-target", flags.triple] + flags.swiftc_flags + extraSwiftFlags + ["-module-name", name] + header + swift + objects
-            + flags.link_flags + extraLinkFlags + ["-o", target.path]
+        let command = [flags.swiftc, "-target", flags.triple] + flags.swiftc_flags + ["-module-name", name] + header + swift + objects
+            + flags.link_flags + ["-o", target.path]
         let ended = try execute(command, in: work)
         guard ended.status == 0, ended.everything.isEmpty else {
             throw TestFailure(description: "\(command.joined(separator: " "))\nstatus \(ended.status)\n\(ended.everything)")
@@ -177,36 +176,6 @@ class FrameworkTestCase: XCTestCase {
 // MARK: - The build
 
 final class FrameworkBuildTests: FrameworkTestCase {
-    func testTextShapingWithLiberationSans() throws {
-        let frameworks = try frameworks()
-        struct TextFlags: Decodable {
-            let swiftc_flags: [String]
-            let link_flags: [String]
-        }
-        let build = try execute([repository.appendingPathComponent("tools/build-harfbuzz").path])
-        guard build.status == 0 && !build.signalled && build.errors.isEmpty else {
-            throw TestFailure(description: "HarfBuzz build status \(build.status): \(build.everything)")
-        }
-        let flags = try JSONDecoder().decode(TextFlags.self, from: Data(build.output.utf8))
-        let executable = try frameworks.program("TextShaping", in: runtimePrograms,
-                                                extraSwiftFlags: flags.swiftc_flags, extraLinkFlags: flags.link_flags)
-        let dependencies = try execute(["/usr/bin/env", "ldd", executable.path])
-        XCTAssertEqual(dependencies.status, 0, dependencies.everything)
-        XCTAssertEqual(dependencies.errors, "")
-        XCTAssertFalse(dependencies.output.contains("not found"))
-        for forbidden in ["libharfbuzz", "libglib-2.0", "libgraphite2"] {
-            XCTAssertFalse(dependencies.output.contains(forbidden), dependencies.output)
-        }
-        for weight in ["Regular", "Bold"] {
-            let font = repository.appendingPathComponent("conformance/fonts/LiberationSans-\(weight).ttf")
-            let ended = try execute([executable.path, font.path])
-            XCTAssertEqual(ended.status, 0, ended.everything)
-            XCTAssertFalse(ended.signalled)
-            XCTAssertEqual(ended.output, "shaped and measured AV\n")
-            XCTAssertEqual(ended.errors, "")
-        }
-    }
-
     func testImageCodecsDecodeFixturesAndEncodeJPEG() throws {
         let frameworks = try frameworks()
         let executable = frameworks.built.appendingPathComponent("obj/image-codecs-test")
