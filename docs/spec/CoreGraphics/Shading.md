@@ -3,8 +3,7 @@
 
 Spec memo for `CGShading`, `CGFunction` with its callback table, and `CGContext.drawShading(_:)`
 (PROMPT.md §7.6 step 2, a baseline area: nothing under `Sources/`). Documentation statements are
-own-words summaries of the cited pages. The initial oracle run has recorded public observations. The numbered questions below describe the
-coverage, with the callback reevaluation question still open as noted under U20 and U22.
+own-words summaries of the cited pages. The oracle has recorded 198 public goldens. The numbered observations below describe their coverage.
 
 ## Sources
 
@@ -55,8 +54,8 @@ without defaults. `domain` and `range` are optional pointers; `callbacks` is a p
 
 **The callback types.** The pages print both aliases as plain function types. The callbacks are C
 function pointers [K], so a probe passes a closure literal that captures nothing, or a global
-function, and hands over its state through `info`. Whether the alias is accepted where a
-`@convention(c)` type is written out is for the compile probes to say.
+function, and hands over its state through `info`. Both aliases assign to explicit
+`@convention(c)` function types in their public compile goldens.
 
 **Compile probes.** Each entry names its probe in `compileProbe`; the conformances of a type share
 the probe `compile_conformances_<Type>`.
@@ -118,146 +117,221 @@ user space with y up and name the pixel whose center is (x + 0.5, y + 0.5), colu
   probe, behind `info`, guarded by a lock. It records the fact asked for, never a list of calls.
 - Keep the storage behind `info` alive to the end of the probe, also past the release of the function.
 
-## Unspecified: confirm with a probe
+## Oracle observations (U1–U41)
 
-Where a question says "as the gradient", the answer sought is whether the samples equal those that
-the cited gradient item gives for the same colors and geometry.
+Names in backticks below refer to public goldens in
+`conformance/goldens/CoreGraphics/Shading/`, with the `.json` suffix omitted.
+All 22 compile goldens record `compiles: true`, including the two
+`compile_typealias_CGFunction*Callback` probes which assign the aliases to
+explicit C-convention function types, and the three headroom member probes.
 
-### `CGFunctionCallbacks`
+### Callback table and function creation
 
-- U1. `init()`: the version, and whether each callback is `nil`.
-- U2. The member values after the memberwise initializer and after assignment: version 7 is kept,
-  a `nil` callback stays `nil`, and a callback read back still computes the same outputs when called.
+- U1. Version 0 and both callbacks nil (`callbacks_defaults`).
+- U2. Version 7 and nil release callback survive initialization; the read-back
+  evaluate callback returns 0.5. Assignment gives version 3, nil evaluate,
+  nonnil release (`callbacks_members`).
+- U3. Nil evaluate returns nil (`nil_evaluator`).
+- U4. Versions 1 and UInt32.max both create and draw the ordinary ramp
+  (`callback_version_one`, `callback_version_max`, compare `horizontal_flags_0`).
+  D4's version recommendation does not imply rejection.
+- U5. Either dimension zero gives nil; either dimension -1 with nil bounds gives
+  an object (`dimensions_0_4`, `dimensions_1_0`, `dimensions_negative1_4`,
+  `dimensions_1_negative1`). This measures creation only.
+- U6. Reversed domain and reversed range both create objects
+  (`reversed_domain`, `reversed_range`), despite D2's ordered-bound requirement.
+  Their evaluation behavior remains unmeasured.
+- U7. Two inputs and three outputs create an object (`dimensions_2_3`).
+- U8. Self equality and repeated self hash equality are true; separately created
+  objects with the same arguments compare unequal (`function_identity`,
+  `axial_identity`, `radial_identity`).
+- U9. Both class type IDs equal their respective instance CF type IDs and differ
+  from each other (`type_identifiers`).
+- U10. Replacing the caller table's evaluator leaves the original ramp
+  (`copied_table`, compare `horizontal_flags_0`).
 
-### Creating a function
+### Release of info
 
-- U3. `init` with a `nil` evaluate callback: `nil` or an object. Creation only; nothing is drawn.
-- U4. Versions 1 and `UInt32.max` in the table: `nil` or an object, and if an object, whether the
-  plain ramp is drawn with it.
-- U5. `domainDimension` 0 and -1, and `rangeDimension` 0 and -1, each with the other argument valid and
-  both arrays `nil`: `nil` or an object.
-- U6. A domain of [1, 0], and a range of [1, 0] for the first output: `nil` or an object.
-  D2 rules both out without naming the consequence.
-- U7. Dimensions 2 and 3 (no shading): an object is made.
-- U8. Equality and hash: the object with itself, and two objects made from the same arguments. The
-  same for two shadings.
-- U9. `typeID` of each class equals `CFGetTypeID` of an instance, and the two differ from one another.
-- U10. The table is copied (D4): replace the evaluate member of the caller's variable after creation, then
-  draw; the colors of the first callback or of the second.
+- U11. Release count changes from 0 to 1 on dropping the function and the
+  callback receives the original pointer (`release_function`).
+- U12. Count remains 0 when the function reference is dropped and becomes 1
+  when the shading is dropped, with matching pointer, both after drawing and
+  without drawing (`release_retained_drawn`, `release_retained_undrawn`).
+- U13. Zero dimension gives nil with no release callback; reversed bounds
+  create an object whose release calls back once with the original pointer
+  (`release_refused_zero_dimension`, `release_refused_reversed_bounds`).
 
-### Release of `info`
+### Shading creation
 
-- U11. `releaseInfo` runs exactly once after the last reference to the function is gone, and gets the
-  pointer given as `info`. Count after the release of the only reference, with no shading.
-- U12. With a shading alive that uses the function: the count after the function reference is dropped,
-  and after the shading is dropped too (D10). Once more with the shading drawn before it is dropped: whether the
-  context keeps the function beyond the drawing.
-- U13. A creation refused by U5 or U6: whether `releaseInfo` runs.
+- U14. Device RGB with three outputs creates an object. Five outputs in device
+  RGB and four in device gray give nil (`shading_dimensions_1_3_device`,
+  `shading_dimensions_1_5_device`, `shading_dimensions_1_4_gray`).
+- U15. Two input dimensions with four outputs create a shading
+  (`shading_dimensions_2_4_device`). U14 and U15 show that the guide's
+  dimension requirements in D1 are not strictly enforced at creation.
+- U16. Negative start or end radii, equal axial points and identical radial
+  circles all create objects (`negative_start`, `negative_end`,
+  `coincident_flags_0`, `same_circle_flags_0`).
 
-### Creating a shading
+### Callback inputs and lifetime of evaluated colors
 
-- U14. A function whose outputs do not match the space: 3 outputs in device RGB (no alpha), 5 outputs, and
-  4 outputs in device gray: `nil` or an object. Creation only, because drawing might read
-  outputs nobody wrote.
-- U15. A function of 2 inputs: `nil` or an object. Creation only.
-- U16. Negative radii, equal points and identical circles: `nil` or an object.
+- U17. With neither extension and with both, the callback runs and its minimum
+  and maximum inputs are exactly 0 and 1 (`input_extrema_false`,
+  `input_extrema_true`).
+- U18. Domain [0.25, 0.75] spans the entire axial ramp. The extended ends
+  correspond to those bounds and the interior is varying
+  (`clipped_domain`). This shows rescaling to the domain in addition to
+  the clipping described in D2.
+- U19. Domains [-1, 2] and [2, 5] with callbacks linear over those intervals
+  reproduce the ordinary ramp exactly (`wide_domain`, `shifted_domain`,
+  `horizontal_flags_3`). With a nil domain the interior samples also match,
+  but the extended ends go slightly beyond the colors at 0 and 1:
+  the first red byte is 37 instead of 39 and the first end red byte is 219
+  instead of 217 (`absent_domain`, `horizontal_flags_3`). D13's boundary
+  color statement is therefore approximate for this nil-domain case.
+- U20/U22. The first draw evaluates, creation does not, and a second draw
+  while the first context is alive reuses the first colors even if callback
+  state changes. Reading pixels does not evaluate. This holds for context-owned
+  storage (`callback_owned_unread_unchanged`, `callback_owned_read_unchanged`,
+  `callback_owned_read_changed`), caller-owned storage
+  (`callback_supplied_unread_unchanged`, `callback_supplied_read_unchanged`,
+  `callback_supplied_read_changed`), and reading through the data accessor
+  (`callback_supplied_accessor_unchanged`, `callback_supplied_accessor_changed`).
+  It also holds when reusing one context (`callback_supplied_reused_unchanged`,
+  `callback_supplied_reused_changed`). When the first context is released
+  before making the next one, the second draw evaluates again with or without
+  a change in state (`callback_supplied_sequential_unchanged`,
+  `callback_supplied_sequential_changed`), and changed red is 204/255 instead
+  of 51/255. This accounts for `callback_stages` and `changed_callback_state`.
+  The cache behavior for different simultaneous CTMs or destination spaces
+  remains unmeasured. D16 does not describe caching.
+- U21. The callback ran on the calling thread in `calling_thread`.
 
-### What the callback receives
+### Colors
 
-- U17. The smallest and the largest input seen in one drawing of the axial ramp, with neither flag and with
-  both: inside [0, 1], and whether exactly 0 and exactly 1 are among them.
-- U18. Domain [0.25, 0.75]: whether the ramp runs over the domain (start is 0.25, end is 0.75) or over
-  0...1 with inputs clipped, so that the first and the last quarter are flat. Sample the
-  axis at pixels 19, 27 and 39 and the extended ends; a function linear in its input tells the two apart.
-- U19. Domain [-1, 2] and domain [2, 5] with a function linear over that domain, and a `nil` domain with
-  the plain function: which inputs the two ends get, from the samples as in U18.
-- U20. Whether the callback runs at creation, at drawing, or both, and whether a second drawing
-  of the same shading calls it again: record the count as zero, or above zero, at each
-  stage. The number itself is not recorded: nothing documents it.
-- U21. Whether the callback runs on the thread that calls `drawShading`. Record it only if it is stable
-  over the oracle's repeated runs.
-- U22. A callback that changes its colors between two drawings through `info`: whether the second drawing
-  shows the old or the new ones.
+- U23. Device RGB and sRGB samples for the plain axial and concentric radial
+  ramps exactly equal the corresponding CGGradient component samples:
+  `horizontal_flags_0` / Gradients/`linear_device_components`,
+  `axial_srgb` / Gradients/`linear_srgb_components`,
+  `concentric_flags_0` / Gradients/`radial_device_components`,
+  `radial_srgb` / Gradients/`radial_srgb_components`.
+  No difference exceeding 2/255 triggers the conditional strip probes.
+  Exact parameter quantization is still unmeasured for shadings.
+- U24. The step has the two flat colors away from the discontinuity and the
+  narrow band is visible at both sampled middle pixels (`step`, `narrow_band`).
+  These samples do not resolve the evaluation grid.
+- U25. Quadratic and sinusoidal samples follow the nonlinear functions
+  (`quadratic`, `sine`); they do not settle exact evaluation frequencies.
+- U26. All six samples arrays are identical for nil and [0, 1] ranges in device
+  RGB, sRGB and extended sRGB (`outside_device_false`, `outside_device_true`,
+  `outside_srgb_false`, `outside_srgb_true`, `outside_extended_false`,
+  `outside_extended_true`). The first interior gray is black, the next
+  55/255 and the last two 244/255. The 8-bit destination does not reveal at
+  which stage clipping occurs.
+- U27. Color output limits and alpha limit apply: the first interior red
+  is 32/255, consistent with 0.25 times 0.5, and alpha is 127 or 128/255
+  throughout the sampled interior (`restricted_range`).
+- U28. Color outputs are unpremultiplied then premultiplied, with samples
+  identical to Gradients/`alpha_interpolation_components`
+  (`alpha_interpolation`).
+- U29. The gray ramp samples exactly equal Gradients/`gray_components`
+  (`gray_ramp`).
 
-  Oracle observations in the public goldens for `callback_stages` and `changed_callback_state`:
-  the former records no calls at function or shading creation, a call during the first draw and
-  no call during the second draw. Its contexts allocate their own data and no pixels are read.
-  The latter records red changing from 51/255 to 204/255 across two draws, using caller-owned
-  bitmap storage that is read and a changed color in the callback state. The general reevaluation
-  rule remains open.
+### Geometry and flags
 
-  The public `callback_owned_*` and `callback_supplied_*` probes compare the same shading and
-  geometry with context-owned and caller-owned bitmap storage, with and without pixel reads,
-  and with the color unchanged or changed between draws. They reset the call flag after each
-  draw and after each read to distinguish evaluation at those stages. The accessor variants
-  use `context.data` with caller-owned storage, and the read variants use the supplied buffer
-  directly. The reused variants draw twice into one context. The sequential variants release
-  each context before creating the next, while the other two-context variants keep both alive.
-  These observations are awaiting an oracle run.
+The numeric suffix of the shading flag probes is 1 for extendEnd and 2 for
+extendStart, the reverse of the single-bit suffixes in Gradients.
 
-### Colors along the shading
-
-- U23. The plain ramp, axial and concentric radial: as the gradient of Gradients.md U16 and U21. Once in
-  device RGB and once in sRGB. The gradient quantizes its parameter (Gradients.md U15); if the
-  samples here differ from the gradient's by more than the tolerance, the strip probes of that item are owed
-  here too: black to white at lengths 16, 32 and 64, all interior pixels.
-- U24. A step function (first color below 0.5, second from 0.5 on), sampled at least 1.5 pixels from the
-  jump on both sides: flat on both sides. Then a narrow band, the second color only for inputs from 0.48
-  to 0.52 on an axis 48 pixels long: whether the pixel in the middle shows the band, which tells
-  a sampled table coarser than the pixels from an evaluation at every pixel (D16).
-- U25. A quadratic function and one period of a sine, sampled at three interior points: the function's own
-  values, or chords between a few samples.
-- U26. Outputs outside 0...1 (-0.5 and 1.5 at the ends) with the range [0, 1], and with a `nil` range, in device
-  RGB, sRGB and extended sRGB. With the range the ramp is flat where it is clipped. Without it the
-  samples tell whether outputs reach the space unclipped or are clipped for each point.
-- U27. A range of [0.25, 0.75] per color output: the samples are limited to it, and whether the alpha
-  interval is honored as well ([0, 0.5] for alpha over a function that gives 1).
-- U28. Alpha from 1 to 0 with the color going from red to blue: outputs are taken as unpremultiplied and
-  then premultiplied, or as premultiplied already. Gradients.md U17 has the gradient's samples.
-- U29. Device gray as the space, 2 outputs, from 0.2 to 0.8: samples equal to the gradient's of
-  Gradients.md U9 or not.
-
-### Geometry and the flags
-
-- U30. Axial with the four combinations of flags, horizontal, vertical and diagonal: each flag paints only
-  its own side, in the color of that end (D13), with the same points as Gradients.md U19.
-- U31. Axial with equal points (16, 32), four combinations: what is painted on each side. The gradient's
-  answer is Gradients.md U20.
-- U32. Radial with four combinations each: concentric 8 to 24 and 24 to 8, a point inside a circle,
-  a cylinder and a cone, with the geometry and points of Gradients.md U21–U25. Where two circles cover
-  a point, whether the larger allowed parameter wins as there.
-- U33. Radial degenerate cases, if U16 makes an object: identical circles, identical points, distinct points
-  with radius 0, and negative radii, as Gradients.md U26 and U27.
+- U30. Each flag paints only its own end, with the endpoint color to within
+  one byte. The four goldens each for `horizontal_flags_0` through
+  `horizontal_flags_3`, `vertical_flags_0` through `vertical_flags_3`,
+  and `diagonal_flags_0` through `diagonal_flags_3` match the corresponding
+  Gradients horizontal, vertical and diagonal option goldens within 1/255.
+- U31. Coincident axial points paint nothing with neither flag; the end flag
+  paints the right side and the start flag the left, both flags paint both
+  (`coincident_flags_0` through `coincident_flags_3`).
+- U32. Concentric, contracting, cylinder and cone samples for all four flag
+  combinations match the corresponding Gradients option samples within
+  1/255 (`concentric_flags_0` through `concentric_flags_3`,
+  `contracting_flags_0` through `contracting_flags_3`,
+  `cylinder_flags_0` through `cylinder_flags_3`,
+  `cone_flags_0` through `cone_flags_3`). In particular the cone and
+  cylinder overlap samples favor the larger allowed parameter as in
+  Gradients.md U23–U25, with end extension winning where it covers the
+  ramp. The eccentric point case with neither flag exactly matches
+  Gradients/`eccentric_point`; the start flag leaves those samples
+  unchanged and the end flag paints the outer samples
+  (`eccentric_flags_0` through `eccentric_flags_3`).
+- U33. Identical circles give clear samples without extensions, start color
+  inside with start extension, end color outside with end extension, both
+  with both (`same_circle_flags_0` through `same_circle_flags_3`).
+  Identical zero-radius points paint the end color throughout with end
+  extension, otherwise clear (`same_point_flags_0` through
+  `same_point_flags_3`). Distinct zero-radius points are clear with every
+  combination (`distinct_points_flags_0` through `distinct_points_flags_3`).
+  Negative radii create and paint a partial ramp rather than refusing
+  creation (`negative_start`, `negative_end`).
 
 ### Context state
 
-- U34. CTM with scale (2, 1), rotation, mirroring and shear, for both kinds; and that the CTM at the
-  drawing counts, not the one at creation: one shading drawn in two contexts with different CTMs.
-- U35. Clips: a rectangle, an ellipse, two disjoint rectangles and an empty clip, for both kinds. Colors inside are
-  those of the unclipped shading.
-- U36. Global alpha 0.5 over an opaque and over a varying-alpha shading.
-- U37. Blend modes normal and copy over opaque, translucent and clear backgrounds, with and without flags:
-  the background beyond an end that does not extend stays.
-- U38. The current path neither limits the shading nor is consumed by it, and the fill color neither affects it
-  nor changes: `isPathEmpty` after the drawing, then a fill of that path.
+- U34. The ramp moves with the drawing transform for both kinds
+  (`axial_scale`, `axial_rotation`, `axial_mirror`, `axial_shear`,
+  `radial_scale`, `radial_rotation`, `radial_mirror`, `radial_shear`).
+  Reusing the shading with a scaled context changes the sampled green
+  parameter and the painted extent (`reuse_transform`).
+- U35. Rectangular and elliptical clips leave the ramp inside, disjoint
+  clips leave two painted regions, and empty clips leave every sample clear
+  (`axial_clip_rect`, `axial_clip_ellipse`, `axial_clip_disjoint`,
+  `axial_clip_empty`, `radial_clip_rect`, `radial_clip_ellipse`,
+  `radial_clip_disjoint`, `radial_clip_empty`).
+- U36. Global alpha 0.5 scales premultiplied components and alpha by half,
+  within byte rounding (`global_alpha_opaque`, `global_alpha_varying`).
+- U37. Normal composites over the background and copy replaces the painted
+  pixels, including transparent end color. With flags off the background
+  remains outside the ramp. With flags on the start is opaque red; the end
+  leaves the background in normal and clears it in copy
+  (`blend_normal_0_false`, `blend_normal_0_true`,
+  `blend_normal_0p5_false`, `blend_normal_0p5_true`,
+  `blend_normal_1_false`, `blend_normal_1_true`,
+  `blend_copy_0_false`, `blend_copy_0_true`,
+  `blend_copy_0p5_false`, `blend_copy_0p5_true`,
+  `blend_copy_1_false`, `blend_copy_1_true`).
+- U38. Path remains nonempty after drawing; samples before fill show the
+  ramp both within and outside the path, and filling it subsequently
+  paints the original green fill color (`preserved_path_and_fill`).
 
 ### Headroom
 
-- U39. `contentHeadroom` after the two older initializers in device RGB, sRGB and extended sRGB.
-- U40. The headroom initializers with -1, 0, 0.5, 1 and 2 in sRGB and extended sRGB: `nil` or the
-  `contentHeadroom` of the object, for axial and radial.
-- U41. The plain ramp in extended sRGB with headroom 1 and 2, axial and radial, beside the older initializer:
-  as Gradients.md U14.
+- U39. Both older initializers report 1 in device RGB and sRGB and 0 in
+  extended sRGB (`axial_headroom_device_none`, `axial_headroom_srgb_none`,
+  `axial_headroom_extended_none`, `radial_headroom_device_none`,
+  `radial_headroom_srgb_none`, `radial_headroom_extended_none`).
+- U40. In sRGB both initializers give nil for -1, 0, 0.5, 1 and 2
+  (the five `axial_headroom_srgb_*` and five `radial_headroom_srgb_*`
+  goldens excluding the older initializer's `none`). In extended sRGB
+  all five create, reporting 0, 0, 1, 1 and 2 respectively (the five
+  `axial_headroom_extended_*` and five `radial_headroom_extended_*`
+  goldens excluding `none`).
+- U41. In extended sRGB headroom 1 exactly reproduces the older initializer's
+  ramp for both kinds. Headroom 2 darkens it; for example the second
+  interior axial red goes from 102/255 to 93/255 and radial red from
+  130/255 to 119/255 (`axial_extended_paint_none`,
+  `axial_extended_paint_1`, `axial_extended_paint_2`,
+  `radial_extended_paint_none`, `radial_extended_paint_1`,
+  `radial_extended_paint_2`). The axial headroom 2 and older initializer
+  samples exactly match Gradients/`headroom_paint` and
+  Gradients/`headroom_paint_default`, respectively.
 
 ## Not probed
 
-- Drawing with a `nil` evaluate callback, if U3 makes an object; drawing a shading whose function has too few
+- Drawing a shading whose function has too few
   outputs or another number of inputs, if U14 or U15 makes one: each may read memory nobody wrote or end the
   process. One drawing per case would settle it.
 - Arrays shorter than the dimension asks for: they read memory the caller does not own.
 - NaN and infinite points, radii, bounds, headroom and outputs: one probe per argument.
-- The exact inputs the callback gets and how many there are: a sorted list of distinct inputs for axes of 16, 32 and 64 pixels
-  would show a sampling grid, if U23–U25 point to one.
+- The exact inputs the callback gets and how many there are: a sorted list of distinct inputs for axes of 16, 32 and 64 pixels would show a sampling grid. Black-to-white interior strips at those lengths could compare quantization directly with Gradients.md U15.
+- The effect on cached colors of drawing one shading in two simultaneously live contexts with different CTMs or destination color spaces.
+- Evaluation with a reversed domain or range, and clipping of out-of-range outputs before conversion into a destination capable of retaining them.
 - Pixels on the edge of an end that does not extend, on the rim of a circle and at the point of a cone, as
   in Gradients.md: whole bitmaps would settle it.
 - Pattern, indexed, wide-gamut, CMYK and Lab spaces, and contexts other than 8-bit device RGB: the plain axial
