@@ -618,6 +618,11 @@ Publisher under test: `upstream.timeout(50, scheduler: clock, options: Options(3
 - T24. An element sent from inside the closure through the subject the publisher is subscribed
   to: whether the downstream receives it before the failure, after it, or not at all. Last
   step, alone.
+- T25. Repeated demand before completion: on receiving the subscription at 1000, request
+  `.max(1)` or `.unlimited` in separate runs. At 1025 request `.max(2)` in each run, with no
+  upstream elements. The scheduled dates, timer cancellations, upstream requests and completion
+  time distinguish a timer that restarts on subsequent finite requests from one that keeps the
+  original deadline of 1050. A restarted timer is due at 1075. Awaiting oracle observation.
 
 ### M: measureInterval
 
@@ -966,6 +971,7 @@ upstream, so that no element is sent without the operator's demand.
   probes that bound the case are listed under "Ended the process".
 - T23: `timeout_downstream_demand`.
 - T24: `timeout_send_inside_closure`.
+- T25: `timeout_repeated_demand`.
 - M1: `measure_properties_init`, `measure_properties_operator`.
 - M2: `measure_options_never_used`.
 - M3: `measure_first_element`, and a holdout probe.
@@ -1198,12 +1204,6 @@ the precondition above stands as stated.
 ## Not probed
 
 What a probe cannot ask, recorded so that the choice is on record as unobserved (R62).
-
-- `timeout`, repeated demand before completion: with a manual upstream and a logging scheduler,
-  request `.max(1)` at subscription, then `.max(2)` midway through the timeout interval, and
-  separately request `.unlimited` followed by `.max(2)` at those times. Record the scheduled dates,
-  timer cancellations, upstream requests and completion time. This distinguishes restarting only
-  on the first request from restarting until demand becomes unlimited.
 
 - Whether the five publishers have conformances the pages do not list (`Equatable`, `Sendable`),
   and whether the four initializers shown without default values have any: a probe must build on
