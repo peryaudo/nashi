@@ -314,6 +314,10 @@ unrounded overlap formula, and dodge and burn use whole-result clipping.
 | clear, copy, sourceIn, sourceOut, sourceAtop, destinationOver, destinationIn, destinationOut, destinationAtop, xor | 0 | 0 | 0 |
 | plusDarker, plusLighter | 0 | 0 | 0 |
 
+The same comparison over the `m_opaque`, `m_limits` and `m_group` goldens gives at most 1 byte
+for multiply (`multiply_group`), hardLight (`hardLight_limits`), hue, saturation and color,
+at most 2 for luminosity (`luminosity_opaque`), and 0 for every other mode.
+
 These comparisons support byte-quantized inputs and nearest-byte output
 for the sampled compositing formulas. The residual errors leave the exact
 arithmetic and tie rule unspecified. The separately clipped dodge and burn
@@ -464,7 +468,23 @@ clipping, isolation and group reach with alternate drawing inputs.
 
 ## Not probed
 
-The following remain unspecified by these finite samples:
-- The modes in gray, CMYK, floating-point and wide-gamut contexts: pair V in a context of each kind.
-- A non-nil `auxiliaryInfo`: an empty dictionary and one with an arbitrary key, against `nil`.
-- A shadow set before or inside a layer: for `CoreGraphics/Shadows`.
+Unspecified: confirm with a probe. Each point names the inputs that would settle it.
+
+- **Other context formats.** Whether the modes blend the stored components of the context's own
+  color space, or convert to RGB and back. Pair V, opaque and at (Da, Sa) = (0.5, 0.6), in a gray,
+  a CMYK and a Display P3 context, for multiply, difference, hue and luminosity: the two answers
+  give different stored components.
+- **Floating-point contexts.** Whether results are limited to 0...1 and whether intermediates are
+  still quantized to bytes. plusLighter and colorDodge with V at (1, 1) show the first; hue of
+  (127,128,129)/255 over half-alpha red shows the second, since the rounded and unrounded overlap
+  candidates above are tens of bytes apart there.
+- **Exact byte arithmetic** of softLight, hardLight, colorDodge, colorBurn and the four
+  nonseparable modes, where the formulas leave 1 or 2 bytes. An exhaustive sweep of the 256 by 256
+  opaque component pairs per separable mode would separate the rounding rules; a grid of triples is
+  needed for the nonseparable ones, as no single component determines their result. The present
+  comparison tolerance of 2/255 does not require this.
+- **A non-nil `auxiliaryInfo`.** Whether it changes anything: an empty dictionary and one with an
+  arbitrary key, against `nil`, with the group of `outer_group_alpha`.
+- **Shadows and layers.** Whether a shadow set before the layer falls from the group as one object
+  and is off inside it, as [begin] says: two overlapping fills in a layer, against the same without
+  one. This belongs to `CoreGraphics/Shadows`.
