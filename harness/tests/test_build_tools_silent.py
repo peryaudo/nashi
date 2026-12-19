@@ -9,6 +9,7 @@ import shutil
 import subprocess
 import tempfile
 import unittest
+from unittest.mock import patch
 
 ROOT = Path(__file__).resolve().parents[2]
 FRAMEWORKS = "Sources/ObjCRuntime/build-frameworks"
@@ -116,6 +117,51 @@ class BuildToolsSilentTests(unittest.TestCase):
         report, log = self.build(3)
         self.assertIn(b"\nstand-in failure\n", log)
         self.assertIn(f"tools/build: error: {UIKIT} ended with status 7\n", report["tail"])
+
+
+class CoreGraphicsDependencyTests(unittest.TestCase):
+    def test_raster_flags_reach_target_core_graphics(self):
+        build = runpy.run_path(str(ROOT / FRAMEWORKS))["build"]
+        with tempfile.TemporaryDirectory(prefix="nashi-graphics-build-") as scratch:
+            scratch = Path(scratch)
+            compiler = scratch / "swiftc"
+            for tool in (compiler, scratch / "clang"):
+                tool.touch()
+                tool.chmod(0o755)
+            foundation = scratch / "Foundation"
+            foundation.mkdir()
+            commands = []
+
+            # Drive the real framework build planner and its Swift compile command.
+            # Substitute the unrelated framework builds and capture compiler invocations.
+            with patch.dict(build.__globals__, official_unicode=lambda _: None,
+                            derived_sources=lambda _: {module: [] for module in build.__globals__["DERIVED_MODULES"]},
+                            allowed_threads=lambda: 1, stage_headers=lambda *_: None,
+                            build_objc4=lambda *_: None, value_types=lambda *_: [],
+                            build_public_suffix_library=lambda *_: None,
+                            run=lambda command, timeout: commands.append(command)):
+                build(str(scratch / "out"), str(compiler), 10, str(ROOT / "ThirdParty"),
+                      None, str(foundation), None)
+
+            graphics = [command for command in commands
+                        if ("-module-name", "CoreGraphics") in zip(command, command[1:])]
+            self.assertEqual(len(graphics), 1)
+            command = graphics[0]
+            self.assertEqual(command[0], str(compiler))
+            pairs = list(zip(command, command[1:]))
+            for package, directory in (("freetype2", "FreeType"), ("pixman-1", "Pixman")):
+                with self.subTest(package=package):
+                    cflags = shlex.split(subprocess.check_output(
+                        ["pkg-config", "--cflags", package], text=True, timeout=10))
+                    libraries = shlex.split(subprocess.check_output(
+                        ["pkg-config", "--libs", package], text=True, timeout=10))
+                    self.assertTrue(cflags)
+                    self.assertTrue(libraries)
+                    self.assertIn(("-I", str(ROOT / "Sources/CoreGraphics" / directory)), pairs)
+                    for flag in cflags:
+                        self.assertIn(("-Xcc", flag), pairs)
+                    for flag in libraries:
+                        self.assertIn(flag, command)
 
 
 class AppleICULocaleSourceTests(unittest.TestCase):
