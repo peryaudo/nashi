@@ -3,8 +3,8 @@
 
 Spec memo for `CGGradient` and the two methods of `CGContext` that paint one (PROMPT.md §7.6
 step 2, a baseline area: nothing under `Sources/`). Documentation statements are own-words
-summaries of the cited pages. No probe of this area has run on the oracle yet, so every point under
-"Unspecified" is open.
+summaries of the cited pages. Public oracle goldens are recorded for this area, and the answers
+to U1–U34 below cite those observations.
 
 ## Sources
 
@@ -119,132 +119,210 @@ device RGB, `premultipliedLast`, the stored premultiplied bytes divided by 255, 
 - The goal asks for device and sRGB spaces: the basic linear and radial probes exist once for each,
   and once for each of the two older initializers.
 
-## Unspecified: confirm with a probe
+## Oracle observations
 
-Numbers given here are arithmetic on the inputs that tell candidate answers apart, not expectations.
+The following answers refer to public goldens in
+`conformance/goldens/CoreGraphics/Gradients/`. Names or name families in backticks
+identify the JSON files in that directory (without the .json suffix). Numerical
+interpretations use the sample tolerance above.
 
 ### Creation
 
-- U1. Too few colors. Whether each of these is `nil`: `count` 0 and 1 with components; an empty color
-  array and an array of one color, each with nil locations and with given ones. If one color gives an
-  object, what drawing it paints between the ends and, with both options, beyond them.
-- U2. Negative `count`: `nil`, or the process ends. A probe of its own.
-- U3. Locations outside 0...1, such as [-0.5, 1.5] and [0, 2]: `nil`, clamped, or kept so that only the
-  part in 0...1 of the ramp shows. With black at the first and white at the second, location 0.25 is
-  0.25 when [-0.5, 1.5] is clamped and 0.375 when it is kept.
-- U4. Locations out of order: [1, 0] with two colors, and [0, 0.75, 0.25, 1] with four. Whether they
-  are sorted with their colors, sorted alone, used as they stand, or refused. [1, 0] sorted with its
-  colors gives the second color at the start.
-- U5. Equal locations: [0, 0.5, 0.5, 1] with four colors. Whether the color jumps at 0.5 (sample 0.4
-  and 0.6), or one of the middle two is dropped. Also [0, 0, 1] and [0, 1, 1] with the
-  options: which of the two colors at an end is the one that extends.
-- U6. Components outside 0...1 (-0.5 and 1.5), in device RGB, sRGB and extended sRGB. If they are
-  clamped at creation, a ramp from 0 to 1.5 has 0.5 at its middle; if only the result is clamped, it has 0.75.
-- U7. `colorsSpace: nil` (D4). Colors in device RGB, black to white, sampled at the middle: about 0.5
-  if the ramp is in a space encoded like the context, about 0.57 if it is in a generic RGB of exponent 1.8
-  (shown through the sRGB curve), 0.735 if it is linear. Colors in sRGB and in gray likewise.
-- U8. Colors in other spaces than the given one: gray colors, and one gray and one RGB color,
-  with the spaces device RGB and sRGB. Whether the result is an object, and the colors at and
-  between the ends.
-- U9. RGB colors with the space `CGColorSpaceCreateDeviceGray()`, and components in that space (two
-  values per color): what is drawn in an RGB context, at the ends and the middle.
-- U10. Equality and hash of gradients: one object with itself; two objects made from the same
-  arguments; two that differ in one component. Whether `==` compares identity or content. Record only
-  whether the hashes are equal, not the hashes.
-- U11. `CGGradient.typeID` against `CFGetTypeID(_:)` of a gradient, and against that of a `CGColor`.
-  Record the comparisons; the number itself is documented nowhere and may change between runs.
+- U1. Both older initializers return nil for zero colors, with either nil or explicit
+  locations. One color succeeds only with explicit locations, contrary to D1's
+  two-color minimum. With both extension options the successful one-color gradient
+  paints the same solid color throughout the sampled area.
+  (`few_colors_*`, `few_components_*`)
+- U2. A negative component count returns nil. (`negative_count`)
+- U3. Both initializers return nil for locations [-0.5, 1.5] and [0, 2].
+  (`outside_both_*`, `outside_end_*`)
+- U4. Both accept unordered locations and sort the stops together with their colors.
+  [1, 0] reverses the ramp, and [0, 0.75, 0.25, 1] moves the third color before the
+  second. (`reversed_*`, `scrambled_*`)
+- U5. Repeated interior locations give a discontinuity: the ramp approaches the first
+  color at the repeated location and leaves it from the second. For [0, 0, 1] with red,
+  green and blue, the ramp starts from green and the before-start extension is clear.
+  For [0, 1, 1] with the same colors, the ramp approaches green and the after-end
+  extension is green. These repeated endpoint cases qualify D12. Both
+  initializers agree. (`duplicate_middle_*`,
+  `duplicate_first_*`, `duplicate_last_*`)
+- U6. For components [-0.5, 0, 0.2, 1] to [1.5, 1.5, 0.8, 1], device RGB and sRGB
+  accept the gradient and produce samples consistent with clamping the endpoints
+  before interpolation. Extended sRGB preserves the out-of-range components through
+  interpolation, with the displayed values clipped to the bitmap's range.
+  This qualifies D3's stated component range. (`out_of_range_device`,
+  `out_of_range_srgb`, `out_of_range_extended`)
+- U7. A nil colorsSpace succeeds for black-to-white colors in device RGB, sRGB and
+  device gray. All three produce identical gray samples, approximately 0.157, 0.435
+  and 0.776 at t = 3.5/32, 11.5/32 and 23.5/32. This is brighter than the explicit
+  device RGB ramp and is consistent with D4's different interpolation space.
+  The samples alone do not establish its exact transfer curve.
+  (`implicit_space_device`, `implicit_space_srgb`, `implicit_space_gray`,
+  `black_white_device`)
+- U8. Both gray-only and mixed gray/RGB arrays create gradients in device RGB and
+  sRGB. The gray ramp from 0.2 to 0.8 agrees with interpolating equal RGB channels.
+  The mixed ramp from gray 0.2 to RGB (0.9, 0.3, 0.1) agrees with interpolation
+  between the converted RGB endpoints. (`conversion_device_same`,
+  `conversion_srgb_same`, `conversion_device_mixed`, `conversion_srgb_mixed`)
+- U9. Device gray accepts RGB colors and converts them to neutral gray. For RGB
+  (0.2, 0.4, 0.8) to (0.9, 0.3, 0.1), the respective gray samples at t = 3.5/32,
+  11.5/32 and 23.5/32 are 0.420, 0.447 and 0.486. The component initializer
+  with gray 0.2 and 0.8 paints the same ramp as the gray-to-device-RGB conversion
+  in U8. (`conversion_gray_same`, `gray_components`)
+- U10. Equality is consistent with object identity: self is equal, separately created
+  objects with the same arguments compare unequal, and different arguments compare
+  unequal. The two distinct-object comparisons also had unequal hashes in this run.
+  (`equality_hash`)
+- U11. CGGradient.typeID equals CFGetTypeID of a gradient and differs from that
+  of a CGColor. (`type_identity`)
 
 ### Options
 
-- U12. Raw values of `drawsBeforeStartLocation`, `drawsAfterEndLocation`, `[]` and their union.
-  Whether `init(rawValue:)` keeps unknown bits (`UInt32.max`), and whether drawing with only an unknown
-  bit set (raw value 4) paints as with `[]`.
+- U12. Before is 1, after is 2, empty is 0 and their union is 3. Raw value
+  UInt32.max is preserved. Drawing a linear gradient with only bit 4 set
+  gives the same samples as empty options. (`option_bits`, `unknown_bit`,
+  `horizontal_option_0`)
 
 ### Headroom
 
-- U13. `contentHeadroom` of a gradient made by each of the two older initializers, in device RGB, sRGB and
-  extended sRGB.
-- U14. The initializer with a headroom: for 0, 0.5, 1, 2 and -1, each in sRGB and in extended sRGB, whether it
-  gives an object and which `contentHeadroom` it then has. What a headroom of 2 changes in an 8-bit
-  device RGB context with components within 0...1, against the same gradient made without one.
-  Both painting probes use extended sRGB: the oracle observations for `headroom_srgb_two`
-  and `headroom_extended_two` establish that only the latter created a gradient.
+- U13. Both older initializers return contentHeadroom 1 in device RGB and sRGB,
+  and 0 in extended sRGB. (`headroom_default_device_*`,
+  `headroom_default_srgb_*`, `headroom_default_extended_*`)
+- U14. The headroom initializer returns nil in sRGB for all five tested headrooms.
+  In extended sRGB all five succeed, with requested values -1, 0, 0.5, 1 and 2
+  giving contentHeadroom 0, 0, 1, 1 and 2 respectively.
+  For an extended sRGB gradient with components in 0...1, headroom 2 makes the
+  ramp darker in the 8-bit device RGB context than the older initializer does.
+  At t = 11.5/32, RGB is approximately (0.365, 0.416, 0.533) instead of
+  (0.400, 0.459, 0.584), with alpha 1 in both. The tone mapping function is
+  not established by these samples. (`headroom_srgb_*`, `headroom_extended_*`,
+  `headroom_paint`, `headroom_paint_default`)
 
 ### Colors along the ramp
 
-- U15. The point of a pixel at which the ramp is evaluated. A black-to-white ramp over 16 points changes
-  by 1/16 per pixel: center and corner differ by about 8/255.
-- U16. Whether components are interpolated as they are encoded in the gradient's space, or in linear light: at the
-  middle of black to white 0.5 against 0.735, in device RGB and in sRGB.
-- U17. Whether interpolation is done before or after premultiplication. From (1, 0, 0, 1) to
-  (0, 0, 1, 0), the stored middle is (0.25, 0, 0.25, 0.5) when the plain components are interpolated
-  and (0.5, 0, 0, 0.5) when the premultiplied ones are. Both older initializers.
-- U18. Locations [0.25, 0.75] without options: whether the two outer quarters of the axis are painted in the
-  nearest color (D5) although nothing extends. Three colors at 0, 0.2 and 1 and three without
-  locations (D6) check the piecewise ramp.
+- U15. The black-to-white 16-point ramp agrees with evaluation at pixel centers.
+  At column 24 it gives approximately 0.518, consistent with (24.5 - 16)/16.
+  (`pixel_position`)
+- U16. Device RGB and sRGB both interpolate the encoded components. Black-to-white
+  samples at t = 11.5/32 are approximately 0.357 in both spaces.
+  (`black_white_device`, `black_white_srgb`)
+- U17. Both initializers interpolate the unpremultiplied components and alpha,
+  then premultiply. For opaque red to transparent blue, the t = 11.5/32 sample
+  is approximately (0.412, 0, 0.231, 0.643). (`alpha_interpolation_colors`,
+  `alpha_interpolation_components`)
+- U18. With stops [0.25, 0.75], the sampled ramp uses the first color in the
+  first quarter of the axis and leaves the area beyond the axis ends clear.
+  The last quarter inside the axis has no sample. The uneven three-stop
+  and implicit three-stop ramps agree
+  with piecewise interpolation at [0, 0.2, 1] and [0, 0.5, 1].
+  Both initializers agree. (`missing_endpoints_*`, `uneven_stops_*`,
+  `implicit_stops_*`)
 
 ### Linear geometry
 
-- U19. What is painted on both sides of each end, sampled just over the 1.5 pixels away, when the axis
-  is horizontal, vertical and diagonal, with `[]`, with each option and with both. Diagonal: two points on one perpendicular, far
-  apart, to confirm D9.
-- U20. Start equal to end, with `[]`, each option alone and both. Candidates: nothing is painted; or all is painted
-  in the color of location 0 or of location 1.
+- U19. Horizontal, vertical and diagonal ramps agree with D8, D9 and D12.
+  Each option extends only its own end, in its endpoint color. The two interior
+  samples on a diagonal perpendicular agree.
+  (`horizontal_option_*`, `vertical_option_*`, `diagonal_option_*`)
+- U20. For coincident points (16, 32), empty options paint nothing at the samples.
+  Before-start alone paints the start color at the sampled columns left of x = 16,
+  after-end alone paints the end color at the sampled columns right of x = 16,
+  and both paint both sides. (`coincident_option_*`)
 
 ### Radial geometry
 
-For a point p the candidates are the values t with |p - c(t)| = r(t) and r(t) >= 0, where c and r are
-the linear center and radius of D10. "Nothing" means that no such t is allowed by the options.
+For a point p the candidate locations are the values t with |p - c(t)| = r(t)
+and r(t) >= 0, where c and r are the linear center and radius of D10.
+A location outside 0...1 needs the corresponding extension option and uses
+that endpoint's color. The regular nondegenerate cases below support this
+rule, with the larger allowed t winning when two circles cover a point.
 
-- U21. Concentric circles, center (32, 32), radii 8 and 24, with `[]`, each option and both. The hole
-  inside the start circle (32.5, 32.5) and the outside (60.5, 32.5) are painted only with their option;
-  (48.5, 32.5) has t = 0.532. The same with the radii exchanged: whether [after] then fills the inner disc
-  and [before] the outside.
-- U22. A point as the start, off the center of the end circle: start (26, 32) radius 0, end (32, 32)
-  radius 24. t is 0.528 at (16.5, 32.5), 0.617 at (44.5, 32.5) and 0.538 at (32.5, 44.5).
-- U23. Which circle shows where two of the family cover a point. Equal circles apart: (16, 32) and
-  (48, 32), radii 8. (32.5, 32.5) has t = 0.266 and 0.765. The larger t, the smaller t and a mixture
-  of both are the candidates.
-- U24. Extension of that cylinder. (4.5, 32.5) has only negative t and (60.5, 32.5) only t above 1.
-  (16.5, 32.5) has -0.234 and 0.265, and (48.5, 32.5) has 0.766 and 1.265: with `[]` each
-  has one value that is allowed, with the options a choice. (32.5, 50.5) is never covered.
-- U25. A cone and its extension: start (24, 32) radius 8, end (40, 32) radius 16; the radius is 0 at
-  t = -1, at (8, 32). (3.5, 32.5) is past the apex and (30.5, 60.5) beside the cone: no t covers
-  either, whether they stay unpainted with both options is the question. (12.5, 32.5) has only negative t,
-  (60.5, 32.5) only t above 1. (40.5, 32.5) has 0.355 and 3.062: with the option for the end, a rule of the
-  larger t paints the end color there, and a rule that prefers the ramp paints 0.355. (32.5, 32.5)
-  has 0.021 and 2.062. Once with `[]`, once with each option, once with both, and once with the
-  two circles exchanged.
-- U26. Degenerate circles, with `[]` and with both options: the same center and radius for both; both radii 0 at
-  one center; both radii 0 at two centers.
-- U27. Negative radii, one probe each for the start and the end (-8 in place of 8 in U21): nothing, the
-  absolute value, 0, or a family that starts where the radius passes 0.
+- U21. With concentric radii 8 and 24, the annulus is painted with the ramp.
+  Before-start fills the hole and after-end fills the exterior. Exchanging
+  radii reverses the ramp and exchanges which option fills the hole and exterior.
+  The sample at (48.5, 32.5) agrees with t near 0.532 for increasing radii.
+  (`concentric_option_*`, `contracting_option_*`)
+- U22. With start (26, 32) radius 0 and end (32, 32) radius 24, samples at
+  (16.5, 32.5), (44.5, 32.5) and (32.5, 44.5) agree with t approximately
+  0.528, 0.617 and 0.538. Samples outside the end circle are clear.
+  (`eccentric_point`)
+- U23. For radius-8 circles centered at (16, 32) and (48, 32), the sample at
+  (32.5, 32.5) agrees with the larger of the two possible t values,
+  approximately 0.765. (`cylinder_option_0`)
+- U24. The cylinder extends along its axis when the corresponding option is
+  given, and the sample beside the cylinder at (32.5, 50.5) stays clear.
+  At (16.5, 32.5) the ramp wins even with before-start enabled. At
+  (48.5, 32.5) the ramp wins without after-end, and the end color wins with it.
+  This agrees with choosing the largest allowed t.
+  (`cylinder_option_*`)
+- U25. For start (24, 32) radius 8 and end (40, 32) radius 16, the apex
+  bounds the before-start extension. Samples past the apex and beside the
+  cone stay clear even with both options. Before-start covers (12.5, 32.5)
+  and after-end covers (60.5, 32.5). At (40.5, 32.5) and (44.5, 32.5),
+  after-end takes precedence over the ramp when enabled. Exchanging the
+  circles also agrees with choosing the larger allowed t.
+  (`cone_option_*`, `cone_reversed`)
+- U26. Empty options give clear samples for identical nonzero circles,
+  identical zero-radius circles, and distinct zero-radius circles. With both
+  options, identical nonzero circles paint the start color inside and end
+  color outside, identical zero-radius circles paint the end color at all
+  sampled points, and distinct zero-radius circles still leave samples clear.
+  (`same_circle_option_*`, `same_point_option_*`, `distinct_points_option_*`)
+- U27. With empty options and concentric radii -8 to 24, the samples agree
+  with radii 8 to 24. Radii 8 to -8 leave all samples clear, which also agrees
+  with the degenerate equal-radius case U26 if both radii are made positive.
+  The rule for a negative end radius needs another observation.
+  (`negative_start_radius`, `negative_end_radius`,
+  `concentric_option_0`)
 
 ### Context state
 
-- U28. Transforms. A scale that differs by axis (2, 1), a rotation and a mirrored y axis, for the diagonal linear
-  gradient and for U21. For radial rotation and mirroring, use distinct centers away from
-  the fixed point of the transform so that ignoring the transform changes the samples. Whether lines of equal color are perpendicular to the axis in user space or in
-  the bitmap: with the scale (2, 1), a diagonal axis and two bitmap points on one such line the two
-  readings differ. Whether circles become ellipses. Also a shear through `concatenate(_:)`, and a
-  CTM with a zero scale on one axis (`singular_scale` of BitmapContext paints nothing).
-- U29. Clips. A rectangle, an ellipse path, two disjoint rectangles and an empty clip, with both
-  options: the samples outside stay as they were. The colors inside are those of the same gradient
-  without a clip. A clip set before a later change of the CTM stays where it was.
-- U30. `setAlpha(_:)`: whether the global alpha multiplies the gradient's own. Opaque colors with 0.5,
-  and a gradient of alpha 1 to 0 with 0.5.
-- U31. Blending over an opaque, a translucent and an empty background in `normal` mode, with a ramp of alpha.
-  In `copy` mode: whether the ramp replaces the background, and whether the pixels beyond an
-  end that does not extend keep it or are cleared.
-- U32. The current path. Whether a path added before the drawing is still there afterwards (`isPathEmpty`, and a
-  `fillPath()` that follows), and whether it bounds the painted area (D13 says no).
-- U33. The fill color set before the drawing has no effect on the gradient, and is still the fill color after it.
-- U34. One gradient object drawn twice, linearly and then radially in separate contexts, gives what two
-  objects give (D7).
+- U28. Rotation, mirroring, nonuniform scale and shear transform the ramp
+  geometry in both drawing methods. Linear samples agree with projecting the
+  inverse-transformed pixel center onto the user-space axis, so equal-color
+  lines need not be perpendicular to the transformed axis in bitmap space.
+  Radial samples agree with transformed circles (ellipses under nonuniform
+  scale). A zero scale on one axis leaves every sample clear.
+  (`linear_scale`, `linear_rotation`, `linear_mirror`, `linear_shear`,
+  `linear_singular`, `radial_scale`, `radial_rotation`, `radial_mirror`,
+  `radial_shear`, `radial_singular`)
+- U29. Rectangle, ellipse and disjoint-rectangle clips restrict both gradient
+  methods to the clipped region. The sample colors within it agree with the
+  unclipped ramp, outside samples are clear, and an empty clip leaves all
+  samples clear. A clip set before a CTM change retains its device-space
+  position. (`linear_clip_*`, `radial_clip_*`)
+- U30. Global alpha 0.5 multiplies both the opaque and varying-alpha gradient's
+  own alpha and premultiplied color. (`global_alpha_opaque`,
+  `global_alpha_varying`, `alpha_interpolation_components`)
+- U31. Normal blending agrees with premultiplied source-over over opaque,
+  translucent and clear destinations. Copy blending replaces the drawn region
+  with the ramp even when its alpha is less than the background's, and
+  preserves the background beyond unextended ends.
+  (`blend_normal_*`, `blend_copy_*`)
+- U32. The current path does not restrict the gradient and remains available
+  afterwards: isPathEmpty is false and the subsequent fill follows the
+  original path. (`current_path`, `path_fill_after`)
+- U33. A preexisting fill color does not affect the gradient, and subsequent
+  filling uses that color. (`fill_color_preserved`)
+- U34. A gradient reused for linear and radial drawing in separate contexts
+  gives the same sample arrays as separately created gradients.
+  (`reuse_across_contexts`)
 
 ## Not probed
 
-Each is "Unspecified: confirm with a probe"; the inputs named would settle it.
+Each needs further oracle observation; the inputs named would settle it.
+
+- U7. The precise conversion for the implicit gradient space: compare nil
+  colorsSpace against explicit device RGB, sRGB and linear sRGB with neutral
+  and chromatic endpoints over a longer ramp.
+- U14. The headroom tone mapping curve: compare headrooms 1, 2 and 4 with
+  neutral and chromatic ramps, including extended components above 1.
+- U18. For both initializers with stops [0.25, 0.75] and no options, sample
+  t = 0.875 to confirm the nearest-color behavior at the upper end of D5.
+- U20. Coincident linear points: samples above and below the point at the
+  same x coordinate would help establish the degenerate boundary.
+- U27. Negative end radius: compare the concentric radii 24 to -8 with
+  24 to 8 and 24 to 0, sampling inside the inner disc and the annulus.
 
 - Pattern and indexed color spaces (D1: refused, but whether as `nil` is not told): their initializers
   have no entry yet. One call of each older initializer with each such space would settle it.
