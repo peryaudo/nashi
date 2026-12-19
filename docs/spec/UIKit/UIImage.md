@@ -137,9 +137,10 @@ Resizable images
   of the trailing caps.
 - D18. `tile` repeats the inner part, `stretch` scales it. [Z] The form without a mode tiles, except
   that a resizable part one pixel wide or high is stretched. [cap] For the simulator, the
-  source region used in cap drawing depends on the destination context scale, as shown by
-  U37 and U39. Even a one-pixel center can sample the neighboring band when the scales
-  differ. Zero insets tile the whole image in tile mode; explicit stretch mode stretches
+  source region used in unrotated cap drawing depends on the destination context scale,
+  as shown by U37 and the up-oriented cases of U39. Even a one-pixel center can sample
+  the neighboring band when the scales differ. Zero insets tile the whole image in tile
+  mode; explicit stretch mode stretches
   it (U36). In an undersized destination the leading caps retain their extent instead
   of dividing the available size proportionally (U38).
 - D19. `resizingMode` is `tile` by default, and `capInsets` is zero for an image not made resizable.
@@ -349,8 +350,10 @@ Resizable images
   are mapped because each cell is a solid color.
 - U39. `caps_transformed`: scale 2, right orientation, raw insets
   (16,24,32,40), size 96×112. Horizontal samples select stored cell 3
-  then 0, vertical samples cell 3 then 4. `caps_scaled_axes` uses the
-  same 224×192 bitmap of nine bands at image scales 1 and 2, a scale-1
+  then 0, with the change between x=152 and 231 at y=120. Vertical samples
+  select cell 3 then 4, with the change between y=120 and 202 at x=152.
+  `caps_scaled_axes` uses the same 224×192 bitmap of nine bands at image
+  scales 1 and 2, a scale-1
   renderer, and up, right and left orientations. Its central-axis samples
   select these stored cell indices (row-major from 0):
 
@@ -363,17 +366,33 @@ Resizable images
   | left, 1 | 1,4,4,7,7 | 5,4,4,4,3 |
   | left, 2 | 0,0,3,3,3,3 | 4,4,4,3,3,3,3 |
 
-  At scale 2 the unrotated axes never reach the last stored band despite
-  using the entire destination rectangle; the quarter turns similarly
-  sample only the first two stored bands on either axis. This supports a
-  source region measured in points multiplied by context scale, beginning
-  at the stored origin and oriented for drawing, rather than using the
-  full stored pixel dimensions regardless of context scale. For instance,
-  112×96 points at renderer scale 1 only reaches the first two bands of
-  the stored 224×192 pixels. This also accounts for the color changes
-  when the renderer and image scales differ in U37. The samples establish
-  band selection for the tested orientations and scales, without resolving
-  subpixel rounding or the precise within-band coordinate mapping.
+  For the unrotated scale-2 image the samples along both axes never reach
+  the last stored band despite using the entire destination rectangle.
+  This is consistent with measuring the source region in points multiplied
+  by context scale, beginning at the stored origin (112×96 pixels of
+  the 224×192 stored image at renderer scale 1). It also fits U37.
+
+  For the quarter turns, the adjacent samples of different colors bracket
+  the following changes at the indicated destination coordinates. The
+  horizontal samples are at y=136 and the vertical samples at x=128.
+
+  | Orientation, image scale | Horizontal x intervals (cells) | Vertical y intervals (cells) |
+  |---|---|---|
+  | right, 1 | 72–149 (7→4), 218–240 (4→1) | 24–116 (3→4), 180–232 (4→5) |
+  | right, 2 | 149–192 (3→0) | 160–181 (3→4) |
+  | left, 1 | 16–37 (1→4), 106–181 (4→7) | 40–88 (5→4), 218–248 (4→3) |
+  | left, 2 | 21–106 (0→3) | 88–156 (4→3) |
+
+  At scale 1, applying the insets directly to the displayed edges for
+  left orientation would put the last horizontal change at x=192,
+  whereas cell 7 is already sampled at x=181. This excludes that
+  displayed-edge rule. At scale 2, rotating the unrotated candidate source
+  region and stretching its width over the destination height gives a
+  right-oriented vertical transition at y=128, 88 or 75 for the tested
+  inset assignments, or y≈117 without caps. The measured interval
+  y=160–181 excludes each of those predictions. The source region and
+  the assignment of the insets to the stored axes for quarter turns
+  remain open (see Not probed).
 - U40. `caps_native_draw`: both point and rectangle forms at native size
   have the same sampled content. `caps_enlarged_draw`: the two rectangle
   overloads have matching samples for each mode, distinct from plain stretch.
@@ -449,6 +468,13 @@ No public golden for this area records a process ending.
 
 ## Not probed
 
+- U39: source region and inset assignment on stored axes for right and left
+  orientations remain open. Draw the same asymmetric band image at image scales
+  1 and 2 into the 256×272 destination with renderer scales 1 and 2,
+  varying one asymmetric inset at a time and sampling more interior points
+  along both axes, including the right-orientation vertical transition
+  between y=160 and 181 at renderer scale 1. Compare band transitions against
+  the unrotated and zero-cap stretch controls.
 - Within-band sampling in an undersized trailing cap (U38) and subpixel rounding of
   cap boundaries (U39) remain outside the interior band observations. A trailing cap
   with distinct interior stripes in the same 96×80 destination would distinguish
