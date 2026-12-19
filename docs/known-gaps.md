@@ -773,8 +773,8 @@ The color types and enumerations now use C declarations and Swift extensions
 extensions of CF classes but accepts the initializer in an extension constrained
 to the imported class on its existing `Hashable` conformance, assigning `self`
 as in Foundation's `SharedInstanceInitializable`. Named spaces use one immutable
-object per supported name. The public target judge reports 240/333 PASS
-(93 FAIL), including both declared color-class reflection probes and all eight
+object per supported name. The public target judge reports 242/335 PASS
+(93 FAIL), including both declared color-class reflection probes and all ten
 named-space identity probes. The reference and dynamic reflected-name gaps remain:
 
 | Probe | The oracle records | The target gives and why |
@@ -794,7 +794,8 @@ spaces of M6 take them up (ADR-0251, amendment of 2026-12-19). The public judge 
 mixed-matrix and linear-decoding correction reported 228/327 PASS (99 FAIL). After the
 enum import the judge reported 230/327 PASS (97 FAIL). After the class import and
 shared-name initializer the judge reported 236/327 PASS (91 FAIL). With the six
-additional identity and instance-reflection probes it reports 240/333 PASS (93 FAIL):
+additional identity and instance-reflection probes it reported 240/333 PASS (93 FAIL).
+With the two device factory identity probes it reports 242/335 PASS (93 FAIL):
 the three reflection probes above and the 90 conversion probes, which are of these kinds:
 
 | Kind | The oracle records | The target gives | Arithmetic tried |

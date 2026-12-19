@@ -474,13 +474,14 @@ page or Apple open source read for this memo gives the arithmetic.
   probes remain failing on the reflected-name exception until CoreFoundation's
   object representation is implemented.
 
-## Additional observations awaiting oracle answers
+## Device name lookup identity (U11)
 
-- U11: `space_identity_device_rgb` and `space_identity_device_gray` record
-  whether both lookups of the corresponding device name succeed, their identity
-  with each other and their identity with the space returned by the device
-  creation function. The existing space descriptor goldens give the device
-  names, and `space_device_name_lookup` records equality with the original space.
+`space_identity_device_rgb` and `space_identity_device_gray` both accept the
+corresponding device name on two separate lookups. Each golden records identity
+between the lookups and identity with the space returned by its device creation
+function. This confirms that the device factories and named lookup use the same
+shared objects, as the implementation already does. Both new probes pass; the public
+judge reports 242/335 PASS (93 FAIL), with the remaining failures unchanged.
 
 ## Not probed
 
