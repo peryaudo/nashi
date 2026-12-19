@@ -1,0 +1,87 @@
+// SPDX-License-Identifier: Apache-2.0
+import UIKit
+import CoreGraphics
+import QuartzCore
+import ProbeKit
+
+@MainActor
+private final class DrawingView: UIView {
+    var calls: [[CGFloat]] = []
+    var contexts: [[CGFloat]] = []
+    var paint: ((DrawingView, CGContext) -> Void)?
+    var invalidateOnce = false
+
+    override func draw(_ rect: CGRect) {
+        calls.append([rect.origin.x, rect.origin.y, rect.size.width, rect.size.height])
+        guard let c = UIGraphicsGetCurrentContext() else { return }
+        let t = c.ctm
+        let clip = c.boundingBoxOfClipPath
+        contexts.append([t.a, t.b, t.c, t.d, t.tx, t.ty,
+                         clip.origin.x, clip.origin.y, clip.size.width, clip.size.height,
+                         CGFloat(c.width), CGFloat(c.height), CGFloat(c.bitsPerPixel)])
+        if invalidateOnce && calls.count == 1 { setNeedsDisplay() }
+        if let paint {
+            paint(self, c)
+        } else {
+            c.setFillColor(UIColor(red: 0.8, green: 0.2, blue: 0.4, alpha: 1).cgColor)
+            c.fill(bounds)
+        }
+    }
+}
+
+@MainActor
+private func drawingView(_ frame: CGRect = CGRect(x: 0, y: 0, width: 60, height: 40)) -> DrawingView {
+    let v = DrawingView(frame: frame)
+    v.contentMode = .scaleToFill
+    v.isOpaque = false
+    v.backgroundColor = nil
+    v.contentScaleFactor = 1
+    v.clearsContextBeforeDrawing = true
+    return v
+}
+
+@MainActor
+func probe_UIKit_DrawRect_repaint_pattern_true_false(_ r: Recorder) {
+    let v = drawingView()
+    let parent = UIView(frame: CGRect(x: 0, y: 0, width: 100, height: 80))
+    parent.backgroundColor = UIColor(red: 0.2, green: 0.7, blue: 0.3, alpha: 1)
+    v.frame.origin = CGPoint(x: 10, y: 10)
+    parent.addSubview(v)
+    v.isOpaque = false
+    v.clearsContextBeforeDrawing = true
+    v.paint = { _, c in
+        let patches: [(CGRect, UIColor)] = [
+            (CGRect(x: 0, y: 0, width: 23, height: 18), .red),
+            (CGRect(x: 23, y: 0, width: 37, height: 18), .blue),
+            (CGRect(x: 0, y: 18, width: 34, height: 22), .yellow),
+            (CGRect(x: 34, y: 18, width: 26, height: 22), .purple)
+        ]
+        for (rect, color) in patches {
+            c.setFillColor(color.cgColor)
+            c.fill(rect)
+        }
+    }
+    let points = [
+        CGPoint(x: 20, y: 18),
+        CGPoint(x: 54, y: 18),
+        CGPoint(x: 26, y: 40),
+        CGPoint(x: 67, y: 39),
+        CGPoint(x: 55, y: 39),
+        CGPoint(x: 80, y: 60)
+    ]
+    v.layer.displayIfNeeded()
+    r.record("first", v.calls)
+    r.samples("beforeRGBA", parent, size: parent.bounds.size, points: points)
+    r.record("beforeInvalidation", v.calls)
+    v.paint = { _, c in
+        c.setFillColor(UIColor(red: 0.1, green: 0.2, blue: 0.9, alpha: 1).cgColor)
+        c.fill(CGRect(x: 36, y: 22, width: 18, height: 14))
+    }
+    v.setNeedsDisplay()
+    r.record("marked", v.layer.needsDisplay())
+    v.layer.displayIfNeeded()
+    r.record("calls", v.calls)
+    r.record("contexts", v.contexts)
+    r.samples("rgba", parent, size: parent.bounds.size, points: points)
+    r.record("afterRender", v.calls)
+}

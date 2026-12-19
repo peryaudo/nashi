@@ -287,11 +287,23 @@ D12 and D13 expressly permit unpredictable results in these cases.
   `repaint_smaller_true_true` and `repaint_smaller_false_true` they retain
   the first magenta fill, and in `repaint_smaller_false_false` they are blue.
   The last observation differs from simply retaining the previous bitmap
-  outside the second square. See the exact sampled points in those public probes.
+  outside the second square. These answers describe a uniform first drawing
+  and a second fill at the origin. Whether the behavior depends on the first
+  content or the position of the second fill is still open. The
+  `repaint_pattern_*` probes sample all four original patches, the interior
+  of an offset second fill, and the parent before and after the repaint, for
+  all four opacity and clearing combinations. The
+  `repaint_uniform_offset_false_false` control keeps the original uniform first drawing and uses
+  the same offset second fill and sample points as the pattern probes.
+  Their retention results await the oracle.
 - Q38. With clearing false the empty partial redraw retains the first magenta
   fill everywhere sampled; with clearing true all sampled points show parent
   green, and render adds a third call after the two display calls
-  (`partial_empty_false`, `partial_empty_true`).
+  (`partial_empty_false`, `partial_empty_true`). These answers cover a
+  uniform first drawing. The `partial_empty_pattern_*` probes measure
+  retention separately inside and outside the invalid rectangle in each of
+  the four original patches, for both opacity and clearing settings, before
+  and after the empty draw. Their results await the oracle.
 - Q39. Changing the background marks and draws a second time; the blue square
   is surrounded by the replacement yellow background (`background_replacement`,
   `mutation_background`).
