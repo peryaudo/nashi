@@ -30,6 +30,8 @@ FIXED = [
     (op("rectContains", [1, 2, 3, 4, 1, 2, 3, 4, 4, 6]), [True, False]),
     (op("rectIntersection", [0, 0, 4, 4, 2, 2, 4, 4]), [[2, 2, 2, 2], True]),
     (op("transformInvert", [2, 0, 0, 4, 2, 4]), [0.5, 0, 0, 0.25, -1, -1]),
+    # Oracle: CoreGraphics/CGAffineTransform/component_composition_7.
+    (op("transformComponents", [2, 3, 0, 0, 10, 20]), [2, 0, 0, 3, 10, 20]),
     (op("integerConstruct", [-3, 0, 7, -2]), [[-3, 0], [-3, 0], [-3, 0], [-3, 0, 7, -2]]),
     (op("pointApply", [1e-150, 0, 1, 0, 0, 1, 0, 0]), [[1.636695, -499], 0]),
 ]

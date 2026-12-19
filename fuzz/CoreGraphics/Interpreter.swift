@@ -164,8 +164,9 @@ private func evaluate(_ operation: GeometryOperation, _ v: [CGFloat]) -> Any {
     case .transformScale: return transform(t(0).scaledBy(x: v[6], y: v[7]))
     case .transformTranslate: return transform(t(0).translatedBy(x: v[6], y: v[7]))
     case .transformComponents:
-        let c = CGAffineTransformComponents(scale: s(0), horizontalShear: v[2], rotation: v[3],
-                                            translation: CGVector(dx: v[4], dy: v[5]))
+        // Geometry's transform memo U2 establishes the unambiguous defaulted initializer.
+        var c = CGAffineTransformComponents(scale: s(0), horizontalShear: v[2], rotation: v[3])
+        c.translation = CGVector(dx: v[4], dy: v[5])
         return transform(CGAffineTransform(c))
     case .transformDecompose:
         let c = t(0).decomposed()
