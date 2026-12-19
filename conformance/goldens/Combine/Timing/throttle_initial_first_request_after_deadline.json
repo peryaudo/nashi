@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Timing/throttle_initial_first_request_after_deadline",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["up gets subscriber", "up hands over 0", "down gets subscription at 1000", "up subscription 0 request unlimited", "up handed over 0", "up sends 1", "up gets back max 0", "-- advanced to 1000", "-- initial arrival: calls 0, stored 0, cancels 0, now 1000, now reads 3, tolerance reads 0", "-- advanced to 1051", "-- deadline reached: calls 0, stored 0, cancels 0, now 1051, now reads 3, tolerance reads 0", "down requests max 1", "clock #0 schedule options nil at now 1051", "down request returned", "-- requested: calls 1, stored 1, cancels 0, now 1051, now reads 4, tolerance reads 0", "clock runs #0 due 1051 at now 1051", "down gets 1 at 1051", "down returns max 0", "clock ran #0", "-- advanced to 2000", "-- end: calls 1, stored 0, cancels 0, now 2000, now reads 5, tolerance reads 0"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "97bb574add3d361dd4d84b6f38a813ecb74f8219093e9ca6ea3d8809eb73f68f"
+}
