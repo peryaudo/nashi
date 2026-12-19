@@ -335,10 +335,7 @@ open class UIView: UIResponder, @preconcurrency NSCoding {
         get { nashiUnimplemented("UIView.autoresizesSubviews") }
         set { nashiUnimplemented("UIView.autoresizesSubviews") }
     }
-    open var autoresizingMask: UIView.AutoresizingMask {
-        get { nashiUnimplemented("UIView.autoresizingMask") }
-        set { nashiUnimplemented("UIView.autoresizingMask") }
-    }
+    open var autoresizingMask: UIView.AutoresizingMask = []
     // Default without constraints: https://developer.apple.com/documentation/uikit/uiview/layoutsubviews()
     open func layoutSubviews() {}
     // docs/spec/UIKit/UIView.md, default_layout_constants.
@@ -546,18 +543,102 @@ open class UIView: UIResponder, @preconcurrency NSCoding {
 @MainActor
 @objc(UIWindow)
 open class UIWindow: UIView {
+    private static weak var keyWindow: UIWindow?
+    private var controller: UIViewController?
+    private var presentedController: UIViewController?
+    private var presentationContainer: UIView?
+    private var contentContainer: UIView?
+    private var appearancePending = false
+
+    public convenience init() { self.init(frame: UIScreen.main.bounds) }
+
     open var rootViewController: UIViewController? {
-        get { nashiUnimplemented("UIWindow.rootViewController") }
-        set { nashiUnimplemented("UIWindow.rootViewController") }
+        get { controller }
+        set {
+            guard controller !== newValue else { return }
+            presentedController?.viewIfLoaded?.removeFromSuperview()
+            presentedController = nil
+            appearancePending = false
+            controller = newValue
+            if !isHidden { presentRoot() }
+        }
     }
-    open var screen: UIScreen {
-        get { nashiUnimplemented("UIWindow.screen") }
-        set { nashiUnimplemented("UIWindow.screen") }
+    open var screen: UIScreen = .main
+    open var isKeyWindow: Bool { Self.keyWindow === self }
+    open var canBecomeKey: Bool { true }
+    open override var isHidden: Bool {
+        get { super.isHidden }
+        set {
+            let changed = super.isHidden != newValue
+            super.isHidden = newValue
+            guard changed else { return }
+            if newValue {
+                if isKeyWindow {
+                    Self.keyWindow = nil
+                    resignKey()
+                }
+            } else {
+                presentRoot()
+            }
+        }
     }
-    open var isKeyWindow: Bool { nashiUnimplemented("UIWindow.isKeyWindow") }
-    open var canBecomeKey: Bool { nashiUnimplemented("UIWindow.canBecomeKey") }
-    open func makeKeyAndVisible() { nashiUnimplemented("UIWindow.makeKeyAndVisible()") }
-    open func makeKey() { nashiUnimplemented("UIWindow.makeKey()") }
-    open func becomeKey() { nashiUnimplemented("UIWindow.becomeKey()") }
-    open func resignKey() { nashiUnimplemented("UIWindow.resignKey()") }
+    open func makeKeyAndVisible() {
+        makeKey()
+        isHidden = false
+    }
+    open func makeKey() {
+        guard canBecomeKey, !isKeyWindow else { return }
+        let previous = Self.keyWindow
+        Self.keyWindow = self
+        previous?.resignKey()
+        becomeKey()
+    }
+    open func becomeKey() {}
+    open func resignKey() {}
+
+    // Q12: the hierarchy contains two intermediate containers.
+    private func presentRoot() {
+        guard let controller, presentedController !== controller else { return }
+        presentedController = controller
+        guard let view = controller.view else { return }
+        let outer = presentationContainer ?? WindowPresentationView(frame: bounds)
+        let inner = contentContainer ?? WindowPresentationView(frame: outer.bounds)
+        presentationContainer = outer
+        contentContainer = inner
+        outer.removeFromSuperview()
+        if inner.superview == nil { outer.addSubview(inner) }
+        inner.addSubview(view)
+        resizeRoot()
+        appearancePending = true
+        controller.viewWillAppear(false)
+        guard presentedController === controller else { return }
+        addSubview(outer)
+        RunLoop.main.perform { [weak self, weak controller] in
+            MainActor.assumeIsolated {
+                guard let self, let controller, self.presentedController === controller else { return }
+                self.finishAppearance()
+            }
+        }
+    }
+    private func resizeRoot() {
+        presentationContainer?.frame = bounds
+        contentContainer?.frame = presentationContainer?.bounds ?? bounds
+        presentedController?.viewIfLoaded?.frame = contentContainer?.bounds ?? bounds
+    }
+    private func finishAppearance() {
+        guard appearancePending, !isHidden, let controller = presentedController else { return }
+        appearancePending = false
+        controller.viewIsAppearing(false)
+        controller.viewWillLayoutSubviews()
+        super.layoutIfNeeded()
+        controller.viewDidLayoutSubviews()
+        controller.viewDidAppear(false)
+    }
+    open override func layoutSubviews() {
+        super.layoutSubviews()
+        resizeRoot()
+    }
 }
+
+@MainActor
+private final class WindowPresentationView: UIView {}

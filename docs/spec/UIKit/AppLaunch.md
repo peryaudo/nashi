@@ -4,7 +4,7 @@
 Spec memo for the start of a minimal app that has no scenes: the entry point, the application object and
 its delegate, the main screen, a window with a root view controller, and the loading and sizing of that
 controller's view (PROMPT.md §7.6 step 2). Statements under "Documented behavior" are own-words summaries
-of the cited pages. The oracle has not run for this area; nothing below is an oracle answer.
+of the cited pages. The public probe goldens record the answers listed below. Standalone launch evidence remains pending.
 
 ## Sources
 
@@ -215,6 +215,48 @@ View controller, in no window
 - Q26. `UIViewController()` and `init(nibName: nil, bundle: nil)`: the same values, and which of the two initializers of a subclass
   that overrides both are called by `UIViewController()`.
 
+## Public oracle observations
+
+The following answers are from the public goldens in `conformance/goldens/UIKit/AppLaunch`.
+
+- Q1–Q2: `screen_metrics` gives portrait bounds (0, 0, 402, 874), scale 3,
+  native bounds (0, 0, 1206, 2622) and native scale 3. `screen_identity` confirms singleton identity and the window's screen.
+- Q3: `state_raw_values` gives 0, 1 and 2, and preserves -1 and 3 as raw values.
+- Q5: `application_identity` gives a singleton with a delegate and Objective-C class UIApplication.
+  `application_reflected_class` records UIApplication as the reflected class.
+- Q6–Q7: `launch_key_strings` confirms unchanged strings including empty, equality, hashing and lookup;
+  `launch_key_bridge` confirms dictionary round trip. `launch_notification_names` gives
+  UIApplicationDidFinishLaunchingNotification and UIApplicationDidBecomeActiveNotification.
+- Q10–Q11: `window_default`, `window_full_screen`, `window_offset_frame` show the default frame is the
+  screen, explicit frames are retained, windows begin hidden, non-key, eligible and rootless.
+  `root_assignment_hidden` shows hidden assignment neither loads nor attaches the root.
+- Q12: `root_key_hierarchy` and `root_visible_hierarchy` show one window child, then another intermediate
+  view, then the root view, attached in both cases. Only the first window is key.
+- Q13–Q14: `root_default_frame`, `root_custom_frame`, `root_zero_frame` show the root's initial frame
+  is preserved until showing, then fills the window and follows its resized dimensions.
+  `default_view_properties` gives the screen frame, flexible width and height (18), and nil background.
+- Q15–Q16: `appearance_key`, `appearance_visible`, `appearance_repeat_key`,
+  `appearance_visible_then_key` show synchronous load, didLoad, willAppear, followed at a run-loop
+  turn by isAppearing, willLayout, didLayout, didAppear. The frame already fills the window and
+  the view has a superview in willAppear but has no window until later. All appearance arguments
+  are false. Repeated key requests do not repeat callbacks.
+- Q17–Q18: `root_reassign`, `root_remove`, `root_replace`, `root_replacement_order` show same-root
+  assignment preserves the hierarchy, removing or replacing detaches the old root before loading
+  the replacement, and the window retains one child even after removal. Contrary to D17,
+  `root_removes_hidden_subview` and `root_removes_visible_subview` show existing ordinary subviews remain.
+- Q19: `key_transfer` shows the new key state is installed before resign and become callbacks,
+  in that order, and hiding the key window resigns it. `key_hidden_window` confirms hidden windows
+  can become key. `key_ineligible_window` confirms ineligible windows can show without becoming key.
+- Q20–Q21: `first_view_read`, `inspect_unloaded_view`, `load_if_needed_twice` confirm lazy loading
+  happens once and inspection does not load.
+- Q22–Q24: `assign_unloaded_view` and `direct_load_view` show assignment and direct load do not
+  call didLoad, including on later access, contrary to the general wording of D25.
+  `clear_loaded_view` shows a nil assignment permits a fresh lazy load and didLoad.
+- Q25: `recursive_view_read` shows two load calls in a bounded nested access; `load_without_assignment`
+  shows a nil result, still unloaded, with load and didLoad called.
+- Q26: `controller_initializers` shows both initializers call the subclass designated initializer
+  once and produce an initially unloaded controller with a screen-sized view upon access.
+
 ## Advice to the probe author
 
 - The probe host `oracle/OracleHost` is itself a sceneless app: its Info.plist has no scene manifest, and probes start
@@ -241,6 +283,10 @@ View controller, in no window
 - A principal class that is also the delegate (D3): an app-tree app that names one subclass of `UIApplication` for both.
 - A delegate or principal class name that does not exist: the same app with such a name; it may end the process.
 - Rotation, other devices, a second screen, and assigning `screen`.
+- A window hidden and shown again after its root appeared, or hidden before the deferred appearance
+  callbacks. Record the appearance log and hierarchy after each visibility transition.
+- Replacing the controller from inside its own load or appearance callback, and changing a loaded
+  root's view while it is installed. Record the final hierarchy and callback order.
 - `init(coder:)` and `encode(with:)` of a view controller: archiving a plain controller and reading it back.
 
 ## Probe coverage

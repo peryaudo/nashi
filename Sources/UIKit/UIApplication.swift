@@ -10,36 +10,81 @@ public func UIApplicationMain(
     _ principalClassName: String?,
     _ delegateClassName: String?
 ) -> Int32 {
-    nashiUnimplemented("UIApplicationMain(_:_:_:_:)")
+    MainActor.assumeIsolated {
+        let principal: UIApplication.Type
+        if let principalClassName {
+            guard let type = NSClassFromString(principalClassName) as? UIApplication.Type else {
+                preconditionFailure("Invalid application class")
+            }
+            principal = type
+        } else {
+            principal = UIApplication.self
+        }
+        guard let delegateClassName,
+              let delegateType = NSClassFromString(delegateClassName) as? NSObject.Type else {
+            nashiUnimplemented("UIApplicationMain(_:_:_:_:)")
+        }
+        let application = (principal as NSObject.Type).init() as! UIApplication
+        UIApplication.instance = application
+        let object = delegateType == principal ? application : delegateType.init()
+        guard let delegate = object as? UIApplicationDelegate else {
+            preconditionFailure("Invalid application delegate")
+        }
+        application.launch(delegate)
+    }
 }
 
 @MainActor
 @objc(UIApplication)
 open class UIApplication: UIResponder {
-    public enum State: Int, Sendable {
-        case active
-        case inactive
-        case background
+    @frozen public struct State: RawRepresentable, Hashable, Sendable, BitwiseCopyable {
+        public let rawValue: Int
+        public init?(rawValue: Int) { self.rawValue = rawValue }
+
+        public static let active = Self(rawValue: 0)!
+        public static let inactive = Self(rawValue: 1)!
+        public static let background = Self(rawValue: 2)!
     }
 
     public struct LaunchOptionsKey: Hashable, RawRepresentable, Sendable {
-        public init(rawValue: String) { nashiUnimplemented("UIApplication.LaunchOptionsKey.init(rawValue:)") }
-        public var rawValue: String { nashiUnimplemented("UIApplication.LaunchOptionsKey.rawValue") }
+        public init(rawValue: String) { self.rawValue = rawValue }
+        public let rawValue: String
     }
 
-    open class var shared: UIApplication { nashiUnimplemented("UIApplication.shared") }
-    open var delegate: (any UIApplicationDelegate)? {
-        get { nashiUnimplemented("UIApplication.delegate") }
-        set { nashiUnimplemented("UIApplication.delegate") }
-    }
-    open var applicationState: UIApplication.State { nashiUnimplemented("UIApplication.applicationState") }
+    fileprivate static var instance = UIApplication()
+    private var retainedDelegate: (any UIApplicationDelegate)?
+    private var state: State = .inactive
+
+    open class var shared: UIApplication { instance }
+    open unowned(unsafe) var delegate: (any UIApplicationDelegate)?
+    open var applicationState: UIApplication.State { state }
 
     nonisolated open class var didFinishLaunchingNotification: NSNotification.Name {
-        nashiUnimplemented("UIApplication.didFinishLaunchingNotification")
+        NSNotification.Name(rawValue: "UIApplicationDidFinishLaunchingNotification")
     }
     nonisolated open class var didBecomeActiveNotification: NSNotification.Name {
-        nashiUnimplemented("UIApplication.didBecomeActiveNotification")
+        NSNotification.Name(rawValue: "UIApplicationDidBecomeActiveNotification")
     }
+
+    // Documented sequence D6–D12, docs/spec/UIKit/AppLaunch.md.
+    fileprivate func launch(_ delegate: any UIApplicationDelegate) -> Never {
+        retainedDelegate = delegate
+        self.delegate = delegate
+        _ = delegate.application?(self, willFinishLaunchingWithOptions: nil)
+        _ = delegate.application?(self, didFinishLaunchingWithOptions: nil)
+        NotificationCenter.default.post(name: Self.didFinishLaunchingNotification, object: self)
+        RunLoop.main.perform { [self] in
+            MainActor.assumeIsolated {
+                state = .active
+                delegate.applicationDidBecomeActive?(self)
+                NotificationCenter.default.post(name: Self.didBecomeActiveNotification, object: self)
+            }
+        }
+        let port = Port()
+        RunLoop.main.add(port, forMode: .default)
+        while true { RunLoop.main.run() }
+    }
+
 }
 
 /// The launch options dictionary of the delegate's `@objc` methods needs a key that bridges.
@@ -47,20 +92,21 @@ extension UIApplication.LaunchOptionsKey: _ObjectiveCBridgeable {
     public typealias _ObjectiveCType = NSString
 
     public func _bridgeToObjectiveC() -> NSString {
-        nashiUnimplemented("UIApplication.LaunchOptionsKey._bridgeToObjectiveC()")
+        rawValue as NSString
     }
 
     public static func _forceBridgeFromObjectiveC(_ source: NSString, result: inout UIApplication.LaunchOptionsKey?) {
-        nashiUnimplemented("UIApplication.LaunchOptionsKey._forceBridgeFromObjectiveC(_:result:)")
+        result = Self(rawValue: source as String)
     }
 
     @discardableResult
     public static func _conditionallyBridgeFromObjectiveC(_ source: NSString, result: inout UIApplication.LaunchOptionsKey?) -> Bool {
-        nashiUnimplemented("UIApplication.LaunchOptionsKey._conditionallyBridgeFromObjectiveC(_:result:)")
+        result = Self(rawValue: source as String)
+        return true
     }
 
     public static func _unconditionallyBridgeFromObjectiveC(_ source: NSString?) -> UIApplication.LaunchOptionsKey {
-        nashiUnimplemented("UIApplication.LaunchOptionsKey._unconditionallyBridgeFromObjectiveC(_:)")
+        Self(rawValue: source.map { $0 as String } ?? "")
     }
 }
 
@@ -81,5 +127,7 @@ public protocol UIApplicationDelegate: NSObjectProtocol {
 
 extension UIApplicationDelegate {
     @MainActor @preconcurrency
-    public static func main() { nashiUnimplemented("UIApplicationDelegate.main()") }
+    public static func main() {
+        _ = UIApplicationMain(CommandLine.argc, CommandLine.unsafeArgv, nil, NSStringFromClass(Self.self))
+    }
 }

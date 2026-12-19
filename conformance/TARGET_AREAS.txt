@@ -100,3 +100,4 @@ QuartzCore/LayerRender
 UIKit/UIView
 CoreGraphics/EdgeCoverage
 UIKit/SolidColorViews
+UIKit/AppLaunch

@@ -38,3 +38,18 @@ cannot be observed yet.
 
 The order of the launch callbacks cannot be recorded by a probe, since the probe host is already launched. It needs the app-tree request,
 whose result is no golden. The memo lists the questions (Q4, Q8, Q9).
+
+## Public probe gaps
+
+- `application_reflected_class` records UIApplication on the oracle, while Nashi's Swift class
+  reflects as UIKit.UIApplication (its Objective-C name is UIApplication).
+
+## Probe support work
+
+The target conform run reported crashes from recording CoreGraphics rectangles directly in
+`appearance_key`, `appearance_repeat_key`, `appearance_visible`, `appearance_visible_then_key`,
+`controller_initializers`, `default_view_properties`, `root_custom_frame`, `root_default_frame`,
+`root_zero_frame`, `screen_metrics`, `window_default`, `window_full_screen`, and
+`window_offset_frame`. These need the explicit numeric rectangle components used by the UIView
+probes. `application_identity` also requires the target host to run with an actual application
+delegate, as the oracle host does.
