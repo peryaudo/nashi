@@ -35,9 +35,11 @@ What this memo says of bitmap contexts, clips, transforms and blending comes fro
 ## Scope
 
 The entries of `api-docs/CoreGraphics.json` with `"area": "CoreGraphics/Gradients"`: `CGGradient`
-with all the members its page lists, `CGGradientDrawingOptions` with all of its members, and
-`CGContext.drawLinearGradient(_:start:end:options:)` and
-`CGContext.drawRadialGradient(_:startCenter:startRadius:endCenter:endRadius:options:)`.
+with all the members its page lists and `CGGradientDrawingOptions` with all of its members. The
+behavior of `CGContext.drawLinearGradient(_:start:end:options:)` and
+`CGContext.drawRadialGradient(_:startCenter:startRadius:endCenter:endRadius:options:)` is specified
+here too; their entries are in `CoreGraphics/CGContext` ([CGContext.md](CGContext.md)) and name the
+compile probes written here.
 
 - `CGShading`, `CGFunction` and `drawShading(_:)` belong to `CoreGraphics/Shading`.
 - The C functions `CGGradientRetain` and `CGGradientRelease`, which [G] refers to, have no Swift

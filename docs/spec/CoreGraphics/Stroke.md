@@ -39,15 +39,17 @@ Fetched 2026-12-18 from developer.apple.com (the JSON form of each reference pag
 
 ## Scope
 
-The 49 entries of `api-docs/CoreGraphics.json` with `"area": "CoreGraphics/Stroke"`: fourteen
-methods of `CGContext` and the enumerations `CGLineCap`, `CGLineJoin` and `CGPathDrawingMode`, whole.
+The 35 entries of `api-docs/CoreGraphics.json` with `"area": "CoreGraphics/Stroke"`, which are the
+enumerations `CGLineCap`, `CGLineJoin` and `CGPathDrawingMode`, whole, and the behavior of fourteen
+methods of `CGContext`. The entries of those methods are in `CoreGraphics/CGContext`
+([CGContext.md](CGContext.md)) and name the compile probes written here.
 
 - `CGContext` itself, path building, filling, the fill color, `setAlpha(_:)`, the state stack, the
   CTM and the clip belong to `CoreGraphics/BitmapContext`; the probes use them without this area
   listing them. `CGColor` belongs to `CoreGraphics/CGColor`.
 - Pixels on the antialiased edge of a stroke are not recorded. `CoreGraphics/EdgeCoverage` covers
   the edges of fills only.
-- Left without an entry though they have pages, and listed in `docs/known-gaps.md`:
+- Not covered here, with their entries in `CoreGraphics/CGContext`:
   `setStrokeColor(_:)` taking a pointer to components [comp], `setStrokeColorSpace(_:)`,
   `setStrokeColor(cyan:magenta:yellow:black:alpha:)`, `replacePathWithStrokedPath()` [repl] and
   `setFlatness(_:)`. `setStrokePattern(_:colorComponents:)` belongs to `CoreGraphics/Patterns`;
@@ -375,7 +377,7 @@ The inputs named below would settle the remaining questions.
 
 ## Probe coverage
 
-The compile probes match every `compileProbe` entry in `api-docs/CoreGraphics.json`.
+The compile probes match every `compileProbe` in `api-docs/CoreGraphics.json` that names this area.
 Public behavior probes use the `uNN_` prefix corresponding to U1–U43 above:
 
 | Items | Public observations |

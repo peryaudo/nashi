@@ -46,10 +46,11 @@ Fetched 2026-12-18, one page at a time (for the reference pages, their DocC data
 
 ## Scope
 
-`api-docs/CoreGraphics.json` gets two entries here: `CGContext.setShouldAntialias(_:)` and
-`CGContext.setAllowsAntialiasing(_:)`. The class `CGContext`, `CGPath` and every other member the
-probes call are entered by `CoreGraphics/BitmapContext` and the color, geometry and transform
-areas; this memo cites their pages only for what the bitmaps rest on.
+No entry of `api-docs/CoreGraphics.json` has this area. Those of `CGContext.setShouldAntialias(_:)`
+and `CGContext.setAllowsAntialiasing(_:)`, whose compile probes are here, are in
+`CoreGraphics/CGContext` with the class and its other members; those of `CGPath` are in
+`CoreGraphics/CGPath`, and the rest in the color, geometry and transform areas. This memo
+cites their pages only for what the bitmaps rest on.
 
 This is a baseline area: nothing is declared under `Sources/` by this item.
 On 2026-12-18, `make conform FILTER=CoreGraphics/EdgeCoverage` reported

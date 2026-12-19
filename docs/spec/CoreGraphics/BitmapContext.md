@@ -47,14 +47,17 @@ Fetched 2026-12-18 from developer.apple.com (the JSON form of each reference pag
 
 ## Scope
 
-The entries of `api-docs/CoreGraphics.json` with `"area": "CoreGraphics/BitmapContext"`: the types
-`CGContext`, `CGPath`, `CGMutablePath`, `CGPathFillRule`, `CGBlendMode`, `CGImageAlphaInfo` and
-`CGBitmapInfo`, and the members the tags above name.
+The behavior of the types `CGContext`, `CGPath`, `CGMutablePath`, `CGPathFillRule`, `CGBlendMode`,
+`CGImageAlphaInfo` and `CGBitmapInfo` as far as the tags above name their members. Of their entries
+in `api-docs/CoreGraphics.json` only those of `CGPathFillRule` have this area.
 
-- Every type but `CGPathFillRule` and `CGBlendMode` is transcribed only as far as this area needs
-  it, so its entry carries `"membersTranscribed": false`. The other blend modes and transparency
-  layers belong to `CoreGraphics/BlendModes`. Stroking, curves and arcs, gradients, shadows,
-  images, text, PDF, masks and the path queries belong to later areas.
+- The entries of `CGContext` and its members are in `CoreGraphics/CGContext`
+  ([CGContext.md](CGContext.md)), those of the two path types in `CoreGraphics/CGPath`, those of
+  `CGBlendMode` in `CoreGraphics/BlendModes`, and those of `CGImageAlphaInfo` and `CGBitmapInfo` in
+  `CoreGraphics/CGImage`. Their compile probes written here stay here, and the entries name them.
+- The other blend modes and transparency layers are specified in `CoreGraphics/BlendModes`.
+  Stroking, curves and arcs, gradients, shadows, images, text, PDF, masks and the path queries
+  belong to other areas.
 - `CGColor`, `CGColorSpace` and `CGColorSpaceCreateDeviceRGB()` belong to `CoreGraphics/CGColor`;
   `CGAffineTransform` to `CoreGraphics/CGAffineTransform`; `CGRect` and `CGPoint` to
   `CoreGraphics/Geometry`. The probes use them without this area listing them.
@@ -65,10 +68,11 @@ The entries of `api-docs/CoreGraphics.json` with `"area": "CoreGraphics/BitmapCo
 `UInt32` and a non-optional color space, and is deprecated from iOS 27.3. [new] takes a
 `CGBitmapInfo` and an optional color space; it states iOS 2.0, but it is the replacement that came
 with that deprecation, so the pinned Xcode 26.3 (`oracle/ORACLE_ENV.json`) is not expected to
-declare it. Only [old] has an entry, and every probe calls it, passing
-`CGImageAlphaInfo.premultipliedLast.rawValue`. [new] is recorded in `docs/known-gaps.md`.
+declare it. Every probe here calls [old], passing
+`CGImageAlphaInfo.premultipliedLast.rawValue`. Both have entries in `CoreGraphics/CGContext`, whose
+memo asks whether the pinned SDK declares [new] ([CGContext.md](CGContext.md), U1).
 
-**Compile probes.** Each entry names its probe in `compileProbe`. The conformances to
+**Compile probes.** Each entry transcribed for this memo names its probe in `compileProbe`. The conformances to
 `CaseIterable`, `CustomDebugStringConvertible` and `CustomReflectable` have a probe each, apart from
 the grouped `compile_conformances_<Type>`, because the pages do not say since when they hold and the
 pinned SDK might have lacked them. The oracle recorded `compiles: true` for all four separate

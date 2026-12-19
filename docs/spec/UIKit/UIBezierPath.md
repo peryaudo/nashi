@@ -68,8 +68,8 @@ documented member and conformance, and the option set `UIRectCorner`, whole.
 
 - `init(CGPath:)` and `init(ovalInRect:)` have no entry: `docs/known-gaps/UIKit/UIBezierPath.md`.
 - `CGLineCap` and `CGLineJoin` belong to `CoreGraphics/Stroke`; `CGPath`, its elements and
-  `applyWithBlock(_:)` to `CoreGraphics/CGPath` and `CoreGraphics/BitmapContext`; `CGBlendMode` to
-  `CoreGraphics/BitmapContext`; the renderer and its format to `UIKit/UIGraphicsImageRenderer`;
+  `applyWithBlock(_:)` to `CoreGraphics/CGPath`; `CGBlendMode` to
+  `CoreGraphics/BlendModes`; the renderer and its format to `UIKit/UIGraphicsImageRenderer`;
   `UIColor` to `UIKit/UIColor`; `UIImage` to `UIKit/UIImage`. Probes use them without this area listing them.
 - Pixels on the edge of a shape are `CoreGraphics/EdgeCoverage`. What the other blend modes compute is
   `CoreGraphics/BlendModes`; here `fill(with:alpha:)` and `stroke(with:alpha:)` use `normal` and `copy`.

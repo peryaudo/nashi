@@ -1813,7 +1813,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/coregraphics/cgcontext/setshouldantialias(_:)",
-      "area": "CoreGraphics/EdgeCoverage",
+      "area": "CoreGraphics/CGContext",
       "compileProbe": "CoreGraphics/EdgeCoverage/compile_CGContext_setShouldAntialias"
     },
     {
@@ -1831,7 +1831,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/coregraphics/cgcontext/setallowsantialiasing(_:)",
-      "area": "CoreGraphics/EdgeCoverage",
+      "area": "CoreGraphics/CGContext",
       "compileProbe": "CoreGraphics/EdgeCoverage/compile_CGContext_setAllowsAntialiasing"
     },
     {
@@ -1841,9 +1841,9 @@
       "availability": {},
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/coregraphics/cgcontext",
-      "area": "CoreGraphics/BitmapContext",
+      "area": "CoreGraphics/CGContext",
       "compileProbe": "CoreGraphics/BitmapContext/compile_type_CGContext",
-      "membersTranscribed": false
+      "membersTranscribed": true
     },
     {
       "name": "CGContext:Equatable",
@@ -1852,7 +1852,7 @@
       "availability": {},
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/coregraphics/cgcontext",
-      "area": "CoreGraphics/BitmapContext",
+      "area": "CoreGraphics/CGContext",
       "compileProbe": "CoreGraphics/BitmapContext/compile_conformances_CGContext"
     },
     {
@@ -1862,7 +1862,7 @@
       "availability": {},
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/coregraphics/cgcontext",
-      "area": "CoreGraphics/BitmapContext",
+      "area": "CoreGraphics/CGContext",
       "compileProbe": "CoreGraphics/BitmapContext/compile_conformances_CGContext"
     },
     {
@@ -1888,7 +1888,7 @@
         "watchOS": "27.3"
       },
       "url": "https://developer.apple.com/documentation/coregraphics/cgcontext/init(data:width:height:bitspercomponent:bytesperrow:space:bitmapinfo:)-4fkaf",
-      "area": "CoreGraphics/BitmapContext",
+      "area": "CoreGraphics/CGContext",
       "compileProbe": "CoreGraphics/BitmapContext/compile_CGContext_init_data_uint32"
     },
     {
@@ -1905,7 +1905,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/coregraphics/cgcontext/data",
-      "area": "CoreGraphics/BitmapContext",
+      "area": "CoreGraphics/CGContext",
       "compileProbe": "CoreGraphics/BitmapContext/compile_CGContext_data"
     },
     {
@@ -1922,7 +1922,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/coregraphics/cgcontext/width",
-      "area": "CoreGraphics/BitmapContext",
+      "area": "CoreGraphics/CGContext",
       "compileProbe": "CoreGraphics/BitmapContext/compile_CGContext_width"
     },
     {
@@ -1939,7 +1939,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/coregraphics/cgcontext/height",
-      "area": "CoreGraphics/BitmapContext",
+      "area": "CoreGraphics/CGContext",
       "compileProbe": "CoreGraphics/BitmapContext/compile_CGContext_height"
     },
     {
@@ -1956,7 +1956,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/coregraphics/cgcontext/bitspercomponent",
-      "area": "CoreGraphics/BitmapContext",
+      "area": "CoreGraphics/CGContext",
       "compileProbe": "CoreGraphics/BitmapContext/compile_CGContext_bitsPerComponent"
     },
     {
@@ -1973,7 +1973,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/coregraphics/cgcontext/bitsperpixel",
-      "area": "CoreGraphics/BitmapContext",
+      "area": "CoreGraphics/CGContext",
       "compileProbe": "CoreGraphics/BitmapContext/compile_CGContext_bitsPerPixel"
     },
     {
@@ -1990,7 +1990,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/coregraphics/cgcontext/bytesperrow",
-      "area": "CoreGraphics/BitmapContext",
+      "area": "CoreGraphics/CGContext",
       "compileProbe": "CoreGraphics/BitmapContext/compile_CGContext_bytesPerRow"
     },
     {
@@ -2007,7 +2007,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/coregraphics/cgcontext/colorspace",
-      "area": "CoreGraphics/BitmapContext",
+      "area": "CoreGraphics/CGContext",
       "compileProbe": "CoreGraphics/BitmapContext/compile_CGContext_colorSpace"
     },
     {
@@ -2024,7 +2024,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/coregraphics/cgcontext/bitmapinfo",
-      "area": "CoreGraphics/BitmapContext",
+      "area": "CoreGraphics/CGContext",
       "compileProbe": "CoreGraphics/BitmapContext/compile_CGContext_bitmapInfo"
     },
     {
@@ -2041,7 +2041,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/coregraphics/cgcontext/alphainfo",
-      "area": "CoreGraphics/BitmapContext",
+      "area": "CoreGraphics/CGContext",
       "compileProbe": "CoreGraphics/BitmapContext/compile_CGContext_alphaInfo"
     },
     {
@@ -2058,7 +2058,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/coregraphics/cgcontext/setfillcolor(_:)-8lhn8",
-      "area": "CoreGraphics/BitmapContext",
+      "area": "CoreGraphics/CGContext",
       "compileProbe": "CoreGraphics/BitmapContext/compile_CGContext_setFillColor_color"
     },
     {
@@ -2075,7 +2075,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/coregraphics/cgcontext/setfillcolor(gray:alpha:)",
-      "area": "CoreGraphics/BitmapContext",
+      "area": "CoreGraphics/CGContext",
       "compileProbe": "CoreGraphics/BitmapContext/compile_CGContext_setFillColor_gray_alpha"
     },
     {
@@ -2092,7 +2092,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/coregraphics/cgcontext/setfillcolor(red:green:blue:alpha:)",
-      "area": "CoreGraphics/BitmapContext",
+      "area": "CoreGraphics/CGContext",
       "compileProbe": "CoreGraphics/BitmapContext/compile_CGContext_setFillColor_red_green_blue_alpha"
     },
     {
@@ -2109,7 +2109,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/coregraphics/cgcontext/setalpha(_:)",
-      "area": "CoreGraphics/BitmapContext",
+      "area": "CoreGraphics/CGContext",
       "compileProbe": "CoreGraphics/BitmapContext/compile_CGContext_setAlpha"
     },
     {
@@ -2126,7 +2126,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/coregraphics/cgcontext/setblendmode(_:)",
-      "area": "CoreGraphics/BitmapContext",
+      "area": "CoreGraphics/CGContext",
       "compileProbe": "CoreGraphics/BitmapContext/compile_CGContext_setBlendMode"
     },
     {
@@ -2143,7 +2143,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/coregraphics/cgcontext/fill(_:)-7a0rk",
-      "area": "CoreGraphics/BitmapContext",
+      "area": "CoreGraphics/CGContext",
       "compileProbe": "CoreGraphics/BitmapContext/compile_CGContext_fill_rect"
     },
     {
@@ -2161,7 +2161,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/coregraphics/cgcontext/fill(_:)-6jc4y",
-      "area": "CoreGraphics/BitmapContext",
+      "area": "CoreGraphics/CGContext",
       "compileProbe": "CoreGraphics/BitmapContext/compile_CGContext_fill_rects"
     },
     {
@@ -2178,7 +2178,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/coregraphics/cgcontext/clear(_:)",
-      "area": "CoreGraphics/BitmapContext",
+      "area": "CoreGraphics/CGContext",
       "compileProbe": "CoreGraphics/BitmapContext/compile_CGContext_clear"
     },
     {
@@ -2195,7 +2195,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/coregraphics/cgcontext/fillellipse(in:)",
-      "area": "CoreGraphics/BitmapContext",
+      "area": "CoreGraphics/CGContext",
       "compileProbe": "CoreGraphics/BitmapContext/compile_CGContext_fillEllipse_in"
     },
     {
@@ -2212,7 +2212,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/coregraphics/cgcontext/savegstate()",
-      "area": "CoreGraphics/BitmapContext",
+      "area": "CoreGraphics/CGContext",
       "compileProbe": "CoreGraphics/BitmapContext/compile_CGContext_saveGState"
     },
     {
@@ -2229,7 +2229,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/coregraphics/cgcontext/restoregstate()",
-      "area": "CoreGraphics/BitmapContext",
+      "area": "CoreGraphics/CGContext",
       "compileProbe": "CoreGraphics/BitmapContext/compile_CGContext_restoreGState"
     },
     {
@@ -2246,7 +2246,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/coregraphics/cgcontext/ctm",
-      "area": "CoreGraphics/BitmapContext",
+      "area": "CoreGraphics/CGContext",
       "compileProbe": "CoreGraphics/BitmapContext/compile_CGContext_ctm"
     },
     {
@@ -2263,7 +2263,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/coregraphics/cgcontext/translateby(x:y:)",
-      "area": "CoreGraphics/BitmapContext",
+      "area": "CoreGraphics/CGContext",
       "compileProbe": "CoreGraphics/BitmapContext/compile_CGContext_translateBy_x_y"
     },
     {
@@ -2280,7 +2280,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/coregraphics/cgcontext/scaleby(x:y:)",
-      "area": "CoreGraphics/BitmapContext",
+      "area": "CoreGraphics/CGContext",
       "compileProbe": "CoreGraphics/BitmapContext/compile_CGContext_scaleBy_x_y"
     },
     {
@@ -2297,7 +2297,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/coregraphics/cgcontext/rotate(by:)",
-      "area": "CoreGraphics/BitmapContext",
+      "area": "CoreGraphics/CGContext",
       "compileProbe": "CoreGraphics/BitmapContext/compile_CGContext_rotate_by"
     },
     {
@@ -2314,7 +2314,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/coregraphics/cgcontext/concatenate(_:)",
-      "area": "CoreGraphics/BitmapContext",
+      "area": "CoreGraphics/CGContext",
       "compileProbe": "CoreGraphics/BitmapContext/compile_CGContext_concatenate"
     },
     {
@@ -2331,7 +2331,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/coregraphics/cgcontext/clip(to:)-7cbwq",
-      "area": "CoreGraphics/BitmapContext",
+      "area": "CoreGraphics/CGContext",
       "compileProbe": "CoreGraphics/BitmapContext/compile_CGContext_clip_to_rect"
     },
     {
@@ -2349,7 +2349,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/coregraphics/cgcontext/clip(to:)-2eg0",
-      "area": "CoreGraphics/BitmapContext",
+      "area": "CoreGraphics/CGContext",
       "compileProbe": "CoreGraphics/BitmapContext/compile_CGContext_clip_to_rects"
     },
     {
@@ -2367,7 +2367,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/coregraphics/cgcontext/clip(using:)",
-      "area": "CoreGraphics/BitmapContext",
+      "area": "CoreGraphics/CGContext",
       "compileProbe": "CoreGraphics/BitmapContext/compile_CGContext_clip_using"
     },
     {
@@ -2377,7 +2377,7 @@
       "availability": {},
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/coregraphics/cgcontext/resetclip()",
-      "area": "CoreGraphics/BitmapContext",
+      "area": "CoreGraphics/CGContext",
       "compileProbe": "CoreGraphics/BitmapContext/compile_CGContext_resetClip"
     },
     {
@@ -2394,7 +2394,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/coregraphics/cgcontext/boundingboxofclippath",
-      "area": "CoreGraphics/BitmapContext",
+      "area": "CoreGraphics/CGContext",
       "compileProbe": "CoreGraphics/BitmapContext/compile_CGContext_boundingBoxOfClipPath"
     },
     {
@@ -2411,7 +2411,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/coregraphics/cgcontext/beginpath()",
-      "area": "CoreGraphics/BitmapContext",
+      "area": "CoreGraphics/CGContext",
       "compileProbe": "CoreGraphics/BitmapContext/compile_CGContext_beginPath"
     },
     {
@@ -2429,7 +2429,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/coregraphics/cgcontext/move(to:)",
-      "area": "CoreGraphics/BitmapContext",
+      "area": "CoreGraphics/CGContext",
       "compileProbe": "CoreGraphics/BitmapContext/compile_CGContext_move_to"
     },
     {
@@ -2447,7 +2447,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/coregraphics/cgcontext/addline(to:)",
-      "area": "CoreGraphics/BitmapContext",
+      "area": "CoreGraphics/CGContext",
       "compileProbe": "CoreGraphics/BitmapContext/compile_CGContext_addLine_to"
     },
     {
@@ -2464,7 +2464,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/coregraphics/cgcontext/addrect(_:)",
-      "area": "CoreGraphics/BitmapContext",
+      "area": "CoreGraphics/CGContext",
       "compileProbe": "CoreGraphics/BitmapContext/compile_CGContext_addRect"
     },
     {
@@ -2481,7 +2481,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/coregraphics/cgcontext/addellipse(in:)",
-      "area": "CoreGraphics/BitmapContext",
+      "area": "CoreGraphics/CGContext",
       "compileProbe": "CoreGraphics/BitmapContext/compile_CGContext_addEllipse_in"
     },
     {
@@ -2498,7 +2498,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/coregraphics/cgcontext/addpath(_:)",
-      "area": "CoreGraphics/BitmapContext",
+      "area": "CoreGraphics/CGContext",
       "compileProbe": "CoreGraphics/BitmapContext/compile_CGContext_addPath"
     },
     {
@@ -2515,7 +2515,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/coregraphics/cgcontext/closepath()",
-      "area": "CoreGraphics/BitmapContext",
+      "area": "CoreGraphics/CGContext",
       "compileProbe": "CoreGraphics/BitmapContext/compile_CGContext_closePath"
     },
     {
@@ -2532,7 +2532,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/coregraphics/cgcontext/ispathempty",
-      "area": "CoreGraphics/BitmapContext",
+      "area": "CoreGraphics/CGContext",
       "compileProbe": "CoreGraphics/BitmapContext/compile_CGContext_isPathEmpty"
     },
     {
@@ -2550,7 +2550,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/coregraphics/cgcontext/fillpath(using:)",
-      "area": "CoreGraphics/BitmapContext",
+      "area": "CoreGraphics/CGContext",
       "compileProbe": "CoreGraphics/BitmapContext/compile_CGContext_fillPath_using"
     },
     {
@@ -2560,7 +2560,7 @@
       "availability": {},
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/coregraphics/cgpath",
-      "area": "CoreGraphics/BitmapContext",
+      "area": "CoreGraphics/CGPath",
       "compileProbe": "CoreGraphics/BitmapContext/compile_type_CGPath",
       "membersTranscribed": false
     },
@@ -2571,7 +2571,7 @@
       "availability": {},
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/coregraphics/cgpath",
-      "area": "CoreGraphics/BitmapContext",
+      "area": "CoreGraphics/CGPath",
       "compileProbe": "CoreGraphics/BitmapContext/compile_conformances_CGPath"
     },
     {
@@ -2581,7 +2581,7 @@
       "availability": {},
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/coregraphics/cgpath",
-      "area": "CoreGraphics/BitmapContext",
+      "area": "CoreGraphics/CGPath",
       "compileProbe": "CoreGraphics/BitmapContext/compile_conformances_CGPath"
     },
     {
@@ -2598,7 +2598,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/coregraphics/cgpath/init(rect:transform:)",
-      "area": "CoreGraphics/BitmapContext",
+      "area": "CoreGraphics/CGPath",
       "compileProbe": "CoreGraphics/BitmapContext/compile_CGPath_init_rect_transform"
     },
     {
@@ -2615,7 +2615,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/coregraphics/cgpath/init(ellipsein:transform:)",
-      "area": "CoreGraphics/BitmapContext",
+      "area": "CoreGraphics/CGPath",
       "compileProbe": "CoreGraphics/BitmapContext/compile_CGPath_init_ellipseIn_transform"
     },
     {
@@ -2632,7 +2632,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/coregraphics/cgpath/init(roundedrect:cornerwidth:cornerheight:transform:)",
-      "area": "CoreGraphics/BitmapContext",
+      "area": "CoreGraphics/CGPath",
       "compileProbe": "CoreGraphics/BitmapContext/compile_CGPath_init_roundedRect_cornerWidth_cornerHeight_transform"
     },
     {
@@ -2642,7 +2642,7 @@
       "availability": {},
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/coregraphics/cgmutablepath",
-      "area": "CoreGraphics/BitmapContext",
+      "area": "CoreGraphics/CGPath",
       "compileProbe": "CoreGraphics/BitmapContext/compile_type_CGMutablePath",
       "membersTranscribed": false
     },
@@ -2653,7 +2653,7 @@
       "availability": {},
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/coregraphics/cgmutablepath",
-      "area": "CoreGraphics/BitmapContext",
+      "area": "CoreGraphics/CGPath",
       "compileProbe": "CoreGraphics/BitmapContext/compile_conformances_CGMutablePath"
     },
     {
@@ -2663,7 +2663,7 @@
       "availability": {},
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/coregraphics/cgmutablepath",
-      "area": "CoreGraphics/BitmapContext",
+      "area": "CoreGraphics/CGPath",
       "compileProbe": "CoreGraphics/BitmapContext/compile_conformances_CGMutablePath"
     },
     {
@@ -2680,7 +2680,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/coregraphics/cgmutablepath/init()",
-      "area": "CoreGraphics/BitmapContext",
+      "area": "CoreGraphics/CGPath",
       "compileProbe": "CoreGraphics/BitmapContext/compile_CGMutablePath_init"
     },
     {
@@ -2698,7 +2698,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/coregraphics/cgmutablepath/addroundedrect(in:cornerwidth:cornerheight:transform:)",
-      "area": "CoreGraphics/BitmapContext",
+      "area": "CoreGraphics/CGPath",
       "compileProbe": "CoreGraphics/BitmapContext/compile_CGMutablePath_addRoundedRect_in_cornerWidth_cornerHeight_transform"
     },
     {
@@ -2716,7 +2716,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/coregraphics/cgmutablepath/addrect(_:transform:)",
-      "area": "CoreGraphics/BitmapContext",
+      "area": "CoreGraphics/CGPath",
       "compileProbe": "CoreGraphics/BitmapContext/compile_CGMutablePath_addRect_transform"
     },
     {
@@ -2734,7 +2734,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/coregraphics/cgmutablepath/addellipse(in:transform:)",
-      "area": "CoreGraphics/BitmapContext",
+      "area": "CoreGraphics/CGPath",
       "compileProbe": "CoreGraphics/BitmapContext/compile_CGMutablePath_addEllipse_in_transform"
     },
     {
@@ -2852,7 +2852,7 @@
       "availability": {},
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/coregraphics/cgblendmode",
-      "area": "CoreGraphics/BitmapContext",
+      "area": "CoreGraphics/BlendModes",
       "compileProbe": "CoreGraphics/BitmapContext/compile_type_CGBlendMode"
     },
     {
@@ -2862,7 +2862,7 @@
       "availability": {},
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/coregraphics/cgblendmode",
-      "area": "CoreGraphics/BitmapContext",
+      "area": "CoreGraphics/BlendModes",
       "compileProbe": "CoreGraphics/BitmapContext/compile_conformances_CGBlendMode"
     },
     {
@@ -2872,7 +2872,7 @@
       "availability": {},
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/coregraphics/cgblendmode",
-      "area": "CoreGraphics/BitmapContext",
+      "area": "CoreGraphics/BlendModes",
       "compileProbe": "CoreGraphics/BitmapContext/compile_conformances_CGBlendMode"
     },
     {
@@ -2882,7 +2882,7 @@
       "availability": {},
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/coregraphics/cgblendmode",
-      "area": "CoreGraphics/BitmapContext",
+      "area": "CoreGraphics/BlendModes",
       "compileProbe": "CoreGraphics/BitmapContext/compile_conformances_CGBlendMode"
     },
     {
@@ -2892,7 +2892,7 @@
       "availability": {},
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/coregraphics/cgblendmode",
-      "area": "CoreGraphics/BitmapContext",
+      "area": "CoreGraphics/BlendModes",
       "compileProbe": "CoreGraphics/BitmapContext/compile_conformances_CGBlendMode"
     },
     {
@@ -2902,7 +2902,7 @@
       "availability": {},
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/coregraphics/cgblendmode",
-      "area": "CoreGraphics/BitmapContext",
+      "area": "CoreGraphics/BlendModes",
       "compileProbe": "CoreGraphics/BitmapContext/compile_conformances_CGBlendMode"
     },
     {
@@ -2913,7 +2913,7 @@
       "availability": {},
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swift/rawrepresentable/init(rawvalue:)",
-      "area": "CoreGraphics/BitmapContext",
+      "area": "CoreGraphics/BlendModes",
       "compileProbe": "CoreGraphics/BitmapContext/compile_conformances_CGBlendMode"
     },
     {
@@ -2924,7 +2924,7 @@
       "availability": {},
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swift/rawrepresentable/rawvalue-swift.property",
-      "area": "CoreGraphics/BitmapContext",
+      "area": "CoreGraphics/BlendModes",
       "compileProbe": "CoreGraphics/BitmapContext/compile_conformances_CGBlendMode"
     },
     {
@@ -2934,7 +2934,7 @@
       "availability": {},
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/coregraphics/cgblendmode/normal",
-      "area": "CoreGraphics/BitmapContext",
+      "area": "CoreGraphics/BlendModes",
       "compileProbe": "CoreGraphics/BitmapContext/compile_CGBlendMode_normal"
     },
     {
@@ -2944,7 +2944,7 @@
       "availability": {},
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/coregraphics/cgblendmode/copy",
-      "area": "CoreGraphics/BitmapContext",
+      "area": "CoreGraphics/BlendModes",
       "compileProbe": "CoreGraphics/BitmapContext/compile_CGBlendMode_copy"
     },
     {
@@ -2954,7 +2954,7 @@
       "availability": {},
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/coregraphics/cgimagealphainfo",
-      "area": "CoreGraphics/BitmapContext",
+      "area": "CoreGraphics/CGImage",
       "compileProbe": "CoreGraphics/BitmapContext/compile_type_CGImageAlphaInfo",
       "membersTranscribed": false
     },
@@ -2965,7 +2965,7 @@
       "availability": {},
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/coregraphics/cgimagealphainfo",
-      "area": "CoreGraphics/BitmapContext",
+      "area": "CoreGraphics/CGImage",
       "compileProbe": "CoreGraphics/BitmapContext/compile_conformances_CGImageAlphaInfo"
     },
     {
@@ -2975,7 +2975,7 @@
       "availability": {},
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/coregraphics/cgimagealphainfo",
-      "area": "CoreGraphics/BitmapContext",
+      "area": "CoreGraphics/CGImage",
       "compileProbe": "CoreGraphics/BitmapContext/compile_conforms_CGImageAlphaInfo_CaseIterable"
     },
     {
@@ -2986,7 +2986,7 @@
       "availability": {},
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swift/caseiterable/allcases-swift.type.property",
-      "area": "CoreGraphics/BitmapContext",
+      "area": "CoreGraphics/CGImage",
       "compileProbe": "CoreGraphics/BitmapContext/compile_conforms_CGImageAlphaInfo_CaseIterable"
     },
     {
@@ -2996,7 +2996,7 @@
       "availability": {},
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/coregraphics/cgimagealphainfo",
-      "area": "CoreGraphics/BitmapContext",
+      "area": "CoreGraphics/CGImage",
       "compileProbe": "CoreGraphics/BitmapContext/compile_conforms_CGImageAlphaInfo_CustomDebugStringConvertible"
     },
     {
@@ -3006,7 +3006,7 @@
       "availability": {},
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/coregraphics/cgimagealphainfo",
-      "area": "CoreGraphics/BitmapContext",
+      "area": "CoreGraphics/CGImage",
       "compileProbe": "CoreGraphics/BitmapContext/compile_conformances_CGImageAlphaInfo"
     },
     {
@@ -3016,7 +3016,7 @@
       "availability": {},
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/coregraphics/cgimagealphainfo",
-      "area": "CoreGraphics/BitmapContext",
+      "area": "CoreGraphics/CGImage",
       "compileProbe": "CoreGraphics/BitmapContext/compile_conformances_CGImageAlphaInfo"
     },
     {
@@ -3026,7 +3026,7 @@
       "availability": {},
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/coregraphics/cgimagealphainfo",
-      "area": "CoreGraphics/BitmapContext",
+      "area": "CoreGraphics/CGImage",
       "compileProbe": "CoreGraphics/BitmapContext/compile_conformances_CGImageAlphaInfo"
     },
     {
@@ -3036,7 +3036,7 @@
       "availability": {},
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/coregraphics/cgimagealphainfo",
-      "area": "CoreGraphics/BitmapContext",
+      "area": "CoreGraphics/CGImage",
       "compileProbe": "CoreGraphics/BitmapContext/compile_conformances_CGImageAlphaInfo"
     },
     {
@@ -3046,7 +3046,7 @@
       "availability": {},
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/coregraphics/cgimagealphainfo/init(rawvalue:)",
-      "area": "CoreGraphics/BitmapContext",
+      "area": "CoreGraphics/CGImage",
       "compileProbe": "CoreGraphics/BitmapContext/compile_CGImageAlphaInfo_init_rawValue"
     },
     {
@@ -3056,7 +3056,7 @@
       "availability": {},
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/coregraphics/cgimagealphainfo/premultipliedlast",
-      "area": "CoreGraphics/BitmapContext",
+      "area": "CoreGraphics/CGImage",
       "compileProbe": "CoreGraphics/BitmapContext/compile_CGImageAlphaInfo_premultipliedLast"
     },
     {
@@ -3066,7 +3066,7 @@
       "availability": {},
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/coregraphics/cgimagealphainfo/premultipliedfirst",
-      "area": "CoreGraphics/BitmapContext",
+      "area": "CoreGraphics/CGImage",
       "compileProbe": "CoreGraphics/BitmapContext/compile_CGImageAlphaInfo_premultipliedFirst"
     },
     {
@@ -3076,7 +3076,7 @@
       "availability": {},
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/coregraphics/cgimagealphainfo/noneskiplast",
-      "area": "CoreGraphics/BitmapContext",
+      "area": "CoreGraphics/CGImage",
       "compileProbe": "CoreGraphics/BitmapContext/compile_CGImageAlphaInfo_noneSkipLast"
     },
     {
@@ -3086,7 +3086,7 @@
       "availability": {},
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/coregraphics/cgimagealphainfo/last",
-      "area": "CoreGraphics/BitmapContext",
+      "area": "CoreGraphics/CGImage",
       "compileProbe": "CoreGraphics/BitmapContext/compile_CGImageAlphaInfo_last"
     },
     {
@@ -3097,7 +3097,7 @@
       "availability": {},
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swift/rawrepresentable/rawvalue-swift.property",
-      "area": "CoreGraphics/BitmapContext",
+      "area": "CoreGraphics/CGImage",
       "compileProbe": "CoreGraphics/BitmapContext/compile_CGImageAlphaInfo_rawValue"
     },
     {
@@ -3114,7 +3114,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/coregraphics/cgbitmapinfo",
-      "area": "CoreGraphics/BitmapContext",
+      "area": "CoreGraphics/CGImage",
       "compileProbe": "CoreGraphics/BitmapContext/compile_type_CGBitmapInfo",
       "membersTranscribed": false
     },
@@ -3132,7 +3132,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/coregraphics/cgbitmapinfo",
-      "area": "CoreGraphics/BitmapContext",
+      "area": "CoreGraphics/CGImage",
       "compileProbe": "CoreGraphics/BitmapContext/compile_conformances_CGBitmapInfo"
     },
     {
@@ -3149,7 +3149,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/coregraphics/cgbitmapinfo",
-      "area": "CoreGraphics/BitmapContext",
+      "area": "CoreGraphics/CGImage",
       "compileProbe": "CoreGraphics/BitmapContext/compile_conforms_CGBitmapInfo_CustomDebugStringConvertible"
     },
     {
@@ -3166,7 +3166,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/coregraphics/cgbitmapinfo",
-      "area": "CoreGraphics/BitmapContext",
+      "area": "CoreGraphics/CGImage",
       "compileProbe": "CoreGraphics/BitmapContext/compile_conforms_CGBitmapInfo_CustomReflectable"
     },
     {
@@ -3183,7 +3183,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/coregraphics/cgbitmapinfo",
-      "area": "CoreGraphics/BitmapContext",
+      "area": "CoreGraphics/CGImage",
       "compileProbe": "CoreGraphics/BitmapContext/compile_conformances_CGBitmapInfo"
     },
     {
@@ -3200,7 +3200,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/coregraphics/cgbitmapinfo",
-      "area": "CoreGraphics/BitmapContext",
+      "area": "CoreGraphics/CGImage",
       "compileProbe": "CoreGraphics/BitmapContext/compile_conformances_CGBitmapInfo"
     },
     {
@@ -3217,7 +3217,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/coregraphics/cgbitmapinfo",
-      "area": "CoreGraphics/BitmapContext",
+      "area": "CoreGraphics/CGImage",
       "compileProbe": "CoreGraphics/BitmapContext/compile_conformances_CGBitmapInfo"
     },
     {
@@ -3234,7 +3234,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/coregraphics/cgbitmapinfo",
-      "area": "CoreGraphics/BitmapContext",
+      "area": "CoreGraphics/CGImage",
       "compileProbe": "CoreGraphics/BitmapContext/compile_conformances_CGBitmapInfo"
     },
     {
@@ -3251,7 +3251,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/coregraphics/cgbitmapinfo",
-      "area": "CoreGraphics/BitmapContext",
+      "area": "CoreGraphics/CGImage",
       "compileProbe": "CoreGraphics/BitmapContext/compile_conformances_CGBitmapInfo"
     },
     {
@@ -3268,7 +3268,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/coregraphics/cgbitmapinfo",
-      "area": "CoreGraphics/BitmapContext",
+      "area": "CoreGraphics/CGImage",
       "compileProbe": "CoreGraphics/BitmapContext/compile_conformances_CGBitmapInfo"
     },
     {
@@ -3285,7 +3285,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/coregraphics/cgbitmapinfo/init(rawvalue:)",
-      "area": "CoreGraphics/BitmapContext",
+      "area": "CoreGraphics/CGImage",
       "compileProbe": "CoreGraphics/BitmapContext/compile_CGBitmapInfo_init_rawValue"
     },
     {
@@ -3311,7 +3311,7 @@
         "watchOS": "27.3"
       },
       "url": "https://developer.apple.com/documentation/coregraphics/cgbitmapinfo/byteorder32big",
-      "area": "CoreGraphics/BitmapContext",
+      "area": "CoreGraphics/CGImage",
       "compileProbe": "CoreGraphics/BitmapContext/compile_CGBitmapInfo_byteOrder32Big"
     },
     {
@@ -3329,7 +3329,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swift/rawrepresentable/rawvalue-swift.property",
-      "area": "CoreGraphics/BitmapContext",
+      "area": "CoreGraphics/CGImage",
       "compileProbe": "CoreGraphics/BitmapContext/compile_CGBitmapInfo_rawValue"
     },
     {
@@ -6657,7 +6657,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/coregraphics/cgcontext/drawlineargradient(_:start:end:options:)",
-      "area": "CoreGraphics/Gradients",
+      "area": "CoreGraphics/CGContext",
       "compileProbe": "CoreGraphics/Gradients/compile_CGContext_drawLinearGradient_start_end_options"
     },
     {
@@ -6674,7 +6674,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/coregraphics/cgcontext/drawradialgradient(_:startcenter:startradius:endcenter:endradius:options:)",
-      "area": "CoreGraphics/Gradients",
+      "area": "CoreGraphics/CGContext",
       "compileProbe": "CoreGraphics/Gradients/compile_CGContext_drawRadialGradient_startCenter_startRadius_endCenter_endRadius_options"
     },
     {
@@ -6691,7 +6691,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/coregraphics/cgcontext/setstrokecolor(_:)-1sskg",
-      "area": "CoreGraphics/Stroke",
+      "area": "CoreGraphics/CGContext",
       "compileProbe": "CoreGraphics/Stroke/compile_CGContext_setStrokeColor_color"
     },
     {
@@ -6708,7 +6708,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/coregraphics/cgcontext/setstrokecolor(gray:alpha:)",
-      "area": "CoreGraphics/Stroke",
+      "area": "CoreGraphics/CGContext",
       "compileProbe": "CoreGraphics/Stroke/compile_CGContext_setStrokeColor_gray_alpha"
     },
     {
@@ -6725,7 +6725,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/coregraphics/cgcontext/setstrokecolor(red:green:blue:alpha:)",
-      "area": "CoreGraphics/Stroke",
+      "area": "CoreGraphics/CGContext",
       "compileProbe": "CoreGraphics/Stroke/compile_CGContext_setStrokeColor_red_green_blue_alpha"
     },
     {
@@ -6742,7 +6742,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/coregraphics/cgcontext/setlinewidth(_:)",
-      "area": "CoreGraphics/Stroke",
+      "area": "CoreGraphics/CGContext",
       "compileProbe": "CoreGraphics/Stroke/compile_CGContext_setLineWidth"
     },
     {
@@ -6759,7 +6759,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/coregraphics/cgcontext/setlinecap(_:)",
-      "area": "CoreGraphics/Stroke",
+      "area": "CoreGraphics/CGContext",
       "compileProbe": "CoreGraphics/Stroke/compile_CGContext_setLineCap"
     },
     {
@@ -6776,7 +6776,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/coregraphics/cgcontext/setlinejoin(_:)",
-      "area": "CoreGraphics/Stroke",
+      "area": "CoreGraphics/CGContext",
       "compileProbe": "CoreGraphics/Stroke/compile_CGContext_setLineJoin"
     },
     {
@@ -6793,7 +6793,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/coregraphics/cgcontext/setmiterlimit(_:)",
-      "area": "CoreGraphics/Stroke",
+      "area": "CoreGraphics/CGContext",
       "compileProbe": "CoreGraphics/Stroke/compile_CGContext_setMiterLimit"
     },
     {
@@ -6811,7 +6811,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/coregraphics/cgcontext/setlinedash(phase:lengths:)",
-      "area": "CoreGraphics/Stroke",
+      "area": "CoreGraphics/CGContext",
       "compileProbe": "CoreGraphics/Stroke/compile_CGContext_setLineDash_phase_lengths"
     },
     {
@@ -6828,7 +6828,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/coregraphics/cgcontext/strokepath()",
-      "area": "CoreGraphics/Stroke",
+      "area": "CoreGraphics/CGContext",
       "compileProbe": "CoreGraphics/Stroke/compile_CGContext_strokePath"
     },
     {
@@ -6845,7 +6845,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/coregraphics/cgcontext/stroke(_:)",
-      "area": "CoreGraphics/Stroke",
+      "area": "CoreGraphics/CGContext",
       "compileProbe": "CoreGraphics/Stroke/compile_CGContext_stroke_rect"
     },
     {
@@ -6862,7 +6862,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/coregraphics/cgcontext/stroke(_:width:)",
-      "area": "CoreGraphics/Stroke",
+      "area": "CoreGraphics/CGContext",
       "compileProbe": "CoreGraphics/Stroke/compile_CGContext_stroke_rect_width"
     },
     {
@@ -6879,7 +6879,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/coregraphics/cgcontext/strokeellipse(in:)",
-      "area": "CoreGraphics/Stroke",
+      "area": "CoreGraphics/CGContext",
       "compileProbe": "CoreGraphics/Stroke/compile_CGContext_strokeEllipse_in"
     },
     {
@@ -6897,7 +6897,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/coregraphics/cgcontext/strokelinesegments(between:)",
-      "area": "CoreGraphics/Stroke",
+      "area": "CoreGraphics/CGContext",
       "compileProbe": "CoreGraphics/Stroke/compile_CGContext_strokeLineSegments_between"
     },
     {
@@ -6914,7 +6914,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/coregraphics/cgcontext/drawpath(using:)",
-      "area": "CoreGraphics/Stroke",
+      "area": "CoreGraphics/CGContext",
       "compileProbe": "CoreGraphics/Stroke/compile_CGContext_drawPath_using"
     },
     {
@@ -7565,7 +7565,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/coregraphics/cgcontext/begintransparencylayer(auxiliaryinfo:)",
-      "area": "CoreGraphics/BlendModes",
+      "area": "CoreGraphics/CGContext",
       "compileProbe": "CoreGraphics/BlendModes/compile_CGContext_beginTransparencyLayer_auxiliaryInfo"
     },
     {
@@ -7582,7 +7582,7 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/coregraphics/cgcontext/begintransparencylayer(in:auxiliaryinfo:)",
-      "area": "CoreGraphics/BlendModes",
+      "area": "CoreGraphics/CGContext",
       "compileProbe": "CoreGraphics/BlendModes/compile_CGContext_beginTransparencyLayer_in_auxiliaryInfo"
     },
     {
@@ -7599,8 +7599,1644 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/coregraphics/cgcontext/endtransparencylayer()",
-      "area": "CoreGraphics/BlendModes",
+      "area": "CoreGraphics/CGContext",
       "compileProbe": "CoreGraphics/BlendModes/compile_CGContext_endTransparencyLayer"
+    },
+    {
+      "name": "CGContext.init(data:width:height:bitsPerComponent:bytesPerRow:space:bitmapInfo:)",
+      "kind": "init",
+      "declaration": "init?(data: UnsafeMutableRawPointer?, width: Int, height: Int, bitsPerComponent: Int, bytesPerRow: Int, space: CGColorSpace?, bitmapInfo: CGBitmapInfo)",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgcontext/init(data:width:height:bitspercomponent:bytesperrow:space:bitmapinfo:)-10b3i",
+      "area": "CoreGraphics/CGContext",
+      "compileProbe": "CoreGraphics/CGContext/compile_CGContext_init_data_bitmapInfo"
+    },
+    {
+      "name": "CGContext.init(data:width:height:bitsPerComponent:bytesPerRow:space:bitmapInfo:releaseCallback:releaseInfo:)",
+      "kind": "init",
+      "declaration": "init?(data: UnsafeMutableRawPointer?, width: Int, height: Int, bitsPerComponent: Int, bytesPerRow: Int, space: CGColorSpace?, bitmapInfo: CGBitmapInfo, releaseCallback: CGBitmapContextReleaseDataCallback?, releaseInfo: UnsafeMutableRawPointer?)",
+      "availability": {
+        "iOS": "4.0",
+        "iPadOS": "4.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.6",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgcontext/init(data:width:height:bitspercomponent:bytesperrow:space:bitmapinfo:releasecallback:releaseinfo:)-4yzt5",
+      "area": "CoreGraphics/CGContext",
+      "compileProbe": "CoreGraphics/CGContext/compile_CGContext_init_data_release_bitmapInfo"
+    },
+    {
+      "name": "CGContext.init(_:mediaBox:_:)",
+      "kind": "init",
+      "declaration": "init?(_ url: CFURL, mediaBox: UnsafePointer<CGRect>?, _ auxiliaryInfo: CFDictionary?)",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgcontext/init(_:mediabox:_:)",
+      "area": "CoreGraphics/CGContext",
+      "compileProbe": "CoreGraphics/CGContext/compile_CGContext_init_url_mediaBox"
+    },
+    {
+      "name": "CGContext.init(consumer:mediaBox:_:)",
+      "kind": "init",
+      "declaration": "init?(consumer: CGDataConsumer, mediaBox: UnsafePointer<CGRect>?, _ auxiliaryInfo: CFDictionary?)",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgcontext/init(consumer:mediabox:_:)",
+      "area": "CoreGraphics/CGContext",
+      "compileProbe": "CoreGraphics/CGContext/compile_CGContext_init_consumer_mediaBox"
+    },
+    {
+      "name": "CGContext.userSpaceToDeviceSpaceTransform",
+      "kind": "property",
+      "declaration": "var userSpaceToDeviceSpaceTransform: CGAffineTransform { get }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.4",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgcontext/userspacetodevicespacetransform",
+      "area": "CoreGraphics/CGContext",
+      "compileProbe": "CoreGraphics/CGContext/compile_CGContext_userSpaceToDeviceSpaceTransform"
+    },
+    {
+      "name": "CGContext.convertToDeviceSpace(_:)",
+      "kind": "method",
+      "declaration": "func convertToDeviceSpace(_ point: CGPoint) -> CGPoint",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.4",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgcontext/converttodevicespace(_:)-53m7u",
+      "area": "CoreGraphics/CGContext",
+      "compileProbe": "CoreGraphics/CGContext/compile_CGContext_convertToDeviceSpace_point"
+    },
+    {
+      "name": "CGContext.convertToUserSpace(_:)",
+      "kind": "method",
+      "declaration": "func convertToUserSpace(_ point: CGPoint) -> CGPoint",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.4",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgcontext/converttouserspace(_:)-3mtg3",
+      "area": "CoreGraphics/CGContext",
+      "compileProbe": "CoreGraphics/CGContext/compile_CGContext_convertToUserSpace_point"
+    },
+    {
+      "name": "CGContext.convertToDeviceSpace(_:)",
+      "kind": "method",
+      "declaration": "func convertToDeviceSpace(_ rect: CGRect) -> CGRect",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.4",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgcontext/converttodevicespace(_:)-91x5g",
+      "area": "CoreGraphics/CGContext",
+      "compileProbe": "CoreGraphics/CGContext/compile_CGContext_convertToDeviceSpace_rect"
+    },
+    {
+      "name": "CGContext.convertToUserSpace(_:)",
+      "kind": "method",
+      "declaration": "func convertToUserSpace(_ rect: CGRect) -> CGRect",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.4",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgcontext/converttouserspace(_:)-1hk5r",
+      "area": "CoreGraphics/CGContext",
+      "compileProbe": "CoreGraphics/CGContext/compile_CGContext_convertToUserSpace_rect"
+    },
+    {
+      "name": "CGContext.convertToDeviceSpace(_:)",
+      "kind": "method",
+      "declaration": "func convertToDeviceSpace(_ size: CGSize) -> CGSize",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.4",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgcontext/converttodevicespace(_:)-224h2",
+      "area": "CoreGraphics/CGContext",
+      "compileProbe": "CoreGraphics/CGContext/compile_CGContext_convertToDeviceSpace_size"
+    },
+    {
+      "name": "CGContext.convertToUserSpace(_:)",
+      "kind": "method",
+      "declaration": "func convertToUserSpace(_ size: CGSize) -> CGSize",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.4",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgcontext/converttouserspace(_:)-693ur",
+      "area": "CoreGraphics/CGContext",
+      "compileProbe": "CoreGraphics/CGContext/compile_CGContext_convertToUserSpace_size"
+    },
+    {
+      "name": "CGContext.addLines(between:)",
+      "kind": "method",
+      "declaration": "func addLines(between points: [CGPoint])",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "7.0",
+        "macOS": "10.9",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgcontext/addlines(between:)",
+      "area": "CoreGraphics/CGContext",
+      "compileProbe": "CoreGraphics/CGContext/compile_CGContext_addLines_between"
+    },
+    {
+      "name": "CGContext.addRects(_:)",
+      "kind": "method",
+      "declaration": "func addRects(_ rects: [CGRect])",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "7.0",
+        "macOS": "10.9",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgcontext/addrects(_:)",
+      "area": "CoreGraphics/CGContext",
+      "compileProbe": "CoreGraphics/CGContext/compile_CGContext_addRects"
+    },
+    {
+      "name": "CGContext.addArc(center:radius:startAngle:endAngle:clockwise:)",
+      "kind": "method",
+      "declaration": "func addArc(center: CGPoint, radius: CGFloat, startAngle: CGFloat, endAngle: CGFloat, clockwise: Bool)",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "7.0",
+        "macOS": "10.9",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgcontext/addarc(center:radius:startangle:endangle:clockwise:)",
+      "area": "CoreGraphics/CGContext",
+      "compileProbe": "CoreGraphics/CGContext/compile_CGContext_addArc_center_radius_startAngle_endAngle_clockwise"
+    },
+    {
+      "name": "CGContext.addArc(tangent1End:tangent2End:radius:)",
+      "kind": "method",
+      "declaration": "func addArc(tangent1End: CGPoint, tangent2End: CGPoint, radius: CGFloat)",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "7.0",
+        "macOS": "10.9",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgcontext/addarc(tangent1end:tangent2end:radius:)",
+      "area": "CoreGraphics/CGContext",
+      "compileProbe": "CoreGraphics/CGContext/compile_CGContext_addArc_tangent1End_tangent2End_radius"
+    },
+    {
+      "name": "CGContext.addCurve(to:control1:control2:)",
+      "kind": "method",
+      "declaration": "func addCurve(to end: CGPoint, control1: CGPoint, control2: CGPoint)",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "7.0",
+        "macOS": "10.9",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgcontext/addcurve(to:control1:control2:)",
+      "area": "CoreGraphics/CGContext",
+      "compileProbe": "CoreGraphics/CGContext/compile_CGContext_addCurve_to_control1_control2"
+    },
+    {
+      "name": "CGContext.addQuadCurve(to:control:)",
+      "kind": "method",
+      "declaration": "func addQuadCurve(to end: CGPoint, control: CGPoint)",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "7.0",
+        "macOS": "10.9",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgcontext/addquadcurve(to:control:)",
+      "area": "CoreGraphics/CGContext",
+      "compileProbe": "CoreGraphics/CGContext/compile_CGContext_addQuadCurve_to_control"
+    },
+    {
+      "name": "CGContext.path",
+      "kind": "property",
+      "declaration": "var path: CGPath? { get }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.2",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgcontext/path",
+      "area": "CoreGraphics/CGContext",
+      "compileProbe": "CoreGraphics/CGContext/compile_CGContext_path"
+    },
+    {
+      "name": "CGContext.replacePathWithStrokedPath()",
+      "kind": "method",
+      "declaration": "func replacePathWithStrokedPath()",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.4",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgcontext/replacepathwithstrokedpath()",
+      "area": "CoreGraphics/CGContext",
+      "compileProbe": "CoreGraphics/CGContext/compile_CGContext_replacePathWithStrokedPath"
+    },
+    {
+      "name": "CGContext.boundingBoxOfPath",
+      "kind": "property",
+      "declaration": "var boundingBoxOfPath: CGRect { get }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgcontext/boundingboxofpath",
+      "area": "CoreGraphics/CGContext",
+      "compileProbe": "CoreGraphics/CGContext/compile_CGContext_boundingBoxOfPath"
+    },
+    {
+      "name": "CGContext.currentPointOfPath",
+      "kind": "property",
+      "declaration": "var currentPointOfPath: CGPoint { get }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgcontext/currentpointofpath",
+      "area": "CoreGraphics/CGContext",
+      "compileProbe": "CoreGraphics/CGContext/compile_CGContext_currentPointOfPath"
+    },
+    {
+      "name": "CGContext.pathContains(_:mode:)",
+      "kind": "method",
+      "declaration": "func pathContains(_ point: CGPoint, mode: CGPathDrawingMode) -> Bool",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.4",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgcontext/pathcontains(_:mode:)",
+      "area": "CoreGraphics/CGContext",
+      "compileProbe": "CoreGraphics/CGContext/compile_CGContext_pathContains_mode"
+    },
+    {
+      "name": "CGContext.draw(_:in:byTiling:)",
+      "kind": "method",
+      "declaration": "func draw(_ image: CGImage, in rect: CGRect, byTiling: Bool = false)",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "7.0",
+        "macOS": "10.9",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgcontext/draw(_:in:bytiling:)",
+      "area": "CoreGraphics/CGContext",
+      "compileProbe": "CoreGraphics/CGContext/compile_CGContext_draw_image_in_byTiling"
+    },
+    {
+      "name": "CGContext.drawPDFPage(_:)",
+      "kind": "method",
+      "declaration": "func drawPDFPage(_ page: CGPDFPage)",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.3",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgcontext/drawpdfpage(_:)",
+      "area": "CoreGraphics/CGContext",
+      "compileProbe": "CoreGraphics/CGContext/compile_CGContext_drawPDFPage"
+    },
+    {
+      "name": "CGContext.interpolationQuality",
+      "kind": "property",
+      "declaration": "var interpolationQuality: CGInterpolationQuality { get set }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgcontext/interpolationquality",
+      "area": "CoreGraphics/CGContext",
+      "compileProbe": "CoreGraphics/CGContext/compile_CGContext_interpolationQuality"
+    },
+    {
+      "name": "CGContext.drawShading(_:)",
+      "kind": "method",
+      "declaration": "func drawShading(_ shading: CGShading)",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.2",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgcontext/drawshading(_:)",
+      "area": "CoreGraphics/CGContext",
+      "compileProbe": "CoreGraphics/CGContext/compile_CGContext_drawShading"
+    },
+    {
+      "name": "CGContext.textMatrix",
+      "kind": "property",
+      "declaration": "var textMatrix: CGAffineTransform { get set }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgcontext/textmatrix",
+      "area": "CoreGraphics/CGContext",
+      "compileProbe": "CoreGraphics/CGContext/compile_CGContext_textMatrix"
+    },
+    {
+      "name": "CGContext.textPosition",
+      "kind": "property",
+      "declaration": "var textPosition: CGPoint { get set }",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "7.0",
+        "macOS": "10.9",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgcontext/textposition",
+      "area": "CoreGraphics/CGContext",
+      "compileProbe": "CoreGraphics/CGContext/compile_CGContext_textPosition"
+    },
+    {
+      "name": "CGContext.selectFont(name:size:textEncoding:)",
+      "kind": "method",
+      "declaration": "func selectFont(name: UnsafePointer<CChar>, size: CGFloat, textEncoding: CGTextEncoding)",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "2.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": true,
+      "deprecatedAt": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "7.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "url": "https://developer.apple.com/documentation/coregraphics/cgcontext/selectfont(name:size:textencoding:)",
+      "area": "CoreGraphics/CGContext",
+      "compileProbe": null
+    },
+    {
+      "name": "CGContext.setCharacterSpacing(_:)",
+      "kind": "method",
+      "declaration": "func setCharacterSpacing(_ spacing: CGFloat)",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgcontext/setcharacterspacing(_:)",
+      "area": "CoreGraphics/CGContext",
+      "compileProbe": "CoreGraphics/CGContext/compile_CGContext_setCharacterSpacing"
+    },
+    {
+      "name": "CGContext.setFont(_:)",
+      "kind": "method",
+      "declaration": "func setFont(_ font: CGFont)",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgcontext/setfont(_:)",
+      "area": "CoreGraphics/CGContext",
+      "compileProbe": "CoreGraphics/CGContext/compile_CGContext_setFont"
+    },
+    {
+      "name": "CGContext.setFontSize(_:)",
+      "kind": "method",
+      "declaration": "func setFontSize(_ size: CGFloat)",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgcontext/setfontsize(_:)",
+      "area": "CoreGraphics/CGContext",
+      "compileProbe": "CoreGraphics/CGContext/compile_CGContext_setFontSize"
+    },
+    {
+      "name": "CGContext.setTextDrawingMode(_:)",
+      "kind": "method",
+      "declaration": "func setTextDrawingMode(_ mode: CGTextDrawingMode)",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgcontext/settextdrawingmode(_:)",
+      "area": "CoreGraphics/CGContext",
+      "compileProbe": "CoreGraphics/CGContext/compile_CGContext_setTextDrawingMode"
+    },
+    {
+      "name": "CGContext.setAllowsFontSmoothing(_:)",
+      "kind": "method",
+      "declaration": "func setAllowsFontSmoothing(_ allowsFontSmoothing: Bool)",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.2",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgcontext/setallowsfontsmoothing(_:)",
+      "area": "CoreGraphics/CGContext",
+      "compileProbe": "CoreGraphics/CGContext/compile_CGContext_setAllowsFontSmoothing"
+    },
+    {
+      "name": "CGContext.setAllowsFontSubpixelPositioning(_:)",
+      "kind": "method",
+      "declaration": "func setAllowsFontSubpixelPositioning(_ allowsFontSubpixelPositioning: Bool)",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgcontext/setallowsfontsubpixelpositioning(_:)",
+      "area": "CoreGraphics/CGContext",
+      "compileProbe": "CoreGraphics/CGContext/compile_CGContext_setAllowsFontSubpixelPositioning"
+    },
+    {
+      "name": "CGContext.setAllowsFontSubpixelQuantization(_:)",
+      "kind": "method",
+      "declaration": "func setAllowsFontSubpixelQuantization(_ allowsFontSubpixelQuantization: Bool)",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgcontext/setallowsfontsubpixelquantization(_:)",
+      "area": "CoreGraphics/CGContext",
+      "compileProbe": "CoreGraphics/CGContext/compile_CGContext_setAllowsFontSubpixelQuantization"
+    },
+    {
+      "name": "CGContext.setShouldSmoothFonts(_:)",
+      "kind": "method",
+      "declaration": "func setShouldSmoothFonts(_ shouldSmoothFonts: Bool)",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.2",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgcontext/setshouldsmoothfonts(_:)",
+      "area": "CoreGraphics/CGContext",
+      "compileProbe": "CoreGraphics/CGContext/compile_CGContext_setShouldSmoothFonts"
+    },
+    {
+      "name": "CGContext.setShouldSubpixelPositionFonts(_:)",
+      "kind": "method",
+      "declaration": "func setShouldSubpixelPositionFonts(_ shouldSubpixelPositionFonts: Bool)",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgcontext/setshouldsubpixelpositionfonts(_:)",
+      "area": "CoreGraphics/CGContext",
+      "compileProbe": "CoreGraphics/CGContext/compile_CGContext_setShouldSubpixelPositionFonts"
+    },
+    {
+      "name": "CGContext.setShouldSubpixelQuantizeFonts(_:)",
+      "kind": "method",
+      "declaration": "func setShouldSubpixelQuantizeFonts(_ shouldSubpixelQuantizeFonts: Bool)",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgcontext/setshouldsubpixelquantizefonts(_:)",
+      "area": "CoreGraphics/CGContext",
+      "compileProbe": "CoreGraphics/CGContext/compile_CGContext_setShouldSubpixelQuantizeFonts"
+    },
+    {
+      "name": "CGContext.showGlyphs(g:count:)",
+      "kind": "method",
+      "declaration": "func showGlyphs(g: UnsafePointer<CGGlyph>?, count: Int)",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "2.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": true,
+      "deprecatedAt": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "7.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "url": "https://developer.apple.com/documentation/coregraphics/cgcontext/showglyphs(g:count:)",
+      "area": "CoreGraphics/CGContext",
+      "compileProbe": null
+    },
+    {
+      "name": "CGContext.showGlyphs(_:at:)",
+      "kind": "method",
+      "declaration": "func showGlyphs(_ glyphs: [CGGlyph], at positions: [CGPoint])",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "7.0",
+        "macOS": "10.9",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgcontext/showglyphs(_:at:)",
+      "area": "CoreGraphics/CGContext",
+      "compileProbe": "CoreGraphics/CGContext/compile_CGContext_showGlyphs_at"
+    },
+    {
+      "name": "CGContext.showGlyphsAtPoint(x:y:glyphs:count:)",
+      "kind": "method",
+      "declaration": "func showGlyphsAtPoint(x: CGFloat, y: CGFloat, glyphs: UnsafePointer<CGGlyph>?, count: Int)",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "2.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": true,
+      "deprecatedAt": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "7.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "url": "https://developer.apple.com/documentation/coregraphics/cgcontext/showglyphsatpoint(x:y:glyphs:count:)",
+      "area": "CoreGraphics/CGContext",
+      "compileProbe": null
+    },
+    {
+      "name": "CGContext.showGlyphsWithAdvances(glyphs:advances:count:)",
+      "kind": "method",
+      "declaration": "func showGlyphsWithAdvances(glyphs: UnsafePointer<CGGlyph>?, advances: UnsafePointer<CGSize>?, count: Int)",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "2.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": true,
+      "deprecatedAt": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "7.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "url": "https://developer.apple.com/documentation/coregraphics/cgcontext/showglyphswithadvances(glyphs:advances:count:)",
+      "area": "CoreGraphics/CGContext",
+      "compileProbe": null
+    },
+    {
+      "name": "CGContext.showText(string:length:)",
+      "kind": "method",
+      "declaration": "func showText(string: UnsafePointer<CChar>, length: Int)",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "2.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": true,
+      "deprecatedAt": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "7.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "url": "https://developer.apple.com/documentation/coregraphics/cgcontext/showtext(string:length:)",
+      "area": "CoreGraphics/CGContext",
+      "compileProbe": null
+    },
+    {
+      "name": "CGContext.showTextAtPoint(x:y:string:length:)",
+      "kind": "method",
+      "declaration": "func showTextAtPoint(x: CGFloat, y: CGFloat, string: UnsafePointer<CChar>, length: Int)",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "2.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": true,
+      "deprecatedAt": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "7.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "url": "https://developer.apple.com/documentation/coregraphics/cgcontext/showtextatpoint(x:y:string:length:)",
+      "area": "CoreGraphics/CGContext",
+      "compileProbe": null
+    },
+    {
+      "name": "CGContext.draw(_:at:)",
+      "kind": "method",
+      "declaration": "func draw(_ layer: CGLayer, at point: CGPoint)",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "7.0",
+        "macOS": "10.9",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgcontext/draw(_:at:)",
+      "area": "CoreGraphics/CGContext",
+      "compileProbe": "CoreGraphics/CGContext/compile_CGContext_draw_layer_at"
+    },
+    {
+      "name": "CGContext.draw(_:in:)",
+      "kind": "method",
+      "declaration": "func draw(_ layer: CGLayer, in rect: CGRect)",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "7.0",
+        "macOS": "10.9",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgcontext/draw(_:in:)",
+      "area": "CoreGraphics/CGContext",
+      "compileProbe": "CoreGraphics/CGContext/compile_CGContext_draw_layer_in"
+    },
+    {
+      "name": "CGContext.setFillColor(_:)",
+      "kind": "method",
+      "declaration": "func setFillColor(_ components: UnsafePointer<CGFloat>)",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgcontext/setfillcolor(_:)-756dy",
+      "area": "CoreGraphics/CGContext",
+      "compileProbe": "CoreGraphics/CGContext/compile_CGContext_setFillColor_components"
+    },
+    {
+      "name": "CGContext.setFillColor(cyan:magenta:yellow:black:alpha:)",
+      "kind": "method",
+      "declaration": "func setFillColor(cyan: CGFloat, magenta: CGFloat, yellow: CGFloat, black: CGFloat, alpha: CGFloat)",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgcontext/setfillcolor(cyan:magenta:yellow:black:alpha:)",
+      "area": "CoreGraphics/CGContext",
+      "compileProbe": "CoreGraphics/CGContext/compile_CGContext_setFillColor_cmyk"
+    },
+    {
+      "name": "CGContext.setFillColorSpace(_:)",
+      "kind": "method",
+      "declaration": "func setFillColorSpace(_ space: CGColorSpace)",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgcontext/setfillcolorspace(_:)",
+      "area": "CoreGraphics/CGContext",
+      "compileProbe": "CoreGraphics/CGContext/compile_CGContext_setFillColorSpace"
+    },
+    {
+      "name": "CGContext.setShadow(offset:blur:)",
+      "kind": "method",
+      "declaration": "func setShadow(offset: CGSize, blur: CGFloat)",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.3",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgcontext/setshadow(offset:blur:)",
+      "area": "CoreGraphics/CGContext",
+      "compileProbe": "CoreGraphics/CGContext/compile_CGContext_setShadow_offset_blur"
+    },
+    {
+      "name": "CGContext.setShadow(offset:blur:color:)",
+      "kind": "method",
+      "declaration": "func setShadow(offset: CGSize, blur: CGFloat, color: CGColor?)",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.3",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgcontext/setshadow(offset:blur:color:)",
+      "area": "CoreGraphics/CGContext",
+      "compileProbe": "CoreGraphics/CGContext/compile_CGContext_setShadow_offset_blur_color"
+    },
+    {
+      "name": "CGContext.setStrokeColor(_:)",
+      "kind": "method",
+      "declaration": "func setStrokeColor(_ components: UnsafePointer<CGFloat>)",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgcontext/setstrokecolor(_:)-4pd8p",
+      "area": "CoreGraphics/CGContext",
+      "compileProbe": "CoreGraphics/CGContext/compile_CGContext_setStrokeColor_components"
+    },
+    {
+      "name": "CGContext.setStrokeColor(cyan:magenta:yellow:black:alpha:)",
+      "kind": "method",
+      "declaration": "func setStrokeColor(cyan: CGFloat, magenta: CGFloat, yellow: CGFloat, black: CGFloat, alpha: CGFloat)",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgcontext/setstrokecolor(cyan:magenta:yellow:black:alpha:)",
+      "area": "CoreGraphics/CGContext",
+      "compileProbe": "CoreGraphics/CGContext/compile_CGContext_setStrokeColor_cmyk"
+    },
+    {
+      "name": "CGContext.setStrokeColorSpace(_:)",
+      "kind": "method",
+      "declaration": "func setStrokeColorSpace(_ space: CGColorSpace)",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgcontext/setstrokecolorspace(_:)",
+      "area": "CoreGraphics/CGContext",
+      "compileProbe": "CoreGraphics/CGContext/compile_CGContext_setStrokeColorSpace"
+    },
+    {
+      "name": "CGContext.setStrokePattern(_:colorComponents:)",
+      "kind": "method",
+      "declaration": "func setStrokePattern(_ pattern: CGPattern, colorComponents components: UnsafePointer<CGFloat>)",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgcontext/setstrokepattern(_:colorcomponents:)",
+      "area": "CoreGraphics/CGContext",
+      "compileProbe": "CoreGraphics/CGContext/compile_CGContext_setStrokePattern_colorComponents"
+    },
+    {
+      "name": "CGContext.clip(to:mask:)",
+      "kind": "method",
+      "declaration": "func clip(to rect: CGRect, mask: CGImage)",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.4",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgcontext/clip(to:mask:)",
+      "area": "CoreGraphics/CGContext",
+      "compileProbe": "CoreGraphics/CGContext/compile_CGContext_clip_to_mask"
+    },
+    {
+      "name": "CGContext.setFlatness(_:)",
+      "kind": "method",
+      "declaration": "func setFlatness(_ flatness: CGFloat)",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgcontext/setflatness(_:)",
+      "area": "CoreGraphics/CGContext",
+      "compileProbe": "CoreGraphics/CGContext/compile_CGContext_setFlatness"
+    },
+    {
+      "name": "CGContext.setPatternPhase(_:)",
+      "kind": "method",
+      "declaration": "func setPatternPhase(_ phase: CGSize)",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgcontext/setpatternphase(_:)",
+      "area": "CoreGraphics/CGContext",
+      "compileProbe": "CoreGraphics/CGContext/compile_CGContext_setPatternPhase"
+    },
+    {
+      "name": "CGContext.setFillPattern(_:colorComponents:)",
+      "kind": "method",
+      "declaration": "func setFillPattern(_ pattern: CGPattern, colorComponents components: UnsafePointer<CGFloat>)",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgcontext/setfillpattern(_:colorcomponents:)",
+      "area": "CoreGraphics/CGContext",
+      "compileProbe": "CoreGraphics/CGContext/compile_CGContext_setFillPattern_colorComponents"
+    },
+    {
+      "name": "CGContext.flush()",
+      "kind": "method",
+      "declaration": "func flush()",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgcontext/flush()",
+      "area": "CoreGraphics/CGContext",
+      "compileProbe": "CoreGraphics/CGContext/compile_CGContext_flush"
+    },
+    {
+      "name": "CGContext.synchronize()",
+      "kind": "method",
+      "declaration": "func synchronize()",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgcontext/synchronize()",
+      "area": "CoreGraphics/CGContext",
+      "compileProbe": "CoreGraphics/CGContext/compile_CGContext_synchronize"
+    },
+    {
+      "name": "CGContext.setRenderingIntent(_:)",
+      "kind": "method",
+      "declaration": "func setRenderingIntent(_ intent: CGColorRenderingIntent)",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgcontext/setrenderingintent(_:)",
+      "area": "CoreGraphics/CGContext",
+      "compileProbe": "CoreGraphics/CGContext/compile_CGContext_setRenderingIntent"
+    },
+    {
+      "name": "CGContext.makeImage()",
+      "kind": "method",
+      "declaration": "func makeImage() -> CGImage?",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.4",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgcontext/makeimage()",
+      "area": "CoreGraphics/CGContext",
+      "compileProbe": "CoreGraphics/CGContext/compile_CGContext_makeImage"
+    },
+    {
+      "name": "CGContext.beginPDFPage(_:)",
+      "kind": "method",
+      "declaration": "func beginPDFPage(_ pageInfo: CFDictionary?)",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.4",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgcontext/beginpdfpage(_:)",
+      "area": "CoreGraphics/CGContext",
+      "compileProbe": "CoreGraphics/CGContext/compile_CGContext_beginPDFPage"
+    },
+    {
+      "name": "CGContext.endPDFPage()",
+      "kind": "method",
+      "declaration": "func endPDFPage()",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.4",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgcontext/endpdfpage()",
+      "area": "CoreGraphics/CGContext",
+      "compileProbe": "CoreGraphics/CGContext/compile_CGContext_endPDFPage"
+    },
+    {
+      "name": "CGContext.addDestination(_:at:)",
+      "kind": "method",
+      "declaration": "func addDestination(_ name: CFString, at point: CGPoint)",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.4",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgcontext/adddestination(_:at:)",
+      "area": "CoreGraphics/CGContext",
+      "compileProbe": "CoreGraphics/CGContext/compile_CGContext_addDestination_at"
+    },
+    {
+      "name": "CGContext.setDestination(_:for:)",
+      "kind": "method",
+      "declaration": "func setDestination(_ name: CFString, for rect: CGRect)",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.4",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgcontext/setdestination(_:for:)",
+      "area": "CoreGraphics/CGContext",
+      "compileProbe": "CoreGraphics/CGContext/compile_CGContext_setDestination_for"
+    },
+    {
+      "name": "CGContext.setURL(_:for:)",
+      "kind": "method",
+      "declaration": "func setURL(_ url: CFURL, for rect: CGRect)",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.4",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgcontext/seturl(_:for:)",
+      "area": "CoreGraphics/CGContext",
+      "compileProbe": "CoreGraphics/CGContext/compile_CGContext_setURL_for"
+    },
+    {
+      "name": "CGContext.addDocumentMetadata(_:)",
+      "kind": "method",
+      "declaration": "func addDocumentMetadata(_ metadata: CFData?)",
+      "availability": {
+        "iOS": "4.0",
+        "iPadOS": "4.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.7",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgcontext/adddocumentmetadata(_:)",
+      "area": "CoreGraphics/CGContext",
+      "compileProbe": "CoreGraphics/CGContext/compile_CGContext_addDocumentMetadata"
+    },
+    {
+      "name": "CGContext.closePDF()",
+      "kind": "method",
+      "declaration": "func closePDF()",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgcontext/closepdf()",
+      "area": "CoreGraphics/CGContext",
+      "compileProbe": "CoreGraphics/CGContext/compile_CGContext_closePDF"
+    },
+    {
+      "name": "CGContext.beginPage(mediaBox:)",
+      "kind": "method",
+      "declaration": "func beginPage(mediaBox: UnsafePointer<CGRect>?)",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgcontext/beginpage(mediabox:)",
+      "area": "CoreGraphics/CGContext",
+      "compileProbe": "CoreGraphics/CGContext/compile_CGContext_beginPage_mediaBox"
+    },
+    {
+      "name": "CGContext.endPage()",
+      "kind": "method",
+      "declaration": "func endPage()",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgcontext/endpage()",
+      "area": "CoreGraphics/CGContext",
+      "compileProbe": "CoreGraphics/CGContext/compile_CGContext_endPage"
+    },
+    {
+      "name": "CGContext.typeID",
+      "kind": "property",
+      "declaration": "class var typeID: CFTypeID { get }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.2",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgcontext/typeid",
+      "area": "CoreGraphics/CGContext",
+      "compileProbe": "CoreGraphics/CGContext/compile_CGContext_typeID"
+    },
+    {
+      "name": "CGContext.draw(_:in:by:options:)",
+      "kind": "method",
+      "declaration": "func draw(_ image: CGImage, in rect: CGRect, by toneMapping: CGToneMapping = .default, options: CFDictionary?) -> Bool",
+      "availability": {
+        "iOS": "18.0",
+        "iPadOS": "18.0",
+        "macCatalyst": "18.0",
+        "macOS": "15.0",
+        "tvOS": "18.0",
+        "visionOS": "2.0",
+        "watchOS": "11.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgcontext/draw(_:in:by:options:)",
+      "area": "CoreGraphics/CGContext",
+      "compileProbe": "CoreGraphics/CGContext/compile_CGContext_draw_image_in_by_options"
+    },
+    {
+      "name": "CGContext.setEDRTargetHeadroom(_:)",
+      "kind": "method",
+      "declaration": "func setEDRTargetHeadroom(_ headroom: Float) -> Bool",
+      "availability": {
+        "iOS": "18.0",
+        "iPadOS": "18.0",
+        "macCatalyst": "18.0",
+        "macOS": "15.0",
+        "tvOS": "18.0",
+        "visionOS": "2.0",
+        "watchOS": "11.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgcontext/setedrtargetheadroom(_:)",
+      "area": "CoreGraphics/CGContext",
+      "compileProbe": "CoreGraphics/CGContext/compile_CGContext_setEDRTargetHeadroom"
+    },
+    {
+      "name": "CGContext.addStructureTreeRootChild(_:)",
+      "kind": "method",
+      "declaration": "func addStructureTreeRootChild(_ structureElement: CGPDFStructureElement) -> OSStatus",
+      "availability": {
+        "iOS": "27.0",
+        "iPadOS": "27.0",
+        "macCatalyst": "27.0",
+        "macOS": "27.0",
+        "visionOS": "27.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgcontext/addstructuretreerootchild(_:)",
+      "area": "CoreGraphics/CGContext",
+      "compileProbe": null
+    },
+    {
+      "name": "CGContext.beginMarkedContentSequence(_:)",
+      "kind": "method",
+      "declaration": "func beginMarkedContentSequence(_ tagType: CGPDFTagType) -> CGPDFMarkedContentItem?",
+      "availability": {
+        "iOS": "27.0",
+        "iPadOS": "27.0",
+        "macCatalyst": "27.0",
+        "macOS": "27.0",
+        "visionOS": "27.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgcontext/beginmarkedcontentsequence(_:)",
+      "area": "CoreGraphics/CGContext",
+      "compileProbe": null
+    },
+    {
+      "name": "CGContext.beginNonStructuralMarkedContentSequence(_:)",
+      "kind": "method",
+      "declaration": "func beginNonStructuralMarkedContentSequence(_ tagType: CGPDFTagType)",
+      "availability": {
+        "iOS": "27.0",
+        "iPadOS": "27.0",
+        "macCatalyst": "27.0",
+        "macOS": "27.0",
+        "visionOS": "27.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgcontext/beginnonstructuralmarkedcontentsequence(_:)",
+      "area": "CoreGraphics/CGContext",
+      "compileProbe": null
+    },
+    {
+      "name": "CGContext.beginObjectReference()",
+      "kind": "method",
+      "declaration": "func beginObjectReference() -> CGPDFMarkedContentItem?",
+      "availability": {
+        "iOS": "27.0",
+        "iPadOS": "27.0",
+        "macCatalyst": "27.0",
+        "macOS": "27.0",
+        "visionOS": "27.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgcontext/beginobjectreference()",
+      "area": "CoreGraphics/CGContext",
+      "compileProbe": null
+    },
+    {
+      "name": "CGContext.endMarkedContentSequence()",
+      "kind": "method",
+      "declaration": "func endMarkedContentSequence()",
+      "availability": {
+        "iOS": "27.0",
+        "iPadOS": "27.0",
+        "macCatalyst": "27.0",
+        "macOS": "27.0",
+        "visionOS": "27.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgcontext/endmarkedcontentsequence()",
+      "area": "CoreGraphics/CGContext",
+      "compileProbe": null
+    },
+    {
+      "name": "CGContext.endObjectReference()",
+      "kind": "method",
+      "declaration": "func endObjectReference()",
+      "availability": {
+        "iOS": "27.0",
+        "iPadOS": "27.0",
+        "macCatalyst": "27.0",
+        "macOS": "27.0",
+        "visionOS": "27.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgcontext/endobjectreference()",
+      "area": "CoreGraphics/CGContext",
+      "compileProbe": null
+    },
+    {
+      "name": "CGContext.synchronizeAttributes()",
+      "kind": "method",
+      "declaration": "func synchronizeAttributes()",
+      "availability": {
+        "iOS": "26.0",
+        "iPadOS": "26.0",
+        "macCatalyst": "26.0",
+        "macOS": "26.0",
+        "tvOS": "26.0",
+        "visionOS": "26.0",
+        "watchOS": "26.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgcontext/synchronizeattributes()",
+      "area": "CoreGraphics/CGContext",
+      "compileProbe": "CoreGraphics/CGContext/compile_CGContext_synchronizeAttributes"
+    },
+    {
+      "name": "CGContext.init(data:width:height:bitsPerComponent:bytesPerRow:space:bitmapInfo:releaseCallback:releaseInfo:)",
+      "kind": "init",
+      "declaration": "init?(data: UnsafeMutableRawPointer?, width: Int, height: Int, bitsPerComponent: Int, bytesPerRow: Int, space: CGColorSpace, bitmapInfo: UInt32, releaseCallback: CGBitmapContextReleaseDataCallback?, releaseInfo: UnsafeMutableRawPointer?)",
+      "availability": {
+        "iOS": "4.0",
+        "iPadOS": "4.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.6",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": true,
+      "deprecatedAt": {
+        "iOS": "27.3",
+        "iPadOS": "27.3",
+        "macCatalyst": "27.3",
+        "macOS": "27.3",
+        "tvOS": "27.3",
+        "visionOS": "27.3",
+        "watchOS": "27.3"
+      },
+      "url": "https://developer.apple.com/documentation/coregraphics/cgcontext/init(data:width:height:bitspercomponent:bytesperrow:space:bitmapinfo:releasecallback:releaseinfo:)-71ea9",
+      "area": "CoreGraphics/CGContext",
+      "compileProbe": "CoreGraphics/CGContext/compile_CGContext_init_data_release_uint32"
+    },
+    {
+      "name": "CGContext.contentToneMappingInfo",
+      "kind": "property",
+      "declaration": "var contentToneMappingInfo: CGContentToneMappingInfo { get set }",
+      "availability": {
+        "iOS": "26.0",
+        "iPadOS": "26.0",
+        "macCatalyst": "26.0",
+        "macOS": "26.0",
+        "tvOS": "26.0",
+        "visionOS": "26.0",
+        "watchOS": "26.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgcontext/contenttonemappinginfo",
+      "area": "CoreGraphics/CGContext",
+      "compileProbe": "CoreGraphics/CGContext/compile_CGContext_contentToneMappingInfo"
+    },
+    {
+      "name": "CGContext.AuxiliaryInfo",
+      "kind": "struct",
+      "declaration": "struct AuxiliaryInfo",
+      "availability": {
+        "iOS": "26.0",
+        "iPadOS": "26.0",
+        "macCatalyst": "26.0",
+        "macOS": "26.0",
+        "tvOS": "26.0",
+        "visionOS": "26.0",
+        "watchOS": "26.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgcontext/auxiliaryinfo",
+      "area": "CoreGraphics/CGContext",
+      "compileProbe": "CoreGraphics/CGContext/compile_type_CGContext_AuxiliaryInfo",
+      "membersTranscribed": true
+    },
+    {
+      "name": "CGContext.AuxiliaryInfo:Equatable",
+      "kind": "conformance",
+      "declaration": "extension CGContext.AuxiliaryInfo : Equatable",
+      "availability": {
+        "iOS": "26.0",
+        "iPadOS": "26.0",
+        "macCatalyst": "26.0",
+        "macOS": "26.0",
+        "tvOS": "26.0",
+        "visionOS": "26.0",
+        "watchOS": "26.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgcontext/auxiliaryinfo",
+      "area": "CoreGraphics/CGContext",
+      "compileProbe": "CoreGraphics/CGContext/compile_conformances_CGContext_AuxiliaryInfo"
+    },
+    {
+      "name": "CGContext.AuxiliaryInfo:Hashable",
+      "kind": "conformance",
+      "declaration": "extension CGContext.AuxiliaryInfo : Hashable",
+      "availability": {
+        "iOS": "26.0",
+        "iPadOS": "26.0",
+        "macCatalyst": "26.0",
+        "macOS": "26.0",
+        "tvOS": "26.0",
+        "visionOS": "26.0",
+        "watchOS": "26.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgcontext/auxiliaryinfo",
+      "area": "CoreGraphics/CGContext",
+      "compileProbe": "CoreGraphics/CGContext/compile_conformances_CGContext_AuxiliaryInfo"
+    },
+    {
+      "name": "CGContext.AuxiliaryInfo:Sendable",
+      "kind": "conformance",
+      "declaration": "extension CGContext.AuxiliaryInfo : Sendable",
+      "availability": {
+        "iOS": "26.0",
+        "iPadOS": "26.0",
+        "macCatalyst": "26.0",
+        "macOS": "26.0",
+        "tvOS": "26.0",
+        "visionOS": "26.0",
+        "watchOS": "26.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgcontext/auxiliaryinfo",
+      "area": "CoreGraphics/CGContext",
+      "compileProbe": "CoreGraphics/CGContext/compile_conformances_CGContext_AuxiliaryInfo"
+    },
+    {
+      "name": "CGContext.AuxiliaryInfo.init()",
+      "kind": "init",
+      "declaration": "init()",
+      "availability": {
+        "iOS": "26.0",
+        "iPadOS": "26.0",
+        "macCatalyst": "26.0",
+        "macOS": "26.0",
+        "tvOS": "26.0",
+        "visionOS": "26.0",
+        "watchOS": "26.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgcontext/auxiliaryinfo/init()",
+      "area": "CoreGraphics/CGContext",
+      "compileProbe": "CoreGraphics/CGContext/compile_CGContext_AuxiliaryInfo_init"
+    },
+    {
+      "name": "CGContext.AuxiliaryInfo.init(maximumBitDepth:)",
+      "kind": "init",
+      "declaration": "init(maximumBitDepth: CGComponent = .float16Bit)",
+      "availability": {
+        "iOS": "26.0",
+        "iPadOS": "26.0",
+        "macCatalyst": "26.0",
+        "macOS": "26.0",
+        "tvOS": "26.0",
+        "visionOS": "26.0",
+        "watchOS": "26.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgcontext/auxiliaryinfo/init(maximumbitdepth:)",
+      "area": "CoreGraphics/CGContext",
+      "compileProbe": "CoreGraphics/CGContext/compile_CGContext_AuxiliaryInfo_init_maximumBitDepth"
+    },
+    {
+      "name": "CGContext.AuxiliaryInfo.maximumBitDepth",
+      "kind": "property",
+      "declaration": "var maximumBitDepth: CGComponent",
+      "availability": {
+        "iOS": "26.0",
+        "iPadOS": "26.0",
+        "macCatalyst": "26.0",
+        "macOS": "26.0",
+        "tvOS": "26.0",
+        "visionOS": "26.0",
+        "watchOS": "26.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgcontext/auxiliaryinfo/maximumbitdepth",
+      "area": "CoreGraphics/CGContext",
+      "compileProbe": "CoreGraphics/CGContext/compile_CGContext_AuxiliaryInfo_maximumBitDepth"
+    },
+    {
+      "name": "CGBitmapContextReleaseDataCallback",
+      "kind": "typealias",
+      "declaration": "typealias CGBitmapContextReleaseDataCallback = (UnsafeMutableRawPointer?, UnsafeMutableRawPointer?) -> Void",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgbitmapcontextreleasedatacallback",
+      "area": "CoreGraphics/CGContext",
+      "compileProbe": "CoreGraphics/CGContext/compile_type_CGBitmapContextReleaseDataCallback"
     }
   ]
 }
