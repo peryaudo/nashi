@@ -1,0 +1,33 @@
+{
+  "probe": "UIKit/UIView/will_move_remove_earlier_sibling",
+  "records": [
+    {
+      "key": "moveActions",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "views",
+      "kind": "value",
+      "value": [2, 5, 3, 4]
+    },
+    {
+      "key": "layers",
+      "kind": "value",
+      "value": [2, 5, 3, 4]
+    },
+    {
+      "key": "viewMembership",
+      "kind": "value",
+      "value": [false, true, true, true, true]
+    },
+    {
+      "key": "layerMembership",
+      "kind": "value",
+      "value": [false, true, true, true, true]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7785c0dc963e82b22c543991fe8c2cefbdda2e8344f3aca984dd1af11435af40"
+}

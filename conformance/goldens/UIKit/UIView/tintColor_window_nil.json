@@ -1,0 +1,53 @@
+{
+  "probe": "UIKit/UIView/tintColor_window_nil",
+  "records": [
+    {
+      "key": "initialNil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "initialConverted",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "initialRGBA",
+      "kind": "value",
+      "value": [0.0, 0.0, 0.0, 0.0]
+    },
+    {
+      "key": "explicitNil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "explicitConverted",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "explicitRGBA",
+      "kind": "value",
+      "value": [1.0, 0.0, 0.0, 1.0]
+    },
+    {
+      "key": "clearedNil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "clearedConverted",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "clearedRGBA",
+      "kind": "value",
+      "value": [0.0, 0.0, 0.0, 0.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0ad73329ec3050c1a9409f067736623d00222e281cee163bb7cec477fbca9206"
+}

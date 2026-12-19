@@ -1,0 +1,33 @@
+{
+  "probe": "UIKit/UIView/nested_arrival_during_adoption",
+  "records": [
+    {
+      "key": "moveActions",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "views",
+      "kind": "value",
+      "value": [10, 20, 30, 40, 50]
+    },
+    {
+      "key": "layers",
+      "kind": "value",
+      "value": [10, 20, 30, 40, 50]
+    },
+    {
+      "key": "viewMembership",
+      "kind": "value",
+      "value": [true, true, true, true, true]
+    },
+    {
+      "key": "layerMembership",
+      "kind": "value",
+      "value": [true, true, true, true, true]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8adc3f9ba9f39707681dfa0f53ac02db1b2081d6d6e6e45fc7d0b3e86b57122b"
+}

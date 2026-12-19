@@ -1,0 +1,33 @@
+{
+  "probe": "UIKit/UIView/will_move_add_sibling",
+  "records": [
+    {
+      "key": "moveActions",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "views",
+      "kind": "value",
+      "value": [1, 2, 3, 4]
+    },
+    {
+      "key": "layers",
+      "kind": "value",
+      "value": [1, 2, 3, 4]
+    },
+    {
+      "key": "viewMembership",
+      "kind": "value",
+      "value": [true, true, true, true]
+    },
+    {
+      "key": "layerMembership",
+      "kind": "value",
+      "value": [true, true, true, true]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a82754d90f74fa1c94ce31bc1d3fd3dd7cc4982705b331efc91a9fbd6a5bdd63"
+}
