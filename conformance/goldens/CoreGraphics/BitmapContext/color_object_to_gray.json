@@ -1,0 +1,44 @@
+{
+  "probe": "CoreGraphics/BitmapContext/color_object_to_gray",
+  "records": [
+    {
+      "key": "deviceRGB",
+      "kind": "value",
+      "value": [
+        [75, 153],
+        [106, 153],
+        [51, 255]
+      ]
+    },
+    {
+      "key": "sRGB",
+      "kind": "value",
+      "value": [
+        [75, 153],
+        [106, 153],
+        [51, 255]
+      ]
+    },
+    {
+      "key": "deviceGray",
+      "kind": "value",
+      "value": [
+        [5, 153],
+        [32, 179],
+        [128, 255]
+      ]
+    },
+    {
+      "key": "gammaGray",
+      "kind": "value",
+      "value": [
+        [5, 153],
+        [32, 179],
+        [128, 255]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6c6e3ad703ef5d04ff6e5fabd838a972c57c3d61b144851ef097383bf7413d94"
+}

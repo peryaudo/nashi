@@ -1,0 +1,216 @@
+{
+  "probe": "CoreGraphics/BitmapContext/buffered_scanline_margins",
+  "records": [
+    {
+      "key": "rgb.0.created",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "rgb.80.created",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "rgb.80.bitsPerPixel",
+      "kind": "value",
+      "value": 32
+    },
+    {
+      "key": "rgb.80.stride",
+      "kind": "value",
+      "value": 80
+    },
+    {
+      "key": "rgb.80.samePointer",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "rgb.80.pixels",
+      "kind": "value",
+      "value": [
+        [51, 153, 230, 255],
+        [20, 61, 92, 102]
+      ]
+    },
+    {
+      "key": "rgb.80.padding",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "rgb.92.created",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "rgb.92.bitsPerPixel",
+      "kind": "value",
+      "value": 32
+    },
+    {
+      "key": "rgb.92.stride",
+      "kind": "value",
+      "value": 92
+    },
+    {
+      "key": "rgb.92.samePointer",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "rgb.92.pixels",
+      "kind": "value",
+      "value": [
+        [51, 153, 230, 255],
+        [20, 61, 92, 102]
+      ]
+    },
+    {
+      "key": "rgb.92.padding",
+      "kind": "value",
+      "value": [173, 173, 173, 173, 173, 173, 173, 173, 173, 173, 173, 173]
+    },
+    {
+      "key": "rgb.128.created",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "rgb.128.bitsPerPixel",
+      "kind": "value",
+      "value": 32
+    },
+    {
+      "key": "rgb.128.stride",
+      "kind": "value",
+      "value": 128
+    },
+    {
+      "key": "rgb.128.samePointer",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "rgb.128.pixels",
+      "kind": "value",
+      "value": [
+        [51, 153, 230, 255],
+        [20, 61, 92, 102]
+      ]
+    },
+    {
+      "key": "rgb.128.padding",
+      "kind": "value",
+      "value": [173, 173, 173, 173, 173, 173, 173, 173, 173, 173, 173, 173, 173, 173, 173, 173, 173, 173, 173, 173, 173, 173, 173, 173, 173, 173, 173, 173, 173, 173, 173, 173, 173, 173, 173, 173, 173, 173, 173, 173, 173, 173, 173, 173, 173, 173, 173, 173]
+    },
+    {
+      "key": "gray.0.created",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "gray.40.created",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "gray.40.bitsPerPixel",
+      "kind": "value",
+      "value": 16
+    },
+    {
+      "key": "gray.40.stride",
+      "kind": "value",
+      "value": 40
+    },
+    {
+      "key": "gray.40.samePointer",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "gray.40.pixels",
+      "kind": "value",
+      "value": [
+        [145, 255],
+        [58, 102]
+      ]
+    },
+    {
+      "key": "gray.40.padding",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "gray.52.created",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "gray.52.bitsPerPixel",
+      "kind": "value",
+      "value": 16
+    },
+    {
+      "key": "gray.52.stride",
+      "kind": "value",
+      "value": 52
+    },
+    {
+      "key": "gray.52.samePointer",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "gray.52.pixels",
+      "kind": "value",
+      "value": [
+        [145, 255],
+        [58, 102]
+      ]
+    },
+    {
+      "key": "gray.52.padding",
+      "kind": "value",
+      "value": [173, 173, 173, 173, 173, 173, 173, 173, 173, 173, 173, 173]
+    },
+    {
+      "key": "gray.88.created",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "gray.88.bitsPerPixel",
+      "kind": "value",
+      "value": 16
+    },
+    {
+      "key": "gray.88.stride",
+      "kind": "value",
+      "value": 88
+    },
+    {
+      "key": "gray.88.samePointer",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "gray.88.pixels",
+      "kind": "value",
+      "value": [
+        [145, 255],
+        [58, 102]
+      ]
+    },
+    {
+      "key": "gray.88.padding",
+      "kind": "value",
+      "value": [173, 173, 173, 173, 173, 173, 173, 173, 173, 173, 173, 173, 173, 173, 173, 173, 173, 173, 173, 173, 173, 173, 173, 173, 173, 173, 173, 173, 173, 173, 173, 173, 173, 173, 173, 173, 173, 173, 173, 173, 173, 173, 173, 173, 173, 173, 173, 173]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "07d6d3404667ae9589669f4b82a4fb79294ca0810a150366fe5121155a102126"
+}
