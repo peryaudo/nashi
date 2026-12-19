@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/FirstAppInventory/compile_ownership_type_UIOpenURLContext",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3581c720b7fff5745f870ef5da185fabb94f367f771a8092d2e89ab35a33e470"
+}
