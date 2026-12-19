@@ -3,7 +3,7 @@
 
 Spec memo for `CGColorSpace` beyond what [CGColor.md](CGColor.md) records (PROMPT.md §7.6 step 2, a
 baseline area: nothing under `Sources/`). Documentation statements are own-words summaries of the
-cited pages. The oracle has not run for this area; every point under "Unspecified" is open.
+cited pages. The oracle goldens record the observations under "Oracle answers".
 
 ## Sources
 
@@ -156,7 +156,7 @@ Not to be probed again for their own sake. Names of goldens in
 
 - "All spaces" below means 42 inputs: the 37 name constants of [S] (the 33 of this area and the four
   of CGColor), the literals for generic RGB and generic gray, and device RGB, gray and CMYK.
-- No rule generates the answers of N1 to N8, V1 and V2: each is one datum per space, so the domain must
+- The answers of N1 to N8, V1 and V2 are one datum per space, so the domain must
   be recorded whole, all spaces, every one under its constant's name as the key. A later
   implementation needs each entry.
 - Record a returned space by `name` (or nil), the raw `model`, `numberOfComponents`, the two
@@ -171,105 +171,240 @@ Not to be probed again for their own sake. Names of goldens in
 - A table passed to the indexed initializer always has at least 4 * 257 bytes, so that no `last` the probes
   use reads past its end.
 
-## Unspecified: confirm with a probe
+## Oracle answers
+
+Each citation below names a public golden in `conformance/goldens/CoreGraphics/ColorSpaces/`
+(with the `.json` suffix omitted). Number ranges refer to every golden in the range.
 
 Declarations
-- C1. Whether all 53 entries compile with the types of `api-docs`, the six deprecated ones
-  included: a warning, or an error that makes them unavailable.
+- C1. All 53 compile probes record `compiled=true`, including the six deprecated entries
+  (`compile_*`). The goldens do not record compiler warnings.
 
-Named spaces, each over all spaces
-- N1. The string behind each constant. Candidates: `kCGColorSpace` followed by the constant's name with
-  some capitalization, or another text. Whether a deprecated constant has the text of its successor
-  (`itur_2020_PQ_EOTF`, `itur_2020_PQ` and `itur_2100_PQ`; `itur_2020_HLG` and `itur_2100_HLG`;
-  `displayP3_PQ_EOTF` and `displayP3_PQ`).
-- N2. Whether `init(name:)` gives a space for each constant, the deprecated ones included.
-- N3. Whether `name` of that space is the string given, or that of another constant.
-- N4. `model`, for `genericXYZ` in particular: XYZ, RGB or unknown; for `genericLab`: Lab or unknown.
-- N5. `numberOfComponents`.
-- N6. `isWideGamutRGB`. Candidates for the threshold show in `adobeRGB1998`, `genericRGBLinear`, `itur_709`
-  and the P3 family; whether the extended, linear, HLG and PQ variants follow their base; what
-  gray, CMYK, Lab and XYZ spaces give.
-- N7. `supportsOutput`. Candidates: true for all, false for Lab and XYZ, false for extended or HDR spaces.
-- N8. `isHDR()`, `CGColorSpaceUsesExtendedRange(_:)`, `CGColorSpaceUsesITUR_2100TF(_:)`,
-  `CGColorSpaceIsPQBased(_:)` and `CGColorSpaceIsHLGBased(_:)`. The record tells whether the third is
-  the union of the last two, and whether `isHDR()` is that union or counts extended linear
-  spaces too.
-- N9. Two lookups of one name: the same object for each constant, or distinct but equal ones.
+Named spaces
+- N1–N8. The following table records the whole 42-input domain.
+  `constant_text_1`–`6` record the literal texts of all 37 constants, matching their returned
+  names below. `named_creation_1`–`6` record successful creation for every input.
+  `name_1`–`6`, `model_1`–`6`, `component_count_1`–`6`,
+  `wide_gamut_1`–`6` and `extended_range_test_1`–`6` give the remaining columns.
+  Every input supports output (`output_support_1`–`6`). Both `isHDR()` and
+  `CGColorSpaceUsesITUR_2100TF` are true exactly for the rows marked PQ or HLG.
+  The two individual transfer tests match their respective marks
+  (`hdr_test_1`–`6`, `itur_transfer_test_1`–`6`, `pq_test_1`–`6`, `hlg_test_1`–`6`).
+
+| Input | Name | Raw model | Components | Wide | Extended | Transfer |
+|---|---|---:|---:|---|---|---|
+| `displayP3` | `kCGColorSpaceDisplayP3` | 1 | 3 | yes | no | — |
+| `displayP3_HLG` | `kCGColorSpaceDisplayP3_HLG` | 1 | 3 | yes | no | HLG |
+| `displayP3_PQ_EOTF` | `kCGColorSpaceDisplayP3_PQ` | 1 | 3 | yes | no | PQ |
+| `extendedLinearDisplayP3` | `kCGColorSpaceExtendedLinearDisplayP3` | 1 | 3 | yes | yes | — |
+| `linearSRGB` | `kCGColorSpaceLinearSRGB` | 1 | 3 | no | no | — |
+| `extendedLinearSRGB` | `kCGColorSpaceExtendedLinearSRGB` | 1 | 3 | yes | yes | — |
+| `linearGray` | `kCGColorSpaceLinearGray` | 0 | 1 | no | no | — |
+| `extendedLinearGray` | `kCGColorSpaceExtendedLinearGray` | 0 | 1 | no | yes | — |
+| `genericCMYK` | `kCGColorSpaceGenericCMYK` | 2 | 4 | no | no | — |
+| `genericRGBLinear` | `kCGColorSpaceGenericRGBLinear` | 1 | 3 | no | no | — |
+| `genericXYZ` | `kCGColorSpaceGenericXYZ` | 7 | 3 | no | yes | — |
+| `genericLab` | `kCGColorSpaceGenericLab` | 3 | 3 | no | no | — |
+| `acescgLinear` | `kCGColorSpaceACESCGLinear` | 1 | 3 | yes | no | — |
+| `adobeRGB1998` | `kCGColorSpaceAdobeRGB1998` | 1 | 3 | yes | no | — |
+| `dcip3` | `kCGColorSpaceDCIP3` | 1 | 3 | yes | no | — |
+| `itur_709` | `kCGColorSpaceITUR_709` | 1 | 3 | no | no | — |
+| `rommrgb` | `kCGColorSpaceROMMRGB` | 1 | 3 | yes | no | — |
+| `itur_2020` | `kCGColorSpaceITUR_2020` | 1 | 3 | yes | no | — |
+| `itur_2020_HLG` | `kCGColorSpaceITUR_2100_HLG` | 1 | 3 | yes | no | HLG |
+| `itur_2020_PQ_EOTF` | `kCGColorSpaceITUR_2100_PQ` | 1 | 3 | yes | no | PQ |
+| `extendedLinearITUR_2020` | `kCGColorSpaceExtendedLinearITUR_2020` | 1 | 3 | yes | yes | — |
+| `coreMedia709` | `kCGColorSpaceCoreMedia709` | 1 | 3 | no | no | — |
+| `displayP3_PQ` | `kCGColorSpaceDisplayP3_PQ` | 1 | 3 | yes | no | PQ |
+| `extendedDisplayP3` | `kCGColorSpaceExtendedDisplayP3` | 1 | 3 | yes | yes | — |
+| `extendedITUR_2020` | `kCGColorSpaceExtendedITUR_2020` | 1 | 3 | yes | yes | — |
+| `itur_2020_PQ` | `kCGColorSpaceITUR_2100_PQ` | 1 | 3 | yes | no | PQ |
+| `itur_2020_sRGBGamma` | `kCGColorSpaceITUR_2020_sRGBGamma` | 1 | 3 | yes | no | — |
+| `itur_2100_HLG` | `kCGColorSpaceITUR_2100_HLG` | 1 | 3 | yes | no | HLG |
+| `itur_2100_PQ` | `kCGColorSpaceITUR_2100_PQ` | 1 | 3 | yes | no | PQ |
+| `itur_709_HLG` | `kCGColorSpaceITUR_709_HLG` | 1 | 3 | no | no | HLG |
+| `itur_709_PQ` | `kCGColorSpaceITUR_709_PQ` | 1 | 3 | no | no | PQ |
+| `linearDisplayP3` | `kCGColorSpaceLinearDisplayP3` | 1 | 3 | yes | no | — |
+| `linearITUR_2020` | `kCGColorSpaceLinearITUR_2020` | 1 | 3 | yes | no | — |
+| `sRGB` | `kCGColorSpaceSRGB` | 1 | 3 | no | no | — |
+| `extendedSRGB` | `kCGColorSpaceExtendedSRGB` | 1 | 3 | yes | yes | — |
+| `genericGrayGamma2_2` | `kCGColorSpaceGenericGrayGamma2_2` | 0 | 1 | no | no | — |
+| `extendedGray` | `kCGColorSpaceExtendedGray` | 0 | 1 | no | yes | — |
+| `genericRGB` | `kCGColorSpaceGenericRGB` | 1 | 3 | no | no | — |
+| `genericGray` | `kCGColorSpaceGenericGray` | 0 | 1 | no | no | — |
+| `deviceRGB` | `kCGColorSpaceDeviceRGB` | 1 | 3 | no | no | — |
+| `deviceGray` | `kCGColorSpaceDeviceGray` | 0 | 1 | no | no | — |
+| `deviceCMYK` | `kCGColorSpaceDeviceCMYK` | 2 | 4 | no | no | — |
+
+- N9. All repeated lookups record identical objects, equality and equal hashes
+  (`repeated_lookup_1`–`6`).
 
 Variants
-- V1. For all spaces, the results of `CGColorSpaceCreateLinearized(_:)`, `CGColorSpaceCreateExtended(_:)` and
-  `CGColorSpaceCreateExtendedLinearized(_:)`: nil, or a space, with the record described above. Where the
-  documentation has a constant for the variant (`linearSRGB`, `extendedSRGB`, `extendedLinearSRGB`, and
-  so for Display P3, BT.2020 and gray): whether the result equals that named space, is the same
-  object, and has its name. Where it has none (Adobe RGB, ROMM RGB, DCI P3, BT.709, the HLG and PQ
-  spaces, generic RGB): nil, or a space without a name.
-- V2. The same for `CGColorSpaceCreateCopyWithStandardRange(_:)` and `CGColorSpaceCopyBaseColorSpace(_:)`.
-  Candidates: the standard-range copy of an extended space is the named space without
-  "extended", of an HLG or PQ space the space itself or an SDR one, and of any other space the same
-  object; the base is the encoded standard-range space of the same primaries, the input itself, or
-  for an indexed space its base.
-- V3. A variant of a space that is already that variant (linearized `linearSRGB`, extended `extendedSRGB`,
-  extended linearized `extendedLinearSRGB`, standard range of `sRGB`): the same object, an equal one, or nil.
-  Extended of `linearSRGB` and linearized of `extendedSRGB`: `extendedLinearSRGB`, or another.
-- V4. The variants of a space made from ICC data (sRGB, Display P3) and of an indexed space over sRGB.
+- V1. The complete per-input records, including returned traits, equality and identity,
+  are `linearized_variant_1`–`6`, `extended_variant_1`–`6` and
+  `extended_linearized_variant_1`–`6`. All three return nil for generic CMYK,
+  XYZ, Lab and the three device spaces. Extended alone also returns nil for every PQ and HLG
+  input. The other results are named variants or unnamed spaces. Each named result is
+  identical to the lookup by its returned name. Linearized and extended-linearized
+  map the BT.709 named family (except coreMedia709) to linear sRGB and extended linear
+  sRGB respectively. The unnamed results are distinct and unequal to their inputs,
+  including linearization of genericRGBLinear and acescgLinear.
+
+The result names for V1 and V2 follow. Named results omit the `kCGColorSpace`
+prefix, `nil` means absent, and `unnamed` means a present space with a nil name.
+
+| Input | Linearized | Extended | Extended linearized | Standard range |
+|---|---|---|---|---|
+| `displayP3` | LinearDisplayP3 | ExtendedDisplayP3 | ExtendedLinearDisplayP3 | DisplayP3 |
+| `displayP3_HLG` | LinearDisplayP3 | nil | ExtendedLinearDisplayP3 | DisplayP3_HLG |
+| `displayP3_PQ_EOTF` | LinearDisplayP3 | nil | ExtendedLinearDisplayP3 | DisplayP3_PQ |
+| `extendedLinearDisplayP3` | ExtendedLinearDisplayP3 | ExtendedLinearDisplayP3 | ExtendedLinearDisplayP3 | LinearDisplayP3 |
+| `linearSRGB` | LinearSRGB | ExtendedLinearSRGB | ExtendedLinearSRGB | LinearSRGB |
+| `extendedLinearSRGB` | ExtendedLinearSRGB | ExtendedLinearSRGB | ExtendedLinearSRGB | LinearSRGB |
+| `linearGray` | LinearGray | ExtendedLinearGray | ExtendedLinearGray | LinearGray |
+| `extendedLinearGray` | ExtendedLinearGray | ExtendedLinearGray | ExtendedLinearGray | LinearGray |
+| `genericCMYK` | nil | nil | nil | GenericCMYK |
+| `genericRGBLinear` | unnamed | unnamed | unnamed | GenericRGBLinear |
+| `genericXYZ` | nil | nil | nil | GenericXYZ |
+| `genericLab` | nil | nil | nil | GenericLab |
+| `acescgLinear` | unnamed | unnamed | unnamed | ACESCGLinear |
+| `adobeRGB1998` | unnamed | unnamed | unnamed | AdobeRGB1998 |
+| `dcip3` | unnamed | unnamed | unnamed | DCIP3 |
+| `itur_709` | LinearSRGB | unnamed | ExtendedLinearSRGB | ITUR_709 |
+| `rommrgb` | unnamed | unnamed | unnamed | ROMMRGB |
+| `itur_2020` | LinearITUR_2020 | ExtendedITUR_2020 | ExtendedLinearITUR_2020 | ITUR_2020 |
+| `itur_2020_HLG` | LinearITUR_2020 | nil | ExtendedLinearITUR_2020 | ITUR_2100_HLG |
+| `itur_2020_PQ_EOTF` | LinearITUR_2020 | nil | ExtendedLinearITUR_2020 | ITUR_2100_PQ |
+| `extendedLinearITUR_2020` | ExtendedLinearITUR_2020 | ExtendedLinearITUR_2020 | ExtendedLinearITUR_2020 | LinearITUR_2020 |
+| `coreMedia709` | unnamed | unnamed | unnamed | CoreMedia709 |
+| `displayP3_PQ` | LinearDisplayP3 | nil | ExtendedLinearDisplayP3 | DisplayP3_PQ |
+| `extendedDisplayP3` | ExtendedLinearDisplayP3 | ExtendedDisplayP3 | ExtendedLinearDisplayP3 | DisplayP3 |
+| `extendedITUR_2020` | ExtendedLinearITUR_2020 | ExtendedITUR_2020 | ExtendedLinearITUR_2020 | ITUR_2020 |
+| `itur_2020_PQ` | LinearITUR_2020 | nil | ExtendedLinearITUR_2020 | ITUR_2100_PQ |
+| `itur_2020_sRGBGamma` | LinearITUR_2020 | unnamed | ExtendedLinearITUR_2020 | ITUR_2020_sRGBGamma |
+| `itur_2100_HLG` | LinearITUR_2020 | nil | ExtendedLinearITUR_2020 | ITUR_2100_HLG |
+| `itur_2100_PQ` | LinearITUR_2020 | nil | ExtendedLinearITUR_2020 | ITUR_2100_PQ |
+| `itur_709_HLG` | LinearSRGB | nil | ExtendedLinearSRGB | ITUR_709_HLG |
+| `itur_709_PQ` | LinearSRGB | nil | ExtendedLinearSRGB | ITUR_709_PQ |
+| `linearDisplayP3` | LinearDisplayP3 | ExtendedLinearDisplayP3 | ExtendedLinearDisplayP3 | LinearDisplayP3 |
+| `linearITUR_2020` | LinearITUR_2020 | ExtendedLinearITUR_2020 | ExtendedLinearITUR_2020 | LinearITUR_2020 |
+| `sRGB` | LinearSRGB | ExtendedSRGB | ExtendedLinearSRGB | SRGB |
+| `extendedSRGB` | ExtendedLinearSRGB | ExtendedSRGB | ExtendedLinearSRGB | SRGB |
+| `genericGrayGamma2_2` | LinearGray | ExtendedGray | ExtendedLinearGray | GenericGrayGamma2_2 |
+| `extendedGray` | ExtendedLinearGray | ExtendedGray | ExtendedLinearGray | GenericGrayGamma2_2 |
+| `genericRGB` | unnamed | unnamed | unnamed | GenericRGB |
+| `genericGray` | unnamed | unnamed | unnamed | GenericGray |
+| `deviceRGB` | nil | nil | nil | DeviceRGB |
+| `deviceGray` | nil | nil | nil | DeviceGray |
+| `deviceCMYK` | nil | nil | nil | DeviceCMYK |
+
+- V2. Standard-range copy gives the corresponding standard-range named space for all eight
+  extended gray/RGB inputs, preserving linearity, and returns the input itself for the
+  remaining RGB and gray inputs, including HLG and PQ
+  (`standard_range_variant_1`–`6`). The six single-space
+  `standard_range_variant_deviceCMYK`, `_deviceGray`, `_deviceRGB`, `_genericCMYK`,
+  `_genericLab`, `_genericXYZ` give present results with the original names.
+  In particular genericXYZ remains extended (`standard_range_variant_genericXYZ`).
+  Base-copy is null for all 42 non-indexed inputs (`base_copy_variant_1`–`6` and
+  the corresponding six single-space `base_copy_variant_*` goldens), despite its
+  documented non-optional result.
+- V3. The named sRGB, Display P3, BT.2020 and gray family comparisons
+  (`variant_named_comparison_1_1`–`4_5`) record equality and identity with the
+  appropriate named variants. Already linearized, extended, extended-linearized and
+  standard-range inputs are identical to their respective copies in those families.
+  Extended of linearSRGB and linearized of extendedSRGB both give extendedLinearSRGB.
+- V4. ICC-recreated sRGB and Display P3 give the same named variants as the originals and
+  the standard-range copy is identical to the recreated input. Base-copy is absent.
+  The indexed sRGB space has no linearized, extended or extended-linearized variant,
+  its standard-range copy is identical to itself, and base-copy names sRGB
+  (`variant_recreated_sRGB_0`–`4`, `variant_recreated_displayP3_0`–`4`,
+  `variant_recreated_indexed_0`–`4`).
+  The indexed base-copy probe compares identity and equality with the indexed input,
+  so it leaves identity with the original base unrecorded.
 
 ICC data
-- I1. For all spaces, whether `copyICCData()` is nil. Candidates for nil: the device spaces, the extended
-  ones, XYZ, Lab.
-- I2. Where it is not nil: whether the big-endian number in bytes 0 to 3 is the length of the data, the
-  signature text at bytes 36 to 39, the color space signature at bytes 16 to 19, the connection
-  space at 20 to 23, and the major version in byte 8. These are the header fields of the ICC profile
-  format, a public standard; the first two tell whether the probe reads it rightly. The length is
-  recorded in separate probes, since a profile that Nashi supplies itself need not have it.
-- I3. Two calls on one space: equal bytes. Whether `iccData` gives the same bytes as `copyICCData()`.
-- I4. Reading back: for every named space with data, what `init(iccData:)` gives from it: nil or a
-  space; its `name` (nil, or the original one); the rest of the record; equality and identity with
-  the original; whether its own `copyICCData()` has the same bytes. An extended or
-  HDR space tells whether its range survives the profile. A color (0.2, 0.4, 0.6) of the new space
-  and one of the original, both converted to sRGB: equal within the tolerance, or not.
-- I5. What `init(iccData:)` accepts: `CFData`, an `NSData`, an `NSMutableData`; empty data; the first 64, the
-  first 128 and all but the last byte of a good profile; a good profile followed by 16 more
-  bytes; 256 bytes of zero; an `NSString`; an `NSNumber`. nil, a space, or the end of the process.
-- I6. `init(iccProfileData:)` with the good, the empty and the truncated data: the same results as I5 or not.
-- I7. Two spaces made from the same bytes: equal, identical, of equal hash. Two made from the profiles
-  of different spaces: unequal.
-- I8. A mutable data object changed after the space was made: whether the space's profile stays.
+- I1. Profiles are present for all 39 named inputs and absent for the three device spaces
+  (`icc_presence_1`–`6`).
+- I2. Every present profile has a matching header length and signature `acsp`.
+  Color signatures follow the models (RGB, GRAY, CMYK, XYZ, Lab); connection space is
+  XYZ except generic CMYK and Lab, which use Lab. Version 2 is recorded for gray,
+  generic CMYK, XYZ, Lab, generic RGB, genericRGBLinear, Adobe RGB, coreMedia709,
+  sRGB and extendedSRGB. Other present profiles record version 4
+  (`icc_header_1`–`6`). Individual lengths are in `icc_length_1`–`6`.
+- I3. Repeated reads and deprecated property comparisons agree for all 42 inputs
+  (`icc_repeat_1`–`6`).
+- I4. Every present profile recreates a space with the same profile bytes. The extended
+  nonlinear RGB and gray spaces recreate their standard-range names. All extended linear
+  inputs, linearSRGB, linearGray, linearDisplayP3, linearITUR_2020 and genericLab
+  recreate unnamed spaces. All extended RGB/gray inputs and genericLab recreate
+  unequal spaces. The four non-extended linear named RGB/gray inputs recreate equal
+  but distinct objects. Other present profiles recreate the original object.
+  Extended range is lost for extended RGB/gray, retained for XYZ, and HDR tests retain
+  their original results (`icc_roundtrip_1`–`6`).
+  The recorded RGB representative conversions agree component by component
+  (`icc_color_roundtrip_1`–`6`); non-RGB inputs record unavailable.
+- I5. CFData, NSData, NSMutableData and the good sRGB profile with trailing bytes
+  all recreate sRGB. Empty data, prefixes of 64 and 128 bytes, missing last byte,
+  zero data, NSString and NSNumber return nil (`icc_input_*`, one per input).
+- I6. The deprecated initializer accepts the good CFData and refuses the empty and
+  three truncated profiles (`deprecated_icc_*`).
+- I7. For the tested RGB and gray pairs, the same profile bytes give equal and identical
+  spaces with equal hashes. Different profile bytes give unequal spaces
+  (`icc_equality`, `icc_equality_gray`).
+- I8. Mutation of the source NSMutableData leaves the space's profile unchanged
+  (`icc_mutation`).
 
 Indexed spaces
-- X1. Bases sRGB, device RGB, gamma 2.2 gray, device gray, generic CMYK, device CMYK, Lab and XYZ, with last
-  = 2 and unequal bytes: nil or a space; its `name`; `model` (indexed, or other);
-  `numberOfComponents` (1, or that of the base); `baseColorSpace` equal and identical to the one
-  given; `colorTable` with its length and bytes.
-- X2. `last` of 0, 1, 254, 255, 256 and -1: nil or a space, and the length of the table.
-- X3. Bases that may be refused or replaced: `extendedSRGB`, `extendedLinearSRGB`, `itur_2100_PQ`,
-  `displayP3`, a space from ICC data, and another indexed space.
-- X4. `baseColorSpace` and `colorTable` of spaces that are not indexed (sRGB, gray, CMYK, Lab, extended
-  sRGB, device RGB): nil, or for the base another space. Record base presence separately from its name.
-- X5. The table array changed after creation: whether `colorTable` keeps the old bytes.
-- X6. `isWideGamutRGB`, `supportsOutput`, `isHDR()`, the four functions of [test] and `copyICCData()` of an
-  indexed space over sRGB and over Display P3: those of the base, or false and nil.
-- X7. Equality, identity and hash: same base and table; tables that differ in the last byte; tables
-  with a common start and different `last`; the same table over sRGB and over device RGB; an indexed
-  space and its base.
-- X8. A color of an indexed space over sRGB with last = 2 and index 0, 1, 2, 3, -1, 0.4, 0.5 and 1.5: nil or
-  its components (clamped, rounded or kept), and its conversion to sRGB: nil, or the table's color
-  as byte / 255, which also shows how a fractional index is taken. The same for index 1 over
-  Lab, for the scaling of a byte to the range of a component other than 0 to 1.
-  Test three lightness levels at neutral chroma and two small independent chroma
-  steps. Compare indexed conversion to a direct Lab color made with candidate
-  components L = byte * 100 / 255, a and b = byte - 128, in both sRGB and
-  extended sRGB. These are hypotheses to distinguish in the oracle, not established
-  scaling rules.
+- X1, X3. All tested bases except another indexed space are accepted, including extended,
+  HDR, Lab, XYZ and the ICC-recreated sRGB base. The result has nil name, raw model 5,
+  one component, an identical and equal base, and the original table prefix of
+  three times the base component count (`indexed_base_*`).
+- X2. Last values 0, 1, 254 and 255 are accepted, with sRGB table lengths 3, 6,
+  765 and 768 respectively. Last 256 and -1 return nil
+  (`indexed_last_0`, `indexed_last_1`, `indexed_last_254`, `indexed_last_255`,
+  `indexed_last_256`, `indexed_last_negative_1`). The observed acceptance of 256
+  entries resolves the documentation's ambiguity in D10.
+- X4. Both base and table are absent for every non-indexed input
+  (`nonindexed_base_1`–`6`, `nonindexed_table_1`–`6`).
+- X5. Changing the caller's table leaves the saved table unchanged (`indexed_mutation`).
+- X6. Indexed sRGB and Display P3 both report false for output, wide gamut, HDR,
+  extended range and all three transfer tests, and no ICC data
+  (`indexed_traits_sRGB`, `indexed_traits_displayP3`).
+- X7. Same base and table gives equality and equal hash with distinct objects.
+  Shorter table, changed byte, different base, and comparison to the base itself
+  give inequality (`indexed_equality`).
+- X8. The indices 0, 1, 2, 3, -1, 0.4, 0.5, 1.5 yield components with indices
+  0, 1, 2, 2, 0, 0, 1, 2 respectively, alpha 1 throughout. This is consistent
+  with rounding half up and clamping. Conversion of the recorded index 0 gives
+  [0.066667, 0.211765, 0.356863, 1], and indices 1 and 2 both give
+  [0.937255, 0.078431, 0.223529, 1] (`indexed_color_0`–`7`).
+  Thus the conversion does not simply return the byte-scaled table entry for every index.
+  The Lab comparison (`indexed_lab_color`) records distinct direct Lab conversions for
+  the five entries but only two indexed conversion values, identical in sRGB and extended
+  sRGB. Index 0 gives [0.239216, 0.231373, 0.231373, 1], indices 1–4 give
+  [0.501961, 0.466667, 0.356863, 1]. This does not establish a general scaling rule
+  for Lab table bytes.
 
 Equality
-- E1. Every pair among all spaces: which are equal. Recorded as the list of equal pairs with
-  different keys, and the count of distinct spaces in a `Set`. Candidates: none but the deprecated names
-  with their successors; or also spaces of the same primaries and curve under different names
-  (`itur_709` and `coreMedia709`).
-- E2. Whether equal spaces have equal `hashValue`, over the pairs E1 finds and the same-name lookups.
+- E1. There are 38 distinct spaces among the 42 keys. The only equal pairs with different
+  keys are those within the three alias groups: displayP3_PQ_EOTF/displayP3_PQ,
+  itur_2020_HLG/itur_2100_HLG, and itur_2020_PQ_EOTF/itur_2020_PQ/itur_2100_PQ
+  (`named_equality_matrix`).
+- E2. All recorded equal pairs and repeated lookups have equal hashes
+  (`named_equality_matrix`, `repeated_lookup_1`–`6`).
 
 ## Not probed
 
+- The mapping of indexed-color conversion for arbitrary interior indices: use indices 0–4
+  over several distinct five-entry sRGB and Lab tables, and record the original table and
+  converted components for each. Record NaN, infinities, and out-of-range index components
+  separately to establish rounding and clamping beyond the finite values in X8.
+- Whether `CGColorSpaceCopyBaseColorSpace` returns an identical base object for an
+  indexed space with a given sRGB or Lab base. Compare the returned object with the
+  supplied base and with `baseColorSpace` by identity and equality.
+- The ICC color roundtrip of non-RGB spaces. Use gray level 0.4, CMYK components
+  (0.2, 0.4, 0.6, 0.1), Lab (50, 16, -16), and XYZ (0.2, 0.4, 0.6), with
+  alpha 1, recording conversions of the original and recreated spaces to sRGB.
 - Conversion and drawing in the new spaces: their matrices, transfer functions and white points. The inputs
   that would settle them are ramps and primaries of each space converted to `extendedLinearSRGB`. The
   open `Float` arithmetic of CGColor.md, "Not probed", is not taken up here.
@@ -294,20 +429,20 @@ conversion. The equality matrix covers every pair of the named and device spaces
 Additional observations sample named-space properties, transfer tests, the five
 variant functions, ICC recreation and repeated profile reads, and indexed spaces
 with different tables, bases, indices, and equality inputs. They also sample the
-effect of changing mutable ICC data after creation. The oracle has yet to run.
+effect of changing mutable ICC data after creation.
 
 ## Ended the process
 
-The first oracle request reported process termination for the public base-copy
-probes on named and device spaces. These call
-`CGColorSpaceCopyBaseColorSpace(_:)` on a newly created, non-indexed
-`CGColorSpace`, then inspect the result. The report does not locate the
-terminating statement. Other public comparisons returned a nil name and no
-equality or identity match for the base-copy result on RGB and gray families,
-including an sRGB space recreated from ICC data, for which the presence test
-was false. Although the function is declared non-optional, the result can
-behave as nil. The repaired probes test presence explicitly before accessing
-members of the result. The existing non-indexed base property probes and
-named comparison probes observe the nearby behavior. The indexed-base
-variant probes exercise the nearest alternate receiver state. The precise
-precondition for termination remains to be confirmed by the next oracle run.
+The first oracle request reported termination when a non-indexed space's
+`CGColorSpaceCopyBaseColorSpace(_:)` result was inspected. The subsequent
+`base_copy_variant_1`–`6` and six single-space `base_copy_variant_*` goldens
+record `present=false` for all 42 inputs. This establishes a null result for
+the probed non-indexed spaces despite the non-optional declaration in D5.
+The termination occurred when using that null result. The report does not
+identify the terminating statement or establish which particular access
+causes termination. The recreated sRGB and Display P3 probes
+(`variant_recreated_sRGB_4`, `variant_recreated_displayP3_4`) record
+`accepted=false`. Both current recreated probes assign the result to an optional
+and guard its presence before reading properties. The recreated indexed probe (`variant_recreated_indexed_4`)
+records a present sRGB base. Pattern spaces and other ICC-created non-indexed
+spaces remain untested.
