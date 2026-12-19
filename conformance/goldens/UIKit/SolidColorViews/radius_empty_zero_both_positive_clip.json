@@ -1,0 +1,91 @@
+{
+  "probe": "UIKit/SolidColorViews/radius_empty_zero_both_positive_clip",
+  "records": [
+    {
+      "key": "clip_1",
+      "kind": "value",
+      "value": [true, true]
+    },
+    {
+      "key": "stored",
+      "kind": "value",
+      "value": 32.0
+    },
+    {
+      "key": "tree",
+      "kind": "snapshot",
+      "value": {
+        "alpha": 1.0,
+        "backgroundColor": [1.0, 1.0, 1.0, 1.0],
+        "bounds": [0.0, 0.0, 160.0, 150.0],
+        "children": [
+          {
+            "alpha": 1.0,
+            "backgroundColor": [1.0, 0.0, 0.0, 1.0],
+            "bounds": [0.0, 0.0, 0.0, 0.0],
+            "children": [
+              {
+                "alpha": 1.0,
+                "backgroundColor": [0.0, 0.0, 1.0, 1.0],
+                "bounds": [0.0, 0.0, 48.0, 48.0],
+                "children": [],
+                "class": "UIView",
+                "frame": [-24.0, -24.0, 48.0, 48.0],
+                "isHidden": false,
+                "layer": {
+                  "bounds": [0.0, 0.0, 48.0, 48.0],
+                  "cornerRadius": 0.0,
+                  "opacity": 1.0,
+                  "position": [0.0, 0.0],
+                  "transform": [1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0]
+                },
+                "rootFrame": [21.0, 16.0, 48.0, 48.0],
+                "tintColor": [0.0, 0.0, 0.0, 1.0]
+              }
+            ],
+            "class": "UIView",
+            "frame": [45.0, 40.0, 0.0, 0.0],
+            "isHidden": false,
+            "layer": {
+              "bounds": [0.0, 0.0, 0.0, 0.0],
+              "cornerRadius": 32.0,
+              "opacity": 1.0,
+              "position": [45.0, 40.0],
+              "transform": [1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0]
+            },
+            "rootFrame": [45.0, 40.0, 0.0, 0.0],
+            "tintColor": [0.0, 0.0, 0.0, 1.0]
+          }
+        ],
+        "class": "UIView",
+        "frame": [0.0, 0.0, 160.0, 150.0],
+        "isHidden": false,
+        "layer": {
+          "bounds": [0.0, 0.0, 160.0, 150.0],
+          "cornerRadius": 0.0,
+          "opacity": 1.0,
+          "position": [80.0, 75.0],
+          "transform": [1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0]
+        },
+        "rootFrame": [0.0, 0.0, 160.0, 150.0],
+        "tintColor": [0.0, 0.0, 0.0, 1.0]
+      }
+    },
+    {
+      "key": "rgba",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.0, 1.0, 1.0],
+        [0.0, 0.0, 1.0, 1.0],
+        [0.0, 0.0, 1.0, 1.0],
+        [0.0, 0.0, 1.0, 1.0],
+        [1.0, 1.0, 1.0, 1.0],
+        [1.0, 1.0, 1.0, 1.0],
+        [1.0, 1.0, 1.0, 1.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d67b176d30f3a4fd3ef721198ae6ac4db06ce03bac0f969345a68fc86ead9ea5"
+}

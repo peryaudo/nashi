@@ -1,0 +1,67 @@
+{
+  "probe": "UIKit/SolidColorViews/radius_empty_zero_both_zero_background",
+  "records": [
+    {
+      "key": "stored",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "tree",
+      "kind": "snapshot",
+      "value": {
+        "alpha": 1.0,
+        "backgroundColor": [1.0, 1.0, 1.0, 1.0],
+        "bounds": [0.0, 0.0, 160.0, 150.0],
+        "children": [
+          {
+            "alpha": 1.0,
+            "backgroundColor": [1.0, 0.0, 0.0, 1.0],
+            "bounds": [0.0, 0.0, 0.0, 0.0],
+            "children": [],
+            "class": "UIView",
+            "frame": [45.0, 40.0, 0.0, 0.0],
+            "isHidden": false,
+            "layer": {
+              "bounds": [0.0, 0.0, 0.0, 0.0],
+              "cornerRadius": 0.0,
+              "opacity": 1.0,
+              "position": [45.0, 40.0],
+              "transform": [1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0]
+            },
+            "rootFrame": [45.0, 40.0, 0.0, 0.0],
+            "tintColor": [0.0, 0.0, 0.0, 1.0]
+          }
+        ],
+        "class": "UIView",
+        "frame": [0.0, 0.0, 160.0, 150.0],
+        "isHidden": false,
+        "layer": {
+          "bounds": [0.0, 0.0, 160.0, 150.0],
+          "cornerRadius": 0.0,
+          "opacity": 1.0,
+          "position": [80.0, 75.0],
+          "transform": [1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0]
+        },
+        "rootFrame": [0.0, 0.0, 160.0, 150.0],
+        "tintColor": [0.0, 0.0, 0.0, 1.0]
+      }
+    },
+    {
+      "key": "rgba",
+      "kind": "sample",
+      "value": [
+        [1.0, 1.0, 1.0, 1.0],
+        [1.0, 1.0, 1.0, 1.0],
+        [1.0, 1.0, 1.0, 1.0],
+        [1.0, 1.0, 1.0, 1.0],
+        [1.0, 1.0, 1.0, 1.0],
+        [1.0, 1.0, 1.0, 1.0],
+        [1.0, 1.0, 1.0, 1.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c50ea16cead014b7b2f68bef2bca2ed71b492efcf3a7105efc9052f0a28c8a06"
+}
