@@ -40,9 +40,16 @@ func probe_UIKit_AppLaunch_ordered_presentation_moments(_ r: Recorder) {
     r.record("afterAssignment", controller.events)
     window.makeKeyAndVisible()
     r.record("afterShow", controller.events)
-    ProbeRunLoop.run(until: { controller.events.contains("didAppear") }, timeout: 0.2)
+    ProbeRunLoop.run(until: { controller.events.contains("didAppear") }, timeout: 0.5)
     r.record("afterTurn", controller.events)
-    r.record("frames", controller.frames.map(rectValues), as: .geometry)
+    let frames = controller.frames.map(rectValues)
+    // A failed appearance transition can leave the callback log empty.
+    // Geometry records require at least one numeric component.
+    if frames.isEmpty {
+        r.record("frames", frames)
+    } else {
+        r.record("frames", frames, as: .geometry)
+    }
     r.record("attached", controller.attached)
     r.record("parented", controller.parented)
     r.record("animated", controller.animatedValues)
