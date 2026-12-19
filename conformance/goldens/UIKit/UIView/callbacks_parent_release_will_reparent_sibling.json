@@ -1,0 +1,79 @@
+{
+  "probe": "UIKit/UIView/callbacks_parent_release_will_reparent_sibling",
+  "records": [
+    {
+      "key": "destinationBefore",
+      "kind": "value",
+      "value": ["existing"]
+    },
+    {
+      "key": "released",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "actionCount",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": [
+        ["parent", "willRemove", "A", "nil", "nil"],
+        ["A", "willSuper", "nil", "parent", "nil"],
+        ["parent", "willRemove", "B", "nil", "nil"],
+        ["B", "willSuper", "destination", "parent", "nil"],
+        ["B", "didSuper", "nil", "destination", "nil"],
+        ["destination", "didAdd", "B", "nil", "nil"],
+        ["A", "didSuper", "nil", "nil", "nil"],
+        ["destination", "willRemove", "B", "nil", "nil"],
+        ["B", "willSuper", "nil", "destination", "nil"],
+        ["B", "didSuper", "nil", "nil", "nil"]
+      ]
+    },
+    {
+      "key": "bEvents",
+      "kind": "value",
+      "value": [
+        ["B", "willSuper", "destination", "parent", "nil"],
+        ["B", "didSuper", "nil", "destination", "nil"],
+        ["B", "willSuper", "nil", "destination", "nil"],
+        ["B", "didSuper", "nil", "nil", "nil"]
+      ]
+    },
+    {
+      "key": "aSuperview",
+      "kind": "value",
+      "value": "nil"
+    },
+    {
+      "key": "bSuperview",
+      "kind": "value",
+      "value": "nil"
+    },
+    {
+      "key": "bLayerParent",
+      "kind": "value",
+      "value": "nil"
+    },
+    {
+      "key": "destinationAtMove",
+      "kind": "value",
+      "value": ["existing", "B"]
+    },
+    {
+      "key": "destinationAfter",
+      "kind": "value",
+      "value": ["existing"]
+    },
+    {
+      "key": "destinationLayers",
+      "kind": "value",
+      "value": ["existing"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5d2a7a501c3a41220a74b5525c24aca166753ca6c297150ecf068b82db1a5585"
+}
