@@ -2,8 +2,7 @@
 # CoreGraphics/CGAffineTransform
 
 Spec memo for `CGAffineTransform`, `CGAffineTransformComponents` and `applying(_:)` of `CGPoint`,
-`CGSize` and `CGRect`. Statements are own-words summaries of the cited page or source. The oracle
-has not run for this area: no statement below is an oracle answer.
+`CGSize` and `CGRect`. Statements are own-words summaries of the cited page or source. The oracle observations are summarized below.
 
 ## Sources
 
@@ -212,7 +211,7 @@ Components
   oracle probably reports their qualified names under `__C`; U3 decides. If it does, the probes
   that record those names stay unchanged and failing and are named in `docs/known-gaps.md`, as
   ADR-0248 decided for the geometry types.
-- The stored components cannot trap; every other declaration does until it is implemented.
+- All declarations are implemented on the target. The target judge printed 262/264 public probes passing, with the two reflected-name probes failing for the importer-module difference.
 
 ## Probe coverage
 
@@ -224,5 +223,67 @@ sampled independently, including mirrors and singular transforms. The public ref
 probes keep type qualification separate from other reflection observations.
 
 The holdout set samples the same initializer, mutation, composition, inverse, application,
-equality, components, reflection and coding behaviors with other values. The oracle has yet to
-verify either set.
+equality, components, reflection and coding behaviors with other values. The public oracle results now record the observations below.
+
+## Public oracle observations
+
+- U1: the compile probes for the six properties, component properties, and labeled
+  initializer bind CGFloat. U2 is answered above.
+- U3: `transform_layout` and `components_layout` give size and stride 48, alignment 8.
+  The mirror probes give the stored field order. Both reflected-name probes give __C.
+- U4: `default_initializer_0` and `components_initializer_0` give six zeros.
+  The defaulted memberwise initializer instead uses unit scale when an argument is
+  supplied (`components_initializer_2`).
+- U5–U6: `scale_initializer_2` and `translation_initializer_2` preserve the supplied negative zero, with positive zeros in the other zero fields. `rotation_initializer_0/1` preserve the sign of the sine and negate it for c.
+  The bit records in `rotation_initializer_4/5/9/10` retain nonzero cosine or sine
+  at right angles and half turns. Infinite and NaN angles produce four NaNs (15/16).
+- U7–U8: `concatenation_0/1` record matrix multiplication in the documented order.
+  `translated_order_0`, `scaled_order_0`, and `rotated_order_1` show prepending.
+- U9: the two rounding probes for concatenation, point and size give 2^-54 for
+  the first exact product and zero for the second. Translation gives the opposite
+  ordering (`translation_rounding_0/1`).
+- U10–U11: `inverse_1/2/3` return the singular source, including determinant
+  underflow. Overflow gives zero components (4), subnormal determinant gives
+  infinities and NaNs (5). NaNs propagate through the inverse (6–8). The bit
+  records of 9–11 indicate reciprocal multiplication for the linear part, and
+  `inverse_rounding_0/1` show a fused first product in the determinant. The
+  translation bits in `inverse_0` and `inverse_10` follow the inverse linear
+  coefficients with a fused second product.
+- U12: `size_application_0/1/2/3/4` apply the linear part and preserve signed
+  dimensions. U13: `rectangle_application_0–7` and `rectangle_negative_0–3`
+  give standardized transformed bounds even for identity.
+- U14: all five null and infinite cases preserve the sentinel. Empty rectangles
+  transform geometrically (`rectangle_empty_0_0` through `rectangle_empty_1_1`).
+- U15: `rectangle_extent_rounding` gives identical bits for scaled width and
+  edge difference in the sampled case, so it does not distinguish these rules.
+  `rectangle_nan_source` gives four NaNs, while `rectangle_nan_transform`
+  gives NaNs only on the affected axis.
+- U16: `point_application_3–5` record overflow and propagation of nonfinite
+  coordinates, including zero times infinity.
+- U17–U18: `identity_test_0–5` and `equality_adjacent_0–5` give exact
+  component comparisons, with signed zeros equal and NaN unequal
+  (`equality_hash_0–2`).
+- U19: `transform_text` and `components_text` show default structure descriptions.
+- U20: `coding_custom_decode` and `coding_custom_encode` give an unkeyed container
+  with six generic CGFloat elements. `coding_shape_0–3` show that extra elements
+  are ignored, a short array fails at index 5, keyed values fail with typeMismatch,
+  and null fails with valueNotFound.
+- U21: `component_composition_5/6/8/11` show horizontal shear in c, followed
+  by rotation, with scale applied to each row and translation stored directly.
+- U22–U24: `component_decomposition_0–11` recover the sampled input components.
+  `decomposition_4–6` give angles in [-pi, pi]. The reflected cases (7–10)
+  put the negative sign in scale.width. The singular diagonal cases (11–13)
+  give zero shear and angle. Proportional rows (14) give near-zero height and
+  a large finite shear, and the NaN case (15) gives NaN scales and rotation
+  with zero shear.
+
+## Not probed
+
+- Rectangle extent arithmetic when transformed edge subtraction differs from
+  direct width scaling, for example x=1e16, width=1, scale=2. Record origin and
+  width bits.
+- Decomposition of a zero first row with a nonzero off-diagonal second row,
+  e.g. (0, 0, 3, 4, 5, 6). Record each component and recomposed matrix.
+- Exact residuals of the reflected decomposition: `decomposition_7/8`
+  record rounded components and an unequal recomposition. Record raw bits of
+  each component and the recomposed transform for scale (-1, 1) and (1, -1).

@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: Apache-2.0
 
 // The affine transform of Core Graphics (docs/spec/CoreGraphics/CGAffineTransform.md).
-import NashiRuntime
+import Glibc
 
 @frozen
 public struct CGAffineTransform: Sendable, BitwiseCopyable {
@@ -13,85 +13,145 @@ public struct CGAffineTransform: Sendable, BitwiseCopyable {
     public var ty: CGFloat
 
     public init() {
-        nashiUnimplemented("CGAffineTransform.init()")
+        self.init(0, 0, 0, 0, 0, 0)
     }
 
     public init(a: CGFloat, b: CGFloat, c: CGFloat, d: CGFloat, tx: CGFloat, ty: CGFloat) {
-        nashiUnimplemented("CGAffineTransform.init(a:b:c:d:tx:ty:)")
+        self.a = a
+        self.b = b
+        self.c = c
+        self.d = d
+        self.tx = tx
+        self.ty = ty
     }
 
     public init(_ a: CGFloat, _ b: CGFloat, _ c: CGFloat, _ d: CGFloat, _ tx: CGFloat, _ ty: CGFloat) {
-        nashiUnimplemented("CGAffineTransform.init(_:_:_:_:_:_:)")
+        self.init(a: a, b: b, c: c, d: d, tx: tx, ty: ty)
     }
 
     public init(rotationAngle angle: CGFloat) {
-        nashiUnimplemented("CGAffineTransform.init(rotationAngle:)")
+        let cosine = CGFloat(cos(Double(angle)))
+        let sine = CGFloat(sin(Double(angle)))
+        self.init(cosine, sine, -sine, cosine, 0, 0)
     }
 
     public init(scaleX sx: CGFloat, y sy: CGFloat) {
-        nashiUnimplemented("CGAffineTransform.init(scaleX:y:)")
+        self.init(sx, 0, 0, sy, 0, 0)
     }
 
     public init(translationX tx: CGFloat, y ty: CGFloat) {
-        nashiUnimplemented("CGAffineTransform.init(translationX:y:)")
+        self.init(1, 0, 0, 1, tx, ty)
     }
 
     public init(_ components: CGAffineTransformComponents) {
-        nashiUnimplemented("CGAffineTransform.init(_:)")
+        let rotation = CGAffineTransform(rotationAngle: components.rotation)
+        let sx = components.scale.width
+        let sy = components.scale.height
+        let shear = components.horizontalShear
+        self.init(sx * rotation.a, sx * rotation.b,
+                  sy * (rotation.c + shear * rotation.a),
+                  sy * (rotation.d + shear * rotation.b),
+                  components.translation.dx, components.translation.dy)
     }
 
     public static var identity: CGAffineTransform {
-        nashiUnimplemented("CGAffineTransform.identity")
+        CGAffineTransform(1, 0, 0, 1, 0, 0)
     }
 
     public var isIdentity: Bool {
-        nashiUnimplemented("CGAffineTransform.isIdentity")
+        self == .identity
     }
 
     public func concatenating(_ t2: CGAffineTransform) -> CGAffineTransform {
-        nashiUnimplemented("CGAffineTransform.concatenating(_:)")
+        CGAffineTransform(
+            (b * t2.c).addingProduct(a, t2.a),
+            (b * t2.d).addingProduct(a, t2.b),
+            (d * t2.c).addingProduct(c, t2.a),
+            (d * t2.d).addingProduct(c, t2.b),
+            (ty * t2.c).addingProduct(tx, t2.a) + t2.tx,
+            (ty * t2.d).addingProduct(tx, t2.b) + t2.ty)
     }
 
     public func inverted() -> CGAffineTransform {
-        nashiUnimplemented("CGAffineTransform.inverted()")
+        let determinant = (-b * c).addingProduct(a, d)
+        guard determinant != 0 else { return self }
+        let reciprocal = 1 / determinant
+        let ia = d * reciprocal, ib = -b * reciprocal
+        let ic = -c * reciprocal, id = a * reciprocal
+        return CGAffineTransform(ia, ib, ic, id,
+                                 (-tx * ia).addingProduct(-ty, ic),
+                                 (-tx * ib).addingProduct(-ty, id))
     }
 
     public func rotated(by angle: CGFloat) -> CGAffineTransform {
-        nashiUnimplemented("CGAffineTransform.rotated(by:)")
+        var result = CGAffineTransform(rotationAngle: angle).concatenating(self)
+        result.tx = tx
+        result.ty = ty
+        return result
     }
 
     public func scaledBy(x sx: CGFloat, y sy: CGFloat) -> CGAffineTransform {
-        nashiUnimplemented("CGAffineTransform.scaledBy(x:y:)")
+        CGAffineTransform(sx * a, sx * b, sy * c, sy * d, tx, ty)
     }
 
     public func translatedBy(x tx: CGFloat, y ty: CGFloat) -> CGAffineTransform {
-        nashiUnimplemented("CGAffineTransform.translatedBy(x:y:)")
+        CGAffineTransform(a, b, c, d,
+                          (tx * a).addingProduct(ty, c) + self.tx,
+                          (tx * b).addingProduct(ty, d) + self.ty)
     }
 
     public func decomposed() -> CGAffineTransformComponents {
-        nashiUnimplemented("CGAffineTransform.decomposed()")
+        let determinant = a * d - b * c
+        let mirrored = determinant < 0
+        let sx = CGFloat(hypot(Double(a), Double(b))) * (mirrored ? -1 : 1)
+        let angle = CGFloat(atan2(Double(b), Double(a)))
+        let cosine = CGFloat(cos(Double(angle)))
+        let sine = CGFloat(sin(Double(angle)))
+        let sy = d * cosine - c * sine
+        let shear = sy == 0 || sy.isNaN ? 0 : (c * cosine + d * sine) / sy
+        return CGAffineTransformComponents(scale: CGSize(width: sx, height: mirrored ? -sy : sy),
+                                           horizontalShear: shear,
+                                           rotation: mirrored ? CGFloat(atan2(Double(-b), Double(-a))) : angle,
+                                           translation: CGVector(dx: tx, dy: ty))
     }
 }
 
 extension CGAffineTransform: Equatable {
     public static func == (lhs: CGAffineTransform, rhs: CGAffineTransform) -> Bool {
-        nashiUnimplemented("CGAffineTransform.==(_:_:)")
+        lhs.a == rhs.a && lhs.b == rhs.b && lhs.c == rhs.c && lhs.d == rhs.d && lhs.tx == rhs.tx && lhs.ty == rhs.ty
     }
 }
 
 extension CGAffineTransform: Hashable {
     public func hash(into hasher: inout Hasher) {
-        nashiUnimplemented("CGAffineTransform.hash(into:)")
+        hasher.combine(a)
+        hasher.combine(b)
+        hasher.combine(c)
+        hasher.combine(d)
+        hasher.combine(tx)
+        hasher.combine(ty)
     }
 }
 
 extension CGAffineTransform: Codable {
     public init(from decoder: any Decoder) throws {
-        nashiUnimplemented("CGAffineTransform.init(from:)")
+        var container = try decoder.unkeyedContainer()
+        a = try container.decode(CGFloat.self)
+        b = try container.decode(CGFloat.self)
+        c = try container.decode(CGFloat.self)
+        d = try container.decode(CGFloat.self)
+        tx = try container.decode(CGFloat.self)
+        ty = try container.decode(CGFloat.self)
     }
 
     public func encode(to encoder: any Encoder) throws {
-        nashiUnimplemented("CGAffineTransform.encode(to:)")
+        var container = encoder.unkeyedContainer()
+        try container.encode(a)
+        try container.encode(b)
+        try container.encode(c)
+        try container.encode(d)
+        try container.encode(tx)
+        try container.encode(ty)
     }
 }
 
@@ -103,7 +163,7 @@ public struct CGAffineTransformComponents: Sendable, BitwiseCopyable {
     public var translation: CGVector
 
     public init() {
-        nashiUnimplemented("CGAffineTransformComponents.init()")
+        self.init(scale: .zero, horizontalShear: 0, rotation: 0, translation: .zero)
     }
 
     public init(
@@ -112,24 +172,40 @@ public struct CGAffineTransformComponents: Sendable, BitwiseCopyable {
         rotation: CGFloat = 0,
         translation: CGVector = .zero
     ) {
-        nashiUnimplemented("CGAffineTransformComponents.init(scale:horizontalShear:rotation:translation:)")
+        self.scale = scale
+        self.horizontalShear = horizontalShear
+        self.rotation = rotation
+        self.translation = translation
     }
 }
 
 extension CGPoint {
     public func applying(_ t: CGAffineTransform) -> CGPoint {
-        nashiUnimplemented("CGPoint.applying(_:)")
+        CGPoint(x: (y * t.c).addingProduct(x, t.a) + t.tx,
+                y: (y * t.d).addingProduct(x, t.b) + t.ty)
     }
 }
 
 extension CGSize {
     public func applying(_ t: CGAffineTransform) -> CGSize {
-        nashiUnimplemented("CGSize.applying(_:)")
+        CGSize(width: (height * t.c).addingProduct(width, t.a),
+               height: (height * t.d).addingProduct(width, t.b))
     }
 }
 
 extension CGRect {
     public func applying(_ t: CGAffineTransform) -> CGRect {
-        nashiUnimplemented("CGRect.applying(_:)")
+        if isNull || isInfinite { return self }
+        let corners = [
+            CGPoint(x: minX, y: minY).applying(t),
+            CGPoint(x: maxX, y: minY).applying(t),
+            CGPoint(x: minX, y: maxY).applying(t),
+            CGPoint(x: maxX, y: maxY).applying(t)
+        ]
+        let xs = corners.map { $0.x }
+        let ys = corners.map { $0.y }
+        let x = xs.contains(where: { $0.isNaN }) ? CGFloat.nan : xs.min()!
+        let y = ys.contains(where: { $0.isNaN }) ? CGFloat.nan : ys.min()!
+        return CGRect(x: x, y: y, width: xs.max()! - x, height: ys.max()! - y)
     }
 }
