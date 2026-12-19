@@ -1282,16 +1282,27 @@ The API list and Linux declarations still lack the overload, its publisher
 and its strategy type. Implementation awaits the spec author's declarations
 and API entries.
 
-### Not probed (time-based collect)
+### Further oracle questions (time-based collect)
 
-The existing records do not establish the behavior of empty windows with
-positive demand, a failure with pending elements, a normal completion with
-pending elements and exhausted demand, or returned downstream demand.
-Inputs that would distinguish them are an empty first interval under a
-request of one, a failure after one element before the first deadline, a
-second element followed by finish after the first array used the only
-requested demand, and a downstream returning one from its first array
-delivery. Record scheduler calls, upstream requests, arrays and completion.
+The earlier records leave the following questions open. These additional
+public probes use the same three-tick scheduler and record arrays, scheduler
+calls, upstream requests, and completion ordering.
+
+- `collect_by_time_empty_windows`: request three arrays, advance through two
+  empty intervals, then send an element at tick 7 and advance to tick 9.
+  The arrays and events distinguish empty deliveries from suppressed windows.
+- `collect_by_time_failure_pending`: request one array, send one element,
+  fail at tick 2 and advance through tick 6. The events determine whether the
+  pending array is discarded or delivered, when failure is delivered, and
+  whether the repeating action is cancelled.
+- `collect_by_time_completion_exhausted`: request one array and use it at the
+  first deadline, send another element at tick 4, finish at tick 5, then advance
+  to tick 9, request one more array and advance to tick 12. The arrays and events show whether completion flushes the pending
+  array despite exhausted demand, drops it, or waits for a request.
+- `collect_by_time_returned_demand`: request one array and return one additional
+  unit of demand from its first delivery. Send another element in each of the
+  next two windows. The arrays and requests distinguish demand accounting and
+  upstream requests attributable to returned demand.
 
 The probes record upstream requests and cancellation through `handleEvents`,
 scheduler calls and their arguments, and downstream arrays and completion in
