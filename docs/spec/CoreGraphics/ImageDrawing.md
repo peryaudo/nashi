@@ -183,6 +183,8 @@ Alpha kinds and formats
   of the color. For the kinds without alpha use three opaque colors, and for the skip kinds give the
   unused byte the values 255, 128 and 0: it changes nothing if it is ignored.
 - U17. Straight kinds with alpha 0 and color bytes 255: nothing painted if N2 holds.
+  `straight_zero_alpha`, `straight_zero_alpha_argb` and `straight_zero_alpha_gray` cover
+  RGB alpha last, RGB alpha first and gray alpha last over all three backdrops.
 - U18. Premultiplied kinds with color above alpha, bytes (200, 100, 50) at alpha 100: whether the color
   is limited to the alpha, or the formula is applied to the bytes as they are. Over the opaque
   backdrop, over `(0, 0, 0, 1)` and over nothing; the same for `premultipliedFirst`.
@@ -212,7 +214,9 @@ State that acts on the image
 - U28. An image mask drawn by itself: 8 bits with samples 0, 64, 128, 255 and 1 bit with 0 and 1,
   under fill colors `(0.2, 0.6, 1, 1)` and the same at alpha 0.5, over the opaque backdrop and over
   nothing. Expected: fill color with alpha times `1 - v / max`. Also with decode `[1, 0]`, and with
-  global alpha 0.5. Its row order is that of U4 or not.
+  global alpha 0.5. Its row order is that of U4 or not: `mask_row_order` samples all nine
+  cells of a 3-by-3 mask with distinct sample values in memory order, from top to bottom
+  in the destination.
 
 Blend modes
 - U29. Every one of the 28 modes of `CGBlendMode`: an image with three cells of the color
@@ -245,7 +249,9 @@ Tiling
 - U40. Translucent tiles (alpha 0.6) over the three backdrops, with global alpha 0.5, and under
   `copy` and `multiply`: each point painted once, as by a single copy. With `copy` and a tile that has a
   transparent cell, the cell replaces the backdrop or not (U31).
-- U41. An image mask tiled: the fill color in every copy.
+- U41. An image mask tiled: the fill color in every copy. `mask_tile` samples neighboring
+  horizontal and vertical copies inside the clip, over the three backdrops, with an
+  additional sample outside the clip in each band.
 
 A call that ends the process is recorded only as such, with its precondition and the neighboring
 inputs that return.

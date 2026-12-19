@@ -22,7 +22,9 @@ func probe_CoreGraphics_ImageDrawing_mask_tile(_ r: Recorder) {
     c.setFillColor(red: 0.2, green: 0.6, blue: 1, alpha: 1)
     c.setAlpha(1)
     c.clip(to: CGRect(x: 4,y: 0,width: 48,height: 48))
-    c.draw(source, in: CGRect(x: 8,y: 0,width: 32,height: 48), byTiling: true)
+    c.draw(source, in: CGRect(x: 8,y: 0,width: 32,height: 16), byTiling: true)
     let points = [(56,8),(56,24),(56,40)] + [8,24,40].flatMap { y in [12,20,28,36].map { x in (x,y) } }
+    let neighboringCopies = [8,24,40].flatMap { y in [6,44,50].map { x in (x,y) } }
     r.record("samples", points.map { sample($0.0, $0.1) }, as: .sample)
+    r.record("neighboringCopies", neighboringCopies.map { sample($0.0, $0.1) }, as: .sample)
 }
