@@ -4,7 +4,7 @@
 Spec memo for `CGPath` and `CGMutablePath` as values, apart from drawing (PROMPT.md §7.6, a baseline
 area: nothing under `Sources/`). "Documented behavior" is an own-words summary of the cited pages.
 "Candidate rules" is Nashi's own derivation, to be checked. "Recorded by the oracle" holds what the
-goldens of this area say. The latest oracle run (fadd32efda) is incorporated below.
+goldens of this area say. The latest oracle run (ff82d72b2a) is incorporated below.
 
 ## Sources
 
@@ -428,6 +428,20 @@ Equality (hashes agreed in every pair found equal)
 - Equal: two rectangles from the initializer; the initializer against `addRect`; nil against a pointer to
   the identity; two empty paths (`equality_same_initializer`, `equality_mutable_rectangle`,
   `identity_pointer`, `equality_empty`).
+- Separately constructed paths with identical finite elements are equal and their hashes
+  agree for a hand-drawn closed rectangle, a line, a rectangle with its first side drawn
+  as a quadratic, and a cubic (`equality_same_hand_rectangle`, `equality_same_line`,
+  `equality_same_quadratic`, `equality_same_cubic`).
+- Ellipses built twice by the initializer, twice by the mutable builder, and once by
+  each are equal with agreeing hashes (`equality_same_ellipse_initializer`,
+  `equality_same_ellipse_mutable`, `equality_ellipse_initializer_mutable`). The same
+  three comparisons for rounded rectangles also give equal paths with agreeing hashes
+  (`equality_same_rounded_rectangle_initializer`, `equality_same_rounded_rectangle_mutable`,
+  `equality_rounded_rectangle_initializer_mutable`).
+- Both `copy()` and `mutableCopy()` of a hand-drawn rectangle and of an ellipse return
+  non-nil paths equal to their originals, with agreeing hashes
+  (`equality_hand_rectangle_copy`, `equality_hand_rectangle_mutable_copy`,
+  `equality_ellipse_copy`, `equality_ellipse_mutable_copy`).
 - Not equal: the initializer's rectangle against a move, three lines and a close drawn by hand from its
   minimum corner (`equality_hand_rectangle`). Both constructions report the same element kinds
   in the same order, starting at the minimum corner (`rectangle_initializer_normal`,
@@ -444,6 +458,11 @@ Equality (hashes agreed in every pair found equal)
   gets another move (`equality_set_mutation`).
 - Two cubics with otherwise identical elements containing a NaN control compare unequal,
   but a path compares equal to itself (`equality_nan`).
+- Reading: the finite same-construction and copy comparisons are controls for the false
+  answers. Equality of independently built finite paths ties the false comparisons to
+  the differing construction, element kind or order, coordinate, or closure of the path.
+  In particular, the finite cubic control at (2, 2) in `equality_same_cubic` gives equality,
+  while replacing its x with NaN in both paths in `equality_nan` gives inequality.
 
 ## Candidate rules
 
@@ -478,7 +497,7 @@ To compare the recordings with; none is an oracle answer.
 
 The questions retain their numbers for probe references. The recordings cover U1–U57
 for the sampled cases, including the U23–U24 near-quarter sweeps, U30 tangent control
-bits and U48 near-boundary containment samples. These observations constrain the
+bits, U48 near-boundary containment samples and U54 finite equality controls. These observations constrain the
 general rules to the recorded precision and inputs.
 
 Declarations
@@ -654,7 +673,8 @@ Equality
   U55 and the finite counterpart of the NaN cubic in U56 as controls. Compare two ellipse or
   rounded rectangle initializers, two mutable builders, and an initializer against its mutable
   builder. Compare `copy()` and `mutableCopy()` of a hand-drawn rectangle and an ellipse with
-  their originals. Record hash agreement for every equal pair.
+  their originals. Record hash agreement for every equal pair. All fourteen additional
+  comparisons are equal with agreeing hashes, as recorded under "Equality" above.
 - U55. Different: start corner, direction, closed or not, one extra final move, line against straight curve.
 - U56. Tolerance: one coordinate apart by one step, by 1e-12, 1e-9, 1e-6 and 1e-3; `0.0` against `-0.0`;
   NaN against NaN in two paths, and in one path compared with itself. Use a cubic with a NaN
