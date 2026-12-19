@@ -236,7 +236,41 @@ FIXED["cases"].append(check_case("additional", *(step for step, _ in ADDITIONAL)
 AFTER_OPS["additional"] = [[value(expected)] for _, expected in ADDITIONAL]
 
 
+# The serialization and formatter memos and the M1 value-type memos describe
+# these operations. Use independent fixed results, including both wire formats.
+VALUE_EXPERIMENTS = [
+    (op("jsonRoundTrip", items=MIXED, option=0), {"original": ARRAY_TOKEN, "decoded": ARRAY_TOKEN}),
+    (op("jsonRoundTrip", items=MIXED, option=1), {"original": ARRAY_TOKEN, "decoded": ARRAY_TOKEN}),
+    (op("plistRoundTrip", items=["a", 2], option=0), {"original": "array:[string:1:a,number:2]", "decoded": "array:[string:1:a,number:2]"}),
+    (op("plistRoundTrip", items=["a", 2], option=1), {"original": "array:[string:1:a,number:2]", "decoded": "array:[string:1:a,number:2]"}),
+    (op("numberFormat", number=125, option=0), {"text": "1.25", "parsed": 1.25}),
+    (op("dateFormat", number=60, option=0), {"text": "2001-01-01 00:01:00", "parsed": 60.0}),
+    (op("byteCountFormat", number=1, option=0), "1 byte"),
+    (op("durationFormat", number=3601, option=0), "1:00:01"),
+    (op("dateValue", number=60, option=0), [60.0, 60.0, 978307320.0]),
+    (op("dateComponents", number=0, option=0), {"valid": True, "date": 0.0}),
+    (op("calendarValue", number=0, option=0), [2001, 1, 1, 0, 0, 0]),
+    (op("urlValue", number=1, option=0), ["https://example.com/root/item-1", "item-1", "https://example.com/root/item-1.txt"]),
+    (op("urlComponents", number=1, option=0), ["https://example.com/item%201?q=a%20%26%20b", "/item 1"]),
+    (op("dataValue", number=1, option=0), {"base64": "AQ==", "decoded": [1], "edited": [1, 0]}),
+    (op("uuidValue", number=1, option=0), {"text": "12345678-1234-5678-9ABC-000000000001", "equal": True}),
+    (op("indexPathValue", number=1, option=0), [[1, 1], [1, 1, 0], [1, 1]]),
+    (op("measurementValue", number=1, option=0), {"value": 100.0, "unit": "cm", "meters": 1.0}),
+]
+FIXED["cases"].append(check_case("valueExperiments", *(step for step, _ in VALUE_EXPERIMENTS)))
+AFTER_OPS["valueExperiments"] = [[value(expected)] for _, expected in VALUE_EXPERIMENTS]
+
+
 REFUSED = [
+    op("jsonRoundTrip", items=[1], option=0),
+    op("plistRoundTrip", items=[1, {"nested": [None]}], option=0),
+    op("dateFormat", number=-1, option=0),
+    op("dateFormat", number=1_000_001, option=0),
+    op("durationFormat", number=1e100, option=0),
+    op("numberFormat", number=True, option=0),
+    op("dataValue", number=1.5, option=0),
+    op("byteCountFormat", number=1, option=2),
+
     op("predicateEvaluate", items=[1, "x"], number=0, option=0),
     op("predicateEvaluate", items=[1, 2], number=0, option=3),
     op("predicateEvaluate", items=[1, 2], number=True, option=0),
@@ -340,6 +374,9 @@ def verify(answers):
     mixed_names = set()
     compare_options = set()
     additional_options = {"predicateEvaluate": set(), "descriptorSort": set()}
+    value_names = {step["op"] for step, _ in VALUE_EXPERIMENTS}
+    value_options = {name: set() for name in value_names}
+    value_numbers = {name: set() for name in value_names - {"jsonRoundTrip", "plistRoundTrip"}}
     progress_totals = set()
     progress_sizes = set()
     error_codes = set()
@@ -365,6 +402,13 @@ def verify(answers):
             kinds = {type(item) for item in items}
             if {str, int, float, type(None), list, dict} <= kinds:
                 mixed_names.add(step["op"])
+            if step["op"] in value_options:
+                value_options[step["op"]].add(step["option"])
+            if step["op"] in value_numbers:
+                number = step["number"]
+                if type(number) is not int or not 0 <= number <= 1_000_000:
+                    yield f"{identifier} has unsafe value input: {step!r}"
+                value_numbers[step["op"]].add(number)
             if step["op"] in observation_options:
                 name = step["op"]
                 observation_options[name].add((step["initial"], step["prior"]))
@@ -405,9 +449,26 @@ def verify(answers):
         outcome = outcomes.get(identifier, {})
         if outcome.get("status") != "ok":
             yield f"{identifier} did not finish: {outcome.get('status')}"
-        elif 31 <= seed < 51 and repeat_outcomes.get(identifier) != outcome:
-            yield f"{identifier} produced different results when run again"
+        else:
+            if 31 <= seed < 51 and repeat_outcomes.get(identifier) != outcome:
+                yield f"{identifier} produced different results when run again"
+            records = outcome.get("record", {}).get("value", [])
+            for name in ("jsonRoundTrip", "plistRoundTrip"):
+                positions = [i for i, record in enumerate(records) if record == op(name)]
+                if len(positions) != 1 or positions[0] + 1 >= len(records):
+                    yield f"{identifier} lacks one result for {name}"
+                    continue
+                result = records[positions[0] + 1].get("value")
+                if (not isinstance(result, dict) or set(result) != {"original", "decoded"}
+                        or result["original"] != result["decoded"]):
+                    yield f"{identifier} failed {name}: {result!r}"
 
+    for name, options in value_options.items():
+        if options != {0, 1}:
+            yield f"{name} lacks option variation: {options}"
+    for name, numbers in value_numbers.items():
+        if len(numbers) < 5 or not {0, 1_000_000} <= numbers:
+            yield f"{name} lacks numeric variation: {numbers}"
     expected_mixed = {step["op"] for step, _ in EXTENDED
                       if "items" in step and not step["op"].startswith("number")}
     expected_mixed.update({"archiveRoundTrip", "notificationPost", "bridgeRoundTrip", "errorInfo"})

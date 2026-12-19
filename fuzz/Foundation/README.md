@@ -24,7 +24,9 @@ discovers the self-check through `check.py`.
 | `NSPredicate` and `NSSortDescriptor` | `predicateEvaluate` parses format strings with numeric substitution arguments and evaluates them on generated numbers. `descriptorSort` sorts numbers in either direction with an NSSortDescriptor. |
 | Bridging | `bridgeRoundTrip` casts Foundation arrays, dictionaries, sets and strings to their Swift counterparts and back, recording the resulting contents. |
 | Progress | `progressTree` attaches children with explicit pending units, advances them to half completion and finishes them in reverse order, recording the tree state at every step. |
-| Value-type Foundation (§6.1) | The existing M1 conformance probes cover types such as `Date`, `URL` and `Data`. Dedicated value-type testing is outside the ObjC-layer operation sequences specified by §7.7. |
+| Serialization | `jsonRoundTrip`, `plistRoundTrip` write and read generated nested graphs, recording canonical original and decoded values. |
+| Formatters | `numberFormat`, `dateFormat`, `byteCountFormat`, `durationFormat` exercise formatting and, where supported, parsing. |
+| Value-type Foundation (§6.1) | `dateValue`, `dateComponents`, `calendarValue`, `urlValue`, `urlComponents`, `dataValue`, `uuidValue`, `indexPathValue`, `measurementValue` cover the M1 types `Date`, `DateComponents`, `Calendar`, `URL`, `URLComponents`, `Data`, `UUID`, `IndexPath` and `Measurement`. |
 
 Threads and their scheduling, run loops and timer firing, the network, and the current time
 are excluded from generated cases because their real execution is not deterministic. The current
@@ -291,3 +293,62 @@ descriptor directions, all predicate comparisons, notification delivery order,
 and every progress transition in a two-child tree. Generation checks require
 mixed graphs, all comparison options, varied positive child totals and tree
 sizes, and error-code boundaries. The oracle trial checks these domains.
+
+## Serialization, formatters and value types
+
+These independent experiments are appended after all earlier operations and random draws.
+For serialization, `items` is the same bounded mixed graph described above. The property
+list generator constructs a separate graph with no nulls, including nested arrays and
+string-keyed dictionaries. Both operations check validity before writing; results record
+canonical graph tokens, rather than depending on incidental dictionary ordering or binary
+layout. A thrown error records its domain and code; an invalid graph records `valid: false`.
+The constraints follow the [JSONSerialization](../../docs/spec/Foundation/JSONSerialization.md)
+and [PropertyList](../../docs/spec/Foundation/PropertyList.md) memos, including their
+process-ending cases. No streams, malformed encoded bytes, invalid top-level fragments,
+non-string keys, nonfinite numbers or unsupported objects are generated.
+
+Each other experiment takes a nonnegative integer `number` in 0...1,000,000 and an
+`option` of 0 or 1. All dates are derived from the fixed reference-date epoch. Calendar
+operations use Gregorian, UTC, `en_US_POSIX`, first weekday 1 and minimum days in the
+first week 1. Formatters with locale settings use `en_US_POSIX`; the duration formatter
+uses that calendar and explicit reference date. Date formatting uses fixed formats,
+UTC, a fixed default date and two-digit start date. ByteCountFormatter exposes no
+locale setter ([memo](../../docs/spec/Foundation/ByteCountFormatter.md#not-probed)); its
+English output uses the runner environment, and generated counts are bounded to
+one million bytes. No current date, current calendar, random UUID, local file paths or network calls
+are used.
+
+| Operation | Inputs besides `op` | Result |
+|---|---|---|
+| `jsonRoundTrip` | `items`, `option` (compact or sorted pretty printed) | Original and decoded graph tokens |
+| `plistRoundTrip` | nonnull `items`, `option` (XML or binary) | Original and decoded graph tokens |
+| `numberFormat` | `number`, `option` (decimal or percent) | Formatted number divided by 100 and parsed numeric value |
+| `dateFormat` | `number`, `option` (space or T separator) | Formatted date and parsed reference-date seconds |
+| `byteCountFormat` | `number`, `option` (decimal or binary) | Formatted byte count with automatic unit selection |
+| `durationFormat` | `number`, `option` (positional or abbreviated) | Duration in contiguous hours, minutes and seconds |
+| `dateValue` | `number`, `option` (add or subtract 60 seconds) | Original reference-date seconds, difference, shifted Unix seconds |
+| `dateComponents` | `number`, `option` (January or February) | Date validity and reference-date seconds for bounded day/hour/minute fields in 2001 |
+| `calendarValue` | `number`, `option` (add hours or days) | Year, month, day, hour, minute and second of shifted date |
+| `urlValue` | `number`, `option` (relative child or parent path) | Absolute URL, last path component, absolute URL with extension |
+| `urlComponents` | `number`, `option` (HTTPS or HTTP) | URL with escaped path/query and recovered path |
+| `dataValue` | `number`, `option` (append 0 or 255) | Base64, decoded bytes, mutated bytes |
+| `uuidValue` | `number`, `option` (lowercase or uppercase input) | Canonical UUID string and equality after parsing it again |
+| `indexPathValue` | `number`, `option` (append 0 or 1) | Original, appended and shortened index arrays |
+| `measurementValue` | `number`, `option` (centimeters or kilometers) | Converted value, unit symbol and value converted back to meters |
+
+The duration generator excludes nonfinite intervals, unsupported style and unit masks,
+positional masks with gaps, and oversized or opposing date components, as documented under
+"Ended the process" in [DateComponentsFormatter](../../docs/spec/Foundation/DateComponentsFormatter.md).
+Byte counts use named count styles and automatic unit selection, and avoid coders and measurement units
+outside information storage. Date components use days 1–28, hours 0–23 and minutes 0–59.
+URLs and UUIDs are composed from fixed valid templates and bounded integers. Data buffers
+contain at most 17 bytes after append; index paths have at most three nonnegative indexes.
+Measurements use compatible length units and finite values. See the memos for
+[NumberFormatter](../../docs/spec/Foundation/NumberFormatter.md),
+[DateFormatter](../../docs/spec/Foundation/DateFormatter.md),
+[Date](../../docs/spec/Foundation/Date.md), [DateComponents](../../docs/spec/Foundation/DateComponents.md),
+[Calendar](../../docs/spec/Foundation/Calendar.md), [URL](../../docs/spec/Foundation/URL.md),
+[URLComponents](../../docs/spec/Foundation/URLComponents.md), [Data](../../docs/spec/Foundation/Data.md),
+[UUID](../../docs/spec/Foundation/UUID.md), [IndexPath](../../docs/spec/Foundation/IndexPath.md),
+and [Measurement](../../docs/spec/Foundation/Measurement.md). The simulator trial checks
+these restrictions against the oracle.

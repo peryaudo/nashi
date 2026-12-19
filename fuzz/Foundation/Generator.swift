@@ -147,6 +147,19 @@ private func foundationFuzzCase(_ seed: Int) -> [[String: Any]] {
                     "number": random.pick([-1_000_000, 0, 1_000_000, 42])])
     }
     ops.append(["op": "progressTree", "items": (0..<random.pick([2, 4, 8])).map { _ in random.pick([2, 4, 8, 16]) }])
+    // Independent serialization and value experiments preserve all preceding draws.
+    ops.append(["op": "jsonRoundTrip", "items": items, "option": random.pick([0, 1])])
+    // Property lists cannot contain null, even inside nested collections.
+    let plist: [Any] = [random.pick(words), random.pick(numericValues),
+                         [random.pick(words), random.pick(numericValues)] as [Any],
+                         ["nested": random.pick(words)]]
+    ops.append(["op": "plistRoundTrip", "items": plist, "option": random.pick([0, 1])])
+    for name in ["numberFormat", "dateFormat", "byteCountFormat", "durationFormat", "dateValue",
+                 "dateComponents", "calendarValue", "urlValue", "urlComponents", "dataValue",
+                 "uuidValue", "indexPathValue", "measurementValue"] {
+        ops.append(["op": name, "number": random.pick([0, 1, 59, 60, 999, 1000, 3601, 86400, 1000000]),
+                    "option": random.pick([0, 1])])
+    }
     return ops
 }
 

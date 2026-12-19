@@ -66,6 +66,17 @@ private struct FoundationFuzzOperation: Decodable {
         case stringRange, stringReplace, stringCompare, stringCase, stringComponents, stringEnumerate
         case numberConvert, numberCompare, decimalConvert, decimalCompare, decimalArithmetic
         case predicateEvaluate, descriptorSort, archiveRoundTrip, notificationPost, errorInfo, bridgeRoundTrip, progressTree
+        case jsonRoundTrip, plistRoundTrip, numberFormat, dateFormat, byteCountFormat, durationFormat
+        case dateValue, dateComponents, calendarValue, urlValue, urlComponents, dataValue, uuidValue, indexPathValue, measurementValue
+
+        var usesValueInput: Bool {
+            switch self {
+            case .numberFormat, .dateFormat, .byteCountFormat, .durationFormat, .dateValue,
+                 .dateComponents, .calendarValue, .urlValue, .urlComponents, .dataValue,
+                 .uuidValue, .indexPathValue, .measurementValue: return true
+            default: return false
+            }
+        }
     }
 
     let op: Name
@@ -173,10 +184,13 @@ private struct FoundationFuzzOperation: Decodable {
         } else {
             edits = nil
         }
-        if op == .kvcNilScalar || op == .errorInfo || op == .predicateEvaluate {
+        if op == .kvcNilScalar || op == .errorInfo || op == .predicateEvaluate || op.usesValueInput {
             let initialNumber = try fields.decode(Int.self, forKey: .number)
             guard (-1_000_000...1_000_000).contains(initialNumber) else {
                 FoundationFuzzInput.refuse("number is outside the bounded domain")
+            }
+            if op.usesValueInput && initialNumber < 0 {
+                FoundationFuzzInput.refuse("value input must be nonnegative")
             }
             number = initialNumber
         } else {
@@ -188,7 +202,7 @@ private struct FoundationFuzzOperation: Decodable {
              .setReplace, .setEnumerate, .setCopy,
              .orderedRange, .orderedReplace, .orderedEnumerate, .orderedSort, .orderedCopy,
              .numberConvert, .numberCompare, .kvcOperators, .predicateEvaluate, .descriptorSort,
-             .archiveRoundTrip, .notificationPost, .errorInfo, .bridgeRoundTrip, .progressTree:
+             .archiveRoundTrip, .notificationPost, .errorInfo, .bridgeRoundTrip, .progressTree, .jsonRoundTrip, .plistRoundTrip:
             let decoded = try fields.decode([FuzzValue].self, forKey: .items)
             guard (2...16).contains(decoded.count) else {
                 FoundationFuzzInput.refuse("items must contain 2 through 16 values")
@@ -203,6 +217,9 @@ private struct FoundationFuzzOperation: Decodable {
                     if case .integer(let count) = value { return [2, 4, 8, 16].contains(count) }
                     return false
                 }) else { FoundationFuzzInput.refuse("progress child totals must be 2, 4, 8 or 16") }
+            }
+            if op == .plistRoundTrip && decoded.contains(where: \.containsNull) {
+                FoundationFuzzInput.refuse("property lists cannot contain null")
             }
             items = decoded
         default:
@@ -228,9 +245,9 @@ private struct FoundationFuzzOperation: Decodable {
         default:
             operand = nil
         }
-        if [.stringCompare, .predicateEvaluate, .descriptorSort].contains(op) {
+        if [.stringCompare, .predicateEvaluate, .descriptorSort, .jsonRoundTrip, .plistRoundTrip].contains(op) || op.usesValueInput {
             let selected = try fields.decode(Int.self, forKey: .option)
-            guard (0...(op == .descriptorSort ? 1 : 2)).contains(selected) else { FoundationFuzzInput.refuse("invalid operation option") }
+            guard (0...([.stringCompare, .predicateEvaluate].contains(op) ? 2 : 1)).contains(selected) else { FoundationFuzzInput.refuse("invalid operation option") }
             option = selected
         } else {
             option = nil
@@ -271,6 +288,15 @@ private indirect enum FuzzValue: Decodable {
         else if let value = try? field.decode([FuzzValue].self) { self = .array(value) }
         else if let value = try? field.decode([String: FuzzValue].self) { self = .dictionary(value) }
         else { FoundationFuzzInput.refuse("invalid collection value") }
+    }
+
+    var containsNull: Bool {
+        switch self {
+        case .null: return true
+        case .array(let values): return values.contains(where: \.containsNull)
+        case .dictionary(let values): return values.values.contains(where: \.containsNull)
+        default: return false
+        }
     }
 
     var object: NSObject {
@@ -322,6 +348,119 @@ private func boundedRange(_ step: FoundationFuzzOperation, _ count: Int) -> NSRa
 // Direct notification callbacks run on the posting thread (nil queue).
 private final class NotificationTrace: @unchecked Sendable {
     var entries: [[String: Any]] = []
+}
+
+private func interpretSerialization(_ step: FoundationFuzzOperation) -> Any {
+    let graph = NSArray(array: step.items!.map(\.object))
+    do {
+        let decoded: Any
+        let data: Data
+        if step.op == .jsonRoundTrip {
+            guard JSONSerialization.isValidJSONObject(graph) else { return ["valid": false] }
+            data = try JSONSerialization.data(withJSONObject: graph, options: step.option == 0 ? [] : [.prettyPrinted, .sortedKeys])
+            decoded = try JSONSerialization.jsonObject(with: data)
+        } else {
+            let format: PropertyListSerialization.PropertyListFormat = step.option == 0 ? .xml : .binary
+            guard PropertyListSerialization.propertyList(graph, isValidFor: format) else { return ["valid": false] }
+            data = try PropertyListSerialization.data(fromPropertyList: graph, format: format, options: 0)
+            decoded = try PropertyListSerialization.propertyList(from: data, options: [], format: nil)
+        }
+        return ["original": token(graph), "decoded": token(decoded)]
+    } catch {
+        return ["error": (error as NSError).domain, "code": (error as NSError).code]
+    }
+}
+
+private func interpretValue(_ step: FoundationFuzzOperation) -> Any {
+    let n = step.number!
+    let alternate = step.option == 1
+    let locale = Locale(identifier: "en_US_POSIX")
+    let zone = TimeZone(secondsFromGMT: 0)!
+    var calendar = Calendar(identifier: .gregorian)
+    calendar.locale = locale
+    calendar.timeZone = zone
+    calendar.firstWeekday = 1
+    calendar.minimumDaysInFirstWeek = 1
+    let reference = Date(timeIntervalSinceReferenceDate: 0)
+    let date = reference.addingTimeInterval(Double(n))
+    switch step.op {
+    case .numberFormat:
+        let formatter = NumberFormatter()
+        formatter.locale = locale
+        formatter.numberStyle = alternate ? .percent : .decimal
+        formatter.maximumFractionDigits = 2
+        guard let text = formatter.string(from: NSNumber(value: Double(n) / 100)) else { return JSONValue.null }
+        return ["text": text, "parsed": formatter.number(from: text).map { $0.doubleValue as Any } ?? JSONValue.null]
+    case .dateFormat:
+        let formatter = DateFormatter()
+        formatter.locale = locale
+        formatter.calendar = calendar
+        formatter.timeZone = zone
+        formatter.defaultDate = reference
+        formatter.twoDigitStartDate = reference
+        formatter.dateFormat = alternate ? "yyyy-MM-dd'T'HH:mm:ss" : "yyyy-MM-dd HH:mm:ss"
+        let text = formatter.string(from: date)
+        return ["text": text, "parsed": formatter.date(from: text).map { $0.timeIntervalSinceReferenceDate as Any } ?? JSONValue.null]
+    case .byteCountFormat:
+        // ByteCountFormatter has no locale setter. The runner's English environment is used.
+        let formatter = ByteCountFormatter()
+        formatter.countStyle = alternate ? .binary : .decimal
+        formatter.allowedUnits = .useAll
+        formatter.allowsNonnumericFormatting = false
+        return formatter.string(fromByteCount: Int64(n))
+    case .durationFormat:
+        let formatter = DateComponentsFormatter()
+        formatter.calendar = calendar
+        formatter.referenceDate = reference
+        formatter.allowedUnits = [.hour, .minute, .second]
+        formatter.unitsStyle = alternate ? .abbreviated : .positional
+        return formatter.string(from: Double(n)).map { $0 as Any } ?? JSONValue.null
+    case .dateValue:
+        let shifted = date.addingTimeInterval(alternate ? -60 : 60)
+        return [date.timeIntervalSinceReferenceDate, shifted.timeIntervalSince(date), shifted.timeIntervalSince1970]
+    case .dateComponents:
+        let components = DateComponents(calendar: calendar, timeZone: zone, year: 2001, month: alternate ? 2 : 1,
+                                        day: n % 28 + 1, hour: n % 24, minute: n % 60)
+        return ["valid": components.isValidDate, "date": components.date.map { $0.timeIntervalSinceReferenceDate as Any } ?? JSONValue.null]
+    case .calendarValue:
+        let shifted = calendar.date(byAdding: alternate ? .day : .hour, value: n % 48, to: date)!
+        let fields = calendar.dateComponents([.year, .month, .day, .hour, .minute, .second], from: shifted)
+        return [fields.year!, fields.month!, fields.day!, fields.hour!, fields.minute!, fields.second!]
+    case .urlValue:
+        let base = URL(string: "https://example.com/root/")!
+        let url = URL(string: alternate ? "../item-\(n)" : "item-\(n)", relativeTo: base)!
+        return [url.absoluteString, url.lastPathComponent, url.appendingPathExtension("txt").absoluteString]
+    case .urlComponents:
+        var components = URLComponents()
+        components.scheme = alternate ? "http" : "https"
+        components.host = "example.com"
+        components.path = "/item \(n)"
+        components.queryItems = [URLQueryItem(name: "q", value: "a & b")]
+        let url = components.url!
+        return [url.absoluteString, URLComponents(url: url, resolvingAgainstBaseURL: true)!.path]
+    case .dataValue:
+        let bytes = Data((0..<(n % 17)).map { UInt8((n + $0) % 256) })
+        let encoded = bytes.base64EncodedString()
+        var edited = bytes
+        edited.append(alternate ? 255 : 0)
+        return ["base64": encoded, "decoded": Array(Data(base64Encoded: encoded)!), "edited": Array(edited)]
+    case .uuidValue:
+        let tail = String(n, radix: 16)
+        let text = "12345678-1234-5678-9abc-" + String(repeating: "0", count: 12 - tail.count) + tail
+        let uuid = UUID(uuidString: alternate ? text.uppercased() : text)!
+        return ["text": uuid.uuidString, "equal": UUID(uuidString: uuid.uuidString) == uuid]
+    case .indexPathValue:
+        let path = IndexPath(indexes: [n % 17, n % 7])
+        let edited = path.appending(alternate ? 1 : 0)
+        return [Array(path), Array(edited), Array(edited.dropLast())]
+    case .measurementValue:
+        let measurement = Measurement(value: Double(n), unit: UnitLength.meters)
+        let converted = measurement.converted(to: alternate ? .kilometers : .centimeters)
+        return ["value": converted.value, "unit": converted.unit.symbol,
+                "meters": converted.converted(to: .meters).value]
+    default:
+        FoundationFuzzInput.refuse("unhandled value operation")
+    }
 }
 
 private func interpretAdditional(_ step: FoundationFuzzOperation) -> Any {
@@ -886,6 +1025,12 @@ private func interpretFoundationFuzzCase(_ ops: [FoundationFuzzOperation]) -> [[
             value = interpretKeyValue(step, log)
         case .predicateEvaluate, .descriptorSort, .archiveRoundTrip, .notificationPost, .errorInfo, .bridgeRoundTrip, .progressTree:
             value = interpretAdditional(step)
+        case .jsonRoundTrip, .plistRoundTrip:
+            value = interpretSerialization(step)
+        case .numberFormat, .dateFormat, .byteCountFormat, .durationFormat, .dateValue,
+             .dateComponents, .calendarValue, .urlValue, .urlComponents, .dataValue,
+             .uuidValue, .indexPathValue, .measurementValue:
+            value = interpretValue(step)
         default:
             value = interpretExtended(step)
         }
