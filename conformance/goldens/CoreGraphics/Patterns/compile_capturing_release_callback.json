@@ -1,0 +1,13 @@
+{
+  "probe": "CoreGraphics/Patterns/compile_capturing_release_callback",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3e297b2dba76c154dbfa856171a2991084e801daec8a8a72a06cabf428890aee"
+}

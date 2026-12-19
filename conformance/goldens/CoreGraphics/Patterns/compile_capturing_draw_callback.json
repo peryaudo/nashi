@@ -1,0 +1,13 @@
+{
+  "probe": "CoreGraphics/Patterns/compile_capturing_draw_callback",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "99fc45880e7b38a95ef5bf6307f07e585bcf5cfbb8af270cd2191dd82fb72d3e"
+}
