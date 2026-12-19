@@ -96,3 +96,4 @@ QuartzCore/CATransform3D
 UIKit/UIColor
 CoreGraphics/BitmapContext
 QuartzCore/CALayer
+QuartzCore/LayerRender

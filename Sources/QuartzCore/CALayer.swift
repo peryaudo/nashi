@@ -386,9 +386,6 @@ open class CALayer: NSObject, NSSecureCoding {
     }
 
     open func render(in ctx: CGContext) {
-        ctx.saveGState()
-        defer { ctx.restoreGState() }
-        ctx.translateBy(x: -bounds.origin.x, y: -bounds.origin.y)
         renderSubtree(in: ctx)
     }
 

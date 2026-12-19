@@ -28,24 +28,36 @@ This item covers solid backgrounds with affine descendant transforms and
 rectangular clips. Curved bounds, borders, non-affine transforms, and image
 contents require their own rendering work.
 
-## Unspecified
+## Oracle answers
 
-The following direct-render observations in the LayerRender public area
-await oracle answers. The examples above use view-backed layers.
+The following observations come from the public LayerRender goldens.
 
 - U1. Receiver coordinate placement. `root_coordinates` uses a nonzero
   bounds origin, nonzero position, off-center anchor and scaled receiver with
-  a contrasting child. Samples distinguish drawing in zero-based bounds,
-  unshifted receiver coordinates, and transformed parent coordinates.
+  a contrasting child. The diagonal samples at 4 and 12 are clear, at 30
+  green and at 48 red; every sample at 60 or above is clear. This agrees
+  with drawing the receiver in its own unshifted bounds coordinates, with
+  its position, anchor and transform having no effect on the rendering.
 - U2. Interaction of context global alpha and blend mode with layer opacity.
   `context_global_alpha` and `context_copy_blend` render overlapping
-  children at receiver opacity 0.5 into a blue destination. Samples include
-  the first child alone, their overlap, the second child alone and uncovered
-  destination, distinguishing subtree composition from per-child blending.
+  children at receiver opacity 0.5 into a blue destination. With global
+  alpha 0.5, the first child reads (130,44,127,255) in RGBA bytes, the overlap
+  and second child read (2,150,127,255), and uncovered pixels retain
+  (4,51,255,255). These samples agree with replacing the context alpha with
+  the receiver's opacity for the group composite. With copy blend, the
+  first child reads (128,19,0,128), and both overlap and second child read
+  (0,125,0,128). All uncovered samples are zero, including the sample
+  beyond the receiver's bounds. This agrees with copying the group over
+  the entire context clip.
 - U3. Rendering nonfinite opacity. `opacity_nan`,
   `opacity_positive_infinity` and `opacity_negative_infinity` assign the
-  respective values after setting opacity to 0.5 and record the stored value
-  together with parent-only, child and outside samples.
+  respective values after setting opacity to 0.5. All three retain the
+  assigned nonfinite value. NaN and negative infinity give clear pixels
+  at every sample. Positive infinity gives opaque parent red and child green
+  at their respective samples and clear outside. Together with the finite
+  out-of-range samples in SolidColorViews U4, these observations support
+  omitting nonpositive and NaN opacity and painting at full opacity for
+  values greater than one.
 
 Holdout coverage repeats receiver coordinate placement and context global
 alpha interaction using other geometry and colors.
