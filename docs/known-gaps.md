@@ -21,6 +21,14 @@ Things Nashi does not do, with the reason. Entries are added by the decision rul
   passing. These seven fail to build because the compiler resolves collect to
   the existing integer-count overload. None is listed in PASSING.txt.
 
+## CoreGraphics/BlendModes
+
+- 2026-12-18 (baseline): `make conform FILTER=CoreGraphics/BlendModes` reported
+  `public 0/253 PASS (253 FAIL)`, with no TRAP. All public probes fail to
+  build on Linux because CoreGraphics is absent from the baseline toolchain.
+  The [complete failing set](known-gaps/CoreGraphics/BlendModes.md) is owed
+  by the later target implementation of blend modes and transparency layers.
+
 ## CoreGraphics/EdgeCoverage
 
 - 2026-12-18 (baseline): `make conform FILTER=CoreGraphics/EdgeCoverage` reported

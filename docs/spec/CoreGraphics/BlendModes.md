@@ -5,8 +5,7 @@ Spec memo for compositing in a bitmap `CGContext`: the blend modes, the global a
 transparency layers (PROMPT.md §7.6 step 2, a baseline area: nothing under `Sources/`).
 Documentation statements are own-words summaries of the cited pages.
 
-State of this memo (2026-12-18): documentation only. No probe of this area has run on the oracle.
-The only oracle answers below are goldens of `CoreGraphics/BitmapContext`, cited by name.
+State of this memo (2026-12-18): oracle goldens exist for all 253 public probes. The observations below cite the public golden names in `conformance/goldens/CoreGraphics/BlendModes/` unless another area is named.
 
 ## Sources
 
@@ -132,113 +131,214 @@ earlier global alpha and is clamped, all under `normal`.
 - The form with a rectangle (user space) differs only in that the content is bounded by it.
 - [begin] advises a small clip before the call, for speed.
 
-## Unspecified: confirm with a probe
+## Oracle answers
 
-The candidates named here are hypotheses made to choose inputs that separate them. None is a
-statement about Apple's code; the goldens decide.
+The following describe the observed samples. Equations inferred from finite samples describe
+numerical agreement at the sample tolerance; exact intermediate precision remains unspecified.
+For a mode name `m`, references such as `m_alpha_grid` mean the individual golden with that
+mode's name as its prefix. The opaque and alpha-grid probes use two RGB pairs V and W:
 
-**Modes**
+- V: destination (0.05, 0.9, 0.7), source (0.95, 0.7, 0.8).
+- W: destination (0.8, 0.1, 0.4), source (0.2, 0.9, 0.6).
+- The grid uses (Da, Sa) = (1, 0.6), (0.5, 1), (0.5, 0.6), (0, 1), (0, 0.6).
+  The opaque probe adds (1, 1).
 
-- U1. The raw value of each case, and what `CGBlendMode(rawValue:)` gives for -1, 28 and 1000: `nil`
-  or a value, and then which `rawValue`. No rule gives the raw values, so all 28 must be recorded
-  (R68). `BitmapContext/enum_values` has `normal` 0 and `copy` 17.
-- U2. How alpha enters the 15 modes described in words. Candidate (a):
-  `R = S (1 - Da) + D (1 - Sa) + Sa Da f(d, s)` with `Ra = Sa + Da - Sa Da`. Candidate (b): the
-  function taken over the premultiplied D, the result mixed by Sa alone. For `screen` and
-  `exclusion` the two give the same color, so those modes cannot decide it. Also: over a
-  fully transparent backdrop, whether each of them leaves the plain source (a) or something else.
-- U3. Alpha and color of `plusLighter` and `plusDarker`. For `plusLighter`: `Ra = min(1, Sa + Da)`
-  or another rule. For `plusDarker`, read literally over premultiplied values, two translucent
-  layers lose alpha (`Sa + Da - 1`); the alternative keeps `Ra = min(1, Sa + Da)` and
-  `R = max(0, Ra - (Da - D) - (Sa - S))`. Over an opaque backdrop with an opaque source the two
-  agree, so a translucent one is needed. The same samples settle whether the other modes with a
-  formula apply it to the alpha channel.
-- U4. The function `f` of each mode over opaque colors:
-  - `darken` and `lighten`: per component, or the whole color of lower or higher luminance;
-  - `softLight`: for a source above 0.5, a square root of `d` throughout, a polynomial for `d` up to
-    0.25, or a form without a root;
-  - `colorDodge` and `colorBurn`: a quotient (`d / (1 - s)`, `1 - (1 - d) / s`) limited to 0...1, or another;
-  - `hue`, `saturation`, `color`, `luminosity`: the weights of the luminance (0.3, 0.59, 0.11; or
-    0.2126, 0.7152, 0.0722; or equal), and how a color outside 0...1 is brought back;
-  - `exclusion`: `d + s - 2 d s` or another.
-- U5. The limits of `f`: source components 0, 0.5 and 1 over background components 0, a middle value
-  and 1. Open are above all `colorDodge` with source 1 over background 0 and `colorBurn` with
-  source 0 over background 1 (both quotients are 0/0), `softLight` at 0 and 1, `hardLight` at 0.5.
-- U6. `hue`, `saturation`, `color` and `luminosity` when the source, the background or both are gray:
-  a gray source has no hue to give, and a gray background has none to keep.
+### Modes
 
-**Reach and alpha of a fill**
+**U1.** The complete named raw-value domain, in order from 0 through 27, is
 
-- U10. Whether a mode whose result is not D where the source is absent (`clear`, `copy`, `sourceIn`,
-  `sourceOut`, `destinationIn`, `destinationAtop`) changes pixels inside the clip but outside the filled
-  shape. By the formulas with S = 0 it would clear them.
-- U11. Whether a global alpha of 0.6 with an opaque color gives the same pixels as a color alpha of
-  0.6, in every mode. The alternative for `copy`, `clear` and the `In`, `Out` and `Atop` modes is a
-  mix of the mode's full result with D.
-- U12. The modes in a context without alpha (`noneSkipLast`), where Da should be 1: the colors and the
-  fourth byte after `clear`, `sourceOut`, `destinationOver`, `xor` and a translucent `copy`.
+| Raw | Case | Raw | Case |
+|---|---|---|---|
+| 0 | normal | 14 | color |
+| 1 | multiply | 15 | luminosity |
+| 2 | screen | 16 | clear |
+| 3 | overlay | 17 | copy |
+| 4 | darken | 18 | sourceIn |
+| 5 | lighten | 19 | sourceOut |
+| 6 | colorDodge | 20 | sourceAtop |
+| 7 | colorBurn | 21 | destinationOver |
+| 8 | softLight | 22 | destinationIn |
+| 9 | hardLight | 23 | destinationOut |
+| 10 | difference | 24 | destinationAtop |
+| 11 | exclusion | 25 | xor |
+| 12 | hue | 26 | plusDarker |
+| 13 | saturation | 27 | plusLighter |
 
-**Transparency layers**
+`raw_values`, `raw_domain` and `raw_round_trip` record the values and successful round trips.
+`raw_invalid` records successful initialization with raw values -1, 28 and 1000, preserving each
+input. Drawing with these values has no observation yet.
 
-- U7. The blend mode inside a layer begun under `multiply`: `normal` or `multiply`. Two overlapping
-  opaque fills inside the layer tell; a single fill does not, since over a transparent
-  backdrop both may give the source.
-- U8. The blend mode at the end: whether the group goes into the context under the mode set before
-  begin, under `normal`, or under a mode set inside the layer. Record it for every mode: with
-  one opaque group and with a translucent one, at outer alphas 1 and 0.5. The pages do not name
-  the blend mode there at all.
-- U9. Global alpha and group: two overlapping opaque fills under an outer alpha of 0.5. One object
-  gives a uniform stored alpha and only the upper color in the overlap. Also: color alpha,
-  an alpha set inside the layer and the outer alpha together (product or replacement). For every
-  mode, distinguish whether the outer alpha scales the premultiplied group before blending or
-  interpolates the full blend result with the backdrop. The alternatives differ for the modes
-  listed in U13, among others.
-- U13. The reach of the group at its end under `copy`, `clear`, `sourceIn`, `sourceOut`,
-  `destinationIn` and `destinationAtop`: pixels the group did not paint, inside and outside the clip;
-  and the same for a layer that holds no drawing. Repeat at an outer alpha of 0.5 to distinguish
-  whether the unpainted part of the group is composited with scaled source alpha or the mode
-  result is interpolated with the original backdrop.
-- U14. Whether the layer is isolated: a `multiply` or `destinationOver` fill inside it acts on the
-  layer's own content only, not on what the context held before. `clear(_:)` and a `.clear` fill inside
-  it: whether they remove layer content only.
-- U15. What `data` shows between begin and end: the pixels as before begin, or the layer's drawing.
-- U16. Which state set inside the layer survives the end: fill color, CTM, clip, global alpha, blend
-  mode, current path. [begin] names only alpha and shadow as restored; the alternative is a full
-  restore as by `restoreGState()`. Also whether a current path begun before the layer is still there inside it.
-- U17. The clip: one set before begin limits the result; one set inside limits the later
-  drawing in the layer. Whether the pixels differ from clipping the same drawing without a layer.
-- U18. The rectangle of `beginTransparencyLayer(in:auxiliaryInfo:)`: whether drawing outside it is cut
-  off; whether it passes through the CTM at begin; and what the rectangles of zero width, `.null`,
-  `.infinite`, with a negative size and wholly outside the bitmap do. `boundingBoxOfClipPath`
-  inside the layer, with and without a rectangle.
-- U19. Nesting: an inner group at alpha 0.5 in an outer group at alpha 0.5, and an inner group under
-  `multiply`, which would see the outer group's content and not the context's.
-- U20. Unbalanced calls: `endTransparencyLayer()` without a begin; a layer begun and never ended,
-  with `data` read afterwards; `saveGState()` before begin and `restoreGState()` inside, then the end;
-  `saveGState()` inside and the end without a restore. Whether each returns, and what later drawing
-  and state show. For the save and restore cases, assign distinct fill colors, alphas and CTMs
-  at each state level, paint separate bands before and after the unmatched state call, and
-  record the resulting pixels and the CTM after ending the layer. Each belongs in a probe of
-  its own, since the process may end.
+**U2–U3.** Across both pairs and all five alpha combinations, the 15 artistic modes agree with
+`R = S (1 - Da) + D (1 - Sa) + Sa Da f(d,s)` and `Ra = Sa + Da - Sa Da`.
+A transparent backdrop gives the plain premultiplied source. For example,
+`multiply_alpha_grid` records center bytes (78,148,139,204) for V at (0.5,0.6)
+and (145,107,122,153) at (0,0.6). The alpha of normal and the compositing modes
+agrees with applying their documented color formula to the alpha channels, as shown by
+`normal_alpha_grid`, `clear_alpha_grid`, `copy_alpha_grid`, and each of
+`sourceIn_alpha_grid` through `xor_alpha_grid` in raw-value order.
+Both plus modes agree with `Ra = min(1, Sa + Da)`. For plusLighter, the color agrees
+with `min(1,S+D)`; for plusDarker it agrees with
+`max(0, Ra - (Da - D) - (Sa - S))`. The latter differs from the literal
+premultiplied formula in [B] for translucent inputs.
+For V at (0.5,0.6), `plusLighter_alpha_grid` records (151,222,211,255)
+and `plusDarker_alpha_grid` records (125,196,185,255); with a fully transparent
+backdrop both give the source.
 
-## Inputs that separate the candidates
+**U4.** The opaque and limits goldens support the following component functions
+for the separable artistic modes (the corresponding `m_opaque`, `m_limits`).
+For overlay, exchange source and destination in hardLight.
 
-Computed for the candidate functions of U4 (not observed). Distances are the largest difference of
-one component, in units of 1/255; the `.sample` tolerance is 2.
+| Mode | Function supported by samples |
+|---|---|
+| multiply | d s |
+| screen | d + s - d s |
+| overlay | 2 d s for d <= 0.5, otherwise 1 - 2(1-d)(1-s) |
+| darken | min(d,s), by component |
+| lighten | max(d,s), by component |
+| colorDodge | min(1,d/(1-s)), with black destination giving 0 |
+| colorBurn | max(0,1-(1-d)/s), with white destination giving 1 |
+| softLight | d + (2s-1)d(1-d) |
+| hardLight | 2 d s for s <= 0.5, otherwise 1 - 2(1-d)(1-s) |
+| difference | abs(d-s) |
+| exclusion | d+s-2 d s |
 
-- **Pair V:** background (0.05, 0.9, 0.7), source (0.95, 0.7, 0.8). Over opaque colors every two of the
-  candidate functions, the three soft lights and the three sets of luminance weights included, lie
-  at least 11 apart. With a source alpha of 0.6 they lie at least 7 apart, with a background
-  alpha of 0.5 at least 5, with both at least 3.
-- **Pair W:** background (0.8, 0.1, 0.4), source (0.2, 0.9, 0.6). V has no source component below
-  0.5; W has one, as `hardLight` and `softLight` need. W alone does not separate `hue` from
-  `color`, nor the weights under `saturation`, so it only adds to V.
-- For the alpha rules: background alpha 1, 0.5 and 0 against source alpha 1 and 0.6, for each mode.
-  Candidates (a) and (b) of U2 lie at least 15 apart in the modes that can decide it, over V and W
-  with a background alpha of 0.5.
-- For U5 and U6: bands of black, middle gray, white and a saturated color, as background and as
-  source. A gray of 0.5 is stored as 128/255 (`BitmapContext/gray_fill`), so the branch at
-  0.5 may be taken on either side; a function that is continuous there hides this.
+In particular `softLight_opaque` gives V (24,239,211,255) and W
+(180,45,114,255), supporting the quadratic rule over the square-root and
+piecewise-root candidates. `darken_opaque` gives V (13,179,179,255);
+`lighten_opaque` gives (242,230,204,255), separating per-component extrema
+from choosing a whole color.
+
+The nonseparable outputs support luminance weights (0.3, 0.59, 0.11)
+and saturation measured as max minus min. A candidate consistent with
+`hue_opaque`, `saturation_opaque`, `color_opaque`, `luminosity_opaque`
+and their limits samples sets saturation by scaling the component span
+from zero to the requested span (zero span becomes gray), then sets
+luminance by adding the same offset to each component. If any component
+falls below zero or above one, scale the differences from the target
+luminance until the extreme reaches the corresponding bound, preserving
+luminance. Hue takes the source with destination saturation and luminance;
+saturation takes the destination with source saturation and destination
+luminance; color sets source luminance to destination luminance; luminosity
+sets destination luminance to source luminance. Here setting luminance means
+adjusting the supplied color's luminance to the specified value.
+For V, the four goldens in that order give RGB bytes (255,108,166),
+(117,180,165), (200,137,162), (90,255,216). Exact weights and rounding
+beyond the sampled colors remain unspecified.
+
+**U5–U6.** The limits probes include black, mid-gray, white, saturated
+and mixed colors. `colorDodge_limits` gives black for black destination
+and white source; `colorBurn_limits` gives white for white destination
+and black source. `softLight_limits` preserves black and white destinations;
+a gray source of 0.5 preserves the sampled destination. `hardLight_limits`
+also preserves the sampled destination within one byte at source gray 0.5,
+resolving the ambiguous wording in [B]. The mathematical branch at exactly
+0.5 is indistinguishable at the byte precision here.
+For gray source 0.5 over W's destination, `hue_limits`,
+`saturation_limits` and `color_limits` give RGB (88,88,88);
+`luminosity_limits` gives (244,66,142). For gray destination 0.5
+and W's source, hue and saturation leave (128,128,128), color gives
+(11,190,113), luminosity gives (168,168,168). With both gray (0.5
+destination, 0.2 source), hue, saturation and color give (128,128,128),
+luminosity gives (51,51,51).
+
+### Reach and global alpha of a fill
+
+**U10.** A rectangular fill affects only its shape in all sampled modes,
+including clear, copy, sourceIn, sourceOut, destinationIn and destinationAtop.
+The two outside samples retain the background in each mode's opaque and
+alpha-grid goldens.
+
+**U11.** Every `m_global_alpha` golden has identical samples for global alpha
+0.6 with opaque color and color alpha 0.6 with global alpha 1. For copy, the
+center is (145,107,122,153) in both cases and clear gives zero in both cases.
+This supports multiplying source alpha before composition.
+
+**U12.** In the noneSkipLast format, the center's stored RGBA-sized bytes are
+as follows, even though the fourth byte has no declared alpha semantics.
+The outside samples are (13,230,179,255) in all five probes.
+
+| Golden | Center bytes |
+|---|---|
+| clear_no_alpha | 0,0,0,0 |
+| copy_no_alpha | 145,107,122,153 |
+| sourceOut_no_alpha | 0,0,0,0 |
+| destinationOver_no_alpha | 13,230,179,255 |
+| xor_no_alpha | 5,92,72,102 |
+
+### Transparency layers
+
+**U7.** `inner_mode_reset` records the later opaque fill's color in the overlap
+inside a layer begun under multiply. The inside mode resets to normal, agreeing
+with [Qlayers] and contradicting [begin]'s statement that only alpha and shadow
+change.
+
+**U8–U9.** `group_end_inner_mode` begins with multiply, paints under normal, then
+sets screen before ending. Center bytes (127,170,173,255) and (78,147,139,204)
+for opaque and translucent groups match multiply. The group uses the outer mode.
+Each `m_group` tests this composition with group opacity 1 and 0.6 over V at
+backdrop alpha 0.5, and `m_group_alpha` repeats with outer alpha 0.5.
+The center samples agree with applying the outer blend to the group after
+scaling its premultiplied color and alpha by the outer alpha. For instance
+copy gives (121,90,102,128) and (73,54,61,77) with outer alpha 0.5;
+clear gives zero. `outer_group_alpha` gives alpha 128 in all three samples
+of overlapping opaque fills at outer alpha 0.5, with the upper color in the
+overlap. `inner_and_outer_alpha` gives center alpha 31 for color alpha 0.6,
+inner alpha 0.4 and outer alpha 0.5, agreeing with their product.
+
+**U13.** Unlike ordinary fills, groups under clear, copy, sourceIn, sourceOut,
+destinationIn and destinationAtop operate over the entire outer clip, including
+unpainted pixels. Each mode's `m_group_reach` and `m_group_reach_alpha`
+records a transparent unpainted pixel inside the clip and an unchanged
+pixel outside it, for both an empty and a painted layer at outer alpha 1
+and 0.5. The painted center is zero for clear and sourceOut; copy and
+sourceIn keep the premultiplied source; destinationIn and destinationAtop
+scale the opaque backdrop by the group alpha. Outer alpha 0.5 reduces the
+painted alpha from 153 to 77 in the latter four modes.
+
+**U14.** `isolated_multiply` and `isolated_destinationOver` give the same center
+as a normal translucent fill over the outer backdrop, consistent with an
+initially transparent isolated layer. `isolated_clear` removes only the
+center of the layer's earlier fill, exposing the original backdrop there;
+`isolated_clear_rect` removes all of the layer's sampled drawing.
+
+**U15.** `data_during_layer` records nonnil data during the layer, with all samples
+unchanged from before begin. The composite appears after end.
+
+**U16.** With balanced state calls, `restored_fill`, `restored_alpha`,
+`restored_mode`, `restored_transform` and `restored_clip` record the pre-begin
+fill, global alpha (0.5, giving a stored alpha of 77 with color alpha 0.6),
+mode (multiply), CTM translation (2,3) and clip (0,0,16,24)
+after the end. This is more restoration than the alpha and shadow named
+in [begin]. `path_across_layer` records a nonempty path both inside and
+after the layer, and fills both the rectangle added before begin and the
+rectangle added inside it.
+
+**U17.** `clip_before_layer`, `clip_inside_layer` and `clip_without_layer`
+give identical samples, only the center band painted.
+
+**U18.** `layer_rect_bounded`, `layer_rect_translated` and `layer_rect_negative`
+paint only the center band, supporting user-space transformation at begin
+and standardization of negative size. `layer_rect_infinite` paints every
+sample; `layer_rect_null`, `layer_rect_outside` and `layer_rect_zero_width`
+leave all samples transparent. `layer_clip_box_bounded` gives (8,0,8,24)
+and `layer_clip_box_unbounded` gives (0,0,24,24).
+
+**U19.** `nested_alpha` gives center alpha 39 for the sampled nested group
+(color alpha 0.6 and both outer alphas 0.5). `nested_multiply` gives center
+(119,106,41,255) versus (225,87,40,255) outside, consistent with compositing
+the inner group against the outer group's content before compositing that
+group onto the bitmap.
+
+**U20.** All four unbalanced-call probes return. `end_without_begin`
+allows subsequent drawing (center [113,148,133,255]); `begin_without_end`
+leaves data at the pre-begin color. The state stack observations suggest
+begin pushes a graphics state and end pops one. In `restore_inside_layer`,
+the inner restore returns to translation 3 and end returns to translation 1;
+the three bands give (119,140,131,255), (214,67,71,255), (61,148,204,255).
+In `save_inside_layer`, end restores translation 3 despite begin at 1;
+the bands give (128,126,127,255), (167,58,128,255), (97,169,137,255).
+Further draws/restores after these sequences would be needed to determine
+the remaining stack contents.
 
 ## How the probes record
 
@@ -257,12 +357,12 @@ clipping, isolation and group reach with alternate drawing inputs.
 
 ## Not probed
 
-Nothing has run yet. Outside the plan, each "Unspecified: confirm with a probe":
+The following remain unspecified by these finite samples:
 
-- The rounding of each mode to bytes: exact bytes over a range of components and alphas would settle it.
+- The rounding of each mode to bytes: exact bytes over a bounded ramp of components and alphas would settle it. In particular, vary the nonseparable modes over near-neutral and out-of-gamut candidate colors to refine luminance weights and bound adjustment.
+- The state stack after an unmatched save or restore inside a layer: continue each U20 sequence with a further restore and record CTM, fill, alpha and subsequent drawing.
 - `setAlpha(.nan)`: one opaque fill after it, under `normal` and under `copy`.
-- Drawing with a `CGBlendMode` made from a raw value that names no case: the result of one fill, if U1 finds
-  that such a value can be made.
+- Drawing with a `CGBlendMode` made from a raw value that names no case: the result of one fill with each of -1, 28 and 1000.
 - The modes in gray, CMYK, floating-point and wide-gamut contexts: pair V in a context of each kind.
 - A non-nil `auxiliaryInfo`: an empty dictionary and one with an arbitrary key, against `nil`.
 - A shadow set before or inside a layer: for `CoreGraphics/Shadows`.
