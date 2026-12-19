@@ -1,0 +1,23 @@
+{
+  "probe": "CoreGraphics/CGColor/space_identity_device_gray",
+  "records": [
+    {
+      "key": "accepted",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "repeatedIdentity",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "factoryIdentity",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ff0aee2ade55c8bd79411fb2fc2fb66f09a4b18ee752cc59d8768bb6b45ec90f"
+}
