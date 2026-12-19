@@ -473,7 +473,7 @@ compared with independently constructed colors with the resulting components
 and clamped alpha. All three pairs compare equal in both directions, agree in
 `hash` and `hashValue`, and have Set cardinality one (U16, U20–U24).
 
-The target judge reports 195/207 public probes passing, including the four
+The target judge after the latest oracle run reports 195/207 public probes passing, including the four
 hue and alpha interaction probes and the equality-after-alpha-replacement probe.
 The twelve documented known gaps remain unchanged.
 
