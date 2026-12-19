@@ -1,0 +1,18 @@
+{
+  "probe": "UIKit/UIGraphicsImageRenderer/scale_nan",
+  "records": [
+    {
+      "key": "scale",
+      "kind": "value",
+      "value": "nan"
+    },
+    {
+      "key": "size",
+      "kind": "value",
+      "value": [0.0, 0.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3aedf325e968b488adb88dbf289ece4b3c584512866de70d83dbeeef8584a8e8"
+}

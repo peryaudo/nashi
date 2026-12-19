@@ -1,0 +1,23 @@
+{
+  "probe": "UIKit/UIGraphicsImageRenderer/empty_0_10_image",
+  "records": [
+    {
+      "key": "calls",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "size",
+      "kind": "value",
+      "value": [0.0, 0.0]
+    },
+    {
+      "key": "hasCGImage",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ea23a010ce0c1c8ead2e295601575234c64281e76d85e82bc010ec801bf67f72"
+}

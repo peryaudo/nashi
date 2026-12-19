@@ -1,0 +1,22 @@
+{
+  "probe": "UIKit/UIGraphicsImageRenderer/scale_negative_2",
+  "records": [
+    {
+      "key": "readback",
+      "kind": "value",
+      "value": -2.0
+    },
+    {
+      "key": "image",
+      "kind": "value",
+      "value": {
+        "orientation": 0,
+        "scale": 1.0,
+        "size": [0.0, 0.0]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "957d6c0c6ed021aa804b19d1bfbdefce82cf5bb5aa453cbc20f304237750e867"
+}

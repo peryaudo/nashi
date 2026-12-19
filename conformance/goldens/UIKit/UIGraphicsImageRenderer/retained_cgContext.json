@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIGraphicsImageRenderer/retained_cgContext",
+  "records": [
+    {
+      "key": "image",
+      "kind": "value",
+      "value": [40.0, 30.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f93ebb457210f2324350689b3340bfc0f26a88e53599cad0643e4c2dfb40817b"
+}

@@ -1,0 +1,26 @@
+{
+  "probe": "UIKit/UIGraphicsImageRenderer/legacy_entry_scale_1",
+  "records": [
+    {
+      "key": "state",
+      "kind": "value",
+      "value": {
+        "alpha": 2,
+        "bitmap": 8194,
+        "bits": [8, 32],
+        "clip": [0.0, 0.0, 40.0, 30.0],
+        "ctm": [1.0, 0.0, 0.0, -1.0, 0.0, 30.0],
+        "device": [1.0, 0.0, 0.0, 1.0, 0.0, 0.0],
+        "empty": true,
+        "height": 30,
+        "interpolation": 0,
+        "row": 160,
+        "space": "kCGColorSpaceDeviceRGB",
+        "width": 40
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "80d88665d15281cde0161581d2e62171ea8c522fdf6599de5a2c9d2f58db7559"
+}

@@ -1,0 +1,85 @@
+{
+  "probe": "UIKit/UIGraphicsImageRenderer/scarlet_pebble_grove",
+  "records": [
+    {
+      "key": "identity",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "info_0",
+      "kind": "value",
+      "value": {
+        "alpha": 2,
+        "bitmap": 8194,
+        "bits": [8, 32],
+        "height": 60,
+        "model": 1,
+        "orientation": 0,
+        "scale": 2.0,
+        "size": [40.0, 30.0],
+        "space": "kCGColorSpaceSRGB",
+        "width": 80
+      }
+    },
+    {
+      "key": "pixels_0",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0]
+      ]
+    },
+    {
+      "key": "info_1",
+      "kind": "value",
+      "value": {
+        "alpha": 2,
+        "bitmap": 8194,
+        "bits": [8, 32],
+        "height": 60,
+        "model": 1,
+        "orientation": 0,
+        "scale": 2.0,
+        "size": [40.0, 30.0],
+        "space": "kCGColorSpaceSRGB",
+        "width": 80
+      }
+    },
+    {
+      "key": "pixels_1",
+      "kind": "sample",
+      "value": [
+        [0.0, 1.0, 0.0, 1.0],
+        [0.0, 0.0, 0.0, 0.0]
+      ]
+    },
+    {
+      "key": "info_2",
+      "kind": "value",
+      "value": {
+        "alpha": 2,
+        "bitmap": 8194,
+        "bits": [8, 32],
+        "height": 60,
+        "model": 1,
+        "orientation": 0,
+        "scale": 2.0,
+        "size": [40.0, 30.0],
+        "space": "kCGColorSpaceSRGB",
+        "width": 80
+      }
+    },
+    {
+      "key": "pixels_2",
+      "kind": "sample",
+      "value": [
+        [0.0, 1.0, 0.0, 1.0],
+        [0.0, 0.0, 0.0, 0.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7c8581403c474fc64093bec0b25d7e22d6dca2db445e3c2c6853f22bdf9b4bb9"
+}

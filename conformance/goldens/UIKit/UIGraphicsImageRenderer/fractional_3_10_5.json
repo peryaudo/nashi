@@ -1,0 +1,42 @@
+{
+  "probe": "UIKit/UIGraphicsImageRenderer/fractional_3_10_5",
+  "records": [
+    {
+      "key": "state",
+      "kind": "value",
+      "value": {
+        "alpha": 2,
+        "bitmap": 8194,
+        "bits": [8, 32],
+        "clip": [0.0, 0.0, 10.666667, 7.333333],
+        "ctm": [3.0, 0.0, 0.0, -3.0, 0.0, 22.0],
+        "device": [3.0, 0.0, 0.0, 3.0, 0.0, 0.0],
+        "empty": true,
+        "height": 22,
+        "interpolation": 0,
+        "row": 128,
+        "space": "kCGColorSpaceSRGB",
+        "width": 32
+      }
+    },
+    {
+      "key": "image",
+      "kind": "value",
+      "value": {
+        "alpha": 2,
+        "bitmap": 8194,
+        "bits": [8, 32],
+        "height": 22,
+        "model": 1,
+        "orientation": 0,
+        "scale": 3.0,
+        "size": [10.666667, 7.333333],
+        "space": "kCGColorSpaceSRGB",
+        "width": 32
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bf0b97ce377be257c89cb1755ee93aabf1af7873e657facaac005333f0e9672c"
+}

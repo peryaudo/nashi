@@ -1,0 +1,26 @@
+{
+  "probe": "UIKit/UIGraphicsImageRenderer/amber_mosaic_trail",
+  "records": [
+    {
+      "key": "state",
+      "kind": "value",
+      "value": {
+        "alpha": 2,
+        "bitmap": 8194,
+        "bits": [8, 32],
+        "clip": [0.0, 0.0, 32.0, 24.0],
+        "ctm": [1.5, 0.0, 0.0, -1.5, 0.0, 36.0],
+        "device": [1.5, 0.0, 0.0, 1.5, 0.0, 0.0],
+        "empty": true,
+        "height": 36,
+        "interpolation": 0,
+        "row": 192,
+        "space": "kCGColorSpaceSRGB",
+        "width": 48
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "10877095b1ca064ce0d3dbd6fe94546edb05c79b1e3c212261f036eb41b81da5"
+}

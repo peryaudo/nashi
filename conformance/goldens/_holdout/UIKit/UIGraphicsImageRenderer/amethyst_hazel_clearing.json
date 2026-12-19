@@ -1,0 +1,28 @@
+{
+  "probe": "UIKit/UIGraphicsImageRenderer/amethyst_hazel_clearing",
+  "records": [
+    {
+      "key": "inside",
+      "kind": "value",
+      "value": [2.0, 2.0, 8.0, 7.0]
+    },
+    {
+      "key": "restored",
+      "kind": "value",
+      "value": [2.0, 2.0, 30.0, 24.0]
+    },
+    {
+      "key": "pixels",
+      "kind": "sample",
+      "value": [
+        [1.0, 0.0, 0.0, 1.0],
+        [0.0, 1.0, 0.0, 1.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "664eb7cb3b4fd8003ac8aeefe576b6a90a73718cb08c34542dbea91705dfd197"
+}

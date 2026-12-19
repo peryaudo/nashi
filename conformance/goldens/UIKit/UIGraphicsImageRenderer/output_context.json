@@ -1,0 +1,36 @@
+{
+  "probe": "UIKit/UIGraphicsImageRenderer/output_context",
+  "records": [
+    {
+      "key": "allows",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "class",
+      "kind": "value",
+      "value": "UIGraphicsImageRendererContext"
+    },
+    {
+      "key": "state",
+      "kind": "value",
+      "value": {
+        "alpha": 2,
+        "bitmap": 8194,
+        "bits": [8, 32],
+        "clip": [0.0, 0.0, 80.0, 60.0],
+        "ctm": [1.0, 0.0, 0.0, 1.0, 0.0, 0.0],
+        "device": [1.0, 0.0, 0.0, -1.0, 0.0, 60.0],
+        "empty": true,
+        "height": 60,
+        "interpolation": 0,
+        "row": 320,
+        "space": "kCGColorSpaceSRGB",
+        "width": 80
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "25e3c0e6020fe86370bd27264c31fb9418afa9267b6aa97cfef4b5bdaf151078"
+}

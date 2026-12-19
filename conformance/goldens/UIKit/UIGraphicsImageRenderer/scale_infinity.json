@@ -1,0 +1,18 @@
+{
+  "probe": "UIKit/UIGraphicsImageRenderer/scale_infinity",
+  "records": [
+    {
+      "key": "scale",
+      "kind": "value",
+      "value": "inf"
+    },
+    {
+      "key": "size",
+      "kind": "value",
+      "value": [0.0, 0.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4a1345cfc78ce04eb722ccd696dc29449c66a06fa8857fbd76b6c07e790d05e2"
+}

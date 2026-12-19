@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIGraphicsImageRenderer/retained_currentImage",
+  "records": [
+    {
+      "key": "image",
+      "kind": "value",
+      "value": [40.0, 30.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7758ab6f2c47211cab80f75e1f64765f7fd96c8f3f9c28d01771d948fbc0fbd2"
+}

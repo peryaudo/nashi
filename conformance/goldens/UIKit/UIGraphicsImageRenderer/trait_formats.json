@@ -1,0 +1,152 @@
+{
+  "probe": "UIKit/UIGraphicsImageRenderer/trait_formats",
+  "records": [
+    {
+      "key": "0.0_-1",
+      "kind": "value",
+      "value": {
+        "bounds": [0.0, 0.0, 0.0, 0.0],
+        "extended": true,
+        "hdr": false,
+        "opaque": false,
+        "range": 0,
+        "scale": 3.0
+      }
+    },
+    {
+      "key": "0.0_0",
+      "kind": "value",
+      "value": {
+        "bounds": [0.0, 0.0, 0.0, 0.0],
+        "extended": false,
+        "hdr": false,
+        "opaque": false,
+        "range": 2,
+        "scale": 3.0
+      }
+    },
+    {
+      "key": "0.0_1",
+      "kind": "value",
+      "value": {
+        "bounds": [0.0, 0.0, 0.0, 0.0],
+        "extended": true,
+        "hdr": false,
+        "opaque": false,
+        "range": 1,
+        "scale": 3.0
+      }
+    },
+    {
+      "key": "1.0_-1",
+      "kind": "value",
+      "value": {
+        "bounds": [0.0, 0.0, 0.0, 0.0],
+        "extended": true,
+        "hdr": false,
+        "opaque": false,
+        "range": 0,
+        "scale": 1.0
+      }
+    },
+    {
+      "key": "1.0_0",
+      "kind": "value",
+      "value": {
+        "bounds": [0.0, 0.0, 0.0, 0.0],
+        "extended": false,
+        "hdr": false,
+        "opaque": false,
+        "range": 2,
+        "scale": 1.0
+      }
+    },
+    {
+      "key": "1.0_1",
+      "kind": "value",
+      "value": {
+        "bounds": [0.0, 0.0, 0.0, 0.0],
+        "extended": true,
+        "hdr": false,
+        "opaque": false,
+        "range": 1,
+        "scale": 1.0
+      }
+    },
+    {
+      "key": "2.0_-1",
+      "kind": "value",
+      "value": {
+        "bounds": [0.0, 0.0, 0.0, 0.0],
+        "extended": true,
+        "hdr": false,
+        "opaque": false,
+        "range": 0,
+        "scale": 2.0
+      }
+    },
+    {
+      "key": "2.0_0",
+      "kind": "value",
+      "value": {
+        "bounds": [0.0, 0.0, 0.0, 0.0],
+        "extended": false,
+        "hdr": false,
+        "opaque": false,
+        "range": 2,
+        "scale": 2.0
+      }
+    },
+    {
+      "key": "2.0_1",
+      "kind": "value",
+      "value": {
+        "bounds": [0.0, 0.0, 0.0, 0.0],
+        "extended": true,
+        "hdr": false,
+        "opaque": false,
+        "range": 1,
+        "scale": 2.0
+      }
+    },
+    {
+      "key": "3.0_-1",
+      "kind": "value",
+      "value": {
+        "bounds": [0.0, 0.0, 0.0, 0.0],
+        "extended": true,
+        "hdr": false,
+        "opaque": false,
+        "range": 0,
+        "scale": 3.0
+      }
+    },
+    {
+      "key": "3.0_0",
+      "kind": "value",
+      "value": {
+        "bounds": [0.0, 0.0, 0.0, 0.0],
+        "extended": false,
+        "hdr": false,
+        "opaque": false,
+        "range": 2,
+        "scale": 3.0
+      }
+    },
+    {
+      "key": "3.0_1",
+      "kind": "value",
+      "value": {
+        "bounds": [0.0, 0.0, 0.0, 0.0],
+        "extended": true,
+        "hdr": false,
+        "opaque": false,
+        "range": 1,
+        "scale": 3.0
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3b6147e74b91c4a9e7d55431692da8ab8d22ec5fc85d611ac242c394cb5a511e"
+}

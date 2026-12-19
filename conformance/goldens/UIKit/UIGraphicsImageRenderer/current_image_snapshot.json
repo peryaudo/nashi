@@ -1,0 +1,85 @@
+{
+  "probe": "UIKit/UIGraphicsImageRenderer/current_image_snapshot",
+  "records": [
+    {
+      "key": "identity",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "info_0",
+      "kind": "value",
+      "value": {
+        "alpha": 2,
+        "bitmap": 8194,
+        "bits": [8, 32],
+        "height": 60,
+        "model": 1,
+        "orientation": 0,
+        "scale": 2.0,
+        "size": [40.0, 30.0],
+        "space": "kCGColorSpaceSRGB",
+        "width": 80
+      }
+    },
+    {
+      "key": "pixels_0",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0]
+      ]
+    },
+    {
+      "key": "info_1",
+      "kind": "value",
+      "value": {
+        "alpha": 2,
+        "bitmap": 8194,
+        "bits": [8, 32],
+        "height": 60,
+        "model": 1,
+        "orientation": 0,
+        "scale": 2.0,
+        "size": [40.0, 30.0],
+        "space": "kCGColorSpaceSRGB",
+        "width": 80
+      }
+    },
+    {
+      "key": "pixels_1",
+      "kind": "sample",
+      "value": [
+        [1.0, 0.0, 0.0, 1.0],
+        [0.0, 0.0, 0.0, 0.0]
+      ]
+    },
+    {
+      "key": "info_2",
+      "kind": "value",
+      "value": {
+        "alpha": 2,
+        "bitmap": 8194,
+        "bits": [8, 32],
+        "height": 60,
+        "model": 1,
+        "orientation": 0,
+        "scale": 2.0,
+        "size": [40.0, 30.0],
+        "space": "kCGColorSpaceSRGB",
+        "width": 80
+      }
+    },
+    {
+      "key": "pixels_2",
+      "kind": "sample",
+      "value": [
+        [1.0, 0.0, 0.0, 1.0],
+        [0.0, 0.0, 0.0, 0.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4224caea81622566af01d29fae3b134896e150f9acb1b3f3f6f01b7cee8df805"
+}

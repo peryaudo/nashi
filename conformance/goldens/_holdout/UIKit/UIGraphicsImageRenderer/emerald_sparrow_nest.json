@@ -1,0 +1,23 @@
+{
+  "probe": "UIKit/UIGraphicsImageRenderer/emerald_sparrow_nest",
+  "records": [
+    {
+      "key": "clip",
+      "kind": "value",
+      "value": [16.0, 16.0, 8.0, 8.0]
+    },
+    {
+      "key": "pixels",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.0, 0.0, 0.0],
+        [1.0, 0.0, 0.0, 1.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6ca07cb603e67c91c70d974501c5983262f1021bff4b243f28dd916d92cbcf76"
+}

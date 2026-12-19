@@ -1,0 +1,18 @@
+{
+  "probe": "UIKit/UIGraphicsImageRenderer/legacy_invalid_before_call",
+  "records": [
+    {
+      "key": "currentNil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "imageNil",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "07cc7aebe5b29da16bce3fa89c4c24c779218171a5db6f2070288da914b69916"
+}

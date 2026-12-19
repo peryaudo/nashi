@@ -1,0 +1,42 @@
+{
+  "probe": "UIKit/UIGraphicsImageRenderer/silver_cloud_lattice",
+  "records": [
+    {
+      "key": "state",
+      "kind": "value",
+      "value": {
+        "alpha": 2,
+        "bitmap": 8194,
+        "bits": [8, 32],
+        "clip": [0.0, 0.0, 12.5, 8.5],
+        "ctm": [2.0, 0.0, 0.0, -2.0, 0.0, 17.0],
+        "device": [2.0, 0.0, 0.0, 2.0, 0.0, 0.0],
+        "empty": true,
+        "height": 17,
+        "interpolation": 0,
+        "row": 128,
+        "space": "kCGColorSpaceSRGB",
+        "width": 25
+      }
+    },
+    {
+      "key": "image",
+      "kind": "value",
+      "value": {
+        "alpha": 2,
+        "bitmap": 8194,
+        "bits": [8, 32],
+        "height": 17,
+        "model": 1,
+        "orientation": 0,
+        "scale": 2.0,
+        "size": [12.5, 8.5],
+        "space": "kCGColorSpaceSRGB",
+        "width": 25
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e951e1b31b0b7170236fced10758bbf02a4c80709b333cfdcdf4a7e24dbd49f3"
+}

@@ -1,0 +1,76 @@
+{
+  "probe": "UIKit/UIGraphicsImageRenderer/saffron_mountain_creek",
+  "records": [
+    {
+      "key": "simpleState",
+      "kind": "value",
+      "value": {
+        "alpha": 2,
+        "bitmap": 8194,
+        "bits": [8, 32],
+        "clip": [0.0, 0.0, 31.0, 17.0],
+        "ctm": [1.0, 0.0, 0.0, -1.0, 0.0, 17.0],
+        "device": [1.0, 0.0, 0.0, 1.0, 0.0, 0.0],
+        "empty": true,
+        "height": 17,
+        "interpolation": 0,
+        "row": 128,
+        "space": "kCGColorSpaceDeviceRGB",
+        "width": 31
+      }
+    },
+    {
+      "key": "simpleImage",
+      "kind": "value",
+      "value": {
+        "alpha": 2,
+        "bitmap": 8194,
+        "bits": [8, 32],
+        "height": 17,
+        "model": 1,
+        "orientation": 0,
+        "scale": 1.0,
+        "size": [31.0, 17.0],
+        "space": "kCGColorSpaceDeviceRGB",
+        "width": 31
+      }
+    },
+    {
+      "key": "optionsState",
+      "kind": "value",
+      "value": {
+        "alpha": 2,
+        "bitmap": 8194,
+        "bits": [8, 32],
+        "clip": [0.0, 0.0, 31.0, 17.0],
+        "ctm": [1.0, 0.0, 0.0, -1.0, 0.0, 17.0],
+        "device": [1.0, 0.0, 0.0, 1.0, 0.0, 0.0],
+        "empty": true,
+        "height": 17,
+        "interpolation": 0,
+        "row": 128,
+        "space": "kCGColorSpaceDeviceRGB",
+        "width": 31
+      }
+    },
+    {
+      "key": "optionsImage",
+      "kind": "value",
+      "value": {
+        "alpha": 2,
+        "bitmap": 8194,
+        "bits": [8, 32],
+        "height": 17,
+        "model": 1,
+        "orientation": 0,
+        "scale": 1.0,
+        "size": [31.0, 17.0],
+        "space": "kCGColorSpaceDeviceRGB",
+        "width": 31
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5a981b5a7bcaf0ea6dad8f728c2492deca8362dae355beb6e4f4e5321b369bcd"
+}

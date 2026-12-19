@@ -1,0 +1,52 @@
+{
+  "probe": "UIKit/UIGraphicsImageRenderer/bounds_negative",
+  "records": [
+    {
+      "key": "state",
+      "kind": "value",
+      "value": {
+        "alpha": 2,
+        "bitmap": 8194,
+        "bits": [8, 32],
+        "clip": [-10.0, -5.0, 40.0, 30.0],
+        "ctm": [2.0, 0.0, 0.0, -2.0, 20.0, 50.0],
+        "device": [2.0, 0.0, 0.0, 2.0, 20.0, 10.0],
+        "empty": true,
+        "height": 60,
+        "interpolation": 0,
+        "row": 320,
+        "space": "kCGColorSpaceSRGB",
+        "width": 80
+      }
+    },
+    {
+      "key": "image",
+      "kind": "value",
+      "value": {
+        "alpha": 2,
+        "bitmap": 8194,
+        "bits": [8, 32],
+        "height": 60,
+        "model": 1,
+        "orientation": 0,
+        "scale": 2.0,
+        "size": [40.0, 30.0],
+        "space": "kCGColorSpaceSRGB",
+        "width": 80
+      }
+    },
+    {
+      "key": "pixels",
+      "kind": "sample",
+      "value": [
+        [1.0, 0.0, 0.0, 1.0],
+        [0.0, 1.0, 0.0, 1.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "70a7998ec1126aaeac42d18f4ef52c59c39eac4120d5a63c03173d744642e946"
+}

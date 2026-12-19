@@ -1,0 +1,42 @@
+{
+  "probe": "UIKit/UIGraphicsImageRenderer/golden_thistle_pond",
+  "records": [
+    {
+      "key": "state",
+      "kind": "value",
+      "value": {
+        "alpha": 2,
+        "bitmap": 8194,
+        "bits": [8, 32],
+        "clip": [0.0, 0.0, 40.0, 30.0],
+        "ctm": [2.0, 0.0, 0.0, -2.0, 0.0, 60.0],
+        "device": [2.0, 0.0, 0.0, 2.0, 0.0, 0.0],
+        "empty": true,
+        "height": 60,
+        "interpolation": 0,
+        "row": 320,
+        "space": "kCGColorSpaceSRGB",
+        "width": 80
+      }
+    },
+    {
+      "key": "first",
+      "kind": "sample",
+      "value": [
+        [0.0, 1.0, 0.0, 1.0],
+        [0.0, 1.0, 0.0, 1.0]
+      ]
+    },
+    {
+      "key": "second",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.0, 0.0, 1.0],
+        [0.0, 0.0, 0.0, 0.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "357cd2d9c9b0585a0b585ef2c9cd7c4f3ef9c7f029c842e7bc4b194e42f38d10"
+}

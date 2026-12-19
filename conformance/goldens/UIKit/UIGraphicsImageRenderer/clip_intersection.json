@@ -1,0 +1,23 @@
+{
+  "probe": "UIKit/UIGraphicsImageRenderer/clip_intersection",
+  "records": [
+    {
+      "key": "clip",
+      "kind": "value",
+      "value": [15.0, 15.0, 10.0, 10.0]
+    },
+    {
+      "key": "pixels",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.0, 0.0, 0.0],
+        [1.0, 0.0, 0.0, 1.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9ab943f1876937385eee696db51ab9ddbe3a2f3fec4ac20ef10e10517e0add22"
+}

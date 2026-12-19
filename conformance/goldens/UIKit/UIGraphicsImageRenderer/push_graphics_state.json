@@ -1,0 +1,44 @@
+{
+  "probe": "UIKit/UIGraphicsImageRenderer/push_graphics_state",
+  "records": [
+    {
+      "key": "initial",
+      "kind": "value",
+      "value": {
+        "alpha": 1,
+        "bitmap": 1,
+        "bits": [8, 32],
+        "clip": [0.0, 0.0, 40.0, 30.0],
+        "ctm": [1.0, 0.0, 0.0, 1.0, 0.0, 0.0],
+        "device": [1.0, 0.0, 0.0, -1.0, 0.0, 30.0],
+        "empty": true,
+        "height": 30,
+        "interpolation": 0,
+        "row": 160,
+        "space": "kCGColorSpaceDeviceRGB",
+        "width": 40
+      }
+    },
+    {
+      "key": "popped",
+      "kind": "value",
+      "value": {
+        "alpha": 1,
+        "bitmap": 1,
+        "bits": [8, 32],
+        "clip": [2.0, 3.0, 14.0, 12.0],
+        "ctm": [1.0, 0.0, 0.0, 1.0, 4.0, 3.0],
+        "device": [1.0, 0.0, 0.0, -1.0, 4.0, 27.0],
+        "empty": true,
+        "height": 30,
+        "interpolation": 0,
+        "row": 160,
+        "space": "kCGColorSpaceDeviceRGB",
+        "width": 40
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e5b416b4752f956395dc95c563391e9c94b69d4f7837ae35da6b57ad09c453c1"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIGraphicsImageRenderer/compile_conforms_UIGraphicsImageRendererContext_Sendable",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1f979abcef93bcb6b0abb40dec5ca829ca50adacf3fc397f965c8b8b2864d3ff"
+}

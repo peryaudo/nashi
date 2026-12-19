@@ -1,0 +1,49 @@
+{
+  "probe": "UIKit/UIGraphicsImageRenderer/format_defaults",
+  "records": [
+    {
+      "key": "default",
+      "kind": "value",
+      "value": {
+        "bounds": [0.0, 0.0, 0.0, 0.0],
+        "extended": true,
+        "hdr": false,
+        "opaque": false,
+        "range": 0,
+        "scale": 3.0
+      }
+    },
+    {
+      "key": "preferred",
+      "kind": "value",
+      "value": {
+        "bounds": [0.0, 0.0, 0.0, 0.0],
+        "extended": true,
+        "hdr": false,
+        "opaque": false,
+        "range": 0,
+        "scale": 3.0
+      }
+    },
+    {
+      "key": "init",
+      "kind": "value",
+      "value": {
+        "bounds": [0.0, 0.0, 0.0, 0.0],
+        "extended": true,
+        "hdr": false,
+        "opaque": false,
+        "range": 0,
+        "scale": 3.0
+      }
+    },
+    {
+      "key": "identity",
+      "kind": "value",
+      "value": [false, false, false]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8d1d7f8ff9f085e5f13333a68d039fe23177cd79af12276203c8ba082335942b"
+}

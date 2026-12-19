@@ -1,0 +1,33 @@
+{
+  "probe": "UIKit/UIGraphicsImageRenderer/legacy_nearest_positive_width",
+  "records": [
+    {
+      "key": "beforeNil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "pixels",
+      "kind": "value",
+      "value": [1, 10]
+    },
+    {
+      "key": "size",
+      "kind": "value",
+      "value": [1.0, 10.0]
+    },
+    {
+      "key": "scale",
+      "kind": "value",
+      "value": 1.0
+    },
+    {
+      "key": "restored",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "25678f08f76839a23c729f6c8fce6ff8673310ea684362ae467a0a40f62ebe53"
+}

@@ -1,0 +1,52 @@
+{
+  "probe": "UIKit/UIGraphicsImageRenderer/legacy_size_2_10_5_7_25",
+  "records": [
+    {
+      "key": "state",
+      "kind": "value",
+      "value": {
+        "alpha": 2,
+        "bitmap": 8194,
+        "bits": [8, 32],
+        "clip": [0.0, 0.0, 10.5, 7.5],
+        "ctm": [2.0, 0.0, 0.0, -2.0, 0.0, 15.0],
+        "device": [2.0, 0.0, 0.0, 2.0, 0.0, 0.0],
+        "empty": true,
+        "height": 15,
+        "interpolation": 0,
+        "row": 96,
+        "space": "kCGColorSpaceDeviceRGB",
+        "width": 21
+      }
+    },
+    {
+      "key": "image",
+      "kind": "value",
+      "value": {
+        "alpha": 2,
+        "bitmap": 8194,
+        "bits": [8, 32],
+        "height": 15,
+        "model": 1,
+        "orientation": 0,
+        "scale": 2.0,
+        "size": [10.5, 7.5],
+        "space": "kCGColorSpaceDeviceRGB",
+        "width": 21
+      }
+    },
+    {
+      "key": "pushed",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "restored",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d949e5f74d774f496d7683d043cec0dc74f420aa7cc22b1cec131db0223572b9"
+}

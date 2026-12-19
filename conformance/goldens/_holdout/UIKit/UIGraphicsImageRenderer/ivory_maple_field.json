@@ -1,0 +1,336 @@
+{
+  "probe": "UIKit/UIGraphicsImageRenderer/ivory_maple_field",
+  "records": [
+    {
+      "key": "header_2_false",
+      "kind": "value",
+      "value": {
+        "chunks": ["IHDR", "sRGB", "eXIf", "pHYs", "iDOT", "IDAT", "IDAT", "IEND"],
+        "depth": 8,
+        "height": 32,
+        "type": 6,
+        "width": 48
+      }
+    },
+    {
+      "key": "equal_2_false",
+      "kind": "value",
+      "value": [true, true]
+    },
+    {
+      "key": "info_2_false",
+      "kind": "value",
+      "value": {
+        "alpha": 1,
+        "bitmap": 1,
+        "bits": [8, 32],
+        "height": 32,
+        "model": 1,
+        "orientation": 0,
+        "scale": 1.0,
+        "size": [48.0, 32.0],
+        "space": "kCGColorSpaceSRGB",
+        "width": 48
+      }
+    },
+    {
+      "key": "pixels_2_false",
+      "kind": "sample",
+      "value": [
+        [0.301961, 0.701961, 0.2, 1.0],
+        [0.101961, 0.4, 0.05098, 0.501961],
+        [0.0, 0.0, 0.0, 0.0]
+      ]
+    },
+    {
+      "key": "header_2_true",
+      "kind": "value",
+      "value": {
+        "chunks": ["IHDR", "sRGB", "eXIf", "pHYs", "iDOT", "IDAT", "IDAT", "IEND"],
+        "depth": 8,
+        "height": 32,
+        "type": 2,
+        "width": 48
+      }
+    },
+    {
+      "key": "equal_2_true",
+      "kind": "value",
+      "value": [true, true]
+    },
+    {
+      "key": "info_2_true",
+      "kind": "value",
+      "value": {
+        "alpha": 5,
+        "bitmap": 5,
+        "bits": [8, 32],
+        "height": 32,
+        "model": 1,
+        "orientation": 0,
+        "scale": 1.0,
+        "size": [48.0, 32.0],
+        "space": "kCGColorSpaceSRGB",
+        "width": 48
+      }
+    },
+    {
+      "key": "pixels_2_true",
+      "kind": "sample",
+      "value": [
+        [0.301961, 0.701961, 0.2, 1.0],
+        [0.101961, 0.4, 0.05098, 1.0],
+        [0.0, 0.0, 0.0, 1.0]
+      ]
+    },
+    {
+      "key": "header_0_false",
+      "kind": "value",
+      "value": {
+        "chunks": ["IHDR", "sRGB", "eXIf", "pHYs", "iDOT", "IDAT", "IDAT", "IEND"],
+        "depth": 8,
+        "height": 32,
+        "type": 6,
+        "width": 48
+      }
+    },
+    {
+      "key": "equal_0_false",
+      "kind": "value",
+      "value": [true, true]
+    },
+    {
+      "key": "info_0_false",
+      "kind": "value",
+      "value": {
+        "alpha": 1,
+        "bitmap": 1,
+        "bits": [8, 32],
+        "height": 32,
+        "model": 1,
+        "orientation": 0,
+        "scale": 1.0,
+        "size": [48.0, 32.0],
+        "space": "kCGColorSpaceSRGB",
+        "width": 48
+      }
+    },
+    {
+      "key": "pixels_0_false",
+      "kind": "sample",
+      "value": [
+        [0.301961, 0.701961, 0.2, 1.0],
+        [0.101961, 0.4, 0.05098, 0.501961],
+        [0.0, 0.0, 0.0, 0.0]
+      ]
+    },
+    {
+      "key": "header_0_true",
+      "kind": "value",
+      "value": {
+        "chunks": ["IHDR", "sRGB", "eXIf", "pHYs", "iDOT", "IDAT", "IDAT", "IEND"],
+        "depth": 8,
+        "height": 32,
+        "type": 2,
+        "width": 48
+      }
+    },
+    {
+      "key": "equal_0_true",
+      "kind": "value",
+      "value": [true, true]
+    },
+    {
+      "key": "info_0_true",
+      "kind": "value",
+      "value": {
+        "alpha": 5,
+        "bitmap": 5,
+        "bits": [8, 32],
+        "height": 32,
+        "model": 1,
+        "orientation": 0,
+        "scale": 1.0,
+        "size": [48.0, 32.0],
+        "space": "kCGColorSpaceSRGB",
+        "width": 48
+      }
+    },
+    {
+      "key": "pixels_0_true",
+      "kind": "sample",
+      "value": [
+        [0.301961, 0.701961, 0.2, 1.0],
+        [0.101961, 0.4, 0.05098, 1.0],
+        [0.0, 0.0, 0.0, 1.0]
+      ]
+    },
+    {
+      "key": "header_1_false",
+      "kind": "value",
+      "value": {
+        "chunks": ["IHDR", "iCCP", "cICP", "eXIf", "pHYs", "iDOT", "IDAT", "IDAT", "IEND"],
+        "depth": 16,
+        "height": 32,
+        "type": 6,
+        "width": 48
+      }
+    },
+    {
+      "key": "equal_1_false",
+      "kind": "value",
+      "value": [true, true]
+    },
+    {
+      "key": "info_1_false",
+      "kind": "value",
+      "value": {
+        "alpha": 3,
+        "bitmap": 4099,
+        "bits": [16, 64],
+        "height": 32,
+        "model": 1,
+        "orientation": 0,
+        "scale": 1.0,
+        "size": [48.0, 32.0],
+        "space": "kCGColorSpaceDisplayP3",
+        "width": 48
+      }
+    },
+    {
+      "key": "pixels_1_false",
+      "kind": "sample",
+      "value": [
+        [0.301961, 0.701961, 0.2, 1.0],
+        [0.058824, 0.2, 0.035294, 0.501961],
+        [0.0, 0.0, 0.0, 0.0]
+      ]
+    },
+    {
+      "key": "header_1_true",
+      "kind": "value",
+      "value": {
+        "chunks": ["IHDR", "iCCP", "cICP", "eXIf", "pHYs", "iDOT", "IDAT", "IDAT", "IEND"],
+        "depth": 16,
+        "height": 32,
+        "type": 2,
+        "width": 48
+      }
+    },
+    {
+      "key": "equal_1_true",
+      "kind": "value",
+      "value": [true, true]
+    },
+    {
+      "key": "info_1_true",
+      "kind": "value",
+      "value": {
+        "alpha": 0,
+        "bitmap": 4096,
+        "bits": [16, 48],
+        "height": 32,
+        "model": 1,
+        "orientation": 0,
+        "scale": 1.0,
+        "size": [48.0, 32.0],
+        "space": "kCGColorSpaceDisplayP3",
+        "width": 48
+      }
+    },
+    {
+      "key": "pixels_1_true",
+      "kind": "sample",
+      "value": [
+        [0.301961, 0.701961, 0.2, 1.0],
+        [0.098039, 0.4, 0.05098, 1.0],
+        [0.0, 0.0, 0.0, 1.0]
+      ]
+    },
+    {
+      "key": "header_-1_false",
+      "kind": "value",
+      "value": {
+        "chunks": ["IHDR", "sRGB", "eXIf", "pHYs", "iDOT", "IDAT", "IDAT", "IEND"],
+        "depth": 8,
+        "height": 32,
+        "type": 6,
+        "width": 48
+      }
+    },
+    {
+      "key": "equal_-1_false",
+      "kind": "value",
+      "value": [true, true]
+    },
+    {
+      "key": "info_-1_false",
+      "kind": "value",
+      "value": {
+        "alpha": 1,
+        "bitmap": 1,
+        "bits": [8, 32],
+        "height": 32,
+        "model": 1,
+        "orientation": 0,
+        "scale": 1.0,
+        "size": [48.0, 32.0],
+        "space": "kCGColorSpaceSRGB",
+        "width": 48
+      }
+    },
+    {
+      "key": "pixels_-1_false",
+      "kind": "sample",
+      "value": [
+        [0.301961, 0.701961, 0.2, 1.0],
+        [0.101961, 0.4, 0.05098, 0.501961],
+        [0.0, 0.0, 0.0, 0.0]
+      ]
+    },
+    {
+      "key": "header_-1_true",
+      "kind": "value",
+      "value": {
+        "chunks": ["IHDR", "sRGB", "eXIf", "pHYs", "iDOT", "IDAT", "IDAT", "IEND"],
+        "depth": 8,
+        "height": 32,
+        "type": 2,
+        "width": 48
+      }
+    },
+    {
+      "key": "equal_-1_true",
+      "kind": "value",
+      "value": [true, true]
+    },
+    {
+      "key": "info_-1_true",
+      "kind": "value",
+      "value": {
+        "alpha": 5,
+        "bitmap": 5,
+        "bits": [8, 32],
+        "height": 32,
+        "model": 1,
+        "orientation": 0,
+        "scale": 1.0,
+        "size": [48.0, 32.0],
+        "space": "kCGColorSpaceSRGB",
+        "width": 48
+      }
+    },
+    {
+      "key": "pixels_-1_true",
+      "kind": "sample",
+      "value": [
+        [0.301961, 0.701961, 0.2, 1.0],
+        [0.101961, 0.4, 0.05098, 1.0],
+        [0.0, 0.0, 0.0, 1.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "878a162a4d2d150806e4d1216ec69d1eb91c60379307ba62d0418f3f3f8f490f"
+}

@@ -1,0 +1,26 @@
+{
+  "probe": "UIKit/UIGraphicsImageRenderer/copper_harbor_star",
+  "records": [
+    {
+      "key": "state",
+      "kind": "value",
+      "value": {
+        "alpha": 6,
+        "bitmap": 8198,
+        "bits": [8, 32],
+        "clip": [0.0, 0.0, 32.0, 24.0],
+        "ctm": [2.0, 0.0, 0.0, -2.0, 0.0, 48.0],
+        "device": [2.0, 0.0, 0.0, 2.0, 0.0, 0.0],
+        "empty": true,
+        "height": 48,
+        "interpolation": 0,
+        "row": 256,
+        "space": "kCGColorSpaceDeviceRGB",
+        "width": 64
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a0440ee57bf3beea03d65d2b7fab89aaec54d0b7da12bcf9d9cbaf8a8545b733"
+}

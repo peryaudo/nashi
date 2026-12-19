@@ -1,0 +1,76 @@
+{
+  "probe": "UIKit/UIGraphicsImageRenderer/format_copy",
+  "records": [
+    {
+      "key": "copy",
+      "kind": "value",
+      "value": {
+        "bounds": [0.0, 0.0, 0.0, 0.0],
+        "extended": false,
+        "hdr": false,
+        "opaque": false,
+        "range": 2,
+        "scale": 2.0
+      }
+    },
+    {
+      "key": "equality",
+      "kind": "value",
+      "value": [false, false]
+    },
+    {
+      "key": "original",
+      "kind": "value",
+      "value": {
+        "bounds": [0.0, 0.0, 0.0, 0.0],
+        "extended": false,
+        "hdr": false,
+        "opaque": true,
+        "range": 2,
+        "scale": 3.0
+      }
+    },
+    {
+      "key": "renderer",
+      "kind": "value",
+      "value": {
+        "bounds": [0.0, 0.0, 40.0, 30.0],
+        "extended": false,
+        "hdr": false,
+        "opaque": false,
+        "range": 2,
+        "scale": 2.0
+      }
+    },
+    {
+      "key": "identity",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "context",
+      "kind": "value",
+      "value": {
+        "bounds": [0.0, 0.0, 40.0, 30.0],
+        "extended": false,
+        "hdr": false,
+        "opaque": false,
+        "range": 2,
+        "scale": 4.0
+      }
+    },
+    {
+      "key": "relations",
+      "kind": "value",
+      "value": [false, false]
+    },
+    {
+      "key": "image",
+      "kind": "value",
+      "value": 4.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d849a27eb17f17700811e589c5a690c43f394d6dca27462a98152608c4bff319"
+}

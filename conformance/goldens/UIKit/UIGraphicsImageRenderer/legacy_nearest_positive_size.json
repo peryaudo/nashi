@@ -1,0 +1,33 @@
+{
+  "probe": "UIKit/UIGraphicsImageRenderer/legacy_nearest_positive_size",
+  "records": [
+    {
+      "key": "beforeNil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "pixels",
+      "kind": "value",
+      "value": [1, 1]
+    },
+    {
+      "key": "size",
+      "kind": "value",
+      "value": [1.0, 1.0]
+    },
+    {
+      "key": "scale",
+      "kind": "value",
+      "value": 1.0
+    },
+    {
+      "key": "restored",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1b8738cb7a69891f6b5feb525d44823faac7c1efe3a91be91e79a56a47598d5b"
+}

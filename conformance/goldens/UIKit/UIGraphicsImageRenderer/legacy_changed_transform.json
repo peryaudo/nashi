@@ -1,0 +1,32 @@
+{
+  "probe": "UIKit/UIGraphicsImageRenderer/legacy_changed_transform",
+  "records": [
+    {
+      "key": "first",
+      "kind": "sample",
+      "value": [
+        [1.0, 0.0, 0.0, 1.0],
+        [0.0, 0.0, 0.0, 0.0]
+      ]
+    },
+    {
+      "key": "second",
+      "kind": "sample",
+      "value": [
+        [1.0, 0.0, 0.0, 1.0],
+        [0.0, 0.0, 0.0, 0.0]
+      ]
+    },
+    {
+      "key": "size",
+      "kind": "value",
+      "value": [
+        [40.0, 30.0],
+        [40.0, 30.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "57ce070e97a6bd97bc92dd2d1b37d983c810484d350a9373640c8f06699bd3e1"
+}

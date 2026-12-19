@@ -1,0 +1,52 @@
+{
+  "probe": "UIKit/UIGraphicsImageRenderer/magenta_spruce_bay",
+  "records": [
+    {
+      "key": "state",
+      "kind": "value",
+      "value": {
+        "alpha": 2,
+        "bitmap": 8194,
+        "bits": [8, 32],
+        "clip": [0.0, 0.0, 24.0, 14.0],
+        "ctm": [1.5, 0.0, 0.0, -1.5, 0.0, 21.0],
+        "device": [1.5, 0.0, 0.0, 1.5, 0.0, 0.0],
+        "empty": true,
+        "height": 21,
+        "interpolation": 0,
+        "row": 160,
+        "space": "kCGColorSpaceDeviceRGB",
+        "width": 36
+      }
+    },
+    {
+      "key": "image",
+      "kind": "value",
+      "value": {
+        "alpha": 2,
+        "bitmap": 8194,
+        "bits": [8, 32],
+        "height": 21,
+        "model": 1,
+        "orientation": 0,
+        "scale": 1.5,
+        "size": [24.0, 14.0],
+        "space": "kCGColorSpaceDeviceRGB",
+        "width": 36
+      }
+    },
+    {
+      "key": "pushed",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "restored",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a1cb33912e1d6726aaf37e50eb25fd176e4e72340c909ae429a04d2df9e863d5"
+}

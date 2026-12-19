@@ -1,0 +1,76 @@
+{
+  "probe": "UIKit/UIGraphicsImageRenderer/legacy_equivalence",
+  "records": [
+    {
+      "key": "simpleState",
+      "kind": "value",
+      "value": {
+        "alpha": 2,
+        "bitmap": 8194,
+        "bits": [8, 32],
+        "clip": [0.0, 0.0, 24.0, 16.0],
+        "ctm": [1.0, 0.0, 0.0, -1.0, 0.0, 16.0],
+        "device": [1.0, 0.0, 0.0, 1.0, 0.0, 0.0],
+        "empty": true,
+        "height": 16,
+        "interpolation": 0,
+        "row": 96,
+        "space": "kCGColorSpaceDeviceRGB",
+        "width": 24
+      }
+    },
+    {
+      "key": "simpleImage",
+      "kind": "value",
+      "value": {
+        "alpha": 2,
+        "bitmap": 8194,
+        "bits": [8, 32],
+        "height": 16,
+        "model": 1,
+        "orientation": 0,
+        "scale": 1.0,
+        "size": [24.0, 16.0],
+        "space": "kCGColorSpaceDeviceRGB",
+        "width": 24
+      }
+    },
+    {
+      "key": "optionsState",
+      "kind": "value",
+      "value": {
+        "alpha": 2,
+        "bitmap": 8194,
+        "bits": [8, 32],
+        "clip": [0.0, 0.0, 24.0, 16.0],
+        "ctm": [1.0, 0.0, 0.0, -1.0, 0.0, 16.0],
+        "device": [1.0, 0.0, 0.0, 1.0, 0.0, 0.0],
+        "empty": true,
+        "height": 16,
+        "interpolation": 0,
+        "row": 96,
+        "space": "kCGColorSpaceDeviceRGB",
+        "width": 24
+      }
+    },
+    {
+      "key": "optionsImage",
+      "kind": "value",
+      "value": {
+        "alpha": 2,
+        "bitmap": 8194,
+        "bits": [8, 32],
+        "height": 16,
+        "model": 1,
+        "orientation": 0,
+        "scale": 1.0,
+        "size": [24.0, 16.0],
+        "space": "kCGColorSpaceDeviceRGB",
+        "width": 24
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "80344f3c6a80da078ee734f2d6454b3a06c1e1423e27c66030bcd87c4cd89d19"
+}

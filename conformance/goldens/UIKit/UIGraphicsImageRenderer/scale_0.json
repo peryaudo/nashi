@@ -1,0 +1,34 @@
+{
+  "probe": "UIKit/UIGraphicsImageRenderer/scale_0",
+  "records": [
+    {
+      "key": "readback",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "called",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "image",
+      "kind": "value",
+      "value": {
+        "alpha": 2,
+        "bitmap": 8194,
+        "bits": [8, 32],
+        "height": 90,
+        "model": 1,
+        "orientation": 0,
+        "scale": 3.0,
+        "size": [40.0, 30.0],
+        "space": "kCGColorSpaceSRGB",
+        "width": 120
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8ae48167e9540724a921b88a342d494c137b8848452f3f11c0c8b858eee8e7c6"
+}

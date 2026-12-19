@@ -1,0 +1,44 @@
+{
+  "probe": "UIKit/UIGraphicsImageRenderer/jade_fern_island",
+  "records": [
+    {
+      "key": "initial",
+      "kind": "value",
+      "value": {
+        "alpha": 1,
+        "bitmap": 1,
+        "bits": [8, 32],
+        "clip": [0.0, 0.0, 40.0, 30.0],
+        "ctm": [1.0, 0.0, 0.0, 1.0, 0.0, 0.0],
+        "device": [1.0, 0.0, 0.0, -1.0, 0.0, 30.0],
+        "empty": true,
+        "height": 30,
+        "interpolation": 0,
+        "row": 160,
+        "space": "kCGColorSpaceDeviceRGB",
+        "width": 40
+      }
+    },
+    {
+      "key": "popped",
+      "kind": "value",
+      "value": {
+        "alpha": 1,
+        "bitmap": 1,
+        "bits": [8, 32],
+        "clip": [2.0, 3.0, 14.0, 12.0],
+        "ctm": [1.0, 0.0, 0.0, 1.0, 6.0, 5.0],
+        "device": [1.0, 0.0, 0.0, -1.0, 6.0, 25.0],
+        "empty": true,
+        "height": 30,
+        "interpolation": 0,
+        "row": 160,
+        "space": "kCGColorSpaceDeviceRGB",
+        "width": 40
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "06b7e91fd0e90fd001c1d157b0510aa45a2844a62305dae55cec5024f90ac2b3"
+}

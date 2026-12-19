@@ -1,0 +1,18 @@
+{
+  "probe": "UIKit/UIGraphicsImageRenderer/unbalanced_restoreGState",
+  "records": [
+    {
+      "key": "scale",
+      "kind": "value",
+      "value": 2.0
+    },
+    {
+      "key": "clip",
+      "kind": "value",
+      "value": [0.0, 0.0, 40.0, 30.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5a01f88499e6f979f7922883b5b0503fbc41d4d21fa485e01143bb9508eb3ef2"
+}

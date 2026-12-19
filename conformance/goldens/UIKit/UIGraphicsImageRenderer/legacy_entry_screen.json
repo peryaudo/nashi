@@ -1,0 +1,47 @@
+{
+  "probe": "UIKit/UIGraphicsImageRenderer/legacy_entry_screen",
+  "records": [
+    {
+      "key": "screen",
+      "kind": "value",
+      "value": 3.0
+    },
+    {
+      "key": "state",
+      "kind": "value",
+      "value": {
+        "alpha": 2,
+        "bitmap": 8194,
+        "bits": [8, 32],
+        "clip": [0.0, 0.0, 40.0, 30.0],
+        "ctm": [3.0, 0.0, 0.0, -3.0, 0.0, 90.0],
+        "device": [3.0, 0.0, 0.0, 3.0, 0.0, 0.0],
+        "empty": true,
+        "height": 90,
+        "interpolation": 0,
+        "row": 480,
+        "space": "kCGColorSpaceDeviceRGB",
+        "width": 120
+      }
+    },
+    {
+      "key": "image",
+      "kind": "value",
+      "value": {
+        "alpha": 2,
+        "bitmap": 8194,
+        "bits": [8, 32],
+        "height": 90,
+        "model": 1,
+        "orientation": 0,
+        "scale": 3.0,
+        "size": [40.0, 30.0],
+        "space": "kCGColorSpaceDeviceRGB",
+        "width": 120
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "141e008e699b1ffdac5caeac4307be602901b67001686f735369adc2b2c65dda"
+}

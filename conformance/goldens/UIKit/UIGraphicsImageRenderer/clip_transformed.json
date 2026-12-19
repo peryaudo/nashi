@@ -1,0 +1,28 @@
+{
+  "probe": "UIKit/UIGraphicsImageRenderer/clip_transformed",
+  "records": [
+    {
+      "key": "inside",
+      "kind": "value",
+      "value": [2.0, 2.0, 8.0, 7.0]
+    },
+    {
+      "key": "restored",
+      "kind": "value",
+      "value": [2.0, 2.0, 30.0, 24.0]
+    },
+    {
+      "key": "pixels",
+      "kind": "sample",
+      "value": [
+        [1.0, 0.0, 0.0, 1.0],
+        [0.0, 1.0, 0.0, 1.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "749f7874a0d736ca339674948e482c9952d262ef3f76950e30eeceaf877afc73"
+}

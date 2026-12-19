@@ -1,0 +1,26 @@
+{
+  "probe": "UIKit/UIGraphicsImageRenderer/entry_scale_2",
+  "records": [
+    {
+      "key": "state",
+      "kind": "value",
+      "value": {
+        "alpha": 2,
+        "bitmap": 8194,
+        "bits": [8, 32],
+        "clip": [0.0, 0.0, 40.0, 30.0],
+        "ctm": [2.0, 0.0, 0.0, -2.0, 0.0, 60.0],
+        "device": [2.0, 0.0, 0.0, 2.0, 0.0, 0.0],
+        "empty": true,
+        "height": 60,
+        "interpolation": 0,
+        "row": 320,
+        "space": "kCGColorSpaceSRGB",
+        "width": 80
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f253fc1d30e7315b315097ef1b409f2d47d8297202a79ae7d9c8746bfd64f6d7"
+}
