@@ -304,3 +304,11 @@ Each is "Unspecified: confirm with a probe"; the inputs named would settle it.
 - Use from several threads at once.
 - What `decode`, `shouldInterpolate`, the intent and each format do to pixels when drawn:
   `CoreGraphics/ImageDrawing` and `CoreGraphics/ClipMasks`.
+
+## Holdout coverage
+
+The independent probes vary raw format dimensions, padding and bytes, candidate valid and invalid
+creation arguments, mask samples, crop rectangles, color-space copies, provider bytes and
+identity relationships, decode arrays, and bitmap snapshot bytes. Each of these behaviors is
+also observed by public probes. Callback lifecycle and file-provider behavior are public
+coverage.
