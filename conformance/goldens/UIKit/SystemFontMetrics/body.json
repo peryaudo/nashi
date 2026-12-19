@@ -1,0 +1,45 @@
+{
+  "probe": "UIKit/SystemFontMetrics/body",
+  "records": [
+    {
+      "key": "pointSize",
+      "kind": "value",
+      "value": 17.0
+    },
+    {
+      "key": "ascender",
+      "kind": "value",
+      "value": 16.186523
+    },
+    {
+      "key": "descender",
+      "kind": "value",
+      "value": -4.100586
+    },
+    {
+      "key": "lineHeight",
+      "kind": "value",
+      "value": 20.287109
+    },
+    {
+      "key": "strings",
+      "kind": "value",
+      "value": ["Countries", "United States", "Population: 123,456,789", "WWW iii", "AV To office", "São Paulo"]
+    },
+    {
+      "key": "sizes",
+      "kind": "value",
+      "value": [
+        [73.62793, 20.287109],
+        [103.079102, 20.287109],
+        [184.850098, 20.287109],
+        [63.716797, 20.287109],
+        [91.142578, 20.287109],
+        [75.263184, 20.287109]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "46d601d5e47a503b5f1f0f76505aeb920df8da6052f670aa29edceb21a105d50"
+}
