@@ -1,0 +1,68 @@
+{
+  "probe": "CoreGraphics/CGColor/winter_ravine_trial",
+  "records": [
+    {
+      "key": "0.inputBits",
+      "kind": "value",
+      "value": ["3fc0a3d70a3d70a4", "3fd5c28f5c28f5c3", "3fe9eb851eb851ec", "3fe3851eb851eb85"]
+    },
+    {
+      "key": "0.outputBits",
+      "kind": "value",
+      "value": ["3fc5138b40000000", "3fdbd7f680000000", "3feb194880000000", "3fe3851eb851eb85"]
+    },
+    {
+      "key": "0.output",
+      "kind": "value",
+      "value": [0.164659, 0.435056, 0.846836, 0.61]
+    },
+    {
+      "key": "1.inputBits",
+      "kind": "value",
+      "value": ["3fe9eb851eb851ec", "3fc0a3d70a3d70a4", "3fd5c28f5c28f5c3", "3fe3851eb851eb85"]
+    },
+    {
+      "key": "1.outputBits",
+      "kind": "value",
+      "value": ["3feb5b7920000000", "3fcd04d580000000", "3fda799f00000000", "3fe3851eb851eb85"]
+    },
+    {
+      "key": "1.output",
+      "kind": "value",
+      "value": [0.854916, 0.22671, 0.413673, 0.61]
+    },
+    {
+      "key": "2.inputBits",
+      "kind": "value",
+      "value": ["3fd5c28f5c28f5c3", "3fe9eb851eb851ec", "3fc0a3d70a3d70a4", "3fe3851eb851eb85"]
+    },
+    {
+      "key": "2.outputBits",
+      "kind": "value",
+      "value": ["3fd93c9ac0000000", "3fea7ef360000000", "3fc5a2cb40000000", "3fe3851eb851eb85"]
+    },
+    {
+      "key": "2.output",
+      "kind": "value",
+      "value": [0.394324, 0.827997, 0.169031, 0.61]
+    },
+    {
+      "key": "3.inputBits",
+      "kind": "value",
+      "value": ["3fe9eb851eb851ec", "3fe9eb851eb851ec", "3fc0a3d70a3d70a4", "3fe3851eb851eb85"]
+    },
+    {
+      "key": "3.outputBits",
+      "kind": "value",
+      "value": ["3feb0cba20000000", "3feaaf3500000000", "3fc5293900000000", "3fe3851eb851eb85"]
+    },
+    {
+      "key": "3.output",
+      "kind": "value",
+      "value": [0.845304, 0.833888, 0.165321, 0.61]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2c23ea00f87b9c694a469ba4c2d65742090ee018d865d996d8c6ce712e31ed01"
+}

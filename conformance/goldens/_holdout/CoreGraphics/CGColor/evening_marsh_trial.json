@@ -1,0 +1,68 @@
+{
+  "probe": "CoreGraphics/CGColor/evening_marsh_trial",
+  "records": [
+    {
+      "key": "0.inputBits",
+      "kind": "value",
+      "value": ["bfd6666666666666", "3fd1eb851eb851ec", "3fe47ae147ae147b", "3fe3851eb851eb85"]
+    },
+    {
+      "key": "0.outputBits",
+      "kind": "value",
+      "value": ["3fce410980000000", "3fe3851eb851eb85"]
+    },
+    {
+      "key": "0.output",
+      "kind": "value",
+      "value": [0.23636, 0.61]
+    },
+    {
+      "key": "1.inputBits",
+      "kind": "value",
+      "value": ["3fe47ae147ae147b", "bfd6666666666666", "3fd1eb851eb851ec", "3fe3851eb851eb85"]
+    },
+    {
+      "key": "1.outputBits",
+      "kind": "value",
+      "value": ["3fbee53ca0000000", "3fe3851eb851eb85"]
+    },
+    {
+      "key": "1.output",
+      "kind": "value",
+      "value": [0.120685, 0.61]
+    },
+    {
+      "key": "2.inputBits",
+      "kind": "value",
+      "value": ["3fd1eb851eb851ec", "3fe47ae147ae147b", "bfd6666666666666", "3fe3851eb851eb85"]
+    },
+    {
+      "key": "2.outputBits",
+      "kind": "value",
+      "value": ["3fe1d882c0000000", "3fe3851eb851eb85"]
+    },
+    {
+      "key": "2.output",
+      "kind": "value",
+      "value": [0.55768, 0.61]
+    },
+    {
+      "key": "3.inputBits",
+      "kind": "value",
+      "value": ["bfe199999999999a", "bfceb851eb851eb8", "bfbc28f5c28f5c29", "3fe3851eb851eb85"]
+    },
+    {
+      "key": "3.outputBits",
+      "kind": "value",
+      "value": ["bfd5927c00000000", "3fe3851eb851eb85"]
+    },
+    {
+      "key": "3.output",
+      "kind": "value",
+      "value": [-0.337066, 0.61]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5c36774c3cdbbde3df101625f91078e0415cb510820faace465f26d8bcf15a7d"
+}

@@ -1,0 +1,608 @@
+{
+  "probe": "CoreGraphics/CGColor/orchard_mist_trial",
+  "records": [
+    {
+      "key": "0.inputBits",
+      "kind": "value",
+      "value": ["0", "3fd7ae147ae147ae"]
+    },
+    {
+      "key": "0.outputBits",
+      "kind": "value",
+      "value": ["0", "0", "0", "3fd7ae147ae147ae"]
+    },
+    {
+      "key": "0.output",
+      "kind": "value",
+      "value": [0.0, 0.0, 0.0, 0.37]
+    },
+    {
+      "key": "1.inputBits",
+      "kind": "value",
+      "value": ["3fa5555555555555", "3fd7ae147ae147ae"]
+    },
+    {
+      "key": "1.outputBits",
+      "kind": "value",
+      "value": ["3fa5555540000000", "3fa5555540000000", "3fa5555540000000", "3fd7ae147ae147ae"]
+    },
+    {
+      "key": "1.output",
+      "kind": "value",
+      "value": [0.041667, 0.041667, 0.041667, 0.37]
+    },
+    {
+      "key": "2.inputBits",
+      "kind": "value",
+      "value": ["3fb5555555555555", "3fd7ae147ae147ae"]
+    },
+    {
+      "key": "2.outputBits",
+      "kind": "value",
+      "value": ["3fb5555560000000", "3fb5555560000000", "3fb5555560000000", "3fd7ae147ae147ae"]
+    },
+    {
+      "key": "2.output",
+      "kind": "value",
+      "value": [0.083333, 0.083333, 0.083333, 0.37]
+    },
+    {
+      "key": "3.inputBits",
+      "kind": "value",
+      "value": ["3fc0000000000000", "3fd7ae147ae147ae"]
+    },
+    {
+      "key": "3.outputBits",
+      "kind": "value",
+      "value": ["3fbfffffa0000000", "3fbfffffa0000000", "3fbfffffa0000000", "3fd7ae147ae147ae"]
+    },
+    {
+      "key": "3.output",
+      "kind": "value",
+      "value": [0.125, 0.125, 0.125, 0.37]
+    },
+    {
+      "key": "4.inputBits",
+      "kind": "value",
+      "value": ["3fc5555555555555", "3fd7ae147ae147ae"]
+    },
+    {
+      "key": "4.outputBits",
+      "kind": "value",
+      "value": ["3fc5555580000000", "3fc5555580000000", "3fc5555580000000", "3fd7ae147ae147ae"]
+    },
+    {
+      "key": "4.output",
+      "kind": "value",
+      "value": [0.166667, 0.166667, 0.166667, 0.37]
+    },
+    {
+      "key": "5.inputBits",
+      "kind": "value",
+      "value": ["3fcaaaaaaaaaaaab", "3fd7ae147ae147ae"]
+    },
+    {
+      "key": "5.outputBits",
+      "kind": "value",
+      "value": ["3fcaaaaac0000000", "3fcaaaaac0000000", "3fcaaaaac0000000", "3fd7ae147ae147ae"]
+    },
+    {
+      "key": "5.output",
+      "kind": "value",
+      "value": [0.208333, 0.208333, 0.208333, 0.37]
+    },
+    {
+      "key": "6.inputBits",
+      "kind": "value",
+      "value": ["3fd0000000000000", "3fd7ae147ae147ae"]
+    },
+    {
+      "key": "6.outputBits",
+      "kind": "value",
+      "value": ["3fcfffffc0000000", "3fcfffffc0000000", "3fcfffffc0000000", "3fd7ae147ae147ae"]
+    },
+    {
+      "key": "6.output",
+      "kind": "value",
+      "value": [0.25, 0.25, 0.25, 0.37]
+    },
+    {
+      "key": "7.inputBits",
+      "kind": "value",
+      "value": ["3fd2aaaaaaaaaaab", "3fd7ae147ae147ae"]
+    },
+    {
+      "key": "7.outputBits",
+      "kind": "value",
+      "value": ["3fd2aaaaa0000000", "3fd2aaaaa0000000", "3fd2aaaaa0000000", "3fd7ae147ae147ae"]
+    },
+    {
+      "key": "7.output",
+      "kind": "value",
+      "value": [0.291667, 0.291667, 0.291667, 0.37]
+    },
+    {
+      "key": "8.inputBits",
+      "kind": "value",
+      "value": ["3fd5555555555555", "3fd7ae147ae147ae"]
+    },
+    {
+      "key": "8.outputBits",
+      "kind": "value",
+      "value": ["3fd5555560000000", "3fd5555560000000", "3fd5555560000000", "3fd7ae147ae147ae"]
+    },
+    {
+      "key": "8.output",
+      "kind": "value",
+      "value": [0.333333, 0.333333, 0.333333, 0.37]
+    },
+    {
+      "key": "9.inputBits",
+      "kind": "value",
+      "value": ["3fd8000000000000", "3fd7ae147ae147ae"]
+    },
+    {
+      "key": "9.outputBits",
+      "kind": "value",
+      "value": ["3fd8000040000000", "3fd8000040000000", "3fd8000040000000", "3fd7ae147ae147ae"]
+    },
+    {
+      "key": "9.output",
+      "kind": "value",
+      "value": [0.375, 0.375, 0.375, 0.37]
+    },
+    {
+      "key": "10.inputBits",
+      "kind": "value",
+      "value": ["3fdaaaaaaaaaaaab", "3fd7ae147ae147ae"]
+    },
+    {
+      "key": "10.outputBits",
+      "kind": "value",
+      "value": ["3fdaaaaac0000000", "3fdaaaaac0000000", "3fdaaaaac0000000", "3fd7ae147ae147ae"]
+    },
+    {
+      "key": "10.output",
+      "kind": "value",
+      "value": [0.416667, 0.416667, 0.416667, 0.37]
+    },
+    {
+      "key": "11.inputBits",
+      "kind": "value",
+      "value": ["3fdd555555555555", "3fd7ae147ae147ae"]
+    },
+    {
+      "key": "11.outputBits",
+      "kind": "value",
+      "value": ["3fdd555540000000", "3fdd555540000000", "3fdd555540000000", "3fd7ae147ae147ae"]
+    },
+    {
+      "key": "11.output",
+      "kind": "value",
+      "value": [0.458333, 0.458333, 0.458333, 0.37]
+    },
+    {
+      "key": "12.inputBits",
+      "kind": "value",
+      "value": ["3fe0000000000000", "3fd7ae147ae147ae"]
+    },
+    {
+      "key": "12.outputBits",
+      "kind": "value",
+      "value": ["3fe0000000000000", "3fe0000000000000", "3fe0000000000000", "3fd7ae147ae147ae"]
+    },
+    {
+      "key": "12.output",
+      "kind": "value",
+      "value": [0.5, 0.5, 0.5, 0.37]
+    },
+    {
+      "key": "13.inputBits",
+      "kind": "value",
+      "value": ["3fe1555555555555", "3fd7ae147ae147ae"]
+    },
+    {
+      "key": "13.outputBits",
+      "kind": "value",
+      "value": ["3fe1555560000000", "3fe1555560000000", "3fe1555560000000", "3fd7ae147ae147ae"]
+    },
+    {
+      "key": "13.output",
+      "kind": "value",
+      "value": [0.541667, 0.541667, 0.541667, 0.37]
+    },
+    {
+      "key": "14.inputBits",
+      "kind": "value",
+      "value": ["3fe2aaaaaaaaaaab", "3fd7ae147ae147ae"]
+    },
+    {
+      "key": "14.outputBits",
+      "kind": "value",
+      "value": ["3fe2aaaac0000000", "3fe2aaaac0000000", "3fe2aaaac0000000", "3fd7ae147ae147ae"]
+    },
+    {
+      "key": "14.output",
+      "kind": "value",
+      "value": [0.583333, 0.583333, 0.583333, 0.37]
+    },
+    {
+      "key": "15.inputBits",
+      "kind": "value",
+      "value": ["3fe4000000000000", "3fd7ae147ae147ae"]
+    },
+    {
+      "key": "15.outputBits",
+      "kind": "value",
+      "value": ["3fe3ffffe0000000", "3fe3ffffe0000000", "3fe3ffffe0000000", "3fd7ae147ae147ae"]
+    },
+    {
+      "key": "15.output",
+      "kind": "value",
+      "value": [0.625, 0.625, 0.625, 0.37]
+    },
+    {
+      "key": "16.inputBits",
+      "kind": "value",
+      "value": ["3fe5555555555555", "3fd7ae147ae147ae"]
+    },
+    {
+      "key": "16.outputBits",
+      "kind": "value",
+      "value": ["3fe5555560000000", "3fe5555560000000", "3fe5555560000000", "3fd7ae147ae147ae"]
+    },
+    {
+      "key": "16.output",
+      "kind": "value",
+      "value": [0.666667, 0.666667, 0.666667, 0.37]
+    },
+    {
+      "key": "17.inputBits",
+      "kind": "value",
+      "value": ["3fe6aaaaaaaaaaab", "3fd7ae147ae147ae"]
+    },
+    {
+      "key": "17.outputBits",
+      "kind": "value",
+      "value": ["3fe6aaaa80000000", "3fe6aaaa80000000", "3fe6aaaa80000000", "3fd7ae147ae147ae"]
+    },
+    {
+      "key": "17.output",
+      "kind": "value",
+      "value": [0.708333, 0.708333, 0.708333, 0.37]
+    },
+    {
+      "key": "18.inputBits",
+      "kind": "value",
+      "value": ["3fe8000000000000", "3fd7ae147ae147ae"]
+    },
+    {
+      "key": "18.outputBits",
+      "kind": "value",
+      "value": ["3fe8000000000000", "3fe8000000000000", "3fe8000000000000", "3fd7ae147ae147ae"]
+    },
+    {
+      "key": "18.output",
+      "kind": "value",
+      "value": [0.75, 0.75, 0.75, 0.37]
+    },
+    {
+      "key": "19.inputBits",
+      "kind": "value",
+      "value": ["3fe9555555555555", "3fd7ae147ae147ae"]
+    },
+    {
+      "key": "19.outputBits",
+      "kind": "value",
+      "value": ["3fe9555560000000", "3fe9555560000000", "3fe9555560000000", "3fd7ae147ae147ae"]
+    },
+    {
+      "key": "19.output",
+      "kind": "value",
+      "value": [0.791667, 0.791667, 0.791667, 0.37]
+    },
+    {
+      "key": "20.inputBits",
+      "kind": "value",
+      "value": ["3feaaaaaaaaaaaab", "3fd7ae147ae147ae"]
+    },
+    {
+      "key": "20.outputBits",
+      "kind": "value",
+      "value": ["3feaaaaaa0000000", "3feaaaaaa0000000", "3feaaaaaa0000000", "3fd7ae147ae147ae"]
+    },
+    {
+      "key": "20.output",
+      "kind": "value",
+      "value": [0.833333, 0.833333, 0.833333, 0.37]
+    },
+    {
+      "key": "21.inputBits",
+      "kind": "value",
+      "value": ["3fec000000000000", "3fd7ae147ae147ae"]
+    },
+    {
+      "key": "21.outputBits",
+      "kind": "value",
+      "value": ["3fec000020000000", "3fec000020000000", "3fec000020000000", "3fd7ae147ae147ae"]
+    },
+    {
+      "key": "21.output",
+      "kind": "value",
+      "value": [0.875, 0.875, 0.875, 0.37]
+    },
+    {
+      "key": "22.inputBits",
+      "kind": "value",
+      "value": ["3fed555555555555", "3fd7ae147ae147ae"]
+    },
+    {
+      "key": "22.outputBits",
+      "kind": "value",
+      "value": ["3fed555560000000", "3fed555560000000", "3fed555560000000", "3fd7ae147ae147ae"]
+    },
+    {
+      "key": "22.output",
+      "kind": "value",
+      "value": [0.916667, 0.916667, 0.916667, 0.37]
+    },
+    {
+      "key": "23.inputBits",
+      "kind": "value",
+      "value": ["3feeaaaaaaaaaaab", "3fd7ae147ae147ae"]
+    },
+    {
+      "key": "23.outputBits",
+      "kind": "value",
+      "value": ["3feeaaaaa0000000", "3feeaaaaa0000000", "3feeaaaaa0000000", "3fd7ae147ae147ae"]
+    },
+    {
+      "key": "23.output",
+      "kind": "value",
+      "value": [0.958333, 0.958333, 0.958333, 0.37]
+    },
+    {
+      "key": "24.inputBits",
+      "kind": "value",
+      "value": ["3ff0000000000000", "3fd7ae147ae147ae"]
+    },
+    {
+      "key": "24.outputBits",
+      "kind": "value",
+      "value": ["3ff0000020000000", "3ff0000020000000", "3ff0000020000000", "3fd7ae147ae147ae"]
+    },
+    {
+      "key": "24.output",
+      "kind": "value",
+      "value": [1.0, 1.0, 1.0, 0.37]
+    },
+    {
+      "key": "25.inputBits",
+      "kind": "value",
+      "value": ["3f68937480000000", "3fd7ae147ae147ae"]
+    },
+    {
+      "key": "25.outputBits",
+      "kind": "value",
+      "value": ["3f68937480000000", "3f68937480000000", "3f68937480000000", "3fd7ae147ae147ae"]
+    },
+    {
+      "key": "25.output",
+      "kind": "value",
+      "value": [0.003, 0.003, 0.003, 0.37]
+    },
+    {
+      "key": "26.inputBits",
+      "kind": "value",
+      "value": ["3f689374a0000000", "3fd7ae147ae147ae"]
+    },
+    {
+      "key": "26.outputBits",
+      "kind": "value",
+      "value": ["3f689374a0000000", "3f689374a0000000", "3f689374a0000000", "3fd7ae147ae147ae"]
+    },
+    {
+      "key": "26.output",
+      "kind": "value",
+      "value": [0.003, 0.003, 0.003, 0.37]
+    },
+    {
+      "key": "27.inputBits",
+      "kind": "value",
+      "value": ["3f689374c0000000", "3fd7ae147ae147ae"]
+    },
+    {
+      "key": "27.outputBits",
+      "kind": "value",
+      "value": ["3f689374c0000000", "3f689374c0000000", "3f689374c0000000", "3fd7ae147ae147ae"]
+    },
+    {
+      "key": "27.output",
+      "kind": "value",
+      "value": [0.003, 0.003, 0.003, 0.37]
+    },
+    {
+      "key": "28.inputBits",
+      "kind": "value",
+      "value": ["3f689374e0000000", "3fd7ae147ae147ae"]
+    },
+    {
+      "key": "28.outputBits",
+      "kind": "value",
+      "value": ["3f689374e0000000", "3f689374e0000000", "3f689374e0000000", "3fd7ae147ae147ae"]
+    },
+    {
+      "key": "28.output",
+      "kind": "value",
+      "value": [0.003, 0.003, 0.003, 0.37]
+    },
+    {
+      "key": "29.inputBits",
+      "kind": "value",
+      "value": ["3f68937500000000", "3fd7ae147ae147ae"]
+    },
+    {
+      "key": "29.outputBits",
+      "kind": "value",
+      "value": ["3f68937500000000", "3f68937500000000", "3f68937500000000", "3fd7ae147ae147ae"]
+    },
+    {
+      "key": "29.output",
+      "kind": "value",
+      "value": [0.003, 0.003, 0.003, 0.37]
+    },
+    {
+      "key": "30.inputBits",
+      "kind": "value",
+      "value": ["3fa4fdf380000000", "3fd7ae147ae147ae"]
+    },
+    {
+      "key": "30.outputBits",
+      "kind": "value",
+      "value": ["3fa4fdf340000000", "3fa4fdf340000000", "3fa4fdf340000000", "3fd7ae147ae147ae"]
+    },
+    {
+      "key": "30.output",
+      "kind": "value",
+      "value": [0.041, 0.041, 0.041, 0.37]
+    },
+    {
+      "key": "31.inputBits",
+      "kind": "value",
+      "value": ["3fa4fdf3a0000000", "3fd7ae147ae147ae"]
+    },
+    {
+      "key": "31.outputBits",
+      "kind": "value",
+      "value": ["3fa4fdf340000000", "3fa4fdf340000000", "3fa4fdf340000000", "3fd7ae147ae147ae"]
+    },
+    {
+      "key": "31.output",
+      "kind": "value",
+      "value": [0.041, 0.041, 0.041, 0.37]
+    },
+    {
+      "key": "32.inputBits",
+      "kind": "value",
+      "value": ["3fa4fdf3c0000000", "3fd7ae147ae147ae"]
+    },
+    {
+      "key": "32.outputBits",
+      "kind": "value",
+      "value": ["3fa4fdf340000000", "3fa4fdf340000000", "3fa4fdf340000000", "3fd7ae147ae147ae"]
+    },
+    {
+      "key": "32.output",
+      "kind": "value",
+      "value": [0.041, 0.041, 0.041, 0.37]
+    },
+    {
+      "key": "33.inputBits",
+      "kind": "value",
+      "value": ["3fa4fdf3e0000000", "3fd7ae147ae147ae"]
+    },
+    {
+      "key": "33.outputBits",
+      "kind": "value",
+      "value": ["3fa4fdf340000000", "3fa4fdf340000000", "3fa4fdf340000000", "3fd7ae147ae147ae"]
+    },
+    {
+      "key": "33.output",
+      "kind": "value",
+      "value": [0.041, 0.041, 0.041, 0.37]
+    },
+    {
+      "key": "34.inputBits",
+      "kind": "value",
+      "value": ["3fa4fdf400000000", "3fd7ae147ae147ae"]
+    },
+    {
+      "key": "34.outputBits",
+      "kind": "value",
+      "value": ["3fa4fdf340000000", "3fa4fdf340000000", "3fa4fdf340000000", "3fd7ae147ae147ae"]
+    },
+    {
+      "key": "34.output",
+      "kind": "value",
+      "value": [0.041, 0.041, 0.041, 0.37]
+    },
+    {
+      "key": "35.inputBits",
+      "kind": "value",
+      "value": ["3fefffff80000000", "3fd7ae147ae147ae"]
+    },
+    {
+      "key": "35.outputBits",
+      "kind": "value",
+      "value": ["3fefffff60000000", "3fefffff60000000", "3fefffff60000000", "3fd7ae147ae147ae"]
+    },
+    {
+      "key": "35.output",
+      "kind": "value",
+      "value": [1.0, 1.0, 1.0, 0.37]
+    },
+    {
+      "key": "36.inputBits",
+      "kind": "value",
+      "value": ["3fefffffa0000000", "3fd7ae147ae147ae"]
+    },
+    {
+      "key": "36.outputBits",
+      "kind": "value",
+      "value": ["3fefffffa0000000", "3fefffffa0000000", "3fefffffa0000000", "3fd7ae147ae147ae"]
+    },
+    {
+      "key": "36.output",
+      "kind": "value",
+      "value": [1.0, 1.0, 1.0, 0.37]
+    },
+    {
+      "key": "37.inputBits",
+      "kind": "value",
+      "value": ["3fefffffc0000000", "3fd7ae147ae147ae"]
+    },
+    {
+      "key": "37.outputBits",
+      "kind": "value",
+      "value": ["3fefffffe0000000", "3fefffffe0000000", "3fefffffe0000000", "3fd7ae147ae147ae"]
+    },
+    {
+      "key": "37.output",
+      "kind": "value",
+      "value": [1.0, 1.0, 1.0, 0.37]
+    },
+    {
+      "key": "38.inputBits",
+      "kind": "value",
+      "value": ["3fefffffe0000000", "3fd7ae147ae147ae"]
+    },
+    {
+      "key": "38.outputBits",
+      "kind": "value",
+      "value": ["3fefffffe0000000", "3fefffffe0000000", "3fefffffe0000000", "3fd7ae147ae147ae"]
+    },
+    {
+      "key": "38.output",
+      "kind": "value",
+      "value": [1.0, 1.0, 1.0, 0.37]
+    },
+    {
+      "key": "39.inputBits",
+      "kind": "value",
+      "value": ["3ff0000000000000", "3fd7ae147ae147ae"]
+    },
+    {
+      "key": "39.outputBits",
+      "kind": "value",
+      "value": ["3ff0000020000000", "3ff0000020000000", "3ff0000020000000", "3fd7ae147ae147ae"]
+    },
+    {
+      "key": "39.output",
+      "kind": "value",
+      "value": [1.0, 1.0, 1.0, 0.37]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "34aeeef1efcb6a59f78a43da1eedc851c57ee4effe9bf3658124aab753ee50b3"
+}
