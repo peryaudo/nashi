@@ -180,7 +180,9 @@ internal struct DurationText {
                                                unit: unit, plural: category)
             }
             if let pattern = pattern(plural) ?? pattern("other") {
-                return pattern.replacingOccurrences(of: "{0}", with: digits)
+                let adjusted = style == .brief && compactsBriefLabel(amount.unit)
+                    ? pattern.replacingOccurrences(of: " ", with: "") : pattern
+                return adjusted.replacingOccurrences(of: "{0}", with: digits)
             }
             let icuWidth: String
             switch width {
@@ -189,15 +191,11 @@ internal struct DurationText {
             case .narrow: icuWidth = "narrow"
             }
             let skeleton = "precision-integer measure-unit/duration-\(unit) unit-width-\(icuWidth)"
-            return formatInteger(amount.value, skeleton: skeleton)
+            guard let text = formatInteger(amount.value, skeleton: skeleton) else { return nil }
+            return style == .brief && compactsBriefLabel(amount.unit) ? removingLabelSpaces(from: text) : text
         }
 
-        guard let text = label(width) else { return nil }
-        if style == .brief, let narrow = label(.narrow),
-           usesCompactUnitPattern(narrow, shortText: text) {
-            return removingLabelSpaces(from: text)
-        }
-        return text
+        return label(width)
     }
 
     private func formattedNumber(_ value: Int) -> (String, String)? {
@@ -273,15 +271,51 @@ internal struct DurationText {
         return body(result)
     }
 
-    private func usesCompactUnitPattern(_ narrow: String, shortText: String) -> Bool {
-        switch (decimalRange(in: narrow), decimalRange(in: shortText)) {
-        case let (.some(number), .some):
-            return !narrow[..<number.lowerBound].contains(where: \.isWhitespace)
-                && !narrow[number.upperBound...].contains(where: \.isWhitespace)
-        case (.none, .none):
-            return !narrow.contains(where: \.isWhitespace)
-        default:
-            return false
+    // Brief uses short ICU patterns with the locale/unit spacing rule observed
+    // in the paired inventories (docs/spec/Foundation/DateComponentsFormatter.md).
+    private func compactsBriefLabel(_ unit: DurationUnit) -> Bool {
+        let components = Locale.Language.Components(identifier: locale.identifier)
+        let language = components.languageCode?.identifier ?? ""
+        let script = components.script?.identifier
+        let region = components.region?.identifier
+        switch language {
+        case "ar", "ast", "br", "chr", "de", "en", "fo", "gaa", "gd", "ia", "ku",
+             "mr", "pcm", "sc", "se", "te", "th", "tk", "vec", "vi", "nqo":
+            return true
+        case "hi": return script == "Latn"
+        case "ms": return script != "Arab"
+        case "kok": return script == "Latn" || unit != .minute
+        case "kn": return unit != .second
+        case "ha": return unit <= .hour
+        case "so": return unit != .hour
+        case "cy": return unit != .hour && unit != .second
+        case "sd": return script != "Deva" && unit != .hour && unit != .minute
+        case "es":
+            switch region {
+            case "AR": return unit <= .day || unit == .second
+            case "419", "AG", "BB", "BM", "BO", "BQ", "BR", "BS", "BZ", "CA", "CL",
+                 "CR", "CU", "CW", "DM", "DO", "EC", "GD", "GT", "GY", "HN", "HT",
+                 "KN", "KY", "LC", "MX", "NI", "PA", "PE", "PR", "PY", "SV", "TC",
+                 "TT", "US", "UY", "VC", "VE", "VG", "VI": return unit <= .day
+            default: return false
+            }
+        case "uk": return unit <= .week
+        case "or": return unit != .week
+        case "mn": return unit <= .month
+        case "fil": return [.year, .week, .minute, .second].contains(unit)
+        case "ca": return unit == .year || unit == .week
+        case "ff": return script == "Adlm" && unit != .month && unit != .week
+        case "is", "ti": return unit == .year
+        case "nn": return unit == .month || unit == .week
+        case "hy": return [.month, .hour, .minute].contains(unit)
+        case "ceb", "ro": return unit == .week
+        case "ksh": return unit >= .day
+        case "jv": return unit == .day || unit == .hour
+        case "ps": return unit == .day || unit == .minute
+        case "fa", "ka", "pl", "pt", "ug": return unit >= .hour
+        case "id", "yo": return unit == .minute
+        case "fr": return region == "CA"
+        default: return false
         }
     }
 

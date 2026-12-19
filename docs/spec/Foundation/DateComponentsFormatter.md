@@ -282,11 +282,53 @@ identifiers in the paired brief and short inventories, each brief label equals
 its short counterpart or that counterpart with ASCII spaces removed outside
 the printed number. Every observable choice is consistent for a given locale
 and unit across all recorded quantities, including numberless labels. The
-formatter uses the short pattern for the label and the narrow pattern
-to guide ASCII space compaction, both from Apple's `unit/` data where it has
-them. It compacts the short label when the narrow pattern has no whitespace
-outside its number and both patterns agree on whether they print a number.
-It preserves the number's grouping separators and non-ASCII spaces.
+formatter uses the Apple short unit pattern for the requested cardinal plural
+category. The spacing rule below removes ASCII spaces from that pattern before
+substituting the localized integer, including spaces in numberless forms.
+Non-ASCII spaces and number grouping are preserved. Narrow patterns serve the
+abbreviated style; their spacing is not a reliable guide to brief.
+
+Comparing every paired inventory record gives 2,066 locale/unit pairs with
+observable compaction, 4,706 retaining ordinary spaces and 508 with no
+ordinary space to distinguish the choices. No pair has conflicting choices
+across its observed plural forms. Grouping by language, script and region
+produces the following rule (year, month, week, day, hour, minute, second):
+
+| Locale | Units whose short pattern is compacted |
+| --- | --- |
+| ar, ast, br, chr, de, en, fo, gaa, gd, ia, ku, mr, pcm, sc, se, te, th, tk, vec, vi, nqo | All |
+| hi_Latn, ms except Arab | All |
+| kok_Latn | All |
+| kok otherwise | All except minute |
+| kn | All except second |
+| ha | Year through hour |
+| so | All except hour |
+| cy | All except hour and second |
+| sd except Deva | Year through day, second |
+| es_AR | Year through day, second |
+| es_419 and es_AG, BB, BM, BO, BQ, BR, BS, BZ, CA, CL, CR, CU, CW, DM, DO, EC, GD, GT, GY, HN, HT, KN, KY, LC, MX, NI, PA, PE, PR, PY, SV, TC, TT, US, UY, VC, VE, VG, VI | Year through day |
+| uk | Year through week |
+| or | All except week |
+| mn | Year and month |
+| fil | Year, week, minute, second |
+| ca | Year and week |
+| ff_Adlm | All except month and week |
+| is, ti | Year |
+| nn | Month and week |
+| hy | Month, hour, minute |
+| ceb, ro | Week |
+| ksh | Day through second |
+| jv | Day and hour |
+| ps | Day and minute |
+| fa, ka, pl, pt, ug | Hour through second |
+| id, yo | Minute |
+| fr_CA | All (month has no ordinary space to remove) |
+| Remaining inventory locales | None |
+
+The rules apply to the selected short plural pattern, rather than the count
+that witnessed the choice. For unsupported locale variants the formatter
+uses the language's rule where specified and otherwise keeps the short
+spacing. The inventories establish only the listed identifiers.
 
 In the short and brief inventories, `cst`, `hch`, `ht`, `isc`, `nez` and `shp`
 match pinned ICU's root unit labels, number grouping and list patterns. The
@@ -653,6 +695,9 @@ fields, with the trailing positional fields still padded to two digits.
 
 ## Not probed
 
+- Brief spacing in locale identifiers outside the 1,040 inventory identifiers,
+  for example `es_AU` and `en_Latn_US`: record brief and short for every unit
+  at 0, 1, 2, 3, 11, 100 and 1,000,000 to check language and region inheritance.
 - Arbitrary locale keywords and unit combinations outside the inventory
   masks. The list inputs exercise script fallback where the formatter
   produces it. Explicit numbering-system overrides in the Fulah regions
