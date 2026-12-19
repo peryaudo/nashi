@@ -66,7 +66,14 @@ and `CGPath`.
 The entries of `api-docs/UIKit.json` with `"area": "UIKit/UIBezierPath"`: the class with every
 documented member and conformance, and the option set `UIRectCorner`, whole.
 
-- `init(CGPath:)` and `init(ovalInRect:)` have no entry: `docs/known-gaps/UIKit/UIBezierPath.md`.
+- Every member [B] lists has an entry (compared with the page 2026-12-19; `membersTranscribed` true).
+  No member of `CGContext` is among them.
+- `init(CGPath:)` (B/init(cgpath:)-7bop1) and `init(ovalInRect:)` (B/init(ovalinrect:)) have pages with a
+  declaration, the availability of the class and no text. They look like older spellings of
+  `init(cgPath:)` and `init(ovalIn:)`; the pages mark neither as deprecated. Unspecified: confirm with a
+  probe whether the iOS compiler accepts each call or rejects the spelling. Their compile probes are
+  `compile_UIBezierPath_init_selector_CGPath` and `compile_UIBezierPath_init_selector_ovalInRect`
+  (the first is not named `..._init_CGPath`, which differs from an existing probe only in case).
 - `CGLineCap` and `CGLineJoin` belong to `CoreGraphics/Stroke`; `CGPath`, its elements and
   `applyWithBlock(_:)` to `CoreGraphics/CGPath`; `CGBlendMode` to
   `CoreGraphics/BlendModes`; the renderer and its format to `UIKit/UIGraphicsImageRenderer`;

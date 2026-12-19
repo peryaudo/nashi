@@ -6,7 +6,8 @@
   `init(ovalInRect:)`
   (https://developer.apple.com/documentation/uikit/uibezierpath/init(ovalinrect:)) have a page with a
   declaration and no text. They are second spellings of `init(cgPath:)` and `init(ovalIn:)`, which
-  have full pages. Neither has an `api-docs` entry; a target app that calls one is the reason to add it.
+  have full pages. Since 2026-12-19 both have an `api-docs` entry; whether the iOS compiler accepts
+  them is open until their compile probes have run on the oracle (`docs/spec/UIKit/UIBezierPath.md`, "Scope").
 
 - 2026-12-18 (baseline) `make conform FILTER=UIKit/UIBezierPath` printed
   `UIKit/UIBezierPath: public 0/305 PASS (305 FAIL)` and

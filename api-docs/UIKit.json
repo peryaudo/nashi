@@ -15,7 +15,8 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uibezierpath",
       "area": "UIKit/UIBezierPath",
-      "compileProbe": "UIKit/UIBezierPath/compile_type_UIBezierPath"
+      "compileProbe": "UIKit/UIBezierPath/compile_type_UIBezierPath",
+      "membersTranscribed": true
     },
     {
       "name": "UIBezierPath:CVarArg",
@@ -10022,6 +10023,38 @@
       "url": "https://developer.apple.com/documentation/uikit/uigraphicspopcontext()",
       "area": "UIKit/UIGraphicsImageRenderer",
       "compileProbe": "UIKit/UIGraphicsImageRenderer/compile_UIGraphicsPopContext"
+    },
+    {
+      "name": "UIBezierPath.init(CGPath:)",
+      "kind": "init",
+      "declaration": "convenience init(CGPath: CGPath)",
+      "availability": {
+        "iOS": "3.2",
+        "iPadOS": "3.2",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uibezierpath/init(cgpath:)-7bop1",
+      "area": "UIKit/UIBezierPath",
+      "compileProbe": "UIKit/UIBezierPath/compile_UIBezierPath_init_selector_CGPath"
+    },
+    {
+      "name": "UIBezierPath.init(ovalInRect:)",
+      "kind": "init",
+      "declaration": "convenience init(ovalInRect rect: CGRect)",
+      "availability": {
+        "iOS": "3.2",
+        "iPadOS": "3.2",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uibezierpath/init(ovalinrect:)",
+      "area": "UIKit/UIBezierPath",
+      "compileProbe": "UIKit/UIBezierPath/compile_UIBezierPath_init_selector_ovalInRect"
     }
   ]
 }
