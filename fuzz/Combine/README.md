@@ -67,7 +67,7 @@ Events, played in order:
 | `op` | Members | What the interpreter does |
 |---|---|---|
 | `subscribe` | optional `subscriber` (absent: 0) | attaches that subscriber. Without a matching event it attaches before the first event; a second one does nothing |
-| `connect`, `disconnect` | `connection` (absent: 1) | connects or cancels the retained connection; repeated connect while connected and unknown connections do nothing |
+| `connect`, `disconnect` | `connection` (absent: 1) | each connect calls the publisher and retains the returned connection; disconnect cancels all retained connections for that number. Unknown connections do nothing |
 | `send` | `value`, `to` | sends the element into the upstream, or into the side subject `to` |
 | `finish`, `fail` | `code`, `to` | completes the upstream, or the side subject `to`, normally or with the failure `code` |
 | `request` | `count` (absent: unlimited), optional `subscriber` (absent: 0) | calls `request(_:)` on the subscription the subscriber got, if it got one |
@@ -175,10 +175,14 @@ upstream and about a tenth one after a cancel.
 
 A portion of cases whose original chain has no operators instead build an independently driven
 subject chain with two or three subscribers. Their numbered subscriptions may attach late in
-valid cases, and each has independent demand and cancellation. Boundary cases give subscriber 1
-no initial demand, and delay every attachment for autoconnect until after an upstream send. Requests are positive (Flattening.md S23). Inner subjects cannot send beyond demand or complete
-before handing over their subscription (X16). All callbacks complete before the next event, so
-no subscriber attaches from within an autoconnect's connect call (X17).
+valid cases, and each has independent demand and cancellation. The explicit connectable publishers
+first connect before or after a send, after a downstream cancellation, or after the upstream ends.
+They can connect twice while the first connection is held, disconnect, and connect again. Boundary
+connectable cases connect before any subscriber attaches, then attach subscribers while connected.
+Boundary cases give subscriber 1 no initial demand, and delay every attachment for autoconnect
+until after an upstream send. Requests are positive (Flattening.md S23). Inner subjects cannot send
+beyond demand or complete before handing over their subscription (X16). All callbacks complete
+before the next event, so no subscriber attaches from within an autoconnect's connect call (X17).
 
 The remaining cases whose original chain has no operators select among the standalone sources and subscriber
 kinds, with an optional map projection. They use the original event sequence, and only the
@@ -453,8 +457,9 @@ requires: the same cases both times, a case that depends on its seed alone, exac
 case in five, every valid case within the bounds above and every boundary case beyond them, no
 case that breaks an exclusion rule, and every setup operation, source and subscriber kind, operator name and event of the
 case-format tables in some case of seeds 0 to 999. Three supplementary ranges of 1000 seeds each
-also check classification, exclusions, interpreter outcomes, source variants, independent subscriber
-demand and cancellation, delayed attachment, connection events and each new combining arity.
+also check classification, exclusions, interpreter outcomes, independent subscriber demand and
+cancellation, delayed attachment, each connection ordering for both explicit connectable publishers,
+and each new combining arity. The seven source variants remain required in seeds 0 to 999.
 It requires what the bounds leave open to be there: a least share of the valid cases with
 an event after a cancel, with one after the end of the upstream (and a send, a request, and the
 other of the two among them), with either as the last event, and with neither; and some case

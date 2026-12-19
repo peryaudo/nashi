@@ -370,7 +370,7 @@ private enum CombineFuzzInterpreter {
         var stream = streamSource
         var sides: [Int: Side] = [:]
         var connections: [Int: () -> any Cancellable] = [:]
-        var connected: [Int: any Cancellable] = [:]
+        var connected: [Int: [any Cancellable]] = [:]
         for op in item.ops where op.op == "operator" {
             stream = apply(op, to: stream, sides: &sides, connections: &connections)
         }
@@ -439,9 +439,9 @@ private enum CombineFuzzInterpreter {
                 if let id = op.subscriber, id != 0 { attachNumbered(id) } else { attach() }
             case "connect":
                 let id = op.connection ?? 1
-                if connected[id] == nil { connected[id] = connections[id]?() }
+                if let connect = connections[id] { connected[id, default: []].append(connect()) }
             case "disconnect":
-                connected.removeValue(forKey: op.connection ?? 1)?.cancel()
+                for connection in connected.removeValue(forKey: op.connection ?? 1) ?? [] { connection.cancel() }
             case "send":
                 let value = op.value ?? 0
                 if let side {

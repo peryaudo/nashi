@@ -156,6 +156,14 @@ FIXED += [
       "> request subscriber 1", "> send", "value 3", "> cancel subscriber 1", "> send"]),
     ("multicast_connect", [op("multicast"), send(1), event("connect"), send(2), event("disconnect"), send(3)],
      ["subscription", "> send", "> connect", "> send", "value 2", "> disconnect", "> send"]),
+    ("multicast_repeated_connections", [op("multicast"), event("connect"), event("connect"), send(1),
+                                        event("disconnect"), send(2), event("connect"), send(3)],
+     ["subscription", "> connect", "> connect", "> send", "value 1", "value 1",
+      "> disconnect", "> send", "> connect", "> send", "value 3"]),
+    ("multicast_connect_after_finish", [op("multicast"), FINISH, event("connect"), send(1)],
+     ["subscription", "> finish", "> connect", "finished", "> send"]),
+    ("make_connectable_before_subscribe", [op("makeConnectable"), event("connect"), send(1), SUBSCRIBE, send(2)],
+     ["> connect", "> send", "> subscribe", "subscription", "> send", "value 2"]),
     ("make_connectable", [op("makeConnectable"), send(1), event("connect"), send(2)],
      ["subscription", "> send", "> connect", "> send", "value 2"]),
     ("autoconnect", [op("autoconnect"), send(1), FINISH],
@@ -631,6 +639,48 @@ def after(ops, first, then=lambda item: True):
     return False
 
 
+def connection_variants(ops):
+    """Event orderings with respect to actual attachments and live connections."""
+    ids = {0} | {item["subscriber"] for item in ops if item["op"] == "subscriber" and "subscriber" in item}
+    attached = ids - {item.get("subscriber", 0) for item in ops if item["op"] == "subscribe"}
+    variants = set()
+    sent = ended = cancelled = disconnected = has_connected = False
+    live = 0
+    for item in ops:
+        kind = item["op"]
+        target = item.get("subscriber", 0)
+        if kind == "send":
+            sent = True
+        elif is_upstream_end(item):
+            ended = True
+        elif kind == "cancel" and target in attached:
+            cancelled = True
+        elif kind == "subscribe" and target in ids and target not in attached:
+            if live:
+                variants.add("late attachment while connected")
+            attached.add(target)
+        elif kind == "connect":
+            if not has_connected:
+                variants.add("connect after send" if sent else "connect before first send")
+                if ended:
+                    variants.add("connect after completion")
+                if cancelled:
+                    variants.add("connect after cancel")
+                if not attached:
+                    variants.add("connect before any attachment")
+                has_connected = True
+            if live:
+                variants.add("two live connections")
+            if disconnected:
+                variants.add("reconnect after disconnect")
+            live += 1
+        elif kind == "disconnect" and live:
+            variants.add("disconnect")
+            disconnected = True
+            live = 0
+    return variants
+
+
 def is_cancel(item):
     return item["op"] == "cancel"
 
@@ -792,6 +842,18 @@ def verify(answers):
     for description, matches in subscriber_variants.items():
         if not any(matches(ops) for ops in expanded):
             problems.append("no generated case holds " + description)
+    connection_requirements = {
+        "connect before first send", "connect after send", "connect after completion",
+        "connect after cancel", "connect before any attachment", "late attachment while connected",
+        "two live connections", "disconnect", "reconnect after disconnect",
+    }
+    for name in ("multicast", "makeConnectable"):
+        covered = set()
+        for ops in expanded:
+            if any(item.get("name") == name for item in ops):
+                covered.update(connection_variants(ops))
+        for missing in sorted(connection_requirements - covered):
+            problems.append("no generated %s case holds %s" % (name, missing))
     source_variants = {
         "pending future": lambda item: item["kind"] == "future" and "value" not in item and "code" not in item,
         "successful future": lambda item: item["kind"] == "future" and "value" in item,
@@ -802,7 +864,7 @@ def verify(answers):
         "failed record": lambda item: item["kind"] == "record" and "code" in item,
     }
     for description, matches in source_variants.items():
-        if not any(matches(item) for ops in expanded for item in ops if item["op"] == "source"):
+        if not any(matches(item) for ops in generated for item in ops if item["op"] == "source"):
             problems.append("no generated source is a " + description)
     if set(outcomes) != set(by_id):
         problems.append("the interpreter gave no outcome for %d generated cases" % len(set(by_id) - set(outcomes)))

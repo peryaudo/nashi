@@ -173,7 +173,7 @@ private enum CombineFuzzGenerator {
         let boundary = isBoundary(seed: seed)
         if !ops.contains(where: { kind($0) == "operator" }) {
             var family = random
-            if family.chance(50) {
+            if family.chance(35) {
                 ops = subscriberCase(boundary: boundary, &random)
             } else {
                 ops = sourceCase(ops, boundary: boundary, &random)
@@ -360,8 +360,6 @@ private enum CombineFuzzGenerator {
         let a = random.between(1, 9)
         let b = random.between(1, 9)
         switch name {
-        case "multicast", "makeConnectable":
-            events = [send(a), ["op": "connect"], send(b)]
         case "switchToLatest":
             op["sides"] = [1, 2]
             events = [send(1), send(a, to: 1), send(2), send(a, to: 1), send(b, to: 2), finish(2)]
@@ -390,7 +388,14 @@ private enum CombineFuzzGenerator {
             ops.append(["op": "subscriber", "subscriber": 2, "kind": "recording"])
             ops.append(["op": "demand", "subscriber": 2, "initial": random.between(1, 4), "each": random.between(0, 2)])
         }
-        if boundary && name == "autoconnect" {
+        let connectable = name == "multicast" || name == "makeConnectable"
+        if boundary && connectable {
+            let position = random.between(0, 1)
+            events.insert(["op": "connect"], at: position)
+            events.insert(["op": "subscribe"], at: position + 1)
+            events.insert(["op": "subscribe", "subscriber": 1], at: position + 2)
+            if third { events.insert(["op": "subscribe", "subscriber": 2], at: position + 3) }
+        } else if boundary && name == "autoconnect" {
             // No subscriber is attached for the first send.
             events.insert(["op": "subscribe"], at: 1)
             events.insert(["op": "subscribe", "subscriber": 1], at: 2)
@@ -399,15 +404,37 @@ private enum CombineFuzzGenerator {
             events.insert(["op": "subscribe", "subscriber": 1], at: 1)
         }
         events += [["op": "request", "subscriber": 1, "count": 2], send(a),
-                   ["op": "cancel", "subscriber": 1], send(b)]
+                   ["op": "cancel", "subscriber": 1]]
+        let afterFirstCancel = events.count
+        events.append(send(b))
         if third {
             events += [["op": "request", "subscriber": 2, "count": 1], send(a),
                        ["op": "cancel", "subscriber": 2], send(b)]
         }
-        if name == "multicast" || name == "makeConnectable" {
+        if connectable {
+            if !boundary {
+                // In addition to connecting before or between sends, connect after a
+                // downstream cancellation or after the upstream has finished.
+                let position: Int
+                switch random.below(4) {
+                case 0: position = 0
+                case 1: position = 1
+                case 2: position = afterFirstCancel
+                default:
+                    events.append(finish())
+                    position = events.count
+                }
+                events.insert(["op": "connect"], at: position)
+            }
+            if random.chance(50), let first = events.firstIndex(where: { kind($0) == "connect" }) {
+                events.insert(["op": "connect"], at: first + 1)
+            }
             events += [["op": "disconnect"], send(a)]
+            if random.chance(50) {
+                events += [["op": "connect"], send(b)]
+            }
         }
-        if name != "appendPublisher" && random.chance(70) { events.append(["op": "finish"]) }
+        if !events.contains(where: isUpstreamEnd) && random.chance(70) { events.append(finish()) }
         return ops + events
     }
 
