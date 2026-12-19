@@ -295,7 +295,6 @@ open class CALayer: NSObject, NSSecureCoding {
         get { nashiUnimplemented("CALayer.rasterizationScale") }
         set { nashiUnimplemented("CALayer.rasterizationScale") }
     }
-    open func render(in ctx: CGContext) { nashiUnimplemented("CALayer.render(in:)") }
     open var contentsScale: CGFloat {
         get { nashiUnimplemented("CALayer.contentsScale") }
         set { nashiUnimplemented("CALayer.contentsScale") }
