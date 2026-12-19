@@ -483,4 +483,10 @@ with finite values in the other two and finite alpha. They distinguish a nil con
 NaN propagation through the generic RGB matrix or luminance computation, and finite or
 infinite output components. They record each output component's classification and finite
 numerical value, including alpha. Additional holdout coverage repeats conversion of generic
-RGB NaN inputs to extended sRGB with different finite values. The oracle answers are pending.
+RGB NaN inputs to extended sRGB with different finite values. The oracle records a non-nil
+color of the requested extended space for each input. All three output RGB components are NaN
+in `convert_generic_rgb_nan_to_extended_srgb`, and the gray component is NaN in
+`convert_generic_rgb_nan_to_extended_gray`. Alpha remains 0.7 in both probes. This agrees with
+the existing generic RGB matrix, whose nonzero coefficients propagate a NaN from any input
+channel throughout its outputs and into luminance. Both new probes pass on the target.
+The public judge reports 220/306 PASS (86 FAIL), with the remaining failures unchanged.
