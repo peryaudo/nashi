@@ -404,8 +404,25 @@ strides with different color, size, stride or destination inputs.
 
 BitmapContextFills uses the U1–U17 rectangle observations and U19–U21
 for state and transformations. Clip and path operations await BitmapContextPaths.
-Rectangle pixels are sampled at their centers for now; fractional edge coverage
-belongs to EdgeCoverage.
+BitmapContextPaths uses PathCore geometry and the FreeType grayscale outline
+rasterizer selected in ADR-0252, with pixman compositing. The current path is
+stored in device coordinates and the saved graphics state carries the clip mask.
+The U22 intersection observations are satisfied by multiplying the masks; U23–U27
+use the existing counterclockwise shapes, independent rounded radius clamps and
+implicit subpath closure. The fill and clip calls consume the current path. For the shape constructors,
+path equality and agreeing hashes follow the same-construction comparisons in
+the CGPath memo, U54. The separate EdgeCoverage memo describes the remaining questions about fractional
+rasterization and edge quantization.
+
+For complex clip intersections, public observations establish the sampled interior
+and the bounds of axis-aligned rectangular intersections only. The implementation
+intersects the geometric bounds with the covered pixel extents. Not probed:
+`boundingBoxOfClipPath` after clipping to overlapping offset ellipses or disjoint
+rotated polygons, including fractional coordinates and a later CTM change. Record
+the bounds as well as pixels. Also not probed: paths constructed with zero or
+nonfinite rectangle dimensions, nonfinite rounded corner radii, or filling an
+existing path after setting a singular CTM. Record `isPathEmpty`, clip bounds
+where applicable, and the painted pixels for each case.
 
 ### Additional public oracle answers
 

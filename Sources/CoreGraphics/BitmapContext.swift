@@ -6,17 +6,6 @@ internal import CNashiPixman
 import Glibc
 
 public final class CGContext: Hashable {
-    private struct RectClip {
-        let inverse: CGAffineTransform?
-        let rects: [CGRect]
-
-        func contains(_ point: CGPoint) -> Bool {
-            guard let inverse else { return false }
-            let local = point.applying(inverse)
-            return rects.contains { !$0.isEmpty && ($0.isInfinite || $0.contains(local)) }
-        }
-    }
-
     private struct State {
         var transform = CGAffineTransform.identity
         var red: CGFloat = 0
@@ -25,7 +14,8 @@ public final class CGContext: Hashable {
         var colorAlpha: CGFloat = 1
         var alpha: CGFloat = 1
         var blend = CGBlendMode.normal
-        var clips: [RectClip] = []
+        var clip: [UInt8]?
+        var clipBounds: CGRect?
     }
 
     private struct TransparencyLayer {
@@ -33,6 +23,7 @@ public final class CGContext: Hashable {
     }
 
     private var state = State()
+    private var path = PathCore()
     private var stack: [State] = []
     private var layers: [TransparencyLayer] = []
     private let storage: UnsafeMutableRawPointer
@@ -94,17 +85,16 @@ public final class CGContext: Hashable {
     private var drawingAlphaInfo: CGImageAlphaInfo { layers.isEmpty ? alphaInfo : .premultipliedLast }
     private var drawingLittleEndian: Bool { layers.isEmpty && bitmapInfo.rawValue & ~UInt32(31) == 8192 }
 
-    private func isInsideClip(_ point: CGPoint) -> Bool {
-        state.clips.allSatisfy { $0.contains(point) }
-    }
-
     public static func == (lhs: CGContext, rhs: CGContext) -> Bool { lhs === rhs }
     public func hash(into hasher: inout Hasher) { hasher.combine(ObjectIdentifier(self)) }
 
     public var data: UnsafeMutableRawPointer? { storage }
     public var ctm: CGAffineTransform { state.transform }
-    public var boundingBoxOfClipPath: CGRect { nashiUnimplemented("CGContext.boundingBoxOfClipPath") }
-    public var isPathEmpty: Bool { nashiUnimplemented("CGContext.isPathEmpty") }
+    private var deviceBounds: CGRect { CGRect(x: 0, y: 0, width: width, height: height) }
+    public var boundingBoxOfClipPath: CGRect {
+        (state.clipBounds ?? deviceBounds).applying(ctm.inverted())
+    }
+    public var isPathEmpty: Bool { path.elements.isEmpty }
 
     private static func clamp(_ value: CGFloat) -> CGFloat {
         value.isNaN ? 0 : min(1, max(0, value))
@@ -149,16 +139,40 @@ public final class CGContext: Hashable {
         state.blend = mode
     }
     public func fill(_ rect: CGRect) { fill([rect]) }
-    public func fill(_ rects: [CGRect]) { draw(rects, clear: false) }
-    public func clear(_ rect: CGRect) { draw([rect], clear: true) }
+    public func fill(_ rects: [CGRect]) { drawRectangles(rects, clear: false) }
+    public func clear(_ rect: CGRect) { drawRectangles([rect], clear: true) }
 
-    // Rectangle interiors are sampled in user space. Edge coverage is a later area.
-    private func draw(_ rects: [CGRect], clear: Bool) {
+    private var validTransform: Bool {
         let determinant = ctm.a * ctm.d - ctm.b * ctm.c
-        guard determinant.isFinite, determinant != 0, ctm.tx.isFinite, ctm.ty.isFinite else { return }
-        let inverse = ctm.inverted()
-        let rects = rects.filter { !$0.isEmpty }
-        guard !rects.isEmpty else { return }
+        return determinant.isFinite && determinant != 0 && ctm.tx.isFinite && ctm.ty.isFinite
+    }
+
+    private func rectangles(_ rects: [CGRect]) -> PathCore {
+        guard validTransform else { return PathCore() }
+        let viewport = deviceBounds.applying(ctm.inverted())
+        var result = PathCore()
+        for rect in rects {
+            if rect.isInfinite {
+                return PathCore.rectangle(deviceBounds)
+            }
+            guard rect.origin.x.isFinite, rect.origin.y.isFinite,
+                  !rect.size.width.isNaN, !rect.size.height.isNaN,
+                  rect.size.width != -.infinity, rect.size.height != -.infinity else { continue }
+            let visible = rect.intersection(viewport)
+            guard !visible.isEmpty else { continue }
+            result.elements += PathCore.rectangle(visible).applying(ctm).elements
+        }
+        return result
+    }
+
+    private func drawRectangles(_ rects: [CGRect], clear: Bool) {
+        beginPath()
+        draw(rectangles(rects), rule: .winding, clear: clear)
+    }
+
+    private func draw(_ shape: PathCore, rule: CGPathFillRule, clear: Bool) {
+        guard validTransform, !shape.elements.isEmpty else { return }
+        let coverage = shape.coverage(width: width, height: height, rule: rule)
         guard let w = Int32(exactly: width), let h = Int32(exactly: height),
               let stride = Int32(exactly: drawingStride) else {
             nashiUnimplemented(clear ? "CGContext.clear(_:)" : "CGContext.fill(_:)")
@@ -199,40 +213,62 @@ public final class CGContext: Hashable {
         for row in 0..<height {
             let bitmapRow = drawingStorage.advanced(by: row * drawingStride).assumingMemoryBound(to: UInt8.self)
             var start: Int?
+            var runCoverage: UInt8 = 0
             for x in 0...width {
-                let devicePoint = CGPoint(x: CGFloat(x) + 0.5, y: CGFloat(height - row) - 0.5)
-                let point = devicePoint.applying(inverse)
-                let covered = x < width && isInsideClip(devicePoint)
-                    && rects.contains { $0.isInfinite || $0.contains(point) }
-                if covered {
-                    if start == nil { start = x }
-                } else if let first = start {
+                let amount: UInt8 = x < width ? Self.multiply(coverage[row * width + x], state.clip?[row * width + x] ?? 255) : 0
+                let covered = amount != 0
+                if amount == runCoverage { continue }
+                if let first = start {
                     if let source, let destination {
+                        var maskColor = pixman_color_t(red: 0, green: 0, blue: 0, alpha: UInt16(runCoverage) * 257)
+                        let mask = runCoverage == 255 ? nil : pixman_image_create_solid_fill(&maskColor)
+                        guard runCoverage == 255 || mask != nil else {
+                            nashiUnimplemented("CGContext path compositing")
+                        }
+                        defer { if let mask { pixman_image_unref(mask) } }
                         // Pixman's source extents, including padding, must fit in signed 16 bits.
                         let maximumRun = 16_384
                         var column = first
                         while column < x {
                             let count = min(x - column, maximumRun)
-                            pixman_image_composite32(operation, source, nil, destination,
+                            if operation == PIXMAN_OP_SRC, let mask {
+                                pixman_image_composite32(PIXMAN_OP_OUT_REVERSE, mask, nil, destination,
+                                    0, 0, 0, 0, Int32(column), Int32(row), Int32(count), 1)
+                                pixman_image_composite32(PIXMAN_OP_ADD, source, mask, destination,
+                                    0, 0, 0, 0, Int32(column), Int32(row), Int32(count), 1)
+                            } else {
+                                pixman_image_composite32(operation, source, mask, destination,
                                                     0, 0, 0, 0, Int32(column), Int32(row), Int32(count), 1)
+                            }
                             column += count
                         }
                     } else {
                         for column in first..<x {
                             let offset = column * pixelBytes
                             let component = alphaOnly ? sourceAlpha : sourceGray
-                            bitmapRow[offset] = grayBlend(component, bitmapRow[offset])
+                            bitmapRow[offset] = Self.interpolate(grayBlend(component, bitmapRow[offset]), bitmapRow[offset], runCoverage)
                             if pixelBytes == 2 {
-                                bitmapRow[offset + 1] = grayBlend(sourceAlpha, bitmapRow[offset + 1])
+                                bitmapRow[offset + 1] = Self.interpolate(grayBlend(sourceAlpha, bitmapRow[offset + 1]), bitmapRow[offset + 1], runCoverage)
                             }
                         }
                     }
-                    start = nil
                 }
+                start = covered ? x : nil
+                runCoverage = amount
             }
         }
     }
-    public func fillEllipse(in rect: CGRect) { nashiUnimplemented("CGContext.fillEllipse(in:)") }
+    private static func multiply(_ a: UInt8, _ b: UInt8) -> UInt8 {
+        UInt8((Int(a) * Int(b) + 127) / 255)
+    }
+    private static func interpolate(_ a: UInt8, _ b: UInt8, _ amount: UInt8) -> UInt8 {
+        UInt8((Int(a) * Int(amount) + Int(b) * (255 - Int(amount)) + 127) / 255)
+    }
+    public func fillEllipse(in rect: CGRect) {
+        beginPath()
+        addEllipse(in: rect)
+        fillPath()
+    }
     public func saveGState() { stack.append(state) }
     public func restoreGState() { if let saved = stack.popLast() { state = saved } }
     public func translateBy(x tx: CGFloat, y ty: CGFloat) { concatenate(CGAffineTransform(translationX: tx, y: ty)) }
@@ -241,11 +277,9 @@ public final class CGContext: Hashable {
     public func concatenate(_ transform: CGAffineTransform) { state.transform = transform.concatenating(state.transform) }
     public func clip(to rect: CGRect) { clip(to: [rect]) }
     public func clip(to rects: [CGRect]) {
+        beginPath()
         guard !rects.isEmpty else { return }
-        let determinant = ctm.a * ctm.d - ctm.b * ctm.c
-        let inverse = determinant.isFinite && determinant != 0 && ctm.tx.isFinite && ctm.ty.isFinite
-            ? ctm.inverted() : nil
-        state.clips.append(RectClip(inverse: inverse, rects: rects))
+        intersectClip(rectangles(rects), rule: .winding)
     }
 
     public func beginTransparencyLayer(auxiliaryInfo: CFDictionary?) {
@@ -278,12 +312,12 @@ public final class CGContext: Hashable {
         }
         for row in 0..<height {
             for x in 0..<width {
-                let point = CGPoint(x: CGFloat(x) + 0.5, y: CGFloat(height - row) - 0.5)
-                guard isInsideClip(point) else { continue }
+                let coverage = state.clip?[row * width + x] ?? 255
+                guard coverage != 0 else { continue }
                 let offset = (row * width + x) * 4
                 let target = row * drawingStride + x * pixelBytes
                 let alpha = Int((CGFloat(source[offset + 3]) * state.alpha).rounded())
-                let complement = state.blend == .copy ? 0 : 255 - alpha
+                let complement = state.blend == .copy ? 255 - Int(coverage) : 255 - alpha
                 for (index, channel) in channels.enumerated() {
                     let value = Int((CGFloat(source[offset + channel]) * state.alpha).rounded())
                     let behind = (Int(destination[target + index]) * complement + 127) / 255
@@ -292,48 +326,113 @@ public final class CGContext: Hashable {
             }
         }
     }
-    public func clip(using rule: CGPathFillRule = .winding) { nashiUnimplemented("CGContext.clip(using:)") }
-    public func resetClip() { nashiUnimplemented("CGContext.resetClip()") }
-    public func beginPath() { nashiUnimplemented("CGContext.beginPath()") }
-    public func move(to point: CGPoint) { nashiUnimplemented("CGContext.move(to:)") }
-    public func addLine(to point: CGPoint) { nashiUnimplemented("CGContext.addLine(to:)") }
-    public func addRect(_ rect: CGRect) { nashiUnimplemented("CGContext.addRect(_:)") }
-    public func addEllipse(in rect: CGRect) { nashiUnimplemented("CGContext.addEllipse(in:)") }
-    public func addPath(_ path: CGPath) { nashiUnimplemented("CGContext.addPath(_:)") }
-    public func closePath() { nashiUnimplemented("CGContext.closePath()") }
-    public func fillPath(using rule: CGPathFillRule = .winding) { nashiUnimplemented("CGContext.fillPath(using:)") }
+    public func clip(using rule: CGPathFillRule = .winding) {
+        let shape = path
+        beginPath()
+        guard !shape.elements.isEmpty else { return }
+        intersectClip(shape, rule: rule)
+    }
+    private func intersectClip(_ shape: PathCore, rule: CGPathFillRule) {
+        var mask = shape.coverage(width: width, height: height, rule: rule)
+        if let old = state.clip {
+            for i in mask.indices { mask[i] = Self.multiply(mask[i], old[i]) }
+        }
+        state.clip = mask
+        state.clipBounds = (state.clipBounds ?? deviceBounds).intersection(shape.controlBounds)
+        var minX = width, maxX = 0, minY = height, maxY = 0
+        for row in 0..<height {
+            for column in 0..<width where mask[row * width + column] != 0 {
+                minX = min(minX, column)
+                maxX = max(maxX, column + 1)
+                minY = min(minY, height - row - 1)
+                maxY = max(maxY, height - row)
+            }
+        }
+        if minX >= maxX || minY >= maxY {
+            state.clipBounds = .null
+        } else {
+            let coveredBounds = CGRect(x: minX, y: minY, width: maxX - minX, height: maxY - minY)
+            state.clipBounds = state.clipBounds?.intersection(coveredBounds)
+        }
+    }
+    public func resetClip() { state.clip = nil; state.clipBounds = nil }
+    public func beginPath() { path = PathCore() }
+    public func move(to point: CGPoint) {
+        let p = point.applying(ctm)
+        guard p.x.isFinite, p.y.isFinite else { return }
+        path.elements.append(.move(p))
+    }
+    public func addLine(to point: CGPoint) {
+        guard !isPathEmpty else { return }
+        let p = point.applying(ctm)
+        guard p.x.isFinite, p.y.isFinite else { return }
+        path.elements.append(.line(p))
+    }
+    public func addRect(_ rect: CGRect) { addPath(CGPath(rect: rect, transform: nil)) }
+    public func addEllipse(in rect: CGRect) { addPath(CGPath(ellipseIn: rect, transform: nil)) }
+    public func addPath(_ path: CGPath) {
+        guard validTransform else { return }
+        self.path.elements += path.core.applying(ctm).elements
+    }
+    public func closePath() {
+        guard !isPathEmpty, path.elements.last != .close else { return }
+        path.elements.append(.close)
+    }
+    public func fillPath(using rule: CGPathFillRule = .winding) {
+        let shape = path
+        beginPath()
+        draw(shape, rule: rule, clear: false)
+    }
 }
 
 public class CGPath: Hashable {
-    // Internal superclass initializer for the mutable subclass.
+    fileprivate var core = PathCore()
     fileprivate init() {}
 
+    private static func valid(_ rect: CGRect) -> Bool {
+        !rect.isNull && [rect.minX, rect.minY, rect.maxX, rect.maxY, rect.width, rect.height].allSatisfy { $0.isFinite }
+    }
+    fileprivate func append(_ rect: CGRect, transform: CGAffineTransform, shape: (CGRect) -> PathCore) {
+        guard Self.valid(rect) else { return }
+        guard [transform.a, transform.b, transform.c, transform.d, transform.tx, transform.ty].allSatisfy({ $0.isFinite }) else { return }
+        core.elements += shape(rect).applying(transform).elements
+    }
     public init(rect: CGRect, transform: UnsafePointer<CGAffineTransform>?) {
-        nashiUnimplemented("CGPath.init(rect:transform:)")
+        append(rect, transform: transform?.pointee ?? .identity, shape: PathCore.rectangle)
     }
     public init(ellipseIn rect: CGRect, transform: UnsafePointer<CGAffineTransform>?) {
-        nashiUnimplemented("CGPath.init(ellipseIn:transform:)")
+        append(rect, transform: transform?.pointee ?? .identity, shape: PathCore.ellipse)
     }
     public init(roundedRect rect: CGRect, cornerWidth: CGFloat, cornerHeight: CGFloat,
                 transform: UnsafePointer<CGAffineTransform>?) {
-        nashiUnimplemented("CGPath.init(roundedRect:cornerWidth:cornerHeight:transform:)")
+        addRounded(rect, width: cornerWidth, height: cornerHeight, transform: transform?.pointee ?? .identity)
     }
 
-    public static func == (lhs: CGPath, rhs: CGPath) -> Bool { nashiUnimplemented("CGPath.==") }
-    public func hash(into hasher: inout Hasher) { nashiUnimplemented("CGPath.hash(into:)") }
+    fileprivate func addRounded(_ rect: CGRect, width: CGFloat, height: CGFloat, transform: CGAffineTransform) {
+        guard !width.isNaN, !height.isNaN else { return }
+        append(rect, transform: transform) {
+            PathCore.roundedRectangle($0, radiusX: min(max(0, width), $0.width / 2),
+                                      radiusY: min(max(0, height), $0.height / 2))
+        }
+    }
+
+    public static func == (lhs: CGPath, rhs: CGPath) -> Bool {
+        lhs === rhs || lhs.core.elements == rhs.core.elements
+    }
+    public func hash(into hasher: inout Hasher) { hasher.combine(core.elements) }
 }
 
 public final class CGMutablePath: CGPath {
-    public override init() { nashiUnimplemented("CGMutablePath.init()") }
+    public override init() { super.init() }
     public func addRect(_ rect: CGRect, transform: CGAffineTransform = .identity) {
-        nashiUnimplemented("CGMutablePath.addRect(_:transform:)")
+        append(rect, transform: transform, shape: PathCore.rectangle)
     }
     public func addEllipse(in rect: CGRect, transform: CGAffineTransform = .identity) {
-        nashiUnimplemented("CGMutablePath.addEllipse(in:transform:)")
+        append(rect, transform: transform, shape: PathCore.ellipse)
     }
     public func addRoundedRect(in rect: CGRect, cornerWidth: CGFloat, cornerHeight: CGFloat,
                                transform: CGAffineTransform = .identity) {
-        nashiUnimplemented("CGMutablePath.addRoundedRect(in:cornerWidth:cornerHeight:transform:)")
+        addRounded(rect, width: cornerWidth, height: cornerHeight, transform: transform)
     }
 }
 

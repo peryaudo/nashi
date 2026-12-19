@@ -5,7 +5,7 @@ import Glibc
 // Drawing-independent geometry. Angles and winding are in the path's own
 // coordinate system. The public API layer can choose its own element ordering.
 struct PathCore {
-    enum Element: Equatable {
+    enum Element: Hashable {
         case move(CGPoint)
         case line(CGPoint)
         case quad(control: CGPoint, end: CGPoint)
