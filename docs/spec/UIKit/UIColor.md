@@ -157,8 +157,10 @@ Creation
 
 `init(cgColor:)`
 - U7. With a `CGColor` of each of the six spaces of the `CGColor` area and of the two generic spaces:
-  whether `cgColor` returns the same object, an equal one, or one of another space.
-- U8. The result and the values of the three getters for each color of U7, with components
+  whether `cgColor` returns the same object, an equal one, or one of another space. Also cover the
+  extended linear sRGB and extended linear gray spaces accepted in CoreGraphics/CGColor U30,
+  for stored components and space preservation.
+- U8. The result and the values of the three getters for each of the original eight spaces of U7, with components
   that tell conversions apart: (0.2, 0.4, 0.6) for RGB and 0.18 for gray.
 - U9. A `CGColor` whose alpha lies outside 0 to 1, which `copy(alpha:)` can make: `cgColor`, and the
   alpha of each getter, clamped or not.
@@ -346,6 +348,15 @@ oracle and target bits from the current judge diagnostics recorded there.
   spaces. It will establish whether the labels follow the RGB/monochrome
   models or individual space names, and whether the native formatting applies
   to their components. Strings containing addresses are recorded only as such.
+- U7, U9, U16–U17, U26. `cgcolor_extended_linear_preservation` covers the
+  two extended linear spaces from CoreGraphics/CGColor U30. It records stored
+  components, Quartz identity and equality with ordinary and out-of-range
+  source alphas, and the same properties after unchanged and changed alpha
+  replacements, including out-of-range replacements. It distinguishes the
+  behavior of the nonlinear native extended colors from that of other Quartz
+  spaces. `description_extended_linear_spaces` records descriptions of both
+  linear spaces to distinguish the model labels from the native labels.
+  Neither probe requests color-space conversion.
 
 ## Ended the process
 
