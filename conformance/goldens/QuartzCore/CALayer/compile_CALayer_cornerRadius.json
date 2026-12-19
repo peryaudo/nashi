@@ -1,0 +1,13 @@
+{
+  "probe": "QuartzCore/CALayer/compile_CALayer_cornerRadius",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "05684f3afa85d1324c5c3cef3737b460a032b9b70d85d578aa953a210e871df9"
+}

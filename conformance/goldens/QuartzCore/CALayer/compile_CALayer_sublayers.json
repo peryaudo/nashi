@@ -1,0 +1,13 @@
+{
+  "probe": "QuartzCore/CALayer/compile_CALayer_sublayers",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "da01b0383feca3e16d7afe0f3ea8c7419f2cc77a249b901fa3fb66c456d1c267"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "QuartzCore/CALayer/opacity_default",
+  "records": [
+    {
+      "key": "default",
+      "kind": "value",
+      "value": 1.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "771011aad2ecd6e4208c02c3c289e0e8f209d4ebd6449ab4e518d1aedbce08db"
+}

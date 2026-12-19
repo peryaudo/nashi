@@ -1,0 +1,13 @@
+{
+  "probe": "QuartzCore/CALayer/garden_bench_shuffle",
+  "records": [
+    {
+      "key": "order",
+      "kind": "value",
+      "value": [1, 2, 0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b813a79dda4c47f908f75ee6da1207926c70c4963b34788d195708d282d7fb48"
+}

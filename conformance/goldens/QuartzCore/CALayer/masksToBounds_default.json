@@ -1,0 +1,13 @@
+{
+  "probe": "QuartzCore/CALayer/masksToBounds_default",
+  "records": [
+    {
+      "key": "default",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2388692a93135ea3cf0c6df06ba2f4f363bef9926842f222070a5e80d7b0792a"
+}

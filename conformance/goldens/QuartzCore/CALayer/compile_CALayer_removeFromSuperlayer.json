@@ -1,0 +1,13 @@
+{
+  "probe": "QuartzCore/CALayer/compile_CALayer_removeFromSuperlayer",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "73e0e8647a5d8ae58b6ab597fa90a9bade45f102f58b36299d551381a43c683f"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "QuartzCore/CALayer/addSublayer_repeat",
+  "records": [
+    {
+      "key": "order",
+      "kind": "value",
+      "value": [1, 2, 0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b39d7bdbd0e91990dc32375dccc8268d191efba22aff0af4137e1c3bc97b39f6"
+}

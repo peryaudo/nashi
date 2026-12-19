@@ -1,0 +1,23 @@
+{
+  "probe": "QuartzCore/CALayer/removeFromSuperlayer_subtree",
+  "records": [
+    {
+      "key": "order",
+      "kind": "value",
+      "value": [0, 2]
+    },
+    {
+      "key": "child",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "detached",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e0f68ab9a48765f1b9f425a6fc486a361634d3d630b53112def56bca73ac1012"
+}

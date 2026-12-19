@@ -1,0 +1,18 @@
+{
+  "probe": "QuartzCore/CALayer/masksToBounds_parent_child",
+  "records": [
+    {
+      "key": "parent",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "child",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8aaf0e50127a88e6d14416ee51ca3988c280fa64c2055d27e26beac174eba37c"
+}

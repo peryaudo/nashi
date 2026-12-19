@@ -1,0 +1,13 @@
+{
+  "probe": "QuartzCore/CALayer/superlayer_default",
+  "records": [
+    {
+      "key": "default",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d3ffdc7b9bea31e9bf89f4a0b983d3ba327db272153f72d2a84de419e3239d60"
+}

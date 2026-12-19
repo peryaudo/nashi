@@ -1,0 +1,18 @@
+{
+  "probe": "QuartzCore/CALayer/granite_shelf_weight",
+  "records": [
+    {
+      "key": "bits-0",
+      "kind": "value",
+      "value": [4596373779694328218]
+    },
+    {
+      "key": "bits-1",
+      "kind": "value",
+      "value": [4599676419421066581]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8581a1103628aa19e996442a5982a9711403ad72ca7d37a48a693cd7d106079f"
+}

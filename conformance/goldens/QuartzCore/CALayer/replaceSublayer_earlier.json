@@ -1,0 +1,23 @@
+{
+  "probe": "QuartzCore/CALayer/replaceSublayer_earlier",
+  "records": [
+    {
+      "key": "order",
+      "kind": "value",
+      "value": [1, 0]
+    },
+    {
+      "key": "oldDetached",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "newParent",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "360fa8806e2166f6c9054df425c34625abe9035f7a7fe0ad6005da2537d87d9a"
+}

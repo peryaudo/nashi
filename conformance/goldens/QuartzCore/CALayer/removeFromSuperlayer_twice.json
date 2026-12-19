@@ -1,0 +1,18 @@
+{
+  "probe": "QuartzCore/CALayer/removeFromSuperlayer_twice",
+  "records": [
+    {
+      "key": "order",
+      "kind": "value",
+      "value": [0, 2]
+    },
+    {
+      "key": "detached",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1ad26c027b03a99db302e66c129028f361a279c14bbf20e204601366b69d18ca"
+}

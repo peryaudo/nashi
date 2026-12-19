@@ -1,0 +1,13 @@
+{
+  "probe": "QuartzCore/CALayer/tulip_field_arrange",
+  "records": [
+    {
+      "key": "order",
+      "kind": "value",
+      "value": [0, 1, 3, 2]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "df49db4c070c8d0531c5fe90941c5650c7b8d2539a0bfef7e95e07dd4d7da1ec"
+}

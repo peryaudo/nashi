@@ -1,0 +1,18 @@
+{
+  "probe": "QuartzCore/CALayer/superlayer_lifetime",
+  "records": [
+    {
+      "key": "released",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "detached",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "231a4668f5f997296b99a6b68f68208c79e72affe8a035ef9c493fcc2c13ee6f"
+}

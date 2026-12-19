@@ -1,0 +1,18 @@
+{
+  "probe": "QuartzCore/CALayer/sublayers_set_reordered",
+  "records": [
+    {
+      "key": "order",
+      "kind": "value",
+      "value": [2, 0, 1]
+    },
+    {
+      "key": "parents",
+      "kind": "value",
+      "value": [true, true, true, false]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "71473a9acf03d6c71c038dcf42f15252d715516509ad1f5f52d0e446dfed8a2c"
+}

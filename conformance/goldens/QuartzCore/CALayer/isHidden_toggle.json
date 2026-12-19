@@ -1,0 +1,18 @@
+{
+  "probe": "QuartzCore/CALayer/isHidden_toggle",
+  "records": [
+    {
+      "key": "on",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "off",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ca44e3693e1ae4fa962239ff84bf16fdf6f34b77cddc999183da3b13d89f9251"
+}

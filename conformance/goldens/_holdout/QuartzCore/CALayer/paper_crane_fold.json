@@ -1,0 +1,13 @@
+{
+  "probe": "QuartzCore/CALayer/paper_crane_fold",
+  "records": [
+    {
+      "key": "order",
+      "kind": "value",
+      "value": [0, 3, 1, 2]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "924ee455fbb1d63bdd1e2ebc8c755ebe65363ebd07b586f930322209fb825fe0"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "QuartzCore/CALayer/addSublayer_order",
+  "records": [
+    {
+      "key": "order",
+      "kind": "value",
+      "value": [0, 1, 2, 3]
+    },
+    {
+      "key": "parent",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "acd2f7490a63d30bb5de9b9f65d0f610950bc718b3d9f3de8c0b4085125bfa40"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "QuartzCore/CALayer/cornerRadius_precision",
+  "records": [
+    {
+      "key": "bits-0",
+      "kind": "value",
+      "value": [4591870180066957722]
+    },
+    {
+      "key": "bits-1",
+      "kind": "value",
+      "value": [4599676419421066581]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "00e900bc86fb93f80e78639e264a6b8ee4c7bfaf5df6ed31d0ef8ddaf9f28b0e"
+}

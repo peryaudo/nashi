@@ -1,0 +1,18 @@
+{
+  "probe": "QuartzCore/CALayer/sublayers_set_nil",
+  "records": [
+    {
+      "key": "order",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "parents",
+      "kind": "value",
+      "value": [false, false, false, false]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6fee85032455f8d341899411058a9ac3b5f6779834c6586e8ea78c4bdc9aa4dd"
+}

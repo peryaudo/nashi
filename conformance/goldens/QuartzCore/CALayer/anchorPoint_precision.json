@@ -1,0 +1,18 @@
+{
+  "probe": "QuartzCore/CALayer/anchorPoint_precision",
+  "records": [
+    {
+      "key": "bits-0",
+      "kind": "value",
+      "value": [4591870180066957722, 4606281698874543309]
+    },
+    {
+      "key": "bits-1",
+      "kind": "value",
+      "value": [4599676419421066581, 4604180019048437078]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9870db05efd7a0299a6e1d2183c3aec63e6f327c8d650611f92944efba5334f4"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "QuartzCore/CALayer/class_names",
+  "records": [
+    {
+      "key": "reflected",
+      "kind": "value",
+      "value": "CALayer"
+    },
+    {
+      "key": "objc",
+      "kind": "value",
+      "value": "CALayer"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2d5662b6596504bbf374af6ab4eb79a01741c4db301ac40546918a402f095f93"
+}

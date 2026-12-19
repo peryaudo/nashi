@@ -1,0 +1,23 @@
+{
+  "probe": "QuartzCore/CALayer/reparent_replace",
+  "records": [
+    {
+      "key": "order",
+      "kind": "value",
+      "value": [0, 3, 2]
+    },
+    {
+      "key": "other",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "parent",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "202f0cf6e8a85007f05c10b73b6c95b62cfc4b604fc37f2458ec52d2fadab4c6"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "QuartzCore/CALayer/sublayers_lifetime",
+  "records": [
+    {
+      "key": "alive",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "removed",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ef6796cbf6b89ee6cd05c418f119031a4154836e017267fd00c510758fd3ca3f"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "QuartzCore/CALayer/borderColor_default",
+  "records": [
+    {
+      "key": "default",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e44e95646b7d1981a42ef3111e49fd9c786dc3071db7ee55cf3b6a8e391591ff"
+}

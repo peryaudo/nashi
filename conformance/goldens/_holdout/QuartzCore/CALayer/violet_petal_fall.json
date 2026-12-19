@@ -1,0 +1,13 @@
+{
+  "probe": "QuartzCore/CALayer/violet_petal_fall",
+  "records": [
+    {
+      "key": "order",
+      "kind": "value",
+      "value": [2, 0, 1]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bc5c64fe0f94915fc02d950f2b3b242a532f45d00b3fde1dd5c63b8c10362bd2"
+}

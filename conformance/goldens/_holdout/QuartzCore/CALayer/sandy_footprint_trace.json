@@ -1,0 +1,18 @@
+{
+  "probe": "QuartzCore/CALayer/sandy_footprint_trace",
+  "records": [
+    {
+      "key": "bits-0",
+      "kind": "value",
+      "value": [4596373779694328218, 4605380978949069210, 4596373779694328218, 4605380978949069210]
+    },
+    {
+      "key": "bits-1",
+      "kind": "value",
+      "value": [4599676419421066581, 4604180019048437078, 4599676419421066581, 4604180019048437078]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5cca94248cb1cc76a6b5207ed68db393b41a6f4079675bfb1be2eeac16cb64e8"
+}

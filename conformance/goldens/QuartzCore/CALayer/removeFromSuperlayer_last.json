@@ -1,0 +1,18 @@
+{
+  "probe": "QuartzCore/CALayer/removeFromSuperlayer_last",
+  "records": [
+    {
+      "key": "order",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "detached",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ebf46886f33ccd8fc2bca5e98ddf0cf0c5cabc059e781a16bbc18528f0fcae59"
+}

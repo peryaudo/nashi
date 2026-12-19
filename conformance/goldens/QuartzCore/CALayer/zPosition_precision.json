@@ -1,0 +1,18 @@
+{
+  "probe": "QuartzCore/CALayer/zPosition_precision",
+  "records": [
+    {
+      "key": "bits-0",
+      "kind": "value",
+      "value": [4591870180066957722]
+    },
+    {
+      "key": "bits-1",
+      "kind": "value",
+      "value": [4599676419421066581]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0a971411659266bcb465bf77f56522fdac036e3dc88290137848beced25bea13"
+}

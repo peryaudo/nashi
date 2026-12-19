@@ -1,0 +1,13 @@
+{
+  "probe": "QuartzCore/CALayer/compile_conformances_CALayer",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "83efa3d4fac9ea47957157b4e4bfc588549de88639930424efa9d08481c414fe"
+}

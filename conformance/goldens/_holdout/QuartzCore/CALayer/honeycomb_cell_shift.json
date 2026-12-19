@@ -1,0 +1,13 @@
+{
+  "probe": "QuartzCore/CALayer/honeycomb_cell_shift",
+  "records": [
+    {
+      "key": "order",
+      "kind": "value",
+      "value": [1, 2, 0, 3]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "16f5eee87f8a7cb39951ef9e3fd0e095d7efa232dfafae676811fddba9d4423b"
+}

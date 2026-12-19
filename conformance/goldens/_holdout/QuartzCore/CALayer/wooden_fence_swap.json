@@ -1,0 +1,13 @@
+{
+  "probe": "QuartzCore/CALayer/wooden_fence_swap",
+  "records": [
+    {
+      "key": "order",
+      "kind": "value",
+      "value": [0, 1]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1adb83dbc6b48e326a4bc81d6fb4c664e907ef44a75c5bab642ee5f3de1c1f0e"
+}

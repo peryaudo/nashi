@@ -1,0 +1,13 @@
+{
+  "probe": "QuartzCore/CALayer/isHidden_default",
+  "records": [
+    {
+      "key": "default",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d06143f68fcb6fc2e1729355914fafe3ff3e40a559f28fd001ed0313e6006a6c"
+}

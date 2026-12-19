@@ -1,0 +1,13 @@
+{
+  "probe": "QuartzCore/CALayer/insertSublayer_below_existing_a",
+  "records": [
+    {
+      "key": "order",
+      "kind": "value",
+      "value": [1, 0, 2]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bcff9035b66e6b22acda1251e5a8efed2d8283fb2290197fa0b815bbea397744"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "QuartzCore/CALayer/sunset_glass_tint",
+  "records": [
+    {
+      "key": "parent",
+      "kind": "value",
+      "value": 0.75
+    },
+    {
+      "key": "child",
+      "kind": "value",
+      "value": 1.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0608093abae7c94f63295df6f326c69345d7053150b430f092fc400629a79aa8"
+}

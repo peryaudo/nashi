@@ -1,0 +1,13 @@
+{
+  "probe": "QuartzCore/CALayer/backgroundColor_default",
+  "records": [
+    {
+      "key": "default",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "40f84781ba7f815f210708e9e879657f89d1e3ab5414c5ae1df442494f77df9c"
+}

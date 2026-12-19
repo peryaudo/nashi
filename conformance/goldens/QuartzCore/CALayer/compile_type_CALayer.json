@@ -1,0 +1,13 @@
+{
+  "probe": "QuartzCore/CALayer/compile_type_CALayer",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9ac6ca7bb3de33549140be8345248b0f918cfd2e8ce29b145545b0b400a77b11"
+}

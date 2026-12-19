@@ -1,0 +1,18 @@
+{
+  "probe": "QuartzCore/CALayer/isHidden_parent_child",
+  "records": [
+    {
+      "key": "parent",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "child",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2b87cde9a99cdf18ffcaf44e13c842f56da5f9eefc39787d84b10248d2804061"
+}

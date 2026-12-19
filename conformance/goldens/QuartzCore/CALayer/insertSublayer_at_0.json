@@ -1,0 +1,18 @@
+{
+  "probe": "QuartzCore/CALayer/insertSublayer_at_0",
+  "records": [
+    {
+      "key": "order",
+      "kind": "value",
+      "value": [3, 0, 1, 2]
+    },
+    {
+      "key": "parent",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cb26ea02a64ccd5eca1d80520ae4f471aa37d6a5f440008e55b11a3907dd7cda"
+}

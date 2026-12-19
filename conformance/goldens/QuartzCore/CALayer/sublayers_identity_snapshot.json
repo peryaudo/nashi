@@ -1,0 +1,33 @@
+{
+  "probe": "QuartzCore/CALayer/sublayers_identity_snapshot",
+  "records": [
+    {
+      "key": "same",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "parent",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "subclass",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "savedCount",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "currentCount",
+      "kind": "value",
+      "value": 2
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "98bfd13f12aeda403a065af9bee6cd9b33b614ce98c2f3017014350edb394e8e"
+}

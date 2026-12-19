@@ -1,0 +1,18 @@
+{
+  "probe": "QuartzCore/CALayer/opacity_parent_child",
+  "records": [
+    {
+      "key": "parent",
+      "kind": "value",
+      "value": 0.25
+    },
+    {
+      "key": "child",
+      "kind": "value",
+      "value": 1.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7f4fe46d6ea745f32bb233673aecc57b715d0e0da90374f2b3f5e2e64e31e807"
+}

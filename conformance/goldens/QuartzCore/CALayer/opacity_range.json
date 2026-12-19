@@ -1,0 +1,23 @@
+{
+  "probe": "QuartzCore/CALayer/opacity_range",
+  "records": [
+    {
+      "key": "stored-0",
+      "kind": "value",
+      "value": -0.5
+    },
+    {
+      "key": "stored-1",
+      "kind": "value",
+      "value": 1.5
+    },
+    {
+      "key": "stored-2",
+      "kind": "value",
+      "value": 0.1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4df41b38eab3b0f0804b99ea17d7ee3605734f702da071a9c6dbcdd0c24a9b11"
+}

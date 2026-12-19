@@ -1,0 +1,18 @@
+{
+  "probe": "QuartzCore/CALayer/borderWidth_precision",
+  "records": [
+    {
+      "key": "bits-0",
+      "kind": "value",
+      "value": [4591870180066957722]
+    },
+    {
+      "key": "bits-1",
+      "kind": "value",
+      "value": [4599676419421066581]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d0cb7018e0d9b7493b3d84285d223d050eee11f7204369c787f47fa5349b4e07"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "QuartzCore/CALayer/winter_branch_drop",
+  "records": [
+    {
+      "key": "order",
+      "kind": "value",
+      "value": [0, 1]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a1dd9bffa6774fbf2e48f394f0d4adf7eb97dd1bda355f64d115f5ecf67e413e"
+}
