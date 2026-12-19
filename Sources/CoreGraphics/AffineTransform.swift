@@ -210,9 +210,17 @@ extension CGRect {
 
     private static func transformedBounds(_ coordinates: [CGFloat]) -> (lower: CGFloat, upper: CGFloat) {
         let start = coordinates[0]
-        if coordinates.contains(where: { $0.isNaN }) {
-            return (start, start)
+        let adjacent1 = coordinates[1]
+        let adjacent2 = coordinates[2]
+        let opposite = coordinates[3]
+        var lower = start
+        var upper = start
+        if !adjacent1.isNaN && !adjacent2.isNaN {
+            lower = min(lower, min(adjacent1, adjacent2))
+            upper = max(upper, max(adjacent1, adjacent2))
         }
-        return (coordinates.min()!, coordinates.max()!)
+        if opposite < lower { lower = opposite }
+        if opposite > upper { upper = opposite }
+        return (lower, upper)
     }
 }

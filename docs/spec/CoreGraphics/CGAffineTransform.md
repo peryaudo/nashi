@@ -225,7 +225,7 @@ Components
   oracle probably reports their qualified names under `__C`; U3 decides. If it does, the probes
   that record those names stay unchanged and failing and are named in `docs/known-gaps.md`, as
   ADR-0248 decided for the geometry types.
-- All declarations are implemented on the target. The target judge printed 296/298 public probes passing, with the two reflected-name probes failing for the importer-module difference.
+- All declarations are implemented on the target. The target judge printed 297/299 public probes passing, with the two reflected-name probes failing for the importer-module difference.
 
 ## Probe coverage
 
@@ -402,17 +402,18 @@ computes shear before flipping the scale signs and shifting the rotation.
 - `rectangle_infinite_scale_at_origin` gives (NaN, 0, NaN, 20), and is
   not empty.
 
-The results support retaining the first transformed corner as the bound on
-an affected axis with NaN corner coordinates. Normal finite corner bounds
-are computed independently for the other axis. This also accounts for
-`rectangle_nan_source` and `rectangle_nan_transform`, whose first transformed
-corner has NaN coordinates on the affected axes.
+The mixed-corner results support computing the two adjacent corners as a
+pair on each axis, with the first corner as the initial bound. A NaN in
+either adjacent corner prevents the pair from updating that axis. This
+also accounts for `rectangle_nan_source` and `rectangle_nan_transform`,
+whose first transformed corner has NaN coordinates on the affected axes.
 
-## U15 single NaN corner awaiting oracle observation
+## U15 single NaN corner
 
 - `rectangle_single_nan_corner` applies (1, 1, -1, 1, 0, 0) to
-  (0, 0, infinity, infinity). The corner x coordinates are zero, positive
-  infinity, negative infinity and NaN. The probe records raw origin and
-  size and null, infinite and empty classification to distinguish retaining
-  the first corner from selectively retaining the infinite bounds when
-  exactly one transformed corner is NaN on that axis.
+  (0, 0, infinity, infinity). The oracle gives origin (-infinity, 0),
+  size (infinity, infinity), and false for null, infinite and empty.
+  The result retains the two opposite infinite x bounds from the adjacent
+  corners even though the diagonally opposite corner has NaN x.
+  This supports considering the opposite corner separately, ignoring it
+  when its coordinate cannot compare with the current bounds.
