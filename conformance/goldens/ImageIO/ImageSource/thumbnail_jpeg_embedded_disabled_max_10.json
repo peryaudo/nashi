@@ -1,0 +1,18 @@
+{
+  "probe": "ImageIO/ImageSource/thumbnail_jpeg_embedded_disabled_max_10",
+  "records": [
+    {
+      "key": "created",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "thumbnail",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c4ef1d255e17bd2a0f9f0521e178fd7a120f61d8c3c8c029a08b19d4ba7293aa"
+}

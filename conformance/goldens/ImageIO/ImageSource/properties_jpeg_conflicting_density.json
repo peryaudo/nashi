@@ -1,0 +1,44 @@
+{
+  "probe": "ImageIO/ImageSource/properties_jpeg_conflicting_density",
+  "records": [
+    {
+      "key": "created",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "container",
+      "kind": "value",
+      "value": {
+        "FileSize": 778
+      }
+    },
+    {
+      "key": "frame_0",
+      "kind": "value",
+      "value": {
+        "ColorModel": "RGB",
+        "DPIHeight": 96.0,
+        "DPIWidth": 144.0,
+        "Depth": 8,
+        "PixelHeight": 32,
+        "PixelWidth": 48,
+        "ProfileName": "sRGB IEC61966-2.1",
+        "{JFIF}": {
+          "DensityUnit": 1,
+          "JFIFVersion": [1, 0, 1],
+          "XDensity": 72,
+          "YDensity": 72
+        },
+        "{TIFF}": {
+          "ResolutionUnit": 2,
+          "XResolution": 144.0,
+          "YResolution": 96.0
+        }
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2b15eca8833bab423dc4c589166433b653abc59b996333d9f2e59d226f39605e"
+}

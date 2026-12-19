@@ -1,0 +1,48 @@
+{
+  "probe": "ImageIO/ImageSource/subsample_png_odd_8",
+  "records": [
+    {
+      "key": "created",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "image_layout",
+      "kind": "value",
+      "value": [5, 3, 8, 32, 20, 5, 5]
+    },
+    {
+      "key": "image_space",
+      "kind": "value",
+      "value": "kCGColorSpaceSRGB"
+    },
+    {
+      "key": "image_model",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "image_provider",
+      "kind": "value",
+      "value": [
+        [232, 21, 62, 255],
+        [18, 193, 95, 255],
+        [7, 73, 236, 255],
+        [248, 177, 20, 255]
+      ]
+    },
+    {
+      "key": "image_drawn",
+      "kind": "sample",
+      "value": [
+        [0.909804, 0.082353, 0.243137, 1.0],
+        [0.070588, 0.756863, 0.372549, 1.0],
+        [0.027451, 0.286275, 0.92549, 1.0],
+        [0.972549, 0.694118, 0.078431, 1.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b71a5b9e217890c4a3794ed1fde1005bc01175b5426c5c42e4194cf515a3d312"
+}
