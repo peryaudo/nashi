@@ -483,6 +483,22 @@ rasterization and edge quantization.
   the null rectangle to the current path leaves it empty. Every clip call
   leaves an empty current path.
 
+Unspecified, awaiting the oracle:
+
+- `clip_nonfinite_rectangles` compares `clip(to:)` with `addRect` followed
+  by `clip()` for nonfinite rectangles under the identity CTM. It replaces
+  each component of (20, 20, 24, 24) independently with NaN, positive infinity
+  and negative infinity. It also tries `CGRect.infinite`, an infinite width
+  starting at x = 72, and an infinite height starting at y = 72. Each case
+  starts with a fresh 64-by-64 context or a prior clip of (12, 12, 40, 40).
+  It records clip bounds and their null flag, path emptiness (before the
+  path clip and after either clip), and the exact RGBA bytes of a subsequent
+  full-bitmap fill. The samples include points on either side of the finite
+  extent of the input rectangle, points in the restricted clip, and points
+  outside it. These distinguish preserving the prior clip, emptying it,
+  and retaining the visible portion of an unbounded rectangle, including
+  when the unbounded extent begins beyond the bitmap.
+
 ### Additional public oracle answers
 
 - `gray_bitmap_format` records bits per component and pixel, explicit and automatic stride,
