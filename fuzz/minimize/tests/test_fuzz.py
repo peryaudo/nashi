@@ -69,6 +69,11 @@ if mode == "drop-outcome":
     outcomes.pop(cases[0]["id"])
 with open(output, "w") as f:
     json.dump({"fuzz": 1, "module": module, "source_sha256": "a" * 64, "batch": {"fuzz": 1, "module": module, "cases": cases}, "cases": outcomes}, f)
+    # Vary the JSON encoding size without changing any case or outcome.
+    if mode == "large-result":
+        f.write(" " * (18 * 1024 * len(cases)))
+    elif mode == "large-seed" and any(case["id"] == "s6" for case in cases):
+        f.write(" " * (16 * 1024 * 1024))
 '''
 
 ORACLE = r'''#!/usr/bin/env python3
@@ -436,6 +441,60 @@ class FuzzRun(SidesCase):
         self.mode("conform", "other-ids")
         with self.assertRaises(fuzzlib.Failed):
             self.run_seeds(0, 3)
+
+    def test_default_batch_retries_large_linux_results_with_the_same_cases_and_outcomes(self):
+        self.git_tree()
+        args = ["--seeds", "0", "999", "--work", self.work]
+        status, out, _ = self.command(fuzzlib.main_run, "Model", args, self.root)
+        self.assertEqual(status, fuzzlib.EXIT_DIFFS)
+        expected = json.loads(out)
+        self.assertEqual((expected["cases"], expected["same"], expected["diffs"]), (1000, 700, 300))
+        self.assertEqual([call[-3:] for call in self.lines("conform")], [["--seeds", "0", "1000"]])
+        ids = ["s%d" % seed for seed in range(1000)]
+        self.assertEqual([call["ids"] for call in self.lines("oracle")], [ids])
+        with open(os.path.join(self.work, "batch-0-1000.json")) as f:
+            expected_batch = json.load(f)
+        with open(os.path.join(self.work, "linux-0-1000.json")) as f:
+            expected_linux = json.load(f)
+        shutil.rmtree(self.work)
+
+        self.mode("conform", "large-result")
+        status, out, _ = self.command(fuzzlib.main_run, "Model", args, self.root)
+        self.assertEqual(status, fuzzlib.EXIT_DIFFS)
+        self.assertEqual(json.loads(out), expected)
+        self.assertEqual([call[-3:] for call in self.lines("conform")],
+                         [["--seeds", "0", "1000"], ["--seeds", "0", "1000"],
+                          ["--seeds", "0", "500"], ["--seeds", "500", "500"]])
+        self.assertEqual([call["ids"] for call in self.lines("oracle")], [ids, ids[:500], ids[500:]])
+        self.assertGreater(os.path.getsize(os.path.join(self.work, "linux-0-1000.json")), fuzzlib.MAX_FILE)
+        cases, outcomes = [], {}
+        for name in ("linux-0-500.json", "linux-500-500.json"):
+            self.assertLessEqual(os.path.getsize(os.path.join(self.work, name)), fuzzlib.MAX_FILE)
+            with open(os.path.join(self.work, name)) as f:
+                part = json.load(f)
+            cases.extend(part["batch"]["cases"])
+            outcomes.update(part["cases"])
+        self.assertEqual(cases, expected_linux["batch"]["cases"])
+        self.assertEqual(outcomes, expected_linux["cases"])
+        with open(os.path.join(self.work, "batch-0-1000.json")) as f:
+            self.assertEqual(json.load(f), expected_batch)
+        status, out, _ = self.command(fuzzlib.main_run, "Model", args, self.root)
+        self.assertEqual(status, fuzzlib.EXIT_DIFFS)
+        self.assertEqual(json.loads(out), expected)
+        self.assertEqual(len(self.lines("conform")), 4)
+        self.assertEqual(len(self.lines("oracle")), 3)
+
+    def test_single_seed_with_a_large_linux_result_fails_the_run_with_its_seed(self):
+        self.git_tree()
+        self.mode("conform", "large-seed")
+        status, out, err = self.command(fuzzlib.main_run, "Model",
+                                        ["--seeds", "6", "7", "--work", self.work], self.root)
+        self.assertEqual((status, out), (fuzzlib.EXIT_FAILED, ""))
+        self.assertIn("seed 6 (s6): the result of tools/conform --fuzz is larger than 16 MiB", err)
+        self.assertEqual([call[-3:] for call in self.lines("conform")],
+                         [["--seeds", "6", "2"], ["--seeds", "6", "1"]])
+        self.assertEqual(self.lines("oracle"), [])
+        self.assertFalse(os.path.exists(os.path.join(self.work, "batch-6-2.json")))
 
     def test_repair_rerun_rejudges_diff_batches_on_unchanged_tree(self):
         self.git_tree()

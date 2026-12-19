@@ -51,8 +51,16 @@ class Unusable(Exception):
     """An input that is not what README.md says it is."""
 
 
+class FileTooLarge(Unusable):
+    """A regular file exceeds the bounded reader's limit."""
+
+
 class Failed(Exception):
     """The machinery failed: no verdict on any case."""
+
+
+class LinuxResultTooLarge(Failed):
+    """A successful Linux run wrote more than the result reader can read."""
 
 
 class Unreachable(Exception):
@@ -104,7 +112,7 @@ def read_regular(path, what):
     except OSError as error:
         raise Unusable("%s cannot be read (%s)" % (what, type(error).__name__))
     if len(data) > MAX_FILE:
-        raise Unusable("%s is larger than 16 MiB" % what)
+        raise FileTooLarge("%s is larger than 16 MiB" % what)
     return data
 
 
@@ -253,6 +261,8 @@ class Sides:
             check_batch(result.get("batch"), self.module, "the batch tools/conform --fuzz ran")
             for identifier, outcome in result["cases"].items():
                 check_outcome(outcome, (OK,) + LINUX_ENDED, "the Linux outcome of %s" % identifier)
+        except FileTooLarge as error:
+            raise LinuxResultTooLarge(str(error))
         except Unusable as error:
             raise Failed(str(error))
         if set(result["cases"]) != {case["id"] for case in result["batch"]["cases"]}:
@@ -340,8 +350,18 @@ class Sides:
         return outcomes
 
     def both(self, name, cases=None, seeds=None):
-        """The findings of one batch, case by case."""
-        batch, linux = self.linux(name, cases, seeds)
+        """The findings of one batch, halving seed ranges whose Linux result is too large."""
+        try:
+            batch, linux = self.linux(name, cases, seeds)
+        except LinuxResultTooLarge as error:
+            if seeds is None:
+                raise
+            start, count = seeds
+            if count == 1:
+                raise Failed("seed %d (s%d): %s" % (start, start, error)) from error
+            half = count // 2
+            return (self.both("%d-%d" % (start, half), seeds=(start, half))
+                    + self.both("%d-%d" % (start + half, count - half), seeds=(start + half, count - half)))
         mac = self.simulator(batch["cases"])
         return judge(batch["cases"], linux, mac)
 

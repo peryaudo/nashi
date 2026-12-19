@@ -99,7 +99,10 @@ Runs the seeds first to last, both included. Seeds range from 0 to 2^62. The def
 size is 1000 cases (`--batch` for fewer).
 Each batch is generated and run on Linux by `tools/conform --fuzz <Module> --seeds`, written to
 `fuzz/<Module>/batches/<name>.json`, run in the simulator by `harness/oracle-request` with that
-path, and compared. It prints a summary:
+path, and compared. If the Linux result file exceeds 16 MiB, the range of seeds is halved and
+each half is run on both sides in order, recursively if needed. A single seed whose Linux result
+still exceeds the limit fails the run (status 4) with the seed named in the diagnostic. The
+findings of the parts are kept together under the original batch. It prints a summary:
 
 ```json
 {"module": "Combine", "seeds": [0, 9999], "cases": 10000, "same": 9998, "diffs": 1,
