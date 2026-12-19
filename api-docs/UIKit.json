@@ -8477,6 +8477,1599 @@
       "url": "https://developer.apple.com/documentation/uikit/uiview/animate(withduration:delay:usingspringwithdamping:initialspringvelocity:options:animations:completion:)",
       "area": "UIKit/UIView",
       "compileProbe": "UIKit/UIView/compile_UIView_animate_withDuration_delay_usingSpringWithDamping_initialSpringVelocity_options_animations_completion"
+    },
+    {
+      "name": "UIGraphicsRenderer",
+      "kind": "class",
+      "declaration": "class UIGraphicsRenderer",
+      "availability": {
+        "iOS": "10.0",
+        "iPadOS": "10.0",
+        "macCatalyst": "13.1",
+        "tvOS": "10.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uigraphicsrenderer",
+      "area": "UIKit/UIGraphicsImageRenderer",
+      "compileProbe": "UIKit/UIGraphicsImageRenderer/compile_type_UIGraphicsRenderer"
+    },
+    {
+      "name": "UIGraphicsRenderer:CVarArg",
+      "kind": "conformance",
+      "declaration": "extension UIGraphicsRenderer : CVarArg",
+      "availability": {
+        "iOS": "10.0",
+        "iPadOS": "10.0",
+        "macCatalyst": "13.1",
+        "tvOS": "10.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uigraphicsrenderer",
+      "area": "UIKit/UIGraphicsImageRenderer",
+      "compileProbe": "UIKit/UIGraphicsImageRenderer/compile_conformances_UIGraphicsRenderer"
+    },
+    {
+      "name": "UIGraphicsRenderer:CustomDebugStringConvertible",
+      "kind": "conformance",
+      "declaration": "extension UIGraphicsRenderer : CustomDebugStringConvertible",
+      "availability": {
+        "iOS": "10.0",
+        "iPadOS": "10.0",
+        "macCatalyst": "13.1",
+        "tvOS": "10.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uigraphicsrenderer",
+      "area": "UIKit/UIGraphicsImageRenderer",
+      "compileProbe": "UIKit/UIGraphicsImageRenderer/compile_conformances_UIGraphicsRenderer"
+    },
+    {
+      "name": "UIGraphicsRenderer:CustomStringConvertible",
+      "kind": "conformance",
+      "declaration": "extension UIGraphicsRenderer : CustomStringConvertible",
+      "availability": {
+        "iOS": "10.0",
+        "iPadOS": "10.0",
+        "macCatalyst": "13.1",
+        "tvOS": "10.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uigraphicsrenderer",
+      "area": "UIKit/UIGraphicsImageRenderer",
+      "compileProbe": "UIKit/UIGraphicsImageRenderer/compile_conformances_UIGraphicsRenderer"
+    },
+    {
+      "name": "UIGraphicsRenderer:Equatable",
+      "kind": "conformance",
+      "declaration": "extension UIGraphicsRenderer : Equatable",
+      "availability": {
+        "iOS": "10.0",
+        "iPadOS": "10.0",
+        "macCatalyst": "13.1",
+        "tvOS": "10.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uigraphicsrenderer",
+      "area": "UIKit/UIGraphicsImageRenderer",
+      "compileProbe": "UIKit/UIGraphicsImageRenderer/compile_conformances_UIGraphicsRenderer"
+    },
+    {
+      "name": "UIGraphicsRenderer:Hashable",
+      "kind": "conformance",
+      "declaration": "extension UIGraphicsRenderer : Hashable",
+      "availability": {
+        "iOS": "10.0",
+        "iPadOS": "10.0",
+        "macCatalyst": "13.1",
+        "tvOS": "10.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uigraphicsrenderer",
+      "area": "UIKit/UIGraphicsImageRenderer",
+      "compileProbe": "UIKit/UIGraphicsImageRenderer/compile_conformances_UIGraphicsRenderer"
+    },
+    {
+      "name": "UIGraphicsRenderer:NSObjectProtocol",
+      "kind": "conformance",
+      "declaration": "extension UIGraphicsRenderer : NSObjectProtocol",
+      "availability": {
+        "iOS": "10.0",
+        "iPadOS": "10.0",
+        "macCatalyst": "13.1",
+        "tvOS": "10.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uigraphicsrenderer",
+      "area": "UIKit/UIGraphicsImageRenderer",
+      "compileProbe": "UIKit/UIGraphicsImageRenderer/compile_conformances_UIGraphicsRenderer"
+    },
+    {
+      "name": "UIGraphicsRenderer.init(bounds:)",
+      "kind": "init",
+      "declaration": "convenience init(bounds: CGRect)",
+      "availability": {
+        "iOS": "10.0",
+        "iPadOS": "10.0",
+        "macCatalyst": "13.1",
+        "tvOS": "10.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uigraphicsrenderer/init(bounds:)",
+      "area": "UIKit/UIGraphicsImageRenderer",
+      "compileProbe": "UIKit/UIGraphicsImageRenderer/compile_UIGraphicsRenderer_init_bounds"
+    },
+    {
+      "name": "UIGraphicsRenderer.init(bounds:format:)",
+      "kind": "init",
+      "declaration": "init(bounds: CGRect, format: UIGraphicsRendererFormat)",
+      "availability": {
+        "iOS": "10.0",
+        "iPadOS": "10.0",
+        "macCatalyst": "13.1",
+        "tvOS": "10.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uigraphicsrenderer/init(bounds:format:)",
+      "area": "UIKit/UIGraphicsImageRenderer",
+      "compileProbe": "UIKit/UIGraphicsImageRenderer/compile_UIGraphicsRenderer_init_bounds_format"
+    },
+    {
+      "name": "UIGraphicsRenderer.allowsImageOutput",
+      "kind": "property",
+      "declaration": "var allowsImageOutput: Bool { get }",
+      "availability": {
+        "iOS": "10.0",
+        "iPadOS": "10.0",
+        "macCatalyst": "13.1",
+        "tvOS": "10.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uigraphicsrenderer/allowsimageoutput",
+      "area": "UIKit/UIGraphicsImageRenderer",
+      "compileProbe": "UIKit/UIGraphicsImageRenderer/compile_UIGraphicsRenderer_allowsImageOutput"
+    },
+    {
+      "name": "UIGraphicsRenderer.format",
+      "kind": "property",
+      "declaration": "var format: UIGraphicsRendererFormat { get }",
+      "availability": {
+        "iOS": "10.0",
+        "iPadOS": "10.0",
+        "macCatalyst": "13.1",
+        "tvOS": "10.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uigraphicsrenderer/format",
+      "area": "UIKit/UIGraphicsImageRenderer",
+      "compileProbe": "UIKit/UIGraphicsImageRenderer/compile_UIGraphicsRenderer_format"
+    },
+    {
+      "name": "UIGraphicsRenderer.runDrawingActions(_:completionActions:)",
+      "kind": "method",
+      "declaration": "func runDrawingActions(_ drawingActions: (UIGraphicsRendererContext) -> Void, completionActions: ((UIGraphicsRendererContext) -> Void)? = nil) throws",
+      "availability": {
+        "iOS": "10.0",
+        "iPadOS": "10.0",
+        "macCatalyst": "13.1",
+        "tvOS": "10.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uigraphicsrenderer/rundrawingactions(_:completionactions:)",
+      "area": "UIKit/UIGraphicsImageRenderer",
+      "compileProbe": "UIKit/UIGraphicsImageRenderer/compile_UIGraphicsRenderer_runDrawingActions"
+    },
+    {
+      "name": "UIGraphicsRenderer.context(with:)",
+      "kind": "method",
+      "declaration": "class func context(with format: UIGraphicsRendererFormat) -> CGContext?",
+      "availability": {
+        "iOS": "10.0",
+        "iPadOS": "10.0",
+        "macCatalyst": "13.1",
+        "tvOS": "10.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uigraphicsrenderer/context(with:)",
+      "area": "UIKit/UIGraphicsImageRenderer",
+      "compileProbe": "UIKit/UIGraphicsImageRenderer/compile_UIGraphicsRenderer_context"
+    },
+    {
+      "name": "UIGraphicsRenderer.prepare(_:with:)",
+      "kind": "method",
+      "declaration": "class func prepare(_ context: CGContext, with rendererContext: UIGraphicsRendererContext)",
+      "availability": {
+        "iOS": "10.0",
+        "iPadOS": "10.0",
+        "macCatalyst": "13.1",
+        "tvOS": "10.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uigraphicsrenderer/prepare(_:with:)",
+      "area": "UIKit/UIGraphicsImageRenderer",
+      "compileProbe": "UIKit/UIGraphicsImageRenderer/compile_UIGraphicsRenderer_prepare"
+    },
+    {
+      "name": "UIGraphicsRenderer.rendererContextClass()",
+      "kind": "method",
+      "declaration": "class func rendererContextClass() -> AnyClass",
+      "availability": {
+        "iOS": "10.0",
+        "iPadOS": "10.0",
+        "macCatalyst": "13.1",
+        "tvOS": "10.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uigraphicsrenderer/renderercontextclass()",
+      "area": "UIKit/UIGraphicsImageRenderer",
+      "compileProbe": "UIKit/UIGraphicsImageRenderer/compile_UIGraphicsRenderer_rendererContextClass"
+    },
+    {
+      "name": "UIGraphicsRendererFormat",
+      "kind": "class",
+      "declaration": "class UIGraphicsRendererFormat",
+      "availability": {
+        "iOS": "10.0",
+        "iPadOS": "10.0",
+        "macCatalyst": "13.1",
+        "tvOS": "10.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uigraphicsrendererformat",
+      "area": "UIKit/UIGraphicsImageRenderer",
+      "compileProbe": "UIKit/UIGraphicsImageRenderer/compile_type_UIGraphicsRendererFormat"
+    },
+    {
+      "name": "UIGraphicsRendererFormat:CVarArg",
+      "kind": "conformance",
+      "declaration": "extension UIGraphicsRendererFormat : CVarArg",
+      "availability": {
+        "iOS": "10.0",
+        "iPadOS": "10.0",
+        "macCatalyst": "13.1",
+        "tvOS": "10.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uigraphicsrendererformat",
+      "area": "UIKit/UIGraphicsImageRenderer",
+      "compileProbe": "UIKit/UIGraphicsImageRenderer/compile_conformances_UIGraphicsRendererFormat"
+    },
+    {
+      "name": "UIGraphicsRendererFormat:CustomDebugStringConvertible",
+      "kind": "conformance",
+      "declaration": "extension UIGraphicsRendererFormat : CustomDebugStringConvertible",
+      "availability": {
+        "iOS": "10.0",
+        "iPadOS": "10.0",
+        "macCatalyst": "13.1",
+        "tvOS": "10.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uigraphicsrendererformat",
+      "area": "UIKit/UIGraphicsImageRenderer",
+      "compileProbe": "UIKit/UIGraphicsImageRenderer/compile_conformances_UIGraphicsRendererFormat"
+    },
+    {
+      "name": "UIGraphicsRendererFormat:CustomStringConvertible",
+      "kind": "conformance",
+      "declaration": "extension UIGraphicsRendererFormat : CustomStringConvertible",
+      "availability": {
+        "iOS": "10.0",
+        "iPadOS": "10.0",
+        "macCatalyst": "13.1",
+        "tvOS": "10.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uigraphicsrendererformat",
+      "area": "UIKit/UIGraphicsImageRenderer",
+      "compileProbe": "UIKit/UIGraphicsImageRenderer/compile_conformances_UIGraphicsRendererFormat"
+    },
+    {
+      "name": "UIGraphicsRendererFormat:Equatable",
+      "kind": "conformance",
+      "declaration": "extension UIGraphicsRendererFormat : Equatable",
+      "availability": {
+        "iOS": "10.0",
+        "iPadOS": "10.0",
+        "macCatalyst": "13.1",
+        "tvOS": "10.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uigraphicsrendererformat",
+      "area": "UIKit/UIGraphicsImageRenderer",
+      "compileProbe": "UIKit/UIGraphicsImageRenderer/compile_conformances_UIGraphicsRendererFormat"
+    },
+    {
+      "name": "UIGraphicsRendererFormat:Hashable",
+      "kind": "conformance",
+      "declaration": "extension UIGraphicsRendererFormat : Hashable",
+      "availability": {
+        "iOS": "10.0",
+        "iPadOS": "10.0",
+        "macCatalyst": "13.1",
+        "tvOS": "10.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uigraphicsrendererformat",
+      "area": "UIKit/UIGraphicsImageRenderer",
+      "compileProbe": "UIKit/UIGraphicsImageRenderer/compile_conformances_UIGraphicsRendererFormat"
+    },
+    {
+      "name": "UIGraphicsRendererFormat:NSCopying",
+      "kind": "conformance",
+      "declaration": "extension UIGraphicsRendererFormat : NSCopying",
+      "availability": {
+        "iOS": "10.0",
+        "iPadOS": "10.0",
+        "macCatalyst": "13.1",
+        "tvOS": "10.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uigraphicsrendererformat",
+      "area": "UIKit/UIGraphicsImageRenderer",
+      "compileProbe": "UIKit/UIGraphicsImageRenderer/compile_conformances_UIGraphicsRendererFormat"
+    },
+    {
+      "name": "UIGraphicsRendererFormat:NSObjectProtocol",
+      "kind": "conformance",
+      "declaration": "extension UIGraphicsRendererFormat : NSObjectProtocol",
+      "availability": {
+        "iOS": "10.0",
+        "iPadOS": "10.0",
+        "macCatalyst": "13.1",
+        "tvOS": "10.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uigraphicsrendererformat",
+      "area": "UIKit/UIGraphicsImageRenderer",
+      "compileProbe": "UIKit/UIGraphicsImageRenderer/compile_conformances_UIGraphicsRendererFormat"
+    },
+    {
+      "name": "UIGraphicsRendererFormat.default()",
+      "kind": "method",
+      "declaration": "class func `default`() -> Self",
+      "availability": {
+        "iOS": "10.0",
+        "iPadOS": "10.0",
+        "macCatalyst": "13.1",
+        "tvOS": "10.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uigraphicsrendererformat/default()",
+      "area": "UIKit/UIGraphicsImageRenderer",
+      "compileProbe": "UIKit/UIGraphicsImageRenderer/compile_UIGraphicsRendererFormat_default"
+    },
+    {
+      "name": "UIGraphicsRendererFormat.preferred()",
+      "kind": "method",
+      "declaration": "class func preferred() -> Self",
+      "availability": {
+        "iOS": "11.0",
+        "iPadOS": "11.0",
+        "macCatalyst": "13.1",
+        "tvOS": "11.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uigraphicsrendererformat/preferred()",
+      "area": "UIKit/UIGraphicsImageRenderer",
+      "compileProbe": "UIKit/UIGraphicsImageRenderer/compile_UIGraphicsRendererFormat_preferred"
+    },
+    {
+      "name": "UIGraphicsRendererFormat.bounds",
+      "kind": "property",
+      "declaration": "var bounds: CGRect { get }",
+      "availability": {
+        "iOS": "10.0",
+        "iPadOS": "10.0",
+        "macCatalyst": "13.1",
+        "tvOS": "10.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uigraphicsrendererformat/bounds",
+      "area": "UIKit/UIGraphicsImageRenderer",
+      "compileProbe": "UIKit/UIGraphicsImageRenderer/compile_UIGraphicsRendererFormat_bounds"
+    },
+    {
+      "name": "UIGraphicsRendererContext",
+      "kind": "class",
+      "declaration": "class UIGraphicsRendererContext",
+      "availability": {
+        "iOS": "10.0",
+        "iPadOS": "10.0",
+        "macCatalyst": "13.1",
+        "tvOS": "10.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uigraphicsrenderercontext",
+      "area": "UIKit/UIGraphicsImageRenderer",
+      "compileProbe": "UIKit/UIGraphicsImageRenderer/compile_type_UIGraphicsRendererContext"
+    },
+    {
+      "name": "UIGraphicsRendererContext:CVarArg",
+      "kind": "conformance",
+      "declaration": "extension UIGraphicsRendererContext : CVarArg",
+      "availability": {
+        "iOS": "10.0",
+        "iPadOS": "10.0",
+        "macCatalyst": "13.1",
+        "tvOS": "10.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uigraphicsrenderercontext",
+      "area": "UIKit/UIGraphicsImageRenderer",
+      "compileProbe": "UIKit/UIGraphicsImageRenderer/compile_conformances_UIGraphicsRendererContext"
+    },
+    {
+      "name": "UIGraphicsRendererContext:CustomDebugStringConvertible",
+      "kind": "conformance",
+      "declaration": "extension UIGraphicsRendererContext : CustomDebugStringConvertible",
+      "availability": {
+        "iOS": "10.0",
+        "iPadOS": "10.0",
+        "macCatalyst": "13.1",
+        "tvOS": "10.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uigraphicsrenderercontext",
+      "area": "UIKit/UIGraphicsImageRenderer",
+      "compileProbe": "UIKit/UIGraphicsImageRenderer/compile_conformances_UIGraphicsRendererContext"
+    },
+    {
+      "name": "UIGraphicsRendererContext:CustomStringConvertible",
+      "kind": "conformance",
+      "declaration": "extension UIGraphicsRendererContext : CustomStringConvertible",
+      "availability": {
+        "iOS": "10.0",
+        "iPadOS": "10.0",
+        "macCatalyst": "13.1",
+        "tvOS": "10.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uigraphicsrenderercontext",
+      "area": "UIKit/UIGraphicsImageRenderer",
+      "compileProbe": "UIKit/UIGraphicsImageRenderer/compile_conformances_UIGraphicsRendererContext"
+    },
+    {
+      "name": "UIGraphicsRendererContext:Equatable",
+      "kind": "conformance",
+      "declaration": "extension UIGraphicsRendererContext : Equatable",
+      "availability": {
+        "iOS": "10.0",
+        "iPadOS": "10.0",
+        "macCatalyst": "13.1",
+        "tvOS": "10.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uigraphicsrenderercontext",
+      "area": "UIKit/UIGraphicsImageRenderer",
+      "compileProbe": "UIKit/UIGraphicsImageRenderer/compile_conformances_UIGraphicsRendererContext"
+    },
+    {
+      "name": "UIGraphicsRendererContext:Hashable",
+      "kind": "conformance",
+      "declaration": "extension UIGraphicsRendererContext : Hashable",
+      "availability": {
+        "iOS": "10.0",
+        "iPadOS": "10.0",
+        "macCatalyst": "13.1",
+        "tvOS": "10.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uigraphicsrenderercontext",
+      "area": "UIKit/UIGraphicsImageRenderer",
+      "compileProbe": "UIKit/UIGraphicsImageRenderer/compile_conformances_UIGraphicsRendererContext"
+    },
+    {
+      "name": "UIGraphicsRendererContext:NSObjectProtocol",
+      "kind": "conformance",
+      "declaration": "extension UIGraphicsRendererContext : NSObjectProtocol",
+      "availability": {
+        "iOS": "10.0",
+        "iPadOS": "10.0",
+        "macCatalyst": "13.1",
+        "tvOS": "10.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uigraphicsrenderercontext",
+      "area": "UIKit/UIGraphicsImageRenderer",
+      "compileProbe": "UIKit/UIGraphicsImageRenderer/compile_conformances_UIGraphicsRendererContext"
+    },
+    {
+      "name": "UIGraphicsRendererContext.cgContext",
+      "kind": "property",
+      "declaration": "var cgContext: CGContext { get }",
+      "availability": {
+        "iOS": "10.0",
+        "iPadOS": "10.0",
+        "macCatalyst": "13.1",
+        "tvOS": "10.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uigraphicsrenderercontext/cgcontext",
+      "area": "UIKit/UIGraphicsImageRenderer",
+      "compileProbe": "UIKit/UIGraphicsImageRenderer/compile_UIGraphicsRendererContext_cgContext"
+    },
+    {
+      "name": "UIGraphicsRendererContext.format",
+      "kind": "property",
+      "declaration": "var format: UIGraphicsRendererFormat { get }",
+      "availability": {
+        "iOS": "10.0",
+        "iPadOS": "10.0",
+        "macCatalyst": "13.1",
+        "tvOS": "10.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uigraphicsrenderercontext/format",
+      "area": "UIKit/UIGraphicsImageRenderer",
+      "compileProbe": "UIKit/UIGraphicsImageRenderer/compile_UIGraphicsRendererContext_format"
+    },
+    {
+      "name": "UIGraphicsRendererContext.fill(_:)",
+      "kind": "method",
+      "declaration": "func fill(_ rect: CGRect)",
+      "availability": {
+        "iOS": "10.0",
+        "iPadOS": "10.0",
+        "macCatalyst": "13.1",
+        "tvOS": "10.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uigraphicsrenderercontext/fill(_:)",
+      "area": "UIKit/UIGraphicsImageRenderer",
+      "compileProbe": "UIKit/UIGraphicsImageRenderer/compile_UIGraphicsRendererContext_fill"
+    },
+    {
+      "name": "UIGraphicsRendererContext.fill(_:blendMode:)",
+      "kind": "method",
+      "declaration": "func fill(_ rect: CGRect, blendMode: CGBlendMode)",
+      "availability": {
+        "iOS": "10.0",
+        "iPadOS": "10.0",
+        "macCatalyst": "13.1",
+        "tvOS": "10.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uigraphicsrenderercontext/fill(_:blendmode:)",
+      "area": "UIKit/UIGraphicsImageRenderer",
+      "compileProbe": "UIKit/UIGraphicsImageRenderer/compile_UIGraphicsRendererContext_fill_blendMode"
+    },
+    {
+      "name": "UIGraphicsRendererContext.stroke(_:)",
+      "kind": "method",
+      "declaration": "func stroke(_ rect: CGRect)",
+      "availability": {
+        "iOS": "10.0",
+        "iPadOS": "10.0",
+        "macCatalyst": "13.1",
+        "tvOS": "10.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uigraphicsrenderercontext/stroke(_:)",
+      "area": "UIKit/UIGraphicsImageRenderer",
+      "compileProbe": "UIKit/UIGraphicsImageRenderer/compile_UIGraphicsRendererContext_stroke"
+    },
+    {
+      "name": "UIGraphicsRendererContext.stroke(_:blendMode:)",
+      "kind": "method",
+      "declaration": "func stroke(_ rect: CGRect, blendMode: CGBlendMode)",
+      "availability": {
+        "iOS": "10.0",
+        "iPadOS": "10.0",
+        "macCatalyst": "13.1",
+        "tvOS": "10.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uigraphicsrenderercontext/stroke(_:blendmode:)",
+      "area": "UIKit/UIGraphicsImageRenderer",
+      "compileProbe": "UIKit/UIGraphicsImageRenderer/compile_UIGraphicsRendererContext_stroke_blendMode"
+    },
+    {
+      "name": "UIGraphicsRendererContext.clip(to:)",
+      "kind": "method",
+      "declaration": "func clip(to rect: CGRect)",
+      "availability": {
+        "iOS": "10.0",
+        "iPadOS": "10.0",
+        "macCatalyst": "13.1",
+        "tvOS": "10.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uigraphicsrenderercontext/clip(to:)",
+      "area": "UIKit/UIGraphicsImageRenderer",
+      "compileProbe": "UIKit/UIGraphicsImageRenderer/compile_UIGraphicsRendererContext_clip"
+    },
+    {
+      "name": "UIGraphicsImageRenderer",
+      "kind": "class",
+      "declaration": "class UIGraphicsImageRenderer",
+      "availability": {
+        "iOS": "10.0",
+        "iPadOS": "10.0",
+        "macCatalyst": "13.1",
+        "tvOS": "10.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uigraphicsimagerenderer",
+      "area": "UIKit/UIGraphicsImageRenderer",
+      "compileProbe": "UIKit/UIGraphicsImageRenderer/compile_type_UIGraphicsImageRenderer"
+    },
+    {
+      "name": "UIGraphicsImageRenderer:CVarArg",
+      "kind": "conformance",
+      "declaration": "extension UIGraphicsImageRenderer : CVarArg",
+      "availability": {
+        "iOS": "10.0",
+        "iPadOS": "10.0",
+        "macCatalyst": "13.1",
+        "tvOS": "10.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uigraphicsimagerenderer",
+      "area": "UIKit/UIGraphicsImageRenderer",
+      "compileProbe": "UIKit/UIGraphicsImageRenderer/compile_conformances_UIGraphicsImageRenderer"
+    },
+    {
+      "name": "UIGraphicsImageRenderer:CustomDebugStringConvertible",
+      "kind": "conformance",
+      "declaration": "extension UIGraphicsImageRenderer : CustomDebugStringConvertible",
+      "availability": {
+        "iOS": "10.0",
+        "iPadOS": "10.0",
+        "macCatalyst": "13.1",
+        "tvOS": "10.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uigraphicsimagerenderer",
+      "area": "UIKit/UIGraphicsImageRenderer",
+      "compileProbe": "UIKit/UIGraphicsImageRenderer/compile_conformances_UIGraphicsImageRenderer"
+    },
+    {
+      "name": "UIGraphicsImageRenderer:CustomStringConvertible",
+      "kind": "conformance",
+      "declaration": "extension UIGraphicsImageRenderer : CustomStringConvertible",
+      "availability": {
+        "iOS": "10.0",
+        "iPadOS": "10.0",
+        "macCatalyst": "13.1",
+        "tvOS": "10.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uigraphicsimagerenderer",
+      "area": "UIKit/UIGraphicsImageRenderer",
+      "compileProbe": "UIKit/UIGraphicsImageRenderer/compile_conformances_UIGraphicsImageRenderer"
+    },
+    {
+      "name": "UIGraphicsImageRenderer:Equatable",
+      "kind": "conformance",
+      "declaration": "extension UIGraphicsImageRenderer : Equatable",
+      "availability": {
+        "iOS": "10.0",
+        "iPadOS": "10.0",
+        "macCatalyst": "13.1",
+        "tvOS": "10.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uigraphicsimagerenderer",
+      "area": "UIKit/UIGraphicsImageRenderer",
+      "compileProbe": "UIKit/UIGraphicsImageRenderer/compile_conformances_UIGraphicsImageRenderer"
+    },
+    {
+      "name": "UIGraphicsImageRenderer:Hashable",
+      "kind": "conformance",
+      "declaration": "extension UIGraphicsImageRenderer : Hashable",
+      "availability": {
+        "iOS": "10.0",
+        "iPadOS": "10.0",
+        "macCatalyst": "13.1",
+        "tvOS": "10.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uigraphicsimagerenderer",
+      "area": "UIKit/UIGraphicsImageRenderer",
+      "compileProbe": "UIKit/UIGraphicsImageRenderer/compile_conformances_UIGraphicsImageRenderer"
+    },
+    {
+      "name": "UIGraphicsImageRenderer:NSObjectProtocol",
+      "kind": "conformance",
+      "declaration": "extension UIGraphicsImageRenderer : NSObjectProtocol",
+      "availability": {
+        "iOS": "10.0",
+        "iPadOS": "10.0",
+        "macCatalyst": "13.1",
+        "tvOS": "10.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uigraphicsimagerenderer",
+      "area": "UIKit/UIGraphicsImageRenderer",
+      "compileProbe": "UIKit/UIGraphicsImageRenderer/compile_conformances_UIGraphicsImageRenderer"
+    },
+    {
+      "name": "UIGraphicsImageRenderer:Sendable",
+      "kind": "conformance",
+      "declaration": "extension UIGraphicsImageRenderer : Sendable",
+      "availability": {
+        "iOS": "10.0",
+        "iPadOS": "10.0",
+        "macCatalyst": "13.1",
+        "tvOS": "10.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uigraphicsimagerenderer",
+      "area": "UIKit/UIGraphicsImageRenderer",
+      "compileProbe": "UIKit/UIGraphicsImageRenderer/compile_conforms_UIGraphicsImageRenderer_Sendable"
+    },
+    {
+      "name": "UIGraphicsImageRenderer.init(size:)",
+      "kind": "init",
+      "declaration": "convenience init(size: CGSize)",
+      "availability": {
+        "iOS": "10.0",
+        "iPadOS": "10.0",
+        "macCatalyst": "13.1",
+        "tvOS": "10.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uigraphicsimagerenderer/init(size:)",
+      "area": "UIKit/UIGraphicsImageRenderer",
+      "compileProbe": "UIKit/UIGraphicsImageRenderer/compile_UIGraphicsImageRenderer_init_size"
+    },
+    {
+      "name": "UIGraphicsImageRenderer.init(size:format:)",
+      "kind": "init",
+      "declaration": "init(size: CGSize, format: UIGraphicsImageRendererFormat)",
+      "availability": {
+        "iOS": "10.0",
+        "iPadOS": "10.0",
+        "macCatalyst": "13.1",
+        "tvOS": "10.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uigraphicsimagerenderer/init(size:format:)",
+      "area": "UIKit/UIGraphicsImageRenderer",
+      "compileProbe": "UIKit/UIGraphicsImageRenderer/compile_UIGraphicsImageRenderer_init_size_format"
+    },
+    {
+      "name": "UIGraphicsImageRenderer.init(bounds:format:)",
+      "kind": "init",
+      "declaration": "init(bounds: CGRect, format: UIGraphicsImageRendererFormat)",
+      "availability": {
+        "iOS": "10.0",
+        "iPadOS": "10.0",
+        "macCatalyst": "13.1",
+        "tvOS": "10.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uigraphicsimagerenderer/init(bounds:format:)",
+      "area": "UIKit/UIGraphicsImageRenderer",
+      "compileProbe": "UIKit/UIGraphicsImageRenderer/compile_UIGraphicsImageRenderer_init_bounds_format"
+    },
+    {
+      "name": "UIGraphicsImageRenderer.DrawingActions",
+      "kind": "typealias",
+      "declaration": "typealias DrawingActions = (UIGraphicsImageRendererContext) -> Void",
+      "availability": {
+        "iOS": "10.0",
+        "iPadOS": "10.0",
+        "macCatalyst": "13.1",
+        "tvOS": "10.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uigraphicsimagerenderer/drawingactions",
+      "area": "UIKit/UIGraphicsImageRenderer",
+      "compileProbe": "UIKit/UIGraphicsImageRenderer/compile_UIGraphicsImageRenderer_DrawingActions"
+    },
+    {
+      "name": "UIGraphicsImageRenderer.image(actions:)",
+      "kind": "method",
+      "declaration": "func image(actions: (UIGraphicsImageRendererContext) -> Void) -> UIImage",
+      "availability": {
+        "iOS": "10.0",
+        "iPadOS": "10.0",
+        "macCatalyst": "13.1",
+        "tvOS": "10.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uigraphicsimagerenderer/image(actions:)",
+      "area": "UIKit/UIGraphicsImageRenderer",
+      "compileProbe": "UIKit/UIGraphicsImageRenderer/compile_UIGraphicsImageRenderer_image"
+    },
+    {
+      "name": "UIGraphicsImageRenderer.pngData(actions:)",
+      "kind": "method",
+      "declaration": "func pngData(actions: (UIGraphicsImageRendererContext) -> Void) -> Data",
+      "availability": {
+        "iOS": "10.0",
+        "iPadOS": "10.0",
+        "macCatalyst": "13.1",
+        "tvOS": "10.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uigraphicsimagerenderer/pngdata(actions:)",
+      "area": "UIKit/UIGraphicsImageRenderer",
+      "compileProbe": "UIKit/UIGraphicsImageRenderer/compile_UIGraphicsImageRenderer_pngData"
+    },
+    {
+      "name": "UIGraphicsImageRenderer.jpegData(withCompressionQuality:actions:)",
+      "kind": "method",
+      "declaration": "func jpegData(withCompressionQuality compressionQuality: CGFloat, actions: (UIGraphicsImageRendererContext) -> Void) -> Data",
+      "availability": {
+        "iOS": "10.0",
+        "iPadOS": "10.0",
+        "macCatalyst": "13.1",
+        "tvOS": "10.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uigraphicsimagerenderer/jpegdata(withcompressionquality:actions:)",
+      "area": "UIKit/UIGraphicsImageRenderer",
+      "compileProbe": "UIKit/UIGraphicsImageRenderer/compile_UIGraphicsImageRenderer_jpegData"
+    },
+    {
+      "name": "UIGraphicsImageRendererFormat",
+      "kind": "class",
+      "declaration": "class UIGraphicsImageRendererFormat",
+      "availability": {
+        "iOS": "10.0",
+        "iPadOS": "10.0",
+        "macCatalyst": "13.1",
+        "tvOS": "10.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uigraphicsimagerendererformat",
+      "area": "UIKit/UIGraphicsImageRenderer",
+      "compileProbe": "UIKit/UIGraphicsImageRenderer/compile_type_UIGraphicsImageRendererFormat"
+    },
+    {
+      "name": "UIGraphicsImageRendererFormat:CVarArg",
+      "kind": "conformance",
+      "declaration": "extension UIGraphicsImageRendererFormat : CVarArg",
+      "availability": {
+        "iOS": "10.0",
+        "iPadOS": "10.0",
+        "macCatalyst": "13.1",
+        "tvOS": "10.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uigraphicsimagerendererformat",
+      "area": "UIKit/UIGraphicsImageRenderer",
+      "compileProbe": "UIKit/UIGraphicsImageRenderer/compile_conformances_UIGraphicsImageRendererFormat"
+    },
+    {
+      "name": "UIGraphicsImageRendererFormat:CustomDebugStringConvertible",
+      "kind": "conformance",
+      "declaration": "extension UIGraphicsImageRendererFormat : CustomDebugStringConvertible",
+      "availability": {
+        "iOS": "10.0",
+        "iPadOS": "10.0",
+        "macCatalyst": "13.1",
+        "tvOS": "10.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uigraphicsimagerendererformat",
+      "area": "UIKit/UIGraphicsImageRenderer",
+      "compileProbe": "UIKit/UIGraphicsImageRenderer/compile_conformances_UIGraphicsImageRendererFormat"
+    },
+    {
+      "name": "UIGraphicsImageRendererFormat:CustomStringConvertible",
+      "kind": "conformance",
+      "declaration": "extension UIGraphicsImageRendererFormat : CustomStringConvertible",
+      "availability": {
+        "iOS": "10.0",
+        "iPadOS": "10.0",
+        "macCatalyst": "13.1",
+        "tvOS": "10.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uigraphicsimagerendererformat",
+      "area": "UIKit/UIGraphicsImageRenderer",
+      "compileProbe": "UIKit/UIGraphicsImageRenderer/compile_conformances_UIGraphicsImageRendererFormat"
+    },
+    {
+      "name": "UIGraphicsImageRendererFormat:Equatable",
+      "kind": "conformance",
+      "declaration": "extension UIGraphicsImageRendererFormat : Equatable",
+      "availability": {
+        "iOS": "10.0",
+        "iPadOS": "10.0",
+        "macCatalyst": "13.1",
+        "tvOS": "10.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uigraphicsimagerendererformat",
+      "area": "UIKit/UIGraphicsImageRenderer",
+      "compileProbe": "UIKit/UIGraphicsImageRenderer/compile_conformances_UIGraphicsImageRendererFormat"
+    },
+    {
+      "name": "UIGraphicsImageRendererFormat:Hashable",
+      "kind": "conformance",
+      "declaration": "extension UIGraphicsImageRendererFormat : Hashable",
+      "availability": {
+        "iOS": "10.0",
+        "iPadOS": "10.0",
+        "macCatalyst": "13.1",
+        "tvOS": "10.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uigraphicsimagerendererformat",
+      "area": "UIKit/UIGraphicsImageRenderer",
+      "compileProbe": "UIKit/UIGraphicsImageRenderer/compile_conformances_UIGraphicsImageRendererFormat"
+    },
+    {
+      "name": "UIGraphicsImageRendererFormat:NSCopying",
+      "kind": "conformance",
+      "declaration": "extension UIGraphicsImageRendererFormat : NSCopying",
+      "availability": {
+        "iOS": "10.0",
+        "iPadOS": "10.0",
+        "macCatalyst": "13.1",
+        "tvOS": "10.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uigraphicsimagerendererformat",
+      "area": "UIKit/UIGraphicsImageRenderer",
+      "compileProbe": "UIKit/UIGraphicsImageRenderer/compile_conformances_UIGraphicsImageRendererFormat"
+    },
+    {
+      "name": "UIGraphicsImageRendererFormat:NSObjectProtocol",
+      "kind": "conformance",
+      "declaration": "extension UIGraphicsImageRendererFormat : NSObjectProtocol",
+      "availability": {
+        "iOS": "10.0",
+        "iPadOS": "10.0",
+        "macCatalyst": "13.1",
+        "tvOS": "10.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uigraphicsimagerendererformat",
+      "area": "UIKit/UIGraphicsImageRenderer",
+      "compileProbe": "UIKit/UIGraphicsImageRenderer/compile_conformances_UIGraphicsImageRendererFormat"
+    },
+    {
+      "name": "UIGraphicsImageRendererFormat:Sendable",
+      "kind": "conformance",
+      "declaration": "extension UIGraphicsImageRendererFormat : Sendable",
+      "availability": {
+        "iOS": "10.0",
+        "iPadOS": "10.0",
+        "macCatalyst": "13.1",
+        "tvOS": "10.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uigraphicsimagerendererformat",
+      "area": "UIKit/UIGraphicsImageRenderer",
+      "compileProbe": "UIKit/UIGraphicsImageRenderer/compile_conforms_UIGraphicsImageRendererFormat_Sendable"
+    },
+    {
+      "name": "UIGraphicsImageRendererFormat.init(for:)",
+      "kind": "init",
+      "declaration": "convenience init(for traitCollection: UITraitCollection)",
+      "availability": {
+        "iOS": "11.0",
+        "iPadOS": "11.0",
+        "macCatalyst": "13.1",
+        "tvOS": "11.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uigraphicsimagerendererformat/init(for:)",
+      "area": "UIKit/UIGraphicsImageRenderer",
+      "compileProbe": "UIKit/UIGraphicsImageRenderer/compile_UIGraphicsImageRendererFormat_init_for"
+    },
+    {
+      "name": "UIGraphicsImageRendererFormat.scale",
+      "kind": "property",
+      "declaration": "var scale: CGFloat { get set }",
+      "availability": {
+        "iOS": "10.0",
+        "iPadOS": "10.0",
+        "macCatalyst": "13.1",
+        "tvOS": "10.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uigraphicsimagerendererformat/scale",
+      "area": "UIKit/UIGraphicsImageRenderer",
+      "compileProbe": "UIKit/UIGraphicsImageRenderer/compile_UIGraphicsImageRendererFormat_scale"
+    },
+    {
+      "name": "UIGraphicsImageRendererFormat.opaque",
+      "kind": "property",
+      "declaration": "var opaque: Bool { get set }",
+      "availability": {
+        "iOS": "10.0",
+        "iPadOS": "10.0",
+        "macCatalyst": "13.1",
+        "tvOS": "10.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uigraphicsimagerendererformat/opaque",
+      "area": "UIKit/UIGraphicsImageRenderer",
+      "compileProbe": "UIKit/UIGraphicsImageRenderer/compile_UIGraphicsImageRendererFormat_opaque"
+    },
+    {
+      "name": "UIGraphicsImageRendererFormat.preferredRange",
+      "kind": "property",
+      "declaration": "var preferredRange: UIGraphicsImageRendererFormat.Range { get set }",
+      "availability": {
+        "iOS": "12.0",
+        "iPadOS": "12.0",
+        "macCatalyst": "13.1",
+        "tvOS": "12.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uigraphicsimagerendererformat/preferredrange",
+      "area": "UIKit/UIGraphicsImageRenderer",
+      "compileProbe": "UIKit/UIGraphicsImageRenderer/compile_UIGraphicsImageRendererFormat_preferredRange"
+    },
+    {
+      "name": "UIGraphicsImageRendererFormat.prefersExtendedRange",
+      "kind": "property",
+      "declaration": "var prefersExtendedRange: Bool { get set }",
+      "availability": {
+        "iOS": "10.0",
+        "iPadOS": "10.0",
+        "macCatalyst": "13.1",
+        "tvOS": "10.0"
+      },
+      "deprecated": true,
+      "deprecatedAt": {
+        "iOS": "12.0",
+        "iPadOS": "12.0",
+        "macCatalyst": "13.1",
+        "tvOS": "12.0"
+      },
+      "url": "https://developer.apple.com/documentation/uikit/uigraphicsimagerendererformat/prefersextendedrange",
+      "area": "UIKit/UIGraphicsImageRenderer",
+      "compileProbe": "UIKit/UIGraphicsImageRenderer/compile_UIGraphicsImageRendererFormat_prefersExtendedRange"
+    },
+    {
+      "name": "UIGraphicsImageRendererFormat.supportsHighDynamicRange",
+      "kind": "property",
+      "declaration": "var supportsHighDynamicRange: Bool { get }",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "tvOS": "17.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uigraphicsimagerendererformat/supportshighdynamicrange",
+      "area": "UIKit/UIGraphicsImageRenderer",
+      "compileProbe": "UIKit/UIGraphicsImageRenderer/compile_UIGraphicsImageRendererFormat_supportsHighDynamicRange"
+    },
+    {
+      "name": "UIGraphicsImageRendererFormat.Range",
+      "kind": "enum",
+      "declaration": "enum Range",
+      "availability": {
+        "iOS": "12.0",
+        "iPadOS": "12.0",
+        "macCatalyst": "13.1",
+        "tvOS": "12.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uigraphicsimagerendererformat/range",
+      "area": "UIKit/UIGraphicsImageRenderer",
+      "compileProbe": "UIKit/UIGraphicsImageRenderer/compile_type_UIGraphicsImageRendererFormat_Range"
+    },
+    {
+      "name": "UIGraphicsImageRendererFormat.Range:BitwiseCopyable",
+      "kind": "conformance",
+      "declaration": "extension UIGraphicsImageRendererFormat.Range : BitwiseCopyable",
+      "availability": {
+        "iOS": "12.0",
+        "iPadOS": "12.0",
+        "macCatalyst": "13.1",
+        "tvOS": "12.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uigraphicsimagerendererformat/range",
+      "area": "UIKit/UIGraphicsImageRenderer",
+      "compileProbe": "UIKit/UIGraphicsImageRenderer/compile_conformances_UIGraphicsImageRendererFormat_Range"
+    },
+    {
+      "name": "UIGraphicsImageRendererFormat.Range:Equatable",
+      "kind": "conformance",
+      "declaration": "extension UIGraphicsImageRendererFormat.Range : Equatable",
+      "availability": {
+        "iOS": "12.0",
+        "iPadOS": "12.0",
+        "macCatalyst": "13.1",
+        "tvOS": "12.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uigraphicsimagerendererformat/range",
+      "area": "UIKit/UIGraphicsImageRenderer",
+      "compileProbe": "UIKit/UIGraphicsImageRenderer/compile_conformances_UIGraphicsImageRendererFormat_Range"
+    },
+    {
+      "name": "UIGraphicsImageRendererFormat.Range:Hashable",
+      "kind": "conformance",
+      "declaration": "extension UIGraphicsImageRendererFormat.Range : Hashable",
+      "availability": {
+        "iOS": "12.0",
+        "iPadOS": "12.0",
+        "macCatalyst": "13.1",
+        "tvOS": "12.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uigraphicsimagerendererformat/range",
+      "area": "UIKit/UIGraphicsImageRenderer",
+      "compileProbe": "UIKit/UIGraphicsImageRenderer/compile_conformances_UIGraphicsImageRendererFormat_Range"
+    },
+    {
+      "name": "UIGraphicsImageRendererFormat.Range:RawRepresentable",
+      "kind": "conformance",
+      "declaration": "extension UIGraphicsImageRendererFormat.Range : RawRepresentable",
+      "availability": {
+        "iOS": "12.0",
+        "iPadOS": "12.0",
+        "macCatalyst": "13.1",
+        "tvOS": "12.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uigraphicsimagerendererformat/range",
+      "area": "UIKit/UIGraphicsImageRenderer",
+      "compileProbe": "UIKit/UIGraphicsImageRenderer/compile_conformances_UIGraphicsImageRendererFormat_Range"
+    },
+    {
+      "name": "UIGraphicsImageRendererFormat.Range:Sendable",
+      "kind": "conformance",
+      "declaration": "extension UIGraphicsImageRendererFormat.Range : Sendable",
+      "availability": {
+        "iOS": "12.0",
+        "iPadOS": "12.0",
+        "macCatalyst": "13.1",
+        "tvOS": "12.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uigraphicsimagerendererformat/range",
+      "area": "UIKit/UIGraphicsImageRenderer",
+      "compileProbe": "UIKit/UIGraphicsImageRenderer/compile_conformances_UIGraphicsImageRendererFormat_Range"
+    },
+    {
+      "name": "UIGraphicsImageRendererFormat.Range.unspecified",
+      "kind": "case",
+      "declaration": "case unspecified",
+      "availability": {
+        "iOS": "12.0",
+        "iPadOS": "12.0",
+        "macCatalyst": "13.1",
+        "tvOS": "12.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uigraphicsimagerendererformat/range/unspecified",
+      "area": "UIKit/UIGraphicsImageRenderer",
+      "compileProbe": "UIKit/UIGraphicsImageRenderer/compile_UIGraphicsImageRendererFormat_Range_unspecified"
+    },
+    {
+      "name": "UIGraphicsImageRendererFormat.Range.automatic",
+      "kind": "case",
+      "declaration": "case automatic",
+      "availability": {
+        "iOS": "12.0",
+        "iPadOS": "12.0",
+        "macCatalyst": "13.1",
+        "tvOS": "12.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uigraphicsimagerendererformat/range/automatic",
+      "area": "UIKit/UIGraphicsImageRenderer",
+      "compileProbe": "UIKit/UIGraphicsImageRenderer/compile_UIGraphicsImageRendererFormat_Range_automatic"
+    },
+    {
+      "name": "UIGraphicsImageRendererFormat.Range.extended",
+      "kind": "case",
+      "declaration": "case extended",
+      "availability": {
+        "iOS": "12.0",
+        "iPadOS": "12.0",
+        "macCatalyst": "13.1",
+        "tvOS": "12.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uigraphicsimagerendererformat/range/extended",
+      "area": "UIKit/UIGraphicsImageRenderer",
+      "compileProbe": "UIKit/UIGraphicsImageRenderer/compile_UIGraphicsImageRendererFormat_Range_extended"
+    },
+    {
+      "name": "UIGraphicsImageRendererFormat.Range.standard",
+      "kind": "case",
+      "declaration": "case standard",
+      "availability": {
+        "iOS": "12.0",
+        "iPadOS": "12.0",
+        "macCatalyst": "13.1",
+        "tvOS": "12.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uigraphicsimagerendererformat/range/standard",
+      "area": "UIKit/UIGraphicsImageRenderer",
+      "compileProbe": "UIKit/UIGraphicsImageRenderer/compile_UIGraphicsImageRendererFormat_Range_standard"
+    },
+    {
+      "name": "UIGraphicsImageRendererFormat.Range.init(rawValue:)",
+      "kind": "init",
+      "declaration": "init?(rawValue: Int)",
+      "availability": {
+        "iOS": "12.0",
+        "iPadOS": "12.0",
+        "macCatalyst": "13.1",
+        "tvOS": "12.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uigraphicsimagerendererformat/range/init(rawvalue:)",
+      "area": "UIKit/UIGraphicsImageRenderer",
+      "compileProbe": "UIKit/UIGraphicsImageRenderer/compile_UIGraphicsImageRendererFormat_Range_init_rawValue"
+    },
+    {
+      "name": "UIGraphicsImageRendererContext",
+      "kind": "class",
+      "declaration": "class UIGraphicsImageRendererContext",
+      "availability": {
+        "iOS": "10.0",
+        "iPadOS": "10.0",
+        "macCatalyst": "13.1",
+        "tvOS": "10.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uigraphicsimagerenderercontext",
+      "area": "UIKit/UIGraphicsImageRenderer",
+      "compileProbe": "UIKit/UIGraphicsImageRenderer/compile_type_UIGraphicsImageRendererContext"
+    },
+    {
+      "name": "UIGraphicsImageRendererContext:CVarArg",
+      "kind": "conformance",
+      "declaration": "extension UIGraphicsImageRendererContext : CVarArg",
+      "availability": {
+        "iOS": "10.0",
+        "iPadOS": "10.0",
+        "macCatalyst": "13.1",
+        "tvOS": "10.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uigraphicsimagerenderercontext",
+      "area": "UIKit/UIGraphicsImageRenderer",
+      "compileProbe": "UIKit/UIGraphicsImageRenderer/compile_conformances_UIGraphicsImageRendererContext"
+    },
+    {
+      "name": "UIGraphicsImageRendererContext:CustomDebugStringConvertible",
+      "kind": "conformance",
+      "declaration": "extension UIGraphicsImageRendererContext : CustomDebugStringConvertible",
+      "availability": {
+        "iOS": "10.0",
+        "iPadOS": "10.0",
+        "macCatalyst": "13.1",
+        "tvOS": "10.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uigraphicsimagerenderercontext",
+      "area": "UIKit/UIGraphicsImageRenderer",
+      "compileProbe": "UIKit/UIGraphicsImageRenderer/compile_conformances_UIGraphicsImageRendererContext"
+    },
+    {
+      "name": "UIGraphicsImageRendererContext:CustomStringConvertible",
+      "kind": "conformance",
+      "declaration": "extension UIGraphicsImageRendererContext : CustomStringConvertible",
+      "availability": {
+        "iOS": "10.0",
+        "iPadOS": "10.0",
+        "macCatalyst": "13.1",
+        "tvOS": "10.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uigraphicsimagerenderercontext",
+      "area": "UIKit/UIGraphicsImageRenderer",
+      "compileProbe": "UIKit/UIGraphicsImageRenderer/compile_conformances_UIGraphicsImageRendererContext"
+    },
+    {
+      "name": "UIGraphicsImageRendererContext:Equatable",
+      "kind": "conformance",
+      "declaration": "extension UIGraphicsImageRendererContext : Equatable",
+      "availability": {
+        "iOS": "10.0",
+        "iPadOS": "10.0",
+        "macCatalyst": "13.1",
+        "tvOS": "10.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uigraphicsimagerenderercontext",
+      "area": "UIKit/UIGraphicsImageRenderer",
+      "compileProbe": "UIKit/UIGraphicsImageRenderer/compile_conformances_UIGraphicsImageRendererContext"
+    },
+    {
+      "name": "UIGraphicsImageRendererContext:Hashable",
+      "kind": "conformance",
+      "declaration": "extension UIGraphicsImageRendererContext : Hashable",
+      "availability": {
+        "iOS": "10.0",
+        "iPadOS": "10.0",
+        "macCatalyst": "13.1",
+        "tvOS": "10.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uigraphicsimagerenderercontext",
+      "area": "UIKit/UIGraphicsImageRenderer",
+      "compileProbe": "UIKit/UIGraphicsImageRenderer/compile_conformances_UIGraphicsImageRendererContext"
+    },
+    {
+      "name": "UIGraphicsImageRendererContext:NSObjectProtocol",
+      "kind": "conformance",
+      "declaration": "extension UIGraphicsImageRendererContext : NSObjectProtocol",
+      "availability": {
+        "iOS": "10.0",
+        "iPadOS": "10.0",
+        "macCatalyst": "13.1",
+        "tvOS": "10.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uigraphicsimagerenderercontext",
+      "area": "UIKit/UIGraphicsImageRenderer",
+      "compileProbe": "UIKit/UIGraphicsImageRenderer/compile_conformances_UIGraphicsImageRendererContext"
+    },
+    {
+      "name": "UIGraphicsImageRendererContext:Sendable",
+      "kind": "conformance",
+      "declaration": "extension UIGraphicsImageRendererContext : Sendable",
+      "availability": {
+        "iOS": "10.0",
+        "iPadOS": "10.0",
+        "macCatalyst": "13.1",
+        "tvOS": "10.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uigraphicsimagerenderercontext",
+      "area": "UIKit/UIGraphicsImageRenderer",
+      "compileProbe": "UIKit/UIGraphicsImageRenderer/compile_conforms_UIGraphicsImageRendererContext_Sendable"
+    },
+    {
+      "name": "UIGraphicsImageRendererContext.currentImage",
+      "kind": "property",
+      "declaration": "var currentImage: UIImage { get }",
+      "availability": {
+        "iOS": "10.0",
+        "iPadOS": "10.0",
+        "macCatalyst": "13.1",
+        "tvOS": "10.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uigraphicsimagerenderercontext/currentimage",
+      "area": "UIKit/UIGraphicsImageRenderer",
+      "compileProbe": "UIKit/UIGraphicsImageRenderer/compile_UIGraphicsImageRendererContext_currentImage"
+    },
+    {
+      "name": "UIGraphicsDrawingActions",
+      "kind": "typealias",
+      "declaration": "typealias UIGraphicsDrawingActions = (UIGraphicsRendererContext) -> Void",
+      "availability": {
+        "iOS": "10.0",
+        "iPadOS": "10.0",
+        "macCatalyst": "13.1",
+        "tvOS": "10.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uigraphicsdrawingactions",
+      "area": "UIKit/UIGraphicsImageRenderer",
+      "compileProbe": "UIKit/UIGraphicsImageRenderer/compile_UIGraphicsDrawingActions"
+    },
+    {
+      "name": "UIGraphicsBeginImageContext(_:)",
+      "kind": "function",
+      "declaration": "func UIGraphicsBeginImageContext(_ size: CGSize)",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": true,
+      "deprecatedAt": {
+        "iOS": "27.0",
+        "iPadOS": "27.0",
+        "macCatalyst": "27.3",
+        "tvOS": "27.3",
+        "visionOS": "27.3",
+        "watchOS": "27.3"
+      },
+      "url": "https://developer.apple.com/documentation/uikit/uigraphicsbeginimagecontext(_:)",
+      "area": "UIKit/UIGraphicsImageRenderer",
+      "compileProbe": "UIKit/UIGraphicsImageRenderer/compile_UIGraphicsBeginImageContext"
+    },
+    {
+      "name": "UIGraphicsBeginImageContextWithOptions(_:_:_:)",
+      "kind": "function",
+      "declaration": "func UIGraphicsBeginImageContextWithOptions(_ size: CGSize, _ opaque: Bool, _ scale: CGFloat)",
+      "availability": {
+        "iOS": "4.0",
+        "iPadOS": "4.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": true,
+      "deprecatedAt": {
+        "iOS": "27.0",
+        "iPadOS": "27.0",
+        "macCatalyst": "27.3",
+        "tvOS": "27.3",
+        "visionOS": "27.3",
+        "watchOS": "27.3"
+      },
+      "url": "https://developer.apple.com/documentation/uikit/uigraphicsbeginimagecontextwithoptions(_:_:_:)",
+      "area": "UIKit/UIGraphicsImageRenderer",
+      "compileProbe": "UIKit/UIGraphicsImageRenderer/compile_UIGraphicsBeginImageContextWithOptions"
+    },
+    {
+      "name": "UIGraphicsGetImageFromCurrentImageContext()",
+      "kind": "function",
+      "declaration": "func UIGraphicsGetImageFromCurrentImageContext() -> UIImage?",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": true,
+      "deprecatedAt": {
+        "iOS": "27.0",
+        "iPadOS": "27.0",
+        "macCatalyst": "27.3",
+        "tvOS": "27.3",
+        "visionOS": "27.3",
+        "watchOS": "27.3"
+      },
+      "url": "https://developer.apple.com/documentation/uikit/uigraphicsgetimagefromcurrentimagecontext()",
+      "area": "UIKit/UIGraphicsImageRenderer",
+      "compileProbe": "UIKit/UIGraphicsImageRenderer/compile_UIGraphicsGetImageFromCurrentImageContext"
+    },
+    {
+      "name": "UIGraphicsEndImageContext()",
+      "kind": "function",
+      "declaration": "func UIGraphicsEndImageContext()",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": true,
+      "deprecatedAt": {
+        "iOS": "27.0",
+        "iPadOS": "27.0",
+        "macCatalyst": "27.3",
+        "tvOS": "27.3",
+        "visionOS": "27.3",
+        "watchOS": "27.3"
+      },
+      "url": "https://developer.apple.com/documentation/uikit/uigraphicsendimagecontext()",
+      "area": "UIKit/UIGraphicsImageRenderer",
+      "compileProbe": "UIKit/UIGraphicsImageRenderer/compile_UIGraphicsEndImageContext"
+    },
+    {
+      "name": "UIGraphicsGetCurrentContext()",
+      "kind": "function",
+      "declaration": "func UIGraphicsGetCurrentContext() -> CGContext?",
+      "availability": {
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uigraphicsgetcurrentcontext()",
+      "area": "UIKit/UIGraphicsImageRenderer",
+      "compileProbe": "UIKit/UIGraphicsImageRenderer/compile_UIGraphicsGetCurrentContext"
+    },
+    {
+      "name": "UIGraphicsPushContext(_:)",
+      "kind": "function",
+      "declaration": "func UIGraphicsPushContext(_ context: CGContext)",
+      "availability": {
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uigraphicspushcontext(_:)",
+      "area": "UIKit/UIGraphicsImageRenderer",
+      "compileProbe": "UIKit/UIGraphicsImageRenderer/compile_UIGraphicsPushContext"
+    },
+    {
+      "name": "UIGraphicsPopContext()",
+      "kind": "function",
+      "declaration": "func UIGraphicsPopContext()",
+      "availability": {
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uigraphicspopcontext()",
+      "area": "UIKit/UIGraphicsImageRenderer",
+      "compileProbe": "UIKit/UIGraphicsImageRenderer/compile_UIGraphicsPopContext"
     }
   ]
 }
