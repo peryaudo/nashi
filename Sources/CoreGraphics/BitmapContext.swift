@@ -15,6 +15,7 @@ private struct UnboundedRectangle {
 
 public final class CGContext: Hashable {
     private struct State {
+        var shouldAntialias = true
         var transform = CGAffineTransform.identity
         var red: CGFloat = 0
         var green: CGFloat = 0
@@ -31,6 +32,8 @@ public final class CGContext: Hashable {
     }
 
     private var state = State()
+    private var allowsAntialiasing = true
+    private var antialias: Bool { state.shouldAntialias && allowsAntialiasing }
     private var path = PathCore()
     private var pathBounds = CGRect.null
     private var unboundedPathRectangles: [UnboundedRectangle] = []
@@ -144,6 +147,8 @@ public final class CGContext: Hashable {
             state.blue = state.red
         }
     }
+    public func setShouldAntialias(_ shouldAntialias: Bool) { state.shouldAntialias = shouldAntialias }
+    public func setAllowsAntialiasing(_ allowsAntialiasing: Bool) { self.allowsAntialiasing = allowsAntialiasing }
     public func setAlpha(_ alpha: CGFloat) { state.alpha = Self.clamp(alpha) }
     public func setBlendMode(_ mode: CGBlendMode) {
         guard mode == .normal || mode == .copy else { nashiUnimplemented("CGContext.setBlendMode(_:)") }
@@ -187,12 +192,12 @@ public final class CGContext: Hashable {
 
     private func drawRectangles(_ rects: [CGRect], clear: Bool) {
         beginPath()
-        draw(rectangles(rects), rule: .winding, clear: clear)
+        draw(rectangles(rects), rule: .winding, clear: clear, pathFill: false)
     }
 
-    private func draw(_ shape: PathCore, rule: CGPathFillRule, clear: Bool) {
+    private func draw(_ shape: PathCore, rule: CGPathFillRule, clear: Bool, pathFill: Bool = true) {
         guard !shape.elements.isEmpty else { return }
-        let coverage = shape.finiteContours.coverage(width: width, height: height, rule: rule)
+        let coverage = rasterCoverage(shape.finiteContours, rule: rule, pathFill: pathFill)
         guard let w = Int32(exactly: width), let h = Int32(exactly: height),
               let stride = Int32(exactly: drawingStride) else {
             nashiUnimplemented(clear ? "CGContext.clear(_:)" : "CGContext.fill(_:)")
@@ -235,14 +240,27 @@ public final class CGContext: Hashable {
             var start: Int?
             var runCoverage: UInt8 = 0
             for x in 0...width {
-                let amount: UInt8 = x < width ? Self.multiply(coverage[row * width + x], state.clip?[row * width + x] ?? 255) : 0
+                let amount: UInt8 = x < width ? Self.coverageProduct(coverage[row * width + x], state.clip?[row * width + x] ?? 255) : 0
                 let covered = amount != 0
                 if amount == runCoverage { continue }
                 if let first = start {
                     if let source, let destination {
                         var maskColor = pixman_color_t(red: 0, green: 0, blue: 0, alpha: UInt16(runCoverage) * 257)
-                        let mask = runCoverage == 255 ? nil : pixman_image_create_solid_fill(&maskColor)
-                        guard runCoverage == 255 || mask != nil else {
+                        // Opaque source channels truncate during coverage scaling (U10).
+                        let truncate = alpha == 1 && operation == PIXMAN_OP_OVER && runCoverage != 255
+                        var scaled = color
+                        if truncate {
+                            func scale(_ channel: UInt16) -> UInt16 {
+                                UInt16(Int(channel >> 8) * Int(runCoverage) / 255) * 257
+                            }
+                            scaled = pixman_color_t(red: scale(color.red), green: scale(color.green),
+                                                   blue: scale(color.blue), alpha: scale(color.alpha))
+                        }
+                        let scaledSource = truncate ? pixman_image_create_solid_fill(&scaled) : nil
+                        defer { if let scaledSource { pixman_image_unref(scaledSource) } }
+                        guard !truncate || scaledSource != nil else { nashiUnimplemented("CGContext path compositing") }
+                        let mask = runCoverage == 255 || truncate ? nil : pixman_image_create_solid_fill(&maskColor)
+                        guard runCoverage == 255 || truncate || mask != nil else {
                             nashiUnimplemented("CGContext path compositing")
                         }
                         defer { if let mask { pixman_image_unref(mask) } }
@@ -257,7 +275,7 @@ public final class CGContext: Hashable {
                                 pixman_image_composite32(PIXMAN_OP_ADD, source, mask, destination,
                                     0, 0, 0, 0, Int32(column), Int32(row), Int32(count), 1)
                             } else {
-                                pixman_image_composite32(operation, source, mask, destination,
+                                pixman_image_composite32(operation, scaledSource ?? source, mask, destination,
                                                     0, 0, 0, 0, Int32(column), Int32(row), Int32(count), 1)
                             }
                             column += count
@@ -278,8 +296,18 @@ public final class CGContext: Hashable {
             }
         }
     }
-    private static func multiply(_ a: UInt8, _ b: UInt8) -> UInt8 {
-        UInt8((Int(a) * Int(b) + 127) / 255)
+    private static func coverageProduct(_ a: UInt8, _ b: UInt8) -> UInt8 {
+        UInt8(Int(a) * Int(b) / 255)
+    }
+    private func rasterCoverage(_ shape: PathCore, rule: CGPathFillRule, pathFill: Bool,
+                                quantization: PathCore.ScanQuantization? = nil) -> [UInt8] {
+        if quantization == nil, let rectangle = shape.rectangularCoverage(width: width, height: height,
+                                                                          pathFill: pathFill, antialias: antialias) {
+            return rectangle
+        }
+        let mask = (quantization == nil ? shape.quadrilateralCoverage(width: width, height: height) : nil)
+            ?? shape.coverage(width: width, height: height, rule: rule, quantization: quantization)
+        return antialias ? mask : mask.map { $0 == 0 ? 0 : 255 }
     }
     private static func interpolate(_ a: UInt8, _ b: UInt8, _ amount: UInt8) -> UInt8 {
         UInt8((Int(a) * Int(amount) + Int(b) * (255 - Int(amount)) + 127) / 255)
@@ -414,9 +442,9 @@ public final class CGContext: Hashable {
     }
     private func intersectClip(_ shape: PathCore, bounds: CGRect, rule: CGPathFillRule, quantization: PathCore.ScanQuantization? = nil) {
         let finiteShape = shape.finiteContours
-        var mask = finiteShape.coverage(width: width, height: height, rule: rule, quantization: quantization)
+        var mask = rasterCoverage(finiteShape, rule: rule, pathFill: false, quantization: quantization)
         if let old = state.clip {
-            for i in mask.indices { mask[i] = Self.multiply(mask[i], old[i]) }
+            for i in mask.indices { mask[i] = Self.coverageProduct(mask[i], old[i]) }
         }
         state.clip = mask
         state.clipBounds = (state.clipBounds ?? deviceBounds).intersection(bounds)

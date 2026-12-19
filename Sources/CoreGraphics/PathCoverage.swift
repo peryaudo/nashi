@@ -106,6 +106,69 @@ extension PathCore {
         return min(max(value, min(u, v)), max(u, v))
     }
 
+    // Single rectangular contours have separable axis coverage (EdgeCoverage U2–U5).
+    // Clips use the direct rectangle rule (U17).
+    func rectangularCoverage(width: Int, height: Int, pathFill: Bool, antialias: Bool) -> [UInt8]? {
+        guard elements.count == 5, case .move(let a) = elements[0],
+              case .line(let b) = elements[1], case .line(let c) = elements[2],
+              case .line(let d) = elements[3], elements[4] == .close else { return nil }
+        guard (a.x == b.x && b.y == c.y && c.x == d.x && d.y == a.y) ||
+              (a.y == b.y && b.x == c.x && c.y == d.y && d.x == a.x) else { return nil }
+        func axis(_ a: CGFloat, _ b: CGFloat, count: Int) -> [UInt8] {
+            let low = max(0, min(a, b)), high = min(CGFloat(count), max(a, b))
+            guard low < high else { return [UInt8](repeating: 0, count: count) }
+            let l = pathFill ? low : (low * 256).rounded() / 256
+            let h = pathFill ? high : (high * 256).rounded() / 256
+            return (0..<count).map { i in
+                let x = CGFloat(i)
+                if !antialias { return low < x + 1 && high > x ? 255 : 0 }
+                let overlap = min(h, x + 1) - max(l, x)
+                guard overlap > 0 else { return 0 }
+                if !pathFill { return UInt8((overlap * 255).rounded(.down)) }
+                let lower = l > x ? Int(((l - x) * 256).rounded(.down)) : 0
+                let upper = h < x + 1 ? Int(((h - x) * 256).rounded(.down)) : 255
+                return UInt8(clamping: upper - lower)
+            }
+        }
+        let xs = axis(a.x, c.x, count: width), ys = axis(a.y, c.y, count: height)
+        return ys.reversed().flatMap { y in xs.map { UInt8(Int($0) * Int(y) / 255) } }
+    }
+
+    // Integrate a convex straight-sided quadrilateral over each pixel. U6
+    // establishes area coverage to within one byte, leaving rounding open.
+    func quadrilateralCoverage(width: Int, height: Int) -> [UInt8]? {
+        guard elements.count == 5, case .move(let a) = elements[0],
+              case .line(let b) = elements[1], case .line(let c) = elements[2],
+              case .line(let d) = elements[3], elements[4] == .close else { return nil }
+        let vertices = [a, b, c, d]
+        let turns = vertices.indices.map { i -> CGFloat in
+            let p = vertices[i], q = vertices[(i + 1) % 4], r = vertices[(i + 2) % 4]
+            return (q.x - p.x) * (r.y - q.y) - (q.y - p.y) * (r.x - q.x)
+        }
+        guard turns.allSatisfy({ $0.isFinite }),
+              turns.allSatisfy({ $0 > 0 }) || turns.allSatisfy({ $0 < 0 }) else { return nil }
+        var result = [UInt8](repeating: 0, count: width * height)
+        let bounds = controlBounds.intersection(CGRect(x: 0, y: 0, width: width, height: height))
+        guard !bounds.isEmpty, !bounds.isNull else { return result }
+        for y in Int(bounds.minY.rounded(.down))..<Int(bounds.maxY.rounded(.up)) {
+            let row = Self.clipPolygon(vertices, axis: \.y, other: \.x, limit: CGFloat(y), keepGreater: true)
+            let strip = Self.clipPolygon(row, axis: \.y, other: \.x, limit: CGFloat(y + 1), keepGreater: false)
+            for x in Int(bounds.minX.rounded(.down))..<Int(bounds.maxX.rounded(.up)) {
+                let left = Self.clipPolygon(strip, axis: \.x, other: \.y, limit: CGFloat(x), keepGreater: true)
+                let pixel = Self.clipPolygon(left, axis: \.x, other: \.y, limit: CGFloat(x + 1), keepGreater: false)
+                guard var previous = pixel.last else { continue }
+                var area: CGFloat = 0
+                for point in pixel {
+                    area += (previous.x - CGFloat(x)) * (point.y - CGFloat(y)) -
+                            (point.x - CGFloat(x)) * (previous.y - CGFloat(y))
+                    previous = point
+                }
+                result[(height - 1 - y) * width + x] = UInt8(clamping: Int((abs(area) * 127.5).rounded()))
+            }
+        }
+        return result
+    }
+
     enum ScanQuantization { case nearest, truncate, fixedPoint }
 
     private struct ScanEdge: Hashable {

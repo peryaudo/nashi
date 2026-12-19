@@ -52,12 +52,18 @@ and `CGContext.setAllowsAntialiasing(_:)`, whose compile probes are here, are in
 `CoreGraphics/CGPath`, and the rest in the color, geometry and transform areas. This memo
 cites their pages only for what the bitmaps rest on.
 
-This is a baseline area: nothing is declared under `Sources/` by this item.
-On 2026-12-18, `make conform FILTER=CoreGraphics/EdgeCoverage` reported
-`public 0/56 PASS (56 FAIL)`, with build errors because the CoreGraphics module
-is absent on the target. This run includes all 27 follow-up probes.
-All probes await `CGContext` and, where used, `CGPath`
-from the later bitmap drawing implementation. See `docs/known-gaps.md`.
+The baseline run on 2026-12-18 reported `public 0/56 PASS (56 FAIL)` because CoreGraphics
+was absent on the target. The target implementation now declares both antialiasing setters and
+uses the U2–U5 rectangle coverage rules, U9–U10 source color rounding and U12 clip mask
+multiplication. `make conform FILTER=CoreGraphics/EdgeCoverage` reported 36/56 PASS (20 FAIL)
+on the Nashi target. All controls, compile probes, axis-aligned and rotated rectangle probes
+pass. The remaining curved-edge differences are recorded in `docs/known-gaps/CoreGraphics/EdgeCoverage.md`.
+
+For convex quadrilaterals, the implementation integrates the area in each pixel and rounds to
+the nearest byte. The rotated rectangle probes differ by at most one byte from the oracle,
+consistent with U6. For curves, the FreeType rasterizer remains in use (ADR-0252). A regression run of
+`make conform FILTER=CoreGraphics/BitmapContext` reported 227/230 PASS (3 FAIL),
+with the same three nonfinite extent failures recorded in that area's known gaps.
 
 Out of scope: strokes, line caps and joins, text, images, gradients, shadows, blend modes other
 than normal, the even-odd rule, `setFlatness(_:)` [FL], other pixel formats.
@@ -403,5 +409,14 @@ inputs that would settle it, except where the cell says that another golden answ
 - Slanted and curved edges without antialiasing (U15), and edges exactly on pixel borders (U16):
   would need A3 with the shapes of B5 and B9, and with the rectangle (1, 2, 4, 3).
 - Two clips whose edges share a pixel: B13 with a second clip in place of the filled rectangle.
-- Shapes thinner than a pixel, and shapes reaching beyond the bitmap.
+- Shapes thinner than a pixel, and shapes reaching beyond the bitmap. For a path with both
+  parallel edges in one pixel, the implementation subtracts their quantized fractions; a
+  rectangle narrower than 1/256 pixel at varying offsets would distinguish that choice.
+- For the unobserved ties in U4, rounding uses nearest with ties away from zero after clipping
+  to the bitmap. For path fills on grid lines the U5 fraction formula is used, with a whole
+  covered pixel giving 255. For nonrectangular shapes without antialiasing, nonzero rasterized
+  coverage is promoted to 255 pending the U15 observations above.
+- Several fractional rectangles in a single `fill(_:)` array or path: the single-rectangle rule
+  does not determine coverage for overlapping contours. The existing outline rasterizer handles
+  these paths; two overlapping subpixel rectangles would distinguish union and per-fill coverage.
 - Whether other sizes of bitmap, or other devices than the pinned simulator, rasterize alike.

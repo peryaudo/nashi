@@ -98,3 +98,4 @@ CoreGraphics/BitmapContext
 QuartzCore/CALayer
 QuartzCore/LayerRender
 UIKit/UIView
+CoreGraphics/EdgeCoverage
