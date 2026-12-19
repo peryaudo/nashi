@@ -13,7 +13,7 @@ func probe_CoreGraphics_Stroke_u27_dash_ends_butt(_ r: Recorder) {
     c.strokePath()
     r.record("empty", c.isPathEmpty)
     let bytes = c.data!.assumingMemoryBound(to: UInt8.self)
-    let points: [(Int, Int)] = [(52, 64), (60, 64), (40, 64), (72, 64)]
+    let points: [(Int, Int)] = [(52, 64), (60, 64), (40, 64), (68, 64)]
     let pixels = points.map { x, y in
         let offset = (c.height - 1 - y) * c.bytesPerRow + x * 4
         return (0..<4).map { Double(bytes[offset + $0]) / 255 }

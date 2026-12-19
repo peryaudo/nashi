@@ -304,11 +304,11 @@ Public behavior probes use the `uNN_` prefix corresponding to U1–U41 above:
 | Items | Public observations |
 |---|---|
 | U1–U5 | Default scaled stroke, explicit and exceptional widths (including the rectangle overload), subpixel coverage, restored attributes, and late-set attributes. |
-| U6–U10 | RGB and gray clamping, CGColor sources, alpha product and copy composition, overlap within one stroke, and fill/stroke composition. The `gray_*` probes also cover normal gray and gray over an opaque ground. |
-| U11–U17 | Horizontal and slanted cap extents, right-angle joins, miter threshold and default, unusual limits, reversal and closure seams. |
-| U18–U22 | Degenerate paths and segment pairs, empty draw modes, odd and empty point arrays, direct outlines with unusual rectangles, and an outline narrower than its stroke. |
-| U23–U31 | Pattern repetition, phases, zero and negative lengths, caps at dash ends, restart across subpaths, corners and seams, and pattern origins on direct and built outlines. |
-| U32–U38 | Late CTM changes, nonuniform scaling, miter under scaling, rotation, mirroring, singular CTM and rect/path clips. |
+| U6–U10 | RGB and gray clamping, CGColor sources, alpha product and copy composition, overlap within one stroke, and fill/stroke composition. The `gray_*` probes also cover normal gray, gray over an opaque ground, negative gray with an ordinary alpha, and negative alpha over the opaque ground. |
+| U11–U17 | Horizontal and slanted cap extents (including axial and diagonal offsets from the slanted endpoint), right-angle joins, miter threshold and default, unusual limits, reversal and closure seams. |
+| U18–U22 | Degenerate paths and segment pairs, with axial and diagonal samples that distinguish an axis-aligned square from a rotated square, empty draw modes, odd and empty point arrays, direct outlines with unusual rectangles, and an outline narrower than its stroke. |
+| U23–U31 | Pattern repetition, phases, zero and negative lengths, caps at dash ends, restart across subpaths, corners and seams, and pattern origins on direct and built outlines, sampling both sides of each side midpoint as well as near corners. |
+| U32–U38 | Late CTM changes, nonuniform scaling, miter under scaling, rotation, mirroring, singular CTM and rect/path clips with butt-capped dashes and sampled gaps. |
 | U39–U41 | Open fill-and-stroke, nested outlines in all five modes with separate fill/stroke references, and the enum raw values, round trips and invalid input checks. |
 
 The holdout set samples cap and join extents, dash phases, direct rectangular and elliptical outlines, and nested outlines in the drawing modes with other inputs. Its individual files are under `conformance/holdout/`. Oracle observations are pending.

@@ -10,7 +10,7 @@ func probe_CoreGraphics_Stroke_u18_pair_square(_ r: Recorder) {
     c.strokeLineSegments(between: [CGPoint(x: 64.5, y: 64.5), CGPoint(x: 64.5, y: 64.5)])
     r.record("empty", c.isPathEmpty)
     let bytes = c.data!.assumingMemoryBound(to: UInt8.self)
-    let points: [(Int, Int)] = [(64, 64), (70, 64), (74, 74), (80, 64)]
+    let points: [(Int, Int)] = [(64, 64), (70, 64), (78, 64), (50, 64), (64, 78), (64, 50), (71, 71), (57, 71), (71, 57), (57, 57), (74, 74), (54, 74), (74, 54), (54, 54), (84, 64), (64, 84)]
     let pixels = points.map { x, y in
         let offset = (c.height - 1 - y) * c.bytesPerRow + x * 4
         return (0..<4).map { Double(bytes[offset + $0]) / 255 }

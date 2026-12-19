@@ -10,7 +10,7 @@ func probe_CoreGraphics_Stroke_u21_stroke_ordinary(_ r: Recorder) {
     c.stroke(CGRect(x: 40, y: 40, width: 48, height: 48))
     r.record("empty", c.isPathEmpty)
     let bytes = c.data!.assumingMemoryBound(to: UInt8.self)
-    let points: [(Int, Int)] = [(64, 64), (70, 64), (64, 48), (64, 80), (40, 64), (88, 64), (120, 136), (20, 20)]
+    let points: [(Int, Int)] = [(64, 64), (70, 64), (64, 44), (64, 52), (64, 76), (64, 84), (40, 64), (88, 64), (120, 136), (20, 20)]
     let pixels = points.map { x, y in
         let offset = (c.height - 1 - y) * c.bytesPerRow + x * 4
         return (0..<4).map { Double(bytes[offset + $0]) / 255 }

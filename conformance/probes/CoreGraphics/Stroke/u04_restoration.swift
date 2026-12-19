@@ -20,10 +20,10 @@ func probe_CoreGraphics_Stroke_u04_restoration(_ r: Recorder) {
     c.restoreGState()
     c.move(to: CGPoint(x: 32.5, y: 64.5))
     c.addLine(to: CGPoint(x: 56.5, y: 64.5))
-    c.addLine(to: CGPoint(x: 56.5, y: 120.5))
+    c.addLine(to: CGPoint(x: 56.5, y: 144.5))
     c.strokePath()
     let bytes = c.data!.assumingMemoryBound(to: UInt8.self)
-    let points: [(Int, Int)] = [(24, 64), (44, 72), (64, 56), (56, 92), (56, 118)]
+    let points: [(Int, Int)] = [(24, 64), (44, 72), (66, 54), (56, 88), (56, 100), (56, 132)]
     let pixels = points.map { x, y in
         let offset = (c.height - 1 - y) * c.bytesPerRow + x * 4
         return (0..<4).map { Double(bytes[offset + $0]) / 255 }
