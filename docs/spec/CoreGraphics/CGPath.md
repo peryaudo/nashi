@@ -516,7 +516,9 @@ Arcs by angles
 - U23. How a sweep is divided: center (0, 0), radius 100, from 0 by `.pi/6`, `.pi/2`, `0.75 * .pi`, `.pi`,
   `1.5 * .pi`, `2 * .pi`. Equal parts and "quarters, then the rest" differ at `0.75 * .pi`
   (a joint at 67.5 or at 90 degrees). From `.pi/4` by `.pi/2`: one curve, or a joint at the axis.
-  Also a sweep of `.pi/2 + 1e-9` and `.pi/2 - 1e-9` (does a tiny last curve appear?).
+  For relative arcs, sample sweeps of π/2 ± 1e-9, ± 1e-8, ± 1e-7 and ± 1e-6, recording
+  element counts and coordinate bits to see whether a tiny last curve appears or the remaining
+  angle is rounded away or folded into the first cubic.
 - U24. Handle length for `.pi/6` and for 67.5 or 90 degrees, with bits, against the candidate formula.
   End points with bits: against `cos` and `sin` of the angle times the radius plus the center.
 - U25. Which sweep `addArc` takes. For both values of `clockwise`: end minus start of 0, `.pi/2`, `-.pi/2`,
@@ -537,7 +539,8 @@ Arcs by tangents
   (40, 0) and the arc at (50, 10). One curve? Which handles? Then an acute (45 degrees) and an obtuse (135)
   corner, and a right turn as well as a left turn. The quarter handle is recorded; the 45-degree
   remainder in `tangent_acute` and the sole cubic in `tangent_obtuse` have only six-decimal
-  coordinates. Record the controls and endpoints as bits to settle their rounding.
+  coordinates in the existing goldens. `tangent_obtuse` now asks for the controls and endpoints
+  as bits to settle their rounding. Exact values await its next oracle answer.
 - U31. Current point exactly at the arc's start (40, 0): no line. Radius 80 in the corner of U30, which puts
   the start behind the current point at (-30, 0): line backwards, or limited.
 - U32. Degenerate input, one per probe: three points on a line going on, and turning back; `tangent1End`
@@ -594,7 +597,8 @@ Containment
 - U47. An open triangle (closed for the test or not), a line only, a move only, an empty path.
 - U48. Curves: the circle of radius 100, along 45 degrees at radii 99, 99.9, 99.99, 100.01, 100.1 and 101;
   and the bulge of the quadratic of U42 at (50, 49.9), (50, 50.1) and (50, 75). How finely is the curve
-  followed?
+  followed? Sample the circle at radii 100 ± 1e-3, ± 1e-5 and ± 1e-7, and exactly 100,
+  under both rules (`containment_circle_near_boundary`).
 - U49. The transform: the path (100, 0, 10, 10), point (5, 5), translation (100, 0): true if the point
   moves. A scale and rotation; a singular transform.
 - U50. A point with NaN or infinity.
@@ -620,11 +624,6 @@ Equality
 
 ## Not probed
 
-- U23–U24: the threshold for adding a cubic just above a quarter turn and whether the
-  remaining angle is rounded away or folded into the first cubic. Compare counts and coordinate
-  bits at π/2 ± 1e-9, ± 1e-8, ± 1e-7, and ± 1e-6 with center zero and radius 100.
-- U48: the precision of containment between the circle's sampled radii. Along 45 degrees
-  of radius 100, sample radii 100 ± 1e-3, ± 1e-5, and ± 1e-7 under both rules.
 - Changing a path from within its own `apply`, and reading an element's points after the callback:
   nothing documents either, and the answer could depend on memory.
 - Use from several threads.

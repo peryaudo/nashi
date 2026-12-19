@@ -29,6 +29,7 @@ private func observe(_ p: CGPath, _ r: Recorder, bits: Bool = false) {
         elements.append(entry)
     }
     r.record("elements", elements)
+    r.record("elementCount", elements.count)
     r.record("empty", p.isEmpty)
     r.record("current", [Double(p.currentPoint.x), Double(p.currentPoint.y)])
     for (key, box) in [("controlBox", p.boundingBox), ("pathBox", p.boundingBoxOfPath)] {
@@ -45,5 +46,5 @@ private func observe(_ p: CGPath, _ r: Recorder, bits: Bool = false) {
 func probe_CoreGraphics_CGPath_relative_sweep_8(_ r: Recorder) {
     let p = CGMutablePath()
     p.addRelativeArc(center: .zero, radius: 100, startAngle: 0, delta: .pi / 2 - 1e-9)
-    observe(p, r)
+    observe(p, r, bits: true)
 }

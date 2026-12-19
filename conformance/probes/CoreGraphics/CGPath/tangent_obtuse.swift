@@ -46,5 +46,5 @@ func probe_CoreGraphics_CGPath_tangent_obtuse(_ r: Recorder) {
     let p = CGMutablePath()
     p.move(to: CGPoint(x: 0, y: 0))
     p.addArc(tangent1End: CGPoint(x: 50, y: 0), tangent2End: CGPoint(x: 100, y: 50), radius: 10)
-    observe(p, r)
+    observe(p, r, bits: true)
 }
