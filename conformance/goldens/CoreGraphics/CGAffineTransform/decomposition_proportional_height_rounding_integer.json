@@ -1,0 +1,18 @@
+{
+  "probe": "CoreGraphics/CGAffineTransform/decomposition_proportional_height_rounding_integer",
+  "records": [
+    {
+      "key": "components",
+      "kind": "value",
+      "value": [3.162278, 0.0, 5.696652996790542e+16, 1.249046, 0.0, 0.0]
+    },
+    {
+      "key": "componentBits",
+      "kind": "value",
+      "value": ["40094c583ada5b53", "3ca0000000000000", "43694c583ada5b52", "3ff3fc176b7a8560", "0", "0"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cd2e087a5128108c161fd55e1510bbe765a25730e8ac095f69a4dcb93edc94f5"
+}

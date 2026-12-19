@@ -1,0 +1,18 @@
+{
+  "probe": "CoreGraphics/CGAffineTransform/decomposition_shear_numerator_rounding",
+  "records": [
+    {
+      "key": "components",
+      "kind": "value",
+      "value": [2.236068, 5.813777, -0.076923, -1.107149, 7.0, -8.0]
+    },
+    {
+      "key": "componentBits",
+      "kind": "value",
+      "value": ["4001e3779b97f4a8", "4017414eb0abf141", "bfb3b13b13b13b0e", "bff1b6e192ebbe44", "401c000000000000", "c020000000000000"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "99f01effba12b589411e68c90277921914f19b9696ab2729a24be528f5dc2cdc"
+}

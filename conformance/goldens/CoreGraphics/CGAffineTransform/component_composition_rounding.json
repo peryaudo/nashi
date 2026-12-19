@@ -1,0 +1,18 @@
+{
+  "probe": "CoreGraphics/CGAffineTransform/component_composition_rounding",
+  "records": [
+    {
+      "key": "matrix",
+      "kind": "value",
+      "value": [0.994295, 0.837483, -0.185008, 2.066851, 0.0, 0.0]
+    },
+    {
+      "key": "matrixBits",
+      "kind": "value",
+      "value": ["3fefd1436b6919a6", "3feacca92274bb09", "bfc7ae5675c63176", "400088e90df43624", "0", "0"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d0172b9a954238e41325c65342e686ea40b997c6595cc18936dc216f7a595390"
+}

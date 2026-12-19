@@ -1,0 +1,18 @@
+{
+  "probe": "CoreGraphics/CGAffineTransform/decomposition_mirror_negative_quarter_turn",
+  "records": [
+    {
+      "key": "components",
+      "kind": "value",
+      "value": [-1.0, 1.0, 0.0, 1.570796, 0.0, 0.0]
+    },
+    {
+      "key": "componentBits",
+      "kind": "value",
+      "value": ["bff0000000000000", "3ff0000000000000", "3c91a62633145c07", "3ff921fb54442d18", "0", "0"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "aeb75cda42146d85ecfedd7c535e73cab126c729933654d442bdaacf4c3c1a24"
+}
