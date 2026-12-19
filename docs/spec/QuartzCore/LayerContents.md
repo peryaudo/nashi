@@ -279,6 +279,7 @@ Composition
 The public set records the raw constants and setter values, placement and clipping,
 coordinate direction, cropped and nine-part contents, resolution and filters,
 composition, image formats and opacity, including layers that draw their own content.
-The holdout set samples placement, cropping, resolution, nine-part scaling,
-opacity and background composition, overflow clipping and rounded clipping
-with variations in image resolution, geometry, rectangles or colors.
+The holdout set samples value storage and image identity, placement, cropping,
+resolution, nine-part scaling, filters, opacity and background composition,
+overflow and rounded clipping, bounds origins, image formats and backing-store
+drawing with variations in inputs, geometry, sample points or colors.
