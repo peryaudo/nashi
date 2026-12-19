@@ -243,6 +243,8 @@ The following answers are from the public goldens in `conformance/goldens/UIKit/
 - Q6–Q7: `launch_key_strings` confirms unchanged strings including empty, equality, hashing and lookup;
   `launch_key_bridge` confirms dictionary round trip. `launch_notification_names` gives
   UIApplicationDidFinishLaunchingNotification and UIApplicationDidBecomeActiveNotification.
+- The compile goldens `compile_UIViewController_init`, `compile_UIWindow_isHidden` and
+  `compile_UIWindow_layoutSubviews` confirm that the inherited members can be used on the corresponding classes.
 - Q10–Q11: `window_default`, `window_full_screen`, `window_offset_frame` show the default frame is the
   screen, explicit frames are retained, windows begin hidden, non-key, eligible and rootless.
   `root_assignment_hidden` shows hidden assignment neither loads nor attaches the root.
@@ -351,5 +353,7 @@ The pages read do not say the following. The target's answer is a choice, not a 
   launch does the same is an assumption.
 
 The unit test `UIKitAppLaunchTests.testBothApplicationEntryPoints` starts an app by each of the two entry points and
-checks the documented order on the target. It imposes no order between activation and appearance. Such a test shows
-what the target does; it is no evidence about the oracle.
+checks the documented order on the target, including a non-nil empty dictionary in both launch methods. It also checks
+the target's choice to make the window key and unhidden and attach and size the root view synchronously in the `did`
+method. Appearance completion takes place on the run loop. The test imposes no order between activation and appearance.
+These assertions describe target behavior; the standalone oracle gaps remain as listed above.
