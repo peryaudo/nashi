@@ -339,12 +339,6 @@ Paths
 Each is "Unspecified: confirm with a probe"; the inputs named would settle it.
 
 - A bitmap too large to allocate.
-- Creation and rectangle drawing across a wide, shallow bitmap (for example 40000 by 1).
-  Record whether creation succeeds and the stored pixels on both sides of column 32768
-  after a full-width fill and clear.
-- The exact normal-blend quantization rule in packed gray layouts. Vary the destination
-  gray and alpha bytes, source gray, color alpha and global alpha independently, recording
-  the normal and copy bytes. Include source alpha zero and values close to a byte boundary.
 - Drawing from more than one thread.
 - Creation with component widths other than the recorded 5- and 8-bit requests, floating-point
   components, and additional destination color-space models. Vary the width and component
@@ -581,9 +575,10 @@ single-channel gray and alpha layouts record the respective component alone.
 The gray normal samples are consistent with rounding the premultiplied source
 to bytes and truncating the destination contribution, while the RGB samples
 match the rounding rule of `normal_blend_quantization`. The gray samples
-alone do not distinguish other possible fixed-point quantization rules.
+in these three layout probes alone do not distinguish other possible
+fixed-point quantization rules; the matrix below resolves that question.
 
-### Wide, shallow bitmap and packed-gray quantization (awaiting oracle answers)
+### Wide, shallow bitmap and packed-gray quantization
 
 - `wide_shallow_bitmap` requests a 40,000-by-1 DeviceRGB premultiplied-last
   bitmap with automatic stride, and records creation and stride. It samples
@@ -612,7 +607,21 @@ alone do not distinguish other possible fixed-point quantization rules.
   truncation, division by 255 versus fixed-point shifts by eight bits,
   and the handling of zero and near-zero effective alpha.
 
-Both probes await their first oracle answers.
+The `wide_shallow_bitmap` golden records successful creation with stride
+160000 and zero at all eight initial samples. The six interior fill samples,
+including those on either side of column 32768, are [204, 77, 26, 255]; the
+two outer samples remain zero. Clear zeroes the four samples inside its
+rectangle and preserves the two painted samples outside it.
+
+In `packed_gray_quantization` both layouts succeed. All 360 copy records
+(3960 pixels) match rounding `gray * (colorAlpha * globalAlpha) * 255` and
+`colorAlpha * globalAlpha * 255` to the nearest integer, with half values
+rounded up. All 360 normal records (3960 pixels) match the corresponding
+copy source byte plus `floor(destinationByte * (255 - sourceAlphaByte) / 255)`
+for each channel, clamped to 255. This includes the zero-source-alpha cases,
+which preserve the destination. Rounding the destination contribution or
+using a denominator of 256 fails some recorded values. This confirms the
+packed-gray rule used by the current rectangle implementation.
 
 The supported bitmap spaces are DeviceRGB, sRGB and DeviceGray. Other component
 widths and raw order/alpha inputs outside the observed domain trap pending
