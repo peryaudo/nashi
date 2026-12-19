@@ -8870,6 +8870,39 @@ class Loop(Loop):
         self.wait_for(lambda e: e["event"] == "item-started", seconds=5)
         self.assertTrue(any(e["event"] == "usage-limit-over" and e["harness"] == "claude" for e in self.events()))
 
+    def dispatch(self, *args):
+        return subprocess.run([str(self.script), *args], cwd=self.root, capture_output=True, text=True)
+
+    def test_a_deferred_milestone_starts_only_harness_items_until_its_time(self):
+        write(Path(self.root, "BACKLOG.md"), "# Backlog\n\n## M5 Now\n\n## M6 Next\n\n" + LINE
+              + "\n- [ ] fix harness/demo -- mend the demo\n")
+        git(self.root, "commit", "-qm", "two milestones", "--", "BACKLOG.md", "tools/dispatch")
+        for bad in (("defer", "6"), ("defer", "6", "soon"), ("defer", "6", "2020-01-01T00:00"), ("defer", "x", "2099-01-01T00:00")):
+            self.assertNotEqual(self.dispatch(*bad).returncode, 0, bad)
+        self.assertEqual(self.dispatch("defer", "6", "2099-01-02T03:04").returncode, 0)
+        self.assertIn("deferred: product items of M6 and later, until 2099-01-02 03:04\n", self.dispatch("status").stdout)
+        self.start()
+        self.wait_for(lambda e: e["event"] == "item-started" and e["item"] == "harness/demo", seconds=10)
+        self.tick("old", max(e["n"] for e in self.events() if e["event"] == "test-tick") + 2)
+        self.assertFalse(any(e["event"] == "item-started" and e["item"] == ITEM for e in self.events()))
+        # The time passes: nothing has to be lifted by hand.
+        control = self.state / "dispatch/control.json"
+        row = json.loads(control.read_text())
+        self.assertEqual(row["defer"]["milestone"], 6)
+        row["defer"]["until"] = time.time() - 1
+        control.write_text(json.dumps(row))
+        self.wait_for(lambda e: e["event"] == "item-started" and e["item"] == ITEM, seconds=10)
+        self.assertNotIn("deferred:", self.dispatch("status").stdout)
+
+    def test_a_deferral_leaves_earlier_milestones_and_ends_by_hand(self):
+        self.assertEqual(self.dispatch("defer", "6", "2099-01-02T03:04").returncode, 0)
+        self.assertEqual(self.dispatch("defer", "off").returncode, 0)
+        self.assertNotIn("defer", json.loads((self.state / "dispatch/control.json").read_text()))
+        self.assertEqual(self.dispatch("defer", "6", "2099-01-02T03:04").returncode, 0)
+        git(self.root, "commit", "-qm", "count ticks", "--", "tools/dispatch")
+        self.start()
+        self.wait_for(lambda e: e["event"] == "item-started" and e["item"] == ITEM, seconds=10)
+
     def test_replacement_keeps_the_running_item_and_records_it_once(self):
         write(Path(self.root, "harness/run-flow"), """#!/bin/sh
 set -e
