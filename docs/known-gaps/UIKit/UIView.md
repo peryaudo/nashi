@@ -83,11 +83,11 @@ declaration only.
 ## Target structural snapshots
 
 The hierarchy, layout pass and layer-backed model are present on the target.
-`make conform FILTER=UIKit/UIView` reported **473/586 PASS (113 FAIL)**.
+`make conform FILTER=UIKit/UIView` reported **480/593 PASS (113 FAIL)**.
 The seven structural snapshots `snapshot_clips`, `snapshot_order`,
 `snapshot_transform`, `snapshot_subclass`, `snapshot_visibility`, `snapshot_nested`
 and `snapshot_tint` passed. Focused runs of `init_subclass` and
-`callbacks_parent_release` each reported 1/1 PASS. All 20 additional runtime probes and the 48 formerly trapping compile probes
+`callbacks_parent_release` each reported 1/1 PASS. All 27 additional runtime probes and the 48 formerly trapping compile probes
 passed. All remaining failures are listed below.
 
 ## Target dependencies

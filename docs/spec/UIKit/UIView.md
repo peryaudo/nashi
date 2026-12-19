@@ -489,9 +489,11 @@ order inside each callback. The pseudonyms below are the probe's view labels.
 - V35. `callbacks_remove_detached`: empty event list.
 - V36. `callbacks_parent_release`: parent willRemove, child willSuper(nil)
   while parent is still visible, child didSuper with nil parent.
-  `callbacks_window_release` records the six callbacks on the retained child and grandchild
-  and the released window, the callback arguments and visible ancestry, and both window
-  properties and superview relationships after release. Its oracle answer is pending.
+  `callbacks_window_release` records the released window's willRemove, the
+  child's willSuper(nil), willWindow(nil) on child then grandchild, didWindow
+  on grandchild then child, and the child's didSuper. Both window getters
+  already return nil during teardown, even during the will callbacks. The
+  child is detached and retains its grandchild after the window dies.
 
 ### Appearance
 
@@ -528,13 +530,16 @@ order inside each callback. The pseudonyms below are the probe's view labels.
   `tint_callbacks_window_remove`, `tint_callbacks_window_remove_inherited`,
   `tint_callbacks_window_same`: detaching either subtree or assigning the same red again produces no
   callbacks.
-  The `tint_inherited_equal_attachment_direct_window`,
-  `tint_inherited_equal_attachment_nested_window`, and
-  `tint_inherited_equal_attachment_detached` probes record the same-tint attachment of
-  an untinted root and untinted child, with no explicit tint assignment in any part of the tree.
-  They compare the standing effective colors before and after attachment and record each
-  callback in order, with the effective color read inside it. The oracle answers are pending;
-  the previously observed explicit-tint rule leaves the wholly inherited case open.
+  `tint_inherited_equal_attachment_direct_window`,
+  `tint_inherited_equal_attachment_nested_window` and
+  `tint_inherited_equal_attachment_detached` record no callbacks for attachment
+  of a wholly inherited subtree whose effective tint stays the default blue.
+  The direct window's own tint yields no RGBA components while its descendants
+  retain the default blue. The detached and nested window destinations return
+  that blue themselves. The direct UIWindow probe records only whether
+  getRed succeeds, so it does not distinguish nil from a non-nil color lacking
+  an RGBA representation. The model uses nil for the unconfigured window's
+  own tint and the observed blue fallback for descendants.
 - V46. `tint_callbacks_hidden`, `tint_callbacks_transparent`: all a,b,c still receive callbacks and
   read the new blue color during them.
 
@@ -717,25 +722,27 @@ arrays, retaining the same coordinates and comparison kind.
   on repeated layout, parent only after explicit invalidation or changes to
   either bounds origin or size, child only after child invalidation, and
   parent then child when both are dirty. A subsequent layout is clean.
-  Further public probes awaiting oracle observations distinguish:
-  - `layout_child_with_dirty_parent`: calling layoutIfNeeded on the child while only
-    its parent is dirty and while both are dirty, then calling it on the parent to
-    reveal any remaining invalidation.
-  - `layout_geometry_invalidation`: assigning equal bounds, changing frame origin
-    with equal size, and changing frame size, each on a clean parent.
-  - `layout_hierarchy_invalidation`: adding a clean subview, re-adding a subview
-    from the back and again at the front, inserting an existing subview at a
-    different index, bringing to front, sending to back, exchanging, and removing.
-    Each step records callbacks during the operation and the ensuing layout request,
-    the resulting subview order, and callbacks on a repeated layout request.
-  The holdout also samples layout calls on a child with a dirty parent and geometry
-  invalidation with changed initial and assigned coordinates.
+  `layout_child_with_dirty_parent` records that a child layout request does
+  not consume a dirty parent's layout, and when both are dirty it lays out
+  only the child, followed by the parent on a later parent request.
+  `layout_geometry_invalidation` records no callbacks after an equal bounds
+  assignment or frame-origin-only change, and one deferred parent layout after
+  a frame-size change. `layout_hierarchy_invalidation` records one deferred
+  parent layout after each addition, re-addition (even already frontmost),
+  indexed reposition, bring-to-front, send-to-back, exchange and removal, with
+  no synchronous callbacks and no callbacks on the repeated clean request.
 - `will_move_reparent` records both nested and outer move callbacks. The
   outer destination wins, while the intermediate destination's previously
   read subviews list retains the moved child despite its empty layer list.
   `did_add_remove` records the nested removal and final detachment, and
   `did_add_reorder` records reordering before the outer callback completes,
-  with the final view and layer orders agreeing.
+  with the final view and layer orders agreeing. The implementation resolves
+  append and relative insertion positions from the destination layer list after
+  will-move callbacks, so changes to siblings during those callbacks are
+  reflected in the requested order. The probes above do not record an append
+  whose will callback adds another child to the destination, or a relative
+  insertion whose will callback removes an earlier sibling. Those are useful
+  direct observations of the position-resolution rule.
 - `view_anchor_layer_roundtrip` and `view_transform3d_layer_roundtrip`
   confirm that assignments through either property representation agree in
   both getters and in frame, bounds and center. The tested noncentral anchors

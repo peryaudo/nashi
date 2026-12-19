@@ -18,6 +18,7 @@ open class UIView: UIResponder, @preconcurrency NSCoding {
     private var layoutPending = true
     private var cachedSubviews: [UIView]?
     private weak var attachedWindow: UIWindow?
+    private var hasAttachedWindow = false
     private static var animationsEnabled = true
     // The layer owner is weak and has cleared when the parent begins teardown.
     private var releasingSuperview: Unmanaged<UIView>?
@@ -53,7 +54,7 @@ open class UIView: UIResponder, @preconcurrency NSCoding {
             child.releasingSuperview = Unmanaged.passUnretained(self)
             willRemoveSubview(child)
             child.willMove(toSuperview: nil)
-            let hadWindow = child.window != nil
+            let hadWindow = child.hasAttachedWindow
             if hadWindow { child.willChangeWindow(nil) }
             child.layer.removeFromSuperlayer()
             cachedSubviews = nil
@@ -75,8 +76,9 @@ open class UIView: UIResponder, @preconcurrency NSCoding {
     open var bounds: CGRect {
         get { layer.bounds }
         set {
+            let previous = layer.bounds
             layer.bounds = newValue
-            setNeedsLayout()
+            if previous != layer.bounds { setNeedsLayout() }
         }
     }
     open var center: CGPoint {
@@ -112,7 +114,11 @@ open class UIView: UIResponder, @preconcurrency NSCoding {
         set { layer.backgroundColor = newValue?.cgColor }
     }
     open var tintColor: UIColor! {
-        get { ownTint ?? superview?.tintColor ?? Self.defaultTint }
+        get {
+            if let ownTint { return ownTint }
+            if let parent = superview { return parent.tintColor ?? Self.defaultTint }
+            return self is UIWindow ? nil : Self.defaultTint
+        }
         set {
             let previous = tintColor
             ownTint = newValue
@@ -127,6 +133,7 @@ open class UIView: UIResponder, @preconcurrency NSCoding {
     open var window: UIWindow? { attachedWindow }
     private func updateWindow(_ newWindow: UIWindow?) {
         attachedWindow = newWindow
+        hasAttachedWindow = newWindow != nil
         for child in layerSubviews { child.updateWindow(newWindow) }
     }
     open var tag: Int = 0
@@ -155,7 +162,7 @@ open class UIView: UIResponder, @preconcurrency NSCoding {
         for child in subviews { child.didChangeWindow() }
         didMoveToWindow()
     }
-    private func attach(_ view: UIView, at index: Int) {
+    private func attach(_ view: UIView, position: ([CALayer]) -> Int) {
         precondition(!isDescendant(of: view), "View hierarchy must be acyclic")
         let oldParent = view.superview
         let moved = oldParent !== self
@@ -169,7 +176,8 @@ open class UIView: UIResponder, @preconcurrency NSCoding {
         }
         var layers = layer.sublayers ?? []
         layers.removeAll { $0 === view.layer }
-        layers.insert(view.layer, at: min(index, layers.count))
+        let index = position(layers)
+        layers.insert(view.layer, at: index)
         layer.sublayers = layers
         oldParent?.cachedSubviews = nil
         cachedSubviews = nil
@@ -182,21 +190,21 @@ open class UIView: UIResponder, @preconcurrency NSCoding {
         didAddSubview(view)
         if moved {
             if previousTint != view.tintColor { view.notifyTintChange() }
-            else if windowChanged || view.ownTint != nil {
+            else if view.ownTint != nil {
                 for child in view.subviews where child.ownTint == nil { child.notifyTintChange() }
             }
         }
     }
-    open func addSubview(_ view: UIView) { attach(view, at: layer.sublayers?.count ?? 0) }
+    open func addSubview(_ view: UIView) { attach(view) { $0.count } }
     open func insertSubview(_ view: UIView, at index: Int) {
         guard index >= 0 else { return }
-        attach(view, at: index)
+        attach(view) { min(index, $0.count) }
     }
     private func insert(_ view: UIView, relativeTo sibling: UIView, above: Bool) {
         guard view !== sibling else { return }
-        let layers = (layer.sublayers ?? []).filter { $0 !== view.layer }
-        let index = layers.firstIndex { $0 === sibling.layer }.map { $0 + (above ? 1 : 0) } ?? layers.count
-        attach(view, at: index)
+        attach(view) { layers in
+            layers.firstIndex { $0 === sibling.layer }.map { $0 + (above ? 1 : 0) } ?? layers.count
+        }
     }
     open func insertSubview(_ view: UIView, aboveSubview siblingSubview: UIView) {
         insert(view, relativeTo: siblingSubview, above: true)
@@ -208,11 +216,13 @@ open class UIView: UIResponder, @preconcurrency NSCoding {
         guard view.superview === self else { return }
         layer.addSublayer(view.layer)
         cachedSubviews = nil
+        setNeedsLayout()
     }
     open func sendSubviewToBack(_ view: UIView) {
         guard view.superview === self else { return }
         layer.insertSublayer(view.layer, at: 0)
         cachedSubviews = nil
+        setNeedsLayout()
     }
     open func exchangeSubview(at index1: Int, withSubviewAt index2: Int) {
         var layers = layer.sublayers ?? []
@@ -220,6 +230,7 @@ open class UIView: UIResponder, @preconcurrency NSCoding {
         layers.swapAt(index1, index2)
         layer.sublayers = layers
         cachedSubviews = nil
+        setNeedsLayout()
     }
     open func removeFromSuperview() {
         guard let parent = superview else { return }
