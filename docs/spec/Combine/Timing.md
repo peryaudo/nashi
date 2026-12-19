@@ -1254,22 +1254,44 @@ The fuzzer timing item adds public probes for the documented
 [`Publisher.collect(_:options:)`](https://developer.apple.com/documentation/combine/publisher/collect(_:options:))
 overload (also cited in the Reducing memo). Each uses the `.byTime(clock, 3)`
 strategy, a manually advanced scheduler, one subscriber and finite positive
-downstream requests. These are pending oracle questions:
+downstream requests. The oracle goldens record the following answers:
 
-- `collect_by_time_deadline_demand`: send elements at ticks 0 and 2 and at tick 3
-  immediately before running due actions. Send another element immediately after
-  those actions at tick 3. Request one array initially, advance through tick 6,
-  request another and advance through tick 9. The recorded arrays and ordered
-  scheduler, request and delivery events distinguish deadline membership, demand
-  exhaustion and delivery after demand resumes.
-- `collect_by_time_completion_order`: request two arrays, send an element before
-  the first deadline and another at tick 4, then finish at tick 5. The arrays and
-  ordered events distinguish immediate partial-batch delivery, later scheduled
-  delivery, and completion relative to those deliveries.
-- `collect_by_time_cancel_pending`: request one array, send elements before
-  tick 3, cancel at tick 2 and advance through ticks 3 and 6. The arrays and
-  ordered events distinguish cancellation of pending delivery, repeating
-  scheduler work, and upstream subscription cancellation.
+- `collect_by_time_deadline_demand`: the operator reads the clock and its minimum
+  tolerance and schedules one repeating action before handing the downstream
+  its subscription. The first action is due one interval after subscription.
+  The initial request of one array requests one element upstream; after each
+  element the operator requests one more, including when no array demand
+  remains. Elements sent at the same tick as the deadline before the action
+  runs belong to the pending array: the first action delivers [10, 20, 30].
+  With no array demand the tick-6 action delivers nothing and retains [40].
+  A second request of one array makes another upstream request of one element;
+  the tick-9 action delivers [40]. Cancellation cancels the upstream and then
+  the repeating action.
+- `collect_by_time_completion_order`: a request of two arrays also requests
+  one element upstream. The first repeating action delivers [11]. A normal
+  completion with [22] pending cancels the repeating action and schedules two
+  immediate actions, one for the pending array and one for completion. Neither
+  runs inside the upstream completion call. The two actions deliver [22] and
+  then the downstream completion.
+- `collect_by_time_cancel_pending`: cancellation with two pending elements
+  cancels the upstream before cancelling the repeating action; neither the
+  pending elements nor a later send reaches the downstream.
+
+These observations apply to the public overload with the by-time strategy.
+The API list and Linux declarations still lack the overload, its publisher
+and its strategy type. Implementation awaits the spec author's declarations
+and API entries.
+
+### Not probed (time-based collect)
+
+The existing records do not establish the behavior of empty windows with
+positive demand, a failure with pending elements, a normal completion with
+pending elements and exhausted demand, or returned downstream demand.
+Inputs that would distinguish them are an empty first interval under a
+request of one, a failure after one element before the first deadline, a
+second element followed by finish after the first array used the only
+requested demand, and a downstream returning one from its first array
+delivery. Record scheduler calls, upstream requests, arrays and completion.
 
 The probes record upstream requests and cancellation through `handleEvents`,
 scheduler calls and their arguments, and downstream arrays and completion in
