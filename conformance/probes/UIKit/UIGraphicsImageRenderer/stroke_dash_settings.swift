@@ -34,8 +34,9 @@ func probe_UIKit_UIGraphicsImageRenderer_stroke_dash_settings(_ r: Recorder) {
     }
     // Sweep the top border at a quarter and three quarters of a point inside
     // and a quarter point outside, over two full dash periods.
+    // Columns are offset by one point from the nearest dash end.
     let points = [156, 164, 172].flatMap { y in
-        [184, 216, 248, 280, 312, 344, 376, 408, 440].map { x in (x, y) }
+        [200, 232, 264, 296, 328, 360, 392, 424, 456].map { x in (x, y) }
     }
     r.record("dash", pixels(im, points), as: .sample)
 }
