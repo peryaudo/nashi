@@ -6405,6 +6405,278 @@
       "url": "https://developer.apple.com/documentation/corefoundation/cgrect/applying(_:)",
       "area": "CoreGraphics/CGAffineTransform",
       "compileProbe": "CoreGraphics/CGAffineTransform/compile_CGRect_applying"
+    },
+    {
+      "name": "CGGradient",
+      "kind": "class",
+      "declaration": "class CGGradient",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cggradient",
+      "area": "CoreGraphics/Gradients",
+      "compileProbe": "CoreGraphics/Gradients/compile_type_CGGradient"
+    },
+    {
+      "name": "CGGradient:Equatable",
+      "kind": "conformance",
+      "declaration": "extension CGGradient : Equatable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cggradient",
+      "area": "CoreGraphics/Gradients",
+      "compileProbe": "CoreGraphics/Gradients/compile_conformances_CGGradient"
+    },
+    {
+      "name": "CGGradient:Hashable",
+      "kind": "conformance",
+      "declaration": "extension CGGradient : Hashable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cggradient",
+      "area": "CoreGraphics/Gradients",
+      "compileProbe": "CoreGraphics/Gradients/compile_conformances_CGGradient"
+    },
+    {
+      "name": "CGGradient.init(colorSpace:colorComponents:locations:count:)",
+      "kind": "init",
+      "declaration": "init?(colorSpace space: CGColorSpace, colorComponents components: UnsafePointer<CGFloat>, locations: UnsafePointer<CGFloat>?, count: Int)",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cggradient/init(colorspace:colorcomponents:locations:count:)",
+      "area": "CoreGraphics/Gradients",
+      "compileProbe": "CoreGraphics/Gradients/compile_CGGradient_init_colorSpace_colorComponents_locations_count"
+    },
+    {
+      "name": "CGGradient.init(colorsSpace:colors:locations:)",
+      "kind": "init",
+      "declaration": "init?(colorsSpace space: CGColorSpace?, colors: CFArray, locations: UnsafePointer<CGFloat>?)",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cggradient/init(colorsspace:colors:locations:)",
+      "area": "CoreGraphics/Gradients",
+      "compileProbe": "CoreGraphics/Gradients/compile_CGGradient_init_colorsSpace_colors_locations"
+    },
+    {
+      "name": "CGGradient.init(headroom:colorSpace:colorComponents:locations:count:)",
+      "kind": "init",
+      "declaration": "init?(headroom: Float, colorSpace space: CGColorSpace, colorComponents components: UnsafePointer<CGFloat>, locations: UnsafePointer<CGFloat>?, count: Int)",
+      "availability": {
+        "iOS": "26.0",
+        "iPadOS": "26.0",
+        "macCatalyst": "26.0",
+        "macOS": "26.0",
+        "tvOS": "26.0",
+        "visionOS": "26.0",
+        "watchOS": "26.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cggradient/init(headroom:colorspace:colorcomponents:locations:count:)",
+      "area": "CoreGraphics/Gradients",
+      "compileProbe": "CoreGraphics/Gradients/compile_CGGradient_init_headroom_colorSpace_colorComponents_locations_count"
+    },
+    {
+      "name": "CGGradient.contentHeadroom",
+      "kind": "property",
+      "declaration": "var contentHeadroom: Float { get }",
+      "availability": {
+        "iOS": "26.0",
+        "iPadOS": "26.0",
+        "macCatalyst": "26.0",
+        "macOS": "26.0",
+        "tvOS": "26.0",
+        "visionOS": "26.0",
+        "watchOS": "26.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cggradient/contentheadroom",
+      "area": "CoreGraphics/Gradients",
+      "compileProbe": "CoreGraphics/Gradients/compile_CGGradient_contentHeadroom"
+    },
+    {
+      "name": "CGGradient.typeID",
+      "kind": "property",
+      "declaration": "class var typeID: CFTypeID { get }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cggradient/typeid",
+      "area": "CoreGraphics/Gradients",
+      "compileProbe": "CoreGraphics/Gradients/compile_CGGradient_typeID"
+    },
+    {
+      "name": "CGGradientDrawingOptions",
+      "kind": "struct",
+      "declaration": "struct CGGradientDrawingOptions",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cggradientdrawingoptions",
+      "area": "CoreGraphics/Gradients",
+      "compileProbe": "CoreGraphics/Gradients/compile_type_CGGradientDrawingOptions"
+    },
+    {
+      "name": "CGGradientDrawingOptions:BitwiseCopyable",
+      "kind": "conformance",
+      "declaration": "extension CGGradientDrawingOptions : BitwiseCopyable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cggradientdrawingoptions",
+      "area": "CoreGraphics/Gradients",
+      "compileProbe": "CoreGraphics/Gradients/compile_conformances_CGGradientDrawingOptions"
+    },
+    {
+      "name": "CGGradientDrawingOptions:Equatable",
+      "kind": "conformance",
+      "declaration": "extension CGGradientDrawingOptions : Equatable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cggradientdrawingoptions",
+      "area": "CoreGraphics/Gradients",
+      "compileProbe": "CoreGraphics/Gradients/compile_conformances_CGGradientDrawingOptions"
+    },
+    {
+      "name": "CGGradientDrawingOptions:ExpressibleByArrayLiteral",
+      "kind": "conformance",
+      "declaration": "extension CGGradientDrawingOptions : ExpressibleByArrayLiteral",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cggradientdrawingoptions",
+      "area": "CoreGraphics/Gradients",
+      "compileProbe": "CoreGraphics/Gradients/compile_conformances_CGGradientDrawingOptions"
+    },
+    {
+      "name": "CGGradientDrawingOptions:OptionSet",
+      "kind": "conformance",
+      "declaration": "extension CGGradientDrawingOptions : OptionSet",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cggradientdrawingoptions",
+      "area": "CoreGraphics/Gradients",
+      "compileProbe": "CoreGraphics/Gradients/compile_conformances_CGGradientDrawingOptions"
+    },
+    {
+      "name": "CGGradientDrawingOptions:RawRepresentable",
+      "kind": "conformance",
+      "declaration": "extension CGGradientDrawingOptions : RawRepresentable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cggradientdrawingoptions",
+      "area": "CoreGraphics/Gradients",
+      "compileProbe": "CoreGraphics/Gradients/compile_conformances_CGGradientDrawingOptions"
+    },
+    {
+      "name": "CGGradientDrawingOptions:Sendable",
+      "kind": "conformance",
+      "declaration": "extension CGGradientDrawingOptions : Sendable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cggradientdrawingoptions",
+      "area": "CoreGraphics/Gradients",
+      "compileProbe": "CoreGraphics/Gradients/compile_conformances_CGGradientDrawingOptions"
+    },
+    {
+      "name": "CGGradientDrawingOptions:SetAlgebra",
+      "kind": "conformance",
+      "declaration": "extension CGGradientDrawingOptions : SetAlgebra",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cggradientdrawingoptions",
+      "area": "CoreGraphics/Gradients",
+      "compileProbe": "CoreGraphics/Gradients/compile_conformances_CGGradientDrawingOptions"
+    },
+    {
+      "name": "CGGradientDrawingOptions.init(rawValue:)",
+      "kind": "init",
+      "declaration": "init(rawValue: UInt32)",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cggradientdrawingoptions/init(rawvalue:)",
+      "area": "CoreGraphics/Gradients",
+      "compileProbe": "CoreGraphics/Gradients/compile_CGGradientDrawingOptions_init_rawValue"
+    },
+    {
+      "name": "CGGradientDrawingOptions.rawValue",
+      "kind": "property",
+      "declaration": "var rawValue: UInt32 { get }",
+      "requirementOf": "RawRepresentable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/rawrepresentable/rawvalue-swift.property",
+      "area": "CoreGraphics/Gradients",
+      "compileProbe": "CoreGraphics/Gradients/compile_CGGradientDrawingOptions_rawValue"
+    },
+    {
+      "name": "CGGradientDrawingOptions.drawsBeforeStartLocation",
+      "kind": "property",
+      "declaration": "static var drawsBeforeStartLocation: CGGradientDrawingOptions { get }",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cggradientdrawingoptions/drawsbeforestartlocation",
+      "area": "CoreGraphics/Gradients",
+      "compileProbe": "CoreGraphics/Gradients/compile_CGGradientDrawingOptions_drawsBeforeStartLocation"
+    },
+    {
+      "name": "CGGradientDrawingOptions.drawsAfterEndLocation",
+      "kind": "property",
+      "declaration": "static var drawsAfterEndLocation: CGGradientDrawingOptions { get }",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cggradientdrawingoptions/drawsafterendlocation",
+      "area": "CoreGraphics/Gradients",
+      "compileProbe": "CoreGraphics/Gradients/compile_CGGradientDrawingOptions_drawsAfterEndLocation"
+    },
+    {
+      "name": "CGContext.drawLinearGradient(_:start:end:options:)",
+      "kind": "method",
+      "declaration": "func drawLinearGradient(_ gradient: CGGradient, start startPoint: CGPoint, end endPoint: CGPoint, options: CGGradientDrawingOptions)",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgcontext/drawlineargradient(_:start:end:options:)",
+      "area": "CoreGraphics/Gradients",
+      "compileProbe": "CoreGraphics/Gradients/compile_CGContext_drawLinearGradient_start_end_options"
+    },
+    {
+      "name": "CGContext.drawRadialGradient(_:startCenter:startRadius:endCenter:endRadius:options:)",
+      "kind": "method",
+      "declaration": "func drawRadialGradient(_ gradient: CGGradient, startCenter: CGPoint, startRadius: CGFloat, endCenter: CGPoint, endRadius: CGFloat, options: CGGradientDrawingOptions)",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgcontext/drawradialgradient(_:startcenter:startradius:endcenter:endradius:options:)",
+      "area": "CoreGraphics/Gradients",
+      "compileProbe": "CoreGraphics/Gradients/compile_CGContext_drawRadialGradient_startCenter_startRadius_endCenter_endRadius_options"
     }
   ]
 }
