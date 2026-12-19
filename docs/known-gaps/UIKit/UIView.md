@@ -83,12 +83,12 @@ declaration only.
 ## Target structural snapshots
 
 The hierarchy, layout pass and layer-backed model are present on the target.
-`make conform FILTER=UIKit/UIView` reported **405/566 PASS (113 FAIL, 48 TRAP)**.
+`make conform FILTER=UIKit/UIView` reported **473/586 PASS (113 FAIL)**.
 The seven structural snapshots `snapshot_clips`, `snapshot_order`,
 `snapshot_transform`, `snapshot_subclass`, `snapshot_visibility`, `snapshot_nested`
 and `snapshot_tint` passed. Focused runs of `init_subclass` and
-`callbacks_parent_release` each reported 1/1 PASS. All remaining failures and
-traps are listed below.
+`callbacks_parent_release` each reported 1/1 PASS. All 20 additional runtime probes and the 48 formerly trapping compile probes
+passed. All remaining failures are listed below.
 
 ## Target dependencies
 
@@ -167,38 +167,6 @@ The area judge also reported `class_names` as a reflection difference.
 Swift reflects `UIKit.UIView`, `UIKit.UIWindow` and `UIKit.UIResponder` on the
 target; the golden records `UIView`, `UIWindow` and `UIResponder`. The Objective-C
 class names and the superclass check agree.
-
-## Compile probes that evaluate values outside the model memo
-
-The area judge reported the following 48 traps. The declarations
-are present, but the compile probes evaluate these properties. Their goldens
-record only successful compilation. The actual raw values or property values
-are needed to implement the getters under the requirements of the memo.
-
-- `compile_UIView_AnimationOptions_allowAnimatedContent`, `compile_UIView_AnimationOptions_allowUserInteraction`,
-  `compile_UIView_AnimationOptions_autoreverse`, `compile_UIView_AnimationOptions_beginFromCurrentState`,
-  `compile_UIView_AnimationOptions_curveEaseIn`, `compile_UIView_AnimationOptions_curveEaseInOut`,
-  `compile_UIView_AnimationOptions_curveEaseOut`, `compile_UIView_AnimationOptions_curveLinear`,
-  `compile_UIView_AnimationOptions_flushUpdates`, `compile_UIView_AnimationOptions_layoutSubviews`,
-  `compile_UIView_AnimationOptions_overrideInheritedCurve`, `compile_UIView_AnimationOptions_overrideInheritedDuration`,
-  `compile_UIView_AnimationOptions_overrideInheritedOptions`, `compile_UIView_AnimationOptions_preferredFramesPerSecond30`,
-  `compile_UIView_AnimationOptions_preferredFramesPerSecond60`, `compile_UIView_AnimationOptions_repeat`,
-  `compile_UIView_AnimationOptions_showHideTransitionViews`, `compile_UIView_AnimationOptions_transitionCrossDissolve`,
-  `compile_UIView_AnimationOptions_transitionCurlDown`, `compile_UIView_AnimationOptions_transitionCurlUp`,
-  `compile_UIView_AnimationOptions_transitionFlipFromBottom`, `compile_UIView_AnimationOptions_transitionFlipFromLeft`,
-  `compile_UIView_AnimationOptions_transitionFlipFromRight`, `compile_UIView_AnimationOptions_transitionFlipFromTop`.
-- `compile_UIView_AutoresizingMask_flexibleBottomMargin`, `compile_UIView_AutoresizingMask_flexibleHeight`,
-  `compile_UIView_AutoresizingMask_flexibleLeftMargin`, `compile_UIView_AutoresizingMask_flexibleRightMargin`,
-  `compile_UIView_AutoresizingMask_flexibleTopMargin`, `compile_UIView_AutoresizingMask_flexibleWidth`.
-- `compile_UIView_KeyframeAnimationOptions_allowUserInteraction`, `compile_UIView_KeyframeAnimationOptions_autoreverse`,
-  `compile_UIView_KeyframeAnimationOptions_beginFromCurrentState`, `compile_UIView_KeyframeAnimationOptions_calculationModeCubic`,
-  `compile_UIView_KeyframeAnimationOptions_calculationModeCubicPaced`, `compile_UIView_KeyframeAnimationOptions_calculationModeDiscrete`,
-  `compile_UIView_KeyframeAnimationOptions_calculationModeLinear`, `compile_UIView_KeyframeAnimationOptions_calculationModePaced`,
-  `compile_UIView_KeyframeAnimationOptions_layoutSubviews`, `compile_UIView_KeyframeAnimationOptions_overrideInheritedDuration`,
-  `compile_UIView_KeyframeAnimationOptions_overrideInheritedOptions`, `compile_UIView_KeyframeAnimationOptions_repeat`.
-- `compile_UIView_areAnimationsEnabled`, `compile_UIView_inheritedAnimationDuration`,
-  `compile_UIView_layoutFittingCompressedSize`, `compile_UIView_layoutFittingExpandedSize`,
-  `compile_UIView_noIntrinsicMetric`, `compile_UIView_requiresConstraintBasedLayout`.
 
 The affected QuartzCore area was also judged after the hierarchy change.
 `make conform FILTER=QuartzCore/CALayer` reported 364/393 PASS (29 FAIL), with

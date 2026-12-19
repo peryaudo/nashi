@@ -349,9 +349,11 @@ Layer-backed behavior, confirmed and qualified by the observations below:
 - The appearance accessors track the layer's opacity, hidden state, masks-to-bounds
   and background color, including the Float precision of opacity and reconstruction
   of UIColor from the layer color (V37–V41).
-- Subview order tracks the order of the view-backed sublayers. Bare layers may
-  occupy positions between them. Direct layer removal and reordering also change
-  the view tree (V16–V27).
+- View hierarchy operations track the order of the view-backed sublayers, and
+  bare layers may occupy positions between them. Direct layer removal and
+  reordering change the immediate superview and an unread subviews list, but
+  can leave the previously read subviews list and window membership stale
+  (V16–V27 and `layer_direct_reparent`).
 - For explicit views in a tree, the observed conversions match the corresponding
   layer conversions. For nil, use window bounds coordinates if there is a window
   and identity otherwise, which differs from a layer conversion with nil (V51–V58).
@@ -446,7 +448,10 @@ Layer-backed behavior, confirmed and qualified by the observations below:
 - V25. `layer_tree_detach`: removing layer 2 removes view 2 from the
   parent's subviews, leaving both arrays at 1,3,4, and the detached
   view's superview is nil. `layer_tree_reorder`:
-  reversing layers reverses views while preserving parent identity.
+  reversing layers reverses views while preserving parent identity. These
+  probes read the list for the first time after the layer mutation. See
+  `layer_direct_reparent` under additional oracle observations for a previously
+  read list and window membership.
 - V26. `layer_tree_depth`: zPosition change preserves both orders and parent.
 - V27. `subviews_copy`: previously read array stays at four elements after
   adding a fifth, with the identity check true.
