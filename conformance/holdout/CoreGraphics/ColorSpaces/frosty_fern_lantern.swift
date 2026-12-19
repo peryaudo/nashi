@@ -4,7 +4,11 @@ import Foundation
 import ProbeKit
 
 func probe_CoreGraphics_ColorSpaces_frosty_fern_lantern(_ r: Recorder) {
-    var bytes = (0..<(4 * 257)).map { UInt8(($0 * 37 + 93) % 256) }
+    var bytes: [UInt8] = []
+    for index in 0..<1028 {
+        let value: Int = index * 37 + 93
+        bytes.append(UInt8(value % 256))
+    }
     let candidate: CGColorSpace? = CGColorSpace(name: CGColorSpace.sRGB)
     guard let source = candidate else {
         r.record("baseAvailable", false)
@@ -17,7 +21,7 @@ func probe_CoreGraphics_ColorSpaces_frosty_fern_lantern(_ r: Recorder) {
         r.record("available", false)
         return
     }
-    let color = CGColor(colorSpace: space, components: [0.75, 1])
+    let color: CGColor? = CGColor(colorSpace: space, components: [0.75, 1])
     r.record("components", color?.components?.map { Double($0) })
-    r.record("converted", color?.converted(to: destination, intent: .defaultIntent, options: nil)?.components?.map { Double($0) }, as: .color)
+    r.record("converted", color?.converted(to: destination, intent: CGColorRenderingIntent.defaultIntent, options: nil)?.components?.map { Double($0) }, as: .color)
 }

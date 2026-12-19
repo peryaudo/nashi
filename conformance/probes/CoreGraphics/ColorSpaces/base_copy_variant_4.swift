@@ -20,7 +20,7 @@ func probe_CoreGraphics_ColorSpaces_base_copy_variant_4(_ r: Recorder) {
         }
         let result: CGColorSpace? = CGColorSpaceCopyBaseColorSpace(space)
         r.record(key + ".present", result != nil)
-        if let result = result {
+        if result != nil, let result = result {
             r.record(key + ".name", result.name as String?)
             r.record(key + ".model", result.model.rawValue)
             r.record(key + ".count", result.numberOfComponents)

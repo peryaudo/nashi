@@ -4,7 +4,11 @@ import Foundation
 import ProbeKit
 
 func probe_CoreGraphics_ColorSpaces_indexed_base_indexed(_ r: Recorder) {
-    var bytes = (0..<(4 * 257)).map { UInt8(($0 * 37 + 17) % 256) }
+    var bytes: [UInt8] = []
+    for index in 0..<1028 {
+        let value: Int = index * 37 + 17
+        bytes.append(UInt8(value % 256))
+    }
     let candidate: CGColorSpace? = CGColorSpace(name: CGColorSpace.sRGB).flatMap { original in bytes.withUnsafeBufferPointer { CGColorSpace(indexedBaseSpace: original, last: 2, colorTable: $0.baseAddress!) } }
     guard let source = candidate else {
         r.record("baseAvailable", false)

@@ -4,7 +4,11 @@ import Foundation
 import ProbeKit
 
 func probe_CoreGraphics_ColorSpaces_frosty_acorn_lantern(_ r: Recorder) {
-    var bytes = (0..<(4 * 257)).map { UInt8(($0 * 37 + 93) % 256) }
+    var bytes: [UInt8] = []
+    for index in 0..<1028 {
+        let value: Int = index * 37 + 93
+        bytes.append(UInt8(value % 256))
+    }
     let candidate: CGColorSpace? = CGColorSpace(name: CGColorSpace.displayP3)
     guard let source = candidate else {
         r.record("baseAvailable", false)

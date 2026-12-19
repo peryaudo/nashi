@@ -290,3 +290,19 @@ Additional observations sample named-space properties, transfer tests, the five
 variant functions, ICC recreation and repeated profile reads, and indexed spaces
 with different tables, bases, indices, and equality inputs. They also sample the
 effect of changing mutable ICC data after creation. The oracle has yet to run.
+
+## Ended the process
+
+The first oracle request reported process termination for the public base-copy
+probes on named and device spaces. These call
+`CGColorSpaceCopyBaseColorSpace(_:)` on a newly created, non-indexed
+`CGColorSpace`, then inspect the result. The report does not locate the
+terminating statement. Other public comparisons returned a nil name and no
+equality or identity match for the base-copy result on RGB and gray families,
+including an sRGB space recreated from ICC data, for which the presence test
+was false. Although the function is declared non-optional, the result can
+behave as nil. The repaired probes test presence explicitly before accessing
+members of the result. The existing non-indexed base property probes and
+named comparison probes observe the nearby behavior. The indexed-base
+variant probes exercise the nearest alternate receiver state. The precise
+precondition for termination remains to be confirmed by the next oracle run.
