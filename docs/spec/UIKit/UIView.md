@@ -425,7 +425,8 @@ Layer-backed behavior, confirmed and qualified by the observations below:
   leaves the root detached, descendants still attached to it, and the
   old parent without the removed view or layer. Removing a detached
   view produces no callbacks.
-- V24. `mixed_sublayers_{add,at,at_2,at_4,above,front,back}`: with initial layers
+- V24. `mixed_sublayers_{add,at,at_2,at_4,above,below,front,back}` and
+  `mixed_sublayers_exchange_{0_1,0_2}`: with initial layers
   1,bare,2,3,4, add appends 5, indexed insertion at 1 puts 5 before bare,
   above 2 puts 5 immediately after 2. Front moves 1 after 4, and back
   moves 4 before 1. View order omits bare. `insertSubview(_:at:)` indexes
@@ -434,15 +435,14 @@ Layer-backed behavior, confirmed and qualified by the observations below:
   With the same initial order, `mixed_sublayers_at_2` gives layers
   1,bare,5,2,3,4 and views 1,5,2,3,4. `mixed_sublayers_at_4` gives layers
   1,bare,2,3,5,4 and views 1,2,3,5,4.
-  The indexing rule for exchange remains open. The new probes
-  `mixed_sublayers_exchange_0_2` and `mixed_sublayers_exchange_0_1`
-  exchange the indicated positions in the same mixed tree. Exchanging 0 and 2
-  would give layers 2,bare,1,3,4 if layers are counted, or exchange view 1
-  with view 3 if views are counted. Exchanging 0 and 1 distinguishes a swap
-  involving the bare layer from a swap of views 1 and 2.
-  `mixed_sublayers_below` inserts view 5 below view 2 and distinguishes
-  placement before the bare layer from placement immediately before layer 2.
-  These three probes await oracle observations.
+  Both indices of `exchangeSubview(at:withSubviewAt:)` also count the
+  complete sublayer array, and the exchange can move a bare layer.
+  `mixed_sublayers_exchange_0_2` gives layers 2,bare,1,3,4 and views
+  2,1,3,4. `mixed_sublayers_exchange_0_1` gives layers bare,1,2,3,4
+  and unchanged views 1,2,3,4.
+  `insertSubview(_:belowSubview:)` places the inserted layer immediately
+  before the sibling's layer: `mixed_sublayers_below` inserts view 5 below
+  view 2, yielding layers 1,bare,5,2,3,4 and views 1,5,2,3,4.
 - V25. `layer_tree_detach`: removing layer 2 removes view 2 from the
   parent's subviews, leaving both arrays at 1,3,4, and the detached
   view's superview is nil. `layer_tree_reorder`:

@@ -954,7 +954,7 @@ Members with a documentation page that the area of the view as a hierarchy over 
 - 2026-12-18 (spec) `UIResponder` (https://developer.apple.com/documentation/uikit/uiresponder) and `UIWindow` (https://developer.apple.com/documentation/uikit/uiwindow) have class entries only: none of their own members and none of their conformances is transcribed. `rootViewController` and `makeKeyAndVisible()` are for `UIKit/AppLaunch`.
 
 - 2026-12-18 (baseline): `make conform FILTER=UIKit/UIView` reported
-  `public 0/257 PASS (257 FAIL)`, with zero TRAP. All 257 public probes
+  `public 0/260 PASS (260 FAIL)`, with zero TRAP. All 260 public probes
   (every compile, value, callback, boundary and structural snapshot probe
   of the area) fail on Linux because UIKit is absent
   (`no such module 'UIKit'`). This includes the finite-neighbor and
@@ -964,7 +964,9 @@ Members with a documentation page that the area of the view as a hierarchy over 
   as the six supplemental affine NaN and negative-infinite alpha probes
   and the extended cross-tree point conversion probe. The two supplemental
   mixed-sublayer index probes, `mixed_sublayers_at_2` and
-  `mixed_sublayers_at_4`, are also included.
+  `mixed_sublayers_at_4`, and the three subsequent mixed-sublayer
+  probes, `mixed_sublayers_below`, `mixed_sublayers_exchange_0_1` and
+  `mixed_sublayers_exchange_0_2`, are also included.
   They remain unskipped and are owed by
   `UIKit/UIViewOnTarget`. See the [memo](spec/UIKit/UIView.md#oracle-answers)
   for the oracle observations.
