@@ -3,6 +3,7 @@
 
 
 import json
+from datetime import datetime, timedelta
 
 
 def op(name, **fields):
@@ -243,19 +244,22 @@ VALUE_EXPERIMENTS = [
     (op("jsonRoundTrip", items=MIXED, option=1), {"original": ARRAY_TOKEN, "decoded": ARRAY_TOKEN}),
     (op("plistRoundTrip", items=["a", 2], option=0), {"original": "array:[string:1:a,number:2]", "decoded": "array:[string:1:a,number:2]"}),
     (op("plistRoundTrip", items=["a", 2], option=1), {"original": "array:[string:1:a,number:2]", "decoded": "array:[string:1:a,number:2]"}),
-    (op("numberFormat", number=125, option=0), {"text": "1.25", "parsed": 1.25}),
+    (op("numberFormat", number=1250, digits=2, option=0), {"text": "1.25", "parsed": 1.25}),
+    (op("numberFormat", number=-1256, digits=2, option=0), {"text": "-1.26", "parsed": -1.26}),
+    (op("dateFormat", number=-307 * 86400, option=1), {"text": "2000-02-29T00:00:00", "parsed": -26524800.0}),
     (op("dateFormat", number=60, option=0), {"text": "2001-01-01 00:01:00", "parsed": 60.0}),
     (op("byteCountFormat", number=1, option=0), "1 byte"),
     (op("durationFormat", number=3601, option=0), "1:00:01"),
-    (op("dateValue", number=60, option=0), [60.0, 60.0, 978307320.0]),
-    (op("dateComponents", number=0, option=0), {"valid": True, "date": 0.0}),
-    (op("calendarValue", number=0, option=0), [2001, 1, 1, 0, 0, 0]),
-    (op("urlValue", number=1, option=0), ["https://example.com/root/item-1", "item-1", "https://example.com/root/item-1.txt"]),
-    (op("urlComponents", number=1, option=0), ["https://example.com/item%201?q=a%20%26%20b", "/item 1"]),
-    (op("dataValue", number=1, option=0), {"base64": "AQ==", "decoded": [1], "edited": [1, 0]}),
-    (op("uuidValue", number=1, option=0), {"text": "12345678-1234-5678-9ABC-000000000001", "equal": True}),
-    (op("indexPathValue", number=1, option=0), [[1, 1], [1, 1, 0], [1, 1]]),
-    (op("measurementValue", number=1, option=0), {"value": 100.0, "unit": "cm", "meters": 1.0}),
+    (op("dateValue", number=60, amount=60), [60.0, 60.0, 978307320.0]),
+    (op("dateComponents", fields=[2001, 1, 1, 0, 0]), {"valid": True, "date": 0.0}),
+    (op("calendarValue", number=-86400, amount=1, option=1), [2001, 1, 1, 0, 0, 0]),
+    (op("calendarValue", number=0, amount=0, option=0), [2001, 1, 1, 0, 0, 0]),
+    (op("urlValue", text="item-1", option=0), ["https://example.com/root/item-1", "item-1", "https://example.com/root/item-1.txt"]),
+    (op("urlComponents", text="/item 1", operand="a & b", option=0), ["https://example.com/item%201?q=a%20%26%20b", "/item 1"]),
+    (op("dataValue", fields=[1], number=0), {"base64": "AQ==", "decoded": [1], "edited": [1, 0]}),
+    (op("uuidValue", text="12345678-1234-5678-9abc-000000000001"), {"text": "12345678-1234-5678-9ABC-000000000001", "equal": True}),
+    (op("indexPathValue", fields=[1, 1], number=0), [[1, 1], [1, 1, 0], [1, 1]]),
+    (op("measurementValue", number=1000, option=0, unit=1), {"value": 100.0, "unit": "cm", "meters": 1.0}),
 ]
 FIXED["cases"].append(check_case("valueExperiments", *(step for step, _ in VALUE_EXPERIMENTS)))
 AFTER_OPS["valueExperiments"] = [[value(expected)] for _, expected in VALUE_EXPERIMENTS]
@@ -264,12 +268,24 @@ AFTER_OPS["valueExperiments"] = [[value(expected)] for _, expected in VALUE_EXPE
 REFUSED = [
     op("jsonRoundTrip", items=[1], option=0),
     op("plistRoundTrip", items=[1, {"nested": [None]}], option=0),
-    op("dateFormat", number=-1, option=0),
-    op("dateFormat", number=1_000_001, option=0),
+    op("dateFormat", number=-315_360_001, option=0),
+    op("dateFormat", number=315_360_001, option=0),
     op("durationFormat", number=1e100, option=0),
-    op("numberFormat", number=True, option=0),
-    op("dataValue", number=1.5, option=0),
+    op("numberFormat", number=True, digits=2, option=0),
+    op("dataValue", number=1.5, fields=[1]),
     op("byteCountFormat", number=1, option=2),
+    op("numberFormat", number=1, digits=4, option=0),
+    op("calendarValue", number=0, amount=49, option=0),
+    op("calendarValue", number=0, amount=1, option=4),
+    op("dateComponents", fields=[2000, 13, 1, 0, 0]),
+    op("dateComponents", fields=[2000, 2, 29]),
+    op("urlValue", text="a//b", option=0),
+    op("urlComponents", text="relative", operand="", option=0),
+    op("dataValue", fields=[256], number=0),
+    op("dataValue", fields=[1] * 33, number=0),
+    op("uuidValue", text="invalid"),
+    op("indexPathValue", fields=[-1], number=0),
+    op("measurementValue", number=1, option=0, unit=3),
 
     op("predicateEvaluate", items=[1, "x"], number=0, option=0),
     op("predicateEvaluate", items=[1, 2], number=0, option=3),
@@ -347,6 +363,82 @@ def boundary_kind(step):
     return None
 
 
+def verify_value_inputs(inputs):
+    # Independent fields must vary, rather than merely yielding different
+    # combinations of a handful of constants. Require broad numeric coverage
+    # and specific calendar/rounding boundaries in the deterministic seed run.
+    def values(name, field):
+        return {step[field] for step in inputs[name]}
+
+    def distinct(name, field, minimum):
+        count = len({json.dumps(step[field], sort_keys=True) for step in inputs[name]})
+        if count < minimum:
+            return f"{name}.{field} has only {count} distinct inputs, expected at least {minimum}"
+        return None
+
+    for name, steps in inputs.items():
+        if len(steps) != SEED_COUNT:
+            yield f"{name} did not occur exactly once per generated seed"
+        if name not in {"jsonRoundTrip", "plistRoundTrip"} and len({json.dumps(step, sort_keys=True) for step in steps}) < 100:
+            yield f"{name} lacks distinct generated inputs"
+    for name in ("numberFormat", "byteCountFormat", "durationFormat", "measurementValue", "dateValue", "dateFormat", "calendarValue"):
+        numbers = values(name, "number")
+        limit = 315_360_000 if name in {"dateValue", "dateFormat", "calendarValue"} else 1_000_000
+        if (len(numbers) < 100 or any(type(n) is not int or abs(n) > limit for n in numbers)
+                or min(numbers) > -limit * 0.9 or max(numbers) < limit * 0.9):
+            yield f"{name} lacks broad signed numeric variation"
+    for name in ("jsonRoundTrip", "plistRoundTrip", "numberFormat", "dateFormat", "byteCountFormat", "durationFormat", "urlValue", "urlComponents"):
+        if values(name, "option") != {0, 1}:
+            yield f"{name} lacks both formatting or construction options"
+    if values("numberFormat", "digits") != {0, 1, 2, 3} or not any(
+            step["option"] == 0 and step["digits"] < 3 and step["number"] % (10 ** (3 - step["digits"]))
+            for step in inputs["numberFormat"]):
+        yield "numberFormat lacks fraction digit variation or rounding inputs"
+    for name in ("dateFormat", "calendarValue", "dateValue"):
+        dates = {datetime(2001, 1, 1) + timedelta(seconds=n) for n in values(name, "number")}
+        if not {(2, 29), (12, 31), (1, 1)} <= {(d.month, d.day) for d in dates}:
+            yield f"{name} lacks leap-day and year-boundary inputs"
+    if values("calendarValue", "option") != {0, 1, 2, 3} or len(values("calendarValue", "amount")) < 50:
+        yield "calendarValue lacks component or amount variation"
+    if not any(step["amount"] < 0 for step in inputs["calendarValue"]) or not any(step["amount"] > 0 for step in inputs["calendarValue"]):
+        yield "calendarValue lacks both addition and subtraction"
+    civil = {tuple(step["fields"]) for step in inputs["dateComponents"]}
+    if (len(civil) < 100 or not {(2, 29), (12, 31)} <= {(m, d) for _, m, d, _, _ in civil}
+            or any(len({fields[i] for fields in civil}) < minimum for i, minimum in enumerate((15, 12, 25, 24, 45)))):
+        yield "dateComponents lacks civil date variation"
+    for name, field, minimum in (("dateValue", "amount", 100), ("urlValue", "text", 100),
+                                 ("urlComponents", "text", 100), ("urlComponents", "operand", 100),
+                                 ("dataValue", "fields", 100), ("dataValue", "number", 100),
+                                 ("uuidValue", "text", 100), ("indexPathValue", "fields", 100),
+                                 ("indexPathValue", "number", 100)):
+        problem = distinct(name, field, minimum)
+        if problem:
+            yield problem
+    amounts = values("dateValue", "amount")
+    if min(amounts) > -900_000 or max(amounts) < 900_000:
+        yield "dateValue lacks broad signed interval variation"
+    uuids = values("uuidValue", "text")
+    if (not any(text != text.upper() for text in uuids) or not any(text != text.lower() for text in uuids)
+            or any(len({text.replace("-", "").lower()[i] for text in uuids}) != 16 for i in range(32))):
+        yield "uuidValue lacks both letter cases or variation at every hex position"
+    if not any("/" in path for path in values("urlValue", "text")):
+        yield "urlValue lacks nested relative paths"
+    if not any("&" in q or "#" in q or "%" in q for q in values("urlComponents", "operand")):
+        yield "urlComponents lacks query escaping inputs"
+    for name, maximum in (("dataValue", 32), ("indexPathValue", 8)):
+        lengths = {len(step["fields"]) for step in inputs[name]}
+        if not {0, maximum} <= lengths or len(lengths) < maximum // 2:
+            yield f"{name} lacks empty, maximum-length or varied lists"
+    data_bytes = {byte for step in inputs["dataValue"] for byte in step["fields"]}
+    if data_bytes != set(range(256)):
+        yield "dataValue does not generate the full byte domain"
+    indexes = {index for step in inputs["indexPathValue"] for index in step["fields"]}
+    if len(indexes) < 100 or min(indexes) > 10_000 or max(indexes) < 990_000:
+        yield "indexPathValue lacks broad index variation"
+    if {(step["option"], step["unit"]) for step in inputs["measurementValue"]} != {(s, d) for s in range(3) for d in range(3)}:
+        yield "measurementValue lacks source/destination unit combinations"
+
+
 def verify(answers):
     if len(answers) != len(TASKS):
         yield f"expected {len(TASKS)} task results, got {len(answers)}"
@@ -375,8 +467,7 @@ def verify(answers):
     compare_options = set()
     additional_options = {"predicateEvaluate": set(), "descriptorSort": set()}
     value_names = {step["op"] for step, _ in VALUE_EXPERIMENTS}
-    value_options = {name: set() for name in value_names}
-    value_numbers = {name: set() for name in value_names - {"jsonRoundTrip", "plistRoundTrip"}}
+    value_inputs = {name: [] for name in value_names}
     progress_totals = set()
     progress_sizes = set()
     error_codes = set()
@@ -402,13 +493,8 @@ def verify(answers):
             kinds = {type(item) for item in items}
             if {str, int, float, type(None), list, dict} <= kinds:
                 mixed_names.add(step["op"])
-            if step["op"] in value_options:
-                value_options[step["op"]].add(step["option"])
-            if step["op"] in value_numbers:
-                number = step["number"]
-                if type(number) is not int or not 0 <= number <= 1_000_000:
-                    yield f"{identifier} has unsafe value input: {step!r}"
-                value_numbers[step["op"]].add(number)
+            if step["op"] in value_inputs:
+                value_inputs[step["op"]].append(step)
             if step["op"] in observation_options:
                 name = step["op"]
                 observation_options[name].add((step["initial"], step["prior"]))
@@ -463,12 +549,7 @@ def verify(answers):
                         or result["original"] != result["decoded"]):
                     yield f"{identifier} failed {name}: {result!r}"
 
-    for name, options in value_options.items():
-        if options != {0, 1}:
-            yield f"{name} lacks option variation: {options}"
-    for name, numbers in value_numbers.items():
-        if len(numbers) < 5 or not {0, 1_000_000} <= numbers:
-            yield f"{name} lacks numeric variation: {numbers}"
+    yield from verify_value_inputs(value_inputs)
     expected_mixed = {step["op"] for step, _ in EXTENDED
                       if "items" in step and not step["op"].startswith("number")}
     expected_mixed.update({"archiveRoundTrip", "notificationPost", "bridgeRoundTrip", "errorInfo"})

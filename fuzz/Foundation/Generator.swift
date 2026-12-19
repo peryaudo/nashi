@@ -17,13 +17,36 @@ private struct FoundationFuzzRandom {
     var state: UInt64
 
     // SplitMix64, as used by the Combine generator.
-    mutating func pick<T>(_ choices: [T]) -> T {
+    private mutating func next() -> UInt64 {
         state &+= 0x9E37_79B9_7F4A_7C15
         var bits = state
         bits = (bits ^ (bits >> 30)) &* 0xBF58_476D_1CE4_E5B9
         bits = (bits ^ (bits >> 27)) &* 0x94D0_49BB_1331_11EB
         bits ^= bits >> 31
-        return choices[Int(bits % UInt64(choices.count))]
+        return bits
+    }
+
+    mutating func pick<T>(_ choices: [T]) -> T {
+        choices[Int(next() % UInt64(choices.count))]
+    }
+
+    mutating func integer(_ range: ClosedRange<Int>) -> Int {
+        range.lowerBound + Int(next() % UInt64(range.upperBound - range.lowerBound + 1))
+    }
+
+    mutating func dateOffset() -> Int {
+        // Sample the full two decades around the reference date as well as leap days
+        // and year boundaries, at independently generated times of day.
+        if integer(0...3) == 0 {
+            let day = pick([-307, -1, 0, 1154, 1460])
+            return day * 86400 + integer(0...86399)
+        }
+        return integer(-315_360_000...315_360_000)
+    }
+
+    mutating func string(_ alphabet: [String], count: ClosedRange<Int>) -> String {
+        let size = integer(count)
+        return (0..<size).map { _ in pick(alphabet) }.joined()
     }
 }
 
@@ -154,12 +177,39 @@ private func foundationFuzzCase(_ seed: Int) -> [[String: Any]] {
                          [random.pick(words), random.pick(numericValues)] as [Any],
                          ["nested": random.pick(words)]]
     ops.append(["op": "plistRoundTrip", "items": plist, "option": random.pick([0, 1])])
-    for name in ["numberFormat", "dateFormat", "byteCountFormat", "durationFormat", "dateValue",
-                 "dateComponents", "calendarValue", "urlValue", "urlComponents", "dataValue",
-                 "uuidValue", "indexPathValue", "measurementValue"] {
-        ops.append(["op": name, "number": random.pick([0, 1, 59, 60, 999, 1000, 3601, 86400, 1000000]),
-                    "option": random.pick([0, 1])])
+    let signed = -1_000_000...1_000_000
+    let styles = 0...1
+    ops.append(["op": "numberFormat", "number": random.integer(signed), "digits": random.integer(0...3),
+                "option": random.integer(styles)])
+    ops.append(["op": "dateFormat", "number": random.dateOffset(), "option": random.integer(styles)])
+    for name in ["byteCountFormat", "durationFormat"] {
+        let boundary = random.pick([0, 1, -1, 59, 60, 999, 1000, 1024, 3600])
+        let number = random.integer(0...3) == 0 ? boundary : random.integer(signed)
+        ops.append(["op": name, "number": number, "option": random.integer(styles)])
     }
+    ops.append(["op": "dateValue", "number": random.dateOffset(), "amount": random.integer(signed)])
+    let year = random.integer(1990...2010)
+    let month = random.integer(1...12)
+    let day = random.integer(1...28)
+    let civil = random.integer(0...3) == 0 ? random.pick([[2000, 2, 29], [2004, 2, 29], [1999, 12, 31], [2001, 1, 1]]) : [year, month, day]
+    ops.append(["op": "dateComponents", "fields": civil + [random.integer(0...23), random.integer(0...59)]])
+    ops.append(["op": "calendarValue", "number": random.dateOffset(), "amount": random.integer(-48...48),
+                "option": random.integer(0...3)])
+    let pathAlphabet = Array("abcdefghijklmnopqrstuvwxyz0123456789-_~").map(String.init)
+    let segments = (0..<random.integer(1...3)).map { _ in random.string(pathAlphabet, count: 1...12) }
+    ops.append(["op": "urlValue", "text": segments.joined(separator: "/"), "option": random.integer(styles)])
+    let urlAlphabet = words + [" ", "&", "=", "?", "#", "+", "%", "/"]
+    ops.append(["op": "urlComponents", "text": "/" + random.string(urlAlphabet, count: 1...12),
+                "operand": random.string(urlAlphabet, count: 0...12), "option": random.integer(styles)])
+    ops.append(["op": "dataValue", "fields": (0..<random.integer(0...32)).map { _ in random.integer(0...255) },
+                "number": random.integer(0...255)])
+    let hex = Array("0123456789abcdef").map(String.init)
+    let uuid = [8, 4, 4, 4, 12].map { count in random.string(hex, count: count...count) }.joined(separator: "-")
+    ops.append(["op": "uuidValue", "text": random.integer(styles) == 0 ? uuid : uuid.uppercased()])
+    ops.append(["op": "indexPathValue", "fields": (0..<random.integer(0...8)).map { _ in random.integer(0...1_000_000) },
+                "number": random.integer(0...1_000_000)])
+    ops.append(["op": "measurementValue", "number": random.integer(signed), "option": random.integer(0...2),
+                "unit": random.integer(0...2)])
     return ops
 }
 
