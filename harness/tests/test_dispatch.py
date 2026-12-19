@@ -36,7 +36,7 @@ from unittest.mock import Mock, call, patch
 
 HARNESS = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ROOT = os.path.dirname(HARNESS)
-COPIED = ["harness/origin_worktrees.py", "harness/run_supervisor.py", "harness/long_run_worker.py", "tools/dispatch", "harness/dispatch_watch.py", "harness/dispatch_journal.py", "harness/dispatch-alarm-phrases.txt", "tools/next-work", "tools/check", "harness/run-flow", "harness/flow_common.py",
+COPIED = ["harness/origin_worktrees.py", "harness/run_reaper.py", "harness/long_run_worker.py", "tools/dispatch", "harness/dispatch_watch.py", "harness/dispatch_journal.py", "harness/dispatch-alarm-phrases.txt", "tools/next-work", "tools/check", "harness/run-flow", "harness/flow_common.py",
           "harness/checkout_env.py", "harness/target_modules.py", "harness/check_worker.py", "harness/phase_resume.py",
           "harness/item", "harness/land", "harness/commit-main", "harness/commit-goldens",
           "harness/check-signature", "harness/check_details.py", "harness/adr-purpose",
@@ -8618,10 +8618,10 @@ with (run / "meta.lock").open("a") as lock:
     fcntl.flock(lock, fcntl.LOCK_SH)
     meta = json.loads((run / "meta.json").read_text())
 parent = os.getppid()
-supervisor_parent = int(Path(f"/proc/{parent}/stat").read_text().rsplit(")", 1)[1].split()[1])
+reaper_parent = int(Path(f"/proc/{parent}/stat").read_text().rsplit(")", 1)[1].split()[1])
 Path(".git/item-scope").write_text(json.dumps({"flow": os.getpid(), "parent": parent,
-    "supervisor_parent": supervisor_parent, "scope": os.environ["TEST_SCOPE"],
-    "registered_flow": meta["pid"], "registered_supervisor": meta["supervisor"]}))
+    "reaper_parent": reaper_parent, "scope": os.environ["TEST_SCOPE"],
+    "registered_flow": meta["pid"], "registered_reaper": meta["reaper"]}))
 (run / "result.json").write_text(json.dumps({"item": "Foundation/Demo", "status": "landed"}))
 """, 0o755)
         git(self.root, "commit", "-q", "-m", "record the flow's parent and scope", "--", "harness/run-flow")
@@ -8641,9 +8641,9 @@ Path(".git/item-scope").write_text(json.dumps({"flow": os.getpid(), "parent": pa
         started, = [row for row in self.events() if row["event"] == "item-started"]
         self.assertEqual(record["flow"], started["pid"])
         self.assertEqual(record["registered_flow"], started["pid"])
-        self.assertEqual(record["parent"], record["registered_supervisor"])
+        self.assertEqual(record["parent"], record["registered_reaper"])
         self.assertNotEqual(record["parent"], pid)
-        self.assertEqual(record["supervisor_parent"], pid)
+        self.assertEqual(record["reaper_parent"], pid)
         self.assertEqual(record["scope"], "dispatcher")
 
     def test_slow_origin_cleanup_does_not_time_out_the_scope_launch(self):
@@ -9139,7 +9139,7 @@ raise SystemExit(subprocess.run(sys.argv[1:]).returncode)
 
         with patch.object(dispatcher.subprocess, "Popen", side_effect=capture_child):
             pid = dispatcher.start(slug, {"id": ITEM, "flow": "fix"}, [str(wrapper), *argv])
-        supervisor, = children
+        reaper, = children
         ready = Path(self.root, ".git/oracle-starting" if starting else ".git/oracle-ready")
         deadline = time.monotonic() + 5
         while not ready.exists() and time.monotonic() < deadline:
@@ -9161,7 +9161,7 @@ raise SystemExit(subprocess.run(sys.argv[1:]).returncode)
             self.assertFalse(dispatcher.runs()[slug]["alive"])
             output = Path(run["dir"], "out").read_text()
             self.assertEqual(json.loads(output), {"ok": True, "daemon_pid": daemon})
-        self.assertEqual(supervisor.wait(timeout=5), 143 if cancel else 0)
+        self.assertEqual(reaper.wait(timeout=5), 143 if cancel else 0)
         for process in (pid, detached):
             with self.assertRaises(ProcessLookupError):
                 os.kill(process, 0)

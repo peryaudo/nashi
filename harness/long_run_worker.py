@@ -58,7 +58,7 @@ def reap_children(child, preserve=None):
             child.returncode = os.waitstatus_to_exitcode(status)
         elif pid == 0:
             # If a shared service remains, let it be adopted outside this
-            # supervisor. Check again after waitpid in case new orphans arrived.
+            # reaper. Check again after waitpid in case new orphans arrived.
             if not pending and preserved and child_pids() <= preserved:
                 return
             time.sleep(0.01)

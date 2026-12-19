@@ -76,15 +76,15 @@ initially write metadata with only this field. They add the start phase and
 reason once selected. The dispatcher tracks only entries
 with a registered item ID.
 
-Dispatcher-started area and fix runs also record `supervisor`, the PID of
+Dispatcher-started area and fix runs also record `reaper`, the PID of
 a dedicated Linux child subreaper. The existing `pid` remains the flow
-process ID for checkpoints. The supervisor stays alive until the flow and
+process ID for checkpoints. The reaper stays alive until the flow and
 all its item-owned descendants have exited and been reaped, including
 processes that changed sessions or process groups. The shared root oracle
 daemon continues to serve the queue independently of the item
-([oracle/README.md](../oracle/README.md#one-queue)). Cancellation signals the supervisor
+([oracle/README.md](../oracle/README.md#one-queue)). Cancellation signals the reaper
 and waits for cleanup before parking the item. Stopping or replacing the
-dispatcher leaves the supervisor running with its item.
+dispatcher leaves the reaper running with its item.
 
 The flow functions and their embedded schemas, prompts and lists stay in
 memory for the run. The driver also loads `checkout_env.py`,

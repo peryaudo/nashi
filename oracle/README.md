@@ -32,7 +32,7 @@ The request launches the shared service with `bash -c '. "$1" && exec "$2"'`
 and the arguments `oracle-daemon`, the absolute root `harness/env.sh` path,
 and the absolute root `harness/oracle-daemon` path. After sourcing the
 environment the launcher execs the daemon with no additional arguments.
-Item supervisors recognize both forms when draining adopted descendants
+Item reapers recognize both forms when draining adopted descendants
 and leave the shared service running across item completion and cancellation.
 A daemon command with arguments such as `--forget` belongs to its caller.
 

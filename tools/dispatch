@@ -206,7 +206,7 @@ def runs():
         result = None
         if os.path.exists(os.path.join(where, "result.json")):
             result = read_json(os.path.join(where, "result.json"), False)
-        found[slug] = {"meta": meta, "dir": where, "alive": alive(meta.get("supervisor", meta.get("pid"))), "result": result}
+        found[slug] = {"meta": meta, "dir": where, "alive": alive(meta.get("reaper", meta.get("pid"))), "result": result}
     return found
 
 
@@ -260,16 +260,16 @@ def start(slug, meta, argv, stdin=None):
                 read_fd, write_fd = os.pipe()
                 with os.fdopen(read_fd) as reply:
                     try:
-                        child = subprocess.Popen([sys.executable, os.path.join(ROOT, "harness/run_supervisor.py"),
+                        child = subprocess.Popen([sys.executable, os.path.join(ROOT, "harness/run_reaper.py"),
                                                   str(write_fd), *argv], pass_fds=(write_fd,), **options)
                     finally:
                         os.close(write_fd)
                     line = reply.readline()
                 if not line:
                     child.wait()
-                    raise ValueError("item run supervisor failed to start")
+                    raise ValueError("item run reaper failed to start")
                 pid = int(line)
-                meta = dict(meta, supervisor=child.pid)
+                meta = dict(meta, reaper=child.pid)
             else:
                 child = subprocess.Popen(argv, **options)
                 pid = child.pid
@@ -278,17 +278,17 @@ def start(slug, meta, argv, stdin=None):
 
 
 def stop_run(run):
-    supervisor = run["meta"].get("supervisor")
-    if supervisor is not None:
+    reaper = run["meta"].get("reaper")
+    if reaper is not None:
         try:
-            os.kill(supervisor, signal.SIGTERM)
+            os.kill(reaper, signal.SIGTERM)
         except ProcessLookupError:
             return
         for _ in range(150):
-            if not alive(supervisor):
+            if not alive(reaper):
                 return
             time.sleep(0.1)
-        raise ValueError("item run supervisor did not finish cleanup")
+        raise ValueError("item run reaper did not finish cleanup")
     pid = run["meta"].get("pid")
     for sig, wait in ((signal.SIGTERM, 10), (signal.SIGKILL, 5)):
         if not alive(pid):
