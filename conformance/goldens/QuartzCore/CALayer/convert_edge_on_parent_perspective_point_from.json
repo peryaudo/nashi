@@ -1,0 +1,808 @@
+{
+  "probe": "QuartzCore/CALayer/convert_edge_on_parent_perspective_point_from",
+  "records": [
+    {
+      "key": "outward-0-0-0-class",
+      "kind": "value",
+      "value": ["finite", "finite"]
+    },
+    {
+      "key": "outward-0-0-0-values",
+      "kind": "value",
+      "value": [123.333333, 100.0]
+    },
+    {
+      "key": "inward-0-0-0-class",
+      "kind": "value",
+      "value": ["negativeInfinity", "negativeInfinity"]
+    },
+    {
+      "key": "inward-0-0-0-values",
+      "kind": "value",
+      "value": [0.0, 0.0]
+    },
+    {
+      "key": "outward-0-0-1-class",
+      "kind": "value",
+      "value": ["finite", "finite"]
+    },
+    {
+      "key": "outward-0-0-1-values",
+      "kind": "value",
+      "value": [150.0, 100.0]
+    },
+    {
+      "key": "inward-0-0-1-class",
+      "kind": "value",
+      "value": ["negativeInfinity", "negativeInfinity"]
+    },
+    {
+      "key": "inward-0-0-1-values",
+      "kind": "value",
+      "value": [0.0, 0.0]
+    },
+    {
+      "key": "outward-0-0-2-class",
+      "kind": "value",
+      "value": ["finite", "finite"]
+    },
+    {
+      "key": "outward-0-0-2-values",
+      "kind": "value",
+      "value": [292.857143, 100.0]
+    },
+    {
+      "key": "inward-0-0-2-class",
+      "kind": "value",
+      "value": ["nan", "nan"]
+    },
+    {
+      "key": "inward-0-0-2-values",
+      "kind": "value",
+      "value": [0.0, 0.0]
+    },
+    {
+      "key": "outward-0-0-3-class",
+      "kind": "value",
+      "value": ["finite", "finite"]
+    },
+    {
+      "key": "outward-0-0-3-values",
+      "kind": "value",
+      "value": [315.714286, 100.0]
+    },
+    {
+      "key": "inward-0-0-3-class",
+      "kind": "value",
+      "value": ["negativeInfinity", "negativeInfinity"]
+    },
+    {
+      "key": "inward-0-0-3-values",
+      "kind": "value",
+      "value": [0.0, 0.0]
+    },
+    {
+      "key": "outward-0-0-4-class",
+      "kind": "value",
+      "value": ["finite", "finite"]
+    },
+    {
+      "key": "outward-0-0-4-values",
+      "kind": "value",
+      "value": [366.666667, 100.0]
+    },
+    {
+      "key": "inward-0-0-4-class",
+      "kind": "value",
+      "value": ["nan", "nan"]
+    },
+    {
+      "key": "inward-0-0-4-values",
+      "kind": "value",
+      "value": [0.0, 0.0]
+    },
+    {
+      "key": "outward-0-1-0-class",
+      "kind": "value",
+      "value": ["finite", "finite"]
+    },
+    {
+      "key": "outward-0-1-0-values",
+      "kind": "value",
+      "value": [163.333333, 68.888889]
+    },
+    {
+      "key": "inward-0-1-0-class",
+      "kind": "value",
+      "value": ["finite", "finite"]
+    },
+    {
+      "key": "inward-0-1-0-values",
+      "kind": "value",
+      "value": [-48.529412, 157.647059]
+    },
+    {
+      "key": "outward-0-1-1-class",
+      "kind": "value",
+      "value": ["finite", "finite"]
+    },
+    {
+      "key": "outward-0-1-1-values",
+      "kind": "value",
+      "value": [195.0, 65.0]
+    },
+    {
+      "key": "inward-0-1-1-class",
+      "kind": "value",
+      "value": ["finite", "finite"]
+    },
+    {
+      "key": "inward-0-1-1-values",
+      "kind": "value",
+      "value": [-53.333333, 123.333333]
+    },
+    {
+      "key": "outward-0-1-2-class",
+      "kind": "value",
+      "value": ["finite", "finite"]
+    },
+    {
+      "key": "outward-0-1-2-values",
+      "kind": "value",
+      "value": [357.142857, 50.0]
+    },
+    {
+      "key": "inward-0-1-2-class",
+      "kind": "value",
+      "value": ["positiveInfinity", "negativeInfinity"]
+    },
+    {
+      "key": "inward-0-1-2-values",
+      "kind": "value",
+      "value": [0.0, 0.0]
+    },
+    {
+      "key": "outward-0-1-3-class",
+      "kind": "value",
+      "value": ["finite", "finite"]
+    },
+    {
+      "key": "outward-0-1-3-values",
+      "kind": "value",
+      "value": [367.142857, 60.0]
+    },
+    {
+      "key": "inward-0-1-3-class",
+      "kind": "value",
+      "value": ["finite", "finite"]
+    },
+    {
+      "key": "inward-0-1-3-values",
+      "kind": "value",
+      "value": [50.0, 40.0]
+    },
+    {
+      "key": "outward-0-1-4-class",
+      "kind": "value",
+      "value": ["finite", "finite"]
+    },
+    {
+      "key": "outward-0-1-4-values",
+      "kind": "value",
+      "value": [441.666667, 41.666667]
+    },
+    {
+      "key": "inward-0-1-4-class",
+      "kind": "value",
+      "value": ["positiveInfinity", "negativeInfinity"]
+    },
+    {
+      "key": "inward-0-1-4-values",
+      "kind": "value",
+      "value": [0.0, 0.0]
+    },
+    {
+      "key": "outward-1-0-0-class",
+      "kind": "value",
+      "value": ["finite", "finite"]
+    },
+    {
+      "key": "outward-1-0-0-values",
+      "kind": "value",
+      "value": [115.714286, 100.0]
+    },
+    {
+      "key": "inward-1-0-0-class",
+      "kind": "value",
+      "value": ["nan", "nan"]
+    },
+    {
+      "key": "inward-1-0-0-values",
+      "kind": "value",
+      "value": [0.0, 0.0]
+    },
+    {
+      "key": "outward-1-0-1-class",
+      "kind": "value",
+      "value": ["finite", "finite"]
+    },
+    {
+      "key": "outward-1-0-1-values",
+      "kind": "value",
+      "value": [150.0, 100.0]
+    },
+    {
+      "key": "inward-1-0-1-class",
+      "kind": "value",
+      "value": ["nan", "nan"]
+    },
+    {
+      "key": "inward-1-0-1-values",
+      "kind": "value",
+      "value": [0.0, 0.0]
+    },
+    {
+      "key": "outward-1-0-2-class",
+      "kind": "value",
+      "value": ["finite", "finite"]
+    },
+    {
+      "key": "outward-1-0-2-values",
+      "kind": "value",
+      "value": [226.923077, 100.0]
+    },
+    {
+      "key": "inward-1-0-2-class",
+      "kind": "value",
+      "value": ["nan", "nan"]
+    },
+    {
+      "key": "inward-1-0-2-values",
+      "kind": "value",
+      "value": [0.0, 0.0]
+    },
+    {
+      "key": "outward-1-0-3-class",
+      "kind": "value",
+      "value": ["finite", "finite"]
+    },
+    {
+      "key": "outward-1-0-3-values",
+      "kind": "value",
+      "value": [278.888889, 100.0]
+    },
+    {
+      "key": "inward-1-0-3-class",
+      "kind": "value",
+      "value": ["nan", "nan"]
+    },
+    {
+      "key": "inward-1-0-3-values",
+      "kind": "value",
+      "value": [0.0, 0.0]
+    },
+    {
+      "key": "outward-1-0-4-class",
+      "kind": "value",
+      "value": ["finite", "finite"]
+    },
+    {
+      "key": "outward-1-0-4-values",
+      "kind": "value",
+      "value": [242.857143, 100.0]
+    },
+    {
+      "key": "inward-1-0-4-class",
+      "kind": "value",
+      "value": ["negativeInfinity", "positiveInfinity"]
+    },
+    {
+      "key": "inward-1-0-4-values",
+      "kind": "value",
+      "value": [0.0, 0.0]
+    },
+    {
+      "key": "outward-1-1-0-class",
+      "kind": "value",
+      "value": ["finite", "finite"]
+    },
+    {
+      "key": "outward-1-1-0-values",
+      "kind": "value",
+      "value": [167.142857, 60.0]
+    },
+    {
+      "key": "inward-1-1-0-class",
+      "kind": "value",
+      "value": ["finite", "finite"]
+    },
+    {
+      "key": "inward-1-1-0-values",
+      "kind": "value",
+      "value": [-48.529412, -77.647059]
+    },
+    {
+      "key": "outward-1-1-1-class",
+      "kind": "value",
+      "value": ["finite", "finite"]
+    },
+    {
+      "key": "outward-1-1-1-values",
+      "kind": "value",
+      "value": [195.0, 65.0]
+    },
+    {
+      "key": "inward-1-1-1-class",
+      "kind": "value",
+      "value": ["finite", "finite"]
+    },
+    {
+      "key": "inward-1-1-1-values",
+      "kind": "value",
+      "value": [-53.333333, -43.333333]
+    },
+    {
+      "key": "outward-1-1-2-class",
+      "kind": "value",
+      "value": ["finite", "finite"]
+    },
+    {
+      "key": "outward-1-1-2-values",
+      "kind": "value",
+      "value": [261.538462, 73.076923]
+    },
+    {
+      "key": "inward-1-1-2-class",
+      "kind": "value",
+      "value": ["negativeInfinity", "positiveInfinity"]
+    },
+    {
+      "key": "inward-1-1-2-values",
+      "kind": "value",
+      "value": [0.0, 0.0]
+    },
+    {
+      "key": "outward-1-1-3-class",
+      "kind": "value",
+      "value": ["finite", "finite"]
+    },
+    {
+      "key": "outward-1-1-3-values",
+      "kind": "value",
+      "value": [318.888889, 68.888889]
+    },
+    {
+      "key": "inward-1-1-3-class",
+      "kind": "value",
+      "value": ["finite", "finite"]
+    },
+    {
+      "key": "inward-1-1-3-values",
+      "kind": "value",
+      "value": [50.0, 40.0]
+    },
+    {
+      "key": "outward-1-1-4-class",
+      "kind": "value",
+      "value": ["finite", "finite"]
+    },
+    {
+      "key": "outward-1-1-4-values",
+      "kind": "value",
+      "value": [275.0, 75.0]
+    },
+    {
+      "key": "inward-1-1-4-class",
+      "kind": "value",
+      "value": ["positiveInfinity", "positiveInfinity"]
+    },
+    {
+      "key": "inward-1-1-4-values",
+      "kind": "value",
+      "value": [0.0, 0.0]
+    },
+    {
+      "key": "outward-2-0-0-class",
+      "kind": "value",
+      "value": ["finite", "finite"]
+    },
+    {
+      "key": "outward-2-0-0-values",
+      "kind": "value",
+      "value": [150.0, 70.588235]
+    },
+    {
+      "key": "inward-2-0-0-class",
+      "kind": "value",
+      "value": ["nan", "nan"]
+    },
+    {
+      "key": "inward-2-0-0-values",
+      "kind": "value",
+      "value": [0.0, 0.0]
+    },
+    {
+      "key": "outward-2-0-1-class",
+      "kind": "value",
+      "value": ["finite", "finite"]
+    },
+    {
+      "key": "outward-2-0-1-values",
+      "kind": "value",
+      "value": [150.0, 100.0]
+    },
+    {
+      "key": "inward-2-0-1-class",
+      "kind": "value",
+      "value": ["nan", "nan"]
+    },
+    {
+      "key": "inward-2-0-1-values",
+      "kind": "value",
+      "value": [0.0, 0.0]
+    },
+    {
+      "key": "outward-2-0-2-class",
+      "kind": "value",
+      "value": ["finite", "finite"]
+    },
+    {
+      "key": "outward-2-0-2-values",
+      "kind": "value",
+      "value": [150.0, 140.0]
+    },
+    {
+      "key": "inward-2-0-2-class",
+      "kind": "value",
+      "value": ["nan", "nan"]
+    },
+    {
+      "key": "inward-2-0-2-values",
+      "kind": "value",
+      "value": [0.0, 0.0]
+    },
+    {
+      "key": "outward-2-0-3-class",
+      "kind": "value",
+      "value": ["finite", "finite"]
+    },
+    {
+      "key": "outward-2-0-3-values",
+      "kind": "value",
+      "value": [150.0, 114.492754]
+    },
+    {
+      "key": "inward-2-0-3-class",
+      "kind": "value",
+      "value": ["positiveInfinity", "negativeInfinity"]
+    },
+    {
+      "key": "inward-2-0-3-values",
+      "kind": "value",
+      "value": [0.0, 0.0]
+    },
+    {
+      "key": "outward-2-0-4-class",
+      "kind": "value",
+      "value": ["finite", "finite"]
+    },
+    {
+      "key": "outward-2-0-4-values",
+      "kind": "value",
+      "value": [150.0, 148.484848]
+    },
+    {
+      "key": "inward-2-0-4-class",
+      "kind": "value",
+      "value": ["positiveInfinity", "negativeInfinity"]
+    },
+    {
+      "key": "inward-2-0-4-values",
+      "kind": "value",
+      "value": [0.0, 0.0]
+    },
+    {
+      "key": "outward-2-1-0-class",
+      "kind": "value",
+      "value": ["finite", "finite"]
+    },
+    {
+      "key": "outward-2-1-0-values",
+      "kind": "value",
+      "value": [202.941176, 29.411765]
+    },
+    {
+      "key": "inward-2-1-0-class",
+      "kind": "value",
+      "value": ["positiveInfinity", "negativeInfinity"]
+    },
+    {
+      "key": "inward-2-1-0-values",
+      "kind": "value",
+      "value": [0.0, 0.0]
+    },
+    {
+      "key": "outward-2-1-1-class",
+      "kind": "value",
+      "value": ["finite", "finite"]
+    },
+    {
+      "key": "outward-2-1-1-values",
+      "kind": "value",
+      "value": [195.0, 65.0]
+    },
+    {
+      "key": "inward-2-1-1-class",
+      "kind": "value",
+      "value": ["positiveInfinity", "negativeInfinity"]
+    },
+    {
+      "key": "inward-2-1-1-values",
+      "kind": "value",
+      "value": [0.0, 0.0]
+    },
+    {
+      "key": "outward-2-1-2-class",
+      "kind": "value",
+      "value": ["finite", "finite"]
+    },
+    {
+      "key": "outward-2-1-2-values",
+      "kind": "value",
+      "value": [180.0, 116.666667]
+    },
+    {
+      "key": "inward-2-1-2-class",
+      "kind": "value",
+      "value": ["positiveInfinity", "negativeInfinity"]
+    },
+    {
+      "key": "inward-2-1-2-values",
+      "kind": "value",
+      "value": [0.0, 0.0]
+    },
+    {
+      "key": "outward-2-1-3-class",
+      "kind": "value",
+      "value": ["finite", "finite"]
+    },
+    {
+      "key": "outward-2-1-3-values",
+      "kind": "value",
+      "value": [176.086957, 94.202899]
+    },
+    {
+      "key": "inward-2-1-3-class",
+      "kind": "value",
+      "value": ["finite", "finite"]
+    },
+    {
+      "key": "inward-2-1-3-values",
+      "kind": "value",
+      "value": [50.0, 40.0]
+    },
+    {
+      "key": "outward-2-1-4-class",
+      "kind": "value",
+      "value": ["finite", "finite"]
+    },
+    {
+      "key": "outward-2-1-4-values",
+      "kind": "value",
+      "value": [177.272727, 127.272727]
+    },
+    {
+      "key": "inward-2-1-4-class",
+      "kind": "value",
+      "value": ["finite", "finite"]
+    },
+    {
+      "key": "inward-2-1-4-values",
+      "kind": "value",
+      "value": [150.0, 105.0]
+    },
+    {
+      "key": "outward-3-0-0-class",
+      "kind": "value",
+      "value": ["finite", "finite"]
+    },
+    {
+      "key": "outward-3-0-0-values",
+      "kind": "value",
+      "value": [150.0, 78.26087]
+    },
+    {
+      "key": "inward-3-0-0-class",
+      "kind": "value",
+      "value": ["negativeInfinity", "negativeInfinity"]
+    },
+    {
+      "key": "inward-3-0-0-values",
+      "kind": "value",
+      "value": [0.0, 0.0]
+    },
+    {
+      "key": "outward-3-0-1-class",
+      "kind": "value",
+      "value": ["finite", "finite"]
+    },
+    {
+      "key": "outward-3-0-1-values",
+      "kind": "value",
+      "value": [150.0, 100.0]
+    },
+    {
+      "key": "inward-3-0-1-class",
+      "kind": "value",
+      "value": ["negativeInfinity", "negativeInfinity"]
+    },
+    {
+      "key": "inward-3-0-1-values",
+      "kind": "value",
+      "value": [0.0, 0.0]
+    },
+    {
+      "key": "outward-3-0-2-class",
+      "kind": "value",
+      "value": ["finite", "finite"]
+    },
+    {
+      "key": "outward-3-0-2-values",
+      "kind": "value",
+      "value": [150.0, 220.0]
+    },
+    {
+      "key": "inward-3-0-2-class",
+      "kind": "value",
+      "value": ["nan", "nan"]
+    },
+    {
+      "key": "inward-3-0-2-values",
+      "kind": "value",
+      "value": [0.0, 0.0]
+    },
+    {
+      "key": "outward-3-0-3-class",
+      "kind": "value",
+      "value": ["finite", "finite"]
+    },
+    {
+      "key": "outward-3-0-3-values",
+      "kind": "value",
+      "value": [150.0, 190.909091]
+    },
+    {
+      "key": "inward-3-0-3-class",
+      "kind": "value",
+      "value": ["nan", "nan"]
+    },
+    {
+      "key": "inward-3-0-3-values",
+      "kind": "value",
+      "value": [0.0, 0.0]
+    },
+    {
+      "key": "outward-3-0-4-class",
+      "kind": "value",
+      "value": ["finite", "finite"]
+    },
+    {
+      "key": "outward-3-0-4-values",
+      "kind": "value",
+      "value": [150.0, 328.571429]
+    },
+    {
+      "key": "inward-3-0-4-class",
+      "kind": "value",
+      "value": ["nan", "nan"]
+    },
+    {
+      "key": "inward-3-0-4-values",
+      "kind": "value",
+      "value": [0.0, 0.0]
+    },
+    {
+      "key": "outward-3-1-0-class",
+      "kind": "value",
+      "value": ["finite", "finite"]
+    },
+    {
+      "key": "outward-3-1-0-values",
+      "kind": "value",
+      "value": [189.130435, 47.826087]
+    },
+    {
+      "key": "inward-3-1-0-class",
+      "kind": "value",
+      "value": ["negativeInfinity", "negativeInfinity"]
+    },
+    {
+      "key": "inward-3-1-0-values",
+      "kind": "value",
+      "value": [0.0, 0.0]
+    },
+    {
+      "key": "outward-3-1-1-class",
+      "kind": "value",
+      "value": ["finite", "finite"]
+    },
+    {
+      "key": "outward-3-1-1-values",
+      "kind": "value",
+      "value": [195.0, 65.0]
+    },
+    {
+      "key": "inward-3-1-1-class",
+      "kind": "value",
+      "value": ["negativeInfinity", "negativeInfinity"]
+    },
+    {
+      "key": "inward-3-1-1-values",
+      "kind": "value",
+      "value": [0.0, 0.0]
+    },
+    {
+      "key": "outward-3-1-2-class",
+      "kind": "value",
+      "value": ["finite", "finite"]
+    },
+    {
+      "key": "outward-3-1-2-values",
+      "kind": "value",
+      "value": [240.0, 150.0]
+    },
+    {
+      "key": "inward-3-1-2-class",
+      "kind": "value",
+      "value": ["finite", "finite"]
+    },
+    {
+      "key": "inward-3-1-2-values",
+      "kind": "value",
+      "value": [-4.932073513889657e+17, 78.850103]
+    },
+    {
+      "key": "outward-3-1-3-class",
+      "kind": "value",
+      "value": ["finite", "finite"]
+    },
+    {
+      "key": "outward-3-1-3-values",
+      "kind": "value",
+      "value": [313.636364, 63.636364]
+    },
+    {
+      "key": "inward-3-1-3-class",
+      "kind": "value",
+      "value": ["finite", "finite"]
+    },
+    {
+      "key": "inward-3-1-3-values",
+      "kind": "value",
+      "value": [50.0, 40.0]
+    },
+    {
+      "key": "outward-3-1-4-class",
+      "kind": "value",
+      "value": ["finite", "finite"]
+    },
+    {
+      "key": "outward-3-1-4-values",
+      "kind": "value",
+      "value": [278.571429, 228.571429]
+    },
+    {
+      "key": "inward-3-1-4-class",
+      "kind": "value",
+      "value": ["finite", "finite"]
+    },
+    {
+      "key": "inward-3-1-4-values",
+      "kind": "value",
+      "value": [-50.0, 105.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b540d7da5d4a276ab6b5f68757a52c82fdbbcdfced628941cd79ec7fc662b80c"
+}

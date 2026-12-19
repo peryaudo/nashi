@@ -1,0 +1,13 @@
+{
+  "probe": "QuartzCore/CALayer/class_objc_name",
+  "records": [
+    {
+      "key": "objc",
+      "kind": "value",
+      "value": "CALayer"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "11dedba5279d890515ee0655ba2208c42cbd83831340f0052c695fa5d32949a2"
+}
