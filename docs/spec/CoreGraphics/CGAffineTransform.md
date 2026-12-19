@@ -214,7 +214,7 @@ Components
   oracle probably reports their qualified names under `__C`; U3 decides. If it does, the probes
   that record those names stay unchanged and failing and are named in `docs/known-gaps.md`, as
   ADR-0248 decided for the geometry types.
-- All declarations are implemented on the target. The target judge printed 266/268 public probes passing, with the two reflected-name probes failing for the importer-module difference.
+- All declarations are implemented on the target. The target judge printed 269/271 public probes passing, with the two reflected-name probes failing for the importer-module difference.
 
 ## Probe coverage
 
@@ -298,15 +298,15 @@ equality, components, reflection and coding behaviors with other values. The pub
   are consistent with shifting the angle by a signed half-turn after computing
   shear from the original angle.
 
-## U24 sign rule awaiting public oracle observations
+## U24 sign selection
 
-- `decomposition_negative_singular_diagonal` uses scale (0, -7).
-- `decomposition_negative_singular_shear` uses (0, 0, 3, -8, 5, -6).
-- `decomposition_underflow_mirror` uses scale (1e-200, -1e-200), with
-  determinant bits recorded separately.
+- `decomposition_negative_singular_diagonal` gives negative-zero width,
+  height 7, negative-zero shear and rotation -pi for scale (0, -7).
+- `decomposition_negative_singular_shear` gives negative-zero width, height 8,
+  shear -0.375, rotation -pi and translation (5, -6) for (0, 0, 3, -8, 5, -6).
+- `decomposition_underflow_mirror` records a negative-zero determinant and
+  scale (-1e-200, 1e-200), negative-zero shear and rotation -pi.
 
-These public probes distinguish a negative-determinant test from a test of
-negative computed height. The latter can choose a reflected decomposition
-when the determinant is signed zero. Component bits distinguish sign and
-rotation changes even when the scales round to zero. The public oracle
-results must establish the rule for these inputs.
+These observations show that a negative computed height selects the reflected
+decomposition even if the determinant is zero or underflows. The implementation
+computes shear before flipping the scale signs and shifting the rotation.

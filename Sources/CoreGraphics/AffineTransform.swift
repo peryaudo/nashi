@@ -101,15 +101,14 @@ public struct CGAffineTransform: Sendable, BitwiseCopyable {
     }
 
     public func decomposed() -> CGAffineTransformComponents {
-        let determinant = a * d - b * c
-        let mirrored = determinant < 0
-        let sx = CGFloat(hypot(Double(a), Double(b))) * (mirrored ? -1 : 1)
+        let sx = CGFloat(hypot(Double(a), Double(b)))
         let angle = CGFloat(atan2(Double(b), Double(a)))
         let cosine = CGFloat(cos(Double(angle)))
         let sine = CGFloat(sin(Double(angle)))
         let sy = d * cosine - c * sine
+        let mirrored = sy < 0
         let shear = sy == 0 || sy.isNaN ? 0 : (c * cosine + d * sine) / sy
-        return CGAffineTransformComponents(scale: CGSize(width: sx, height: mirrored ? -sy : sy),
+        return CGAffineTransformComponents(scale: CGSize(width: mirrored ? -sx : sx, height: mirrored ? -sy : sy),
                                            horizontalShear: shear,
                                            rotation: mirrored ? angle - CGFloat(copysign(Double.pi, Double(angle))) : angle,
                                            translation: CGVector(dx: tx, dy: ty))
