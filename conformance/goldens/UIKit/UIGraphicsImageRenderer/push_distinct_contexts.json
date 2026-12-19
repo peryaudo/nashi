@@ -1,0 +1,141 @@
+{
+  "probe": "UIKit/UIGraphicsImageRenderer/push_distinct_contexts",
+  "records": [
+    {
+      "key": "lowerBefore",
+      "kind": "value",
+      "value": {
+        "alpha": 1,
+        "bitmap": 1,
+        "bits": [8, 32],
+        "clip": [2.0, 2.0, 32.0, 24.0],
+        "ctm": [1.0, 0.0, 0.0, 1.0, 2.0, 1.0],
+        "device": [1.0, 0.0, 0.0, -1.0, 2.0, 29.0],
+        "empty": true,
+        "height": 30,
+        "interpolation": 0,
+        "row": 160,
+        "space": "kCGColorSpaceDeviceRGB",
+        "width": 40
+      }
+    },
+    {
+      "key": "upperBefore",
+      "kind": "value",
+      "value": {
+        "alpha": 1,
+        "bitmap": 1,
+        "bits": [8, 32],
+        "clip": [0.0, 0.0, 40.0, 30.0],
+        "ctm": [1.0, 0.0, 0.0, 1.0, 0.0, 0.0],
+        "device": [1.0, 0.0, 0.0, -1.0, 0.0, 30.0],
+        "empty": true,
+        "height": 30,
+        "interpolation": 0,
+        "row": 160,
+        "space": "kCGColorSpaceDeviceRGB",
+        "width": 40
+      }
+    },
+    {
+      "key": "lowerWhileCovered",
+      "kind": "value",
+      "value": {
+        "alpha": 1,
+        "bitmap": 1,
+        "bits": [8, 32],
+        "clip": [4.0, 4.0, 16.0, 12.0],
+        "ctm": [1.0, 0.0, 0.0, 1.0, 6.0, 4.0],
+        "device": [1.0, 0.0, 0.0, -1.0, 6.0, 26.0],
+        "empty": true,
+        "height": 30,
+        "interpolation": 0,
+        "row": 160,
+        "space": "kCGColorSpaceDeviceRGB",
+        "width": 40
+      }
+    },
+    {
+      "key": "upperWhileCurrent",
+      "kind": "value",
+      "value": {
+        "alpha": 1,
+        "bitmap": 1,
+        "bits": [8, 32],
+        "clip": [3.0, 3.0, 20.0, 16.0],
+        "ctm": [1.0, 0.0, 0.0, 1.0, 3.0, 2.0],
+        "device": [1.0, 0.0, 0.0, -1.0, 3.0, 28.0],
+        "empty": true,
+        "height": 30,
+        "interpolation": 0,
+        "row": 160,
+        "space": "kCGColorSpaceDeviceRGB",
+        "width": 40
+      }
+    },
+    {
+      "key": "restored",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "lowerAfter",
+      "kind": "value",
+      "value": {
+        "alpha": 1,
+        "bitmap": 1,
+        "bits": [8, 32],
+        "clip": [4.0, 4.0, 16.0, 12.0],
+        "ctm": [1.0, 0.0, 0.0, 1.0, 6.0, 4.0],
+        "device": [1.0, 0.0, 0.0, -1.0, 6.0, 26.0],
+        "empty": true,
+        "height": 30,
+        "interpolation": 0,
+        "row": 160,
+        "space": "kCGColorSpaceDeviceRGB",
+        "width": 40
+      }
+    },
+    {
+      "key": "upperAfter",
+      "kind": "value",
+      "value": {
+        "alpha": 1,
+        "bitmap": 1,
+        "bits": [8, 32],
+        "clip": [3.0, 3.0, 20.0, 16.0],
+        "ctm": [1.0, 0.0, 0.0, 1.0, 3.0, 2.0],
+        "device": [1.0, 0.0, 0.0, -1.0, 3.0, 28.0],
+        "empty": true,
+        "height": 30,
+        "interpolation": 0,
+        "row": 160,
+        "space": "kCGColorSpaceDeviceRGB",
+        "width": 40
+      }
+    },
+    {
+      "key": "lowerColor",
+      "kind": "sample",
+      "value": [0.0, 1.0, 0.0, 1.0]
+    },
+    {
+      "key": "upperColor",
+      "kind": "sample",
+      "value": [1.0, 1.0, 0.0, 1.0]
+    },
+    {
+      "key": "lowerOuter",
+      "kind": "sample",
+      "value": [0.0, 0.0, 0.0, 0.0]
+    },
+    {
+      "key": "upperOuter",
+      "kind": "sample",
+      "value": [0.0, 0.0, 0.0, 0.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bf11d79bebb28d2cac26dcab0647ce6f5c69a7d6820d4a118edfdcbcabdbfbb0"
+}

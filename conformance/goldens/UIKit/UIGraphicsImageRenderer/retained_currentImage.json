@@ -5,9 +5,25 @@
       "key": "image",
       "kind": "value",
       "value": [40.0, 30.0]
+    },
+    {
+      "key": "late",
+      "kind": "sample",
+      "value": [
+        [1.0, 0.0, 0.0, 1.0],
+        [0.0, 0.0, 0.0, 0.0]
+      ]
+    },
+    {
+      "key": "returned",
+      "kind": "sample",
+      "value": [
+        [1.0, 0.0, 0.0, 1.0],
+        [0.0, 0.0, 0.0, 0.0]
+      ]
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "7758ab6f2c47211cab80f75e1f64765f7fd96c8f3f9c28d01771d948fbc0fbd2"
+  "source_sha256": "ef5bc07d8cd714e338254576d30eb3924ee3fc0ace251d9f3028baa8ff788570"
 }

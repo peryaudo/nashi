@@ -2,12 +2,28 @@
   "probe": "UIKit/UIGraphicsImageRenderer/retained_cgContext",
   "records": [
     {
+      "key": "before",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0]
+      ]
+    },
+    {
       "key": "image",
       "kind": "value",
       "value": [40.0, 30.0]
+    },
+    {
+      "key": "after",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0]
+      ]
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "f93ebb457210f2324350689b3340bfc0f26a88e53599cad0643e4c2dfb40817b"
+  "source_sha256": "eda59fc64a59c3b568f8590280753e97520774a208851df3942198a72203b2c1"
 }

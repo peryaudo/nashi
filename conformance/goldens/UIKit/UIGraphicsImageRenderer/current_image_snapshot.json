@@ -23,10 +23,23 @@
       }
     },
     {
-      "key": "pixels_0",
+      "key": "pixel_0_0",
       "kind": "sample",
       "value": [
-        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0]
+      ]
+    },
+    {
+      "key": "pixel_0_1",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.0, 0.0, 0.0]
+      ]
+    },
+    {
+      "key": "pixel_0_2",
+      "kind": "sample",
+      "value": [
         [0.0, 0.0, 0.0, 0.0]
       ]
     },
@@ -47,10 +60,23 @@
       }
     },
     {
-      "key": "pixels_1",
+      "key": "pixel_1_0",
       "kind": "sample",
       "value": [
-        [1.0, 0.0, 0.0, 1.0],
+        [1.0, 0.0, 0.0, 1.0]
+      ]
+    },
+    {
+      "key": "pixel_1_1",
+      "kind": "sample",
+      "value": [
+        [1.0, 0.0, 0.0, 1.0]
+      ]
+    },
+    {
+      "key": "pixel_1_2",
+      "kind": "sample",
+      "value": [
         [0.0, 0.0, 0.0, 0.0]
       ]
     },
@@ -71,15 +97,65 @@
       }
     },
     {
-      "key": "pixels_2",
+      "key": "pixel_2_0",
       "kind": "sample",
       "value": [
-        [1.0, 0.0, 0.0, 1.0],
+        [1.0, 0.0, 0.0, 1.0]
+      ]
+    },
+    {
+      "key": "pixel_2_1",
+      "kind": "sample",
+      "value": [
+        [1.0, 0.0, 0.0, 1.0]
+      ]
+    },
+    {
+      "key": "pixel_2_2",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.0, 0.0, 0.0]
+      ]
+    },
+    {
+      "key": "info_3",
+      "kind": "value",
+      "value": {
+        "alpha": 2,
+        "bitmap": 8194,
+        "bits": [8, 32],
+        "height": 60,
+        "model": 1,
+        "orientation": 0,
+        "scale": 2.0,
+        "size": [40.0, 30.0],
+        "space": "kCGColorSpaceSRGB",
+        "width": 80
+      }
+    },
+    {
+      "key": "pixel_3_0",
+      "kind": "sample",
+      "value": [
+        [1.0, 0.0, 0.0, 1.0]
+      ]
+    },
+    {
+      "key": "pixel_3_1",
+      "kind": "sample",
+      "value": [
+        [1.0, 0.0, 0.0, 1.0]
+      ]
+    },
+    {
+      "key": "pixel_3_2",
+      "kind": "sample",
+      "value": [
         [0.0, 0.0, 0.0, 0.0]
       ]
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "4224caea81622566af01d29fae3b134896e150f9acb1b3f3f6f01b7cee8df805"
+  "source_sha256": "b9efd8fbe73a8ebeb9045c619f348e507e7511712580c6457f5049cee44bdb41"
 }

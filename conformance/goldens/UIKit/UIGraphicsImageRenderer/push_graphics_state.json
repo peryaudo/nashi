@@ -36,9 +36,19 @@
         "space": "kCGColorSpaceDeviceRGB",
         "width": 40
       }
+    },
+    {
+      "key": "fill",
+      "kind": "sample",
+      "value": [0.0, 1.0, 0.0, 1.0]
+    },
+    {
+      "key": "outsideChangedClip",
+      "kind": "sample",
+      "value": [0.0, 0.0, 0.0, 0.0]
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "e5b416b4752f956395dc95c563391e9c94b69d4f7837ae35da6b57ad09c453c1"
+  "source_sha256": "6b1839649e4b371ec33769d7637cf75257eb1e44dec3ffe484a5ee395272bc02"
 }

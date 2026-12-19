@@ -31,6 +31,23 @@
       }
     },
     {
+      "key": "opaqueCopy",
+      "kind": "value",
+      "value": {
+        "bounds": [0.0, 0.0, 0.0, 0.0],
+        "extended": false,
+        "hdr": false,
+        "opaque": true,
+        "range": 2,
+        "scale": 3.0
+      }
+    },
+    {
+      "key": "opaqueEquality",
+      "kind": "value",
+      "value": [false, false]
+    },
+    {
       "key": "renderer",
       "kind": "value",
       "value": {
@@ -41,6 +58,23 @@
         "range": 2,
         "scale": 2.0
       }
+    },
+    {
+      "key": "rendererCopy",
+      "kind": "value",
+      "value": {
+        "bounds": [0.0, 0.0, 40.0, 30.0],
+        "extended": false,
+        "hdr": false,
+        "opaque": false,
+        "range": 2,
+        "scale": 2.0
+      }
+    },
+    {
+      "key": "rendererCopyEquality",
+      "kind": "value",
+      "value": [false, false]
     },
     {
       "key": "identity",
@@ -72,5 +106,5 @@
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "d849a27eb17f17700811e589c5a690c43f394d6dca27462a98152608c4bff319"
+  "source_sha256": "7efa2f3b76ad005b494019c0d69c4bcce21446ed798ebcbd32f7e71c1d34cad4"
 }

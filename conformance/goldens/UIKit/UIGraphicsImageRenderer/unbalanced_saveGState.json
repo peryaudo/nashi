@@ -7,12 +7,43 @@
       "value": 2.0
     },
     {
-      "key": "clip",
+      "key": "entry",
       "kind": "value",
-      "value": [0.0, 0.0, 40.0, 30.0]
+      "value": {
+        "alpha": 2,
+        "bitmap": 8194,
+        "bits": [8, 32],
+        "clip": [0.0, 0.0, 40.0, 30.0],
+        "ctm": [2.0, 0.0, 0.0, -2.0, 0.0, 60.0],
+        "device": [2.0, 0.0, 0.0, 2.0, 0.0, 0.0],
+        "empty": true,
+        "height": 60,
+        "interpolation": 0,
+        "row": 320,
+        "space": "kCGColorSpaceSRGB",
+        "width": 80
+      }
+    },
+    {
+      "key": "first",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.0, 0.0, 0.0],
+        [0.501961, 0.0, 0.0, 0.501961],
+        [0.0, 0.0, 0.0, 0.0]
+      ]
+    },
+    {
+      "key": "second",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.0, 0.0, 1.0],
+        [0.0, 0.0, 0.0, 1.0],
+        [0.0, 0.0, 0.0, 0.0]
+      ]
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "dd335fbce28c15e8eb056db2dbe487267a816c8b34b017924fe97c674c850dee"
+  "source_sha256": "66e0de2b86f2d146f440e3dd0a5e24c33dcaa05a359ca5adc97d3945ea527ecb"
 }
