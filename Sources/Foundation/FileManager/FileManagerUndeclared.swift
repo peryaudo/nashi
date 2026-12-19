@@ -226,7 +226,6 @@ public struct NSFileProviderServiceName: RawRepresentable, Hashable, Sendable {
 }
 
 // https://developer.apple.com/documentation/foundation/nsfileproviderservice
-// `getFileProviderConnection(completionHandler:)` names `NSXPCConnection`, which the target lacks.
 @available(iOS 11.0, *)
 @objc(NSFileProviderService)
 public class NSFileProviderService: NSObject {
@@ -236,5 +235,12 @@ public class NSFileProviderService: NSObject {
 
     public var name: NSFileProviderServiceName {
         nashiUnimplemented("NSFileProviderService.name")
+    }
+
+    // https://developer.apple.com/documentation/foundation/nsfileproviderservice/getfileproviderconnection(completionhandler:)
+    public func getFileProviderConnection(
+        completionHandler: @escaping @Sendable (NSXPCConnection?, (any Error)?) -> Void
+    ) {
+        nashiUnimplemented("NSFileProviderService.getFileProviderConnection(completionHandler:)")
     }
 }

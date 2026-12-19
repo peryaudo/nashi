@@ -62,8 +62,9 @@ their 62 member pages). [SF] was read only for its public declarations, for "Wha
   that owns them (`Foundation/TypeIndex`). The protocol `NotificationCenter.MainActorMessage`, to
   which `UbiquityIdentityDidChangeMessage` conforms, is not owned here: it is part of the message
   API that `docs/spec/Foundation/NotificationCenter.md` puts in that area, and it has no entry yet.
-  By ADR-0203 (2), neither `NSXPCConnection` nor `MainActorMessage` is declared by this area; the
-  two compile probes that need them stay unchanged and failing (see "Probes").
+  By ADR-0203 (2), neither `NSXPCConnection` nor `MainActorMessage` is declared by this area.
+  `Foundation/TypeIndex` now declares `NSXPCConnection`, allowing the service connection
+  method to be declared here. The message conformance still waits for its protocol (see "Probes").
   `UnmountOptions` and `SearchPathDirectory.applicationScriptsDirectory` have no iOS version on
   their pages, so their entries name no compile probe. `SearchPathDirectory.trashDirectory` is
   iOS 11.0, its other cases iOS 2.0 or 4.0. The two `NSFileManager…` enums are iOS 26.0,
@@ -196,10 +197,12 @@ outside the condition that names Apple's framework build (which the target does 
    `NSFileProviderService` with `name`. The inventory records the
    [`RawRepresentable.rawValue`](https://developer.apple.com/documentation/swift/rawrepresentable/rawvalue-swift.property)
    witness for the volume options, the two policy types, and the service name.
-   The public probes in U45, U47 and U48 read these properties. Not declared: `NSFileProviderService.getFileProviderConnection(completionHandler:)`
-   (it names `NSXPCConnection`, which the target lacks) and the conformance of
-   `UbiquityIdentityDidChangeMessage` to `NotificationCenter.MainActorMessage` (the target lacks
-   the protocol); both are in `docs/known-gaps.md`.
+   The public probes in U45, U47 and U48 read these properties.
+   [`NSFileProviderService.getFileProviderConnection(completionHandler:)`](https://developer.apple.com/documentation/foundation/nsfileproviderservice/getfileproviderconnection(completionhandler:))
+   takes an escaping sendable completion handler with optional `NSXPCConnection` and optional
+   error parameters. Its declaration has a `nashiUnimplemented` body. The conformance of
+   `UbiquityIdentityDidChangeMessage` to `NotificationCenter.MainActorMessage` still lacks
+   the protocol and is listed in `docs/known-gaps.md`.
 7. `SearchPathDirectory`, `SearchPathDomainMask`, `URLRelationship` and `ItemReplacementOptions`
    come from the vendored class (item 4). All four explicitly conform to
    `BitwiseCopyable`. `SearchPathDirectory` and `URLRelationship` use raw-value
@@ -1094,13 +1097,18 @@ string, equality and hash agreement of the two service name initializer forms. H
 coverage includes the same initializer comparison with a different string. For U49, the
 public probe records whether constructing the message returns. The compile probes for the
 service connection method and the message conformance require `NSXPCConnection` and
-`NotificationCenter.MainActorMessage`, respectively. Those declarations are target gaps
-listed in [Known gaps](../../known-gaps.md). Both probes,
-`compile_NSFileProviderService_getFileProviderConnection_completionHandler` (waits for
-`NSXPCConnection`, no area yet) and `compile_conformances_UbiquityIdentityDidChangeMessage` (waits
-for `NotificationCenter.MainActorMessage`, area `Foundation/NotificationCenter`), stay unchanged
-and failing on the target (ADR-0203 (2)); the item that declares each type makes its probe pass.
+`NotificationCenter.MainActorMessage`, respectively. The former type is now declared in
+`Foundation/TypeIndex`, so `compile_NSFileProviderService_getFileProviderConnection_completionHandler`
+can compile against the documented method signature. `compile_conformances_UbiquityIdentityDidChangeMessage`
+still waits for `NotificationCenter.MainActorMessage` (area `Foundation/NotificationCenter`),
+and stays unchanged and failing on the target (ADR-0203 (2)), as listed in
+[Known gaps](../../known-gaps.md).
 Every other public probe of the area is to pass on the target.
+
+With the service connection declaration added, `make conform FILTER=Foundation/FileManager`
+reported `public 450/451 PASS (1 FAIL)` and `regression cases: 10/10 PASS`.
+The sole failure was the message conformance compile probe named above. The command
+exited with status 2, and the shared compile-failure record lock could not be opened.
 
 ## State on the target
 
