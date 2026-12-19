@@ -91,8 +91,9 @@ def main():
         if font.is_symlink() or not font.is_file():
             raise ValueError(f"expected regular font file: {font}")
         print(f"\n{font}\n")
-        print("| Style | Point size | String | Ascender Δ | Descender Δ | Line height Δ | Width Δ | Height Δ | SystemFont size | Frame 2x | Frame 3x |")
-        print("|---|---:|---|---:|---:|---:|---:|---:|---|---|---|")
+        print("| Style | Point size | String | Ascender Δ | Descender Δ | Line height Δ | Width Δ | Height Δ | SystemFont size | Frame 1x | Frame 2x | Frame 3x |")
+        print("|---|---:|---|---:|---:|---:|---:|---:|---|---|---|---|")
+        totals = [0, 0, 0, 0]
         for style, reference in references.items():
             for string, (width, height) in zip(STRINGS, reference["sizes"], strict=True):
                 a, d, h, w = measure(args.binary.resolve(), font, reference["pointSize"], string)
@@ -100,10 +101,14 @@ def main():
                 dw, pw = comparison(w, width)
                 dh, ph = comparison(h, height)
                 max_error = max(abs(dw), abs(dh))
-                flags = [pw and ph, max_error <= 0.5, max_error <= 1/3]
+                flags = [pw and ph, max_error <= 1, max_error <= 0.5, max_error <= 1/3]
+                totals = [count + flag for count, flag in zip(totals, flags)]
                 cells = [f"{v:+.4f}" for v in (*metrics, dw, dh)]
                 cells += ["within" if flag else "outside" for flag in flags]
                 print(f"| {style} | {reference['pointSize']} | {string} | " + " | ".join(cells) + " |")
+        count = len(STYLES) * len(STRINGS)
+        print("\nWithin tolerance (SystemFont, frame 1x, 2x, 3x): "
+              + ", ".join(f"{total}/{count}" for total in totals))
 
 
 if __name__ == "__main__":
