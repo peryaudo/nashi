@@ -477,4 +477,10 @@ records finite values throughout the sampled range. The exact encoder and satura
 arithmetic remain unresolved. The judge reported 218/304 PASS, including both `linear_gray_to_rgb`
 and `linear_rgb_luminance`.
 
-Nonfinite generic RGB channels remain unprobed.
+U32: `convert_generic_rgb_nan_to_extended_srgb` and
+`convert_generic_rgb_nan_to_extended_gray` put a NaN in each generic RGB channel in turn,
+with finite values in the other two and finite alpha. They distinguish a nil conversion,
+NaN propagation through the generic RGB matrix or luminance computation, and finite or
+infinite output components. They record each output component's classification and finite
+numerical value, including alpha. Additional holdout coverage repeats conversion of generic
+RGB NaN inputs to extended sRGB with different finite values. The oracle answers are pending.
