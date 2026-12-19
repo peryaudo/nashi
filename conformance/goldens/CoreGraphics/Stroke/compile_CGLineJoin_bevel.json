@@ -1,0 +1,13 @@
+{
+  "probe": "CoreGraphics/Stroke/compile_CGLineJoin_bevel",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8f5a0b5263a82b9ce37c10a90559360ec198938ae062811c3e1e0308887d5fe9"
+}

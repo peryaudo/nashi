@@ -1,0 +1,16 @@
+{
+  "probe": "CoreGraphics/Stroke/u06_rgb_opaque",
+  "records": [
+    {
+      "key": "pixels",
+      "kind": "sample",
+      "value": [
+        [1.0, 0.0, 0.4, 1.0],
+        [0.0, 0.0, 0.0, 0.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "20494768b645d736d83f1a58cf81e30b040df8746ca36771e8452ba55a7088ec"
+}

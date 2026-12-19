@@ -1,0 +1,23 @@
+{
+  "probe": "CoreGraphics/Stroke/u03_width_quarter",
+  "records": [
+    {
+      "key": "empty",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "pixels",
+      "kind": "sample",
+      "value": [
+        [0.196078, 0.07451, 0.023529, 0.247059],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "76edeb9c69df2a645227a93b0779dfc41b22abc995ca9ef1c1b4f20cfba9fbd5"
+}

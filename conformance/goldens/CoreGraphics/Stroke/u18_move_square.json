@@ -1,0 +1,23 @@
+{
+  "probe": "CoreGraphics/Stroke/u18_move_square",
+  "records": [
+    {
+      "key": "empty",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "pixels",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "58eaa86b288a15d185466785ce063d1cb77cdccfc952aada371c7f28ab0e6051"
+}

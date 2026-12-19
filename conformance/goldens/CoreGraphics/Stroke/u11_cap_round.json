@@ -1,0 +1,26 @@
+{
+  "probe": "CoreGraphics/Stroke/u11_cap_round",
+  "records": [
+    {
+      "key": "empty",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "pixels",
+      "kind": "sample",
+      "value": [
+        [0.8, 0.301961, 0.101961, 1.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.8, 0.301961, 0.101961, 1.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.8, 0.301961, 0.101961, 1.0],
+        [0.0, 0.0, 0.0, 0.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "709c4b38be8e3e46d5866919f8608dabde79fec3084b431fba9a9714a7b3cf1b"
+}

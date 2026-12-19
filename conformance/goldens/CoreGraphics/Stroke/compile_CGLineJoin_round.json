@@ -1,0 +1,13 @@
+{
+  "probe": "CoreGraphics/Stroke/compile_CGLineJoin_round",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a1e69c25e74ed3fcfab3d204c5203584841c42e18a6e821257a55f47cc7d0138"
+}

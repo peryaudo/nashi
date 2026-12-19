@@ -1,0 +1,21 @@
+{
+  "probe": "CoreGraphics/Stroke/u19_empty_fillstroke",
+  "records": [
+    {
+      "key": "empty",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "pixels",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1d0b9fbd6b3934be694310759a0f710ef87c6a06dfcf12b9a6017343e18c4e39"
+}

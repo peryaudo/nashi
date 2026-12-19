@@ -1,0 +1,23 @@
+{
+  "probe": "CoreGraphics/Stroke/amber_harbor_dawn",
+  "records": [
+    {
+      "key": "empty",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "pixels",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.8, 0.301961, 0.101961, 1.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6cc9570d8cc858a7f3d46bb19dcea0aba953c4a11c17b6767baa61c097314240"
+}

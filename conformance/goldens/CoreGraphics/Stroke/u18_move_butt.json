@@ -1,0 +1,23 @@
+{
+  "probe": "CoreGraphics/Stroke/u18_move_butt",
+  "records": [
+    {
+      "key": "empty",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "pixels",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2e7f3cf54d73a55ccbbcf74d1c2c3a83dfad5a11dd1de1ed127bef2a8b776a80"
+}

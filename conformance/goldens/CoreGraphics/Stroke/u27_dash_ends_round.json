@@ -1,0 +1,23 @@
+{
+  "probe": "CoreGraphics/Stroke/u27_dash_ends_round",
+  "records": [
+    {
+      "key": "empty",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "pixels",
+      "kind": "sample",
+      "value": [
+        [0.8, 0.301961, 0.101961, 1.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.8, 0.301961, 0.101961, 1.0],
+        [0.376471, 0.141176, 0.047059, 0.47451]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e4c8a37eca9d2daae9277b3342570ab7dd596f2b3e71a24882ec3fa26f278b2f"
+}

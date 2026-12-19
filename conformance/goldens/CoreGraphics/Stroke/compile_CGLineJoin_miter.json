@@ -1,0 +1,13 @@
+{
+  "probe": "CoreGraphics/Stroke/compile_CGLineJoin_miter",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "434455f6533980373d0a40318501b436082b3f1203d3510aba2b681cb5377357"
+}

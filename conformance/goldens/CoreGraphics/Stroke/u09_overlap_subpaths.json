@@ -1,0 +1,18 @@
+{
+  "probe": "CoreGraphics/Stroke/u09_overlap_subpaths",
+  "records": [
+    {
+      "key": "pixels",
+      "kind": "sample",
+      "value": [
+        [0.4, 0.14902, 0.05098, 0.501961],
+        [0.4, 0.14902, 0.05098, 0.501961],
+        [0.4, 0.14902, 0.05098, 0.501961],
+        [0.0, 0.0, 0.0, 0.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "37d4a56123c7139f5166ee23bbb11649be7c365918504452923e7617a6008204"
+}

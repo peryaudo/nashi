@@ -1,0 +1,13 @@
+{
+  "probe": "CoreGraphics/Stroke/compile_CGContext_strokeEllipse_in",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9ccef95362f6bbc74119214655d975dae280790dd482928fc1d933d45bf6775f"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "CoreGraphics/Stroke/compile_CGLineCap_butt",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "09fd3ae6a214494731ed89a6dbe7bd978b79b4e2598bdbe8cbf697923ac3dacd"
+}

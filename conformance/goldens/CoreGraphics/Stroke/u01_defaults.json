@@ -1,0 +1,19 @@
+{
+  "probe": "CoreGraphics/Stroke/u01_defaults",
+  "records": [
+    {
+      "key": "pixels",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.0, 0.0, 1.0],
+        [0.0, 0.0, 0.0, 1.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b99db05125a7f913525366d0366ae5dd19d72e18a64c78d0da23d18b407f27ac"
+}

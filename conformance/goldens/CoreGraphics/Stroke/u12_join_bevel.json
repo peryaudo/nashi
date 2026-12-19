@@ -1,0 +1,24 @@
+{
+  "probe": "CoreGraphics/Stroke/u12_join_bevel",
+  "records": [
+    {
+      "key": "empty",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "pixels",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.8, 0.301961, 0.101961, 1.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.8, 0.301961, 0.101961, 1.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0b1cc1a7d8f3857e14e40b0e4c969ed9dd4829d52dd309a63d6a710928e499c6"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "CoreGraphics/Stroke/compile_CGContext_setLineWidth",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c67643d6b95ead93a0942e61f3f1f8f750ee7a714324d9dc44cb346bdb9d5655"
+}

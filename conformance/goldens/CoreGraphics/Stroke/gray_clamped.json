@@ -1,0 +1,16 @@
+{
+  "probe": "CoreGraphics/Stroke/gray_clamped",
+  "records": [
+    {
+      "key": "pixels",
+      "kind": "sample",
+      "value": [
+        [1.0, 1.0, 1.0, 1.0],
+        [0.0, 0.0, 0.0, 0.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9a1be2b9082157b44735616fed72c0713c8db968f8ea84e9926acfb75b39a56c"
+}

@@ -1,0 +1,16 @@
+{
+  "probe": "CoreGraphics/Stroke/gray_normal",
+  "records": [
+    {
+      "key": "pixels",
+      "kind": "sample",
+      "value": [
+        [0.211765, 0.211765, 0.211765, 0.6],
+        [0.0, 0.0, 0.0, 0.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f013dac8ff9a0122cafbd4d72bb96ed635df10f910168b1d693e0a8422506e0a"
+}

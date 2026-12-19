@@ -1,0 +1,13 @@
+{
+  "probe": "CoreGraphics/Stroke/compile_CGPathDrawingMode_eoFill",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "909070fc2d08c08c080f5dacce4bc1551060d0b5aece804227c3d5f52d9c3958"
+}

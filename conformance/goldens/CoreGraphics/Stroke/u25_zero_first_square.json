@@ -1,0 +1,23 @@
+{
+  "probe": "CoreGraphics/Stroke/u25_zero_first_square",
+  "records": [
+    {
+      "key": "empty",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "pixels",
+      "kind": "sample",
+      "value": [
+        [0.8, 0.301961, 0.101961, 1.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.8, 0.301961, 0.101961, 1.0],
+        [0.0, 0.0, 0.0, 0.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "35c37cc09f1e422648dded0b82b49d7baf03b903441fe142fdea0b2b707a86ce"
+}

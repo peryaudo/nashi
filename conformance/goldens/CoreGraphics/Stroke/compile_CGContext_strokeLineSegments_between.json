@@ -1,0 +1,13 @@
+{
+  "probe": "CoreGraphics/Stroke/compile_CGContext_strokeLineSegments_between",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3372f6c2eef98dfa0f4520b74f3eecc8fefc2c8fc7475393be5916d63f405875"
+}

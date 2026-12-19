@@ -1,0 +1,23 @@
+{
+  "probe": "CoreGraphics/Stroke/u18_close_butt",
+  "records": [
+    {
+      "key": "empty",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "pixels",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "29ee13c2e2d695d5cf4b80c80ada4da107a23eaf812bb7b8d32e9a54b2d9962e"
+}

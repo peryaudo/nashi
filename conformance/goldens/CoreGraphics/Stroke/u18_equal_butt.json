@@ -1,0 +1,23 @@
+{
+  "probe": "CoreGraphics/Stroke/u18_equal_butt",
+  "records": [
+    {
+      "key": "empty",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "pixels",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "029f26f0310edd0c00ca81be44c33075cb706f74c5315a838ccda273bd8aac21"
+}

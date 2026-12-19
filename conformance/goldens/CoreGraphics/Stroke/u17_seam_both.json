@@ -1,0 +1,23 @@
+{
+  "probe": "CoreGraphics/Stroke/u17_seam_both",
+  "records": [
+    {
+      "key": "empty",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "pixels",
+      "kind": "sample",
+      "value": [
+        [0.8, 0.301961, 0.101961, 1.0],
+        [0.8, 0.301961, 0.101961, 1.0],
+        [0.8, 0.301961, 0.101961, 1.0],
+        [0.0, 0.0, 0.0, 0.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e97dceaaa6609b4e9ce5d5ecb792d236bc4f6ffec8a90c4bdec6085439fd9e1b"
+}

@@ -1,0 +1,16 @@
+{
+  "probe": "CoreGraphics/Stroke/u07_color_gray",
+  "records": [
+    {
+      "key": "pixels",
+      "kind": "sample",
+      "value": [
+        [0.333333, 0.333333, 0.333333, 0.701961],
+        [0.0, 0.0, 0.0, 0.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1caae6fd4e17d17953da288656c59adf3cf0021abd8f76f886fb1a0f9605bc74"
+}

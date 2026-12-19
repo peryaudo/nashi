@@ -1,0 +1,19 @@
+{
+  "probe": "CoreGraphics/Stroke/elm_hillside",
+  "records": [
+    {
+      "key": "pixels",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.2, 0.6, 0.4, 1.0],
+        [0.2, 0.6, 0.4, 1.0],
+        [0.0, 0.0, 0.0, 0.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "dd7cbcf89219466708c40a2f4b23cdbce110f3c54ff3e86e4da97eba34fb3e56"
+}

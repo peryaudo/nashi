@@ -1,0 +1,19 @@
+{
+  "probe": "CoreGraphics/Stroke/pearl_island",
+  "records": [
+    {
+      "key": "pixels",
+      "kind": "sample",
+      "value": [
+        [0.8, 0.301961, 0.101961, 1.0],
+        [0.8, 0.301961, 0.101961, 1.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "491df00b9f7410f7ddff637b4868ca5fc1988adf72bb987d43bc130b0c737cda"
+}

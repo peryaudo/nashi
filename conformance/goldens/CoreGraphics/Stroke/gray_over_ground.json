@@ -1,0 +1,16 @@
+{
+  "probe": "CoreGraphics/Stroke/gray_over_ground",
+  "records": [
+    {
+      "key": "pixels",
+      "kind": "sample",
+      "value": [
+        [0.247059, 0.498039, 0.34902, 1.0],
+        [0.2, 0.701961, 0.4, 1.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cb2d096880d09d51cc5fe0cd58b962c587b99f7c945f5cdf8e37c3c19f3360ee"
+}

@@ -1,0 +1,23 @@
+{
+  "probe": "CoreGraphics/Stroke/u41_values_cglinejoin",
+  "records": [
+    {
+      "key": "raw",
+      "kind": "value",
+      "value": [0, 1, 2]
+    },
+    {
+      "key": "roundTrip",
+      "kind": "value",
+      "value": [true, true, true]
+    },
+    {
+      "key": "valid",
+      "kind": "value",
+      "value": [true, true, true, true, true, true, true, true]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b7ce016f5b8f01fcaac1e3de5ff97717b023e67c6aef1704297bc2722e8cf374"
+}

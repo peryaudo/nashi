@@ -1,0 +1,19 @@
+{
+  "probe": "CoreGraphics/Stroke/u02_rect_width_positive",
+  "records": [
+    {
+      "key": "pixels",
+      "kind": "sample",
+      "value": [
+        [0.8, 0.301961, 0.101961, 1.0],
+        [0.8, 0.301961, 0.101961, 1.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.8, 0.301961, 0.101961, 1.0],
+        [0.8, 0.301961, 0.101961, 1.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c81fdb7973c7692dae260cedfa7fc614a9d4e346cdcf4ce42e694ed079c4274e"
+}

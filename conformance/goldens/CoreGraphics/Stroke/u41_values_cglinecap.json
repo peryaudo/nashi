@@ -1,0 +1,23 @@
+{
+  "probe": "CoreGraphics/Stroke/u41_values_cglinecap",
+  "records": [
+    {
+      "key": "raw",
+      "kind": "value",
+      "value": [0, 1, 2]
+    },
+    {
+      "key": "roundTrip",
+      "kind": "value",
+      "value": [true, true, true]
+    },
+    {
+      "key": "valid",
+      "kind": "value",
+      "value": [true, true, true, true, true, true, true, true]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3542adae17f239dd9c503829e3f774c7b409a37bd7aa9ff043624e13248dfd99"
+}

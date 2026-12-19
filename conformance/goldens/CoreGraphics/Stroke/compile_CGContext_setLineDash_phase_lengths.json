@@ -1,0 +1,13 @@
+{
+  "probe": "CoreGraphics/Stroke/compile_CGContext_setLineDash_phase_lengths",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b81c934294ceac48eb66478180e37af3132e2988dae9faaec7324d5f82ccf8fa"
+}

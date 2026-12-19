@@ -1,0 +1,19 @@
+{
+  "probe": "CoreGraphics/Stroke/linen_cloud",
+  "records": [
+    {
+      "key": "pixels",
+      "kind": "sample",
+      "value": [
+        [0.8, 0.301961, 0.101961, 1.0],
+        [0.8, 0.301961, 0.101961, 1.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fc063859fd2420b9fc79c08658b769d145de181b85a32f48f2900686cb0e5ffa"
+}

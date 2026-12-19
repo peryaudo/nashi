@@ -1,0 +1,23 @@
+{
+  "probe": "CoreGraphics/Stroke/u16_reversal_miter",
+  "records": [
+    {
+      "key": "empty",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "pixels",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.8, 0.301961, 0.101961, 1.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "246c66f49b63a0e1aa2959fc06e6698a1c286e186ba9e22b80cb379f88fd45a2"
+}

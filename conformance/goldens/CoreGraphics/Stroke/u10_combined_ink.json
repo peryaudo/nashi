@@ -1,0 +1,18 @@
+{
+  "probe": "CoreGraphics/Stroke/u10_combined_ink",
+  "records": [
+    {
+      "key": "pixels",
+      "kind": "sample",
+      "value": [
+        [0.4, 0.14902, 0.05098, 0.501961],
+        [0.45098, 0.498039, 0.2, 1.0],
+        [0.101961, 0.701961, 0.301961, 1.0],
+        [0.0, 0.0, 0.0, 0.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8251de39a101b709ef2dbb463232ccb213f1f845bbba31a0a9e112156f7f1115"
+}

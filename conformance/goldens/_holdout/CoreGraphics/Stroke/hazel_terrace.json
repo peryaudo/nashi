@@ -1,0 +1,19 @@
+{
+  "probe": "CoreGraphics/Stroke/hazel_terrace",
+  "records": [
+    {
+      "key": "pixels",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.0, 0.0, 0.0],
+        [0.8, 0.301961, 0.101961, 1.0],
+        [0.2, 0.6, 0.4, 1.0],
+        [0.8, 0.301961, 0.101961, 1.0],
+        [0.0, 0.0, 0.0, 0.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e1765f10c9a924b18a72e4ae56ec1c635ca9709c805c9a96774345ac23763592"
+}

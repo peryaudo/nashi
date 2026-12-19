@@ -1,0 +1,23 @@
+{
+  "probe": "CoreGraphics/Stroke/u25_zero_first_butt",
+  "records": [
+    {
+      "key": "empty",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "pixels",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e05981838a9218d20d3ee5ea87c1cac1610b18cfd2893dc52bfe4651933dfdff"
+}

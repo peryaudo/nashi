@@ -1,0 +1,18 @@
+{
+  "probe": "CoreGraphics/Stroke/u09_overlap_self_crossing",
+  "records": [
+    {
+      "key": "pixels",
+      "kind": "sample",
+      "value": [
+        [0.4, 0.14902, 0.05098, 0.501961],
+        [0.4, 0.14902, 0.05098, 0.501961],
+        [0.4, 0.14902, 0.05098, 0.501961],
+        [0.0, 0.0, 0.0, 0.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "258d5290b518420854d56f6478292d72984abbd3420fd7ad4e76bdacd8722a1b"
+}

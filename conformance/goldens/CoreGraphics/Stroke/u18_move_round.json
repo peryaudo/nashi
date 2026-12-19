@@ -1,0 +1,23 @@
+{
+  "probe": "CoreGraphics/Stroke/u18_move_round",
+  "records": [
+    {
+      "key": "empty",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "pixels",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "acb7bd5425300d14ab14eb99a4414e3c0ab7e5e8cdd248ae1676140b573e3ea7"
+}

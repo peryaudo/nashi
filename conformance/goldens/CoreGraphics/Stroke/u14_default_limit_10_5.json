@@ -1,0 +1,17 @@
+{
+  "probe": "CoreGraphics/Stroke/u14_default_limit_10_5",
+  "records": [
+    {
+      "key": "pixels",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.0, 0.0, 0.0],
+        [0.8, 0.301961, 0.101961, 1.0],
+        [0.0, 0.0, 0.0, 0.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0c52e9c23b265be1a3ca0c253a01bc69234db27289b6d131916c01fa44110023"
+}

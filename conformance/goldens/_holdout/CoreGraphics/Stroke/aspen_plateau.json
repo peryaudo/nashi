@@ -1,0 +1,19 @@
+{
+  "probe": "CoreGraphics/Stroke/aspen_plateau",
+  "records": [
+    {
+      "key": "pixels",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.0, 0.0, 0.0],
+        [0.8, 0.301961, 0.101961, 1.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.8, 0.301961, 0.101961, 1.0],
+        [0.0, 0.0, 0.0, 0.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8dc116a212696b9a60eb628814a602293e5bcdc7e7510dcc47ccfcdcf0021537"
+}

@@ -1,0 +1,23 @@
+{
+  "probe": "CoreGraphics/Stroke/copper_valley_noon",
+  "records": [
+    {
+      "key": "empty",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "pixels",
+      "kind": "sample",
+      "value": [
+        [0.8, 0.301961, 0.101961, 1.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.8, 0.301961, 0.101961, 1.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f7dffa16c4717fc28d8f7b1cdff85a4223cfcaddfc21d6b66e9df42ee177e673"
+}

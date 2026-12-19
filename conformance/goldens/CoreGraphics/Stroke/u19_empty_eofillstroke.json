@@ -1,0 +1,21 @@
+{
+  "probe": "CoreGraphics/Stroke/u19_empty_eofillstroke",
+  "records": [
+    {
+      "key": "empty",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "pixels",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "46d05c4e7a970f6f54326bce759c175d012a5a124355daab9ab01ed4fe845a9e"
+}

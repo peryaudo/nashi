@@ -1,0 +1,18 @@
+{
+  "probe": "CoreGraphics/Stroke/u09_overlap_pairs",
+  "records": [
+    {
+      "key": "pixels",
+      "kind": "sample",
+      "value": [
+        [0.4, 0.14902, 0.05098, 0.501961],
+        [0.4, 0.14902, 0.05098, 0.501961],
+        [0.4, 0.14902, 0.05098, 0.501961],
+        [0.0, 0.0, 0.0, 0.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "dee46cf936963f19108d977b8aeb4acc961e648f0524eb99b4122b379373e04a"
+}

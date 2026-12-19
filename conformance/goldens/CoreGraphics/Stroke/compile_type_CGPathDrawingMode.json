@@ -1,0 +1,13 @@
+{
+  "probe": "CoreGraphics/Stroke/compile_type_CGPathDrawingMode",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c488bd0defe53c5c83b94a96186d937645d4939b3f658a1d0b676f57d498e508"
+}

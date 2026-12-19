@@ -1,0 +1,18 @@
+{
+  "probe": "CoreGraphics/Stroke/u09_overlap_opposite",
+  "records": [
+    {
+      "key": "pixels",
+      "kind": "sample",
+      "value": [
+        [0.4, 0.14902, 0.05098, 0.501961],
+        [0.4, 0.14902, 0.05098, 0.501961],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ec0f58d268cbefb7fbbb576b6e7e3e8372bd783562f73a1313e6cafb1de18cfb"
+}

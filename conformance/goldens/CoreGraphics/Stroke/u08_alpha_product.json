@@ -1,0 +1,16 @@
+{
+  "probe": "CoreGraphics/Stroke/u08_alpha_product",
+  "records": [
+    {
+      "key": "pixels",
+      "kind": "sample",
+      "value": [
+        [0.2, 0.07451, 0.023529, 0.25098],
+        [0.0, 0.0, 0.0, 0.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "221b1cbd8e93eb763dd0d266cdaad6691769a6f1e0fa28ff75c40b7d3cc3af76"
+}

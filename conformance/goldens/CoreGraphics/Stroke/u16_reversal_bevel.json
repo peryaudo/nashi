@@ -1,0 +1,23 @@
+{
+  "probe": "CoreGraphics/Stroke/u16_reversal_bevel",
+  "records": [
+    {
+      "key": "empty",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "pixels",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.8, 0.301961, 0.101961, 1.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "df43dacb59cbb5a10836e9cebd53a17c0f409341abc0a646a5ba985e8f6f9e42"
+}

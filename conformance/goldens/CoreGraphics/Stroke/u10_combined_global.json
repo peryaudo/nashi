@@ -1,0 +1,18 @@
+{
+  "probe": "CoreGraphics/Stroke/u10_combined_global",
+  "records": [
+    {
+      "key": "pixels",
+      "kind": "sample",
+      "value": [
+        [0.4, 0.14902, 0.05098, 0.501961],
+        [0.423529, 0.321569, 0.12549, 0.752941],
+        [0.05098, 0.34902, 0.14902, 0.501961],
+        [0.0, 0.0, 0.0, 0.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5b49e9723281dbef11c0c0c47ea127f39d79a5e62bfec6f84068c66947f44607"
+}

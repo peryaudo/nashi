@@ -1,0 +1,24 @@
+{
+  "probe": "CoreGraphics/Stroke/u11_slanted_round",
+  "records": [
+    {
+      "key": "empty",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "pixels",
+      "kind": "sample",
+      "value": [
+        [0.8, 0.301961, 0.101961, 1.0],
+        [0.388235, 0.145098, 0.047059, 0.486275],
+        [0.388235, 0.145098, 0.047059, 0.486275],
+        [0.8, 0.301961, 0.101961, 1.0],
+        [0.0, 0.0, 0.0, 0.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "96b4da001d6a093607806e4ed86f333d4d56484ef6bc76d1feb67a4e991bd532"
+}

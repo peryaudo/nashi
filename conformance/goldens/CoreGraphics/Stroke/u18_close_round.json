@@ -1,0 +1,23 @@
+{
+  "probe": "CoreGraphics/Stroke/u18_close_round",
+  "records": [
+    {
+      "key": "empty",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "pixels",
+      "kind": "sample",
+      "value": [
+        [0.8, 0.301961, 0.101961, 1.0],
+        [0.8, 0.301961, 0.101961, 1.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d60a9b8e17c1e88690c3ddf5f132f8a0a9bbe76aaed77fda7aa3ed1945215982"
+}

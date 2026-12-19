@@ -1,0 +1,13 @@
+{
+  "probe": "CoreGraphics/Stroke/compile_CGContext_setStrokeColor_red_green_blue_alpha",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a47065285a5ce65351aec23636c852b6d8fec01a6f755cae71cb3a0cf9a47b9b"
+}
