@@ -375,22 +375,38 @@ oracle and target bits from the current judge diagnostics recorded there.
 The target judge reports 186/198 public probes passing, including all six
 additional probes above. The twelve documented failures remain unchanged.
 
-## Further probes awaiting oracle observations
+## Further oracle observations of extreme RGB components
 
-- U13. `getHue_nonfinite_combinations` independently crosses finite RGB
-  controls, NaN, positive infinity and negative infinity in all three
-  positions. It also permutes finite positive and negative extrema and zero,
-  immediately below, at and above the overflow boundary of the difference of
-  the extrema, and at magnitude 1e308. The success flag and exact component
-  bits will distinguish the treatment of mixed nonfinite inputs and finite
-  chroma overflow.
-- U26. `description_number_boundaries` records description and debug
-  description for native RGB and white with values on both sides of 1e-4
-  and 1e6, including inputs that round across those boundaries, a finite
-  value of magnitude 1e308, both signs of zero and quiet NaN, and both
-  infinities. The strings will settle the switch to exponent notation,
-  rounding near the switch and formatting of signed zero and nonfinite
-  components. The input bits distinguish the two NaN signs.
+- U13. `getHue_nonfinite_combinations` records successful getters with
+  alpha 0.7 across all 64 combinations of finite controls, NaN and both
+  infinities in RGB, and all 24 finite extreme permutations. NaN in any
+  RGB position makes the brightness equal to blue. When brightness is
+  nonpositive or NaN, hue and saturation are zero. Three positive-infinite
+  RGB components give positive NaN hue and saturation and infinite brightness
+  (native white at positive infinity instead gives zero hue and saturation,
+  as recorded by `getHue_nonfinite`). Two negative-infinite components and
+  a positive finite component give NaN hue and infinite saturation. With
+  positive-infinite red, NaN green and finite positive blue, the saturation
+  is negative infinity and hue is NaN. The finite extreme permutations at
+  and below half the largest finite magnitude have saturation 2. The six hues
+  for the permutations of (+m, -m, 0), (+m, 0, -m), (-m, +m, 0),
+  (0, +m, -m), (-m, 0, +m), (0, -m, +m) are 11/12, 1/12, 5/12,
+  1/4, 7/12, 3/4. Immediately above that boundary and at 1e308, saturation
+  becomes positive infinity and the corresponding hues are 5/6, 1/6, 1/2,
+  1/6, 1/2, 5/6. These observations agree with selecting the maximum by
+  ordered comparisons before comparing the remaining two components for
+  the minimum, and with unit distance for the unique minimum when finite
+  brightness and infinite chroma would otherwise yield infinity/infinity.
+- U26. `description_number_boundaries` records identical descriptions and
+  debug descriptions for native RGB and white, with no addresses. Six
+  significant digits are used, switching to exponent notation below 1e-4
+  or at 1e6 after rounding. For instance, 0.0000999999 prints `9.99999e-05`,
+  0.00009999999 prints `0.0001`, 999999.9 prints `1e+06`, and 1e308 prints
+  `1e+308`. Signed zeros print `0` and `-0`, infinities `inf` and `-inf`,
+  and both NaN signs print `nan`.
+
+The target judge reports 188/200 public probes passing. Both additional
+probes pass and the twelve documented known gaps remain unchanged.
 
 ## Ended the process
 
