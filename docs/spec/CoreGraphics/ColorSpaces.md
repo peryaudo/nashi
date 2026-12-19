@@ -395,16 +395,6 @@ Equality
 
 ## Not probed
 
-- The mapping of indexed-color conversion for arbitrary interior indices: use indices 0–4
-  over several distinct five-entry sRGB and Lab tables, and record the original table and
-  converted components for each. Record NaN, infinities, and out-of-range index components
-  separately to establish rounding and clamping beyond the finite values in X8.
-- Whether `CGColorSpaceCopyBaseColorSpace` returns an identical base object for an
-  indexed space with a given sRGB or Lab base. Compare the returned object with the
-  supplied base and with `baseColorSpace` by identity and equality.
-- The ICC color roundtrip of non-RGB spaces. Use gray level 0.4, CMYK components
-  (0.2, 0.4, 0.6, 0.1), Lab (50, 16, -16), and XYZ (0.2, 0.4, 0.6), with
-  alpha 1, recording conversions of the original and recreated spaces to sRGB.
 - Conversion and drawing in the new spaces: their matrices, transfer functions and white points. The inputs
   that would settle them are ramps and primaries of each space converted to `extendedLinearSRGB`. The
   open `Float` arithmetic of CGColor.md, "Not probed", is not taken up here.
@@ -446,3 +436,17 @@ causes termination. The recreated sRGB and Display P3 probes
 and guard its presence before reading properties. The recreated indexed probe (`variant_recreated_indexed_4`)
 records a present sRGB base. Pattern spaces and other ICC-created non-indexed
 spaces remain untested.
+
+## Follow-up probes awaiting oracle observations
+
+- X8. Two distinct five-entry tables for each of sRGB and Lab record the input
+  and returned tables, indexed components, and converted components at indices
+  0 through 4. Separate probes for each base and each of NaN, positive infinity,
+  negative infinity, -1 and 5 record creation and conversion at the boundaries.
+- V4. Indexed base copies for sRGB and Lab compare equality and identity with
+  both the supplied base and the indexed space's base property, after checking
+  the result's presence.
+- I4. Representative non-RGB colors use gray level 0.4, CMYK
+  (0.2, 0.4, 0.6, 0.1), Lab (50, 16, -16), and XYZ (0.2, 0.4, 0.6), all
+  with alpha 1. Record the original and ICC-restored conversions to sRGB
+  and the models and component counts of their spaces.
