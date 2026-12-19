@@ -40,7 +40,6 @@ extension Recorder {
         stopOnError { try recordSnapshot(key, root: root) }
     }
 
-    #if !NASHI_TARGET_PROBE_HOST
     /// Lays out the view and records the premultiplied RGBA of each point, in input order.
     /// Points are relative to the top left of the view, at one pixel per point.
     public func samples(_ key: String, _ view: UIView, size: CGSize, points: [CGPoint]) {
@@ -88,6 +87,7 @@ extension Recorder {
         record(key, colors, as: .sample)
     }
 
+    #if !NASHI_TARGET_PROBE_HOST
     /// Renders `view` offscreen to a PNG kept under `key`. Call on the main thread.
     /// Screenshots are for people to look at and never decide pass or fail. A view whose bounds
     /// have no area, are not finite, or have a side above 2,048 points stops the probe.

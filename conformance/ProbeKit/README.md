@@ -43,8 +43,10 @@ carry, so every file belongs to one set:
 The core, run-loop and UIKit sets are built for the target (`TARGET_SETS` of `Linux/target.py`).
 Each other set waits for what its row names. The UIKit set supplies structural snapshots on the
 target. Text and accessibility observations await the corresponding UIKit APIs, and target colors
-are read directly through `getRed` while dynamic colors await trait collections. View samples and
-screenshots await the rendering APIs.
+are read directly through `getRed` while dynamic colors await trait collections. View samples
+use the same bitmap context and `CALayer.render(in:)` on both hosts, reaching the target's
+unimplemented API traps while view and layer rendering are incomplete. Screenshots await
+`UIGraphicsImageRenderer`.
 
 The core names nothing of another set. A set adds what it has by extending a type of the core
 (`Recorder.clock`, `Recorder.snapshot`, `Recorder.samples`) or by a conformance that the core looks for at run time
