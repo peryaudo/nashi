@@ -8859,7 +8859,7 @@ class Loop(Loop):
         self.start()
         self.tick("old", 3)
         self.assertEqual([e["harness"] for e in self.events() if e["event"] == "usage-limit-reached"], ["claude", "codex"])
-        status = subprocess.run([str(self.script), "status"], cwd=self.root, capture_output=True, text=True, check=True).stdout
+        status = self.dispatch("status").stdout
         self.assertIn("usage limit of codex: no item is started until it ends: You've hit your usage limit.\n", status)
         (self.state / "usage-limit-codex").unlink()
         self.wait_for(lambda e: e["event"] == "usage-limit-over" and e["harness"] == "codex", seconds=5)
@@ -8871,7 +8871,7 @@ class Loop(Loop):
         self.assertTrue(any(e["event"] == "usage-limit-over" and e["harness"] == "claude" for e in self.events()))
 
     def dispatch(self, *args):
-        return subprocess.run([str(self.script), *args], cwd=self.root, capture_output=True, text=True)
+        return subprocess.run([str(self.script), *args], cwd=self.root, env=scratch_env(), capture_output=True, text=True)
 
     def test_a_deferred_milestone_starts_only_harness_items_until_its_time(self):
         write(Path(self.root, "BACKLOG.md"), "# Backlog\n\n## M5 Now\n\n## M6 Next\n\n" + LINE
