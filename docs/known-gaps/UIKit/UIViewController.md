@@ -1,0 +1,71 @@
+<!-- SPDX-License-Identifier: Apache-2.0 -->
+# Known gaps: UIKit/UIViewController
+
+What the area leaves out. The memo is `docs/spec/UIKit/UIViewController.md`. `api-docs/UIKit.json` lists every member of the page
+https://developer.apple.com/documentation/uikit/uiviewcontroller and of
+https://developer.apple.com/documentation/uikit/uiviewcontroller-deprecated-symbols, with the nested types, read on 2026-12-19.
+An entry named here has no specified behavior: it is inventory.
+
+## Transitions
+
+- Intermediate states, timing and curves of an animated presentation or dismissal. The target ends it at once on the virtual clock.
+- `modalTransitionStyle` with `UIModalTransitionStyle`, `preferredTransition` with `UIViewController.Transition` and its zoom types,
+  `transitioningDelegate`, `transitionCoordinator`, and `custom` presentations.
+- `transition(from:to:duration:options:animations:completion:)` between children.
+- `providesPresentationContextTransitionStyle`, `restoresFocusAfterTransition`.
+- Interactive dismissal of a sheet.
+
+## Adaptivity
+
+- The presentation styles `currentContext`, `overCurrentContext`, `popover` and `custom`, and the search for a presentation context.
+- `presentationController`, `activePresentationController`, `sheetPresentationController`, `popoverPresentationController` and the
+  adaptive delegate.
+- The frame of a sheet and the private views around it may stay a gap (S1 of the memo).
+- `viewWillTransition(to:with:)` and `willTransition(to:with:)`, which the class has from `UIContentContainer`, and the requirements of
+  `UITraitEnvironment` and `UITraitChangeObservable`. They belong to those protocols and have no entries.
+- `traitOverrides`, `updateTraitsIfNeeded()`, `overrideUserInterfaceStyle`, `setOverrideTraitCollection(_:forChild:)`,
+  `overrideTraitCollection(forChild:)`.
+- Rotation: supported, preferred and locked orientations and the deprecated rotation members.
+- `preferredContentSize`, `show(_:sender:)`, `showDetailViewController(_:sender:)`, `targetViewController(forAction:sender:)`, the
+  notification and message about the detail target, and the two split view members.
+
+## Restoration and archiving
+
+- `restorationIdentifier`, `restorationClass`, `encodeRestorableState(with:)`, `decodeRestorableState(with:)`,
+  `applicationFinishedRestoringState()`, `UIStateRestoring`.
+- `init(coder:)`, `encode(with:)`, a nib file, a storyboard, segues and unwinding.
+
+## Other members without specified behavior
+
+- Containers to come: `navigationController`, `navigationItem`, the toolbar members, `hidesBottomBarWhenPushed`, `tabBarController`,
+  `tabBarItem`, `tab`, `splitViewController`, `editButtonItem`, `isEditing`, `setEditing(_:animated:)`, the content scroll view members.
+- Layout: the two margin members and their callback, `edgesForExtendedLayout`, `extendedLayoutIncludesOpaqueBars`,
+  `updateViewConstraints()`, the property update pass. The safe area of `UIView` is in scope only as numbers: `safeAreaLayoutGuide`,
+  `insetsLayoutMarginsFromSafeArea` and the margins are not.
+- The status bar, the home indicator, system gestures, pointer lock, focus, key commands, memory warnings, missing content,
+  extensions, scene accessories, interaction tracking, `ViewLoading`.
+- The responder chain: `UIResponder` has no members in the module yet.
+- The conformances to UIKit's protocols and to `NSExtensionRequestHandling`.
+- `UIEdgeInsetsEqualToEdgeInsets(_:_:)` (deprecated), `CGRect.inset(by:)`, and the two string conversions of `NSCoder`, which the page
+  https://developer.apple.com/documentation/uikit/uiedgeinsets names and which belong to other types.
+
+## Entries without a declaration on the target
+
+Their types are not in the module, so their compile probes fail there: `UIStoryboard` and the segue types,
+`NSDirectionalEdgeInsets`, `NSDirectionalRectEdge`, `UIRectEdge`, the interface orientation types, `UIModalTransitionStyle`, the
+transitioning protocols, the presentation controllers, `UISplitViewController`, `UINavigationController`, `UINavigationItem`,
+`UITabBarController`, `UITab`, `UITabBarItem`, `UIBarButtonItem`, `UIScrollView`, `UIContentConfiguration`,
+`UIContentUnavailableConfigurationState`, `UIUserInterfaceStyle`, `UITraitOverrides`, the status bar types, `UIKeyCommand`,
+`UIViewControllerRestoration`. The nested types `Transition`, `ViewLoading` and `ShowDetailTargetDidChangeMessage` are not declared either.
+
+## Entries without a compile probe
+
+- Not on iOS by their pages, recorded with `availability.iOS` null: `ornaments`, the interface style and container background members of
+  tvOS and visionOS, the Touch Bar members, the direct touch members, `tabBarObservedScrollView`, `blurOverFullScreen`, and the
+  conformance to `NSTouchBarProvider`.
+- Later than the pinned iOS 26.2: `arrangementViewController`, the vertical bar members, the scene accessory members.
+- Deprecated on iOS.
+
+## Without a documentation page
+
+- The raw values of `UIModalPresentationStyle` and the encoded form of `UIEdgeInsets` are on no page read. The memo asks for them (P1, E3).

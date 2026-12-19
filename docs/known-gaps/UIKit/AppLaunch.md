@@ -6,8 +6,9 @@ What the area leaves out. The memo is `docs/spec/UIKit/AppLaunch.md`.
 ## Types transcribed in part
 
 The area needs a few members of types that are larger than it. These types have `membersTranscribed` false in
-`api-docs/UIKit.json`, and the entries stand under the area of the type, which has to complete them. Of these areas only
-`UIKit/UIViewController` is in the backlog on 2026-12-19; the other four and `UIKit/UIResponder` have no item.
+`api-docs/UIKit.json`, and the entries stand under the area of the type, which has to complete them. None of these areas, nor
+`UIKit/UIResponder`, has an item in the backlog on 2026-12-19. `UIViewController` is transcribed whole by
+`UIKit/UIViewController`; its gaps are in `docs/known-gaps/UIKit/UIViewController.md`.
 
 | Type | Entries made here | Left out |
 |---|---|---|
@@ -16,7 +17,6 @@ The area needs a few members of types that are larger than it. These types have 
 | `UIApplicationDelegate` | the two launch methods, `applicationDidBecomeActive(_:)`, `window`, `main()` | every other method |
 | `UIScreen` | `main`, `bounds`, `scale`, `nativeBounds`, `nativeScale` | coordinate spaces, brightness, modes, overscan, EDR, latency, capture, notifications, `screens`, the conformances |
 | `UIWindow` | the two frame initializers, `rootViewController`, `screen`, the key window members, `makeKeyAndVisible()`, inherited `isHidden` and `layoutSubviews()` | `init(windowScene:)`, `windowScene`, `windowLevel` with `Level`, coordinate conversion, `sendEvent(_:)`, the notifications and message types, layout guides, the conformances |
-| `UIViewController` | the three initializers, `view`, `viewIfLoaded`, `isViewLoaded`, `loadView()`, `loadViewIfNeeded()`, `viewDidLoad()`, the appearing and layout callbacks, `NSCoding` | everything else, first `viewWillDisappear(_:)`, `viewDidDisappear(_:)`, containment, presentation, `nibName`, `nibBundle`, `title`, the safe area |
 
 The members of `UIResponder` for touches and the responder chain, `sendEvent(_:)` of the application and the window, and
 `sendAction(_:to:from:for:)` are specified by `UIKit/TouchEvents`.

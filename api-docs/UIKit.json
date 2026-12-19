@@ -10902,7 +10902,7 @@
       "url": "https://developer.apple.com/documentation/uikit/uiviewcontroller",
       "area": "UIKit/UIViewController",
       "compileProbe": "UIKit/AppLaunch/compile_type_UIViewController",
-      "membersTranscribed": false
+      "membersTranscribed": true
     },
     {
       "name": "UIViewController:NSCoding",
@@ -20234,6 +20234,4049 @@
       "url": "https://developer.apple.com/documentation/uikit/uiwindow/windowscene",
       "area": "UIKit/UIWindow",
       "compileProbe": "UIKit/SceneLifecycle/compile_UIWindow_windowScene"
+    },
+    {
+      "name": "UIViewController:CVarArg",
+      "kind": "conformance",
+      "declaration": "extension UIViewController : CVarArg",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiviewcontroller",
+      "area": "UIKit/UIViewController",
+      "compileProbe": "UIKit/UIViewController/compile_conformances_UIViewController"
+    },
+    {
+      "name": "UIViewController:CustomDebugStringConvertible",
+      "kind": "conformance",
+      "declaration": "extension UIViewController : CustomDebugStringConvertible",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiviewcontroller",
+      "area": "UIKit/UIViewController",
+      "compileProbe": "UIKit/UIViewController/compile_conformances_UIViewController"
+    },
+    {
+      "name": "UIViewController:CustomStringConvertible",
+      "kind": "conformance",
+      "declaration": "extension UIViewController : CustomStringConvertible",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiviewcontroller",
+      "area": "UIKit/UIViewController",
+      "compileProbe": "UIKit/UIViewController/compile_conformances_UIViewController"
+    },
+    {
+      "name": "UIViewController:Equatable",
+      "kind": "conformance",
+      "declaration": "extension UIViewController : Equatable",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiviewcontroller",
+      "area": "UIKit/UIViewController",
+      "compileProbe": "UIKit/UIViewController/compile_conformances_UIViewController"
+    },
+    {
+      "name": "UIViewController:Hashable",
+      "kind": "conformance",
+      "declaration": "extension UIViewController : Hashable",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiviewcontroller",
+      "area": "UIKit/UIViewController",
+      "compileProbe": "UIKit/UIViewController/compile_conformances_UIViewController"
+    },
+    {
+      "name": "UIViewController:NSExtensionRequestHandling",
+      "kind": "conformance",
+      "declaration": "extension UIViewController : NSExtensionRequestHandling",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiviewcontroller",
+      "area": "UIKit/UIViewController",
+      "compileProbe": "UIKit/UIViewController/compile_UIViewController_conforms_NSExtensionRequestHandling"
+    },
+    {
+      "name": "UIViewController:NSObjectProtocol",
+      "kind": "conformance",
+      "declaration": "extension UIViewController : NSObjectProtocol",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiviewcontroller",
+      "area": "UIKit/UIViewController",
+      "compileProbe": "UIKit/UIViewController/compile_conformances_UIViewController"
+    },
+    {
+      "name": "UIViewController:NSTouchBarProvider",
+      "kind": "conformance",
+      "declaration": "extension UIViewController : NSTouchBarProvider",
+      "availability": {
+        "iOS": null,
+        "iPadOS": "13.0",
+        "macCatalyst": "13.1"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiviewcontroller",
+      "area": "UIKit/UIViewController"
+    },
+    {
+      "name": "UIViewController:Sendable",
+      "kind": "conformance",
+      "declaration": "extension UIViewController : Sendable",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiviewcontroller",
+      "area": "UIKit/UIViewController",
+      "compileProbe": "UIKit/UIViewController/compile_conformances_UIViewController"
+    },
+    {
+      "name": "UIViewController:SendableMetatype",
+      "kind": "conformance",
+      "declaration": "extension UIViewController : SendableMetatype",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiviewcontroller",
+      "area": "UIKit/UIViewController",
+      "compileProbe": "UIKit/UIViewController/compile_conformances_UIViewController"
+    },
+    {
+      "name": "UIViewController:UIActivityItemsConfigurationProviding",
+      "kind": "conformance",
+      "declaration": "extension UIViewController : UIActivityItemsConfigurationProviding",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiviewcontroller",
+      "area": "UIKit/UIViewController",
+      "compileProbe": "UIKit/UIViewController/compile_UIViewController_conforms_UIActivityItemsConfigurationProviding"
+    },
+    {
+      "name": "UIViewController:UIAppearanceContainer",
+      "kind": "conformance",
+      "declaration": "extension UIViewController : UIAppearanceContainer",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiviewcontroller",
+      "area": "UIKit/UIViewController",
+      "compileProbe": "UIKit/UIViewController/compile_UIViewController_conforms_UIAppearanceContainer"
+    },
+    {
+      "name": "UIViewController:UIContentContainer",
+      "kind": "conformance",
+      "declaration": "extension UIViewController : UIContentContainer",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiviewcontroller",
+      "area": "UIKit/UIViewController",
+      "compileProbe": "UIKit/UIViewController/compile_UIViewController_conforms_UIContentContainer"
+    },
+    {
+      "name": "UIViewController:UIFocusEnvironment",
+      "kind": "conformance",
+      "declaration": "extension UIViewController : UIFocusEnvironment",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiviewcontroller",
+      "area": "UIKit/UIViewController",
+      "compileProbe": "UIKit/UIViewController/compile_UIViewController_conforms_UIFocusEnvironment"
+    },
+    {
+      "name": "UIViewController:UIPasteConfigurationSupporting",
+      "kind": "conformance",
+      "declaration": "extension UIViewController : UIPasteConfigurationSupporting",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiviewcontroller",
+      "area": "UIKit/UIViewController",
+      "compileProbe": "UIKit/UIViewController/compile_UIViewController_conforms_UIPasteConfigurationSupporting"
+    },
+    {
+      "name": "UIViewController:UIResponderStandardEditActions",
+      "kind": "conformance",
+      "declaration": "extension UIViewController : UIResponderStandardEditActions",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiviewcontroller",
+      "area": "UIKit/UIViewController",
+      "compileProbe": "UIKit/UIViewController/compile_UIViewController_conforms_UIResponderStandardEditActions"
+    },
+    {
+      "name": "UIViewController:UIStateRestoring",
+      "kind": "conformance",
+      "declaration": "extension UIViewController : UIStateRestoring",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiviewcontroller",
+      "area": "UIKit/UIViewController",
+      "compileProbe": "UIKit/UIViewController/compile_UIViewController_conforms_UIStateRestoring"
+    },
+    {
+      "name": "UIViewController:UITraitChangeObservable",
+      "kind": "conformance",
+      "declaration": "extension UIViewController : UITraitChangeObservable",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "tvOS": "17.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiviewcontroller",
+      "area": "UIKit/UIViewController",
+      "compileProbe": "UIKit/UIViewController/compile_UIViewController_conforms_UITraitChangeObservable"
+    },
+    {
+      "name": "UIViewController:UITraitEnvironment",
+      "kind": "conformance",
+      "declaration": "extension UIViewController : UITraitEnvironment",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiviewcontroller",
+      "area": "UIKit/UIViewController",
+      "compileProbe": "UIKit/UIViewController/compile_UIViewController_conforms_UITraitEnvironment"
+    },
+    {
+      "name": "UIViewController:UIUserActivityRestoring",
+      "kind": "conformance",
+      "declaration": "extension UIViewController : UIUserActivityRestoring",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiviewcontroller",
+      "area": "UIKit/UIViewController",
+      "compileProbe": "UIKit/UIViewController/compile_UIViewController_conforms_UIUserActivityRestoring"
+    },
+    {
+      "name": "UIViewController.storyboard",
+      "kind": "property",
+      "declaration": "var storyboard: UIStoryboard? { get }",
+      "availability": {
+        "iOS": "5.0",
+        "iPadOS": "5.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "deprecatedAt": {
+        "visionOS": "1.0"
+      },
+      "url": "https://developer.apple.com/documentation/uikit/uiviewcontroller/storyboard",
+      "area": "UIKit/UIViewController",
+      "compileProbe": "UIKit/UIViewController/compile_UIViewController_storyboard"
+    },
+    {
+      "name": "UIViewController.nibName",
+      "kind": "property",
+      "declaration": "var nibName: String? { get }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "deprecatedAt": {
+        "visionOS": "1.0"
+      },
+      "url": "https://developer.apple.com/documentation/uikit/uiviewcontroller/nibname",
+      "area": "UIKit/UIViewController",
+      "compileProbe": "UIKit/UIViewController/compile_UIViewController_nibName"
+    },
+    {
+      "name": "UIViewController.nibBundle",
+      "kind": "property",
+      "declaration": "var nibBundle: Bundle? { get }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "deprecatedAt": {
+        "visionOS": "1.0"
+      },
+      "url": "https://developer.apple.com/documentation/uikit/uiviewcontroller/nibbundle",
+      "area": "UIKit/UIViewController",
+      "compileProbe": "UIKit/UIViewController/compile_UIViewController_nibBundle"
+    },
+    {
+      "name": "UIViewController.title",
+      "kind": "property",
+      "declaration": "var title: String? { get set }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiviewcontroller/title",
+      "area": "UIKit/UIViewController",
+      "compileProbe": "UIKit/UIViewController/compile_UIViewController_title"
+    },
+    {
+      "name": "UIViewController.preferredContentSize",
+      "kind": "property",
+      "declaration": "var preferredContentSize: CGSize { get set }",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiviewcontroller/preferredcontentsize",
+      "area": "UIKit/UIViewController",
+      "compileProbe": "UIKit/UIViewController/compile_UIViewController_preferredContentSize"
+    },
+    {
+      "name": "UIViewController.ornaments",
+      "kind": "property",
+      "declaration": "@MainActor @preconcurrency var ornaments: [UIOrnament] { get set }",
+      "availability": {
+        "iOS": null,
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiviewcontroller/ornaments",
+      "area": "UIKit/UIViewController"
+    },
+    {
+      "name": "UIViewController.viewWillDisappear(_:)",
+      "kind": "method",
+      "declaration": "func viewWillDisappear(_ animated: Bool)",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiviewcontroller/viewwilldisappear(_:)",
+      "area": "UIKit/UIViewController",
+      "compileProbe": "UIKit/UIViewController/compile_UIViewController_viewWillDisappear"
+    },
+    {
+      "name": "UIViewController.viewDidDisappear(_:)",
+      "kind": "method",
+      "declaration": "func viewDidDisappear(_ animated: Bool)",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiviewcontroller/viewdiddisappear(_:)",
+      "area": "UIKit/UIViewController",
+      "compileProbe": "UIKit/UIViewController/compile_UIViewController_viewDidDisappear"
+    },
+    {
+      "name": "UIViewController.isBeingDismissed",
+      "kind": "property",
+      "declaration": "var isBeingDismissed: Bool { get }",
+      "availability": {
+        "iOS": "5.0",
+        "iPadOS": "5.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiviewcontroller/isbeingdismissed",
+      "area": "UIKit/UIViewController",
+      "compileProbe": "UIKit/UIViewController/compile_UIViewController_isBeingDismissed"
+    },
+    {
+      "name": "UIViewController.isBeingPresented",
+      "kind": "property",
+      "declaration": "var isBeingPresented: Bool { get }",
+      "availability": {
+        "iOS": "5.0",
+        "iPadOS": "5.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiviewcontroller/isbeingpresented",
+      "area": "UIKit/UIViewController",
+      "compileProbe": "UIKit/UIViewController/compile_UIViewController_isBeingPresented"
+    },
+    {
+      "name": "UIViewController.isMovingFromParent",
+      "kind": "property",
+      "declaration": "var isMovingFromParent: Bool { get }",
+      "availability": {
+        "iOS": "5.0",
+        "iPadOS": "5.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiviewcontroller/ismovingfromparent",
+      "area": "UIKit/UIViewController",
+      "compileProbe": "UIKit/UIViewController/compile_UIViewController_isMovingFromParent"
+    },
+    {
+      "name": "UIViewController.isMovingToParent",
+      "kind": "property",
+      "declaration": "var isMovingToParent: Bool { get }",
+      "availability": {
+        "iOS": "5.0",
+        "iPadOS": "5.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiviewcontroller/ismovingtoparent",
+      "area": "UIKit/UIViewController",
+      "compileProbe": "UIKit/UIViewController/compile_UIViewController_isMovingToParent"
+    },
+    {
+      "name": "UIViewController.ViewLoading",
+      "kind": "struct",
+      "declaration": "@propertyWrapper struct ViewLoading<Value>",
+      "availability": {
+        "iOS": "16.4",
+        "iPadOS": "16.4",
+        "macCatalyst": "16.4",
+        "tvOS": "16.4"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiviewcontroller/viewloading",
+      "area": "UIKit/UIViewController",
+      "compileProbe": "UIKit/UIViewController/compile_type_UIViewController_ViewLoading",
+      "membersTranscribed": true
+    },
+    {
+      "name": "UIViewController.updateProperties()",
+      "kind": "method",
+      "declaration": "func updateProperties()",
+      "availability": {
+        "iOS": "26.0",
+        "iPadOS": "26.0",
+        "macCatalyst": "26.0",
+        "tvOS": "26.0",
+        "visionOS": "26.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiviewcontroller/updateproperties()",
+      "area": "UIKit/UIViewController",
+      "compileProbe": "UIKit/UIViewController/compile_UIViewController_updateProperties"
+    },
+    {
+      "name": "UIViewController.updatePropertiesIfNeeded()",
+      "kind": "method",
+      "declaration": "func updatePropertiesIfNeeded()",
+      "availability": {
+        "iOS": "26.0",
+        "iPadOS": "26.0",
+        "macCatalyst": "26.0",
+        "tvOS": "26.0",
+        "visionOS": "26.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiviewcontroller/updatepropertiesifneeded()",
+      "area": "UIKit/UIViewController",
+      "compileProbe": "UIKit/UIViewController/compile_UIViewController_updatePropertiesIfNeeded"
+    },
+    {
+      "name": "UIViewController.setNeedsUpdateProperties()",
+      "kind": "method",
+      "declaration": "func setNeedsUpdateProperties()",
+      "availability": {
+        "iOS": "26.0",
+        "iPadOS": "26.0",
+        "macCatalyst": "26.0",
+        "tvOS": "26.0",
+        "visionOS": "26.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiviewcontroller/setneedsupdateproperties()",
+      "area": "UIKit/UIViewController",
+      "compileProbe": "UIKit/UIViewController/compile_UIViewController_setNeedsUpdateProperties"
+    },
+    {
+      "name": "UIViewController.additionalSafeAreaInsets",
+      "kind": "property",
+      "declaration": "var additionalSafeAreaInsets: UIEdgeInsets { get set }",
+      "availability": {
+        "iOS": "11.0",
+        "iPadOS": "11.0",
+        "macCatalyst": "13.1",
+        "tvOS": "11.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiviewcontroller/additionalsafeareainsets",
+      "area": "UIKit/UIViewController",
+      "compileProbe": "UIKit/UIViewController/compile_UIViewController_additionalSafeAreaInsets"
+    },
+    {
+      "name": "UIViewController.viewSafeAreaInsetsDidChange()",
+      "kind": "method",
+      "declaration": "func viewSafeAreaInsetsDidChange()",
+      "availability": {
+        "iOS": "11.0",
+        "iPadOS": "11.0",
+        "macCatalyst": "13.1",
+        "tvOS": "11.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiviewcontroller/viewsafeareainsetsdidchange()",
+      "area": "UIKit/UIViewController",
+      "compileProbe": "UIKit/UIViewController/compile_UIViewController_viewSafeAreaInsetsDidChange"
+    },
+    {
+      "name": "UIViewController.viewRespectsSystemMinimumLayoutMargins",
+      "kind": "property",
+      "declaration": "var viewRespectsSystemMinimumLayoutMargins: Bool { get set }",
+      "availability": {
+        "iOS": "11.0",
+        "iPadOS": "11.0",
+        "macCatalyst": "13.1",
+        "tvOS": "11.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiviewcontroller/viewrespectssystemminimumlayoutmargins",
+      "area": "UIKit/UIViewController",
+      "compileProbe": "UIKit/UIViewController/compile_UIViewController_viewRespectsSystemMinimumLayoutMargins"
+    },
+    {
+      "name": "UIViewController.systemMinimumLayoutMargins",
+      "kind": "property",
+      "declaration": "var systemMinimumLayoutMargins: NSDirectionalEdgeInsets { get }",
+      "availability": {
+        "iOS": "11.0",
+        "iPadOS": "11.0",
+        "macCatalyst": "13.1",
+        "tvOS": "11.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiviewcontroller/systemminimumlayoutmargins",
+      "area": "UIKit/UIViewController",
+      "compileProbe": "UIKit/UIViewController/compile_UIViewController_systemMinimumLayoutMargins"
+    },
+    {
+      "name": "UIViewController.viewLayoutMarginsDidChange()",
+      "kind": "method",
+      "declaration": "func viewLayoutMarginsDidChange()",
+      "availability": {
+        "iOS": "11.0",
+        "iPadOS": "11.0",
+        "macCatalyst": "13.1",
+        "tvOS": "11.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiviewcontroller/viewlayoutmarginsdidchange()",
+      "area": "UIKit/UIViewController",
+      "compileProbe": "UIKit/UIViewController/compile_UIViewController_viewLayoutMarginsDidChange"
+    },
+    {
+      "name": "UIViewController.edgesForExtendedLayout",
+      "kind": "property",
+      "declaration": "var edgesForExtendedLayout: UIRectEdge { get set }",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiviewcontroller/edgesforextendedlayout",
+      "area": "UIKit/UIViewController",
+      "compileProbe": "UIKit/UIViewController/compile_UIViewController_edgesForExtendedLayout"
+    },
+    {
+      "name": "UIViewController.extendedLayoutIncludesOpaqueBars",
+      "kind": "property",
+      "declaration": "var extendedLayoutIncludesOpaqueBars: Bool { get set }",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiviewcontroller/extendedlayoutincludesopaquebars",
+      "area": "UIKit/UIViewController",
+      "compileProbe": "UIKit/UIViewController/compile_UIViewController_extendedLayoutIncludesOpaqueBars"
+    },
+    {
+      "name": "UIViewController.updateViewConstraints()",
+      "kind": "method",
+      "declaration": "func updateViewConstraints()",
+      "availability": {
+        "iOS": "6.0",
+        "iPadOS": "6.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiviewcontroller/updateviewconstraints()",
+      "area": "UIKit/UIViewController",
+      "compileProbe": "UIKit/UIViewController/compile_UIViewController_updateViewConstraints"
+    },
+    {
+      "name": "UIViewController.supportedInterfaceOrientations",
+      "kind": "property",
+      "declaration": "var supportedInterfaceOrientations: UIInterfaceOrientationMask { get }",
+      "availability": {
+        "iOS": "6.0",
+        "iPadOS": "6.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiviewcontroller/supportedinterfaceorientations",
+      "area": "UIKit/UIViewController",
+      "compileProbe": "UIKit/UIViewController/compile_UIViewController_supportedInterfaceOrientations"
+    },
+    {
+      "name": "UIViewController.preferredInterfaceOrientationForPresentation",
+      "kind": "property",
+      "declaration": "var preferredInterfaceOrientationForPresentation: UIInterfaceOrientation { get }",
+      "availability": {
+        "iOS": "6.0",
+        "iPadOS": "6.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiviewcontroller/preferredinterfaceorientationforpresentation",
+      "area": "UIKit/UIViewController",
+      "compileProbe": "UIKit/UIViewController/compile_UIViewController_preferredInterfaceOrientationForPresentation"
+    },
+    {
+      "name": "UIViewController.setNeedsUpdateOfSupportedInterfaceOrientations()",
+      "kind": "method",
+      "declaration": "func setNeedsUpdateOfSupportedInterfaceOrientations()",
+      "availability": {
+        "iOS": "16.0",
+        "iPadOS": "16.0",
+        "macCatalyst": "16.0",
+        "tvOS": "16.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiviewcontroller/setneedsupdateofsupportedinterfaceorientations()",
+      "area": "UIKit/UIViewController",
+      "compileProbe": "UIKit/UIViewController/compile_UIViewController_setNeedsUpdateOfSupportedInterfaceOrientations"
+    },
+    {
+      "name": "UIViewController.prefersInterfaceOrientationLocked",
+      "kind": "property",
+      "declaration": "var prefersInterfaceOrientationLocked: Bool { get }",
+      "availability": {
+        "iOS": "26.0",
+        "iPadOS": "26.0",
+        "macCatalyst": "26.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiviewcontroller/prefersinterfaceorientationlocked",
+      "area": "UIKit/UIViewController",
+      "compileProbe": "UIKit/UIViewController/compile_UIViewController_prefersInterfaceOrientationLocked"
+    },
+    {
+      "name": "UIViewController.setNeedsUpdateOfPrefersInterfaceOrientationLocked()",
+      "kind": "method",
+      "declaration": "func setNeedsUpdateOfPrefersInterfaceOrientationLocked()",
+      "availability": {
+        "iOS": "26.0",
+        "iPadOS": "26.0",
+        "macCatalyst": "26.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiviewcontroller/setneedsupdateofprefersinterfaceorientationlocked()",
+      "area": "UIKit/UIViewController",
+      "compileProbe": "UIKit/UIViewController/compile_UIViewController_setNeedsUpdateOfPrefersInterfaceOrientationLocked"
+    },
+    {
+      "name": "UIViewController.childForInterfaceOrientationLock",
+      "kind": "property",
+      "declaration": "var childForInterfaceOrientationLock: UIViewController? { get }",
+      "availability": {
+        "iOS": "26.0",
+        "iPadOS": "26.0",
+        "macCatalyst": "26.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiviewcontroller/childforinterfaceorientationlock",
+      "area": "UIKit/UIViewController",
+      "compileProbe": "UIKit/UIViewController/compile_UIViewController_childForInterfaceOrientationLock"
+    },
+    {
+      "name": "UIViewController.shouldPerformSegue(withIdentifier:sender:)",
+      "kind": "method",
+      "declaration": "func shouldPerformSegue(withIdentifier identifier: String, sender: Any?) -> Bool",
+      "availability": {
+        "iOS": "6.0",
+        "iPadOS": "6.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "deprecatedAt": {
+        "visionOS": "1.0"
+      },
+      "url": "https://developer.apple.com/documentation/uikit/uiviewcontroller/shouldperformsegue(withidentifier:sender:)",
+      "area": "UIKit/UIViewController",
+      "compileProbe": "UIKit/UIViewController/compile_UIViewController_shouldPerformSegue_withIdentifier_sender"
+    },
+    {
+      "name": "UIViewController.prepare(for:sender:)",
+      "kind": "method",
+      "declaration": "func prepare(for segue: UIStoryboardSegue, sender: Any?)",
+      "availability": {
+        "iOS": "5.0",
+        "iPadOS": "5.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "deprecatedAt": {
+        "visionOS": "1.0"
+      },
+      "url": "https://developer.apple.com/documentation/uikit/uiviewcontroller/prepare(for:sender:)",
+      "area": "UIKit/UIViewController",
+      "compileProbe": "UIKit/UIViewController/compile_UIViewController_prepare_for_sender"
+    },
+    {
+      "name": "UIViewController.performSegue(withIdentifier:sender:)",
+      "kind": "method",
+      "declaration": "func performSegue(withIdentifier identifier: String, sender: Any?)",
+      "availability": {
+        "iOS": "5.0",
+        "iPadOS": "5.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "deprecatedAt": {
+        "visionOS": "1.0"
+      },
+      "url": "https://developer.apple.com/documentation/uikit/uiviewcontroller/performsegue(withidentifier:sender:)",
+      "area": "UIKit/UIViewController",
+      "compileProbe": "UIKit/UIViewController/compile_UIViewController_performSegue_withIdentifier_sender"
+    },
+    {
+      "name": "UIViewController.allowedChildrenForUnwinding(from:)",
+      "kind": "method",
+      "declaration": "func allowedChildrenForUnwinding(from source: UIStoryboardUnwindSegueSource) -> [UIViewController]",
+      "availability": {
+        "iOS": "9.0",
+        "iPadOS": "9.0",
+        "macCatalyst": "13.1",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "deprecatedAt": {
+        "visionOS": "1.0"
+      },
+      "url": "https://developer.apple.com/documentation/uikit/uiviewcontroller/allowedchildrenforunwinding(from:)",
+      "area": "UIKit/UIViewController",
+      "compileProbe": "UIKit/UIViewController/compile_UIViewController_allowedChildrenForUnwinding_from"
+    },
+    {
+      "name": "UIViewController.childContaining(_:)",
+      "kind": "method",
+      "declaration": "func childContaining(_ source: UIStoryboardUnwindSegueSource) -> UIViewController?",
+      "availability": {
+        "iOS": "9.0",
+        "iPadOS": "9.0",
+        "macCatalyst": "13.1",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "deprecatedAt": {
+        "visionOS": "1.0"
+      },
+      "url": "https://developer.apple.com/documentation/uikit/uiviewcontroller/childcontaining(_:)",
+      "area": "UIKit/UIViewController",
+      "compileProbe": "UIKit/UIViewController/compile_UIViewController_childContaining"
+    },
+    {
+      "name": "UIViewController.canPerformUnwindSegueAction(_:from:sender:)",
+      "kind": "method",
+      "declaration": "func canPerformUnwindSegueAction(_ action: Selector, from fromViewController: UIViewController, sender: Any?) -> Bool",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.1",
+        "tvOS": "13.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "deprecatedAt": {
+        "visionOS": "1.0"
+      },
+      "url": "https://developer.apple.com/documentation/uikit/uiviewcontroller/canperformunwindsegueaction(_:from:sender:)",
+      "area": "UIKit/UIViewController",
+      "compileProbe": "UIKit/UIViewController/compile_UIViewController_canPerformUnwindSegueAction_from_sender"
+    },
+    {
+      "name": "UIViewController.unwind(for:towards:)",
+      "kind": "method",
+      "declaration": "func unwind(for unwindSegue: UIStoryboardSegue, towards subsequentVC: UIViewController)",
+      "availability": {
+        "iOS": "9.0",
+        "iPadOS": "9.0",
+        "macCatalyst": "13.1",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "deprecatedAt": {
+        "visionOS": "1.0"
+      },
+      "url": "https://developer.apple.com/documentation/uikit/uiviewcontroller/unwind(for:towards:)",
+      "area": "UIKit/UIViewController",
+      "compileProbe": "UIKit/UIViewController/compile_UIViewController_unwind_for_towards"
+    },
+    {
+      "name": "UIViewController.show(_:sender:)",
+      "kind": "method",
+      "declaration": "func show(_ vc: UIViewController, sender: Any?)",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiviewcontroller/show(_:sender:)",
+      "area": "UIKit/UIViewController",
+      "compileProbe": "UIKit/UIViewController/compile_UIViewController_show_sender"
+    },
+    {
+      "name": "UIViewController.showDetailViewController(_:sender:)",
+      "kind": "method",
+      "declaration": "func showDetailViewController(_ vc: UIViewController, sender: Any?)",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiviewcontroller/showdetailviewcontroller(_:sender:)",
+      "area": "UIKit/UIViewController",
+      "compileProbe": "UIKit/UIViewController/compile_UIViewController_showDetailViewController_sender"
+    },
+    {
+      "name": "UIViewController.ShowDetailTargetDidChangeMessage",
+      "kind": "struct",
+      "declaration": "struct ShowDetailTargetDidChangeMessage",
+      "availability": {
+        "iOS": "26.0",
+        "iPadOS": "26.0",
+        "macCatalyst": "26.0",
+        "tvOS": "26.0",
+        "visionOS": "26.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiviewcontroller/showdetailtargetdidchangemessage",
+      "area": "UIKit/UIViewController",
+      "compileProbe": "UIKit/UIViewController/compile_type_UIViewController_ShowDetailTargetDidChangeMessage",
+      "membersTranscribed": true
+    },
+    {
+      "name": "UIViewController.ShowDetailTargetDidChangeMessage:NotificationCenter.MainActorMessage",
+      "kind": "conformance",
+      "declaration": "extension UIViewController.ShowDetailTargetDidChangeMessage : NotificationCenter.MainActorMessage",
+      "availability": {
+        "iOS": "26.0",
+        "iPadOS": "26.0",
+        "macCatalyst": "26.0",
+        "tvOS": "26.0",
+        "visionOS": "26.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiviewcontroller/showdetailtargetdidchangemessage",
+      "area": "UIKit/UIViewController",
+      "compileProbe": "UIKit/UIViewController/compile_UIViewController_ShowDetailTargetDidChangeMessage_conforms_NotificationCenter_MainActorMessage"
+    },
+    {
+      "name": "UIViewController.ShowDetailTargetDidChangeMessage:SendableMetatype",
+      "kind": "conformance",
+      "declaration": "extension UIViewController.ShowDetailTargetDidChangeMessage : SendableMetatype",
+      "availability": {
+        "iOS": "26.0",
+        "iPadOS": "26.0",
+        "macCatalyst": "26.0",
+        "tvOS": "26.0",
+        "visionOS": "26.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiviewcontroller/showdetailtargetdidchangemessage",
+      "area": "UIKit/UIViewController",
+      "compileProbe": "UIKit/UIViewController/compile_conformances_UIViewController_ShowDetailTargetDidChangeMessage"
+    },
+    {
+      "name": "UIViewController.present(_:animated:completion:)",
+      "kind": "method",
+      "declaration": "func present(_ viewControllerToPresent: UIViewController, animated flag: Bool, completion: (() -> Void)? = nil)",
+      "availability": {
+        "iOS": "5.0",
+        "iPadOS": "5.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiviewcontroller/present(_:animated:completion:)",
+      "area": "UIKit/UIViewController",
+      "compileProbe": "UIKit/UIViewController/compile_UIViewController_present_animated_completion"
+    },
+    {
+      "name": "UIViewController.dismiss(animated:completion:)",
+      "kind": "method",
+      "declaration": "func dismiss(animated flag: Bool, completion: (() -> Void)? = nil)",
+      "availability": {
+        "iOS": "5.0",
+        "iPadOS": "5.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiviewcontroller/dismiss(animated:completion:)",
+      "area": "UIKit/UIViewController",
+      "compileProbe": "UIKit/UIViewController/compile_UIViewController_dismiss_animated_completion"
+    },
+    {
+      "name": "UIViewController.modalPresentationStyle",
+      "kind": "property",
+      "declaration": "var modalPresentationStyle: UIModalPresentationStyle { get set }",
+      "availability": {
+        "iOS": "3.2",
+        "iPadOS": "3.2",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiviewcontroller/modalpresentationstyle",
+      "area": "UIKit/UIViewController",
+      "compileProbe": "UIKit/UIViewController/compile_UIViewController_modalPresentationStyle"
+    },
+    {
+      "name": "UIViewController.modalTransitionStyle",
+      "kind": "property",
+      "declaration": "var modalTransitionStyle: UIModalTransitionStyle { get set }",
+      "availability": {
+        "iOS": "3.0",
+        "iPadOS": "3.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiviewcontroller/modaltransitionstyle",
+      "area": "UIKit/UIViewController",
+      "compileProbe": "UIKit/UIViewController/compile_UIViewController_modalTransitionStyle"
+    },
+    {
+      "name": "UIViewController.isModalInPresentation",
+      "kind": "property",
+      "declaration": "var isModalInPresentation: Bool { get set }",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.1",
+        "tvOS": "13.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiviewcontroller/ismodalinpresentation",
+      "area": "UIKit/UIViewController",
+      "compileProbe": "UIKit/UIViewController/compile_UIViewController_isModalInPresentation"
+    },
+    {
+      "name": "UIViewController.definesPresentationContext",
+      "kind": "property",
+      "declaration": "var definesPresentationContext: Bool { get set }",
+      "availability": {
+        "iOS": "5.0",
+        "iPadOS": "5.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiviewcontroller/definespresentationcontext",
+      "area": "UIKit/UIViewController",
+      "compileProbe": "UIKit/UIViewController/compile_UIViewController_definesPresentationContext"
+    },
+    {
+      "name": "UIViewController.providesPresentationContextTransitionStyle",
+      "kind": "property",
+      "declaration": "var providesPresentationContextTransitionStyle: Bool { get set }",
+      "availability": {
+        "iOS": "5.0",
+        "iPadOS": "5.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiviewcontroller/providespresentationcontexttransitionstyle",
+      "area": "UIKit/UIViewController",
+      "compileProbe": "UIKit/UIViewController/compile_UIViewController_providesPresentationContextTransitionStyle"
+    },
+    {
+      "name": "UIViewController.disablesAutomaticKeyboardDismissal",
+      "kind": "property",
+      "declaration": "var disablesAutomaticKeyboardDismissal: Bool { get }",
+      "availability": {
+        "iOS": "4.3",
+        "iPadOS": "4.3",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiviewcontroller/disablesautomatickeyboarddismissal",
+      "area": "UIKit/UIViewController",
+      "compileProbe": "UIKit/UIViewController/compile_UIViewController_disablesAutomaticKeyboardDismissal"
+    },
+    {
+      "name": "UIViewController.showDetailTargetDidChangeNotification",
+      "kind": "property",
+      "declaration": "nonisolated class let showDetailTargetDidChangeNotification: NSNotification.Name",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiviewcontroller/showdetailtargetdidchangenotification",
+      "area": "UIKit/UIViewController",
+      "compileProbe": "UIKit/UIViewController/compile_UIViewController_showDetailTargetDidChangeNotification"
+    },
+    {
+      "name": "UIViewController.transitioningDelegate",
+      "kind": "property",
+      "declaration": "weak var transitioningDelegate: (any UIViewControllerTransitioningDelegate)? { get set }",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiviewcontroller/transitioningdelegate",
+      "area": "UIKit/UIViewController",
+      "compileProbe": "UIKit/UIViewController/compile_UIViewController_transitioningDelegate"
+    },
+    {
+      "name": "UIViewController.transitionCoordinator",
+      "kind": "property",
+      "declaration": "var transitionCoordinator: (any UIViewControllerTransitionCoordinator)? { get }",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiviewcontroller/transitioncoordinator",
+      "area": "UIKit/UIViewController",
+      "compileProbe": "UIKit/UIViewController/compile_UIViewController_transitionCoordinator"
+    },
+    {
+      "name": "UIViewController.targetViewController(forAction:sender:)",
+      "kind": "method",
+      "declaration": "func targetViewController(forAction action: Selector, sender: Any?) -> UIViewController?",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiviewcontroller/targetviewcontroller(foraction:sender:)",
+      "area": "UIKit/UIViewController",
+      "compileProbe": "UIKit/UIViewController/compile_UIViewController_targetViewController_forAction_sender"
+    },
+    {
+      "name": "UIViewController.presentationController",
+      "kind": "property",
+      "declaration": "var presentationController: UIPresentationController? { get }",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiviewcontroller/presentationcontroller",
+      "area": "UIKit/UIViewController",
+      "compileProbe": "UIKit/UIViewController/compile_UIViewController_presentationController"
+    },
+    {
+      "name": "UIViewController.popoverPresentationController",
+      "kind": "property",
+      "declaration": "var popoverPresentationController: UIPopoverPresentationController? { get }",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiviewcontroller/popoverpresentationcontroller",
+      "area": "UIKit/UIViewController",
+      "compileProbe": "UIKit/UIViewController/compile_UIViewController_popoverPresentationController"
+    },
+    {
+      "name": "UIViewController.sheetPresentationController",
+      "kind": "property",
+      "declaration": "var sheetPresentationController: UISheetPresentationController? { get }",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiviewcontroller/sheetpresentationcontroller",
+      "area": "UIKit/UIViewController",
+      "compileProbe": "UIKit/UIViewController/compile_UIViewController_sheetPresentationController"
+    },
+    {
+      "name": "UIViewController.activePresentationController",
+      "kind": "property",
+      "declaration": "var activePresentationController: UIPresentationController? { get }",
+      "availability": {
+        "iOS": "16.0",
+        "iPadOS": "16.0",
+        "macCatalyst": "16.0",
+        "tvOS": "16.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiviewcontroller/activepresentationcontroller",
+      "area": "UIKit/UIViewController",
+      "compileProbe": "UIKit/UIViewController/compile_UIViewController_activePresentationController"
+    },
+    {
+      "name": "UIViewController.restoresFocusAfterTransition",
+      "kind": "property",
+      "declaration": "var restoresFocusAfterTransition: Bool { get set }",
+      "availability": {
+        "iOS": "10.0",
+        "iPadOS": "10.0",
+        "macCatalyst": "13.1",
+        "tvOS": "10.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiviewcontroller/restoresfocusaftertransition",
+      "area": "UIKit/UIViewController",
+      "compileProbe": "UIKit/UIViewController/compile_UIViewController_restoresFocusAfterTransition"
+    },
+    {
+      "name": "UIViewController.collapseSecondaryViewController(_:for:)",
+      "kind": "method",
+      "declaration": "func collapseSecondaryViewController(_ secondaryViewController: UIViewController, for splitViewController: UISplitViewController)",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiviewcontroller/collapsesecondaryviewcontroller(_:for:)",
+      "area": "UIKit/UIViewController",
+      "compileProbe": "UIKit/UIViewController/compile_UIViewController_collapseSecondaryViewController_for"
+    },
+    {
+      "name": "UIViewController.separateSecondaryViewController(for:)",
+      "kind": "method",
+      "declaration": "func separateSecondaryViewController(for splitViewController: UISplitViewController) -> UIViewController?",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiviewcontroller/separatesecondaryviewcontroller(for:)",
+      "area": "UIKit/UIViewController",
+      "compileProbe": "UIKit/UIViewController/compile_UIViewController_separateSecondaryViewController_for"
+    },
+    {
+      "name": "UIViewController.overrideUserInterfaceStyle",
+      "kind": "property",
+      "declaration": "var overrideUserInterfaceStyle: UIUserInterfaceStyle { get set }",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.1",
+        "tvOS": "13.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiviewcontroller/overrideuserinterfacestyle",
+      "area": "UIKit/UIViewController",
+      "compileProbe": "UIKit/UIViewController/compile_UIViewController_overrideUserInterfaceStyle"
+    },
+    {
+      "name": "UIViewController.preferredUserInterfaceStyle",
+      "kind": "property",
+      "declaration": "var preferredUserInterfaceStyle: UIUserInterfaceStyle { get }",
+      "availability": {
+        "iOS": null,
+        "tvOS": "11.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiviewcontroller/preferreduserinterfacestyle",
+      "area": "UIKit/UIViewController"
+    },
+    {
+      "name": "UIViewController.childViewControllerForUserInterfaceStyle",
+      "kind": "property",
+      "declaration": "var childViewControllerForUserInterfaceStyle: UIViewController? { get }",
+      "availability": {
+        "iOS": null,
+        "tvOS": "11.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiviewcontroller/childviewcontrollerforuserinterfacestyle",
+      "area": "UIKit/UIViewController"
+    },
+    {
+      "name": "UIViewController.setNeedsUserInterfaceAppearanceUpdate()",
+      "kind": "method",
+      "declaration": "func setNeedsUserInterfaceAppearanceUpdate()",
+      "availability": {
+        "iOS": null,
+        "tvOS": "11.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiviewcontroller/setneedsuserinterfaceappearanceupdate()",
+      "area": "UIKit/UIViewController"
+    },
+    {
+      "name": "UIViewController.preferredContainerBackgroundStyle",
+      "kind": "property",
+      "declaration": "var preferredContainerBackgroundStyle: UIContainerBackgroundStyle { get }",
+      "availability": {
+        "iOS": null,
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiviewcontroller/preferredcontainerbackgroundstyle",
+      "area": "UIKit/UIViewController"
+    },
+    {
+      "name": "UIViewController.childViewControllerForPreferredContainerBackgroundStyle",
+      "kind": "property",
+      "declaration": "var childViewControllerForPreferredContainerBackgroundStyle: UIViewController? { get }",
+      "availability": {
+        "iOS": null,
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiviewcontroller/childviewcontrollerforpreferredcontainerbackgroundstyle",
+      "area": "UIKit/UIViewController"
+    },
+    {
+      "name": "UIViewController.setNeedsUpdateOfPreferredContainerBackgroundStyle()",
+      "kind": "method",
+      "declaration": "func setNeedsUpdateOfPreferredContainerBackgroundStyle()",
+      "availability": {
+        "iOS": null,
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiviewcontroller/setneedsupdateofpreferredcontainerbackgroundstyle()",
+      "area": "UIKit/UIViewController"
+    },
+    {
+      "name": "UIViewController.traitOverrides",
+      "kind": "property",
+      "declaration": "@MainActor @preconcurrency var traitOverrides: UITraitOverrides { get set }",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "tvOS": "17.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiviewcontroller/traitoverrides-1z1cc",
+      "area": "UIKit/UIViewController",
+      "compileProbe": "UIKit/UIViewController/compile_UIViewController_traitOverrides"
+    },
+    {
+      "name": "UIViewController.updateTraitsIfNeeded()",
+      "kind": "method",
+      "declaration": "func updateTraitsIfNeeded()",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "tvOS": "17.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiviewcontroller/updatetraitsifneeded()",
+      "area": "UIKit/UIViewController",
+      "compileProbe": "UIKit/UIViewController/compile_UIViewController_updateTraitsIfNeeded"
+    },
+    {
+      "name": "UIViewController.children",
+      "kind": "property",
+      "declaration": "var children: [UIViewController] { get }",
+      "availability": {
+        "iOS": "5.0",
+        "iPadOS": "5.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiviewcontroller/children",
+      "area": "UIKit/UIViewController",
+      "compileProbe": "UIKit/UIViewController/compile_UIViewController_children"
+    },
+    {
+      "name": "UIViewController.addChild(_:)",
+      "kind": "method",
+      "declaration": "func addChild(_ childController: UIViewController)",
+      "availability": {
+        "iOS": "5.0",
+        "iPadOS": "5.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiviewcontroller/addchild(_:)",
+      "area": "UIKit/UIViewController",
+      "compileProbe": "UIKit/UIViewController/compile_UIViewController_addChild"
+    },
+    {
+      "name": "UIViewController.removeFromParent()",
+      "kind": "method",
+      "declaration": "func removeFromParent()",
+      "availability": {
+        "iOS": "5.0",
+        "iPadOS": "5.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiviewcontroller/removefromparent()",
+      "area": "UIKit/UIViewController",
+      "compileProbe": "UIKit/UIViewController/compile_UIViewController_removeFromParent"
+    },
+    {
+      "name": "UIViewController.transition(from:to:duration:options:animations:completion:)",
+      "kind": "method",
+      "declaration": "func transition(from fromViewController: UIViewController, to toViewController: UIViewController, duration: TimeInterval, options: UIView.AnimationOptions = [], animations: (() -> Void)?, completion: ((Bool) -> Void)? = nil)",
+      "availability": {
+        "iOS": "5.0",
+        "iPadOS": "5.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiviewcontroller/transition(from:to:duration:options:animations:completion:)",
+      "area": "UIKit/UIViewController",
+      "compileProbe": "UIKit/UIViewController/compile_UIViewController_transition_from_to_duration_options_animations_completion"
+    },
+    {
+      "name": "UIViewController.shouldAutomaticallyForwardAppearanceMethods",
+      "kind": "property",
+      "declaration": "var shouldAutomaticallyForwardAppearanceMethods: Bool { get }",
+      "availability": {
+        "iOS": "6.0",
+        "iPadOS": "6.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiviewcontroller/shouldautomaticallyforwardappearancemethods",
+      "area": "UIKit/UIViewController",
+      "compileProbe": "UIKit/UIViewController/compile_UIViewController_shouldAutomaticallyForwardAppearanceMethods"
+    },
+    {
+      "name": "UIViewController.beginAppearanceTransition(_:animated:)",
+      "kind": "method",
+      "declaration": "func beginAppearanceTransition(_ isAppearing: Bool, animated: Bool)",
+      "availability": {
+        "iOS": "5.0",
+        "iPadOS": "5.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiviewcontroller/beginappearancetransition(_:animated:)",
+      "area": "UIKit/UIViewController",
+      "compileProbe": "UIKit/UIViewController/compile_UIViewController_beginAppearanceTransition_animated"
+    },
+    {
+      "name": "UIViewController.endAppearanceTransition()",
+      "kind": "method",
+      "declaration": "func endAppearanceTransition()",
+      "availability": {
+        "iOS": "5.0",
+        "iPadOS": "5.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiviewcontroller/endappearancetransition()",
+      "area": "UIKit/UIViewController",
+      "compileProbe": "UIKit/UIViewController/compile_UIViewController_endAppearanceTransition"
+    },
+    {
+      "name": "UIViewController.hierarchyInconsistencyException",
+      "kind": "property",
+      "declaration": "class let hierarchyInconsistencyException: NSExceptionName",
+      "availability": {
+        "iOS": "5.0",
+        "iPadOS": "5.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiviewcontroller/hierarchyinconsistencyexception",
+      "area": "UIKit/UIViewController",
+      "compileProbe": "UIKit/UIViewController/compile_UIViewController_hierarchyInconsistencyException"
+    },
+    {
+      "name": "UIViewController.willMove(toParent:)",
+      "kind": "method",
+      "declaration": "func willMove(toParent parent: UIViewController?)",
+      "availability": {
+        "iOS": "5.0",
+        "iPadOS": "5.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiviewcontroller/willmove(toparent:)",
+      "area": "UIKit/UIViewController",
+      "compileProbe": "UIKit/UIViewController/compile_UIViewController_willMove_toParent"
+    },
+    {
+      "name": "UIViewController.didMove(toParent:)",
+      "kind": "method",
+      "declaration": "func didMove(toParent parent: UIViewController?)",
+      "availability": {
+        "iOS": "5.0",
+        "iPadOS": "5.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiviewcontroller/didmove(toparent:)",
+      "area": "UIKit/UIViewController",
+      "compileProbe": "UIKit/UIViewController/compile_UIViewController_didMove_toParent"
+    },
+    {
+      "name": "UIViewController.presentingViewController",
+      "kind": "property",
+      "declaration": "var presentingViewController: UIViewController? { get }",
+      "availability": {
+        "iOS": "5.0",
+        "iPadOS": "5.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiviewcontroller/presentingviewcontroller",
+      "area": "UIKit/UIViewController",
+      "compileProbe": "UIKit/UIViewController/compile_UIViewController_presentingViewController"
+    },
+    {
+      "name": "UIViewController.presentedViewController",
+      "kind": "property",
+      "declaration": "var presentedViewController: UIViewController? { get }",
+      "availability": {
+        "iOS": "5.0",
+        "iPadOS": "5.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiviewcontroller/presentedviewcontroller",
+      "area": "UIKit/UIViewController",
+      "compileProbe": "UIKit/UIViewController/compile_UIViewController_presentedViewController"
+    },
+    {
+      "name": "UIViewController.parent",
+      "kind": "property",
+      "declaration": "weak var parent: UIViewController? { get }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiviewcontroller/parent",
+      "area": "UIKit/UIViewController",
+      "compileProbe": "UIKit/UIViewController/compile_UIViewController_parent"
+    },
+    {
+      "name": "UIViewController.splitViewController",
+      "kind": "property",
+      "declaration": "var splitViewController: UISplitViewController? { get }",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiviewcontroller/splitviewcontroller",
+      "area": "UIKit/UIViewController",
+      "compileProbe": "UIKit/UIViewController/compile_UIViewController_splitViewController"
+    },
+    {
+      "name": "UIViewController.navigationController",
+      "kind": "property",
+      "declaration": "var navigationController: UINavigationController? { get }",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiviewcontroller/navigationcontroller",
+      "area": "UIKit/UIViewController",
+      "compileProbe": "UIKit/UIViewController/compile_UIViewController_navigationController"
+    },
+    {
+      "name": "UIViewController.tabBarController",
+      "kind": "property",
+      "declaration": "var tabBarController: UITabBarController? { get }",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiviewcontroller/tabbarcontroller",
+      "area": "UIKit/UIViewController",
+      "compileProbe": "UIKit/UIViewController/compile_UIViewController_tabBarController"
+    },
+    {
+      "name": "UIViewController.arrangementViewController",
+      "kind": "property",
+      "declaration": "var arrangementViewController: UIArrangementViewController? { get }",
+      "availability": {
+        "iOS": "27.1",
+        "iPadOS": "27.1",
+        "macCatalyst": "27.1",
+        "tvOS": "27.1",
+        "visionOS": "27.1"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiviewcontroller/arrangementviewcontroller",
+      "area": "UIKit/UIViewController"
+    },
+    {
+      "name": "UIViewController.navigationItem",
+      "kind": "property",
+      "declaration": "var navigationItem: UINavigationItem { get }",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiviewcontroller/navigationitem",
+      "area": "UIKit/UIViewController",
+      "compileProbe": "UIKit/UIViewController/compile_UIViewController_navigationItem"
+    },
+    {
+      "name": "UIViewController.hidesBottomBarWhenPushed",
+      "kind": "property",
+      "declaration": "var hidesBottomBarWhenPushed: Bool { get set }",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiviewcontroller/hidesbottombarwhenpushed",
+      "area": "UIKit/UIViewController",
+      "compileProbe": "UIKit/UIViewController/compile_UIViewController_hidesBottomBarWhenPushed"
+    },
+    {
+      "name": "UIViewController.setToolbarItems(_:animated:)",
+      "kind": "method",
+      "declaration": "func setToolbarItems(_ toolbarItems: [UIBarButtonItem]?, animated: Bool)",
+      "availability": {
+        "iOS": "3.0",
+        "iPadOS": "3.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiviewcontroller/settoolbaritems(_:animated:)",
+      "area": "UIKit/UIViewController",
+      "compileProbe": "UIKit/UIViewController/compile_UIViewController_setToolbarItems_animated"
+    },
+    {
+      "name": "UIViewController.toolbarItems",
+      "kind": "property",
+      "declaration": "var toolbarItems: [UIBarButtonItem]? { get set }",
+      "availability": {
+        "iOS": "3.0",
+        "iPadOS": "3.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiviewcontroller/toolbaritems",
+      "area": "UIKit/UIViewController",
+      "compileProbe": "UIKit/UIViewController/compile_UIViewController_toolbarItems"
+    },
+    {
+      "name": "UIViewController.tab",
+      "kind": "property",
+      "declaration": "weak var tab: UITab? { get }",
+      "availability": {
+        "iOS": "18.0",
+        "iPadOS": "18.0",
+        "macCatalyst": "18.0",
+        "tvOS": "18.0",
+        "visionOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiviewcontroller/tab",
+      "area": "UIKit/UIViewController",
+      "compileProbe": "UIKit/UIViewController/compile_UIViewController_tab"
+    },
+    {
+      "name": "UIViewController.tabBarItem",
+      "kind": "property",
+      "declaration": "var tabBarItem: UITabBarItem! { get set }",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiviewcontroller/tabbaritem",
+      "area": "UIKit/UIViewController",
+      "compileProbe": "UIKit/UIViewController/compile_UIViewController_tabBarItem"
+    },
+    {
+      "name": "UIViewController.tabBarObservedScrollView",
+      "kind": "property",
+      "declaration": "var tabBarObservedScrollView: UIScrollView? { get set }",
+      "availability": {
+        "iOS": null,
+        "tvOS": "13.0"
+      },
+      "deprecated": false,
+      "deprecatedAt": {
+        "tvOS": "27.3"
+      },
+      "url": "https://developer.apple.com/documentation/uikit/uiviewcontroller/tabbarobservedscrollview",
+      "area": "UIKit/UIViewController"
+    },
+    {
+      "name": "UIViewController.setContentScrollView(_:for:)",
+      "kind": "method",
+      "declaration": "func setContentScrollView(_ scrollView: UIScrollView?, for edge: NSDirectionalRectEdge)",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiviewcontroller/setcontentscrollview(_:for:)",
+      "area": "UIKit/UIViewController",
+      "compileProbe": "UIKit/UIViewController/compile_UIViewController_setContentScrollView_for"
+    },
+    {
+      "name": "UIViewController.setContentScrollView(_:)",
+      "kind": "method",
+      "declaration": "@MainActor @preconcurrency func setContentScrollView(_ scrollView: UIScrollView?)",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "tvOS": "15.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiviewcontroller/setcontentscrollview(_:)",
+      "area": "UIKit/UIViewController",
+      "compileProbe": "UIKit/UIViewController/compile_UIViewController_setContentScrollView"
+    },
+    {
+      "name": "UIViewController.contentScrollView(for:)",
+      "kind": "method",
+      "declaration": "func contentScrollView(for edge: NSDirectionalRectEdge) -> UIScrollView?",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiviewcontroller/contentscrollview(for:)",
+      "area": "UIKit/UIViewController",
+      "compileProbe": "UIKit/UIViewController/compile_UIViewController_contentScrollView_for"
+    },
+    {
+      "name": "UIViewController.contentUnavailableConfiguration",
+      "kind": "property",
+      "declaration": "@MainActor @preconcurrency var contentUnavailableConfiguration: (any UIContentConfiguration)? { get set }",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "tvOS": "17.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiviewcontroller/contentunavailableconfiguration-4b95e",
+      "area": "UIKit/UIViewController",
+      "compileProbe": "UIKit/UIViewController/compile_UIViewController_contentUnavailableConfiguration"
+    },
+    {
+      "name": "UIViewController.contentUnavailableConfigurationState",
+      "kind": "property",
+      "declaration": "@MainActor @objc(_bridgedContentUnavailableConfigurationState) @preconcurrency dynamic var contentUnavailableConfigurationState: UIContentUnavailableConfigurationState { get }",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "tvOS": "17.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiviewcontroller/contentunavailableconfigurationstate-7sczw",
+      "area": "UIKit/UIViewController",
+      "compileProbe": "UIKit/UIViewController/compile_UIViewController_contentUnavailableConfigurationState"
+    },
+    {
+      "name": "UIViewController.setNeedsUpdateContentUnavailableConfiguration()",
+      "kind": "method",
+      "declaration": "func setNeedsUpdateContentUnavailableConfiguration()",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "tvOS": "17.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiviewcontroller/setneedsupdatecontentunavailableconfiguration()",
+      "area": "UIKit/UIViewController",
+      "compileProbe": "UIKit/UIViewController/compile_UIViewController_setNeedsUpdateContentUnavailableConfiguration"
+    },
+    {
+      "name": "UIViewController.updateContentUnavailableConfiguration(using:)",
+      "kind": "method",
+      "declaration": "@MainActor @objc(_bridgedUpdateContentUnavailableConfigurationUsingState:) @preconcurrency dynamic func updateContentUnavailableConfiguration(using state: UIContentUnavailableConfigurationState)",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "tvOS": "17.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiviewcontroller/updatecontentunavailableconfiguration(using:)",
+      "area": "UIKit/UIViewController",
+      "compileProbe": "UIKit/UIViewController/compile_UIViewController_updateContentUnavailableConfiguration_using"
+    },
+    {
+      "name": "UIViewController.extensionContext",
+      "kind": "property",
+      "declaration": "var extensionContext: NSExtensionContext? { get }",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiviewcontroller/extensioncontext",
+      "area": "UIKit/UIViewController",
+      "compileProbe": "UIKit/UIViewController/compile_UIViewController_extensionContext"
+    },
+    {
+      "name": "UIViewController.preferredScreenEdgesDeferringSystemGestures",
+      "kind": "property",
+      "declaration": "var preferredScreenEdgesDeferringSystemGestures: UIRectEdge { get }",
+      "availability": {
+        "iOS": "11.0",
+        "iPadOS": "11.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiviewcontroller/preferredscreenedgesdeferringsystemgestures",
+      "area": "UIKit/UIViewController",
+      "compileProbe": "UIKit/UIViewController/compile_UIViewController_preferredScreenEdgesDeferringSystemGestures"
+    },
+    {
+      "name": "UIViewController.childForScreenEdgesDeferringSystemGestures",
+      "kind": "property",
+      "declaration": "var childForScreenEdgesDeferringSystemGestures: UIViewController? { get }",
+      "availability": {
+        "iOS": "11.0",
+        "iPadOS": "11.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiviewcontroller/childforscreenedgesdeferringsystemgestures",
+      "area": "UIKit/UIViewController",
+      "compileProbe": "UIKit/UIViewController/compile_UIViewController_childForScreenEdgesDeferringSystemGestures"
+    },
+    {
+      "name": "UIViewController.setNeedsUpdateOfScreenEdgesDeferringSystemGestures()",
+      "kind": "method",
+      "declaration": "func setNeedsUpdateOfScreenEdgesDeferringSystemGestures()",
+      "availability": {
+        "iOS": "11.0",
+        "iPadOS": "11.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiviewcontroller/setneedsupdateofscreenedgesdeferringsystemgestures()",
+      "area": "UIKit/UIViewController",
+      "compileProbe": "UIKit/UIViewController/compile_UIViewController_setNeedsUpdateOfScreenEdgesDeferringSystemGestures"
+    },
+    {
+      "name": "UIViewController.prefersHomeIndicatorAutoHidden",
+      "kind": "property",
+      "declaration": "var prefersHomeIndicatorAutoHidden: Bool { get }",
+      "availability": {
+        "iOS": "11.0",
+        "iPadOS": "11.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiviewcontroller/prefershomeindicatorautohidden",
+      "area": "UIKit/UIViewController",
+      "compileProbe": "UIKit/UIViewController/compile_UIViewController_prefersHomeIndicatorAutoHidden"
+    },
+    {
+      "name": "UIViewController.childForHomeIndicatorAutoHidden",
+      "kind": "property",
+      "declaration": "var childForHomeIndicatorAutoHidden: UIViewController? { get }",
+      "availability": {
+        "iOS": "11.0",
+        "iPadOS": "11.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiviewcontroller/childforhomeindicatorautohidden",
+      "area": "UIKit/UIViewController",
+      "compileProbe": "UIKit/UIViewController/compile_UIViewController_childForHomeIndicatorAutoHidden"
+    },
+    {
+      "name": "UIViewController.setNeedsUpdateOfHomeIndicatorAutoHidden()",
+      "kind": "method",
+      "declaration": "func setNeedsUpdateOfHomeIndicatorAutoHidden()",
+      "availability": {
+        "iOS": "11.0",
+        "iPadOS": "11.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiviewcontroller/setneedsupdateofhomeindicatorautohidden()",
+      "area": "UIKit/UIViewController",
+      "compileProbe": "UIKit/UIViewController/compile_UIViewController_setNeedsUpdateOfHomeIndicatorAutoHidden"
+    },
+    {
+      "name": "UIViewController.preferredTransition",
+      "kind": "property",
+      "declaration": "var preferredTransition: UIViewController.Transition? { get set }",
+      "availability": {
+        "iOS": "18.0",
+        "iPadOS": "18.0",
+        "macCatalyst": "18.0",
+        "tvOS": "18.0",
+        "visionOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiviewcontroller/preferredtransition",
+      "area": "UIKit/UIViewController",
+      "compileProbe": "UIKit/UIViewController/compile_UIViewController_preferredTransition"
+    },
+    {
+      "name": "UIViewController.Transition",
+      "kind": "class",
+      "declaration": "class Transition",
+      "availability": {
+        "iOS": "18.0",
+        "iPadOS": "18.0",
+        "macCatalyst": "18.0",
+        "tvOS": "18.0",
+        "visionOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiviewcontroller/transition",
+      "area": "UIKit/UIViewController",
+      "compileProbe": "UIKit/UIViewController/compile_type_UIViewController_Transition",
+      "membersTranscribed": true
+    },
+    {
+      "name": "UIViewController.Transition:CVarArg",
+      "kind": "conformance",
+      "declaration": "extension UIViewController.Transition : CVarArg",
+      "availability": {
+        "iOS": "18.0",
+        "iPadOS": "18.0",
+        "macCatalyst": "18.0",
+        "tvOS": "18.0",
+        "visionOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiviewcontroller/transition",
+      "area": "UIKit/UIViewController",
+      "compileProbe": "UIKit/UIViewController/compile_conformances_UIViewController_Transition"
+    },
+    {
+      "name": "UIViewController.Transition:CustomDebugStringConvertible",
+      "kind": "conformance",
+      "declaration": "extension UIViewController.Transition : CustomDebugStringConvertible",
+      "availability": {
+        "iOS": "18.0",
+        "iPadOS": "18.0",
+        "macCatalyst": "18.0",
+        "tvOS": "18.0",
+        "visionOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiviewcontroller/transition",
+      "area": "UIKit/UIViewController",
+      "compileProbe": "UIKit/UIViewController/compile_conformances_UIViewController_Transition"
+    },
+    {
+      "name": "UIViewController.Transition:CustomStringConvertible",
+      "kind": "conformance",
+      "declaration": "extension UIViewController.Transition : CustomStringConvertible",
+      "availability": {
+        "iOS": "18.0",
+        "iPadOS": "18.0",
+        "macCatalyst": "18.0",
+        "tvOS": "18.0",
+        "visionOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiviewcontroller/transition",
+      "area": "UIKit/UIViewController",
+      "compileProbe": "UIKit/UIViewController/compile_conformances_UIViewController_Transition"
+    },
+    {
+      "name": "UIViewController.Transition:Equatable",
+      "kind": "conformance",
+      "declaration": "extension UIViewController.Transition : Equatable",
+      "availability": {
+        "iOS": "18.0",
+        "iPadOS": "18.0",
+        "macCatalyst": "18.0",
+        "tvOS": "18.0",
+        "visionOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiviewcontroller/transition",
+      "area": "UIKit/UIViewController",
+      "compileProbe": "UIKit/UIViewController/compile_conformances_UIViewController_Transition"
+    },
+    {
+      "name": "UIViewController.Transition:Hashable",
+      "kind": "conformance",
+      "declaration": "extension UIViewController.Transition : Hashable",
+      "availability": {
+        "iOS": "18.0",
+        "iPadOS": "18.0",
+        "macCatalyst": "18.0",
+        "tvOS": "18.0",
+        "visionOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiviewcontroller/transition",
+      "area": "UIKit/UIViewController",
+      "compileProbe": "UIKit/UIViewController/compile_conformances_UIViewController_Transition"
+    },
+    {
+      "name": "UIViewController.Transition:NSObjectProtocol",
+      "kind": "conformance",
+      "declaration": "extension UIViewController.Transition : NSObjectProtocol",
+      "availability": {
+        "iOS": "18.0",
+        "iPadOS": "18.0",
+        "macCatalyst": "18.0",
+        "tvOS": "18.0",
+        "visionOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiviewcontroller/transition",
+      "area": "UIKit/UIViewController",
+      "compileProbe": "UIKit/UIViewController/compile_conformances_UIViewController_Transition"
+    },
+    {
+      "name": "UIViewController.focusGroupIdentifier",
+      "kind": "property",
+      "declaration": "var focusGroupIdentifier: String? { get set }",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiviewcontroller/focusgroupidentifier",
+      "area": "UIKit/UIViewController",
+      "compileProbe": "UIKit/UIViewController/compile_UIViewController_focusGroupIdentifier"
+    },
+    {
+      "name": "UIViewController.prefersPointerLocked",
+      "kind": "property",
+      "declaration": "var prefersPointerLocked: Bool { get }",
+      "availability": {
+        "iOS": "14.0",
+        "iPadOS": "14.0",
+        "macCatalyst": "14.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiviewcontroller/preferspointerlocked",
+      "area": "UIKit/UIViewController",
+      "compileProbe": "UIKit/UIViewController/compile_UIViewController_prefersPointerLocked"
+    },
+    {
+      "name": "UIViewController.setNeedsUpdateOfPrefersPointerLocked()",
+      "kind": "method",
+      "declaration": "func setNeedsUpdateOfPrefersPointerLocked()",
+      "availability": {
+        "iOS": "14.0",
+        "iPadOS": "14.0",
+        "macCatalyst": "14.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiviewcontroller/setneedsupdateofpreferspointerlocked()",
+      "area": "UIKit/UIViewController",
+      "compileProbe": "UIKit/UIViewController/compile_UIViewController_setNeedsUpdateOfPrefersPointerLocked"
+    },
+    {
+      "name": "UIViewController.childViewControllerForPointerLock",
+      "kind": "property",
+      "declaration": "var childViewControllerForPointerLock: UIViewController? { get }",
+      "availability": {
+        "iOS": "14.0",
+        "iPadOS": "14.0",
+        "macCatalyst": "14.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiviewcontroller/childviewcontrollerforpointerlock",
+      "area": "UIKit/UIViewController",
+      "compileProbe": "UIKit/UIViewController/compile_UIViewController_childViewControllerForPointerLock"
+    },
+    {
+      "name": "UIViewController.preferredVerticalBarBehavior",
+      "kind": "property",
+      "declaration": "var preferredVerticalBarBehavior: UIVerticalBarBehavior { get }",
+      "availability": {
+        "iOS": "27.1",
+        "iPadOS": "27.1",
+        "macCatalyst": "27.1",
+        "tvOS": "27.1",
+        "visionOS": "27.1"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiviewcontroller/preferredverticalbarbehavior",
+      "area": "UIKit/UIViewController"
+    },
+    {
+      "name": "UIViewController.childForPreferredVerticalBarBehavior",
+      "kind": "property",
+      "declaration": "var childForPreferredVerticalBarBehavior: UIViewController? { get }",
+      "availability": {
+        "iOS": "27.1",
+        "iPadOS": "27.1",
+        "macCatalyst": "27.1",
+        "tvOS": "27.1",
+        "visionOS": "27.1"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiviewcontroller/childforpreferredverticalbarbehavior",
+      "area": "UIKit/UIViewController"
+    },
+    {
+      "name": "UIViewController.setNeedsUpdateOfVerticalBarConfiguration()",
+      "kind": "method",
+      "declaration": "func setNeedsUpdateOfVerticalBarConfiguration()",
+      "availability": {
+        "iOS": "27.1",
+        "iPadOS": "27.1",
+        "macCatalyst": "27.1",
+        "tvOS": "27.1",
+        "visionOS": "27.1"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiviewcontroller/setneedsupdateofverticalbarconfiguration()",
+      "area": "UIKit/UIViewController"
+    },
+    {
+      "name": "UIViewController.prefersStatusBarHidden",
+      "kind": "property",
+      "declaration": "var prefersStatusBarHidden: Bool { get }",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "deprecatedAt": {
+        "visionOS": "1.0"
+      },
+      "url": "https://developer.apple.com/documentation/uikit/uiviewcontroller/prefersstatusbarhidden",
+      "area": "UIKit/UIViewController",
+      "compileProbe": "UIKit/UIViewController/compile_UIViewController_prefersStatusBarHidden"
+    },
+    {
+      "name": "UIViewController.childForStatusBarHidden",
+      "kind": "property",
+      "declaration": "var childForStatusBarHidden: UIViewController? { get }",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "deprecatedAt": {
+        "visionOS": "1.0"
+      },
+      "url": "https://developer.apple.com/documentation/uikit/uiviewcontroller/childforstatusbarhidden",
+      "area": "UIKit/UIViewController",
+      "compileProbe": "UIKit/UIViewController/compile_UIViewController_childForStatusBarHidden"
+    },
+    {
+      "name": "UIViewController.childForStatusBarStyle",
+      "kind": "property",
+      "declaration": "var childForStatusBarStyle: UIViewController? { get }",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "deprecatedAt": {
+        "visionOS": "1.0"
+      },
+      "url": "https://developer.apple.com/documentation/uikit/uiviewcontroller/childforstatusbarstyle",
+      "area": "UIKit/UIViewController",
+      "compileProbe": "UIKit/UIViewController/compile_UIViewController_childForStatusBarStyle"
+    },
+    {
+      "name": "UIViewController.preferredStatusBarStyle",
+      "kind": "property",
+      "declaration": "var preferredStatusBarStyle: UIStatusBarStyle { get }",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "deprecatedAt": {
+        "visionOS": "1.0"
+      },
+      "url": "https://developer.apple.com/documentation/uikit/uiviewcontroller/preferredstatusbarstyle",
+      "area": "UIKit/UIViewController",
+      "compileProbe": "UIKit/UIViewController/compile_UIViewController_preferredStatusBarStyle"
+    },
+    {
+      "name": "UIViewController.modalPresentationCapturesStatusBarAppearance",
+      "kind": "property",
+      "declaration": "var modalPresentationCapturesStatusBarAppearance: Bool { get set }",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiviewcontroller/modalpresentationcapturesstatusbarappearance",
+      "area": "UIKit/UIViewController",
+      "compileProbe": "UIKit/UIViewController/compile_UIViewController_modalPresentationCapturesStatusBarAppearance"
+    },
+    {
+      "name": "UIViewController.preferredStatusBarUpdateAnimation",
+      "kind": "property",
+      "declaration": "var preferredStatusBarUpdateAnimation: UIStatusBarAnimation { get }",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "deprecatedAt": {
+        "visionOS": "1.0"
+      },
+      "url": "https://developer.apple.com/documentation/uikit/uiviewcontroller/preferredstatusbarupdateanimation",
+      "area": "UIKit/UIViewController",
+      "compileProbe": "UIKit/UIViewController/compile_UIViewController_preferredStatusBarUpdateAnimation"
+    },
+    {
+      "name": "UIViewController.setNeedsStatusBarAppearanceUpdate()",
+      "kind": "method",
+      "declaration": "func setNeedsStatusBarAppearanceUpdate()",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiviewcontroller/setneedsstatusbarappearanceupdate()",
+      "area": "UIKit/UIViewController",
+      "compileProbe": "UIKit/UIViewController/compile_UIViewController_setNeedsStatusBarAppearanceUpdate"
+    },
+    {
+      "name": "UIViewController.childViewControllerForTouchBar",
+      "kind": "property",
+      "declaration": "var childViewControllerForTouchBar: UIViewController? { get }",
+      "availability": {
+        "iOS": null,
+        "macCatalyst": "13.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiviewcontroller/childviewcontrollerfortouchbar",
+      "area": "UIKit/UIViewController"
+    },
+    {
+      "name": "UIViewController.setNeedsTouchBarUpdate()",
+      "kind": "method",
+      "declaration": "func setNeedsTouchBarUpdate()",
+      "availability": {
+        "iOS": null,
+        "macCatalyst": "13.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiviewcontroller/setneedstouchbarupdate()",
+      "area": "UIKit/UIViewController"
+    },
+    {
+      "name": "UIViewController.performsActionsWhilePresentingModally",
+      "kind": "property",
+      "declaration": "var performsActionsWhilePresentingModally: Bool { get }",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.1",
+        "tvOS": "13.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiviewcontroller/performsactionswhilepresentingmodally",
+      "area": "UIKit/UIViewController",
+      "compileProbe": "UIKit/UIViewController/compile_UIViewController_performsActionsWhilePresentingModally"
+    },
+    {
+      "name": "UIViewController.addKeyCommand(_:)",
+      "kind": "method",
+      "declaration": "func addKeyCommand(_ keyCommand: UIKeyCommand)",
+      "availability": {
+        "iOS": "9.0",
+        "iPadOS": "9.0",
+        "macCatalyst": "13.1",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiviewcontroller/addkeycommand(_:)",
+      "area": "UIKit/UIViewController",
+      "compileProbe": "UIKit/UIViewController/compile_UIViewController_addKeyCommand"
+    },
+    {
+      "name": "UIViewController.removeKeyCommand(_:)",
+      "kind": "method",
+      "declaration": "func removeKeyCommand(_ keyCommand: UIKeyCommand)",
+      "availability": {
+        "iOS": "9.0",
+        "iPadOS": "9.0",
+        "macCatalyst": "13.1",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiviewcontroller/removekeycommand(_:)",
+      "area": "UIKit/UIViewController",
+      "compileProbe": "UIKit/UIViewController/compile_UIViewController_removeKeyCommand"
+    },
+    {
+      "name": "UIViewController.isEditing",
+      "kind": "property",
+      "declaration": "var isEditing: Bool { get set }",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiviewcontroller/isediting",
+      "area": "UIKit/UIViewController",
+      "compileProbe": "UIKit/UIViewController/compile_UIViewController_isEditing"
+    },
+    {
+      "name": "UIViewController.setEditing(_:animated:)",
+      "kind": "method",
+      "declaration": "func setEditing(_ editing: Bool, animated: Bool)",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiviewcontroller/setediting(_:animated:)",
+      "area": "UIKit/UIViewController",
+      "compileProbe": "UIKit/UIViewController/compile_UIViewController_setEditing_animated"
+    },
+    {
+      "name": "UIViewController.editButtonItem",
+      "kind": "property",
+      "declaration": "var editButtonItem: UIBarButtonItem { get }",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiviewcontroller/editbuttonitem",
+      "area": "UIKit/UIViewController",
+      "compileProbe": "UIKit/UIViewController/compile_UIViewController_editButtonItem"
+    },
+    {
+      "name": "UIViewController.didReceiveMemoryWarning()",
+      "kind": "method",
+      "declaration": "func didReceiveMemoryWarning()",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiviewcontroller/didreceivememorywarning()",
+      "area": "UIKit/UIViewController",
+      "compileProbe": "UIKit/UIViewController/compile_UIViewController_didReceiveMemoryWarning"
+    },
+    {
+      "name": "UIViewController.restorationIdentifier",
+      "kind": "property",
+      "declaration": "var restorationIdentifier: String? { get set }",
+      "availability": {
+        "iOS": "6.0",
+        "iPadOS": "6.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiviewcontroller/restorationidentifier",
+      "area": "UIKit/UIViewController",
+      "compileProbe": "UIKit/UIViewController/compile_UIViewController_restorationIdentifier"
+    },
+    {
+      "name": "UIViewController.restorationClass",
+      "kind": "property",
+      "declaration": "var restorationClass: (any UIViewControllerRestoration.Type)? { get set }",
+      "availability": {
+        "iOS": "6.0",
+        "iPadOS": "6.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiviewcontroller/restorationclass",
+      "area": "UIKit/UIViewController",
+      "compileProbe": "UIKit/UIViewController/compile_UIViewController_restorationClass"
+    },
+    {
+      "name": "UIViewController.encodeRestorableState(with:)",
+      "kind": "method",
+      "declaration": "func encodeRestorableState(with coder: NSCoder)",
+      "availability": {
+        "iOS": "6.0",
+        "iPadOS": "6.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiviewcontroller/encoderestorablestate(with:)",
+      "area": "UIKit/UIViewController",
+      "compileProbe": "UIKit/UIViewController/compile_UIViewController_encodeRestorableState_with"
+    },
+    {
+      "name": "UIViewController.decodeRestorableState(with:)",
+      "kind": "method",
+      "declaration": "func decodeRestorableState(with coder: NSCoder)",
+      "availability": {
+        "iOS": "6.0",
+        "iPadOS": "6.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiviewcontroller/decoderestorablestate(with:)",
+      "area": "UIKit/UIViewController",
+      "compileProbe": "UIKit/UIViewController/compile_UIViewController_decodeRestorableState_with"
+    },
+    {
+      "name": "UIViewController.applicationFinishedRestoringState()",
+      "kind": "method",
+      "declaration": "func applicationFinishedRestoringState()",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiviewcontroller/applicationfinishedrestoringstate()",
+      "area": "UIKit/UIViewController",
+      "compileProbe": "UIKit/UIViewController/compile_UIViewController_applicationFinishedRestoringState"
+    },
+    {
+      "name": "UIViewController.interactionActivityTrackingBaseName",
+      "kind": "property",
+      "declaration": "var interactionActivityTrackingBaseName: String? { get set }",
+      "availability": {
+        "iOS": "16.0",
+        "iPadOS": "16.0",
+        "macCatalyst": "16.0",
+        "tvOS": "16.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiviewcontroller/interactionactivitytrackingbasename",
+      "area": "UIKit/UIViewController",
+      "compileProbe": "UIKit/UIViewController/compile_UIViewController_interactionActivityTrackingBaseName"
+    },
+    {
+      "name": "UIViewController.registerSceneAccessory(_:)",
+      "kind": "method",
+      "declaration": "func registerSceneAccessory(_ accessory: UISceneAccessory) -> UISceneAccessoryRegistration",
+      "availability": {
+        "iOS": "27.0",
+        "iPadOS": "27.0",
+        "macCatalyst": "27.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiviewcontroller/registersceneaccessory(_:)",
+      "area": "UIKit/UIViewController"
+    },
+    {
+      "name": "UIViewController.unregisterSceneAccessory(_:)",
+      "kind": "method",
+      "declaration": "func unregisterSceneAccessory(_ registration: UISceneAccessoryRegistration)",
+      "availability": {
+        "iOS": "27.0",
+        "iPadOS": "27.0",
+        "macCatalyst": "27.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiviewcontroller/unregistersceneaccessory(_:)",
+      "area": "UIKit/UIViewController"
+    },
+    {
+      "name": "UIViewController.childForDirectTouchSystemGesturesDisabled",
+      "kind": "property",
+      "declaration": "var childForDirectTouchSystemGesturesDisabled: UIViewController? { get }",
+      "availability": {
+        "iOS": null,
+        "macCatalyst": "27.3"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiviewcontroller/childfordirecttouchsystemgesturesdisabled",
+      "area": "UIKit/UIViewController"
+    },
+    {
+      "name": "UIViewController.prefersDirectTouchSystemGesturesDisabled",
+      "kind": "property",
+      "declaration": "var prefersDirectTouchSystemGesturesDisabled: Bool { get }",
+      "availability": {
+        "iOS": null,
+        "macCatalyst": "27.3"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiviewcontroller/prefersdirecttouchsystemgesturesdisabled",
+      "area": "UIKit/UIViewController"
+    },
+    {
+      "name": "UIViewController.setNeedsUpdateOfDirectTouchSystemGesturesDisabled()",
+      "kind": "method",
+      "declaration": "func setNeedsUpdateOfDirectTouchSystemGesturesDisabled()",
+      "availability": {
+        "iOS": null,
+        "macCatalyst": "27.3"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiviewcontroller/setneedsupdateofdirecttouchsystemgesturesdisabled()",
+      "area": "UIKit/UIViewController"
+    },
+    {
+      "name": "UIViewController.setOverrideTraitCollection(_:forChild:)",
+      "kind": "method",
+      "declaration": "func setOverrideTraitCollection(_ collection: UITraitCollection?, forChild childViewController: UIViewController)",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": true,
+      "deprecatedAt": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "tvOS": "17.0",
+        "visionOS": "1.0"
+      },
+      "url": "https://developer.apple.com/documentation/uikit/uiviewcontroller/setoverridetraitcollection(_:forchild:)",
+      "area": "UIKit/UIViewController"
+    },
+    {
+      "name": "UIViewController.overrideTraitCollection(forChild:)",
+      "kind": "method",
+      "declaration": "func overrideTraitCollection(forChild childViewController: UIViewController) -> UITraitCollection?",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": true,
+      "deprecatedAt": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "tvOS": "17.0",
+        "visionOS": "1.0"
+      },
+      "url": "https://developer.apple.com/documentation/uikit/uiviewcontroller/overridetraitcollection(forchild:)",
+      "area": "UIKit/UIViewController"
+    },
+    {
+      "name": "UIViewController.attemptRotationToDeviceOrientation()",
+      "kind": "method",
+      "declaration": "class func attemptRotationToDeviceOrientation()",
+      "availability": {
+        "iOS": "5.0",
+        "iPadOS": "5.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": true,
+      "deprecatedAt": {
+        "iOS": "16.0",
+        "iPadOS": "16.0",
+        "macCatalyst": "16.0",
+        "visionOS": "1.0"
+      },
+      "url": "https://developer.apple.com/documentation/uikit/uiviewcontroller/attemptrotationtodeviceorientation()",
+      "area": "UIKit/UIViewController"
+    },
+    {
+      "name": "UIViewController.registerForPreviewing(with:sourceView:)",
+      "kind": "method",
+      "declaration": "func registerForPreviewing(with delegate: any UIViewControllerPreviewingDelegate, sourceView: UIView) -> any UIViewControllerPreviewing",
+      "availability": {
+        "iOS": "9.0",
+        "iPadOS": "9.0",
+        "macCatalyst": "13.1",
+        "tvOS": "9.0"
+      },
+      "deprecated": true,
+      "deprecatedAt": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.1",
+        "tvOS": "13.0"
+      },
+      "url": "https://developer.apple.com/documentation/uikit/uiviewcontroller/registerforpreviewing(with:sourceview:)",
+      "area": "UIKit/UIViewController"
+    },
+    {
+      "name": "UIViewController.unregisterForPreviewing(withContext:)",
+      "kind": "method",
+      "declaration": "func unregisterForPreviewing(withContext previewing: any UIViewControllerPreviewing)",
+      "availability": {
+        "iOS": "9.0",
+        "iPadOS": "9.0",
+        "macCatalyst": "13.1",
+        "tvOS": "9.0"
+      },
+      "deprecated": true,
+      "deprecatedAt": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.1",
+        "tvOS": "13.0"
+      },
+      "url": "https://developer.apple.com/documentation/uikit/uiviewcontroller/unregisterforpreviewing(withcontext:)",
+      "area": "UIKit/UIViewController"
+    },
+    {
+      "name": "UIViewController.canPerformUnwindSegueAction(_:from:withSender:)",
+      "kind": "method",
+      "declaration": "func canPerformUnwindSegueAction(_ action: Selector, from fromViewController: UIViewController, withSender sender: Any) -> Bool",
+      "availability": {
+        "iOS": "6.0",
+        "iPadOS": "6.0",
+        "macCatalyst": "13.1",
+        "tvOS": "9.0"
+      },
+      "deprecated": true,
+      "deprecatedAt": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.1",
+        "tvOS": "13.0"
+      },
+      "url": "https://developer.apple.com/documentation/uikit/uiviewcontroller/canperformunwindsegueaction(_:from:withsender:)",
+      "area": "UIKit/UIViewController"
+    },
+    {
+      "name": "UIViewController.didRotate(from:)",
+      "kind": "method",
+      "declaration": "func didRotate(from fromInterfaceOrientation: UIInterfaceOrientation)",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1"
+      },
+      "deprecated": true,
+      "deprecatedAt": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "13.1"
+      },
+      "url": "https://developer.apple.com/documentation/uikit/uiviewcontroller/didrotate(from:)",
+      "area": "UIKit/UIViewController"
+    },
+    {
+      "name": "UIViewController.dismissMoviePlayerViewControllerAnimated()",
+      "kind": "method",
+      "declaration": "func dismissMoviePlayerViewControllerAnimated()",
+      "availability": {
+        "iOS": "3.2",
+        "iPadOS": "3.2",
+        "macCatalyst": "13.1"
+      },
+      "deprecated": true,
+      "deprecatedAt": {
+        "iOS": "9.0",
+        "iPadOS": "9.0",
+        "macCatalyst": "13.1"
+      },
+      "url": "https://developer.apple.com/documentation/uikit/uiviewcontroller/dismissmovieplayerviewcontrolleranimated()",
+      "area": "UIKit/UIViewController"
+    },
+    {
+      "name": "UIViewController.forUnwindSegueAction(_:from:withSender:)",
+      "kind": "method",
+      "declaration": "func forUnwindSegueAction(_ action: Selector, from fromViewController: UIViewController, withSender sender: Any?) -> UIViewController?",
+      "availability": {
+        "iOS": "6.0",
+        "iPadOS": "6.0",
+        "macCatalyst": "13.1"
+      },
+      "deprecated": true,
+      "deprecatedAt": {
+        "iOS": "9.0",
+        "iPadOS": "9.0",
+        "macCatalyst": "13.1",
+        "tvOS": "9.0"
+      },
+      "url": "https://developer.apple.com/documentation/uikit/uiviewcontroller/forunwindsegueaction(_:from:withsender:)",
+      "area": "UIKit/UIViewController"
+    },
+    {
+      "name": "UIViewController.presentMoviePlayerViewControllerAnimated(_:)",
+      "kind": "method",
+      "declaration": "func presentMoviePlayerViewControllerAnimated(_ moviePlayerViewController: MPMoviePlayerViewController!)",
+      "availability": {
+        "iOS": "3.2",
+        "iPadOS": "3.2",
+        "macCatalyst": "13.1"
+      },
+      "deprecated": true,
+      "deprecatedAt": {
+        "iOS": "9.0",
+        "iPadOS": "9.0",
+        "macCatalyst": "13.1"
+      },
+      "url": "https://developer.apple.com/documentation/uikit/uiviewcontroller/presentmovieplayerviewcontrolleranimated(_:)",
+      "area": "UIKit/UIViewController"
+    },
+    {
+      "name": "UIViewController.rotatingFooterView()",
+      "kind": "method",
+      "declaration": "func rotatingFooterView() -> UIView?",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": true,
+      "deprecatedAt": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "url": "https://developer.apple.com/documentation/uikit/uiviewcontroller/rotatingfooterview()",
+      "area": "UIKit/UIViewController"
+    },
+    {
+      "name": "UIViewController.rotatingHeaderView()",
+      "kind": "method",
+      "declaration": "func rotatingHeaderView() -> UIView?",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1"
+      },
+      "deprecated": true,
+      "deprecatedAt": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "13.1"
+      },
+      "url": "https://developer.apple.com/documentation/uikit/uiviewcontroller/rotatingheaderview()",
+      "area": "UIKit/UIViewController"
+    },
+    {
+      "name": "UIViewController.segueForUnwinding(to:from:identifier:)",
+      "kind": "method",
+      "declaration": "func segueForUnwinding(to toViewController: UIViewController, from fromViewController: UIViewController, identifier: String?) -> UIStoryboardSegue?",
+      "availability": {
+        "iOS": "6.0",
+        "iPadOS": "6.0",
+        "macCatalyst": "13.1"
+      },
+      "deprecated": true,
+      "deprecatedAt": {
+        "iOS": "9.0",
+        "iPadOS": "9.0",
+        "macCatalyst": "13.1",
+        "tvOS": "9.0"
+      },
+      "url": "https://developer.apple.com/documentation/uikit/uiviewcontroller/segueforunwinding(to:from:identifier:)",
+      "area": "UIKit/UIViewController"
+    },
+    {
+      "name": "UIViewController.shouldAutomaticallyForwardRotationMethods()",
+      "kind": "method",
+      "declaration": "func shouldAutomaticallyForwardRotationMethods() -> Bool",
+      "availability": {
+        "iOS": "6.0",
+        "iPadOS": "6.0",
+        "macCatalyst": "13.1"
+      },
+      "deprecated": true,
+      "deprecatedAt": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "13.1"
+      },
+      "url": "https://developer.apple.com/documentation/uikit/uiviewcontroller/shouldautomaticallyforwardrotationmethods()",
+      "area": "UIKit/UIViewController"
+    },
+    {
+      "name": "UIViewController.willAnimateRotation(to:duration:)",
+      "kind": "method",
+      "declaration": "func willAnimateRotation(to toInterfaceOrientation: UIInterfaceOrientation, duration: TimeInterval)",
+      "availability": {
+        "iOS": "3.0",
+        "iPadOS": "3.0",
+        "macCatalyst": "13.1"
+      },
+      "deprecated": true,
+      "deprecatedAt": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "13.1"
+      },
+      "url": "https://developer.apple.com/documentation/uikit/uiviewcontroller/willanimaterotation(to:duration:)",
+      "area": "UIKit/UIViewController"
+    },
+    {
+      "name": "UIViewController.willRotate(to:duration:)",
+      "kind": "method",
+      "declaration": "func willRotate(to toInterfaceOrientation: UIInterfaceOrientation, duration: TimeInterval)",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1"
+      },
+      "deprecated": true,
+      "deprecatedAt": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "13.1"
+      },
+      "url": "https://developer.apple.com/documentation/uikit/uiviewcontroller/willrotate(to:duration:)",
+      "area": "UIKit/UIViewController"
+    },
+    {
+      "name": "UIViewController.shouldAutorotate",
+      "kind": "property",
+      "declaration": "var shouldAutorotate: Bool { get }",
+      "availability": {
+        "iOS": "6.0",
+        "iPadOS": "6.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": true,
+      "deprecatedAt": {
+        "iOS": "16.0",
+        "iPadOS": "16.0",
+        "macCatalyst": "16.0",
+        "visionOS": "1.0"
+      },
+      "url": "https://developer.apple.com/documentation/uikit/uiviewcontroller/shouldautorotate",
+      "area": "UIKit/UIViewController"
+    },
+    {
+      "name": "UIViewController.previewActionItems",
+      "kind": "property",
+      "declaration": "var previewActionItems: [any UIPreviewActionItem] { get }",
+      "availability": {
+        "iOS": "9.0",
+        "iPadOS": "9.0",
+        "macCatalyst": "13.1",
+        "tvOS": "9.0"
+      },
+      "deprecated": true,
+      "deprecatedAt": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.1",
+        "tvOS": "13.0"
+      },
+      "url": "https://developer.apple.com/documentation/uikit/uiviewcontroller/previewactionitems",
+      "area": "UIKit/UIViewController"
+    },
+    {
+      "name": "UIViewController.automaticallyAdjustsScrollViewInsets",
+      "kind": "property",
+      "declaration": "var automaticallyAdjustsScrollViewInsets: Bool { get set }",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "tvOS": "7.0"
+      },
+      "deprecated": true,
+      "deprecatedAt": {
+        "iOS": "11.0",
+        "iPadOS": "11.0",
+        "macCatalyst": "13.1",
+        "tvOS": "11.0"
+      },
+      "url": "https://developer.apple.com/documentation/uikit/uiviewcontroller/automaticallyadjustsscrollviewinsets",
+      "area": "UIKit/UIViewController"
+    },
+    {
+      "name": "UIViewController.bottomLayoutGuide",
+      "kind": "property",
+      "declaration": "var bottomLayoutGuide: any UILayoutSupport { get }",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1"
+      },
+      "deprecated": true,
+      "deprecatedAt": {
+        "iOS": "11.0",
+        "iPadOS": "11.0",
+        "macCatalyst": "13.1",
+        "tvOS": "11.0"
+      },
+      "url": "https://developer.apple.com/documentation/uikit/uiviewcontroller/bottomlayoutguide",
+      "area": "UIKit/UIViewController"
+    },
+    {
+      "name": "UIViewController.interfaceOrientation",
+      "kind": "property",
+      "declaration": "var interfaceOrientation: UIInterfaceOrientation { get }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1"
+      },
+      "deprecated": true,
+      "deprecatedAt": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "13.1"
+      },
+      "url": "https://developer.apple.com/documentation/uikit/uiviewcontroller/interfaceorientation",
+      "area": "UIKit/UIViewController"
+    },
+    {
+      "name": "UIViewController.isModalInPopover",
+      "kind": "property",
+      "declaration": "var isModalInPopover: Bool { get set }",
+      "availability": {
+        "iOS": "3.2",
+        "iPadOS": "3.2",
+        "macCatalyst": "13.1"
+      },
+      "deprecated": true,
+      "deprecatedAt": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.1",
+        "tvOS": "13.0"
+      },
+      "url": "https://developer.apple.com/documentation/uikit/uiviewcontroller/ismodalinpopover",
+      "area": "UIKit/UIViewController"
+    },
+    {
+      "name": "UIViewController.searchDisplayController",
+      "kind": "property",
+      "declaration": "var searchDisplayController: UISearchDisplayController? { get }",
+      "availability": {
+        "iOS": "3.0",
+        "iPadOS": "3.0",
+        "macCatalyst": "13.1"
+      },
+      "deprecated": true,
+      "deprecatedAt": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "13.1"
+      },
+      "url": "https://developer.apple.com/documentation/uikit/uiviewcontroller/searchdisplaycontroller",
+      "area": "UIKit/UIViewController"
+    },
+    {
+      "name": "UIViewController.topLayoutGuide",
+      "kind": "property",
+      "declaration": "var topLayoutGuide: any UILayoutSupport { get }",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "tvOS": "7.0"
+      },
+      "deprecated": true,
+      "deprecatedAt": {
+        "iOS": "11.0",
+        "iPadOS": "11.0",
+        "macCatalyst": "13.1",
+        "tvOS": "11.0"
+      },
+      "url": "https://developer.apple.com/documentation/uikit/uiviewcontroller/toplayoutguide",
+      "area": "UIKit/UIViewController"
+    },
+    {
+      "name": "UIViewController.ViewLoading.init()",
+      "kind": "init",
+      "declaration": "init()",
+      "availability": {
+        "iOS": "16.4",
+        "iPadOS": "16.4",
+        "macCatalyst": "16.4",
+        "tvOS": "16.4"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiviewcontroller/viewloading/init()",
+      "area": "UIKit/UIViewController",
+      "compileProbe": "UIKit/UIViewController/compile_UIViewController_ViewLoading_init"
+    },
+    {
+      "name": "UIViewController.ViewLoading.init(wrappedValue:)",
+      "kind": "init",
+      "declaration": "init(wrappedValue: Value)",
+      "availability": {
+        "iOS": "16.4",
+        "iPadOS": "16.4",
+        "macCatalyst": "16.4",
+        "tvOS": "16.4"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiviewcontroller/viewloading/init(wrappedvalue:)",
+      "area": "UIKit/UIViewController",
+      "compileProbe": "UIKit/UIViewController/compile_UIViewController_ViewLoading_init_wrappedValue"
+    },
+    {
+      "name": "UIViewController.ShowDetailTargetDidChangeMessage.init(viewController:)",
+      "kind": "init",
+      "declaration": "init(viewController: UIViewController)",
+      "availability": {
+        "iOS": "26.0",
+        "iPadOS": "26.0",
+        "macCatalyst": "26.0",
+        "tvOS": "26.0",
+        "visionOS": "26.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiviewcontroller/showdetailtargetdidchangemessage/init(viewcontroller:)",
+      "area": "UIKit/UIViewController",
+      "compileProbe": "UIKit/UIViewController/compile_UIViewController_ShowDetailTargetDidChangeMessage_init_viewController"
+    },
+    {
+      "name": "UIViewController.ShowDetailTargetDidChangeMessage.viewController",
+      "kind": "property",
+      "declaration": "var viewController: UIViewController",
+      "availability": {
+        "iOS": "26.0",
+        "iPadOS": "26.0",
+        "macCatalyst": "26.0",
+        "tvOS": "26.0",
+        "visionOS": "26.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiviewcontroller/showdetailtargetdidchangemessage/viewcontroller",
+      "area": "UIKit/UIViewController",
+      "compileProbe": "UIKit/UIViewController/compile_UIViewController_ShowDetailTargetDidChangeMessage_viewController"
+    },
+    {
+      "name": "UIViewController.Transition.zoom(options:sourceViewProvider:)",
+      "kind": "method",
+      "declaration": "static func zoom(options: UIViewController.Transition.ZoomOptions? = nil, sourceViewProvider: @escaping (UIViewController.Transition.ZoomSourceViewProviderContext) -> UIView?) -> Self",
+      "availability": {
+        "iOS": "18.0",
+        "iPadOS": "18.0",
+        "macCatalyst": "18.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiviewcontroller/transition/zoom(options:sourceviewprovider:)",
+      "area": "UIKit/UIViewController",
+      "compileProbe": "UIKit/UIViewController/compile_UIViewController_Transition_zoom_options_sourceViewProvider"
+    },
+    {
+      "name": "UIViewController.Transition.ZoomOptions",
+      "kind": "class",
+      "declaration": "class ZoomOptions",
+      "availability": {
+        "iOS": "18.0",
+        "iPadOS": "18.0",
+        "macCatalyst": "18.0",
+        "tvOS": "18.0",
+        "visionOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiviewcontroller/transition/zoomoptions",
+      "area": "UIKit/UIViewController",
+      "compileProbe": "UIKit/UIViewController/compile_type_UIViewController_Transition_ZoomOptions",
+      "membersTranscribed": true
+    },
+    {
+      "name": "UIViewController.Transition.ZoomOptions:CVarArg",
+      "kind": "conformance",
+      "declaration": "extension UIViewController.Transition.ZoomOptions : CVarArg",
+      "availability": {
+        "iOS": "18.0",
+        "iPadOS": "18.0",
+        "macCatalyst": "18.0",
+        "tvOS": "18.0",
+        "visionOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiviewcontroller/transition/zoomoptions",
+      "area": "UIKit/UIViewController",
+      "compileProbe": "UIKit/UIViewController/compile_conformances_UIViewController_Transition_ZoomOptions"
+    },
+    {
+      "name": "UIViewController.Transition.ZoomOptions:CustomDebugStringConvertible",
+      "kind": "conformance",
+      "declaration": "extension UIViewController.Transition.ZoomOptions : CustomDebugStringConvertible",
+      "availability": {
+        "iOS": "18.0",
+        "iPadOS": "18.0",
+        "macCatalyst": "18.0",
+        "tvOS": "18.0",
+        "visionOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiviewcontroller/transition/zoomoptions",
+      "area": "UIKit/UIViewController",
+      "compileProbe": "UIKit/UIViewController/compile_conformances_UIViewController_Transition_ZoomOptions"
+    },
+    {
+      "name": "UIViewController.Transition.ZoomOptions:CustomStringConvertible",
+      "kind": "conformance",
+      "declaration": "extension UIViewController.Transition.ZoomOptions : CustomStringConvertible",
+      "availability": {
+        "iOS": "18.0",
+        "iPadOS": "18.0",
+        "macCatalyst": "18.0",
+        "tvOS": "18.0",
+        "visionOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiviewcontroller/transition/zoomoptions",
+      "area": "UIKit/UIViewController",
+      "compileProbe": "UIKit/UIViewController/compile_conformances_UIViewController_Transition_ZoomOptions"
+    },
+    {
+      "name": "UIViewController.Transition.ZoomOptions:Equatable",
+      "kind": "conformance",
+      "declaration": "extension UIViewController.Transition.ZoomOptions : Equatable",
+      "availability": {
+        "iOS": "18.0",
+        "iPadOS": "18.0",
+        "macCatalyst": "18.0",
+        "tvOS": "18.0",
+        "visionOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiviewcontroller/transition/zoomoptions",
+      "area": "UIKit/UIViewController",
+      "compileProbe": "UIKit/UIViewController/compile_conformances_UIViewController_Transition_ZoomOptions"
+    },
+    {
+      "name": "UIViewController.Transition.ZoomOptions:Hashable",
+      "kind": "conformance",
+      "declaration": "extension UIViewController.Transition.ZoomOptions : Hashable",
+      "availability": {
+        "iOS": "18.0",
+        "iPadOS": "18.0",
+        "macCatalyst": "18.0",
+        "tvOS": "18.0",
+        "visionOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiviewcontroller/transition/zoomoptions",
+      "area": "UIKit/UIViewController",
+      "compileProbe": "UIKit/UIViewController/compile_conformances_UIViewController_Transition_ZoomOptions"
+    },
+    {
+      "name": "UIViewController.Transition.ZoomOptions:NSCopying",
+      "kind": "conformance",
+      "declaration": "extension UIViewController.Transition.ZoomOptions : NSCopying",
+      "availability": {
+        "iOS": "18.0",
+        "iPadOS": "18.0",
+        "macCatalyst": "18.0",
+        "tvOS": "18.0",
+        "visionOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiviewcontroller/transition/zoomoptions",
+      "area": "UIKit/UIViewController",
+      "compileProbe": "UIKit/UIViewController/compile_UIViewController_Transition_ZoomOptions_conforms_NSCopying"
+    },
+    {
+      "name": "UIViewController.Transition.ZoomOptions:NSObjectProtocol",
+      "kind": "conformance",
+      "declaration": "extension UIViewController.Transition.ZoomOptions : NSObjectProtocol",
+      "availability": {
+        "iOS": "18.0",
+        "iPadOS": "18.0",
+        "macCatalyst": "18.0",
+        "tvOS": "18.0",
+        "visionOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiviewcontroller/transition/zoomoptions",
+      "area": "UIKit/UIViewController",
+      "compileProbe": "UIKit/UIViewController/compile_conformances_UIViewController_Transition_ZoomOptions"
+    },
+    {
+      "name": "UIViewController.Transition.ZoomSourceViewProviderContext",
+      "kind": "class",
+      "declaration": "class ZoomSourceViewProviderContext",
+      "availability": {
+        "iOS": "18.0",
+        "iPadOS": "18.0",
+        "macCatalyst": "18.0",
+        "tvOS": "18.0",
+        "visionOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiviewcontroller/transition/zoomsourceviewprovidercontext",
+      "area": "UIKit/UIViewController",
+      "compileProbe": "UIKit/UIViewController/compile_type_UIViewController_Transition_ZoomSourceViewProviderContext",
+      "membersTranscribed": true
+    },
+    {
+      "name": "UIViewController.Transition.ZoomSourceViewProviderContext:CVarArg",
+      "kind": "conformance",
+      "declaration": "extension UIViewController.Transition.ZoomSourceViewProviderContext : CVarArg",
+      "availability": {
+        "iOS": "18.0",
+        "iPadOS": "18.0",
+        "macCatalyst": "18.0",
+        "tvOS": "18.0",
+        "visionOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiviewcontroller/transition/zoomsourceviewprovidercontext",
+      "area": "UIKit/UIViewController",
+      "compileProbe": "UIKit/UIViewController/compile_conformances_UIViewController_Transition_ZoomSourceViewProviderContext"
+    },
+    {
+      "name": "UIViewController.Transition.ZoomSourceViewProviderContext:CustomDebugStringConvertible",
+      "kind": "conformance",
+      "declaration": "extension UIViewController.Transition.ZoomSourceViewProviderContext : CustomDebugStringConvertible",
+      "availability": {
+        "iOS": "18.0",
+        "iPadOS": "18.0",
+        "macCatalyst": "18.0",
+        "tvOS": "18.0",
+        "visionOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiviewcontroller/transition/zoomsourceviewprovidercontext",
+      "area": "UIKit/UIViewController",
+      "compileProbe": "UIKit/UIViewController/compile_conformances_UIViewController_Transition_ZoomSourceViewProviderContext"
+    },
+    {
+      "name": "UIViewController.Transition.ZoomSourceViewProviderContext:CustomStringConvertible",
+      "kind": "conformance",
+      "declaration": "extension UIViewController.Transition.ZoomSourceViewProviderContext : CustomStringConvertible",
+      "availability": {
+        "iOS": "18.0",
+        "iPadOS": "18.0",
+        "macCatalyst": "18.0",
+        "tvOS": "18.0",
+        "visionOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiviewcontroller/transition/zoomsourceviewprovidercontext",
+      "area": "UIKit/UIViewController",
+      "compileProbe": "UIKit/UIViewController/compile_conformances_UIViewController_Transition_ZoomSourceViewProviderContext"
+    },
+    {
+      "name": "UIViewController.Transition.ZoomSourceViewProviderContext:Equatable",
+      "kind": "conformance",
+      "declaration": "extension UIViewController.Transition.ZoomSourceViewProviderContext : Equatable",
+      "availability": {
+        "iOS": "18.0",
+        "iPadOS": "18.0",
+        "macCatalyst": "18.0",
+        "tvOS": "18.0",
+        "visionOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiviewcontroller/transition/zoomsourceviewprovidercontext",
+      "area": "UIKit/UIViewController",
+      "compileProbe": "UIKit/UIViewController/compile_conformances_UIViewController_Transition_ZoomSourceViewProviderContext"
+    },
+    {
+      "name": "UIViewController.Transition.ZoomSourceViewProviderContext:Hashable",
+      "kind": "conformance",
+      "declaration": "extension UIViewController.Transition.ZoomSourceViewProviderContext : Hashable",
+      "availability": {
+        "iOS": "18.0",
+        "iPadOS": "18.0",
+        "macCatalyst": "18.0",
+        "tvOS": "18.0",
+        "visionOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiviewcontroller/transition/zoomsourceviewprovidercontext",
+      "area": "UIKit/UIViewController",
+      "compileProbe": "UIKit/UIViewController/compile_conformances_UIViewController_Transition_ZoomSourceViewProviderContext"
+    },
+    {
+      "name": "UIViewController.Transition.ZoomSourceViewProviderContext:NSObjectProtocol",
+      "kind": "conformance",
+      "declaration": "extension UIViewController.Transition.ZoomSourceViewProviderContext : NSObjectProtocol",
+      "availability": {
+        "iOS": "18.0",
+        "iPadOS": "18.0",
+        "macCatalyst": "18.0",
+        "tvOS": "18.0",
+        "visionOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiviewcontroller/transition/zoomsourceviewprovidercontext",
+      "area": "UIKit/UIViewController",
+      "compileProbe": "UIKit/UIViewController/compile_conformances_UIViewController_Transition_ZoomSourceViewProviderContext"
+    },
+    {
+      "name": "UIViewController.Transition.coverVertical",
+      "kind": "property",
+      "declaration": "static var coverVertical: Self { get }",
+      "availability": {
+        "iOS": "18.0",
+        "iPadOS": "18.0",
+        "macCatalyst": "18.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiviewcontroller/transition/coververtical",
+      "area": "UIKit/UIViewController",
+      "compileProbe": "UIKit/UIViewController/compile_UIViewController_Transition_coverVertical"
+    },
+    {
+      "name": "UIViewController.Transition.crossDissolve",
+      "kind": "property",
+      "declaration": "static var crossDissolve: Self { get }",
+      "availability": {
+        "iOS": "18.0",
+        "iPadOS": "18.0",
+        "macCatalyst": "18.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiviewcontroller/transition/crossdissolve",
+      "area": "UIKit/UIViewController",
+      "compileProbe": "UIKit/UIViewController/compile_UIViewController_Transition_crossDissolve"
+    },
+    {
+      "name": "UIViewController.Transition.flipHorizontal",
+      "kind": "property",
+      "declaration": "static var flipHorizontal: Self { get }",
+      "availability": {
+        "iOS": "18.0",
+        "iPadOS": "18.0",
+        "macCatalyst": "18.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiviewcontroller/transition/fliphorizontal",
+      "area": "UIKit/UIViewController",
+      "compileProbe": "UIKit/UIViewController/compile_UIViewController_Transition_flipHorizontal"
+    },
+    {
+      "name": "UIViewController.Transition.partialCurl",
+      "kind": "property",
+      "declaration": "static var partialCurl: Self { get }",
+      "availability": {
+        "iOS": "18.0",
+        "iPadOS": "18.0",
+        "macCatalyst": "18.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiviewcontroller/transition/partialcurl",
+      "area": "UIKit/UIViewController",
+      "compileProbe": "UIKit/UIViewController/compile_UIViewController_Transition_partialCurl"
+    },
+    {
+      "name": "UIViewController.Transition.zoom(options:sourceBarButtonItemProvider:)",
+      "kind": "method",
+      "declaration": "static func zoom(options: UIViewController.Transition.ZoomOptions? = nil, sourceBarButtonItemProvider: @escaping (UIViewController.Transition.ZoomSourceViewProviderContext) -> UIBarButtonItem?) -> Self",
+      "availability": {
+        "iOS": "26.0",
+        "iPadOS": "26.0",
+        "macCatalyst": "26.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiviewcontroller/transition/zoom(options:sourcebarbuttonitemprovider:)",
+      "area": "UIKit/UIViewController",
+      "compileProbe": "UIKit/UIViewController/compile_UIViewController_Transition_zoom_options_sourceBarButtonItemProvider"
+    },
+    {
+      "name": "UIViewController.Transition.ZoomOptions.alignmentRectProvider",
+      "kind": "property",
+      "declaration": "var alignmentRectProvider: ((UIViewController.Transition.ZoomOptions.AlignmentRectContext) -> CGRect?)? { get set }",
+      "availability": {
+        "iOS": "18.0",
+        "iPadOS": "18.0",
+        "macCatalyst": "18.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiviewcontroller/transition/zoomoptions/alignmentrectprovider",
+      "area": "UIKit/UIViewController",
+      "compileProbe": "UIKit/UIViewController/compile_UIViewController_Transition_ZoomOptions_alignmentRectProvider"
+    },
+    {
+      "name": "UIViewController.Transition.ZoomOptions.AlignmentRectContext",
+      "kind": "class",
+      "declaration": "class AlignmentRectContext",
+      "availability": {
+        "iOS": "18.0",
+        "iPadOS": "18.0",
+        "macCatalyst": "18.0",
+        "tvOS": "18.0",
+        "visionOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiviewcontroller/transition/zoomoptions/alignmentrectcontext",
+      "area": "UIKit/UIViewController",
+      "compileProbe": "UIKit/UIViewController/compile_type_UIViewController_Transition_ZoomOptions_AlignmentRectContext",
+      "membersTranscribed": true
+    },
+    {
+      "name": "UIViewController.Transition.ZoomOptions.AlignmentRectContext:CVarArg",
+      "kind": "conformance",
+      "declaration": "extension UIViewController.Transition.ZoomOptions.AlignmentRectContext : CVarArg",
+      "availability": {
+        "iOS": "18.0",
+        "iPadOS": "18.0",
+        "macCatalyst": "18.0",
+        "tvOS": "18.0",
+        "visionOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiviewcontroller/transition/zoomoptions/alignmentrectcontext",
+      "area": "UIKit/UIViewController",
+      "compileProbe": "UIKit/UIViewController/compile_conformances_UIViewController_Transition_ZoomOptions_AlignmentRectContext"
+    },
+    {
+      "name": "UIViewController.Transition.ZoomOptions.AlignmentRectContext:CustomDebugStringConvertible",
+      "kind": "conformance",
+      "declaration": "extension UIViewController.Transition.ZoomOptions.AlignmentRectContext : CustomDebugStringConvertible",
+      "availability": {
+        "iOS": "18.0",
+        "iPadOS": "18.0",
+        "macCatalyst": "18.0",
+        "tvOS": "18.0",
+        "visionOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiviewcontroller/transition/zoomoptions/alignmentrectcontext",
+      "area": "UIKit/UIViewController",
+      "compileProbe": "UIKit/UIViewController/compile_conformances_UIViewController_Transition_ZoomOptions_AlignmentRectContext"
+    },
+    {
+      "name": "UIViewController.Transition.ZoomOptions.AlignmentRectContext:CustomStringConvertible",
+      "kind": "conformance",
+      "declaration": "extension UIViewController.Transition.ZoomOptions.AlignmentRectContext : CustomStringConvertible",
+      "availability": {
+        "iOS": "18.0",
+        "iPadOS": "18.0",
+        "macCatalyst": "18.0",
+        "tvOS": "18.0",
+        "visionOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiviewcontroller/transition/zoomoptions/alignmentrectcontext",
+      "area": "UIKit/UIViewController",
+      "compileProbe": "UIKit/UIViewController/compile_conformances_UIViewController_Transition_ZoomOptions_AlignmentRectContext"
+    },
+    {
+      "name": "UIViewController.Transition.ZoomOptions.AlignmentRectContext:Equatable",
+      "kind": "conformance",
+      "declaration": "extension UIViewController.Transition.ZoomOptions.AlignmentRectContext : Equatable",
+      "availability": {
+        "iOS": "18.0",
+        "iPadOS": "18.0",
+        "macCatalyst": "18.0",
+        "tvOS": "18.0",
+        "visionOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiviewcontroller/transition/zoomoptions/alignmentrectcontext",
+      "area": "UIKit/UIViewController",
+      "compileProbe": "UIKit/UIViewController/compile_conformances_UIViewController_Transition_ZoomOptions_AlignmentRectContext"
+    },
+    {
+      "name": "UIViewController.Transition.ZoomOptions.AlignmentRectContext:Hashable",
+      "kind": "conformance",
+      "declaration": "extension UIViewController.Transition.ZoomOptions.AlignmentRectContext : Hashable",
+      "availability": {
+        "iOS": "18.0",
+        "iPadOS": "18.0",
+        "macCatalyst": "18.0",
+        "tvOS": "18.0",
+        "visionOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiviewcontroller/transition/zoomoptions/alignmentrectcontext",
+      "area": "UIKit/UIViewController",
+      "compileProbe": "UIKit/UIViewController/compile_conformances_UIViewController_Transition_ZoomOptions_AlignmentRectContext"
+    },
+    {
+      "name": "UIViewController.Transition.ZoomOptions.AlignmentRectContext:NSObjectProtocol",
+      "kind": "conformance",
+      "declaration": "extension UIViewController.Transition.ZoomOptions.AlignmentRectContext : NSObjectProtocol",
+      "availability": {
+        "iOS": "18.0",
+        "iPadOS": "18.0",
+        "macCatalyst": "18.0",
+        "tvOS": "18.0",
+        "visionOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiviewcontroller/transition/zoomoptions/alignmentrectcontext",
+      "area": "UIKit/UIViewController",
+      "compileProbe": "UIKit/UIViewController/compile_conformances_UIViewController_Transition_ZoomOptions_AlignmentRectContext"
+    },
+    {
+      "name": "UIViewController.Transition.ZoomOptions.dimmingColor",
+      "kind": "property",
+      "declaration": "var dimmingColor: UIColor? { get set }",
+      "availability": {
+        "iOS": "18.0",
+        "iPadOS": "18.0",
+        "macCatalyst": "18.0",
+        "tvOS": "18.0",
+        "visionOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiviewcontroller/transition/zoomoptions/dimmingcolor",
+      "area": "UIKit/UIViewController",
+      "compileProbe": "UIKit/UIViewController/compile_UIViewController_Transition_ZoomOptions_dimmingColor"
+    },
+    {
+      "name": "UIViewController.Transition.ZoomOptions.dimmingVisualEffect",
+      "kind": "property",
+      "declaration": "var dimmingVisualEffect: UIBlurEffect? { get set }",
+      "availability": {
+        "iOS": "18.0",
+        "iPadOS": "18.0",
+        "macCatalyst": "18.0",
+        "tvOS": "18.0",
+        "visionOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiviewcontroller/transition/zoomoptions/dimmingvisualeffect",
+      "area": "UIKit/UIViewController",
+      "compileProbe": "UIKit/UIViewController/compile_UIViewController_Transition_ZoomOptions_dimmingVisualEffect"
+    },
+    {
+      "name": "UIViewController.Transition.ZoomOptions.interactiveDismissShouldBegin",
+      "kind": "property",
+      "declaration": "var interactiveDismissShouldBegin: ((UIViewController.Transition.ZoomOptions.InteractionContext) -> Bool)? { get set }",
+      "availability": {
+        "iOS": "18.0",
+        "iPadOS": "18.0",
+        "macCatalyst": "18.0",
+        "tvOS": "18.0",
+        "visionOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiviewcontroller/transition/zoomoptions/interactivedismissshouldbegin",
+      "area": "UIKit/UIViewController",
+      "compileProbe": "UIKit/UIViewController/compile_UIViewController_Transition_ZoomOptions_interactiveDismissShouldBegin"
+    },
+    {
+      "name": "UIViewController.Transition.ZoomOptions.InteractionContext",
+      "kind": "class",
+      "declaration": "class InteractionContext",
+      "availability": {
+        "iOS": "18.0",
+        "iPadOS": "18.0",
+        "macCatalyst": "18.0",
+        "tvOS": "18.0",
+        "visionOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiviewcontroller/transition/zoomoptions/interactioncontext",
+      "area": "UIKit/UIViewController",
+      "compileProbe": "UIKit/UIViewController/compile_type_UIViewController_Transition_ZoomOptions_InteractionContext",
+      "membersTranscribed": true
+    },
+    {
+      "name": "UIViewController.Transition.ZoomOptions.InteractionContext:CVarArg",
+      "kind": "conformance",
+      "declaration": "extension UIViewController.Transition.ZoomOptions.InteractionContext : CVarArg",
+      "availability": {
+        "iOS": "18.0",
+        "iPadOS": "18.0",
+        "macCatalyst": "18.0",
+        "tvOS": "18.0",
+        "visionOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiviewcontroller/transition/zoomoptions/interactioncontext",
+      "area": "UIKit/UIViewController",
+      "compileProbe": "UIKit/UIViewController/compile_conformances_UIViewController_Transition_ZoomOptions_InteractionContext"
+    },
+    {
+      "name": "UIViewController.Transition.ZoomOptions.InteractionContext:CustomDebugStringConvertible",
+      "kind": "conformance",
+      "declaration": "extension UIViewController.Transition.ZoomOptions.InteractionContext : CustomDebugStringConvertible",
+      "availability": {
+        "iOS": "18.0",
+        "iPadOS": "18.0",
+        "macCatalyst": "18.0",
+        "tvOS": "18.0",
+        "visionOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiviewcontroller/transition/zoomoptions/interactioncontext",
+      "area": "UIKit/UIViewController",
+      "compileProbe": "UIKit/UIViewController/compile_conformances_UIViewController_Transition_ZoomOptions_InteractionContext"
+    },
+    {
+      "name": "UIViewController.Transition.ZoomOptions.InteractionContext:CustomStringConvertible",
+      "kind": "conformance",
+      "declaration": "extension UIViewController.Transition.ZoomOptions.InteractionContext : CustomStringConvertible",
+      "availability": {
+        "iOS": "18.0",
+        "iPadOS": "18.0",
+        "macCatalyst": "18.0",
+        "tvOS": "18.0",
+        "visionOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiviewcontroller/transition/zoomoptions/interactioncontext",
+      "area": "UIKit/UIViewController",
+      "compileProbe": "UIKit/UIViewController/compile_conformances_UIViewController_Transition_ZoomOptions_InteractionContext"
+    },
+    {
+      "name": "UIViewController.Transition.ZoomOptions.InteractionContext:Equatable",
+      "kind": "conformance",
+      "declaration": "extension UIViewController.Transition.ZoomOptions.InteractionContext : Equatable",
+      "availability": {
+        "iOS": "18.0",
+        "iPadOS": "18.0",
+        "macCatalyst": "18.0",
+        "tvOS": "18.0",
+        "visionOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiviewcontroller/transition/zoomoptions/interactioncontext",
+      "area": "UIKit/UIViewController",
+      "compileProbe": "UIKit/UIViewController/compile_conformances_UIViewController_Transition_ZoomOptions_InteractionContext"
+    },
+    {
+      "name": "UIViewController.Transition.ZoomOptions.InteractionContext:Hashable",
+      "kind": "conformance",
+      "declaration": "extension UIViewController.Transition.ZoomOptions.InteractionContext : Hashable",
+      "availability": {
+        "iOS": "18.0",
+        "iPadOS": "18.0",
+        "macCatalyst": "18.0",
+        "tvOS": "18.0",
+        "visionOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiviewcontroller/transition/zoomoptions/interactioncontext",
+      "area": "UIKit/UIViewController",
+      "compileProbe": "UIKit/UIViewController/compile_conformances_UIViewController_Transition_ZoomOptions_InteractionContext"
+    },
+    {
+      "name": "UIViewController.Transition.ZoomOptions.InteractionContext:NSObjectProtocol",
+      "kind": "conformance",
+      "declaration": "extension UIViewController.Transition.ZoomOptions.InteractionContext : NSObjectProtocol",
+      "availability": {
+        "iOS": "18.0",
+        "iPadOS": "18.0",
+        "macCatalyst": "18.0",
+        "tvOS": "18.0",
+        "visionOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiviewcontroller/transition/zoomoptions/interactioncontext",
+      "area": "UIKit/UIViewController",
+      "compileProbe": "UIKit/UIViewController/compile_conformances_UIViewController_Transition_ZoomOptions_InteractionContext"
+    },
+    {
+      "name": "UIViewController.Transition.ZoomSourceViewProviderContext.sourceViewController",
+      "kind": "property",
+      "declaration": "var sourceViewController: UIViewController { get }",
+      "availability": {
+        "iOS": "18.0",
+        "iPadOS": "18.0",
+        "macCatalyst": "18.0",
+        "tvOS": "18.0",
+        "visionOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiviewcontroller/transition/zoomsourceviewprovidercontext/sourceviewcontroller",
+      "area": "UIKit/UIViewController",
+      "compileProbe": "UIKit/UIViewController/compile_UIViewController_Transition_ZoomSourceViewProviderContext_sourceViewController"
+    },
+    {
+      "name": "UIViewController.Transition.ZoomSourceViewProviderContext.zoomedViewController",
+      "kind": "property",
+      "declaration": "var zoomedViewController: UIViewController { get }",
+      "availability": {
+        "iOS": "18.0",
+        "iPadOS": "18.0",
+        "macCatalyst": "18.0",
+        "tvOS": "18.0",
+        "visionOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiviewcontroller/transition/zoomsourceviewprovidercontext/zoomedviewcontroller",
+      "area": "UIKit/UIViewController",
+      "compileProbe": "UIKit/UIViewController/compile_UIViewController_Transition_ZoomSourceViewProviderContext_zoomedViewController"
+    },
+    {
+      "name": "UIViewController.Transition.ZoomOptions.AlignmentRectContext.sourceView",
+      "kind": "property",
+      "declaration": "var sourceView: UIView { get }",
+      "availability": {
+        "iOS": "18.0",
+        "iPadOS": "18.0",
+        "macCatalyst": "18.0",
+        "tvOS": "18.0",
+        "visionOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiviewcontroller/transition/zoomoptions/alignmentrectcontext/sourceview",
+      "area": "UIKit/UIViewController",
+      "compileProbe": "UIKit/UIViewController/compile_UIViewController_Transition_ZoomOptions_AlignmentRectContext_sourceView"
+    },
+    {
+      "name": "UIViewController.Transition.ZoomOptions.AlignmentRectContext.zoomedViewController",
+      "kind": "property",
+      "declaration": "var zoomedViewController: UIViewController { get }",
+      "availability": {
+        "iOS": "18.0",
+        "iPadOS": "18.0",
+        "macCatalyst": "18.0",
+        "tvOS": "18.0",
+        "visionOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiviewcontroller/transition/zoomoptions/alignmentrectcontext/zoomedviewcontroller",
+      "area": "UIKit/UIViewController",
+      "compileProbe": "UIKit/UIViewController/compile_UIViewController_Transition_ZoomOptions_AlignmentRectContext_zoomedViewController"
+    },
+    {
+      "name": "UIViewController.Transition.ZoomOptions.InteractionContext.location",
+      "kind": "property",
+      "declaration": "var location: CGPoint { get }",
+      "availability": {
+        "iOS": "18.0",
+        "iPadOS": "18.0",
+        "macCatalyst": "18.0",
+        "tvOS": "18.0",
+        "visionOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiviewcontroller/transition/zoomoptions/interactioncontext/location",
+      "area": "UIKit/UIViewController",
+      "compileProbe": "UIKit/UIViewController/compile_UIViewController_Transition_ZoomOptions_InteractionContext_location"
+    },
+    {
+      "name": "UIViewController.Transition.ZoomOptions.InteractionContext.velocity",
+      "kind": "property",
+      "declaration": "var velocity: CGVector { get }",
+      "availability": {
+        "iOS": "18.0",
+        "iPadOS": "18.0",
+        "macCatalyst": "18.0",
+        "tvOS": "18.0",
+        "visionOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiviewcontroller/transition/zoomoptions/interactioncontext/velocity",
+      "area": "UIKit/UIViewController",
+      "compileProbe": "UIKit/UIViewController/compile_UIViewController_Transition_ZoomOptions_InteractionContext_velocity"
+    },
+    {
+      "name": "UIViewController.Transition.ZoomOptions.InteractionContext.willBegin",
+      "kind": "property",
+      "declaration": "var willBegin: Bool { get }",
+      "availability": {
+        "iOS": "18.0",
+        "iPadOS": "18.0",
+        "macCatalyst": "18.0",
+        "tvOS": "18.0",
+        "visionOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiviewcontroller/transition/zoomoptions/interactioncontext/willbegin",
+      "area": "UIKit/UIViewController",
+      "compileProbe": "UIKit/UIViewController/compile_UIViewController_Transition_ZoomOptions_InteractionContext_willBegin"
+    },
+    {
+      "name": "UIModalPresentationStyle",
+      "kind": "enum",
+      "declaration": "enum UIModalPresentationStyle",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uimodalpresentationstyle",
+      "area": "UIKit/UIViewController",
+      "compileProbe": "UIKit/UIViewController/compile_type_UIModalPresentationStyle",
+      "membersTranscribed": true
+    },
+    {
+      "name": "UIModalPresentationStyle:BitwiseCopyable",
+      "kind": "conformance",
+      "declaration": "extension UIModalPresentationStyle : BitwiseCopyable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uimodalpresentationstyle",
+      "area": "UIKit/UIViewController",
+      "compileProbe": "UIKit/UIViewController/compile_conformances_UIModalPresentationStyle"
+    },
+    {
+      "name": "UIModalPresentationStyle:Equatable",
+      "kind": "conformance",
+      "declaration": "extension UIModalPresentationStyle : Equatable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uimodalpresentationstyle",
+      "area": "UIKit/UIViewController",
+      "compileProbe": "UIKit/UIViewController/compile_conformances_UIModalPresentationStyle"
+    },
+    {
+      "name": "UIModalPresentationStyle:Hashable",
+      "kind": "conformance",
+      "declaration": "extension UIModalPresentationStyle : Hashable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uimodalpresentationstyle",
+      "area": "UIKit/UIViewController",
+      "compileProbe": "UIKit/UIViewController/compile_conformances_UIModalPresentationStyle"
+    },
+    {
+      "name": "UIModalPresentationStyle:RawRepresentable",
+      "kind": "conformance",
+      "declaration": "extension UIModalPresentationStyle : RawRepresentable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uimodalpresentationstyle",
+      "area": "UIKit/UIViewController",
+      "compileProbe": "UIKit/UIViewController/compile_conformances_UIModalPresentationStyle"
+    },
+    {
+      "name": "UIModalPresentationStyle:Sendable",
+      "kind": "conformance",
+      "declaration": "extension UIModalPresentationStyle : Sendable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uimodalpresentationstyle",
+      "area": "UIKit/UIViewController",
+      "compileProbe": "UIKit/UIViewController/compile_conformances_UIModalPresentationStyle"
+    },
+    {
+      "name": "UIModalPresentationStyle:SendableMetatype",
+      "kind": "conformance",
+      "declaration": "extension UIModalPresentationStyle : SendableMetatype",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uimodalpresentationstyle",
+      "area": "UIKit/UIViewController",
+      "compileProbe": "UIKit/UIViewController/compile_conformances_UIModalPresentationStyle"
+    },
+    {
+      "name": "UIModalPresentationStyle.rawValue",
+      "kind": "property",
+      "declaration": "var rawValue: Int { get }",
+      "requirementOf": "RawRepresentable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/rawrepresentable/rawvalue-swift.property",
+      "area": "UIKit/UIViewController",
+      "compileProbe": "UIKit/UIViewController/compile_UIModalPresentationStyle_rawValue"
+    },
+    {
+      "name": "UIModalPresentationStyle.automatic",
+      "kind": "case",
+      "declaration": "case automatic",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.1",
+        "tvOS": "13.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uimodalpresentationstyle/automatic",
+      "area": "UIKit/UIViewController",
+      "compileProbe": "UIKit/UIViewController/compile_UIModalPresentationStyle_automatic"
+    },
+    {
+      "name": "UIModalPresentationStyle.none",
+      "kind": "case",
+      "declaration": "case none",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uimodalpresentationstyle/none",
+      "area": "UIKit/UIViewController",
+      "compileProbe": "UIKit/UIViewController/compile_UIModalPresentationStyle_none"
+    },
+    {
+      "name": "UIModalPresentationStyle.fullScreen",
+      "kind": "case",
+      "declaration": "case fullScreen",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uimodalpresentationstyle/fullscreen",
+      "area": "UIKit/UIViewController",
+      "compileProbe": "UIKit/UIViewController/compile_UIModalPresentationStyle_fullScreen"
+    },
+    {
+      "name": "UIModalPresentationStyle.pageSheet",
+      "kind": "case",
+      "declaration": "case pageSheet",
+      "availability": {
+        "iOS": "3.2",
+        "iPadOS": "3.2",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uimodalpresentationstyle/pagesheet",
+      "area": "UIKit/UIViewController",
+      "compileProbe": "UIKit/UIViewController/compile_UIModalPresentationStyle_pageSheet"
+    },
+    {
+      "name": "UIModalPresentationStyle.formSheet",
+      "kind": "case",
+      "declaration": "case formSheet",
+      "availability": {
+        "iOS": "3.2",
+        "iPadOS": "3.2",
+        "macCatalyst": "13.1",
+        "tvOS": "26.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uimodalpresentationstyle/formsheet",
+      "area": "UIKit/UIViewController",
+      "compileProbe": "UIKit/UIViewController/compile_UIModalPresentationStyle_formSheet"
+    },
+    {
+      "name": "UIModalPresentationStyle.currentContext",
+      "kind": "case",
+      "declaration": "case currentContext",
+      "availability": {
+        "iOS": "3.2",
+        "iPadOS": "3.2",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uimodalpresentationstyle/currentcontext",
+      "area": "UIKit/UIViewController",
+      "compileProbe": "UIKit/UIViewController/compile_UIModalPresentationStyle_currentContext"
+    },
+    {
+      "name": "UIModalPresentationStyle.custom",
+      "kind": "case",
+      "declaration": "case custom",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uimodalpresentationstyle/custom",
+      "area": "UIKit/UIViewController",
+      "compileProbe": "UIKit/UIViewController/compile_UIModalPresentationStyle_custom"
+    },
+    {
+      "name": "UIModalPresentationStyle.overFullScreen",
+      "kind": "case",
+      "declaration": "case overFullScreen",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uimodalpresentationstyle/overfullscreen",
+      "area": "UIKit/UIViewController",
+      "compileProbe": "UIKit/UIViewController/compile_UIModalPresentationStyle_overFullScreen"
+    },
+    {
+      "name": "UIModalPresentationStyle.overCurrentContext",
+      "kind": "case",
+      "declaration": "case overCurrentContext",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uimodalpresentationstyle/overcurrentcontext",
+      "area": "UIKit/UIViewController",
+      "compileProbe": "UIKit/UIViewController/compile_UIModalPresentationStyle_overCurrentContext"
+    },
+    {
+      "name": "UIModalPresentationStyle.popover",
+      "kind": "case",
+      "declaration": "case popover",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uimodalpresentationstyle/popover",
+      "area": "UIKit/UIViewController",
+      "compileProbe": "UIKit/UIViewController/compile_UIModalPresentationStyle_popover"
+    },
+    {
+      "name": "UIModalPresentationStyle.blurOverFullScreen",
+      "kind": "case",
+      "declaration": "case blurOverFullScreen",
+      "availability": {
+        "iOS": null,
+        "tvOS": "11.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uimodalpresentationstyle/bluroverfullscreen",
+      "area": "UIKit/UIViewController"
+    },
+    {
+      "name": "UIModalPresentationStyle.init(rawValue:)",
+      "kind": "init",
+      "declaration": "init?(rawValue: Int)",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uimodalpresentationstyle/init(rawvalue:)",
+      "area": "UIKit/UIViewController",
+      "compileProbe": "UIKit/UIViewController/compile_UIModalPresentationStyle_init_rawValue"
     }
   ]
 }

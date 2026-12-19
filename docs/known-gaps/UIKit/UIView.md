@@ -181,6 +181,7 @@ UIKit and QuartzCore declarations. The probes are retained in the area.
   `compile_UIView_directionalEdgeInsets_for`, `compile_UIView_directionalLayoutMargins`,
   `compile_UIView_edgeInsets_for`, `compile_UIView_largeContentImageInsets`, `compile_UIView_layoutMargins`,
   `compile_UIView_resizableSnapshotView_from_afterScreenUpdates_withCapInsets`, `compile_UIView_safeAreaInsets`.
+  Of these types `UIEdgeInsets` is declared since `UIKit/UIViewController`, which also declares `safeAreaInsets`.
 - `UIGestureRecognizer` and `UIEvent` are declared by `UIKit/TouchEvents`, whose landing has to run
   `compile_UIView_addGestureRecognizer`, `compile_UIView_removeGestureRecognizer`, `compile_UIView_gestureRecognizerShouldBegin`,
   `compile_UIView_gestureRecognizers`, `compile_UIView_hitTest_with` and `compile_UIView_point_inside_with` again.
