@@ -40,7 +40,8 @@ extension Publisher {
 ///
 /// The upstream is asked for an unlimited number of elements once the downstream has its
 /// subscription. An element is held (replacing the held one when `latest` is true, kept behind it
-/// otherwise) and, while the downstream has demand and no emission is scheduled, an emission is
+/// otherwise), except when demand is exhausted after an emission. While the downstream has
+/// demand and no emission is scheduled, an emission is
 /// scheduled: at once for the first emission or when an interval has passed since the last one,
 /// otherwise at the end of that interval with the scheduler's minimum tolerance. The emission
 /// records `now` as the time of the last emission and delivers the held element. A completion that
@@ -102,6 +103,7 @@ where Downstream: Subscriber, Context: Scheduler {
         let now = scheduler.now
         let plan = lock.withLock { () -> Plan? in
             guard case .subscribed = status else { return nil }
+            guard demand > 0 || lastEmission == nil else { return nil }
             if held == nil || latest {
                 held = input
             }

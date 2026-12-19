@@ -773,9 +773,10 @@ are the counters of `now` and `minimumTolerance`.
   repeats in silence (`throttle_latest_burst`, `throttle_first_burst`, `throttle_single_silence`).
 - H11: the emission delivers when run early; a second run delivers nothing and reads nothing
   (`throttle_early_action_by_hand`, `throttle_action_twice`).
-- H12, H13: without demand an element is held and nothing is scheduled; a request then reads
-  `now` and schedules the emission (`throttle_no_demand_when_due`, `throttle_demand_one`,
-  `throttle_demand_returned_from_receive`).
+- H12, H13: before any demand, with `latest: true`, an element is held and nothing is
+  scheduled; a request then reads `now` and schedules the emission
+  (`throttle_no_demand_when_due`). After demand is exhausted, a new element schedules
+  nothing (`throttle_demand_one`, `throttle_demand_returned_from_receive`).
 - H14: `receive(_:)` returns `.none` (`throttle_returned_demand`).
 - H15 to H17: a completion reads `now`; while an emission is scheduled it is delivered right after
   that emission, in the same action and without a further read; otherwise it is scheduled by
@@ -1253,9 +1254,12 @@ What a probe cannot ask, recorded so that the choice is on record as unobserved 
     "live" in T8 means before the upstream's completion was received. Settled by `.finished`
     from the manual upstream, then `request(.max(1))` or the stored timer action run by hand,
     before the stored completion action.
-  - `debounce` and `delay`, `cancel()` after the upstream completed and before the scheduled
-    completion ran: the completion is not delivered and the upstream is not cancelled again.
-    Settled by `.finished`, `cancel()`, then advancing.
+  - `debounce` and `delay`, failure followed by `cancel()` before scheduled completion: the
+    implementation preserves the scheduled completion as for `.finished`. Record the failure
+    delivery and cancellation log; the regression cases observe normal completion only.
+  - `throttle`, zero demand after at least one emission: the implementation drops incoming
+    elements until demand returns. Compare both values of `latest`, requests before the first
+    emission and after exhausting demand, and arrivals inside and outside the interval.
   - `debounce`, a request after `cancel()` or the completion: the demand is still counted, and
     nothing can use it. Settled only by a request after the end, which earlier memos record near
     an end of the process.
@@ -1334,3 +1338,14 @@ record the following behavior.
 The probes record upstream requests and cancellation through `handleEvents`,
 scheduler calls and their arguments, and downstream arrays and completion in
 one ordered event log. No holdout coverage is added by these observations.
+
+## Widened fuzzer timing observations
+
+- `debounce` and `delay` deliver a queued normal completion even after cancellation
+  (`conformance/regressions/Combine/s4746.json`, `s5822.json`). `delay` also delivers
+  an earlier queued element in that state (`s8666.json`).
+- `throttle` with `latest: false`, after two emissions exhaust demand, delivers the new
+  element sent after a request instead of the element sent without demand in the intervening
+  interval (`conformance/regressions/Combine/s18387.json`). H12 still records that an
+  initially demandless subscription with `latest: true` can deliver its waiting element
+  on request.

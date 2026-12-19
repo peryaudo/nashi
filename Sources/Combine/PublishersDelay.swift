@@ -44,8 +44,8 @@ extension Publisher {
 ///
 /// The subscription and the downstream's requests pass at once. Each element and the completion
 /// is scheduled by itself `interval` after `now`; an element's action delivers whenever it runs
-/// while the downstream has neither cancelled nor received the completion, and what the
-/// downstream returns is requested from the upstream.
+/// while the downstream is retained. Cancellation before upstream completion releases the
+/// downstream; after upstream completion, the scheduled actions deliver normally.
 final class DelaySubscriber<Downstream, Context>: Subscriber, Subscription, CustomStringConvertible, CustomPlaygroundDisplayConvertible
 where Downstream: Subscriber, Context: Scheduler {
     typealias Input = Downstream.Input
@@ -126,8 +126,8 @@ where Downstream: Subscriber, Context: Scheduler {
 
     func cancel() {
         let ended = lock.withLock { () -> (any Subscription)? in
-            downstream = nil
             guard case .subscribed(let subscription) = status else { return nil }
+            downstream = nil
             status = .terminal
             return subscription
         }

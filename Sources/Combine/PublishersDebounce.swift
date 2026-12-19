@@ -153,8 +153,8 @@ where Downstream: Subscriber, Context: Scheduler {
 
     func cancel() {
         let ended = lock.withLock { () -> (any Subscription, Waiting?)? in
-            downstream = nil
             guard case .subscribed(let subscription) = status else { return nil }
+            downstream = nil
             status = .terminal
             let dropped = waiting
             waiting = nil
