@@ -1,0 +1,27 @@
+{
+  "probe": "CoreGraphics/Gradients/contracting_end_negative",
+  "records": [
+    {
+      "key": "created",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "samples",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.698039, 0.584314, 0.329412, 1.0],
+        [0.486275, 0.494118, 0.509804, 1.0],
+        [0.298039, 0.411765, 0.666667, 1.0],
+        [0.486275, 0.494118, 0.509804, 1.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b5cc59e5ac0ea3263abd52af0b8892a9d56a0e72b4003a9ca09d6dc018c8076f"
+}
