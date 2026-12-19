@@ -1007,6 +1007,24 @@ arithmetic or for the identity of instances. Keys are those of the golden of the
 (`docs/spec/CoreGraphics/CGColor.md`, "Last bits"); the probes of `CoreGraphics/CGColor` that wait for
 it are named in that section above. The probes record these bits as text, which is compared exactly.
 
+The current target judge reports 180/192 PASS, with the same twelve failures.
+Representative exact mismatches from its diagnostics are below. Each conversion
+probe has at least one such mismatch. Hue and saturation are computed from the
+converted RGB components, so their differences propagate from those inputs.
+
+| Probe | Record and component index | Oracle bits | Target bits |
+|---|---|---|---|
+| `cgcolor_getRed` | `0.bits` [0] | `3fc99999c0000000` | `3fc99999a0000000` |
+| `cgcolor_getHue` | `0.bits` [0] | `3fe2aaaaa7555556` | `3fe2aaaaac555554` |
+| `fixed_getWhite` | `green.bits` [0] | `3feba0dd60000000` | `3feba0dd40000000` |
+| `getWhite_rgb` | `1.bits` [0] | `3feba0dd60000000` | `3feba0dd40000000` |
+| `conversion_device_rgb_getRed` | `3.directBits` [0] | `3fc99999c0000000` | `3fc99999a0000000` |
+| `conversion_extended_srgb_getRed` | `0.stagedBits` [0] | `3ff0000020000000` | `3ff0000000000000` |
+| `conversion_generic_rgb_getRed` | `0.directBits` [0] | `3ff02d1e60000000` | `3ff02d1e40000000` |
+| `conversion_device_rgb_getWhite` | `1.getterBits` [0] | `3feba0dd60000000` | `3feba0dd40000000` |
+| `conversion_extended_srgb_getWhite` | `1.getterBits` [0] | `3feba0dd60000000` | `3feba0dd40000000` |
+| `conversion_generic_rgb_getWhite` | `2.directBits` [0] | `3fd4970dc0000000` | `3fd4970da0000000` |
+
 Members and conformances with a documentation page that the area of fixed colors does not declare (`docs/spec/UIKit/UIColor.md`, "Scope"); none has an `api-docs` entry:
 
 - 2026-12-18 `init(displayP3Red:green:blue:alpha:)`, `init(red:green:blue:alpha:exposure:)`, `init(red:green:blue:alpha:linearExposure:)`, `linearExposure`, `applyingContentHeadroom(_:)` and `standardDynamicRange`: they need spaces and headroom that `CoreGraphics` lacks.

@@ -322,6 +322,12 @@ The target judge now reports 177/189 public probes passing.
 The direct matrix correction makes `cgcolor_getWhite` pass, leaving twelve
 previously recorded failures.
 
+With the goldens of `compile_UIColor_init`, `compile_UIColor_description`
+and `compile_UIColor_debugDescription`, the target judge reports 180/192
+public probes passing. All three compile probes pass. The twelve failures
+remain those named in `docs/known-gaps.md`, with representative exact
+oracle and target bits from the current judge diagnostics recorded there.
+
 ## Additional unprobed cases
 
 - Hue beyond the finite multiplication range, and combinations of nonfinite
