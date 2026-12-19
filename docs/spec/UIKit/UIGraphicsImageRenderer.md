@@ -309,3 +309,14 @@ Older functions and the stack
 - Whether a renderer's contexts are freed under memory pressure: no public value shows it.
 - A device with another screen: the pinned device fixes the defaults of U1; U4 covers the traits.
 - High dynamic range beyond the value of `supportsHighDynamicRange`: the page has no text.
+
+## Probe coverage
+
+The compile probes reference the declarations listed in the area's API entries. Runtime probes
+record format defaults and copies, range selection and raw values, geometry and entry state,
+drawing and clipping, image snapshots, encodings, nested drawing and the older graphics-context
+stack. The range-selection table includes both opacity settings and each of the seven content
+categories in U30. The probes in the holdout set repeat public observations with different
+dimensions, colors, scales or drawing coordinates, covering format copying, image and context
+geometry, range selection, drawing and clipping, snapshots, reuse, nesting, encoding and legacy
+context-stack behavior. All observations await an oracle run.

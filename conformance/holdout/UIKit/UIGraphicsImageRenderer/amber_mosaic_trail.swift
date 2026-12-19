@@ -1,0 +1,23 @@
+// SPDX-License-Identifier: Apache-2.0
+import UIKit
+import Foundation
+import ProbeKit
+
+@MainActor
+func probe_UIKit_UIGraphicsImageRenderer_amber_mosaic_trail(_ r: Recorder) {
+    func state(_ c: CGContext) -> [String: Any] {
+        let t = c.ctm
+        let u = c.userSpaceToDeviceSpaceTransform
+        return ["ctm": [t.a,t.b,t.c,t.d,t.tx,t.ty], "device": [u.a,u.b,u.c,u.d,u.tx,u.ty],
+                "clip": c.boundingBoxOfClipPath, "empty": c.isPathEmpty, "interpolation": c.interpolationQuality.rawValue,
+                "width": c.width, "height": c.height, "bits": [c.bitsPerComponent,c.bitsPerPixel],
+                "row": c.bytesPerRow, "alpha": c.alphaInfo.rawValue, "bitmap": c.bitmapInfo.rawValue,
+                "space": (c.colorSpace?.name as String?) as Any]
+    }
+    let f = UIGraphicsImageRendererFormat()
+    f.scale = 1.5
+    f.opaque = false
+    f.preferredRange = .standard
+    let renderer = UIGraphicsImageRenderer(bounds: CGRect(x: 0, y: 0, width: 32, height: 24), format: f)
+    _ = renderer.image { c in r.record("state", state(c.cgContext)) }
+}

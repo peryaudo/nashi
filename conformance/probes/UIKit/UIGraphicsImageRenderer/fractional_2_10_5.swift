@@ -1,0 +1,38 @@
+// SPDX-License-Identifier: Apache-2.0
+import UIKit
+import Foundation
+import ProbeKit
+
+@MainActor
+func probe_UIKit_UIGraphicsImageRenderer_fractional_2_10_5(_ r: Recorder) {
+    func info(_ im: UIImage) -> [String: Any] {
+        var result: [String: Any] = ["size": im.size, "scale": im.scale, "orientation": im.imageOrientation.rawValue]
+        if let cg = im.cgImage {
+            result["width"] = cg.width
+            result["height"] = cg.height
+            result["bits"] = [cg.bitsPerComponent, cg.bitsPerPixel]
+            result["alpha"] = cg.alphaInfo.rawValue
+            result["bitmap"] = cg.bitmapInfo.rawValue
+            result["space"] = cg.colorSpace?.name as String?
+            result["model"] = cg.colorSpace?.model.rawValue
+        }
+        return result
+    }
+    func state(_ c: CGContext) -> [String: Any] {
+        let t = c.ctm
+        let u = c.userSpaceToDeviceSpaceTransform
+        return ["ctm": [t.a,t.b,t.c,t.d,t.tx,t.ty], "device": [u.a,u.b,u.c,u.d,u.tx,u.ty],
+                "clip": c.boundingBoxOfClipPath, "empty": c.isPathEmpty, "interpolation": c.interpolationQuality.rawValue,
+                "width": c.width, "height": c.height, "bits": [c.bitsPerComponent,c.bitsPerPixel],
+                "row": c.bytesPerRow, "alpha": c.alphaInfo.rawValue, "bitmap": c.bitmapInfo.rawValue,
+                "space": (c.colorSpace?.name as String?) as Any]
+    }
+    let f = UIGraphicsImageRendererFormat()
+    f.scale = 2
+    f.opaque = false
+    f.preferredRange = .standard
+    let renderer = UIGraphicsImageRenderer(bounds: CGRect(x: 0, y: 0, width: 10.5, height: 7.25), format: f)
+
+    let im = renderer.image { c in r.record("state", state(c.cgContext)) }
+    r.record("image", info(im))
+}
