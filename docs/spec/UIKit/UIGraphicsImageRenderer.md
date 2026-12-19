@@ -5,7 +5,9 @@ Spec memo for drawing into an image: the image renderer with its format and cont
 classes, and the older functions around the current graphics context (PROMPT.md §7.6 step 2, a
 baseline area: nothing under `Sources/`).
 
-State of this memo (2026-12-18): documentation and public oracle observations. Probe names below identify JSON goldens in `conformance/goldens/UIKit/UIGraphicsImageRenderer/`.
+State of this memo (2026-12-18): documentation and public oracle observations.
+Probe names under "Oracle answers" identify JSON goldens in
+`conformance/goldens/UIKit/UIGraphicsImageRenderer/`.
 
 ## Sources
 
@@ -255,7 +257,7 @@ Closures
 
 Older functions and stack
 
-- U37. Scale zero uses screen scale 3. Fractional sizes round like U9; scale 1.5 on 20×12 gives 30×18 and scale 1.5. Valid calls push and restore. Invalid negative scale and nonpositive sizes have the exception observations below; positive 0.5 scale on 20×12 gives 10×6, positive fractional widths and sizes give at least one pixel in the tested cases (`legacy_entry_screen`, `legacy_size_*`, `legacy_nearest_positive_scale`, `legacy_nearest_positive_size`, `legacy_nearest_positive_width`, `legacy_invalid_before_call`).
+- U37. Scale zero uses screen scale 3. Fractional sizes round like U9; scale 1.5 on 20×12 gives 30×18 and scale 1.5. Valid calls push and restore. Invalid negative scale and nonpositive sizes end the process (see "Ended the process"); positive 0.5 scale on 20×12 gives 10×6, positive fractional widths and sizes give at least one pixel in the tested cases (`legacy_entry_screen`, `legacy_size_*`, `legacy_nearest_positive_scale`, `legacy_nearest_positive_size`, `legacy_nearest_positive_width`, `legacy_invalid_before_call`).
 - U38. Simple and options(false,1) state and image fields identical for 24×16 (`legacy_equivalence`).
 - U39. Nil without current context and with plain pushed CGContext; nonnil inside renderer. Snapshot before later drawing retains red and clear samples while subsequent snapshot is green and clear. Changing clip and CTM leaves snapshots full size and same samples (`legacy_no_context`, `plain_context_stack`, `current_context_identity`, `legacy_nested`, `legacy_changed_transform`).
 - U40. End without context leaves current unchanged; with plain context on top leaves plain current; inside renderer removes current renderer context and restores previous context after return. Nested image contexts restore outer by identity (`legacy_no_context`, `plain_context_stack`, `renderer_legacy_end`, `legacy_nested`, `legacy_unbalanced_end`).
@@ -264,13 +266,25 @@ Older functions and stack
 - U43. Stack is independent between main and worker threads in the tested sequence (`thread_context_stack`).
 - U44. Outer setFill red and inner set green affect their respective current contexts; outer remains red after inner context ends (`stack_colors`).
 
-## Not probed
+## Awaiting the oracle
 
-- U5: for NaN and infinity the probes record readback and zero image size alone. Record closure count, image scale and CGImage presence separately for each input.
-- U22: explicit multiply fill/stroke preservation of clip and global alpha, independently of blend mode, needs samples with nondefault clip and alpha. A subsequent CG stroke with distinct stroke color would verify preservation of stroke state.
-- U35: completion fill returned normally; a sample of currentImage taken after completion drawing would establish whether the fill takes effect.
-- U44: setStroke on a plain context pushed inside a renderer closure, with a stroke in each context before and after pop, needs sampled colors. The existing stack_colors uses an inner legacy image context and fill.
-- U15: legacy default stroke and fill before setting a color need samples in a nonopaque context.
+Probes exist for these points, but no committed golden answers them. Each is
+Unspecified: confirm with a probe.
+
+- U45. With scale NaN or infinity: does the closure run, what is the image's scale, and has the
+  image a CGImage (`scale_nan`, `scale_infinity`; their committed goldens hold only U5's fields)?
+- U46. Do the explicit-mode fill and stroke honor the narrowed clip and a global alpha of 0.5, and
+  leave both, and the fill and stroke colors, in place for later direct drawing
+  (`fill_explicit_state`, `stroke_explicit_state`)?
+- U47. Does a fill made in the completion closure appear in `currentImage` beside the fill of the
+  drawing closure, or only the latter, or neither (`run_drawing_actions`; its committed golden holds
+  only U35's fields)?
+- U48. Which colors do fill and stroke use in a nonopaque legacy context before any is set
+  (`legacy_default_colors`)?
+- U49. Does `setStroke()` with a plain context pushed inside the closure color only that context,
+  leaving the renderer's own stroke color after the pop (`stack_stroke_colors`)?
+
+## Not probed
 
 - A bitmap too large to allocate: no input has a bounded cost that shows the limit.
 - One renderer used by two threads at the same time: the outcome would not be deterministic.
@@ -291,20 +305,10 @@ context-stack behavior. The public observations above cite the committed oracle 
 
 ## Ended the process
 
-Oracle request 001797660934595-91c10714 reported an uncaught
-NSInternalInconsistencyException from UIGraphicsBeginImageContextWithOptions when invoked with
-no image context active, opaque false, and (size, scale) equal to ((0, 0), 1),
-((0, 10), 1), ((-10, 10), 1), or ((20, 12), -2). The exception reports that the bitmap context
-could not be allocated. The precondition for bounded valid inputs is positive width and height,
-with a positive scale or zero for screen scale. The four crashing sources were discarded.
-The probes legacy_invalid_before_call, legacy_nearest_positive_width,
-legacy_nearest_positive_size and legacy_nearest_positive_scale observe the state before
-the failing call and the neighboring valid inputs. The remaining recorder failures were repaired before the committed oracle run.
-
-Additional review coverage asks U5 for call count, returned image scale and CGImage
-presence at both nonfinite scales. U15 now samples default fill and stroke in a
-nonopaque legacy image context. U22 tests the explicit multiply operations with
-a narrowed clip and half global alpha and samples subsequent direct fill and stroke.
-U35 samples drawing from the two closures in the completion context's currentImage.
-U44 uses a separately allocated bitmap context pushed inside renderer drawing and
-samples its stroke and the renderer's strokes on either side of the push.
+In oracle request 001797660934595-91c10714 the process ended in
+`UIGraphicsBeginImageContextWithOptions`, called with no image context active and opaque false, for
+each of these (size, scale) pairs: ((0, 0), 1), ((0, 10), 1), ((-10, 10), 1), ((20, 12), -2). Those
+four probes were discarded and have no golden. The neighboring inputs that return bound the
+precondition: positive width and height, with a scale that is positive or zero
+(`legacy_nearest_positive_width`, `legacy_nearest_positive_size`, `legacy_nearest_positive_scale`,
+`legacy_entry_screen`). `legacy_invalid_before_call` records the state before such a call.
