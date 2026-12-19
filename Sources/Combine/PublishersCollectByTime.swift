@@ -161,16 +161,17 @@ private final class TimeCollectSubscriber<Element, Downstream: Subscriber, Conte
     }
 
     func receive(completion: Subscribers.Completion<Failure>) {
-        let end = state.lock.withLock { () -> ((any Cancellable)?, [Element])? in
-            guard case .subscribed = state.status else { return nil }
+        let end = state.lock.withLock { () -> (any Subscription, (any Cancellable)?, [Element])? in
+            guard case .subscribed(let subscription) = state.status else { return nil }
             state.status = .terminal
             let timer = state.timer
             state.timer = nil
             let group = state.buffer
             state.buffer = []
-            return (timer, group)
+            return (subscription, timer, group)
         }
-        guard let (timer, group) = end else { return }
+        guard let (subscription, timer, group) = end else { return }
+        withExtendedLifetime(subscription) {}
         timer?.cancel()
         if case .finished = completion, !group.isEmpty {
             scheduler.schedule(options: options) { [downstream] in _ = downstream.receive(group) }
@@ -179,15 +180,17 @@ private final class TimeCollectSubscriber<Element, Downstream: Subscriber, Conte
     }
 
     func cancel() {
-        let end = state.lock.withLock { () -> (any Subscription, (any Cancellable)?)? in
+        let end = state.lock.withLock { () -> (any Subscription, (any Cancellable)?, [Element])? in
             guard case .subscribed(let subscription) = state.status else { return nil }
             state.status = .terminal
+            let group = state.buffer
             state.buffer = []
             let timer = state.timer
             state.timer = nil
-            return (subscription, timer)
+            return (subscription, timer, group)
         }
-        guard let (subscription, timer) = end else { return }
+        guard let (subscription, timer, group) = end else { return }
+        withExtendedLifetime(group) {}
         subscription.cancel()
         timer?.cancel()
     }
