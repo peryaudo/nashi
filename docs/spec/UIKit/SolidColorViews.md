@@ -6,9 +6,9 @@ and as colors at points away from edges (PROMPT.md §7.6 step 2, a baseline area
 `Sources/`). "Documented behavior" holds own-words summaries of the cited pages. "Unspecified"
 marks what the pages do not say. Only statements that cite a golden are oracle answers.
 
-State of this memo (2026-12-18): the oracle goldens at commit `931650cfee` cover all 398
-public probes. The Linux baseline reported 0/398 PASS (398 FAIL). The revised oversized-radius
-samples received oracle goldens at `245120c6e7`. A further clearance repair awaits fresh goldens.
+State of this memo (2026-12-18): all 398 public probes have oracle goldens. The Linux baseline
+reported 0/398 PASS (398 FAIL). The oversized-radius revisions received oracle goldens at
+`245120c6e7` and the subsequent sample-removal revision at `978679b8da`.
 
 ## Sources
 
@@ -117,7 +117,8 @@ From the goldens under `conformance/goldens/UIKit/Snapshot/`:
 ## Working model
 
 The following model explains the ordinary interior samples, with the oracle evidence and limits
-given under "Oracle answers" below. Large radii require the extended path described there.
+given under "Oracle answers" below. Large radii have additional behavior outside the bounds,
+described there along with the limits of the candidate path model.
 
 - A point p of a view's bounds lies in its superview at `center + T(p - a)`, with `T` the transform
   and `a = bounds.origin + anchorPoint * bounds.size`. Apply this once per level up to the root.
@@ -148,7 +149,7 @@ follow the answers.
 | U10 | `transform_scale_8`, `_9`, `_10` leave all sampled pixels white, with parent frames `[57, 30, 0, 32]`, `[35, 46, 44, 0]`, `[57, 46, 0, 0]` respectively. Descendant root frames collapse along the same axes. |
 | U11 | Unclamped radii are stored and have a nonmonotonic effect on the background. See "Large radii" below and the 33 `large_radius_*_background` goldens. |
 | U12 | `radius_background_15` stores -12 and paints the four sampled interior corners red, consistent with a rectangular background. |
-| U13 | The negative radius permits all sampled interior corners of the blue child and clips the exterior controls (`clip_rounded_5`). The 33 paired `large_radius_*_clip` goldens have the same coverage as their background counterparts, including the exterior samples. |
+| U13 | The negative radius permits all sampled interior corners of the blue child and clips the exterior controls (`clip_rounded_5`). The current 33 paired `large_radius_*_clip` goldens agree with their background counterparts at the retained fully covered or empty points. Earlier exterior partial-coverage observations at `245120c6e7` are detailed below. |
 | U14 | The two properties read alike. `clip_direction_0` and `clip_control_3` record `[true, true]` with clipping; `clip_mutation_0` and `_1` record `[false, false]` after undoing the setting, with blue outside the bounds. |
 | U15 | `clip_colorless_0` and `_1` record identical white outside and blue inside, with both clip properties true, for nil and clear backgrounds respectively. |
 | U16 | `clip_offset_rotated` records three blue interior samples and six white exterior samples with bounds origin `(10, 7)` and rotation 30 degrees; the clip follows the transformed bounds. The `clip_bounds_origin_0` through `_2` cases test offset bounds without rotation. |
@@ -199,51 +200,58 @@ probes pair background and clipping on square (40×40), wide (60×36), and tall 
 views, at radii 21, 24, 30, 36, 40, 48, 60, 80, 100, 120 and 160. They record a sparse
 interior grid at five-point intervals, with separate center and exterior controls.
 
-A nonzero-winding rounded rectangle with an unclamped positive radius explains every fully
-transparent or fully covered sample in all 33 background grids. For bounds of width w and height h
-and radius r, walk clockwise from `(r, 0)` to `(w-r, 0)`, then around the quarter-circle centered at
-`(w-r, r)`, connecting successive quarter-circles at `(w-r, h-r)`, `(r, h-r)` and `(r, r)` by straight
-segments, and close. The segments may reverse direction and the contour may intersect itself when
-the radius exceeds half a side. Fill where the winding number is nonzero. This model was checked
-against the recorded binary coverage by subdividing each circular arc into 100 segments and
-counting signed crossings at the sample centers. The identically positioned clip samples agree
-with the background coverage, including partial coverages. At square radius 120 and wide/tall
-radius 160 the near-exterior control is covered as well as the interior grid, so a rectangular
-intersection of this path with the bounds would disagree with those goldens.
+A candidate model for the binary interior coverage is a nonzero-winding rounded rectangle with
+an unclamped positive radius. For bounds of width w and height h and radius r, walk clockwise
+from `(r, 0)` to `(w-r, 0)`, then around the quarter-circle centered at `(w-r, r)`, connecting
+successive quarter-circles at `(w-r, h-r)`, `(r, h-r)` and `(r, r)` by straight segments, and close.
+The segments may reverse direction and the contour may intersect itself when the radius exceeds
+half a side. The candidate fills where the winding number is nonzero. Subdividing each arc into
+100 segments and counting signed crossings at the pixel centers agrees with all 4,474 interior
+samples of the 66 current paired grids at `978679b8da`. It also agrees at the 748 retained
+exterior samples. All 5,222 samples in these grids have binary coverage, and the paired background
+and clip coverage agrees. In particular, `large_radius_square_120_background` and its clip cover
+local `(-2.5, 20.5)`; `large_radius_wide_160_background` and its clip cover `(-2.5, 18.5)`, and
+`large_radius_tall_160_background` and its clip cover `(-2.5, 30.5)`. These exterior samples rule
+out intersecting the rounded shape with the original rectangular bounds.
 
-The grid also detects an issue with sample clearance: for example `large_radius_square_36_background`
-has eight partially covered samples with green and blue 0.196078, including canvas point `(43.5, 22.5)`
-(local `(17.5, 2.5)`), and the corresponding clip has the same coverage. Such samples measure an
-edge rather than the intended interior. The circular path model explains the sampled interiors.
-The revised grids use the minimum Euclidean distance from the pixel center to all four
-quarter-circle arcs and their connecting segments, including portions outside the bounds.
-Require at least `1 + sqrt(2)/2` points of clearance, so the entire pixel remains one point
-from the contour. Retain the old qualifying interior positions, add qualifying positions
-on the five-point grid, and sample the most distant positions from the contour in each
-winding region and quadrant. For each pair, choose the same coordinates, including
-near-exterior positions within the covering child and a distant empty canvas control.
-Also exclude points too close to the covering child's edge. The retained interior samples
-from the preceding goldens are fully covered or empty and agree with the nonzero-winding
-model. The subsequent goldens at `245120c6e7` showed partial coverage at additional exterior
-positions despite that geometric clearance. For example, the 40×40 radius-36 background records
-`[1, 0.941176, 0.941176, 1]` at canvas `(26.5, 16.5)`, `(22.5, 20.5)`,
-`(69.5, 20.5)` and `(26.5, 63.5)`. The same issue occurs in the paired square-radius-30 and
--40, wide/tall-radius-48 and -60 grids and in two earlier large-radius background probes.
-In the wide-radius-60 case at `(89.5, 20.5)` the green and blue channels are 0.623529.
-The quarter-circle model is insufficient to predict clearance from the actual exterior contour.
-Remove the coordinates with partial coverage in either member of each pair and any neighboring
-sample within `1 + sqrt(2)` points of their centers. Preserve the same coordinates within each
-pair and retain only samples whose preceding oracle values are fully covered or empty.
-These are observations of coverage at the retained points; the exterior contour between them
-remains unspecified. The new golden run must verify that all retained points still have binary
-coverage.
+**Exterior deviation.** The candidate path does not describe the full drawn shape. The initial
+clearance repair used distance of at least `1 + sqrt(2)/2` points from its arcs and straight
+segments, intended to leave one point around the entire pixel. The oracle at `245120c6e7`
+showed partial coverage well outside the bounds, where the candidate path has zero winding
+and lies several points away. The following are historical public golden observations at that
+commit, from the indicated `large_radius_*_background` and paired `large_radius_*_clip` probes.
+Coordinates are local to the parent. Background is red over white and the clip contains a blue
+child over the red background, so partial clip samples can include both red and blue.
+
+| Pair suffix (shape, radius) | Local point | Background RGBA | Clip RGBA |
+|---|---|---|---|
+| `square_30` | (-0.5, 0.5) | [1, 0.992157, 0.992157, 1] | [0.992157, 0.992157, 1, 1] |
+| `square_36` | (-3.5, 0.5) | [1, 0.941176, 0.941176, 1] | [0.941176, 0.937255, 0.996078, 1] |
+| `square_40` | (-4.5, 0.5) | [1, 0.839216, 0.839216, 1] | [0.839216, 0.815686, 0.976471, 1] |
+| `wide_48` | (-4.5, 0.5) | [1, 0.988235, 0.988235, 1] | [0.988235, 0.988235, 1, 1] |
+| `wide_60` | (-4.5, 0.5) | [1, 0.666667, 0.666667, 1] | [0.666667, 0.592157, 0.92549, 1] |
+| `wide_60` | (63.5, 0.5) | [1, 0.623529, 0.623529, 1] | [0.623529, 0.533333, 0.909804, 1] |
+| `tall_48` | (0.5, -4.5) | [1, 0.988235, 0.988235, 1] | [0.988235, 0.988235, 1, 1] |
+| `tall_60` | (0.5, -4.5) | [1, 0.666667, 0.666667, 1] | [0.666667, 0.592157, 0.92549, 1] |
+
+For example, the wide radius-60 background covers approximately one third of the pixel centered
+at local `(-4.5, 0.5)` (canvas `(21.5, 20.5)`), which is wholly outside the original bounds.
+The clearance calculated from the candidate path is therefore insufficient outside the bounds.
+The next probe revision removed the observed partial-coverage positions in each pair and nearby
+samples within `1 + sqrt(2)` points of their centers. The current goldens at `978679b8da` confirm
+binary coverage at the retained grid positions, as counted above. This establishes the sampled
+colors. The true exterior contour and the distance to it from those positions remain unknown.
 
 ### Not probed
 
-- The exact arc approximation and antialiasing for oversized radii remain unspecified by the
-  interior samples. Edge coverage belongs to CoreGraphics/EdgeCoverage. A finer scan across the
-  visible self-intersecting boundary of a 40×40 view with radius 36 would distinguish circular
-  arcs from approximations by recording the pixel coverage on each side of the predicted contour.
+- The exterior coverage rule for oversized `CALayer.cornerRadius`, with and without
+  `masksToBounds`, remains unspecified. To locate the actual exterior contour, scan pixel centers
+  across the left and top edges and corners of 40×40 at radii 36 and 40, 60×36 and 36×60 at radii
+  48 and 60, including (-4.5, 0.5) and its transposed point. Record the snapshot and RGBA in paired
+  background and clipping cases, with a covering child extending beyond the scan. Edge coverage
+  measurements belong to CoreGraphics/EdgeCoverage. The resulting contour could establish
+  clearance for exterior interior-only samples and distinguish the candidate path from the
+  additional exterior coverage observed above.
 
 ## How every probe records
 
@@ -272,9 +280,11 @@ coverage.
 398 public probe sources: the 330 listed below, plus an opaque mid-component color
 for U6, a rotated clipping view with a nonzero bounds origin for U16, and 66 paired
 large-radius grid probes for U11 and U13. The counts
-are source counts; the revised oversized-radius points await fresh goldens. Sample points are fixed
-pixel centers chosen from the interiors of regions separated by the rectangular, rounded,
-and transformed outlines, including possible untransformed placements.
+are source counts and all 398 have oracle goldens. The latest oversized-radius grids have binary
+coverage at all retained points. Sample points are fixed pixel centers chosen to distinguish
+the interiors of regions separated by the rectangular, rounded, and transformed outlines,
+including possible untransformed placements. The clearance limits of oversized exterior contours
+are described above.
 
 The holdout samples nesting, sibling ordering, alpha and hiding, translucent colors,
 transforms, corner radii, clipping and the pair/triple interactions from the same public
