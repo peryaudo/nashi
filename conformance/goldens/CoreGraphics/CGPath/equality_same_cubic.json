@@ -1,0 +1,18 @@
+{
+  "probe": "CoreGraphics/CGPath/equality_same_cubic",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "hashAgrees",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f5f3b55356620c7c2dddde055b72148f8493e24b01a8459f675417b674be0bd2"
+}

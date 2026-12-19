@@ -1,0 +1,23 @@
+{
+  "probe": "CoreGraphics/CGPath/equality_ellipse_copy",
+  "records": [
+    {
+      "key": "exists",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "hashAgrees",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "28f66d1e63594345465043f155f778816eb45b5a7a373fa018d685f5e561b611"
+}

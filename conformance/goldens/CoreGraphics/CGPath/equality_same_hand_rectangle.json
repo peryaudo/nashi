@@ -1,0 +1,18 @@
+{
+  "probe": "CoreGraphics/CGPath/equality_same_hand_rectangle",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "hashAgrees",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4dfa637045b0b1f0582aa3513c32fcc50467c76722d7fcad22aab8c005d3c687"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "CoreGraphics/CGPath/equality_same_ellipse_initializer",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "hashAgrees",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2f72db9b3e6d30a687627382b2619c9b651f68935b24e785e31eae9df6439696"
+}

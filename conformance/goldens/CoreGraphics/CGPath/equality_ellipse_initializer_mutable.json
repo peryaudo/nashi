@@ -1,0 +1,18 @@
+{
+  "probe": "CoreGraphics/CGPath/equality_ellipse_initializer_mutable",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "hashAgrees",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4e3044a00e4b34e8e543a8083f7f9c7b1c4ac5d460273623a963acbac0ff4355"
+}

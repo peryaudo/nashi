@@ -1,0 +1,18 @@
+{
+  "probe": "CoreGraphics/CGPath/equality_same_rounded_rectangle_mutable",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "hashAgrees",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "be7d5496190fef35671d128a25a45409191a84ae2446433eec5edf08d2de8dd2"
+}

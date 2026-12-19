@@ -1,0 +1,18 @@
+{
+  "probe": "CoreGraphics/CGPath/equality_rounded_rectangle_initializer_mutable",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "hashAgrees",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d59a938a47dd5c15c5f588b142a94f71d792bbfb0a392bd8ed45bf0a1d69358f"
+}

@@ -1,0 +1,23 @@
+{
+  "probe": "CoreGraphics/CGPath/equality_hand_rectangle_mutable_copy",
+  "records": [
+    {
+      "key": "exists",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "hashAgrees",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e4fa8befcf7fb03f31d01642baae33a32b68a103bd38ffaeedda8585516d4ef3"
+}
