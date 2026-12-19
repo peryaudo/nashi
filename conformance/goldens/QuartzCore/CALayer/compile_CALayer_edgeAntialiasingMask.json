@@ -1,0 +1,13 @@
+{
+  "probe": "QuartzCore/CALayer/compile_CALayer_edgeAntialiasingMask",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8f7fa01f062d47fe723ef97e202a009222266dd11e6d50abee00da0b41169df8"
+}

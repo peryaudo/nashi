@@ -1,0 +1,13 @@
+{
+  "probe": "QuartzCore/CALayer/compile_CALayer_animationKeys",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4b8a6228fd2295d946f8753aa61b05c1d8c43f3c10ad5138c976a6b6fe02e00f"
+}

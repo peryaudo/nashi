@@ -1,0 +1,13 @@
+{
+  "probe": "QuartzCore/CALayer/compile_CALayer_rasterizationScale",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8b058cf131a8e5b1da5d53b15b28e8dc549ebb44c5ffbdf9d4046f6e4f0a4935"
+}

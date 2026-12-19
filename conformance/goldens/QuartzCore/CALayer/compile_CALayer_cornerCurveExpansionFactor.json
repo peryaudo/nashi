@@ -1,0 +1,13 @@
+{
+  "probe": "QuartzCore/CALayer/compile_CALayer_cornerCurveExpansionFactor",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "089218812ea923ecc4a4a335877af26169a5ffaa0c112ecfad31161fab3285d1"
+}

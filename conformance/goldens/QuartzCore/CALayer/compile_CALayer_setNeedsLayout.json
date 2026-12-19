@@ -1,0 +1,13 @@
+{
+  "probe": "QuartzCore/CALayer/compile_CALayer_setNeedsLayout",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ee22fdd8a4debe5b862de6e8a30c5d902b05ada2395dfd42ba54d0a25107a01e"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "QuartzCore/CALayer/compile_CALayer_needsDisplayOnBoundsChange",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "78f6b9eb61c3771da89f87c8386b357f704fd5656ee0fd6b4a277ea72080a322"
+}

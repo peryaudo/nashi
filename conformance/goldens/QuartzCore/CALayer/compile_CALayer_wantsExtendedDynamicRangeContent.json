@@ -1,0 +1,13 @@
+{
+  "probe": "QuartzCore/CALayer/compile_CALayer_wantsExtendedDynamicRangeContent",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "adfca9582785a3d4207daf3c30de23f60106103cf85e44062e853388aa3fe868"
+}

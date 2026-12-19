@@ -1,0 +1,13 @@
+{
+  "probe": "QuartzCore/CALayer/compile_CALayer_allowsEdgeAntialiasing",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "79de7321d77b80aad54bc18dca27bfc35bab6b6ce33339dc1bddb6f932981360"
+}

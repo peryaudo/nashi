@@ -1,0 +1,13 @@
+{
+  "probe": "QuartzCore/CALayer/compile_CALayer_setNeedsDisplay_rect",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cc06bd27b0bf34119b19ffda0af8a513fb92a4302bafa77c9d900f0e8bd45951"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "QuartzCore/CALayer/compile_type_CALayer_DynamicRange",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3134b18adef4def37446fde6a95cf9c1dfba27da9ec68fbaaa6b96a3c622ddc4"
+}

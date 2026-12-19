@@ -1,0 +1,13 @@
+{
+  "probe": "QuartzCore/CALayer/compile_CALayer_drawsAsynchronously",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b1a61e8d163a3dfd2e6501aa7d09fea13b898c5159ae9419e536bb8b02e940be"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "QuartzCore/CALayer/compile_CALayer_DynamicRange_constrainedHigh",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "be97c37136d056cbb26717137432d3655067679e7e1696eefd76c8c1f9b5842c"
+}

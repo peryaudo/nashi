@@ -1,0 +1,13 @@
+{
+  "probe": "QuartzCore/CALayer/compile_conformances_CALayer_ToneMapMode",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fedbf4e11994a423b0573ea4169ff94dddedf77c60ab93326db37a6002359af1"
+}
