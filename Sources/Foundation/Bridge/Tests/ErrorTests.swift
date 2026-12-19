@@ -43,7 +43,7 @@ final class ErrorTests: XCTestCase {
                      ("attempter-plain-delegate",
                       "attemptRecovery(fromError:optionIndex:delegate:didRecoverSelector:contextInfo:): the error must be one made of a RecoverableError")]
         for (argument, message) in cases {
-            let ended = try execute([program.path, argument])
+            let ended = try executeProgram([program.path, argument])
             XCTAssertTrue(ended.signalled, "\(argument): status \(ended.status)")
             XCTAssertEqual(ended.output, "", argument)
             XCTAssertTrue(ended.errors.contains("Fatal error: " + message), "\(argument): \(ended.errors)")
@@ -51,7 +51,7 @@ final class ErrorTests: XCTestCase {
         }
         // The members with options and a locale, which trapped before Foundation/String implemented them.
         for (argument, printed) in [("replace-options", "axc"), ("range-options", "1"), ("range-locale", "1")] {
-            let ended = try execute([program.path, argument], seconds: 120)
+            let ended = try executeProgram([program.path, argument], seconds: 120)
             XCTAssertFalse(ended.signalled, "\(argument): \(ended.errors)")
             XCTAssertEqual(ended.status, 0, argument)
             XCTAssertEqual(ended.output, printed + "\nreturned\n", argument)

@@ -95,7 +95,7 @@ func execute(_ command: [String], in directory: URL? = nil, seconds: Int = hungB
     if terminated.wait(timeout: .now() + .seconds(seconds)) == .timedOut, process.isRunning {
         kill(process.processIdentifier, SIGKILL)
         process.waitUntilExit()
-        throw TestFailure(description: "command reached its \(seconds)-second limit: \(command.joined(separator: " "))")
+        throw TestFailure(description: "command reached its \(seconds)-second hang limit: \(command.joined(separator: " "))")
     }
     process.waitUntilExit()
     readers.wait()

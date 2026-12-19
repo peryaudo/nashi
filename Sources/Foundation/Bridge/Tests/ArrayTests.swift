@@ -34,7 +34,7 @@ final class ArrayTests: XCTestCase {
                                 ("remove-while-enumerating", "NSFastEnumerationIterator.next()")] {
             try expectUnimplemented(api, of: program, reaching: argument)
         }
-        let ended = try execute([program.path, "nothing"])
+        let ended = try executeProgram([program.path, "nothing"])
         XCTAssertEqual(ended.output, "returned from nothing\n")
         XCTAssertEqual(ended.status, 0)
     }

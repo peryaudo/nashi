@@ -16,7 +16,7 @@ final class AttributedStringTests: XCTestCase {
     func testOverflowingUTF16RangeEndsTheProcess() throws {
         let programs = repository.appendingPathComponent("Sources/Foundation/AttributedString/Tests/Programs")
         let program = try FrameworkBuild.made().program("AttributedStrings", in: programs)
-        let ended = try execute([program.path, "range-overflow"])
+        let ended = try executeProgram([program.path, "range-overflow"])
         XCTAssertTrue(ended.signalled, "status \(ended.status)")
         XCTAssertEqual(ended.output, "")
     }

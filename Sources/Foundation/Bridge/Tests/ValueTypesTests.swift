@@ -407,7 +407,7 @@ private func clientAnswer(of out: URL, printing expression: String, in top: URL)
     guard compiled.status == 0, compiled.everything.isEmpty else {
         throw TestFailure(description: "the client was not compiled:\n\(compiled.everything)")
     }
-    let ran = try execute([program.path])
+    let ran = try executeProgram([program.path])
     guard ran.status == 0, !ran.signalled, ran.errors.isEmpty else {
         throw TestFailure(description: "the client ended with status \(ran.status):\n\(ran.everything)")
     }

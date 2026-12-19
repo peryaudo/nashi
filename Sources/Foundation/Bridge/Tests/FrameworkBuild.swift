@@ -113,11 +113,18 @@ final class FrameworkBuild: @unchecked Sendable {
     }
 }
 
+// Compilers can take an hour, but a built test program should finish within minutes.
+let hungProgramSeconds = 180
+
+func executeProgram(_ command: [String], seconds: Int = hungProgramSeconds) throws -> Ended {
+    try execute(command, seconds: seconds)
+}
+
 extension XCTestCase {
     /// Runs a program that must end with status 0, write nothing to standard error, and print
     /// exactly `checks: <count>`.
     func expectChecks(_ count: Int, of program: URL, file: StaticString = #filePath, line: UInt = #line) throws {
-        let ended = try execute([program.path])
+        let ended = try executeProgram([program.path])
         XCTAssertEqual(ended.output, "checks: \(count)\n", file: file, line: line)
         XCTAssertEqual(ended.errors, "", file: file, line: line)
         XCTAssertTrue(ended.status == 0 && !ended.signalled, "status \(ended.status)", file: file, line: line)
@@ -126,7 +133,7 @@ extension XCTestCase {
     /// Runs a program with an argument that makes it reach an unimplemented member: it must end
     /// by the trap of `nashiUnimplemented` naming exactly `api`, and never come back from the member.
     func expectUnimplemented(_ api: String, of program: URL, reaching argument: String, file: StaticString = #filePath, line: UInt = #line) throws {
-        let ended = try execute([program.path, argument])
+        let ended = try executeProgram([program.path, argument])
         XCTAssertTrue(ended.signalled, "\(argument): the process ended with status \(ended.status), not by a trap", file: file, line: line)
         XCTAssertEqual(ended.output, "", "\(argument): the member returned", file: file, line: line)
         XCTAssertTrue(ended.errors.contains("nashi: unimplemented API reached: \(api) (declared at "), "\(argument): \(ended.errors)", file: file, line: line)
