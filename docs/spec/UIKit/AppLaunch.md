@@ -220,7 +220,9 @@ View controller, in no window
 The following answers are from the public goldens in `conformance/goldens/UIKit/AppLaunch`.
 
 - Q1–Q2: `screen_metrics` gives portrait bounds (0, 0, 402, 874), scale 3,
-  native bounds (0, 0, 1206, 2622) and native scale 3. `screen_identity` confirms singleton identity and the window's screen.
+  native bounds (0, 0, 1206, 2622) and native scale 3. The fresh golden with numeric rectangle
+  components and Double scale records confirms these same values and both scale comparisons.
+  `screen_identity` confirms singleton identity and the window's screen.
 - Q3: `state_raw_values` gives 0, 1 and 2, and preserves -1 and 3 as raw values.
 - Q5: `application_identity` gives a singleton with a delegate and Objective-C class UIApplication.
   `application_reflected_class` records UIApplication as the reflected class.

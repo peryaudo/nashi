@@ -44,12 +44,8 @@ whose result is no golden. The memo lists the questions (Q4, Q8, Q9).
 - `application_reflected_class` records UIApplication on the oracle, while Nashi's Swift class
   reflects as UIKit.UIApplication (its Objective-C name is UIApplication).
 
-## Probe support work
-
-The repaired geometry and delegate probes now pass on the target, except `screen_metrics`.
-It records the rectangle components successfully but crashes when recording `UIScreen.scale`
-as a CGFloat directly. Both `scale` and `nativeScale` need conversion to Double for the
-recorder.
+The repaired public geometry, scale and delegate probes pass on the target. The latest
+AppLaunch conformance run reports 94 of 95 passing, with only the reflected-class gap above.
 
 The public application identity probe installs a delegate locally and restores the prior value.
 This checks the delegate property in both probe hosts. Initial creation and installation of the
