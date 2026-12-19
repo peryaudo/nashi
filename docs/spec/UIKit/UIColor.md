@@ -32,6 +32,7 @@ Read 2026-12-18, one page at a time. `UC` is https://developer.apple.com/documen
 | [Space] | https://developer.apple.com/documentation/uikit/determining-color-values-with-color-spaces |
 | [T] | https://developer.apple.com/documentation/uikit/uitraitcollection |
 | [Eq] | https://developer.apple.com/documentation/objectivec/nsobjectprotocol/isequal(_:) and `hash` beside it |
+| [Init] | https://developer.apple.com/documentation/objectivec/nsobject-swift.class/init() |
 | [OV] | https://github.com/swiftlang/swift/blob/swift-5.0-RELEASE/stdlib/public/SDK/UIKit/UIKit.swift (Apple's official OSS, an old release) |
 
 The [Eq] pages and the page of `NSCopying.copy(with:)` are cited as the pages of the requirements;
@@ -39,11 +40,11 @@ they were not read again for this area.
 
 ## Scope
 
-The 80 entries of `api-docs/UIKit.json`, declared in two files:
+The 83 entries of this area in `api-docs/UIKit.json`, declared in two files:
 
 - `Sources/UIKit/UIColor.swift`, which this area implements: the class, the four initializers
   [RGB], [W], [HSB], [CG], `cgColor`, the three getters, `withAlphaComponent(_:)`, `isEqual(_:)`,
-  `hash`, `copy(with:)`, the fifteen colors of [Fixed], and `darkText` and `lightText`, which are
+  `hash`, `copy(with:)`, `init()`, `description`, `debugDescription`, the fifteen colors of [Fixed], and `darkText` and `lightText`, which are
   system colors by name and do not adapt [Text]. `init(dynamicProvider:)` is declared there too,
   because an extension cannot hold a designated initializer, and keeps its trap.
 - `Sources/UIKit/UIColor+Dynamic.swift`, whose members keep their trap until the area of dynamic and
@@ -55,14 +56,24 @@ How the entries were transcribed:
 
 - A platform a page names without a version is `null`. The pages of [Text] give no version at all, so
   their `availability` is empty, which `tools/api-coverage` counts as current.
-- `isEqual(_:)`, `hash` and `copy(with:)` have no page under `UIColor`; they carry `requirementOf`,
-  cite the protocol's page, and have the availability of the class.
+- `isEqual(_:)`, `hash`, `copy(with:)`, `init()`, `description` and `debugDescription` have no page
+  under `UIColor`; they carry `requirementOf`, cite the page of the protocol or of `NSObject` [Init], and have the availability of the class.
 - The conformances are those [C] lists, without `Copyable` and `Escapable`, which every class has, and
   without those named below.
 
 Not in this area, each recorded in `docs/known-gaps.md`: archiving, item providers, Display P3, the
 exposure and headroom members, prominence, named and resource colors, pattern images,
 `CIColor`, SwiftUI's `Color`, `accessibilityName`, the three drawing methods, and color literals.
+
+Two things are in the area and are not pursued in it; the probes that show them stay unchanged and
+failing, and no further probe is added for either:
+
+- the last bits of a value that passes through a conversion between color spaces, which is the
+  arithmetic of `CoreGraphics/CGColor` and not of `UIColor`;
+- that two `UIColor()` are one object. A class initializer in Swift cannot return an existing object.
+
+`docs/known-gaps.md`, "UIKit/UIColor", names each of these probes. An implementation is judged by the
+other probes of the area, and must not bend a conversion to the recorded samples.
 
 ## Documented behavior
 
@@ -193,7 +204,7 @@ Object
 - U26. `description` and `debugDescription` of an RGB, a gray and a `cgColor`-made color, and of
   (0.1, 1.0/3.0, 1.5), which shows the number format. Where a text holds an address, the probe records only that it does.
 - U27. `UIColor()`: whether it compiles, and if it does, what `cgColor` and the getters give.
-  The target declares no such initializer until the oracle answers.
+  Answered under "Probe coverage"; the target declares it.
 - U28. `String(reflecting: UIColor.self)`. The class of an instance is not probed: it
   may be a private class.
 - U29. Whether `init(CGColor:)`, spelled as on the two pages of [CGo], compiles. Those pages carry a
@@ -312,6 +323,7 @@ The direct matrix correction makes `cgcolor_getWhite` pass, leaving twelve
 previously recorded failures.
 
 ## Additional unprobed cases
+
 - Hue beyond the finite multiplication range, and combinations of nonfinite
   hue, saturation and brightness. Record space and component bit patterns.
 

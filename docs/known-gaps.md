@@ -989,12 +989,23 @@ transfer rounding. The public judge reports 231/333 PASS.
 
 ## UIKit/UIColor
 
-- `UIKit/UIColor/reflect_UIColor`: Swift reflects the target class as `UIKit.UIColor`, while the imported Objective-C class on iOS reflects as `UIColor`. Waits for matching Objective-C class reflection.
-- `UIKit/UIColor/default_initializer`: two no-argument constructions are identical on the oracle. The target's Swift initializer allocates separate objects; this waits for class-cluster allocation identity.
-- `UIKit/UIColor/cgcolor_getRed`, `cgcolor_getHue`, `fixed_getWhite`, and `getWhite_rgb`: exact Float transfer-function and matrix-conversion rounding differs from the oracle. Waits for the color-space conversion arithmetic discussed in `docs/spec/CoreGraphics/CGColor.md`, including device RGB conversion rounding.
-- `UIKit/UIColor/conversion_device_rgb_getRed`, `conversion_device_rgb_getWhite`, `conversion_extended_srgb_getRed`, `conversion_extended_srgb_getWhite`, `conversion_generic_rgb_getRed`, and `conversion_generic_rgb_getWhite`: the new direct and staged CGColor conversion measurements reproduce the same unresolved CoreGraphics rounding differences, including the direct generic RGB to linear gray matrix. Waits for the color-space conversion arithmetic.
+Probes of the area that stay unchanged and failing. The area adds no further probe for conversion
+arithmetic or for the identity of instances. Keys are those of the golden of the same name.
 
+| Probe | The oracle records | The target gives | Waits for |
+|---|---|---|---|
+| `reflect_UIColor` | `UIColor` | `UIKit.UIColor` | classes reflected as imported from Objective-C |
+| `default_initializer` | `identical` true: two `UIColor()` are one object | `identical` false: a Swift initializer cannot return an existing object | allocation as a class cluster does it |
+| `cgcolor_getRed` | for (0.2, 0.4, 0.6) the numbers 0.2, 0.4, 0.6 from device RGB (bits `3fc99999c0000000`, `3fd99999c0000000`, `3fe3333340000000`) and 0.252791, 0.480295, 0.664904 from generic RGB; for gray 0.18 the number 0.18 from device and gamma 2.2 gray (`3fc70a3d80000000`) and 0.236546 from generic gray (`3fce472280000000`) | other last bits of a converted component | conversion arithmetic |
+| `cgcolor_getHue` | the hue, saturation and brightness of those components: 0.583333, 0.666667, 0.6 from device RGB and 0.57466, 0.619808, 0.664904 from generic RGB | other last bits, which follow from the components above | conversion arithmetic |
+| `fixed_getWhite` | the white of the RGB colors: `red` 0.509031, `green` 0.863387, `blue` 0.273079, `cyan` 0.894975, `magenta` 0.568587, `yellow` 0.97287, `brown` 0.446891, `orange` 0.646809, `purple` 0.273048 | other last bits of a converted white | conversion arithmetic |
+| `getWhite_rgb` | the same whites for the primaries and secondaries, 0.5 for (0.5, 0.5, 0.5), 0.383994 for (0.2, 0.4, 0.6), 0.446891 for (0.6, 0.4, 0.2), 0.450504 for (0.8, 0.2, 0.5) | other last bits of a converted white | conversion arithmetic |
+| `conversion_device_rgb_getRed`, `conversion_extended_srgb_getRed`, `conversion_generic_rgb_getRed` | the bits of each getter equal those of the direct `CGColor` conversion to extended sRGB; the conversion through extended linear sRGB has other bits in most cases from device RGB and extended sRGB, and the same bits from generic RGB | other last bits in converted `CGColor` components, direct or by way of the linear space | conversion arithmetic |
+| `conversion_device_rgb_getWhite`, `conversion_extended_srgb_getWhite`, `conversion_generic_rgb_getWhite` | the bits of each getter equal those of the direct conversion to extended gray; from generic RGB the way through linear sRGB has other bits in 8 of 21 cases | other last bits in converted `CGColor` components, direct or by way of the linear spaces | conversion arithmetic |
 
+"Conversion arithmetic" is the rounding of Apple's transfer curves and matrices in `Float`
+(`docs/spec/CoreGraphics/CGColor.md`, "Last bits"); the probes of `CoreGraphics/CGColor` that wait for
+it are named in that section above. The probes record these bits as text, which is compared exactly.
 
 Members and conformances with a documentation page that the area of fixed colors does not declare (`docs/spec/UIKit/UIColor.md`, "Scope"); none has an `api-docs` entry:
 

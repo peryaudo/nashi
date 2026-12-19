@@ -2757,6 +2757,60 @@
       "area": "UIKit/UIColor",
       "membersTranscribed": false,
       "compileProbe": "UIKit/UIColor/compile_type_UITraitCollection"
+    },
+    {
+      "name": "UIColor.init()",
+      "kind": "init",
+      "declaration": "init()",
+      "requirementOf": "NSObject",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "tvOS": null,
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/objectivec/nsobject-swift.class/init()",
+      "area": "UIKit/UIColor",
+      "compileProbe": "UIKit/UIColor/default_getRed"
+    },
+    {
+      "name": "UIColor.description",
+      "kind": "property",
+      "declaration": "var description: String { get }",
+      "requirementOf": "CustomStringConvertible",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "tvOS": null,
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/customstringconvertible/description",
+      "area": "UIKit/UIColor",
+      "compileProbe": "UIKit/UIColor/description_format"
+    },
+    {
+      "name": "UIColor.debugDescription",
+      "kind": "property",
+      "declaration": "var debugDescription: String { get }",
+      "requirementOf": "CustomDebugStringConvertible",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "tvOS": null,
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/customdebugstringconvertible/debugdescription",
+      "area": "UIKit/UIColor",
+      "compileProbe": "UIKit/UIColor/description_format"
     }
   ]
 }
