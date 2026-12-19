@@ -105,7 +105,8 @@ and its prerequisite types are available.
 ## Members without specified behavior
 
 Since 2026-12-19 these have `api-docs` entries with compile probes (`docs/spec/CoreGraphics/CGImageInventory.md`).
-Those probes cover the declaration only.
+Those probes cover the declaration only. Their Linux baseline and individual gaps are recorded in
+[CGImageInventory.md](CGImageInventory.md).
 
 - 2026-12-18 `CGImage.masking(_:)` and `copy(maskingColorComponents:)`: they belong to `CoreGraphics/ClipMasks`.
 - 2026-12-18 `CGImage.init(jpegDataProviderSource:decode:shouldInterpolate:intent:)` and
