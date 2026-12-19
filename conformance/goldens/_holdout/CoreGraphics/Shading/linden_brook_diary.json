@@ -1,0 +1,13 @@
+{
+  "probe": "CoreGraphics/Shading/linden_brook_diary",
+  "records": [
+    {
+      "key": "created",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "01400eef192e4a95ded767d444d6c91d1bfc8d7930974cdc92543d6ef67e5181"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "CoreGraphics/Shading/compile_CGContext_drawShading",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6c9cbdfb2018517bca789588a3d96da5044e69330c6e3edbddbad6394cec428f"
+}

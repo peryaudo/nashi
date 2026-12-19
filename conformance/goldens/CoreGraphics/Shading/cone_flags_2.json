@@ -1,0 +1,26 @@
+{
+  "probe": "CoreGraphics/Shading/cone_flags_2",
+  "records": [
+    {
+      "key": "created",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "samples",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.0, 0.0, 0.0],
+        [0.14902, 0.34902, 0.8, 1.0],
+        [0.14902, 0.34902, 0.8, 1.0],
+        [0.392157, 0.454902, 0.588235, 1.0],
+        [0.509804, 0.501961, 0.490196, 1.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b1f8cf4bc96a707a0dbd060e0ddd476194f71b25a86f612305c0e7f65d2548ae"
+}

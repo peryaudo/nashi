@@ -1,0 +1,27 @@
+{
+  "probe": "CoreGraphics/Shading/coincident_flags_2",
+  "records": [
+    {
+      "key": "created",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "samples",
+      "kind": "sample",
+      "value": [
+        [0.152941, 0.352941, 0.8, 1.0],
+        [0.14902, 0.34902, 0.8, 1.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "376f4f0be81f8e43ac36ae35f3e247813f413bcc95f981111d2b4190e5324073"
+}

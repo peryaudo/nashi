@@ -1,0 +1,23 @@
+{
+  "probe": "CoreGraphics/Shading/input_extrema_true",
+  "records": [
+    {
+      "key": "called",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "minimum",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "maximum",
+      "kind": "value",
+      "value": 1.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "31555523ed49e9bae7544efd1450c1e330b3ba3b92b61d2ba0bec155c8620f42"
+}

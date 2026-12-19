@@ -1,0 +1,13 @@
+{
+  "probe": "CoreGraphics/Shading/dimensions_2_3",
+  "records": [
+    {
+      "key": "created",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "41b70eec744b8b995ec17227cd70b8fa5f8b46f8f88bca2c420448408a402488"
+}

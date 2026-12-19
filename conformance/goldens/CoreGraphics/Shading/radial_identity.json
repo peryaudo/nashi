@@ -1,0 +1,23 @@
+{
+  "probe": "CoreGraphics/Shading/radial_identity",
+  "records": [
+    {
+      "key": "selfEqual",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "otherEqual",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "selfHashEqual",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "18e26fee4d5e3061c142e0dc78a0f7c1887abf75a8ee42f2a20692272743a37e"
+}

@@ -1,0 +1,27 @@
+{
+  "probe": "CoreGraphics/Shading/step",
+  "records": [
+    {
+      "key": "created",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "samples",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.14902, 0.34902, 0.8, 1.0],
+        [0.14902, 0.34902, 0.8, 1.0],
+        [0.847059, 0.647059, 0.2, 1.0],
+        [0.85098, 0.65098, 0.2, 1.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "95eb2fa434f279dff006034c9f65676304c7a63ccbe7e55afef03cbed8b65b38"
+}

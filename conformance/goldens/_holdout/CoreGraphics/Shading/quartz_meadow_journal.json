@@ -1,0 +1,27 @@
+{
+  "probe": "CoreGraphics/Shading/quartz_meadow_journal",
+  "records": [
+    {
+      "key": "created",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "samples",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.231373, 0.384314, 0.72549, 1.0],
+        [0.4, 0.458824, 0.584314, 1.0],
+        [0.658824, 0.568627, 0.364706, 1.0],
+        [0.658824, 0.568627, 0.364706, 1.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "52181eb507a5a0293232c1a1fdea8eb24968b4fd5be2f81ad893695afa42a24c"
+}

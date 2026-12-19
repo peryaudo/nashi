@@ -1,0 +1,18 @@
+{
+  "probe": "CoreGraphics/Shading/radial_headroom_extended_negative1",
+  "records": [
+    {
+      "key": "created",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "headroom",
+      "kind": "value",
+      "value": 0.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "437505cbcad4a985ad5529644277de47d32f98c665376530c586f19541c5bc03"
+}

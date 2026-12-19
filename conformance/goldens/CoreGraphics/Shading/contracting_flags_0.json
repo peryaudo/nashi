@@ -1,0 +1,27 @@
+{
+  "probe": "CoreGraphics/Shading/contracting_flags_0",
+  "records": [
+    {
+      "key": "created",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "samples",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.698039, 0.584314, 0.329412, 1.0],
+        [0.486275, 0.494118, 0.509804, 1.0],
+        [0.298039, 0.411765, 0.666667, 1.0],
+        [0.486275, 0.494118, 0.509804, 1.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "320fb712dc99a454af3ad68e7ea26c246d1d2e94748e901adaf807dbb2cf88da"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "CoreGraphics/Shading/calling_thread",
+  "records": [
+    {
+      "key": "called",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "sameThread",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "83e6efc8712811c76e66119b7114c6497a9c108ed43301441c336299f9629cd9"
+}

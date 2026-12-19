@@ -1,0 +1,27 @@
+{
+  "probe": "CoreGraphics/Shading/mossy_meadow_journal",
+  "records": [
+    {
+      "key": "created",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "samples",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.580392, 0.0, 0.078431, 0.658824],
+        [0.309804, 0.0, 0.172549, 0.482353],
+        [0.05098, 0.0, 0.145098, 0.203922],
+        [0.054902, 0.0, 0.14902, 0.203922],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9d5fc60ce53fe51c22f38deb88345ceb9ccf885d1f4bfc0ec6f40e2583920381"
+}

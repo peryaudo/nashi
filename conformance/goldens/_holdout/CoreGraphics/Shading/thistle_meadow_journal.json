@@ -1,0 +1,27 @@
+{
+  "probe": "CoreGraphics/Shading/thistle_meadow_journal",
+  "records": [
+    {
+      "key": "created",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "samples",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.219608, 0.364706, 0.690196, 1.0],
+        [0.380392, 0.435294, 0.556863, 1.0],
+        [0.623529, 0.537255, 0.341176, 1.0],
+        [0.627451, 0.541176, 0.345098, 1.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "107abdc7404ad06d34d1fe8f6139cd3112b7ef6ae380c56276aa1ccf4b9aed00"
+}

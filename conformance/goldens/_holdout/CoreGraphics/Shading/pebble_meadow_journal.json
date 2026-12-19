@@ -1,0 +1,27 @@
+{
+  "probe": "CoreGraphics/Shading/pebble_meadow_journal",
+  "records": [
+    {
+      "key": "created",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "samples",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.160784, 0.270588, 0.509804, 0.698039],
+        [0.282353, 0.321569, 0.407843, 0.701961],
+        [0.458824, 0.396078, 0.25098, 0.698039],
+        [0.462745, 0.4, 0.254902, 0.701961],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a3fbe23ed76a5ca1e31aa2a434e19bdb6fcd538daa9d4cb8631bc92c14eb98e0"
+}

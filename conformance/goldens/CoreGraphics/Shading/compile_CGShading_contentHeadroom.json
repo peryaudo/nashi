@@ -1,0 +1,13 @@
+{
+  "probe": "CoreGraphics/Shading/compile_CGShading_contentHeadroom",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b9cd2e69bdca864258a04e96aebbcf0a706c841b0dd87646f0208cf1b099dcab"
+}

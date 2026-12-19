@@ -1,0 +1,18 @@
+{
+  "probe": "CoreGraphics/Shading/sorrel_pigeon_journal",
+  "records": [
+    {
+      "key": "created",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "headroom",
+      "kind": "value",
+      "value": 1.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4d31f9d35d38f64f03653a21a5e45bb072e4a13aaf3902fff0784dd38af76277"
+}

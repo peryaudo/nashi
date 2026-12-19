@@ -1,0 +1,13 @@
+{
+  "probe": "CoreGraphics/Shading/nil_evaluator",
+  "records": [
+    {
+      "key": "created",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f81e38ffed33e40c1276ee0bf01ff8446145fd0636fbd01669cc2287991371cf"
+}

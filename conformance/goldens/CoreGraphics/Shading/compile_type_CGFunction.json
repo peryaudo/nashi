@@ -1,0 +1,13 @@
+{
+  "probe": "CoreGraphics/Shading/compile_type_CGFunction",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d7c80757a65010d9d1821243a7e26d45bc6499281559f5c71d4cb2bf1b37f998"
+}

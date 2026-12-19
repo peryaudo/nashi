@@ -1,0 +1,13 @@
+{
+  "probe": "CoreGraphics/Shading/compile_CGShading_init_radialHeadroom_space_start_startRadius_end_endRadius_function_extendStart_extendEnd",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ac85b35a1138dcd05503a9e1b069f7ebce6702a466c3ff5e836a26308a6e7dac"
+}

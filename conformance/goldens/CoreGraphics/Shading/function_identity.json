@@ -1,0 +1,23 @@
+{
+  "probe": "CoreGraphics/Shading/function_identity",
+  "records": [
+    {
+      "key": "selfEqual",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "otherEqual",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "selfHashEqual",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "77f1dc84dff8568bf64d55be3ca4660fa944ef5d701e5c9e8b214be29e7a576e"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "CoreGraphics/Shading/reversed_range",
+  "records": [
+    {
+      "key": "created",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a734505c80aa95194380bb2fb723ff658a6bbc4cc902c6ff23f8d82772c4baed"
+}

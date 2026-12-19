@@ -1,0 +1,38 @@
+{
+  "probe": "CoreGraphics/Shading/release_retained_drawn",
+  "records": [
+    {
+      "key": "created",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "shadingCreated",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "functionDropped",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "functionDroppedMatched",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "shadingDropped",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "shadingDroppedMatched",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "39550831598dce0abc9bb4374f10730fcd6b5a6f723a11ecc6ce453ad278625c"
+}

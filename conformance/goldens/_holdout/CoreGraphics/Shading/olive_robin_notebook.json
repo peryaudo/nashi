@@ -1,0 +1,38 @@
+{
+  "probe": "CoreGraphics/Shading/olive_robin_notebook",
+  "records": [
+    {
+      "key": "created",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "shadingCreated",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "functionDropped",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "functionDroppedMatched",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "shadingDropped",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "shadingDroppedMatched",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "91dfa9361fb310a81844b8a5b1847590d53905c14595b5941cb09cb5478e09fd"
+}

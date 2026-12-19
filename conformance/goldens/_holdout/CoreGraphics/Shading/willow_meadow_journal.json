@@ -1,0 +1,27 @@
+{
+  "probe": "CoreGraphics/Shading/willow_meadow_journal",
+  "records": [
+    {
+      "key": "created",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "samples",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.14902, 0.34902, 0.8, 1.0],
+        [0.14902, 0.34902, 0.8, 1.0],
+        [0.847059, 0.647059, 0.2, 1.0],
+        [0.85098, 0.65098, 0.2, 1.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "264ff00d316dee65c96b153250bfca3c07ec8346351355ff1cdbfcb238889100"
+}

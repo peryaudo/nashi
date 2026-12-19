@@ -1,0 +1,26 @@
+{
+  "probe": "CoreGraphics/Shading/fern_meadow_journal",
+  "records": [
+    {
+      "key": "created",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "samples",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.298039, 0.411765, 0.666667, 1.0],
+        [0.509804, 0.505882, 0.490196, 1.0],
+        [0.509804, 0.505882, 0.490196, 1.0],
+        [0.721569, 0.596078, 0.309804, 1.0],
+        [0.85098, 0.65098, 0.2, 1.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fa457a751a57c1dea051579eaffec5477d859cc3f6444f173220abe730bb8771"
+}

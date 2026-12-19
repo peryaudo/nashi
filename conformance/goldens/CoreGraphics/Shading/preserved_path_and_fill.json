@@ -1,0 +1,38 @@
+{
+  "probe": "CoreGraphics/Shading/preserved_path_and_fill",
+  "records": [
+    {
+      "key": "created",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "pathEmpty",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "beforeFill",
+      "kind": "sample",
+      "value": [
+        [0.309804, 0.415686, 0.662745, 1.0],
+        [0.4, 0.458824, 0.584314, 1.0]
+      ]
+    },
+    {
+      "key": "samples",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.0, 0.0, 0.0],
+        [0.2, 0.701961, 0.301961, 1.0],
+        [0.2, 0.701961, 0.301961, 1.0],
+        [0.658824, 0.568627, 0.360784, 1.0],
+        [0.658824, 0.568627, 0.364706, 1.0],
+        [0.0, 0.0, 0.0, 0.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fa22f6d93873a433b3b0f84643801adeb47e9034551986c6a6192e5eda0cb27b"
+}

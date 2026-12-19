@@ -1,0 +1,27 @@
+{
+  "probe": "CoreGraphics/Shading/axial_extended_paint_2",
+  "records": [
+    {
+      "key": "created",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "samples",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.207843, 0.345098, 0.658824, 1.0],
+        [0.364706, 0.415686, 0.533333, 1.0],
+        [0.6, 0.513725, 0.32549, 1.0],
+        [0.6, 0.517647, 0.329412, 1.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7b01320de4dbb984b4502a69f3a208b11fae2a0ace65cfb2eff9983a009dcc7e"
+}

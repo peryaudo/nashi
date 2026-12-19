@@ -1,0 +1,27 @@
+{
+  "probe": "CoreGraphics/Shading/same_circle_flags_2",
+  "records": [
+    {
+      "key": "created",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "samples",
+      "kind": "sample",
+      "value": [
+        [0.14902, 0.34902, 0.8, 1.0],
+        [0.14902, 0.34902, 0.8, 1.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "19739cf0b30e9c0fe8a6e21ad9cc975b71f36e0dc0148c5a6532b0c3cf0da5cc"
+}

@@ -1,0 +1,33 @@
+{
+  "probe": "CoreGraphics/Shading/saffron_orchard_notebook",
+  "records": [
+    {
+      "key": "created",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "before",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "beforeMatched",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "after",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "afterMatched",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b3b610c7f5257d2490c56985db204c1f233384c0a09d5471b86d7d8b99f3cd1b"
+}

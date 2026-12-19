@@ -1,0 +1,26 @@
+{
+  "probe": "CoreGraphics/Shading/tamarind_heron_diary",
+  "records": [
+    {
+      "key": "created",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "samples",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.85098, 0.65098, 0.2, 1.0],
+        [0.85098, 0.65098, 0.2, 1.0],
+        [0.847059, 0.647059, 0.2, 1.0],
+        [0.847059, 0.647059, 0.2, 1.0],
+        [0.0, 0.0, 0.0, 0.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "153034771f7dcd7517428cd7cc426cc715200c027007937731e09a275d9a133c"
+}

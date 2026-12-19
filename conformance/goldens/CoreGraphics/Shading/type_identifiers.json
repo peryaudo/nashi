@@ -1,0 +1,23 @@
+{
+  "probe": "CoreGraphics/Shading/type_identifiers",
+  "records": [
+    {
+      "key": "functionType",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "shadingType",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "distinct",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c8616391fbd3ae71b27991509074f5224e265939c1ee920f1051d737c6ddf4a8"
+}

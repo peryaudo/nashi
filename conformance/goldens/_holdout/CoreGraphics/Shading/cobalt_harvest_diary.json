@@ -1,0 +1,23 @@
+{
+  "probe": "CoreGraphics/Shading/cobalt_harvest_diary",
+  "records": [
+    {
+      "key": "called",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "minimum",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "maximum",
+      "kind": "value",
+      "value": 1.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f03cec5b7f847ab14a266ee2cc2231484fbcf23c61e9d4882f319d17885ebc7e"
+}

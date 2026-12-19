@@ -1,0 +1,26 @@
+{
+  "probe": "CoreGraphics/Shading/eccentric_flags_0",
+  "records": [
+    {
+      "key": "created",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "samples",
+      "kind": "sample",
+      "value": [
+        [0.509804, 0.505882, 0.490196, 1.0],
+        [0.580392, 0.533333, 0.431373, 1.0],
+        [0.537255, 0.517647, 0.470588, 1.0],
+        [0.533333, 0.513725, 0.470588, 1.0],
+        [0.486275, 0.494118, 0.509804, 1.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d6807c8300af6e11db87f9eb362ebf06ccc1c9e4fcad81dea5b085cfa2ea175a"
+}

@@ -1,0 +1,23 @@
+{
+  "probe": "CoreGraphics/Shading/callbacks_defaults",
+  "records": [
+    {
+      "key": "version",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "evaluateNil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "releaseNil",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "450415058240542afa7de063b442a01adaf40ed6ffff026596ab059422067424"
+}

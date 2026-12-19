@@ -1,0 +1,26 @@
+{
+  "probe": "CoreGraphics/Shading/same_point_flags_1",
+  "records": [
+    {
+      "key": "created",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "samples",
+      "kind": "sample",
+      "value": [
+        [0.85098, 0.65098, 0.2, 1.0],
+        [0.847059, 0.647059, 0.2, 1.0],
+        [0.847059, 0.647059, 0.2, 1.0],
+        [0.847059, 0.647059, 0.2, 1.0],
+        [0.85098, 0.65098, 0.2, 1.0],
+        [0.85098, 0.65098, 0.2, 1.0],
+        [0.847059, 0.647059, 0.2, 1.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "573df4f205dd765f6a04f5366ef7d36b4cdac598ad6c65d6a80860c01b886eec"
+}

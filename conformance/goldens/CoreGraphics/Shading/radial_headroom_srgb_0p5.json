@@ -1,0 +1,13 @@
+{
+  "probe": "CoreGraphics/Shading/radial_headroom_srgb_0p5",
+  "records": [
+    {
+      "key": "created",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7b11a2832da351af8202f1e75bd38eb78de13c27ab8208101d755d1d046eb62f"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "CoreGraphics/Shading/compile_type_CGFunctionCallbacks",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "31078c9f8ed9eb30a6f57f974f5c6133a19a8bf9640778cb0793d88a7495a41d"
+}

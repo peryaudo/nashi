@@ -1,0 +1,13 @@
+{
+  "probe": "CoreGraphics/Shading/compile_CGShading_init_axialHeadroom_space_start_end_function_extendStart_extendEnd",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a72eaa8d2399bc642c1c9fce286b5d68eb86d98d5e9b56d4e5dbec05142471c6"
+}

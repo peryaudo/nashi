@@ -1,0 +1,23 @@
+{
+  "probe": "CoreGraphics/Shading/maple_sparrow_letter",
+  "records": [
+    {
+      "key": "selfEqual",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "otherEqual",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "selfHashEqual",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c4154bbc9eda92e4ef5633d781a736a68faa4cbb37bb7b9a0ac23369cfada6f7"
+}

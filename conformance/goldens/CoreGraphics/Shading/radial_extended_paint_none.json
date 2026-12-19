@@ -1,0 +1,27 @@
+{
+  "probe": "CoreGraphics/Shading/radial_extended_paint_none",
+  "records": [
+    {
+      "key": "created",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "samples",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.298039, 0.411765, 0.666667, 1.0],
+        [0.509804, 0.505882, 0.490196, 1.0],
+        [0.698039, 0.584314, 0.329412, 1.0],
+        [0.509804, 0.505882, 0.490196, 1.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "896606cde9fee63bf0aab22e0b81919b2b46e3ff0b90bcfa5fb29488987578fc"
+}

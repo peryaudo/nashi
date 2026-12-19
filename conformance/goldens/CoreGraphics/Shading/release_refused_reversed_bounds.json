@@ -1,0 +1,33 @@
+{
+  "probe": "CoreGraphics/Shading/release_refused_reversed_bounds",
+  "records": [
+    {
+      "key": "created",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "afterCreation",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "afterCreationMatched",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "afterDrop",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "afterDropMatched",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "14ce3e80a759312d7a8f1484c1b8f0aa57926a467e3aa9878584dfcc5a956847"
+}

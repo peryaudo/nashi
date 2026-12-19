@@ -1,0 +1,28 @@
+{
+  "probe": "CoreGraphics/Shading/plum_wren_diary",
+  "records": [
+    {
+      "key": "functionCreation",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "shadingCreation",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "firstDrawing",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "secondDrawing",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "93ff533b55ab993966c290484c12df897f0dac1999e8a6c74e4d4253035e3312"
+}

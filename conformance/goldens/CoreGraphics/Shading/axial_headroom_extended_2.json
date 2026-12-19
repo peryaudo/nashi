@@ -1,0 +1,18 @@
+{
+  "probe": "CoreGraphics/Shading/axial_headroom_extended_2",
+  "records": [
+    {
+      "key": "created",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "headroom",
+      "kind": "value",
+      "value": 2.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1bc605176e2b6af1c593691d49db76d195eb1873fd760587ac65c6ba70399ac2"
+}

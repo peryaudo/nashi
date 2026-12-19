@@ -1,0 +1,26 @@
+{
+  "probe": "CoreGraphics/Shading/amber_meadow_journal",
+  "records": [
+    {
+      "key": "created",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "samples",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.337255, 0.431373, 0.635294, 1.0],
+        [0.478431, 0.490196, 0.521569, 1.0],
+        [0.701961, 0.588235, 0.321569, 1.0],
+        [0.705882, 0.588235, 0.32549, 1.0],
+        [0.0, 0.0, 0.0, 0.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9b9a8cd76c2d59e87ddc972acc3f717871d82b2feb30ebc67c7da9fca593adc9"
+}

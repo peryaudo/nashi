@@ -1,0 +1,13 @@
+{
+  "probe": "CoreGraphics/Shading/axial_headroom_srgb_2",
+  "records": [
+    {
+      "key": "created",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5a983044ba09f468e2d2c8acdc2ce110e1d96eb89b31829f8365644482eec3cb"
+}

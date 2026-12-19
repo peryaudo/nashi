@@ -1,0 +1,38 @@
+{
+  "probe": "CoreGraphics/Shading/callbacks_members",
+  "records": [
+    {
+      "key": "version",
+      "kind": "value",
+      "value": 7
+    },
+    {
+      "key": "releaseNil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "result",
+      "kind": "value",
+      "value": 0.5
+    },
+    {
+      "key": "assignedVersion",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "assignedEvaluateNil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "assignedReleaseNil",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "086dd772f525f0591b0ae0aab31b6012e18e6fee7a2e52d6cdee15cf4dee6b18"
+}

@@ -1,0 +1,27 @@
+{
+  "probe": "CoreGraphics/Shading/outside_srgb_true",
+  "records": [
+    {
+      "key": "created",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "samples",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 1.0],
+        [0.215686, 0.215686, 0.215686, 1.0],
+        [0.956863, 0.956863, 0.956863, 1.0],
+        [0.956863, 0.956863, 0.956863, 1.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "51a2b29c23ce3345d4acf6bcb4dc6df95b0c876eddda85c35882b5d628638524"
+}

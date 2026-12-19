@@ -1,0 +1,13 @@
+{
+  "probe": "CoreGraphics/Shading/compile_CGShading_typeID",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0ea844dca09e45f92b1914c886f09f13ae338759348da31c23ff35fded7a9861"
+}

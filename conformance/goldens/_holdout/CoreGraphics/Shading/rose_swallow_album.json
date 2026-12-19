@@ -1,0 +1,13 @@
+{
+  "probe": "CoreGraphics/Shading/rose_swallow_album",
+  "records": [
+    {
+      "key": "created",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "152c07ef422c37d974063cf470db62104384a262673e6e62954702d06b502244"
+}

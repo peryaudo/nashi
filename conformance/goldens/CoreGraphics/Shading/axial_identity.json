@@ -1,0 +1,23 @@
+{
+  "probe": "CoreGraphics/Shading/axial_identity",
+  "records": [
+    {
+      "key": "selfEqual",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "otherEqual",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "selfHashEqual",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "eb37d7abb4adda729f8fed57eccb461779a18419e3dd8a4e2caf307b5267391e"
+}

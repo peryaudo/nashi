@@ -1,0 +1,13 @@
+{
+  "probe": "CoreGraphics/Shading/reversed_domain",
+  "records": [
+    {
+      "key": "created",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9853e25cb31dd7c94480b39a18867a33fc604946dc22fa4cd4eb382350797c0c"
+}

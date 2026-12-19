@@ -1,0 +1,27 @@
+{
+  "probe": "CoreGraphics/Shading/outside_extended_false",
+  "records": [
+    {
+      "key": "created",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "samples",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 1.0],
+        [0.215686, 0.215686, 0.215686, 1.0],
+        [0.956863, 0.956863, 0.956863, 1.0],
+        [0.956863, 0.956863, 0.956863, 1.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "753d534ad04fcc49a8502fd87669192121fd0f46afb4312acc5e2e2732bda075"
+}

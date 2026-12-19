@@ -1,0 +1,26 @@
+{
+  "probe": "CoreGraphics/Shading/birch_meadow_journal",
+  "records": [
+    {
+      "key": "created",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "samples",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.341176, 0.431373, 0.635294, 1.0],
+        [0.47451, 0.490196, 0.517647, 1.0],
+        [0.705882, 0.588235, 0.32549, 1.0],
+        [0.701961, 0.588235, 0.321569, 1.0],
+        [0.847059, 0.647059, 0.2, 1.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a163333ff104e04230bd9193fe9fc9ca5a8e5c70ff1f0e131f4ad95cfa023fd0"
+}

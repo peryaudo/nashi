@@ -1,0 +1,13 @@
+{
+  "probe": "CoreGraphics/Shading/compile_CGFunction_init_info_domainDimension_domain_rangeDimension_range_callbacks",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3d503dfaa78269c50448e1f2bd93736b593676db65fb64a88eae5d7263746978"
+}

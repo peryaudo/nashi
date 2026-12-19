@@ -1,0 +1,33 @@
+{
+  "probe": "CoreGraphics/Shading/release_refused_zero_dimension",
+  "records": [
+    {
+      "key": "created",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "afterCreation",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "afterCreationMatched",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "afterDrop",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "afterDropMatched",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a7c895b06aa193be3897d7b995e2b19db94a131bb015167f21d0fe9ee5bef400"
+}

@@ -1,0 +1,27 @@
+{
+  "probe": "CoreGraphics/Shading/yarrow_meadow_journal",
+  "records": [
+    {
+      "key": "created",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "samples",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.576471, 0.533333, 0.439216, 1.0],
+        [0.32549, 0.427451, 0.65098, 1.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.32549, 0.427451, 0.65098, 1.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e4f0849b26d3899481426b42b941013b2349dab3efbe2546a4dd9a13e47ba3c0"
+}

@@ -1,0 +1,26 @@
+{
+  "probe": "CoreGraphics/Shading/dappled_meadow_journal",
+  "records": [
+    {
+      "key": "created",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "samples",
+      "kind": "sample",
+      "value": [
+        [0.14902, 0.34902, 0.8, 1.0],
+        [0.14902, 0.34902, 0.8, 1.0],
+        [0.341176, 0.431373, 0.635294, 1.0],
+        [0.47451, 0.490196, 0.517647, 1.0],
+        [0.705882, 0.588235, 0.32549, 1.0],
+        [0.701961, 0.588235, 0.321569, 1.0],
+        [0.847059, 0.647059, 0.2, 1.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2dd043d8f3cf3140c82d9c4ec86faad4079c1b56ffb23bac005f1fb3dbc5e68c"
+}

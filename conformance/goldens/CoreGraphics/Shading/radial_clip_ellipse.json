@@ -1,0 +1,27 @@
+{
+  "probe": "CoreGraphics/Shading/radial_clip_ellipse",
+  "records": [
+    {
+      "key": "created",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "samples",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.0, 0.0, 0.0],
+        [0.513725, 0.505882, 0.490196, 1.0],
+        [0.14902, 0.34902, 0.8, 1.0],
+        [0.14902, 0.34902, 0.8, 1.0],
+        [0.396078, 0.454902, 0.592157, 1.0],
+        [0.603922, 0.545098, 0.407843, 1.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cced483562b95ace972deed86e84305fc470c41d0bcec8802f32b300feb39e37"
+}
