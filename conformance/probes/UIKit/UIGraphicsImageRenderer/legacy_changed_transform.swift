@@ -5,6 +5,10 @@ import ProbeKit
 
 @MainActor
 func probe_UIKit_UIGraphicsImageRenderer_legacy_changed_transform(_ r: Recorder) {
+    func sizeValues(_ size: CGSize) -> [Double] {
+        [Double(size.width), Double(size.height)]
+    }
+
     func pixels(_ im: UIImage, _ points: [(Int, Int)]) -> [[Double]] {
         guard let cg = im.cgImage,
               let space = CGColorSpace(name: CGColorSpace.sRGB),
@@ -33,5 +37,5 @@ func probe_UIKit_UIGraphicsImageRenderer_legacy_changed_transform(_ r: Recorder)
     let second = UIGraphicsGetImageFromCurrentImageContext()!
     r.record("first", pixels(first, [(16,16),(50,40)]), as: .sample)
     r.record("second", pixels(second, [(16,16),(50,40)]), as: .sample)
-    r.record("size", [first.size, second.size])
+    r.record("size", [sizeValues(first.size), sizeValues(second.size)])
 }

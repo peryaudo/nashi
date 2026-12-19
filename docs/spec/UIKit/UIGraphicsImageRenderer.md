@@ -78,9 +78,11 @@ after the pinned iOS 26.2; `prefersExtendedRange` since iOS 12.0. All have entri
 behavior shows through them. `default()` is deprecated on tvOS alone.
 
 **Compile probes.** Each entry names its probe in `compileProbe`. Conformances are grouped per type in
-`compile_conformances_<Type>`. `Sendable` on the three image classes has a probe of its own
-(`compile_conforms_<Type>_Sendable`): the pages list it for them and not for the base classes, and do
-not say since when it holds. The overridable class methods of [Rsub] are referenced as methods.
+`compile_conformances_<Type>`. The three image classes are documented as Sendable, but the
+2026-12-18 oracle compiler rejected each conformance because its base class has an unavailable
+Sendable conformance on iOS. The affected compile probes now check inheritance, and the API entries
+for those three conformances have been removed. The overridable class methods of [Rsub] are
+referenced as methods.
 
 ## Documented behavior
 
@@ -320,3 +322,17 @@ categories in U30. The probes in the holdout set repeat public observations with
 dimensions, colors, scales or drawing coordinates, covering format copying, image and context
 geometry, range selection, drawing and clipping, snapshots, reuse, nesting, encoding and legacy
 context-stack behavior. All observations await an oracle run.
+
+## Ended the process
+
+Oracle request 001797660934595-91c10714 reported an uncaught
+NSInternalInconsistencyException from UIGraphicsBeginImageContextWithOptions when invoked with
+no image context active, opaque false, and (size, scale) equal to ((0, 0), 1),
+((0, 10), 1), ((-10, 10), 1), or ((20, 12), -2). The exception reports that the bitmap context
+could not be allocated. The precondition for bounded valid inputs is positive width and height,
+with a positive scale or zero for screen scale. The four crashing sources were discarded.
+The probes legacy_invalid_before_call, legacy_nearest_positive_width,
+legacy_nearest_positive_size and legacy_nearest_positive_scale observe the state before
+the failing call and the neighboring valid inputs. The remaining oracle recorder failures
+were repaired by converting geometry and CGFloat explicitly to JSON-compatible numeric arrays
+and Double values.

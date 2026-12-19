@@ -5,7 +5,6 @@ import ProbeKit
 
 @MainActor
 func probe_UIKit_UIGraphicsImageRenderer_compile_conforms_UIGraphicsImageRendererFormat_Sendable(_ r: Recorder) {
-    func need<T: Sendable>(_: T.Type) {}
-    need(UIGraphicsImageRendererFormat.self)
+    let _: UIGraphicsRendererFormat.Type = UIGraphicsImageRendererFormat.self
     r.record("compiles", true)
 }

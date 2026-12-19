@@ -5,8 +5,12 @@ import ProbeKit
 
 @MainActor
 func probe_UIKit_UIGraphicsImageRenderer_scale_negative_2(_ r: Recorder) {
+    func sizeValues(_ size: CGSize) -> [Double] {
+        [Double(size.width), Double(size.height)]
+    }
+
     func info(_ im: UIImage) -> [String: Any] {
-        var result: [String: Any] = ["size": im.size, "scale": im.scale, "orientation": im.imageOrientation.rawValue]
+        var result: [String: Any] = ["size": sizeValues(im.size), "scale": Double(im.scale), "orientation": im.imageOrientation.rawValue]
         if let cg = im.cgImage {
             result["width"] = cg.width
             result["height"] = cg.height
@@ -24,6 +28,6 @@ func probe_UIKit_UIGraphicsImageRenderer_scale_negative_2(_ r: Recorder) {
     f.preferredRange = .standard
     let renderer = UIGraphicsImageRenderer(bounds: CGRect(x: 0, y: 0, width: 40, height: 30), format: f)
 
-    r.record("readback", f.scale)
+    r.record("readback", Double(f.scale))
     r.record("image", info(renderer.image { _ in r.record("called", true) }))
 }

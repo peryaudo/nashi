@@ -5,6 +5,10 @@ import ProbeKit
 
 @MainActor
 func probe_UIKit_UIGraphicsImageRenderer_clip_intersection(_ r: Recorder) {
+    func rectValues(_ rect: CGRect) -> [Double] {
+        [rect.origin.x, rect.origin.y, rect.size.width, rect.size.height].map { Double($0) }
+    }
+
     func pixels(_ im: UIImage, _ points: [(Int, Int)]) -> [[Double]] {
         guard let cg = im.cgImage,
               let space = CGColorSpace(name: CGColorSpace.sRGB),
@@ -30,7 +34,7 @@ func probe_UIKit_UIGraphicsImageRenderer_clip_intersection(_ r: Recorder) {
     let im = renderer.image { c in
         c.clip(to: CGRect(x: 5, y: 5, width: 20, height: 20))
         c.clip(to: CGRect(x: 15, y: 15, width: 20, height: 14))
-        r.record("clip", c.cgContext.boundingBoxOfClipPath)
+        r.record("clip", rectValues(c.cgContext.boundingBoxOfClipPath))
         c.cgContext.setFillColor(red: 1, green: 0, blue: 0, alpha: 1)
         c.fill(CGRect(x: 0, y: 0, width: 40, height: 30))
     }

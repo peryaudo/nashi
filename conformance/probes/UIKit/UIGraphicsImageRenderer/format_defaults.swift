@@ -5,9 +5,13 @@ import ProbeKit
 
 @MainActor
 func probe_UIKit_UIGraphicsImageRenderer_format_defaults(_ r: Recorder) {
+    func rectValues(_ rect: CGRect) -> [Double] {
+        [rect.origin.x, rect.origin.y, rect.size.width, rect.size.height].map { Double($0) }
+    }
+
     func values(_ f: UIGraphicsImageRendererFormat) -> [String: Any] {
-        ["scale": f.scale, "opaque": f.opaque, "range": f.preferredRange.rawValue,
-         "extended": f.prefersExtendedRange, "hdr": f.supportsHighDynamicRange, "bounds": f.bounds]
+        ["scale": Double(f.scale), "opaque": f.opaque, "range": f.preferredRange.rawValue,
+         "extended": f.prefersExtendedRange, "hdr": f.supportsHighDynamicRange, "bounds": rectValues(f.bounds)]
     }
     let a = UIGraphicsImageRendererFormat.default()
     let b = UIGraphicsImageRendererFormat.preferred()

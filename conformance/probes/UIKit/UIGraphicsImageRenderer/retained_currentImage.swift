@@ -5,6 +5,10 @@ import ProbeKit
 
 @MainActor
 func probe_UIKit_UIGraphicsImageRenderer_retained_currentImage(_ r: Recorder) {
+    func sizeValues(_ size: CGSize) -> [Double] {
+        [Double(size.width), Double(size.height)]
+    }
+
     let f = UIGraphicsImageRendererFormat()
     f.scale = 2
     f.opaque = false
@@ -13,5 +17,5 @@ func probe_UIKit_UIGraphicsImageRenderer_retained_currentImage(_ r: Recorder) {
 
     var kept: UIGraphicsImageRendererContext?
     let im = renderer.image { c in kept = c }
-    r.record("image", kept!.currentImage.size)
+    r.record("image", sizeValues(kept!.currentImage.size))
 }

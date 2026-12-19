@@ -9231,22 +9231,6 @@
       "compileProbe": "UIKit/UIGraphicsImageRenderer/compile_conformances_UIGraphicsImageRenderer"
     },
     {
-      "name": "UIGraphicsImageRenderer:Sendable",
-      "kind": "conformance",
-      "declaration": "extension UIGraphicsImageRenderer : Sendable",
-      "availability": {
-        "iOS": "10.0",
-        "iPadOS": "10.0",
-        "macCatalyst": "13.1",
-        "tvOS": "10.0",
-        "visionOS": "1.0"
-      },
-      "deprecated": false,
-      "url": "https://developer.apple.com/documentation/uikit/uigraphicsimagerenderer",
-      "area": "UIKit/UIGraphicsImageRenderer",
-      "compileProbe": "UIKit/UIGraphicsImageRenderer/compile_conforms_UIGraphicsImageRenderer_Sendable"
-    },
-    {
       "name": "UIGraphicsImageRenderer.init(size:)",
       "kind": "init",
       "declaration": "convenience init(size: CGSize)",
@@ -9485,22 +9469,6 @@
       "url": "https://developer.apple.com/documentation/uikit/uigraphicsimagerendererformat",
       "area": "UIKit/UIGraphicsImageRenderer",
       "compileProbe": "UIKit/UIGraphicsImageRenderer/compile_conformances_UIGraphicsImageRendererFormat"
-    },
-    {
-      "name": "UIGraphicsImageRendererFormat:Sendable",
-      "kind": "conformance",
-      "declaration": "extension UIGraphicsImageRendererFormat : Sendable",
-      "availability": {
-        "iOS": "10.0",
-        "iPadOS": "10.0",
-        "macCatalyst": "13.1",
-        "tvOS": "10.0",
-        "visionOS": "1.0"
-      },
-      "deprecated": false,
-      "url": "https://developer.apple.com/documentation/uikit/uigraphicsimagerendererformat",
-      "area": "UIKit/UIGraphicsImageRenderer",
-      "compileProbe": "UIKit/UIGraphicsImageRenderer/compile_conforms_UIGraphicsImageRendererFormat_Sendable"
     },
     {
       "name": "UIGraphicsImageRendererFormat.init(for:)",
@@ -9890,22 +9858,6 @@
       "url": "https://developer.apple.com/documentation/uikit/uigraphicsimagerenderercontext",
       "area": "UIKit/UIGraphicsImageRenderer",
       "compileProbe": "UIKit/UIGraphicsImageRenderer/compile_conformances_UIGraphicsImageRendererContext"
-    },
-    {
-      "name": "UIGraphicsImageRendererContext:Sendable",
-      "kind": "conformance",
-      "declaration": "extension UIGraphicsImageRendererContext : Sendable",
-      "availability": {
-        "iOS": "10.0",
-        "iPadOS": "10.0",
-        "macCatalyst": "13.1",
-        "tvOS": "10.0",
-        "visionOS": "1.0"
-      },
-      "deprecated": false,
-      "url": "https://developer.apple.com/documentation/uikit/uigraphicsimagerenderercontext",
-      "area": "UIKit/UIGraphicsImageRenderer",
-      "compileProbe": "UIKit/UIGraphicsImageRenderer/compile_conforms_UIGraphicsImageRendererContext_Sendable"
     },
     {
       "name": "UIGraphicsImageRendererContext.currentImage",

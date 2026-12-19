@@ -5,9 +5,13 @@ import ProbeKit
 
 @MainActor
 func probe_UIKit_UIGraphicsImageRenderer_violet_birch_meadow(_ r: Recorder) {
+    func rectValues(_ rect: CGRect) -> [Double] {
+        [rect.origin.x, rect.origin.y, rect.size.width, rect.size.height].map { Double($0) }
+    }
+
     func values(_ f: UIGraphicsImageRendererFormat) -> [String: Any] {
-        ["scale": f.scale, "opaque": f.opaque, "range": f.preferredRange.rawValue,
-         "extended": f.prefersExtendedRange, "hdr": f.supportsHighDynamicRange, "bounds": f.bounds]
+        ["scale": Double(f.scale), "opaque": f.opaque, "range": f.preferredRange.rawValue,
+         "extended": f.prefersExtendedRange, "hdr": f.supportsHighDynamicRange, "bounds": rectValues(f.bounds)]
     }
     let f = UIGraphicsImageRendererFormat()
     f.scale = 1
@@ -30,5 +34,5 @@ func probe_UIKit_UIGraphicsImageRenderer_violet_birch_meadow(_ r: Recorder) {
         r.record("context", values(c.format as! UIGraphicsImageRendererFormat))
         r.record("relations", [c.format === second, c.format == second])
     }
-    r.record("image", im.scale)
+    r.record("image", Double(im.scale))
 }

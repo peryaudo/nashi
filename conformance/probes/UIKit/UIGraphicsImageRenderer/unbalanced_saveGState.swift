@@ -5,6 +5,10 @@ import ProbeKit
 
 @MainActor
 func probe_UIKit_UIGraphicsImageRenderer_unbalanced_saveGState(_ r: Recorder) {
+    func rectValues(_ rect: CGRect) -> [Double] {
+        [rect.origin.x, rect.origin.y, rect.size.width, rect.size.height].map { Double($0) }
+    }
+
     let f = UIGraphicsImageRendererFormat()
     f.scale = 2
     f.opaque = false
@@ -15,6 +19,6 @@ func probe_UIKit_UIGraphicsImageRenderer_unbalanced_saveGState(_ r: Recorder) {
         c.cgContext.saveGState()
         c.fill(CGRect(x: 4, y: 4, width: 12, height: 12))
     }
-    r.record("scale", im.scale)
-    _ = renderer.image { c in r.record("clip", c.cgContext.boundingBoxOfClipPath) }
+    r.record("scale", Double(im.scale))
+    _ = renderer.image { c in r.record("clip", rectValues(c.cgContext.boundingBoxOfClipPath)) }
 }

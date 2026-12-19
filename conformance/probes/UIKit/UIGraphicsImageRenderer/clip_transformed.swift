@@ -5,6 +5,10 @@ import ProbeKit
 
 @MainActor
 func probe_UIKit_UIGraphicsImageRenderer_clip_transformed(_ r: Recorder) {
+    func rectValues(_ rect: CGRect) -> [Double] {
+        [rect.origin.x, rect.origin.y, rect.size.width, rect.size.height].map { Double($0) }
+    }
+
     func pixels(_ im: UIImage, _ points: [(Int, Int)]) -> [[Double]] {
         guard let cg = im.cgImage,
               let space = CGColorSpace(name: CGColorSpace.sRGB),
@@ -34,11 +38,11 @@ func probe_UIKit_UIGraphicsImageRenderer_clip_transformed(_ r: Recorder) {
         cg.translateBy(x: 4, y: 6)
         cg.scaleBy(x: 2, y: 2)
         c.clip(to: CGRect(x: 2, y: 2, width: 8, height: 7))
-        r.record("inside", cg.boundingBoxOfClipPath)
+        r.record("inside", rectValues(cg.boundingBoxOfClipPath))
         cg.setFillColor(red: 1, green: 0, blue: 0, alpha: 1)
         c.fill(CGRect(x: 0, y: 0, width: 40, height: 30))
         cg.restoreGState()
-        r.record("restored", cg.boundingBoxOfClipPath)
+        r.record("restored", rectValues(cg.boundingBoxOfClipPath))
         cg.setFillColor(red: 0, green: 1, blue: 0, alpha: 1)
         c.fill(CGRect(x: 24, y: 4, width: 6, height: 8))
     }

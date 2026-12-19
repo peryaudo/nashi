@@ -5,6 +5,10 @@ import ProbeKit
 
 @MainActor
 func probe_UIKit_UIGraphicsImageRenderer_empty_0_0_image(_ r: Recorder) {
+    func sizeValues(_ size: CGSize) -> [Double] {
+        [Double(size.width), Double(size.height)]
+    }
+
     let f = UIGraphicsImageRendererFormat()
     f.scale = 2
     f.opaque = false
@@ -13,6 +17,6 @@ func probe_UIKit_UIGraphicsImageRenderer_empty_0_0_image(_ r: Recorder) {
     var count = 0
     let result = renderer.image { _ in count += 1 }
     r.record("calls", count)
-    r.record("size", result.size)
+    r.record("size", sizeValues(result.size))
     r.record("hasCGImage", result.cgImage != nil)
 }

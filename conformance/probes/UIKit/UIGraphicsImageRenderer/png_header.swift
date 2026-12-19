@@ -5,8 +5,12 @@ import ProbeKit
 
 @MainActor
 func probe_UIKit_UIGraphicsImageRenderer_png_header(_ r: Recorder) {
+    func sizeValues(_ size: CGSize) -> [Double] {
+        [Double(size.width), Double(size.height)]
+    }
+
     func info(_ im: UIImage) -> [String: Any] {
-        var result: [String: Any] = ["size": im.size, "scale": im.scale, "orientation": im.imageOrientation.rawValue]
+        var result: [String: Any] = ["size": sizeValues(im.size), "scale": Double(im.scale), "orientation": im.imageOrientation.rawValue]
         if let cg = im.cgImage {
             result["width"] = cg.width
             result["height"] = cg.height

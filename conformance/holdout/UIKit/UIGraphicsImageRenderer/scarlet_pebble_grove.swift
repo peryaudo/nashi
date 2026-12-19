@@ -5,6 +5,10 @@ import ProbeKit
 
 @MainActor
 func probe_UIKit_UIGraphicsImageRenderer_scarlet_pebble_grove(_ r: Recorder) {
+    func sizeValues(_ size: CGSize) -> [Double] {
+        [Double(size.width), Double(size.height)]
+    }
+
     func pixels(_ im: UIImage, _ points: [(Int, Int)]) -> [[Double]] {
         guard let cg = im.cgImage,
               let space = CGColorSpace(name: CGColorSpace.sRGB),
@@ -22,7 +26,7 @@ func probe_UIKit_UIGraphicsImageRenderer_scarlet_pebble_grove(_ r: Recorder) {
         return result
     }
     func info(_ im: UIImage) -> [String: Any] {
-        var result: [String: Any] = ["size": im.size, "scale": im.scale, "orientation": im.imageOrientation.rawValue]
+        var result: [String: Any] = ["size": sizeValues(im.size), "scale": Double(im.scale), "orientation": im.imageOrientation.rawValue]
         if let cg = im.cgImage {
             result["width"] = cg.width
             result["height"] = cg.height
