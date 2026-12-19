@@ -1,0 +1,28 @@
+{
+  "probe": "UIKit/UIView/viewWithTag_zero_tree",
+  "records": [
+    {
+      "key": "untaggedReceiver",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "untaggedChild",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "untaggedGrandchild",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "noZeroTag",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "85cbe8ab97a18eff0975404d21b3381d5dc9b5327150807a2729872b03f5704e"
+}

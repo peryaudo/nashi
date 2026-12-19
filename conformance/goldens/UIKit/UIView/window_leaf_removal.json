@@ -1,0 +1,23 @@
+{
+  "probe": "UIKit/UIView/window_leaf_removal",
+  "records": [
+    {
+      "key": "attached",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "leafDetached",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "parentStillAttached",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ae8914130ab59734d6d2a2b40497eaf3024cfe3c2beec8f9a131483af1e0473b"
+}
