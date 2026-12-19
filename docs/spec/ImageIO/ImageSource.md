@@ -244,7 +244,12 @@ dictionaries, layouts and sample values.
   and palette transparency records give the exact metadata dictionaries.
   `properties_png_phys_70` gives 2000/4000 pixels per meter and 51/102 DPI
   (rounded); `properties_png_phys_71` gives PixelAspectRatio 2 and no DPI.
-  Ordinary RGB PNG has no DPI key.
+  Ordinary RGB PNG has no DPI key. Both `properties_png_gray_trns` and
+  `properties_png_rgb_trns` give HasAlpha true and Depth 8. In
+  `decode_png_gray_trns`, the transparent samples retain gray 60 with
+  alpha 0 in the 16-bit-per-pixel provider (alpha info 3); in
+  `decode_png_rgb_trns` the keyed samples have four zero bytes with
+  alpha info 1. Both draw those samples as transparent zero.
 - U16. `properties_jpeg` and the gray, progressive, cmyk, no_jfif and
   density variants give whole dictionaries. In
   `properties_jpeg_density_2`, JFIFVersion is [1,0,1], density 120/240
@@ -267,12 +272,16 @@ dictionaries, layouts and sample values.
 - U20. `properties_gif_sequence_10` and `properties_gif_sequence_20`
   distinguish the short-delay replacement (0.01 becomes 0.1, 0.02 stays
   0.02); the WebP sequence probes likewise replace 0.01 by 0.1 and preserve 0.02.
-  The exact WebP cutoff awaits observations for each integer millisecond
-  from 11 through 19 (`properties_webp_sequence_11` through `_19`). APNG replaces
+  WebP preserves each integer millisecond from 11 through 19
+  (`properties_webp_sequence_11` through `_19`), placing the observed
+  cutoff between 10 and 11 ms. APNG replaces
   0, 0.01, 0.02 and 0.049 by 0.05 (`properties_png_sequence_0`,
   `_10`, `_20`, `_49`), preserving the unclamped time. Thus the
   documented GIF/WebP minimum of 0.1 is a replacement for short delays,
-  rather than a lower bound on all delays.
+  rather than a lower bound on all delays. In
+  `properties_png_sequence_zero_denominator`, numerators 1 and 5 with
+  denominator zero give unclamped 0.01 and 0.05 seconds, respectively,
+  as with denominator 100; both clamped times are 0.05.
 - U21. `sequence_loop_gif_{zero,one,three}` give 0, 2, 4;
   `gif_no_loop_extension` gives 1. The APNG and WebP loop series record
   the stored number. The loop count is in the container format dictionary.
@@ -281,6 +290,13 @@ dictionaries, layouts and sample values.
   in each frame-info entry. `properties_png_sequence_10` shows APNG
   FrameInfo with DelayTime alone; the individual image dictionary holds
   both times.
+- U23. The `properties_png_cache_*` and `properties_png_rgb16_float_*`
+  goldens preserve the baseline dictionaries with the options at creation
+  or at copy time. The `properties_{png,jpeg}_odd_subsample_*` goldens
+  retain 47 × 31 at source creation; only passing the factor to property
+  copy changes PixelWidth and PixelHeight. Factor 2 gives 23 × 15 in
+  `properties_png_odd_subsample_2`, and factor 4 gives 11 × 7 in
+  `properties_jpeg_odd_subsample_4`. The container dictionary is unchanged.
 
 ### Images
 
@@ -303,7 +319,11 @@ dictionaries, layouts and sample values.
   (40,200,95,255) and (134,195,67,255) at the corresponding samples
   (`frame_composition_png_source`, `frame_composition_png_over`).
   WebP source and over have their own golden samples. These probes ask for
-  the last frame first and then the middle frame.
+  the last frame first and then the middle frame. The `frame_order_*`
+  probes compare independent sequential and last-first sources on identical
+  bytes. The recorded layouts and samples agree between orders except
+  for one last-frame provider byte (135 versus 134) in
+  `frame_order_png_over`.
 - U27. `apng_default_excluded` returns count 2, with the first animation
   frame (105,40,190) at index zero.
 - U28. The `option_kCGImageSourceShould*` and `float_{rgb16,sixteen}_*`
@@ -331,15 +351,34 @@ dictionaries, layouts and sample values.
   with max 30 both if-absent and always return red at 30 × 20.
   With both make options false, the thumbnail is full size without a
   maximum but nil at maxima 10 and 30. These results demonstrate main-image
-  decoding for this fixture. Whether ImageIO recognizes its embedded JPEG
-  as a thumbnail needs independent confirmation before treating this as a
-  general precedence rule.
+  decoding for this fixture. The independently validated Exif fixture
+  (complete IFD0, Exif IFD and IFD1, red 320 × 240 primary, blue 160 × 120
+  thumbnail extracted byte-for-byte by Linux libexif) gives red 320 × 240
+  in `thumbnail_jpeg_exif_absent` and red 80 × 60 in
+  `thumbnail_jpeg_exif_absent_max_80`. The other
+  `thumbnail_jpeg_exif_*` selection probes record all four make settings
+  with maxima 80 and 240 and without a maximum.
+  `properties_jpeg_exif_thumbnail` reports no thumbnail metadata in either
+  dictionary; `thumbnail_jpeg_exif_without_primary_scan` returns nil
+  thumbnail even though the primary image has a layout and transparent
+  drawn samples. Thus neither fixture exposes its embedded thumbnail
+  through these public queries.
 - U35. `thumbnail_limit_*` gives 1 × 1 for limit 1, 7 × 5 for 7,
   12 × 8 for 12.5, and full 48 × 32 for 0, -1 and 64.
+  `thumbnail_limit_string`, `_nan`, `_infinity` and
+  `_negative_infinity` also give full size. The
+  `thumbnail_limit_aspect_96_2_*` and `thumbnail_limit_aspect_2_96_*`
+  probes return the requested long side (1, 8 or 24) and clamp the short
+  side to 1.
 - U36. `thumbnail_orientation_1_false` through `_8_true` record all
   eight orientations with transforming enabled and disabled. For 6 the
   false case is 32 × 21 with stored quadrant order, true is 21 × 32
   with the lower-left quadrant first and upper-left second.
+  `thumbnail_orientation_*_omitted` matches the false case for orientations
+  2–8. The unequal physical densities 2000/4000 in
+  `thumbnail_png_phys_70_true` give 32 × 11 with transform versus 32 × 21
+  without. The unitless ratio 2 yields 32 × 21 in both
+  `thumbnail_png_phys_71_true` and `_false`.
 - U37. The thumbnail goldens include layout and drawn samples; e.g.
   `thumbnail_png_none` has 32 bits per pixel, alpha/bitmap info 6
   and provider bytes [255,210,35,70] versus the full image's
@@ -355,7 +394,9 @@ dictionaries, layouts and sample values.
   index status, index-zero properties-present and image-present. For instance the
   fresh PNG changes from nil type at 9 bytes to public.png at 10, with
   count 1 and both statuses -1. Use the whole records to compare fresh and
-  growing transitions.
+  growing transitions. In `incremental_jpeg_fresh` lengths 5 through
+  23 report public.mpo-image, count 0 and both statuses -1. At length
+  24 the type becomes public.jpeg and count becomes 1.
 - U40. All four `incremental_*_final` goldens change source status -1
   to 0 on finalizing the whole file.
 - U41. All four `incremental_*_cut_final` records have both statuses 0
@@ -363,6 +404,12 @@ dictionaries, layouts and sample values.
   `incremental_*_after_final` records test shorter updates after final;
   for example PNG remains complete with count 1. The separate
   `incremental_*_shorter` records test shorter updates before final.
+  In `incremental_replace_format_before_final`, replacing full PNG with
+  full JPEG retains public.png and count 1; status is -1, index status
+  0, the frame dictionary is empty, the image is absent and FileSize
+  reflects the replacement bytes. Finalizing sets status to 0.
+  `incremental_replace_format_after_final` retains the complete PNG
+  properties, count, statuses and image presence across both updates.
 - U42. The `incremental_*_suffix` probes record the result of passing only
   the new bytes. For WebP the type becomes nil, count 0, statuses -4/-3.
 - U43. `partial_retained_png` and `partial_retained_jpeg` return full
@@ -375,44 +422,11 @@ dictionaries, layouts and sample values.
   an update to an ordinary source. PNG remains complete with count 1,
   and the call returns.
 
-## Unspecified: new probes awaiting oracle observations
-
-- U15. `properties_png_{gray,rgb}_trns` and `decode_png_{gray,rgb}_trns`
-  use nonpalette transparent color keys matching two quadrants. They record
-  whole image properties, layout and both provider and drawn samples.
-- U20. `properties_png_sequence_zero_denominator` sets both frame delay
-  denominators to zero, with distinct nonzero numerators. The whole frame
-  and container dictionaries retain the delay values.
-- U23. The `properties_png_cache_*`, `properties_png_rgb16_float_*` and
-  `properties_{png,jpeg}_odd_subsample_*` probes record complete container
-  and frame dictionaries with nil options, options at source creation, and
-  options at property copy time. The subsample inputs are 47 × 31.
-- U26. `frame_order_*` uses identical bytes in independent sequential and
-  last-first sources, capturing all three indexed layouts, provider and drawn
-  samples at the same patch locations. The inputs cover GIF and APNG previous
-  and background disposal, WebP background disposal, and both blend modes.
-- U34. `properties_jpeg_exif_thumbnail` records the whole dictionaries and
-  thumbnail metadata key explicitly. The new fixture has complete IFD0,
-  Exif IFD and IFD1 directories, a red 320 × 240 primary and a blue 160 × 120
-  compressed thumbnail. The installed Linux libexif independently extracted
-  the exact thumbnail JPEG bytes. `thumbnail_jpeg_exif_without_primary_scan`
-  omits the primary entropy scan and checks the primary and thumbnail on
-  independent sources. Recognition by ImageIO still awaits an oracle result.
-  The `thumbnail_jpeg_exif_*` selection probes cover all four make settings
-  without a size limit and at maxima 80 and 240.
-- U35. The string, NaN, positive and negative infinity `thumbnail_limit_*`
-  inputs record image dimensions or nil without recording the nonfinite inputs.
-  The aspect variants use 96 × 2 and 2 × 96 PNGs with limits 1, 8 and 24.
-- U36. `thumbnail_png_phys_{70,71}_{true,false}` uses unequal pHYs densities
-  with and without physical units. `thumbnail_orientation_*_omitted` omits
-  the transform on JPEG orientations 2–8. Both record dimensions and samples.
-- U41. `incremental_replace_format_{before,after}_final` replaces full PNG
-  bytes by full JPEG bytes, then finalizes the replacement, recording type,
-  count, statuses, properties and image presence at each step.
-- U45. `incremental_options_*` records the same observations before feeding
-  bytes, at a six-byte PNG prefix, at full data and at finalization. Options
-  include nil, empty, correct/wrong/unknown/empty/numeric hints, and an unknown
-  key.
+- U45. Every `incremental_options_*` record matches
+  `incremental_options_nil_options` before feeding bytes, at a six-byte
+  PNG prefix, at full data and at finalization. These inputs include
+  empty options, correct/wrong/unknown/empty/numeric hints and an
+  unknown option key.
 
 ## Not probed
 
@@ -444,8 +458,7 @@ APNG and WebP patches distinguish source and over blending. Odd JPEG and PNG dim
 exercise subsampling rounding at factors 2, 4 and 8. Progressive JPEG and two-frame GIF
 prefix probes cover every length, fresh and growing. The partial PNG cuts include complete
 scanlines (all even rows for Adam7), and the JPEG cut is inside the entropy scan after
-received bands. The committed goldens record these additions. The new coverage listed under
-Unspecified awaits oracle observations.
+received bands. The committed goldens record these additions. The committed goldens also record the follow-up coverage for U15, U20, U23, U26, U34–U36, U41 and U45.
 
 ## Target implementation
 
