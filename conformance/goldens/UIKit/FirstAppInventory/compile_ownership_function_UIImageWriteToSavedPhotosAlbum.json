@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/FirstAppInventory/compile_ownership_function_UIImageWriteToSavedPhotosAlbum",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e099804722271618fb2c2c4c9d6c4df77254855ff3676db2c4eeeba3d60b331c"
+}

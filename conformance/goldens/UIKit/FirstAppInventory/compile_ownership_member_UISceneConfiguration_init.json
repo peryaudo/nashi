@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/FirstAppInventory/compile_ownership_member_UISceneConfiguration_init",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9883e61bb779af4ee6a3f94fbc0f3885a49e1ebe9db10ba78126972f4447857c"
+}

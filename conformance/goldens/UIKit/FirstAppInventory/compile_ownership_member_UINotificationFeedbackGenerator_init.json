@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/FirstAppInventory/compile_ownership_member_UINotificationFeedbackGenerator_init",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4e2b1f8678c9f38f50a598db608d70c6a2ab87ab223b806b348538edb2dc05c6"
+}
