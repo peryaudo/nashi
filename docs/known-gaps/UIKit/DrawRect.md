@@ -3,10 +3,10 @@
 
 - 2026-12-19 (baseline) `make build` succeeded. The latest run of
   `make conform FILTER=UIKit/DrawRect` exited 2 and printed
-  `UIKit/DrawRect: public 0/463 PASS (463 FAIL)` and
-  `conform: 0/463 PASS (463 FAIL); not everything passes`.
+  `UIKit/DrawRect: public 0/469 PASS (469 FAIL)` and
+  `conform: 0/469 PASS (469 FAIL); not everything passes`.
   Linux has no UIKit module (compiler diagnostic: `no such module 'UIKit'`).
-  No TRAP or NO_GOLDEN results. The later area item owes all 463 probes once
+  No TRAP or NO_GOLDEN results. The later area item owes all 469 probes once
   UIKit, UIView, CoreGraphics context drawing, and QuartzCore layer display
   and rendering prerequisites are available. Each public probe below, relative
   to UIKit/DrawRect, has baseline result FAIL.
@@ -440,6 +440,10 @@
   - `render_twice`
   - `repaint_pattern_false_false`
   - `repaint_pattern_false_true`
+  - `repaint_pattern_no_render_false_false`
+  - `repaint_pattern_no_render_false_true`
+  - `repaint_pattern_no_render_true_false`
+  - `repaint_pattern_no_render_true_true`
   - `repaint_pattern_true_false`
   - `repaint_pattern_true_true`
   - `repaint_smaller_false_false`
@@ -447,6 +451,8 @@
   - `repaint_smaller_true_false`
   - `repaint_smaller_true_true`
   - `repaint_uniform_offset_false_false`
+  - `repaint_uniform_offset_no_render_false_false`
+  - `repaint_uniform_origin_render_false_false`
   - `resize_and_mark_scaleToFill`
   - `resize_and_mark_topLeft`
   - `resize_back`

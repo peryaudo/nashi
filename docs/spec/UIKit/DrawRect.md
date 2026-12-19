@@ -313,13 +313,22 @@ D12 and D13 expressly permit unpredictable results in these cases.
   sample shows the green parent (`repaint_uniform_origin_render_false_false`,
   `repaint_uniform_offset_false_false`). Each of the four records two calls
   with the whole bounds, and the sample renders add no further calls.
-  Thus the difference is associated with intervening rendering in both of
-  these uniform-first-drawing cases. Whether a nonuniform first drawing
-  has the same outcome without intervening rendering remains open.
+  Thus for these uniform-first-drawing inputs, the intervening render
+  determines the outside-fill result independently of fill location.
   The four `repaint_pattern_no_render_<clears>_<opaque>` probes omit only the
-  intermediate sample render from the corresponding four-patch cases,
-  preserving the first and second drawings and final sample points. Their
-  retention results await the oracle.
+  intermediate sample render from the corresponding four-patch cases.
+  All four again record two whole-bounds calls, with no additional call on
+  final render. The blue second fill is visible in every case. Outside it,
+  the nonopaque view shows the green parent with either clearing setting
+  (`repaint_pattern_no_render_false_false`,
+  `repaint_pattern_no_render_true_false`); the opaque view retains all four
+  original patch colors with either clearing setting
+  (`repaint_pattern_no_render_false_true`,
+  `repaint_pattern_no_render_true_true`). Comparing with the corresponding
+  intervening-render goldens above, the nonopaque patterned view has the
+  same sampled result with or without that render, while the opaque
+  patterned view retains the first drawing only without the intervening
+  render.
 - Q38. With clearing false the empty partial redraw retains the first magenta
   fill everywhere sampled; with clearing true all sampled points show parent
   green, and render adds a third call after the two display calls
@@ -409,11 +418,6 @@ result differs between two runs is not a fact to match and moves to "Not probed"
 
 The following inputs remain outside the recorded answers.
 
-- Q37: isolate the effect of an intervening render from the second fill's
-  location. With nonopaque view and clearing false, repeat the uniform first
-  drawing and origin second fill with an intervening sample render, and the
-  uniform first drawing and offset second fill without an intervening render.
-  Record drawing logs and interior samples inside and outside the second fill.
 - Other screens than the pinned device's. Input that would settle it: Q1 and Q22 in a shown window on a device of
   another scale.
 - Very large bounds, for which a layer may not use one bitmap. Input: the log for a view of 5,000 by 5,000 points,
