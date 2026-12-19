@@ -2,8 +2,7 @@
 # ImageIO/ImageSource
 
 Spec memo for `CGImageSource` reading PNG, JPEG, GIF and WebP data (PROMPT.md §7.6 step 2, a
-baseline area: nothing under `Sources/`). Documentation summaries are in our own words. The oracle
-has not run for this area: no answer below is an observation.
+baseline area: nothing under `Sources/`). Documentation summaries are in our own words. The public oracle goldens are committed. Observations below cite their probe names.
 
 ## Sources
 
@@ -174,147 +173,228 @@ Orientation [orient]
 - The text of a type ID is never recorded, only whether it is equal or different.
 - An option whose effect is memory or time only is probed by its results being unchanged.
 
-## Unspecified: confirm with a probe
+## Oracle observations
 
-Names and values
-- U1. UIKit import visibility. ADR-0255 leaves the question of ImageIO's re-export by UIKit open.
-  Add a public compile probe that imports UIKit and ProbeKit, with no explicit ImageIO import, and
-  references `CGImageSource.self` by its unqualified name. Compare its oracle build result with the
-  ordinary compile probe of the type, which imports ImageIO explicitly. Both building establishes
-  that the name is visible through UIKit alone. If the UIKit-only probe is rejected while the
-  explicit import builds, record the diagnostic here as the oracle observation and repair the
-  rejected probe to use the explicit import. The target's re-export decision must follow that
-  observation.
-- U2. The raw values of the six status cases and of the eight orientations (1 to 8 in the order of
-  the table above, or another order). What `init(rawValue:)` gives for a number no case has, nil or a
-  value that keeps it: for the status a number above and one below all cases, for the orientation 0
-  and 9.
-- U3. The string each of the 92 key and value constants holds. No rule generates them, and an app may
-  pass the literal string, so the domain must be recorded whole, one entry per constant.
-- U4. What `String(reflecting:)` gives for the types `CGImageSource`, `CGImageSourceStatus`,
-  `CGImagePropertyOrientation`, `CFArray`, and for a status value.
-- U5. The array of supported types: recorded whole, in order and sorted, because no rule generates
-  it; separately whether it has each of the four identifiers, whether an identifier occurs twice, and
-  whether two calls agree.
-- U6. Whether two sources made from the same data are equal, and whether a source is equal to itself
-  with the same hash. Whether `CFGetTypeID` of a source equals `CGImageSourceGetTypeID()` and differs
-  from that of a `CFData`.
+Probe names below refer to the public goldens in
+`conformance/goldens/ImageIO/ImageSource/`. A family of names refers to the
+individual JSON records for each input. These records retain the complete
+dictionaries, layouts and sample values.
 
-Creation, type, status
-- U7. For each of these as data: nil or a source, and then type, count, status, status at 0, container
-  properties, properties at 0, image at 0. Empty data; one byte; text; 64 zero bytes; only the
-  signature of each format; each format cut inside the header, in the middle of the pixel data, and
-  one byte short; a valid file followed by extra bytes; a PNG with one wrong CRC in the header chunk
-  and one with a wrong CRC in the pixel data; a PNG stating a width of 0.
-- U8. For a whole file of each format the same list: status complete at once, or only after an image
-  was asked for. Record the status before and after the image is made.
-- U9. An index of -1, of the count, and of `Int.max`: for status the case (the page says NULL), for
-  properties, image and thumbnail nil or a result.
-- U10. The hint: the right one, the wrong one of the four, an unknown string and an empty string, each
-  with whole data, and the right one with data too short to recognize. Whether the hint changes the
-  type reported, or makes creation fail. A value that is not a string.
-- U11. Options that mean nothing: an empty dictionary, an unknown key. Same results as nil or not.
-- U12. Whether the source keeps its own copy: create it from mutable data, change the data, then ask
-  for an image not yet decoded. Old or new pixels.
+### Names and values
 
-Properties
-- U13. The whole container dictionary for one file of each format, and for a sequence in GIF, APNG and
-  WebP: which of the keys of [P] appear, whether the file size counts all bytes given (with extra
-  bytes at the end too), and what the format dictionary holds there. Nil, empty or filled for an
-  incremental source without data.
-- U14. The whole image dictionary for PNG: 8-bit RGB, 8-bit RGBA, 8-bit gray, gray with alpha, 16-bit
-  RGB, 1-bit gray, palette without and with transparency, interlaced. Which keys are absent (alpha
-  and indexed as false, or no key), whether the depth of a palette is that of the index or the color.
-- U15. PNG ancillary chunks, one per file so that effects can be told apart: `gAMA`, `cHRM`, `sRGB`
-  with each of its four intents, `pHYs` in meters and with unit 0, with unequal directions, `tRNS`,
-  `eXIf` with an orientation, and `tEXt` with each of the ten keywords of the descriptive keys, plus
-  an unknown keyword, and `iTXt` outside ASCII. The key and value each gives, its type (number or
-  string), the DPI derived from `pHYs` (exact or rounded), and where a file states no resolution, 72
-  or no key.
-- U16. The whole image dictionary for JPEG: JFIF baseline RGB, gray, progressive, CMYK, and one with
-  no JFIF segment. JFIF density with units 0, 1 and 2 and the DPI from it; the version as a number or
-  an array; `IsProgressive` false or absent; whether an Exif or TIFF dictionary appears when the file
-  has no Exif; and the profile name with no ICC profile.
-- U17. JPEG with Exif: orientations 1 to 8, and the invalid 0 and 9; whether the orientation shows at
-  the top level, in the TIFF dictionary or both; whether the pixel sizes stay those stored. Where the
-  JFIF and the TIFF resolution differ, which gives the DPI. Exif dimensions that contradict the real
-  size: which wins at the top level.
-- U18. The whole image dictionary for GIF, still and animated: the size of a frame smaller than the
-  canvas (its own or the canvas's), alpha with and without a transparent index, depth, the color map
-  key and its type, the global color map flag with and without a global map.
-- U19. The whole image dictionary for WebP: lossy, lossless with and without alpha, animated with a
-  frame smaller than the canvas.
-- U20. Delays. For GIF 0, 1, 2, 5, 9, 10, 11 and 50 hundredths and no graphic control block; for APNG
-  and WebP 0, 10, 49, 50, 51, 99, 100 and 110 ms, and for APNG a denominator of 0. The clamped and the
-  unclamped value of each. The candidates for a short delay: the stated minimum (100 or 50 ms), the
-  value unchanged, or 100 ms for all short ones under some other threshold.
-- U21. The loop count for GIF without the loop extension, with 0, 1 and 3; APNG and WebP with 0, 1 and
-  3: the stored number, one more, or no key; and whether it is in the container, the image or both.
-- U22. Whether the frame info arrays and the canvas sizes appear in the container or the image, and
-  the keys inside each frame's dictionary.
-- U23. Whether the cache, float and subsample options change the property dictionary, in particular
-  the pixel sizes with a subsample factor.
+- U1. `compile_uikit_import_visibility` and `compile_type_CGImageSource` both
+  built. The former records compiled=true with UIKit as the only framework
+  import, resolving ADR-0255 in favor of visibility through UIKit.
+- U2. `CGImageSourceStatus_values` gives unexpected EOF, invalid data, unknown
+  type, reading header, incomplete, complete as -5, -4, -3, -2, -1, 0.
+  `CGImagePropertyOrientation_values` gives 1 through 8 in the orientation
+  table's order. The respective `_raw_boundaries` probes preserve -100 and 100
+  for status and 0 and 9 for orientation.
+- U3. The complete constant strings are recorded by `constant_strings_0`
+  through `constant_strings_7`; use those entries individually.
+- U4. `class_reflection` gives `__C.CGImageSourceRef` and `__C.CFArrayRef`.
+  The enum `_reflection` probes give `__C.CGImageSourceStatus` and
+  `__C.CGImagePropertyOrientation`, with values reflected as
+  `__C.CGImageSourceStatus(rawValue: -5)` and
+  `__C.CGImagePropertyOrientation(rawValue: 1)`.
+- U5. `supported_identifiers` records the full ordered and sorted lists.
+  All four scope identifiers are present, the list is unique and repeat calls agree.
+- U6. `source_identity` gives self equality and equal self hashes, unequal
+  separate sources made from the same data, matching source type IDs and a
+  different data type ID.
 
-Images
-- U24. Pixels (a) and layout (b) for each file of U14, U16, U18 and U19. Candidates for (b): the
-  samples as stored (gray stays gray, 16-bit stays 16, palette stays indexed), or 32 bits RGB for all;
-  alpha straight, premultiplied or skipped; and the color space when the file names none.
-- U25. Straight alpha: pixels with alpha 128 and 0 and non-zero colors in PNG, lossless WebP. In (b),
-  whether the color under alpha 0 survives.
-- U26. Frames of a sequence. Two frames, the second smaller than the canvas and offset: whether the
-  image at index 1 has the canvas size with the first frame underneath, or only its own rectangle.
-  The disposal methods keep, background and previous, each with a third frame that shows it, for GIF,
-  APNG and WebP, and the two blend modes of APNG and WebP. Whether the answer depends on asking for
-  the frames in order: ask for the last first.
-- U27. An APNG whose default image is not part of the animation: the count, and what index 0 is.
-- U28. The cache options true and false, and the float option, with a PNG of 8 and of 16 bits: whether
-  the pixels or the layout change.
-- U29. Subsampling by 2, 4 and 8, and by 1, 3, 16, 0 and -2, of a JPEG, a PNG, a GIF and a WebP of a
-  size the factors divide, and of a JPEG and a PNG they do not: the size (rounded up, down or full)
-  and the pixels. The page leaves GIF and WebP out.
-- U30. Whether the image at an index already carries the Exif orientation turned, or the stored pixels
-  (for orientation 6, by size and quadrants).
-- U31. Whether two calls for one index give the same image: equal, or only the same pixels.
-- U32. The image of a file cut in the middle (U7): nil, or an image of full size, and what the missing
-  rows hold.
+### Creation, type, status
 
-Thumbnails
-- U33. With no options, with both "make" options false, with "if absent", and with "always", on a file
-  without an embedded thumbnail, for each format: nil or an image, and its size.
-- U34. A JPEG with an Exif thumbnail of another color than the main image: which picture each of the
-  four settings of U33 gives, and whether the maximum size then shrinks the embedded one, or replaces
-  it by one made from the full image when it is smaller than the maximum.
-- U35. The maximum size: 1, half the longer side, a value that makes the shorter side fractional
-  (rounded up, down or to nearest; several ratios on both sides of one half, and one so flat that the
-  short side falls below 1), exactly the longer side, larger than the image (enlarged or not), 0,
-  negative, a fractional number, and a value that is not a number.
-- U36. The transform: for orientations 1 to 8 with it true, false and absent, the size and the
-  quadrants, against the table above; with a maximum size, whether the limit is applied before or
-  after the turn. A PNG with unequal `pHYs` directions: whether the aspect ratio is corrected.
-- U37. The pixels of a thumbnail of flat quadrants away from the edges, and its layout (b) compared
-  with that of the full image; the thumbnail of a later frame of a sequence.
+- U7. `invalid_empty` creates a source with nil type, zero count, status -4,
+  index status -5, nil container and no image. The other `invalid_*`,
+  `{png,jpeg,gif,webp}_{signature,header,middle,short,extra}` goldens record
+  each malformed input separately. Recognized truncated data can already
+  have status 0, even with zero images (GIF and WebP middle cuts).
+  `png_wrong_header_crc` and `png_zero_width` give count 1, both statuses 0,
+  an empty frame dictionary and no image. `png_wrong_pixel_crc` still gives
+  the ordinary frame dictionary and an image.
+- U8. `source_png`, `source_jpeg`, `source_gif`, `source_webp` give the
+  documented identifiers, count 1, primary index 0 and both statuses 0
+  before and after successful image creation.
+- U9. The `outside_*` probes record the invalid-index results independently
+  for properties, image, thumbnail and status at -1, 1 and Int.max.
+  For example `outside_png_status_minus1`, `outside_jpeg_status_1` and
+  `outside_webp_status_9223372036854775807` return -4. This contradicts
+  the status page's claim that the result is NULL.
+- U10. The `hint_{png,jpeg,gif,webp}_0` through `_5` records show the
+  type/count/status with correct, incorrect and unrecognized hints.
+  `short_hint_png` has nil type and count 0 despite the hint.
+  `source_options_numeric_hint` still creates a complete PNG.
+- U11. `source_options_empty` and `source_options_unknown` record creation
+  and the property dictionaries for those options.
+- U12. `mutable_data_ownership` draws the changed data (90, 220, 40),
+  so the source can observe mutation before decoding.
 
-Incremental sources
-- U38. A new source without data: type, count, status, status at 0, container properties, image at 0.
-- U39. The result of each length. No rule generates where the answers change, so for one small file
-  of each format (two for JPEG, baseline and progressive, and a two-frame GIF) the domain must be
-  recorded whole: for every length from 0 to the full size, with `final` false, the type, count, both
-  statuses, and whether properties and an image at 0 exist. One source fed with growing data, and a
-  fresh source per length, as separate probes: the answers may differ.
-- U40. The full data with `final` false, and then again with `final` true: the status of each.
-- U41. Cut data with `final` true: the status (incomplete, unexpected end or invalid). Data after a
-  `final` update: ignored or taken. Data shorter than before, and data of another format than before.
-- U42. Only the new part passed instead of all the data, against the rule of the page: the status.
-- U43. The partial image: its size, the rows received, and the value of the rows not received, for a
-  baseline JPEG, a PNG and an interlaced PNG cut at half. Whether an image made before an update
-  changes after it.
-- U44. An update on a source made from data, not incremental: no effect, a change, or the end of the
-  process.
-- U45. The hint and the other options of U10 given to the incremental source.
+### Properties
 
-An index, number or type outside the documented range may end the process. Each such input gets a
-probe of its own, so that one that stops does not hide the others. Of such an end only the
-precondition and the probes that bound it are recorded here.
+- U13. `properties_png` and `properties_jpeg_conflicting_density` have
+  FileSize alone in the container; sequence and GIF/WebP container records
+  also have their format dictionary. The `*_extra` records give the
+  trailing-byte cases. `incremental_empty` gives nil container.
+- U14. The `properties_png` and its gray, gray_alpha, rgba, rgb16,
+  mono, palette, palette_transparency and interlaced variants give whole
+  dictionaries. RGB8 has Depth 8 and no HasAlpha or IsIndexed;
+  palette_transparency has Depth 8, ColorModel RGB and HasAlpha true.
+- U15. The `properties_png_{gama,chrm,srgb,text,itxt,phys,orientation}_*`
+  and palette transparency records give the exact metadata dictionaries.
+  `properties_png_phys_70` gives 2000/4000 pixels per meter and 51/102 DPI
+  (rounded); `properties_png_phys_71` gives PixelAspectRatio 2 and no DPI.
+  Ordinary RGB PNG has no DPI key.
+- U16. `properties_jpeg` and the gray, progressive, cmyk, no_jfif and
+  density variants give whole dictionaries. In
+  `properties_jpeg_density_2`, JFIFVersion is [1,0,1], density 120/240
+  becomes 304.799988/609.599976 DPI and ProfileName is sRGB IEC61966-2.1.
+- U17. The `properties_jpeg_orientation_0` through `_9` records give
+  orientation metadata; e.g. 9 becomes 1 both at top level and in TIFF
+  while dimensions stay 48 × 32. `properties_jpeg_conflicting_density`
+  uses TIFF DPI 144/96 rather than JFIF 72/72, preserving both nested
+  dictionaries. `properties_jpeg_conflicting_dimensions` retains Exif
+  99 × 77 but uses the real 48 × 32 at top level.
+- U18. `properties_gif_offset_frame` gives canvas dimensions 48 × 32
+  for all frames, Depth 8, RGB, HasAlpha true only on the later frames.
+  The container has HasGlobalColorMap true and no ImageColorMap.
+  `properties_gif_local_color_map` gives HasGlobalColorMap false,
+  RGB Depth 8 and no frame GIF dictionary.
+- U19. `properties_webp`, `properties_webp_lossy`,
+  `properties_webp_translucent` and `properties_webp_offset_frame`
+  give whole dictionaries. The offset frames all report canvas dimensions
+  48 × 32 and have per-frame delay dictionaries.
+- U20. `properties_gif_sequence_10` and `properties_gif_sequence_20`
+  distinguish the short-delay replacement (0.01 becomes 0.1, 0.02 stays
+  0.02); the WebP sequence probes likewise replace 0.01 by 0.1 and preserve 0.02. APNG replaces
+  0, 0.01, 0.02 and 0.049 by 0.05 (`properties_png_sequence_0`,
+  `_10`, `_20`, `_49`), preserving the unclamped time. Thus the
+  documented GIF/WebP minimum of 0.1 is a replacement for short delays,
+  rather than a lower bound on all delays.
+- U21. `sequence_loop_gif_{zero,one,three}` give 0, 2, 4;
+  `gif_no_loop_extension` gives 1. The APNG and WebP loop series record
+  the stored number. The loop count is in the container format dictionary.
+- U22. The GIF and WebP offset-frame goldens show container CanvasPixelWidth,
+  CanvasPixelHeight and FrameInfo, with DelayTime and UnclampedDelayTime
+  in each frame-info entry. `properties_png_sequence_10` shows APNG
+  FrameInfo with DelayTime alone; the individual image dictionary holds
+  both times.
+
+### Images
+
+- U24. The `decode_*` goldens retain per-format layout and both pixel
+  representations. `decode_png_gray` gives 8-bit gray, 8 bits per pixel
+  and kCGColorSpaceGenericGrayGamma2_2; `decode_png_rgb16` gives 16-bit
+  samples, 48 bits per pixel and kCGColorSpaceSRGB.
+- U25. `decode_png_translucent` gives premultiplied provider samples
+  (20,90,45,128) for the green quadrant; `decode_webp_translucent` gives
+  straight samples (40,180,90,128). Both have zero provider bytes at the
+  transparent sample and the same drawn samples.
+- U26. `later_frame_{gif,png,webp}` and the `frame_composition_*` records
+  capture canvas-size composites. The GIF and APNG background and previous
+  disposal probes and WebP background probe sample the middle patch after
+  disposal, the last patch and the outside. In the last-provider records,
+  background disposal clears both middle-patch samples to transparent zero
+  in GIF, APNG and WebP; previous disposal in GIF and APNG restores
+  (40,180,90,255) and (230,170,35,255) from the first frame. APNG source blend preserves the
+  translucent patch (20,110,50,128); over blend gives opaque colors
+  (40,200,95,255) and (134,195,67,255) at the corresponding samples
+  (`frame_composition_png_source`, `frame_composition_png_over`).
+  WebP source and over have their own golden samples. These probes ask for
+  the last frame first and then the middle frame.
+- U27. `apng_default_excluded` returns count 2, with the first animation
+  frame (105,40,190) at index zero.
+- U28. The `option_kCGImageSourceShould*` and `float_{rgb16,sixteen}_*`
+  goldens record layout and samples with both boolean values. For example
+  `float_rgb16_true` retains 16-bit RGB and the 48-bit layout.
+- U29. The `subsample_*` records give sizes and pixels for every listed
+  factor. GIF and WebP at factor 2 retain 48 × 32. JPEG and PNG at factor
+  3 yield 24 × 16; their odd-dimension factor-4 probes both yield 11 × 7.
+- U30. `decode_jpeg_orientation_6` records the untransformed image
+  dimensions and stored quadrant order.
+- U31. `source_identity` records sameImage=true.
+- U32. `png_middle` returns the full 48 × 32 with missing provider rows
+  zeroed and drawn as opaque black. `jpeg_middle`, `gif_middle` and
+  `webp_middle` have no image for their particular cuts.
+
+### Thumbnails
+
+- U33. The `thumbnail_{png,jpeg,gif,webp}_{none,disabled,absent,always}`
+  records cover the four settings. In particular all four `_none`
+  probes return a full-size 48 × 32 thumbnail, even without an embedded
+  thumbnail or a make option.
+- U34. The `thumbnail_jpeg_embedded_*` family uses a red 48 × 32 main
+  JPEG and blue 20 × 12 Exif thumbnail. The nil-options golden returns
+  the red main picture at 48 × 32. With max 10 it returns red at 10 × 7;
+  with max 30 both if-absent and always return red at 30 × 20.
+  With both make options false, the thumbnail is full size without a
+  maximum but nil at maxima 10 and 30. These results demonstrate main-image
+  decoding for this fixture. Whether ImageIO recognizes its embedded JPEG
+  as a thumbnail needs independent confirmation before treating this as a
+  general precedence rule.
+- U35. `thumbnail_limit_*` gives 1 × 1 for limit 1, 7 × 5 for 7,
+  12 × 8 for 12.5, and full 48 × 32 for 0, -1 and 64.
+- U36. `thumbnail_orientation_1_false` through `_8_true` record all
+  eight orientations with transforming enabled and disabled. For 6 the
+  false case is 32 × 21 with stored quadrant order, true is 21 × 32
+  with the lower-left quadrant first and upper-left second.
+- U37. The thumbnail goldens include layout and drawn samples; e.g.
+  `thumbnail_png_none` has 32 bits per pixel, alpha/bitmap info 6
+  and provider bytes [255,210,35,70] versus the full image's
+  [210,35,70,255]. `later_thumbnail_{gif,png,webp}` record later frames.
+
+### Incremental sources
+
+- U38. `incremental_empty` gives nil type, count 0, status -4,
+  index status -5, nil container and no image.
+- U39. The complete prefix observations are in
+  `incremental_{png,jpeg,gif,webp,jpeg_progressive,gif_two_frame}_{fresh,growing}`,
+  each with a `lengths` array of length, type, count, source status,
+  index status, index-zero properties-present and image-present. For instance the
+  fresh PNG changes from nil type at 9 bytes to public.png at 10, with
+  count 1 and both statuses -1. Use the whole records to compare fresh and
+  growing transitions.
+- U40. All four `incremental_*_final` goldens change source status -1
+  to 0 on finalizing the whole file.
+- U41. All four `incremental_*_cut_final` records have both statuses 0
+  for the tested cut, even with count zero in GIF and WebP. The
+  `incremental_*_after_final` records test shorter updates after final;
+  for example PNG remains complete with count 1. The separate
+  `incremental_*_shorter` records test shorter updates before final.
+- U42. The `incremental_*_suffix` probes record the result of passing only
+  the new bytes. For WebP the type becomes nil, count 0, statuses -4/-3.
+- U43. `partial_retained_png` and `partial_retained_jpeg` return full
+  dimensions, with transparent zero samples in the missing region.
+  The PNG's retained partial image gains the missing colors after update,
+  while preserving its original layout. `partial_retained_interlaced`
+  already returns the four sampled quadrant colors before the last update;
+  its partial layout carries alpha info 3.
+- U44. `update_nonincremental_*` records type, count and statuses after
+  an update to an ordinary source. PNG remains complete with count 1,
+  and the call returns.
+
+## Unspecified: remaining inputs to confirm with probes
+
+- U15. PNG tRNS for grayscale and RGB without a palette: whole properties
+  and samples.
+- U20. APNG delay denominator zero: per-frame and container delay values.
+- U23. Cache, float and subsample options: the whole property dictionaries
+  at creation and copy time, including whether subsampling alters dimensions.
+- U26. Compare last-first and sequential requests on the same animation
+  bytes, sampling the same patches and recording the layout of each frame.
+- U34. Confirm the Exif thumbnail is recognized (for example by recording
+  the thumbnail metadata, or using independently encoded Exif thumbnail data);
+  compare its pixels and size against the main image under the four make
+  settings and limits smaller and larger than the embedded size.
+- U35. Non-numeric, NaN and infinite maximum size, and extreme aspect ratios
+  whose scaled short side is below one, with dimensions or nil recorded.
+- U36. PNG unequal pHYs with transform true/false, and orientation transform
+  absent on a rotated JPEG, recording dimensions and quadrants.
+- U41. Incremental replacement with a different format before and after
+  finalization, recording type, count, both statuses, properties and image.
+- U45. Incremental creation with correct/wrong/unknown/empty or numeric hint,
+  and empty/unknown-key options, before and after feeding data, with type,
+  count, both statuses, properties and image presence recorded.
 
 ## Not probed
 
@@ -346,17 +426,14 @@ APNG and WebP patches distinguish source and over blending. Odd JPEG and PNG dim
 exercise subsampling rounding at factors 2, 4 and 8. Progressive JPEG and two-frame GIF
 prefix probes cover every length, fresh and growing. The partial PNG cuts include complete
 scanlines (all even rows for Adam7), and the JPEG cut is inside the entropy scan after
-received bands. These additions await oracle observations; the remaining incremental
-update permutations still need coverage.
-
-## Oracle results
-
-Pending. No probe of this area has run, and UIKit-only visibility (U1) has not been observed.
+received bands. The committed goldens record these additions. The remaining incremental
+permutations are listed under Unspecified.
 
 ## Target implementation
 
-`Sources/UIKit/UIKit.swift` will re-export ImageIO if U1 establishes that
-visibility on the simulator.
+This baseline records simulator behavior for the future implementation.
+U1 establishes that UIKit must expose ImageIO declarations, including
+CGImageSource, through a UIKit-only import.
 `UIKitImportTests.testImportImageIOResolvesOnTarget` passed with the target
-frameworks built by `make build`. It verifies the explicit import; the
-UIKit-only visibility of a public ImageIO declaration awaits U1.
+frameworks built by `make build` during spec preparation and verifies the
+explicit import. The UIKit-only target behavior is for the implementation item.
