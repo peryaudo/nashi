@@ -190,7 +190,7 @@ private enum CombineFuzzGenerator {
                 }
             }
             if original.filter({ kind($0) == "operator" }).count == 1 &&
-                ops.filter({ kind($0) == "operator" }).count == 1 {
+                ops.filter({ kind($0) == "operator" }).count == 1 && random.chance(boundary ? 25 : 65) {
                 ops = variantCase(original, boundary: boundary, &random)
             }
         }

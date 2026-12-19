@@ -210,9 +210,12 @@ explicit subscribe. These cases generate no requests of zero: `Just` and `Future
 that demand (Sink.md and Future.md, "Ended the process"). Other source/chain combinations are
 left to later expansion.
 
-Cases whose chain contains exactly one operator both before and after any boundary mutation select a variant operator over a
-passthrough subject, either integer-valued or text-valued with the second failure type. They retain the original demand setup and main-source events. Their boundary
-cases explicitly attach the subscriber. They generate positive requests only, and `outputIn`
+A random 65% share of valid cases and 25% share of boundary cases whose chain contains exactly
+one operator both before and after any boundary mutation select a variant operator over a
+passthrough subject, either integer-valued or text-valued with the second failure type. The
+remaining share keeps its original operator, source, demand, events and boundary mutations.
+Variant cases retain the original demand setup and main-source events. Their boundary cases
+explicitly attach the subscriber. They generate positive requests only, and `outputIn`
 uses ordered nonnegative bounds (SequenceOperators.md, "Ended the process").
 
 For other chains, a boundary case is a valid one with one or two of these put in: a count of zero; a huge value
@@ -480,12 +483,15 @@ before the `flatMap` that hands every element on, with the rest as in s83169.
 requires: the same cases both times, a case that depends on its seed alone, exactly one boundary
 case in five, every valid case within the bounds above and every boundary case beyond them, no
 case that breaks an exclusion rule, and every setup operation, source and subscriber kind, operator name and event of the
-case-format tables in some case of seeds 0 to 999. Three supplementary ranges of 1000 seeds each
+case-format tables in some case of seeds 0 to 999. Seven supplementary ranges of 1000 seeds each
 also check classification, exclusions, interpreter outcomes, independent subscriber demand and
 cancellation, delayed attachment, each connection ordering for both explicit connectable publishers,
 and each new combining arity. They also require text sends and failures from the text source,
 empty and nonempty output ranges, and presence and absence of `throwOn` for each new throwing
-operator and encoder. The seven standalone source variants remain required in seeds 0 to 999.
+operator and encoder. Across the eight ranges, each original operator must also occur alone in a
+valid case over an integer subject with a recording subscriber. Both subject kinds must have
+single-operator cases with limited initial demand, and each boundary mutation must occur in a
+single-operator case. The seven standalone source variants remain required in seeds 0 to 999.
 It requires what the bounds leave open to be there: a least share of the valid cases with
 an event after a cancel, with one after the end of the upstream (and a send, a request, and the
 other of the two among them), with either as the last event, and with neither; and some case

@@ -13,12 +13,15 @@ INT_MIN = -2 ** 63
 SMALL = 20
 HUGE_VALUES = (INT_MAX, INT_MIN, 2 ** 62, -(2 ** 62), 2 ** 53, INT_MAX - 1)
 SEEDS = 1000
-EXTRA_RANGES = (1000, 2000, 3000)
-OPERATORS = (
+EXTRA_RANGES = (1000, 2000, 3000, 4000, 5000, 6000, 7000)
+SINGLE_OPERATORS = (
     "map", "scale", "filter", "compactMap", "tryMap", "removeDuplicates", "dropFirst", "dropWhile", "prefix", "prefixWhile",
     "first", "firstWhere", "last", "lastWhere", "outputAt", "count", "min", "max", "reduce", "scan", "replaceEmpty",
     "replaceError", "catch", "append", "prepend", "collect", "flatMap", "buffer", "retry", "allSatisfy", "contains", "merge",
-    "zip", "combineLatest", "share", "multicast", "makeConnectable", "autoconnect", "switchToLatest",
+    "zip", "combineLatest",
+)
+OPERATORS = SINGLE_OPERATORS + (
+    "share", "multicast", "makeConnectable", "autoconnect", "switchToLatest",
     "appendPublisher", "prependPublisher", "dropUntilOutput", "prefixUntilOutput",
     "stringMap", "mapError", "setFailureType", "tryCatch", "replaceNil", "ignoreOutput", "removeDuplicatesBy",
     "tryRemoveDuplicates", "tryFilter", "tryCompactMap", "tryDropWhile", "tryPrefixWhile", "tryFirstWhere",
@@ -864,6 +867,8 @@ def verify(answers):
         for name in sorted(seen - expected):
             problems.append("the generator made %s %s, which README.md does not list" % (label, name))
     expanded = list(generated)
+    expanded_valid = list(valid)
+    expanded_boundaries = list(boundaries)
     if len(extra) != len(EXTRA_RANGES):
         problems.append("missing supplementary generator ranges")
     for start, (batch, records) in zip(EXTRA_RANGES, extra):
@@ -877,6 +882,34 @@ def verify(answers):
                 problems.append("wrong boundary classification of seed %d" % seed)
             problems += ["the case %s breaks an exclusion rule: %s" % (case["id"], rule) for rule in excluded(case)]
             expanded.append(case["ops"])
+            if case["class"] == "valid":
+                expanded_valid.append(case["ops"])
+            else:
+                expanded_boundaries.append(case["ops"])
+    def single_subject_operator(ops):
+        chain = [item["name"] for item in ops if item["op"] == "operator"]
+        if len(chain) != 1 or chain[0] not in SINGLE_OPERATORS:
+            return None
+        if any(item["op"] == "subscriber" or
+               (item["op"] == "source" and item["kind"] not in ("passthrough", "current")) for item in ops):
+            return None
+        return chain[0]
+
+    singles = [ops for ops in expanded_valid if single_subject_operator(ops)]
+    for missing in sorted(set(SINGLE_OPERATORS) - {single_subject_operator(ops) for ops in singles}):
+        problems.append("no valid case holds " + missing + " alone over an integer subject with the recording subscriber")
+    for source in ("passthrough", "current"):
+        if not any(next((item["kind"] for item in ops if item["op"] == "source"), "passthrough") == source
+                   and any(item["op"] == "demand" and "initial" in item for item in ops) for ops in singles):
+            problems.append("no valid single-operator case over " + source + " has limited initial demand")
+    single_boundaries = [ops for ops in expanded_boundaries if single_subject_operator(ops)]
+    # X8 requires another operator before a zero-count flatMap, so the individual
+    # zero-count operator requirements above apply to the full boundary population.
+    for what in ("an operator count of zero", "a huge value", "a huge operator count", "an empty array",
+                 "no initial demand", "two subscribe events", "an event before a subscribe", "a request of zero",
+                 "a second end of the upstream", "a second cancel"):
+        if not any(COVERED[what](ops) for ops in single_boundaries):
+            problems.append("no single-operator boundary case holds " + what)
     variant_requirements = {
         "a text source with text sends": lambda ops: any(item.get("kind") == "text" for item in ops)
         and any(item["op"] == "send" and "text" in item for item in ops),
