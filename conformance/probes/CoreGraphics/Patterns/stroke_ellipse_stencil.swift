@@ -25,7 +25,7 @@ func probe_CoreGraphics_Patterns_stroke_ellipse_stencil(_ r: Recorder) {
         context.setStrokePattern(pattern, colorComponents: components)
         context.setLineWidth(24)
         context.strokeEllipse(in: CGRect(x: 16, y: 16, width: 32, height: 32))
-        let points: [(Int, Int)] = [(4, 4), (20, 20), (28, 28), (36, 36), (44, 44), (56, 56)]
+        let points: [(Int, Int)] = [(4, 4), (20, 20), (30, 30), (36, 36), (44, 44), (58, 58), (12, 28), (52, 28)]
         let samples = points.map { x, y in
             let offset = ((height - 1 - y) * width + x) * 4
             return (0..<4).map { Double(buffer[offset + $0]) / 255 }

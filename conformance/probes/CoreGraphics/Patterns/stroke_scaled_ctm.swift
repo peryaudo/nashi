@@ -33,7 +33,7 @@ func probe_CoreGraphics_Patterns_stroke_scaled_ctm(_ r: Recorder) {
         context.move(to: CGPoint(x: 8, y: 0))
         context.addLine(to: CGPoint(x: 8, y: 64))
         context.strokePath()
-        let points: [(Int, Int)] = [(4, 4), (8, 4), (12, 4), (20, 4), (24, 4), (36, 4)]
+        let points: [(Int, Int)] = [(2, 4), (10, 4), (12, 4), (20, 4), (26, 4), (36, 4)]
         let samples = points.map { x, y in
             let offset = ((height - 1 - y) * width + x) * 4
             return (0..<4).map { Double(buffer[offset + $0]) / 255 }

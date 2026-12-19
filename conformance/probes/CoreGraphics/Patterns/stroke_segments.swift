@@ -30,7 +30,7 @@ func probe_CoreGraphics_Patterns_stroke_segments(_ r: Recorder) {
         context.setStrokePattern(pattern, colorComponents: components)
         context.setLineWidth(24)
         context.strokeLineSegments(between: [CGPoint(x: 0, y: 16), CGPoint(x: 64, y: 16)])
-        let points: [(Int, Int)] = [(4, 8), (12, 8), (4, 20), (12, 20), (36, 36)]
+        let points: [(Int, Int)] = [(4, 10), (12, 10), (4, 20), (12, 20), (36, 36)]
         let samples = points.map { x, y in
             let offset = ((height - 1 - y) * width + x) * 4
             return (0..<4).map { Double(buffer[offset + $0]) / 255 }

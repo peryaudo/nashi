@@ -188,13 +188,25 @@ Each is "Unspecified: confirm with a probe". The candidate answers are listed wh
 
 In a context of 240×24 with each of the three tilings. Marks are 5 to 5.2 pixels wide.
 
-- U14. Bounds (0, 0, 10.4, 24), `xStep` 10.4, `yStep` 24, a mark at x 2 to 7. For n = 0 to 20 sample the pixels that
-  hold x = 10.4n + 4.5 and x = 10.4n + 9.7 on row y = 12.5. Ideal spacing paints all the first and
-  leaves all the second clear. A step rounded to 10 or 11 pixels in every cell drifts by 8 or 12 pixels until
-  n = 20 and disagrees on the way. D10 to D12 allow one pixel, which these samples do not resolve.
+- U14. Bounds (0, 0, 10.4, 24), `xStep` 10.4, `yStep` 24, a mark at x 0 to 5. Fill the entire
+  bitmap. For n = 0 to 20, sample the pixels containing x = 10.4n + 2.6 and 10.4n + 7.8
+  with `noDistortion`, and the centers x = 11n + 2.5 and 11n + 8.5 with the two constant-spacing
+  modes, at y = 12.5. For the constant-spacing modes also sample x = 106.5 and 112.5, where
+  the ideal and 11-pixel lattices predict opposite interior values.
 - U15. The same device geometry from a matrix: bounds (0, 0, 8, 24), steps 8 and 24, matrix scale
-  (1.3, 1), a mark at x 2 to 6. Sample the pixels that hold 10.4n + 5.2 and 10.4n + 10.4, n = 0 to 20.
+  (1.3, 1), a mark at x 0 to 4. Use the same sample positions as U14.
 - U16. The same as U14 along y, in a context of 24×240.
+
+  Prior oracle observations (`fractional_x_*`, `fractional_y_*`, `fractional_matrix_*` public
+  goldens, before the sampling repair): the no-distortion mode painted the ideal mark samples and
+  left the gap samples clear in the painted region. Both constant-spacing modes had mark/gap
+  inversions by cell 7 and fractional alpha at intervening samples. The observations are consistent
+  with an 11-device-pixel repeat in both directions and for the scaled matrix, rather than 10.4.
+  The previous fill stopped at coordinate 128, so the repeat beyond that point is unverified.
+  The revised marks start at the leading cell edge to leave interior gap samples away from both
+  cell and mark boundaries. The revised oracle run must confirm the inferred repeat over the full
+  bitmap and the discriminating samples.
+
 - U17. The standard cell at whole pixels with each of the three tilings: whether all samples agree.
 
 ### The pattern matrix
@@ -261,13 +273,15 @@ s = 0: A, B; s = 8: B, A. Where s can also be 4 or 16, the points named tell the
 
 ### The state inside the callback
 
-- U37. D6, one probe each. Before the fill the context has: fill color B; `setAlpha(0.5)`; a line width of 6; a
+- U37. D6, one probe each. Before painting the context has: fill color B (paint the pattern through the stroke so B remains current); `setAlpha(0.5)`; a line width of 6; a
   clip; blend mode `copy`. The callback of a colored pattern draws without setting the attribute in question. Record whether
   its default fill is opaque black, and whether the other attributes are those of a new context. For alpha, tell
   an inherited value from the effect of U34 by sampling one quarter drawn after the callback itself called `setAlpha(1)`.
 - U38. What the callback changes and does not restore (CTM translation, clip, fill color, an unfinished path) is not
-  seen by the next cell or by the context afterwards: sample three cells, then record the context's `ctm` and
-  the color of a solid-state fill done after `restoreGState()`.
+  seen by the next cell or by the context afterwards: stroke with a pattern while a solid fill is current.
+  Each cell draws its first mark before setting a color and leaves a rectangular path. Sample three
+  cells, record the context's `ctm` and `isPathEmpty`, and fill a separate region with the current
+  solid fill without resetting it or restoring graphics state.
 - U39. `info` in the callback is the pointer given; with nil it is nil. The callback has been called
   after a fill that covers pixels. Whether it is called for a fill with an empty rectangle is recorded separately.
 - U40. An uncolored callback that sets a fill color all the same (D15): the given color, the callback's color, or neither.

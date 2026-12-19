@@ -25,7 +25,7 @@ func probe_CoreGraphics_Patterns_stroke_rectangle_stencil(_ r: Recorder) {
         context.setStrokePattern(pattern, colorComponents: components)
         context.setLineWidth(24)
         context.stroke(CGRect(x: 16, y: 16, width: 32, height: 32))
-        let points: [(Int, Int)] = [(8, 8), (20, 20), (28, 28), (36, 36), (44, 44), (56, 56)]
+        let points: [(Int, Int)] = [(2, 12), (12, 12), (20, 20), (30, 30), (34, 34), (52, 52), (62, 52)]
         let samples = points.map { x, y in
             let offset = ((height - 1 - y) * width + x) * 4
             return (0..<4).map { Double(buffer[offset + $0]) / 255 }

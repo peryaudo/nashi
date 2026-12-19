@@ -22,10 +22,13 @@ func probe_CoreGraphics_Patterns_callback_state_fill(_ r: Recorder) {
                                 space: CGColorSpaceCreateDeviceRGB(),
                                 bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue)!
         context.setFillColor(red: 0.1, green: 0.7, blue: 0.3, alpha: 1)
-        context.setFillColorSpace(space)
-        context.setFillPattern(pattern, colorComponents: components)
-        context.fill(CGRect(x: -128, y: -128, width: 256, height: 256))
-        let points: [(Int, Int)] = [(4, 4), (12, 4), (4, 12), (12, 12), (36, 36), (44, 36), (36, 44), (44, 44), (52, 20), (60, 20), (52, 28), (60, 28)]
+        context.setStrokeColorSpace(space)
+        context.setStrokePattern(pattern, colorComponents: components)
+        context.setLineWidth(24)
+        context.move(to: CGPoint(x: 0, y: 16))
+        context.addLine(to: CGPoint(x: 64, y: 16))
+        context.strokePath()
+        let points: [(Int, Int)] = [(4, 12), (12, 12), (4, 20), (12, 20), (36, 20), (52, 20), (4, 36)]
         let samples = points.map { x, y in
             let offset = ((height - 1 - y) * width + x) * 4
             return (0..<4).map { Double(buffer[offset + $0]) / 255 }

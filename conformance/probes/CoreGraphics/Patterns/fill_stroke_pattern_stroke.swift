@@ -34,7 +34,7 @@ func probe_CoreGraphics_Patterns_fill_stroke_pattern_stroke(_ r: Recorder) {
         context.setLineWidth(16)
         context.addRect(CGRect(x: 12, y: 12, width: 40, height: 40))
         context.drawPath(using: .fillStroke)
-        let points: [(Int, Int)] = [(8, 8), (20, 20), (28, 28), (36, 36), (44, 44), (56, 56)]
+        let points: [(Int, Int)] = [(2, 12), (12, 6), (12, 12), (6, 12), (26, 26), (36, 36), (50, 50), (62, 62)]
         let samples = points.map { x, y in
             let offset = ((height - 1 - y) * width + x) * 4
             return (0..<4).map { Double(buffer[offset + $0]) / 255 }

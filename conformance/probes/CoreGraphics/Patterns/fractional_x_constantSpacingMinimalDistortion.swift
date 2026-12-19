@@ -7,7 +7,7 @@ import ProbeKit
 func probe_CoreGraphics_Patterns_fractional_x_constantSpacingMinimalDistortion(_ r: Recorder) {
     var callbacks = CGPatternCallbacks(version: 0, drawPattern: { _, c in
         c.setFillColor(red: 0.9, green: 0.2, blue: 0.1, alpha: 1)
-        c.fill(CGRect(x: 2, y: 0, width: 5, height: 24))
+        c.fill(CGRect(x: 0, y: 0, width: 5, height: 24))
     }, releaseInfo: nil)
     let candidate = CGPattern(info: nil, bounds: CGRect(x: 0, y: 0, width: 10.4, height: 24), matrix: .identity, xStep: 10.4, yStep: 24, tiling: .constantSpacingMinimalDistortion, isColored: true, callbacks: &callbacks)
     r.record("created", candidate != nil)
@@ -24,12 +24,12 @@ func probe_CoreGraphics_Patterns_fractional_x_constantSpacingMinimalDistortion(_
                                 bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue)!
         context.setFillColorSpace(space)
         context.setFillPattern(pattern, colorComponents: components)
-        context.fill(CGRect(x: -128, y: -128, width: 256, height: 256))
+        context.fill(CGRect(x: 0, y: 0, width: width, height: height))
         let points: [(Int, Int)] = (0...20).flatMap { n -> [(Int, Int)] in
-        let a = Int(10.4 * Double(n) + 4.5)
-        let b = Int(10.4 * Double(n) + 9.7)
-        return [(a, 12), (b, 12)]
-    }
+            let a = 11 * n + 2
+            let b = 11 * n + 8
+            return [(a, 12), (b, 12)]
+        } + [(106, 12), (112, 12)]
         let samples = points.map { x, y in
             let offset = ((height - 1 - y) * width + x) * 4
             return (0..<4).map { Double(buffer[offset + $0]) / 255 }

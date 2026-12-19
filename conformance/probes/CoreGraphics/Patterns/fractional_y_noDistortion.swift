@@ -7,7 +7,7 @@ import ProbeKit
 func probe_CoreGraphics_Patterns_fractional_y_noDistortion(_ r: Recorder) {
     var callbacks = CGPatternCallbacks(version: 0, drawPattern: { _, c in
         c.setFillColor(red: 0.9, green: 0.2, blue: 0.1, alpha: 1)
-        c.fill(CGRect(x: 0, y: 2, width: 24, height: 5))
+        c.fill(CGRect(x: 0, y: 0, width: 24, height: 5))
     }, releaseInfo: nil)
     let candidate = CGPattern(info: nil, bounds: CGRect(x: 0, y: 0, width: 24, height: 10.4), matrix: .identity, xStep: 24, yStep: 10.4, tiling: .noDistortion, isColored: true, callbacks: &callbacks)
     r.record("created", candidate != nil)
@@ -24,12 +24,12 @@ func probe_CoreGraphics_Patterns_fractional_y_noDistortion(_ r: Recorder) {
                                 bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue)!
         context.setFillColorSpace(space)
         context.setFillPattern(pattern, colorComponents: components)
-        context.fill(CGRect(x: -128, y: -128, width: 256, height: 256))
+        context.fill(CGRect(x: 0, y: 0, width: width, height: height))
         let points: [(Int, Int)] = (0...20).flatMap { n -> [(Int, Int)] in
-        let a = Int(10.4 * Double(n) + 4.5)
-        let b = Int(10.4 * Double(n) + 9.7)
-        return [(12, a), (12, b)]
-    }
+            let a = Int(10.4 * Double(n) + 2.6)
+            let b = Int(10.4 * Double(n) + 7.8)
+            return [(12, a), (12, b)]
+        }
         let samples = points.map { x, y in
             let offset = ((height - 1 - y) * width + x) * 4
             return (0..<4).map { Double(buffer[offset + $0]) / 255 }

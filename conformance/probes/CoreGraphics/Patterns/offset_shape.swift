@@ -29,7 +29,7 @@ func probe_CoreGraphics_Patterns_offset_shape(_ r: Recorder) {
         context.setFillColorSpace(space)
         context.setFillPattern(pattern, colorComponents: components)
         context.fill(CGRect(x: 20, y: 20, width: 40, height: 40))
-        let points: [(Int, Int)] = [(4, 4), (24, 24), (28, 28), (36, 36), (44, 36), (52, 52), (56, 56)]
+        let points: [(Int, Int)] = [(4, 4), (26, 26), (28, 28), (36, 36), (44, 36), (52, 52), (54, 54)]
         let samples = points.map { x, y in
             let offset = ((height - 1 - y) * width + x) * 4
             return (0..<4).map { Double(buffer[offset + $0]) / 255 }
