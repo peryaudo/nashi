@@ -1,0 +1,13 @@
+{
+  "probe": "UserNotifications/FirstAppInventory/compile_ownership_type_UNAuthorizationOptions",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "53f4faf8b2d0148d1429fc4a41bafd15cadc28c82c782b0e1654dc5645946c9a"
+}

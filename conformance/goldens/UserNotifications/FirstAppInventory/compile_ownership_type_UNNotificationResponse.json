@@ -1,0 +1,13 @@
+{
+  "probe": "UserNotifications/FirstAppInventory/compile_ownership_type_UNNotificationResponse",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "06607f50a150cd7456efbf7f6bf2dcb41ce8aedc07eecda8cf794421075e67e2"
+}
