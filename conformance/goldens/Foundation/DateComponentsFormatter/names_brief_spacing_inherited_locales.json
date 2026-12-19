@@ -1,0 +1,153 @@
+{
+  "probe": "Foundation/DateComponentsFormatter/names_brief_spacing_inherited_locales",
+  "records": [
+    {
+      "key": "counts",
+      "kind": "value",
+      "value": [0, 1, 2, 3, 11, 100, 1000000]
+    },
+    {
+      "key": "es_AU/year/brief",
+      "kind": "value",
+      "value": ["0 a", "1 a", "2 a", "3 a", "11 a", "100 a", "504,712 a"]
+    },
+    {
+      "key": "es_AU/year/short",
+      "kind": "value",
+      "value": ["0 a", "1 a", "2 a", "3 a", "11 a", "100 a", "504,712 a"]
+    },
+    {
+      "key": "es_AU/month/brief",
+      "kind": "value",
+      "value": ["0 m.", "1 m.", "2 m.", "3 m.", "11 m.", "100 m.", "1,000,000 m."]
+    },
+    {
+      "key": "es_AU/month/short",
+      "kind": "value",
+      "value": ["0 m.", "1 m.", "2 m.", "3 m.", "11 m.", "100 m.", "1,000,000 m."]
+    },
+    {
+      "key": "es_AU/weekOfMonth/brief",
+      "kind": "value",
+      "value": ["0 sem.", "1 sem.", "2 sem.", "3 sem.", "11 sem.", "100 sem.", "1,000,000 sem."]
+    },
+    {
+      "key": "es_AU/weekOfMonth/short",
+      "kind": "value",
+      "value": ["0 sem.", "1 sem.", "2 sem.", "3 sem.", "11 sem.", "100 sem.", "1,000,000 sem."]
+    },
+    {
+      "key": "es_AU/day/brief",
+      "kind": "value",
+      "value": ["0 d", "1 d", "2 d", "3 d", "11 d", "100 d", "1,000,000 d"]
+    },
+    {
+      "key": "es_AU/day/short",
+      "kind": "value",
+      "value": ["0 d", "1 d", "2 d", "3 d", "11 d", "100 d", "1,000,000 d"]
+    },
+    {
+      "key": "es_AU/hour/brief",
+      "kind": "value",
+      "value": ["0 h", "1 h", "2 h", "3 h", "11 h", "100 h", "1,000,000 h"]
+    },
+    {
+      "key": "es_AU/hour/short",
+      "kind": "value",
+      "value": ["0 h", "1 h", "2 h", "3 h", "11 h", "100 h", "1,000,000 h"]
+    },
+    {
+      "key": "es_AU/minute/brief",
+      "kind": "value",
+      "value": ["0 min", "1 min", "2 min", "3 min", "11 min", "100 min", "1,000,000 min"]
+    },
+    {
+      "key": "es_AU/minute/short",
+      "kind": "value",
+      "value": ["0 min", "1 min", "2 min", "3 min", "11 min", "100 min", "1,000,000 min"]
+    },
+    {
+      "key": "es_AU/second/brief",
+      "kind": "value",
+      "value": ["0 s", "1 s", "2 s", "3 s", "11 s", "100 s", "1,000,000 s"]
+    },
+    {
+      "key": "es_AU/second/short",
+      "kind": "value",
+      "value": ["0 s", "1 s", "2 s", "3 s", "11 s", "100 s", "1,000,000 s"]
+    },
+    {
+      "key": "en_Latn_US/year/brief",
+      "kind": "value",
+      "value": ["0yrs", "1yr", "2yrs", "3yrs", "11yrs", "100yrs", "504,712yrs"]
+    },
+    {
+      "key": "en_Latn_US/year/short",
+      "kind": "value",
+      "value": ["0 yrs", "1 yr", "2 yrs", "3 yrs", "11 yrs", "100 yrs", "504,712 yrs"]
+    },
+    {
+      "key": "en_Latn_US/month/brief",
+      "kind": "value",
+      "value": ["0mths", "1mth", "2mths", "3mths", "11mths", "100mths", "1,000,000mths"]
+    },
+    {
+      "key": "en_Latn_US/month/short",
+      "kind": "value",
+      "value": ["0 mths", "1 mth", "2 mths", "3 mths", "11 mths", "100 mths", "1,000,000 mths"]
+    },
+    {
+      "key": "en_Latn_US/weekOfMonth/brief",
+      "kind": "value",
+      "value": ["0wks", "1wk", "2wks", "3wks", "11wks", "100wks", "1,000,000wks"]
+    },
+    {
+      "key": "en_Latn_US/weekOfMonth/short",
+      "kind": "value",
+      "value": ["0 wks", "1 wk", "2 wks", "3 wks", "11 wks", "100 wks", "1,000,000 wks"]
+    },
+    {
+      "key": "en_Latn_US/day/brief",
+      "kind": "value",
+      "value": ["0days", "1day", "2days", "3days", "11days", "100days", "1,000,000days"]
+    },
+    {
+      "key": "en_Latn_US/day/short",
+      "kind": "value",
+      "value": ["0 days", "1 day", "2 days", "3 days", "11 days", "100 days", "1,000,000 days"]
+    },
+    {
+      "key": "en_Latn_US/hour/brief",
+      "kind": "value",
+      "value": ["0hr", "1hr", "2hr", "3hr", "11hr", "100hr", "1,000,000hr"]
+    },
+    {
+      "key": "en_Latn_US/hour/short",
+      "kind": "value",
+      "value": ["0 hr", "1 hr", "2 hr", "3 hr", "11 hr", "100 hr", "1,000,000 hr"]
+    },
+    {
+      "key": "en_Latn_US/minute/brief",
+      "kind": "value",
+      "value": ["0min", "1min", "2min", "3min", "11min", "100min", "1,000,000min"]
+    },
+    {
+      "key": "en_Latn_US/minute/short",
+      "kind": "value",
+      "value": ["0 min", "1 min", "2 min", "3 min", "11 min", "100 min", "1,000,000 min"]
+    },
+    {
+      "key": "en_Latn_US/second/brief",
+      "kind": "value",
+      "value": ["0sec", "1sec", "2sec", "3sec", "11sec", "100sec", "1,000,000sec"]
+    },
+    {
+      "key": "en_Latn_US/second/short",
+      "kind": "value",
+      "value": ["0 sec", "1 sec", "2 sec", "3 sec", "11 sec", "100 sec", "1,000,000 sec"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4b109e37fe936c2ceaefb83e467122915a5d2fb043063ab3f573443c61a73525"
+}
