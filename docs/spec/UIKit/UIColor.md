@@ -301,7 +301,15 @@ previously recorded failures remain unchanged.
 The direct generic RGB to extended linear gray matrix and its accumulation
 rounding are investigated at the CGColor conversion entry point in
 `docs/spec/CoreGraphics/CGColor.md` U39. The new independent primary ramps
-and mixed low-intensity probes await oracle answers.
+and mixed low-intensity probes establish the direct coefficients
+0.241912841796875, 0.6736297607421875 and 0.0844573974609375. The
+direct generic RGB-to-gray path uses these coefficients rather than the
+composition via extended linear sRGB. All 168 low mixed observations
+agree with the candidate but do not distinguish accumulation order. The
+nonlinear transfer rounding still differs at several primary ramp inputs.
+The target judge now reports 177/189 public probes passing.
+The direct matrix correction makes `cgcolor_getWhite` pass, leaving twelve
+previously recorded failures.
 
 ## Additional unprobed cases
 - Hue beyond the finite multiplication range, and combinations of nonfinite

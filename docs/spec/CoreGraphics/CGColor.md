@@ -769,5 +769,26 @@ is listed in `conformance/PASSING.txt` at this point.
   and the mixed terms can distinguish separate multiplication and addition
   from fused accumulation. Both probe groups request the extended linear
   gray space accepted in U30 and record exact source and result component
-  bit patterns, numerical results and nil conversion. They await oracle
-  answers.
+  bit patterns, numerical results and nil conversion.
+
+The three U39 primary goldens record the exact direct matrix coefficients
+0.241912841796875, 0.6736297607421875 and 0.0844573974609375 at unit
+input. Each low ramp is consistent with the generic curve's linear segment
+(input divided by 16), followed by multiplication by the corresponding
+coefficient. All 168 low mixed samples agree with Float multiplication
+and either ordinary addition or fused accumulation in all six channel
+orders; therefore the probes establish the coefficients and low-region
+result but do not distinguish those accumulation orders. The target uses
+the existing green-first fused accumulation convention with the direct
+matrix, independently of the RGB-to-RGB transform.
+
+Above 1/32, a Float log2, multiplication by Float gamma 1.8, and Float
+exp2 match 239 out of the 267 primary observations including the low
+samples. Float pow and Double power candidates match fewer. Hence the
+complete nonlinear rounding remains unresolved. The selected Float
+logarithm/exponential model is the one already used for generic inverse
+encoding elsewhere in this area, with the forward gamma.
+
+The target judge reports 231/333 public probes passing, including all three
+U39 low mixed probes. The three U39 primary probes still fail their exact
+nonlinear bits. The prior aggregate passing count is preserved.

@@ -99,6 +99,19 @@ public final class CGColor: @unchecked Sendable, Hashable {
         value < 1 / 32 ? value / 16 : pow(value, 1.8)
     }
 
+    // The direct generic RGB-to-gray matrix has its own measured coefficients
+    // (spec memo U39), rather than the product of the RGB and gray matrices.
+    private static func genericRGBLuminance(_ rgb: [Double]) -> Double {
+        let channels = rgb.map { value -> Float in
+            let channel = Float(value)
+            if channel <= 1 / 32 { return channel / 16 }
+            return exp2f(log2f(channel) * Float(1.8))
+        }
+        let redGreen = (0.6736297607421875 * channels[1])
+            .addingProduct(0.241912841796875, channels[0])
+        return Double(redGreen.addingProduct(0.0844573974609375, channels[2]))
+    }
+
     private static func genericEncoded(_ value: Double) -> Double {
         let channel = Float(value)
         if channel < 1 / 512 { return Double(channel * 16) }
@@ -177,10 +190,12 @@ public final class CGColor: @unchecked Sendable, Hashable {
         }
         if sourceGray && !destinationGray {
             channels = Array(repeating: channels[0], count: 3)
-        } else if space == CGColorSpace.genericRGB {
+        } else if space == CGColorSpace.genericRGB && !destinationGray {
             channels = Self.fromGenericRGB(channels)
         }
-        if !sourceGray && destinationGray {
+        if space == CGColorSpace.genericRGB && destinationGray {
+            channels = [Self.genericRGBLuminance(input)]
+        } else if !sourceGray && destinationGray {
             let r = Float(channels[0])
             let g = Float(channels[1])
             let b = Float(channels[2])
