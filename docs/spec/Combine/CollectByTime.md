@@ -300,7 +300,7 @@ boundaries, count-triggered groups, finite and unlimited demand, completion and
 failure, cancellation, and interactions with other publishers and subscribers.
 For each strategy, two distinct publishers constructed from a single strategy value
 are subscribed at different ticks, with separate upstream and downstream logs
-and scheduler options. These additional public probes await oracle answers.
+and scheduler options.
 The manual scheduler records each scheduling operation, advances only by
 explicit ticks, and bounds the number of actions run per advance. Its stored
 actions can also be invoked directly to observe early or cancelled work.
@@ -308,9 +308,9 @@ actions can also be invoked directly to observe early or cancelled work.
 The holdout set samples the public behaviors for recurring groups, empty
 periods, boundary ordering, early actions, count grouping and timer phase,
 upstream demand and exhausted demand, completion, failure, and cancellation,
-with different scheduler intervals, values or counts. Of the public
-probes, `immediate_properties` has no golden yet, and `request_none_time` and
-`request_none_count` have none because the process ended (next section).
+with different scheduler intervals, values or counts. The two public probes
+that called `request(.none)` on live subscriptions were discarded after
+the oracle recorded crashes. The adjacent safe observations remain (next section).
 
 ## Ended the process
 
@@ -326,7 +326,9 @@ The simulator oracle reported a crash for these public calls in request
 - Calling `request(.none)` on the live downstream subscription of either
   strategy, with no prior demand, at tick 1000, interval 50, options 3, and
   count 3 for the count strategy. These are observations of zero initial
-  demand requests. The tested live subscriptions require positive demand
+  demand requests. The crash was also recorded in request
+  `001797644153130-5f164448`, after which both crashing probes were discarded.
+  The tested live subscriptions require positive demand
   when a request is made. The existing `subscription_time` and
   `subscription_count` stop before the request, and `request_twice_time`
   and `request_twice_count` start with the nearest positive demand.
