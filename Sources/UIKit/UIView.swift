@@ -16,6 +16,9 @@ open class UIView: UIResponder, @preconcurrency NSCoding {
     private let backingLayer: CALayer
     private var ownTint: UIColor?
     private var layoutPending = true
+    private var cachedSubviews: [UIView]?
+    private weak var attachedWindow: UIWindow?
+    private static var animationsEnabled = true
     // The layer owner is weak and has cleared when the parent begins teardown.
     private var releasingSuperview: Unmanaged<UIView>?
     private static let defaultTint = UIColor(red: 0, green: 136.0 / 255, blue: 1, alpha: 1)
@@ -35,18 +38,26 @@ open class UIView: UIResponder, @preconcurrency NSCoding {
 
     open class var layerClass: AnyClass { CALayer.self }
     open var layer: CALayer { backingLayer }
-    open var subviews: [UIView] { (layer.sublayers ?? []).compactMap { $0.backingView as? UIView } }
+    private var layerSubviews: [UIView] { (layer.sublayers ?? []).compactMap { $0.backingView as? UIView } }
+    open var subviews: [UIView] {
+        if let cachedSubviews { return cachedSubviews }
+        let children = layerSubviews
+        cachedSubviews = children
+        return children
+    }
     open var superview: UIView? {
         releasingSuperview?.takeUnretainedValue() ?? layer.superlayer?.backingView as? UIView
     }
     isolated deinit {
-        for child in subviews {
+        for child in layerSubviews {
             child.releasingSuperview = Unmanaged.passUnretained(self)
             willRemoveSubview(child)
             child.willMove(toSuperview: nil)
             let hadWindow = child.window != nil
             if hadWindow { child.willChangeWindow(nil) }
             child.layer.removeFromSuperlayer()
+            cachedSubviews = nil
+            child.updateWindow(nil)
             child.releasingSuperview = nil
             if hadWindow { child.didChangeWindow() }
             child.didMoveToSuperview()
@@ -113,9 +124,10 @@ open class UIView: UIResponder, @preconcurrency NSCoding {
         for child in subviews where child.ownTint == nil { child.notifyTintChange() }
     }
     open func tintColorDidChange() {}
-    open var window: UIWindow? {
-        guard let parent = superview else { return nil }
-        return parent as? UIWindow ?? parent.window
+    open var window: UIWindow? { attachedWindow }
+    private func updateWindow(_ newWindow: UIWindow?) {
+        attachedWindow = newWindow
+        for child in layerSubviews { child.updateWindow(newWindow) }
     }
     open var tag: Int = 0
     open func viewWithTag(_ tag: Int) -> UIView? {
@@ -159,7 +171,10 @@ open class UIView: UIResponder, @preconcurrency NSCoding {
         layers.removeAll { $0 === view.layer }
         layers.insert(view.layer, at: min(index, layers.count))
         layer.sublayers = layers
+        oldParent?.cachedSubviews = nil
+        cachedSubviews = nil
         if moved {
+            view.updateWindow(newWindow)
             if windowChanged { view.didChangeWindow() }
             view.didMoveToSuperview()
         }
@@ -167,7 +182,7 @@ open class UIView: UIResponder, @preconcurrency NSCoding {
         didAddSubview(view)
         if moved {
             if previousTint != view.tintColor { view.notifyTintChange() }
-            else if windowChanged {
+            else if windowChanged || view.ownTint != nil {
                 for child in view.subviews where child.ownTint == nil { child.notifyTintChange() }
             }
         }
@@ -192,16 +207,19 @@ open class UIView: UIResponder, @preconcurrency NSCoding {
     open func bringSubviewToFront(_ view: UIView) {
         guard view.superview === self else { return }
         layer.addSublayer(view.layer)
+        cachedSubviews = nil
     }
     open func sendSubviewToBack(_ view: UIView) {
         guard view.superview === self else { return }
         layer.insertSublayer(view.layer, at: 0)
+        cachedSubviews = nil
     }
     open func exchangeSubview(at index1: Int, withSubviewAt index2: Int) {
         var layers = layer.sublayers ?? []
         guard layers.indices.contains(index1), layers.indices.contains(index2) else { return }
         layers.swapAt(index1, index2)
         layer.sublayers = layers
+        cachedSubviews = nil
     }
     open func removeFromSuperview() {
         guard let parent = superview else { return }
@@ -210,6 +228,8 @@ open class UIView: UIResponder, @preconcurrency NSCoding {
         willMove(toSuperview: nil)
         if hadWindow { willChangeWindow(nil) }
         layer.removeFromSuperlayer()
+        updateWindow(nil)
+        parent.cachedSubviews = nil
         parent.setNeedsLayout()
         if hadWindow { didChangeWindow() }
         didMoveToSuperview()
@@ -307,7 +327,7 @@ open class UIView: UIResponder, @preconcurrency NSCoding {
         set { nashiUnimplemented("UIView.autoresizingMask") }
     }
     open func layoutSubviews() {}
-    open class var requiresConstraintBasedLayout: Bool { nashiUnimplemented("UIView.requiresConstraintBasedLayout") }
+    open class var requiresConstraintBasedLayout: Bool { false }
     open var translatesAutoresizingMaskIntoConstraints: Bool {
         get { nashiUnimplemented("UIView.translatesAutoresizingMaskIntoConstraints") }
         set { nashiUnimplemented("UIView.translatesAutoresizingMaskIntoConstraints") }
@@ -320,7 +340,7 @@ open class UIView: UIResponder, @preconcurrency NSCoding {
         set { nashiUnimplemented("UIView.contentScaleFactor") }
     }
     open var canBecomeFocused: Bool { nashiUnimplemented("UIView.canBecomeFocused") }
-    open class var inheritedAnimationDuration: TimeInterval { nashiUnimplemented("UIView.inheritedAnimationDuration") }
+    open class var inheritedAnimationDuration: TimeInterval { 0 }
     open var isFocused: Bool { nashiUnimplemented("UIView.isFocused") }
     open var focusGroupIdentifier: String? {
         get { nashiUnimplemented("UIView.focusGroupIdentifier") }
@@ -358,11 +378,11 @@ open class UIView: UIResponder, @preconcurrency NSCoding {
     open class func perform(_ animation: UIView.SystemAnimation, on views: [UIView], options: UIView.AnimationOptions = [], animations parallelAnimations: (() -> Void)?, completion: ((Bool) -> Void)? = nil) { nashiUnimplemented("UIView.perform(_:on:options:animations:completion:)") }
     open class func performWithoutAnimation(_ actionsWithoutAnimation: () -> Void) { nashiUnimplemented("UIView.performWithoutAnimation(_:)") }
     open class func modifyAnimations(withRepeatCount count: CGFloat, autoreverses: Bool, animations: () -> Void) { nashiUnimplemented("UIView.modifyAnimations(withRepeatCount:autoreverses:animations:)") }
-    open class var layoutFittingCompressedSize: CGSize { nashiUnimplemented("UIView.layoutFittingCompressedSize") }
-    open class var layoutFittingExpandedSize: CGSize { nashiUnimplemented("UIView.layoutFittingExpandedSize") }
-    open class var noIntrinsicMetric: CGFloat { nashiUnimplemented("UIView.noIntrinsicMetric") }
-    open class func setAnimationsEnabled(_ enabled: Bool) { nashiUnimplemented("UIView.setAnimationsEnabled(_:)") }
-    open class var areAnimationsEnabled: Bool { nashiUnimplemented("UIView.areAnimationsEnabled") }
+    open class var layoutFittingCompressedSize: CGSize { .zero }
+    open class var layoutFittingExpandedSize: CGSize { CGSize(width: 10000, height: 10000) }
+    open class var noIntrinsicMetric: CGFloat { -1 }
+    open class func setAnimationsEnabled(_ enabled: Bool) { UIView.animationsEnabled = enabled }
+    open class var areAnimationsEnabled: Bool { UIView.animationsEnabled }
     open func setNeedsUpdateProperties() { nashiUnimplemented("UIView.setNeedsUpdateProperties()") }
     open func updateProperties() { nashiUnimplemented("UIView.updateProperties()") }
     open func updatePropertiesIfNeeded() { nashiUnimplemented("UIView.updatePropertiesIfNeeded()") }
@@ -373,105 +393,110 @@ open class UIView: UIResponder, @preconcurrency NSCoding {
     open class func animateKeyframes(withDuration duration: TimeInterval, delay: TimeInterval, options: UIView.KeyframeAnimationOptions = [], animations: @escaping () -> Void) async -> Bool { nashiUnimplemented("UIView.animateKeyframes(withDuration:delay:options:animations:)") }
     open class func addKeyframe(withRelativeStartTime frameStartTime: Double, relativeDuration frameDuration: Double, animations: @escaping () -> Void) { nashiUnimplemented("UIView.addKeyframe(withRelativeStartTime:relativeDuration:animations:)") }
     open class func animate(withDuration duration: TimeInterval, delay: TimeInterval, usingSpringWithDamping dampingRatio: CGFloat, initialSpringVelocity velocity: CGFloat, options: UIView.AnimationOptions = [], animations: @escaping () -> Void, completion: ((Bool) -> Void)? = nil) { nashiUnimplemented("UIView.animate(withDuration:delay:usingSpringWithDamping:initialSpringVelocity:options:animations:completion:)") }
-    @frozen public enum ContentMode: RawRepresentable, Hashable, Sendable, BitwiseCopyable {
-        case scaleToFill
-        case scaleAspectFit
-        case scaleAspectFill
-        case redraw
-        case center
-        case top
-        case bottom
-        case left
-        case right
-        case topLeft
-        case topRight
-        case bottomLeft
-        case bottomRight
-        public init?(rawValue: Int) { nashiUnimplemented("UIView.ContentMode.init(rawValue:)") }
-        public var rawValue: Int { nashiUnimplemented("UIView.ContentMode.rawValue") }
+    @frozen public struct ContentMode: RawRepresentable, Hashable, Sendable, BitwiseCopyable {
+        public let rawValue: Int
+        public init?(rawValue: Int) { self.rawValue = rawValue }
+
+        public static let scaleToFill = Self(rawValue: 0)!
+        public static let scaleAspectFit = Self(rawValue: 1)!
+        public static let scaleAspectFill = Self(rawValue: 2)!
+        public static let redraw = Self(rawValue: 3)!
+        public static let center = Self(rawValue: 4)!
+        public static let top = Self(rawValue: 5)!
+        public static let bottom = Self(rawValue: 6)!
+        public static let left = Self(rawValue: 7)!
+        public static let right = Self(rawValue: 8)!
+        public static let topLeft = Self(rawValue: 9)!
+        public static let topRight = Self(rawValue: 10)!
+        public static let bottomLeft = Self(rawValue: 11)!
+        public static let bottomRight = Self(rawValue: 12)!
     }
-    @frozen public enum AnimationCurve: RawRepresentable, Hashable, Sendable, BitwiseCopyable {
-        case easeInOut
-        case easeIn
-        case easeOut
-        case linear
-        public init?(rawValue: Int) { nashiUnimplemented("UIView.AnimationCurve.init(rawValue:)") }
-        public var rawValue: Int { nashiUnimplemented("UIView.AnimationCurve.rawValue") }
+    @frozen public struct AnimationCurve: RawRepresentable, Hashable, Sendable, BitwiseCopyable {
+        public let rawValue: Int
+        public init?(rawValue: Int) { self.rawValue = rawValue }
+
+        public static let easeInOut = Self(rawValue: 0)!
+        public static let easeIn = Self(rawValue: 1)!
+        public static let easeOut = Self(rawValue: 2)!
+        public static let linear = Self(rawValue: 3)!
     }
-    @frozen public enum AnimationTransition: RawRepresentable, Hashable, Sendable, BitwiseCopyable {
-        case none
-        case flipFromLeft
-        case flipFromRight
-        case curlUp
-        case curlDown
-        public init?(rawValue: Int) { nashiUnimplemented("UIView.AnimationTransition.init(rawValue:)") }
-        public var rawValue: Int { nashiUnimplemented("UIView.AnimationTransition.rawValue") }
+    @frozen public struct AnimationTransition: RawRepresentable, Hashable, Sendable, BitwiseCopyable {
+        public let rawValue: Int
+        public init?(rawValue: Int) { self.rawValue = rawValue }
+
+        public static let none = Self(rawValue: 0)!
+        public static let flipFromLeft = Self(rawValue: 1)!
+        public static let flipFromRight = Self(rawValue: 2)!
+        public static let curlUp = Self(rawValue: 3)!
+        public static let curlDown = Self(rawValue: 4)!
     }
-    @frozen public enum SystemAnimation: RawRepresentable, Hashable, Sendable, BitwiseCopyable {
-        case delete
-        public init?(rawValue: UInt) { nashiUnimplemented("UIView.SystemAnimation.init(rawValue:)") }
-        public var rawValue: UInt { nashiUnimplemented("UIView.SystemAnimation.rawValue") }
+    @frozen public struct SystemAnimation: RawRepresentable, Hashable, Sendable, BitwiseCopyable {
+        public let rawValue: UInt
+        public init?(rawValue: UInt) { self.rawValue = rawValue }
+
+        public static let delete = Self(rawValue: 0)!
     }
-    @frozen public enum TintAdjustmentMode: RawRepresentable, Hashable, Sendable, BitwiseCopyable {
-        case automatic
-        case normal
-        case dimmed
-        public init?(rawValue: Int) { nashiUnimplemented("UIView.TintAdjustmentMode.init(rawValue:)") }
-        public var rawValue: Int { nashiUnimplemented("UIView.TintAdjustmentMode.rawValue") }
+    @frozen public struct TintAdjustmentMode: RawRepresentable, Hashable, Sendable, BitwiseCopyable {
+        public let rawValue: Int
+        public init?(rawValue: Int) { self.rawValue = rawValue }
+
+        public static let automatic = Self(rawValue: 0)!
+        public static let normal = Self(rawValue: 1)!
+        public static let dimmed = Self(rawValue: 2)!
     }
     @frozen public struct AnimationOptions: OptionSet, Sendable, BitwiseCopyable {
         public let rawValue: UInt
         public init(rawValue: UInt) { self.rawValue = rawValue }
-        public static var layoutSubviews: UIView.AnimationOptions { nashiUnimplemented("UIView.AnimationOptions.layoutSubviews") }
-        public static var allowUserInteraction: UIView.AnimationOptions { nashiUnimplemented("UIView.AnimationOptions.allowUserInteraction") }
-        public static var beginFromCurrentState: UIView.AnimationOptions { nashiUnimplemented("UIView.AnimationOptions.beginFromCurrentState") }
-        public static var `repeat`: UIView.AnimationOptions { nashiUnimplemented("UIView.AnimationOptions.repeat") }
-        public static var autoreverse: UIView.AnimationOptions { nashiUnimplemented("UIView.AnimationOptions.autoreverse") }
-        public static var overrideInheritedDuration: UIView.AnimationOptions { nashiUnimplemented("UIView.AnimationOptions.overrideInheritedDuration") }
-        public static var overrideInheritedCurve: UIView.AnimationOptions { nashiUnimplemented("UIView.AnimationOptions.overrideInheritedCurve") }
-        public static var allowAnimatedContent: UIView.AnimationOptions { nashiUnimplemented("UIView.AnimationOptions.allowAnimatedContent") }
-        public static var showHideTransitionViews: UIView.AnimationOptions { nashiUnimplemented("UIView.AnimationOptions.showHideTransitionViews") }
-        public static var overrideInheritedOptions: UIView.AnimationOptions { nashiUnimplemented("UIView.AnimationOptions.overrideInheritedOptions") }
-        public static var curveEaseInOut: UIView.AnimationOptions { nashiUnimplemented("UIView.AnimationOptions.curveEaseInOut") }
-        public static var curveEaseIn: UIView.AnimationOptions { nashiUnimplemented("UIView.AnimationOptions.curveEaseIn") }
-        public static var curveEaseOut: UIView.AnimationOptions { nashiUnimplemented("UIView.AnimationOptions.curveEaseOut") }
-        public static var curveLinear: UIView.AnimationOptions { nashiUnimplemented("UIView.AnimationOptions.curveLinear") }
-        public static var transitionFlipFromLeft: UIView.AnimationOptions { nashiUnimplemented("UIView.AnimationOptions.transitionFlipFromLeft") }
-        public static var transitionFlipFromRight: UIView.AnimationOptions { nashiUnimplemented("UIView.AnimationOptions.transitionFlipFromRight") }
-        public static var transitionCurlUp: UIView.AnimationOptions { nashiUnimplemented("UIView.AnimationOptions.transitionCurlUp") }
-        public static var transitionCurlDown: UIView.AnimationOptions { nashiUnimplemented("UIView.AnimationOptions.transitionCurlDown") }
-        public static var transitionCrossDissolve: UIView.AnimationOptions { nashiUnimplemented("UIView.AnimationOptions.transitionCrossDissolve") }
-        public static var transitionFlipFromTop: UIView.AnimationOptions { nashiUnimplemented("UIView.AnimationOptions.transitionFlipFromTop") }
-        public static var transitionFlipFromBottom: UIView.AnimationOptions { nashiUnimplemented("UIView.AnimationOptions.transitionFlipFromBottom") }
-        public static var preferredFramesPerSecond30: UIView.AnimationOptions { nashiUnimplemented("UIView.AnimationOptions.preferredFramesPerSecond30") }
-        public static var preferredFramesPerSecond60: UIView.AnimationOptions { nashiUnimplemented("UIView.AnimationOptions.preferredFramesPerSecond60") }
-        public static var flushUpdates: UIView.AnimationOptions { nashiUnimplemented("UIView.AnimationOptions.flushUpdates") }
+        public static var layoutSubviews: UIView.AnimationOptions { Self(rawValue: 1) }
+        public static var allowUserInteraction: UIView.AnimationOptions { Self(rawValue: 2) }
+        public static var beginFromCurrentState: UIView.AnimationOptions { Self(rawValue: 4) }
+        public static var `repeat`: UIView.AnimationOptions { Self(rawValue: 8) }
+        public static var autoreverse: UIView.AnimationOptions { Self(rawValue: 16) }
+        public static var overrideInheritedDuration: UIView.AnimationOptions { Self(rawValue: 32) }
+        public static var overrideInheritedCurve: UIView.AnimationOptions { Self(rawValue: 64) }
+        public static var allowAnimatedContent: UIView.AnimationOptions { Self(rawValue: 128) }
+        public static var showHideTransitionViews: UIView.AnimationOptions { Self(rawValue: 256) }
+        public static var overrideInheritedOptions: UIView.AnimationOptions { Self(rawValue: 512) }
+        public static var curveEaseInOut: UIView.AnimationOptions { Self(rawValue: 0) }
+        public static var curveEaseIn: UIView.AnimationOptions { Self(rawValue: 65536) }
+        public static var curveEaseOut: UIView.AnimationOptions { Self(rawValue: 131072) }
+        public static var curveLinear: UIView.AnimationOptions { Self(rawValue: 196608) }
+        public static var transitionFlipFromLeft: UIView.AnimationOptions { Self(rawValue: 1048576) }
+        public static var transitionFlipFromRight: UIView.AnimationOptions { Self(rawValue: 2097152) }
+        public static var transitionCurlUp: UIView.AnimationOptions { Self(rawValue: 3145728) }
+        public static var transitionCurlDown: UIView.AnimationOptions { Self(rawValue: 4194304) }
+        public static var transitionCrossDissolve: UIView.AnimationOptions { Self(rawValue: 5242880) }
+        public static var transitionFlipFromTop: UIView.AnimationOptions { Self(rawValue: 6291456) }
+        public static var transitionFlipFromBottom: UIView.AnimationOptions { Self(rawValue: 7340032) }
+        public static var preferredFramesPerSecond30: UIView.AnimationOptions { Self(rawValue: 117440512) }
+        public static var preferredFramesPerSecond60: UIView.AnimationOptions { Self(rawValue: 50331648) }
+        public static var flushUpdates: UIView.AnimationOptions { Self(rawValue: 268435456) }
     }
     @frozen public struct KeyframeAnimationOptions: OptionSet, Sendable, BitwiseCopyable {
         public let rawValue: UInt
         public init(rawValue: UInt) { self.rawValue = rawValue }
-        public static var layoutSubviews: UIView.KeyframeAnimationOptions { nashiUnimplemented("UIView.KeyframeAnimationOptions.layoutSubviews") }
-        public static var allowUserInteraction: UIView.KeyframeAnimationOptions { nashiUnimplemented("UIView.KeyframeAnimationOptions.allowUserInteraction") }
-        public static var beginFromCurrentState: UIView.KeyframeAnimationOptions { nashiUnimplemented("UIView.KeyframeAnimationOptions.beginFromCurrentState") }
-        public static var `repeat`: UIView.KeyframeAnimationOptions { nashiUnimplemented("UIView.KeyframeAnimationOptions.repeat") }
-        public static var autoreverse: UIView.KeyframeAnimationOptions { nashiUnimplemented("UIView.KeyframeAnimationOptions.autoreverse") }
-        public static var overrideInheritedDuration: UIView.KeyframeAnimationOptions { nashiUnimplemented("UIView.KeyframeAnimationOptions.overrideInheritedDuration") }
-        public static var overrideInheritedOptions: UIView.KeyframeAnimationOptions { nashiUnimplemented("UIView.KeyframeAnimationOptions.overrideInheritedOptions") }
-        public static var calculationModeLinear: UIView.KeyframeAnimationOptions { nashiUnimplemented("UIView.KeyframeAnimationOptions.calculationModeLinear") }
-        public static var calculationModeDiscrete: UIView.KeyframeAnimationOptions { nashiUnimplemented("UIView.KeyframeAnimationOptions.calculationModeDiscrete") }
-        public static var calculationModePaced: UIView.KeyframeAnimationOptions { nashiUnimplemented("UIView.KeyframeAnimationOptions.calculationModePaced") }
-        public static var calculationModeCubic: UIView.KeyframeAnimationOptions { nashiUnimplemented("UIView.KeyframeAnimationOptions.calculationModeCubic") }
-        public static var calculationModeCubicPaced: UIView.KeyframeAnimationOptions { nashiUnimplemented("UIView.KeyframeAnimationOptions.calculationModeCubicPaced") }
+        public static var layoutSubviews: UIView.KeyframeAnimationOptions { Self(rawValue: 1) }
+        public static var allowUserInteraction: UIView.KeyframeAnimationOptions { Self(rawValue: 2) }
+        public static var beginFromCurrentState: UIView.KeyframeAnimationOptions { Self(rawValue: 4) }
+        public static var `repeat`: UIView.KeyframeAnimationOptions { Self(rawValue: 8) }
+        public static var autoreverse: UIView.KeyframeAnimationOptions { Self(rawValue: 16) }
+        public static var overrideInheritedDuration: UIView.KeyframeAnimationOptions { Self(rawValue: 32) }
+        public static var overrideInheritedOptions: UIView.KeyframeAnimationOptions { Self(rawValue: 512) }
+        public static var calculationModeLinear: UIView.KeyframeAnimationOptions { Self(rawValue: 0) }
+        public static var calculationModeDiscrete: UIView.KeyframeAnimationOptions { Self(rawValue: 1024) }
+        public static var calculationModePaced: UIView.KeyframeAnimationOptions { Self(rawValue: 2048) }
+        public static var calculationModeCubic: UIView.KeyframeAnimationOptions { Self(rawValue: 3072) }
+        public static var calculationModeCubicPaced: UIView.KeyframeAnimationOptions { Self(rawValue: 4096) }
     }
     @frozen public struct AutoresizingMask: OptionSet, Sendable, BitwiseCopyable {
         public let rawValue: UInt
         public init(rawValue: UInt) { self.rawValue = rawValue }
-        public static var flexibleLeftMargin: UIView.AutoresizingMask { nashiUnimplemented("UIView.AutoresizingMask.flexibleLeftMargin") }
-        public static var flexibleWidth: UIView.AutoresizingMask { nashiUnimplemented("UIView.AutoresizingMask.flexibleWidth") }
-        public static var flexibleRightMargin: UIView.AutoresizingMask { nashiUnimplemented("UIView.AutoresizingMask.flexibleRightMargin") }
-        public static var flexibleTopMargin: UIView.AutoresizingMask { nashiUnimplemented("UIView.AutoresizingMask.flexibleTopMargin") }
-        public static var flexibleHeight: UIView.AutoresizingMask { nashiUnimplemented("UIView.AutoresizingMask.flexibleHeight") }
-        public static var flexibleBottomMargin: UIView.AutoresizingMask { nashiUnimplemented("UIView.AutoresizingMask.flexibleBottomMargin") }
+        public static var flexibleLeftMargin: UIView.AutoresizingMask { Self(rawValue: 1) }
+        public static var flexibleWidth: UIView.AutoresizingMask { Self(rawValue: 2) }
+        public static var flexibleRightMargin: UIView.AutoresizingMask { Self(rawValue: 4) }
+        public static var flexibleTopMargin: UIView.AutoresizingMask { Self(rawValue: 8) }
+        public static var flexibleHeight: UIView.AutoresizingMask { Self(rawValue: 16) }
+        public static var flexibleBottomMargin: UIView.AutoresizingMask { Self(rawValue: 32) }
     }
     public enum Invalidations {
         public struct Configuration {
