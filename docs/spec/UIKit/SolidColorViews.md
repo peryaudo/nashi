@@ -207,6 +207,7 @@ follow the answers.
 | U22 | Does a positive radius on empty bounds paint any background or admit any child content? | Paired `radius_empty_*_background` and `radius_empty_*_clip` probes use bounds of 60×0, 0×60 and 0×0 with radii 0 and 32. Exterior points on both sides of each collapsed axis distinguish an empty fill or clip from lobes of the unclamped path. The covering child extends 24 points beyond each side. |
 | U23 | Does the finite-radius behavior in U11 and U13 continue up to the greatest finite radius, or does it change before the positive-infinity behavior in U21? | Separate `radius_extreme_*_background` and `radius_extreme_*_clip` probes assign 1000, 1e6, 1e39 and `CGFloat.greatestFiniteMagnitude`, recording the stored value and samples well inside and outside 40×40 bounds. The radius above the finite single-precision range helps distinguish a change due to numeric range. |
 | U24 | Where does the finite-radius rendering transition occur, and does it apply symmetrically to negative finite radii? | The paired `radius_range_*_background` and `radius_range_*_clip` probes reuse the U23 geometry and sample points at intermediate magnitudes, the greatest finite `Float`, the overflow rounding midpoint and its adjacent `CGFloat` values, and large negative counterparts. The getter, interior and exterior coverage distinguish a stored finite radius with a drawable path, an omitted background with rectangular clipping, and an omitted background with no clip. |
+| U25 | Does the ordinary finite radius follow the unclamped nonzero-winding model for both background and clipping at other geometry and fractional radii? | The independent paired samples in "Ordinary finite radii" distinguish clamping, parity, clipping at the original rectangle and additional exterior coverage. |
 
 **Large radii.** Points are in the view's own coordinates. The original candidate answers were
 limiting the radius to half the shorter side, cutting each corner independently by its own circle,
@@ -331,6 +332,42 @@ public goldens establish the sampled behavior in U24 above. The exact positive
 transition and general behavior outside ordinary view geometry remain unspecified
 and outside the target requirement for this item.
 
+### Ordinary finite radii (U25, pending oracle)
+
+The ordinary-radius review asks whether the unclamped nonzero-winding contour in U11–U13
+also accounts for coverage at other finite radii and view sizes. The public
+`ordinary_radius_*_background` and `ordinary_radius_*_clip` pairs use the following independent
+geometries. Each pair records the radius getter, both clip flags, tree and RGBA at identical
+positions. The clip case sets `layer.masksToBounds` on the red parent and places a blue child
+36 points beyond each side. The background case leaves clipping disabled and has no child.
+
+| Case | Parent size | Radius |
+|---|---|---|
+| subhalf | 58×46 | 18.75 |
+| short_side | 74×30 | 19.25 |
+| long_side | 66×34 | 39.5 |
+| tall | 34×78 | 51.25 |
+| square | 54×54 | 52.5 |
+| wide | 82×42 | 77.5 |
+| beyond_both | 43×57 | 93.25 |
+| large_square | 78×78 | 117.5 |
+
+The sample selection groups pixel centers by winding number, coverage with the radius limited
+to half the shorter side, and position relative to the rectangular bounds. It selects points
+with at least 2.5 points of center clearance from the circular candidate contours and original
+rectangle sides, including exterior lobe and empty-region controls. Extra exterior corner
+samples are at least 3 points from both candidate contours. This leaves more than one point
+around the entire pixel for the circular and corresponding cubic candidates at these sizes.
+The distant white control is outside the child and both candidate shapes.
+
+Interior points where clamping and unclamped winding differ test the radius limit. Points with
+nonzero even winding test the nonzero rule against parity; exterior points with nonzero winding
+test whether coverage is intersected with the rectangular bounds. Exterior zero-winding
+points near the corners also test the additional coverage suggested by the historical U11–U13
+observations. A red background sample and blue clip sample at the same point establish shared
+coverage; differences establish distinct background and clipping rules. The oracle must confirm
+binary coverage and resolve these candidate rules before the working model is revised.
+
 ## How every probe records
 
 1. Make a root `UIView(frame:)` at (0, 0) with its final size, 120×100 unless the case needs
@@ -355,12 +392,12 @@ and outside the target requirement for this item.
 
 ## Probe plan
 
-460 public probe sources: the 330 listed below, plus an opaque mid-component color
+476 public probe sources: the 330 listed below, plus an opaque mid-component color
 for U6, a rotated clipping view with a nonzero bounds origin for U16, and 66 paired
 large-radius grid probes for U11 and U13, six nonfinite-radius probes for U21, twelve
 empty-bounds probes for U22, eight extreme finite-radius probes for U23 and 36 range
-refinement probes for U24.
-All 460 have oracle goldens. The latest oversized-radius grids have binary
+refinement probes for U24 and 16 ordinary finite-radius probes for U25.
+The first 460 have oracle goldens, and U25 is pending. The latest oversized-radius grids have binary
 coverage at all retained points. Sample points are fixed pixel centers chosen to distinguish
 the interiors of regions separated by the rectangular, rounded, and transformed outlines,
 including possible untransformed placements. The clearance limits of oversized exterior contours
