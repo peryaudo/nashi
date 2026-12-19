@@ -1,0 +1,1508 @@
+{
+  "probe": "UIKit/UIColor/equality_nonnative_cgcolor",
+  "records": [
+    {
+      "key": "deviceRGB.equalComponents.firstBits",
+      "kind": "value",
+      "value": ["3fc999999999999a", "3fd999999999999a", "3fe3333333333333", "3fe6666666666666"]
+    },
+    {
+      "key": "deviceRGB.equalComponents.secondBits",
+      "kind": "value",
+      "value": ["3fc999999999999a", "3fd999999999999a", "3fe3333333333333", "3fe6666666666666"]
+    },
+    {
+      "key": "deviceRGB.equalComponents.equal",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "deviceRGB.equalComponents.isEqual",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "deviceRGB.equalComponents.reverse",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "deviceRGB.equalComponents.hashEqual",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "deviceRGB.equalComponents.hashValueEqual",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "deviceRGB.equalComponents.setCount",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "deviceRGB.differentComponents.firstBits",
+      "kind": "value",
+      "value": ["3fc999999999999a", "3fd999999999999a", "3fe3333333333333", "3fe6666666666666"]
+    },
+    {
+      "key": "deviceRGB.differentComponents.secondBits",
+      "kind": "value",
+      "value": ["3fe999999999999a", "3fd999999999999a", "3fe3333333333333", "3fe6666666666666"]
+    },
+    {
+      "key": "deviceRGB.differentComponents.equal",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "deviceRGB.differentComponents.isEqual",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "deviceRGB.differentComponents.reverse",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "deviceRGB.differentComponents.setCount",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "deviceRGB.signedZero.firstBits",
+      "kind": "value",
+      "value": ["0", "3fd999999999999a", "3fe3333333333333", "3fe6666666666666"]
+    },
+    {
+      "key": "deviceRGB.signedZero.secondBits",
+      "kind": "value",
+      "value": ["8000000000000000", "3fd999999999999a", "3fe3333333333333", "3fe6666666666666"]
+    },
+    {
+      "key": "deviceRGB.signedZero.equal",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "deviceRGB.signedZero.isEqual",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "deviceRGB.signedZero.reverse",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "deviceRGB.signedZero.setCount",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "deviceRGB.sharedNaN.firstBits",
+      "kind": "value",
+      "value": ["7ff8000000000000", "3fd999999999999a", "3fe3333333333333", "3fe6666666666666"]
+    },
+    {
+      "key": "deviceRGB.sharedNaN.secondBits",
+      "kind": "value",
+      "value": ["7ff8000000000000", "3fd999999999999a", "3fe3333333333333", "3fe6666666666666"]
+    },
+    {
+      "key": "deviceRGB.sharedNaN.equal",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "deviceRGB.sharedNaN.isEqual",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "deviceRGB.sharedNaN.reverse",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "deviceRGB.sharedNaN.hashEqual",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "deviceRGB.sharedNaN.hashValueEqual",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "deviceRGB.sharedNaN.setCount",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "deviceRGB.separateNaN.firstBits",
+      "kind": "value",
+      "value": ["7ff8000000000000", "3fd999999999999a", "3fe3333333333333", "3fe6666666666666"]
+    },
+    {
+      "key": "deviceRGB.separateNaN.secondBits",
+      "kind": "value",
+      "value": ["7ff8000000000000", "3fd999999999999a", "3fe3333333333333", "3fe6666666666666"]
+    },
+    {
+      "key": "deviceRGB.separateNaN.equal",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "deviceRGB.separateNaN.isEqual",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "deviceRGB.separateNaN.reverse",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "deviceRGB.separateNaN.hashEqual",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "deviceRGB.separateNaN.hashValueEqual",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "deviceRGB.separateNaN.setCount",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "sRGB.equalComponents.firstBits",
+      "kind": "value",
+      "value": ["3fc999999999999a", "3fd999999999999a", "3fe3333333333333", "3fe6666666666666"]
+    },
+    {
+      "key": "sRGB.equalComponents.secondBits",
+      "kind": "value",
+      "value": ["3fc999999999999a", "3fd999999999999a", "3fe3333333333333", "3fe6666666666666"]
+    },
+    {
+      "key": "sRGB.equalComponents.equal",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "sRGB.equalComponents.isEqual",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "sRGB.equalComponents.reverse",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "sRGB.equalComponents.hashEqual",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "sRGB.equalComponents.hashValueEqual",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "sRGB.equalComponents.setCount",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "sRGB.differentComponents.firstBits",
+      "kind": "value",
+      "value": ["3fc999999999999a", "3fd999999999999a", "3fe3333333333333", "3fe6666666666666"]
+    },
+    {
+      "key": "sRGB.differentComponents.secondBits",
+      "kind": "value",
+      "value": ["3fe999999999999a", "3fd999999999999a", "3fe3333333333333", "3fe6666666666666"]
+    },
+    {
+      "key": "sRGB.differentComponents.equal",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "sRGB.differentComponents.isEqual",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "sRGB.differentComponents.reverse",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "sRGB.differentComponents.setCount",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "sRGB.signedZero.firstBits",
+      "kind": "value",
+      "value": ["0", "3fd999999999999a", "3fe3333333333333", "3fe6666666666666"]
+    },
+    {
+      "key": "sRGB.signedZero.secondBits",
+      "kind": "value",
+      "value": ["8000000000000000", "3fd999999999999a", "3fe3333333333333", "3fe6666666666666"]
+    },
+    {
+      "key": "sRGB.signedZero.equal",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "sRGB.signedZero.isEqual",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "sRGB.signedZero.reverse",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "sRGB.signedZero.setCount",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "sRGB.sharedNaN.firstBits",
+      "kind": "value",
+      "value": ["7ff8000000000000", "3fd999999999999a", "3fe3333333333333", "3fe6666666666666"]
+    },
+    {
+      "key": "sRGB.sharedNaN.secondBits",
+      "kind": "value",
+      "value": ["7ff8000000000000", "3fd999999999999a", "3fe3333333333333", "3fe6666666666666"]
+    },
+    {
+      "key": "sRGB.sharedNaN.equal",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "sRGB.sharedNaN.isEqual",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "sRGB.sharedNaN.reverse",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "sRGB.sharedNaN.hashEqual",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "sRGB.sharedNaN.hashValueEqual",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "sRGB.sharedNaN.setCount",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "sRGB.separateNaN.firstBits",
+      "kind": "value",
+      "value": ["7ff8000000000000", "3fd999999999999a", "3fe3333333333333", "3fe6666666666666"]
+    },
+    {
+      "key": "sRGB.separateNaN.secondBits",
+      "kind": "value",
+      "value": ["7ff8000000000000", "3fd999999999999a", "3fe3333333333333", "3fe6666666666666"]
+    },
+    {
+      "key": "sRGB.separateNaN.equal",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "sRGB.separateNaN.isEqual",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "sRGB.separateNaN.reverse",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "sRGB.separateNaN.hashEqual",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "sRGB.separateNaN.hashValueEqual",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "sRGB.separateNaN.setCount",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "genericRGB.equalComponents.firstBits",
+      "kind": "value",
+      "value": ["3fc999999999999a", "3fd999999999999a", "3fe3333333333333", "3fe6666666666666"]
+    },
+    {
+      "key": "genericRGB.equalComponents.secondBits",
+      "kind": "value",
+      "value": ["3fc999999999999a", "3fd999999999999a", "3fe3333333333333", "3fe6666666666666"]
+    },
+    {
+      "key": "genericRGB.equalComponents.equal",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "genericRGB.equalComponents.isEqual",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "genericRGB.equalComponents.reverse",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "genericRGB.equalComponents.hashEqual",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "genericRGB.equalComponents.hashValueEqual",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "genericRGB.equalComponents.setCount",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "genericRGB.differentComponents.firstBits",
+      "kind": "value",
+      "value": ["3fc999999999999a", "3fd999999999999a", "3fe3333333333333", "3fe6666666666666"]
+    },
+    {
+      "key": "genericRGB.differentComponents.secondBits",
+      "kind": "value",
+      "value": ["3fe999999999999a", "3fd999999999999a", "3fe3333333333333", "3fe6666666666666"]
+    },
+    {
+      "key": "genericRGB.differentComponents.equal",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "genericRGB.differentComponents.isEqual",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "genericRGB.differentComponents.reverse",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "genericRGB.differentComponents.setCount",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "genericRGB.signedZero.firstBits",
+      "kind": "value",
+      "value": ["0", "3fd999999999999a", "3fe3333333333333", "3fe6666666666666"]
+    },
+    {
+      "key": "genericRGB.signedZero.secondBits",
+      "kind": "value",
+      "value": ["8000000000000000", "3fd999999999999a", "3fe3333333333333", "3fe6666666666666"]
+    },
+    {
+      "key": "genericRGB.signedZero.equal",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "genericRGB.signedZero.isEqual",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "genericRGB.signedZero.reverse",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "genericRGB.signedZero.setCount",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "genericRGB.sharedNaN.firstBits",
+      "kind": "value",
+      "value": ["7ff8000000000000", "3fd999999999999a", "3fe3333333333333", "3fe6666666666666"]
+    },
+    {
+      "key": "genericRGB.sharedNaN.secondBits",
+      "kind": "value",
+      "value": ["7ff8000000000000", "3fd999999999999a", "3fe3333333333333", "3fe6666666666666"]
+    },
+    {
+      "key": "genericRGB.sharedNaN.equal",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "genericRGB.sharedNaN.isEqual",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "genericRGB.sharedNaN.reverse",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "genericRGB.sharedNaN.hashEqual",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "genericRGB.sharedNaN.hashValueEqual",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "genericRGB.sharedNaN.setCount",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "genericRGB.separateNaN.firstBits",
+      "kind": "value",
+      "value": ["7ff8000000000000", "3fd999999999999a", "3fe3333333333333", "3fe6666666666666"]
+    },
+    {
+      "key": "genericRGB.separateNaN.secondBits",
+      "kind": "value",
+      "value": ["7ff8000000000000", "3fd999999999999a", "3fe3333333333333", "3fe6666666666666"]
+    },
+    {
+      "key": "genericRGB.separateNaN.equal",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "genericRGB.separateNaN.isEqual",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "genericRGB.separateNaN.reverse",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "genericRGB.separateNaN.hashEqual",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "genericRGB.separateNaN.hashValueEqual",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "genericRGB.separateNaN.setCount",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "linearRGB.equalComponents.firstBits",
+      "kind": "value",
+      "value": ["3fc999999999999a", "3fd999999999999a", "3fe3333333333333", "3fe6666666666666"]
+    },
+    {
+      "key": "linearRGB.equalComponents.secondBits",
+      "kind": "value",
+      "value": ["3fc999999999999a", "3fd999999999999a", "3fe3333333333333", "3fe6666666666666"]
+    },
+    {
+      "key": "linearRGB.equalComponents.equal",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "linearRGB.equalComponents.isEqual",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "linearRGB.equalComponents.reverse",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "linearRGB.equalComponents.hashEqual",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "linearRGB.equalComponents.hashValueEqual",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "linearRGB.equalComponents.setCount",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "linearRGB.differentComponents.firstBits",
+      "kind": "value",
+      "value": ["3fc999999999999a", "3fd999999999999a", "3fe3333333333333", "3fe6666666666666"]
+    },
+    {
+      "key": "linearRGB.differentComponents.secondBits",
+      "kind": "value",
+      "value": ["3fe999999999999a", "3fd999999999999a", "3fe3333333333333", "3fe6666666666666"]
+    },
+    {
+      "key": "linearRGB.differentComponents.equal",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "linearRGB.differentComponents.isEqual",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "linearRGB.differentComponents.reverse",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "linearRGB.differentComponents.setCount",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "linearRGB.signedZero.firstBits",
+      "kind": "value",
+      "value": ["0", "3fd999999999999a", "3fe3333333333333", "3fe6666666666666"]
+    },
+    {
+      "key": "linearRGB.signedZero.secondBits",
+      "kind": "value",
+      "value": ["8000000000000000", "3fd999999999999a", "3fe3333333333333", "3fe6666666666666"]
+    },
+    {
+      "key": "linearRGB.signedZero.equal",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "linearRGB.signedZero.isEqual",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "linearRGB.signedZero.reverse",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "linearRGB.signedZero.setCount",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "linearRGB.sharedNaN.firstBits",
+      "kind": "value",
+      "value": ["7ff8000000000000", "3fd999999999999a", "3fe3333333333333", "3fe6666666666666"]
+    },
+    {
+      "key": "linearRGB.sharedNaN.secondBits",
+      "kind": "value",
+      "value": ["7ff8000000000000", "3fd999999999999a", "3fe3333333333333", "3fe6666666666666"]
+    },
+    {
+      "key": "linearRGB.sharedNaN.equal",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "linearRGB.sharedNaN.isEqual",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "linearRGB.sharedNaN.reverse",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "linearRGB.sharedNaN.hashEqual",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "linearRGB.sharedNaN.hashValueEqual",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "linearRGB.sharedNaN.setCount",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "linearRGB.separateNaN.firstBits",
+      "kind": "value",
+      "value": ["7ff8000000000000", "3fd999999999999a", "3fe3333333333333", "3fe6666666666666"]
+    },
+    {
+      "key": "linearRGB.separateNaN.secondBits",
+      "kind": "value",
+      "value": ["7ff8000000000000", "3fd999999999999a", "3fe3333333333333", "3fe6666666666666"]
+    },
+    {
+      "key": "linearRGB.separateNaN.equal",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "linearRGB.separateNaN.isEqual",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "linearRGB.separateNaN.reverse",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "linearRGB.separateNaN.hashEqual",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "linearRGB.separateNaN.hashValueEqual",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "linearRGB.separateNaN.setCount",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "deviceGray.equalComponents.firstBits",
+      "kind": "value",
+      "value": ["3fc70a3d70a3d70a", "3fe6666666666666"]
+    },
+    {
+      "key": "deviceGray.equalComponents.secondBits",
+      "kind": "value",
+      "value": ["3fc70a3d70a3d70a", "3fe6666666666666"]
+    },
+    {
+      "key": "deviceGray.equalComponents.equal",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "deviceGray.equalComponents.isEqual",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "deviceGray.equalComponents.reverse",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "deviceGray.equalComponents.hashEqual",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "deviceGray.equalComponents.hashValueEqual",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "deviceGray.equalComponents.setCount",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "deviceGray.differentComponents.firstBits",
+      "kind": "value",
+      "value": ["3fc70a3d70a3d70a", "3fe6666666666666"]
+    },
+    {
+      "key": "deviceGray.differentComponents.secondBits",
+      "kind": "value",
+      "value": ["3fe999999999999a", "3fe6666666666666"]
+    },
+    {
+      "key": "deviceGray.differentComponents.equal",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "deviceGray.differentComponents.isEqual",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "deviceGray.differentComponents.reverse",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "deviceGray.differentComponents.setCount",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "deviceGray.signedZero.firstBits",
+      "kind": "value",
+      "value": ["0", "3fe6666666666666"]
+    },
+    {
+      "key": "deviceGray.signedZero.secondBits",
+      "kind": "value",
+      "value": ["8000000000000000", "3fe6666666666666"]
+    },
+    {
+      "key": "deviceGray.signedZero.equal",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "deviceGray.signedZero.isEqual",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "deviceGray.signedZero.reverse",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "deviceGray.signedZero.setCount",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "deviceGray.sharedNaN.firstBits",
+      "kind": "value",
+      "value": ["7ff8000000000000", "3fe6666666666666"]
+    },
+    {
+      "key": "deviceGray.sharedNaN.secondBits",
+      "kind": "value",
+      "value": ["7ff8000000000000", "3fe6666666666666"]
+    },
+    {
+      "key": "deviceGray.sharedNaN.equal",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "deviceGray.sharedNaN.isEqual",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "deviceGray.sharedNaN.reverse",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "deviceGray.sharedNaN.hashEqual",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "deviceGray.sharedNaN.hashValueEqual",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "deviceGray.sharedNaN.setCount",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "deviceGray.separateNaN.firstBits",
+      "kind": "value",
+      "value": ["7ff8000000000000", "3fe6666666666666"]
+    },
+    {
+      "key": "deviceGray.separateNaN.secondBits",
+      "kind": "value",
+      "value": ["7ff8000000000000", "3fe6666666666666"]
+    },
+    {
+      "key": "deviceGray.separateNaN.equal",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "deviceGray.separateNaN.isEqual",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "deviceGray.separateNaN.reverse",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "deviceGray.separateNaN.hashEqual",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "deviceGray.separateNaN.hashValueEqual",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "deviceGray.separateNaN.setCount",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "gammaGray.equalComponents.firstBits",
+      "kind": "value",
+      "value": ["3fc70a3d70a3d70a", "3fe6666666666666"]
+    },
+    {
+      "key": "gammaGray.equalComponents.secondBits",
+      "kind": "value",
+      "value": ["3fc70a3d70a3d70a", "3fe6666666666666"]
+    },
+    {
+      "key": "gammaGray.equalComponents.equal",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "gammaGray.equalComponents.isEqual",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "gammaGray.equalComponents.reverse",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "gammaGray.equalComponents.hashEqual",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "gammaGray.equalComponents.hashValueEqual",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "gammaGray.equalComponents.setCount",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "gammaGray.differentComponents.firstBits",
+      "kind": "value",
+      "value": ["3fc70a3d70a3d70a", "3fe6666666666666"]
+    },
+    {
+      "key": "gammaGray.differentComponents.secondBits",
+      "kind": "value",
+      "value": ["3fe999999999999a", "3fe6666666666666"]
+    },
+    {
+      "key": "gammaGray.differentComponents.equal",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "gammaGray.differentComponents.isEqual",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "gammaGray.differentComponents.reverse",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "gammaGray.differentComponents.setCount",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "gammaGray.signedZero.firstBits",
+      "kind": "value",
+      "value": ["0", "3fe6666666666666"]
+    },
+    {
+      "key": "gammaGray.signedZero.secondBits",
+      "kind": "value",
+      "value": ["8000000000000000", "3fe6666666666666"]
+    },
+    {
+      "key": "gammaGray.signedZero.equal",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "gammaGray.signedZero.isEqual",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "gammaGray.signedZero.reverse",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "gammaGray.signedZero.setCount",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "gammaGray.sharedNaN.firstBits",
+      "kind": "value",
+      "value": ["7ff8000000000000", "3fe6666666666666"]
+    },
+    {
+      "key": "gammaGray.sharedNaN.secondBits",
+      "kind": "value",
+      "value": ["7ff8000000000000", "3fe6666666666666"]
+    },
+    {
+      "key": "gammaGray.sharedNaN.equal",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "gammaGray.sharedNaN.isEqual",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "gammaGray.sharedNaN.reverse",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "gammaGray.sharedNaN.hashEqual",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "gammaGray.sharedNaN.hashValueEqual",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "gammaGray.sharedNaN.setCount",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "gammaGray.separateNaN.firstBits",
+      "kind": "value",
+      "value": ["7ff8000000000000", "3fe6666666666666"]
+    },
+    {
+      "key": "gammaGray.separateNaN.secondBits",
+      "kind": "value",
+      "value": ["7ff8000000000000", "3fe6666666666666"]
+    },
+    {
+      "key": "gammaGray.separateNaN.equal",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "gammaGray.separateNaN.isEqual",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "gammaGray.separateNaN.reverse",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "gammaGray.separateNaN.hashEqual",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "gammaGray.separateNaN.hashValueEqual",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "gammaGray.separateNaN.setCount",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "genericGray.equalComponents.firstBits",
+      "kind": "value",
+      "value": ["3fc70a3d70a3d70a", "3fe6666666666666"]
+    },
+    {
+      "key": "genericGray.equalComponents.secondBits",
+      "kind": "value",
+      "value": ["3fc70a3d70a3d70a", "3fe6666666666666"]
+    },
+    {
+      "key": "genericGray.equalComponents.equal",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "genericGray.equalComponents.isEqual",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "genericGray.equalComponents.reverse",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "genericGray.equalComponents.hashEqual",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "genericGray.equalComponents.hashValueEqual",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "genericGray.equalComponents.setCount",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "genericGray.differentComponents.firstBits",
+      "kind": "value",
+      "value": ["3fc70a3d70a3d70a", "3fe6666666666666"]
+    },
+    {
+      "key": "genericGray.differentComponents.secondBits",
+      "kind": "value",
+      "value": ["3fe999999999999a", "3fe6666666666666"]
+    },
+    {
+      "key": "genericGray.differentComponents.equal",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "genericGray.differentComponents.isEqual",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "genericGray.differentComponents.reverse",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "genericGray.differentComponents.setCount",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "genericGray.signedZero.firstBits",
+      "kind": "value",
+      "value": ["0", "3fe6666666666666"]
+    },
+    {
+      "key": "genericGray.signedZero.secondBits",
+      "kind": "value",
+      "value": ["8000000000000000", "3fe6666666666666"]
+    },
+    {
+      "key": "genericGray.signedZero.equal",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "genericGray.signedZero.isEqual",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "genericGray.signedZero.reverse",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "genericGray.signedZero.setCount",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "genericGray.sharedNaN.firstBits",
+      "kind": "value",
+      "value": ["7ff8000000000000", "3fe6666666666666"]
+    },
+    {
+      "key": "genericGray.sharedNaN.secondBits",
+      "kind": "value",
+      "value": ["7ff8000000000000", "3fe6666666666666"]
+    },
+    {
+      "key": "genericGray.sharedNaN.equal",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "genericGray.sharedNaN.isEqual",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "genericGray.sharedNaN.reverse",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "genericGray.sharedNaN.hashEqual",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "genericGray.sharedNaN.hashValueEqual",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "genericGray.sharedNaN.setCount",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "genericGray.separateNaN.firstBits",
+      "kind": "value",
+      "value": ["7ff8000000000000", "3fe6666666666666"]
+    },
+    {
+      "key": "genericGray.separateNaN.secondBits",
+      "kind": "value",
+      "value": ["7ff8000000000000", "3fe6666666666666"]
+    },
+    {
+      "key": "genericGray.separateNaN.equal",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "genericGray.separateNaN.isEqual",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "genericGray.separateNaN.reverse",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "genericGray.separateNaN.hashEqual",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "genericGray.separateNaN.hashValueEqual",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "genericGray.separateNaN.setCount",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "linearGray.equalComponents.firstBits",
+      "kind": "value",
+      "value": ["3fc70a3d70a3d70a", "3fe6666666666666"]
+    },
+    {
+      "key": "linearGray.equalComponents.secondBits",
+      "kind": "value",
+      "value": ["3fc70a3d70a3d70a", "3fe6666666666666"]
+    },
+    {
+      "key": "linearGray.equalComponents.equal",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "linearGray.equalComponents.isEqual",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "linearGray.equalComponents.reverse",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "linearGray.equalComponents.hashEqual",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "linearGray.equalComponents.hashValueEqual",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "linearGray.equalComponents.setCount",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "linearGray.differentComponents.firstBits",
+      "kind": "value",
+      "value": ["3fc70a3d70a3d70a", "3fe6666666666666"]
+    },
+    {
+      "key": "linearGray.differentComponents.secondBits",
+      "kind": "value",
+      "value": ["3fe999999999999a", "3fe6666666666666"]
+    },
+    {
+      "key": "linearGray.differentComponents.equal",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "linearGray.differentComponents.isEqual",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "linearGray.differentComponents.reverse",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "linearGray.differentComponents.setCount",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "linearGray.signedZero.firstBits",
+      "kind": "value",
+      "value": ["0", "3fe6666666666666"]
+    },
+    {
+      "key": "linearGray.signedZero.secondBits",
+      "kind": "value",
+      "value": ["8000000000000000", "3fe6666666666666"]
+    },
+    {
+      "key": "linearGray.signedZero.equal",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "linearGray.signedZero.isEqual",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "linearGray.signedZero.reverse",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "linearGray.signedZero.setCount",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "linearGray.sharedNaN.firstBits",
+      "kind": "value",
+      "value": ["7ff8000000000000", "3fe6666666666666"]
+    },
+    {
+      "key": "linearGray.sharedNaN.secondBits",
+      "kind": "value",
+      "value": ["7ff8000000000000", "3fe6666666666666"]
+    },
+    {
+      "key": "linearGray.sharedNaN.equal",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "linearGray.sharedNaN.isEqual",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "linearGray.sharedNaN.reverse",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "linearGray.sharedNaN.hashEqual",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "linearGray.sharedNaN.hashValueEqual",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "linearGray.sharedNaN.setCount",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "linearGray.separateNaN.firstBits",
+      "kind": "value",
+      "value": ["7ff8000000000000", "3fe6666666666666"]
+    },
+    {
+      "key": "linearGray.separateNaN.secondBits",
+      "kind": "value",
+      "value": ["7ff8000000000000", "3fe6666666666666"]
+    },
+    {
+      "key": "linearGray.separateNaN.equal",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "linearGray.separateNaN.isEqual",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "linearGray.separateNaN.reverse",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "linearGray.separateNaN.hashEqual",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "linearGray.separateNaN.hashValueEqual",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "linearGray.separateNaN.setCount",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "crossRGB.firstBits",
+      "kind": "value",
+      "value": ["3fc999999999999a", "3fd999999999999a", "3fe3333333333333", "3fe6666666666666"]
+    },
+    {
+      "key": "crossRGB.secondBits",
+      "kind": "value",
+      "value": ["3fc999999999999a", "3fd999999999999a", "3fe3333333333333", "3fe6666666666666"]
+    },
+    {
+      "key": "crossRGB.equal",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "crossRGB.isEqual",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "crossRGB.reverse",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "crossRGB.setCount",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "crossGray.firstBits",
+      "kind": "value",
+      "value": ["3fc70a3d70a3d70a", "3fe6666666666666"]
+    },
+    {
+      "key": "crossGray.secondBits",
+      "kind": "value",
+      "value": ["3fc70a3d70a3d70a", "3fe6666666666666"]
+    },
+    {
+      "key": "crossGray.equal",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "crossGray.isEqual",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "crossGray.reverse",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "crossGray.setCount",
+      "kind": "value",
+      "value": 2
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "638d24f0acdddaa9747eba158cb8b30c607f06c1792ef54c9923314f289a4159"
+}

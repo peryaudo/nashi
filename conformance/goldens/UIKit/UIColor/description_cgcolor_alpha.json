@@ -1,0 +1,458 @@
+{
+  "probe": "UIKit/UIColor/description_cgcolor_alpha",
+  "records": [
+    {
+      "key": "extendedSRGB.below.sourceAlphaBits",
+      "kind": "value",
+      "value": "bfe0000000000000"
+    },
+    {
+      "key": "extendedSRGB.below.quartzAlphaBits",
+      "kind": "value",
+      "value": "0"
+    },
+    {
+      "key": "extendedSRGB.below.description.containsAddress",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "extendedSRGB.below.description",
+      "kind": "value",
+      "value": "UIExtendedSRGBColorSpace 0.2 0.4 0.6 -0.5"
+    },
+    {
+      "key": "extendedSRGB.below.debug.containsAddress",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "extendedSRGB.below.debug",
+      "kind": "value",
+      "value": "UIExtendedSRGBColorSpace 0.2 0.4 0.6 -0.5"
+    },
+    {
+      "key": "extendedSRGB.above.sourceAlphaBits",
+      "kind": "value",
+      "value": "3ff8000000000000"
+    },
+    {
+      "key": "extendedSRGB.above.quartzAlphaBits",
+      "kind": "value",
+      "value": "3ff0000000000000"
+    },
+    {
+      "key": "extendedSRGB.above.description.containsAddress",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "extendedSRGB.above.description",
+      "kind": "value",
+      "value": "UIExtendedSRGBColorSpace 0.2 0.4 0.6 1.5"
+    },
+    {
+      "key": "extendedSRGB.above.debug.containsAddress",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "extendedSRGB.above.debug",
+      "kind": "value",
+      "value": "UIExtendedSRGBColorSpace 0.2 0.4 0.6 1.5"
+    },
+    {
+      "key": "extendedSRGB.nan.sourceAlphaBits",
+      "kind": "value",
+      "value": "7ff8000000000000"
+    },
+    {
+      "key": "extendedSRGB.nan.quartzAlphaBits",
+      "kind": "value",
+      "value": "7ff8000000000000"
+    },
+    {
+      "key": "extendedSRGB.nan.description.containsAddress",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "extendedSRGB.nan.description",
+      "kind": "value",
+      "value": "UIExtendedSRGBColorSpace 0.2 0.4 0.6 nan"
+    },
+    {
+      "key": "extendedSRGB.nan.debug.containsAddress",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "extendedSRGB.nan.debug",
+      "kind": "value",
+      "value": "UIExtendedSRGBColorSpace 0.2 0.4 0.6 nan"
+    },
+    {
+      "key": "extendedGray.below.sourceAlphaBits",
+      "kind": "value",
+      "value": "bfe0000000000000"
+    },
+    {
+      "key": "extendedGray.below.quartzAlphaBits",
+      "kind": "value",
+      "value": "0"
+    },
+    {
+      "key": "extendedGray.below.description.containsAddress",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "extendedGray.below.description",
+      "kind": "value",
+      "value": "UIExtendedGrayColorSpace 0.18 -0.5"
+    },
+    {
+      "key": "extendedGray.below.debug.containsAddress",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "extendedGray.below.debug",
+      "kind": "value",
+      "value": "UIExtendedGrayColorSpace 0.18 -0.5"
+    },
+    {
+      "key": "extendedGray.above.sourceAlphaBits",
+      "kind": "value",
+      "value": "3ff8000000000000"
+    },
+    {
+      "key": "extendedGray.above.quartzAlphaBits",
+      "kind": "value",
+      "value": "3ff0000000000000"
+    },
+    {
+      "key": "extendedGray.above.description.containsAddress",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "extendedGray.above.description",
+      "kind": "value",
+      "value": "UIExtendedGrayColorSpace 0.18 1.5"
+    },
+    {
+      "key": "extendedGray.above.debug.containsAddress",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "extendedGray.above.debug",
+      "kind": "value",
+      "value": "UIExtendedGrayColorSpace 0.18 1.5"
+    },
+    {
+      "key": "extendedGray.nan.sourceAlphaBits",
+      "kind": "value",
+      "value": "7ff8000000000000"
+    },
+    {
+      "key": "extendedGray.nan.quartzAlphaBits",
+      "kind": "value",
+      "value": "7ff8000000000000"
+    },
+    {
+      "key": "extendedGray.nan.description.containsAddress",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "extendedGray.nan.description",
+      "kind": "value",
+      "value": "UIExtendedGrayColorSpace 0.18 nan"
+    },
+    {
+      "key": "extendedGray.nan.debug.containsAddress",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "extendedGray.nan.debug",
+      "kind": "value",
+      "value": "UIExtendedGrayColorSpace 0.18 nan"
+    },
+    {
+      "key": "sRGB.below.sourceAlphaBits",
+      "kind": "value",
+      "value": "bfe0000000000000"
+    },
+    {
+      "key": "sRGB.below.quartzAlphaBits",
+      "kind": "value",
+      "value": "bfe0000000000000"
+    },
+    {
+      "key": "sRGB.below.description.containsAddress",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "sRGB.below.description",
+      "kind": "value",
+      "value": "kCGColorSpaceModelRGB 0.2 0.4 0.6 -0.5"
+    },
+    {
+      "key": "sRGB.below.debug.containsAddress",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "sRGB.below.debug",
+      "kind": "value",
+      "value": "kCGColorSpaceModelRGB 0.2 0.4 0.6 -0.5"
+    },
+    {
+      "key": "sRGB.above.sourceAlphaBits",
+      "kind": "value",
+      "value": "3ff8000000000000"
+    },
+    {
+      "key": "sRGB.above.quartzAlphaBits",
+      "kind": "value",
+      "value": "3ff8000000000000"
+    },
+    {
+      "key": "sRGB.above.description.containsAddress",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "sRGB.above.description",
+      "kind": "value",
+      "value": "kCGColorSpaceModelRGB 0.2 0.4 0.6 1.5"
+    },
+    {
+      "key": "sRGB.above.debug.containsAddress",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "sRGB.above.debug",
+      "kind": "value",
+      "value": "kCGColorSpaceModelRGB 0.2 0.4 0.6 1.5"
+    },
+    {
+      "key": "sRGB.nan.sourceAlphaBits",
+      "kind": "value",
+      "value": "7ff8000000000000"
+    },
+    {
+      "key": "sRGB.nan.quartzAlphaBits",
+      "kind": "value",
+      "value": "7ff8000000000000"
+    },
+    {
+      "key": "sRGB.nan.description.containsAddress",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "sRGB.nan.description",
+      "kind": "value",
+      "value": "kCGColorSpaceModelRGB 0.2 0.4 0.6 nan"
+    },
+    {
+      "key": "sRGB.nan.debug.containsAddress",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "sRGB.nan.debug",
+      "kind": "value",
+      "value": "kCGColorSpaceModelRGB 0.2 0.4 0.6 nan"
+    },
+    {
+      "key": "linearRGB.below.sourceAlphaBits",
+      "kind": "value",
+      "value": "bfe0000000000000"
+    },
+    {
+      "key": "linearRGB.below.quartzAlphaBits",
+      "kind": "value",
+      "value": "bfe0000000000000"
+    },
+    {
+      "key": "linearRGB.below.description.containsAddress",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "linearRGB.below.description",
+      "kind": "value",
+      "value": "kCGColorSpaceModelRGB 0.2 0.4 0.6 -0.5 contentHeadroom=undefined"
+    },
+    {
+      "key": "linearRGB.below.debug.containsAddress",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "linearRGB.below.debug",
+      "kind": "value",
+      "value": "kCGColorSpaceModelRGB 0.2 0.4 0.6 -0.5 contentHeadroom=undefined"
+    },
+    {
+      "key": "linearRGB.above.sourceAlphaBits",
+      "kind": "value",
+      "value": "3ff8000000000000"
+    },
+    {
+      "key": "linearRGB.above.quartzAlphaBits",
+      "kind": "value",
+      "value": "3ff8000000000000"
+    },
+    {
+      "key": "linearRGB.above.description.containsAddress",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "linearRGB.above.description",
+      "kind": "value",
+      "value": "kCGColorSpaceModelRGB 0.2 0.4 0.6 1.5 contentHeadroom=undefined"
+    },
+    {
+      "key": "linearRGB.above.debug.containsAddress",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "linearRGB.above.debug",
+      "kind": "value",
+      "value": "kCGColorSpaceModelRGB 0.2 0.4 0.6 1.5 contentHeadroom=undefined"
+    },
+    {
+      "key": "linearRGB.nan.sourceAlphaBits",
+      "kind": "value",
+      "value": "7ff8000000000000"
+    },
+    {
+      "key": "linearRGB.nan.quartzAlphaBits",
+      "kind": "value",
+      "value": "7ff8000000000000"
+    },
+    {
+      "key": "linearRGB.nan.description.containsAddress",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "linearRGB.nan.description",
+      "kind": "value",
+      "value": "kCGColorSpaceModelRGB 0.2 0.4 0.6 nan contentHeadroom=undefined"
+    },
+    {
+      "key": "linearRGB.nan.debug.containsAddress",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "linearRGB.nan.debug",
+      "kind": "value",
+      "value": "kCGColorSpaceModelRGB 0.2 0.4 0.6 nan contentHeadroom=undefined"
+    },
+    {
+      "key": "linearGray.below.sourceAlphaBits",
+      "kind": "value",
+      "value": "bfe0000000000000"
+    },
+    {
+      "key": "linearGray.below.quartzAlphaBits",
+      "kind": "value",
+      "value": "bfe0000000000000"
+    },
+    {
+      "key": "linearGray.below.description.containsAddress",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "linearGray.below.description",
+      "kind": "value",
+      "value": "kCGColorSpaceModelMonochrome 0.18 -0.5"
+    },
+    {
+      "key": "linearGray.below.debug.containsAddress",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "linearGray.below.debug",
+      "kind": "value",
+      "value": "kCGColorSpaceModelMonochrome 0.18 -0.5"
+    },
+    {
+      "key": "linearGray.above.sourceAlphaBits",
+      "kind": "value",
+      "value": "3ff8000000000000"
+    },
+    {
+      "key": "linearGray.above.quartzAlphaBits",
+      "kind": "value",
+      "value": "3ff8000000000000"
+    },
+    {
+      "key": "linearGray.above.description.containsAddress",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "linearGray.above.description",
+      "kind": "value",
+      "value": "kCGColorSpaceModelMonochrome 0.18 1.5"
+    },
+    {
+      "key": "linearGray.above.debug.containsAddress",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "linearGray.above.debug",
+      "kind": "value",
+      "value": "kCGColorSpaceModelMonochrome 0.18 1.5"
+    },
+    {
+      "key": "linearGray.nan.sourceAlphaBits",
+      "kind": "value",
+      "value": "7ff8000000000000"
+    },
+    {
+      "key": "linearGray.nan.quartzAlphaBits",
+      "kind": "value",
+      "value": "7ff8000000000000"
+    },
+    {
+      "key": "linearGray.nan.description.containsAddress",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "linearGray.nan.description",
+      "kind": "value",
+      "value": "kCGColorSpaceModelMonochrome 0.18 nan"
+    },
+    {
+      "key": "linearGray.nan.debug.containsAddress",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "linearGray.nan.debug",
+      "kind": "value",
+      "value": "kCGColorSpaceModelMonochrome 0.18 nan"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6c07797bcd17b7fbdf845e0520c8adf046df6f142c6bc50f1a22a4ccee38cee6"
+}
