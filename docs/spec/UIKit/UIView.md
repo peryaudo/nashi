@@ -660,36 +660,37 @@ The first run also exposed recorder conversion failures for Core Graphics
 values. Those probes now explicitly record the components as Swift Double
 arrays, retaining the same coordinates and comparison kind.
 
-## Not probed
+## Additional probes awaiting oracle observations
 
-- V24–V28 establish the view tree when backing layers are immediate children,
-  including bare sibling layers. The records do not establish view ownership or
-  the callbacks when backing layers are moved through an intermediate bare
-  layer, or reparented directly between two backing layers. Record both view
-  and layer ancestry, lifetime, and callbacks before and after such changes.
-- V45 establishes the listed tint transitions. To determine notification behavior
-  on an attachment that preserves effective tint, record a detached subtree
-  with an explicit tint equal to its destination's tint, attaching both to a
-  detached parent and to a parent in a window. Record each notification and
-  effective color, including an explicitly tinted descendant.
-- The structural snapshots establish unchanged descendant geometry under default
-  layout. They do not record the layout callbacks or dirty state: record a
-  subclass's `layoutSubviews()` invocations on repeated `layoutIfNeeded()` calls,
-  after `setNeedsLayout()`, after changing bounds origin or size, and when a
-  parent and child are both marked as needing layout.
-- The later compile probes do not record the values of the animation,
-  autoresizing, content mode, and tint adjustment option and enum cases. Record
-  the raw value of every named case or option in the inventory, and the results
-  of raw-value initialization for valid and invalid enum values. Record the
-  values of `layoutFittingCompressedSize`, `layoutFittingExpandedSize`,
-  `noIntrinsicMetric`, `requiresConstraintBasedLayout`, `areAnimationsEnabled`,
-  and `inheritedAnimationDuration` in a detached default view's context.
-- The callback observers record the old and new hierarchy. They do not mutate
-  it during a callback. Record callback ordering and both parents' view and
-  layer lists when a guarded `willMove(toSuperview:)` override reparents the
-  receiver to a third view, and when `didAddSubview(_:)` removes or reorders
-  the newly added view.
-- The later compile probes for the view's own `anchorPoint` and `transform3D`
-  record only their declarations. Assign a noncentral anchor and a non-affine
-  transform through the view, then through the layer, recording both getters,
-  frame, bounds and center after each assignment.
+- The option-set raw-value probes record every named option in the API inventory,
+  including options that share bits or encode composite choices, plus the empty
+  set and the union of all choices. The enum raw-value probes record each named
+  case and attempt initialization with the named raw values and their immediate
+  representable neighbors. The compile probes retain their declaration checks.
+- `default_layout_constants` records the constraint-layout requirement and fitting
+  sizes and intrinsic metric of the default detached view's class.
+  `animation_enabled_state` records the standing animation-enabled setting and
+  inherited duration, disables animations, and restores the original setting
+  before leaving the probe.
+- `layer_direct_reparent` records the view hierarchy and layer ancestry,
+  membership in a window, and callback log as a backing layer moves from a
+  window descendant to a detached parent's backing layer, through that
+  parent's bare sublayer, back to the original backing layer, and then out.
+  `layer_reparent_lifetime` observes weak view ownership after the direct and
+  intermediate-layer moves, draining an autorelease pool before reading.
+- `tint_equal_attachment_detached` and `tint_equal_attachment_window` attach
+  a subtree whose root has an explicit tint equal to the destination's tint.
+  They record callbacks and effective colors for the root and its inherited
+  and explicitly tinted descendants before and after attachment.
+- `layout_callback_order` records invocations on first and repeated layout
+  requests, explicit invalidation, bounds-origin and bounds-size changes,
+  child-only invalidation, and concurrent parent and child invalidation.
+- `will_move_reparent`, `did_add_remove`, and `did_add_reorder` exercise
+  guarded hierarchy changes within the corresponding callbacks. Each records
+  callback order and the final view and layer parents and children.
+- `view_anchor_layer_roundtrip` and `view_transform3d_layer_roundtrip`
+  record geometry and both representations after assigning the view and
+  layer properties in succession.
+- The additional holdout coverage samples layout invalidation, anchor and
+  three-dimensional transform synchronization, and tint-preserving attachment
+  with changed inputs.
