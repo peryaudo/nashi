@@ -971,3 +971,4 @@ Members with a documentation page that the area of the layer as a model does not
 - `nested_views` requires UIKit and ProbeKit's UIKit snapshot API. The target
   snapshot support awaits `UIKit/SnapshotDeclarations` and
   `harness/probekit-snapshot`. See [the memo](spec/UIKit/Snapshot.md).
+  The public judge reports a build error (`no such module 'UIKit'`).
