@@ -46,13 +46,10 @@ whose result is no golden. The memo lists the questions (Q4, Q8, Q9).
 
 ## Probe support work
 
-The target conform run reported crashes from recording CoreGraphics rectangles directly in
-`appearance_key`, `appearance_repeat_key`, `appearance_visible`, `appearance_visible_then_key`,
-`controller_initializers`, `default_view_properties`, `root_custom_frame`, `root_default_frame`,
-`root_zero_frame`, `screen_metrics`, `window_default`, `window_full_screen`, and
-`window_offset_frame`. These need the explicit numeric rectangle components used by the UIView
-probes. `application_identity` also requires the target host to run with an actual application
-delegate, as the oracle host does.
+The repaired geometry and delegate probes now pass on the target, except `screen_metrics`.
+It records the rectangle components successfully but crashes when recording `UIScreen.scale`
+as a CGFloat directly. Both `scale` and `nativeScale` need conversion to Double for the
+recorder.
 
 The public application identity probe installs a delegate locally and restores the prior value.
 This checks the delegate property in both probe hosts. Initial creation and installation of the

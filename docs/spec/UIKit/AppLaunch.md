@@ -159,7 +159,7 @@ Screen
 Application object, read from inside a running app
 
 - Q3. The raw values of `UIApplication.State`: `active`, `inactive`, `background`, and `init(rawValue:)` for -1 and 3. The page
-  gives no numbers; the declaration assumes 0, 1, 2 in the order of the page.
+  gives no numbers; see the public oracle observations for the raw values.
 - Q4. For a direct launch: the launch options nil or an empty dictionary, in the `will` and in the `did` method.
 - Q5. `NSStringFromClass` and `type(of:)` of `UIApplication.shared`; whether `shared` is the object passed to the delegate's
   methods; whether `shared.delegate` is already set in the delegate's `init()`.
@@ -224,9 +224,9 @@ The following answers are from the public goldens in `conformance/goldens/UIKit/
 - Q3: `state_raw_values` gives 0, 1 and 2, and preserves -1 and 3 as raw values.
 - Q5: `application_identity` gives a singleton with a delegate and Objective-C class UIApplication.
   `application_reflected_class` records UIApplication as the reflected class.
-  The earlier identity observation was made in the already-launched oracle host. The probe now installs
-  its own delegate in both hosts, verifies identity through the shared application, and restores the
-  previous delegate. Its new records await an oracle run.
+  The repaired probe installs its own delegate in both hosts and restores the previous delegate.
+  Its fresh golden records sameShared, hasDelegate and sameDelegate as true. Creation and
+  installation by the entry point still need standalone launch evidence.
 - Q6–Q7: `launch_key_strings` confirms unchanged strings including empty, equality, hashing and lookup;
   `launch_key_bridge` confirms dictionary round trip. `launch_notification_names` gives
   UIApplicationDidFinishLaunchingNotification and UIApplicationDidBecomeActiveNotification.
