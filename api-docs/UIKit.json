@@ -2774,7 +2774,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/objectivec/nsobject-swift.class/init()",
       "area": "UIKit/UIColor",
-      "compileProbe": "UIKit/UIColor/default_getRed"
+      "compileProbe": "UIKit/UIColor/compile_UIColor_init"
     },
     {
       "name": "UIColor.description",
@@ -2792,7 +2792,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swift/customstringconvertible/description",
       "area": "UIKit/UIColor",
-      "compileProbe": "UIKit/UIColor/description_format"
+      "compileProbe": "UIKit/UIColor/compile_UIColor_description"
     },
     {
       "name": "UIColor.debugDescription",
@@ -2810,7 +2810,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/swift/customdebugstringconvertible/debugdescription",
       "area": "UIKit/UIColor",
-      "compileProbe": "UIKit/UIColor/description_format"
+      "compileProbe": "UIKit/UIColor/compile_UIColor_debugDescription"
     }
   ]
 }
