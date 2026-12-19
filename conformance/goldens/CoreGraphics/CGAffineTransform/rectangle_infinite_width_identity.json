@@ -1,0 +1,28 @@
+{
+  "probe": "CoreGraphics/CGAffineTransform/rectangle_infinite_width_identity",
+  "records": [
+    {
+      "key": "rectangle",
+      "kind": "value",
+      "value": [0.0, 0.0, "+Infinity", 0.0]
+    },
+    {
+      "key": "null",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "infinite",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "empty",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b3f400445df639a2832ee26b12b6a106de5127fc9e60aba0b0d14d618b1ad202"
+}

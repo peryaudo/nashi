@@ -1,0 +1,28 @@
+{
+  "probe": "CoreGraphics/CGAffineTransform/rectangle_infinite_scale_at_origin",
+  "records": [
+    {
+      "key": "rectangle",
+      "kind": "value",
+      "value": ["NaN", 0.0, "NaN", 20.0]
+    },
+    {
+      "key": "null",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "infinite",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "empty",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e700956ba7369807c9126c7c73f81e8dab18f2725eb9165e7b3672b79f97b5ac"
+}
