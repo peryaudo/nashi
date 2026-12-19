@@ -5,7 +5,7 @@ import CoreGraphics
 import QuartzCore
 internal import NashiRuntime
 
-// The snapshot schema is specified in conformance/ProbeKit/README.md.
+// The session tree schema is described in docs/spec/NashiHost/SessionRequests.md.
 @MainActor
 internal func sessionSnapshotResponse(_ request: UInt8) -> SessionResponse {
     switch request {
