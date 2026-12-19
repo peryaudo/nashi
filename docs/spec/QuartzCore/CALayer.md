@@ -446,6 +446,37 @@ record the bit patterns of the stored values.
 The public goldens include the supplemental lifetime, projective conversion,
 frame and signed-limit probes. The public probe results are recorded above.
 
+### Additional projective boundary observations pending oracle answers
+
+- U9/U10: `frame_eye_depth` reads the child frame with parent sublayer
+  perspective m34 = -1/200 at zPosition 199, 200, 201 and 250. The depths
+  distinguish a positive, zero and negative homogeneous divisor in the
+  parent's map. `frame_projective_cross` instead changes the child's own
+  transform, first with m14 = -1/200 and then with a negative y rotation
+  of pi/3 concatenated with perspective m34 = -1/200. Bounds widths 199,
+  200 and 400 test corners before, at and across the direct matrix's pole,
+  as well as corners on opposite sides of the tilted layer's pole.
+- U42: `convert_eye_depth_*` uses the same depths, converting points and
+  rectangles between parent and child in both directions with both
+  overloads. `convert_projective_cross_*` uses the direct and tilted
+  matrices with points near and beyond the poles, and rectangles with
+  corners at or on opposite sides of the poles. The negative x inputs
+  also test the inverse of the direct map, whose pole is at x = -200.
+  These observations distinguish ordinary homogeneous division from
+  clipping or a finite fallback, and distinguish corner-wise projection
+  from special handling of rectangles that straddle the eye plane.
+- U43: `convert_edge_on_*` uses x and y rotations at pi/2 and pi/2 plus
+  or minus 0.000001 radians. The projected linear determinant is very
+  small at pi/2. Both point and rectangle conversions run in both
+  directions with both overloads, distinguishing inversion of an almost
+  singular map from a fallback to the forward map.
+
+Each new geometry record includes the classification of every component
+(finite, NaN, positive infinity or negative infinity) and the numeric
+components with a zero placeholder for each nonfinite component. The
+public oracle goldens are needed to establish the answers for these
+additional cases.
+
 ## Ended the process
 
 In oracle request 001797650712010-fb874a13, these calls on a model CALayer terminated the host:
