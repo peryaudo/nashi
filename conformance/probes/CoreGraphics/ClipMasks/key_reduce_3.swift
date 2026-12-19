@@ -20,9 +20,12 @@ func probe_CoreGraphics_ClipMasks_key_reduce_3(_ r: Recorder) {
     c.fill(whole)
     let omitted: [UInt8] = [100, 150, 200, 255]
     let retained: [UInt8] = [200, 100, 50, 255]
-    let bytes = (0..<32).flatMap { y in
-        (0..<32).flatMap { x in
-            (x % 2 + 2 * (y % 2)) == 3 ? omitted : retained
+    var bytes: [UInt8] = []
+    bytes.reserveCapacity(32 * 32 * 4)
+    for y in 0..<32 {
+        for x in 0..<32 {
+            let position = x % 2 + 2 * (y % 2)
+            bytes.append(contentsOf: position == 3 ? omitted : retained)
         }
     }
     let candidate_source = CGImage(width: 32, height: 32, bitsPerComponent: 8, bitsPerPixel: 32, bytesPerRow: 128, space: CGColorSpaceCreateDeviceRGB(), bitmapInfo: CGBitmapInfo(rawValue: CGImageAlphaInfo.noneSkipLast.rawValue), provider: CGDataProvider(data: Data(bytes) as CFData)!, decode: nil, shouldInterpolate: false, intent: .defaultIntent)
