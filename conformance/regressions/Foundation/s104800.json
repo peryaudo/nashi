@@ -1,0 +1,64 @@
+{
+ "case": {
+  "id": "s104800",
+  "ops": [
+   {
+    "amount": -47,
+    "number": -218425335,
+    "op": "calendarValue",
+    "option": 2
+   }
+  ]
+ },
+ "differences": [
+  "case.value[1].value[1]: expected 3, got 2",
+  "case.value[1].value[2]: expected 1, got 28"
+ ],
+ "expected": {
+  "kind": "value",
+  "value": [
+   {
+    "op": "calendarValue"
+   },
+   {
+    "value": [
+     1990,
+     3,
+     1,
+     22,
+     17,
+     45
+    ]
+   }
+  ]
+ },
+ "interpreter_sha256": "d4ea97bf480e7d3b22a916f12dbb3e4c9738d7ab40daee8e800b7cd4aa68a382",
+ "linux": {
+  "record": {
+   "kind": "value",
+   "value": [
+    {
+     "op": "calendarValue"
+    },
+    {
+     "value": [
+      1990,
+      2,
+      28,
+      22,
+      17,
+      45
+     ]
+    }
+   ]
+  },
+  "status": "ok"
+ },
+ "module": "Foundation",
+ "oracle_env_sha256": "549b181107a6e0b776acf2bdf61b64b39a1ec3e628b39c5e1d201efaa4bcfcd4",
+ "origin": {
+  "id": "s104800"
+ },
+ "origin_ops": 76,
+ "regression": 1
+}
