@@ -293,7 +293,8 @@ Moves, lines, curves
   (30, 60), end (90, 0): as a cubic the controls would be (20, 40) and (50, 40).
 - U9. Stored precision: points with 0.1, `1 + 2^-40`, 1e300 and -0.0, with bits.
 - U10. NaN and infinite coordinates in a move, line and curve (own probe each): kept, dropped, or the
-  process ends; then both boxes, `contains` and `isEmpty`.
+  process ends; then both boxes, `contains` and `isEmpty`. Test each cubic control and endpoint,
+  and the quadratic control and endpoint separately with each non-finite value.
 
 Closing
 - U11. `closeSubpath()` on an empty path (own probe), after a move only, twice in a row, and after a line that
@@ -383,7 +384,10 @@ Rectangles recognized
 - U39. `isRect` for: the initializer and `addRect`; four points by hand with a close; the same without a close;
   five points back to the start, with and without a close; clockwise; starting at another corner.
   Then a rotation by `.pi/2`, by `.pi/6`, and a scale of (-1, 1); three sides only; a fifth point on one
-  side; a side drawn as a straight curve; a corner off by 1e-9.
+  side; a side drawn as a straight curve; a corner off by 1e-9. Test recognition after `copy()`,
+  `mutableCopy()`, `mutableCopy(using:)` (nil, identity, translation and positive scale),
+  `addPath` into an empty path, `addRects` with one rectangle, and both rectangle builders
+  with translation and positive scale. Compare with the corresponding plain rectangle too.
 - U40. The same for a zero-width rectangle, an empty path, a move only, a rectangle with a lone move before
   or after it, and two equal rectangles.
 - U41. The stored rectangle is standardized? (Negative size, other start corner.) Is it left alone when the
@@ -425,7 +429,9 @@ Equality
   for each equal pair.
 - U55. Different: start corner, direction, closed or not, one extra final move, line against straight curve.
 - U56. Tolerance: one coordinate apart by one step, by 1e-12, 1e-9, 1e-6 and 1e-3; `0.0` against `-0.0`;
-  NaN against NaN in two paths, and in one path compared with itself.
+  NaN against NaN in two paths, and in one path compared with itself. Use a cubic with a NaN
+  first control after a finite move, and record both element sequences: the `move_nan` golden
+  shows a non-finite move is dropped, so comparing two such moves only compares empty paths.
 - U57. A path compared before and after it is changed, and used as a key of a set beside an equal copy.
 
 ## Not probed
