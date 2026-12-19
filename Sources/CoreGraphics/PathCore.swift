@@ -1,0 +1,312 @@
+// SPDX-License-Identifier: Apache-2.0
+
+import Glibc
+
+// Drawing-independent geometry. Angles and winding are in the path's own
+// coordinate system. The public API layer can choose its own element ordering.
+struct PathCore {
+    enum Element: Equatable {
+        case move(CGPoint)
+        case line(CGPoint)
+        case quad(control: CGPoint, end: CGPoint)
+        case cubic(control1: CGPoint, control2: CGPoint, end: CGPoint)
+        case close
+
+        func applying(_ transform: CGAffineTransform) -> Element {
+            switch self {
+            case .move(let p): return .move(p.applying(transform))
+            case .line(let p): return .line(p.applying(transform))
+            case .quad(let c, let p): return .quad(control: c.applying(transform), end: p.applying(transform))
+            case .cubic(let a, let b, let p):
+                return .cubic(control1: a.applying(transform), control2: b.applying(transform), end: p.applying(transform))
+            case .close: return .close
+            }
+        }
+    }
+
+    enum FillRule { case winding, evenOdd }
+
+    struct Polyline {
+        var points: [CGPoint]
+        var closed: Bool
+    }
+
+    var elements: [Element] = []
+
+    func applying(_ transform: CGAffineTransform) -> PathCore {
+        PathCore(elements: elements.map { $0.applying(transform) })
+    }
+
+    static func rectangle(_ rect: CGRect) -> PathCore {
+        PathCore(elements: [
+            .move(CGPoint(x: rect.minX, y: rect.minY)),
+            .line(CGPoint(x: rect.maxX, y: rect.minY)),
+            .line(CGPoint(x: rect.maxX, y: rect.maxY)),
+            .line(CGPoint(x: rect.minX, y: rect.maxY)), .close
+        ])
+    }
+
+    static func ellipse(_ rect: CGRect) -> PathCore {
+        var path = PathCore()
+        path.addArc(center: CGPoint(x: rect.midX, y: rect.midY),
+                    radiusX: rect.width / 2, radiusY: rect.height / 2,
+                    start: 0, sweep: 2 * .pi)
+        path.elements.append(.close)
+        return path
+    }
+
+    static func roundedRectangle(_ rect: CGRect, radiusX: CGFloat, radiusY: CGFloat) -> PathCore {
+        precondition(radiusX.isFinite && radiusY.isFinite)
+        let rx = min(max(0, radiusX), rect.width / 2)
+        let ry = min(max(0, radiusY), rect.height / 2)
+        guard rx > 0 && ry > 0 else { return rectangle(rect) }
+        var path = PathCore()
+        for (center, start) in [
+            (CGPoint(x: rect.maxX - rx, y: rect.minY + ry), -CGFloat.pi / 2),
+            (CGPoint(x: rect.maxX - rx, y: rect.maxY - ry), CGFloat(0)),
+            (CGPoint(x: rect.minX + rx, y: rect.maxY - ry), CGFloat.pi / 2),
+            (CGPoint(x: rect.minX + rx, y: rect.minY + ry), CGFloat.pi)
+        ] {
+            path.addArc(center: center, radiusX: rx, radiusY: ry, start: start, sweep: .pi / 2)
+        }
+        path.elements.append(.close)
+        return path
+    }
+
+    // A signed sweep of at most one revolution, split into cubic Béziers of
+    // at most a quarter turn. The tangent factor is 4/3 tan(sweep/4).
+    mutating func addArc(center: CGPoint, radiusX: CGFloat, radiusY: CGFloat,
+                         start: CGFloat, sweep: CGFloat) {
+        precondition(center.x.isFinite && center.y.isFinite)
+        precondition(start.isFinite && sweep.isFinite && abs(sweep) <= 2 * .pi)
+        precondition(radiusX.isFinite && radiusY.isFinite && radiusX >= 0 && radiusY >= 0)
+        func direction(_ angle: CGFloat) -> CGPoint {
+            let a = angle.truncatingRemainder(dividingBy: 2 * .pi)
+            switch a {
+            case 0: return CGPoint(x: 1, y: 0)
+            case .pi / 2, -3 * .pi / 2: return CGPoint(x: 0, y: 1)
+            case .pi, -.pi: return CGPoint(x: -1, y: 0)
+            case -.pi / 2, 3 * .pi / 2: return CGPoint(x: 0, y: -1)
+            default: return CGPoint(x: CGFloat(cos(Double(a))), y: CGFloat(sin(Double(a))))
+            }
+        }
+        func point(_ angle: CGFloat) -> CGPoint {
+            let unit = direction(angle)
+            return CGPoint(x: center.x + radiusX * unit.x, y: center.y + radiusY * unit.y)
+        }
+        func tangent(_ angle: CGFloat) -> CGPoint {
+            let unit = direction(angle)
+            return CGPoint(x: -radiusX * unit.y, y: radiusY * unit.x)
+        }
+        let angle = start.truncatingRemainder(dividingBy: 2 * .pi)
+        let initial = point(angle)
+        if elements.isEmpty { elements.append(.move(initial)) }
+        else { elements.append(.line(initial)) }
+        guard sweep != 0 else { return }
+        let count = max(1, Int((abs(sweep) / (.pi / 2)).rounded(.up)))
+        let step = sweep / CGFloat(count)
+        let factor = CGFloat(4.0 / 3.0 * tan(Double(step / 4)))
+        for i in 0..<count {
+            let a = angle + CGFloat(i) * step, b = angle + CGFloat(i + 1) * step
+            let p = point(a), u = tangent(a)
+            let fullTurnEnd = i + 1 == count && abs(sweep) == 2 * .pi
+            let q = fullTurnEnd ? initial : point(b)
+            let v = tangent(fullTurnEnd ? angle : b)
+            elements.append(.cubic(control1: CGPoint(x: p.x + factor * u.x, y: p.y + factor * u.y),
+                                   control2: CGPoint(x: q.x - factor * v.x, y: q.y - factor * v.y), end: q))
+        }
+    }
+
+    private struct Subpath {
+        var start: CGPoint
+        var curves: [Bezier] = []
+        var closed = false
+        var end: CGPoint { curves.last?.points.last ?? start }
+    }
+
+    private var subpaths: [Subpath] {
+        var result: [Subpath] = []
+        var current: Subpath?
+        for element in elements {
+            switch element {
+            case .move(let p):
+                precondition(p.x.isFinite && p.y.isFinite)
+                if let current { result.append(current) }
+                current = Subpath(start: p)
+            case .close:
+                if var subpath = current {
+                    subpath.closed = true
+                    current = subpath
+                }
+            case .line(let p):
+                if let subpath = current, subpath.closed {
+                    result.append(subpath)
+                    current = Subpath(start: subpath.start)
+                }
+                if let start = current?.end { current?.curves.append(Bezier(points: [start, p])) }
+            case .quad(let c, let p):
+                if let subpath = current, subpath.closed {
+                    result.append(subpath)
+                    current = Subpath(start: subpath.start)
+                }
+                if let start = current?.end { current?.curves.append(Bezier(points: [start, c, p])) }
+            case .cubic(let a, let b, let p):
+                if let subpath = current, subpath.closed {
+                    result.append(subpath)
+                    current = Subpath(start: subpath.start)
+                }
+                if let start = current?.end { current?.curves.append(Bezier(points: [start, a, b, p])) }
+            }
+        }
+        if let current { result.append(current) }
+        return result
+    }
+
+    var controlBounds: CGRect { bounds(tight: false) }
+    var curveBounds: CGRect { bounds(tight: true) }
+
+    private func bounds(tight: Bool) -> CGRect {
+        var result = CGRect.null
+        for subpath in subpaths {
+            result = result.union(CGRect(origin: subpath.start, size: .zero))
+            for curve in subpath.curves {
+                let points = tight ? curve.extremePoints : curve.points
+                for point in points { result = result.union(CGRect(origin: point, size: .zero)) }
+            }
+        }
+        return result
+    }
+
+    func flattened(tolerance: CGFloat) -> [Polyline] {
+        precondition(tolerance.isFinite && tolerance > 0)
+        return subpaths.map { subpath in
+            var points = [subpath.start]
+            for curve in subpath.curves { curve.flatten(tolerance: tolerance, into: &points) }
+            return Polyline(points: points, closed: subpath.closed)
+        }
+    }
+
+    func contains(_ point: CGPoint, rule: FillRule) -> Bool {
+        guard point.x.isFinite && point.y.isFinite else { return false }
+        var winding = 0
+        for subpath in subpaths {
+            for curve in subpath.curves { winding += curve.crossings(at: point) }
+            // Filling implicitly closes open subpaths as well.
+            winding += Bezier(points: [subpath.end, subpath.start]).crossings(at: point)
+        }
+        return rule == .evenOdd ? winding % 2 != 0 : winding != 0
+    }
+}
+
+private struct Bezier {
+    var points: [CGPoint]
+
+    init(points: [CGPoint]) {
+        precondition(points.allSatisfy { $0.x.isFinite && $0.y.isFinite })
+        self.points = points
+    }
+
+    private func split(at t: CGFloat) -> (Bezier, Bezier) {
+        var level = points
+        var left = [level[0]], right = [level.last!]
+        while level.count > 1 {
+            level = zip(level, level.dropFirst()).map { a, b in
+                CGPoint(x: (1 - t) * a.x + t * b.x, y: (1 - t) * a.y + t * b.y)
+            }
+            left.append(level[0])
+            right.append(level.last!)
+        }
+        return (Bezier(points: left), Bezier(points: right.reversed()))
+    }
+
+    private func value(at t: CGFloat) -> CGPoint { split(at: t).0.points.last! }
+
+    // Roots of the derivative, with its coefficients scaled to avoid overflow
+    // in the discriminant. Only extrema strictly within the segment matter.
+    private func extrema(_ coordinate: (CGPoint) -> CGFloat) -> [CGFloat] {
+        let values = points.map(coordinate)
+        var d = zip(values.dropFirst(), values).map { $0 - $1 }
+        if d.contains(where: { !$0.isFinite }) {
+            let scale = values.map { abs($0) }.max()!
+            let scaled = values.map { $0 / scale }
+            d = zip(scaled.dropFirst(), scaled).map { $0 - $1 }
+        }
+        let scale = d.map { abs($0) }.max()!
+        guard scale > 0 else { return [] }
+        d = d.map { $0 / scale }
+        var roots: [CGFloat] = []
+        if d.count == 2 {
+            let b = d[1] - d[0]
+            if b != 0 { roots = [-d[0] / b] }
+        } else if d.count == 3 {
+            let a = d[0] - 2 * d[1] + d[2], b = 2 * (d[1] - d[0]), c = d[0]
+            if a == 0 {
+                if b != 0 { roots = [-c / b] }
+            } else {
+                let discriminant = b * b - 4 * a * c
+                if discriminant >= 0 {
+                    let root = CGFloat(sqrt(Double(discriminant)))
+                    let q = -(b + (b < 0 ? -root : root)) / 2
+                    roots = q == 0 ? [-b / (2 * a)] : [q / a, c / q]
+                }
+            }
+        }
+        return roots.filter { $0 > 0 && $0 < 1 }.sorted()
+    }
+
+    var extremePoints: [CGPoint] {
+        [points[0], points.last!] + (extrema { $0.x } + extrema { $0.y }).map { value(at: $0) }
+    }
+
+    // The distance of every control point to the chord bounds the distance
+    // of the entire Bézier to that segment, by convexity.
+    func flatten(tolerance: CGFloat, into output: inout [CGPoint]) {
+        let a = points[0], b = points.last!
+        var offsets = points.map { CGPoint(x: $0.x - a.x, y: $0.y - a.y) }
+        var scale: CGFloat = 1
+        if offsets.contains(where: { !$0.x.isFinite || !$0.y.isFinite }) {
+            scale = points.map { max(abs($0.x), abs($0.y)) }.max()!
+            offsets = points.map { CGPoint(x: $0.x / scale - a.x / scale, y: $0.y / scale - a.y / scale) }
+        }
+        let extent = offsets.map { max(abs($0.x), abs($0.y)) }.max()!
+        if extent == 0 { output.append(b); return }
+        offsets = offsets.map { CGPoint(x: $0.x / extent, y: $0.y / extent) }
+        let dx = offsets.last!.x, dy = offsets.last!.y
+        let length = CGFloat(hypot(Double(dx), Double(dy)))
+        let flat = offsets.dropFirst().dropLast().allSatisfy { p in
+            let x = p.x, y = p.y
+            let along = length == 0 ? 0 : min(length, max(0, x * (dx / length) + y * (dy / length)))
+            let distance = length == 0 ? hypot(Double(x), Double(y)) :
+                hypot(Double(x - along * (dx / length)), Double(y - along * (dy / length)))
+            return distance <= Double(tolerance / scale / extent)
+        }
+        if flat { output.append(b); return }
+        let (left, right) = split(at: 0.5)
+        for part in [left, right] {
+            // Stop if subdivision can no longer change floating-point coordinates.
+            if part.points == points { output.append(part.points.last!) }
+            else { part.flatten(tolerance: tolerance, into: &output) }
+        }
+    }
+
+    // Split the parameter interval at horizontal tangencies. On each monotone
+    // interval, a half-open ray crossing has a unique parameter value.
+    func crossings(at point: CGPoint) -> Int {
+        let cuts = [CGFloat(0)] + extrema { $0.y } + [CGFloat(1)]
+        var result = 0
+        for (start, end) in zip(cuts, cuts.dropFirst()) {
+            let a = value(at: start), b = value(at: end)
+            guard point.y >= min(a.y, b.y) && point.y < max(a.y, b.y) else { continue }
+            let ascending = a.y < b.y
+            var low = start, high = end
+            while true {
+                let mid = (low + high) / 2
+                if mid == low || mid == high { break }
+                if (value(at: mid).y < point.y) == ascending { low = mid }
+                else { high = mid }
+            }
+            if value(at: (low + high) / 2).x > point.x { result += ascending ? 1 : -1 }
+        }
+        return result
+    }
+}
