@@ -243,7 +243,15 @@ Copies and crops
 - U16. Properties and bytes of a crop of a 5 by 4 image to (1, 1, 3, 2): the crop's `bytesPerRow`
   (of the source, or of the new width), and whether the bytes start at the crop's first pixel, at its first
   row, or are all those of the source, with their count. The same for a crop of a crop, a crop of a
-  1-bit image starting inside a byte, and a crop of a mask.
+  1-bit image starting inside a byte, and a crop of a mask. For sub-byte samples, distinguish
+  the returned row count from the requested height, and check whether byte-aligned origins
+  and the left edge keep the source stride. The `crop_bit_*`, `crop_mask_*` and
+  `crop_four_bit_*` cases use a 13-by-5 source with stride 8 and distinct bytes in each row.
+  For each layout they compare a one-row and a three-row crop starting inside a byte,
+  a three-row byte-aligned crop, a three-row crop at x 0, and crops starting at y 1
+  with both unaligned and aligned x origins. The recorded size, layout, byte count and
+  bytes distinguish truncation to one row, omission of the last row, and full row readback,
+  as well as the source versus packed stride and the row from which the bytes come.
 - U17. `copy(colorSpace:)` from device RGB to sRGB and from device gray to gamma 2.2 gray: bytes
   unchanged or converted, and the space returned. To a space with another number of components and on a
   mask: nil, as documented. On an `alphaOnly` image: nil or not.
@@ -411,7 +419,11 @@ Copies and crops
   starting at the first crop pixel and ending at the last, with intervening row bytes.
   `crop_nested` has the same stride and returns bytes 57 through 64. `crop_bit` repacks to
   layout [1,1,1] at size 5-by-2, returning only [4]; `crop_mask` repacks to [2,2,2] at
-  size 5-by-2, returning only [4,8]. Both byte counts are smaller than stride times height.
+  size 5-by-2, returning only [4,8]. Both byte counts are smaller than stride times height:
+  the returned bytes contain only the first packed row, shifted left from the source's first
+  row. These two-row crops alone cannot distinguish an always-one-row readback from a
+  readback omitting the last row. The additional one-row, three-row, aligned, left-edge,
+  and nonzero-y cases described in U16 await oracle answers.
 - U17. `copy_srgb` and `copy_gray` change the name to kCGColorSpaceSRGB and
   kCGColorSpaceGenericGrayGamma2_2 respectively, preserving the samples and layout.
   `copy_mismatch` and `copy_mask_space` give nil. `copy_alpha` has no source;
