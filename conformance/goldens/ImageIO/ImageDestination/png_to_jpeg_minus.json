@@ -1,0 +1,43 @@
+{
+  "probe": "ImageIO/ImageDestination/png_to_jpeg_minus",
+  "records": [
+    {
+      "key": "finalized",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "empty",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "readable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "type",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "status",
+      "kind": "value",
+      "value": -4
+    },
+    {
+      "key": "container",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a39c3e418df2d8fc5cb422fef3392f6d2db6f13ac797acb3a0e4302f8cfb8944"
+}

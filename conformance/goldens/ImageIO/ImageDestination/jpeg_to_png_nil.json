@@ -1,0 +1,128 @@
+{
+  "probe": "ImageIO/ImageDestination/jpeg_to_png_nil",
+  "records": [
+    {
+      "key": "finalized",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "empty",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "readable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "type",
+      "kind": "value",
+      "value": "public.png"
+    },
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "status",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "container_fileSizeMatches",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "container",
+      "kind": "value",
+      "value": {}
+    },
+    {
+      "key": "frame_0_status",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "frame_0",
+      "kind": "value",
+      "value": {
+        "ColorModel": "RGB",
+        "DPIHeight": 72.0,
+        "DPIWidth": 144.0,
+        "Depth": 8,
+        "Orientation": 6,
+        "PixelHeight": 32,
+        "PixelWidth": 48,
+        "ProfileName": "sRGB IEC61966-2.1",
+        "{Exif}": {
+          "ColorSpace": 1,
+          "PixelXDimension": 48,
+          "PixelYDimension": 32
+        },
+        "{IPTC}": {
+          "Byline": ["Author"],
+          "ObjectName": "Original"
+        },
+        "{PNG}": {
+          "Author": "Author",
+          "Chromaticities": [0.3127, 0.329, 0.64, 0.33, 0.3, 0.6, 0.15, 0.06],
+          "Gamma": 0.45455,
+          "InterlaceType": 0,
+          "Title": "Original",
+          "XPixelsPerMeter": 5669,
+          "YPixelsPerMeter": 2835,
+          "sRGBIntent": 0
+        },
+        "{TIFF}": {
+          "Artist": "Author",
+          "Orientation": 6,
+          "ResolutionUnit": 2,
+          "XResolution": 144.0,
+          "YResolution": 72.0
+        }
+      }
+    },
+    {
+      "key": "frame_0_size",
+      "kind": "value",
+      "value": [48, 32]
+    },
+    {
+      "key": "frame_0_layout",
+      "kind": "value",
+      "value": [8, 32, 5]
+    },
+    {
+      "key": "frame_0_provider",
+      "kind": "value",
+      "value": [
+        [210, 35, 70, 255],
+        [40, 180, 91, 255],
+        [25, 81, 220, 255],
+        [230, 171, 35, 255]
+      ]
+    },
+    {
+      "key": "frame_0_drawn",
+      "kind": "value",
+      "value": [
+        [210, 35, 70, 255],
+        [40, 180, 91, 255],
+        [25, 81, 220, 255],
+        [230, 171, 35, 255]
+      ]
+    },
+    {
+      "key": "sameProviderPixels",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d535b7ea3ab47676f34f1c7a96eb631c9fb12c38881b7276447c8a04593e12c9"
+}

@@ -1,0 +1,33 @@
+{
+  "probe": "ImageIO/ImageDestination/jpeg_quality_comparison",
+  "records": [
+    {
+      "key": "lowBelowMid",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "midBelowHigh",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "defaultMatches",
+      "kind": "value",
+      "value": [false, false, false]
+    },
+    {
+      "key": "negativeMatches",
+      "kind": "value",
+      "value": [true, false, false]
+    },
+    {
+      "key": "aboveOneMatches",
+      "kind": "value",
+      "value": [false, true, false]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f9b527a83558c6da2eb464b065d509e0b56a48d122c822e91a5f27defae6be5e"
+}

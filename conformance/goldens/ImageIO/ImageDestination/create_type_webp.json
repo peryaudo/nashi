@@ -1,0 +1,13 @@
+{
+  "probe": "ImageIO/ImageDestination/create_type_webp",
+  "records": [
+    {
+      "key": "created",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b850c537c80b0085baff77bcb93b17f8ce9cd5732954771059f44ca24c334bf6"
+}

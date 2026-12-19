@@ -1,0 +1,13 @@
+{
+  "probe": "ImageIO/ImageDestination/acacia_valley_orchard",
+  "records": [
+    {
+      "key": "created",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3e145607bdc1e946f07f13b0e9e3e95c6f5a28f5115e25c7d76361fcd5c5fa12"
+}

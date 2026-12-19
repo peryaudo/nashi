@@ -1,0 +1,100 @@
+{
+  "probe": "ImageIO/ImageDestination/cypress_brook_orchard",
+  "records": [
+    {
+      "key": "created",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "finalized",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "empty",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "readable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "type",
+      "kind": "value",
+      "value": "public.jpeg"
+    },
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "status",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "container_fileSizeMatches",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "container",
+      "kind": "value",
+      "value": {}
+    },
+    {
+      "key": "frame_0_status",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "frame_0",
+      "kind": "value",
+      "value": {
+        "ColorModel": "RGB",
+        "Depth": 8,
+        "PixelHeight": 28,
+        "PixelWidth": 40,
+        "ProfileName": "sRGB IEC61966-2.1",
+        "{Exif}": {
+          "ColorSpace": 1,
+          "PixelXDimension": 40,
+          "PixelYDimension": 28
+        },
+        "{JFIF}": {
+          "DensityUnit": 0,
+          "JFIFVersion": [1, 0, 1],
+          "XDensity": 72,
+          "YDensity": 72
+        }
+      }
+    },
+    {
+      "key": "frame_0_size",
+      "kind": "value",
+      "value": [40, 28]
+    },
+    {
+      "key": "frame_0_layout",
+      "kind": "value",
+      "value": [8, 32, 5]
+    },
+    {
+      "key": "frame_0_drawn",
+      "kind": "sample",
+      "value": [
+        [0.698039, 0.184314, 0.34902, 1.0],
+        [0.2, 0.615686, 0.47451, 1.0],
+        [0.137255, 0.392157, 0.784314, 1.0],
+        [0.807843, 0.568627, 0.215686, 1.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "538c21943b2519ef1e3fe15c1d335f14bffd3ade88b8233197a784c7ab8c58dc"
+}

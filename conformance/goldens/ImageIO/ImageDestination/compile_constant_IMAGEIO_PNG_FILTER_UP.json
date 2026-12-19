@@ -1,0 +1,13 @@
+{
+  "probe": "ImageIO/ImageDestination/compile_constant_IMAGEIO_PNG_FILTER_UP",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3786298bb08f1d2b083582a4266bf501df47d6b0341539164d82aa777768d768"
+}

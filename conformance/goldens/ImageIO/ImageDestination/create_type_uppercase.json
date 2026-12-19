@@ -1,0 +1,13 @@
+{
+  "probe": "ImageIO/ImageDestination/create_type_uppercase",
+  "records": [
+    {
+      "key": "created",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8b3accebabed0aa9df90690a9bf1d67d00acdefd53ce219d38043200ea723428"
+}

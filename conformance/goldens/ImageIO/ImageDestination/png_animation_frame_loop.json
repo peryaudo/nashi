@@ -1,0 +1,250 @@
+{
+  "probe": "ImageIO/ImageDestination/png_animation_frame_loop",
+  "records": [
+    {
+      "key": "created",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "finalized",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "empty",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "readable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "type",
+      "kind": "value",
+      "value": "public.png"
+    },
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "status",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "container_fileSizeMatches",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "container",
+      "kind": "value",
+      "value": {
+        "{PNG}": {
+          "CanvasPixelHeight": 32,
+          "CanvasPixelWidth": 48,
+          "FrameInfo": [
+            {
+              "DelayTime": 0.05
+            },
+            {
+              "DelayTime": 0.1
+            },
+            {
+              "DelayTime": 0.5
+            }
+          ],
+          "LoopCount": 0
+        }
+      }
+    },
+    {
+      "key": "frame_0_status",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "frame_0",
+      "kind": "value",
+      "value": {
+        "ColorModel": "RGB",
+        "Depth": 8,
+        "HasAlpha": true,
+        "PixelHeight": 32,
+        "PixelWidth": 48,
+        "ProfileName": "sRGB IEC61966-2.1",
+        "{Exif}": {
+          "ColorSpace": 1,
+          "PixelXDimension": 48,
+          "PixelYDimension": 32
+        },
+        "{PNG}": {
+          "Chromaticities": [0.3127, 0.329, 0.64, 0.33, 0.3, 0.6, 0.15, 0.06],
+          "DelayTime": 0.05,
+          "Gamma": 0.45455,
+          "InterlaceType": 0,
+          "UnclampedDelayTime": 0.02,
+          "sRGBIntent": 0
+        }
+      }
+    },
+    {
+      "key": "frame_0_size",
+      "kind": "value",
+      "value": [48, 32]
+    },
+    {
+      "key": "frame_0_layout",
+      "kind": "value",
+      "value": [8, 32, 1]
+    },
+    {
+      "key": "frame_0_provider",
+      "kind": "value",
+      "value": [
+        [210, 35, 70, 255],
+        [40, 180, 90, 255],
+        [25, 80, 220, 255],
+        [230, 170, 35, 255]
+      ]
+    },
+    {
+      "key": "frame_0_drawn",
+      "kind": "value",
+      "value": [
+        [210, 35, 70, 255],
+        [40, 180, 90, 255],
+        [25, 80, 220, 255],
+        [230, 170, 35, 255]
+      ]
+    },
+    {
+      "key": "frame_1_status",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "frame_1",
+      "kind": "value",
+      "value": {
+        "ColorModel": "RGB",
+        "Depth": 8,
+        "HasAlpha": true,
+        "PixelHeight": 32,
+        "PixelWidth": 48,
+        "ProfileName": "sRGB IEC61966-2.1",
+        "{Exif}": {
+          "ColorSpace": 1,
+          "PixelXDimension": 48,
+          "PixelYDimension": 32
+        },
+        "{PNG}": {
+          "Chromaticities": [0.3127, 0.329, 0.64, 0.33, 0.3, 0.6, 0.15, 0.06],
+          "DelayTime": 0.1,
+          "Gamma": 0.45455,
+          "InterlaceType": 0,
+          "UnclampedDelayTime": 0.1,
+          "sRGBIntent": 0
+        }
+      }
+    },
+    {
+      "key": "frame_1_size",
+      "kind": "value",
+      "value": [48, 32]
+    },
+    {
+      "key": "frame_1_layout",
+      "kind": "value",
+      "value": [8, 32, 1]
+    },
+    {
+      "key": "frame_1_provider",
+      "kind": "value",
+      "value": [
+        [40, 180, 90, 255],
+        [25, 80, 220, 255],
+        [230, 170, 35, 255],
+        [210, 35, 70, 255]
+      ]
+    },
+    {
+      "key": "frame_1_drawn",
+      "kind": "value",
+      "value": [
+        [40, 180, 90, 255],
+        [25, 80, 220, 255],
+        [230, 170, 35, 255],
+        [210, 35, 70, 255]
+      ]
+    },
+    {
+      "key": "frame_2_status",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "frame_2",
+      "kind": "value",
+      "value": {
+        "ColorModel": "RGB",
+        "Depth": 8,
+        "HasAlpha": true,
+        "PixelHeight": 32,
+        "PixelWidth": 48,
+        "ProfileName": "sRGB IEC61966-2.1",
+        "{Exif}": {
+          "ColorSpace": 1,
+          "PixelXDimension": 48,
+          "PixelYDimension": 32
+        },
+        "{PNG}": {
+          "Chromaticities": [0.3127, 0.329, 0.64, 0.33, 0.3, 0.6, 0.15, 0.06],
+          "DelayTime": 0.5,
+          "Gamma": 0.45455,
+          "InterlaceType": 0,
+          "UnclampedDelayTime": 0.5,
+          "sRGBIntent": 0
+        }
+      }
+    },
+    {
+      "key": "frame_2_size",
+      "kind": "value",
+      "value": [48, 32]
+    },
+    {
+      "key": "frame_2_layout",
+      "kind": "value",
+      "value": [8, 32, 1]
+    },
+    {
+      "key": "frame_2_provider",
+      "kind": "value",
+      "value": [
+        [25, 80, 220, 255],
+        [230, 170, 35, 255],
+        [210, 35, 70, 255],
+        [40, 180, 90, 255]
+      ]
+    },
+    {
+      "key": "frame_2_drawn",
+      "kind": "value",
+      "value": [
+        [25, 80, 220, 255],
+        [230, 170, 35, 255],
+        [210, 35, 70, 255],
+        [40, 180, 90, 255]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "60541236f2fbd56a8d320c56c0627a662fdd1f3b90e76acbcf186c253882ccd2"
+}

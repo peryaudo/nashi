@@ -1,0 +1,43 @@
+{
+  "probe": "ImageIO/ImageDestination/png_to_png_minus",
+  "records": [
+    {
+      "key": "finalized",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "empty",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "readable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "type",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "status",
+      "kind": "value",
+      "value": -4
+    },
+    {
+      "key": "container",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "808ca5d7b291714cd6a9c1623b06c5bef6829c1b1d579c4cbfabc3f2c082fa02"
+}

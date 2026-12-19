@@ -1,0 +1,13 @@
+{
+  "probe": "ImageIO/ImageDestination/compile_constant_kCGImageDestinationEmbedThumbnail",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0d9ff0cb438cb016844497ba1a871c90378b1f57ef0808ec203b2f1af506b425"
+}

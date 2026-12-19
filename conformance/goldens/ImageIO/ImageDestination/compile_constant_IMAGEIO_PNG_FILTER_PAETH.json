@@ -1,0 +1,13 @@
+{
+  "probe": "ImageIO/ImageDestination/compile_constant_IMAGEIO_PNG_FILTER_PAETH",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0c981bf4521e0615a86305d7bb53afd8a5416fb4f822a3d2a0489648f11c3a65"
+}

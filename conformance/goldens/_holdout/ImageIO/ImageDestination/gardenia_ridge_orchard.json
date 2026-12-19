@@ -1,0 +1,111 @@
+{
+  "probe": "ImageIO/ImageDestination/gardenia_ridge_orchard",
+  "records": [
+    {
+      "key": "created",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "finalized",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "empty",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "readable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "type",
+      "kind": "value",
+      "value": "public.png"
+    },
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "status",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "container_fileSizeMatches",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "container",
+      "kind": "value",
+      "value": {}
+    },
+    {
+      "key": "frame_0_status",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "frame_0",
+      "kind": "value",
+      "value": {
+        "ColorModel": "RGB",
+        "Depth": 8,
+        "HasAlpha": true,
+        "PixelHeight": 28,
+        "PixelWidth": 40,
+        "ProfileName": "sRGB IEC61966-2.1",
+        "{Exif}": {
+          "ColorSpace": 1,
+          "PixelXDimension": 40,
+          "PixelYDimension": 28
+        },
+        "{PNG}": {
+          "Chromaticities": [0.3127, 0.329, 0.64, 0.33, 0.3, 0.6, 0.15, 0.06],
+          "Gamma": 0.45455,
+          "InterlaceType": 0,
+          "sRGBIntent": 0
+        }
+      }
+    },
+    {
+      "key": "frame_0_size",
+      "kind": "value",
+      "value": [40, 28]
+    },
+    {
+      "key": "frame_0_layout",
+      "kind": "value",
+      "value": [8, 32, 1]
+    },
+    {
+      "key": "frame_0_provider",
+      "kind": "value",
+      "value": [
+        [180, 45, 95, 255],
+        [33, 75, 58, 128],
+        [0, 0, 0, 0],
+        [205, 145, 55, 255]
+      ]
+    },
+    {
+      "key": "frame_0_drawn",
+      "kind": "value",
+      "value": [
+        [180, 45, 95, 255],
+        [33, 75, 58, 128],
+        [0, 0, 0, 0],
+        [205, 145, 55, 255]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5737a9a0d0d16fceaf443d563f8561fca94ea41523de502644e042ef91d3f99a"
+}

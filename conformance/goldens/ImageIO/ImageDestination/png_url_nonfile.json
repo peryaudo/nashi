@@ -1,0 +1,33 @@
+{
+  "probe": "ImageIO/ImageDestination/png_url_nonfile",
+  "records": [
+    {
+      "key": "created",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "existsAtCreation",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "existsAfterAdd",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "finalized",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "existsAfterFinalize",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ff1d6c74a04b04087833ed0224bc362c71339e105b50521546f89d9abb68583a"
+}

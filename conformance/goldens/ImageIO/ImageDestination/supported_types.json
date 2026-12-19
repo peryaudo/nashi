@@ -1,0 +1,43 @@
+{
+  "probe": "ImageIO/ImageDestination/supported_types",
+  "records": [
+    {
+      "key": "ordered",
+      "kind": "value",
+      "value": ["public.jpeg", "public.png", "com.compuserve.gif", "public.tiff", "public.jpeg-2000", "com.apple.atx", "org.khronos.ktx", "org.khronos.ktx2", "org.khronos.astc", "com.microsoft.dds", "public.heic", "public.heics", "public.avif", "com.microsoft.ico", "com.microsoft.bmp", "com.apple.icns", "com.adobe.photoshop-image", "com.adobe.pdf", "com.truevision.tga-image", "com.ilm.openexr-image", "public.pbm", "public.pvr"]
+    },
+    {
+      "key": "sorted",
+      "kind": "value",
+      "value": ["com.adobe.pdf", "com.adobe.photoshop-image", "com.apple.atx", "com.apple.icns", "com.compuserve.gif", "com.ilm.openexr-image", "com.microsoft.bmp", "com.microsoft.dds", "com.microsoft.ico", "com.truevision.tga-image", "org.khronos.astc", "org.khronos.ktx", "org.khronos.ktx2", "public.avif", "public.heic", "public.heics", "public.jpeg", "public.jpeg-2000", "public.pbm", "public.png", "public.pvr", "public.tiff"]
+    },
+    {
+      "key": "png",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "jpeg",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "duplicates",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "repeat",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "writeOnly",
+      "kind": "value",
+      "value": ["com.adobe.pdf"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "57db315d61f58dc3099a059a0141aebd16279d1343b6aedbe9a2f5156419fda5"
+}

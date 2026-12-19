@@ -1,0 +1,13 @@
+{
+  "probe": "ImageIO/ImageDestination/compile_CGImageDestinationAddImage",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6f8e302021a0fb749f07e32e9a632fc18536521fdc0f2960b8bf79e9a80af83c"
+}

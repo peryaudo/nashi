@@ -1,0 +1,13 @@
+{
+  "probe": "ImageIO/ImageDestination/compile_constant_kCGImagePropertyPNGCompressionFilter",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "50c1b012505a4acab6b56ee9ace293bf0d1f39c7fd135a5a4da914a0dadee78a"
+}

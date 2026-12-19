@@ -1,0 +1,13 @@
+{
+  "probe": "ImageIO/ImageDestination/compile_constant_kCGImageDestinationDateTime",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5982eefe9ccf8ddf158f5422e396eec4008dc379a711c3af4e51a58594422313"
+}

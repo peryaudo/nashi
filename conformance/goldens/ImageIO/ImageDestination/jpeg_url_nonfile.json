@@ -1,0 +1,33 @@
+{
+  "probe": "ImageIO/ImageDestination/jpeg_url_nonfile",
+  "records": [
+    {
+      "key": "created",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "existsAtCreation",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "existsAfterAdd",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "finalized",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "existsAfterFinalize",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "100ace10fd6920e803d2a02eca679d2239af4c2d17084f090a3be2e33144170a"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "ImageIO/ImageDestination/compile_constant_kCGImageDestinationImageMaxPixelSize",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "dc7c7ebbc1a4e8781322dd295d50374fb793dd39564b0f8539b5fffeb6cf6fdb"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "ImageIO/ImageDestination/compile_constant_IMAGEIO_PNG_NO_FILTERS",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "83c74f61523f8ee6add81e04229b22d519897dbc2f74bb63c322f59bdbdc7f6e"
+}

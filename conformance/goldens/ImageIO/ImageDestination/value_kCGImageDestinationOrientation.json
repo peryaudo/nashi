@@ -1,0 +1,13 @@
+{
+  "probe": "ImageIO/ImageDestination/value_kCGImageDestinationOrientation",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": "kCGImageDestinationOrientation"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "10828063da60747904486bb7eb865547587f4a3996dd899c540e9a06a3239de4"
+}

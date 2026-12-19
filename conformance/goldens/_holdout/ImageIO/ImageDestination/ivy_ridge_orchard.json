@@ -1,0 +1,119 @@
+{
+  "probe": "ImageIO/ImageDestination/ivy_ridge_orchard",
+  "records": [
+    {
+      "key": "created",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "finalized",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "empty",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "readable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "type",
+      "kind": "value",
+      "value": "public.png"
+    },
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "status",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "container_fileSizeMatches",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "container",
+      "kind": "value",
+      "value": {}
+    },
+    {
+      "key": "frame_0_status",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "frame_0",
+      "kind": "value",
+      "value": {
+        "ColorModel": "RGB",
+        "DPIHeight": 72.0,
+        "DPIWidth": 144.0,
+        "Depth": 8,
+        "Orientation": 6,
+        "PixelHeight": 28,
+        "PixelWidth": 40,
+        "ProfileName": "sRGB IEC61966-2.1",
+        "{Exif}": {
+          "ColorSpace": 1,
+          "PixelXDimension": 40,
+          "PixelYDimension": 28
+        },
+        "{PNG}": {
+          "Chromaticities": [0.3127, 0.329, 0.64, 0.33, 0.3, 0.6, 0.15, 0.06],
+          "Gamma": 0.45455,
+          "InterlaceType": 0,
+          "sRGBIntent": 0
+        },
+        "{TIFF}": {
+          "Orientation": 6,
+          "ResolutionUnit": 2,
+          "XResolution": 144.0,
+          "YResolution": 72.0
+        }
+      }
+    },
+    {
+      "key": "frame_0_size",
+      "kind": "value",
+      "value": [40, 28]
+    },
+    {
+      "key": "frame_0_layout",
+      "kind": "value",
+      "value": [8, 32, 5]
+    },
+    {
+      "key": "frame_0_provider",
+      "kind": "value",
+      "value": [
+        [180, 45, 95, 255],
+        [65, 150, 115, 255],
+        [35, 100, 200, 255],
+        [205, 145, 55, 255]
+      ]
+    },
+    {
+      "key": "frame_0_drawn",
+      "kind": "value",
+      "value": [
+        [180, 45, 95, 255],
+        [65, 150, 115, 255],
+        [35, 100, 200, 255],
+        [205, 145, 55, 255]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "363332f0f77f1099fbdf0d9e6384458ec452551e5cbb98c5b8077e7fa95f42da"
+}

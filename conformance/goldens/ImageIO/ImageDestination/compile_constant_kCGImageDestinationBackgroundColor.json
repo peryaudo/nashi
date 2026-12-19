@@ -1,0 +1,13 @@
+{
+  "probe": "ImageIO/ImageDestination/compile_constant_kCGImageDestinationBackgroundColor",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4c3786e041c7f60024ab2251ea25fe9f110b58a2f8c204da03b0807992979cec"
+}

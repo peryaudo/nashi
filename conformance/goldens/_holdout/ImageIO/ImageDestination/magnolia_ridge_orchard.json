@@ -1,0 +1,13 @@
+{
+  "probe": "ImageIO/ImageDestination/magnolia_ridge_orchard",
+  "records": [
+    {
+      "key": "created",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "61d4e796cdacd47ff6253f9c2a469bd27359b026dd9751c65e8f5f51ad50d880"
+}

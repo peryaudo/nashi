@@ -1,0 +1,38 @@
+{
+  "probe": "ImageIO/ImageDestination/identity",
+  "records": [
+    {
+      "key": "same",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "distinct",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "hash",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "hashInto",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "typeID",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "sourceID",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "10cda902109e29b1907da4637da7eb65c12b72beda19330fc679bac6403cf218"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "ImageIO/ImageDestination/create_type_extension",
+  "records": [
+    {
+      "key": "created",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ae719ae32a44372432acd6e6eff281587b7d917a43ef8bbacb9f92fef1cabad3"
+}

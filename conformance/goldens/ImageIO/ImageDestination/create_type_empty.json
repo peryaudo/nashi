@@ -1,0 +1,13 @@
+{
+  "probe": "ImageIO/ImageDestination/create_type_empty",
+  "records": [
+    {
+      "key": "created",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1ef610c8d853232a43853bac6bf529a834913e832b3777193b54ccfeff725967"
+}

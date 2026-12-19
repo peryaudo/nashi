@@ -1,0 +1,13 @@
+{
+  "probe": "ImageIO/ImageDestination/create_png_count_1",
+  "records": [
+    {
+      "key": "created",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e59dac9b08283ac62418e9327ccba814a832b8e42ca8a58672cad8e70c60caeb"
+}

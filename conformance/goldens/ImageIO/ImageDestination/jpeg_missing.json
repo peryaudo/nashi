@@ -1,0 +1,13 @@
+{
+  "probe": "ImageIO/ImageDestination/jpeg_missing",
+  "records": [
+    {
+      "key": "created",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9bcf47d83fd8809d7ad88e114dfd55426e3e05eb37ac649edd2cd66d6f68829c"
+}

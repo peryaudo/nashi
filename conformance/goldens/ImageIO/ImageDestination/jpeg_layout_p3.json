@@ -1,0 +1,99 @@
+{
+  "probe": "ImageIO/ImageDestination/jpeg_layout_p3",
+  "records": [
+    {
+      "key": "created",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "finalized",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "empty",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "readable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "type",
+      "kind": "value",
+      "value": "public.jpeg"
+    },
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "status",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "container_fileSizeMatches",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "container",
+      "kind": "value",
+      "value": {}
+    },
+    {
+      "key": "frame_0_status",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "frame_0",
+      "kind": "value",
+      "value": {
+        "ColorModel": "RGB",
+        "Depth": 8,
+        "PixelHeight": 32,
+        "PixelWidth": 48,
+        "ProfileName": "Display P3",
+        "{Exif}": {
+          "PixelXDimension": 48,
+          "PixelYDimension": 32
+        },
+        "{JFIF}": {
+          "DensityUnit": 0,
+          "JFIFVersion": [1, 0, 1],
+          "XDensity": 72,
+          "YDensity": 72
+        }
+      }
+    },
+    {
+      "key": "frame_0_size",
+      "kind": "value",
+      "value": [48, 32]
+    },
+    {
+      "key": "frame_0_layout",
+      "kind": "value",
+      "value": [8, 32, 5]
+    },
+    {
+      "key": "frame_0_drawn",
+      "kind": "sample",
+      "value": [
+        [0.764706, 0.180392, 0.439216, 1.0],
+        [0.764706, 0.180392, 0.439216, 1.0],
+        [0.764706, 0.180392, 0.439216, 1.0],
+        [0.764706, 0.180392, 0.439216, 1.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d1bd0c9ced7b294d9a955c600accdd05e8919390fb2f166ad92e29b8df0d47e3"
+}

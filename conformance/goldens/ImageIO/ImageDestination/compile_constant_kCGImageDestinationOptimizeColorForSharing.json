@@ -1,0 +1,13 @@
+{
+  "probe": "ImageIO/ImageDestination/compile_constant_kCGImageDestinationOptimizeColorForSharing",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "de42d52fb5b867d5ffc45fd3ad4007ac6c579791bd0b1672cb5c51914f966ae5"
+}

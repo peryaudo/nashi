@@ -1,0 +1,106 @@
+{
+  "probe": "ImageIO/ImageDestination/png_layout_p3",
+  "records": [
+    {
+      "key": "created",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "finalized",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "empty",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "readable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "type",
+      "kind": "value",
+      "value": "public.png"
+    },
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "status",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "container_fileSizeMatches",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "container",
+      "kind": "value",
+      "value": {}
+    },
+    {
+      "key": "frame_0_status",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "frame_0",
+      "kind": "value",
+      "value": {
+        "ColorModel": "RGB",
+        "Depth": 8,
+        "PixelHeight": 32,
+        "PixelWidth": 48,
+        "ProfileName": "Display P3",
+        "{Exif}": {
+          "PixelXDimension": 48,
+          "PixelYDimension": 32
+        },
+        "{PNG}": {
+          "InterlaceType": 0
+        }
+      }
+    },
+    {
+      "key": "frame_0_size",
+      "kind": "value",
+      "value": [48, 32]
+    },
+    {
+      "key": "frame_0_layout",
+      "kind": "value",
+      "value": [8, 32, 5]
+    },
+    {
+      "key": "frame_0_provider",
+      "kind": "value",
+      "value": [
+        [180, 60, 110, 255],
+        [180, 60, 110, 255],
+        [180, 60, 110, 255],
+        [180, 60, 110, 255]
+      ]
+    },
+    {
+      "key": "frame_0_drawn",
+      "kind": "value",
+      "value": [
+        [195, 46, 111, 255],
+        [195, 46, 111, 255],
+        [195, 46, 111, 255],
+        [195, 46, 111, 255]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8c5ef14cb2a3a0e70a8cf442b3abfda3de4841b9bd2ec68642142eee118be5c4"
+}

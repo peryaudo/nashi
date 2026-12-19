@@ -1,0 +1,13 @@
+{
+  "probe": "ImageIO/ImageDestination/value_kCGImageDestinationDateTime",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": "kCGImageDestinationDateTime"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9368038815cbc6106f432b533c360ed9ec9d2c3e398795694ec77f29d089ae57"
+}

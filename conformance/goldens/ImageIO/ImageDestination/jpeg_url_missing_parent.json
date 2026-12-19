@@ -1,0 +1,13 @@
+{
+  "probe": "ImageIO/ImageDestination/jpeg_url_missing_parent",
+  "records": [
+    {
+      "key": "created",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cf4aa67a65d116648b9999c1786ef80d950101fd970423f88ef29d257e183ca3"
+}

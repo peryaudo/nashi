@@ -1,0 +1,13 @@
+{
+  "probe": "ImageIO/ImageDestination/value_kCGImageDestinationEmbedThumbnail",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": "kCGImageDestinationEmbedThumbnail"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9a18404b5766cc26fe70ac8cfc0298a00eedb1edd2f3919c93436737c610fd6a"
+}

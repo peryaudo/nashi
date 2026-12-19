@@ -1,0 +1,13 @@
+{
+  "probe": "ImageIO/ImageDestination/value_kCGImageDestinationOptimizeColorForSharing",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": "kCGImageDestinationOptimizeColorForSharing"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "52046e1d5c0a906866a3a5312b45969c8c25a172b06b8d89bfe80923d8375579"
+}

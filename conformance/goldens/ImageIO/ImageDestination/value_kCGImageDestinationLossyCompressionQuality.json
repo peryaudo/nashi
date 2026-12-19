@@ -1,0 +1,13 @@
+{
+  "probe": "ImageIO/ImageDestination/value_kCGImageDestinationLossyCompressionQuality",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": "kCGImageDestinationLossyCompressionQuality"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "eda5e8db1edf8cd1590882d5c07555ebb11df4f299801df810ad0db891573aa7"
+}

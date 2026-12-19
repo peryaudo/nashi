@@ -1,0 +1,13 @@
+{
+  "probe": "ImageIO/ImageDestination/laurel_ridge_orchard",
+  "records": [
+    {
+      "key": "created",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4e6943bec047b95bb8ef1036c5791a65396b4843aad39c983ea01548e242447e"
+}

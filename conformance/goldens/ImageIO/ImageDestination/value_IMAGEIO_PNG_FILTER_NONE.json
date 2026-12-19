@@ -1,0 +1,13 @@
+{
+  "probe": "ImageIO/ImageDestination/value_IMAGEIO_PNG_FILTER_NONE",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": 8
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a6e7147bedb3605a8ff732dbbd3a4961999c3924d9c26fdf8cb50690c71b2493"
+}

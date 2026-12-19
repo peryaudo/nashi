@@ -1,0 +1,13 @@
+{
+  "probe": "ImageIO/ImageDestination/value_kCGImagePropertyPNGCompressionFilter",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": "kCGImagePropertyPNGCompressionFilter"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f08a95f07803abbb06cb188d9885397bbf108c22452bf5f01f2f482a1d162c60"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "ImageIO/ImageDestination/jpeg_sequence_3",
+  "records": [
+    {
+      "key": "created",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "eee881999550652721cbc9429a8d4f72772fec6d2165833e39d2ca013703842c"
+}

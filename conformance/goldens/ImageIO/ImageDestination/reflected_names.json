@@ -1,0 +1,18 @@
+{
+  "probe": "ImageIO/ImageDestination/reflected_names",
+  "records": [
+    {
+      "key": "destination",
+      "kind": "value",
+      "value": "__C.CGImageDestinationRef"
+    },
+    {
+      "key": "mutableData",
+      "kind": "value",
+      "value": "__C.CFMutableDataRef"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "01b00540d1773562e3f2ab5e1a15389e9e7ba3e25fcefa9fe77b42d41f2ea4c8"
+}

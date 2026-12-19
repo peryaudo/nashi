@@ -1,0 +1,13 @@
+{
+  "probe": "ImageIO/ImageDestination/compile_conformances_CFMutableData",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c855ccb15f53d0f5cc0a389cd57c03f2bb18a250a7e8c02cdc33dabe62f67784"
+}
