@@ -1,0 +1,38 @@
+{
+  "probe": "QuartzCore/CALayer/superlayer_lifetime_flushed",
+  "records": [
+    {
+      "key": "parentBeforeFlush",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "linkedBeforeFlush",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "controlBeforeFlush",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "parentAfterFlush",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "linkedAfterFlush",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "controlAfterFlush",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "28e9e3443c37bd318fcd48d69ed2d663a5a0d5faa74741080ac3a188883c50f0"
+}

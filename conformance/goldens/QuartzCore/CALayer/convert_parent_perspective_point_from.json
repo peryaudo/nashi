@@ -1,0 +1,68 @@
+{
+  "probe": "QuartzCore/CALayer/convert_parent_perspective_point_from",
+  "records": [
+    {
+      "key": "child-0-0",
+      "kind": "value",
+      "value": [-70.0, -55.0]
+    },
+    {
+      "key": "parent-0-0",
+      "kind": "value",
+      "value": [110.0, 65.0]
+    },
+    {
+      "key": "child-0-1",
+      "kind": "value",
+      "value": [10.0, -15.0]
+    },
+    {
+      "key": "parent-0-1",
+      "kind": "value",
+      "value": [190.0, 105.0]
+    },
+    {
+      "key": "child-1-0",
+      "kind": "value",
+      "value": [-35.0, -26.25]
+    },
+    {
+      "key": "parent-1-0",
+      "kind": "value",
+      "value": [93.333333, 46.666667]
+    },
+    {
+      "key": "child-1-1",
+      "kind": "value",
+      "value": [25.0, 3.75]
+    },
+    {
+      "key": "parent-1-1",
+      "kind": "value",
+      "value": [200.0, 100.0]
+    },
+    {
+      "key": "child-2-0",
+      "kind": "value",
+      "value": [-98.0, -78.0]
+    },
+    {
+      "key": "parent-2-0",
+      "kind": "value",
+      "value": [118.333333, 74.166667]
+    },
+    {
+      "key": "child-2-1",
+      "kind": "value",
+      "value": [-2.0, -30.0]
+    },
+    {
+      "key": "parent-2-1",
+      "kind": "value",
+      "value": [185.0, 107.5]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e100f2dffec9976c2359dcae58933a85a19d785be958edca1fe045da71b19535"
+}

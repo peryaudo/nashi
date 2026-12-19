@@ -4,15 +4,15 @@
     {
       "key": "parent",
       "kind": "value",
-      "value": true
+      "value": false
     },
     {
       "key": "child",
       "kind": "value",
-      "value": false
+      "value": true
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "ff45ad35a393f26a92a400d015d045687c8b598e5e50cead1c16f0905b355b73"
+  "source_sha256": "6792fa638839ef50d272b8ddca20f15ff86de45da9d4c166384aa655f5b1e36c"
 }

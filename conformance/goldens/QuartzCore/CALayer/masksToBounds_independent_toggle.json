@@ -1,0 +1,23 @@
+{
+  "probe": "QuartzCore/CALayer/masksToBounds_independent_toggle",
+  "records": [
+    {
+      "key": "childWhileParentOn",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "parent",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "child",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1e82a84de9d517d5fdedc493aaf32b70f139736d8805b2892db6eb84e9ba987c"
+}

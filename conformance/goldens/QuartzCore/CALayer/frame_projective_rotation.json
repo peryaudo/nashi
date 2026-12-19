@@ -1,0 +1,23 @@
+{
+  "probe": "QuartzCore/CALayer/frame_projective_rotation",
+  "records": [
+    {
+      "key": "frame-0",
+      "kind": "value",
+      "value": [115.982569, 29.537247, 42.324456, 67.283671]
+    },
+    {
+      "key": "frame-1",
+      "kind": "value",
+      "value": [115.982569, 29.537247, 42.324456, 67.283671]
+    },
+    {
+      "key": "frame-2",
+      "kind": "value",
+      "value": [115.982569, 29.537247, 42.324456, 67.283671]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4b31e3f654a312b182d35a64ebe7fb2af3c562f32c8a64b67f6bd77f6dd582a3"
+}

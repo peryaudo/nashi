@@ -1,0 +1,23 @@
+{
+  "probe": "QuartzCore/CALayer/isHidden_independent_toggle",
+  "records": [
+    {
+      "key": "childWhileParentOn",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "parent",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "child",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7f94fcc0ebd62f148d0e4ba751ff9f9348f65e988b60352c637afc0b90ad37a7"
+}

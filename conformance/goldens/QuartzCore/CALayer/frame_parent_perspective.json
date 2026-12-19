@@ -1,0 +1,23 @@
+{
+  "probe": "QuartzCore/CALayer/frame_parent_perspective",
+  "records": [
+    {
+      "key": "frame-0",
+      "kind": "value",
+      "value": [105.0, 35.0, 100.0, 60.0]
+    },
+    {
+      "key": "frame-1",
+      "kind": "value",
+      "value": [105.0, 35.0, 100.0, 60.0]
+    },
+    {
+      "key": "frame-2",
+      "kind": "value",
+      "value": [105.0, 35.0, 100.0, 60.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b4292f71503ffe8595f8eba76b5e66cd37119e840791c55dc8e298d2d1491018"
+}

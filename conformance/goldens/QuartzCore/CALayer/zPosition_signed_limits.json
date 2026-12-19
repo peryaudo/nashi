@@ -1,0 +1,38 @@
+{
+  "probe": "QuartzCore/CALayer/zPosition_signed_limits",
+  "records": [
+    {
+      "key": "stored-0",
+      "kind": "value",
+      "value": -3.4028234663852886e+38
+    },
+    {
+      "key": "stored-1",
+      "kind": "value",
+      "value": -3.4028234663852886e+38
+    },
+    {
+      "key": "stored-2",
+      "kind": "value",
+      "value": -3.4028234663852886e+38
+    },
+    {
+      "key": "stored-3",
+      "kind": "value",
+      "value": 3.4028234663852886e+38
+    },
+    {
+      "key": "stored-4",
+      "kind": "value",
+      "value": 3.4028234663852886e+38
+    },
+    {
+      "key": "stored-5",
+      "kind": "value",
+      "value": 3.4028234663852886e+38
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e1e68db036543004f005e5531fa0327537c7116fa854e56815c439f87e657185"
+}

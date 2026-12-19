@@ -1,0 +1,68 @@
+{
+  "probe": "QuartzCore/CALayer/convert_projective_rotation_point_from",
+  "records": [
+    {
+      "key": "child-0-0",
+      "kind": "value",
+      "value": [-72.668673, -18.409775]
+    },
+    {
+      "key": "parent-0-0",
+      "kind": "value",
+      "value": [119.051864, 63.577795]
+    },
+    {
+      "key": "child-0-1",
+      "kind": "value",
+      "value": [-7.626319, -7.78202]
+    },
+    {
+      "key": "parent-0-1",
+      "kind": "value",
+      "value": [153.81316, 99.8443]
+    },
+    {
+      "key": "child-1-0",
+      "kind": "value",
+      "value": [-72.668673, -18.409775]
+    },
+    {
+      "key": "parent-1-0",
+      "kind": "value",
+      "value": [119.051864, 63.577795]
+    },
+    {
+      "key": "child-1-1",
+      "kind": "value",
+      "value": [-7.626319, -7.78202]
+    },
+    {
+      "key": "parent-1-1",
+      "kind": "value",
+      "value": [153.81316, 99.8443]
+    },
+    {
+      "key": "child-2-0",
+      "kind": "value",
+      "value": [-72.668673, -18.409775]
+    },
+    {
+      "key": "parent-2-0",
+      "kind": "value",
+      "value": [119.051864, 63.577795]
+    },
+    {
+      "key": "child-2-1",
+      "kind": "value",
+      "value": [-7.626319, -7.78202]
+    },
+    {
+      "key": "parent-2-1",
+      "kind": "value",
+      "value": [153.81316, 99.8443]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7ae28ca37eb13f9877b868e2023a8e70850b5487c81060688c3aa975187f9ab7"
+}

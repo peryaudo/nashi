@@ -4,10 +4,10 @@
     {
       "key": "order",
       "kind": "value",
-      "value": [0, 1, 3, 2]
+      "value": [1, 3, 2, 0]
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "df49db4c070c8d0531c5fe90941c5650c7b8d2539a0bfef7e95e07dd4d7da1ec"
+  "source_sha256": "9a965fccafbdfa5a64b167c5b539be96115fd1f733aa2a11a3ace86e7d586a47"
 }
