@@ -618,13 +618,15 @@ Left open under PROMPT.md §4.4 (a process item is queued only when a judge is w
 - 2026-12-13 `Foundation/UUID` (spec): `UUID.random(using:)` (iOS 26.4) is not declared by the SDK of the iOS 26.2 oracle, so neither its signature nor its behavior is observed; its compile probe `compile_random_using_guarded` names it on Darwin only when built by Swift 6.3 or later (Xcode 26.4), so the golden of Xcode 26.3 attests nothing about the signature; only an oracle pinned to the iOS 26.4 SDK or later can (`docs/spec/Foundation/UUID.md`, "Not probed").
 - 2026-12-13 `Foundation/KVO` (spec): the observer overrides of the collections (`NSArray.addObserver(_:toObjectsAt:forKeyPath:options:context:)` and its removal and plain-observer members, and the corresponding members of `NSOrderedSet` and `NSSet`) are not in `api-docs` or declared; they belong to the collection areas. The methods `willChange(_:valuesAt:forKey:)`/`didChange(_:valuesAt:forKey:)` cannot be overridden while `IndexSet` has no Objective-C bridge.
 - 2026-12-18 `Foundation/DateComponentsFormatter`: `make conform
-  FILTER=Foundation/DateComponentsFormatter` reported 845/866 public probes
+  FILTER=Foundation/DateComponentsFormatter` reported 846/867 public probes
   passing and 21 failing, with all 10 regression cases passing and no ratchet
   failures. Apple locale resources supply the list patterns, decimal patterns,
   default numbering systems, regional grouping symbols and short plural unit
   labels. Brief uses the locale/unit spacing rule in the
   [memo](spec/Foundation/DateComponentsFormatter.md), preserving grouping and
-  non-ASCII spacing. All previously failing brief probes pass. Spell-out still
+  non-ASCII spacing. All previously failing brief probes pass, as does the additional
+  `names_brief_spacing_inherited_locales` probe for `es_AU` and `en_Latn_US`.
+  Spell-out still
   selects a rule set that can inherit across scripts where the simulator
   returns English words or decimal digits. These are the remaining public failures.
 

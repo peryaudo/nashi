@@ -328,7 +328,9 @@ produces the following rule (year, month, week, day, hour, minute, second):
 The rules apply to the selected short plural pattern, rather than the count
 that witnessed the choice. For unsupported locale variants the formatter
 uses the language's rule where specified and otherwise keeps the short
-spacing. The inventories establish only the listed identifiers.
+spacing. The inventories establish the listed identifiers, and the additional
+`names_brief_spacing_inherited_locales` probe confirms the same rule for
+`es_AU` and `en_Latn_US`.
 
 In the short and brief inventories, `cst`, `hch`, `ht`, `isc`, `nez` and `shp`
 match pinned ICU's root unit labels, number grouping and list patterns. The
@@ -447,7 +449,11 @@ comparison beyond the 1,040 inventory identifiers to `es_AU` and `en_Latn_US`.
 It records complete brief and short strings for each of the seven units at
 0, 1, 2, 3, 11, 100 and 1,000,000. These pairs test spacing inheritance for
 an additional Spanish region and an explicit English script and region,
-including zero and the million-count input. The oracle observations are pending.
+including zero and the million-count input. The oracle records identical
+brief and short labels for `es_AU`, matching the default Spanish spacing.
+For `en_Latn_US`, brief removes the ordinary spaces from all seven short
+unit labels while preserving number grouping, matching the English rule.
+Both results hold at every recorded count.
 `names_brief_languages_4` records unisolated Pashto short and brief labels when
 the unit label falls back to Latin script and compact Pashto brief days and
 minutes. It also shows the Odia brief week with the short spacing.
