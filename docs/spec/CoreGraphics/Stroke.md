@@ -4,7 +4,7 @@
 Spec memo for stroking in a bitmap `CGContext` (PROMPT.md §7.6 step 2, a baseline area: nothing
 under `Sources/`). Documentation statements are own-words summaries of the cited pages.
 
-State of this memo (2026-12-18): the public oracle goldens record U1–U42 below. U43 awaits an oracle answer.
+State of this memo (2026-12-18): the public oracle goldens record U1–U43 below.
 Facts cited as `CoreGraphics/BitmapContext` U*n* are oracle answers recorded in
 [that memo](BitmapContext.md) with their goldens.
 
@@ -109,7 +109,7 @@ Painting
 - D13. `stroke(_:)` strokes the outline of a rectangle in user space; `stroke(_:width:)` does so with
   the given width, leaves the width of the state as it was, and takes every other attribute from the
   state. [rect] documents clearing the current path for both. U21 records the behavior
-  of `stroke(_:)`, including the null exception. U43 tests path clearing separately
+  of `stroke(_:)`, including the null exception. U43 records the same null exception
   for `stroke(_:width:)`.
 - D14. `strokeEllipse(in:)` strokes the ellipse inscribed in the rectangle and empties the current
   path for ordinary rectangles. Null is an exception (U21). [ell]
@@ -342,18 +342,25 @@ Drawing modes and enumerations
   (7,7). Round paints the last two, bevel and miter with limit 1 paint only
   (7,7). All leave offset (24,24) clear. The results agree at every corner
   for both overloads, with state width 8 for the explicit-width overload
-  (`u42_rect_state_*`, `u42_rect_explicit_*`).
-- U43 (awaiting oracle). For `stroke(_:width:)`, does the earlier path survive
-  any of the rectangle or width boundary cases? Separate probes use an existing
-  rectangular path away from the stroke target and state width 24. The explicit
-  width is 16 for ordinary, null, negative-size, flat vertical, flat horizontal
-  and point rectangles. The ordinary rectangle is also tested with explicit
-  widths 0 and -16. Each records `isPathEmpty` immediately after the call, samples
-  the earlier path's edge and the target outline, and includes clear-background
-  controls. For ordinary rectangles the samples 4 and 10 points inside the
-  left edge distinguish width 16 from width 24. These probes distinguish path
-  clearing from preservation and painting the target from painting the earlier
-  path (`u43_rect_explicit_*`). See U21 for the overload without a width.
+  (`u42_rect_state_miter`, `u42_rect_state_round`, `u42_rect_state_bevel`,
+  `u42_rect_state_low_limit`, `u42_rect_explicit_miter`, `u42_rect_explicit_round`,
+  `u42_rect_explicit_bevel`, `u42_rect_explicit_low_limit`).
+- U43. With state width 24 and explicit width 16, `stroke(_:width:)`
+  empties the current path for ordinary, negative-size, flat vertical,
+  flat horizontal and point rectangles. Ordinary and negative-size rectangles
+  have identical sampled outlines, with ink 4 points inside the left edge
+  and clear samples 10 points inside. Flat rectangles paint the sampled middle
+  and leave the samples beyond the ends clear. The point rectangle leaves all
+  samples clear (`u43_rect_explicit_ordinary`, `u43_rect_explicit_negative_size`,
+  `u43_rect_explicit_flat_vertical`, `u43_rect_explicit_flat_horizontal`,
+  `u43_rect_explicit_point`). A null rectangle leaves the path nonempty and
+  all samples clear, contrary to unconditional path clearing in [rect]
+  (`u43_rect_explicit_null`). The ordinary rectangle with width 0 empties
+  the path and leaves all samples clear. With width -16 it empties the path
+  and paints the sample 10 points inside the left edge, consistent with using
+  state width 24 (U2). The earlier path's sampled edge stays clear in all
+  eight cases (`u43_rect_explicit_zero_width`, `u43_rect_explicit_negative_width`
+  and the six probes above). See U21 for the overload without a width.
 
 ## Not probed
 
