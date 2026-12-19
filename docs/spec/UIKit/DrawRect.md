@@ -43,27 +43,37 @@ Read 2026-12-18, one page at a time, reference pages in their JSON form under
 
 ## Scope
 
-The entries of `api-docs/UIKit.json` with `"area": "UIKit/DrawRect"`: seven members of `UIView`
+This area specifies the drawing behavior of seven members of `UIView`
 (`draw(_:)`, both `setNeedsDisplay`, `contentMode`, `isOpaque`, `clearsContextBeforeDrawing`,
-`contentScaleFactor`) and the enumeration `UIView.ContentMode`, whole.
+`contentScaleFactor`) and the complete `UIView.ContentMode` enumeration.
+In `api-docs/UIKit.json`, the class, these seven members, the enumeration,
+its thirteen cases, `init(rawValue:)` and its six conformances are inventoried
+under `UIKit/UIView`. The sole entry assigned to `UIKit/DrawRect` is
+`UIView.ContentMode.rawValue`, the `RawRepresentable` requirement.
 
-- The class `UIView` has its entry in `UIKit/UIView`. `UIGraphicsGetCurrentContext()` belongs to
-  `UIKit/UIGraphicsImageRenderer`; `contents`, `contentsScale`, `contentsGravity` and the layer's
-  `isOpaque` to `QuartzCore/LayerContents`; `render(in:)` and the layer's other members to
-  `QuartzCore/CALayer`; `CGContext` to `CoreGraphics/BitmapContext`; `UIColor` to `UIKit/UIColor`.
-  Probes use them without this area listing them.
-- `displayIfNeeded()`, `needsDisplay()` and `needsDisplayOnBoundsChange` of `CALayer`, and
-  `CATransaction.flush()`, are documented and public but have no entry yet. Probes may call them.
+- The probes use `UIGraphicsGetCurrentContext()` (drawing-context behavior in
+  `UIKit/UIGraphicsImageRenderer`); `contents`, `contentsScale`, `contentsGravity`,
+  `isOpaque`, `render(in:)`, `displayIfNeeded()`, `needsDisplay()` and
+  `needsDisplayOnBoundsChange` are inventoried in `QuartzCore/CALayer`.
+  `CGContext` drawing belongs to `CoreGraphics/BitmapContext` and color
+  to `UIKit/UIColor`.
+- `UIGraphicsGetCurrentContext()` and `CATransaction.flush()` are documented public
+  APIs used by the probes and do not yet have entries in their module inventories.
 - Not in this area: `draw(_:for:)` (printing), the layer delegate methods, `layerClass` other than the
   default, OpenGL ES, trait and observation tracking inside `draw(_:)`, animation, image views, text,
   and pixels at an edge ([EdgeCoverage](../CoreGraphics/EdgeCoverage.md)).
-- `SendableMetatype`, which [modes] lists, has no entry.
+- `UIView.ContentMode:SendableMetatype`, which [modes] lists, has an entry
+  under `UIKit/UIView` alongside BitwiseCopyable, Equatable, Hashable,
+  RawRepresentable and Sendable.
 - Only [scale] states versions. For the other entries `availability` is empty, and tvOS, which [scale]
   names without a version, is left out of that one.
 
-Compile probes: each entry names its probe in `compileProbe`. The five conformances share
-`compile_conformances_ContentMode`. The override of `draw(_:)` in a subclass is part of
-`compile_UIView_draw`.
+Compile probes: the rawValue entry names `UIKit/DrawRect/compile_ContentMode_rawValue`.
+The other declarations name their compile probes under `UIKit/UIView`, with
+the six conformances sharing `UIKit/UIView/compile_conformances_UIView_ContentMode`.
+The remaining compile probes in `UIKit/DrawRect` are additional checks of the
+drawing surface. These include the five-conformance check
+`compile_conformances_ContentMode` and the subclass override in `compile_UIView_draw`.
 
 ## Documented behavior
 
