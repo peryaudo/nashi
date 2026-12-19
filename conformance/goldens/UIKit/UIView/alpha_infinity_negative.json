@@ -1,0 +1,18 @@
+{
+  "probe": "UIKit/UIView/alpha_infinity_negative",
+  "records": [
+    {
+      "key": "alpha",
+      "kind": "value",
+      "value": "-Infinity"
+    },
+    {
+      "key": "opacity",
+      "kind": "value",
+      "value": "-Infinity"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "10eeeb3b520d8b9957df1c362c15b32c555982f3b68c867c371ab531577c14a5"
+}
