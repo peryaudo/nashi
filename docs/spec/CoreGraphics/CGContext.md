@@ -91,8 +91,13 @@ Twelve entries have `"compileProbe": null`. None of them is a current entry, so 
 
 ## Compile probes
 
-- The entries moved here from `CoreGraphics/BitmapContext`, `EdgeCoverage`, `Stroke` and `Gradients`
-  keep the compile probes of those areas, which have goldens. They are not written again.
+- The entries moved here from `CoreGraphics/BitmapContext`, `EdgeCoverage`, `Stroke`, `Gradients`
+  and `BlendModes` keep the compile probes of those areas, which have goldens. The three public
+  probes `compile_CGContext_beginTransparencyLayer_auxiliaryInfo`,
+  `compile_CGContext_beginTransparencyLayer_in_auxiliaryInfo` and
+  `compile_CGContext_endTransparencyLayer` under `CoreGraphics/CGContext/` are second copies of
+  the transparency layer compile probes in `BlendModes`, which their entries name. No entry names
+  these three copies, which also have goldens.
 - Every other entry with a `compileProbe` names one under `CoreGraphics/CGContext/`. Overloads are
   told apart by a suffix: `_point`, `_size`, `_rect`; `_components`, `_cmyk`; `_layer_at`,
   `_layer_in`, `_image_in_byTiling`, `_image_in_by_options`; `_bitmapInfo`, `_uint32`. The three

@@ -36,17 +36,17 @@ mathematics of the modes. That book is not a source PROMPT.md §2.1.4 allows, an
 
 ## Scope
 
-The entries of `api-docs/CoreGraphics.json` with `"area": "CoreGraphics/BlendModes"`:
+The entries of `api-docs/CoreGraphics.json` with `"area": "CoreGraphics/BlendModes"` cover
+`CGBlendMode`, its conformances, all 28 cases (including `normal` and `copy`), `init(rawValue:)`
+and `rawValue`. The entries originally in `CoreGraphics/BitmapContext` retain their compile probes
+there. Every member that [B] lists has an entry.
 
-- the 26 cases of `CGBlendMode` other than `normal` and `copy`, its `init(rawValue:)` and `rawValue`;
-- `CGContext.beginTransparencyLayer(auxiliaryInfo:)`, `beginTransparencyLayer(in:auxiliaryInfo:)`
-  and `endTransparencyLayer()`.
-
-The type `CGBlendMode`, its conformances, `normal`, `copy`, `setBlendMode(_:)`, `setAlpha(_:)`,
-filling, clipping and the graphics state have their entries in `CoreGraphics/BitmapContext`. This
-area probes their effect on compositing without listing them again. With the entries added here
-every member that [B] lists has one, so the type entry no longer carries
-`"membersTranscribed": false`.
+The entries of `CGContext.beginTransparencyLayer(auxiliaryInfo:)`,
+`beginTransparencyLayer(in:auxiliaryInfo:)` and `endTransparencyLayer()` are in
+`CoreGraphics/CGContext` ([CGContext.md](CGContext.md)), and name the compile probes written here.
+Their behavior is specified and probed in this area. The entries for `setBlendMode(_:)`,
+`setAlpha(_:)`, filling, clipping and the graphics state are also in `CoreGraphics/CGContext`.
+This area probes their effect on compositing.
 
 - [B] lists `init(rawValue:)` with an `Int32` and no page for `rawValue`; that entry is the
   `RawRepresentable` requirement with the same type.
