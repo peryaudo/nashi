@@ -56,7 +56,7 @@ How the entries were transcribed:
 - `==`, `hash(into:)`, `hashValue` and `rawValue` have no member page; they carry `requirementOf` and
   cite the protocol's page. The raw type `Int32` is that of the documented `init(rawValue:)` [M], [I].
 - The pages write the name constants as `class let`, which Swift source cannot spell in a class;
-  the declarations are `class var` with a getter.
+  the target's class is final, so it declares them as read-only `static let`.
 - The pages write the two enumerations as `enum` with a failable `init(rawValue:)`. The oracle's
   accepts every number (U5), which a Swift enumeration cannot do, so the target declares them as
   structures until `CoreGraphics/CGColorCTypes` imports them from C. The entries keep the page's form.
