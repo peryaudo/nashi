@@ -340,6 +340,17 @@ Each is "Unspecified: confirm with a probe"; the inputs named would settle it.
 
 - A bitmap too large to allocate.
 - Drawing from more than one thread.
+- Creation with component widths other than the recorded 5- and 8-bit requests, floating-point
+  components, and additional destination color-space models. Vary the width and component
+  representation independently, recording success and the resulting pixel format and bytes.
+- Caller-memory stride acceptance in combinations beyond the tested premultiplied-last default
+  order, and other memory alignments. Vary the stride and pointer alignment separately for each
+  accepted pixel layout, recording creation and pointer equality.
+- The effect of raw bitmap information bits outside the tested alpha cases and byte-order options.
+  Request other raw flags separately, recording success and the resulting format if accepted.
+- Color objects in color spaces outside the tested generic, device, sRGB, and extended RGB/gray
+  families, or fills into destination spaces beyond DeviceRGB, DeviceGray and sRGB. Draw colors
+  whose components differ from their converted components and record the stored integer bytes.
 
 ## Probe coverage
 
@@ -387,7 +398,8 @@ open triangular paths, and nested graphics state. It also covers one-dimension c
 clipping to an empty rectangle after a restricted clip, and context ellipse winding. It uses
 different component values, shape inputs or sample positions from the corresponding public observations.
 The new observations also cover DeviceGray storage and conversion, exact normal-blend
-quantization, and nonfinite global alpha with different fill or destination values.
+quantization, nonfinite global alpha, extended linear gray color objects, and caller-memory
+strides with different color, size, stride or destination inputs.
 
 ## Rectangle implementation scope
 
@@ -435,5 +447,34 @@ belongs to EdgeCoverage.
   The oracle retains the nonfinite results of affine multiplication, including NaN from zero
   times infinity. All sampled pixels remain transparent after each transformation.
 
-Other unprobed creation inputs include caller memory with a zero stride, explicit stride
-padding, and alternative byte orders.
+### Additional observations awaiting oracle answers
+
+- `color_generic_rgb` and `color_generic_gray` use the public `CGColor(red:green:blue:alpha:)`
+  and `CGColor(gray:alpha:)` initializers. `color_extended_rgb`, `color_extended_linear_rgb`,
+  `color_extended_gray` and `color_extended_linear_gray` use the extended and extended linear
+  color spaces described and observed in the [CGColor memo](CGColor.md) (including its public
+  named-space probes). They include mid-range colors and, for extended spaces, components below
+  zero and above one. For each source color, the direct color-object fill and the corresponding
+  numeric fill setter occupy disjoint rectangles in DeviceRGB, DeviceGray and sRGB bitmaps.
+  Each result is an exact pair of integer pixel byte arrays in that order. The mid-range linear
+  colors distinguish transfer-function conversion from using components directly, while the
+  unequal and out-of-range RGB values distinguish converting before clipping from clipping
+  individual input components. `color_object_to_gray` also records the exact DeviceGray bytes
+  for DeviceRGB, sRGB, DeviceGray and generic gamma-2.2 gray color objects.
+- `create_rgb_order_formats` and `create_gray_order_formats` enumerate every observed public
+  `CGImageAlphaInfo.allCases` value (U6), including noneSkipFirst, none, premultipliedFirst and
+  noneSkipLast, crossed with raw bitmap order-option inputs 0, 4096, 8192, 12288 and 16384.
+  The last value was observed for byteOrder32Big in U6, and the other raw inputs exercise the
+  alternative order-option bit patterns without requiring additional constant declarations.
+  For each combination the probe records creation success or failure, and when successful,
+  bits per pixel, automatic stride, alpha and bitmap information, and exact integer bytes of
+  opaque and translucent asymmetric RGB fills. This distinguishes supported combinations,
+  component order and storage of alpha or skipped bytes.
+- `create_caller_strides` requests a zero, minimum, and two padded strides with caller-allocated
+  memory for DeviceRGB and DeviceGray premultiplied-last contexts. It records creation success,
+  bits per pixel, resulting stride, pointer equality, the opaque and translucent pixel bytes, and
+  sentinel bytes placed in the padding before drawing. This distinguishes rejecting zero stride
+  from inferring one and tests whether the padding is preserved.
+
+The oracle must establish the results of these new observations before they can be used as
+implementation specifications.
