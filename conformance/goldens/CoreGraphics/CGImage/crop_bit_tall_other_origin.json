@@ -1,0 +1,38 @@
+{
+  "probe": "CoreGraphics/CGImage/crop_bit_tall_other_origin",
+  "records": [
+    {
+      "key": "sourceExists",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "exists",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "size",
+      "kind": "value",
+      "value": [5, 3]
+    },
+    {
+      "key": "layout",
+      "kind": "value",
+      "value": [1, 1, 1]
+    },
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "bytes",
+      "kind": "value",
+      "value": [136, 16, 128]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8f94362945f47464fd07bbcb065940e05b4c0ba5ac610cf714739d1558fd40eb"
+}

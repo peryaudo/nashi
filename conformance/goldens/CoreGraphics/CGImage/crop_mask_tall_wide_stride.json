@@ -1,0 +1,38 @@
+{
+  "probe": "CoreGraphics/CGImage/crop_mask_tall_wide_stride",
+  "records": [
+    {
+      "key": "sourceExists",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "exists",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "size",
+      "kind": "value",
+      "value": [5, 3]
+    },
+    {
+      "key": "layout",
+      "kind": "value",
+      "value": [2, 2, 2]
+    },
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 6
+    },
+    {
+      "key": "bytes",
+      "kind": "value",
+      "value": [68, 88, 239, 0, 245, 8]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1776d71a09b46dfd28bb016ff1c3f3f143df00f385f7956a7786de2b5b6fdc74"
+}

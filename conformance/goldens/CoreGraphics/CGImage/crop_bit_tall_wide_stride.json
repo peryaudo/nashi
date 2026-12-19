@@ -1,0 +1,38 @@
+{
+  "probe": "CoreGraphics/CGImage/crop_bit_tall_wide_stride",
+  "records": [
+    {
+      "key": "sourceExists",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "exists",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "size",
+      "kind": "value",
+      "value": [5, 3]
+    },
+    {
+      "key": "layout",
+      "kind": "value",
+      "value": [1, 1, 1]
+    },
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "bytes",
+      "kind": "value",
+      "value": [68, 40, 88]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a8e37668312fd9b400fd7e4aea5d15e83990d9df442e6e9a73dc471ca9584e8b"
+}

@@ -1,0 +1,38 @@
+{
+  "probe": "CoreGraphics/CGImage/crop_four_bit_tall_wide_crop",
+  "records": [
+    {
+      "key": "sourceExists",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "exists",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "size",
+      "kind": "value",
+      "value": [7, 3]
+    },
+    {
+      "key": "layout",
+      "kind": "value",
+      "value": [4, 4, 4]
+    },
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 12
+    },
+    {
+      "key": "bytes",
+      "kind": "value",
+      "value": [17, 97, 178, 0, 147, 228, 52, 128, 218, 42, 122, 192]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ab2c15216a58152c8ad81303f4510efbee05f9c4a3a5644067d509161ac0988f"
+}

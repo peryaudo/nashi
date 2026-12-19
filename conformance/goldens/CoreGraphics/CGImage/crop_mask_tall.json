@@ -1,0 +1,38 @@
+{
+  "probe": "CoreGraphics/CGImage/crop_mask_tall",
+  "records": [
+    {
+      "key": "sourceExists",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "exists",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "size",
+      "kind": "value",
+      "value": [5, 3]
+    },
+    {
+      "key": "layout",
+      "kind": "value",
+      "value": [2, 2, 2]
+    },
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 6
+    },
+    {
+      "key": "bytes",
+      "kind": "value",
+      "value": [68, 88, 78, 96, 223, 240]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "35e10d3f1bbc145a07686a8891c237768478025cc5c10e08f6b92f46c1145ceb"
+}
