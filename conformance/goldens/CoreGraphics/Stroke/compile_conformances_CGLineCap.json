@@ -1,0 +1,13 @@
+{
+  "probe": "CoreGraphics/Stroke/compile_conformances_CGLineCap",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "97a54a2dd9d448a33915eef5e6aee6ec90a5e7d76208c587d871612d7e7d875d"
+}
