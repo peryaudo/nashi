@@ -721,6 +721,27 @@ class FuzzRun(SidesCase):
             f.write("# changed\n")
         self.assertEqual(len({first, second, third, fuzzlib.tree_signature(self.root, "Model")}), 4)
 
+    def test_a_commit_changes_the_tree_signature_unless_it_only_writes_documents(self):
+        self.git_tree()
+
+        def commit(path):
+            full = os.path.join(self.root, path)
+            os.makedirs(os.path.dirname(full), exist_ok=True)
+            with open(full, "a") as f:
+                f.write("changed\n")
+            for arguments in (["add", "--", path], ["-c", "user.name=t", "-c", "user.email=t@t", "commit", "-q", "-m", path]):
+                subprocess.run(["git", "-C", self.root, *arguments], check=True)
+            return fuzzlib.tree_signature(self.root, "Model")
+
+        signatures = [fuzzlib.tree_signature(self.root, "Model")]
+        for path in ("docs/spec/Model/Area.md", "NOTES.md"):
+            with self.subTest(path=path):
+                self.assertEqual(commit(path), signatures[0])
+        for path in ("Sources/Model/a.swift", "Sources/Model/README.md", "harness/limited", "toolchain/versions", "Makefile", "Package.swift",
+                     "conformance/ProbeKit/a.swift", "conformance/TARGET_AREAS.txt", "ThirdParty/a/b.c", "fuzz/Model/a.swift", "docsx/a"):
+            signatures.append(commit(path))
+        self.assertEqual(len(set(signatures)), 12)
+
     def diff_file(self, name, ops):
         path = os.path.join(self.root, name + ".diff.json")
         with open(path, "w") as f:

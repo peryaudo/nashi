@@ -121,7 +121,7 @@ the report has zero diffs. See [the item result contract](../../harness/item-res
 A diff file is `{"fuzz": 1, "module", "case", "mac", "linux", "differences", "interpreter_sha256",
 "oracle_env_sha256"}`. The work directory (default `.build/fuzz/<Module>/seeds-<first>-<last>`)
 keeps one record for each batch judged, so a run that was stopped goes on where it was: a batch
-judged on the same tree (the commit, what differs from it, and what git does not track, below the
+judged on the same tree (the files of the commit but `docs/` and the notes at the root, what differs from it, and what git does not track, below the
 sources, ProbeKit, the fuzzers, `tools`, and `oracle`) is not run again, and one judged on another
 tree is, after its diff files are removed. The repair flow sets
 `NASHI_FUZZ_RECHECK_DIFFS=1` on reruns to judge batches with recorded diffs anew

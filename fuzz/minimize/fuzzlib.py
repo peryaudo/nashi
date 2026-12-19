@@ -428,12 +428,17 @@ def git(root, *arguments):
 
 
 def tree_signature(root, module):
-    """A signature of what the outcome of a batch depends on in the worktree: the commit, what
-    differs from it, and the bytes of what git does not track, below the sources, ProbeKit, and
-    the fuzzer. A batch judged on another signature is judged again."""
+    """A signature of what the outcome of a batch depends on in the worktree: the files of the
+    commit, what differs from it, and the bytes of what git does not track, below the sources,
+    ProbeKit, and the fuzzer. A batch judged on another signature is judged again. docs/ and the
+    notes at the root (*.md) are left out: nothing that is built or run reads them, and a word
+    changed in a memo is no reason to judge 100,000 cases again."""
     paths = ["Sources", "ThirdParty", "Package.swift", "conformance/ProbeKit", "fuzz/%s" % module, "fuzz/minimize", "tools", "oracle"]
     digest = hashlib.sha256()
-    digest.update(git(root, "rev-parse", "HEAD"))
+    for entry in git(root, "ls-tree", "-z", "HEAD").split(b"\0"):
+        name = entry.partition(b"\t")[2]
+        if name and name != b"docs" and not name.endswith(b".md"):
+            digest.update(entry + b"\0")
     digest.update(git(root, "diff", "HEAD", "--binary", "--", *paths))
     for name in sorted(git(root, "ls-files", "--others", "--exclude-standard", "-z", "--", *paths).split(b"\0")):
         if name:
