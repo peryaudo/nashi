@@ -277,12 +277,13 @@ Orders below use the letters A, B, C, D for probe indices 0, 1, 2, 3.
 - U31. `sublayers_lifetime` and `superlayer_lifetime` observe survival
   after the initial autorelease pool drain. `sublayers_lifetime_flushed`
   observes an attached child alive and linked after CATransaction.flush(),
-  and still alive after removal and a second flush with the parent empty.
+  and the weak child nil immediately after removal and after a second flush,
+  with the parent empty (both removed records are true).
   Its standalone weak control is dead before and after flush.
   `superlayer_lifetime_flushed` observes the parent alive and linked before
   flush but dead and unlinked afterwards. These results support parent ownership
-  of attached children and no lasting child ownership of the parent. Survival
-  after detachment does not identify the remaining holder.
+  of attached children and no lasting child ownership of the parent. The
+  earlier unflushed survival does not identify the remaining holder.
 - U32. `sublayers_identity_snapshot` confirms identity of the child,
   subclass and parent, and a saved array of count 1 when the current count is 2.
 
@@ -380,24 +381,26 @@ root's own map. Depth and singular cases require further qualifications.
   sampled matrix component. `zPosition_nan` stores NaN, while
   `zPosition_infinity` and `zPosition_signed_limits` saturate as in U3.
 
-## Not probed
+## Supplemental probes awaiting Oracle
 
-- U13–U14: the transformed frame setter probes use the center anchor.
-  Set frame (100,130,120,70) with anchorPoint (0.25,0.75) and a 30-degree
-  rotation or combined scale and translation; record bounds, position
-  and frame to distinguish the positioning rules.
-- U29: after assigning duplicate children, removing the repeated child
-  has no golden. Record the remaining order and the removed child's
-  superlayer.
-- U42: distinguish full 3D composition from flattening at intermediate
-  planes using two successive tilted layers with nonzero zPosition and
-  perspective on the root. Record point and rectangle in both directions.
-- U43: test singular destination maps with shear or translation combined
-  with a zero scale, to distinguish inversion fallback on the composed
-  map from fallback on an individual layer map.
-- U31: the eventual lifetime of the removed child beyond the two sampled
-  flushes remains open. Record the weak child after additional transaction
-  commits and pool drains.
+- U13–U14: `frame_set_offset_anchor_*` sets the specified frame with
+  anchorPoint (0.25,0.75), a nonzero bounds origin, rotations of 30 and
+  90 degrees, and combined scale and translation. Each records bounds,
+  position and frame.
+- U29: `sublayers_remove_duplicate` records the order before and after
+  removing A from A,A,B, and checks both children's superlayer links.
+- U42: `convert_successive_tilts_*` uses two successive tilts around
+  different axes, nonzero zPosition at both levels and root perspective.
+  Direct point and rectangle conversions are compared with conversions
+  through the intermediate layer, using both direction labels.
+- U43: `convert_singular_translation_*` and `convert_singular_shear_*`
+  combine zero scale with translation or shear. Both directions, two
+  inputs, and component finiteness are recorded for points and rectangles.
+- U31: `sublayers_lifetime_repeated_commits` repeats the previous
+  attachment and removal test, then records weak-reference release and
+  the empty parent after three further explicit commits and flushes,
+  each in its own autorelease pool. A standalone weak control is also
+  sampled. These are bounds on the observed lifetime.
 
 ## Notes for the probes
 
