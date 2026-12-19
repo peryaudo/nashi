@@ -12033,6 +12033,1009 @@
       "url": "https://developer.apple.com/documentation/swift/rawrepresentable/rawvalue-swift.property",
       "area": "CoreGraphics/CGPath",
       "compileProbe": "CoreGraphics/CGPath/compile_CGPathElementType_rawValue"
+    },
+    {
+      "name": "CGColorSpace.init(iccData:)",
+      "kind": "init",
+      "declaration": "init?(iccData data: CFTypeRef)",
+      "availability": {
+        "iOS": "10.0",
+        "iPadOS": "10.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.12",
+        "tvOS": "10.0",
+        "visionOS": "1.0",
+        "watchOS": "3.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgcolorspace/init(iccdata:)",
+      "area": "CoreGraphics/ColorSpaces",
+      "compileProbe": "CoreGraphics/ColorSpaces/compile_CGColorSpace_init_iccData"
+    },
+    {
+      "name": "CGColorSpace.init(iccProfileData:)",
+      "kind": "init",
+      "declaration": "init?(iccProfileData data: CFData)",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": true,
+      "deprecatedAt": {
+        "iOS": "11.0",
+        "iPadOS": "11.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.13",
+        "tvOS": "11.0",
+        "visionOS": "1.0",
+        "watchOS": "4.0"
+      },
+      "url": "https://developer.apple.com/documentation/coregraphics/cgcolorspace/init(iccprofiledata:)",
+      "area": "CoreGraphics/ColorSpaces",
+      "compileProbe": "CoreGraphics/ColorSpaces/compile_CGColorSpace_init_iccProfileData"
+    },
+    {
+      "name": "CGColorSpace.init(indexedBaseSpace:last:colorTable:)",
+      "kind": "init",
+      "declaration": "init?(indexedBaseSpace baseSpace: CGColorSpace, last lastIndex: Int, colorTable: UnsafePointer<UInt8>)",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgcolorspace/init(indexedbasespace:last:colortable:)",
+      "area": "CoreGraphics/ColorSpaces",
+      "compileProbe": "CoreGraphics/ColorSpaces/compile_CGColorSpace_init_indexedBaseSpace_last_colorTable"
+    },
+    {
+      "name": "CGColorSpace.baseColorSpace",
+      "kind": "property",
+      "declaration": "var baseColorSpace: CGColorSpace? { get }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgcolorspace/basecolorspace",
+      "area": "CoreGraphics/ColorSpaces",
+      "compileProbe": "CoreGraphics/ColorSpaces/compile_CGColorSpace_baseColorSpace"
+    },
+    {
+      "name": "CGColorSpace.colorTable",
+      "kind": "property",
+      "declaration": "var colorTable: [UInt8]? { get }",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "7.0",
+        "macOS": "10.9",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgcolorspace/colortable",
+      "area": "CoreGraphics/ColorSpaces",
+      "compileProbe": "CoreGraphics/ColorSpaces/compile_CGColorSpace_colorTable"
+    },
+    {
+      "name": "CGColorSpace.copyICCData()",
+      "kind": "method",
+      "declaration": "func copyICCData() -> CFData?",
+      "availability": {
+        "iOS": "10.0",
+        "iPadOS": "10.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.12",
+        "tvOS": "10.0",
+        "visionOS": "1.0",
+        "watchOS": "3.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgcolorspace/copyiccdata()",
+      "area": "CoreGraphics/ColorSpaces",
+      "compileProbe": "CoreGraphics/ColorSpaces/compile_CGColorSpace_copyICCData"
+    },
+    {
+      "name": "CGColorSpace.iccData",
+      "kind": "property",
+      "declaration": "var iccData: CFData? { get }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": true,
+      "deprecatedAt": {
+        "iOS": "11.0",
+        "iPadOS": "11.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.13",
+        "tvOS": "11.0",
+        "visionOS": "1.0",
+        "watchOS": "4.0"
+      },
+      "url": "https://developer.apple.com/documentation/coregraphics/cgcolorspace/iccdata",
+      "area": "CoreGraphics/ColorSpaces",
+      "compileProbe": "CoreGraphics/ColorSpaces/compile_CGColorSpace_iccData"
+    },
+    {
+      "name": "CGColorSpace.supportsOutput",
+      "kind": "property",
+      "declaration": "var supportsOutput: Bool { get }",
+      "availability": {
+        "iOS": "10.0",
+        "iPadOS": "10.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.12",
+        "tvOS": "10.0",
+        "visionOS": "1.0",
+        "watchOS": "3.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgcolorspace/supportsoutput",
+      "area": "CoreGraphics/ColorSpaces",
+      "compileProbe": "CoreGraphics/ColorSpaces/compile_CGColorSpace_supportsOutput"
+    },
+    {
+      "name": "CGColorSpace.isWideGamutRGB",
+      "kind": "property",
+      "declaration": "var isWideGamutRGB: Bool { get }",
+      "availability": {
+        "iOS": "10.0",
+        "iPadOS": "10.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.12",
+        "tvOS": "10.0",
+        "visionOS": "1.0",
+        "watchOS": "3.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgcolorspace/iswidegamutrgb",
+      "area": "CoreGraphics/ColorSpaces",
+      "compileProbe": "CoreGraphics/ColorSpaces/compile_CGColorSpace_isWideGamutRGB"
+    },
+    {
+      "name": "CGColorSpace.isHDR()",
+      "kind": "method",
+      "declaration": "func isHDR() -> Bool",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgcolorspace/ishdr()",
+      "area": "CoreGraphics/ColorSpaces",
+      "compileProbe": "CoreGraphics/ColorSpaces/compile_CGColorSpace_isHDR"
+    },
+    {
+      "name": "CGColorSpace.displayP3",
+      "kind": "property",
+      "declaration": "class let displayP3: CFString",
+      "availability": {
+        "iOS": "9.3",
+        "iPadOS": "9.3",
+        "macCatalyst": "13.1",
+        "macOS": "10.11.2",
+        "tvOS": "9.2",
+        "visionOS": "1.0",
+        "watchOS": "2.2"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgcolorspace/displayp3",
+      "area": "CoreGraphics/ColorSpaces",
+      "compileProbe": "CoreGraphics/ColorSpaces/compile_CGColorSpace_displayP3"
+    },
+    {
+      "name": "CGColorSpace.displayP3_HLG",
+      "kind": "property",
+      "declaration": "class let displayP3_HLG: CFString",
+      "availability": {
+        "iOS": "12.6",
+        "iPadOS": "12.6",
+        "macCatalyst": "13.1",
+        "macOS": "10.14.6",
+        "tvOS": "12.0",
+        "visionOS": "1.0",
+        "watchOS": "5.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgcolorspace/displayp3_hlg",
+      "area": "CoreGraphics/ColorSpaces",
+      "compileProbe": "CoreGraphics/ColorSpaces/compile_CGColorSpace_displayP3_HLG"
+    },
+    {
+      "name": "CGColorSpace.displayP3_PQ_EOTF",
+      "kind": "property",
+      "declaration": "class let displayP3_PQ_EOTF: CFString",
+      "availability": {
+        "iOS": "12.6",
+        "iPadOS": "12.6",
+        "macCatalyst": "13.1",
+        "macOS": "10.14.6",
+        "tvOS": "12.0",
+        "visionOS": "1.0",
+        "watchOS": "5.0"
+      },
+      "deprecated": true,
+      "deprecatedAt": {
+        "iOS": "13.4",
+        "iPadOS": "13.4",
+        "macCatalyst": "13.4",
+        "macOS": "10.15.4",
+        "tvOS": "13.4",
+        "visionOS": "1.0",
+        "watchOS": "6.2"
+      },
+      "url": "https://developer.apple.com/documentation/coregraphics/cgcolorspace/displayp3_pq_eotf",
+      "area": "CoreGraphics/ColorSpaces",
+      "compileProbe": "CoreGraphics/ColorSpaces/compile_CGColorSpace_displayP3_PQ_EOTF"
+    },
+    {
+      "name": "CGColorSpace.extendedLinearDisplayP3",
+      "kind": "property",
+      "declaration": "class let extendedLinearDisplayP3: CFString",
+      "availability": {
+        "iOS": "12.3",
+        "iPadOS": "12.3",
+        "macCatalyst": "13.1",
+        "macOS": "10.14.3",
+        "tvOS": "12.0",
+        "visionOS": "1.0",
+        "watchOS": "5.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgcolorspace/extendedlineardisplayp3",
+      "area": "CoreGraphics/ColorSpaces",
+      "compileProbe": "CoreGraphics/ColorSpaces/compile_CGColorSpace_extendedLinearDisplayP3"
+    },
+    {
+      "name": "CGColorSpace.linearSRGB",
+      "kind": "property",
+      "declaration": "class let linearSRGB: CFString",
+      "availability": {
+        "iOS": "10.0",
+        "iPadOS": "10.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.12",
+        "tvOS": "10.0",
+        "visionOS": "1.0",
+        "watchOS": "3.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgcolorspace/linearsrgb",
+      "area": "CoreGraphics/ColorSpaces",
+      "compileProbe": "CoreGraphics/ColorSpaces/compile_CGColorSpace_linearSRGB"
+    },
+    {
+      "name": "CGColorSpace.extendedLinearSRGB",
+      "kind": "property",
+      "declaration": "class let extendedLinearSRGB: CFString",
+      "availability": {
+        "iOS": "10.0",
+        "iPadOS": "10.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.12",
+        "tvOS": "10.0",
+        "visionOS": "1.0",
+        "watchOS": "3.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgcolorspace/extendedlinearsrgb",
+      "area": "CoreGraphics/ColorSpaces",
+      "compileProbe": "CoreGraphics/ColorSpaces/compile_CGColorSpace_extendedLinearSRGB"
+    },
+    {
+      "name": "CGColorSpace.linearGray",
+      "kind": "property",
+      "declaration": "class let linearGray: CFString",
+      "availability": {
+        "iOS": "10.0",
+        "iPadOS": "10.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.12",
+        "tvOS": "10.0",
+        "visionOS": "1.0",
+        "watchOS": "3.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgcolorspace/lineargray",
+      "area": "CoreGraphics/ColorSpaces",
+      "compileProbe": "CoreGraphics/ColorSpaces/compile_CGColorSpace_linearGray"
+    },
+    {
+      "name": "CGColorSpace.extendedLinearGray",
+      "kind": "property",
+      "declaration": "class let extendedLinearGray: CFString",
+      "availability": {
+        "iOS": "10.0",
+        "iPadOS": "10.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.12",
+        "tvOS": "10.0",
+        "visionOS": "1.0",
+        "watchOS": "3.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgcolorspace/extendedlineargray",
+      "area": "CoreGraphics/ColorSpaces",
+      "compileProbe": "CoreGraphics/ColorSpaces/compile_CGColorSpace_extendedLinearGray"
+    },
+    {
+      "name": "CGColorSpace.genericCMYK",
+      "kind": "property",
+      "declaration": "class let genericCMYK: CFString",
+      "availability": {
+        "iOS": "9.0",
+        "iPadOS": "9.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.4",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgcolorspace/genericcmyk",
+      "area": "CoreGraphics/ColorSpaces",
+      "compileProbe": "CoreGraphics/ColorSpaces/compile_CGColorSpace_genericCMYK"
+    },
+    {
+      "name": "CGColorSpace.genericRGBLinear",
+      "kind": "property",
+      "declaration": "class let genericRGBLinear: CFString",
+      "availability": {
+        "iOS": "9.0",
+        "iPadOS": "9.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgcolorspace/genericrgblinear",
+      "area": "CoreGraphics/ColorSpaces",
+      "compileProbe": "CoreGraphics/ColorSpaces/compile_CGColorSpace_genericRGBLinear"
+    },
+    {
+      "name": "CGColorSpace.genericXYZ",
+      "kind": "property",
+      "declaration": "class let genericXYZ: CFString",
+      "availability": {
+        "iOS": "9.0",
+        "iPadOS": "9.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.11",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgcolorspace/genericxyz",
+      "area": "CoreGraphics/ColorSpaces",
+      "compileProbe": "CoreGraphics/ColorSpaces/compile_CGColorSpace_genericXYZ"
+    },
+    {
+      "name": "CGColorSpace.genericLab",
+      "kind": "property",
+      "declaration": "class let genericLab: CFString",
+      "availability": {
+        "iOS": "11.0",
+        "iPadOS": "11.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.13",
+        "tvOS": "11.0",
+        "visionOS": "1.0",
+        "watchOS": "4.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgcolorspace/genericlab",
+      "area": "CoreGraphics/ColorSpaces",
+      "compileProbe": "CoreGraphics/ColorSpaces/compile_CGColorSpace_genericLab"
+    },
+    {
+      "name": "CGColorSpace.acescgLinear",
+      "kind": "property",
+      "declaration": "class let acescgLinear: CFString",
+      "availability": {
+        "iOS": "9.0",
+        "iPadOS": "9.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.11",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgcolorspace/acescglinear",
+      "area": "CoreGraphics/ColorSpaces",
+      "compileProbe": "CoreGraphics/ColorSpaces/compile_CGColorSpace_acescgLinear"
+    },
+    {
+      "name": "CGColorSpace.adobeRGB1998",
+      "kind": "property",
+      "declaration": "class let adobeRGB1998: CFString",
+      "availability": {
+        "iOS": "9.0",
+        "iPadOS": "9.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgcolorspace/adobergb1998",
+      "area": "CoreGraphics/ColorSpaces",
+      "compileProbe": "CoreGraphics/ColorSpaces/compile_CGColorSpace_adobeRGB1998"
+    },
+    {
+      "name": "CGColorSpace.dcip3",
+      "kind": "property",
+      "declaration": "class let dcip3: CFString",
+      "availability": {
+        "iOS": "9.0",
+        "iPadOS": "9.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.11",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgcolorspace/dcip3",
+      "area": "CoreGraphics/ColorSpaces",
+      "compileProbe": "CoreGraphics/ColorSpaces/compile_CGColorSpace_dcip3"
+    },
+    {
+      "name": "CGColorSpace.itur_709",
+      "kind": "property",
+      "declaration": "class let itur_709: CFString",
+      "availability": {
+        "iOS": "9.0",
+        "iPadOS": "9.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.11",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgcolorspace/itur_709",
+      "area": "CoreGraphics/ColorSpaces",
+      "compileProbe": "CoreGraphics/ColorSpaces/compile_CGColorSpace_itur_709"
+    },
+    {
+      "name": "CGColorSpace.rommrgb",
+      "kind": "property",
+      "declaration": "class let rommrgb: CFString",
+      "availability": {
+        "iOS": "9.0",
+        "iPadOS": "9.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.11",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgcolorspace/rommrgb",
+      "area": "CoreGraphics/ColorSpaces",
+      "compileProbe": "CoreGraphics/ColorSpaces/compile_CGColorSpace_rommrgb"
+    },
+    {
+      "name": "CGColorSpace.itur_2020",
+      "kind": "property",
+      "declaration": "class let itur_2020: CFString",
+      "availability": {
+        "iOS": "9.0",
+        "iPadOS": "9.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.11",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgcolorspace/itur_2020",
+      "area": "CoreGraphics/ColorSpaces",
+      "compileProbe": "CoreGraphics/ColorSpaces/compile_CGColorSpace_itur_2020"
+    },
+    {
+      "name": "CGColorSpace.itur_2020_HLG",
+      "kind": "property",
+      "declaration": "class let itur_2020_HLG: CFString",
+      "availability": {
+        "iOS": "12.6",
+        "iPadOS": "12.6",
+        "macCatalyst": "13.1",
+        "macOS": "10.15.6",
+        "tvOS": "12.0",
+        "visionOS": "1.0",
+        "watchOS": "5.0"
+      },
+      "deprecated": true,
+      "deprecatedAt": {
+        "iOS": "14.0",
+        "iPadOS": "14.0",
+        "macCatalyst": "14.0",
+        "macOS": "11.0",
+        "tvOS": "14.0",
+        "visionOS": "1.0",
+        "watchOS": "7.0"
+      },
+      "url": "https://developer.apple.com/documentation/coregraphics/cgcolorspace/itur_2020_hlg",
+      "area": "CoreGraphics/ColorSpaces",
+      "compileProbe": "CoreGraphics/ColorSpaces/compile_CGColorSpace_itur_2020_HLG"
+    },
+    {
+      "name": "CGColorSpace.itur_2020_PQ_EOTF",
+      "kind": "property",
+      "declaration": "class let itur_2020_PQ_EOTF: CFString",
+      "availability": {
+        "iOS": "12.6",
+        "iPadOS": "12.6",
+        "macCatalyst": "13.1",
+        "macOS": "10.14.6",
+        "tvOS": "12.0",
+        "visionOS": "1.0",
+        "watchOS": "5.0"
+      },
+      "deprecated": true,
+      "deprecatedAt": {
+        "iOS": "13.4",
+        "iPadOS": "13.4",
+        "macCatalyst": "13.4",
+        "macOS": "10.15.4",
+        "tvOS": "13.4",
+        "visionOS": "1.0",
+        "watchOS": "6.2"
+      },
+      "url": "https://developer.apple.com/documentation/coregraphics/cgcolorspace/itur_2020_pq_eotf",
+      "area": "CoreGraphics/ColorSpaces",
+      "compileProbe": "CoreGraphics/ColorSpaces/compile_CGColorSpace_itur_2020_PQ_EOTF"
+    },
+    {
+      "name": "CGColorSpace.extendedLinearITUR_2020",
+      "kind": "property",
+      "declaration": "class let extendedLinearITUR_2020: CFString",
+      "availability": {
+        "iOS": "12.3",
+        "iPadOS": "12.3",
+        "macCatalyst": "13.1",
+        "macOS": "10.14.3",
+        "tvOS": "12.0",
+        "visionOS": "1.0",
+        "watchOS": "5.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgcolorspace/extendedlinearitur_2020",
+      "area": "CoreGraphics/ColorSpaces",
+      "compileProbe": "CoreGraphics/ColorSpaces/compile_CGColorSpace_extendedLinearITUR_2020"
+    },
+    {
+      "name": "CGColorSpace.coreMedia709",
+      "kind": "property",
+      "declaration": "class let coreMedia709: CFString",
+      "availability": {
+        "iOS": "18.0",
+        "iPadOS": "18.0",
+        "macCatalyst": "18.0",
+        "macOS": "15.0",
+        "tvOS": "18.0",
+        "visionOS": "2.0",
+        "watchOS": "11.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgcolorspace/coremedia709",
+      "area": "CoreGraphics/ColorSpaces",
+      "compileProbe": "CoreGraphics/ColorSpaces/compile_CGColorSpace_coreMedia709"
+    },
+    {
+      "name": "CGColorSpace.displayP3_PQ",
+      "kind": "property",
+      "declaration": "class let displayP3_PQ: CFString",
+      "availability": {
+        "iOS": "13.4",
+        "iPadOS": "13.4",
+        "macCatalyst": "13.4",
+        "macOS": "10.15.4",
+        "tvOS": "13.4",
+        "visionOS": "1.0",
+        "watchOS": "6.2"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgcolorspace/displayp3_pq",
+      "area": "CoreGraphics/ColorSpaces",
+      "compileProbe": "CoreGraphics/ColorSpaces/compile_CGColorSpace_displayP3_PQ"
+    },
+    {
+      "name": "CGColorSpace.extendedDisplayP3",
+      "kind": "property",
+      "declaration": "class let extendedDisplayP3: CFString",
+      "availability": {
+        "iOS": "14.0",
+        "iPadOS": "14.0",
+        "macCatalyst": "14.0",
+        "macOS": "11.0",
+        "tvOS": "14.0",
+        "visionOS": "1.0",
+        "watchOS": "7.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgcolorspace/extendeddisplayp3",
+      "area": "CoreGraphics/ColorSpaces",
+      "compileProbe": "CoreGraphics/ColorSpaces/compile_CGColorSpace_extendedDisplayP3"
+    },
+    {
+      "name": "CGColorSpace.extendedITUR_2020",
+      "kind": "property",
+      "declaration": "class let extendedITUR_2020: CFString",
+      "availability": {
+        "iOS": "14.0",
+        "iPadOS": "14.0",
+        "macCatalyst": "14.0",
+        "macOS": "11.0",
+        "tvOS": "14.0",
+        "visionOS": "1.0",
+        "watchOS": "7.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgcolorspace/extendeditur_2020",
+      "area": "CoreGraphics/ColorSpaces",
+      "compileProbe": "CoreGraphics/ColorSpaces/compile_CGColorSpace_extendedITUR_2020"
+    },
+    {
+      "name": "CGColorSpace.itur_2020_PQ",
+      "kind": "property",
+      "declaration": "class let itur_2020_PQ: CFString",
+      "availability": {
+        "iOS": "13.4",
+        "iPadOS": "13.4",
+        "macCatalyst": "13.4",
+        "macOS": "10.15.4",
+        "tvOS": "13.4",
+        "visionOS": "1.0",
+        "watchOS": "6.2"
+      },
+      "deprecated": true,
+      "deprecatedAt": {
+        "iOS": "14.0",
+        "iPadOS": "14.0",
+        "macCatalyst": "14.0",
+        "macOS": "11.0",
+        "tvOS": "14.0",
+        "visionOS": "1.0",
+        "watchOS": "7.0"
+      },
+      "url": "https://developer.apple.com/documentation/coregraphics/cgcolorspace/itur_2020_pq",
+      "area": "CoreGraphics/ColorSpaces",
+      "compileProbe": "CoreGraphics/ColorSpaces/compile_CGColorSpace_itur_2020_PQ"
+    },
+    {
+      "name": "CGColorSpace.itur_2020_sRGBGamma",
+      "kind": "property",
+      "declaration": "class let itur_2020_sRGBGamma: CFString",
+      "availability": {
+        "iOS": "15.1",
+        "iPadOS": "15.1",
+        "macCatalyst": "15.1",
+        "macOS": "12.0",
+        "tvOS": "15.1",
+        "visionOS": "1.0",
+        "watchOS": "8.1"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgcolorspace/itur_2020_srgbgamma",
+      "area": "CoreGraphics/ColorSpaces",
+      "compileProbe": "CoreGraphics/ColorSpaces/compile_CGColorSpace_itur_2020_sRGBGamma"
+    },
+    {
+      "name": "CGColorSpace.itur_2100_HLG",
+      "kind": "property",
+      "declaration": "class let itur_2100_HLG: CFString",
+      "availability": {
+        "iOS": "14.0",
+        "iPadOS": "14.0",
+        "macCatalyst": "14.0",
+        "macOS": "11.0",
+        "tvOS": "14.0",
+        "visionOS": "1.0",
+        "watchOS": "7.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgcolorspace/itur_2100_hlg",
+      "area": "CoreGraphics/ColorSpaces",
+      "compileProbe": "CoreGraphics/ColorSpaces/compile_CGColorSpace_itur_2100_HLG"
+    },
+    {
+      "name": "CGColorSpace.itur_2100_PQ",
+      "kind": "property",
+      "declaration": "class let itur_2100_PQ: CFString",
+      "availability": {
+        "iOS": "14.0",
+        "iPadOS": "14.0",
+        "macCatalyst": "14.0",
+        "macOS": "11.0",
+        "tvOS": "14.0",
+        "visionOS": "1.0",
+        "watchOS": "7.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgcolorspace/itur_2100_pq",
+      "area": "CoreGraphics/ColorSpaces",
+      "compileProbe": "CoreGraphics/ColorSpaces/compile_CGColorSpace_itur_2100_PQ"
+    },
+    {
+      "name": "CGColorSpace.itur_709_HLG",
+      "kind": "property",
+      "declaration": "class let itur_709_HLG: CFString",
+      "availability": {
+        "iOS": "15.1",
+        "iPadOS": "15.1",
+        "macCatalyst": "15.1",
+        "macOS": "12.0",
+        "tvOS": "15.1",
+        "visionOS": "1.0",
+        "watchOS": "8.1"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgcolorspace/itur_709_hlg",
+      "area": "CoreGraphics/ColorSpaces",
+      "compileProbe": "CoreGraphics/ColorSpaces/compile_CGColorSpace_itur_709_HLG"
+    },
+    {
+      "name": "CGColorSpace.itur_709_PQ",
+      "kind": "property",
+      "declaration": "class let itur_709_PQ: CFString",
+      "availability": {
+        "iOS": "15.1",
+        "iPadOS": "15.1",
+        "macCatalyst": "15.1",
+        "macOS": "12.0",
+        "tvOS": "15.1",
+        "visionOS": "1.0",
+        "watchOS": "8.1"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgcolorspace/itur_709_pq",
+      "area": "CoreGraphics/ColorSpaces",
+      "compileProbe": "CoreGraphics/ColorSpaces/compile_CGColorSpace_itur_709_PQ"
+    },
+    {
+      "name": "CGColorSpace.linearDisplayP3",
+      "kind": "property",
+      "declaration": "class let linearDisplayP3: CFString",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgcolorspace/lineardisplayp3",
+      "area": "CoreGraphics/ColorSpaces",
+      "compileProbe": "CoreGraphics/ColorSpaces/compile_CGColorSpace_linearDisplayP3"
+    },
+    {
+      "name": "CGColorSpace.linearITUR_2020",
+      "kind": "property",
+      "declaration": "class let linearITUR_2020: CFString",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgcolorspace/linearitur_2020",
+      "area": "CoreGraphics/ColorSpaces",
+      "compileProbe": "CoreGraphics/ColorSpaces/compile_CGColorSpace_linearITUR_2020"
+    },
+    {
+      "name": "CGColorSpaceCreateDeviceCMYK()",
+      "kind": "function",
+      "declaration": "func CGColorSpaceCreateDeviceCMYK() -> CGColorSpace",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgcolorspacecreatedevicecmyk()",
+      "area": "CoreGraphics/ColorSpaces",
+      "compileProbe": "CoreGraphics/ColorSpaces/compile_CGColorSpaceCreateDeviceCMYK"
+    },
+    {
+      "name": "CGColorSpaceUsesExtendedRange(_:)",
+      "kind": "function",
+      "declaration": "func CGColorSpaceUsesExtendedRange(_ space: CGColorSpace) -> Bool",
+      "availability": {
+        "iOS": "10.0",
+        "iPadOS": "10.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.12",
+        "tvOS": "10.0",
+        "visionOS": "1.0",
+        "watchOS": "3.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgcolorspaceusesextendedrange(_:)",
+      "area": "CoreGraphics/ColorSpaces",
+      "compileProbe": "CoreGraphics/ColorSpaces/compile_CGColorSpaceUsesExtendedRange"
+    },
+    {
+      "name": "CGColorSpaceUsesITUR_2100TF(_:)",
+      "kind": "function",
+      "declaration": "func CGColorSpaceUsesITUR_2100TF(_: CGColorSpace) -> Bool",
+      "availability": {
+        "iOS": "14.0",
+        "iPadOS": "14.0",
+        "macCatalyst": "14.0",
+        "macOS": "11.0",
+        "tvOS": "14.0",
+        "visionOS": "1.0",
+        "watchOS": "7.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgcolorspaceusesitur_2100tf(_:)",
+      "area": "CoreGraphics/ColorSpaces",
+      "compileProbe": "CoreGraphics/ColorSpaces/compile_CGColorSpaceUsesITUR_2100TF"
+    },
+    {
+      "name": "CGColorSpaceIsPQBased(_:)",
+      "kind": "function",
+      "declaration": "func CGColorSpaceIsPQBased(_ s: CGColorSpace) -> Bool",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgcolorspaceispqbased(_:)",
+      "area": "CoreGraphics/ColorSpaces",
+      "compileProbe": "CoreGraphics/ColorSpaces/compile_CGColorSpaceIsPQBased"
+    },
+    {
+      "name": "CGColorSpaceIsHLGBased(_:)",
+      "kind": "function",
+      "declaration": "func CGColorSpaceIsHLGBased(_ s: CGColorSpace) -> Bool",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0",
+        "watchOS": "8.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgcolorspaceishlgbased(_:)",
+      "area": "CoreGraphics/ColorSpaces",
+      "compileProbe": "CoreGraphics/ColorSpaces/compile_CGColorSpaceIsHLGBased"
+    },
+    {
+      "name": "CGColorSpaceCreateLinearized(_:)",
+      "kind": "function",
+      "declaration": "func CGColorSpaceCreateLinearized(_ space: CGColorSpace) -> CGColorSpace?",
+      "availability": {
+        "iOS": "14.0",
+        "iPadOS": "14.0",
+        "macCatalyst": "14.0",
+        "macOS": "11.0",
+        "tvOS": "14.0",
+        "visionOS": "1.0",
+        "watchOS": "7.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgcolorspacecreatelinearized(_:)",
+      "area": "CoreGraphics/ColorSpaces",
+      "compileProbe": "CoreGraphics/ColorSpaces/compile_CGColorSpaceCreateLinearized"
+    },
+    {
+      "name": "CGColorSpaceCreateExtended(_:)",
+      "kind": "function",
+      "declaration": "func CGColorSpaceCreateExtended(_ space: CGColorSpace) -> CGColorSpace?",
+      "availability": {
+        "iOS": "14.0",
+        "iPadOS": "14.0",
+        "macCatalyst": "14.0",
+        "macOS": "11.0",
+        "tvOS": "14.0",
+        "visionOS": "1.0",
+        "watchOS": "7.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgcolorspacecreateextended(_:)",
+      "area": "CoreGraphics/ColorSpaces",
+      "compileProbe": "CoreGraphics/ColorSpaces/compile_CGColorSpaceCreateExtended"
+    },
+    {
+      "name": "CGColorSpaceCreateExtendedLinearized(_:)",
+      "kind": "function",
+      "declaration": "func CGColorSpaceCreateExtendedLinearized(_ space: CGColorSpace) -> CGColorSpace?",
+      "availability": {
+        "iOS": "14.0",
+        "iPadOS": "14.0",
+        "macCatalyst": "14.0",
+        "macOS": "11.0",
+        "tvOS": "14.0",
+        "visionOS": "1.0",
+        "watchOS": "7.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgcolorspacecreateextendedlinearized(_:)",
+      "area": "CoreGraphics/ColorSpaces",
+      "compileProbe": "CoreGraphics/ColorSpaces/compile_CGColorSpaceCreateExtendedLinearized"
+    },
+    {
+      "name": "CGColorSpaceCreateCopyWithStandardRange(_:)",
+      "kind": "function",
+      "declaration": "func CGColorSpaceCreateCopyWithStandardRange(_ space: CGColorSpace) -> CGColorSpace",
+      "availability": {
+        "iOS": "16.0",
+        "iPadOS": "16.0",
+        "macCatalyst": "16.0",
+        "macOS": "13.0",
+        "tvOS": "16.0",
+        "visionOS": "1.0",
+        "watchOS": "9.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgcolorspacecreatecopywithstandardrange(_:)",
+      "area": "CoreGraphics/ColorSpaces",
+      "compileProbe": "CoreGraphics/ColorSpaces/compile_CGColorSpaceCreateCopyWithStandardRange"
+    },
+    {
+      "name": "CGColorSpaceCopyBaseColorSpace(_:)",
+      "kind": "function",
+      "declaration": "func CGColorSpaceCopyBaseColorSpace(_ space: CGColorSpace) -> CGColorSpace",
+      "availability": {
+        "iOS": "18.0",
+        "iPadOS": "18.0",
+        "macCatalyst": "18.0",
+        "macOS": "15.0",
+        "tvOS": "18.0",
+        "visionOS": "2.0",
+        "watchOS": "11.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgcolorspacecopybasecolorspace(_:)",
+      "area": "CoreGraphics/ColorSpaces",
+      "compileProbe": "CoreGraphics/ColorSpaces/compile_CGColorSpaceCopyBaseColorSpace"
     }
   ]
 }
