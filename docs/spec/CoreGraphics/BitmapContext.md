@@ -583,6 +583,37 @@ to bytes and truncating the destination contribution, while the RGB samples
 match the rounding rule of `normal_blend_quantization`. The gray samples
 alone do not distinguish other possible fixed-point quantization rules.
 
+### Wide, shallow bitmap and packed-gray quantization (awaiting oracle answers)
+
+- `wide_shallow_bitmap` requests a 40,000-by-1 DeviceRGB premultiplied-last
+  bitmap with automatic stride, and records creation and stride. It samples
+  columns 100, 32740, 32760, 32767, 32768, 32775, 32800 and 39990 before
+  drawing, after an opaque RGB (0.8, 0.3, 0.1) fill from column 1000
+  through 38999, and after clearing columns 32750 through 32789. Both
+  integral rectangles span the only row. The samples distinguish whether
+  the fill or clear stops, wraps or changes behavior near the signed
+  16-bit coordinate boundary, while the outer samples check that drawing
+  remains confined to the requested rectangles.
+- `packed_gray_quantization` exercises DeviceGray alpha raw values 1 and 5
+  with order 0. Each uses an 88-by-720 caller bitmap, with every row
+  initialized to the same eleven destination gray/alpha pairs
+  (0, 0), (1, 1), (1, 2), (2, 3), (63, 127), (127, 128), (73, 153),
+  (128, 254), (253, 254), (17, 255), (255, 255), repeated in both halves.
+  Each gray level 0, 0.47 or 1 is crossed with color alphas 0, 0.5/255,
+  1/255, 2/255, 0.17, 0.4, 0.5, 0.73, 254/255 and 1, and global alphas
+  0, 1/255, 0.17, 0.5, 0.91 and 1. Each combination fills its own
+  four-row band in normal mode on the left and copy mode on the right.
+  An interior pixel of each destination tile is recorded in the order
+  listed above, as exact gray and alpha bytes. The keys identify the
+  layout and zero-based gray, color-alpha and global-alpha indices.
+  Copy results expose source quantization at each input, and the normal
+  results expose the destination contribution for low, intermediate and
+  maximum destination bytes. These inputs distinguish rounding versus
+  truncation, division by 255 versus fixed-point shifts by eight bits,
+  and the handling of zero and near-zero effective alpha.
+
+Both probes await their first oracle answers.
+
 The supported bitmap spaces are DeviceRGB, sRGB and DeviceGray. Other component
 widths and raw order/alpha inputs outside the observed domain trap pending
 implementation, except for the five-bit DeviceRGB, premultipliedLast,
