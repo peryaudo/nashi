@@ -125,3 +125,5 @@ Foundation/Predicate
 UIKit/TouchEvents
 
 CoreText/LineMeasure
+
+CoreGraphics/CGImage

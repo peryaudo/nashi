@@ -958,13 +958,14 @@ def build(out, swiftc, timeout, third_party, official, foundation_sources, earli
                       "-I", os.path.join(graphics_directory, "Pixman")]
     graphics_flags += [argument for flag in raster_cflags for argument in ("-Xcc", flag)]
     graphics_flags += raster_libraries
-    graphics_module = Step(lambda: swift_library("CoreGraphics", "CoreGraphics", graphics_sources + derived["CoreGraphics"], graphics_flags), threads)
-    steps = runtime + [objective_c_module, combine_module, graphics_module]
+    steps = runtime + [objective_c_module, combine_module]
     if earlier is not None:
         made_value_types = taken_value_types(out, earlier)
     else:
         made_value_types = value_types(out, third_party, foundation_sources, derived, swiftc, clang, triple, unicode, timeout, threads, objective_c_module)
     steps += made_value_types
+    graphics_module = Step(lambda: swift_library("CoreGraphics", "CoreGraphics", graphics_sources + derived["CoreGraphics"], graphics_flags + ["-lFoundationEssentials"]), threads, made_value_types[-1:])
+    steps.append(graphics_module)
     # Foundation's headers include C types of _FoundationCShims (NSRange), which the last step of
     # the value types puts into `out`/include.
     steps += compiling(foundation_commands, made_value_types[-1:])

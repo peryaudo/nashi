@@ -1,8 +1,7 @@
 <!-- SPDX-License-Identifier: Apache-2.0 -->
 # CoreGraphics/CGImage
 
-Spec memo for `CGImage` and `CGDataProvider` as values (PROMPT.md §7.6 step 2, a baseline area:
-nothing under `Sources/`). Documentation summaries are in our own words. The oracle answers below
+Spec memo for `CGImage` and `CGDataProvider` as values (PROMPT.md §7.6 step 2, subsequently implemented on the target). Documentation summaries are in our own words. The oracle answers below
 cite the committed public goldens in `conformance/goldens/CoreGraphics/CGImage/`.
 
 ## Sources
@@ -693,7 +692,9 @@ Each is "Unspecified: confirm with a probe"; the inputs named would settle it.
   the actual source alpha mode, copy existence, properties and bytes.
 - U16, `cropping(to:)` for unaligned sub-byte crops with `H*p > S`: a general
   rule for the subsequent source positions and partial output length remains
-  unspecified beyond the recorded cases in U16.
+  unspecified beyond the recorded cases in U16. In particular, vary source stride and crop
+  height around successive multiples of the packed stride, recording each perturbed byte
+  and the complete returned byte array.
 - Images whose size in bytes overflows or cannot be allocated: `bytesPerRow * height` just above
   `Int.max`.
 - A `releaseData`, pointer or position function that returns more bytes than asked.

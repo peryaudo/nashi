@@ -4,6 +4,7 @@
 internal import NashiRuntime
 internal import CNashiPixman
 import Glibc
+internal import FoundationEssentials
 
 private enum RectanglePathBuilder { case context, immutable, mutable }
 
@@ -605,6 +606,10 @@ public struct CGImageAlphaInfo: RawRepresentable, Hashable, Sendable, BitwiseCop
     public let rawValue: UInt32
     public init?(rawValue: UInt32) { self.rawValue = rawValue }
 
+    public static let none = Self(rawValue: 0)!
+    public static let first = Self(rawValue: 4)!
+    public static let noneSkipFirst = Self(rawValue: 6)!
+    public static let alphaOnly = Self(rawValue: 7)!
     public static let premultipliedLast = Self(rawValue: 1)!
     public static let premultipliedFirst = Self(rawValue: 2)!
     public static let last = Self(rawValue: 3)!
@@ -612,7 +617,7 @@ public struct CGImageAlphaInfo: RawRepresentable, Hashable, Sendable, BitwiseCop
 
     // The complete ordered domain is recorded by alpha_case_collection (memo U6).
     public static var allCases: [Self] { (UInt32(0)...7).map { Self(rawValue: $0)! } }
-    public var debugDescription: String { nashiUnimplemented("CGImageAlphaInfo.debugDescription") }
+    public var debugDescription: String { rawValue < 8 ? ["none", "premultipliedLast", "premultipliedFirst", "last", "first", "noneSkipLast", "noneSkipFirst", "alphaOnly"][Int(rawValue)] : "init(rawValue: \(rawValue))" }
 }
 
 @frozen
@@ -621,7 +626,39 @@ public struct CGBitmapInfo: OptionSet, Sendable, BitwiseCopyable,
     public let rawValue: UInt32
     public init(rawValue: UInt32) { self.rawValue = rawValue }
 
+    public static let alphaInfoMask = Self(rawValue: 31)
+    public static let floatInfoMask = Self(rawValue: 3840)
+    public static let byteOrderMask = Self(rawValue: 28672)
+    public static let floatComponents = Self(rawValue: 256)
+    public static let byteOrderDefault = Self(rawValue: 0)
+    public static let byteOrder16Little = Self(rawValue: 4096)
+    public static let byteOrder32Little = Self(rawValue: 8192)
+    public static let byteOrder16Big = Self(rawValue: 12288)
     public static let byteOrder32Big = Self(rawValue: 16384)
-    public var debugDescription: String { nashiUnimplemented("CGBitmapInfo.debugDescription") }
+    public var debugDescription: String { let alpha = CGImageAlphaInfo(rawValue: rawValue & 31)!.debugDescription
+        let flags = rawValue & 3840
+        let component = flags == 0 ? "integer" : flags == 256 ? "float" : "init(rawValue: \(flags))"
+        let order = CGImageByteOrderInfo(rawValue: rawValue & 28672)!.debugDescription
+        let pixel = CGImagePixelFormatInfo(rawValue: rawValue & 983040)!.debugDescription
+        return "CGBitmapInfo(alpha: .\(alpha), component: .\(component), byteOrder: .\(order), pixelFormat: .\(pixel))" }
     public var customMirror: Mirror { nashiUnimplemented("CGBitmapInfo.customMirror") }
+}
+
+public extension CGContext {
+    func makeImage() -> CGImage? {
+        let bytes = Data(bytes: storage, count: bytesPerRow * height)
+        guard let provider = CGDataProvider(data: bytes) else { return nil }
+        if alphaInfo == .alphaOnly {
+            return [CGFloat(1), 0].withUnsafeBufferPointer {
+                CGImage(maskWidth: width, height: height, bitsPerComponent: bitsPerComponent,
+                        bitsPerPixel: bitsPerPixel, bytesPerRow: bytesPerRow, provider: provider,
+                        decode: $0.baseAddress, shouldInterpolate: true)
+            }
+        }
+        guard let colorSpace else { return nil }
+        return CGImage(width: width, height: height, bitsPerComponent: bitsPerComponent,
+                       bitsPerPixel: bitsPerPixel, bytesPerRow: bytesPerRow, space: colorSpace,
+                       bitmapInfo: bitmapInfo, provider: provider, decode: nil,
+                       shouldInterpolate: true, intent: .defaultIntent)
+    }
 }
