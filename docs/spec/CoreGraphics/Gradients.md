@@ -268,7 +268,7 @@ quantization and rounding observable beyond that threshold (U15, U17, U21).
   The byte values also have periodic spatial rounding. For example, the
   length-1024 linear strip gives gray bytes 31, 32, 31, 32 at columns
   135 through 138, despite increasing geometric t. For each recorded strip
-  row, if v is the midpoint gray value, the model
+  row, if v is the midpoint gray value, an initial model in bitmap columns
   byte = floor(255*v + d[x mod 16]) reproduces the recorded bytes using
   fixed offsets d for all the tested lengths. To check this, a recorded
   byte b constrains d to [b - 255*v, b + 1 - 255*v). Intersecting these
@@ -291,22 +291,48 @@ quantization and rounding observable beyond that threshold (U15, U17, U21).
   (`quantization_linear_*`, `quantization_radial_*`)
 
   The consecutive-row probes translate the gradient vertically by integer
-  pixels, preserving the sampled parameters on rows 16 through 31. Both
-  linear lengths (24 and 48) give 16 distinct byte strips. The length-24
-  radial strips are identical across all 16 rows. For length 48, radial
-  rows 16 through 23 are identical and each of rows 24 through 31 gives
-  a distinct strip. For each of the four probes, the range of bytes at
-  any one column across the rows is at most one.
+  pixels, preserving the sampled parameters on user-space pixel rows
+  y = 16 through 31 (increasing upwards). The memory row is size - 1 - y,
+  so these are memory rows 47 through 32 for length 24 (size 64) and
+  63 through 48 for length 48 (size 80). Both linear lengths give 16
+  distinct byte strips. The length-24 radial strips are identical across
+  all 16 rows. For length 48, radial y = 16 through 23 (memory rows 63
+  through 56) are identical and each of y = 24 through 31 (memory rows 55
+  through 48) gives a distinct strip. For each of the four probes, the
+  range of bytes at any one column across the rows is at most one.
   (`quantization_rows_linear_24`, `quantization_rows_linear_48`,
   `quantization_rows_radial_24`, `quantization_rows_radial_48`)
   Using N = 30 and N = 62 and the midpoint formula above, intersecting
-  the rounding intervals for each pair (x mod 16, y) gives a common
-  offset for both linear lengths at all 256 pairs. For the radial strips,
+  the rounding intervals for each pixel-coordinate pair (x mod 16, y)
+  gives a common offset for both linear lengths at all 256 pairs. For the radial strips,
   the intervals for the two lengths have empty intersections at 57 of
-  the 256 pairs. A single fixed offset for each pair, as fitted to these
-  linear strips, therefore cannot account for both radial strips. These
-  tests also change the bitmap size from 64 to 80 between lengths, so
-  the radial differences cannot be attributed to length alone.
+  the 256 pairs. The conflict concerns offsets keyed by bitmap coordinates.
+
+  The phase probes use a common 96 by 64 bitmap and explicitly index
+  memory rows 16 through 47 (increasing downwards). They record the
+  interior strips at horizontal shifts of 0, 1, 8 and 16 pixels, moving
+  the geometry and sample columns together. Both linear lengths give 16
+  distinct strips that repeat after 16 rows, with identical strips at
+  all four shifts. Thus the linear column phase follows the gradient
+  start across these translations. Radial strips agree at shifts 0 and
+  16 but differ at shifts 1 and 8. Length 48 repeats after 16 rows;
+  length 24 gives 16 distinct strips on memory rows 16 through 31 and
+  a constant strip equal to row 16's on memory rows 32 through 47.
+  (`quantization_phase_linear_24`, `quantization_phase_linear_48`,
+  `quantization_phase_radial_24`, `quantization_phase_radial_48`)
+
+  A shared rounding table fits all 19,008 strip samples of the four
+  consecutive-row and four phase probes. With the same midpoint value v,
+  use byte = floor(255*v + d[((x - left) mod 16), ((row - top) mod 16)]),
+  where row is the memory row and (left, top) is the upper-left pixel of
+  the painted area's bounding box clipped to the bitmap. For these
+  linear draws, left is the start column and top is 0. For these radial
+  draws, left is 0 and top is max(0, center memory row - end radius).
+  Intersecting the byte constraints for the two geometries and both
+  lengths together leaves a nonempty interval for each of the 256 table
+  entries. This phase correction also resolves the 57 conflicts obtained
+  with bitmap-coordinate offsets above. The table and its bounding-box
+  origin are a fit to these eight probes.
 
   The length used for N is consistent with device-space geometry. The
   diagonal linear ramp of user-space length about 45.3 becomes about 71.6
@@ -497,15 +523,11 @@ Each needs further oracle observation; the inputs named would settle it.
 - U15. The precise boundary threshold and its dependence on length and
   cell index: repeat the fractional-cell probes with finer offsets between
   +0.001 and +0.01 at several cells of each ramp.
-- U15. Whether the linear rounding offsets recur beyond rows 16 through 31,
-  and what determines the radial rounding phase: the pending
-  `quantization_phase_linear_*` and `quantization_phase_radial_*` probes
-  use a common 96×64 bitmap for lengths 24 and 48. They record all pixel
-  centers at integer distances 2 through length − 2 from the start on
-  memory rows 16–47, with both geometry and sampled columns shifted by
-  0, 1, 8 and 16 pixels. This permits comparisons at identical parameters
-  across rows and horizontal phases, including shifts by a full candidate
-  period of 16 pixels. Oracle observations are pending.
+- U15. Whether the bounding-box-relative rounding table also fits other
+  directions, clips and transforms: record equivalent interior strips
+  for vertical, reversed and diagonal linear ramps, and for linear and
+  radial ramps with rectangular clips and scaled or sheared CTMs that
+  change the painted bounding box.
 - Pattern and indexed color spaces (D1: refused, but whether as `nil` is not told): their initializers
   have no entry yet. One call of each older initializer with each such space would settle it.
 - A color array that holds something other than a `CGColor`, and a locations or component array shorter than
