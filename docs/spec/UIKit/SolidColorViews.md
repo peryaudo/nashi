@@ -15,8 +15,10 @@ The subsequent target conformance run reported 404/404 public probes passing.
 The twenty empty-bounds and extreme finite-radius probes received oracle goldens at `333a48d3b8` (U22–U23).
 The target conformance run for these additions reported 424/424 public probes passing.
 The radius-range refinement probes have oracle goldens (U24). The target run
-reported 441/460 PASS (19 FAIL), with all 398 baseline probes passing. The remaining
-failures involve extreme finite radii and are recorded in
+reported 441/460 PASS (19 FAIL), with all 398 baseline probes passing. After
+correcting rectangular fills for finite negative radii beyond Float range,
+the target reported 444/460 PASS (16 FAIL). The remaining
+failures involve extreme positive finite radii and are recorded in
 [known gaps](../../known-gaps/UIKit/SolidColorViews.md).
 
 ## Sources
@@ -133,8 +135,9 @@ for the positive finite radii and nonempty bounds sampled in U11–U13 and U18. 
 nonfinite behavior is in U21. The same contour can enclose area when a bounds axis is
 zero (U22). U24 rules out the finite single-precision range as a sufficient
 criterion for drawing a positive radius and observes rectangular coverage for
-the tested large negative finite radii. The target retains the U23 model for
-extreme radii, outside this item's required range.
+the tested large negative finite radii. The target uses rectangular backgrounds
+for finite nonpositive radii without converting them to Float. For positive
+radii it retains the U23 model outside this item's required range.
 
 - A point p of a view's bounds lies in its superview at `center + T(p - a)`, with `T` the transform
   and `a = bounds.origin + anchorPoint * bounds.size`. Apply this once per level up to the root.

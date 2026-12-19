@@ -424,8 +424,10 @@ open class CALayer: NSObject, NSSecureCoding {
             ctx.setAlpha(CGFloat(opacity))
             ctx.beginTransparencyLayer(auxiliaryInfo: nil)
         }
-        // U21 and U23 distinguish the stored radius from its renderable range.
-        let finiteRenderingRadius = Float(cornerRadius).isFinite
+        // SolidColorViews U24: even negative finite radii beyond Float's
+        // range draw a rectangular background. U21 excludes negative infinity.
+        let finiteRenderingRadius = cornerRadius.isFinite &&
+            (cornerRadius <= 0 || Float(cornerRadius).isFinite)
         if finiteRenderingRadius, let backgroundColor {
             ctx.setFillColor(backgroundColor)
             if cornerRadius > 0 { ctx.fillLayerBounds(bounds, radius: cornerRadius) }
