@@ -243,6 +243,14 @@ Tiling
 A call that ends the process is recorded only as such, with its precondition and the neighboring
 inputs that return.
 
+## Holdout coverage
+
+The holdout repeats public behaviors with different raw inputs, source colors or backdrops:
+quality values and saved state, placement and whole-factor scaling, flips, rotation, shear,
+negative rectangles and clipping by the bitmap, interpolation settings, alpha and packed
+formats, decode, global alpha and blend modes, tile placement and clipping, masks,
+cropped images and bitmap snapshots. The oracle has yet to establish the observations.
+
 ## Not probed
 
 Unspecified as well; each point names the inputs that would settle it.
