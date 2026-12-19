@@ -216,11 +216,12 @@ Equality, hashing, text and coding
   The Swift extension explicitly declares the `RawRepresentable` conformance so generic
   initialization uses the same initializer.
 
-- Non-finite operands (an infinity or NaN in a coordinate, size or distance, and operations beyond
-  the numerical bounds of `infinite`) are bounded by ADR-0248 as amended. A probe of them that does
-  not pass stays unchanged and failing, and `docs/known-gaps.md` names it with the oracle's value
-  and the target's. No further probe is added for such operands in this area; what stays open goes
-  to `CoreGraphics/GeometryNonFinite`.
+- ADR-0248 as amended permitted the original Geometry item to leave non-finite probes failing
+  for this follow-up, with each discrepancy recorded in `docs/known-gaps.md`.
+  The existing non-finite operand implementation uses numerical edges for union, intersection and
+  predicates, including the finite numerical bounds of `infinite`. The non-finite follow-up
+  `CoreGraphics/GeometryNonFinite` reran `make conform FILTER=CoreGraphics/Geometry` and the judge
+  reported 548/548 PASS. The remaining unobserved inputs are listed under "Not probed".
 
 ## Probe coverage
 
@@ -476,9 +477,7 @@ bit-encoding probe sources.
 
 ## Not probed
 
-No golden records the following, and this memo states no answer for them. All are non-finite
-operands, for which this area adds no probe (ADR-0248 as amended). The inputs named here would settle
-each point for `CoreGraphics/GeometryNonFinite`.
+No golden records the following, and this memo states no oracle answer for them.
 
 - U19. Unspecified: confirm with a probe. `divided` at a distance of positive or negative infinity:
   whether it is limited to the extent and to zero like a finite distance, from each edge of an
@@ -489,6 +488,9 @@ each point for `CoreGraphics/GeometryNonFinite`.
 - U9, U13 to U16. Unspecified: confirm with a probe. The derived values and operations of a
   rectangle with a finite origin and an infinite width or height, positive or negative: whether the
   standardized origin, the center and the far edge become infinite or NaN.
+- U20. Unspecified: confirm with a probe. Point and size equality and component hashing for equal
+  positive-infinite components, opposite-signed infinite components, and NaN in the second
+  component. Record `==`, `equalTo(_:)` and hash comparisons in the same process.
 
 ### Additional finite operand oracle answers
 

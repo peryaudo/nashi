@@ -863,6 +863,10 @@ failures above and the 90 probes named below, which are of these kinds:
   `CGRectEdge` from the C header. The public target judge reports 548/548 PASS,
   including the layout and mirror type names, the enum text and mirrors, unknown raw
   values, and the exhaustive switch. No public geometry probe remains failing.
+- `CoreGraphics/GeometryNonFinite` reran the public Geometry judge, which reported
+  548/548 PASS, including non-finite distances, NaN extents, and operations beyond
+  the infinite rectangle's numerical bounds. The memo's "Not probed" section lists
+  remaining unobserved non-finite inputs.
 
 ## QuartzCore/CALayer
 
