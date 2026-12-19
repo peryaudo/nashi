@@ -163,6 +163,7 @@ ASK_GIT = object()
 # run, how many parts at once at most (the slots, below the worktree, of the builds of stages of
 # tools/build), and where in a slot the stage and the host of each build are.
 SERIAL = "NASHI_CONFORM_SERIAL"
+HOST_STARTS = 3  # how often the system is asked to start the host before the run stops
 AT_ONCE = max(1, len(os.sched_getaffinity(0)) // 4)  # each build of a stage uses every CPU; a quarter as many run at once
 STAGES = (".build", "stages")
 # How long a part waits for the lock of its slot before it takes the slot for another run's.
@@ -1968,6 +1969,18 @@ class Runner:
             environment[DETERMINISTIC_HASHING] = "1"
         return environment
 
+    @staticmethod
+    def start_host(command, **options):
+        """The host's process. The system may refuse to start one for a moment; nothing of a
+        probe has run then, so it is asked again, HOST_STARTS times in all."""
+        for attempt in range(1, HOST_STARTS + 1):
+            try:
+                return subprocess.Popen(command, **options)
+            except OSError:
+                if attempt == HOST_STARTS:
+                    raise
+                time.sleep(attempt)
+
     def host_process(self, parts, token, timeout, timezone, classes, batch):
         """Launches the host once with a plan for `batch`, kept in a new directory below
         `parts`. Returns that directory, the host's exit status, whether it had to be killed,
@@ -1984,7 +1997,7 @@ class Runner:
         killed = False
         try:
             with open(log_path, "wb") as log:
-                process = subprocess.Popen(self.limiter + [self.host, os.path.join(directory, "plan.txt"), os.path.join(directory, "out")],
+                process = self.start_host(self.limiter + [self.host, os.path.join(directory, "plan.txt"), os.path.join(directory, "out")],
                                            stdin=subprocess.DEVNULL, stdout=log, stderr=subprocess.STDOUT, cwd=os.path.join(directory, "cwd"),
                                            env=self.host_environment(timezone), start_new_session=True, preexec_fn=no_core if self.pool is None else None)
                 if self.pool is not None:
@@ -2009,7 +2022,7 @@ class Runner:
                         # A host the pool killed says nothing of the probes.
                         self.pool.check()
         except OSError as error:
-            raise Stop(FAILED, "the host cannot be launched (%s)" % type(error).__name__)
+            raise Stop(FAILED, "the host cannot be launched (%s: %s)" % (type(error).__name__, error.strerror))
         with open(log_path, "rb") as f:
             f.seek(max(0, os.path.getsize(log_path) - MAX_LOG))
             log = f.read().decode("utf-8", "replace")

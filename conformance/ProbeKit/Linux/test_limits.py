@@ -6,6 +6,7 @@ the real harness/limited against what those sections say of it.
 Run by `tools/conform --selftest`, and so by `make check`.
 """
 import contextlib
+import errno
 import importlib.machinery
 import importlib.util
 import io
@@ -17,6 +18,7 @@ import sys
 import tempfile
 import time
 import unittest
+from unittest import mock
 
 sys.dont_write_bytecode = True
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -779,6 +781,33 @@ class Text(unittest.TestCase):
 
 def scope_available():
     return limited.scope_available(int(limited.machine_memory() * limited.CEILING))
+
+
+class HostStart(unittest.TestCase):
+    def starts(self, refusals):
+        """Starts a process the system refuses `refusals` times. Returns how often it was asked."""
+        asked, real = [], subprocess.Popen
+
+        def popen(command, **options):
+            asked.append(command)
+            if len(asked) <= refusals:
+                raise OSError(errno.ETXTBSY, os.strerror(errno.ETXTBSY))
+            return real(command, **options)
+
+        with mock.patch.object(runner.subprocess, "Popen", popen), mock.patch.object(runner.time, "sleep"):
+            try:
+                process = runner.Runner.start_host([sys.executable, "-c", "raise SystemExit(7)"])
+                self.assertEqual(process.wait(), 7)
+            finally:
+                self.asked = len(asked)
+
+    def test_a_refused_start_is_asked_for_again_and_a_lasting_refusal_is_raised(self):
+        for refusals in (0, 1, runner.HOST_STARTS - 1):
+            self.starts(refusals)
+            self.assertEqual(self.asked, refusals + 1)
+        with self.assertRaises(OSError):
+            self.starts(runner.HOST_STARTS)
+        self.assertEqual(self.asked, runner.HOST_STARTS)
 
 
 class BuildLog(unittest.TestCase):
