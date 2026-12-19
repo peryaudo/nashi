@@ -1,0 +1,68 @@
+{
+  "probe": "CoreGraphics/BitmapContext/clip_rotated_curves",
+  "records": [
+    {
+      "key": "ellipse_control",
+      "kind": "value",
+      "value": [36.604599, 38.316916, 55.290803, 50.866168]
+    },
+    {
+      "key": "ellipse_curve",
+      "kind": "value",
+      "value": [43.156329, 45.658285, 42.187343, 36.18343]
+    },
+    {
+      "key": "ellipse_rotated_null",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "ellipse_rotated_bounds",
+      "kind": "value",
+      "value": [-37.314791, -36.825356, 74.629582, 73.650713]
+    },
+    {
+      "key": "ellipse_device_null",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "ellipse_device_bounds",
+      "kind": "value",
+      "value": [36.604599, 38.316916, 55.290803, 50.866168]
+    },
+    {
+      "key": "rounded_control",
+      "kind": "value",
+      "value": [36.604599, 38.316916, 55.290803, 50.866168]
+    },
+    {
+      "key": "rounded_curve",
+      "kind": "value",
+      "value": [40.225559, 42.269577, 48.048882, 42.960846]
+    },
+    {
+      "key": "rounded_rotated_null",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "rounded_rotated_bounds",
+      "kind": "value",
+      "value": [-37.314791, -36.825356, 74.629582, 73.650713]
+    },
+    {
+      "key": "rounded_device_null",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "rounded_device_bounds",
+      "kind": "value",
+      "value": [36.604599, 38.316916, 55.290803, 50.866168]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2856bccf57a635d884b33fbb17f18ac02767dc72de300d8680d626ed9bcc20b3"
+}

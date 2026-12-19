@@ -1,0 +1,558 @@
+{
+  "probe": "CoreGraphics/BitmapContext/clip_degenerate_rectangles",
+  "records": [
+    {
+      "key": "fresh_path_zero_width_empty_before_clip",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "fresh_path_zero_width_null",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "fresh_path_zero_width_bounds",
+      "kind": "value",
+      "value": [24.0, 20.0, 0.0, 16.0]
+    },
+    {
+      "key": "fresh_path_zero_width_empty_after_clip",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "fresh_path_zero_width_pixels",
+      "kind": "value",
+      "value": [
+        [0, 0, 0, 0],
+        [0, 0, 0, 0],
+        [0, 0, 0, 0],
+        [0, 0, 0, 0]
+      ]
+    },
+    {
+      "key": "fresh_path_zero_height_empty_before_clip",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "fresh_path_zero_height_null",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "fresh_path_zero_height_bounds",
+      "kind": "value",
+      "value": [24.0, 20.0, 16.0, 0.0]
+    },
+    {
+      "key": "fresh_path_zero_height_empty_after_clip",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "fresh_path_zero_height_pixels",
+      "kind": "value",
+      "value": [
+        [0, 0, 0, 0],
+        [0, 0, 0, 0],
+        [0, 0, 0, 0],
+        [0, 0, 0, 0]
+      ]
+    },
+    {
+      "key": "fresh_path_zero_both_empty_before_clip",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "fresh_path_zero_both_null",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "fresh_path_zero_both_bounds",
+      "kind": "value",
+      "value": [24.0, 20.0, 0.0, 0.0]
+    },
+    {
+      "key": "fresh_path_zero_both_empty_after_clip",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "fresh_path_zero_both_pixels",
+      "kind": "value",
+      "value": [
+        [0, 0, 0, 0],
+        [0, 0, 0, 0],
+        [0, 0, 0, 0],
+        [0, 0, 0, 0]
+      ]
+    },
+    {
+      "key": "fresh_path_disjoint_empty_before_clip",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "fresh_path_disjoint_null",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "fresh_path_disjoint_bounds",
+      "kind": "value",
+      "value": [50.0, 50.0, 8.0, 8.0]
+    },
+    {
+      "key": "fresh_path_disjoint_empty_after_clip",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "fresh_path_disjoint_pixels",
+      "kind": "value",
+      "value": [
+        [0, 0, 0, 0],
+        [0, 0, 0, 0],
+        [255, 64, 0, 255],
+        [0, 0, 0, 0]
+      ]
+    },
+    {
+      "key": "fresh_path_null_empty_before_clip",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "fresh_path_null_null",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "fresh_path_null_bounds",
+      "kind": "value",
+      "value": [0.0, 0.0, 64.0, 64.0]
+    },
+    {
+      "key": "fresh_path_null_empty_after_clip",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "fresh_path_null_pixels",
+      "kind": "value",
+      "value": [
+        [255, 64, 0, 255],
+        [255, 64, 0, 255],
+        [255, 64, 0, 255],
+        [255, 64, 0, 255]
+      ]
+    },
+    {
+      "key": "fresh_rectangle_zero_width_null",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "fresh_rectangle_zero_width_bounds",
+      "kind": "value",
+      "value": [24.0, 20.0, 0.0, 16.0]
+    },
+    {
+      "key": "fresh_rectangle_zero_width_empty_after_clip",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "fresh_rectangle_zero_width_pixels",
+      "kind": "value",
+      "value": [
+        [0, 0, 0, 0],
+        [0, 0, 0, 0],
+        [0, 0, 0, 0],
+        [0, 0, 0, 0]
+      ]
+    },
+    {
+      "key": "fresh_rectangle_zero_height_null",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "fresh_rectangle_zero_height_bounds",
+      "kind": "value",
+      "value": [24.0, 20.0, 16.0, 0.0]
+    },
+    {
+      "key": "fresh_rectangle_zero_height_empty_after_clip",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "fresh_rectangle_zero_height_pixels",
+      "kind": "value",
+      "value": [
+        [0, 0, 0, 0],
+        [0, 0, 0, 0],
+        [0, 0, 0, 0],
+        [0, 0, 0, 0]
+      ]
+    },
+    {
+      "key": "fresh_rectangle_zero_both_null",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "fresh_rectangle_zero_both_bounds",
+      "kind": "value",
+      "value": [24.0, 20.0, 0.0, 0.0]
+    },
+    {
+      "key": "fresh_rectangle_zero_both_empty_after_clip",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "fresh_rectangle_zero_both_pixels",
+      "kind": "value",
+      "value": [
+        [0, 0, 0, 0],
+        [0, 0, 0, 0],
+        [0, 0, 0, 0],
+        [0, 0, 0, 0]
+      ]
+    },
+    {
+      "key": "fresh_rectangle_disjoint_null",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "fresh_rectangle_disjoint_bounds",
+      "kind": "value",
+      "value": [50.0, 50.0, 8.0, 8.0]
+    },
+    {
+      "key": "fresh_rectangle_disjoint_empty_after_clip",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "fresh_rectangle_disjoint_pixels",
+      "kind": "value",
+      "value": [
+        [0, 0, 0, 0],
+        [0, 0, 0, 0],
+        [255, 64, 0, 255],
+        [0, 0, 0, 0]
+      ]
+    },
+    {
+      "key": "fresh_rectangle_null_null",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "fresh_rectangle_null_bounds",
+      "kind": "value",
+      "value": [0.0, 0.0, 64.0, 64.0]
+    },
+    {
+      "key": "fresh_rectangle_null_empty_after_clip",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "fresh_rectangle_null_pixels",
+      "kind": "value",
+      "value": [
+        [255, 64, 0, 255],
+        [255, 64, 0, 255],
+        [255, 64, 0, 255],
+        [255, 64, 0, 255]
+      ]
+    },
+    {
+      "key": "restricted_path_zero_width_empty_before_clip",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "restricted_path_zero_width_null",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "restricted_path_zero_width_bounds",
+      "kind": "value",
+      "value": [24.0, 20.0, 0.0, 16.0]
+    },
+    {
+      "key": "restricted_path_zero_width_empty_after_clip",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "restricted_path_zero_width_pixels",
+      "kind": "value",
+      "value": [
+        [0, 0, 0, 0],
+        [0, 0, 0, 0],
+        [0, 0, 0, 0],
+        [0, 0, 0, 0]
+      ]
+    },
+    {
+      "key": "restricted_path_zero_height_empty_before_clip",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "restricted_path_zero_height_null",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "restricted_path_zero_height_bounds",
+      "kind": "value",
+      "value": [24.0, 20.0, 16.0, 0.0]
+    },
+    {
+      "key": "restricted_path_zero_height_empty_after_clip",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "restricted_path_zero_height_pixels",
+      "kind": "value",
+      "value": [
+        [0, 0, 0, 0],
+        [0, 0, 0, 0],
+        [0, 0, 0, 0],
+        [0, 0, 0, 0]
+      ]
+    },
+    {
+      "key": "restricted_path_zero_both_empty_before_clip",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "restricted_path_zero_both_null",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "restricted_path_zero_both_bounds",
+      "kind": "value",
+      "value": [24.0, 20.0, 0.0, 0.0]
+    },
+    {
+      "key": "restricted_path_zero_both_empty_after_clip",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "restricted_path_zero_both_pixels",
+      "kind": "value",
+      "value": [
+        [0, 0, 0, 0],
+        [0, 0, 0, 0],
+        [0, 0, 0, 0],
+        [0, 0, 0, 0]
+      ]
+    },
+    {
+      "key": "restricted_path_disjoint_empty_before_clip",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "restricted_path_disjoint_null",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "restricted_path_disjoint_bounds",
+      "kind": "value",
+      "value": ["+Infinity", "+Infinity", 0.0, 0.0]
+    },
+    {
+      "key": "restricted_path_disjoint_empty_after_clip",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "restricted_path_disjoint_pixels",
+      "kind": "value",
+      "value": [
+        [0, 0, 0, 0],
+        [0, 0, 0, 0],
+        [0, 0, 0, 0],
+        [0, 0, 0, 0]
+      ]
+    },
+    {
+      "key": "restricted_path_null_empty_before_clip",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "restricted_path_null_null",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "restricted_path_null_bounds",
+      "kind": "value",
+      "value": [12.0, 12.0, 36.0, 36.0]
+    },
+    {
+      "key": "restricted_path_null_empty_after_clip",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "restricted_path_null_pixels",
+      "kind": "value",
+      "value": [
+        [0, 0, 0, 0],
+        [255, 64, 0, 255],
+        [0, 0, 0, 0],
+        [0, 0, 0, 0]
+      ]
+    },
+    {
+      "key": "restricted_rectangle_zero_width_null",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "restricted_rectangle_zero_width_bounds",
+      "kind": "value",
+      "value": [24.0, 20.0, 0.0, 16.0]
+    },
+    {
+      "key": "restricted_rectangle_zero_width_empty_after_clip",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "restricted_rectangle_zero_width_pixels",
+      "kind": "value",
+      "value": [
+        [0, 0, 0, 0],
+        [0, 0, 0, 0],
+        [0, 0, 0, 0],
+        [0, 0, 0, 0]
+      ]
+    },
+    {
+      "key": "restricted_rectangle_zero_height_null",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "restricted_rectangle_zero_height_bounds",
+      "kind": "value",
+      "value": [24.0, 20.0, 16.0, 0.0]
+    },
+    {
+      "key": "restricted_rectangle_zero_height_empty_after_clip",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "restricted_rectangle_zero_height_pixels",
+      "kind": "value",
+      "value": [
+        [0, 0, 0, 0],
+        [0, 0, 0, 0],
+        [0, 0, 0, 0],
+        [0, 0, 0, 0]
+      ]
+    },
+    {
+      "key": "restricted_rectangle_zero_both_null",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "restricted_rectangle_zero_both_bounds",
+      "kind": "value",
+      "value": [24.0, 20.0, 0.0, 0.0]
+    },
+    {
+      "key": "restricted_rectangle_zero_both_empty_after_clip",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "restricted_rectangle_zero_both_pixels",
+      "kind": "value",
+      "value": [
+        [0, 0, 0, 0],
+        [0, 0, 0, 0],
+        [0, 0, 0, 0],
+        [0, 0, 0, 0]
+      ]
+    },
+    {
+      "key": "restricted_rectangle_disjoint_null",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "restricted_rectangle_disjoint_bounds",
+      "kind": "value",
+      "value": ["+Infinity", "+Infinity", 0.0, 0.0]
+    },
+    {
+      "key": "restricted_rectangle_disjoint_empty_after_clip",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "restricted_rectangle_disjoint_pixels",
+      "kind": "value",
+      "value": [
+        [0, 0, 0, 0],
+        [0, 0, 0, 0],
+        [0, 0, 0, 0],
+        [0, 0, 0, 0]
+      ]
+    },
+    {
+      "key": "restricted_rectangle_null_null",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "restricted_rectangle_null_bounds",
+      "kind": "value",
+      "value": [12.0, 12.0, 36.0, 36.0]
+    },
+    {
+      "key": "restricted_rectangle_null_empty_after_clip",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "restricted_rectangle_null_pixels",
+      "kind": "value",
+      "value": [
+        [0, 0, 0, 0],
+        [255, 64, 0, 255],
+        [0, 0, 0, 0],
+        [0, 0, 0, 0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5a852f3a6be71fe7eea6b2a44b508024ecf259480e0e8723875e718c04a6b505"
+}
