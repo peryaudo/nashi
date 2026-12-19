@@ -327,6 +327,21 @@ precondition and the probes that bound it are recorded here.
   dictionary recorded whole.
 - Use from several threads.
 
+## Probe coverage
+
+The compile probes exercise the named declarations and UIKit import visibility. Public
+probes record the constant strings, enum values, supported identifiers, source identity,
+container and image dictionaries, decoded image layout and drawn samples, thumbnail
+creation and sizing, and incremental status transitions. The holdout set samples the
+same source, property, decode, thumbnail and incremental-final behaviors with alternate
+dimensions and encodings. Its full account is under `conformance/holdout/`.
+
+Coverage still needs expansion for some of the detailed unspecified cases. These include
+16-bit RGB and interlaced PNG, embedded JPEG thumbnail precedence, conflicting Exif
+resolution and dimensions, GIF canvas/disposal/color-map variants, animation disposal and
+blend modes, APNG default-image exclusion, mutable-data ownership, and partial images
+retained across updates.
+
 ## Oracle results
 
 Pending. No probe of this area has run, and UIKit-only visibility (U1) has not been observed.
