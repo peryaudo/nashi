@@ -266,31 +266,27 @@ Older functions and stack
 - U43. Stack is independent between main and worker threads in the tested sequence (`thread_context_stack`).
 - U44. Outer setFill red and inner set green affect their respective current contexts; outer remains red after inner context ends (`stack_colors`).
 
-## Awaiting the oracle
+Additional observations
 
-Probes exist for these points, but no committed golden answers them. Each is
-Unspecified: confirm with a probe.
-
-- U45. With scale NaN or infinity: does the closure run, what is the image's scale, and has the
-  image a CGImage (`scale_nan`, `scale_infinity`; their committed goldens hold only U5's fields)?
-- U46. Do the explicit-mode fill and stroke honor the narrowed clip and a global alpha of 0.5, and
-  leave both, and the fill and stroke colors, in place for later direct drawing? The drawing
-  rectangles cross the clip boundary, with samples on both sides
-  (`fill_explicit_state`, `stroke_explicit_state`).
-- U47. Does a fill made in the completion closure appear in `currentImage` beside the fill of the
-  drawing closure, or only the latter, or neither (`run_drawing_actions`; its committed golden holds
-  only U35's fields)?
-- U48. Which colors do fill and stroke use in a nonopaque legacy context before any is set
-  (`legacy_default_colors`)?
-- U49. Does `setStroke()` with a plain context pushed inside the closure color only that context,
-  leaving the renderer's own stroke color after the pop (`stack_stroke_colors`)?
-- U50. Does `stroke(_:)` honor a nonzero dash phase? The public `stroke_dash_phase` probe
-  compares the same sample points with phases 0 and 3, keeping the dash lengths, line width
-  and join fixed. If the phase is honored, the pattern of painted and clear points changes.
-
-The revised sample coordinates in the implicit and explicit blend probes, negative rectangle
-probes and entry color probes await fresh oracle readings. U15, U21–U23 and U26–U27 describe
-the earlier readings.
+- U45. For NaN and positive infinity scales the closure is never called, and the resulting image
+  has size (0,0), scale 1 and no CGImage (`scale_nan`, `scale_infinity`).
+- U46. Both explicit multiply fill and stroke honor the clip (6,6,25,19) and global alpha 0.5.
+  The painted samples over opaque blue are (0,0,0.498039,1), while samples outside the clip
+  remain blue. The clip is unchanged after the operation. Subsequent direct fill and stroke
+  inside the clip yield (0.501961,0,0.498039,1) and (0,0.501961,0.498039,1), respectively,
+  demonstrating preservation of normal blend mode, alpha and the red fill and green stroke
+  colors. Their samples outside the clip remain blue (`fill_explicit_state`, `stroke_explicit_state`).
+- U47. In the completion closure, `currentImage` has size 40×30 and a CGImage. Its sampled pixels
+  show both the green completion fill and the earlier red drawing fill, with the third sample
+  transparent (`run_drawing_actions`).
+- U48. In a nonopaque legacy context, the default fill and stroke both paint opaque black, and
+  the two untouched samples are transparent (`legacy_default_colors`).
+- U49. With a plain context pushed inside the renderer's closure, `setStroke()` changes that
+  context's stroke to green. Popping restores the renderer context by identity, and both its
+  earlier and later strokes are red (`stack_stroke_colors`).
+- U50. `stroke(_:)` honors nonzero dash phase: with width 4, round join and dash lengths [4,4],
+  changing phase from 0 to 3 changes the opaque-red and transparent samples along the top border
+  (`stroke_dash_phase`).
 
 ## Not probed
 

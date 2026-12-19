@@ -6,11 +6,11 @@
   has a page with a declaration and no text. It is a second spelling of `init(for:)`, which has a
   full page. It has no `api-docs` entry; a target app that calls it is the reason to add one.
 
-## Linux baseline (2026-12-18)
+## Linux baseline (2026-12-19)
 
 `make conform FILTER=UIKit/UIGraphicsImageRenderer` exited unsuccessfully with
-`public 0/191 PASS (191 FAIL)` and no TRAP results. The reported Linux status is
-`build_error` (`no such module 'UIKit'`). All 191 public probes await the Linux
+`public 0/196 PASS (196 FAIL)` and no TRAP results. The reported Linux status is
+`build_error` (`no such module 'UIKit'`). All 196 public probes await the Linux
 UIKit module and the area's renderer, format, context and legacy graphics APIs.
 The failing probe IDs below are relative to `UIKit/UIGraphicsImageRenderer/`.
 
@@ -105,6 +105,7 @@ The failing probe IDs below are relative to `UIKit/UIGraphicsImageRenderer/`.
 - `entry_scale_2`
 - `entry_scale_3`
 - `fill_explicit_mode`
+- `fill_explicit_state`
 - `fill_global_alpha`
 - `fill_implicit_copy`
 - `fill_implicit_normal`
@@ -125,6 +126,7 @@ The failing probe IDs below are relative to `UIKit/UIGraphicsImageRenderer/`.
 - `legacy_changed_transform`
 - `legacy_colors_false`
 - `legacy_colors_true`
+- `legacy_default_colors`
 - `legacy_entry_opaque`
 - `legacy_entry_scale_1`
 - `legacy_entry_scale_2`
@@ -185,9 +187,12 @@ The failing probe IDs below are relative to `UIKit/UIGraphicsImageRenderer/`.
 - `scale_nan`
 - `scale_negative_2`
 - `stack_colors`
+- `stack_stroke_colors`
 - `stroke_combined_settings`
+- `stroke_dash_phase`
 - `stroke_dash_settings`
 - `stroke_explicit_mode`
+- `stroke_explicit_state`
 - `stroke_global_alpha`
 - `stroke_implicit_copy`
 - `stroke_implicit_normal`
