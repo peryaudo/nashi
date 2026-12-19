@@ -53,50 +53,9 @@ Things Nashi does not do, with the reason. Entries are added by the decision rul
 
 ## Foundation/KVC
 
-The following public probes require `CGPoint`, `CGSize` or `CGRect` through
-`import Foundation`, usable in Objective-C accessors. They fail to compile on
-the target until the geometry areas supply those types. The latest KVC judge
-reported 39 such failures and 258 passing public probes.
-
-- `s8_flat_value_to_rect`
-- `s8_foreign_rect_to_rect`
-- `s8_ints_value_to_point`
-- `s8_ints_value_to_size`
-- `s8_named_fields_to_rect`
-- `s8_named_pair_value_to_point`
-- `s8_named_pair_value_to_size`
-- `s8_named_point_value_to_point`
-- `s8_named_size_value_to_size`
-- `s8_number_matrix_to_point`
-- `s8_number_matrix_to_size`
-- `s8_number_value_to_point`
-- `s8_number_value_to_point_y`
-- `s8_number_value_to_size`
-- `s8_number_value_to_size_height`
-- `s8_pair_value_to_point`
-- `s8_point_value_to_rect`
-- `s8_point_value_to_size`
-- `s8_range_value_to_point`
-- `s8_range_value_to_rect`
-- `s8_range_value_to_size`
-- `s8_responder_to_point`
-- `s8_responder_to_rect`
-- `s8_responder_to_size`
-- `s8_scalar_matrix_to_point`
-- `s8_scalar_matrix_to_size`
-- `s8_scalar_value_to_point`
-- `s8_scalar_value_to_point_y`
-- `s8_scalar_value_to_rect`
-- `s8_scalar_value_to_size`
-- `s8_scalar_value_to_size_height`
-- `s8_single_value_to_point`
-- `s8_single_value_to_point_y`
-- `s8_single_value_to_size`
-- `s8_size_value_to_point`
-- `s8_size_value_to_rect`
-- `s8_value_to_point`
-- `s8_value_to_rect`
-- `s8_value_to_size`
+Resolved: the target now exports `CGPoint`, `CGSize` and `CGRect` through
+Foundation and supports their Objective-C accessor encodings. The KVC judge
+reported all 297 public probes passing, including the 39 former geometry gaps.
 
 ## Foundation (baseline areas, before M4)
 

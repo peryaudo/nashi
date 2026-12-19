@@ -3,6 +3,7 @@
 
 #import <Foundation/NSKeyValueCoding.h>
 #import <Foundation/NSNull.h>
+#import <CoreGraphics/CGGeometry.h>
 #import <objc/runtime.h>
 #import <objc/message.h>
 #import "NashiUnimplemented.h"
@@ -146,15 +147,11 @@ void _NashiSetKeyObjectIvar(id object, Ivar ivar, id value) {
     object_setIvarWithStrongDefault(object, ivar, value);
 }
 
-// Structures with the calling conventions of ranges and geometry values.
-typedef struct { double x, y; } Pair;
-typedef struct { Pair origin, size; } Rect;
-
 @interface NSObject (NashiKeyValueStructConversions)
 - (NSRange)rangeValue;
-- (Pair)pointValue;
-- (Pair)sizeValue;
-- (Rect)rectValue;
+- (CGPoint)pointValue;
+- (CGSize)sizeValue;
+- (CGRect)rectValue;
 @end
 
 static BOOL isRangeEncoding(const char *type) {
@@ -176,7 +173,7 @@ static void unboxGeometry(NSValue *value, const char *type, void *bytes, NSUInte
     const char *source = typeOf([value objCType]);
     BOOL compatible = strcmp(source, type) == 0;
     if (!compatible) {
-        if (strcmp(type, "{CGRect={CGPoint=dd}{CGSize=dd}}") == 0) {
+        if (strcmp(type, @encode(CGRect)) == 0) {
             const char *fields = structFields(source);
             const char *end = afterDoublePair(afterDoublePair(fields));
             compatible = (fields && strcmp(fields, "dddd}") == 0) ||
@@ -212,8 +209,9 @@ static id readValue(id object, NSString *key, Method method, Ivar ivar, const ch
     if (ivar) return [[[NSValue alloc] initWithBytes:address(object, ivar) objCType:type] autorelease];
 #define VALUE(T) do { T result = READ(T); return [[[NSValue alloc] initWithBytes:&result objCType:type] autorelease]; } while (0)
     if (isRangeEncoding(type)) VALUE(NSRange);
-    if (strcmp(type, "{CGPoint=dd}") == 0 || strcmp(type, "{CGSize=dd}") == 0) VALUE(Pair);
-    if (strcmp(type, "{CGRect={CGPoint=dd}{CGSize=dd}}") == 0) VALUE(Rect);
+    if (strcmp(type, @encode(CGPoint)) == 0) VALUE(CGPoint);
+    if (strcmp(type, @encode(CGSize)) == 0) VALUE(CGSize);
+    if (strcmp(type, @encode(CGRect)) == 0) VALUE(CGRect);
 #undef VALUE
 #undef READ
     NASHI_UNIMPLEMENTED("NSObject.value(forKey:)");
@@ -257,9 +255,9 @@ static void writeValue(id object, NSString *key, id value, Method method, Ivar i
     WRITE(T, item); \
 } while (0)
     if (isRangeEncoding(type)) WRITE(NSRange, [value rangeValue]);
-    if (strcmp(type, "{CGPoint=dd}") == 0) STRUCTURE(Pair, pointValue);
-    if (strcmp(type, "{CGSize=dd}") == 0) STRUCTURE(Pair, sizeValue);
-    if (strcmp(type, "{CGRect={CGPoint=dd}{CGSize=dd}}") == 0) STRUCTURE(Rect, rectValue);
+    if (strcmp(type, @encode(CGPoint)) == 0) STRUCTURE(CGPoint, pointValue);
+    if (strcmp(type, @encode(CGSize)) == 0) STRUCTURE(CGSize, sizeValue);
+    if (strcmp(type, @encode(CGRect)) == 0) STRUCTURE(CGRect, rectValue);
 #undef STRUCTURE
 #undef WRITE
     NASHI_UNIMPLEMENTED("NSObject.setValue(_:forKey:)");

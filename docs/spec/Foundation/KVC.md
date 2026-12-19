@@ -799,6 +799,17 @@ With the flat-layout golden, the judge reported 258 of 297 public probes
 and 10 of 10 regression cases passing. The flat-layout probe is one of the
 39 geometry compile failures, and every listed KVC probe passed.
 
+### Geometry accessor verification
+
+Foundation now re-exports the CoreGraphics geometry declarations. KVC uses
+the C declarations of CGPoint, CGSize and CGRect for the getter and setter
+calling conventions and their Objective-C encodings. The existing S8
+conversion rules apply to these types, including the typed responder selectors
+and the compatible or incompatible NSValue encodings described above.
+After this change, `make build` reported zero errors and warnings, and
+`make conform FILTER=Foundation/KVC` reported 297 of 297 public probes
+and 10 of 10 regression cases passing. All 39 geometry compile gaps are resolved.
+
 ## Not probed
 
 - T4. Assign NSString values "-1", "4294967296" and "18446744073709551616" to a UInt32
