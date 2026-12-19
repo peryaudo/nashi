@@ -352,7 +352,8 @@ installation, first showing and repeated showing, controller view sizing and hie
 transfers, replacement and removal of the root, the lazy-load state transitions, manual assignment,
 clearing, direct loading, reentrant loading with one nested access, and returning from load without
 assignment. The additional hidden-window probes cover attachment and geometry after assignment of a preloaded
-controller, and load state after replacement of an unloaded controller. Compile probes cover the entries indexed to this area. The host's application state
+controller, and load state after replacement of an unloaded controller. `root_full_screen_frame` also records the root view
+geometry and attachment when the window is constructed from `UIScreen.main.bounds` in the running host. Compile probes cover the entries indexed to this area. The host's application state
 and its launch options are not sampled in the running probe process.
 
 The additional public probes record interrupted first presentation (`appearance_hide_after_show`,
