@@ -108,3 +108,16 @@ Combine/Published
 Combine/Future
 Combine/Sequence
 Combine/Combining
+Combine/AsyncValues
+Combine/Buffering
+Combine/CollectByTime
+Combine/Connectable
+Combine/Debugging
+Combine/ErrorHandling
+Combine/Filtering
+Combine/Flattening
+Combine/Mapping
+Combine/Reducing
+Combine/Schedulers
+Combine/SequenceOperators
+Combine/Timing
