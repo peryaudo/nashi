@@ -3,7 +3,7 @@
 
 Spec memo for `CGShading`, `CGFunction` with its callback table, and `CGContext.drawShading(_:)`
 (PROMPT.md §7.6 step 2, a baseline area: nothing under `Sources/`). Documentation statements are
-own-words summaries of the cited pages. The oracle has recorded 198 public goldens. The numbered observations below describe their coverage and identify the new probes awaiting oracle answers.
+own-words summaries of the cited pages. The oracle has recorded 207 public goldens. The numbered observations below describe their coverage.
 
 ## Sources
 
@@ -143,12 +143,13 @@ explicit C-convention function types, and the three headroom member probes.
   `dimensions_1_negative1`). This measures creation only.
 - U6. Reversed domain and reversed range both create objects
   (`reversed_domain`, `reversed_range`), despite D2's ordered-bound requirement.
-  Their evaluation behavior remains unmeasured. The new `reversed_domain_drawing`
-  and `reversed_range_drawing` probes draw the created objects, record the
-  callback's minimum and maximum input under a lock, and sample the painted ramp.
-  Red and green both receive the input, with only red subject to the reversed
-  range in the second probe. The samples can distinguish clamping to one bound,
-  reversal of the ramp and ordinary evaluation. Oracle answers are pending.
+  With domain [1, 0], the callback runs and its input minimum and maximum
+  are 0 and 1. Red and green both receive the input. The start extension
+  samples are 1 in both channels, all interior samples and the end extension
+  are 0 (`reversed_domain_drawing`). With range [1, 0] on red alone, the
+  callback again sees minimum 0 and maximum 1. Red is 1 at the start
+  extension and all interior samples and 0 at the end extension, while green
+  follows the ordinary ramp (`reversed_range_drawing`).
 - U7. Two inputs and three outputs create an object (`dimensions_2_3`).
 - U8. Self equality and repeated self hash equality are true; separately created
   objects with the same arguments compare unequal (`function_identity`,
@@ -198,8 +199,8 @@ explicit C-convention function types, and the three headroom member probes.
   instead of 217 (`absent_domain`, `horizontal_flags_3`). D13's boundary
   color statement is therefore approximate for this nil-domain case.
 - U20/U22. The first draw evaluates, creation does not, and a second draw
-  while the first context is alive reuses the first colors even if callback
-  state changes. Reading pixels does not evaluate. This holds for context-owned
+  into the same destination space while the first context is alive reuses the
+  first colors even if callback state changes. Reading pixels does not evaluate. This holds for context-owned
   storage (`callback_owned_unread_unchanged`, `callback_owned_read_unchanged`,
   `callback_owned_read_changed`), caller-owned storage
   (`callback_supplied_unread_unchanged`, `callback_supplied_read_unchanged`,
@@ -211,17 +212,18 @@ explicit C-convention function types, and the three headroom member probes.
   a change in state (`callback_supplied_sequential_unchanged`,
   `callback_supplied_sequential_changed`), and changed red is 204/255 instead
   of 51/255. This accounts for `callback_stages` and `changed_callback_state`.
-  The cache behavior for different simultaneous CTMs or destination spaces
-  remains unmeasured. D16 does not describe caching. The new
-  `callback_live_scaled`, `callback_live_translated`, `callback_live_srgb`
-  and `callback_live_display_p3` probes retain both contexts, change the
-  callback color between draws, and change only the second context's scale,
-  translation or destination space, respectively. They record the call flag
-  separately after each draw and read, together with interior bitmap samples.
-  The destination space variants use the named RGB spaces (see
+  With both contexts alive and changed callback state, scaling or translating
+  the second context preserves the first red value of 51/255 at the new
+  geometry and does not call the callback (`callback_live_scaled`,
+  `callback_live_translated`). Changing the second destination from device RGB
+  to sRGB also reuses the first colors without a call (`callback_live_srgb`).
+  Changing it to Display P3 calls the callback again and shows the changed
+  color after conversion, for example the first interior red becomes 188/255
+  (`callback_live_display_p3`). None of the four probes records evaluation
+  during pixel reads. D16 does not describe caching. The destination space
+  variants use the named RGB spaces (see
   https://developer.apple.com/documentation/coregraphics/cgcolorspace/displayp3
   and https://developer.apple.com/documentation/coregraphics/cgcolorspace/srgb).
-  Oracle answers are pending.
 - U21. The callback ran on the calling thread in `calling_thread`.
 
 ### Colors
@@ -243,8 +245,7 @@ explicit C-convention function types, and the three headroom member probes.
   RGB, sRGB and extended sRGB (`outside_device_false`, `outside_device_true`,
   `outside_srgb_false`, `outside_srgb_true`, `outside_extended_false`,
   `outside_extended_true`). The first interior gray is black, the next
-  55/255 and the last two 244/255. The 8-bit destination does not reveal at
-  which stage clipping occurs. The new `extended_float_range_nil` and
+  55/255 and the last two 244/255. The `extended_float_range_nil` and
   `extended_float_range_unit` probes use an extended sRGB shading and a
   destination of the same space, requesting 32-bit floating-point components
   with premultiplied-last alpha. Red and blue vary beyond both unit bounds,
@@ -258,7 +259,15 @@ explicit C-convention function types, and the three headroom member probes.
   extended sRGB, and the public bitmap flags
   https://developer.apple.com/documentation/coregraphics/cgbitmapinfo/floatcomponents
   and https://developer.apple.com/documentation/coregraphics/cgbitmapinfo/byteorder32little.
-  These probes await oracle answers.
+  All three contexts succeed with 32-bit components and 128 bits per pixel.
+  The fill control stores (-0.25, 0.5, 1.25, 1) at every sample
+  (`extended_float_fill_control`). With a nil range, shading samples retain
+  values outside the unit interval, for example (-0.217391, 0.25, 1.217391, 1)
+  at the first sample (`extended_float_range_nil`). With [0, 1] range that
+  sample is (0, 0.25, 1, 1), and all other out-of-range components are clipped
+  to the respective bounds while in-range values agree (`extended_float_range_unit`).
+  Thus the equal 8-bit samples reflect the destination limits, whereas the
+  explicit function range clips independently of those limits.
 - U27. Color output limits and alpha limit apply: the first interior red
   is 32/255, consistent with 0.25 times 0.5, and alpha is 127 or 128/255
   throughout the sampled interior (`restricted_range`).
@@ -361,9 +370,8 @@ extendStart, the reverse of the single-bit suffixes in Gradients.
 - Arrays shorter than the dimension asks for: they read memory the caller does not own.
 - NaN and infinite points, radii, bounds, headroom and outputs: one probe per argument.
 - The exact inputs the callback gets and how many there are: a sorted list of distinct inputs for axes of 16, 32 and 64 pixels would show a sampling grid. Black-to-white interior strips at those lengths could compare quantization directly with Gradients.md U15.
-- The effect on cached colors of drawing one shading in two simultaneously live contexts with different CTMs or destination color spaces.
-- Evaluation with a reversed domain or range, and clipping of out-of-range outputs before conversion into a destination capable of retaining them.
 - Pixels on the edge of an end that does not extend, on the rim of a circle and at the point of a cone, as
   in Gradients.md: whole bitmaps would settle it.
-- Pattern, indexed, wide-gamut, CMYK and Lab spaces, and contexts other than 8-bit device RGB: the plain axial
-  ramp in each, after `CoreGraphics/ColorSpaces`.
+- Pattern, indexed, CMYK and Lab shading spaces and additional wide-gamut
+  shading spaces and bitmap formats: the plain axial ramp in each, after
+  `CoreGraphics/ColorSpaces`.
