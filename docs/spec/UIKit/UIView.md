@@ -533,9 +533,11 @@ order inside each callback. The pseudonyms below are the probe's view labels.
   input; descendants use window bounds coordinates. For example the point
   (17,23) from the attached root gives (57,98) to nil, versus layer
   conversion's (75,121).
-- V54. `convert_cross_trees`: point (12,17) gives (59,77) across detached
-  trees and (-23,-30) across the two windows. Conversion to self returns
-  (12,17). `convert_rect_cross_trees`: the rectangle (12,17,23,37)
+- V54. `convert_cross_trees`: point (12,17) gives (59,77) to the other
+  detached tree and (-35,-43) from it. Across the two windows the
+  corresponding results are (-23,-30) and (47,64). Both self conversions
+  return (12,17). All four cross-tree point results agree with layer
+  conversion. `convert_rect_cross_trees`: the rectangle (12,17,23,37)
   becomes (59,77,23,37) to the other detached tree and (-35,-43,23,37)
   from it. Across the two windows the corresponding results are
   (-19,-21,23,37) and (43,55,23,37). Both self conversions return the
@@ -610,23 +612,17 @@ order inside each callback. The pseudonyms below are the probe's view labels.
     each of the six affine components independently preserves both signs
     of infinity in the view getter and layer affine transform. All yield the
     infinite rectangle sentinel for the frame, with unchanged bounds
-    (12,-8,90,60) and center (75,70). `transform_nan` similarly preserves
-    NaN in the affine a component and yields the infinite rectangle sentinel.
-    `alpha_nan` and `alpha_infinity` preserve the respective assigned values.
+    (12,-8,90,60) and center (75,70). `transform_nan` and
+    `transform_nan_{b,c,d,tx,ty}` similarly preserve NaN in each assigned
+    affine component in the view and layer. All yield the infinite rectangle
+    sentinel for the frame, with bounds (12,-8,90,60) and center (75,70)
+    unchanged. `alpha_nan` and `alpha_infinity` preserve their respective
+    assigned values in the view's alpha. `alpha_infinity_negative` records
+    negative infinity in both the view's alpha and the layer's opacity.
 - V66. `tint_pattern_boundary`: pattern-color assignment returned normally
   and the getter was non-nil (assigned true), contrary to the exception
   promised by [tint]. Both receiver and descendant effective tint are equal
   to the assigned pattern and to each other.
-
-## Awaiting oracle observations
-
-- V54: convert_cross_trees now also records the reverse point conversion
-  across windows and detached trees, layer conversions in each direction,
-  and the reverse self conversion.
-- V65: transform_nan_{b,c,d,tx,ty} assign NaN independently to the five
-  remaining affine components and record the view and layer geometry.
-  alpha_infinity_negative records the view alpha and layer opacity after
-  assigning negative infinity.
 
 ## Ended the process
 
