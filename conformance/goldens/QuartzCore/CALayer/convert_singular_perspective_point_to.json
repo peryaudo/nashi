@@ -1,0 +1,368 @@
+{
+  "probe": "QuartzCore/CALayer/convert_singular_perspective_point_to",
+  "records": [
+    {
+      "key": "outward-0-0-0-class",
+      "kind": "value",
+      "value": ["finite", "finite"]
+    },
+    {
+      "key": "outward-0-0-0-values",
+      "kind": "value",
+      "value": [130.0, 110.0]
+    },
+    {
+      "key": "inward-0-0-0-class",
+      "kind": "value",
+      "value": ["finite", "finite"]
+    },
+    {
+      "key": "inward-0-0-0-values",
+      "kind": "value",
+      "value": [130.0, 110.0]
+    },
+    {
+      "key": "outward-0-0-1-class",
+      "kind": "value",
+      "value": ["finite", "finite"]
+    },
+    {
+      "key": "outward-0-0-1-values",
+      "kind": "value",
+      "value": [130.0, 170.0]
+    },
+    {
+      "key": "inward-0-0-1-class",
+      "kind": "value",
+      "value": ["finite", "finite"]
+    },
+    {
+      "key": "inward-0-0-1-values",
+      "kind": "value",
+      "value": [130.0, 170.0]
+    },
+    {
+      "key": "outward-0-0-2-class",
+      "kind": "value",
+      "value": ["finite", "finite"]
+    },
+    {
+      "key": "outward-0-0-2-values",
+      "kind": "value",
+      "value": [130.0, 240.0]
+    },
+    {
+      "key": "inward-0-0-2-class",
+      "kind": "value",
+      "value": ["finite", "finite"]
+    },
+    {
+      "key": "inward-0-0-2-values",
+      "kind": "value",
+      "value": [130.0, 240.0]
+    },
+    {
+      "key": "outward-0-1-0-class",
+      "kind": "value",
+      "value": ["finite", "finite"]
+    },
+    {
+      "key": "outward-0-1-0-values",
+      "kind": "value",
+      "value": [-60.0, -40.0]
+    },
+    {
+      "key": "inward-0-1-0-class",
+      "kind": "value",
+      "value": ["finite", "finite"]
+    },
+    {
+      "key": "inward-0-1-0-values",
+      "kind": "value",
+      "value": [130.0, 355.0]
+    },
+    {
+      "key": "outward-0-1-1-class",
+      "kind": "value",
+      "value": ["finite", "finite"]
+    },
+    {
+      "key": "outward-0-1-1-values",
+      "kind": "value",
+      "value": [-60.0, 80.0]
+    },
+    {
+      "key": "inward-0-1-1-class",
+      "kind": "value",
+      "value": ["finite", "finite"]
+    },
+    {
+      "key": "inward-0-1-1-values",
+      "kind": "value",
+      "value": [130.0, 385.0]
+    },
+    {
+      "key": "outward-0-1-2-class",
+      "kind": "value",
+      "value": ["finite", "finite"]
+    },
+    {
+      "key": "outward-0-1-2-values",
+      "kind": "value",
+      "value": [-60.0, 220.0]
+    },
+    {
+      "key": "inward-0-1-2-class",
+      "kind": "value",
+      "value": ["finite", "finite"]
+    },
+    {
+      "key": "inward-0-1-2-values",
+      "kind": "value",
+      "value": [130.0, 420.0]
+    },
+    {
+      "key": "outward-1-0-0-class",
+      "kind": "value",
+      "value": ["finite", "finite"]
+    },
+    {
+      "key": "outward-1-0-0-values",
+      "kind": "value",
+      "value": [130.0, 120.0]
+    },
+    {
+      "key": "inward-1-0-0-class",
+      "kind": "value",
+      "value": ["finite", "finite"]
+    },
+    {
+      "key": "inward-1-0-0-values",
+      "kind": "value",
+      "value": [130.0, 110.0]
+    },
+    {
+      "key": "outward-1-0-1-class",
+      "kind": "value",
+      "value": ["finite", "finite"]
+    },
+    {
+      "key": "outward-1-0-1-values",
+      "kind": "value",
+      "value": [130.0, 200.0]
+    },
+    {
+      "key": "inward-1-0-1-class",
+      "kind": "value",
+      "value": ["finite", "finite"]
+    },
+    {
+      "key": "inward-1-0-1-values",
+      "kind": "value",
+      "value": [130.0, 170.0]
+    },
+    {
+      "key": "outward-1-0-2-class",
+      "kind": "value",
+      "value": ["finite", "finite"]
+    },
+    {
+      "key": "outward-1-0-2-values",
+      "kind": "value",
+      "value": [130.0, 293.333333]
+    },
+    {
+      "key": "inward-1-0-2-class",
+      "kind": "value",
+      "value": ["finite", "finite"]
+    },
+    {
+      "key": "inward-1-0-2-values",
+      "kind": "value",
+      "value": [130.0, 240.0]
+    },
+    {
+      "key": "outward-1-1-0-class",
+      "kind": "value",
+      "value": ["finite", "finite"]
+    },
+    {
+      "key": "outward-1-1-0-values",
+      "kind": "value",
+      "value": [-60.0, -20.0]
+    },
+    {
+      "key": "inward-1-1-0-class",
+      "kind": "value",
+      "value": ["finite", "finite"]
+    },
+    {
+      "key": "inward-1-1-0-values",
+      "kind": "value",
+      "value": [130.0, 355.0]
+    },
+    {
+      "key": "outward-1-1-1-class",
+      "kind": "value",
+      "value": ["finite", "finite"]
+    },
+    {
+      "key": "outward-1-1-1-values",
+      "kind": "value",
+      "value": [-60.0, 140.0]
+    },
+    {
+      "key": "inward-1-1-1-class",
+      "kind": "value",
+      "value": ["finite", "finite"]
+    },
+    {
+      "key": "inward-1-1-1-values",
+      "kind": "value",
+      "value": [130.0, 385.0]
+    },
+    {
+      "key": "outward-1-1-2-class",
+      "kind": "value",
+      "value": ["finite", "finite"]
+    },
+    {
+      "key": "outward-1-1-2-values",
+      "kind": "value",
+      "value": [-60.0, 326.666667]
+    },
+    {
+      "key": "inward-1-1-2-class",
+      "kind": "value",
+      "value": ["finite", "finite"]
+    },
+    {
+      "key": "inward-1-1-2-values",
+      "kind": "value",
+      "value": [130.0, 420.0]
+    },
+    {
+      "key": "outward-2-0-0-class",
+      "kind": "value",
+      "value": ["finite", "finite"]
+    },
+    {
+      "key": "outward-2-0-0-values",
+      "kind": "value",
+      "value": [130.0, 108.08731]
+    },
+    {
+      "key": "inward-2-0-0-class",
+      "kind": "value",
+      "value": ["finite", "finite"]
+    },
+    {
+      "key": "inward-2-0-0-values",
+      "kind": "value",
+      "value": [130.0, 114.641016]
+    },
+    {
+      "key": "outward-2-0-1-class",
+      "kind": "value",
+      "value": ["finite", "finite"]
+    },
+    {
+      "key": "outward-2-0-1-values",
+      "kind": "value",
+      "value": [130.0, 180.570692]
+    },
+    {
+      "key": "inward-2-0-1-class",
+      "kind": "value",
+      "value": ["finite", "finite"]
+    },
+    {
+      "key": "inward-2-0-1-values",
+      "kind": "value",
+      "value": [130.0, 183.923048]
+    },
+    {
+      "key": "outward-2-0-2-class",
+      "kind": "value",
+      "value": ["finite", "finite"]
+    },
+    {
+      "key": "outward-2-0-2-values",
+      "kind": "value",
+      "value": [130.0, 310.940108]
+    },
+    {
+      "key": "inward-2-0-2-class",
+      "kind": "value",
+      "value": ["finite", "finite"]
+    },
+    {
+      "key": "inward-2-0-2-values",
+      "kind": "value",
+      "value": [130.0, 264.752086]
+    },
+    {
+      "key": "outward-2-1-0-class",
+      "kind": "value",
+      "value": ["finite", "finite"]
+    },
+    {
+      "key": "outward-2-1-0-values",
+      "kind": "value",
+      "value": [-60.0, -43.825379]
+    },
+    {
+      "key": "inward-2-1-0-class",
+      "kind": "value",
+      "value": ["finite", "finite"]
+    },
+    {
+      "key": "inward-2-1-0-values",
+      "kind": "value",
+      "value": [130.0, 397.542648]
+    },
+    {
+      "key": "outward-2-1-1-class",
+      "kind": "value",
+      "value": ["finite", "finite"]
+    },
+    {
+      "key": "outward-2-1-1-values",
+      "kind": "value",
+      "value": [-60.0, 101.141384]
+    },
+    {
+      "key": "inward-2-1-1-class",
+      "kind": "value",
+      "value": ["finite", "finite"]
+    },
+    {
+      "key": "inward-2-1-1-values",
+      "kind": "value",
+      "value": [130.0, 432.183664]
+    },
+    {
+      "key": "outward-2-1-2-class",
+      "kind": "value",
+      "value": ["finite", "finite"]
+    },
+    {
+      "key": "outward-2-1-2-values",
+      "kind": "value",
+      "value": [-60.0, 361.880215]
+    },
+    {
+      "key": "inward-2-1-2-class",
+      "kind": "value",
+      "value": ["finite", "finite"]
+    },
+    {
+      "key": "inward-2-1-2-values",
+      "kind": "value",
+      "value": [130.0, 472.598183]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2e517d60418baa679795b3e9613d7caf6c1ae1c53d46dfc96602527b408682c4"
+}
