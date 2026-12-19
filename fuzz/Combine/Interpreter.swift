@@ -58,6 +58,90 @@ private struct CombineFuzzDecoder: TopLevelDecoder {
     }
 }
 
+// A single-threaded clock shared by every operator in a case. Scheduling only
+// enqueues work, including work due now. Equal deadlines run in insertion order.
+private final class CombineFuzzClock: Scheduler {
+    struct Stride: SignedNumeric, Comparable, SchedulerTimeIntervalConvertible {
+        var ticks: Int
+        init(_ ticks: Int) { self.ticks = ticks }
+        init(integerLiteral value: Int) { self.init(value) }
+        init?<T: BinaryInteger>(exactly source: T) {
+            guard let ticks = Int(exactly: source) else { return nil }
+            self.init(ticks)
+        }
+        var magnitude: UInt { ticks.magnitude }
+        static func < (lhs: Self, rhs: Self) -> Bool { lhs.ticks < rhs.ticks }
+        static func + (lhs: Self, rhs: Self) -> Self { Self(lhs.ticks + rhs.ticks) }
+        static func - (lhs: Self, rhs: Self) -> Self { Self(lhs.ticks - rhs.ticks) }
+        static func * (lhs: Self, rhs: Self) -> Self { Self(lhs.ticks * rhs.ticks) }
+        static func *= (lhs: inout Self, rhs: Self) { lhs = lhs * rhs }
+        static func seconds(_ s: Int) -> Self { Self(s * 1000) }
+        static func seconds(_ s: Double) -> Self { Self(Int(s * 1000)) }
+        static func milliseconds(_ ms: Int) -> Self { Self(ms) }
+        static func microseconds(_ us: Int) -> Self { Self(us / 1000) }
+        static func nanoseconds(_ ns: Int) -> Self { Self(ns / 1_000_000) }
+    }
+
+    struct Time: Strideable {
+        var ticks: Int
+        func distance(to other: Time) -> Stride { Stride(other.ticks - ticks) }
+        func advanced(by stride: Stride) -> Time { Time(ticks: ticks + stride.ticks) }
+    }
+
+    private final class Ticket: Cancellable {
+        var cancelled = false
+        func cancel() { cancelled = true }
+    }
+
+    private struct Work {
+        var date: Int
+        let interval: Int?
+        let ticket: Ticket
+        let action: () -> Void
+    }
+
+    typealias SchedulerOptions = Never
+    private(set) var now = Time(ticks: 0)
+    var minimumTolerance: Stride { 0 }
+    private var pending: [Work] = []
+
+    func schedule(options: Never?, _ action: @escaping () -> Void) {
+        schedule(after: now, tolerance: 0, options: options, action)
+    }
+
+    func schedule(after date: Time, tolerance: Stride, options: Never?, _ action: @escaping () -> Void) {
+        pending.append(Work(date: date.ticks, interval: nil, ticket: Ticket(), action: action))
+    }
+
+    func schedule(after date: Time, interval: Stride, tolerance: Stride, options: Never?, _ action: @escaping () -> Void) -> any Cancellable {
+        guard interval.ticks > 0 else { CombineFuzzInterpreter.unusable("nonpositive repeating interval") }
+        let ticket = Ticket()
+        pending.append(Work(date: date.ticks, interval: interval.ticks, ticket: ticket, action: action))
+        return ticket
+    }
+
+    func advance(_ ticks: Int) {
+        guard (0...1000).contains(ticks), now.ticks <= Int.max - ticks else {
+            CombineFuzzInterpreter.unusable("time advance outside 0...1000")
+        }
+        let end = now.ticks + ticks
+        while let index = pending.indices.min(by: { pending[$0].date < pending[$1].date }),
+              pending[index].date <= end {
+            var work = pending.remove(at: index)
+            if work.ticket.cancelled { continue }
+            now = Time(ticks: max(now.ticks, work.date))
+            work.action()
+            if let interval = work.interval, !work.ticket.cancelled {
+                work.date = now.ticks + interval
+                pending.append(work)
+            }
+        }
+        now = Time(ticks: end)
+    }
+
+    func discard() { pending.removeAll() }
+}
+
 private struct CombineFuzzOp: Decodable {
     var op: String
     var name: String?
@@ -81,6 +165,8 @@ private struct CombineFuzzOp: Decodable {
     var prefetch: String?
     var whenFull: String?
     var completeImmediately: Bool?
+    var ticks: Int?
+    var latest: Bool?
 }
 
 private struct CombineFuzzCase: Decodable {
@@ -203,7 +289,7 @@ private enum CombineFuzzInterpreter {
         return total
     }
 
-    static func apply(_ op: CombineFuzzOp, to up: Stream, sides: inout [Int: Side], connections: inout [Int: () -> any Cancellable], record: @escaping (String) -> Void) -> Stream {
+    static func apply(_ op: CombineFuzzOp, to up: Stream, clock: CombineFuzzClock, sides: inout [Int: Side], connections: inout [Int: () -> any Cancellable], record: @escaping (String) -> Void) -> Stream {
         let k = op.k ?? 0
         let test = predicate(op)
         func side(_ number: Int) -> Side {
@@ -235,6 +321,21 @@ private enum CombineFuzzInterpreter {
             }.eraseToAnyPublisher()
         }
         switch op.name ?? "" {
+        case "delay", "debounce", "throttle", "timeout":
+            let ticks = op.ticks ?? 1
+            guard (1...1000).contains(ticks) else { unusable("time interval outside 1...1000") }
+            let interval = CombineFuzzClock.Stride(ticks)
+            switch op.name {
+            case "delay": return up.delay(for: interval, scheduler: clock).eraseToAnyPublisher()
+            case "debounce": return up.debounce(for: interval, scheduler: clock).eraseToAnyPublisher()
+            case "throttle": return up.throttle(for: interval, scheduler: clock, latest: op.latest ?? true).eraseToAnyPublisher()
+            default:
+                let error: (() -> CombineFuzzFailure)? = op.code.map { code in { CombineFuzzFailure(code: code) } }
+                return up.timeout(interval, scheduler: clock, customError: error).eraseToAnyPublisher()
+            }
+        case "receiveOn": return up.receive(on: clock).eraseToAnyPublisher()
+        case "subscribeOn": return up.subscribe(on: clock).eraseToAnyPublisher()
+        case "measureInterval": return up.measureInterval(using: clock).map { $0.ticks }.eraseToAnyPublisher()
         case "stringMap":
             return up.map { String($0) }.map { $0.count }.eraseToAnyPublisher()
         case "mapError":
@@ -497,12 +598,14 @@ private enum CombineFuzzInterpreter {
         case "sequence": streamSource = shifted(source?.values ?? [], by: 0)
         default: unusable("the source \(kind)")
         }
+        let clock = CombineFuzzClock()
+        defer { clock.discard() }
         var stream = streamSource
         var sides: [Int: Side] = [:]
         var connections: [Int: () -> any Cancellable] = [:]
         var connected: [Int: [any Cancellable]] = [:]
         for op in item.ops where op.op == "operator" {
-            stream = apply(op, to: stream, sides: &sides, connections: &connections, record: { subscriber.log.append($0) })
+            stream = apply(op, to: stream, clock: clock, sides: &sides, connections: &connections, record: { subscriber.log.append($0) })
         }
         var subscribers = [0: subscriber]
         for setup in item.ops where setup.op == "subscriber" && setup.subscriber != nil {
@@ -553,7 +656,7 @@ private enum CombineFuzzInterpreter {
             switch op.op {
             case "source", "demand", "subscriber", "operator":
                 continue
-            case "subscribe", "send", "finish", "fail", "request", "cancel", "connect", "disconnect":
+            case "subscribe", "send", "finish", "fail", "request", "cancel", "connect", "disconnect", "advance":
                 let label = "> " + op.op + (op.subscriber.map { " subscriber \($0)" } ?? "")
                 for id in ids { subscribers[id]?.log.append(label) }
             default:
@@ -565,6 +668,8 @@ private enum CombineFuzzInterpreter {
                 continue  // a side that no operator of the chain has: README.md, "A case"
             }
             switch op.op {
+            case "advance":
+                clock.advance(op.ticks ?? 0)
             case "subscribe":
                 if let id = op.subscriber, id != 0 { attachNumbered(id) } else { attach() }
             case "connect":

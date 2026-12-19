@@ -64,6 +64,10 @@ Operators, applied in the order they stand in, each `{"op": "operator", "name": 
 | `catch` | `k` | replaces a failure by `Just` of its code plus `k` |
 | `append`, `prepend` | `values` | the sequence overloads |
 | `collect` | `count` (absent: all) | `collect`, then the sum of each array |
+| `delay`, `debounce`, `timeout` | `ticks` (default 1), optional timeout `code` | schedule using the case clock; timeout uses the coded custom error when present |
+| `throttle` | `ticks` (default 1), `latest` (default true) | throttle using the case clock |
+| `receiveOn`, `subscribeOn` | | `receive(on:)` and `subscribe(on:)` using the case clock |
+| `measureInterval` | | measure with the case clock and project the signed stride to its tick count |
 | `flatMap` | `values`, `count` | each element becomes the publisher of `values` plus the element; `count` is `maxPublishers` (absent: unlimited) |
 | `buffer` | `count`, `prefetch`: `keepFull` or `byRequest` (absent: `byRequest`), `whenFull`: `dropNewest` or `dropOldest` (absent: `dropNewest`) | `buffer(size:prefetch:whenFull:)` |
 | `merge`, `zip`, `combineLatest` | `side` or `sides` | combine with one or more distinct numbered passthrough subjects; zip and combineLatest sum the tuple. Three and four inputs select the corresponding fixed-arity overload; merge supports fixed arities through eight inputs and uses MergeMany beyond that |
@@ -90,6 +94,7 @@ Events, played in order:
 | `send` | `value`, `to`, `text` | sends the element into the upstream, or into the side subject `to`; the text source takes `text` or the decimal representation of `value` |
 | `finish`, `fail` | `code`, `to` | completes the upstream, or the side subject `to`, normally or with the failure `code` |
 | `request` | `count` (absent: unlimited), optional `subscriber` (absent: 0) | calls `request(_:)` on the subscription the subscriber got, if it got one |
+| `advance` | `ticks` (default 0) | advances the clock by that many milliseconds, running due actions including newly scheduled actions in deadline order |
 | `cancel` | optional `subscriber` (absent: 0) | calls `cancel()` on it, if it got one |
 
 The interpreter refuses, as `fuzz/minimize/README.md` ("Input") says of an operation it does not
@@ -162,8 +167,8 @@ inside an operation as well as the operations selectable by the generator.
 | Flattening | `SwitchToLatest` | `switchToLatest` maps upstream integers to numbered inner subjects before switching. |
 | ErrorHandling | `Catch`, `Retry` | `catch`, `retry` (finite count). |
 | ErrorHandling | `TryCatch`, `AssertNoFailure` | `tryCatch` can throw or recover; intentional process-ending assertions are excluded. |
-| Schedulers | `ReceiveOn`, `SubscribeOn` | No scheduler or execution-context operations for `receive(on:options:)` or `subscribe(on:options:)`. |
-| Timing | `Debounce`, `Throttle`, `Delay`, `Timeout`, `MeasureInterval` | No clock, time advance, or scheduler in the case format. |
+| Schedulers | `ReceiveOn`, `SubscribeOn` | `receiveOn`, `subscribeOn` use the case clock. |
+| Timing | `Debounce`, `Throttle`, `Delay`, `Timeout`, `MeasureInterval` | `debounce`, `throttle`, `delay`, `timeout`, `measureInterval` use the case clock. Time-based collect is unavailable in the Linux framework declarations. |
 | Connectable | `ConnectablePublisher`, `MakeConnectable`, `Multicast`, `Share`, `Autoconnect` | `makeConnectable`, `multicast`, `share`, `autoconnect`, numbered subscribers, and explicit `connect` and `disconnect` events. |
 | Future | `Future`, `Deferred` | `source: future` (pending or resolved, success or failure), `source: deferred` (factory calls logged). |
 | Debugging | `HandleEvents`, `Print`, `Breakpoint` | `handleEvents` and `print` record callbacks and diagnostic lines; breakpoint operators are absent. |
@@ -213,7 +218,8 @@ left to later expansion.
 A random 65% share of valid cases and 25% share of boundary cases whose chain contains exactly
 one operator both before and after any boundary mutation select a variant operator over a
 passthrough subject, either integer-valued or text-valued with the second failure type. The
-remaining share keeps its original operator, source, demand, events and boundary mutations.
+remaining share is eligible for timing cases described below; otherwise it keeps its original
+operator, source, demand, events and boundary mutations.
 Variant cases retain the original demand setup and main-source events. Their boundary cases
 explicitly attach the subscriber. They generate positive requests only, and `outputIn`
 uses ordered nonnegative bounds (SequenceOperators.md, "Ended the process").
@@ -224,6 +230,17 @@ array; no initial demand; a second end of the upstream or a second cancel after 
 `subscribe` or two, so that events come before the subscriber is attached and an attachment is
 asked for twice; a request of zero. The seed chooses which of them; when that one would break an
 exclusion rule, the next of the list is taken.
+
+A random 45% share of the remaining single-operator cases instead selects a timing operator alone over a passthrough
+subject with the original demand and main-source events. Boundary cases explicitly attach.
+The generator intersperses advances of 0...6 ticks and ends with an advance. Timed intervals
+are 1...5 ticks. The clock starts at zero for every case and queues work at its scheduled
+deadline (or the current time for immediate work). Equal deadlines run in insertion order.
+Repeating work runs at each interval until cancelled. No work runs during scheduling itself,
+including timeout's initial timer (Timing.md, "Ended the process", X19). Advance zero drains
+work due now; no implicit drain occurs at the end of a case. The interpreter bounds interval
+and advance inputs to 1...1000 and 0...1000 respectively, to keep repeated work bounded.
+The self-check holds every timing operator, both throttle choices and both timeout outcomes.
 
 ## Exclusion rules
 
@@ -510,5 +527,5 @@ logs; and it requires the interpreter to refuse each of the seven things it does
 
 ## Not here yet
 
-- Scheduling operators (`delay`, `debounce`, `throttle`, `timeout`, `receive(on:)`) are not generated.
+- Time-based `collect` requires the missing `Publishers.TimeGroupingStrategy` and time-based collect declarations.
 - Upstream requests and cancellation are observed at the `handleEvents` or `print` stage when present.

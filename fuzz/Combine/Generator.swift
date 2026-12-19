@@ -70,6 +70,8 @@
 //       "Ended the process"). Events are sequential and subscribers never attach from a callback.
 //   X18 no negative lower bound or reversed bounds for output(in:) (SequenceOperators.md,
 //       "Ended the process" and Swift's range construction).
+//   X19 timed intervals are positive, and the clock queues every action until advance.
+//       Timeout must hand over its subscription before a timer action runs (Timing.md, "Ended the process").
 import Foundation
 import ProbeKit
 
@@ -190,11 +192,36 @@ private enum CombineFuzzGenerator {
                 }
             }
             if original.filter({ kind($0) == "operator" }).count == 1 &&
-                ops.filter({ kind($0) == "operator" }).count == 1 && random.chance(boundary ? 25 : 65) {
-                ops = variantCase(original, boundary: boundary, &random)
+                ops.filter({ kind($0) == "operator" }).count == 1 {
+                if random.chance(boundary ? 25 : 65) {
+                    ops = variantCase(original, boundary: boundary, &random)
+                } else if random.chance(45) {
+                    ops = timeCase(original, boundary: boundary, &random)
+                }
             }
         }
         return ["id": "s\(seed)", "seed": seed, "class": boundary ? "boundary" : "valid", "ops": ops]
+    }
+
+    static let timed = ["delay", "debounce", "throttle", "timeout", "receiveOn", "subscribeOn", "measureInterval"]
+
+    static func timeCase(_ original: [Op], boundary: Bool, _ random: inout CombineFuzzRandom) -> [Op] {
+        let name = random.pick(timed)
+        var op: Op = ["op": "operator", "name": name]
+        if ["delay", "debounce", "throttle", "timeout"].contains(name) {
+            op["ticks"] = random.between(1, 5)
+        }
+        if name == "throttle" { op["latest"] = random.chance(50) }
+        if name == "timeout" && random.chance(50) { op["code"] = random.between(1, 3) }
+        var ops = [op]
+        if let demand = original.first(where: { kind($0) == "demand" }) { ops.insert(demand, at: 0) }
+        if boundary { ops.append(["op": "subscribe"]) }
+        for event in original where isEvent(event) && event["to"] == nil {
+            if random.chance(70) { ops.append(["op": "advance", "ticks": random.between(0, 6)]) }
+            ops.append(event)
+        }
+        ops.append(["op": "advance", "ticks": random.between(0, 6)])
+        return ops
     }
 
     static let variants = ["stringMap", "mapError", "setFailureType", "tryCatch", "replaceNil",

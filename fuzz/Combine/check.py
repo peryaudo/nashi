@@ -20,7 +20,8 @@ SINGLE_OPERATORS = (
     "replaceError", "catch", "append", "prepend", "collect", "flatMap", "buffer", "retry", "allSatisfy", "contains", "merge",
     "zip", "combineLatest",
 )
-OPERATORS = SINGLE_OPERATORS + (
+TIMED = ("delay", "debounce", "throttle", "timeout", "receiveOn", "subscribeOn", "measureInterval")
+OPERATORS = SINGLE_OPERATORS + TIMED + (
     "share", "multicast", "makeConnectable", "autoconnect", "switchToLatest",
     "appendPublisher", "prependPublisher", "dropUntilOutput", "prefixUntilOutput",
     "stringMap", "mapError", "setFailureType", "tryCatch", "replaceNil", "ignoreOutput", "removeDuplicatesBy",
@@ -28,7 +29,7 @@ OPERATORS = SINGLE_OPERATORS + (
     "tryLastWhere", "tryAllSatisfy", "tryContains", "tryMin", "tryMax", "tryReduce", "tryScan", "outputIn",
     "encode", "decode", "handleEvents", "print",
 )
-EVENTS = ("subscribe", "send", "finish", "fail", "request", "cancel", "connect", "disconnect")
+EVENTS = ("subscribe", "send", "finish", "fail", "request", "cancel", "connect", "disconnect", "advance")
 SETUP = ("source", "demand", "subscriber")
 SOURCES = ("passthrough", "current", "published", "assignPublished", "future", "deferred", "just", "empty", "fail", "record", "sequence", "text")
 SUBSCRIBERS = ("recording", "sink", "assign")
@@ -245,7 +246,46 @@ for name, value in (("tryMin", 2), ("tryMax", 4)):
 
 
 # Batches the interpreter must refuse: (what is unknown in it, operations).
+def advance(ticks):
+    return event("advance", ticks=ticks)
+
+
+# Timing.md D/H/T/M answers and Schedulers.md R/U answers establish these
+# delivery boundaries. Advancing zero also drains work scheduled for now.
+FIXED += [
+    ("delay_clock", [op("delay", ticks=3), send(7), advance(2), advance(1), FINISH, advance(3)],
+     ["subscription", "> send", "> advance", "> advance", "value 7", "> finish", "> advance", "finished"]),
+    ("debounce_clock", [op("debounce", ticks=3), send(7), advance(2), send(8), advance(1), advance(2)],
+     ["subscription", "> send", "> advance", "> send", "> advance", "> advance", "value 8"]),
+    ("throttle_latest_clock", [op("throttle", ticks=3, latest=True), send(7), send(8), advance(0)],
+     ["subscription", "> send", "> send", "> advance", "value 8"]),
+    ("throttle_first_clock", [op("throttle", ticks=3, latest=False), send(7), send(8), advance(0)],
+     ["subscription", "> send", "> send", "> advance", "value 7"]),
+    ("timeout_clock", [op("timeout", ticks=3, code=7), advance(2), send(1), advance(0), advance(2), advance(1)],
+     ["subscription", "> advance", "> send", "> advance", "value 1", "> advance", "> advance", "failure 7"]),
+    ("receive_on_clock", [op("receiveOn"), send(7), FINISH, advance(0)],
+     ["subscription", "> send", "> finish", "> advance", "value 7", "finished"]),
+    ("subscribe_on_clock", [op("subscribeOn"), send(7), advance(0), send(8), CANCEL, advance(0), send(9)],
+     ["> send", "> advance", "subscription", "> send", "value 8", "> cancel", "> advance", "> send"]),
+    ("measure_interval_clock", [op("measureInterval"), advance(3), send(7), advance(2), send(8), FINISH],
+     ["subscription", "> advance", "> send", "value 3", "> advance", "> send", "value 2", "> finish", "finished"]),
+    ("delay_equal_deadlines", [op("delay", ticks=2), send(7), send(8), FINISH, advance(2)],
+     ["subscription", "> send", "> send", "> finish", "> advance", "value 7", "value 8", "finished"]),
+    ("delay_cancel_pending", [op("delay", ticks=2), send(7), CANCEL, advance(2)],
+     ["subscription", "> send", "> cancel", "> advance"]),
+    ("delay_no_implicit_advance", [op("delay", ticks=2), send(7)],
+     ["subscription", "> send"]),
+    ("subscribe_receive_clock", [op("subscribeOn"), op("receiveOn"), advance(0), send(8), advance(0)],
+     ["> advance", "subscription", "> send", "> advance", "value 8"]),
+    ("measure_same_time", [op("measureInterval"), send(7)],
+     ["subscription", "> send", "value 0"]),
+]
+
+
 REFUSED = [
+    ("negative_advance", [advance(-1)]),
+    ("excessive_advance", [advance(1001)]),
+    ("nonpositive_interval", [op("timeout", ticks=0)]),
     ("operator", [op("noSuchOperator")]),
     ("operation", [{"op": "noSuchOperation"}]),
     ("prefetch", [op("buffer", count=2, prefetch="noSuchPrefetch", whenFull="dropNewest")]),
@@ -626,6 +666,10 @@ def excluded(case):
     sent_first, first_request = 0, None
     for item in ops:
         name = item.get("name")
+        if name in ("delay", "debounce", "throttle", "timeout") and not 1 <= item.get("ticks", 1) <= 1000:
+            found.append("X19: a nonpositive or excessive time interval")
+        if item["op"] == "advance" and not 0 <= item.get("ticks", 0) <= 1000:
+            found.append("X19: a negative or excessive time advance")
         if attached and not cancelled and first_request is None:
             if item["op"] == "send" and "to" not in item:
                 sent_first += 1
@@ -927,6 +971,19 @@ def verify(answers):
     for description, matches in variant_requirements.items():
         if not any(matches(ops) for ops in expanded):
             problems.append("no generated case holds " + description)
+    for name in TIMED:
+        for population, cases in (("valid", expanded_valid), ("boundary", expanded_boundaries)):
+            if not any(any(item.get("name") == name for item in ops)
+                       and any(item["op"] == "advance" for item in ops) for ops in cases):
+                problems.append(f"no {population} {name} case advances time")
+    for latest in (False, True):
+        if not any(any(item.get("name") == "throttle" and item.get("latest") is latest for item in ops)
+                   for ops in expanded):
+            problems.append(f"no throttle case with latest={latest}")
+    for custom in (False, True):
+        if not any(any(item.get("name") == "timeout" and ("code" in item) == custom for item in ops)
+                   for ops in expanded):
+            problems.append(f"no timeout case with customError={'present' if custom else 'absent'}")
     subscriber_variants = {
         "three subscribers": lambda ops: sum(item["op"] == "subscriber" and "subscriber" in item for item in ops) >= 2,
         "numbered request": lambda ops: any(item["op"] == "request" and "subscriber" in item for item in ops),
