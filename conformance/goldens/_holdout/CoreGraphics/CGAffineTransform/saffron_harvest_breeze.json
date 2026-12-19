@@ -1,0 +1,18 @@
+{
+  "probe": "CoreGraphics/CGAffineTransform/saffron_harvest_breeze",
+  "records": [
+    {
+      "key": "components",
+      "kind": "value",
+      "value": [0.142857, 0.0, 0.0, 0.076923, 1.142857, -0.307692]
+    },
+    {
+      "key": "bits",
+      "kind": "value",
+      "value": ["3fc2492492492493", "8000000000000000", "8000000000000000", "3fb3b13b13b13b14", "3ff2492492492493", "bfd3b13b13b13b14"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fd78a6083b9ef31044f758bac8e186457944d6302b1b9af6aa21707a1f319527"
+}

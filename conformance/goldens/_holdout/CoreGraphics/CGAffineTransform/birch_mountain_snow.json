@@ -1,0 +1,23 @@
+{
+  "probe": "CoreGraphics/CGAffineTransform/birch_mountain_snow",
+  "records": [
+    {
+      "key": "result",
+      "kind": "value",
+      "value": [2.0, 0.0, 0.0, -3.0, 23.0, -1.0]
+    },
+    {
+      "key": "prepend",
+      "kind": "value",
+      "value": [2.0, 0.0, 0.0, -3.0, 23.0, -1.0]
+    },
+    {
+      "key": "append",
+      "kind": "value",
+      "value": [2.0, 0.0, 0.0, -3.0, 14.0, 15.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6753cb2989b2cf9510fd8b759f3fd06a9241f395489436a88f502c371c790090"
+}

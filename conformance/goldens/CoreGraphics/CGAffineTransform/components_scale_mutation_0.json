@@ -1,0 +1,13 @@
+{
+  "probe": "CoreGraphics/CGAffineTransform/components_scale_mutation_0",
+  "records": [
+    {
+      "key": "components",
+      "kind": "value",
+      "value": [-3.0, 5.0, 0.0, 0.0, 0.0, 0.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "20feaac1bde27469ab1b3f14ddc2d2596ad66eece3f8bc0c695c868f735fd2f6"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "CoreGraphics/CGAffineTransform/rectangle_extent_rounding",
+  "records": [
+    {
+      "key": "values",
+      "kind": "value",
+      "value": [1.0, 0.6, 0.6, 0.6]
+    },
+    {
+      "key": "bits",
+      "kind": "value",
+      "value": ["3ff0000000000000", "3fe3333333333334", "3fe3333333333334", "3fe3333333333334"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "56028891da9c9272f77a7948a48b0a16fd3ad5c99d37c1d655050c128bd1337c"
+}

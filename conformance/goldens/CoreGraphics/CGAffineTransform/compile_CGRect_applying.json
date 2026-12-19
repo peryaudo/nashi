@@ -1,0 +1,13 @@
+{
+  "probe": "CoreGraphics/CGAffineTransform/compile_CGRect_applying",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4833e5f64b2c7c1b492f08b8b4be6560c5345d978cd80559d41b8bfba2b93709"
+}

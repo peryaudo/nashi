@@ -1,0 +1,18 @@
+{
+  "probe": "CoreGraphics/CGAffineTransform/point_rounding_1",
+  "records": [
+    {
+      "key": "values",
+      "kind": "value",
+      "value": [0.0, 0.0]
+    },
+    {
+      "key": "bits",
+      "kind": "value",
+      "value": ["0", "0"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "34bad5328bd511166656dcd674f0a5ddc2bb747a6dc59a92b8c052ebec511891"
+}

@@ -1,0 +1,28 @@
+{
+  "probe": "CoreGraphics/CGAffineTransform/turquoise_horizon_sail",
+  "records": [
+    {
+      "key": "rectangle",
+      "kind": "value",
+      "value": [-8.988465674311579e+307, -8.988465674311579e+307, 1.7976931348623157e+308, 1.7976931348623157e+308]
+    },
+    {
+      "key": "null",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "infinite",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "empty",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ed1cd59f2f2759267efe7f1211b41417cf6b5cf84494caea740f0448dacc86a1"
+}

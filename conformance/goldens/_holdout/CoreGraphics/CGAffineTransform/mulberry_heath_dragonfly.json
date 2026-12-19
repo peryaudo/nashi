@@ -1,0 +1,13 @@
+{
+  "probe": "CoreGraphics/CGAffineTransform/mulberry_heath_dragonfly",
+  "records": [
+    {
+      "key": "components",
+      "kind": "value",
+      "value": [1.0, 1.0, 0.0, -0.392699, 0.0, 0.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2b9b6a28e39566dbf1ab22e323f84f4c359b7933582c07c2b427acb15033e61a"
+}

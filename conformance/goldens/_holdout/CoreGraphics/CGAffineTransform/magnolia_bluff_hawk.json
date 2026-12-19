@@ -1,0 +1,18 @@
+{
+  "probe": "CoreGraphics/CGAffineTransform/magnolia_bluff_hawk",
+  "records": [
+    {
+      "key": "components",
+      "kind": "value",
+      "value": [3.605551, 0.0, 0.0, 0.982794, 7.0, -4.0]
+    },
+    {
+      "key": "recomposedEquals",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4e54fc17950d5622dcd6b077ebfd8cdc889b0e769144f2bc01fc44e2910e2c71"
+}

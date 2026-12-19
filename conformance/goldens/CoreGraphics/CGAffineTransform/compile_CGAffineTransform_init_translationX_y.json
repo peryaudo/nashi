@@ -1,0 +1,13 @@
+{
+  "probe": "CoreGraphics/CGAffineTransform/compile_CGAffineTransform_init_translationX_y",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6e635b3d4e6d9fe32b9964ea8986cddc8eb5222d4b57a2d8c1e6aaf9554936de"
+}

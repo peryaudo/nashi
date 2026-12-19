@@ -1,0 +1,23 @@
+{
+  "probe": "CoreGraphics/CGAffineTransform/coral_brook_shell",
+  "records": [
+    {
+      "key": "result",
+      "kind": "value",
+      "value": [0.965926, -0.258819, 0.258819, 0.965926, 0.0, 0.0]
+    },
+    {
+      "key": "prepend",
+      "kind": "value",
+      "value": [0.965926, -0.258819, 0.258819, 0.965926, 0.0, 0.0]
+    },
+    {
+      "key": "append",
+      "kind": "value",
+      "value": [0.965926, -0.258819, 0.258819, 0.965926, 0.0, 0.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "401db7ab97db9abb20fbd4f77790f9b49b8b1ac6cf953ea33fbea9d3f97bd10d"
+}

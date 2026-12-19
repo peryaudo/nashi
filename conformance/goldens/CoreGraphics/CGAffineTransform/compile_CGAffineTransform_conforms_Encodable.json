@@ -1,0 +1,13 @@
+{
+  "probe": "CoreGraphics/CGAffineTransform/compile_CGAffineTransform_conforms_Encodable",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4c6b904eed1e59c7aea13e3ee5528938d9c521483a69a55008c164ec2bf86110"
+}

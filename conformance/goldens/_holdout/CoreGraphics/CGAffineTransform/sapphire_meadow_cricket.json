@@ -1,0 +1,13 @@
+{
+  "probe": "CoreGraphics/CGAffineTransform/sapphire_meadow_cricket",
+  "records": [
+    {
+      "key": "matrix",
+      "kind": "value",
+      "value": [4.0, 0.0, -1.0, -2.0, 0.0, 0.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a0ad0be9b5aa4f78da0f47da7abf3f60b4edd7cb00a2a77a3b563a310db92ac9"
+}

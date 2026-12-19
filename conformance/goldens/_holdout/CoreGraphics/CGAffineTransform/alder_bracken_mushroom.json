@@ -1,0 +1,13 @@
+{
+  "probe": "CoreGraphics/CGAffineTransform/alder_bracken_mushroom",
+  "records": [
+    {
+      "key": "components",
+      "kind": "value",
+      "value": [7.0, 6.0, 5.0, 4.0, 3.0, 2.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f457b64031a2cb2b9408497ce4db88b76d69357afda8e13c08262e62a87239e3"
+}

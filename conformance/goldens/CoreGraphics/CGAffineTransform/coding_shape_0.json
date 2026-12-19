@@ -1,0 +1,18 @@
+{
+  "probe": "CoreGraphics/CGAffineTransform/coding_shape_0",
+  "records": [
+    {
+      "key": "error",
+      "kind": "value",
+      "value": "valueNotFound"
+    },
+    {
+      "key": "path",
+      "kind": "value",
+      "value": ["5"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "458cbc1fb33da98fb07953495208b0031780b94d5f78e39748190bdde820ff26"
+}

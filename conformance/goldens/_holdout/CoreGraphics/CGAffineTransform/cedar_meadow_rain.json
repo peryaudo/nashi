@@ -1,0 +1,18 @@
+{
+  "probe": "CoreGraphics/CGAffineTransform/cedar_meadow_rain",
+  "records": [
+    {
+      "key": "components",
+      "kind": "value",
+      "value": [-4.0, 0.0, 0.0, 0.5, 0.0, 0.0]
+    },
+    {
+      "key": "bits",
+      "kind": "value",
+      "value": ["c010000000000000", "0", "0", "3fe0000000000000", "0", "0"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "948016532bf94981834c21be42c1b2a55762f19d41daa4ff612d4b62040d7be1"
+}

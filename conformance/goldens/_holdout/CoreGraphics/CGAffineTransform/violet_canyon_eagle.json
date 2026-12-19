@@ -1,0 +1,28 @@
+{
+  "probe": "CoreGraphics/CGAffineTransform/violet_canyon_eagle",
+  "records": [
+    {
+      "key": "rectangle",
+      "kind": "value",
+      "value": [0.232051, -5.598076, 5.964102, 6.330127]
+    },
+    {
+      "key": "null",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "infinite",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "empty",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "02c2af1765d7fd47420a52812ae8e495aaf598fcd3754039fb8fd35a5906e992"
+}

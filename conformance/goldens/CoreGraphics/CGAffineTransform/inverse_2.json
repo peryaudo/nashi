@@ -1,0 +1,13 @@
+{
+  "probe": "CoreGraphics/CGAffineTransform/inverse_2",
+  "records": [
+    {
+      "key": "components",
+      "kind": "value",
+      "value": [1.0, 2.0, 2.0, 4.0, 5.0, 6.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7724cf2a6ed5a7a13605e9a2d882fd2dfa415dc1f4119d583871d2fe8c9a3a54"
+}

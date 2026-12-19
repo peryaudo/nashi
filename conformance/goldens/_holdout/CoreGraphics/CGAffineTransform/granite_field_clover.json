@@ -1,0 +1,23 @@
+{
+  "probe": "CoreGraphics/CGAffineTransform/granite_field_clover",
+  "records": [
+    {
+      "key": "result",
+      "kind": "value",
+      "value": [0.0, 0.0, 0.0, -12.0, 5.0, 11.0]
+    },
+    {
+      "key": "prepend",
+      "kind": "value",
+      "value": [0.0, 0.0, 0.0, -12.0, 5.0, 11.0]
+    },
+    {
+      "key": "append",
+      "kind": "value",
+      "value": [0.0, 0.0, 0.0, -12.0, 0.0, 44.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0e5e18f2aaf925de32955418329b7bed30500ed54f63f65804a459e9435d2f61"
+}

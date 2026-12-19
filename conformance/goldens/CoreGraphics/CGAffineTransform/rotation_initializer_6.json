@@ -1,0 +1,13 @@
+{
+  "probe": "CoreGraphics/CGAffineTransform/rotation_initializer_6",
+  "records": [
+    {
+      "key": "components",
+      "kind": "value",
+      "value": [1.0, 0.0, 0.0, 1.0, 0.0, 0.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "58693ec8a7d46d787de218289c153017114dfc3f74e83775b9f3c550313f88a2"
+}

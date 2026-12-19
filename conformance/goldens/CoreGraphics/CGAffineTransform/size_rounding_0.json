@@ -1,0 +1,18 @@
+{
+  "probe": "CoreGraphics/CGAffineTransform/size_rounding_0",
+  "records": [
+    {
+      "key": "values",
+      "kind": "value",
+      "value": [0.0, 0.0]
+    },
+    {
+      "key": "bits",
+      "kind": "value",
+      "value": ["3c90000000000000", "3c90000000000000"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5ad3ccd32b52992a57659c0d482c4732e7c36c802c2e2c165541f3fc23821476"
+}

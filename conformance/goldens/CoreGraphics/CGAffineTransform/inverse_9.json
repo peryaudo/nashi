@@ -1,0 +1,18 @@
+{
+  "probe": "CoreGraphics/CGAffineTransform/inverse_9",
+  "records": [
+    {
+      "key": "components",
+      "kind": "value",
+      "value": [0.2, 0.0, 0.0, 0.142857, 0.0, 0.0]
+    },
+    {
+      "key": "bits",
+      "kind": "value",
+      "value": ["3fc9999999999999", "8000000000000000", "8000000000000000", "3fc2492492492492", "0", "0"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "85bc06888ff8a486a35d4d1b445060c40be9530991dab3c95c025f786fde83c7"
+}

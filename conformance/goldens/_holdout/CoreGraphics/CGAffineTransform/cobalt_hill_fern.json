@@ -1,0 +1,13 @@
+{
+  "probe": "CoreGraphics/CGAffineTransform/cobalt_hill_fern",
+  "records": [
+    {
+      "key": "components",
+      "kind": "value",
+      "value": [-66.0, 33.0, 34.0, -4.0, 69.0, -6.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7629e893d0abbd0fa535c1feada8230ec69c113665eec6f8515711b84727b267"
+}

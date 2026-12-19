@@ -1,0 +1,13 @@
+{
+  "probe": "CoreGraphics/CGAffineTransform/default_initializer_point",
+  "records": [
+    {
+      "key": "point",
+      "kind": "value",
+      "value": [0.0, 0.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9cb5e24ffac60228756b68380485773eb298e6cfb37c3a8ab6f53f5e6f65b9b1"
+}

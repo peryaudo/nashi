@@ -1,0 +1,13 @@
+{
+  "probe": "CoreGraphics/CGAffineTransform/pebble_cove_drift",
+  "records": [
+    {
+      "key": "components",
+      "kind": "value",
+      "value": [-41.5, 140.0, -21.5, 732.0, 73.5, -1364.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b199fc25fb140f2f5a3bdc516d63f8385fa6f1fabf5e6031ec55347bf026bfb8"
+}

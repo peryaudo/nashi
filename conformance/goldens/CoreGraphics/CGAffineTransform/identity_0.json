@@ -1,0 +1,18 @@
+{
+  "probe": "CoreGraphics/CGAffineTransform/identity_0",
+  "records": [
+    {
+      "key": "components",
+      "kind": "value",
+      "value": [1.0, 0.0, 0.0, 1.0, 0.0, 0.0]
+    },
+    {
+      "key": "bits",
+      "kind": "value",
+      "value": ["3ff0000000000000", "0", "0", "3ff0000000000000", "0", "0"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2bde0846618836d11b3b6e82e47ec26a4c78c0fdf7e6769bdb37d5d85057d4ed"
+}

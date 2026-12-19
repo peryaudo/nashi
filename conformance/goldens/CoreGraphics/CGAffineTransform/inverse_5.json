@@ -1,0 +1,13 @@
+{
+  "probe": "CoreGraphics/CGAffineTransform/inverse_5",
+  "records": [
+    {
+      "key": "components",
+      "kind": "value",
+      "value": ["+Infinity", "NaN", "NaN", "+Infinity", "NaN", "NaN"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e11dc65beb444c08cf544b2eeda7a81743422139ba6b9767011820560a86eb66"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "CoreGraphics/CGAffineTransform/coding_shape_1",
+  "records": [
+    {
+      "key": "components",
+      "kind": "value",
+      "value": [1.0, 2.0, 3.0, 4.0, 5.0, 6.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "be94a300fef587bb696aa3301cf9c07770f9e7e6de0622e8ceb7d0556779324d"
+}

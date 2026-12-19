@@ -1,0 +1,13 @@
+{
+  "probe": "CoreGraphics/CGAffineTransform/components_rotation_mutation_0",
+  "records": [
+    {
+      "key": "components",
+      "kind": "value",
+      "value": [0.0, 0.0, 0.0, -1.047198, 0.0, 0.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "17d8d95c89f7b4f8970ba4239c5f021cf3c7b85bcab308de3fcbdcb44c8bb0e2"
+}

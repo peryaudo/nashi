@@ -1,0 +1,23 @@
+{
+  "probe": "CoreGraphics/CGAffineTransform/ivory_island_tide",
+  "records": [
+    {
+      "key": "result",
+      "kind": "value",
+      "value": [1.847759, -1.14805, -0.765367, -2.771639, 5.0, 11.0]
+    },
+    {
+      "key": "prepend",
+      "kind": "value",
+      "value": [1.847759, -1.14805, -0.765367, -2.771639, 5.0, 11.0]
+    },
+    {
+      "key": "append",
+      "kind": "value",
+      "value": [1.847759, 0.765367, 1.14805, -2.771639, 0.40988, 12.076092]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fd33315ff5f1841ec0153fcbee624df8179235a3ab819b7695cfabca27895b29"
+}

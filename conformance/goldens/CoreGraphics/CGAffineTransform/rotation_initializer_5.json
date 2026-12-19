@@ -1,0 +1,18 @@
+{
+  "probe": "CoreGraphics/CGAffineTransform/rotation_initializer_5",
+  "records": [
+    {
+      "key": "components",
+      "kind": "value",
+      "value": [-1.0, 0.0, 0.0, -1.0, 0.0, 0.0]
+    },
+    {
+      "key": "bits",
+      "kind": "value",
+      "value": ["bff0000000000000", "3ca1a62633145c07", "bca1a62633145c07", "bff0000000000000", "0", "0"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5041e1337d05598eb29a90fa767ddd2933f8a5fb3904db5c14b0755d12c93b70"
+}

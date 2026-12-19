@@ -1,0 +1,23 @@
+{
+  "probe": "CoreGraphics/CGAffineTransform/rotated_order_2",
+  "records": [
+    {
+      "key": "result",
+      "kind": "value",
+      "value": [0.866025, 0.5, -0.5, 0.866025, 0.0, 0.0]
+    },
+    {
+      "key": "prepend",
+      "kind": "value",
+      "value": [0.866025, 0.5, -0.5, 0.866025, 0.0, 0.0]
+    },
+    {
+      "key": "append",
+      "kind": "value",
+      "value": [0.866025, 0.5, -0.5, 0.866025, 0.0, 0.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "becd58c37983099baab4cc8aef937b3b7b41452ba6d79a4cfa964825932d4af3"
+}

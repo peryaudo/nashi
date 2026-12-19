@@ -1,0 +1,18 @@
+{
+  "probe": "CoreGraphics/CGAffineTransform/elm_bay_seagull",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "hashesEqual",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5acbb7b670db1cf94bfe61102b062e3fa17ac289222ec0c616bd1a4eb207fc7d"
+}

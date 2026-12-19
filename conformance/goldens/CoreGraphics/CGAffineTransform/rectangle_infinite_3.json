@@ -1,0 +1,28 @@
+{
+  "probe": "CoreGraphics/CGAffineTransform/rectangle_infinite_3",
+  "records": [
+    {
+      "key": "rectangle",
+      "kind": "value",
+      "value": [-8.988465674311579e+307, -8.988465674311579e+307, 1.7976931348623157e+308, 1.7976931348623157e+308]
+    },
+    {
+      "key": "null",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "infinite",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "empty",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e8006345100abe66469210b78e36e700cbe075634dbd708ba80b117fc4f1e47d"
+}

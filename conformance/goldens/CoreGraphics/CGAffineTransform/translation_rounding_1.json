@@ -1,0 +1,18 @@
+{
+  "probe": "CoreGraphics/CGAffineTransform/translation_rounding_1",
+  "records": [
+    {
+      "key": "components",
+      "kind": "value",
+      "value": [-1.0, -1.0, 1.0, 1.0, 0.0, 0.0]
+    },
+    {
+      "key": "bits",
+      "kind": "value",
+      "value": ["bff0000004000000", "bff0000004000000", "3ff0000002000000", "3ff0000002000000", "3c90000000000000", "3c90000000000000"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9f3a61fea86bae65e97c32f617383846df83dab35a5eb852ac98ea1c2c457ace"
+}

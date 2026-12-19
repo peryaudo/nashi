@@ -1,0 +1,18 @@
+{
+  "probe": "CoreGraphics/CGAffineTransform/marble_tower_swallow",
+  "records": [
+    {
+      "key": "components",
+      "kind": "value",
+      "value": [0.142857, 0.0, 0.0, 0.076923, 0.0, 0.0]
+    },
+    {
+      "key": "bits",
+      "kind": "value",
+      "value": ["3fc2492492492493", "8000000000000000", "8000000000000000", "3fb3b13b13b13b14", "0", "0"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "30c244ff4ac7ad87e57a6577da2d7b6824f5d55b3fe6bbdf9966814ce1459515"
+}

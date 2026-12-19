@@ -1,0 +1,13 @@
+{
+  "probe": "CoreGraphics/CGAffineTransform/garnet_seaside_waves",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "17b2359dc47eadac7b88075e8ddcfce7b54939e05f1c400917fb435492c08971"
+}

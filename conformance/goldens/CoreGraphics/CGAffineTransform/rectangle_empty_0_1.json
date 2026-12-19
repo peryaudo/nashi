@@ -1,0 +1,28 @@
+{
+  "probe": "CoreGraphics/CGAffineTransform/rectangle_empty_0_1",
+  "records": [
+    {
+      "key": "rectangle",
+      "kind": "value",
+      "value": [0.0, -0.707107, 3.535534, 3.535534]
+    },
+    {
+      "key": "null",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "infinite",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "empty",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "29a9fddcf9af126aa00d1b7571428e32ae85e09e73d61c845e61cddd71678591"
+}

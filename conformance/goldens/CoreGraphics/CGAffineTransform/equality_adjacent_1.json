@@ -1,0 +1,13 @@
+{
+  "probe": "CoreGraphics/CGAffineTransform/equality_adjacent_1",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3a25d8ab1620db93b74ecbb224926a8ef2d8774d525a79e25a3dcd9fad3ffeee"
+}

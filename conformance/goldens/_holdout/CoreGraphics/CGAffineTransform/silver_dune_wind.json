@@ -1,0 +1,13 @@
+{
+  "probe": "CoreGraphics/CGAffineTransform/silver_dune_wind",
+  "records": [
+    {
+      "key": "components",
+      "kind": "value",
+      "value": [-0.801144, 0.598472, -0.598472, -0.801144, 0.0, 0.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8762e75bb27a8cc8158750eda35800da3b6e49acf378c99ba6be5ec2c16f64e3"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "CoreGraphics/CGAffineTransform/inverse_rounding_1",
+  "records": [
+    {
+      "key": "components",
+      "kind": "value",
+      "value": [1.0, 1.0, 1.0, 1.0, 2.0, 3.0]
+    },
+    {
+      "key": "bits",
+      "kind": "value",
+      "value": ["3ff0000004000000", "3ff0000002000000", "3ff0000002000000", "3ff0000000000000", "4000000000000000", "4008000000000000"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c0f28baa41d48be0f3e2480d022c991a9bd9641207877eb5c8110786159bfc34"
+}

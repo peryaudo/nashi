@@ -1,0 +1,13 @@
+{
+  "probe": "CoreGraphics/CGAffineTransform/identity_point",
+  "records": [
+    {
+      "key": "point",
+      "kind": "value",
+      "value": [-7.0, 3.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e17b3b46b6846a1d95e7a8654d775e6fcd408dacc0dbb80ceaaa17bba1890585"
+}

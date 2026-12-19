@@ -1,0 +1,13 @@
+{
+  "probe": "CoreGraphics/CGAffineTransform/winter_garden_path",
+  "records": [
+    {
+      "key": "components",
+      "kind": "value",
+      "value": [0.92388, -0.382683, 0.382683, 0.92388, 0.0, 0.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8713ec8379a5f4ec55cb1d762b3ab314fd2d376a3a91f06f2ee01649c1bce335"
+}

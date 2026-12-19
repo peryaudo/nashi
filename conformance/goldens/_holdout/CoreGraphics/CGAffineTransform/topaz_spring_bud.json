@@ -1,0 +1,13 @@
+{
+  "probe": "CoreGraphics/CGAffineTransform/topaz_spring_bud",
+  "records": [
+    {
+      "key": "identity",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "581d69167c0eb25138908f4cfcfacccd013b21d927796bbdbc8af314edb993c3"
+}

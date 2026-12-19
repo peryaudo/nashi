@@ -1,0 +1,13 @@
+{
+  "probe": "CoreGraphics/CGAffineTransform/component_decomposition_3",
+  "records": [
+    {
+      "key": "components",
+      "kind": "value",
+      "value": [1.0, 1.0, 0.0, 0.523599, 0.0, 0.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2f82466b68bbbe3a1c92ee38331be2eae6d79dd6ec2cb54251826b102b9dd7b7"
+}

@@ -1,0 +1,23 @@
+{
+  "probe": "CoreGraphics/CGAffineTransform/scaled_order_1",
+  "records": [
+    {
+      "key": "result",
+      "kind": "value",
+      "value": [6.0, 0.0, 0.0, 21.0, 5.0, 11.0]
+    },
+    {
+      "key": "prepend",
+      "kind": "value",
+      "value": [6.0, 0.0, 0.0, 21.0, 5.0, 11.0]
+    },
+    {
+      "key": "append",
+      "kind": "value",
+      "value": [6.0, 0.0, 0.0, 21.0, 15.0, -77.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "251395b7bae423e81ba44954caf549b761fc1ab9fedb7646efa9a2ddce2d569a"
+}

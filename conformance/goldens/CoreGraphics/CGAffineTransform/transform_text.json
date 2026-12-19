@@ -1,0 +1,18 @@
+{
+  "probe": "CoreGraphics/CGAffineTransform/transform_text",
+  "records": [
+    {
+      "key": "description",
+      "kind": "value",
+      "value": "CGAffineTransform(a: 2.0, b: 3.0, c: -4.0, d: 5.0, tx: 7.0, ty: -11.0)"
+    },
+    {
+      "key": "interpolation",
+      "kind": "value",
+      "value": "CGAffineTransform(a: 2.0, b: 3.0, c: -4.0, d: 5.0, tx: 7.0, ty: -11.0)"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ba0a24e597272b68d2406a84f17c857328ecc4b147bb5cb7d8fbb4171e7932e1"
+}

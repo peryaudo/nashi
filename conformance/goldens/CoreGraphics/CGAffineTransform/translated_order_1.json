@@ -1,0 +1,23 @@
+{
+  "probe": "CoreGraphics/CGAffineTransform/translated_order_1",
+  "records": [
+    {
+      "key": "result",
+      "kind": "value",
+      "value": [2.0, 0.0, 0.0, -3.0, 11.0, 32.0]
+    },
+    {
+      "key": "prepend",
+      "kind": "value",
+      "value": [2.0, 0.0, 0.0, -3.0, 11.0, 32.0]
+    },
+    {
+      "key": "append",
+      "kind": "value",
+      "value": [2.0, 0.0, 0.0, -3.0, 8.0, 4.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "23c51436337a97eeda888605a22b3df8744c71926cebbb0414b27b850558d85f"
+}

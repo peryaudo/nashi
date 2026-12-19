@@ -1,0 +1,13 @@
+{
+  "probe": "CoreGraphics/CGAffineTransform/walnut_ridge_haze",
+  "records": [
+    {
+      "key": "point",
+      "kind": "value",
+      "value": [-9.899495, 2.828427]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "676f285d742e627c8a73394b21fe6d1eb19cbd3fae0688bfb34bdab1df15b599"
+}

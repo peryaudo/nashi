@@ -1,0 +1,23 @@
+{
+  "probe": "CoreGraphics/CGAffineTransform/transform_layout",
+  "records": [
+    {
+      "key": "size",
+      "kind": "value",
+      "value": 48
+    },
+    {
+      "key": "stride",
+      "kind": "value",
+      "value": 48
+    },
+    {
+      "key": "alignment",
+      "kind": "value",
+      "value": 8
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e821f09e31ccbff874644a6bc6607fc4929f4f810400c5b873664fe60f87b939"
+}

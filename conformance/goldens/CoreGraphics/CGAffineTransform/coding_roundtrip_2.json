@@ -1,0 +1,18 @@
+{
+  "probe": "CoreGraphics/CGAffineTransform/coding_roundtrip_2",
+  "records": [
+    {
+      "key": "json",
+      "kind": "value",
+      "value": "[0.25,-0.5,0.125,2,3,-4]"
+    },
+    {
+      "key": "decoded",
+      "kind": "value",
+      "value": [0.25, -0.5, 0.125, 2.0, 3.0, -4.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f2f5478d3a3b17ebd241328cad64357e8152a58f81c4fa557f2b7f43f15e04d4"
+}

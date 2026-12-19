@@ -1,0 +1,28 @@
+{
+  "probe": "CoreGraphics/CGAffineTransform/ochre_hedge_berry",
+  "records": [
+    {
+      "key": "rectangle",
+      "kind": "value",
+      "value": [10.0, -5.0, 4.0, 5.0]
+    },
+    {
+      "key": "null",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "infinite",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "empty",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "045db237e2768b3296cf96a04b0e23df9a7c8af8d9e85de6473ab8e92611da55"
+}

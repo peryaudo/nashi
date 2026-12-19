@@ -1,0 +1,28 @@
+{
+  "probe": "CoreGraphics/CGAffineTransform/rectangle_negative_3",
+  "records": [
+    {
+      "key": "rectangle",
+      "kind": "value",
+      "value": [0.707107, -7.071068, 6.363961, 6.363961]
+    },
+    {
+      "key": "null",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "infinite",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "empty",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f75974849b4e0141ebcbf4e4113342a292dcecfca65c4b24da411e0656509857"
+}

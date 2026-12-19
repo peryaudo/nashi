@@ -1,0 +1,18 @@
+{
+  "probe": "CoreGraphics/CGAffineTransform/decomposition_8",
+  "records": [
+    {
+      "key": "components",
+      "kind": "value",
+      "value": [-1.0, 1.0, 0.0, -3.141593, 0.0, 0.0]
+    },
+    {
+      "key": "recomposedEquals",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d2b12ac63a3006c2db4c6674e51d77243ae5c1f35734e7e7fabd3488563f2543"
+}

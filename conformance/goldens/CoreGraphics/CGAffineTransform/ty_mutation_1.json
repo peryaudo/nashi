@@ -1,0 +1,13 @@
+{
+  "probe": "CoreGraphics/CGAffineTransform/ty_mutation_1",
+  "records": [
+    {
+      "key": "components",
+      "kind": "value",
+      "value": [2.0, 3.0, -4.0, 5.0, 7.0, 0.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "87f192784cbce443a252b63e6d88e8005e26805dbac1b664fa2f1386594fff8f"
+}

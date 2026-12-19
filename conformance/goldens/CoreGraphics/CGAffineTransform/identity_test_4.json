@@ -1,0 +1,13 @@
+{
+  "probe": "CoreGraphics/CGAffineTransform/identity_test_4",
+  "records": [
+    {
+      "key": "identity",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fd622b9b8c8b1c6031def33cde9ec205507d7e02744026525c2abc9948024d7c"
+}

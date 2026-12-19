@@ -1,0 +1,18 @@
+{
+  "probe": "CoreGraphics/CGAffineTransform/beech_fen_lotus",
+  "records": [
+    {
+      "key": "json",
+      "kind": "value",
+      "value": "[4,-7,3,-2,11,-9]"
+    },
+    {
+      "key": "decoded",
+      "kind": "value",
+      "value": [4.0, -7.0, 3.0, -2.0, 11.0, -9.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5115344f557cc2ce27e14c7b39ce1abb15b9c7a29f6ad40e5ec176e88f73f0b2"
+}

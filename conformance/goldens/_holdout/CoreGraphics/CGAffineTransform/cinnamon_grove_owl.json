@@ -1,0 +1,28 @@
+{
+  "probe": "CoreGraphics/CGAffineTransform/cinnamon_grove_owl",
+  "records": [
+    {
+      "key": "rectangle",
+      "kind": "value",
+      "value": [-5.0, -10.0, 19.0, 7.0]
+    },
+    {
+      "key": "null",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "infinite",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "empty",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "08419c8768c658aa1f45671ee92c094291d395aad798806b6d8c2cd62fecd131"
+}

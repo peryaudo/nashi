@@ -1,0 +1,28 @@
+{
+  "probe": "CoreGraphics/CGAffineTransform/limestone_cavern_echo",
+  "records": [
+    {
+      "key": "rectangle",
+      "kind": "value",
+      "value": [2.0, -10.0, 4.0, 7.0]
+    },
+    {
+      "key": "null",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "infinite",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "empty",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "33b24f69e35d5fba83b39e9e847e511eaa6c31f7ec1b64efc0983c626198954a"
+}

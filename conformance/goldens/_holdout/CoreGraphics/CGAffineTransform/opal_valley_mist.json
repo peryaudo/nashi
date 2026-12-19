@@ -1,0 +1,23 @@
+{
+  "probe": "CoreGraphics/CGAffineTransform/opal_valley_mist",
+  "records": [
+    {
+      "key": "result",
+      "kind": "value",
+      "value": [-2.828427, -2.828427, -0.353553, 0.353553, 0.0, 0.0]
+    },
+    {
+      "key": "prepend",
+      "kind": "value",
+      "value": [-2.828427, -2.828427, -0.353553, 0.353553, 0.0, 0.0]
+    },
+    {
+      "key": "append",
+      "kind": "value",
+      "value": [-2.828427, 0.353553, 2.828427, 0.353553, 0.0, 0.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5a3a4f16782996a5004ef7beb0a944563dd55c2815edddfa859e96625e47be3d"
+}

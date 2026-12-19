@@ -1,0 +1,13 @@
+{
+  "probe": "CoreGraphics/CGAffineTransform/tx_mutation_2",
+  "records": [
+    {
+      "key": "components",
+      "kind": "value",
+      "value": [2.0, 3.0, -4.0, 5.0, 9.0, -11.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "808def9fe0230bd173ea01c4afc1058b8f50e0e27307d867ec30d9a1164c9095"
+}

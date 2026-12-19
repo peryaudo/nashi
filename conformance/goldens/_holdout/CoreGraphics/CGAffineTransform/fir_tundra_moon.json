@@ -1,0 +1,13 @@
+{
+  "probe": "CoreGraphics/CGAffineTransform/fir_tundra_moon",
+  "records": [
+    {
+      "key": "identity",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4432a977c0e5d832ea1768df82ea4b3198a1b7561d02eef775ed270fd22b0733"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "CoreGraphics/CGAffineTransform/cypress_shore_sand",
+  "records": [
+    {
+      "key": "size",
+      "kind": "value",
+      "value": [2.0, 5.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e47da1a1180faadc89d198f97ccb2902c7c48e06890bb3d23109b4e1d5b37deb"
+}

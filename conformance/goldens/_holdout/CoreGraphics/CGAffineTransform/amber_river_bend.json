@@ -1,0 +1,13 @@
+{
+  "probe": "CoreGraphics/CGAffineTransform/amber_river_bend",
+  "records": [
+    {
+      "key": "components",
+      "kind": "value",
+      "value": [0.5, 0.866025, -0.866025, 0.5, 0.0, 0.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "69cc010bbeb69a93c642da8a18d686ae7d3f489ace4ff0225e5a645181786dc4"
+}

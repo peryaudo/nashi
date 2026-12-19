@@ -1,0 +1,13 @@
+{
+  "probe": "CoreGraphics/CGAffineTransform/point_application_3",
+  "records": [
+    {
+      "key": "point",
+      "kind": "value",
+      "value": ["+Infinity", 10.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "037994c46c2fad438223cdd929bb25354900b9ba257294bb3106c960fc6b3376"
+}

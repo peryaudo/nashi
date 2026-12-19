@@ -1,0 +1,13 @@
+{
+  "probe": "CoreGraphics/CGAffineTransform/lilac_slope_thunder",
+  "records": [
+    {
+      "key": "size",
+      "kind": "value",
+      "value": [-8.0, -3.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "57fffa5d5686e99398dc80437dd1b855af2b733d342c348168c14b0bfab0f859"
+}

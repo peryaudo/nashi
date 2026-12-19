@@ -1,0 +1,18 @@
+{
+  "probe": "CoreGraphics/CGAffineTransform/equality_hash_1",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "hashesEqual",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fbf9e743ad3960132ac5938d2b40750c923b517425c407f87609fa1e7fd59788"
+}

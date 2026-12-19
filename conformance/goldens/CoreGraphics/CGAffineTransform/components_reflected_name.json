@@ -1,0 +1,13 @@
+{
+  "probe": "CoreGraphics/CGAffineTransform/components_reflected_name",
+  "records": [
+    {
+      "key": "name",
+      "kind": "value",
+      "value": "__C.CGAffineTransformComponents"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c7aea877aaa664bc35472fc7e98a66380284f9912d839f4a1e9b18bf78d1f179"
+}

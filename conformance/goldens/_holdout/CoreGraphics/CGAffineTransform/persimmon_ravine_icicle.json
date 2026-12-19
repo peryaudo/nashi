@@ -1,0 +1,13 @@
+{
+  "probe": "CoreGraphics/CGAffineTransform/persimmon_ravine_icicle",
+  "records": [
+    {
+      "key": "components",
+      "kind": "value",
+      "value": [1.0, 1.0, 0.0, 0.0, -7.0, 3.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e2e0ceb09273de423f1686889ac0a7d47b1b8caf4f4a598eba6f78c82dc73a78"
+}

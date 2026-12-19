@@ -1,0 +1,18 @@
+{
+  "probe": "CoreGraphics/CGAffineTransform/teak_marsh_heron",
+  "records": [
+    {
+      "key": "components",
+      "kind": "value",
+      "value": [-2.54951, 2.353394, 0.416667, 0.982794, 0.0, 0.0]
+    },
+    {
+      "key": "recomposedEquals",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b78d1cba45a7d4665d76a171807b9ada67f061b101a5bc72745bde08bf871f76"
+}

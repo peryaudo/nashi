@@ -1,0 +1,13 @@
+{
+  "probe": "CoreGraphics/CGAffineTransform/jade_wetland_crane",
+  "records": [
+    {
+      "key": "components",
+      "kind": "value",
+      "value": [0.0, 0.0, 1.25, 0.0, 0.0, 0.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a42fb6eaad73cfd406b30599798973409c25be190c849aef7060c31b0d2d7aea"
+}

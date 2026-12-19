@@ -1,0 +1,23 @@
+{
+  "probe": "CoreGraphics/CGAffineTransform/plum_forest_dew",
+  "records": [
+    {
+      "key": "result",
+      "kind": "value",
+      "value": [0.707107, 0.707107, -0.707107, 0.707107, -4.949747, -2.12132]
+    },
+    {
+      "key": "prepend",
+      "kind": "value",
+      "value": [0.707107, 0.707107, -0.707107, 0.707107, -4.949747, -2.12132]
+    },
+    {
+      "key": "append",
+      "kind": "value",
+      "value": [0.707107, 0.707107, -0.707107, 0.707107, -5.0, 2.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8b3a19604d8cd7358beee171977ae13d5730981f7d436d5c0e27beb7b14dc297"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "CoreGraphics/CGAffineTransform/decomposition_15",
+  "records": [
+    {
+      "key": "components",
+      "kind": "value",
+      "value": ["NaN", "NaN", 0.0, "NaN", 0.0, 0.0]
+    },
+    {
+      "key": "recomposedEquals",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ac4e3ba89d9780f61eef0ae1cbd00c3188143abe8312adddfd6a2cf80c955b85"
+}

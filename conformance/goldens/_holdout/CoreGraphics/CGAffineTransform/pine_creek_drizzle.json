@@ -1,0 +1,13 @@
+{
+  "probe": "CoreGraphics/CGAffineTransform/pine_creek_drizzle",
+  "records": [
+    {
+      "key": "components",
+      "kind": "value",
+      "value": [-5.0, 8.0, 0.0, 0.0, 0.0, 0.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2a7ba89e0cb67e2f20d9a17206d0522311f46a6ab8254b76b21930c8166a7985"
+}

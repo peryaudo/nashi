@@ -1,0 +1,13 @@
+{
+  "probe": "CoreGraphics/CGAffineTransform/mango_vine_sun",
+  "records": [
+    {
+      "key": "point",
+      "kind": "value",
+      "value": [-35.0, 14.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e7d5dda4779479dac33e8ce13770f18a8495c01cfac95e6b20ca6c191e634382"
+}

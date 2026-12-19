@@ -1,0 +1,28 @@
+{
+  "probe": "CoreGraphics/CGAffineTransform/platinum_fjord_glacier",
+  "records": [
+    {
+      "key": "labels",
+      "kind": "value",
+      "value": ["a", "b", "c", "d", "tx", "ty"]
+    },
+    {
+      "key": "style",
+      "kind": "value",
+      "value": "Optional(Swift.Mirror.DisplayStyle.struct)"
+    },
+    {
+      "key": "subjectMatches",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "typesMatch",
+      "kind": "value",
+      "value": [true, true, true, true, true, true]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d6c66e2c52764120bf7e88d88adf70219b140fa3e6b0d58bb267d714764393e1"
+}

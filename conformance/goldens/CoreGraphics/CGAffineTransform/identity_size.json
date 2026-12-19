@@ -1,0 +1,13 @@
+{
+  "probe": "CoreGraphics/CGAffineTransform/identity_size",
+  "records": [
+    {
+      "key": "size",
+      "kind": "value",
+      "value": [0.0, -4.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5df25b9605489230beab0e85f1773c09bc88bfaea4168e1c77ae85f814894cff"
+}

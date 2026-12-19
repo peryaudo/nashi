@@ -1,0 +1,13 @@
+{
+  "probe": "CoreGraphics/CGAffineTransform/concatenation_4",
+  "records": [
+    {
+      "key": "components",
+      "kind": "value",
+      "value": [20.75, -70.0, 10.75, -366.0, -36.75, 682.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4600c43cf1df36ef6ecdae2703a7728f67f34e4b84bebd56539666e585e2582f"
+}

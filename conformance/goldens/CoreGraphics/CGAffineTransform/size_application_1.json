@@ -1,0 +1,13 @@
+{
+  "probe": "CoreGraphics/CGAffineTransform/size_application_1",
+  "records": [
+    {
+      "key": "size",
+      "kind": "value",
+      "value": [2.0, 5.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3a270dc8482548d92b1564e86774c6f7991b1348e5d2909c95f4936daaadf87a"
+}

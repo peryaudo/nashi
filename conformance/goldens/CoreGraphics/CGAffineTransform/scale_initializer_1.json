@@ -1,0 +1,18 @@
+{
+  "probe": "CoreGraphics/CGAffineTransform/scale_initializer_1",
+  "records": [
+    {
+      "key": "components",
+      "kind": "value",
+      "value": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
+    },
+    {
+      "key": "bits",
+      "kind": "value",
+      "value": ["0", "0", "0", "8000000000000000", "0", "0"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fc8a78291c8de736e04025bfb48c58747686ae0fadfe4811005014436c631d49"
+}

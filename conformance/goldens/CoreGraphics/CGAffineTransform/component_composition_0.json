@@ -1,0 +1,13 @@
+{
+  "probe": "CoreGraphics/CGAffineTransform/component_composition_0",
+  "records": [
+    {
+      "key": "matrix",
+      "kind": "value",
+      "value": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "320a3e2f53b70ff224984c8d35b53677ff4c8f5006b21d1d4f880c4fec2ae219"
+}

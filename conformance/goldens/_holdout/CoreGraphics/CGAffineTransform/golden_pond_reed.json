@@ -1,0 +1,13 @@
+{
+  "probe": "CoreGraphics/CGAffineTransform/golden_pond_reed",
+  "records": [
+    {
+      "key": "components",
+      "kind": "value",
+      "value": [3.0, 0.0, 0.0, 0.0, 0.0, 0.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "019979a6dbafe7bcfcc89b1b8647784f27c8df4953902c6d5f42f6d083347a24"
+}

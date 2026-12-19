@@ -1,0 +1,28 @@
+{
+  "probe": "CoreGraphics/CGAffineTransform/rectangle_nan_transform",
+  "records": [
+    {
+      "key": "rectangle",
+      "kind": "value",
+      "value": ["NaN", -3.0, "NaN", 5.0]
+    },
+    {
+      "key": "null",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "infinite",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "empty",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "470752efa18ed3b1b7873f4c3f02bb71cbabf269f83581e7fcb24b93ff27d26e"
+}

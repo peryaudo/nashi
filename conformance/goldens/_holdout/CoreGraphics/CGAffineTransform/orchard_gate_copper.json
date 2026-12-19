@@ -1,0 +1,13 @@
+{
+  "probe": "CoreGraphics/CGAffineTransform/orchard_gate_copper",
+  "records": [
+    {
+      "key": "components",
+      "kind": "value",
+      "value": [-3.0, 7.0, 5.0, -2.0, 13.0, 9.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0feb1fe3e89636f60f89d47203fcefa2a89e23c2bd963bf649cfb2179e536a6b"
+}

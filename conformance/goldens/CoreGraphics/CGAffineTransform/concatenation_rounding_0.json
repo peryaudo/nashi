@@ -1,0 +1,18 @@
+{
+  "probe": "CoreGraphics/CGAffineTransform/concatenation_rounding_0",
+  "records": [
+    {
+      "key": "components",
+      "kind": "value",
+      "value": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
+    },
+    {
+      "key": "bits",
+      "kind": "value",
+      "value": ["3c90000000000000", "3c90000000000000", "3c90000000000000", "3c90000000000000", "3c90000000000000", "3c90000000000000"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b5883204117d2d431dcc6c700cc405c6923cc1d395fb135de3219c52406ea553"
+}

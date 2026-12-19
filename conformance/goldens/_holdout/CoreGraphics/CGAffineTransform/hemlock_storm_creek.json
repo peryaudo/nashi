@@ -1,0 +1,18 @@
+{
+  "probe": "CoreGraphics/CGAffineTransform/hemlock_storm_creek",
+  "records": [
+    {
+      "key": "components",
+      "kind": "value",
+      "value": [0.241379, 0.068966, -0.137931, 0.103448, 2.862069, 0.103448]
+    },
+    {
+      "key": "bits",
+      "kind": "value",
+      "value": ["3fcee58469ee5846", "3fb1a7b9611a7b96", "bfc1a7b9611a7b96", "3fba7b9611a7b961", "4006e58469ee5846", "3fba7b9611a7b95e"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "725354d05517692dff19d8ac47528ccfc59447727c6b135b5b8c6c1c8b0d316c"
+}

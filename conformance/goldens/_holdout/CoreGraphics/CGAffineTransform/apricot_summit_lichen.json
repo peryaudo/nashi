@@ -1,0 +1,28 @@
+{
+  "probe": "CoreGraphics/CGAffineTransform/apricot_summit_lichen",
+  "records": [
+    {
+      "key": "rectangle",
+      "kind": "value",
+      "value": [-9.0, 4.0, 8.0, 3.0]
+    },
+    {
+      "key": "null",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "infinite",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "empty",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f98400b21cb21461f607f9b226a2a7673b940de6af3ad296b8ac23ee584c8e65"
+}

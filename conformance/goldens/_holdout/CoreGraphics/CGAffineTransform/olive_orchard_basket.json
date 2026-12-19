@@ -1,0 +1,13 @@
+{
+  "probe": "CoreGraphics/CGAffineTransform/olive_orchard_basket",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "91b5e85368f8a364ca1e28072a53a8e204789bca15bc856dc99114377175fe8e"
+}

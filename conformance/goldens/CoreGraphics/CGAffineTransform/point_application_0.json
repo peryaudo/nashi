@@ -1,0 +1,13 @@
+{
+  "probe": "CoreGraphics/CGAffineTransform/point_application_0",
+  "records": [
+    {
+      "key": "point",
+      "kind": "value",
+      "value": [23.0, -20.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "515a17d95694480c58354b92691d47fce0a1b6c154d40ddeaf188c4138c3dae2"
+}

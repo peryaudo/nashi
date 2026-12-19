@@ -1,0 +1,18 @@
+{
+  "probe": "CoreGraphics/CGAffineTransform/translation_initializer_2",
+  "records": [
+    {
+      "key": "components",
+      "kind": "value",
+      "value": [1.0, 0.0, 0.0, 1.0, 0.0, 0.0]
+    },
+    {
+      "key": "bits",
+      "kind": "value",
+      "value": ["3ff0000000000000", "0", "0", "3ff0000000000000", "8000000000000000", "0"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "af5872fd91c89e1dbc23084b5b8cc84bb578653da43e4529051b80438c7d68b1"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "CoreGraphics/CGAffineTransform/willow_bridge_fog",
+  "records": [
+    {
+      "key": "components",
+      "kind": "value",
+      "value": [1.0, 0.0, 0.0, 1.0, -7.0, 2.0]
+    },
+    {
+      "key": "bits",
+      "kind": "value",
+      "value": ["3ff0000000000000", "0", "0", "3ff0000000000000", "c01c000000000000", "4000000000000000"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "72b2bd7405c46979b37543383383e01db50d56674605c0ef4ea0dcf87dc6e74e"
+}

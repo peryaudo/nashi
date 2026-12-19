@@ -1,0 +1,18 @@
+{
+  "probe": "CoreGraphics/CGAffineTransform/poppy_boulder_lark",
+  "records": [
+    {
+      "key": "components",
+      "kind": "value",
+      "value": [-4.0, 2.0, 0.0, 0.0, 0.0, 0.0]
+    },
+    {
+      "key": "recomposedEquals",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "45ccf7605ce4674200df81853e871a5931d44941a6114d2ac1f0af31c8417c08"
+}

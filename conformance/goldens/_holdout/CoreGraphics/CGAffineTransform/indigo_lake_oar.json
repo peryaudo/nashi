@@ -1,0 +1,13 @@
+{
+  "probe": "CoreGraphics/CGAffineTransform/indigo_lake_oar",
+  "records": [
+    {
+      "key": "size",
+      "kind": "value",
+      "value": [6.0, -20.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bae61bffd994c0d18b21df1208764da6f8c5414ad2e2864edafa5cdb3bd853c8"
+}

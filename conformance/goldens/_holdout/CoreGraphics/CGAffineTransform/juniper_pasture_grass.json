@@ -1,0 +1,28 @@
+{
+  "probe": "CoreGraphics/CGAffineTransform/juniper_pasture_grass",
+  "records": [
+    {
+      "key": "rectangle",
+      "kind": "value",
+      "value": [8.0, -4.0, 16.0, 10.0]
+    },
+    {
+      "key": "null",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "infinite",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "empty",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "831e9f94a275707adad178d53e58bdbcdedf2a29012a65035eb586da1c713ce3"
+}

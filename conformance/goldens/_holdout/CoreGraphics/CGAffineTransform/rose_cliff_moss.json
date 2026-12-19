@@ -1,0 +1,13 @@
+{
+  "probe": "CoreGraphics/CGAffineTransform/rose_cliff_moss",
+  "records": [
+    {
+      "key": "components",
+      "kind": "value",
+      "value": [2.0, -3.0, 4.0, -6.0, -7.0, 9.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3c64b7c1968f52ce3e32424694fca8e1b70bfe5905325085a27aa49779746846"
+}

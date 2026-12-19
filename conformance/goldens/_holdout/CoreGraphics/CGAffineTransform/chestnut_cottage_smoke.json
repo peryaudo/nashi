@@ -1,0 +1,28 @@
+{
+  "probe": "CoreGraphics/CGAffineTransform/chestnut_cottage_smoke",
+  "records": [
+    {
+      "key": "rectangle",
+      "kind": "value",
+      "value": ["+Infinity", "+Infinity", 0.0, 0.0]
+    },
+    {
+      "key": "null",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "infinite",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "empty",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "10552a86bfad5f5a3c6523a10ff4221613b2fda4c2eefbd23c4c9e5ec68b8f73"
+}

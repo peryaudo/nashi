@@ -1,0 +1,13 @@
+{
+  "probe": "CoreGraphics/CGAffineTransform/hazel_bog_blossom",
+  "records": [
+    {
+      "key": "size",
+      "kind": "value",
+      "value": [-36.0, 23.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "42030332fb94d003f2168e45d5f71ad1633ab4495607373747b4110585147d6c"
+}

@@ -1,0 +1,28 @@
+{
+  "probe": "CoreGraphics/CGAffineTransform/acacia_desert_sunset",
+  "records": [
+    {
+      "key": "rectangle",
+      "kind": "value",
+      "value": [-8.0, 17.0, 0.0, 5.0]
+    },
+    {
+      "key": "null",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "infinite",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "empty",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4cc517c6a7b7a30833ad2cf39cf2256d92bdcd6d03f12448a8ea30f5ac68cd69"
+}

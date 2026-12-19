@@ -1,0 +1,23 @@
+{
+  "probe": "CoreGraphics/CGAffineTransform/coding_custom_decode",
+  "records": [
+    {
+      "key": "components",
+      "kind": "value",
+      "value": [1.25, -2.5, 3.75, -4.5, 5.25, -6.5]
+    },
+    {
+      "key": "threw",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "calls",
+      "kind": "value",
+      "value": ["unkeyed", "element.generic CGFloat", "single", "single.primitive Double", "element.generic CGFloat", "single", "single.primitive Double", "element.generic CGFloat", "single", "single.primitive Double", "element.generic CGFloat", "single", "single.primitive Double", "element.generic CGFloat", "single", "single.primitive Double", "element.generic CGFloat", "single", "single.primitive Double"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "301d04eeac1d112e3f747c0d4eee83d4a147a0716112c50b7943d65c46db669c"
+}

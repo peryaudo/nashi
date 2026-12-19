@@ -1,0 +1,13 @@
+{
+  "probe": "CoreGraphics/CGAffineTransform/unlabeled_initializer_2",
+  "records": [
+    {
+      "key": "components",
+      "kind": "value",
+      "value": [-1.0, 0.5, 0.25, -2.0, 3.0, 4.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "77c8ba43a551492251b93c271a881709d8e6890bd7fce38e786ba843732545b5"
+}

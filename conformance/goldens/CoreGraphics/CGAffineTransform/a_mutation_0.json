@@ -1,0 +1,13 @@
+{
+  "probe": "CoreGraphics/CGAffineTransform/a_mutation_0",
+  "records": [
+    {
+      "key": "components",
+      "kind": "value",
+      "value": [-3.5, 3.0, -4.0, 5.0, 7.0, -11.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a12c08e7cd9551926a0e052d17157d9983ad68b4abfb56ae14808d564e8ff697"
+}
