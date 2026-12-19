@@ -4,7 +4,7 @@
 Spec memo for stroking in a bitmap `CGContext` (PROMPT.md §7.6 step 2, a baseline area: nothing
 under `Sources/`). Documentation statements are own-words summaries of the cited pages.
 
-State of this memo (2026-12-18): the public oracle goldens record U1–U41 below. U42 awaits an oracle answer.
+State of this memo (2026-12-18): the public oracle goldens record U1–U42 below. U43 awaits an oracle answer.
 Facts cited as `CoreGraphics/BitmapContext` U*n* are oracle answers recorded in
 [that memo](BitmapContext.md) with their goldens.
 
@@ -108,7 +108,9 @@ Painting
   then empties the path. [path]
 - D13. `stroke(_:)` strokes the outline of a rectangle in user space; `stroke(_:width:)` does so with
   the given width, leaves the width of the state as it was, and takes every other attribute from the
-  state. Both empty the current path for ordinary rectangles. Null is an exception (U21). [rect]
+  state. [rect] documents clearing the current path for both. U21 records the behavior
+  of `stroke(_:)`, including the null exception. U43 tests path clearing separately
+  for `stroke(_:width:)`.
 - D14. `strokeEllipse(in:)` strokes the ellipse inscribed in the rectangle and empties the current
   path for ordinary rectangles. Null is an exception (U21). [ell]
 - D15. `strokeLineSegments(between:)` begins a new path, adds one separate segment for each pair of
@@ -240,7 +242,8 @@ Degenerate paths
   All return normally and empty the earlier path (`u20_segments_five`,
   `u20_segments_four`, `u20_segments_three`, `u20_segments_one`,
   `u20_segments_none`).
-- U21. Negative-width and -height rectangles and ellipses match
+- U21. With `stroke(_:)` and `strokeEllipse(in:)`, negative-width and
+  -height rectangles and ellipses match
   standardized controls. Flat outlines paint the sampled middle
   but not beyond the ends. Point outlines paint nothing. All empty
   the path except null rectangles, which paint nothing and leave
@@ -333,17 +336,24 @@ Drawing modes and enumerations
   (`u41_values_cglinecap`, `u41_values_cglinejoin`,
   `u41_values_cgpathdrawingmode`).
 
-- U42 (awaiting oracle). Do both direct rectangle stroke overloads honor the join and
-  miter limit at all four corners, including the lower-right starting corner (U31)?
-  Each overload has four probes with a 40-point stroke: miter at limit 10, round,
-  bevel, and miter at limit 1. The explicit-width overload has state width 8. For
-  each corner, in lower-left, lower-right, upper-right and upper-left coordinates,
-  a separate record gives outward diagonal samples at offsets (17,17), (12,12),
-  (7,7) and (24,24). By D6 the first distinguishes miter from round and bevel,
-  the second distinguishes round from bevel, the third lies inside all three
-  joins, and the fourth is outside all three. D7 predicts that the low limit
-  gives the bevel samples. The `u42_rect_state_*` and `u42_rect_explicit_*`
-  probes test these predictions independently at each corner.
+- U42. Both direct rectangle stroke overloads honor joins and miter limits at all
+  four corners, including the lower-right starting corner (U31). At stroke width
+  40, miter with limit 10 paints outward diagonal offsets (17,17), (12,12) and
+  (7,7). Round paints the last two, bevel and miter with limit 1 paint only
+  (7,7). All leave offset (24,24) clear. The results agree at every corner
+  for both overloads, with state width 8 for the explicit-width overload
+  (`u42_rect_state_*`, `u42_rect_explicit_*`).
+- U43 (awaiting oracle). For `stroke(_:width:)`, does the earlier path survive
+  any of the rectangle or width boundary cases? Separate probes use an existing
+  rectangular path away from the stroke target and state width 24. The explicit
+  width is 16 for ordinary, null, negative-size, flat vertical, flat horizontal
+  and point rectangles. The ordinary rectangle is also tested with explicit
+  widths 0 and -16. Each records `isPathEmpty` immediately after the call, samples
+  the earlier path's edge and the target outline, and includes clear-background
+  controls. For ordinary rectangles the samples 4 and 10 points inside the
+  left edge distinguish width 16 from width 24. These probes distinguish path
+  clearing from preservation and painting the target from painting the earlier
+  path (`u43_rect_explicit_*`). See U21 for the overload without a width.
 
 ## Not probed
 
@@ -359,7 +369,7 @@ The inputs named below would settle the remaining questions.
 ## Probe coverage
 
 The compile probes match every `compileProbe` entry in `api-docs/CoreGraphics.json`.
-Public behavior probes use the `uNN_` prefix corresponding to U1–U42 above:
+Public behavior probes use the `uNN_` prefix corresponding to U1–U43 above:
 
 | Items | Public observations |
 |---|---|
@@ -371,5 +381,6 @@ Public behavior probes use the `uNN_` prefix corresponding to U1–U42 above:
 | U32–U38 | Late CTM changes, nonuniform scaling, miter under scaling, rotation, mirroring, singular CTM and rect/path clips with butt, round and square caps and sampled gaps. |
 | U39–U41 | Open fill-and-stroke, nested outlines in all five modes with separate fill/stroke references, and the enum raw values, round trips and unnamed input checks. |
 | U42 | Four corners of direct rectangles with both stroke overloads, three joins and a low miter limit. |
+| U43 | Explicit-width rectangle path clearing and painting for ordinary, null, negative-size, flat and point rectangles, plus zero and negative explicit widths. |
 
 The holdout set samples cap and join extents, dash phases, direct rectangular and elliptical outlines, and nested outlines in the drawing modes with other inputs. Its individual files are under `conformance/holdout/`.
