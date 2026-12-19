@@ -146,12 +146,25 @@ internal struct DurationText {
     }
 
     private func spellOutNumbers(in parts: inout [String], amounts: [DurationAmount]) {
-        let rules = AppleICULocaleData.spelloutRules(locale: locale.identifier)
+        // The spell-out locale has its own script fallback, independent of
+        // the locale used for unit labels and decimal symbols.
+        let languageScript = localeBase.split(whereSeparator: { $0 == "_" || $0 == "-" })
+            .prefix(2).joined(separator: "_")
+        let ruleLocale: String
+        switch languageScript {
+        case "az_Cyrl", "bs_Cyrl", "ff_Adlm", "ms_Arab", "pa_Arab":
+            return
+        case "hi_Latn", "pa_Aran", "ur_Arab":
+            ruleLocale = "en"
+        default:
+            ruleLocale = locale.identifier
+        }
+        let rules = AppleICULocaleData.spelloutRules(locale: ruleLocale)
         let pattern = rules.map { Array($0.utf16) } ?? []
         var status = U_ZERO_ERROR
         guard let formatter = pattern.withUnsafeBufferPointer({
             swift_unum_open(rules == nil ? UNUM_SPELLOUT : UNUM_PATTERN_RULEBASED,
-                            $0.baseAddress, Int32($0.count), locale.identifier, nil, &status)
+                            $0.baseAddress, Int32($0.count), ruleLocale, nil, &status)
         }) else { return }
         defer { swift_unum_close(formatter) }
         guard status.rawValue <= 0 else { return }

@@ -254,6 +254,26 @@ in shards 01 and 02 match `%spellout-cardinal`; Apple's `%spellout-numbering` in
 that bundle delegates to that same rule set at these counts. The formatter uses
 ICU's default rule-set selection on the loaded Apple rule text and uses the
 toolchain's spell-out formatter when Apple has no locale-specific words.
+Script variants have separate spell-out fallback from the unit-label locale.
+The following inventory comparisons record English words or decimal digits
+for counts one through three in place of the base language's words. The
+formatter applies the observed language/script policy across regions.
+
+| Language/script | Number rendering | Inventory shards (`lists_locale_inventory_spellOut_`) |
+| --- | --- | --- |
+| `ur_Arab` | English words | 01–03 |
+| `hi_Latn` | English words | 06–07 |
+| `pa_Aran` | English words | 20 |
+| `ms_Arab` | Decimal digits | 04–06 |
+| `ff_Adlm` | Adlam decimal digits | 15–27 |
+| `pa_Arab` | Arabic-script decimal digits | 18–19 |
+| `az_Cyrl` | Decimal digits | 19–20 |
+| `bs_Cyrl` | Decimal digits | 27–28 |
+
+The decimal cases correspond to explicit root parents in Apple's ICU
+`locales/LOCALE_DEPS.json`. The Latin Hindi locale has the English India
+parent in that data. The Urdu and Punjabi script-name variants distinguish
+spell-out behavior even where the general locale data aliases them.
 
 Positional formatting uses the narrow ICU units list for calendar labels and
 appends any clock with a space. Clock fields use Apple's ICU duration patterns,
@@ -716,6 +736,10 @@ fields, with the trailing positional fields still padded to two digits.
 - Spell-out counts outside the inventories for the locales with lunar day rules.
   A Bengali formatter spelling zero, 16, 31 and 100 would distinguish ICU's
   behavior outside the recorded counts, including beyond the lunar month.
+- Spell-out fallback for script variants at zero and compound or grouped
+  amounts (for example 0, 21, 1234 hours in `ur_Arab`, `pa_Aran`, `hi_Latn`,
+  `ff_Adlm`, `ms_Arab`, `pa_Arab`, `az_Cyrl` and `bs_Cyrl`), including explicit
+  numbering-system overrides. The inventory only establishes counts 1–3.
 - Moving archive bytes written on one platform to the other: a probe runs on one side and
   cannot read what the other side produced. U35 instead decodes, on both, an archive written
   by the probe with the keys and value types U30 recorded; its calendar entry is left out.

@@ -618,41 +618,16 @@ Left open under PROMPT.md §4.4 (a process item is queued only when a judge is w
 - 2026-12-13 `Foundation/UUID` (spec): `UUID.random(using:)` (iOS 26.4) is not declared by the SDK of the iOS 26.2 oracle, so neither its signature nor its behavior is observed; its compile probe `compile_random_using_guarded` names it on Darwin only when built by Swift 6.3 or later (Xcode 26.4), so the golden of Xcode 26.3 attests nothing about the signature; only an oracle pinned to the iOS 26.4 SDK or later can (`docs/spec/Foundation/UUID.md`, "Not probed").
 - 2026-12-13 `Foundation/KVO` (spec): the observer overrides of the collections (`NSArray.addObserver(_:toObjectsAt:forKeyPath:options:context:)` and its removal and plain-observer members, and the corresponding members of `NSOrderedSet` and `NSSet`) are not in `api-docs` or declared; they belong to the collection areas. The methods `willChange(_:valuesAt:forKey:)`/`didChange(_:valuesAt:forKey:)` cannot be overridden while `IndexSet` has no Objective-C bridge.
 - 2026-12-18 `Foundation/DateComponentsFormatter`: `make conform
-  FILTER=Foundation/DateComponentsFormatter` reported 846/867 public probes
-  passing and 21 failing, with all 10 regression cases passing and no ratchet
-  failures. Apple locale resources supply the list patterns, decimal patterns,
+  FILTER=Foundation/DateComponentsFormatter` reported 867/867 public probes
+  passing and all 10 regression cases passing. Apple locale resources supply the list patterns, decimal patterns,
   default numbering systems, regional grouping symbols and short plural unit
   labels. Brief uses the locale/unit spacing rule in the
   [memo](spec/Foundation/DateComponentsFormatter.md), preserving grouping and
   non-ASCII spacing. All previously failing brief probes pass, as does the additional
   `names_brief_spacing_inherited_locales` probe for `es_AU` and `en_Latn_US`.
-  Spell-out still
-  selects a rule set that can inherit across scripts where the simulator
-  returns English words or decimal digits. These are the remaining public failures.
-
-  | Public probe | Cause and differing locales |
-  | --- | --- |
-  | `lists_locale_inventory_spellOut_01` | Spell-out rule selection and script fallback: `ur_Arab`. |
-  | `lists_locale_inventory_spellOut_02` | Spell-out rule selection and script fallback: `ur_Arab_IN`. |
-  | `lists_locale_inventory_spellOut_03` | Spell-out rule selection and script fallback: `ur_Arab_PK`. |
-  | `lists_locale_inventory_spellOut_04` | Spell-out rule selection and script fallback: `ms_Arab`. |
-  | `lists_locale_inventory_spellOut_05` | Spell-out rule selection and script fallback: `ms_Arab_BN`. |
-  | `lists_locale_inventory_spellOut_06` | Spell-out rule selection and script fallback: `hi_Latn`, `ms_Arab_MY`. |
-  | `lists_locale_inventory_spellOut_07` | Spell-out rule selection and script fallback: `hi_Latn_IN`. |
-  | `lists_locale_inventory_spellOut_15` | Spell-out rule selection and script fallback: `ff_Adlm`. |
-  | `lists_locale_inventory_spellOut_16` | Spell-out rule selection and script fallback: `ff_Adlm_BF`. |
-  | `lists_locale_inventory_spellOut_17` | Spell-out rule selection and script fallback: `ff_Adlm_CM`. |
-  | `lists_locale_inventory_spellOut_18` | Spell-out rule selection and script fallback: `ff_Adlm_GH`, `pa_Arab`. |
-  | `lists_locale_inventory_spellOut_19` | Spell-out rule selection and script fallback: `az_Cyrl`, `ff_Adlm_GM`, `pa_Arab_PK`. |
-  | `lists_locale_inventory_spellOut_20` | Spell-out rule selection and script fallback: `az_Cyrl_AZ`, `ff_Adlm_GN`, `pa_Aran_PK`. |
-  | `lists_locale_inventory_spellOut_21` | Spell-out rule selection and script fallback: `ff_Adlm_GW`. |
-  | `lists_locale_inventory_spellOut_22` | Spell-out rule selection and script fallback: `ff_Adlm_LR`. |
-  | `lists_locale_inventory_spellOut_23` | Spell-out rule selection and script fallback: `ff_Adlm_MR`. |
-  | `lists_locale_inventory_spellOut_24` | Spell-out rule selection and script fallback: `ff_Adlm_NE`. |
-  | `lists_locale_inventory_spellOut_25` | Spell-out rule selection and script fallback: `ff_Adlm_NG`. |
-  | `lists_locale_inventory_spellOut_26` | Spell-out rule selection and script fallback: `ff_Adlm_SL`. |
-  | `lists_locale_inventory_spellOut_27` | Spell-out rule selection and script fallback: `bs_Cyrl`, `ff_Adlm_SN`. |
-  | `lists_locale_inventory_spellOut_28` | Spell-out rule selection and script fallback: `bs_Cyrl_BA`. |
+  The spell-out script fallback in the memo resolves the 21 previously
+  failing inventory shards (`lists_locale_inventory_spellOut_01` through
+  `_07` and `_15` through `_28`). No public failures remain.
 - 2026-12-14 `Foundation/URLProtocol`: `canonical_accept_language_fresh_ja_pair`, `canonical_accept_language_fresh_ja_single`, `canonical_accept_language_ja_single`, `canonical_accept_language_long`, `canonical_accept_language_short_ja` and `canonical_accept_language_switch_fr_to_ja` fail on the target. Their goldens depend on probe order in the oracle's shared process (ADR-0227). The target computes the header from the effective preferred languages at each call. See U3 of [the memo](spec/Foundation/URLProtocol.md).
 
 - 2026-12-14 `Foundation/AttributedString` (spec): the nine Markdown initializers of `AttributedString` and the initializers and properties of `AttributedString.MarkdownParsingOptions` are declared with `nashiUnimplemented` bodies; the vendored swift-foundation has no Markdown parser and leaves the presentation-intent, source-position and list-delimiter attributes it would produce out of its build (`docs/spec/Foundation/AttributedString.md`, "Markdown").
