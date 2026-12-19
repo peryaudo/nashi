@@ -1,0 +1,258 @@
+{
+  "probe": "QuartzCore/CATransform3D/tiny_turn_increment_ladder",
+  "records": [
+    {
+      "key": "neighbor_0_0",
+      "kind": "value",
+      "value": ["3e7ad7f29abcaf47", "3ff0000000000000", "0", "8000000000000000", "3ff0000000000000"]
+    },
+    {
+      "key": "neighbor_0_1",
+      "kind": "value",
+      "value": ["be7ad7f29abcaf47", "3ff0000000000000", "0", "8000000000000000", "3ff0000000000000"]
+    },
+    {
+      "key": "neighbor_1_0",
+      "kind": "value",
+      "value": ["3e7ad7f29abcaf48", "3ff0000000000000", "0", "8000000000000000", "3ff0000000000000"]
+    },
+    {
+      "key": "neighbor_1_1",
+      "kind": "value",
+      "value": ["be7ad7f29abcaf48", "3ff0000000000000", "0", "8000000000000000", "3ff0000000000000"]
+    },
+    {
+      "key": "neighbor_2_0",
+      "kind": "value",
+      "value": ["3e7ad7f29abcaf49", "3ff0000000000000", "0", "8000000000000000", "3ff0000000000000"]
+    },
+    {
+      "key": "neighbor_2_1",
+      "kind": "value",
+      "value": ["be7ad7f29abcaf49", "3ff0000000000000", "0", "8000000000000000", "3ff0000000000000"]
+    },
+    {
+      "key": "neighbor_3_0",
+      "kind": "value",
+      "value": ["3e7ad7f29abcaf4a", "3ff0000000000000", "0", "8000000000000000", "3ff0000000000000"]
+    },
+    {
+      "key": "neighbor_3_1",
+      "kind": "value",
+      "value": ["be7ad7f29abcaf4a", "3ff0000000000000", "0", "8000000000000000", "3ff0000000000000"]
+    },
+    {
+      "key": "neighbor_4_0",
+      "kind": "value",
+      "value": ["3e7ad7f29abcaf4b", "3ff0000000000000", "0", "8000000000000000", "3ff0000000000000"]
+    },
+    {
+      "key": "neighbor_4_1",
+      "kind": "value",
+      "value": ["be7ad7f29abcaf4b", "3ff0000000000000", "0", "8000000000000000", "3ff0000000000000"]
+    },
+    {
+      "key": "neighbor_5_0",
+      "kind": "value",
+      "value": ["3e7ad7f29abcaf4c", "3ff0000000000000", "0", "8000000000000000", "3ff0000000000000"]
+    },
+    {
+      "key": "neighbor_5_1",
+      "kind": "value",
+      "value": ["be7ad7f29abcaf4c", "3ff0000000000000", "0", "8000000000000000", "3ff0000000000000"]
+    },
+    {
+      "key": "neighbor_6_0",
+      "kind": "value",
+      "value": ["3e7ad7f29abcaf4d", "3ff0000000000000", "0", "8000000000000000", "3ff0000000000000"]
+    },
+    {
+      "key": "neighbor_6_1",
+      "kind": "value",
+      "value": ["be7ad7f29abcaf4d", "3ff0000000000000", "0", "8000000000000000", "3ff0000000000000"]
+    },
+    {
+      "key": "neighbor_7_0",
+      "kind": "value",
+      "value": ["3e7ad7f29abcaf4e", "3ff0000000000000", "0", "8000000000000000", "3ff0000000000000"]
+    },
+    {
+      "key": "neighbor_7_1",
+      "kind": "value",
+      "value": ["be7ad7f29abcaf4e", "3ff0000000000000", "0", "8000000000000000", "3ff0000000000000"]
+    },
+    {
+      "key": "neighbor_8_0",
+      "kind": "value",
+      "value": ["3e7ad7f29abcaf4f", "3ff0000000000000", "0", "8000000000000000", "3ff0000000000000"]
+    },
+    {
+      "key": "neighbor_8_1",
+      "kind": "value",
+      "value": ["be7ad7f29abcaf4f", "3ff0000000000000", "0", "8000000000000000", "3ff0000000000000"]
+    },
+    {
+      "key": "neighbor_9_0",
+      "kind": "value",
+      "value": ["3e7ad7f29abcaf50", "3ff0000000000000", "0", "8000000000000000", "3ff0000000000000"]
+    },
+    {
+      "key": "neighbor_9_1",
+      "kind": "value",
+      "value": ["be7ad7f29abcaf50", "3ff0000000000000", "0", "8000000000000000", "3ff0000000000000"]
+    },
+    {
+      "key": "neighbor_10_0",
+      "kind": "value",
+      "value": ["3e7ad7f29abcaf51", "3ff0000000000000", "0", "8000000000000000", "3ff0000000000000"]
+    },
+    {
+      "key": "neighbor_10_1",
+      "kind": "value",
+      "value": ["be7ad7f29abcaf51", "3ff0000000000000", "0", "8000000000000000", "3ff0000000000000"]
+    },
+    {
+      "key": "neighbor_11_0",
+      "kind": "value",
+      "value": ["3e7ad7f29abcaf52", "3ff0000000000000", "0", "8000000000000000", "3ff0000000000000"]
+    },
+    {
+      "key": "neighbor_11_1",
+      "kind": "value",
+      "value": ["be7ad7f29abcaf52", "3ff0000000000000", "0", "8000000000000000", "3ff0000000000000"]
+    },
+    {
+      "key": "neighbor_12_0",
+      "kind": "value",
+      "value": ["3e7ad7f29abcaf53", "3ff0000000000000", "0", "8000000000000000", "3ff0000000000000"]
+    },
+    {
+      "key": "neighbor_12_1",
+      "kind": "value",
+      "value": ["be7ad7f29abcaf53", "3ff0000000000000", "0", "8000000000000000", "3ff0000000000000"]
+    },
+    {
+      "key": "neighbor_13_0",
+      "kind": "value",
+      "value": ["3e7ad7f29abcaf54", "3ff0000000000000", "0", "8000000000000000", "3ff0000000000000"]
+    },
+    {
+      "key": "neighbor_13_1",
+      "kind": "value",
+      "value": ["be7ad7f29abcaf54", "3ff0000000000000", "0", "8000000000000000", "3ff0000000000000"]
+    },
+    {
+      "key": "neighbor_14_0",
+      "kind": "value",
+      "value": ["3e7ad7f29abcaf55", "3fefffffffffffd3", "3e7ad7f29abcaf48", "be7ad7f29abcaf48", "3fefffffffffffd3"]
+    },
+    {
+      "key": "neighbor_14_1",
+      "kind": "value",
+      "value": ["be7ad7f29abcaf55", "3fefffffffffffd3", "be7ad7f29abcaf48", "3e7ad7f29abcaf48", "3fefffffffffffd3"]
+    },
+    {
+      "key": "neighbor_15_0",
+      "kind": "value",
+      "value": ["3e7ad7f29abcaf56", "3fefffffffffffd3", "3e7ad7f29abcaf49", "be7ad7f29abcaf49", "3fefffffffffffd3"]
+    },
+    {
+      "key": "neighbor_15_1",
+      "kind": "value",
+      "value": ["be7ad7f29abcaf56", "3fefffffffffffd3", "be7ad7f29abcaf49", "3e7ad7f29abcaf49", "3fefffffffffffd3"]
+    },
+    {
+      "key": "neighbor_16_0",
+      "kind": "value",
+      "value": ["3e7ad7f29abcaf57", "3fefffffffffffd3", "3e7ad7f29abcaf4a", "be7ad7f29abcaf4a", "3fefffffffffffd3"]
+    },
+    {
+      "key": "neighbor_16_1",
+      "kind": "value",
+      "value": ["be7ad7f29abcaf57", "3fefffffffffffd3", "be7ad7f29abcaf4a", "3e7ad7f29abcaf4a", "3fefffffffffffd3"]
+    },
+    {
+      "key": "neighbor_17_0",
+      "kind": "value",
+      "value": ["3e7ad7f29abcaf58", "3fefffffffffffd3", "3e7ad7f29abcaf4b", "be7ad7f29abcaf4b", "3fefffffffffffd3"]
+    },
+    {
+      "key": "neighbor_17_1",
+      "kind": "value",
+      "value": ["be7ad7f29abcaf58", "3fefffffffffffd3", "be7ad7f29abcaf4b", "3e7ad7f29abcaf4b", "3fefffffffffffd3"]
+    },
+    {
+      "key": "neighbor_18_0",
+      "kind": "value",
+      "value": ["3e7ad7f29abcaf59", "3fefffffffffffd3", "3e7ad7f29abcaf4c", "be7ad7f29abcaf4c", "3fefffffffffffd3"]
+    },
+    {
+      "key": "neighbor_18_1",
+      "kind": "value",
+      "value": ["be7ad7f29abcaf59", "3fefffffffffffd3", "be7ad7f29abcaf4c", "3e7ad7f29abcaf4c", "3fefffffffffffd3"]
+    },
+    {
+      "key": "neighbor_19_0",
+      "kind": "value",
+      "value": ["3e7ad7f29abcaf5a", "3fefffffffffffd3", "3e7ad7f29abcaf4d", "be7ad7f29abcaf4d", "3fefffffffffffd3"]
+    },
+    {
+      "key": "neighbor_19_1",
+      "kind": "value",
+      "value": ["be7ad7f29abcaf5a", "3fefffffffffffd3", "be7ad7f29abcaf4d", "3e7ad7f29abcaf4d", "3fefffffffffffd3"]
+    },
+    {
+      "key": "neighbor_20_0",
+      "kind": "value",
+      "value": ["3e7ad7f29abcaf5b", "3fefffffffffffd3", "3e7ad7f29abcaf4e", "be7ad7f29abcaf4e", "3fefffffffffffd3"]
+    },
+    {
+      "key": "neighbor_20_1",
+      "kind": "value",
+      "value": ["be7ad7f29abcaf5b", "3fefffffffffffd3", "be7ad7f29abcaf4e", "3e7ad7f29abcaf4e", "3fefffffffffffd3"]
+    },
+    {
+      "key": "neighbor_21_0",
+      "kind": "value",
+      "value": ["3e7ad7f29abcaf5c", "3fefffffffffffd3", "3e7ad7f29abcaf4f", "be7ad7f29abcaf4f", "3fefffffffffffd3"]
+    },
+    {
+      "key": "neighbor_21_1",
+      "kind": "value",
+      "value": ["be7ad7f29abcaf5c", "3fefffffffffffd3", "be7ad7f29abcaf4f", "3e7ad7f29abcaf4f", "3fefffffffffffd3"]
+    },
+    {
+      "key": "neighbor_22_0",
+      "kind": "value",
+      "value": ["3e7ad7f29abcaf5d", "3fefffffffffffd3", "3e7ad7f29abcaf50", "be7ad7f29abcaf50", "3fefffffffffffd3"]
+    },
+    {
+      "key": "neighbor_22_1",
+      "kind": "value",
+      "value": ["be7ad7f29abcaf5d", "3fefffffffffffd3", "be7ad7f29abcaf50", "3e7ad7f29abcaf50", "3fefffffffffffd3"]
+    },
+    {
+      "key": "neighbor_23_0",
+      "kind": "value",
+      "value": ["3e7ad7f29abcaf5e", "3fefffffffffffd3", "3e7ad7f29abcaf51", "be7ad7f29abcaf51", "3fefffffffffffd3"]
+    },
+    {
+      "key": "neighbor_23_1",
+      "kind": "value",
+      "value": ["be7ad7f29abcaf5e", "3fefffffffffffd3", "be7ad7f29abcaf51", "3e7ad7f29abcaf51", "3fefffffffffffd3"]
+    },
+    {
+      "key": "neighbor_24_0",
+      "kind": "value",
+      "value": ["3e7ad7f29abcaf5f", "3fefffffffffffd3", "3e7ad7f29abcaf52", "be7ad7f29abcaf52", "3fefffffffffffd3"]
+    },
+    {
+      "key": "neighbor_24_1",
+      "kind": "value",
+      "value": ["be7ad7f29abcaf5f", "3fefffffffffffd3", "be7ad7f29abcaf52", "3e7ad7f29abcaf52", "3fefffffffffffd3"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3aa8162b03bb321a3b83ced23d830582c9c5354efab53580254965c4fa35f789"
+}
