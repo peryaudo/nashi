@@ -4,6 +4,6 @@ import ProbeKit
 
 func probe_CoreGraphics_Stroke_compile_conformances_CGPathDrawingMode(_ r: Recorder) {
     func need<T: BitwiseCopyable & Equatable & Hashable & RawRepresentable & Sendable>(_: T.Type) {}
-    need(CGPathDrawingMode:BitwiseCopyable.self)
+    need(CGPathDrawingMode.self)
     r.record("compiles", true)
 }

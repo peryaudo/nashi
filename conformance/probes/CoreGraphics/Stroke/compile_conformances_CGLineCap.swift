@@ -4,6 +4,6 @@ import ProbeKit
 
 func probe_CoreGraphics_Stroke_compile_conformances_CGLineCap(_ r: Recorder) {
     func need<T: BitwiseCopyable & Equatable & Hashable & RawRepresentable & Sendable>(_: T.Type) {}
-    need(CGLineCap:BitwiseCopyable.self)
+    need(CGLineCap.self)
     r.record("compiles", true)
 }
