@@ -797,9 +797,12 @@ are the counters of `now` and `minimumTolerance`.
   returns; each subscriber schedules for itself (`delay_just`, `delay_immediate_sequence`,
   `delay_two_subscribers`).
 - T2, T3: the repeating form is called with `now + interval`, the interval, `minimumTolerance`
-  and the options when the subscription arrives, before the downstream gets it, and again on every
+  and the options when the subscription arrives, before the downstream gets it, and again on the first
   request, where the new timer is scheduled before the old one is cancelled and the request then
   passes on (`timeout_first_period`, `timeout_subscription_demand`).
+  The oracle regression `conformance/regressions/Combine/s19183.json` records that after initial
+  unlimited demand, a further finite request during silence does not postpone completion to the
+  requested time plus the interval. Nashi restarts on the first request only.
 - T4, T5, T15: a timeout cancels the current timer, calls the closure once, cancels the upstream,
   and delivers `.finished` or the closure's failure in the timer's action, demand or not
   (`timeout_silence_finished`, `timeout_silence_closure`, `timeout_no_demand`).
@@ -1195,6 +1198,12 @@ the precondition above stands as stated.
 ## Not probed
 
 What a probe cannot ask, recorded so that the choice is on record as unobserved (R62).
+
+- `timeout`, repeated demand before completion: with a manual upstream and a logging scheduler,
+  request `.max(1)` at subscription, then `.max(2)` midway through the timeout interval, and
+  separately request `.unlimited` followed by `.max(2)` at those times. Record the scheduled dates,
+  timer cancellations, upstream requests and completion time. This distinguishes restarting only
+  on the first request from restarting until demand becomes unlimited.
 
 - Whether the five publishers have conformances the pages do not list (`Equatable`, `Sendable`),
   and whether the four initializers shown without default values have any: a probe must build on

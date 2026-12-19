@@ -43,7 +43,7 @@ extension Publisher {
 /// subscription its downstream receives.
 ///
 /// A repeating timer `interval` after `now`, with the scheduler's minimum tolerance and the given
-/// options, is started when the subscription arrives and started anew on every request and every
+/// options, is started when the subscription arrives and started anew on the first request and every
 /// element. Any run of a timer action while the stream is live times out: the current timer is
 /// cancelled, the closure is called, the upstream is cancelled, and the completion is delivered
 /// in that action. Elements and the upstream's completion are delivered through the one-shot form
@@ -63,6 +63,7 @@ where Downstream: Subscriber, Context: Scheduler {
     private var downstream: Downstream?
     private var timer: (any Cancellable)?
     private var handedOver = false
+    private var requested = false
 
     init(downstream: Downstream, interval: Context.SchedulerTimeType.Stride, scheduler: Context, options: Context.SchedulerOptions?, customError: (() -> Failure)?) {
         self.downstream = downstream
@@ -187,8 +188,16 @@ where Downstream: Subscriber, Context: Scheduler {
     }
 
     func request(_ demand: Subscribers.Demand) {
-        guard case .subscribed(let subscription) = lock.withLock({ status }) else { return }
-        restartTimer(cancellingFirst: false)
+        let action = lock.withLock { () -> (any Subscription, Bool)? in
+            guard case .subscribed(let subscription) = status else { return nil }
+            let first = !requested
+            requested = true
+            return (subscription, first)
+        }
+        guard let (subscription, first) = action else { return }
+        if first {
+            restartTimer(cancellingFirst: false)
+        }
         subscription.request(demand)
     }
 
