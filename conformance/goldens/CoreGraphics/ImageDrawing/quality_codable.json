@@ -1,0 +1,18 @@
+{
+  "probe": "CoreGraphics/ImageDrawing/quality_codable",
+  "records": [
+    {
+      "key": "encodable",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "decodable",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7d5d57e92d578d2a40dcb739c31b84e592798091ce3c8d59376785c46866db85"
+}
