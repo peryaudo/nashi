@@ -1,4 +1,16 @@
 {
   "module": "UIKit",
-  "symbols": []
+  "symbols": [
+    {
+      "name": "UIView",
+      "kind": "class",
+      "declaration": "class UIView",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiview",
+      "area": "UIKit/UIView",
+      "membersTranscribed": false,
+      "compileProbe": null
+    }
+  ]
 }
