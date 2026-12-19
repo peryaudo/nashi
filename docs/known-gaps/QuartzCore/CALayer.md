@@ -31,7 +31,12 @@ Model members await `fix QuartzCore/CALayerOnTarget`:
 - `compile_CALayer_cornerCurve`
 - `compile_CALayer_cornerCurveExpansionFactor`
 
-The rendering declaration awaits `fix QuartzCore/RenderDeclaration`:
+The rendering declaration is present and traps pending `fix QuartzCore/LayerRender`.
+On 2026-12-19, the focused target check
+`make conform FILTER=QuartzCore/CALayer/compile_CALayer_render_in` reported
+0/1 PASS (1 FAIL), with `no such module 'CoreGraphics'` at the probe's import.
+The compile probe awaits the area's target build setup in
+`fix QuartzCore/CALayerOnTarget`:
 
 - `compile_CALayer_render_in`
 

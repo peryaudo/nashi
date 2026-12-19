@@ -67,6 +67,10 @@ seven appearance properties, and the four conversions of points and rectangles.
 - Compile probes: each entry names its probe in `compileProbe`; the corresponding public compile probes have goldens. The six conformances share `compile_conformances_CALayer`.
 - The class is open to subclassing [initL] and inherits from `NSObject` [L]. The page writes it
   `class CALayer`, and the entry keeps that form.
+- `render(in:)` takes a `CGContext` and returns `Void`, as documented at
+  https://developer.apple.com/documentation/quartzcore/calayer/render(in:).
+  The oracle's `compile_CALayer_render_in` records `compiled: true` for that signature.
+  The target declaration traps pending `QuartzCore/LayerRender`.
 
 ## Documented behavior
 

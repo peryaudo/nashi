@@ -29,4 +29,8 @@ open class CALayer: NSObject {
         get { nashiUnimplemented("CALayer.opacity") }
         set { nashiUnimplemented("CALayer.opacity") }
     }
+
+    open func render(in ctx: CGContext) {
+        nashiUnimplemented("CALayer.render(in:)")
+    }
 }
