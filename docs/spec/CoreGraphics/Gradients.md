@@ -257,3 +257,11 @@ Each is "Unspecified: confirm with a probe"; the inputs named would settle it.
   headroom in a context that can show it: the basic linear probe in each.
 - Wide-gamut, linear, CMYK and Lab gradient spaces: the middle of a ramp in each, after
   `CoreGraphics/ColorSpaces`.
+
+## Holdout coverage
+
+The holdout draws ramps with alternate component values and samples for linear horizontal,
+vertical and diagonal axes, concentric radial circles, cylinders and cones with all four
+extension combinations. It also varies interior locations, repeated locations, out-of-range
+locations and alpha interpolation, clips, scaling, global alpha, copy blending, single-color
+creation, headroom, option bits and equality. The public probes observe the same behaviors.
