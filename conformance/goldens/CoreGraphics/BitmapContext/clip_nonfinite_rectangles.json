@@ -1,0 +1,1898 @@
+{
+  "probe": "CoreGraphics/BitmapContext/clip_nonfinite_rectangles",
+  "records": [
+    {
+      "key": "fresh_path_nan_x_empty_before_clip",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "fresh_path_nan_x_null",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "fresh_path_nan_x_bounds",
+      "kind": "value",
+      "value": [0.0, 0.0, 64.0, 64.0]
+    },
+    {
+      "key": "fresh_path_nan_x_empty_after_clip",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "fresh_path_nan_x_pixels",
+      "kind": "value",
+      "value": [
+        [255, 64, 0, 255],
+        [255, 64, 0, 255],
+        [255, 64, 0, 255],
+        [255, 64, 0, 255],
+        [255, 64, 0, 255],
+        [255, 64, 0, 255],
+        [255, 64, 0, 255],
+        [255, 64, 0, 255]
+      ]
+    },
+    {
+      "key": "fresh_path_nan_y_empty_before_clip",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "fresh_path_nan_y_null",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "fresh_path_nan_y_bounds",
+      "kind": "value",
+      "value": [0.0, 0.0, 64.0, 64.0]
+    },
+    {
+      "key": "fresh_path_nan_y_empty_after_clip",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "fresh_path_nan_y_pixels",
+      "kind": "value",
+      "value": [
+        [255, 64, 0, 255],
+        [255, 64, 0, 255],
+        [255, 64, 0, 255],
+        [255, 64, 0, 255],
+        [255, 64, 0, 255],
+        [255, 64, 0, 255],
+        [255, 64, 0, 255],
+        [255, 64, 0, 255]
+      ]
+    },
+    {
+      "key": "fresh_path_nan_width_empty_before_clip",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "fresh_path_nan_width_null",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "fresh_path_nan_width_bounds",
+      "kind": "value",
+      "value": [0.0, 0.0, 64.0, 64.0]
+    },
+    {
+      "key": "fresh_path_nan_width_empty_after_clip",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "fresh_path_nan_width_pixels",
+      "kind": "value",
+      "value": [
+        [255, 64, 0, 255],
+        [255, 64, 0, 255],
+        [255, 64, 0, 255],
+        [255, 64, 0, 255],
+        [255, 64, 0, 255],
+        [255, 64, 0, 255],
+        [255, 64, 0, 255],
+        [255, 64, 0, 255]
+      ]
+    },
+    {
+      "key": "fresh_path_nan_height_empty_before_clip",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "fresh_path_nan_height_null",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "fresh_path_nan_height_bounds",
+      "kind": "value",
+      "value": [0.0, 0.0, 64.0, 64.0]
+    },
+    {
+      "key": "fresh_path_nan_height_empty_after_clip",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "fresh_path_nan_height_pixels",
+      "kind": "value",
+      "value": [
+        [255, 64, 0, 255],
+        [255, 64, 0, 255],
+        [255, 64, 0, 255],
+        [255, 64, 0, 255],
+        [255, 64, 0, 255],
+        [255, 64, 0, 255],
+        [255, 64, 0, 255],
+        [255, 64, 0, 255]
+      ]
+    },
+    {
+      "key": "fresh_path_positive_infinity_x_empty_before_clip",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "fresh_path_positive_infinity_x_null",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "fresh_path_positive_infinity_x_bounds",
+      "kind": "value",
+      "value": [0.0, 0.0, 64.0, 64.0]
+    },
+    {
+      "key": "fresh_path_positive_infinity_x_empty_after_clip",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "fresh_path_positive_infinity_x_pixels",
+      "kind": "value",
+      "value": [
+        [255, 64, 0, 255],
+        [255, 64, 0, 255],
+        [255, 64, 0, 255],
+        [255, 64, 0, 255],
+        [255, 64, 0, 255],
+        [255, 64, 0, 255],
+        [255, 64, 0, 255],
+        [255, 64, 0, 255]
+      ]
+    },
+    {
+      "key": "fresh_path_positive_infinity_y_empty_before_clip",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "fresh_path_positive_infinity_y_null",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "fresh_path_positive_infinity_y_bounds",
+      "kind": "value",
+      "value": [0.0, 0.0, 64.0, 64.0]
+    },
+    {
+      "key": "fresh_path_positive_infinity_y_empty_after_clip",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "fresh_path_positive_infinity_y_pixels",
+      "kind": "value",
+      "value": [
+        [255, 64, 0, 255],
+        [255, 64, 0, 255],
+        [255, 64, 0, 255],
+        [255, 64, 0, 255],
+        [255, 64, 0, 255],
+        [255, 64, 0, 255],
+        [255, 64, 0, 255],
+        [255, 64, 0, 255]
+      ]
+    },
+    {
+      "key": "fresh_path_positive_infinity_width_empty_before_clip",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "fresh_path_positive_infinity_width_null",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "fresh_path_positive_infinity_width_bounds",
+      "kind": "value",
+      "value": [20.0, 20.0, 44.0, 24.0]
+    },
+    {
+      "key": "fresh_path_positive_infinity_width_empty_after_clip",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "fresh_path_positive_infinity_width_pixels",
+      "kind": "value",
+      "value": [
+        [0, 0, 0, 0],
+        [0, 0, 0, 0],
+        [255, 64, 0, 255],
+        [128, 32, 0, 128],
+        [0, 0, 0, 0],
+        [0, 0, 0, 0],
+        [0, 0, 0, 0],
+        [0, 0, 0, 0]
+      ]
+    },
+    {
+      "key": "fresh_path_positive_infinity_height_empty_before_clip",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "fresh_path_positive_infinity_height_null",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "fresh_path_positive_infinity_height_bounds",
+      "kind": "value",
+      "value": [20.0, 20.0, 24.0, 44.0]
+    },
+    {
+      "key": "fresh_path_positive_infinity_height_empty_after_clip",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "fresh_path_positive_infinity_height_pixels",
+      "kind": "value",
+      "value": [
+        [128, 32, 0, 128],
+        [255, 64, 0, 255],
+        [0, 0, 0, 0],
+        [128, 32, 0, 128],
+        [0, 0, 0, 0],
+        [0, 0, 0, 0],
+        [0, 0, 0, 0],
+        [0, 0, 0, 0]
+      ]
+    },
+    {
+      "key": "fresh_path_negative_infinity_x_empty_before_clip",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "fresh_path_negative_infinity_x_null",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "fresh_path_negative_infinity_x_bounds",
+      "kind": "value",
+      "value": ["+Infinity", "+Infinity", 0.0, 0.0]
+    },
+    {
+      "key": "fresh_path_negative_infinity_x_empty_after_clip",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "fresh_path_negative_infinity_x_pixels",
+      "kind": "value",
+      "value": [
+        [0, 0, 0, 0],
+        [0, 0, 0, 0],
+        [0, 0, 0, 0],
+        [0, 0, 0, 0],
+        [0, 0, 0, 0],
+        [0, 0, 0, 0],
+        [0, 0, 0, 0],
+        [0, 0, 0, 0]
+      ]
+    },
+    {
+      "key": "fresh_path_negative_infinity_y_empty_before_clip",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "fresh_path_negative_infinity_y_null",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "fresh_path_negative_infinity_y_bounds",
+      "kind": "value",
+      "value": ["+Infinity", "+Infinity", 0.0, 0.0]
+    },
+    {
+      "key": "fresh_path_negative_infinity_y_empty_after_clip",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "fresh_path_negative_infinity_y_pixels",
+      "kind": "value",
+      "value": [
+        [0, 0, 0, 0],
+        [0, 0, 0, 0],
+        [0, 0, 0, 0],
+        [0, 0, 0, 0],
+        [0, 0, 0, 0],
+        [0, 0, 0, 0],
+        [0, 0, 0, 0],
+        [0, 0, 0, 0]
+      ]
+    },
+    {
+      "key": "fresh_path_negative_infinity_width_empty_before_clip",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "fresh_path_negative_infinity_width_null",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "fresh_path_negative_infinity_width_bounds",
+      "kind": "value",
+      "value": [0.0, 0.0, 64.0, 64.0]
+    },
+    {
+      "key": "fresh_path_negative_infinity_width_empty_after_clip",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "fresh_path_negative_infinity_width_pixels",
+      "kind": "value",
+      "value": [
+        [0, 0, 0, 0],
+        [0, 0, 0, 0],
+        [0, 0, 0, 0],
+        [0, 0, 0, 0],
+        [0, 0, 0, 0],
+        [0, 0, 0, 0],
+        [0, 0, 0, 0],
+        [0, 0, 0, 0]
+      ]
+    },
+    {
+      "key": "fresh_path_negative_infinity_height_empty_before_clip",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "fresh_path_negative_infinity_height_null",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "fresh_path_negative_infinity_height_bounds",
+      "kind": "value",
+      "value": [0.0, 0.0, 64.0, 64.0]
+    },
+    {
+      "key": "fresh_path_negative_infinity_height_empty_after_clip",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "fresh_path_negative_infinity_height_pixels",
+      "kind": "value",
+      "value": [
+        [0, 0, 0, 0],
+        [0, 0, 0, 0],
+        [0, 0, 0, 0],
+        [0, 0, 0, 0],
+        [0, 0, 0, 0],
+        [0, 0, 0, 0],
+        [0, 0, 0, 0],
+        [0, 0, 0, 0]
+      ]
+    },
+    {
+      "key": "fresh_path_infinite_rectangle_empty_before_clip",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "fresh_path_infinite_rectangle_null",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "fresh_path_infinite_rectangle_bounds",
+      "kind": "value",
+      "value": [0.0, 0.0, 64.0, 64.0]
+    },
+    {
+      "key": "fresh_path_infinite_rectangle_empty_after_clip",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "fresh_path_infinite_rectangle_pixels",
+      "kind": "value",
+      "value": [
+        [255, 64, 0, 255],
+        [255, 64, 0, 255],
+        [255, 64, 0, 255],
+        [255, 64, 0, 255],
+        [255, 64, 0, 255],
+        [255, 64, 0, 255],
+        [255, 64, 0, 255],
+        [255, 64, 0, 255]
+      ]
+    },
+    {
+      "key": "fresh_path_infinite_width_outside_empty_before_clip",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "fresh_path_infinite_width_outside_null",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "fresh_path_infinite_width_outside_bounds",
+      "kind": "value",
+      "value": ["+Infinity", "+Infinity", 0.0, 0.0]
+    },
+    {
+      "key": "fresh_path_infinite_width_outside_empty_after_clip",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "fresh_path_infinite_width_outside_pixels",
+      "kind": "value",
+      "value": [
+        [0, 0, 0, 0],
+        [0, 0, 0, 0],
+        [0, 0, 0, 0],
+        [0, 0, 0, 0],
+        [0, 0, 0, 0],
+        [0, 0, 0, 0],
+        [0, 0, 0, 0],
+        [0, 0, 0, 0]
+      ]
+    },
+    {
+      "key": "fresh_path_infinite_height_outside_empty_before_clip",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "fresh_path_infinite_height_outside_null",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "fresh_path_infinite_height_outside_bounds",
+      "kind": "value",
+      "value": ["+Infinity", "+Infinity", 0.0, 0.0]
+    },
+    {
+      "key": "fresh_path_infinite_height_outside_empty_after_clip",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "fresh_path_infinite_height_outside_pixels",
+      "kind": "value",
+      "value": [
+        [0, 0, 0, 0],
+        [0, 0, 0, 0],
+        [0, 0, 0, 0],
+        [0, 0, 0, 0],
+        [0, 0, 0, 0],
+        [0, 0, 0, 0],
+        [0, 0, 0, 0],
+        [0, 0, 0, 0]
+      ]
+    },
+    {
+      "key": "fresh_rectangle_nan_x_null",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "fresh_rectangle_nan_x_bounds",
+      "kind": "value",
+      "value": [0.0, 0.0, 64.0, 64.0]
+    },
+    {
+      "key": "fresh_rectangle_nan_x_empty_after_clip",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "fresh_rectangle_nan_x_pixels",
+      "kind": "value",
+      "value": [
+        [255, 64, 0, 255],
+        [255, 64, 0, 255],
+        [255, 64, 0, 255],
+        [255, 64, 0, 255],
+        [255, 64, 0, 255],
+        [255, 64, 0, 255],
+        [255, 64, 0, 255],
+        [255, 64, 0, 255]
+      ]
+    },
+    {
+      "key": "fresh_rectangle_nan_y_null",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "fresh_rectangle_nan_y_bounds",
+      "kind": "value",
+      "value": [0.0, 0.0, 64.0, 64.0]
+    },
+    {
+      "key": "fresh_rectangle_nan_y_empty_after_clip",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "fresh_rectangle_nan_y_pixels",
+      "kind": "value",
+      "value": [
+        [255, 64, 0, 255],
+        [255, 64, 0, 255],
+        [255, 64, 0, 255],
+        [255, 64, 0, 255],
+        [255, 64, 0, 255],
+        [255, 64, 0, 255],
+        [255, 64, 0, 255],
+        [255, 64, 0, 255]
+      ]
+    },
+    {
+      "key": "fresh_rectangle_nan_width_null",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "fresh_rectangle_nan_width_bounds",
+      "kind": "value",
+      "value": [0.0, 0.0, 64.0, 64.0]
+    },
+    {
+      "key": "fresh_rectangle_nan_width_empty_after_clip",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "fresh_rectangle_nan_width_pixels",
+      "kind": "value",
+      "value": [
+        [255, 64, 0, 255],
+        [255, 64, 0, 255],
+        [255, 64, 0, 255],
+        [255, 64, 0, 255],
+        [255, 64, 0, 255],
+        [255, 64, 0, 255],
+        [255, 64, 0, 255],
+        [255, 64, 0, 255]
+      ]
+    },
+    {
+      "key": "fresh_rectangle_nan_height_null",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "fresh_rectangle_nan_height_bounds",
+      "kind": "value",
+      "value": [0.0, 0.0, 64.0, 64.0]
+    },
+    {
+      "key": "fresh_rectangle_nan_height_empty_after_clip",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "fresh_rectangle_nan_height_pixels",
+      "kind": "value",
+      "value": [
+        [255, 64, 0, 255],
+        [255, 64, 0, 255],
+        [255, 64, 0, 255],
+        [255, 64, 0, 255],
+        [255, 64, 0, 255],
+        [255, 64, 0, 255],
+        [255, 64, 0, 255],
+        [255, 64, 0, 255]
+      ]
+    },
+    {
+      "key": "fresh_rectangle_positive_infinity_x_null",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "fresh_rectangle_positive_infinity_x_bounds",
+      "kind": "value",
+      "value": [0.0, 0.0, 64.0, 64.0]
+    },
+    {
+      "key": "fresh_rectangle_positive_infinity_x_empty_after_clip",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "fresh_rectangle_positive_infinity_x_pixels",
+      "kind": "value",
+      "value": [
+        [255, 64, 0, 255],
+        [255, 64, 0, 255],
+        [255, 64, 0, 255],
+        [255, 64, 0, 255],
+        [255, 64, 0, 255],
+        [255, 64, 0, 255],
+        [255, 64, 0, 255],
+        [255, 64, 0, 255]
+      ]
+    },
+    {
+      "key": "fresh_rectangle_positive_infinity_y_null",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "fresh_rectangle_positive_infinity_y_bounds",
+      "kind": "value",
+      "value": [0.0, 0.0, 64.0, 64.0]
+    },
+    {
+      "key": "fresh_rectangle_positive_infinity_y_empty_after_clip",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "fresh_rectangle_positive_infinity_y_pixels",
+      "kind": "value",
+      "value": [
+        [255, 64, 0, 255],
+        [255, 64, 0, 255],
+        [255, 64, 0, 255],
+        [255, 64, 0, 255],
+        [255, 64, 0, 255],
+        [255, 64, 0, 255],
+        [255, 64, 0, 255],
+        [255, 64, 0, 255]
+      ]
+    },
+    {
+      "key": "fresh_rectangle_positive_infinity_width_null",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "fresh_rectangle_positive_infinity_width_bounds",
+      "kind": "value",
+      "value": [20.0, 20.0, 44.0, 0.0]
+    },
+    {
+      "key": "fresh_rectangle_positive_infinity_width_empty_after_clip",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "fresh_rectangle_positive_infinity_width_pixels",
+      "kind": "value",
+      "value": [
+        [0, 0, 0, 0],
+        [0, 0, 0, 0],
+        [0, 0, 0, 0],
+        [0, 0, 0, 0],
+        [0, 0, 0, 0],
+        [0, 0, 0, 0],
+        [0, 0, 0, 0],
+        [0, 0, 0, 0]
+      ]
+    },
+    {
+      "key": "fresh_rectangle_positive_infinity_height_null",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "fresh_rectangle_positive_infinity_height_bounds",
+      "kind": "value",
+      "value": [20.0, 20.0, 0.0, 44.0]
+    },
+    {
+      "key": "fresh_rectangle_positive_infinity_height_empty_after_clip",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "fresh_rectangle_positive_infinity_height_pixels",
+      "kind": "value",
+      "value": [
+        [0, 0, 0, 0],
+        [0, 0, 0, 0],
+        [0, 0, 0, 0],
+        [0, 0, 0, 0],
+        [0, 0, 0, 0],
+        [0, 0, 0, 0],
+        [0, 0, 0, 0],
+        [0, 0, 0, 0]
+      ]
+    },
+    {
+      "key": "fresh_rectangle_negative_infinity_x_null",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "fresh_rectangle_negative_infinity_x_bounds",
+      "kind": "value",
+      "value": [0.0, 0.0, 64.0, 64.0]
+    },
+    {
+      "key": "fresh_rectangle_negative_infinity_x_empty_after_clip",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "fresh_rectangle_negative_infinity_x_pixels",
+      "kind": "value",
+      "value": [
+        [255, 64, 0, 255],
+        [255, 64, 0, 255],
+        [255, 64, 0, 255],
+        [255, 64, 0, 255],
+        [255, 64, 0, 255],
+        [255, 64, 0, 255],
+        [255, 64, 0, 255],
+        [255, 64, 0, 255]
+      ]
+    },
+    {
+      "key": "fresh_rectangle_negative_infinity_y_null",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "fresh_rectangle_negative_infinity_y_bounds",
+      "kind": "value",
+      "value": [0.0, 0.0, 64.0, 64.0]
+    },
+    {
+      "key": "fresh_rectangle_negative_infinity_y_empty_after_clip",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "fresh_rectangle_negative_infinity_y_pixels",
+      "kind": "value",
+      "value": [
+        [255, 64, 0, 255],
+        [255, 64, 0, 255],
+        [255, 64, 0, 255],
+        [255, 64, 0, 255],
+        [255, 64, 0, 255],
+        [255, 64, 0, 255],
+        [255, 64, 0, 255],
+        [255, 64, 0, 255]
+      ]
+    },
+    {
+      "key": "fresh_rectangle_negative_infinity_width_null",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "fresh_rectangle_negative_infinity_width_bounds",
+      "kind": "value",
+      "value": [0.0, 0.0, 64.0, 64.0]
+    },
+    {
+      "key": "fresh_rectangle_negative_infinity_width_empty_after_clip",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "fresh_rectangle_negative_infinity_width_pixels",
+      "kind": "value",
+      "value": [
+        [255, 64, 0, 255],
+        [255, 64, 0, 255],
+        [255, 64, 0, 255],
+        [255, 64, 0, 255],
+        [255, 64, 0, 255],
+        [255, 64, 0, 255],
+        [255, 64, 0, 255],
+        [255, 64, 0, 255]
+      ]
+    },
+    {
+      "key": "fresh_rectangle_negative_infinity_height_null",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "fresh_rectangle_negative_infinity_height_bounds",
+      "kind": "value",
+      "value": [0.0, 0.0, 64.0, 64.0]
+    },
+    {
+      "key": "fresh_rectangle_negative_infinity_height_empty_after_clip",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "fresh_rectangle_negative_infinity_height_pixels",
+      "kind": "value",
+      "value": [
+        [255, 64, 0, 255],
+        [255, 64, 0, 255],
+        [255, 64, 0, 255],
+        [255, 64, 0, 255],
+        [255, 64, 0, 255],
+        [255, 64, 0, 255],
+        [255, 64, 0, 255],
+        [255, 64, 0, 255]
+      ]
+    },
+    {
+      "key": "fresh_rectangle_infinite_rectangle_null",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "fresh_rectangle_infinite_rectangle_bounds",
+      "kind": "value",
+      "value": [0.0, 0.0, 64.0, 64.0]
+    },
+    {
+      "key": "fresh_rectangle_infinite_rectangle_empty_after_clip",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "fresh_rectangle_infinite_rectangle_pixels",
+      "kind": "value",
+      "value": [
+        [255, 64, 0, 255],
+        [255, 64, 0, 255],
+        [255, 64, 0, 255],
+        [255, 64, 0, 255],
+        [255, 64, 0, 255],
+        [255, 64, 0, 255],
+        [255, 64, 0, 255],
+        [255, 64, 0, 255]
+      ]
+    },
+    {
+      "key": "fresh_rectangle_infinite_width_outside_null",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "fresh_rectangle_infinite_width_outside_bounds",
+      "kind": "value",
+      "value": ["+Infinity", "+Infinity", 0.0, 0.0]
+    },
+    {
+      "key": "fresh_rectangle_infinite_width_outside_empty_after_clip",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "fresh_rectangle_infinite_width_outside_pixels",
+      "kind": "value",
+      "value": [
+        [0, 0, 0, 0],
+        [0, 0, 0, 0],
+        [0, 0, 0, 0],
+        [0, 0, 0, 0],
+        [0, 0, 0, 0],
+        [0, 0, 0, 0],
+        [0, 0, 0, 0],
+        [0, 0, 0, 0]
+      ]
+    },
+    {
+      "key": "fresh_rectangle_infinite_height_outside_null",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "fresh_rectangle_infinite_height_outside_bounds",
+      "kind": "value",
+      "value": ["+Infinity", "+Infinity", 0.0, 0.0]
+    },
+    {
+      "key": "fresh_rectangle_infinite_height_outside_empty_after_clip",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "fresh_rectangle_infinite_height_outside_pixels",
+      "kind": "value",
+      "value": [
+        [0, 0, 0, 0],
+        [0, 0, 0, 0],
+        [0, 0, 0, 0],
+        [0, 0, 0, 0],
+        [0, 0, 0, 0],
+        [0, 0, 0, 0],
+        [0, 0, 0, 0],
+        [0, 0, 0, 0]
+      ]
+    },
+    {
+      "key": "restricted_path_nan_x_empty_before_clip",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "restricted_path_nan_x_null",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "restricted_path_nan_x_bounds",
+      "kind": "value",
+      "value": [12.0, 12.0, 40.0, 40.0]
+    },
+    {
+      "key": "restricted_path_nan_x_empty_after_clip",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "restricted_path_nan_x_pixels",
+      "kind": "value",
+      "value": [
+        [0, 0, 0, 0],
+        [255, 64, 0, 255],
+        [255, 64, 0, 255],
+        [255, 64, 0, 255],
+        [255, 64, 0, 255],
+        [255, 64, 0, 255],
+        [255, 64, 0, 255],
+        [0, 0, 0, 0]
+      ]
+    },
+    {
+      "key": "restricted_path_nan_y_empty_before_clip",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "restricted_path_nan_y_null",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "restricted_path_nan_y_bounds",
+      "kind": "value",
+      "value": [12.0, 12.0, 40.0, 40.0]
+    },
+    {
+      "key": "restricted_path_nan_y_empty_after_clip",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "restricted_path_nan_y_pixels",
+      "kind": "value",
+      "value": [
+        [0, 0, 0, 0],
+        [255, 64, 0, 255],
+        [255, 64, 0, 255],
+        [255, 64, 0, 255],
+        [255, 64, 0, 255],
+        [255, 64, 0, 255],
+        [255, 64, 0, 255],
+        [0, 0, 0, 0]
+      ]
+    },
+    {
+      "key": "restricted_path_nan_width_empty_before_clip",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "restricted_path_nan_width_null",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "restricted_path_nan_width_bounds",
+      "kind": "value",
+      "value": [12.0, 12.0, 40.0, 40.0]
+    },
+    {
+      "key": "restricted_path_nan_width_empty_after_clip",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "restricted_path_nan_width_pixels",
+      "kind": "value",
+      "value": [
+        [0, 0, 0, 0],
+        [255, 64, 0, 255],
+        [255, 64, 0, 255],
+        [255, 64, 0, 255],
+        [255, 64, 0, 255],
+        [255, 64, 0, 255],
+        [255, 64, 0, 255],
+        [0, 0, 0, 0]
+      ]
+    },
+    {
+      "key": "restricted_path_nan_height_empty_before_clip",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "restricted_path_nan_height_null",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "restricted_path_nan_height_bounds",
+      "kind": "value",
+      "value": [12.0, 12.0, 40.0, 40.0]
+    },
+    {
+      "key": "restricted_path_nan_height_empty_after_clip",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "restricted_path_nan_height_pixels",
+      "kind": "value",
+      "value": [
+        [0, 0, 0, 0],
+        [255, 64, 0, 255],
+        [255, 64, 0, 255],
+        [255, 64, 0, 255],
+        [255, 64, 0, 255],
+        [255, 64, 0, 255],
+        [255, 64, 0, 255],
+        [0, 0, 0, 0]
+      ]
+    },
+    {
+      "key": "restricted_path_positive_infinity_x_empty_before_clip",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "restricted_path_positive_infinity_x_null",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "restricted_path_positive_infinity_x_bounds",
+      "kind": "value",
+      "value": [12.0, 12.0, 40.0, 40.0]
+    },
+    {
+      "key": "restricted_path_positive_infinity_x_empty_after_clip",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "restricted_path_positive_infinity_x_pixels",
+      "kind": "value",
+      "value": [
+        [0, 0, 0, 0],
+        [255, 64, 0, 255],
+        [255, 64, 0, 255],
+        [255, 64, 0, 255],
+        [255, 64, 0, 255],
+        [255, 64, 0, 255],
+        [255, 64, 0, 255],
+        [0, 0, 0, 0]
+      ]
+    },
+    {
+      "key": "restricted_path_positive_infinity_y_empty_before_clip",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "restricted_path_positive_infinity_y_null",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "restricted_path_positive_infinity_y_bounds",
+      "kind": "value",
+      "value": [12.0, 12.0, 40.0, 40.0]
+    },
+    {
+      "key": "restricted_path_positive_infinity_y_empty_after_clip",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "restricted_path_positive_infinity_y_pixels",
+      "kind": "value",
+      "value": [
+        [0, 0, 0, 0],
+        [255, 64, 0, 255],
+        [255, 64, 0, 255],
+        [255, 64, 0, 255],
+        [255, 64, 0, 255],
+        [255, 64, 0, 255],
+        [255, 64, 0, 255],
+        [0, 0, 0, 0]
+      ]
+    },
+    {
+      "key": "restricted_path_positive_infinity_width_empty_before_clip",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "restricted_path_positive_infinity_width_null",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "restricted_path_positive_infinity_width_bounds",
+      "kind": "value",
+      "value": [20.0, 20.0, 32.0, 24.0]
+    },
+    {
+      "key": "restricted_path_positive_infinity_width_empty_after_clip",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "restricted_path_positive_infinity_width_pixels",
+      "kind": "value",
+      "value": [
+        [0, 0, 0, 0],
+        [0, 0, 0, 0],
+        [255, 64, 0, 255],
+        [128, 32, 0, 128],
+        [0, 0, 0, 0],
+        [0, 0, 0, 0],
+        [0, 0, 0, 0],
+        [0, 0, 0, 0]
+      ]
+    },
+    {
+      "key": "restricted_path_positive_infinity_height_empty_before_clip",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "restricted_path_positive_infinity_height_null",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "restricted_path_positive_infinity_height_bounds",
+      "kind": "value",
+      "value": [20.0, 20.0, 24.0, 32.0]
+    },
+    {
+      "key": "restricted_path_positive_infinity_height_empty_after_clip",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "restricted_path_positive_infinity_height_pixels",
+      "kind": "value",
+      "value": [
+        [0, 0, 0, 0],
+        [255, 64, 0, 255],
+        [0, 0, 0, 0],
+        [128, 32, 0, 128],
+        [0, 0, 0, 0],
+        [0, 0, 0, 0],
+        [0, 0, 0, 0],
+        [0, 0, 0, 0]
+      ]
+    },
+    {
+      "key": "restricted_path_negative_infinity_x_empty_before_clip",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "restricted_path_negative_infinity_x_null",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "restricted_path_negative_infinity_x_bounds",
+      "kind": "value",
+      "value": ["+Infinity", "+Infinity", 0.0, 0.0]
+    },
+    {
+      "key": "restricted_path_negative_infinity_x_empty_after_clip",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "restricted_path_negative_infinity_x_pixels",
+      "kind": "value",
+      "value": [
+        [0, 0, 0, 0],
+        [0, 0, 0, 0],
+        [0, 0, 0, 0],
+        [0, 0, 0, 0],
+        [0, 0, 0, 0],
+        [0, 0, 0, 0],
+        [0, 0, 0, 0],
+        [0, 0, 0, 0]
+      ]
+    },
+    {
+      "key": "restricted_path_negative_infinity_y_empty_before_clip",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "restricted_path_negative_infinity_y_null",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "restricted_path_negative_infinity_y_bounds",
+      "kind": "value",
+      "value": ["+Infinity", "+Infinity", 0.0, 0.0]
+    },
+    {
+      "key": "restricted_path_negative_infinity_y_empty_after_clip",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "restricted_path_negative_infinity_y_pixels",
+      "kind": "value",
+      "value": [
+        [0, 0, 0, 0],
+        [0, 0, 0, 0],
+        [0, 0, 0, 0],
+        [0, 0, 0, 0],
+        [0, 0, 0, 0],
+        [0, 0, 0, 0],
+        [0, 0, 0, 0],
+        [0, 0, 0, 0]
+      ]
+    },
+    {
+      "key": "restricted_path_negative_infinity_width_empty_before_clip",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "restricted_path_negative_infinity_width_null",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "restricted_path_negative_infinity_width_bounds",
+      "kind": "value",
+      "value": [12.0, 12.0, 40.0, 40.0]
+    },
+    {
+      "key": "restricted_path_negative_infinity_width_empty_after_clip",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "restricted_path_negative_infinity_width_pixels",
+      "kind": "value",
+      "value": [
+        [0, 0, 0, 0],
+        [0, 0, 0, 0],
+        [0, 0, 0, 0],
+        [0, 0, 0, 0],
+        [0, 0, 0, 0],
+        [0, 0, 0, 0],
+        [0, 0, 0, 0],
+        [0, 0, 0, 0]
+      ]
+    },
+    {
+      "key": "restricted_path_negative_infinity_height_empty_before_clip",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "restricted_path_negative_infinity_height_null",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "restricted_path_negative_infinity_height_bounds",
+      "kind": "value",
+      "value": [12.0, 12.0, 40.0, 40.0]
+    },
+    {
+      "key": "restricted_path_negative_infinity_height_empty_after_clip",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "restricted_path_negative_infinity_height_pixels",
+      "kind": "value",
+      "value": [
+        [0, 0, 0, 0],
+        [0, 0, 0, 0],
+        [0, 0, 0, 0],
+        [0, 0, 0, 0],
+        [0, 0, 0, 0],
+        [0, 0, 0, 0],
+        [0, 0, 0, 0],
+        [0, 0, 0, 0]
+      ]
+    },
+    {
+      "key": "restricted_path_infinite_rectangle_empty_before_clip",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "restricted_path_infinite_rectangle_null",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "restricted_path_infinite_rectangle_bounds",
+      "kind": "value",
+      "value": [12.0, 12.0, 40.0, 40.0]
+    },
+    {
+      "key": "restricted_path_infinite_rectangle_empty_after_clip",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "restricted_path_infinite_rectangle_pixels",
+      "kind": "value",
+      "value": [
+        [0, 0, 0, 0],
+        [255, 64, 0, 255],
+        [255, 64, 0, 255],
+        [255, 64, 0, 255],
+        [255, 64, 0, 255],
+        [255, 64, 0, 255],
+        [255, 64, 0, 255],
+        [0, 0, 0, 0]
+      ]
+    },
+    {
+      "key": "restricted_path_infinite_width_outside_empty_before_clip",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "restricted_path_infinite_width_outside_null",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "restricted_path_infinite_width_outside_bounds",
+      "kind": "value",
+      "value": ["+Infinity", "+Infinity", 0.0, 0.0]
+    },
+    {
+      "key": "restricted_path_infinite_width_outside_empty_after_clip",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "restricted_path_infinite_width_outside_pixels",
+      "kind": "value",
+      "value": [
+        [0, 0, 0, 0],
+        [0, 0, 0, 0],
+        [0, 0, 0, 0],
+        [0, 0, 0, 0],
+        [0, 0, 0, 0],
+        [0, 0, 0, 0],
+        [0, 0, 0, 0],
+        [0, 0, 0, 0]
+      ]
+    },
+    {
+      "key": "restricted_path_infinite_height_outside_empty_before_clip",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "restricted_path_infinite_height_outside_null",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "restricted_path_infinite_height_outside_bounds",
+      "kind": "value",
+      "value": ["+Infinity", "+Infinity", 0.0, 0.0]
+    },
+    {
+      "key": "restricted_path_infinite_height_outside_empty_after_clip",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "restricted_path_infinite_height_outside_pixels",
+      "kind": "value",
+      "value": [
+        [0, 0, 0, 0],
+        [0, 0, 0, 0],
+        [0, 0, 0, 0],
+        [0, 0, 0, 0],
+        [0, 0, 0, 0],
+        [0, 0, 0, 0],
+        [0, 0, 0, 0],
+        [0, 0, 0, 0]
+      ]
+    },
+    {
+      "key": "restricted_rectangle_nan_x_null",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "restricted_rectangle_nan_x_bounds",
+      "kind": "value",
+      "value": [12.0, 12.0, 40.0, 40.0]
+    },
+    {
+      "key": "restricted_rectangle_nan_x_empty_after_clip",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "restricted_rectangle_nan_x_pixels",
+      "kind": "value",
+      "value": [
+        [0, 0, 0, 0],
+        [255, 64, 0, 255],
+        [255, 64, 0, 255],
+        [255, 64, 0, 255],
+        [255, 64, 0, 255],
+        [255, 64, 0, 255],
+        [255, 64, 0, 255],
+        [0, 0, 0, 0]
+      ]
+    },
+    {
+      "key": "restricted_rectangle_nan_y_null",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "restricted_rectangle_nan_y_bounds",
+      "kind": "value",
+      "value": [12.0, 12.0, 40.0, 40.0]
+    },
+    {
+      "key": "restricted_rectangle_nan_y_empty_after_clip",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "restricted_rectangle_nan_y_pixels",
+      "kind": "value",
+      "value": [
+        [0, 0, 0, 0],
+        [255, 64, 0, 255],
+        [255, 64, 0, 255],
+        [255, 64, 0, 255],
+        [255, 64, 0, 255],
+        [255, 64, 0, 255],
+        [255, 64, 0, 255],
+        [0, 0, 0, 0]
+      ]
+    },
+    {
+      "key": "restricted_rectangle_nan_width_null",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "restricted_rectangle_nan_width_bounds",
+      "kind": "value",
+      "value": [12.0, 12.0, 40.0, 40.0]
+    },
+    {
+      "key": "restricted_rectangle_nan_width_empty_after_clip",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "restricted_rectangle_nan_width_pixels",
+      "kind": "value",
+      "value": [
+        [0, 0, 0, 0],
+        [255, 64, 0, 255],
+        [255, 64, 0, 255],
+        [255, 64, 0, 255],
+        [255, 64, 0, 255],
+        [255, 64, 0, 255],
+        [255, 64, 0, 255],
+        [0, 0, 0, 0]
+      ]
+    },
+    {
+      "key": "restricted_rectangle_nan_height_null",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "restricted_rectangle_nan_height_bounds",
+      "kind": "value",
+      "value": [12.0, 12.0, 40.0, 40.0]
+    },
+    {
+      "key": "restricted_rectangle_nan_height_empty_after_clip",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "restricted_rectangle_nan_height_pixels",
+      "kind": "value",
+      "value": [
+        [0, 0, 0, 0],
+        [255, 64, 0, 255],
+        [255, 64, 0, 255],
+        [255, 64, 0, 255],
+        [255, 64, 0, 255],
+        [255, 64, 0, 255],
+        [255, 64, 0, 255],
+        [0, 0, 0, 0]
+      ]
+    },
+    {
+      "key": "restricted_rectangle_positive_infinity_x_null",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "restricted_rectangle_positive_infinity_x_bounds",
+      "kind": "value",
+      "value": [12.0, 12.0, 40.0, 40.0]
+    },
+    {
+      "key": "restricted_rectangle_positive_infinity_x_empty_after_clip",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "restricted_rectangle_positive_infinity_x_pixels",
+      "kind": "value",
+      "value": [
+        [0, 0, 0, 0],
+        [255, 64, 0, 255],
+        [255, 64, 0, 255],
+        [255, 64, 0, 255],
+        [255, 64, 0, 255],
+        [255, 64, 0, 255],
+        [255, 64, 0, 255],
+        [0, 0, 0, 0]
+      ]
+    },
+    {
+      "key": "restricted_rectangle_positive_infinity_y_null",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "restricted_rectangle_positive_infinity_y_bounds",
+      "kind": "value",
+      "value": [12.0, 12.0, 40.0, 40.0]
+    },
+    {
+      "key": "restricted_rectangle_positive_infinity_y_empty_after_clip",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "restricted_rectangle_positive_infinity_y_pixels",
+      "kind": "value",
+      "value": [
+        [0, 0, 0, 0],
+        [255, 64, 0, 255],
+        [255, 64, 0, 255],
+        [255, 64, 0, 255],
+        [255, 64, 0, 255],
+        [255, 64, 0, 255],
+        [255, 64, 0, 255],
+        [0, 0, 0, 0]
+      ]
+    },
+    {
+      "key": "restricted_rectangle_positive_infinity_width_null",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "restricted_rectangle_positive_infinity_width_bounds",
+      "kind": "value",
+      "value": [20.0, 20.0, 32.0, 0.0]
+    },
+    {
+      "key": "restricted_rectangle_positive_infinity_width_empty_after_clip",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "restricted_rectangle_positive_infinity_width_pixels",
+      "kind": "value",
+      "value": [
+        [0, 0, 0, 0],
+        [0, 0, 0, 0],
+        [0, 0, 0, 0],
+        [0, 0, 0, 0],
+        [0, 0, 0, 0],
+        [0, 0, 0, 0],
+        [0, 0, 0, 0],
+        [0, 0, 0, 0]
+      ]
+    },
+    {
+      "key": "restricted_rectangle_positive_infinity_height_null",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "restricted_rectangle_positive_infinity_height_bounds",
+      "kind": "value",
+      "value": [20.0, 20.0, 0.0, 32.0]
+    },
+    {
+      "key": "restricted_rectangle_positive_infinity_height_empty_after_clip",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "restricted_rectangle_positive_infinity_height_pixels",
+      "kind": "value",
+      "value": [
+        [0, 0, 0, 0],
+        [0, 0, 0, 0],
+        [0, 0, 0, 0],
+        [0, 0, 0, 0],
+        [0, 0, 0, 0],
+        [0, 0, 0, 0],
+        [0, 0, 0, 0],
+        [0, 0, 0, 0]
+      ]
+    },
+    {
+      "key": "restricted_rectangle_negative_infinity_x_null",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "restricted_rectangle_negative_infinity_x_bounds",
+      "kind": "value",
+      "value": [12.0, 12.0, 40.0, 40.0]
+    },
+    {
+      "key": "restricted_rectangle_negative_infinity_x_empty_after_clip",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "restricted_rectangle_negative_infinity_x_pixels",
+      "kind": "value",
+      "value": [
+        [0, 0, 0, 0],
+        [255, 64, 0, 255],
+        [255, 64, 0, 255],
+        [255, 64, 0, 255],
+        [255, 64, 0, 255],
+        [255, 64, 0, 255],
+        [255, 64, 0, 255],
+        [0, 0, 0, 0]
+      ]
+    },
+    {
+      "key": "restricted_rectangle_negative_infinity_y_null",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "restricted_rectangle_negative_infinity_y_bounds",
+      "kind": "value",
+      "value": [12.0, 12.0, 40.0, 40.0]
+    },
+    {
+      "key": "restricted_rectangle_negative_infinity_y_empty_after_clip",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "restricted_rectangle_negative_infinity_y_pixels",
+      "kind": "value",
+      "value": [
+        [0, 0, 0, 0],
+        [255, 64, 0, 255],
+        [255, 64, 0, 255],
+        [255, 64, 0, 255],
+        [255, 64, 0, 255],
+        [255, 64, 0, 255],
+        [255, 64, 0, 255],
+        [0, 0, 0, 0]
+      ]
+    },
+    {
+      "key": "restricted_rectangle_negative_infinity_width_null",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "restricted_rectangle_negative_infinity_width_bounds",
+      "kind": "value",
+      "value": [12.0, 12.0, 40.0, 40.0]
+    },
+    {
+      "key": "restricted_rectangle_negative_infinity_width_empty_after_clip",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "restricted_rectangle_negative_infinity_width_pixels",
+      "kind": "value",
+      "value": [
+        [0, 0, 0, 0],
+        [255, 64, 0, 255],
+        [255, 64, 0, 255],
+        [255, 64, 0, 255],
+        [255, 64, 0, 255],
+        [255, 64, 0, 255],
+        [255, 64, 0, 255],
+        [0, 0, 0, 0]
+      ]
+    },
+    {
+      "key": "restricted_rectangle_negative_infinity_height_null",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "restricted_rectangle_negative_infinity_height_bounds",
+      "kind": "value",
+      "value": [12.0, 12.0, 40.0, 40.0]
+    },
+    {
+      "key": "restricted_rectangle_negative_infinity_height_empty_after_clip",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "restricted_rectangle_negative_infinity_height_pixels",
+      "kind": "value",
+      "value": [
+        [0, 0, 0, 0],
+        [255, 64, 0, 255],
+        [255, 64, 0, 255],
+        [255, 64, 0, 255],
+        [255, 64, 0, 255],
+        [255, 64, 0, 255],
+        [255, 64, 0, 255],
+        [0, 0, 0, 0]
+      ]
+    },
+    {
+      "key": "restricted_rectangle_infinite_rectangle_null",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "restricted_rectangle_infinite_rectangle_bounds",
+      "kind": "value",
+      "value": [12.0, 12.0, 40.0, 40.0]
+    },
+    {
+      "key": "restricted_rectangle_infinite_rectangle_empty_after_clip",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "restricted_rectangle_infinite_rectangle_pixels",
+      "kind": "value",
+      "value": [
+        [0, 0, 0, 0],
+        [255, 64, 0, 255],
+        [255, 64, 0, 255],
+        [255, 64, 0, 255],
+        [255, 64, 0, 255],
+        [255, 64, 0, 255],
+        [255, 64, 0, 255],
+        [0, 0, 0, 0]
+      ]
+    },
+    {
+      "key": "restricted_rectangle_infinite_width_outside_null",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "restricted_rectangle_infinite_width_outside_bounds",
+      "kind": "value",
+      "value": ["+Infinity", "+Infinity", 0.0, 0.0]
+    },
+    {
+      "key": "restricted_rectangle_infinite_width_outside_empty_after_clip",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "restricted_rectangle_infinite_width_outside_pixels",
+      "kind": "value",
+      "value": [
+        [0, 0, 0, 0],
+        [0, 0, 0, 0],
+        [0, 0, 0, 0],
+        [0, 0, 0, 0],
+        [0, 0, 0, 0],
+        [0, 0, 0, 0],
+        [0, 0, 0, 0],
+        [0, 0, 0, 0]
+      ]
+    },
+    {
+      "key": "restricted_rectangle_infinite_height_outside_null",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "restricted_rectangle_infinite_height_outside_bounds",
+      "kind": "value",
+      "value": ["+Infinity", "+Infinity", 0.0, 0.0]
+    },
+    {
+      "key": "restricted_rectangle_infinite_height_outside_empty_after_clip",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "restricted_rectangle_infinite_height_outside_pixels",
+      "kind": "value",
+      "value": [
+        [0, 0, 0, 0],
+        [0, 0, 0, 0],
+        [0, 0, 0, 0],
+        [0, 0, 0, 0],
+        [0, 0, 0, 0],
+        [0, 0, 0, 0],
+        [0, 0, 0, 0],
+        [0, 0, 0, 0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "be97388311b5ebd4f01162608933889f71f1e438f559f19f94f0a3e615e3eb52"
+}
