@@ -3,8 +3,7 @@
 
 Spec memo for `CGPattern`, its callbacks and tiling modes, and the members of `CGContext`,
 `CGColorSpace` and `CGColor` that paint with one (PROMPT.md §7.6 step 2, a baseline area: nothing
-under `Sources/`). Documentation statements are own-words summaries of the cited pages. The oracle has
-not run for this area: no golden exists, and everything under "Open points" is unanswered.
+under `Sources/`). Documentation statements are own-words summaries of the cited pages. The public oracle goldens are recorded below.
 
 ## Sources
 
@@ -47,8 +46,7 @@ type aliases, five methods of `CGContext` (`setFillPattern`, `setStrokePattern`,
 `CGColor.init(patternSpace:pattern:components:)` and `CGColor.pattern`.
 
 - The two color-space setters and the pattern color space are here because [fp] and [sp] require a
-  pattern space to be current. The entries replace what `docs/known-gaps.md` says of the two members
-  of `CGColor`, and what it says of the pattern initializer of `CGColorSpace`.
+  pattern space to be current. The two `CGColor` pattern members have API inventory entries.
 - `CGColorSpace.baseColorSpace` belongs to `CoreGraphics/ColorSpaces`.
 - The component-pointer overloads of `setFillColor(_:)` and `setStrokeColor(_:)`, which [fcs] and
   [scs] refer to, have no entry.
@@ -65,7 +63,7 @@ type aliases, five methods of `CGContext` (`setFillPattern`, `setStrokePattern`,
 
 **Names.** Both callback pages write plain Swift function types, and the structure's fields are optional
 of them. The archived guide shows C function pointers. Probes pass closures that capture nothing, and reach
-their data through `info` (U3). Components and callbacks are passed as pointers (`&callbacks`, an array).
+their data through `info` (see Not probed). Components and callbacks are passed as pointers (`&callbacks`, an array).
 
 **Compile probes.** Each entry names its probe in `compileProbe`; the conformances of a type share the
 probe `compile_conformances_<Type>`.
@@ -142,205 +140,241 @@ with y up and name a pixel center: (x + 0.5, y + 0.5) is column x, row 63 - y (B
   in U6. Bound the cost: at most about 100 cells in a drawing.
 - A point that may end the process has a probe of its own, so that it takes no other answer with it.
 
-## Open points
+## Oracle observations
 
-Each is "Unspecified: confirm with a probe". The candidate answers are listed where they are not plain.
+Each U-number refers to the original recording question. Citations below are public golden
+basenames under `conformance/goldens/CoreGraphics/Patterns/` (extension `.json`). The letters
+A, B and C refer to the standard cell colors above; clear means all four premultiplied components
+are zero. These results describe the observed inputs.
 
 ### Creating
 
-- U1. Raw values of the three tilings, and whether `init(rawValue:)` accepts 3, -1 and `Int32.max` (nil, or
-  a value that keeps the number).
-- U2. `CGPatternCallbacks()`: its version, and whether both fields are nil. Reading back the fields of the
-  other initializer: version 7, and whether each callback is nil, with one callback given and the other nil.
-- U3. Whether a closure that captures a local variable is accepted as `drawPattern` and as `releaseInfo`:
-  one compile diagnostic each (an error if the types are C function pointers).
-- U4. For which arguments the initializer returns nil, one probe each, otherwise the standard cell:
-  `drawPattern` nil; version 1; bounds of width 0, of height 0, `.null`; bounds (16, 16, -16, -16);
-  `xStep` 0; `yStep` 0; a singular matrix (a = 0, d = 1). Where a pattern results, fill with it and
-  sample. For zero steps the candidates are no paint, a single cell, and a step replaced by the size of the bounds.
-- U5. Negative steps -24 with the standard bounds: the lattice of 24, or no paint, or nil.
-- U6. `releaseInfo`: whether it is called exactly once with the `info` given; that it is not called while a
-  context still holds the pattern as its fill, after the caller's last reference is gone; and that it has
-  been called once the context replaced the pattern by a solid color, or was itself freed.
-  Create and drop the references inside an autorelease pool.
-- U7. `typeID` against `CFGetTypeID` of a pattern and of a `CGColor`. Equality and hashes of a pattern
-  with itself and with a second one made from the same arguments.
+- U1. The raw values in tiling order (D10–D12) are 0, 1, 2, all round-trip. The initializer also
+  accepts 3, -1 and Int32.max and preserves the number (`tiling_raw_values`, `tiling_raw_three`,
+  `tiling_raw_negative`, `tiling_raw_maximum`).
+- U2. The default callbacks have version 0 and two nil fields. The memberwise initializer preserves
+  version 7 and the presence of either supplied callback (`callbacks_default`, `callbacks_draw`,
+  `callbacks_release`).
+- U4. All the tested questionable arguments create a pattern. Nil draw, width or height zero, null
+  bounds, either zero step, and a singular matrix paint only clear samples. Version 1 and bounds
+  (16, 16, -16, -16) paint the standard quarters (`nil_draw`, `zero_width`, `zero_height`,
+  `null_bounds`, `zero_x_step`, `zero_y_step`, `singular_matrix`, `nonzero_version`,
+  `negative_bounds`). Version 1 functioning is an observed deviation from D8's version 0.
+- U5. Either step -24 produces the same sampled cell and gap arrangement as its positive
+  magnitude (`negative_x_step`, `negative_y_step`).
+- U6. The release callback increments the counter behind the supplied pointer exactly once when
+  the pattern is dropped directly (counts 1, 1), when the context replaces its fill (0, 1, 1),
+  or when the retaining context is deallocated (0, 1) (`release_direct`, `release_replacement`,
+  `release_context_deallocation`).
+- U7. The type ID matches CFGetTypeID of the pattern and differs from that of the color.
+  Self equality and self hash consistency are true; two separately created equivalent patterns
+  compare unequal (`pattern_type_identity`, `pattern_equality`). Pattern color equality differs
+  from this (U59).
 
 ### The cell and the lattice
 
-- U8. The standard cell on the whole bitmap: that the lattice starts at the origin of base space, continues
-  to all sides, and leaves the clear quarter clear. The same for a fill of (20, 20, 40, 40), to tell a
-  lattice fixed in base space from one that starts at the painted shape.
-- U9. Bounds with another origin: bounds (8, 0, 16, 16), steps 16, with marks at x 8 to 16 in A and 16 to 24 in B.
-  The cell appears at its own coordinates (A at x = 12.5), or the lower-left corner of the bounds moves to the origin
-  (A at 4.5, B at 12.5). Also bounds (-8, -8, 16, 16) with the quarters drawn around the origin.
-- U10. The clip to the bounds: steps 32, bounds (0, 0, 16, 16), a callback that fills (-32, -32, 96, 96).
-  Sample (8.5, 8.5), (24.5, 8.5), (8.5, 24.5), (24.5, 24.5).
-- U11. Larger and unequal steps: `xStep` 24, `yStep` 20 with the standard bounds, sampled in the cells
-  (0, 0), (1, 1) and (2, 2) and in the gaps between.
-- U12. Which cell is on top where they overlap: bounds (0, 0, 16, 16), `xStep` 12, `yStep` 16, opaque strips A at
-  x 0 to 4 and B at 12 to 16. At (14.5, 8.5) and (26.5, 8.5) A means that the cell further right
-  is drawn later. The same vertically, with `yStep` 12, at (8.5, 14.5) and (8.5, 26.5).
-- U13. Bounds larger than the bitmap, (0, 0, 100, 100) with steps 100 and four quarters of 50: one cell, sampled on
-  both sides of x = 50 and y = 50.
+- U8. The standard quarters repeat at the base-space origin, with the fourth clear; the offset
+  fill rectangle restricts coverage without moving the lattice (`standard_cell`, `offset_shape`).
+- U9. Nonzero bounds origin does not shift the drawing coordinates to zero. Bounds with x origin 8
+  give B, A, clear, C at the standard sample points. Bounds with origin (-8, -8) give clear, C, B, A
+  (`offset_bounds`, `negative_origin`).
+- U10. Contrary to the clipping described by D2 and D5, a callback filling (-32, -32, 96, 96) with
+  bounds (0, 0, 16, 16) and steps 32 paints A in every sampled gap as well as within cells
+  (`cell_clip`).
+- U11. Steps 24 and 20 give A, B, clear in each of three sampled cells/gaps (`unequal_steps`).
+- U12. With step 12 and opposing opaque strips, A wins in both sampled overlaps, consistent
+  with the cell further right or up being drawn later (`overlap_horizontal`, `overlap_vertical`).
+- U13. A 100×100 cell with steps 100 shows A, B, C, clear across its four 50-unit quarters
+  (`oversize_cell`).
 
 ### Fractional steps and the tiling modes
 
-In a context of 240×24 with each of the three tilings. Marks are 5 to 5.2 pixels wide.
-
-- U14. Bounds (0, 0, 10.4, 24), `xStep` 10.4, `yStep` 24, a mark at x 0 to 5. Fill the entire
-  bitmap. For n = 0 to 20, sample the pixels containing x = 10.4n + 2.6 and 10.4n + 7.8
-  with `noDistortion`, and the centers x = 11n + 2.5 and 11n + 8.5 with the two constant-spacing
-  modes, at y = 12.5. For the constant-spacing modes also sample x = 106.5 and 112.5, where
-  the ideal and 11-pixel lattices predict opposite interior values.
-- U15. The same device geometry from a matrix: bounds (0, 0, 8, 24), steps 8 and 24, matrix scale
-  (1.3, 1), a mark at x 0 to 4. Use the same sample positions as U14.
-- U16. The same as U14 along y, in a context of 24×240.
-
-  Prior oracle observations (`fractional_x_*`, `fractional_y_*`, `fractional_matrix_*` public
-  goldens, before the sampling repair): the no-distortion mode painted the ideal mark samples and
-  left the gap samples clear in the painted region. Both constant-spacing modes had mark/gap
-  inversions by cell 7 and fractional alpha at intervening samples. The observations are consistent
-  with an 11-device-pixel repeat in both directions and for the scaled matrix, rather than 10.4.
-  The previous fill stopped at coordinate 128, so the repeat beyond that point is unverified.
-  The revised marks start at the leading cell edge to leave interior gap samples away from both
-  cell and mark boundaries. The revised oracle run must confirm the inferred repeat over the full
-  bitmap and the discriminating samples.
-
-- U17. The standard cell at whole pixels with each of the three tilings: whether all samples agree.
+- U14–U16. The full 240-pixel fills now show that noDistortion gives alternating opaque A and
+  clear at all 21 pairs of ideal 10.4-step samples, for x, y and matrix scale (1.3, 1) with step 8
+  (`fractional_x_noDistortion`, `fractional_y_noDistortion`, `fractional_matrix_noDistortion`).
+  The two constant-spacing modes agree with each other for each geometry, but the proposed
+  11-pixel repeat does not explain their samples. At coordinates 11n + 2.5 and 11n + 8.5, n = 0…20,
+  the x and y pairs (M = opaque A, G = clear, P = A with alpha 0.807843) are
+  MG MG PM GM GM GM GP GG MG MG MG MG PM GM GM GM GP GG MG MG MG.
+  The matrix-scaled pairs are MG MG MM GM GM GM GM GG MG MG MG MG MM GM GM GM GM GG MG MG MG.
+  The additional 106.5 and 112.5 samples in each case are clear and opaque A, respectively.
+  See `fractional_x_constantSpacing`, `fractional_x_constantSpacingMinimalDistortion`,
+  `fractional_y_constantSpacing`, `fractional_y_constantSpacingMinimalDistortion`,
+  `fractional_matrix_constantSpacing`, `fractional_matrix_constantSpacingMinimalDistortion`.
+  These observations include sample positions that turn out to be near a mark edge; they do
+  not establish a general spacing or distortion rule for the constant-spacing modes.
+- U17. All three modes paint the same standard quarters at integral geometry
+  (`whole_noDistortion`, `whole_constantSpacingMinimalDistortion`, `whole_constantSpacing`).
 
 ### The pattern matrix
 
-- U18. On the standard cell, one probe each: scale (2, 2), scale (1.5, 0.75), translation (8, 0), translation (0, 8),
-  scale (-1, 1), rotation by a quarter turn counterclockwise, rotation by 0.5 radians, shear
-  (a, b, c, d) = (1, 0, 0.5, 1). For each, map the sample back by the inverse matrix to find the expected quarter.
-  For the quarter turn, (4.5, 12.5) is clear if the matrix maps pattern space to base space, A if its
-  inverse does, and C if it has no effect. Under shear and turn the lattice must follow the matrix too, so
-  sample cells away from the origin.
-- U19. Whether bounds and steps are scaled with the cell's content: scale (2, 2) with steps 24, sampled in the
-  second cell, which starts at 48 if the steps are scaled and at 24 if not.
+- U18. The samples follow the mapping from pattern space to base space, including scale (2, 2),
+  scale (1.5, 0.75), translations (8, 0) and (0, 8), mirror x, quarter turn, rotation 0.5
+  radians and shear c = 0.5. The quarter-turn sample at (4.5, 12.5) is clear.
+  (`matrix_scale_double`, `matrix_scale_fraction`, `matrix_translate_x`, `matrix_translate_y`,
+  `matrix_mirror`, `matrix_quarter_turn`, `matrix_rotation`, `matrix_shear`).
+- U19. Scale (2, 2) also scales bounds and steps: step 24 repeats at 48 in base space
+  (`scaled_steps`).
 
 ### The CTM
 
-- U20. D4 for the standard cell, one probe each with the CTM changed by translation (8, 0), scale (2, 2) and a
-  quarter turn, while the filled shape covers the bitmap. At (4.5, 12.5) the fixed lattice gives C; one that follows
-  the translation is clear there; one that follows the scale gives A.
-- U21. The time that counts: the CTM translated by (8, 0) before the color space and the pattern are set and restored to the
-  identity before the fill, and the reverse. A lattice tied to the CTM at either time would
-  tell the two apart.
-- U22. A singular CTM, scale (0, 1), after which the fill covers nothing (BitmapContext.md, U21):
-  that all samples stay clear and the next fill after a restore still shows the pattern.
+- U20–U21. Translation, scale and quarter turn of the CTM leave the standard samples unchanged.
+  Changing the translation before setting the pattern or after setting it makes no difference
+  (`ctm_translate_x`, `ctm_scale_double`, `ctm_quarter_turn`, `ctm_before_setting`,
+  `ctm_after_setting`).
+- U22. The singular CTM produces clear samples; after restore the standard cells paint again
+  (`ctm_singular_restore`).
 
 ### The phase
 
-With the standard cell, a shift along x by s pixels gives these colors at (4.5, 4.5) and (12.5, 4.5):
-s = 0: A, B; s = 8: B, A. Where s can also be 4 or 16, the points named tell the shifts apart.
-
-- U23. The space of the phase. (a) Phase (8, 0) and (0, 8), identity CTM: the basic shift and its sign;
-  phase (4, 0) at (2.5, 4.5) and (6.5, 4.5) is B, A for a shift to the right and A, B for one to the
-  left. (b) Phase (4, 0) set and used under CTM scale 2, the same two points: B, A if the phase is in base
-  space, B, B if in user space. (c) Phase (8, 0) with pattern matrix scale 2 at (4.5, 12.5) and
-  (12.5, 12.5): B, A if base space, B, B if pattern space, A, A if without effect. (d) Phase (8, 0) with the
-  pattern matrix turned by a quarter counterclockwise at (4.5, 12.5): B if base space, C if pattern
-  space, clear if without effect.
-- U24. If the phase follows the CTM, at which time: phase (4, 0) set under scale 2 and used under the
-  identity, and the reverse, at the points of (b).
-- U25. Phases beyond a step and below zero: (24, 0) against (8, 0), (-4, 0) against (12, 0), (3, 5) against (19, 37).
-- U26. That the phase is in the graphics state: set (8, 0), save, set (0, 8), restore, fill. That it is replaced, not
-  added to, by a second call. That it acts on a pattern set before the phase and on one set after.
-- U27. That one phase serves both fill and stroke.
+- U23–U24. A positive phase shifts the pattern right or up in base space. Phase (4, 0)
+  gives B, A at (2.5, 4.5), (6.5, 4.5), regardless of whether scale 2 is in force when
+  setting, when using, or both. A phase of (8, 0) with a scaled pattern matrix gives B, A
+  at (4.5, 12.5), (12.5, 12.5); with a turned matrix it gives B at (4.5, 12.5).
+  This confirms D18's default-space description and contradicts its user-space wording under
+  a nonidentity CTM (`phase_x`, `phase_y`, `phase_small`, `phase_ctm_scaled`,
+  `phase_set_under_scale`, `phase_use_under_scale`, `phase_matrix_scaled`, `phase_matrix_turned`).
+- U25. Phases (24, 0) and (8, 0), (-4, 0) and (12, 0), (3, 5) and (19, 37)
+  agree at the respective sample points (`phase_large`, `phase_x`, `phase_negative`,
+  `phase_positive`, `phase_asymmetric`, `phase_wrapped`).
+- U26. Restoring the graphics state brings back the previous phase, a second call replaces it,
+  and the shift works whether set before or after the pattern (`phase_restored`, `phase_replaced`,
+  `phase_before_pattern`, `phase_x`).
+- U27. Fill and stroke both use the same phase (`phase_both_paints`).
 
 ### Color
 
-- U28. Colored pattern with alpha components 1, 0.5 and 0, at all four quarters.
-- U29. Whether that alpha acts on the cell as a whole: a callback that fills the cell with opaque A and then
-  its left half with opaque B, alpha 0.5. The left half has alpha 0.5 if as a whole, 0.75 if each
-  operation is weakened.
-- U30. Whether it acts on the overlap of cells: the geometry of U12 (`xStep` 12) with opaque full cells of A,
-  alpha 0.5, at (14.5, 8.5): alpha 0.5 or 0.75. The same for an uncolored pattern with color alpha 0.5.
-- U31. Uncolored pattern over device RGB, sRGB and device gray base spaces: components (0.2, 0.6, 0.8, 1) and
-  (0.3, 1), then alpha 0.5. One pattern filled into the two halves of the bitmap in two colors.
-- U32. Partial coverage in an uncolored cell: a callback that calls `setAlpha(0.5)` and fills, painted with color alpha 0.5
-  (alpha 0.25, or 0.5 if the cell is only a shape).
-- U33. Components out of range: an alpha of 1.5 and of -0.5 for a colored pattern, (1.5, -0.5, 0.5, 1) for an
-  uncolored one, through the context and through `CGColor`.
-- U34. The global alpha: `setAlpha(0.5)` on the context with component alpha 0.5 (0.25 if they multiply),
-  colored and uncolored.
-- U35. The blend mode of the context: the standard cell with `copy` over an opaque ground. The clear
-  quarter becomes clear, or keeps the ground. The same with `multiply` (BlendModes.md gives the mode
-  for solid sources) and with `normal` for a cell of alpha 0.5.
-- U36. A context in device gray and a colored cell: the samples against solid fills of the same colors.
+- U28. Components 1, 0.5 and 0 for colored patterns give opaque quarters, premultiplied
+  half-alpha quarters and clear samples respectively (`colored_alpha_1`, `colored_alpha_0_5`,
+  `colored_alpha_0`).
+- U29–U30. Component alpha 0.5 applies once over the two opaque drawing operations in
+  a cell and once over the overlaps of cells, for both colored and uncolored patterns
+  (alpha 128/255 throughout the overlapping marks, `alpha_inside_cell`,
+  `alpha_overlapping_colored`, `alpha_overlapping_stencil`).
+- U31. Device RGB and sRGB stencil components (0.2, 0.6, 0.8) paint those colors; gray 0.3
+  paints equal RGB channels. Alpha 0.5 premultiplies each. Reusing the stencil with new
+  components paints (0.8, 0.2, 0.3) in the other region (`stencil_rgb_opaque`,
+  `stencil_rgb_half`, `stencil_srgb_opaque`, `stencil_srgb_half`, `stencil_gray_opaque`,
+  `stencil_gray_half`, `stencil_recolor`).
+- U32. Callback alpha 0.5 and stencil color alpha 0.5 multiply to coverage 64/255
+  (`stencil_partial_coverage`).
+- U33. Colored alpha 1.5 clamps to 1 and -0.5 to 0; stencil components (1.5, -0.5, 0.5, 1)
+  clamp to (1, 0, 0.5, 1), both when set on the context and in a color object
+  (`colored_alpha_1_5`, `colored_alpha_negative_0_5`, `stencil_outside_components`,
+  `color_properties_clamp_high`, `color_properties_clamp_low`, `color_properties_clamp_stencil`).
+- U34. Context alpha 0.5 multiplies component alpha 0.5 to coverage 64/255 in both kinds
+  (`global_alpha_colored`, `global_alpha_stencil`).
+- U35. Copy replaces even the clear quarter of an opaque ground. Multiply preserves the ground
+  there and multiplies its components by the opaque marks. Normal with alpha 0.5 composites
+  the marks over it, preserving the ground in the clear quarter (`blend_copy`, `blend_multiply`,
+  `blend_normal`).
+- U36. The device-gray pattern samples match their solid RGB fill counterparts, yielding
+  123/255, 155/255 and 92/255 for A, B, C; the unpainted quarter is zero (`colored_on_gray`).
 
 ### The state inside the callback
 
-- U37. D6, one probe each. Before painting the context has: fill color B (paint the pattern through the stroke so B remains current); `setAlpha(0.5)`; a line width of 6; a
-  clip; blend mode `copy`. The callback of a colored pattern draws without setting the attribute in question. Record whether
-  its default fill is opaque black, and whether the other attributes are those of a new context. For alpha, tell
-  an inherited value from the effect of U34 by sampling one quarter drawn after the callback itself called `setAlpha(1)`.
-- U38. What the callback changes and does not restore (CTM translation, clip, fill color, an unfinished path) is not
-  seen by the next cell or by the context afterwards: stroke with a pattern while a solid fill is current.
-  Each cell draws its first mark before setting a color and leaves a rectangular path. Sample three
-  cells, record the context's `ctm` and `isPathEmpty`, and fill a separate region with the current
-  solid fill without resetting it or restoring graphics state.
-- U39. `info` in the callback is the pointer given; with nil it is nil. The callback has been called
-  after a fill that covers pixels. Whether it is called for a fill with an empty rectangle is recorded separately.
-- U40. An uncolored callback that sets a fill color all the same (D15): the given color, the callback's color, or neither.
-  One probe, marked as documented to be undefined.
-- U41. A colored callback that fills with another pattern, whose cell is 8 wide: whether the inner lattice starts
-  at each outer cell or at the base origin. Use outer steps of 20, so that the two disagree.
+- U37. The initial callback fill is opaque black despite the outer current fill. The outer
+  alpha applies to both marks even when one resets callback alpha to 1; the outer clip
+  restricts the final paint. Within the cell the two overlapping marks blend normally
+  despite outer copy mode (opaque RGB approximately 0.502, 0.447, 0.2).
+  However, contrary to D6, the context line width of 6 affects the callback's stroke:
+  samples at y = 3.5, 4.5 and 6.5 are all opaque black in each tested cell
+  (`callback_state_fill`, `callback_state_alpha`, `callback_state_clip`,
+  `callback_state_blend`, `callback_state_line_width`).
+- U38. The first mark remains black in each of three cells despite the callback's
+  changes; the caller's CTM remains identity, its path empty and its subsequent solid
+  fill gray (`callback_isolation`).
+- U39. The callback receives the supplied pointer when a nonempty fill paints, and
+  nil when supplied nil. The empty rectangle does not trigger the nonnil-info callback
+  (`callback_info_given`, `callback_nil_info`, `callback_info_empty`).
+- U40. In the documented-undefined stencil callback that sets a color, the callback's A
+  paints instead of the supplied stencil color (`undefined_stencil_color`).
+- U41. The nested 8-unit lattice restarts in each 20-step outer cell: corresponding
+  samples are opaque A and clear in all three outer cells (`nested_cells`).
 
 ### Setting, replacing, keeping
 
-- U42. Mismatches, one probe each, all documented or implied to be undefined: `setFillPattern` with the default
-  fill space; a colored pattern with a space over device RGB and components (0.5, 1, 1, 1); an uncolored pattern with a space
-  without a base and component 0.5. Give at least five numbers in every array, so that no more are read
-  than exist.
-- U43. `setFillColorSpace` and `setStrokeColorSpace` with device RGB, device gray and sRGB after an opaque red: the
-  initial color. With a pattern space and no pattern set: what a fill paints.
-- U44. Whether `setFillPattern` keeps working after `setFillColorSpace` is called again with the same space
-  (the initial value of D17, or the pattern still).
-- U45. `setFillColor(red:green:blue:alpha:)` after a pattern paints solid; a pattern set again needs the space again
-  (the space having been changed by the color call). Record the second as a case of U42 in a probe of its own.
-- U46. Save and restore bring back pattern, space and components, for fill and for stroke.
-- U47. The pointer of the components is read at the call: change the array afterwards, then fill.
+- U42. In the documented-undefined mismatches, default fill space remains opaque black;
+  colored pattern in an RGB-based pattern space paints with alpha from the first
+  component (0.5); uncolored pattern without a base paints an opaque black stencil
+  (`undefined_default_space`, `undefined_colored_base`, `undefined_stencil_no_base`).
+- U43. Setting either fill or stroke space to device RGB, device gray or sRGB resets
+  red to opaque black; setting a pattern space alone leaves the samples clear
+  (`initial_fill_rgb`, `initial_fill_gray`, `initial_fill_srgb`, `initial_fill_pattern`,
+  `initial_stroke_rgb`, `initial_stroke_gray`, `initial_stroke_srgb`, `initial_stroke_pattern`).
+- U44. Setting the same fill pattern space again resets the pattern to clear
+  (`space_reset`).
+- U45. The solid red/green/blue setter replaces the pattern with RGB (0.5, 0.3, 0.2);
+  setting a pattern again without the pattern space leaves that solid color
+  (`solid_replaces_pattern`, `undefined_pattern_after_solid`).
+- U46. Save and restore recover the fill and stroke patterns at the sampled points
+  (`restore_fill_pattern`, `stroke_restored`).
+- U47. Changing the components array after setting it does not change the paint
+  (`components_copied`).
 
 ### Painting operations
 
-- U48. Every way to fill shows the same lattice at the same points: `fill(_:)` with a rectangle and with an array,
-  `fillEllipse(in:)`, `fillPath(using:)` with both rules on nested rectangles (the hole stays clear),
-  `drawPath(using: .fill)`. Overlapping rectangles in one array paint once.
-- U49. Clips (two disjoint rectangles, an ellipse) restrict the pattern and do not move it.
-- U50. Strokes of width 24: a horizontal and a slanted line, a rectangle and an ellipse, with a colored and an
-  uncolored pattern. The lattice is that of the fill, fixed in base space, or follows the path. Also
-  `stroke(_:width:)` and `strokeLineSegments(between:)`.
-- U51. A stroke narrower than the cell, of width 4 along y = 4 across the bitmap: only the part of the cells
-  inside the outline is painted. Sample on the line (y = 4.5) in A and in B, and beside it at y = 12.5.
-- U52. A dashed stroke: gaps clear, dashes with the pattern.
-- U53. `drawPath(using: .fillStroke)` with a pattern for the fill and another for the stroke, with a pattern and a solid
-  color, and with the two exchanged: that the two settings are independent.
-- U54. Stroking under CTM scale (2, 1): the outline is scaled, the pattern is not.
-- U55. A fill inside a transparency layer, bounded by (8, 8, 48, 48) and unbounded: the lattice starts at
-  the base origin, or at the corner of the layer. Layer rectangle and step must not be multiples: use the step 20 of U11.
+- U48. Rectangle, rectangle array, ellipse and winding, even-odd and draw-path fills
+  preserve the lattice. The even-odd hole remains clear; overlapping rectangles
+  in an array have alpha 128/255 with component alpha 0.5
+  (`standard_cell`, `paint_rectangle_array`, `paint_ellipse`, `paint_winding`,
+  `paint_even_odd`, `paint_draw_path`).
+- U49. Disjoint rectangle and ellipse clips restrict coverage while preserving
+  the lattice (`clip_disjoint`, `clip_ellipse`).
+- U50. The colored and stencil samples for horizontal and slanted lines, rectangles
+  and ellipses agree with the base-space lattice restricted to the stroke outline;
+  rectangle with explicit width and line segments also preserve it
+  (`stroke_horizontal_colored`, `stroke_horizontal_stencil`, `stroke_slanted_colored`,
+  `stroke_slanted_stencil`, `stroke_rectangle_colored`, `stroke_rectangle_stencil`,
+  `stroke_ellipse_colored`, `stroke_ellipse_stencil`, `stroke_rectangle_width`, `stroke_segments`).
+- U51. A stroke of width 4 at y = 4 paints A and B along the line and leaves the
+  adjacent samples clear (`stroke_narrow`).
+- U52. The dashed stroke leaves gaps clear and paints the corresponding A and B in
+  the dashes (`stroke_dash`).
+- U53. The fill and stroke settings are independent; each can use its own pattern
+  or a solid color (`fill_stroke_two_settings`, `fill_stroke_pattern_fill`,
+  `fill_stroke_pattern_stroke`).
+- U54. Under CTM scale (2, 1), the stroke outline scales but the pattern remains
+  in base space (`stroke_scaled_ctm`).
+- U55. The bounded and unbounded transparency layers give identical base-space
+  lattice samples, with step 20 and fill origin (8, 8)
+  (`transparency_bounded`, `transparency_unbounded`).
 
 ### The color object
 
-- U56. `CGColorSpace(patternBaseSpace:)` with nil, device RGB, device gray and a pattern space: nil or not, and
-  `model`, `numberOfComponents` and `name` of each result.
-- U57. `CGColor(patternSpace:pattern:components:)`, colored and uncolored: nil or not, `pattern` identical to the one
-  given, `numberOfComponents`, `components`, `alpha`, `colorSpace`. `pattern` of an RGB color is nil.
-  The same initializer with device RGB as the space, and with the mismatches of U42.
-- U58. `setFillColor(_:)` and `setStrokeColor(_:)` with such a color paint what the two calls of D16
-  paint, without a space set first.
-- U59. `copy(alpha: 0.5)` of such a color: `pattern`, `alpha`, and the samples. Equality of two colors made from the same
-  space, pattern and components, and of two with different patterns.
+- U56. Nil, RGB and gray bases create spaces of model raw value 6, with component
+  counts 0, 3 and 1 respectively. The nil-base name is kCGColorSpaceColoredPattern;
+  the other names are nil. A pattern base is rejected (`pattern_space_none`,
+  `pattern_space_rgb`, `pattern_space_gray`, `pattern_space_pattern`).
+- U57. Colored and RGB stencil colors retain the supplied pattern and space.
+  Colored components [0.5] give count 1, alpha 0.5; stencil [0.2, 0.6, 0.8, 1]
+  gives count 4, alpha 1. A device RGB space (rather than a pattern space) yields
+  nil. Mismatched colored-with-base and stencil-without-base each create a color
+  with a different space but the same pattern; components become [0.5] and
+  [0, 1], respectively. A solid RGB color's pattern is nil
+  (`color_properties_colored`, `color_properties_stencil`, `color_properties_solid_space`,
+  `color_properties_colored_base`, `color_properties_stencil_no_base`, `solid_color_pattern`).
+- U58. Setting the color object directly supplies both pattern and space for fills
+  and strokes, with the same paint at the sampled points
+  (`color_object_fill_colored`, `color_object_fill_stencil`,
+  `color_object_stroke_colored`, `color_object_stroke_stencil`).
+- U59. Copy with alpha 0.5 retains the pattern and paints half-alpha marks for
+  both kinds. Colors compare equal for both identical and separately created patterns
+  even though the separately created patterns themselves compare unequal (U7)
+  (`color_copy_alpha_colored`, `color_copy_alpha_stencil`, `color_equality`, `pattern_equality`).
 
 ## Not probed
 
-Nothing has been observed yet. Beyond the open points, these are left out on purpose; the inputs named
-would settle them.
+The following questions remain outside the recorded answers; the inputs named would settle them.
+
+- U3. Compile a closure that captures a local variable, separately as `drawPattern` and as
+  `releaseInfo`; record each compiler diagnostic or successful build. The existing compile probes
+  use capture-free closures.
 
 - What the three tilings do within their one pixel: whole rows of U14 and U15, in which the width of each mark and gap
-  is counted, for steps of 10.25, 10.5 and 10.75.
+  is counted, for steps of 10.25, 10.4, 10.5 and 10.75, including the matrix-scaled geometry and the
+  corresponding columns for U16. Record the mark and gap positions and coverage to distinguish the
+  repeat intervals and locate interior samples for the constant-spacing modes.
 - The antialiased edges of cells and marks, and seams between abutting cells under rotation or
   fractional scale: whole bitmaps as in `CoreGraphics/EdgeCoverage`.
 - How often the callback is called, and with a context of what size, scale and class: an implementation detail that
@@ -355,16 +389,12 @@ would settle them.
 No answer of this area is a table over a domain that must be recorded whole; the raw values of U1 are
 complete with the three cases and the three unnamed numbers.
 
-## Probe coverage before oracle
+## Probe coverage
 
-The compile probes exercise the declarations and conformances in the API inventory. Public
-behavior probes cover U1–U2 and U4–U59, including isolated inputs for the potentially invalid
-initializers and color-space combinations. U3 needs compiler rejection measurements for capturing
-closures. The compile probes currently verify capture-free closures against both callback types.
-No compiler rejection has been observed yet.
+The compile probes exercise the declarations and conformances in the API inventory. Public behavior goldens cover U1–U2 and U4–U59, including isolated inputs for the potentially invalid
+initializers and color-space combinations.
 
 The holdout samples the public behaviors of cell geometry and clipping, unequal and overlapping
 steps, integral and fractional tiling, matrix and CTM mappings, phase and graphics-state restore,
 colored alpha and stencil color, blend modes, setting and replacing colors, rectangle and path
 painting, clipping, strokes, and pattern color objects, with different colors and sample locations.
-The oracle has yet to validate the probes and produce their goldens.

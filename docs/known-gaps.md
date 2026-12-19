@@ -775,7 +775,7 @@ Left open under PROMPT.md §4.4 (a process item is queued only when a judge is w
 
 Members with a documentation page that the area of solid colors does not declare (`docs/spec/CoreGraphics/CGColor.md`, "Scope"); none has an `api-docs` entry:
 
-- 2026-12-18 `CGColor`: `init(genericCMYKCyan:magenta:yellow:black:alpha:)`, `init(patternSpace:pattern:components:)`, `init(headroom:colorSpace:red:green:blue:alpha:)`, `pattern`, `contentHeadroom`, `conversionTRCSize`, `conversionBlackPointCompensation`, `typeID`.
+- 2026-12-18 `CGColor`: `init(genericCMYKCyan:magenta:yellow:black:alpha:)`, `init(headroom:colorSpace:red:green:blue:alpha:)`, `contentHeadroom`, `conversionTRCSize`, `conversionBlackPointCompensation`, `typeID`.
 - 2026-12-18 `CGColorSpace`, as of 2026-12-19: the members without an entry are listed in `docs/known-gaps/CoreGraphics/ColorSpaces.md`. The other name constants, the ICC and indexed initializers, `baseColorSpace`, `colorTable`, `copyICCData()`, `iccData`, `supportsOutput`, `isWideGamutRGB`, `isHDR()` and `CGColorSpaceCreateDeviceCMYK()` have entries in the area `CoreGraphics/ColorSpaces` (`docs/spec/CoreGraphics/ColorSpaces.md`); the target does not declare them.
 - 2026-12-18 The `Encodable` and `Decodable` conformances the pages of both classes list, and `CVAttachmentValueRepresentable` of `CGColorSpace` (CoreVideo).
 - 2026-12-18 `CGColor.black`, `white` and `clear` are macOS-only in Swift: the oracle compiler finds no such members on iOS. Their `api-docs` entries stay without an iOS version and the target declares none; probes of the same values use the component initializers.
