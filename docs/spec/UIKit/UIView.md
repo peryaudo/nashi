@@ -425,18 +425,15 @@ Layer-backed behavior, confirmed and qualified by the observations below:
   leaves the root detached, descendants still attached to it, and the
   old parent without the removed view or layer. Removing a detached
   view produces no callbacks.
-- V24. `mixed_sublayers_{add,at,above,front,back}`: with initial layers
+- V24. `mixed_sublayers_{add,at,at_2,at_4,above,front,back}`: with initial layers
   1,bare,2,3,4, add appends 5, indexed insertion at 1 puts 5 before bare,
   above 2 puts 5 immediately after 2. Front moves 1 after 4, and back
-  moves 4 before 1. View order omits bare. Index 1 puts the insertion
-  immediately before the bare layer under either an index counted in layers
-  or an index counted in views with insertion directly above the preceding
-  view's layer. The rule is therefore still open. New public probes
-  `mixed_sublayers_at_2` and `mixed_sublayers_at_4` use the same initial
-  order. At index 2, counting layers would give 1,bare,5,2,3,4, while
-  counting views would give 1,bare,2,5,3,4. At index 4, counting layers
-  would give 1,bare,2,3,5,4, while counting views would append 5 after 4.
-  The oracle results for these two probes will settle which rule applies.
+  moves 4 before 1. View order omits bare. `insertSubview(_:at:)` indexes
+  the complete sublayer array, including bare layers, differing from
+  the documented index range of 0 through the number of subviews [insAt].
+  With the same initial order, `mixed_sublayers_at_2` gives layers
+  1,bare,5,2,3,4 and views 1,5,2,3,4. `mixed_sublayers_at_4` gives layers
+  1,bare,2,3,5,4 and views 1,2,3,5,4.
 - V25. `layer_tree_detach`: removing layer 2 removes view 2 from the
   parent's subviews, leaving both arrays at 1,3,4, and the detached
   view's superview is nil. `layer_tree_reorder`:
