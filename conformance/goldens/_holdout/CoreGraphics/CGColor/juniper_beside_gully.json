@@ -1,0 +1,198 @@
+{
+  "probe": "CoreGraphics/CGColor/juniper_beside_gully",
+  "records": [
+    {
+      "key": "sourceName",
+      "kind": "value",
+      "value": "kCGColorSpaceExtendedLinearSRGB"
+    },
+    {
+      "key": "destinationName",
+      "kind": "value",
+      "value": "kCGColorSpaceGenericRGB"
+    },
+    {
+      "key": "0.inputBits",
+      "kind": "value",
+      "value": ["0", "3f46f0068db8bac7", "0", "3fe147ae147ae148"]
+    },
+    {
+      "key": "0.space",
+      "kind": "value",
+      "value": "kCGColorSpaceGenericRGB"
+    },
+    {
+      "key": "0.outputBits",
+      "kind": "value",
+      "value": ["3f3408a120000000", "3f882e77a0000000", "3ef2445b20000000", "3fe147ae147ae148"]
+    },
+    {
+      "key": "0.output",
+      "kind": "value",
+      "value": [0.000306, 0.011807, 0.000017, 0.54]
+    },
+    {
+      "key": "1.inputBits",
+      "kind": "value",
+      "value": ["0", "3f5d7dbf487fcb92", "0", "3fe147ae147ae148"]
+    },
+    {
+      "key": "1.space",
+      "kind": "value",
+      "value": "kCGColorSpaceGenericRGB"
+    },
+    {
+      "key": "1.outputBits",
+      "kind": "value",
+      "value": ["3f49c1f3c0000000", "3f9f172c20000000", "3f077c7540000000", "3fe147ae147ae148"]
+    },
+    {
+      "key": "1.output",
+      "kind": "value",
+      "value": [0.000786, 0.030362, 0.000045, 0.54]
+    },
+    {
+      "key": "2.inputBits",
+      "kind": "value",
+      "value": ["0", "3f5ff2e48e8a71de", "0", "3fe147ae147ae148"]
+    },
+    {
+      "key": "2.space",
+      "kind": "value",
+      "value": "kCGColorSpaceGenericRGB"
+    },
+    {
+      "key": "2.outputBits",
+      "kind": "value",
+      "value": ["3f4be772a0000000", "3fa0763420000000", "3f09717f00000000", "3fe147ae147ae148"]
+    },
+    {
+      "key": "2.output",
+      "kind": "value",
+      "value": [0.000852, 0.032152, 0.000049, 0.54]
+    },
+    {
+      "key": "3.inputBits",
+      "kind": "value",
+      "value": ["0", "3f600e6afcce1c58", "0", "3fe147ae147ae148"]
+    },
+    {
+      "key": "3.space",
+      "kind": "value",
+      "value": "kCGColorSpaceGenericRGB"
+    },
+    {
+      "key": "3.outputBits",
+      "kind": "value",
+      "value": ["3f4c0c14e0000000", "3fa0823240000000", "3f0992e620000000", "3fe147ae147ae148"]
+    },
+    {
+      "key": "3.output",
+      "kind": "value",
+      "value": [0.000856, 0.032243, 0.000049, 0.54]
+    },
+    {
+      "key": "4.inputBits",
+      "kind": "value",
+      "value": ["0", "3f613404ea4a8c15", "0", "3fe147ae147ae148"]
+    },
+    {
+      "key": "4.space",
+      "kind": "value",
+      "value": "kCGColorSpaceGenericRGB"
+    },
+    {
+      "key": "4.outputBits",
+      "kind": "value",
+      "value": ["3f4e0cf1a0000000", "3fa12753e0000000", "3f0b6688c0000000", "3fe147ae147ae148"]
+    },
+    {
+      "key": "4.output",
+      "kind": "value",
+      "value": [0.000917, 0.033503, 0.000052, 0.54]
+    },
+    {
+      "key": "5.inputBits",
+      "kind": "value",
+      "value": ["0", "3f826e978d4fdf3b", "0", "3fe147ae147ae148"]
+    },
+    {
+      "key": "5.space",
+      "kind": "value",
+      "value": "kCGColorSpaceGenericRGB"
+    },
+    {
+      "key": "5.outputBits",
+      "kind": "value",
+      "value": ["3f70193840000000", "3fb34037c0000000", "3f2d5b9280000000", "3fe147ae147ae148"]
+    },
+    {
+      "key": "5.output",
+      "kind": "value",
+      "value": [0.00393, 0.075199, 0.000224, 0.54]
+    },
+    {
+      "key": "6.inputBits",
+      "kind": "value",
+      "value": ["0", "3fc0a3d70a3d70a4", "0", "3fe147ae147ae148"]
+    },
+    {
+      "key": "6.space",
+      "kind": "value",
+      "value": "kCGColorSpaceGenericRGB"
+    },
+    {
+      "key": "6.outputBits",
+      "kind": "value",
+      "value": ["3fa64aede0000000", "3fd5375ac0000000", "3f6a80e440000000", "3fe147ae147ae148"]
+    },
+    {
+      "key": "6.output",
+      "kind": "value",
+      "value": [0.04354, 0.331504, 0.003235, 0.54]
+    },
+    {
+      "key": "7.inputBits",
+      "kind": "value",
+      "value": ["0", "3fd7ae147ae147ae", "0", "3fe147ae147ae148"]
+    },
+    {
+      "key": "7.space",
+      "kind": "value",
+      "value": "kCGColorSpaceGenericRGB"
+    },
+    {
+      "key": "7.outputBits",
+      "kind": "value",
+      "value": ["3fb3edf980000000", "3fe2f79ca0000000", "3f82dbb620000000", "3fe147ae147ae148"]
+    },
+    {
+      "key": "7.output",
+      "kind": "value",
+      "value": [0.07785, 0.592726, 0.009208, 0.54]
+    },
+    {
+      "key": "8.inputBits",
+      "kind": "value",
+      "value": ["0", "3fea3d70a3d70a3d", "0", "3fe147ae147ae148"]
+    },
+    {
+      "key": "8.space",
+      "kind": "value",
+      "value": "kCGColorSpaceGenericRGB"
+    },
+    {
+      "key": "8.outputBits",
+      "kind": "value",
+      "value": ["3fbf029ec0000000", "3fed834840000000", "3f94e5a060000000", "3fe147ae147ae148"]
+    },
+    {
+      "key": "8.output",
+      "kind": "value",
+      "value": [0.121134, 0.922276, 0.020407, 0.54]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6775c8cf29ad0c5047b983c1a506765ad1d281c48a0844d97228177592ddb16b"
+}
