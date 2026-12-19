@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIScrollView/compile_UIEdgeInsets_zero",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f9e70caeaf9915593d6ccf924f653944ecddfa1a00583332239930a32bc84ff8"
+}

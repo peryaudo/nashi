@@ -1,0 +1,28 @@
+{
+  "probe": "UIKit/UIScrollView/edge_insets_equality",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": [false, false, false, false]
+    },
+    {
+      "key": "function",
+      "kind": "value",
+      "value": [false, false, false, false]
+    },
+    {
+      "key": "signedZero",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "nan",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4de442d7033bd0dff643b826e48eeb86a24bfdb1e900645947df83de7339111c"
+}

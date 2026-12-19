@@ -1,0 +1,28 @@
+{
+  "probe": "UIKit/UIScrollView/offset_bounds",
+  "records": [
+    {
+      "key": "bounds",
+      "kind": "geometry",
+      "value": [20.0, 35.0, 100.0, 80.0]
+    },
+    {
+      "key": "layerBounds",
+      "kind": "geometry",
+      "value": [20.0, 35.0, 100.0, 80.0]
+    },
+    {
+      "key": "frame",
+      "kind": "geometry",
+      "value": [30.0, 40.0, 100.0, 80.0]
+    },
+    {
+      "key": "center",
+      "kind": "geometry",
+      "value": [80.0, 80.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c8ec56fb74acf1a4b250e3521c1db2870213cec68ab578b24984d54da20e71ea"
+}

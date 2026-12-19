@@ -1,0 +1,23 @@
+{
+  "probe": "UIKit/UIScrollView/animated_beyond",
+  "records": [
+    {
+      "key": "offset",
+      "kind": "geometry",
+      "value": [500.0, 700.0]
+    },
+    {
+      "key": "bounds",
+      "kind": "geometry",
+      "value": [500.0, 700.0]
+    },
+    {
+      "key": "converted",
+      "kind": "geometry",
+      "value": [-420.0, -590.0, 25.0, 30.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2179473037e61cf5a7f431973d9dd151044d829d8e48cc8248480bf99705cba2"
+}

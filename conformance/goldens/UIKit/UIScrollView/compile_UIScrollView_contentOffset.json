@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIScrollView/compile_UIScrollView_contentOffset",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "34e469af03ec1fa57391ce21a7665672e8c1a2f08e8d57149dbe21c8fd5baedd"
+}

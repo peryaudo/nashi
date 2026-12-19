@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIScrollView/compile_UIScrollView_directionalPressGestureRecognizer",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f3932acae201c0492b5d01f35aace412d38a0bcca1622fa88e2d12ee8d3b95f6"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIScrollView/animated_immediate_detached",
+  "records": [
+    {
+      "key": "offset",
+      "kind": "geometry",
+      "value": [0.0, 120.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "399a1bcaebc74105c327fed159d1655d618c15aa3a30fda61c8af62b47bdf462"
+}

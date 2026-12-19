@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIScrollView/compile_UIScrollView_ContentInsetAdjustmentBehavior_rawValue",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "dc8680f1c880c82d468599c3061dce16349d326c517c426f9672369dc15517d5"
+}

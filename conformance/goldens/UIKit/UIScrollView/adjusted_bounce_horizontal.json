@@ -1,0 +1,18 @@
+{
+  "probe": "UIKit/UIScrollView/adjusted_bounce_horizontal",
+  "records": [
+    {
+      "key": "safe",
+      "kind": "geometry",
+      "value": [62.0, 0.0, 34.0, 0.0]
+    },
+    {
+      "key": "adjusted",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 0.0, 0.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9f96486a9e1e2d625639b41bc7f6f2467954f5e858c84aba32a60f5f3051037d"
+}

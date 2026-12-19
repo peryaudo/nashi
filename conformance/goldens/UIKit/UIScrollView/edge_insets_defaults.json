@@ -1,0 +1,18 @@
+{
+  "probe": "UIKit/UIScrollView/edge_insets_defaults",
+  "records": [
+    {
+      "key": "init",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 0.0, 0.0]
+    },
+    {
+      "key": "zero",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 0.0, 0.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c42c71b6cebe51d0e20a24d26cd8c666c66d0d10161b878e2cee19de8be61f0f"
+}

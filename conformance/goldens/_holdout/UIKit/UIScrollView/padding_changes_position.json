@@ -1,0 +1,18 @@
+{
+  "probe": "UIKit/UIScrollView/padding_changes_position",
+  "records": [
+    {
+      "key": "afterInset",
+      "kind": "geometry",
+      "value": [36.0, 48.0]
+    },
+    {
+      "key": "afterReset",
+      "kind": "geometry",
+      "value": [36.0, 48.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3efb22574924328578f137ee1182b7417d8f91d4b930ed029ce695e860bcd27b"
+}

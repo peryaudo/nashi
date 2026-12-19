@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIScrollView/offset_precision",
+  "records": [
+    {
+      "key": "bits",
+      "kind": "value",
+      "value": ["4621819117588971520", "4599676419421066581"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1a43ec725ce51d236b08c57765adf1e4638fa8b1945be4e0d3581218d7974d6b"
+}

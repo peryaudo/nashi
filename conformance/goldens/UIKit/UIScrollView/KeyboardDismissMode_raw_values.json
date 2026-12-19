@@ -1,0 +1,18 @@
+{
+  "probe": "UIKit/UIScrollView/KeyboardDismissMode_raw_values",
+  "records": [
+    {
+      "key": "values",
+      "kind": "value",
+      "value": [0, 1, 2, 3, 4]
+    },
+    {
+      "key": "outside",
+      "kind": "value",
+      "value": [-1, 5]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "57659e79e03638fe0d82d8712a851b4b6f86c9574ff40dde66c4dda0b909c2af"
+}

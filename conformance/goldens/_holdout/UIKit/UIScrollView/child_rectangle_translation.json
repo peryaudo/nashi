@@ -1,0 +1,18 @@
+{
+  "probe": "UIKit/UIScrollView/child_rectangle_translation",
+  "records": [
+    {
+      "key": "childFrame",
+      "kind": "geometry",
+      "value": [50.0, 70.0, 25.0, 30.0]
+    },
+    {
+      "key": "converted",
+      "kind": "geometry",
+      "value": [38.0, 93.0, 25.0, 30.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "03b574b99ba64698cf344e1b61bc1830a07203d92d6d6f80bc5edabf593001a1"
+}

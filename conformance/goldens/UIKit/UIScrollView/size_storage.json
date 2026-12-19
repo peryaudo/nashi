@@ -1,0 +1,18 @@
+{
+  "probe": "UIKit/UIScrollView/size_storage",
+  "records": [
+    {
+      "key": "size",
+      "kind": "geometry",
+      "value": [140.0, 260.0]
+    },
+    {
+      "key": "frame",
+      "kind": "geometry",
+      "value": [30.0, 40.0, 100.0, 80.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2cb4b1235ce8c81e9c56985aa875b3c46e6fc9d558b63c1ab1a6883d6ce37e11"
+}

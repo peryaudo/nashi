@@ -1,0 +1,18 @@
+{
+  "probe": "UIKit/UIScrollView/padding_from_initial_position",
+  "records": [
+    {
+      "key": "afterInset",
+      "kind": "geometry",
+      "value": [0.0, 0.0]
+    },
+    {
+      "key": "afterReset",
+      "kind": "geometry",
+      "value": [0.0, 0.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "47046641496a7f6cd4df75a5be58443ce20184cb15db5d19c7513b751bda0f5b"
+}

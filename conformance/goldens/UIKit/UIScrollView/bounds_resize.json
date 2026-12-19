@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIScrollView/bounds_resize",
+  "records": [
+    {
+      "key": "offset",
+      "kind": "geometry",
+      "value": [20.0, 35.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "926c7d376d6f6cc2b7eba49933e112e4a969cbdcfce9cb4d6396b1852a4e5c09"
+}

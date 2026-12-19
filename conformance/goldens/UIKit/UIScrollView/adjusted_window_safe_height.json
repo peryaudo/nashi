@@ -1,0 +1,33 @@
+{
+  "probe": "UIKit/UIScrollView/adjusted_window_safe_height",
+  "records": [
+    {
+      "key": "safe",
+      "kind": "geometry",
+      "value": [62.0, 0.0, 34.0, 0.0]
+    },
+    {
+      "key": "0",
+      "kind": "geometry",
+      "value": [10.0, 20.0, 30.0, 40.0]
+    },
+    {
+      "key": "1",
+      "kind": "geometry",
+      "value": [10.0, 20.0, 30.0, 40.0]
+    },
+    {
+      "key": "2",
+      "kind": "geometry",
+      "value": [10.0, 20.0, 30.0, 40.0]
+    },
+    {
+      "key": "3",
+      "kind": "geometry",
+      "value": [72.0, 20.0, 64.0, 40.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "20689520c8c4eb488e89ae32f9f1f35ef8c7ae6e659cbfcd2af68f6a65d173c3"
+}

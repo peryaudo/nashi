@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIScrollView/offset_method_beyond",
+  "records": [
+    {
+      "key": "offset",
+      "kind": "geometry",
+      "value": [500.0, 700.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "940fbe43f6030ed529c5e526294f98ed05400c7f7fec604847025d44786d11c0"
+}

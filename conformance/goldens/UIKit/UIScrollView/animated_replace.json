@@ -1,0 +1,23 @@
+{
+  "probe": "UIKit/UIScrollView/animated_replace",
+  "records": [
+    {
+      "key": "offset",
+      "kind": "geometry",
+      "value": [40.0, 60.0]
+    },
+    {
+      "key": "bounds",
+      "kind": "geometry",
+      "value": [40.0, 60.0]
+    },
+    {
+      "key": "converted",
+      "kind": "geometry",
+      "value": [40.0, 50.0, 25.0, 30.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "97e991a1f9a4a0d76e28a21534a7c355660c9b85dda4cc78a92f72ec5e69dbc6"
+}

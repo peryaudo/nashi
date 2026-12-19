@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIScrollView/layer_bounds",
+  "records": [
+    {
+      "key": "offset",
+      "kind": "geometry",
+      "value": [20.0, 35.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "43b18fd0d1e426811c2911b0ee166d27abcd29248a2ca17400cc6164e783d7e5"
+}

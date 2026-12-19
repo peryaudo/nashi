@@ -1,0 +1,18 @@
+{
+  "probe": "UIKit/UIScrollView/size_shrink",
+  "records": [
+    {
+      "key": "afterShrink",
+      "kind": "geometry",
+      "value": [20.0, 20.0]
+    },
+    {
+      "key": "afterGrow",
+      "kind": "geometry",
+      "value": [0.0, 0.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8679eb464be03f15d9820ec015b7f814de107fad968cb560bc6b75d3e454908a"
+}

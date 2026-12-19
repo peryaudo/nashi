@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIScrollView/compile_UIScrollView_contentAlignmentPoint",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "eb46dc0eee0c90494f80a98ac52aa06e7da8bfb8ffd2be3dfbdba51b271b6243"
+}

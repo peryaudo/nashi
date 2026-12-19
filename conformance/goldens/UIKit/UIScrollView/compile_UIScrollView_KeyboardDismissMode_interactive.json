@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIScrollView/compile_UIScrollView_KeyboardDismissMode_interactive",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "defb02742fe5fc11f2bca030d709263b7a082e626d54fe7cd0c6e3dae788a8d2"
+}

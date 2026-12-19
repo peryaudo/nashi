@@ -1,0 +1,23 @@
+{
+  "probe": "UIKit/UIScrollView/animated_same",
+  "records": [
+    {
+      "key": "offset",
+      "kind": "geometry",
+      "value": [0.0, 120.0]
+    },
+    {
+      "key": "bounds",
+      "kind": "geometry",
+      "value": [0.0, 120.0]
+    },
+    {
+      "key": "converted",
+      "kind": "geometry",
+      "value": [80.0, -10.0, 25.0, 30.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3e5a5ddef13e332b76c4e4eaef01a574373b4d1eace725407cad8ec559bf007f"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIScrollView/compile_UIScrollView_isDecelerating",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "dbe7e7ce97cd33a1f5857fdad0b1ba19afe30db1805c8fec3c0f9adfe58f859a"
+}

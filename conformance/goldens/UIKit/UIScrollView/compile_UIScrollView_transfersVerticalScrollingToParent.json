@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIScrollView/compile_UIScrollView_transfersVerticalScrollingToParent",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d955ae72509234324bc64eb11667818540e3d1c1dcc250b3de8289e2d34b2a63"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIScrollView/compile_type_UIScrollView_IndexDisplayMode",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cccb036b58c662150e8c005446b6f120f9593363ba576b1b171cc720c64a1c9d"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIScrollView/compile_UIScrollView_canCancelContentTouches",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "668577df574c19dd0096ac36125d20ef6c8077c972b4c0acc44f14a60b5b0ea9"
+}

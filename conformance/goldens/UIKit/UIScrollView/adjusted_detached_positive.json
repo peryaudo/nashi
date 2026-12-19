@@ -1,0 +1,28 @@
+{
+  "probe": "UIKit/UIScrollView/adjusted_detached_positive",
+  "records": [
+    {
+      "key": "0",
+      "kind": "geometry",
+      "value": [10.0, 20.0, 30.0, 40.0]
+    },
+    {
+      "key": "1",
+      "kind": "geometry",
+      "value": [10.0, 20.0, 30.0, 40.0]
+    },
+    {
+      "key": "2",
+      "kind": "geometry",
+      "value": [10.0, 20.0, 30.0, 40.0]
+    },
+    {
+      "key": "3",
+      "kind": "geometry",
+      "value": [10.0, 20.0, 30.0, 40.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7f67559349ccdb8a674a2033db91b09236de069744bc8514950be14194a60c72"
+}

@@ -1,0 +1,23 @@
+{
+  "probe": "UIKit/UIScrollView/animated_interrupt_method",
+  "records": [
+    {
+      "key": "offset",
+      "kind": "geometry",
+      "value": [40.0, 60.0]
+    },
+    {
+      "key": "bounds",
+      "kind": "geometry",
+      "value": [40.0, 60.0]
+    },
+    {
+      "key": "converted",
+      "kind": "geometry",
+      "value": [40.0, 50.0, 25.0, 30.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "267aab9ea0b3503782ea3d6c8f6802ff9a46f9d2a1837d07954fb1125112cb82"
+}

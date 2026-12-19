@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIScrollView/animated_immediate_window",
+  "records": [
+    {
+      "key": "offset",
+      "kind": "geometry",
+      "value": [0.0, -22.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e3914090f8866742936eec73e7f74fb5522a361bb6fa84307b7e798e6f8b61d4"
+}

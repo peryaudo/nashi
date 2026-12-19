@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIScrollView/bounds_origin",
+  "records": [
+    {
+      "key": "offset",
+      "kind": "geometry",
+      "value": [20.0, 35.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bbead8d0fcceb5bf02c000874e441abc1dfb924372d0c8f694ae30c9a8a85648"
+}

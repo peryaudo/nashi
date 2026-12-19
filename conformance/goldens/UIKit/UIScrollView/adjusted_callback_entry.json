@@ -1,0 +1,15 @@
+{
+  "probe": "UIKit/UIScrollView/adjusted_callback_entry",
+  "records": [
+    {
+      "key": "entry",
+      "kind": "value",
+      "value": [
+        [62.0, 0.0, 34.0, 0.0, 0.0, -62.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ae224dc8de160362f784912f8f6d4ec27e0463b333657778666902d8b30787c3"
+}

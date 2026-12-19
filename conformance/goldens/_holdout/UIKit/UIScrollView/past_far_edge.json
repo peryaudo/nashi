@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIScrollView/past_far_edge",
+  "records": [
+    {
+      "key": "offset",
+      "kind": "geometry",
+      "value": [650.0, 520.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "03fc7aca74119c76ed4c2afd3167e488297a0302e76527ed504aadb4b1adc6ed"
+}

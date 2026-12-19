@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIScrollView/compile_UIScrollView_bouncesVertically",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5fcf6904022a8bbee2c0dd6443f47bf47e6a4442017cefcf6a4a40e405a3ee7b"
+}

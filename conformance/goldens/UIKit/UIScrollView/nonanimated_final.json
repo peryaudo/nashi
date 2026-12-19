@@ -1,0 +1,23 @@
+{
+  "probe": "UIKit/UIScrollView/nonanimated_final",
+  "records": [
+    {
+      "key": "offset",
+      "kind": "geometry",
+      "value": [0.0, 120.0]
+    },
+    {
+      "key": "bounds",
+      "kind": "geometry",
+      "value": [0.0, 120.0]
+    },
+    {
+      "key": "converted",
+      "kind": "geometry",
+      "value": [80.0, -10.0, 25.0, 30.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f69be059939136825b271c8002914edbafcfe29c5e234ea2f73a2152bf176393"
+}

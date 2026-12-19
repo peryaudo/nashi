@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIScrollView/compile_UIScrollView_touchesShouldCancel_in",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9456ec8e9b76a9cee226de3b0aaaf2bea64998c4c58f3a66adaf537fb4c66cb9"
+}

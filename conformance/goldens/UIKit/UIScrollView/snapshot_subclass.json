@@ -1,0 +1,67 @@
+{
+  "probe": "UIKit/UIScrollView/snapshot_subclass",
+  "records": [
+    {
+      "key": "structure",
+      "kind": "snapshot",
+      "value": {
+        "alpha": 1.0,
+        "backgroundColor": null,
+        "bounds": [0.0, 0.0, 100.0, 80.0],
+        "children": [
+          {
+            "alpha": 1.0,
+            "backgroundColor": null,
+            "bounds": [0.0, 0.0, 20.0, 25.0],
+            "children": [],
+            "class": "UIView",
+            "frame": [10.0, 15.0, 20.0, 25.0],
+            "isHidden": false,
+            "layer": {
+              "bounds": [0.0, 0.0, 20.0, 25.0],
+              "cornerRadius": 0.0,
+              "opacity": 1.0,
+              "position": [20.0, 27.5],
+              "transform": [1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0]
+            },
+            "rootFrame": [10.0, 15.0, 20.0, 25.0],
+            "tintColor": [0.0, 0.533333, 1.0, 1.0]
+          },
+          {
+            "alpha": 1.0,
+            "backgroundColor": null,
+            "bounds": [0.0, 0.0, 30.0, 40.0],
+            "children": [],
+            "class": "UIView",
+            "frame": [80.0, 120.0, 30.0, 40.0],
+            "isHidden": false,
+            "layer": {
+              "bounds": [0.0, 0.0, 30.0, 40.0],
+              "cornerRadius": 0.0,
+              "opacity": 1.0,
+              "position": [95.0, 140.0],
+              "transform": [1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0]
+            },
+            "rootFrame": [80.0, 120.0, 30.0, 40.0],
+            "tintColor": [0.0, 0.533333, 1.0, 1.0]
+          }
+        ],
+        "class": "<private>",
+        "frame": [30.0, 40.0, 100.0, 80.0],
+        "isHidden": false,
+        "layer": {
+          "bounds": [0.0, 0.0, 100.0, 80.0],
+          "cornerRadius": 0.0,
+          "opacity": 1.0,
+          "position": [80.0, 80.0],
+          "transform": [1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0]
+        },
+        "rootFrame": [0.0, 0.0, 100.0, 80.0],
+        "tintColor": [0.0, 0.533333, 1.0, 1.0]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bea75ed7daf29540a4b5690bfa62d3ec989a443ea5aab6ce3cce7da416e4a4fe"
+}

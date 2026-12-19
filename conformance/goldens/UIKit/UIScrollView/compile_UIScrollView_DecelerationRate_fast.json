@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIScrollView/compile_UIScrollView_DecelerationRate_fast",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9fdaa8f65fbf3d9a15f98bbb237d88a93b6b2298ea0caeb7332e18581b6b806d"
+}

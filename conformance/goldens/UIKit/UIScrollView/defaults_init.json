@@ -1,0 +1,63 @@
+{
+  "probe": "UIKit/UIScrollView/defaults_init",
+  "records": [
+    {
+      "key": "size",
+      "kind": "geometry",
+      "value": [0.0, 0.0]
+    },
+    {
+      "key": "offset",
+      "kind": "geometry",
+      "value": [0.0, 0.0]
+    },
+    {
+      "key": "bounds",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 0.0, 0.0]
+    },
+    {
+      "key": "inset",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 0.0, 0.0]
+    },
+    {
+      "key": "adjusted",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 0.0, 0.0]
+    },
+    {
+      "key": "behavior",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "clips",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "masks",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "backgroundAbsent",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "opaque",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "children",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "acffdb8d237d125153ffb5fc51c93dc1cf1f48eec286532fec0a7624c5fe5c6e"
+}

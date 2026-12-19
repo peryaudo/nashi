@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIScrollView/compile_UIScrollView_IndicatorStyle_white",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b3db6bb5e5fa3538db6ad30fe39286001ea6e559cc45af1afa64debdeb9cb35a"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIScrollView/offset_no_bounce_negative",
+  "records": [
+    {
+      "key": "offset",
+      "kind": "geometry",
+      "value": [-15.0, -25.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b70128d2f04f2c3640fcbee498033d9e089b47da1ca3d626da2a4fb270848db8"
+}

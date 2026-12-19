@@ -1,0 +1,18 @@
+{
+  "probe": "UIKit/UIScrollView/edge_insets_description",
+  "records": [
+    {
+      "key": "description",
+      "kind": "value",
+      "value": "UIEdgeInsets(top: 10.0, left: 20.0, bottom: 30.0, right: 40.0)"
+    },
+    {
+      "key": "reflection",
+      "kind": "value",
+      "value": "__C.UIEdgeInsets(top: 10.0, left: 20.0, bottom: 30.0, right: 40.0)"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "92ca4ad00ff281ddf4c94018b7ea0d3668d96d91492ffbb61ccbde7f0ae60418"
+}

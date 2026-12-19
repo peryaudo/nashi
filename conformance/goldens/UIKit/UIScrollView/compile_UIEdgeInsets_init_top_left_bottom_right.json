@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIScrollView/compile_UIEdgeInsets_init_top_left_bottom_right",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4a4eda1898c50482aa115df0886cc82387d23207c4ef2c611f6a380a5675777b"
+}

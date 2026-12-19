@@ -1,0 +1,28 @@
+{
+  "probe": "UIKit/UIScrollView/four_signed_distances",
+  "records": [
+    {
+      "key": "0",
+      "kind": "geometry",
+      "value": [-15.0, 4.0, -20.0, 8.0]
+    },
+    {
+      "key": "1",
+      "kind": "geometry",
+      "value": [-15.0, 4.0, -20.0, 8.0]
+    },
+    {
+      "key": "2",
+      "kind": "geometry",
+      "value": [-15.0, 4.0, -20.0, 8.0]
+    },
+    {
+      "key": "3",
+      "kind": "geometry",
+      "value": [-15.0, 4.0, -20.0, 8.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "09bdda58302fb44d7b8a0c60bda116c742d33aa1feae187ee7e2762860f9e617"
+}

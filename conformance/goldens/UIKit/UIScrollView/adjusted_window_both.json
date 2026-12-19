@@ -1,0 +1,33 @@
+{
+  "probe": "UIKit/UIScrollView/adjusted_window_both",
+  "records": [
+    {
+      "key": "safe",
+      "kind": "geometry",
+      "value": [62.0, 0.0, 34.0, 0.0]
+    },
+    {
+      "key": "0",
+      "kind": "geometry",
+      "value": [72.0, 20.0, 64.0, 40.0]
+    },
+    {
+      "key": "1",
+      "kind": "geometry",
+      "value": [72.0, 20.0, 64.0, 40.0]
+    },
+    {
+      "key": "2",
+      "kind": "geometry",
+      "value": [10.0, 20.0, 30.0, 40.0]
+    },
+    {
+      "key": "3",
+      "kind": "geometry",
+      "value": [72.0, 20.0, 64.0, 40.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3e4aa94abb0883f964982912710264f8d3b4845eed611481142cc480a7494b19"
+}

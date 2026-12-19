@@ -1,0 +1,18 @@
+{
+  "probe": "UIKit/UIScrollView/adjusted_window_inside",
+  "records": [
+    {
+      "key": "safe",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 0.0, 0.0]
+    },
+    {
+      "key": "adjusted",
+      "kind": "geometry",
+      "value": [10.0, 20.0, 30.0, 40.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "193cb548894d5b108f055d75035782bf9dc3ef3f55c320eec956cbb44872ff63"
+}

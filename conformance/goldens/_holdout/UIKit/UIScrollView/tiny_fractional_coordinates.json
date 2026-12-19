@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIScrollView/tiny_fractional_coordinates",
+  "records": [
+    {
+      "key": "bits",
+      "kind": "value",
+      "value": ["4623132667480287915", "4599676419421066581"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "42b4d34f0778453ef918a8719ca2571cdc6e989858a567679988e28165fd0f3c"
+}

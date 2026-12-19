@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIScrollView/compile_UIScrollView_ContentInsetAdjustmentBehavior_never",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "87cd368af11d65060dcef0ae407b9c28628570c63f7432cb4e82b4775998721d"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "UIKit/UIScrollView/DecelerationRate_raw_values",
+  "records": [
+    {
+      "key": "bits",
+      "kind": "value",
+      "value": ["4607164404401507926", "4607092346807469998"]
+    },
+    {
+      "key": "custom",
+      "kind": "value",
+      "value": 0.42
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c6d0198633ca3285ea2d9b519bac8c5753baa3b58a4edcd6cd22bfb8a15bfd64"
+}

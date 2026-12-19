@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIScrollView/compile_UIScrollView_withScrollIndicatorsShown_forContentOffsetChanges",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6773acb1015626aae38e18a02039660b066324382a6f7fdf532f2bd1acbbeb0c"
+}

@@ -1,0 +1,33 @@
+{
+  "probe": "UIKit/UIScrollView/layout_changes",
+  "records": [
+    {
+      "key": "offset",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "same",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "bounds",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "size",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "inset",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "99d19a427706cd446b64785ef02f28bcb38b2e1f4b004bd2121c782c9033a086"
+}

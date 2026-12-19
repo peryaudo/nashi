@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIScrollView/inset_nan",
+  "records": [
+    {
+      "key": "bits",
+      "kind": "value",
+      "value": ["9221120237041090560", "4611686018427387904", "4613937818241073152", "4616189618054758400"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ffdb9b3a7e6e5622beb1ab49d69adc359d6af63f4296251a3af4415e45ef67d2"
+}

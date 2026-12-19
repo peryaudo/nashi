@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIScrollView/reverse_geometry_assignment",
+  "records": [
+    {
+      "key": "offset",
+      "kind": "geometry",
+      "value": [-18.0, 24.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ffa1cf8523546a221b4f91dff8b14348caa7d3a1ca730bb0cf3dbafc3afc2836"
+}

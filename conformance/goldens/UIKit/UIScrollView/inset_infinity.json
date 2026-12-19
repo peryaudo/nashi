@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIScrollView/inset_infinity",
+  "records": [
+    {
+      "key": "bits",
+      "kind": "value",
+      "value": ["9218868437227405312", "4611686018427387904", "4613937818241073152", "4616189618054758400"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7b30e75d87e3505134620a3dbad094934c8bb6a9aaf993754bb56a8e43d5a6df"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "UIKit/UIScrollView/size_precision",
+  "records": [
+    {
+      "key": "bits",
+      "kind": "value",
+      "value": ["13845247449439089459", "4599676419421066581"]
+    },
+    {
+      "key": "frame",
+      "kind": "geometry",
+      "value": [30.0, 40.0, 100.0, 80.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "af384fe6b3392e761ee933414de49413a9f09aede1932f2df805090e0e39f4ca"
+}

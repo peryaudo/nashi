@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIScrollView/changed_viewport_dimensions",
+  "records": [
+    {
+      "key": "offset",
+      "kind": "geometry",
+      "value": [60.0, 70.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5161322347d86df0a24f04b41d5b1a3797a43f8217c46a21244bf2f5bfe1c125"
+}

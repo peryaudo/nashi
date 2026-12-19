@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIScrollView/compile_UIScrollView_stopScrollingAndZooming",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ff6c5e4d99043faa2a3607af6617e81ebbcf0e267fa56f9a177e94e0c590c379"
+}

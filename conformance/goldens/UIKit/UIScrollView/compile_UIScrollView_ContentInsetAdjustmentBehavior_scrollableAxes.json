@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIScrollView/compile_UIScrollView_ContentInsetAdjustmentBehavior_scrollableAxes",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7b47bd9de7105fc0929c9c29dd7b0711dbe3b3b742b01c34fbaed5559e6d5beb"
+}

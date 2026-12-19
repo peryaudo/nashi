@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIScrollView/compile_UIScrollView_showsHorizontalScrollIndicator",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c3d76e1881ee2c891f40363e02facd3ec04c0fdfb0311aebb92402f54d9a14d9"
+}

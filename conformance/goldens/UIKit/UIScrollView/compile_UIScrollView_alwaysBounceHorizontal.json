@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIScrollView/compile_UIScrollView_alwaysBounceHorizontal",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5438eec35f007deca4f99af48db83820d3acbd99cd2ad45dfcced09ff8abb8a6"
+}

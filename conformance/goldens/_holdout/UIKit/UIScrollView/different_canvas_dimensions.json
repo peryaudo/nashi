@@ -1,0 +1,18 @@
+{
+  "probe": "UIKit/UIScrollView/different_canvas_dimensions",
+  "records": [
+    {
+      "key": "size",
+      "kind": "geometry",
+      "value": [85.0, 123.0]
+    },
+    {
+      "key": "frame",
+      "kind": "geometry",
+      "value": [30.0, 40.0, 100.0, 80.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d40b96c632252f75deab638d04b4bd33ed91c1e64a29855976d629f60528c29b"
+}

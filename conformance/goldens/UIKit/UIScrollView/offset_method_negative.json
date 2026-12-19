@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIScrollView/offset_method_negative",
+  "records": [
+    {
+      "key": "offset",
+      "kind": "geometry",
+      "value": [-15.0, -25.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "35e279e30ede75337cdf5b01c463bec7dd99fd9db318bd7deacea467260182ca"
+}

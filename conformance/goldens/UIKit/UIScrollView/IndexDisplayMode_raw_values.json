@@ -1,0 +1,18 @@
+{
+  "probe": "UIKit/UIScrollView/IndexDisplayMode_raw_values",
+  "records": [
+    {
+      "key": "values",
+      "kind": "value",
+      "value": [0, 1]
+    },
+    {
+      "key": "outside",
+      "kind": "value",
+      "value": [-1, 2]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8bae9857cb11afa81b3b2cce664b9dd05b29c21d98799d923f1703449bd13217"
+}

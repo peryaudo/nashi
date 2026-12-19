@@ -1,0 +1,18 @@
+{
+  "probe": "UIKit/UIScrollView/smaller_canvas_dimensions",
+  "records": [
+    {
+      "key": "afterShrink",
+      "kind": "geometry",
+      "value": [0.0, 30.0]
+    },
+    {
+      "key": "afterGrow",
+      "kind": "geometry",
+      "value": [0.0, 0.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e9bd26141aa3a3d1a56e625eb6e974d4dc3b8b2417d32b6f5f5d84b5e0f12aa4"
+}

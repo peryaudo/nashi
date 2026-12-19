@@ -1,0 +1,18 @@
+{
+  "probe": "UIKit/UIScrollView/inset_offset_zero",
+  "records": [
+    {
+      "key": "afterInset",
+      "kind": "geometry",
+      "value": [0.0, 0.0]
+    },
+    {
+      "key": "afterReset",
+      "kind": "geometry",
+      "value": [0.0, 0.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e9df3931009991a667973a71f1da665f1677bd1286f6aa5f7905e1c9009378a7"
+}

@@ -1,0 +1,32 @@
+{
+  "probe": "UIKit/UIScrollView/adjusted_callback",
+  "records": [
+    {
+      "key": "changed",
+      "kind": "value",
+      "value": [
+        [10.0, 20.0, 30.0, 40.0, 0.0, 0.0]
+      ]
+    },
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "behavior",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "never",
+      "kind": "value",
+      "value": [
+        [0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cac863a939725ecda8c5d3ad63a508ee2adc79539d611394ee5f542b59c5ded8"
+}

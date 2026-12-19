@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIScrollView/compile_UIScrollView_scrollIndicatorInsets",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bbdb536ebbb55c9d0eeee60fcfc4b6d7a2fed4ab23946fe20dd0efedadad9503"
+}

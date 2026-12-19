@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIScrollView/compile_UIScrollView_touchesShouldBegin_with_in",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9ecadceafb0ff5501f18e6eddcb803e3e9e96f28f5fa5faeeb7212da603431bd"
+}

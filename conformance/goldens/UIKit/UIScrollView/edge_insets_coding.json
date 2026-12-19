@@ -1,0 +1,18 @@
+{
+  "probe": "UIKit/UIScrollView/edge_insets_coding",
+  "records": [
+    {
+      "key": "encoded",
+      "kind": "value",
+      "value": "[10,20,30,40]"
+    },
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e456e4811535eb15467c002582d4edd8bfad44bf6b062e3f4e369d3d9a89417a"
+}

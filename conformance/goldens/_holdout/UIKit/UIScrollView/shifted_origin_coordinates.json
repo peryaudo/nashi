@@ -1,0 +1,28 @@
+{
+  "probe": "UIKit/UIScrollView/shifted_origin_coordinates",
+  "records": [
+    {
+      "key": "bounds",
+      "kind": "geometry",
+      "value": [42.0, 17.0, 100.0, 80.0]
+    },
+    {
+      "key": "layerBounds",
+      "kind": "geometry",
+      "value": [42.0, 17.0, 100.0, 80.0]
+    },
+    {
+      "key": "frame",
+      "kind": "geometry",
+      "value": [30.0, 40.0, 100.0, 80.0]
+    },
+    {
+      "key": "center",
+      "kind": "geometry",
+      "value": [80.0, 80.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a26abfdee7e365569abe341c4eadde441293718cd77a2cac6246a5d0931ada7e"
+}

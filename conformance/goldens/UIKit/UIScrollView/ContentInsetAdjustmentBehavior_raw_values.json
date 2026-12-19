@@ -1,0 +1,18 @@
+{
+  "probe": "UIKit/UIScrollView/ContentInsetAdjustmentBehavior_raw_values",
+  "records": [
+    {
+      "key": "values",
+      "kind": "value",
+      "value": [0, 1, 2, 3]
+    },
+    {
+      "key": "outside",
+      "kind": "value",
+      "value": [-1, 4]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "187373215572042cf9922d9df620bfd1b7410f877df5af0a04c17a504ed1b921"
+}

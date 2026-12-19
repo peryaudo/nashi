@@ -1,0 +1,23 @@
+{
+  "probe": "UIKit/UIScrollView/animated_final",
+  "records": [
+    {
+      "key": "offset",
+      "kind": "geometry",
+      "value": [0.0, 120.0]
+    },
+    {
+      "key": "bounds",
+      "kind": "geometry",
+      "value": [0.0, 120.0]
+    },
+    {
+      "key": "converted",
+      "kind": "geometry",
+      "value": [80.0, -10.0, 25.0, 30.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ddee2316f0449272ad930ee557e9bb039d27c23515298f3d02b07e37ef871aa1"
+}

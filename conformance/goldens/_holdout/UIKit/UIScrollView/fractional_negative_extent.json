@@ -1,0 +1,18 @@
+{
+  "probe": "UIKit/UIScrollView/fractional_negative_extent",
+  "records": [
+    {
+      "key": "bits",
+      "kind": "value",
+      "value": ["13846429644341274214", "4598818590920615058"]
+    },
+    {
+      "key": "frame",
+      "kind": "geometry",
+      "value": [30.0, 40.0, 100.0, 80.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "019cdd24ff5e71ac156c0fe0c419cb33cb92894fc8ada4b1b6dd1a1c8fd8832a"
+}

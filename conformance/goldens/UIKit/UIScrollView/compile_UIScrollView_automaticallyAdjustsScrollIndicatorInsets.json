@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIScrollView/compile_UIScrollView_automaticallyAdjustsScrollIndicatorInsets",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1bd68a7f5c5273aa0874f691a64601a2d587c90b17558a40701a0ce0d1d626ae"
+}
