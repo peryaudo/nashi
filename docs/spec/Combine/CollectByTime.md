@@ -6,9 +6,7 @@ Spec memo for `collect(_:options:)` of `Publisher`, its strategy type
 (PROMPT.md §7.6 step 2). Every statement is an own-words summary of the cited page; nothing is
 quoted. "Unspecified" marks what the pages do not say; each such item states the inputs that make
 the open answers differ and the value that tells them apart. Goldens of the area are recorded in
-`conformance/goldens/Combine/CollectByTime/`, but their answers are not yet written into this memo:
-apart from "Ended the process", no statement below is an oracle answer, and where a golden exists it
-decides the item.
+`conformance/goldens/Combine/CollectByTime/`, and the recorded answers are summarized below under "Oracle answers".
 
 ## Sources
 
@@ -64,8 +62,8 @@ by count on `docs/spec/Combine/Reducing.md`.
   `Hashable`, and nothing is `Sendable`.
 - The scheduler and the length of time are reached only through `strategy`: the structure has no
   property of its own for them.
-- The operator, the initializer, and `receive(subscriber:)` have the body
-  `nashiUnimplemented("<Type.member>")`. All are in `Sources/Combine/PublishersCollectByTime.swift`.
+- The operator, initializer, and `receive(subscriber:)` are in
+  `Sources/Combine/PublishersCollectByTime.swift`.
 
 ## Documented behavior
 
@@ -265,6 +263,62 @@ nothing else after it (R64).
   released after `cancel()` and after the end while the probe still holds the operator's
   subscription and the stored actions (weak references read afterwards).
 
+## Oracle answers
+
+The following names refer to the public goldens in this area.
+
+- K1–K2: the compile probes establish the declarations and the property probes switch over
+  the cases exhaustively. `properties_operator_time`, `properties_operator_count`,
+  `properties_initializer_time`, `properties_initializer_count`, and `properties_default_time`
+  and `properties_default_count` establish P1: properties preserve their inputs and construction
+  does no scheduling or clock reads. `properties_zero` and `properties_negative` establish P2:
+  the boundary values are stored unchanged.
+- P3–P5: `subscription_time`, `subscription_count` and both `subscription_identity` probes
+  show one repeating schedule before the downstream subscription, no initial request, a distinct
+  subscription described as CollectByTime, and six reflected children.
+- G1–G9: `schedule_period`, `schedule_nil_options`, `period_origin`, `groups_over_periods`,
+  `empty_periods`, `boundary_tie`, `early_timer_action`, `reentrant_element`, `interval_zero`,
+  and `interval_negative` show a repeating schedule starting at subscription time plus interval,
+  with the given options and minimum tolerance, one read each of now and tolerance. The timer
+  emits nonempty groups directly, including when run early; values arriving after a tick (including
+  reentrant values) belong to the next group. Zero and negative intervals pass through unchanged.
+- C1–C7: `count_full`, `count_period_origin`, `count_after_timer`, `count_burst`,
+  `count_empty_after_full`, `count_one`, `count_zero`, and `count_negative` show that reaching
+  the count with demand reserves a group and schedules it with the immediate scheduling method.
+  The repeating grid continues unchanged. Empty ticks emit nothing. Count one and zero emit
+  single-element groups with unlimited demand. The negative-count observation has no demand and
+  schedules no group for its one element.
+- D1–D8 and D10: `request_amount_time`, `request_twice_time`, `request_amount_count`,
+  `request_twice_count`, and `request_inside_subscription_time` and `request_inside_subscription_count`
+  show finite time requests ask for one element, count requests multiply by the count, and
+  unlimited requests remain unlimited. Time inputs return max(1), count inputs return none.
+  `no_demand_boundary_time`, `no_demand_boundary_count`, `no_demand_count`, `exhausted_demand_time`,
+  `exhausted_demand_count`, `excess_elements`, `returned_demand_time`, `returned_demand_count`,
+  and `returned_demand_full` show that a buffer persists across ticks without demand, and that
+  returned demand increases group demand without another upstream request. Count groups reserve
+  demand when scheduled. These time-only requests refine the documented count-times-demand rule.
+- E1–E8: `finish_buffered_time`, `finish_buffered_count`, `finish_empty_time`, `finish_empty_count`,
+  `finish_after_group_time`, `finish_after_group_count`, `finish_without_demand_time`,
+  `finish_without_demand_count`, `failure_buffered_time`, `failure_buffered_count`,
+  `timer_after_finish_time`, `timer_after_finish_count`, `timer_after_failure_time`,
+  `timer_after_failure_count`, `element_after_finish_time`, `element_after_finish_count`,
+  `second_completion_time`, `second_completion_count`, and the synchronous Just, Empty and
+  Sequence probes show that completion cancels the timer and schedules a nonempty final group
+  even without demand, then schedules completion separately. Failure schedules only the error.
+  No upstream cancel is logged on completion; subsequent elements, completions, and old timer
+  actions have no effect.
+- X1–X7: the buffered, twice, inside timed/full/final group, and after-finish cancellation probes,
+  the timer-after-cancel, element/finish/failure-after-cancel and request-after-cancel probes
+  show cancellation cancels upstream then timer once; subsequent events are ignored. Cancellation
+  after upstream completion has no effect on already scheduled final delivery.
+- I1–I6: the two-subscription and shared-strategy probes show independent timers and buffers.
+  `duplicate_subscription_time` and `duplicate_subscription_count` show the duplicate subscription
+  is cancelled. `immediate_properties` establishes property construction; subscription is only
+  observed as a process-ending call below. `empty_action_early` emits nothing. The initializer,
+  erased delivery, sink-flatmap, and optional output probes show equivalent delivery through
+  those paths. The lifetime probes show downstream is retained after cancel and finish, while
+  upstream subscription is released.
+
 ## Boundaries and interactions of each symbol
 
 - `collect(_:options:)`. Normal: G3, C3. Boundary: no elements, no demand, the lengths and counts of
@@ -288,6 +342,8 @@ nothing else after it (R64).
   without a clock the probe owns.
 - Elements, requests, and cancellations from several threads at once: every probe runs on one
   thread.
+- Cancellation or failure after scheduling a full group but before running its action: record
+  the group and terminal events with a manual scheduler.
 - Products of demand and count outside the range of `Int` (`.max(Int.max)` with the count 2), and a
   negative count with a limited request. Settled by those calls, each the last step of a probe of
   its own; the second may end the process, by analogy with `collect(_:)`.
