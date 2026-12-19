@@ -1,0 +1,168 @@
+{
+  "probe": "QuartzCore/CALayer/convert_eye_depth_point_to",
+  "records": [
+    {
+      "key": "outward-0-0-class",
+      "kind": "value",
+      "value": ["finite", "finite"]
+    },
+    {
+      "key": "outward-0-0-values",
+      "kind": "value",
+      "value": [4000.0, 3000.0]
+    },
+    {
+      "key": "inward-0-0-class",
+      "kind": "value",
+      "value": ["finite", "finite"]
+    },
+    {
+      "key": "inward-0-0-values",
+      "kind": "value",
+      "value": [0.1, 0.075]
+    },
+    {
+      "key": "outward-0-1-class",
+      "kind": "value",
+      "value": ["finite", "finite"]
+    },
+    {
+      "key": "outward-0-1-values",
+      "kind": "value",
+      "value": [0.0, 0.0]
+    },
+    {
+      "key": "inward-0-1-class",
+      "kind": "value",
+      "value": ["finite", "finite"]
+    },
+    {
+      "key": "inward-0-1-values",
+      "kind": "value",
+      "value": [0.0, 0.0]
+    },
+    {
+      "key": "outward-1-0-class",
+      "kind": "value",
+      "value": ["positiveInfinity", "positiveInfinity"]
+    },
+    {
+      "key": "outward-1-0-values",
+      "kind": "value",
+      "value": [0.0, 0.0]
+    },
+    {
+      "key": "inward-1-0-class",
+      "kind": "value",
+      "value": ["nan", "nan"]
+    },
+    {
+      "key": "inward-1-0-values",
+      "kind": "value",
+      "value": [0.0, 0.0]
+    },
+    {
+      "key": "outward-1-1-class",
+      "kind": "value",
+      "value": ["nan", "nan"]
+    },
+    {
+      "key": "outward-1-1-values",
+      "kind": "value",
+      "value": [0.0, 0.0]
+    },
+    {
+      "key": "inward-1-1-class",
+      "kind": "value",
+      "value": ["nan", "nan"]
+    },
+    {
+      "key": "inward-1-1-values",
+      "kind": "value",
+      "value": [0.0, 0.0]
+    },
+    {
+      "key": "outward-2-0-class",
+      "kind": "value",
+      "value": ["positiveInfinity", "positiveInfinity"]
+    },
+    {
+      "key": "outward-2-0-values",
+      "kind": "value",
+      "value": [0.0, 0.0]
+    },
+    {
+      "key": "inward-2-0-class",
+      "kind": "value",
+      "value": ["positiveInfinity", "positiveInfinity"]
+    },
+    {
+      "key": "inward-2-0-values",
+      "kind": "value",
+      "value": [0.0, 0.0]
+    },
+    {
+      "key": "outward-2-1-class",
+      "kind": "value",
+      "value": ["nan", "nan"]
+    },
+    {
+      "key": "outward-2-1-values",
+      "kind": "value",
+      "value": [0.0, 0.0]
+    },
+    {
+      "key": "inward-2-1-class",
+      "kind": "value",
+      "value": ["nan", "nan"]
+    },
+    {
+      "key": "inward-2-1-values",
+      "kind": "value",
+      "value": [0.0, 0.0]
+    },
+    {
+      "key": "outward-3-0-class",
+      "kind": "value",
+      "value": ["positiveInfinity", "positiveInfinity"]
+    },
+    {
+      "key": "outward-3-0-values",
+      "kind": "value",
+      "value": [0.0, 0.0]
+    },
+    {
+      "key": "inward-3-0-class",
+      "kind": "value",
+      "value": ["positiveInfinity", "positiveInfinity"]
+    },
+    {
+      "key": "inward-3-0-values",
+      "kind": "value",
+      "value": [0.0, 0.0]
+    },
+    {
+      "key": "outward-3-1-class",
+      "kind": "value",
+      "value": ["nan", "nan"]
+    },
+    {
+      "key": "outward-3-1-values",
+      "kind": "value",
+      "value": [0.0, 0.0]
+    },
+    {
+      "key": "inward-3-1-class",
+      "kind": "value",
+      "value": ["nan", "nan"]
+    },
+    {
+      "key": "inward-3-1-values",
+      "kind": "value",
+      "value": [0.0, 0.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "94bcffa098a0f9e0c0310544a5320f89bd6e03fe54ea8ca67e8d2bc6048275e5"
+}

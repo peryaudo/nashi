@@ -1,0 +1,68 @@
+{
+  "probe": "QuartzCore/CALayer/frame_projective_cross",
+  "records": [
+    {
+      "key": "frame-0-0-class",
+      "kind": "value",
+      "value": ["finite", "finite", "finite", "finite"]
+    },
+    {
+      "key": "frame-0-0-values",
+      "kind": "value",
+      "value": [0.0, 0.0, 39800.0, 16000.0]
+    },
+    {
+      "key": "frame-0-1-class",
+      "kind": "value",
+      "value": ["finite", "finite", "finite", "finite"]
+    },
+    {
+      "key": "frame-0-1-values",
+      "kind": "value",
+      "value": [-8.988465674311579e+307, -8.988465674311579e+307, 1.7976931348623157e+308, 1.7976931348623157e+308]
+    },
+    {
+      "key": "frame-0-2-class",
+      "kind": "value",
+      "value": ["finite", "finite", "finite", "finite"]
+    },
+    {
+      "key": "frame-0-2-values",
+      "kind": "value",
+      "value": [-8.988465674311579e+307, -8.988465674311579e+307, 1.7976931348623157e+308, 1.7976931348623157e+308]
+    },
+    {
+      "key": "frame-1-0-class",
+      "kind": "value",
+      "value": ["finite", "finite", "finite", "finite"]
+    },
+    {
+      "key": "frame-1-0-values",
+      "kind": "value",
+      "value": [0.0, 0.0, 719.4259, 578.432884]
+    },
+    {
+      "key": "frame-1-1-class",
+      "kind": "value",
+      "value": ["finite", "finite", "finite", "finite"]
+    },
+    {
+      "key": "frame-1-1-values",
+      "kind": "value",
+      "value": [0.0, 0.0, 746.410162, 597.128129]
+    },
+    {
+      "key": "frame-1-2-class",
+      "kind": "value",
+      "value": ["finite", "finite", "finite", "finite"]
+    },
+    {
+      "key": "frame-1-2-values",
+      "kind": "value",
+      "value": [-8.988465674311579e+307, -8.988465674311579e+307, 1.7976931348623157e+308, 1.7976931348623157e+308]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c09dc8658065473640101eaf169c0a2909785f5a99b94a81819680c5b4542908"
+}

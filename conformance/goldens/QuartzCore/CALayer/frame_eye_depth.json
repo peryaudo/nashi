@@ -1,0 +1,48 @@
+{
+  "probe": "QuartzCore/CALayer/frame_eye_depth",
+  "records": [
+    {
+      "key": "frame-0-class",
+      "kind": "value",
+      "value": ["finite", "finite", "finite", "finite"]
+    },
+    {
+      "key": "frame-0-values",
+      "kind": "value",
+      "value": [0.0, 0.0, 400.0, 80.0]
+    },
+    {
+      "key": "frame-1-class",
+      "kind": "value",
+      "value": ["finite", "finite", "finite", "finite"]
+    },
+    {
+      "key": "frame-1-values",
+      "kind": "value",
+      "value": [0.0, 0.0, 400.0, 80.0]
+    },
+    {
+      "key": "frame-2-class",
+      "kind": "value",
+      "value": ["finite", "finite", "finite", "finite"]
+    },
+    {
+      "key": "frame-2-values",
+      "kind": "value",
+      "value": [0.0, 0.0, 400.0, 80.0]
+    },
+    {
+      "key": "frame-3-class",
+      "kind": "value",
+      "value": ["finite", "finite", "finite", "finite"]
+    },
+    {
+      "key": "frame-3-values",
+      "kind": "value",
+      "value": [0.0, 0.0, 400.0, 80.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "477a36fb9abbe4cce41fea11c763d62cb6c44afd2ac0d209237b1eebc5580fa4"
+}
