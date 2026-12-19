@@ -175,14 +175,20 @@ def oracle_path(ran):
 def oracle_probe_errors(ran, load_sealed, names_holdout):
     """Result v1 (oracle/README.md). Keep sealed identities only as comparison keys.
 
-    A stopped run marks undecided probes as errors, but its top-level error
-    identifies the run failure and takes precedence over those entries.
+    A stopped run's error takes precedence over undecided probes. A repetition
+    stop instead sends the decided build errors and crashes back for repair.
     """
     try:
         reply = parse_json(ran.get("output") or ran.get("json") or ran.get("tail"))
     except (TypeError, ValueError):
         return {}
-    if not isinstance(reply, dict) or "probes" not in reply or reply.get("error") is not None:
+    if not isinstance(reply, dict) or "probes" not in reply:
+        return {}
+    repeated = reply.get("repeated_failure") is True
+    if "repeated_failure" in reply and (not repeated or ran["exit"] != 4 or not isinstance(reply.get("error"), str)
+                                       or not reply["error"]):
+        raise ValueError("invalid oracle repeated-failure stop")
+    if reply.get("error") is not None and not repeated:
         return {}
     path = oracle_path(ran)
     if not path:
@@ -196,11 +202,18 @@ def oracle_probe_errors(ran, load_sealed, names_holdout):
         reply = load_sealed(path)
         if not isinstance(reply, dict) or reply.get("id") != identifier or reply.get("exit") != ran["exit"]:
             raise ValueError("invalid sealed oracle result")
-        if reply.get("error") is not None:
+        if repeated != (reply.get("repeated_failure") is True):
+            raise ValueError("inconsistent sealed repeated-failure stop")
+        if repeated and (not isinstance(reply.get("error"), str) or not reply["error"]):
+            raise ValueError("invalid sealed repeated-failure stop")
+        if reply.get("error") is not None and not repeated:
             return {}
     probes = reply.get("probes")
     if not isinstance(probes, list):
         raise ValueError("invalid oracle probe list")
+    if repeated:
+        detail = f"{reply['error']}\nRead the full result: {path}"
+        repeated_detail = path if sealed or names_holdout(detail) else detail
     errors, seen = {}, set()
     for probe in probes:
         if (not isinstance(probe, dict) or not isinstance(probe.get("id"), str)
@@ -209,7 +222,7 @@ def oracle_probe_errors(ran, load_sealed, names_holdout):
                 or not isinstance(probe.get("detail"), str) or probe["id"] in seen):
             raise ValueError("invalid or duplicate oracle probe entry")
         seen.add(probe["id"])
-        if probe["status"] != "error":
+        if probe["status"] not in (("build_error", "crash") if repeated else ("error",)):
             continue
         identifier = probe["id"]
         if probe["holdout"]:
@@ -217,6 +230,8 @@ def oracle_probe_errors(ran, load_sealed, names_holdout):
                 raise ValueError("unsealed oracle probe entry")
             key = "sealed:" + digest(identifier)
             errors[key] = path
+        elif repeated:
+            errors[identifier] = repeated_detail
         else:
             detail = f"{identifier}: {probe['detail']}"
             errors[identifier] = (f"{identifier}: see {path}" if names_holdout(detail) else detail)

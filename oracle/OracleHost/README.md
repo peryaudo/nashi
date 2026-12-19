@@ -143,13 +143,17 @@ of the refusal; otherwise the report is on standard output only and nothing is t
 
 During building, twenty consecutive probes in id order with the same compiler diagnostic
 text stop the run with status 4. The comparison omits locations, source excerpts and the
-probe's own file, id and generated function names. Individual builds are submitted in
+probe's own file, id and generated function names from placed diagnostics. For an unplaced
+failure the remaining compiler output is significant too. Individual builds are submitted in
 batches of at most eight so later batches need not be built after the limit. During each
 execution run, twenty consecutive crashes with the same `Fatal error: ProbeKit:` message
 in the crashed probe's own console likewise stop the run with status 4. A different failure
 or a probe without that failure breaks the streak. The report's error gives the count
 and matching message, and probes whose outcomes have not been decided are reported as
 `error` with the usual detail for a stopped run. No goldens are written on this stop.
+The report includes `"repeated_failure": true` only for this stop, to distinguish it from
+an execution failure and let the requesting flow repair the decided failing probes and
+retry the area. The daemon carries this field into its result (oracle/README.md, "Result").
 
 ## Input
 

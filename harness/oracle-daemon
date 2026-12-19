@@ -681,6 +681,9 @@ def on_mac(run, probes, archive_path, scratch, script=None, budget=None):
                 or status not in (0, 1, 2, 3, 4) or not isinstance(report.get("probes"), list) \
                 or not (report.get("error") is None or isinstance(report["error"], str)):
             raise ValueError("the report of the run is not a report of version %d with the status of the run" % run.REPORT_VERSION)
+        if "repeated_failure" in report and (report["repeated_failure"] is not True
+                                            or status != EXIT_FAILED or not report["error"]):
+            raise ValueError("the report has an invalid repeated-failure stop")
     except ValueError as error:
         raise Refused(EXIT_FAILED, "oracle/run.sh ended with status %d and %s:\n%s" % (status, error, err[-2000:]))
     fetched = os.path.join(scratch, "fetched.tar")
@@ -746,11 +749,13 @@ def run_probes(run, job, scratch, seen):
     seen["holdout"] = any(probe.holdout for probe in probes)
 
     stopped = None
+    repeated_failure = False
     fresh = [probe for probe in probes if not cache_load(run, probe, environment)]
     if fresh:
         report, fetched = on_mac(run, fresh, archive_path, scratch)
         if report["error"] is not None:
             stopped = (report["exit"], report["error"])
+            repeated_failure = report.get("repeated_failure") is True
         if report.get("oracle_env_sha256") not in (None, environment):
             raise Refused(EXIT_FAILED, "the run read another ORACLE_ENV.json than the one sent")
         entries = {}
@@ -797,8 +802,11 @@ def run_probes(run, job, scratch, seen):
         status = EXIT_FAILED
     else:
         status = EXIT_GOLDENS if statuses == {"golden"} else EXIT_NO_GOLDEN
-    return {"ok": status == EXIT_GOLDENS, "exit": status, "error": stopped[1] if stopped else None,
-            "oracle_env_sha256": environment, "probes": [probe.entry() for probe in probes]}
+    result = {"ok": status == EXIT_GOLDENS, "exit": status, "error": stopped[1] if stopped else None,
+              "oracle_env_sha256": environment, "probes": [probe.entry() for probe in probes]}
+    if repeated_failure:
+        result["repeated_failure"] = True
+    return result
 
 
 # ---- A fuzz batch ----
@@ -968,6 +976,8 @@ def held_back(job, result):
         with open(temporary, "w") as f:
             json.dump(dict(result, id=job["id"], kind=job.get("kind")), f, indent=1)
         os.rename(temporary, os.path.join(ROOT, relative))
+        if result.get("repeated_failure") is True:
+            public["repeated_failure"] = True
     except OSError as error:
         del public["holdout_result"]
         public.update(ok=False, exit=EXIT_FAILED,

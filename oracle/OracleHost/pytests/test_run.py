@@ -464,6 +464,7 @@ class ProbesThatFail(OracleRunCase):
         ids = [self.probe("Foundation/Data/p%02d" % n) for n in range(22)]
         self.machine["probes"] = {i: {"crash_on": [1], "crash_message": "same failure"} for i in ids}
         self.assertEqual(self.run_oracle(*ids), 4, self.stderr)
+        self.assertIs(self.report["repeated_failure"], True)
         self.assertEqual(self.report["error"], "20 consecutive probes ended the host with the same message:\nProbeKit: same failure")
         self.assertEqual(self.statuses(), {i: "crash" if n < 20 else "error" for n, i in enumerate(ids)})
         self.assertEqual(len(self.launches()), 20)
@@ -488,6 +489,7 @@ class ProbesThatFail(OracleRunCase):
                 self.machine["names_one_probe"] = individual
                 self.machine["table_errors"] = {i: "invalid reference to probe_" + i.replace("/", "_") for i in ids}
                 self.assertEqual(self.run_oracle(*ids), 4, self.stderr)
+                self.assertIs(self.report["repeated_failure"], True)
                 self.assertEqual(self.report["error"], "20 consecutive probes failed to build with the same message:\nerror: invalid reference to <probe>")
                 self.assertEqual(self.statuses(), {i: "build_error" if n < 20 else "error" for n, i in enumerate(ids)})
                 self.assertEqual(self.launches(), [])
@@ -515,6 +517,21 @@ class ProbesThatFail(OracleRunCase):
         self.assertEqual(self.statuses(), {i: "build_error" if n < 20 else "error" for n, i in enumerate(ids)})
         self.assertLess(len(self.probes_built()), 32)
         self.assertEqual(self.launches(), [])
+
+    def test_different_unplaced_diagnostics_with_the_same_final_error_do_not_stop(self):
+        ids = [self.probe("Foundation/Data/p%02d" % n) for n in range(23)]
+        self.machine["compiler_dies_on"] = {
+            i: "ld: Undefined symbols for architecture arm64: _missing%02d\n"
+               "error: link command failed with exit code 1" % n for n, i in enumerate(ids[:21])
+        }
+        # A later joint build with its own failure checks the streak again, including
+        # the already decided unplaced diagnostics.
+        self.machine["notes_into"] = {ids[21]: ["p22", "func helper() {}"]}
+        self.assertEqual(self.run_oracle(*ids), 1, self.stderr)
+        self.assertIsNone(self.report["error"])
+        self.assertNotIn("repeated_failure", self.report)
+        self.assertEqual(self.statuses(), {i: "build_error" if n < 22 else "golden" for n, i in enumerate(ids)})
+        self.assertEqual(self.written(), [self.golden(ids[-1])])
 
     def test_a_crash_gets_no_golden_and_its_log_and_spares_the_others(self):
         for run in (1, 2, 3):

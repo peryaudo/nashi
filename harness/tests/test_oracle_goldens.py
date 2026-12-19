@@ -146,9 +146,12 @@ class OracleSteps(Steps):
             self.requests += 1
             job = f"job-{self.requests}"
             result = dict(id=job, probes=[], error=scenario.get("runError"))
+            repeated = scenario.get("repeatedStops", {}).get(self.requests)
+            if repeated:
+                result.update(error=repeated, repeated_failure=True)
             if not scenario.get("publicOnly"):
                 result["holdout_result"] = f"oracle/results/conformance/holdout/{job}.json"
-                if scenario.get("runError") is not None:
+                if result["error"] is not None:
                     result["error"] = "the job stopped; why is in the result " + result["holdout_result"]
             elif "probeErrors" in scenario:
                 result["probes"] = scenario["probeErrors"][self.requests - 1]
@@ -174,8 +177,12 @@ class OracleSteps(Steps):
             if path != f"oracle/results/conformance/holdout/{job}.json":
                 raise AssertionError("unexpected sealed result path")
             reports = self.scenario.get("probeErrors")
-            return dict(id=job, exit=ran["exit"], error=self.scenario.get("runError"),
-                        probes=reports[self.requests - 1] if reports else [])
+            result = dict(id=job, exit=ran["exit"], error=self.scenario.get("runError"),
+                          probes=reports[self.requests - 1] if reports else [])
+            repeated = self.scenario.get("repeatedStops", {}).get(self.requests)
+            if repeated:
+                result.update(error=repeated, repeated_failure=True)
+            return result
 
         return oracle_probe_errors(ran, load_sealed, lambda detail: "sealedExample" in detail)
 
@@ -382,6 +389,32 @@ class MissingGoldensTest(unittest.TestCase):
                         self.assertNotIn(probe["detail"], result["reason"])
                     else:
                         self.assertIn(error, result["reason"])
+
+    def test_repeated_failure_stop_is_repaired_and_the_area_requested_again(self):
+        for kind in ("area", "fix"):
+            for held in (False, True):
+                with self.subTest(kind=kind, held=held):
+                    failure = "crash" if kind == "area" else "build_error"
+                    message = ("20 consecutive probes ended the host with the same message:\nProbeKit: repeated failure"
+                               if failure == "crash" else
+                               "20 consecutive probes failed to build with the same message:\nerror: repeated failure")
+                    probes = [dict(id=self.area + "/failure%02d" % n, holdout=held,
+                                   status=failure, detail="repeated failure") for n in range(20)]
+                    undecided = dict(id=self.area + "/later", holdout=held, status="error",
+                                     detail="the run stopped before this probe was decided")
+                    next_failures = [dict(probe, id=self.area + "/next%02d" % n) for n, probe in enumerate(probes[1:])]
+                    next_failures.insert(0, dict(undecided, status=failure, detail="repeated failure"))
+                    result, steps, prompts = self.run_item(kind, [False], publicOnly=not held, exits=[4, 4, 0],
+                        repeatedStops={1: message, 2: message}, probeErrors=[[*probes, undecided], next_failures, []])
+                    self.assertEqual(steps, [self.author, ORACLE + self.area] * 2 + [self.author] + self.request + self.finish)
+                    self.assertEqual(result["status"], "landed")
+                    self.assertIn("The undecided probes still need to run", prompts[1])
+                    self.assertIn("oracle/results/" + ("conformance/holdout/" if held else "") + "job-1.json", prompts[1])
+                    if held:
+                        self.assertNotIn(message, prompts[1])
+                    else:
+                        self.assertIn(message, prompts[1])
+                    self.assertNotIn(undecided["id"], prompts[1])
 
     def test_stopped_sealed_result_with_null_printed_error_remains_a_run_failure(self):
         path = "oracle/results/conformance/holdout/job-1.json"

@@ -215,7 +215,9 @@ class Item(ItemStart):
                         dict.fromkeys(errors[key] for key in sorted(repeated))))
                 seen_errors.update(errors)
                 self.author(
-                    f"The oracle refused {area}. Repair the probes marked error:\n"
+                    f"The oracle refused {area}. Repair the probe failures below. If the repeated-failure limit stopped "
+                    "the run, read its full result, repair build errors in place, and repair or discard crashed probes "
+                    "under the usual oracle repair rules. The undecided probes still need to run. Otherwise repair probes marked error:\n"
                     + "\n".join(dict.fromkeys(errors.values()))
                     + f"\nCommit the repairs. The flow will request {area} again.",
                     oracle_repair=True, shared_answer=True)

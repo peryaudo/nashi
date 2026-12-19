@@ -84,6 +84,10 @@ class Stop(Exception):
         self.message = message
 
 
+class RepeatedFailure(Stop):
+    """The run stopped for probe repair after the repetition limit."""
+
+
 class FailureStreak:
     def __init__(self, kind):
         self.kind = kind
@@ -99,7 +103,7 @@ class FailureStreak:
             self.count = 1
         self.message = message
         if self.count == REPEATED_FAILURE_LIMIT:
-            raise Stop(EXIT_FAILED, "%d consecutive probes %s with the same message:\n%s"
+            raise RepeatedFailure(EXIT_FAILED, "%d consecutive probes %s with the same message:\n%s"
                        % (self.count, self.kind, shorten(message)))
 
 
@@ -637,7 +641,7 @@ def build_host(root, pin, python, build_dir, stage, output, host, probes):
     return status, text, table_path
 
 
-def build_message(probe, body):
+def build_message(probe, body, unplaced=False):
     """Compare compiler diagnostic text, without source excerpts, locations or probe names."""
     messages = []
     for line in body.splitlines():
@@ -646,6 +650,8 @@ def build_message(probe, body):
             messages.append(header.group("kind") + ": " + line[header.end():])
         elif UNPLACED_ERROR.match(line):
             messages.append(UNPLACED_ERROR.sub("error: ", line, count=1))
+        elif unplaced:
+            messages.append(line)
     message = "\n".join(messages) or body
     for name in ("probe_" + probe.id.replace("/", "_"), probe.id + ".swift",
                  probe.id, probe.id.split("/")[-1] + ".swift"):
@@ -671,9 +677,10 @@ def settle_build_errors(probes, diagnostics, unplaced=None, require_bare=None):
             probe.settle("build_error", diagnostics[probe.id])
         if probe.id in unplaced:
             pending.append(probe)
-            message = build_message(probe, unplaced[probe.id])
+            message = build_message(probe, unplaced[probe.id], unplaced=True)
         else:
-            message = build_message(probe, probe.body) if probe.status == "build_error" else None
+            message = (build_message(probe, probe.body, unplaced=probe.head == ALONE_UNPLACED)
+                       if probe.status == "build_error" else None)
         try:
             streak.record(message)
         except Stop:
@@ -1738,6 +1745,8 @@ def main(argv):
     except Stop as stop:
         status = stop.status
         report["error"] = stop.message
+        if isinstance(stop, RepeatedFailure):
+            report["repeated_failure"] = True
     except Exception as error:  # nothing may end the run without a report and a status of the table
         status = EXIT_FAILED
         report["error"] = "the run failed: %s: %s" % (type(error).__name__, error)
@@ -1782,6 +1791,7 @@ def main(argv):
                 unwritten.append("%s cannot be written (%s)" % (path, type(error).__name__))
                 report["error"] = "\n".join(([report["error"]] if report["error"] is not None else []) + unwritten[-1:])
                 report["exit"] = status = EXIT_FAILED
+                report.pop("repeated_failure", None)
     said = elsewhere()["error"] if held else report["error"]
     if said is not None:
         sys.stderr.write("oracle/run.sh: %s\n%s" % (said, "" if held else trace))

@@ -227,13 +227,20 @@ status `golden` and is relative to the worktree. `screenshots` are keys in the b
 asked for there, and says why; `screenshots` then lists only the keys known to be in the bucket.
 `cached` is true when the probe was not run for this job.
 
+A repeated-failure stop (oracle/OracleHost/README.md, "What the run does") has exit 4
+and the additional field `"repeated_failure": true`. Its `error` gives the count and
+matching diagnostic. The repair flow sends the decided crashes and build errors to the
+probe author, then requests the area again. The undecided probes have status `error`
+and are left for that next request. Other stopped runs have no such field.
+
 A job that names at least one holdout probe has its result, in the form above, in
 `oracle/results/conformance/holdout/<id>.json`, a place the hooks keep implementers from reading
 (PROMPT.md §7.4): the ids of holdout probes, and the diagnostics and logs that quote their
 sources, are nowhere else. `oracle/results/<id>.json`, which `harness/oracle-request` prints, then
 has `ok`, `exit`, `result`, `id`, `kind`, and `oracle_env_sha256` of that result, an empty
 `probes`, the path of the full result as `holdout_result`, and as `error` either `null` or a
-sentence that points there. A job that stops before its probes are looked up names none, and its
+sentence that points there. The repeated-failure flag, when present, is also reflected there.
+Its diagnostic and count remain in the full result. A job that stops before its probes are looked up names none, and its
 result is not moved.
 
 Before queuing a run, the requester runs `tools/gen-registry --check` on the whole worktree.
@@ -257,7 +264,7 @@ The `exit` of the result and the exit status of `harness/oracle-request <probe-i
 | 1 | at least one probe has no golden (`quarantined`, `build_error`, `crash`, `timeout`) |
 | 2 | the request or the worktree cannot be used (a bad id, an id twice, an id no probe or both sets have, a worktree of another repository, an entry that is not a file where one is needed); nothing was run |
 | 3 | `ORACLE_ENV.json` and the Mac disagree (PROMPT.md §7.2 item 6, then §3) |
-| 4 | the run itself failed, a probe is `error`, or a screenshot could not be uploaded (a launch that `simctl` refuses is not yet a failure: `oracle/OracleHost/README.md`, "What the run does", step 5) |
+| 4 | the run itself failed, the repeated-failure limit was reached, a probe is `error`, or a screenshot could not be uploaded (a launch that `simctl` refuses is not yet a failure: `oracle/OracleHost/README.md`, "What the run does", step 5) |
 | 5 | `harness/oracle-request` could not do its work, or the daemon it started ended with a failure while no daemon holds the lock; the job is then taken off the queue, and the message carries the end of `harness/state/oracle-daemon.log` (not a status of a result) |
 | 6 | no result in time: the Mac is unreachable or busy, and the job stays queued (not a status of a result) |
 

@@ -341,6 +341,25 @@ class Goldens(DaemonCase):
         self.assertEqual(self.probe_entry(a)["cached"], False)
         self.assertEqual(len(self.launches()), 3)
 
+    def test_repeated_build_failure_stop_is_returned_to_the_requester(self):
+        for held in (False, True):
+            with self.subTest(held=held):
+                ids = [self.probe("Foundation/Data/%s%02d" % ("second" if held else "first", n),
+                                  held=held) for n in range(21)]
+                self.machine["build_errors"] = {i: "same compiler failure" for i in ids}
+                self.assertEqual(self.ask(*ids), 4, self.stderr + self.daemon_log())
+                message = "20 consecutive probes failed to build with the same message:\nerror: same compiler failure\nnote: declared here"
+                self.assertIs(self.result["repeated_failure"], True)
+                self.assertIs(self.public["repeated_failure"], True)
+                self.assertEqual(self.result["error"], message)
+                self.assertEqual({p["id"]: p["status"] for p in self.result["probes"]},
+                                 {i: "build_error" if n < 20 else "error" for n, i in enumerate(ids)})
+                if held:
+                    self.assertEqual(self.public["error"], "the job stopped; why is in the result " + self.public["holdout_result"])
+                    self.assertEqual(self.public["probes"], [])
+                else:
+                    self.assertEqual(self.public["error"], message)
+
 
 class Cache(DaemonCase):
     def test_the_same_source_in_the_same_environment_is_not_run_twice(self):
