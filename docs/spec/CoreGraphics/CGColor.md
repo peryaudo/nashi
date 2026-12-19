@@ -154,9 +154,11 @@ extensions and private immutable Swift backing objects. `CGColorSpace.init(name:
 selects the shared object for each supported name, consistent with the four named-space
 identity probes in U6–U11. The `CFString` alias remains until the reference type and its
 NSString bridge can be implemented below Foundation. The public judge reports
-236/327 PASS (91 FAIL), including both color-class reflection probes and all four
-named-space identity probes. The remaining failures are `reflect_CFString` and
-the 90 conversion arithmetic probes listed in `docs/known-gaps.md`.
+236/327 PASS (91 FAIL) before the additional identity and instance-reflection probes.
+With the six new goldens, the judge reports 240/333 PASS (93 FAIL), including both
+declared color-class reflection probes and all eight named-space identity probes.
+The remaining failures are `reflect_CFString`, the two instance-reflection probes
+and the 90 conversion arithmetic probes listed in `docs/known-gaps.md`.
 
 ## Unspecified: confirm with a probe
 
@@ -450,21 +452,25 @@ multiple of a rounded logarithm, to base 2 and to base e; the exponent in `Float
 best missed 12 of 45 for RGB, where returning the input misses 11, and 16 of 45 for gray. No documentation
 page or Apple open source read for this memo gives the arithmetic.
 
-## Additional observations awaiting oracle answers
+## Additional oracle answers
 
 - U11: `space_identity_generic_rgb`, `space_identity_generic_gray`,
   `space_identity_extended_linear_rgb` and `space_identity_extended_linear_gray`
-  record acceptance and identity of two separate name lookups, and identity
-  against the space returned by the corresponding generic color initializer.
-  The existing generic name-lookup goldens identify the two generic names and
-  establish equality. These probes distinguish equality from object identity.
-- U2: `reflect_CGColor_instance` and `reflect_CGColorSpace_instance` record
-  `String(reflecting: type(of: instance))` for constructed instances, both directly
-  and through `Any`. The existing reflection goldens establish the declared
-  metatype names. These probes distinguish those names from any dynamic instance
-  type name. The earlier local imported-class experiment returned the Swift backing
-  object's dynamic name, so the simulator observation is needed to establish the
-  corresponding behavior.
+  all accept both name lookups and record identity between them. The generic RGB
+  and gray spaces also have identity with the space of the corresponding component
+  initializer; the extended linear spaces are distinct from those generic spaces.
+  All four probes pass with the shared named-space objects.
+- U2: `reflect_CGColor_instance` and `reflect_CGColorSpace_instance` both record
+  `__NSCFType` for `String(reflecting: type(of: instance))`, directly and through
+  `Any`. The previously recorded declared metatypes reflect as `__C.CGColorRef`
+  and `__C.CGColorSpaceRef`. On the target the declared metatypes now match, but
+  instance reflection reports the Swift backing classes `ColorStorage` and
+  `ColorSpaceStorage` in CoreGraphics, with a private context in each name.
+  A local compiler experiment with an NSObject subclass and an explicit Objective-C
+  name shows that `type(of:)` reflects its Swift class name, directly and through
+  `Any`, while `NSStringFromClass` returns the Objective-C name. The two instance
+  probes remain failing on the reflected-name exception until CoreFoundation's
+  object representation is implemented.
 
 ## Not probed
 

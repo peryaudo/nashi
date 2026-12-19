@@ -251,7 +251,7 @@ extension CGColorSpace: @unchecked Sendable, Hashable {
     fileprivate static let genericRGB = make(identifier: "kCGColorSpaceGenericRGB", model: .rgb)
     fileprivate static let genericGray = make(identifier: "kCGColorSpaceGenericGray", model: .monochrome)
 
-    // The oracle’s U6–U11 observations establish identity on repeated creation of the original six spaces.
+    // U6–U11 and the additional space identity probes establish repeated-lookup identity.
     fileprivate static let namedSpaces: [CFString: CGColorSpace] = {
         let spaces = [deviceRGB, deviceGray, genericRGB, genericGray,
                       make(identifier: sRGB, model: .rgb),

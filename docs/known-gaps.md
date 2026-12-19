@@ -773,21 +773,29 @@ The color types and enumerations now use C declarations and Swift extensions
 extensions of CF classes but accepts the initializer in an extension constrained
 to the imported class on its existing `Hashable` conformance, assigning `self`
 as in Foundation's `SharedInstanceInitializable`. Named spaces use one immutable
-object per supported name. The public target judge reports 236/327 PASS
-(91 FAIL), including both color-class reflection probes and all four named-space
-identity probes. The string reference remains a separate gap:
+object per supported name. The public target judge reports 240/333 PASS
+(93 FAIL), including both declared color-class reflection probes and all eight
+named-space identity probes. The reference and dynamic reflected-name gaps remain:
 
 | Probe | The oracle records | The target gives and why |
 |---|---|---|
 | `reflect_CFString` | `__C.CFStringRef` | `Swift.String`; the alias preserves the existing casts until the CFString reference and NSString bridge exist below Foundation. |
+| `reflect_CGColor_instance` | `__NSCFType` directly and through `Any` | `CoreGraphics.(unknown context at …).ColorStorage` in both records. The C importer gives `__C.CGColorRef` for the declared metatype, while the Swift runtime reflects the backing class of the object. It awaits the CoreFoundation object representation. |
+| `reflect_CGColorSpace_instance` | `__NSCFType` directly and through `Any` | `CoreGraphics.(unknown context at …).ColorSpaceStorage` in both records, for the same reason. Its declared metatype reflects as `__C.CGColorSpaceRef`. It awaits the CoreFoundation object representation. |
+
+A compiler experiment with an NSObject subclass and an explicit Objective-C name
+reflected its Swift class name, even through `Any`, although `NSStringFromClass`
+returned its Objective-C name. These two instance probes stay failing under the
+reflected-name exception.
 
 Probes of `converted(to:intent:options:)` whose components the target does not reproduce exactly.
 They stay unchanged and failing, and the area adds no further probe for conversion; the color
 spaces of M6 take them up (ADR-0251, amendment of 2026-12-19). The public judge after the
 mixed-matrix and linear-decoding correction reported 228/327 PASS (99 FAIL). After the
 enum import the judge reported 230/327 PASS (97 FAIL). After the class import and
-shared-name initializer the judge reports 236/327 PASS (91 FAIL): `reflect_CFString`
-and the 90 conversion probes, which are of these kinds:
+shared-name initializer the judge reported 236/327 PASS (91 FAIL). With the six
+additional identity and instance-reflection probes it reports 240/333 PASS (93 FAIL):
+the three reflection probes above and the 90 conversion probes, which are of these kinds:
 
 | Kind | The oracle records | The target gives | Arithmetic tried |
 |---|---|---|---|
