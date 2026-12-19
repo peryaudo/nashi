@@ -4,8 +4,7 @@
 Spec memo for stroking in a bitmap `CGContext` (PROMPT.md §7.6 step 2, a baseline area: nothing
 under `Sources/`). Documentation statements are own-words summaries of the cited pages.
 
-State of this memo (2026-12-18): the oracle has not run for this area. Every item under
-"Unspecified" is open; the expectations in it are the candidate answers, not results.
+State of this memo (2026-12-18): the public oracle goldens record the answers below.
 Facts cited as `CoreGraphics/BitmapContext` U*n* are oracle answers recorded in
 [that memo](BitmapContext.md) with their goldens.
 
@@ -109,9 +108,9 @@ Painting
   then empties the path. [path]
 - D13. `stroke(_:)` strokes the outline of a rectangle in user space; `stroke(_:width:)` does so with
   the given width, leaves the width of the state as it was, and takes every other attribute from the
-  state. Both empty the current path. [rect]
+  state. Both empty the current path for ordinary rectangles. Null is an exception (U21). [rect]
 - D14. `strokeEllipse(in:)` strokes the ellipse inscribed in the rectangle and empties the current
-  path. [ell]
+  path for ordinary rectangles. Null is an exception (U21). [ell]
 - D15. `strokeLineSegments(between:)` begins a new path, adds one separate segment for each pair of
   points, strokes it once and leaves the current path empty. [seg] [Qpath]
 - D16. `drawPath(using:)` paints the current path and empties it. `fill` and `eoFill` fill it by
@@ -133,162 +132,195 @@ Painting
   vertex, `w` the line width. The author places them so that the samples fall on pixel centers (or
   as near as the margins allow) and nothing needed leaves the bitmap.
 
-## Unspecified: confirm with a probe
+## Oracle answers to unspecified behavior
 
-The arithmetic is on the inputs and derived here; it is not an oracle result.
+Citations name public golden files (without the .json suffix) in
+`conformance/goldens/CoreGraphics/Stroke/`. The corresponding Swift probes
+specify the sample coordinates. Painted and clear refer to the recorded samples.
 
 State
-- U1. The defaults no page gives: the stroke color of a new context (also after only the fill color
-  was set), that it has no dash pattern, and the miter limit (U14). To confirm the documented default
-  width, cap and join in the same way, scale the CTM by 16: the default width of 1 then covers 16
-  device points.
-- U2. Width 0 and negative widths. Set 12, then set 0 (and, in another probe, -12), and stroke a
-  horizontal line whose y is at the center of a pixel row. At 4 points from the path a sample is
-  painted if the call was ignored or the absolute value is taken; on the path's own pixel row a
-  sample is painted also if 0 means the thinnest line. Set -20 after 12 to tell the last two apart:
-  8 points from the path is inside width 20 and outside width 12. The same for `stroke(_:width:)`
-  with 0 and -12 while the state's width is 20. What it does then can differ from the setter.
-- U3. Widths below one device pixel (0.25, with width 1 as the control), on a pixel row's center: is
-  the stored alpha the share of the pixel covered, or is the line widened to a pixel?
-- U4. Save and restore: all of width, cap, join, miter limit, dash and stroke color come back (D3 says
-  so; one probe that changes all of them between save and restore confirms it).
-- U5. Parameters set after the path was built and before the stroke: the values at the stroke count,
-  or those at the time of building. `strokePath()` takes them from the state, with no word on when.
+- U1. After setting only fill color, a context scaled by 16 strokes in opaque black.
+  Center and 5 points off the line are painted, 11 points off and beyond both
+  endpoints are clear, consistent with solid default width 1 and butt caps
+  (`u01_defaults`). See U14 for default miter limit.
+- U2. After width 12, setting 0 paints nothing. Setting -12 or -20 retains
+  width 12, including a clear sample 8 off the path, unlike positive width 20
+  (`u02_width_zero`, `u02_width_negative`, `u02_width_larger_negative`,
+  `u02_width_positive`). All empty the path. With state width 20, rectangle
+  width 0 paints nothing, width 12 paints at 4 but not 8 points from the
+  edge, and width -12 paints at offsets 0, 4 and 8, consistent with retaining
+  width 20. The subsequent line stroke still paints 6 points off the path
+  (`u02_rect_width_zero`, `u02_rect_width_positive`,
+  `u02_rect_width_negative`).
+- U3. Width 0.25 centered on a row yields alpha 63/255 and premultiplied
+  RGB (50,19,6)/255, while width 1 gives opaque ink. Other sampled rows
+  are clear (`u03_width_quarter`, `u03_width_one`).
+- U4. Restoring state restores width, cap, join, limit, dash and color:
+  samples match restored width 24, square, miter, limit 10 and [40,40]
+  (`u04_restoration`).
+- U5. Attributes set after building the path apply at stroke time
+  (`u05_late_attributes`).
 
 Color and alpha
-- U6. RGB components outside 0...1, with alpha 1 and 0.5. (Fills clamp them: `CoreGraphics/BitmapContext` U9.)
-- U7. `CGColor` in sRGB and in generic gray, stroked into the DeviceRGB bitmap. (Fills leave the
-  numbers as they are: its U11.)
-- U8. `setAlpha(_:)` and the alpha of the stroke color: multiplied (0.5 and 0.5 give 0.25), or one of
-  them alone. `.copy` as the blend mode with a translucent stroke over an opaque ground: replaced or
-  blended.
-- U9. A translucent stroke (alpha 0.5) that covers a place more than once within one call: two
-  crossing subpaths; one path crossing itself; crossing pairs in `strokeLineSegments(between:)`; two
-  coincident segments in opposite directions. Stored alpha is 0.5 if the covered area is a union,
-  0.75 if each part is blended, and 0 if opposite directions cancel.
-- U10. `fillStroke` with an opaque fill and a translucent stroke, sampled in the outer half of the
-  line, the inner half, and the middle of the shape: is the inner half blended over the fill, or
-  does the stroke replace it? Again with opaque colors under `setAlpha(0.5)`: the inner half has
-  alpha 0.75 if fill and stroke are blended in turn, 0.5 if they form one group.
+- U6. RGB clamps before premultiplication: opaque sample (1,0,0.4,1)
+  and half-alpha sample (128,0,51,128)/255 (`u06_rgb_opaque`,
+  `u06_rgb_half`). Gray and alpha clamp as documented: normal gray
+  gives (54,54,54,153)/255, negative gray black with alpha 179/255,
+  negative alpha preserves the ground, and gray over ground gives
+  (63,127,89,255)/255 (`gray_normal`, `gray_clamped`, `gray_negative`,
+  `gray_negative_alpha`, `gray_over_ground`).
+- U7. sRGB yields premultiplied (143,54,18,179)/255 and generic gray
+  (85,85,85,179)/255 (`u07_color_srgb`, `u07_color_gray`).
+- U8. Global and color alpha 0.5 multiply to alpha 64/255. Copy blend
+  replaces the opaque ground with that same premultiplied pixel
+  (`u08_alpha_product`, `u08_alpha_copy`).
+- U9. Overlap within one stroke is painted once. Crossing subpaths,
+  self-crossing, crossing pairs and coincident opposite segments all
+  have alpha 128/255 at the overlap (`u09_overlap_subpaths`,
+  `u09_overlap_self_crossing`, `u09_overlap_pairs`, `u09_overlap_opposite`).
+- U10. Fill and stroke composite in order. Translucent ink over opaque fill
+  has alpha 1 on the inner half, 128/255 on the outer half. Opaque colors
+  under global alpha 0.5 give inner alpha 192/255, outer and middle
+  alpha 128/255 (`u10_combined_ink`, `u10_combined_global`).
 
 Caps and joins
-- U11. Extent of the caps. With w = 24 and an end at `E` pointing right, the samples `E`+(6, 0),
-  `E`+(10, 10) and `E`+(14, 0) are respectively out, out, out for butt; in, out, out for round (the
-  second lies 14.1 from `E`, the radius is 12); in, in, out for square. At the start of the line too,
-  and on a slanted line, where square follows the direction of the line or the axes.
-- U12. Extent of the joins at a right angle with w = 32. From `V` outward, with both outer edges 16
-  away: (13.5, 13.5) is in for miter only; (9.5, 9.5) is in for miter and round and out for a bevel
-  as [Qpath] describes it, whose edge is the chord x + y = 16; (4.5, 4.5) is in for all three, and out
-  if nothing is joined. If `bevel` projected by half the width, as the case page reads, (9.5, 9.5) would be in.
-- U13. What the miter length is and the case of equality. For an angle θ between the segments, the
-  distance from the inner to the outer corner is w / sin(θ/2), and the distance from the vertex to
-  the outer corner is half of that, so a limit L compares with 1 / sin(θ/2) or with half of it.
-  Exact input: an apex with the arms going to (28, -21) and (-28, -21) from it has sin(θ/2) = 4/5 and
-  the ratio 1.25. With w = 24 the miter's tip is 15 above the apex and the bevel 9.6 above it, so
-  the sample 12 above the apex tells them apart. Limits 1.2, 1.25 and 1.3: the documented "greater
-  than" makes the first a bevel and the other two a miter; half the ratio makes all three a miter.
-- U14. The default miter limit. With w = 12, for the ratios r = 2, 4, 8, 9.5, 10.5, 12 and 16 build an
-  apex with sin(θ/2) = 1/r and arms at least 6r + 6 long, and sample on the axis 3r beyond the apex:
-  the tip is at 6r, the bevel at 6/r, and the sample keeps 3 from the edges of the miter. The change
-  from in to out brackets the limit. If it falls between two ratios that are far apart, add
-  ratios between them.
-- U15. Miter limits below 1, 0 and negative. At a right angle (ratio 1.414) after setting 10 and then
-  the odd value: a bevel if the value is taken, a miter if it is ignored.
-- U16. A segment that goes straight back on itself (A to B to A) at B, for each join: the ratio is
-  infinite, so a miter should become a bevel with nothing beyond B; does round add its half disc?
-  Use w = 24 and the samples of U11 at B.
-- U17. The seam of a closed subpath with w = 24 at its starting corner: closed by `closePath()` and, separately, by a line
-  back to the start. The outward sample (6, 6) is in for a miter join and out for two butt ends (D5).
-  Also a path that is closed by a line **and** then by `closePath()`.
+- U11. At width 24, endpoint offsets (6,0), (10,10), (14,0) are all clear
+  for butt, only the first painted for round, the first two painted for
+  square. The start shows corresponding extents. Slanted square caps
+  follow the line direction (`u11_cap_*`, `u11_slanted_*`).
+- U12. At width 32, outward corner offsets (13.5,13.5), (9.5,9.5),
+  (4.5,4.5) are all painted for miter, last two for round and only
+  last for bevel (`u12_join_miter`, `u12_join_round`, `u12_join_bevel`).
+  This agrees with the chord of the triangular notch in [Qpath],
+  contradicting the projection described on the bevel case page.
+- U13. For apex arms (±28,-21), width 24, the sample 12 above the apex
+  is clear at limit 1.2 and painted at 1.25 and 1.3. The comparison
+  uses the inner-to-outer length divided by width, 1/sin(θ/2),
+  retaining miter at equality in this geometry
+  (`u13_limit_below`, `u13_limit_equal`, `u13_limit_above`).
+- U14. Default retains miters at ratios 2, 4, 8, 9.5 and bevels at
+  10.5, 12, 16 (`u14_default_limit_2`, `u14_default_limit_4`,
+  `u14_default_limit_8`, `u14_default_limit_9_5`,
+  `u14_default_limit_10_5`, `u14_default_limit_12`, `u14_default_limit_16`).
+  The limit lies in the bracket 9.5 to 10.5.
+- U15. After limit 10, small, zero and negative limits produce bevels
+  at the tested right angle (`u15_limit_small`, `u15_limit_zero`,
+  `u15_limit_negative`).
+- U16. Reversal A–B–A with miter or bevel leaves samples beyond B
+  clear. Round paints 6 points past B, leaving diagonal and distant
+  samples clear (`u16_reversal_bevel`, `u16_reversal_miter`,
+  `u16_reversal_round`).
+- U17. closePath produces a joined starting corner, even after an
+  explicit line back to start. An explicit line alone leaves
+  the outward corner sample clear (`u17_seam_closed`,
+  `u17_seam_both`, `u17_seam_explicit`).
 
-Degenerate paths, with w = 24, for each cap
-- U18. A subpath of one `move(to:)` only; `move` and then a line to the same point; `move` and then
-  `closePath()`; a pair of equal points in `strokeLineSegments(between:)`. Sample the point itself,
-  (6, 0) and (10, 10) from it: nothing, a disc, or a square. Whether the current path is empty
-  afterwards, also for the lone `move`.
-- U19. `strokePath()`, `drawPath(using:)` in each mode, with no path at all: return normally and paint nothing?
-- U20. An odd number of points in `strokeLineSegments(between:)`: five points, the last far from the
-  others. Sample halfway between the last point and each other point, at the last point, and on the
-  two complete segments. One point alone, and an empty array; whether a path built before is
-  discarded by the empty array too. If a call ends the process, record only that, with three and four
-  points as the bounds.
-- U21. Rectangles in `stroke(_:)`, w = 16: negative width and height (standardized as for fills?);
-  width 0 and height 24; width and height 0; `.null`. For the flat rectangle sample the middle and 4
-  beyond either end. A fill of a flat rectangle paints nothing (`CoreGraphics/BitmapContext` U14);
-  its outline still has a length. The same shapes in `strokeEllipse(in:)`.
-- U22. Outlines narrower than the line: `stroke(_:)` of an 8 by 8 rectangle and `strokeEllipse(in:)`
-  in an 8 by 8 one with w = 24. The inner outline turns inside out; is the center painted? Sample the
-  center and 6 from it.
+Degenerate paths
+- U18. Width 24: lone move paints nothing for any cap. Equal-point line,
+  move followed by closePath, and equal-point segment pair paint nothing
+  with butt, a disc with round and an axis-aligned square with square
+  (diagonal offsets 7 painted, 10 clear, axial offsets 14 clear).
+  All empty the path (`u18_move_*`, `u18_equal_*`,
+  `u18_close_*`, `u18_pair_*`).
+- U19. Empty path strokePath and five draw modes return normally,
+  leaving bitmap samples clear and path empty (`u19_empty_*`).
+- U20. Five points paint the same two complete pairs as four; three
+  paint only the first pair. One or zero points paint nothing.
+  All return normally and empty the earlier path (`u20_segments_five`,
+  `u20_segments_four`, `u20_segments_three`, `u20_segments_one`,
+  `u20_segments_none`).
+- U21. Negative-width and -height rectangles and ellipses match
+  standardized controls. Flat outlines paint the sampled middle
+  but not beyond the ends. Point outlines paint nothing. All empty
+  the path except null rectangles, which paint nothing and leave
+  the earlier path nonempty, contrary to unconditional path clearing
+  in [rect] and [ell] (`u21_stroke_*`, `u21_strokeellipse_*`).
+- U22. For an 8×8 outline and width 24 the rectangle paints the center
+  and sample 6 from it. The ellipse leaves those clear but paints
+  samples 12 above and below its center. Both empty the path
+  (`u22_stroke_small`, `u22_strokeellipse_small`).
 
-Dashes: a horizontal line from `S`, 64 long, w = 8, butt caps unless said otherwise
-- U23. An odd number of lengths. `[16]`: samples at 8, 24, 40, 56 are in, out, in, out if the pattern
-  goes on alternating. `[16, 8, 8]`: 40 is out if the second round is inverted, and in if each round
-  begins with a painted length. All samples in means that the array was rejected.
-- U24. Phase with `[16, 16]`: at 4, 12, 20 and 28 the samples are
-  in, in, out, out for 0; out, in, in, out for -8 if it shifts the pattern to the right; in, out,
-  out, in if its absolute value is taken. A phase of 40 (longer than the pattern) is like 8 if it
-  wraps.
-- U25. Lengths of 0: `[0, 16]` with w = 12 and each cap, sampled at 16 and 24 from `S`: dots at 0, 16, 32 for
-  round and square, nothing for butt? `[16, 0]`: solid or not. `[0, 0]`: solid, nothing, or the
-  earlier pattern kept.
-- U26. A negative length, `[16, -8]`, set after the valid `[8, 24]`: ignored, taken as solid, or
-  something else. If a call ends the process, record only that, with `[16, 0]` and `[16, 8]` as the
-  bounds.
-- U27. Caps on every dash or only on the ends of the path: `[16, 32]` with w = 16, sampled 4 beyond the end
-  of the first dash.
-- U28. Does each subpath begin the pattern anew? `[16, 16]`, a first subpath 24 long and then a second
-  one, sampled at 4 and 20 from its start: in, out if it begins anew; out, in if the first one's
-  remainder goes on. The same for the pairs of `strokeLineSegments(between:)`.
-- U29. A dash that passes a corner, `[32, 16]` with the corner 24 from the start and w = 16: outward
-  (6, 6) is in if the join is drawn inside a dash. A corner that falls into a gap: out.
-- U30. The seam of a closed dashed square. Side 64, `[64, 32]`, w = 16: the last dash ends where the
-  first one begins. Outward (6, 6) at the starting corner is in if the two are joined, out if each
-  has its butt cap.
-- U31. Where the pattern begins and which way it runs on a rectangle and an ellipse. The fill probes
-  found counterclockwise outlines (`CoreGraphics/BitmapContext` U25) but could not show the starting
-  point. `stroke(_:)` of a square with side 48, w = 8, `[30, 1000]`: of the eight points on the
-  outline 10 away from a corner, those painted name the corner and the direction. `strokeEllipse(in:)`
-  of a circle of radius 20, w = 8, with a first dash of 20.94 (60 degrees) and a gap of 1000: the points at 20,
-  70, 110, 160, 200, 250, 290 and 340 degrees do the same for the four axis points. The same patterns
-  on `addRect(_:)` and `addEllipse(in:)` with `strokePath()` show whether the shortcuts match them.
+Dashes
+- U23. [16] alternates paint and gap like [16,16]. [16,8,8] inverts
+  paint/gap on its second repetition. Empty array restores solid
+  stroke (`u23_dash_single`, `u23_dash_even`, `u23_dash_triple`,
+  `u23_dash_cleared`).
+- U24. For [16,16], samples at 4,12,20,28 are painted, painted,
+  clear, clear at phase 0. Phase -8 gives clear, painted, painted,
+  clear. Phase 40 matches 8 (painted, clear, clear, painted)
+  (`u24_phase_0`, `u24_phase_minus_8`, `u24_phase_40`, `u24_phase_8`).
+- U25. [0,16] produces dots with round and square caps, nothing
+  with butt. [16,0] gives a solid stroke. [0,0] retains earlier
+  [8,24] (`u25_zero_first_butt`, `u25_zero_first_round`,
+  `u25_zero_first_square`, `u25_zero_second`, `u25_all_zero`).
+- U26. [16,-8] returns normally and retains earlier [8,24].
+  [16,8] replaces it (`u26_negative`, `u26_positive`).
+- U27. Caps apply to each dash: 4 beyond the first dash is clear
+  for butt and painted for round and square (`u27_dash_ends_butt`,
+  `u27_dash_ends_round`, `u27_dash_ends_square`).
+- U28. Each subpath and each segment pair restarts the pattern
+  (`u28_restart_subpaths`, `u28_restart_pairs`).
+- U29. Corner inside a dash paints the miter sample; corner
+  in gap leaves it clear (`u29_corner_paint`, `u29_corner_gap`).
+- U30. Closed square with [64,32] leaves the outward seam sample
+  clear, consistent with separate butt ends (`u30_dashed_seam`).
+- U31. Square at (64,64) of side 48 with first dash 30: direct stroke
+  paints bottom-side samples x=84,92,102,108, while addRect plus
+  strokePath paints x=68,74,84,92. Other sides are clear. This is
+  consistent with direct stroke starting at lower right going left,
+  and addRect starting lower left going right. Both ellipse variants
+  with first dash 20.94 paint only the sample near 20 degrees,
+  consistent with rightmost origin and counterclockwise direction
+  (`u31_origin_rect_direct`, `u31_origin_rect_path`,
+  `u31_origin_ellipse_direct`, `u31_origin_ellipse_path`).
 
 Transformations and clips
-- U32. A path built under one CTM and stroked under another. Points are fixed when added
-  (`CoreGraphics/BitmapContext`, "Paths"), the width is in user space: build a line at the identity,
-  scale by 4, set w = 4 and stroke. 5 from the path is in if the CTM at the stroke counts (half
-  width 8), out if that at building does (2).
-- U33. The same for dashes: `[4, 4]` with the CTM scaled by 4 after building. 26 and 38 device points
-  from the start are out, in for dashes of 16 and in, out for dashes of 4.
-- U34. Unequal scales, `scaleBy(x: 4, y: 1)` with w = 8: a vertical line is 32 device points wide and
-  a horizontal one 8 if the line is formed in user space; both are 16 if one mean width is used.
-  12 beside the vertical line and 6 above the horizontal one tell. A round cap on the horizontal line
-  is then an ellipse: 10 device points beyond its end is in.
-- U35. Whether the miter test is done in user or device space. The apex of U13 with `scaleBy(x: 2, y: 1)`
-  and limit 1.15: the ratio is 1.25 in user space (bevel) and about 1.07 for the angle seen in
-  device space (miter). The sample 12 above the apex tells.
-- U36. Rotation and mirroring: the same samples relative to the path, with caps and joins kept on
-  their sides; a dash in a mirrored CTM still begins at the start of the path.
-- U37. A CTM with a zero scale on one axis when the stroke is painted, the path having been built before: nothing, or a thin line.
-- U38. A clip cuts the painted stroke and not the path: with a clip that holds only the middle of a
-  line, its cut ends get no caps and a dash pattern still begins at the path's own start. Both for
-  `clip(to:)` and for a clip made from an ellipse. A line outside the clip whose width reaches into
-  it still paints there.
+- U32. Building at identity then scaling by 4 before stroke with
+  width 4 paints 5 points off the original path, consistent with
+  width 16 in device space (`u32_late_scale`).
+- U33. Same late scale with [4,4]: offsets 26 and 38 device points
+  clear and painted respectively, consistent with device lengths 16
+  (`u33_late_dash_scale`).
+- U34. Scale (4,1), width 8: sample 12 beside vertical line painted,
+  6 above horizontal line clear, 10 beyond its round end painted,
+  consistent with user-space stroke geometry (`u34_nonuniform`).
+- U35. Scaled apex with limit 1.15 bevels, consistent with miter
+  test in user space (`u35_miter_scaled`).
+- U36. Rotation preserves relative cap samples; mirroring retains
+  dash alignment to the path start (`u36_rotated`, `u36_mirrored`).
+- U37. Horizontal path built before scaling x to zero still paints
+  under width 16: samples 0 and 4 off the path painted, 12 clear,
+  consistent with full width (`u37_singular`).
+- U38. Rect and ellipse clips cut coverage while retaining dash
+  alignment to the original path. A line outside the clip paints
+  where its width reaches in. Sampled gaps and outside points
+  remain clear (`u38_clip_rect`, `u38_clip_ellipse`).
 
-`drawPath(using:)` and the enumerations
-- U39. An open subpath in `fillStroke`: the fill closes it, the stroke leaves the closing side unpainted?
-  Sample the closing side on its outer half.
-- U40. `eoFillStroke` and `fillStroke` on two nested rectangles of the same direction: the hole
-  differs, the stroke does not. `fill`, `eoFill` and `stroke` against `fillPath(using:)` and
-  `strokePath()` on the same path. Which attributes each mode ignores: `fill` with a stroke color
-  set paints none of it.
-- U41. The raw values of all eleven cases, and the result of `init(rawValue:)` for each of 0 to 5, -1
-  and `Int32.max` in the three enumerations. No rule generates the numbers, so every case is to be
-  recorded (R68).
+Drawing modes and enumerations
+- U39. Open fillStroke subpath closes for fill only: outer sample
+  of implicit closing edge clear, inner sample fill ink,
+  explicit edges stroke ink (`u39_open_fillstroke`).
+- U40. Same-direction nested rectangles: fillStroke fills center,
+  eoFillStroke leaves it clear, both paint inner and outer strokes.
+  Fill, eoFill, stroke match separate reference calls. Fill modes
+  paint only fill color. All five empty the path
+  (`u40_mode_*`, `u40_reference_*`).
+- U41. Raw values: butt=0, round=1, square=2; miter=0, round=1,
+  bevel=2; fill=0, eoFill=1, stroke=2, fillStroke=3, eoFillStroke=4.
+  Named cases all round-trip. Each init(rawValue:) returns non-nil
+  for all tested inputs (0 through 5, -1, Int32.max), including
+  unnamed values. The probes only record non-nil status for unnamed
+  inputs (`u41_values_cglinecap`, `u41_values_cglinejoin`,
+  `u41_values_cgpathdrawingmode`).
 
 ## Not probed
 
-Each is "Unspecified: confirm with a probe"; the inputs named would settle it.
+The inputs named below would settle the remaining questions.
 
+- Exact default miter limit within the U14 bracket, by testing ratios around 10.
+- Returned raw values of the three enum initializers for unnamed inputs 5, -1 and Int32.max.
+- Exact extent of the negative rectangle-width overload: sample beyond half the state width of 20 after passing -12.
+- Whether clipping a stroke introduces caps at the cut: repeat U38 with square or round caps and sample just inside a clip containing only the end of a dash.
 - `NaN` and infinite widths, limits, phases, lengths and coordinates; `.infinite` in `stroke(_:)`.
 - Patterns with a very large number of dashes along a path (a tiny pattern on a long line).
 - The pixels on the edges of strokes, and how a circle's inner and outer outline are approximated:
@@ -309,6 +341,6 @@ Public behavior probes use the `uNN_` prefix corresponding to U1–U41 above:
 | U18–U22 | Degenerate paths and segment pairs, with axial and diagonal samples that distinguish an axis-aligned square from a rotated square, empty draw modes, odd and empty point arrays, direct outlines with unusual rectangles, and an outline narrower than its stroke. |
 | U23–U31 | Pattern repetition, phases, zero and negative lengths, caps at dash ends, restart across subpaths, corners and seams, and pattern origins on direct and built outlines, sampling both sides of each side midpoint as well as near corners. |
 | U32–U38 | Late CTM changes, nonuniform scaling, miter under scaling, rotation, mirroring, singular CTM and rect/path clips with butt-capped dashes and sampled gaps. |
-| U39–U41 | Open fill-and-stroke, nested outlines in all five modes with separate fill/stroke references, and the enum raw values, round trips and invalid input checks. |
+| U39–U41 | Open fill-and-stroke, nested outlines in all five modes with separate fill/stroke references, and the enum raw values, round trips and unnamed input checks. |
 
-The holdout set samples cap and join extents, dash phases, direct rectangular and elliptical outlines, and nested outlines in the drawing modes with other inputs. Its individual files are under `conformance/holdout/`. Oracle observations are pending.
+The holdout set samples cap and join extents, dash phases, direct rectangular and elliptical outlines, and nested outlines in the drawing modes with other inputs. Its individual files are under `conformance/holdout/`.
