@@ -1,0 +1,23 @@
+{
+  "probe": "UIKit/AppLaunch/alternate_extent_adjustment",
+  "records": [
+    {
+      "key": "before",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 402.0, 874.0]
+    },
+    {
+      "key": "shown",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 83.0, 153.0]
+    },
+    {
+      "key": "resized",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 123.0, 98.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "81863ba3fec83174948c6621c81548f3fd130c391ad5771f89208476cdf9bcd0"
+}

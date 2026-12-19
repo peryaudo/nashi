@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/AppLaunch/compile_UIViewController_isViewLoaded",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1e3ca1d885e06ed08ba5266c704b6f4810d3f123279d9d5568ce9d36089292c1"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/AppLaunch/compile_UIScreen_nativeBounds",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "02690fbffdb2c18b2725a8910c950e2f9ad6f2e726b4c937aebfb7dba83a0a8f"
+}

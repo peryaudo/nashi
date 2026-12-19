@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/AppLaunch/compile_UIApplication_State_init_rawValue",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5640e858909d0ec299cc161a8451e04c5ef687fdfb7f7ce180edd85e3f1372ef"
+}

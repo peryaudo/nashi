@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/AppLaunch/compile_UIViewController_loadView",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "add3083bffba70986af564607d57b4364ba45da050498a3e7fc1c428d234895b"
+}

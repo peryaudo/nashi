@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/AppLaunch/compile_UIApplication_didFinishLaunchingNotification",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "392dd89218d8093bf1f96669226be68b03c407b5eb460b0833b62f7a93e7a700"
+}

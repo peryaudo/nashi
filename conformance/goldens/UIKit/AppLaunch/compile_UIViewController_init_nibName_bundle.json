@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/AppLaunch/compile_UIViewController_init_nibName_bundle",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "edffd0ec3f97361bf23ef2fee78d1bb209fe71e2695abb31d68497846d542b62"
+}

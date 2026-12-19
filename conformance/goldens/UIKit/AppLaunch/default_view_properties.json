@@ -1,0 +1,23 @@
+{
+  "probe": "UIKit/AppLaunch/default_view_properties",
+  "records": [
+    {
+      "key": "frame",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 402.0, 874.0]
+    },
+    {
+      "key": "mask",
+      "kind": "value",
+      "value": 18
+    },
+    {
+      "key": "backgroundAbsent",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b404b4be6e1ac9af11b2ce8511b20c5eaaf2e73e83ee8c0fc2bf922275b49016"
+}

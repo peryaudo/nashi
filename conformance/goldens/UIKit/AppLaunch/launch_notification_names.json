@@ -1,0 +1,18 @@
+{
+  "probe": "UIKit/AppLaunch/launch_notification_names",
+  "records": [
+    {
+      "key": "finish",
+      "kind": "value",
+      "value": "UIApplicationDidFinishLaunchingNotification"
+    },
+    {
+      "key": "active",
+      "kind": "value",
+      "value": "UIApplicationDidBecomeActiveNotification"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9961fe53fa45fde5b17cc507261c5e6ed562373606420c3bcd7e2b60e0badadd"
+}

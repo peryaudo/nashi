@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/AppLaunch/compile_UIViewController_viewIsAppearing",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e341858df79485dc6fed356357985adc057be118d175888fdad101babbafe378"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/AppLaunch/compile_UIWindow_becomeKey",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8b07a88816211f09e788d862b6f379826391edc7b264c9b4a8b18e9c66538620"
+}

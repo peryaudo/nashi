@@ -1,0 +1,23 @@
+{
+  "probe": "UIKit/AppLaunch/load_without_assignment",
+  "records": [
+    {
+      "key": "present",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "loaded",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "calls",
+      "kind": "value",
+      "value": ["load", "didLoad"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a969700a61fb3bb709df8e9e4bf67de73a55a2fdce790c5c09f721d245cf2fb6"
+}

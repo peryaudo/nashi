@@ -1,0 +1,48 @@
+{
+  "probe": "UIKit/AppLaunch/inspect_unloaded_view",
+  "records": [
+    {
+      "key": "initialLoaded",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "initialPresent",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "initialEvents",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "loaded",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "present",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "finalLoaded",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "finalPresent",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cd09888284ad78ae741e1b3ff09bd8060aa84bc9f1f62d6e71e2a77cb9167159"
+}

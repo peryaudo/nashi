@@ -1,0 +1,38 @@
+{
+  "probe": "UIKit/AppLaunch/screen_metrics",
+  "records": [
+    {
+      "key": "bounds",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 402.0, 874.0]
+    },
+    {
+      "key": "scale",
+      "kind": "value",
+      "value": 3.0
+    },
+    {
+      "key": "nativeBounds",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 1206.0, 2622.0]
+    },
+    {
+      "key": "nativeScale",
+      "kind": "value",
+      "value": 3.0
+    },
+    {
+      "key": "pixelSizeMatches",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "scaleMatches",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0aeb03ce4f2da3378c8311f1287850f34527ef13b523d6155f92829cc99101d2"
+}

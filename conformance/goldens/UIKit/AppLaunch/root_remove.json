@@ -1,0 +1,43 @@
+{
+  "probe": "UIKit/AppLaunch/root_remove",
+  "records": [
+    {
+      "key": "oldAttached",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "oldParented",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "secondLoaded",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "rootIsFirst",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "rootIsSecond",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "rootAbsent",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "children",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "70677e84a3973a5f0f2f994b21ea1539e1e9795270af16ee63cdad6c7489e6d1"
+}

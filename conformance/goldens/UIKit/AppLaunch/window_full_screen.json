@@ -1,0 +1,33 @@
+{
+  "probe": "UIKit/AppLaunch/window_full_screen",
+  "records": [
+    {
+      "key": "frame",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 402.0, 874.0]
+    },
+    {
+      "key": "hidden",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "key",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "canBecomeKey",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "rootAbsent",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "33a370b85593359451758a88ec4439f94a2171a8a98355840674c64a4186c61e"
+}

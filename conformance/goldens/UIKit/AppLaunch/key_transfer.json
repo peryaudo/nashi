@@ -1,0 +1,32 @@
+{
+  "probe": "UIKit/AppLaunch/key_transfer",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["first.become", "first.resign", "second.become"]
+    },
+    {
+      "key": "keyStates",
+      "kind": "value",
+      "value": [
+        [true, false],
+        [false, true],
+        [false, true]
+      ]
+    },
+    {
+      "key": "final",
+      "kind": "value",
+      "value": [false, true]
+    },
+    {
+      "key": "hiddenKey",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "84e101451efb85f97e2dc60dbbe0100dc76ca757d08bf727f098a540df408b9d"
+}

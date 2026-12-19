@@ -1,0 +1,23 @@
+{
+  "probe": "UIKit/AppLaunch/concealed_installation_observation",
+  "records": [
+    {
+      "key": "loaded",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "attached",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "subviewCount",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "412976a794665b671778ad2c6bd32b2f8977c1cbe2e8569dbf684c5d84ce07f9"
+}

@@ -1,0 +1,43 @@
+{
+  "probe": "UIKit/AppLaunch/root_reassign",
+  "records": [
+    {
+      "key": "oldAttached",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "oldParented",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "secondLoaded",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "rootIsFirst",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "rootIsSecond",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "rootAbsent",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "children",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0deab268cf50db07037f8e6135559c415406186d9ff064695289718ddb0af469"
+}

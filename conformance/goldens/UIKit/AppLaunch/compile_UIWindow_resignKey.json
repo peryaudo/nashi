@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/AppLaunch/compile_UIWindow_resignKey",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "88d320b8533d8fe607dc591129cad10e015bbbead9b1b0f105364441fc3bc1ce"
+}

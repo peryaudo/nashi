@@ -1,0 +1,23 @@
+{
+  "probe": "UIKit/AppLaunch/root_replacement_order",
+  "records": [
+    {
+      "key": "previousAttachedDuringLoad",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "previousAttachedAfter",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "replacementLoaded",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e73cd42c1eaf2c3c70913c6057537389955221b1cebd6d31949328ce133a90ee"
+}

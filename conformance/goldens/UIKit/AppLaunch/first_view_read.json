@@ -1,0 +1,53 @@
+{
+  "probe": "UIKit/AppLaunch/first_view_read",
+  "records": [
+    {
+      "key": "initialLoaded",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "initialPresent",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "initialEvents",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "same",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["beforeAssignment", "afterAssignment", "didLoad"]
+    },
+    {
+      "key": "loaded",
+      "kind": "value",
+      "value": [false, true, true]
+    },
+    {
+      "key": "present",
+      "kind": "value",
+      "value": [false, true, true]
+    },
+    {
+      "key": "finalLoaded",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "finalPresent",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d5ecabe08797bdae86218432a151d27481f2e01c22abefc009b86bab6bd2d203"
+}

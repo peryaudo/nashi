@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/AppLaunch/compile_UIWindow_makeKeyAndVisible",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6f06d7703d127e8ec80f4df5810990ab5c29bc36b5d872b06d3f561320f92003"
+}

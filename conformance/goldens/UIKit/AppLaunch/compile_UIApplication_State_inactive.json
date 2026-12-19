@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/AppLaunch/compile_UIApplication_State_inactive",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "80c98270c2e307671abd493cedca53fa983ea39a81ec65a942dc467d6a9edb66"
+}

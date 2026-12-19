@@ -1,0 +1,43 @@
+{
+  "probe": "UIKit/AppLaunch/root_replace",
+  "records": [
+    {
+      "key": "oldAttached",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "oldParented",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "secondLoaded",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "rootIsFirst",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "rootIsSecond",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "rootAbsent",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "children",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e761a695abbfb1ffd49de3b20f3ba2f6a8bacca0856fd9bcc7ee3fe0948e7190"
+}

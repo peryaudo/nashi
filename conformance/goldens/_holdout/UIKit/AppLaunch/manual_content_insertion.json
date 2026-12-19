@@ -1,0 +1,58 @@
+{
+  "probe": "UIKit/AppLaunch/manual_content_insertion",
+  "records": [
+    {
+      "key": "initialLoaded",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "initialPresent",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "initialEvents",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "afterSetter",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "same",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "loaded",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "present",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "finalLoaded",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "finalPresent",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c4d4816824ddf96fdd50ac6640f2458122b627e82915246a2b41e556d3f844e6"
+}

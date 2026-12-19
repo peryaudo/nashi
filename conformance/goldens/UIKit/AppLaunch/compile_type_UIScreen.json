@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/AppLaunch/compile_type_UIScreen",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f2162ecad0fabab3fe831a53880e2fe25b54efb77bf75ce0d270ec6f499aac8c"
+}

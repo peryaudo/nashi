@@ -1,0 +1,18 @@
+{
+  "probe": "UIKit/AppLaunch/root_removes_visible_subview",
+  "records": [
+    {
+      "key": "parented",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "inWindow",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f6187ba9be141a818ce3f78f943b2c86f448c7d282a39c49d825b99ff61e1d9d"
+}

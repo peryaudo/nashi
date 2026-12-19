@@ -1,0 +1,23 @@
+{
+  "probe": "UIKit/AppLaunch/root_assignment_hidden",
+  "records": [
+    {
+      "key": "loaded",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "attached",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "subviewCount",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "57c344f5e164e972ea685b08252ceb1d35463098aede68d335763434e9986599"
+}

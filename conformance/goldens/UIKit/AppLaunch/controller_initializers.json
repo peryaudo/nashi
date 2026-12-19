@@ -1,0 +1,26 @@
+{
+  "probe": "UIKit/AppLaunch/controller_initializers",
+  "records": [
+    {
+      "key": "initCalls",
+      "kind": "value",
+      "value": [1, 1]
+    },
+    {
+      "key": "initialLoaded",
+      "kind": "value",
+      "value": [false, false]
+    },
+    {
+      "key": "frames",
+      "kind": "geometry",
+      "value": [
+        [0.0, 0.0, 402.0, 874.0],
+        [0.0, 0.0, 402.0, 874.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ccb3c453e641b596fe7f747e6762353b579c56e8ad594b6f56338cc2329ed7f9"
+}

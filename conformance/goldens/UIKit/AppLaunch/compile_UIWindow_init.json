@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/AppLaunch/compile_UIWindow_init",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "854ce9a133fdd23dcc515708e12b42c266cfafbb5aa3b20eea32ef4d7d360f50"
+}

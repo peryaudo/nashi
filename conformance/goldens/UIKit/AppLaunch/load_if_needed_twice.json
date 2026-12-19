@@ -1,0 +1,53 @@
+{
+  "probe": "UIKit/AppLaunch/load_if_needed_twice",
+  "records": [
+    {
+      "key": "initialLoaded",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "initialPresent",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "initialEvents",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "firstEvents",
+      "kind": "value",
+      "value": ["beforeAssignment", "afterAssignment", "didLoad"]
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["beforeAssignment", "afterAssignment", "didLoad"]
+    },
+    {
+      "key": "loaded",
+      "kind": "value",
+      "value": [false, true, true]
+    },
+    {
+      "key": "present",
+      "kind": "value",
+      "value": [false, true, true]
+    },
+    {
+      "key": "finalLoaded",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "finalPresent",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7995f243c604f896274de94ac8b9fa46f2cf1c755def451db2e346376f31fb06"
+}

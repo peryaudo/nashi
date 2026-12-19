@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/AppLaunch/compile_UIApplication_didBecomeActiveNotification",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8902f85cf9a30814f9d349e8caa6f6fb77504d3f7ae1c9308b2f0ab7f0b1ae11"
+}

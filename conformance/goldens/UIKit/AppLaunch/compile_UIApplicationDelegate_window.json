@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/AppLaunch/compile_UIApplicationDelegate_window",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0916dbfbf9d3a3a5367b9685bda0c5e97be8743c4e7aac612102b8994c3ef702"
+}

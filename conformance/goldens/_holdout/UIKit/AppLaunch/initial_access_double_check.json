@@ -1,0 +1,53 @@
+{
+  "probe": "UIKit/AppLaunch/initial_access_double_check",
+  "records": [
+    {
+      "key": "initialLoaded",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "initialPresent",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "initialEvents",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "same",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["beforeAssignment", "afterAssignment", "didLoad"]
+    },
+    {
+      "key": "loaded",
+      "kind": "value",
+      "value": [false, true, true]
+    },
+    {
+      "key": "present",
+      "kind": "value",
+      "value": [false, true, true]
+    },
+    {
+      "key": "finalLoaded",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "finalPresent",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bebdda3da9e7e0061b1eac321d465f41e7dfa7dff2a1078ff57909787c14b7fd"
+}

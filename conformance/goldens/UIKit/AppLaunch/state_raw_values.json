@@ -1,0 +1,23 @@
+{
+  "probe": "UIKit/AppLaunch/state_raw_values",
+  "records": [
+    {
+      "key": "values",
+      "kind": "value",
+      "value": [0, 1, 2]
+    },
+    {
+      "key": "invalid",
+      "kind": "value",
+      "value": [-1, 3]
+    },
+    {
+      "key": "roundTrip",
+      "kind": "value",
+      "value": [true, true, true]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "00dc9c53b5830b0aecb583ea4b7c8b7ea7a5fc4e345dbaa3edfa82207058d121"
+}

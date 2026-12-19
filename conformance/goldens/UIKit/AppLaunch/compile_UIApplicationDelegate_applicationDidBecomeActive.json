@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/AppLaunch/compile_UIApplicationDelegate_applicationDidBecomeActive",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "40dfa72b28b816a8ba27f46c71c460cb04e896073fb499cc1e545128c9bc5194"
+}

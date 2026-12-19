@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/AppLaunch/application_reflected_class",
+  "records": [
+    {
+      "key": "class",
+      "kind": "value",
+      "value": "UIApplication"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f21013c863c8e1fb8894314ee642500ce96bd8ca05ae101401c78daaa431fdb4"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/AppLaunch/compile_UIScreen_nativeScale",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4392911c646dfdfe89bc1b54c8ddb28dda4e7dc15b95d48800389fbfd779ce5c"
+}

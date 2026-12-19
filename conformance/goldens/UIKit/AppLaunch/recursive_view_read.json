@@ -1,0 +1,18 @@
+{
+  "probe": "UIKit/AppLaunch/recursive_view_read",
+  "records": [
+    {
+      "key": "calls",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "nestedPresent",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f2d3fa704e16df8ba17a10233b67ebc449af8113db2c73fff84a0c15c71b4638"
+}

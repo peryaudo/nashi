@@ -1,0 +1,33 @@
+{
+  "probe": "UIKit/AppLaunch/window_offset_frame",
+  "records": [
+    {
+      "key": "frame",
+      "kind": "geometry",
+      "value": [13.0, 29.0, 117.0, 83.0]
+    },
+    {
+      "key": "hidden",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "key",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "canBecomeKey",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "rootAbsent",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b3fd7e09555113469a92c7b877362671db7df6be893399a53fa27ec1733d85c6"
+}

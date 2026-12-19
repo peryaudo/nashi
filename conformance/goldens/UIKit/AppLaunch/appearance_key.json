@@ -1,0 +1,49 @@
+{
+  "probe": "UIKit/AppLaunch/appearance_key",
+  "records": [
+    {
+      "key": "afterAssignment",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "afterShow",
+      "kind": "value",
+      "value": ["loadView", "viewDidLoad", "willAppear"]
+    },
+    {
+      "key": "afterTurn",
+      "kind": "value",
+      "value": ["loadView", "viewDidLoad", "willAppear", "isAppearing", "willLayout", "didLayout", "didAppear"]
+    },
+    {
+      "key": "frames",
+      "kind": "geometry",
+      "value": [
+        [0.0, 0.0, 140.0, 210.0],
+        [0.0, 0.0, 140.0, 210.0],
+        [0.0, 0.0, 140.0, 210.0],
+        [0.0, 0.0, 140.0, 210.0],
+        [0.0, 0.0, 140.0, 210.0]
+      ]
+    },
+    {
+      "key": "attached",
+      "kind": "value",
+      "value": [false, true, true, true, true]
+    },
+    {
+      "key": "parented",
+      "kind": "value",
+      "value": [true, true, true, true, true]
+    },
+    {
+      "key": "animated",
+      "kind": "value",
+      "value": [false, false, false]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "637060ff69157dbc47cc7e2ce35087a3b620b425995fac3336fd3293c8a40e53"
+}

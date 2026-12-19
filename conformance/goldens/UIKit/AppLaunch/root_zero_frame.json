@@ -1,0 +1,23 @@
+{
+  "probe": "UIKit/AppLaunch/root_zero_frame",
+  "records": [
+    {
+      "key": "before",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 0.0, 0.0]
+    },
+    {
+      "key": "shown",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 150.0, 230.0]
+    },
+    {
+      "key": "resized",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 180.0, 120.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e784264588450b296d7c6543870c0b99bb2e4c12ce9c68ebfb2305d6b63aeaa2"
+}

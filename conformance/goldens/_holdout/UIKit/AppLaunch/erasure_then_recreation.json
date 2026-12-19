@@ -1,0 +1,63 @@
+{
+  "probe": "UIKit/AppLaunch/erasure_then_recreation",
+  "records": [
+    {
+      "key": "initialLoaded",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "initialPresent",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "initialEvents",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "afterClear",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "eventsAfterClear",
+      "kind": "value",
+      "value": ["beforeAssignment", "afterAssignment", "didLoad"]
+    },
+    {
+      "key": "same",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["beforeAssignment", "afterAssignment", "didLoad", "beforeAssignment", "afterAssignment", "didLoad"]
+    },
+    {
+      "key": "loaded",
+      "kind": "value",
+      "value": [false, true, true, false, true, true]
+    },
+    {
+      "key": "present",
+      "kind": "value",
+      "value": [false, true, true, false, true, true]
+    },
+    {
+      "key": "finalLoaded",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "finalPresent",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "11a4cf38c3e1cb72646aa48c3239e475d74d71e55384c465d5df43f65f9e58e7"
+}

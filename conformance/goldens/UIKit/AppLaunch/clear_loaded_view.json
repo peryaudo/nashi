@@ -1,0 +1,63 @@
+{
+  "probe": "UIKit/AppLaunch/clear_loaded_view",
+  "records": [
+    {
+      "key": "initialLoaded",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "initialPresent",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "initialEvents",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "afterClear",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "eventsAfterClear",
+      "kind": "value",
+      "value": ["beforeAssignment", "afterAssignment", "didLoad"]
+    },
+    {
+      "key": "same",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["beforeAssignment", "afterAssignment", "didLoad", "beforeAssignment", "afterAssignment", "didLoad"]
+    },
+    {
+      "key": "loaded",
+      "kind": "value",
+      "value": [false, true, true, false, true, true]
+    },
+    {
+      "key": "present",
+      "kind": "value",
+      "value": [false, true, true, false, true, true]
+    },
+    {
+      "key": "finalLoaded",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "finalPresent",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "55eb775363ef078343cd246037825cd54a8ff0ebb308fa6b9682339da433ce49"
+}

@@ -1,0 +1,33 @@
+{
+  "probe": "UIKit/AppLaunch/window_default",
+  "records": [
+    {
+      "key": "frame",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 402.0, 874.0]
+    },
+    {
+      "key": "hidden",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "key",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "canBecomeKey",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "rootAbsent",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "488859d50f632c47e357ac3fa9a8655d43f6bf4c5e1c8acb24686171c55d8c60"
+}

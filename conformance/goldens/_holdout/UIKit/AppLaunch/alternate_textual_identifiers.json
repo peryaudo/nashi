@@ -1,0 +1,33 @@
+{
+  "probe": "UIKit/AppLaunch/alternate_textual_identifiers",
+  "records": [
+    {
+      "key": "raw",
+      "kind": "value",
+      "value": ["different", "", "different case"]
+    },
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "unequal",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "hashEqual",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "lookup",
+      "kind": "value",
+      "value": 24
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "45a965604f50d813a487d2f692a10bd75a48e1390c79ae2f0f347af12b66a8af"
+}

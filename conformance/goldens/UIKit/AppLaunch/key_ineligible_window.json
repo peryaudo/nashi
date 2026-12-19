@@ -1,0 +1,23 @@
+{
+  "probe": "UIKit/AppLaunch/key_ineligible_window",
+  "records": [
+    {
+      "key": "hidden",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "key",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "eligible",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d1ff0f857959da92bb41d7635751fbd332136d3dbebfc12436cf3e648eb64e66"
+}

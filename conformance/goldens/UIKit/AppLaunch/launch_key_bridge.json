@@ -1,0 +1,18 @@
+{
+  "probe": "UIKit/AppLaunch/launch_key_bridge",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": "payload"
+    },
+    {
+      "key": "roundTrip",
+      "kind": "value",
+      "value": "payload"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2fcac7a84a0a8660bcfab0d101b5df65df6934fb0207e9b361530e0bb6a7279b"
+}

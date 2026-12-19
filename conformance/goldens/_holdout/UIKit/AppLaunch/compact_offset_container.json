@@ -1,0 +1,33 @@
+{
+  "probe": "UIKit/AppLaunch/compact_offset_container",
+  "records": [
+    {
+      "key": "frame",
+      "kind": "geometry",
+      "value": [21.0, 9.0, 82.0, 146.0]
+    },
+    {
+      "key": "hidden",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "key",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "canBecomeKey",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "rootAbsent",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3777971a6308b5a3146ac557889950a2683a81b4ed22e829533cdfc0955db89d"
+}

@@ -1,0 +1,53 @@
+{
+  "probe": "UIKit/AppLaunch/direct_load_view",
+  "records": [
+    {
+      "key": "initialLoaded",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "initialPresent",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "initialEvents",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "directEvents",
+      "kind": "value",
+      "value": ["beforeAssignment", "afterAssignment"]
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["beforeAssignment", "afterAssignment"]
+    },
+    {
+      "key": "loaded",
+      "kind": "value",
+      "value": [false, true]
+    },
+    {
+      "key": "present",
+      "kind": "value",
+      "value": [false, true]
+    },
+    {
+      "key": "finalLoaded",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "finalPresent",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0ff67ef7d6bee2e23f6be7d3a007dfbca58d1de82af0f12cf1f8a8abbd9a7f3e"
+}
