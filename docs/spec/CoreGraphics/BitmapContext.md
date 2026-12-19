@@ -463,6 +463,28 @@ rasterization and edge quantization.
   rectangle fill opaque. The recorded transparent fills do not establish
   the coverage of a singular clip independently of the singular CTM.
 
+Unspecified, awaiting the oracle:
+
+- `clip_rotated_curves` adds an ellipse and a rounded rectangle in separate
+  128-by-128 contexts using a 36-degree rotation and fractional translation.
+  Both curves and their control points lie inside the bitmap. It records
+  nullness and bounds of the resulting clip in the rotated coordinates and
+  after returning to device coordinates. It also records the control-point
+  and tight curve bounds of the corresponding transformed mutable paths
+  using the public queries described in [CGPath.md](CGPath.md). The two
+  candidate boxes differ for these curves, distinguishing which box the clip
+  reports and how the box is converted back into user space.
+- `clip_degenerate_rectangles` compares direct rectangle clipping with adding
+  the same rectangle to the current path and clipping that path under the
+  identity CTM. Each construction uses a fresh context and repeats with a
+  prior rectangular clip. The inputs are zero width, zero height, both
+  dimensions zero, a positive-size rectangle disjoint from the prior clip,
+  and the null rectangle. Each records nullness and the four components of
+  the clip bounds, path emptiness, and exact interior and exterior pixel
+  samples after a full fill. These distinguish a null intersection from a
+  nonnull zero-extent box or an unchanged clip, including whether the
+  reported bounds and the painted region agree for degenerate inputs.
+
 ### Additional public oracle answers
 
 - `gray_bitmap_format` records bits per component and pixel, explicit and automatic stride,
