@@ -440,5 +440,6 @@ Equality
 The alternate inputs exercise moves and consecutive moves, lines and curves,
 closing and continuing, the rectangle, ellipse and rounded rectangle builders,
 angle and tangent arcs, transformed additions and appending, rectangle
-recognition, bounds, containment, mutable copies and equality. Each observation
-has a counterpart in the public set.
+recognition, bounds, containment, mutable copies and equality. They also compare
+coordinate bits from the two angle-arc entry points for an equivalent sweep
+(U26). Each observation has a counterpart in the public set.
