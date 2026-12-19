@@ -1,0 +1,33 @@
+{
+  "probe": "CoreGraphics/ColorSpaces/indexed_conversion_lab_positive_infinity",
+  "records": [
+    {
+      "key": "table",
+      "kind": "value",
+      "value": [48, 128, 128, 96, 136, 122, 144, 119, 136, 192, 132, 119, 224, 124, 132]
+    },
+    {
+      "key": "savedTable",
+      "kind": "value",
+      "value": [48, 128, 128, 96, 136, 122, 144, 119, 136, 192, 132, 119, 224, 124, 132]
+    },
+    {
+      "key": "index.accepted",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "index.components",
+      "kind": "value",
+      "value": [4.0, 1.0]
+    },
+    {
+      "key": "index.converted",
+      "kind": "value",
+      "value": [0.847059, 0.870588, 0.831373, 1.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7c521d477961b10fa736a4a5e020c40bbfb99f19f7c77c213d9c05bee2ebf0be"
+}

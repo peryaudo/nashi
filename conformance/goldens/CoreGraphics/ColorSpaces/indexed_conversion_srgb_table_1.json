@@ -1,0 +1,93 @@
+{
+  "probe": "CoreGraphics/ColorSpaces/indexed_conversion_srgb_table_1",
+  "records": [
+    {
+      "key": "table",
+      "kind": "value",
+      "value": [11, 43, 97, 123, 18, 201, 72, 155, 6, 244, 81, 36, 19, 222, 167]
+    },
+    {
+      "key": "savedTable",
+      "kind": "value",
+      "value": [11, 43, 97, 123, 18, 201, 72, 155, 6, 244, 81, 36, 19, 222, 167]
+    },
+    {
+      "key": "0.accepted",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "0.components",
+      "kind": "value",
+      "value": [0.0, 1.0]
+    },
+    {
+      "key": "0.converted",
+      "kind": "color",
+      "value": [0.043137, 0.168627, 0.380392, 1.0]
+    },
+    {
+      "key": "1.accepted",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "1.components",
+      "kind": "value",
+      "value": [1.0, 1.0]
+    },
+    {
+      "key": "1.converted",
+      "kind": "color",
+      "value": [0.07451, 0.870588, 0.654902, 1.0]
+    },
+    {
+      "key": "2.accepted",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "2.components",
+      "kind": "value",
+      "value": [2.0, 1.0]
+    },
+    {
+      "key": "2.converted",
+      "kind": "color",
+      "value": [0.07451, 0.870588, 0.654902, 1.0]
+    },
+    {
+      "key": "3.accepted",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "3.components",
+      "kind": "value",
+      "value": [3.0, 1.0]
+    },
+    {
+      "key": "3.converted",
+      "kind": "color",
+      "value": [0.07451, 0.870588, 0.654902, 1.0]
+    },
+    {
+      "key": "4.accepted",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "4.components",
+      "kind": "value",
+      "value": [4.0, 1.0]
+    },
+    {
+      "key": "4.converted",
+      "kind": "color",
+      "value": [0.07451, 0.870588, 0.654902, 1.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2107fc93388c609b94053cb09e51436375023c24adf3aee9590722e46b05240e"
+}

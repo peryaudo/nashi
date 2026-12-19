@@ -1,0 +1,128 @@
+{
+  "probe": "CoreGraphics/ColorSpaces/icc_color_roundtrip_gray",
+  "records": [
+    {
+      "key": "genericGrayGamma2_2.sourceModel",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "genericGrayGamma2_2.sourceCount",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "genericGrayGamma2_2.original",
+      "kind": "color",
+      "value": [0.4, 0.4, 0.4, 1.0]
+    },
+    {
+      "key": "genericGrayGamma2_2.restoredModel",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "genericGrayGamma2_2.restoredCount",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "genericGrayGamma2_2.restored",
+      "kind": "color",
+      "value": [0.4, 0.4, 0.4, 1.0]
+    },
+    {
+      "key": "linearGray.sourceModel",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "linearGray.sourceCount",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "linearGray.original",
+      "kind": "color",
+      "value": [0.665185, 0.665185, 0.665185, 1.0]
+    },
+    {
+      "key": "linearGray.restoredModel",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "linearGray.restoredCount",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "linearGray.restored",
+      "kind": "color",
+      "value": [0.665185, 0.665185, 0.665185, 1.0]
+    },
+    {
+      "key": "extendedGray.sourceModel",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "extendedGray.sourceCount",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "extendedGray.original",
+      "kind": "color",
+      "value": [0.4, 0.4, 0.4, 1.0]
+    },
+    {
+      "key": "extendedGray.restoredModel",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "extendedGray.restoredCount",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "extendedGray.restored",
+      "kind": "color",
+      "value": [0.4, 0.4, 0.4, 1.0]
+    },
+    {
+      "key": "extendedLinearGray.sourceModel",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "extendedLinearGray.sourceCount",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "extendedLinearGray.original",
+      "kind": "color",
+      "value": [0.665185, 0.665185, 0.665185, 1.0]
+    },
+    {
+      "key": "extendedLinearGray.restoredModel",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "extendedLinearGray.restoredCount",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "extendedLinearGray.restored",
+      "kind": "color",
+      "value": [0.665185, 0.665185, 0.665185, 1.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9eda3ec23b4fba478aee0c1028cbecf124060b9bc92f051facc4657cb0ffd46a"
+}

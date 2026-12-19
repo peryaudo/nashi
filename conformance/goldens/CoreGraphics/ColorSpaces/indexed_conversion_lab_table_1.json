@@ -1,0 +1,93 @@
+{
+  "probe": "CoreGraphics/ColorSpaces/indexed_conversion_lab_table_1",
+  "records": [
+    {
+      "key": "table",
+      "kind": "value",
+      "value": [48, 128, 128, 96, 136, 122, 144, 119, 136, 192, 132, 119, 224, 124, 132]
+    },
+    {
+      "key": "savedTable",
+      "kind": "value",
+      "value": [48, 128, 128, 96, 136, 122, 144, 119, 136, 192, 132, 119, 224, 124, 132]
+    },
+    {
+      "key": "0.accepted",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "0.components",
+      "kind": "value",
+      "value": [0.0, 1.0]
+    },
+    {
+      "key": "0.converted",
+      "kind": "color",
+      "value": [0.184314, 0.180392, 0.176471, 1.0]
+    },
+    {
+      "key": "1.accepted",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "1.components",
+      "kind": "value",
+      "value": [1.0, 1.0]
+    },
+    {
+      "key": "1.converted",
+      "kind": "color",
+      "value": [0.847059, 0.870588, 0.831373, 1.0]
+    },
+    {
+      "key": "2.accepted",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "2.components",
+      "kind": "value",
+      "value": [2.0, 1.0]
+    },
+    {
+      "key": "2.converted",
+      "kind": "color",
+      "value": [0.847059, 0.870588, 0.831373, 1.0]
+    },
+    {
+      "key": "3.accepted",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "3.components",
+      "kind": "value",
+      "value": [3.0, 1.0]
+    },
+    {
+      "key": "3.converted",
+      "kind": "color",
+      "value": [0.847059, 0.870588, 0.831373, 1.0]
+    },
+    {
+      "key": "4.accepted",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "4.components",
+      "kind": "value",
+      "value": [4.0, 1.0]
+    },
+    {
+      "key": "4.converted",
+      "kind": "color",
+      "value": [0.847059, 0.870588, 0.831373, 1.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "35d4fd960b4f935420ae3e41c210d6c515b54db264749f2596183ef6e447b283"
+}

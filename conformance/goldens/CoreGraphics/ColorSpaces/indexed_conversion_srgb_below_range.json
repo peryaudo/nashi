@@ -1,0 +1,33 @@
+{
+  "probe": "CoreGraphics/ColorSpaces/indexed_conversion_srgb_below_range",
+  "records": [
+    {
+      "key": "table",
+      "kind": "value",
+      "value": [11, 43, 97, 123, 18, 201, 72, 155, 6, 244, 81, 36, 19, 222, 167]
+    },
+    {
+      "key": "savedTable",
+      "kind": "value",
+      "value": [11, 43, 97, 123, 18, 201, 72, 155, 6, 244, 81, 36, 19, 222, 167]
+    },
+    {
+      "key": "index.accepted",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "index.components",
+      "kind": "value",
+      "value": [0.0, 1.0]
+    },
+    {
+      "key": "index.converted",
+      "kind": "color",
+      "value": [0.043137, 0.168627, 0.380392, 1.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "17ca568ccd26ee976e3d7a19744aeb10db992f98fc829fbf3aa3fa2de98690aa"
+}

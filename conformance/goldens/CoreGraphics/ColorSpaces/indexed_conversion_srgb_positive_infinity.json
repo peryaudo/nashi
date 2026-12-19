@@ -1,0 +1,33 @@
+{
+  "probe": "CoreGraphics/ColorSpaces/indexed_conversion_srgb_positive_infinity",
+  "records": [
+    {
+      "key": "table",
+      "kind": "value",
+      "value": [11, 43, 97, 123, 18, 201, 72, 155, 6, 244, 81, 36, 19, 222, 167]
+    },
+    {
+      "key": "savedTable",
+      "kind": "value",
+      "value": [11, 43, 97, 123, 18, 201, 72, 155, 6, 244, 81, 36, 19, 222, 167]
+    },
+    {
+      "key": "index.accepted",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "index.components",
+      "kind": "value",
+      "value": [4.0, 1.0]
+    },
+    {
+      "key": "index.converted",
+      "kind": "value",
+      "value": [0.07451, 0.870588, 0.654902, 1.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "00cc9ad666bf4904bea2bdac865a9de06fff63deb2cb4e17e319727a3aa174f4"
+}

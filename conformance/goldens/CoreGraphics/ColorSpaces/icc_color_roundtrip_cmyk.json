@@ -1,0 +1,38 @@
+{
+  "probe": "CoreGraphics/ColorSpaces/icc_color_roundtrip_cmyk",
+  "records": [
+    {
+      "key": "genericCMYK.sourceModel",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "genericCMYK.sourceCount",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "genericCMYK.original",
+      "kind": "color",
+      "value": [0.692492, 0.537545, 0.390251, 1.0]
+    },
+    {
+      "key": "genericCMYK.restoredModel",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "genericCMYK.restoredCount",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "genericCMYK.restored",
+      "kind": "color",
+      "value": [0.692492, 0.537545, 0.390251, 1.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1262f2a651e0d812d65b3233418d446bd213f39834a5ba59efc90c580fa229b7"
+}

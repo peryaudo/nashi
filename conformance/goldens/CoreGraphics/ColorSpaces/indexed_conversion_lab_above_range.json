@@ -1,0 +1,33 @@
+{
+  "probe": "CoreGraphics/ColorSpaces/indexed_conversion_lab_above_range",
+  "records": [
+    {
+      "key": "table",
+      "kind": "value",
+      "value": [48, 128, 128, 96, 136, 122, 144, 119, 136, 192, 132, 119, 224, 124, 132]
+    },
+    {
+      "key": "savedTable",
+      "kind": "value",
+      "value": [48, 128, 128, 96, 136, 122, 144, 119, 136, 192, 132, 119, 224, 124, 132]
+    },
+    {
+      "key": "index.accepted",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "index.components",
+      "kind": "value",
+      "value": [4.0, 1.0]
+    },
+    {
+      "key": "index.converted",
+      "kind": "color",
+      "value": [0.847059, 0.870588, 0.831373, 1.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "45710a54fe62ab2a2138deb287dbe0db640e8c04834ac0120254409af35bf71d"
+}

@@ -1,0 +1,93 @@
+{
+  "probe": "CoreGraphics/ColorSpaces/indexed_conversion_lab_table_2",
+  "records": [
+    {
+      "key": "table",
+      "kind": "value",
+      "value": [88, 118, 140, 208, 128, 128, 120, 141, 130, 168, 115, 124, 56, 133, 117]
+    },
+    {
+      "key": "savedTable",
+      "kind": "value",
+      "value": [88, 118, 140, 208, 128, 128, 120, 141, 130, 168, 115, 124, 56, 133, 117]
+    },
+    {
+      "key": "0.accepted",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "0.components",
+      "kind": "value",
+      "value": [0.0, 1.0]
+    },
+    {
+      "key": "0.converted",
+      "kind": "color",
+      "value": [0.282353, 0.333333, 0.239216, 1.0]
+    },
+    {
+      "key": "1.accepted",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "1.components",
+      "kind": "value",
+      "value": [1.0, 1.0]
+    },
+    {
+      "key": "1.converted",
+      "kind": "color",
+      "value": [0.215686, 0.196078, 0.266667, 1.0]
+    },
+    {
+      "key": "2.accepted",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "2.components",
+      "kind": "value",
+      "value": [2.0, 1.0]
+    },
+    {
+      "key": "2.converted",
+      "kind": "color",
+      "value": [0.215686, 0.196078, 0.266667, 1.0]
+    },
+    {
+      "key": "3.accepted",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "3.components",
+      "kind": "value",
+      "value": [3.0, 1.0]
+    },
+    {
+      "key": "3.converted",
+      "kind": "color",
+      "value": [0.215686, 0.196078, 0.266667, 1.0]
+    },
+    {
+      "key": "4.accepted",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "4.components",
+      "kind": "value",
+      "value": [4.0, 1.0]
+    },
+    {
+      "key": "4.converted",
+      "kind": "color",
+      "value": [0.215686, 0.196078, 0.266667, 1.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cd0cf2144d88c24cd9068ab53ef5b912c5d8eab2843a5f14ac074507136f4cde"
+}

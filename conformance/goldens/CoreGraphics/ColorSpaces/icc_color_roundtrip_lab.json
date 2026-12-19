@@ -1,0 +1,38 @@
+{
+  "probe": "CoreGraphics/ColorSpaces/icc_color_roundtrip_lab",
+  "records": [
+    {
+      "key": "genericLab.sourceModel",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "genericLab.sourceCount",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "genericLab.original",
+      "kind": "color",
+      "value": [0.534285, 0.431145, 0.574284, 1.0]
+    },
+    {
+      "key": "genericLab.restoredModel",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "genericLab.restoredCount",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "genericLab.restored",
+      "kind": "color",
+      "value": [0.53903, 0.429544, 0.57146, 1.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0c68a6679cc7ea2d05b90b11d68ec687f38ee07128beb3d0fb512ef8a60f6293"
+}

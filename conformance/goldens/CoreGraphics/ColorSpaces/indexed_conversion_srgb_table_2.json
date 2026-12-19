@@ -1,0 +1,93 @@
+{
+  "probe": "CoreGraphics/ColorSpaces/indexed_conversion_srgb_table_2",
+  "records": [
+    {
+      "key": "table",
+      "kind": "value",
+      "value": [250, 9, 151, 55, 177, 220, 100, 200, 80, 12, 88, 240, 191, 63, 27]
+    },
+    {
+      "key": "savedTable",
+      "kind": "value",
+      "value": [250, 9, 151, 55, 177, 220, 100, 200, 80, 12, 88, 240, 191, 63, 27]
+    },
+    {
+      "key": "0.accepted",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "0.components",
+      "kind": "value",
+      "value": [0.0, 1.0]
+    },
+    {
+      "key": "0.converted",
+      "kind": "color",
+      "value": [0.980392, 0.035294, 0.592157, 1.0]
+    },
+    {
+      "key": "1.accepted",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "1.components",
+      "kind": "value",
+      "value": [1.0, 1.0]
+    },
+    {
+      "key": "1.converted",
+      "kind": "color",
+      "value": [0.74902, 0.247059, 0.105882, 1.0]
+    },
+    {
+      "key": "2.accepted",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "2.components",
+      "kind": "value",
+      "value": [2.0, 1.0]
+    },
+    {
+      "key": "2.converted",
+      "kind": "color",
+      "value": [0.74902, 0.247059, 0.105882, 1.0]
+    },
+    {
+      "key": "3.accepted",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "3.components",
+      "kind": "value",
+      "value": [3.0, 1.0]
+    },
+    {
+      "key": "3.converted",
+      "kind": "color",
+      "value": [0.74902, 0.247059, 0.105882, 1.0]
+    },
+    {
+      "key": "4.accepted",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "4.components",
+      "kind": "value",
+      "value": [4.0, 1.0]
+    },
+    {
+      "key": "4.converted",
+      "kind": "color",
+      "value": [0.74902, 0.247059, 0.105882, 1.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a845c9e5307f752642a2e627ec4378623a84395a2ba922dbbe206d3ba44ae2ba"
+}

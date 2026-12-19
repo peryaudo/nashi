@@ -1,0 +1,58 @@
+{
+  "probe": "CoreGraphics/ColorSpaces/indexed_copy_base_lab",
+  "records": [
+    {
+      "key": "table",
+      "kind": "value",
+      "value": [48, 128, 128, 96, 136, 122, 144, 119, 136, 192, 132, 119, 224, 124, 132]
+    },
+    {
+      "key": "savedTable",
+      "kind": "value",
+      "value": [48, 128, 128, 96, 136, 122, 144, 119, 136, 192, 132, 119, 224, 124, 132]
+    },
+    {
+      "key": "propertyPresent",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "copyPresent",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "propertyEqualSource",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "propertyIdenticalSource",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "copyEqualSource",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "copyIdenticalSource",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "copyEqualProperty",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "copyIdenticalProperty",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "90595500588d00e29fcd42587f363286dac1b0a6794e6fdc6c25b69370b376f2"
+}
