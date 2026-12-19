@@ -54,7 +54,7 @@ The probes run in a host app that has already launched, so none of them sees a l
 
 "Standalone launch" in the memo says which points the documentation settles and which are the target's choice. The
 unit tests of both entry points check the target against the documentation only. This area asks for no probe or oracle
-request for these points; the backlog items `harness/oracle-app-launch-log` and `UIKit/AppLaunchStandalone` take them up.
+request for these points.
 
 ## Public probe gaps
 

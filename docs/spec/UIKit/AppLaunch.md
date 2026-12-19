@@ -185,7 +185,8 @@ Window, in the running host
 - Q10. A new `UIWindow(frame:)`: `isHidden`, `isKeyWindow`, `canBecomeKey`, `rootViewController`, and the frame, for
   `UIScreen.main.bounds` and for a smaller frame with an origin that is not 0. `UIWindow()`: a zero frame or the screen's.
 - Q11. Whether assigning `rootViewController` to a hidden window loads the view at once, puts it into the window at once, or waits
-  until the window is shown.
+  until the window is shown. Also whether a view assigned beforehand is attached or resized by hidden root assignment,
+  and whether replacing an unloaded root while hidden loads either controller.
 - Q12. The hierarchy after `makeKeyAndVisible()`: the chain of superviews from the controller's view to the window, with each class
   that is public and the count of the others; the count of `window.subviews`; what becomes of it in a window that is only shown.
 - Q13. The size of the controller's view: for a view made by the default `loadView()`, before it is in a window and after; for a
@@ -302,18 +303,19 @@ invalid integers, launch option keys and notification names, window construction
 installation, first showing and repeated showing, controller view sizing and hierarchy, key
 transfers, replacement and removal of the root, the lazy-load state transitions, manual assignment,
 clearing, direct loading, reentrant loading with one nested access, and returning from load without
-assignment. Compile probes cover the entries indexed to this area. The host's application state
+assignment. The additional hidden-window probes cover attachment and geometry after assignment of a preloaded
+controller, and load state after replacement of an unloaded controller. Compile probes cover the entries indexed to this area. The host's application state
 and its launch options are not sampled in the running probe process.
 
 The holdout samples the public behaviors of window construction, hidden root installation, root
 replacement, showing and hierarchy, first appearance callbacks, view resizing, first access, resetting and assigning the
-controller view, and string keys, with other inputs.
+controller view, and string keys, with other inputs. Hidden root installation also samples the preloaded controller case.
 
 ## Standalone launch
 
 Probes run in a host that has already launched, so the points here have no golden. They are not verified against the
-oracle and no statement below says that the target matches it. `docs/known-gaps/UIKit/AppLaunch.md` names them, and
-the backlog item `UIKit/AppLaunchStandalone` compares them once a launch log can be recorded.
+oracle and no statement below says that the target matches it. `docs/known-gaps/UIKit/AppLaunch.md` names them.
+This area asks for no probe or oracle request for these standalone-launch points.
 
 Where the documentation speaks, the target has to follow it:
 
