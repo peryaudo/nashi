@@ -1,0 +1,23 @@
+{
+  "probe": "CoreGraphics/Shadows/tamarack_brook_course",
+  "records": [
+    {
+      "key": "18,18",
+      "kind": "sample",
+      "value": [1.0, 0.4, 0.0, 1.0]
+    },
+    {
+      "key": "42,34",
+      "kind": "sample",
+      "value": [0.411765, 0.411765, 0.411765, 0.6]
+    },
+    {
+      "key": "6,50",
+      "kind": "sample",
+      "value": [0.0, 0.0, 0.0, 0.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8f344c33b8701ecb68ea22fdb41fd2ee1d81cbc13be6f8d6afae2841ba02e7ee"
+}
