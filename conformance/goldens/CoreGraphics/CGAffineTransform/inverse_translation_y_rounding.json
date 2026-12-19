@@ -1,0 +1,23 @@
+{
+  "probe": "CoreGraphics/CGAffineTransform/inverse_translation_y_rounding",
+  "records": [
+    {
+      "key": "components",
+      "kind": "value",
+      "value": [0.304348, -0.130435, 0.130435, 0.086957, 4.173913, -0.217391]
+    },
+    {
+      "key": "bits",
+      "kind": "value",
+      "value": ["3fd37a6f4de9bd38", "bfc0b21642c8590b", "3fc0b21642c8590b", "3fb642c8590b2164", "4010b21642c8590b", "bfcbd37a6f4de9bb"]
+    },
+    {
+      "key": "tyCandidateBits",
+      "kind": "value",
+      "value": ["bfcbd37a6f4de9b8", "bfcbd37a6f4de9bb", "bfcbd37a6f4de9ba"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b45d6428143ccdd27ea9d12dd1b611b530f324e0bf91f8199c4581523b6959ad"
+}
