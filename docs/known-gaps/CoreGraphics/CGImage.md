@@ -3,9 +3,9 @@
 
 ## Linux baseline
 
-`make conform FILTER=CoreGraphics/CGImage` reported `public 0/293 PASS (293 FAIL)`
+`make conform FILTER=CoreGraphics/CGImage` reported `public 0/329 PASS (329 FAIL)`
 with zero TRAP. The probes fail at build time because the target build lacks the
-CoreGraphics module. All 293 listed below (129 compile and 164 behavior probes) remain
+CoreGraphics module. All 329 listed below (129 compile and 200 behavior probes) remain
 unskipped and are owed by the later CGImage implementation area, after CoreGraphics
 and its prerequisite types are available.
 
@@ -50,7 +50,16 @@ and its prerequisite types are available.
 - `create_short_byte`, `create_short_pixel`, `create_short_row`, `create_short_stride`
 - `create_wrong_space`, `create_zero_component`, `create_zero_height`, `create_zero_stride`
 - `create_zero_width`, `crop_bit`, `crop_bottom`, `crop_fractional`
+- `crop_bit_aligned`, `crop_bit_aligned_offset`, `crop_bit_left_edge`, `crop_bit_offset_row`
+- `crop_bit_one_row`, `crop_bit_three_rows`, `crop_bit_tall`, `crop_bit_tall_distinct_pattern`
+- `crop_bit_tall_other_origin`, `crop_bit_tall_two_rows`, `crop_bit_tall_wide_crop`, `crop_bit_tall_wide_stride`
+- `crop_four_bit_aligned`, `crop_four_bit_aligned_offset`, `crop_four_bit_left_edge`, `crop_four_bit_offset_row`
+- `crop_four_bit_one_row`, `crop_four_bit_three_rows`, `crop_four_bit_tall`, `crop_four_bit_tall_distinct_pattern`
+- `crop_four_bit_tall_other_origin`, `crop_four_bit_tall_two_rows`, `crop_four_bit_tall_wide_crop`, `crop_four_bit_tall_wide_stride`
 - `crop_infinite`, `crop_inside`, `crop_left`, `crop_mask`
+- `crop_mask_aligned`, `crop_mask_aligned_offset`, `crop_mask_left_edge`, `crop_mask_offset_row`
+- `crop_mask_one_row`, `crop_mask_three_rows`, `crop_mask_tall`, `crop_mask_tall_distinct_pattern`
+- `crop_mask_tall_other_origin`, `crop_mask_tall_two_rows`, `crop_mask_tall_wide_crop`, `crop_mask_tall_wide_stride`
 - `crop_nan`, `crop_negative`, `crop_nested`, `crop_null`
 - `crop_outside`, `crop_right`, `crop_top`, `crop_touch`
 - `crop_zero`, `crop_zero_fraction`, `crop_zero_width`, `decode_different`

@@ -427,23 +427,48 @@ Copies and crops
   starting at the first crop pixel and ending at the last, with intervening row bytes.
   `crop_nested` has the same stride and returns bytes 57 through 64. `crop_bit` repacks to
   layout [1,1,1] at size 5-by-2, returning only [4]; `crop_mask` repacks to [2,2,2] at
-  size 5-by-2, returning only [4,8]. Both byte counts are smaller than stride times height:
-  the returned bytes contain only the first packed row, shifted left from the source's first
-  row. The later one-row, three-row, aligned, left-edge and nonzero-y goldens show two
-  distinct cases. For each of the 1-, 2- and 4-bit layouts, `*_aligned`, `*_left_edge`
-  and `*_aligned_offset` keep stride 8 and return respectively 17, 18 and 19 bytes by
-  depth, starting at the addressed byte and ending with the last crop row's bytes.
-  Unaligned crops have packed strides 1, 2 and 3. Their `*_one_row` goldens return
-  one full packed row. The `*_three_rows` goldens instead return [68,136],
-  [68,88,78,96] and [17,97,176,152,152], with counts 2, 4 and 5. Their `*_offset_row`
-  counterparts return [228,40], [228,248,239,0] and [147,228,48,27,27]. The first
-  packed row comes from the requested source row, but subsequent output does not
-  match consecutive source rows. Candidate zero-based source offsets for the next
-  output are 29, 26 and 24 respectively, and the y=1 results are consistent with
-  advancing those offsets by 8. The position rule and the cause of the short counts
-  remain unspecified. The tall-source variations in U16 test whether the count is
-  limited by available source bytes and how the positions depend on stride, width,
-  unaligned x and crop height. They await oracle answers.
+  size 5-by-2, returning only [4,8]. These two small sources yield just one packed row.
+  The 18 goldens `crop_bit_*`, `crop_mask_*` and `crop_four_bit_*` with the suffixes
+  below distinguish two cases for the 13-by-5 sources:
+
+  - Byte-aligned x (including x 0): `*_aligned`, `*_left_edge` and `*_aligned_offset`
+    keep the source stride 8. At a crop height of three they return 17, 18 and 19 bytes
+    at depths 1, 2 and 4 respectively, the contiguous source bytes from the byte of
+    the first crop pixel through the byte of the last crop pixel, including intervening
+    row padding. This holds at y 1 as well as y 0.
+  - Unaligned x: `*_one_row`, `*_three_rows` and `*_offset_row` repack to strides
+    1, 2 and 3. A one-row crop returns the full packed row, which is shifted from
+    the requested source row. For three-row crops there are more bytes than one
+    packed row and fewer than stride times height. Bytes following the first packed
+    row differ from those of the next source row. The recorded arrays are:
+
+    | Suffix | 1-bit | 2-bit mask | 4-bit |
+    | --- | --- | --- | --- |
+    | `one_row` | [68] | [68,88] | [17,97,176] |
+    | `three_rows` | [68,136] | [68,88,78,96] | [17,97,176,152,152] |
+    | `offset_row` | [228,40] | [228,248,239,0] | [147,228,48,27,27] |
+
+  The 18 tall-source goldens with the same three prefixes report the following
+  packed strides and returned byte counts. Each entry is stride/count; the source
+  is 13-by-24 in these cases.
+
+  | Suffix | 1-bit | 2-bit mask | 4-bit |
+  | --- | --- | --- | --- |
+  | `tall` | 1/3 | 2/6 | 3/5 |
+  | `tall_distinct_pattern` | 1/3 | 2/6 | 3/5 |
+  | `tall_other_origin` | 1/3 | 2/6 | 3/5 |
+  | `tall_two_rows` | 1/2 | 2/4 | 3/6 |
+  | `tall_wide_crop` | 2/6 | 2/6 | 4/12 |
+  | `tall_wide_stride` | 1/3 | 2/6 | 3/9 |
+
+  Increasing source height alone extends the 1- and 2-bit results to full packed
+  length ([68,136,64] and [68,88,78,96,223,240]); the 4-bit result remains five bytes
+  [17,97,176,152,152]. Increasing source stride to 10 or reducing crop height to two
+  gives full packed length at all three depths. Changing only the byte sequence in
+  `*_tall_distinct_pattern` gives [0,68,204], [0,64,134,196,139,200] and
+  [1,2,0,8,25], with the same lengths as `*_tall`. A general rule for the source
+  positions after the first packed row and the short counts remains unspecified
+  (see "Not probed").
 - U17. `copy_srgb` and `copy_gray` change the name to kCGColorSpaceSRGB and
   kCGColorSpaceGenericGrayGamma2_2 respectively, preserving the samples and layout.
   `copy_mismatch` and `copy_mask_space` give nil. `copy_alpha` has no source;
@@ -536,6 +561,12 @@ Each is "Unspecified: confirm with a probe"; the inputs named would settle it.
   confirmed by `mask_8_8`. No documented construction route within this area's scope is
   known to produce the required source. A public route that does so would allow recording
   the actual source alpha mode, copy existence, properties and bytes.
+- U16, `cropping(to:)` for an unaligned sub-byte crop: the source positions of bytes
+  after the first packed row and the returned length. For the existing 13-by-5 and
+  13-by-24 sources at depths 1, 2 and 4, vary single source bytes against zero-filled
+  input, keeping stride 8 and the same 5-by-3 crop origins. Record packed stride,
+  byte count and all returned bytes for each perturbation. Vary source height between
+  5 and 24 and compare stride 8 with 10 to locate changes in returned length.
 - Images whose size in bytes overflows or cannot be allocated: `bytesPerRow * height` just above
   `Int.max`.
 - A `releaseData`, pointer or position function that returns more bytes than asked.
