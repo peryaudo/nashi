@@ -2,7 +2,7 @@
 # QuartzCore/LayerContents
 
 - 2026-12-19 (baseline): `make conform FILTER=QuartzCore/LayerContents` reported
-  `public 0/167 PASS (167 FAIL)` (exit 2 from make; no TRAP results).
+  `public 0/169 PASS (169 FAIL)` (exit 2 from make; no TRAP results).
   Every probe below failed to build on Linux with a missing CoreGraphics module.
   The compile and raw-value probes await QuartzCore's CALayerContentsGravity and
   CALayerContentsFilter types and their conformances. The value storage and drawing
@@ -75,6 +75,12 @@
   `nine_parts_pixel_zero_width_default`, `nine_parts_pixel_zero_width_none`,
   `image_mask_black_green`, `image_mask_black_red`, `image_mask_clear_green`,
   `image_mask_clear_red`.
+
+  The two out-of-unit center trace probes also have result FAIL (build_error, missing
+  CoreGraphics). They await CGImage, bitmap CGContext with interpolation disabled,
+  and CALayer contentsCenter mapping and clipping under render(in:).
+
+  `nine_parts_outside_leading_traces`, `nine_parts_outside_trailing_traces`.
 
 - `CALayerContentsFormat`, the type of `CALayer.contentsFormat`, has no `api-docs` entry yet. Its page
   (https://developer.apple.com/documentation/quartzcore/calayercontentsformat) lists `init(rawValue:)`,

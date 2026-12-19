@@ -5,7 +5,7 @@ Spec memo for the image content of a `CALayer` and how `render(in:)` draws it (P
 a baseline area: nothing under `Sources/`). Documentation statements are own-words summaries of the
 cited pages.
 
-State of this memo (2026-12-19): the 167 public probes have oracle goldens. The observations below
+State of this memo (2026-12-19): the 169 public probes have oracle goldens. The observations below
 specify render(in:) on those inputs; the placement model follows the sampled results. Linux baseline
 results are recorded in [known gaps](../../known-gaps/QuartzCore/LayerContents.md).
 
@@ -174,11 +174,13 @@ undrawn. Positive scale divides the natural size; zero scale draws nothing in th
 case, and -1 behaves as 1 there. For resizes without nine-part content, positive scale cancels
 out of the destination geometry. Nine-part content uses the fitted/filled destination rectangle
 and preserves the outer cells' natural point sizes where there is room. For the tested
-out-of-unit center (0.5, 0.5, 1, 1), the samples fit a model that preserves the first
-16 source pixels on both axes and stretches the full requested center, including its
-out-of-image portion, over the remaining destination. Only the portion mapped from
-inside the image is drawn. The exact clipping boundaries and behavior for other
-out-of-unit centers remain unmeasured (U21). Each zero center extent
+out-of-unit centers (0.5, 0.5, 1, 1) and (-0.5, -0.5, 1, 1), the traces confirm
+the rule without clamping the center to the source. The 16 source pixels outside the
+center on each axis keep their natural sizes and the full requested center, including
+its out-of-image portion, stretches over the remaining destination. Only the portion
+mapped from inside the image is drawn. In the 96×80 layer, the trailing case draws
+through pixel x=55 and y=47; the leading case starts drawing at x=40 and y=32 (U21).
+Each zero center extent
 acts as a one-source-pixel interval centered at the supplied coordinate. The tested positive
 extent of 0.005 in a 32-pixel image retains its fractional width from the supplied origin,
 including at a pixel boundary, contrary to the very-small-extent rule in D14. Context interpolation
@@ -309,11 +311,32 @@ and sample coordinates. The observations apply to the tested renderer and inputs
   horizontally (2.5×) and [16,80) vertically (2×). The in-image portion
   [16,32) therefore reaches x=56 and y=48, with the portion mapped from outside
   the image left undrawn. The samples establish stretching beyond the original
-  image's size and a clear region before the far edges, consistent with this model.
-  They do not locate the exact transition to clear: the last colored and first
-  clear samples bracket it between x=48.5 and 76.5 and between y=40.5 and 60.5.
-  D14 leaves out-of-unit centers undefined; other out-of-unit rectangles are
-  unmeasured.
+  image's size and a clear region before the far edges.
+
+  `nine_parts_outside_trailing_traces` and `nine_parts_outside_leading_traces`
+  confirm the model with complete pixel traces at interpolation `.none`.
+  Both use a coordinate-encoded 32×32 source at scale 1 in a 96×80 destination
+  (RGB bytes (73x mod 256, 101y mod 256, 64), alpha 255). Destination pixel
+  ranges below are zero-based and inclusive.
+
+  - Trailing center (0.5, 0.5, 1, 1): destination x=0–15 and y=0–15 map
+    one-to-one to source columns and rows 0–15. At x=16–55, source columns
+    16–31 appear in alternating runs of three and two pixels, beginning with
+    three. At y=16–47, source rows 16–31 appear twice each. Destination
+    x=56–95 and y=48–79 are clear along the respective traces. The outer-cell
+    traces at y=8 and x=8 have identical boundaries and source-axis mappings
+    to the center traces at y=40 and x=48.
+  - Leading center (-0.5, -0.5, 1, 1): the requested source interval [-16,16)
+    maps to [0,80) horizontally and [0,64) vertically, with source pixels
+    16–31 retaining their natural size after it. Destination x=0–39 and
+    y=0–31 are clear. At x=40–79, source columns 0–15 appear in alternating
+    runs of three and two pixels, beginning with three; at y=32–63, source
+    rows 0–15 appear twice each. Destination x=80–95 and y=64–79 map to
+    source pixels 16–31 one-to-one. The outer-cell traces at y=72 and x=88
+    have identical boundaries and source-axis mappings to the center traces.
+
+  D14 leaves out-of-unit centers undefined; these observations confirm the
+  unclamped-center rule for the two tested rectangles.
 
   The twelve `nine_parts_pixel_*` goldens record the complete horizontal and vertical
   center traces of a 96×80 destination with a 32×32 source at scale 1. Source pixel
@@ -426,17 +449,6 @@ and sample coordinates. The observations apply to the tested renderer and inputs
   opaque is false and opaque black when true.
 - U34. `draw_assigned_image` records the assigned image's red and magenta
   samples and zero calls to draw(in:).
-
-## Additional probes awaiting oracle answers
-
-- U21. `nine_parts_outside_trailing_traces` and `nine_parts_outside_leading_traces`
-  record complete horizontal and vertical pixel traces with interpolation disabled
-  for centers (0.5, 0.5, 1, 1) and (-0.5, -0.5, 1, 1), respectively.
-  Both use the coordinate-encoded 32×32 source at scale 1 in a 96×80 destination.
-  In addition to the center traces, each records traces through its expected
-  unscaled outer cells, so a clear center trace cannot obscure the clipping
-  boundary on the other axis. The trailing case tests the predicted transitions
-  at x=56 and y=48, and the leading case tests extension beyond the leading edges.
 
 ## Not probed
 
