@@ -2853,7 +2853,8 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/coregraphics/cgblendmode",
       "area": "CoreGraphics/BlendModes",
-      "compileProbe": "CoreGraphics/BitmapContext/compile_type_CGBlendMode"
+      "compileProbe": "CoreGraphics/BitmapContext/compile_type_CGBlendMode",
+      "membersTranscribed": true
     },
     {
       "name": "CGBlendMode:BitwiseCopyable",
