@@ -1,0 +1,128 @@
+{
+  "probe": "QuartzCore/CALayer/frame_size_infinity_boundary",
+  "records": [
+    {
+      "key": "before-0-bounds",
+      "kind": "value",
+      "value": [5.0, 6.0, 40.0, 60.0]
+    },
+    {
+      "key": "before-0-position",
+      "kind": "value",
+      "value": [100.0, 120.0]
+    },
+    {
+      "key": "before-0-frame",
+      "kind": "value",
+      "value": [90.0, 75.0, 40.0, 60.0]
+    },
+    {
+      "key": "after-0-bounds",
+      "kind": "value",
+      "value": [5.0, 6.0, 40.0, 1000000.0]
+    },
+    {
+      "key": "after-0-position",
+      "kind": "value",
+      "value": [20.0, -249980.0]
+    },
+    {
+      "key": "after-0-frame",
+      "kind": "value",
+      "value": [10.0, -999980.0, 40.0, 1000000.0]
+    },
+    {
+      "key": "before-1-bounds",
+      "kind": "value",
+      "value": [5.0, 6.0, 40.0, 60.0]
+    },
+    {
+      "key": "before-1-position",
+      "kind": "value",
+      "value": [100.0, 120.0]
+    },
+    {
+      "key": "before-1-frame",
+      "kind": "value",
+      "value": [90.0, 75.0, 40.0, 60.0]
+    },
+    {
+      "key": "after-1-bounds",
+      "kind": "value",
+      "value": [5.0, 6.0, 40.0, 1000000.0]
+    },
+    {
+      "key": "after-1-position",
+      "kind": "value",
+      "value": [20.0, 750020.0]
+    },
+    {
+      "key": "after-1-frame",
+      "kind": "value",
+      "value": [10.0, 20.0, 40.0, 1000000.0]
+    },
+    {
+      "key": "before-2-bounds",
+      "kind": "value",
+      "value": [5.0, 6.0, 40.0, 60.0]
+    },
+    {
+      "key": "before-2-position",
+      "kind": "value",
+      "value": [100.0, 120.0]
+    },
+    {
+      "key": "before-2-frame",
+      "kind": "value",
+      "value": [90.0, 75.0, 40.0, 60.0]
+    },
+    {
+      "key": "after-2-bounds",
+      "kind": "value",
+      "value": [5.0, 6.0, 1000000.0, 60.0]
+    },
+    {
+      "key": "after-2-position",
+      "kind": "value",
+      "value": [-749990.0, 65.0]
+    },
+    {
+      "key": "after-2-frame",
+      "kind": "value",
+      "value": [-999990.0, 20.0, 1000000.0, 60.0]
+    },
+    {
+      "key": "before-3-bounds",
+      "kind": "value",
+      "value": [5.0, 6.0, 40.0, 60.0]
+    },
+    {
+      "key": "before-3-position",
+      "kind": "value",
+      "value": [100.0, 120.0]
+    },
+    {
+      "key": "before-3-frame",
+      "kind": "value",
+      "value": [90.0, 75.0, 40.0, 60.0]
+    },
+    {
+      "key": "after-3-bounds",
+      "kind": "value",
+      "value": [5.0, 6.0, 1000000.0, 60.0]
+    },
+    {
+      "key": "after-3-position",
+      "kind": "value",
+      "value": [250010.0, 65.0]
+    },
+    {
+      "key": "after-3-frame",
+      "kind": "value",
+      "value": [10.0, 20.0, 1000000.0, 60.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "47afbb5c940f163ab24614744e01aa98e9df30156946907668dfe750f6933104"
+}
