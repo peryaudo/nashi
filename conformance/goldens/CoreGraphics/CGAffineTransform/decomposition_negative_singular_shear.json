@@ -1,0 +1,18 @@
+{
+  "probe": "CoreGraphics/CGAffineTransform/decomposition_negative_singular_shear",
+  "records": [
+    {
+      "key": "components",
+      "kind": "value",
+      "value": [0.0, 8.0, -0.375, -3.141593, 5.0, -6.0]
+    },
+    {
+      "key": "componentBits",
+      "kind": "value",
+      "value": ["8000000000000000", "4020000000000000", "bfd8000000000000", "c00921fb54442d18", "4014000000000000", "c018000000000000"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d26af4149c56491712065d00c9f01aaea8fd1db274453640d34b70a0f1ed6912"
+}

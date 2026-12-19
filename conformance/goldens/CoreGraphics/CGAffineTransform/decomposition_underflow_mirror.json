@@ -1,0 +1,23 @@
+{
+  "probe": "CoreGraphics/CGAffineTransform/decomposition_underflow_mirror",
+  "records": [
+    {
+      "key": "determinantBits",
+      "kind": "value",
+      "value": "8000000000000000"
+    },
+    {
+      "key": "components",
+      "kind": "value",
+      "value": [0.0, 0.0, 0.0, -3.141593, 0.0, 0.0]
+    },
+    {
+      "key": "componentBits",
+      "kind": "value",
+      "value": ["96687e92154ef7ac", "16687e92154ef7ac", "8000000000000000", "c00921fb54442d18", "0", "0"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c9a5ba5225a94cc536fdccb5794c698bab839485bc657393633c78e2b73c7420"
+}
