@@ -29,7 +29,7 @@ func probe_QuartzCore_LayerContents_marble_pebble_shore(_ r: Recorder) {
     layer.contentsScale = 3
     layer.isOpaque = true
     layer.contents = image
-    r.record("same", (layer.contents as? CGImage) === image)
+    r.record("same", (layer.contents as AnyObject?) === image)
     r.record("scale", Double(layer.contentsScale))
     r.record("size", [Double(layer.bounds.width), Double(layer.bounds.height)])
     r.record("opaque", layer.isOpaque)
