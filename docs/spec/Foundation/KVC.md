@@ -292,11 +292,11 @@ Probe names below are relative to `Foundation/KVC`.
   `NSRange(location: 1, length: 3)` returns a non-nil value that passes the NSValue
   test and fails the NSNumber test. For that same range, `g6_range_fields` records
   `objCType` as `{_NSRange=QQ}` and reads location 1 and length 3 from `rangeValue`.
-  The public probes `g6_point_bytes`, `g6_size_bytes` and `g6_rect_bytes` cover
-  getter boxing for CGPoint, CGSize and CGRect respectively. Each reads a property
-  with distinct, nonzero components through `value(forKey:)`, records the box's
-  literal `objCType` and copies its bytes with `getValue(_:size:)` to record every
-  component. The oracle will establish the encodings and component values.
+  `g6_point_bytes`, `g6_size_bytes` and `g6_rect_bytes` each record an NSValue
+  from `value(forKey:)`. Their oracle encodings are `{CGPoint=dd}`,
+  `{CGSize=dd}` and `{CGRect={CGPoint=dd}{CGSize=dd}}` respectively.
+  `getValue(_:size:)` returns the point (-2.5, 7.25), size (3.5, 11.25),
+  and rectangle with origin (-5.5, 2.25) and size (13.75, 9.5).
 - G9. `g9_accessor_order` returns 1, 2, 3, 4 as each earlier method is removed from
   `getK`, `k`, `isK`, `_k`, confirming G1.
 - G10. With only `getK` available, `g10_get_prefix` returns 11 for `k`.
@@ -814,6 +814,8 @@ and the compatible or incompatible NSValue encodings described above.
 After this change, `make build` reported zero errors and warnings, and
 `make conform FILTER=Foundation/KVC` reported 297 of 297 public probes
 and 10 of 10 regression cases passing. All 39 geometry compile gaps are resolved.
+With the three G8 geometry getter goldens, the same judge reported 300 of 300
+public probes and 10 of 10 regression cases passing.
 
 ## Not probed
 

@@ -55,7 +55,8 @@ Things Nashi does not do, with the reason. Entries are added by the decision rul
 
 Resolved: the target now exports `CGPoint`, `CGSize` and `CGRect` through
 Foundation and supports their Objective-C accessor encodings. The KVC judge
-reported all 297 public probes passing, including the 39 former geometry gaps.
+reported all 300 public probes passing, including the 39 former geometry gaps
+and three geometry getter boxing probes.
 
 ## Foundation (baseline areas, before M4)
 
