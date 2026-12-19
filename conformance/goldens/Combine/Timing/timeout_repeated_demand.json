@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Timing/timeout_repeated_demand",
+  "records": [
+    {
+      "key": "initial 1",
+      "kind": "value",
+      "value": ["schedule #0 from 1050 every 50 at 1000", "down request 1 at 1000", "schedule #1 from 1050 every 50 at 1000", "cancel timer #0 at 1000", "up request 1 at 1000", "advanced to 1025", "down request 2 at 1025", "up request 2 at 1025", "run #1 at 1050", "cancel timer #1 at 1050", "up cancel at 1050", "down finished at 1050", "advanced to 1050", "advanced to 1075"]
+    },
+    {
+      "key": "initial unlimited",
+      "kind": "value",
+      "value": ["schedule #0 from 1050 every 50 at 1000", "down request unlimited at 1000", "schedule #1 from 1050 every 50 at 1000", "cancel timer #0 at 1000", "up request unlimited at 1000", "advanced to 1025", "down request 2 at 1025", "up request 2 at 1025", "run #1 at 1050", "cancel timer #1 at 1050", "up cancel at 1050", "down finished at 1050", "advanced to 1050", "advanced to 1075"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "25a91885760c9732db2263c133b04c0ad9fef101fb2d85e77c4d1199523cf791"
+}
