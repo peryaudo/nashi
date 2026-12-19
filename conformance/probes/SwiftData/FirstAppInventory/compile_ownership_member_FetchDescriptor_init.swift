@@ -4,7 +4,11 @@ import ProbeKit
 import Foundation
 
 @SwiftData.Model
-private final class FirstAppOwnershipPredicateModel { var value: Int = 0 }
+private final class FirstAppOwnershipPredicateModel {
+    var value: Int = 0
+
+    init() {}
+}
 
 @MainActor
 func probe_SwiftData_FirstAppInventory_compile_ownership_member_FetchDescriptor_init(_ r: Recorder) {
