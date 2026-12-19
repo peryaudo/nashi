@@ -24,7 +24,7 @@ Things Nashi does not do, with the reason. Entries are added by the decision rul
 ## CoreGraphics/BlendModes
 
 - 2026-12-18 (baseline): `make conform FILTER=CoreGraphics/BlendModes` reported
-  `public 0/292 PASS (292 FAIL)`, with no TRAP. All public probes fail to
+  `public 0/293 PASS (293 FAIL)`, with no TRAP. All public probes fail to
   build on Linux because CoreGraphics is absent from the baseline toolchain.
   The [complete failing set](known-gaps/CoreGraphics/BlendModes.md) is owed
   by the later target implementation of blend modes and transparency layers.

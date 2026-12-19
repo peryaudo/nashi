@@ -5,11 +5,11 @@ Spec memo for compositing in a bitmap `CGContext`: the blend modes, the global a
 transparency layers (PROMPT.md §7.6 step 2, a baseline area: nothing under `Sources/`).
 Documentation statements are own-words summaries of the cited pages.
 
-State of this memo (2026-12-18): oracle goldens exist for all 292 public probes. The observations below cite the public golden names in `conformance/goldens/CoreGraphics/BlendModes/` unless another area is named.
+State of this memo (2026-12-18): oracle goldens exist for all 293 public probes. The observations below cite the public golden names in `conformance/goldens/CoreGraphics/BlendModes/` unless another area is named.
 
-An additional public probe, `bounded_group_composite`, awaits oracle observation. It
-compares a rectangle-bound layer to an equivalent outer clip, with copy mode and
-global alpha 0.5, sampling painted and unpainted pixels inside and outside the bounds.
+The public golden `bounded_group_composite` records identical samples for a layer
+bounded by a rectangle and a layer under an equivalent outer clip, with copy mode
+and global alpha 0.5 (U13 and U18).
 
 ## Sources
 
@@ -391,7 +391,7 @@ of overlapping opaque fills at outer alpha 0.5, with the upper color in the
 overlap. `inner_and_outer_alpha` gives center alpha 31 for color alpha 0.6,
 inner alpha 0.4 and outer alpha 0.5, agreeing with their product.
 
-**U13.** Unlike ordinary fills, groups under clear, copy, sourceIn, sourceOut,
+**U13.** Unlike ordinary fills, unbounded groups under clear, copy, sourceIn, sourceOut,
 destinationIn and destinationAtop operate over the entire outer clip, including
 unpainted pixels. Each mode's `m_group_reach` and `m_group_reach_alpha`
 records a transparent unpainted pixel inside the clip and an unchanged
@@ -400,6 +400,10 @@ and 0.5. The painted center is zero for clear and sourceOut; copy and
 sourceIn keep the premultiplied source; destinationIn and destinationAtop
 scale the opaque backdrop by the group alpha. Outer alpha 0.5 reduces the
 painted alpha from 153 to 77 in the latter four modes.
+For a rectangle-bound group under copy with outer alpha 0.5,
+`bounded_group_composite` records the same samples as a group under an
+equivalent outer clip. Unpainted pixels inside the rectangle are cleared,
+while pixels outside retain the backdrop (see U18).
 
 **U14.** `isolated_multiply` and `isolated_destinationOver` give the same center
 as a normal translucent fill over the outer backdrop, consistent with an
@@ -428,6 +432,12 @@ and standardization of negative size. `layer_rect_infinite` paints every
 sample; `layer_rect_null`, `layer_rect_outside` and `layer_rect_zero_width`
 leave all samples transparent. `layer_clip_box_bounded` gives (8,0,8,24)
 and `layer_clip_box_unbounded` gives (0,0,24,24).
+`bounded_group_composite` uses bounds x = 8 through 24 and a fill extending
+from x = 0 to 16. Under copy with outer alpha 0.5, both the bounded layer
+and the equivalent outer clip give RGBA bytes at x = 4, 12, 20 and 28
+of (163,41,82,204), (16,69,46,77), (0,0,0,0) and (163,41,82,204),
+respectively. The rectangle limits the group composite as a clip does
+in this case, including clearing the unpainted region inside the bounds.
 
 **U19.** `nested_alpha` gives center alpha 39 for the sampled nested group
 (color alpha 0.6 and both outer alphas 0.5). `nested_multiply` gives center

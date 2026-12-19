@@ -2,7 +2,7 @@
 # CoreGraphics/BlendModes baseline gaps
 
 2026-12-18: `make conform FILTER=CoreGraphics/BlendModes` reported
-`public 0/292 PASS (292 FAIL)`, with no TRAP. All public probes of this
+`public 0/293 PASS (293 FAIL)`, with no TRAP. All public probes of this
 area fail on the Linux baseline because the toolchain lacks CoreGraphics.
 They remain unskipped and are owed by the later BlendModes implementation
 on the target, after bitmap context declarations, fills and paths.
@@ -39,3 +39,5 @@ The failing set is every public probe in
 - `invalid_mode_negative`, `invalid_mode_next`, `invalid_mode_large`,
   `normal_nan_alpha`, `copy_nan_alpha`,
   `restore_inside_layer_further_restore`, `save_inside_layer_further_restore` (7).
+- `bounded_group_composite`, which awaits the CoreGraphics bitmap context
+  and rectangle-bounded transparency-layer compositing implementation (1).
