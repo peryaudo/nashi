@@ -6,8 +6,9 @@ and as colors at points away from edges (PROMPT.md §7.6 step 2, a baseline area
 `Sources/`). "Documented behavior" holds own-words summaries of the cited pages. "Unspecified"
 marks what the pages do not say. Only statements that cite a golden are oracle answers.
 
-State of this memo (2026-12-18): all 398 public probes have oracle goldens, including the repaired
-samples and expanded large-radius grid. The Linux baseline reports 0/398 PASS (398 FAIL).
+State of this memo (2026-12-18): the oracle goldens at commit `931650cfee` cover all 398
+public probes. The Linux baseline reported 0/398 PASS (398 FAIL). The revised oversized-radius
+samples await fresh oracle goldens.
 
 ## Sources
 
@@ -214,8 +215,16 @@ The grid also detects an issue with sample clearance: for example `large_radius_
 has eight partially covered samples with green and blue 0.196078, including canvas point `(43.5, 22.5)`
 (local `(17.5, 2.5)`), and the corresponding clip has the same coverage. Such samples measure an
 edge rather than the intended interior. The circular path model explains the sampled interiors.
-The grid points need choosing against the visible self-intersecting contour (including outside
-the bounds) to preserve the interior-only goal.
+The revised grids use the minimum Euclidean distance from the pixel center to all four
+quarter-circle arcs and their connecting segments, including portions outside the bounds.
+Require at least `1 + sqrt(2)/2` points of clearance, so the entire pixel remains one point
+from the contour. Retain the old qualifying interior positions, add qualifying positions
+on the five-point grid, and sample the most distant positions from the contour in each
+winding region and quadrant. For each pair, choose the same coordinates, including
+near-exterior positions within the covering child and a distant empty canvas control.
+Also exclude points too close to the covering child's edge. The retained interior samples
+from the preceding goldens are fully covered or empty and agree with the nonzero-winding
+model. Verify the new points against the next oracle run.
 
 ### Not probed
 
@@ -251,7 +260,7 @@ the bounds) to preserve the interior-only goal.
 398 public probe sources: the 330 listed below, plus an opaque mid-component color
 for U6, a rotated clipping view with a nonzero bounds origin for U16, and 66 paired
 large-radius grid probes for U11 and U13. The counts
-are source counts and all 398 have oracle goldens. Sample points are fixed
+are source counts; the revised oversized-radius points await fresh goldens. Sample points are fixed
 pixel centers chosen from the interiors of regions separated by the rectangular, rounded,
 and transformed outlines, including possible untransformed placements.
 
