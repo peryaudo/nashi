@@ -1,0 +1,65 @@
+<!-- SPDX-License-Identifier: Apache-2.0 -->
+# CoreGraphics/Patterns baseline gaps
+
+2026-12-19: `make conform FILTER=CoreGraphics/Patterns` reported
+`public 0/208 PASS (208 FAIL)`, with no TRAP. Every public probe awaits
+CoreGraphics on Linux (`build_error`, `no such module 'CoreGraphics'`).
+They remain unskipped and are owed by the later Patterns implementation,
+including the pattern types and callbacks, color spaces and color objects,
+and pattern painting in bitmap contexts, fills, strokes and transparency layers.
+
+The failing set is every public probe in
+`conformance/probes/CoreGraphics/Patterns/`:
+
+  `alpha_inside_cell`, `alpha_overlapping_colored`, `alpha_overlapping_stencil`, `blend_copy`,
+  `blend_multiply`, `blend_normal`, `callback_info_empty`, `callback_info_given`,
+  `callback_isolation`, `callback_nil_info`, `callback_state_alpha`, `callback_state_blend`,
+  `callback_state_clip`, `callback_state_fill`, `callback_state_line_width`, `callbacks_default`,
+  `callbacks_draw`, `callbacks_release`, `cell_clip`, `clip_disjoint`,
+  `clip_ellipse`, `color_copy_alpha_colored`, `color_copy_alpha_stencil`, `color_equality`,
+  `color_object_fill_colored`, `color_object_fill_stencil`, `color_object_stroke_colored`, `color_object_stroke_stencil`,
+  `color_properties_clamp_high`, `color_properties_clamp_low`, `color_properties_clamp_stencil`, `color_properties_colored`,
+  `color_properties_colored_base`, `color_properties_solid_space`, `color_properties_stencil`, `color_properties_stencil_no_base`,
+  `colored_alpha_0`, `colored_alpha_0_5`, `colored_alpha_1`, `colored_alpha_1_5`,
+  `colored_alpha_negative_0_5`, `colored_on_gray`, `compile_CGColorSpace_init_patternBaseSpace`, `compile_CGColor_init_patternSpace_pattern_components`,
+  `compile_CGColor_pattern`, `compile_CGContext_setFillColorSpace`, `compile_CGContext_setFillPattern_colorComponents`, `compile_CGContext_setPatternPhase`,
+  `compile_CGContext_setStrokeColorSpace`, `compile_CGContext_setStrokePattern_colorComponents`, `compile_CGPatternCallbacks_drawPattern`, `compile_CGPatternCallbacks_init`,
+  `compile_CGPatternCallbacks_init_version_drawPattern_releaseInfo`, `compile_CGPatternCallbacks_releaseInfo`, `compile_CGPatternCallbacks_version`, `compile_CGPatternTiling_constantSpacing`,
+  `compile_CGPatternTiling_constantSpacingMinimalDistortion`, `compile_CGPatternTiling_init_rawValue`, `compile_CGPatternTiling_noDistortion`, `compile_CGPatternTiling_rawValue`,
+  `compile_CGPattern_init_info_bounds_matrix_xStep_yStep_tiling_isColored_callbacks`, `compile_CGPattern_typeID`, `compile_capturing_draw_callback`, `compile_capturing_release_callback`,
+  `compile_conformances_CGPattern`, `compile_conformances_CGPatternCallbacks`, `compile_conformances_CGPatternTiling`, `compile_type_CGPattern`,
+  `compile_type_CGPatternCallbacks`, `compile_type_CGPatternDrawPatternCallback`, `compile_type_CGPatternReleaseInfoCallback`, `compile_type_CGPatternTiling`,
+  `components_copied`, `coverage_fractional_matrix_constantSpacing`, `coverage_fractional_matrix_constantSpacingMinimalDistortion`, `coverage_fractional_x_constantSpacing`,
+  `coverage_fractional_x_constantSpacingMinimalDistortion`, `coverage_fractional_y_constantSpacing`, `coverage_fractional_y_constantSpacingMinimalDistortion`, `ctm_after_setting`,
+  `ctm_before_setting`, `ctm_quarter_turn`, `ctm_scale_double`, `ctm_singular_restore`,
+  `ctm_translate_x`, `fill_stroke_pattern_fill`, `fill_stroke_pattern_stroke`, `fill_stroke_two_settings`,
+  `fractional_matrix_constantSpacing`, `fractional_matrix_constantSpacingMinimalDistortion`, `fractional_matrix_noDistortion`, `fractional_x_constantSpacing`,
+  `fractional_x_constantSpacingMinimalDistortion`, `fractional_x_noDistortion`, `fractional_y_constantSpacing`, `fractional_y_constantSpacingMinimalDistortion`,
+  `fractional_y_noDistortion`, `global_alpha_colored`, `global_alpha_stencil`, `initial_fill_gray`,
+  `initial_fill_pattern`, `initial_fill_rgb`, `initial_fill_srgb`, `initial_stroke_gray`,
+  `initial_stroke_pattern`, `initial_stroke_rgb`, `initial_stroke_srgb`, `matrix_mirror`,
+  `matrix_quarter_turn`, `matrix_rotation`, `matrix_scale_double`, `matrix_scale_fraction`,
+  `matrix_shear`, `matrix_translate_x`, `matrix_translate_y`, `negative_bounds`,
+  `negative_origin`, `negative_x_step`, `negative_y_step`, `nested_cells`,
+  `nil_draw`, `nonzero_version`, `null_bounds`, `offset_bounds`,
+  `offset_shape`, `overlap_horizontal`, `overlap_vertical`, `oversize_cell`,
+  `paint_draw_path`, `paint_ellipse`, `paint_even_odd`, `paint_rectangle_array`,
+  `paint_winding`, `pattern_equality`, `pattern_space_gray`, `pattern_space_none`,
+  `pattern_space_pattern`, `pattern_space_rgb`, `pattern_type_identity`, `phase_asymmetric`,
+  `phase_before_pattern`, `phase_both_paints`, `phase_ctm_scaled`, `phase_large`,
+  `phase_matrix_scaled`, `phase_matrix_turned`, `phase_negative`, `phase_positive`,
+  `phase_replaced`, `phase_restored`, `phase_set_under_scale`, `phase_small`,
+  `phase_use_under_scale`, `phase_wrapped`, `phase_x`, `phase_y`,
+  `release_context_deallocation`, `release_direct`, `release_replacement`, `restore_fill_pattern`,
+  `scaled_steps`, `singular_matrix`, `solid_color_pattern`, `solid_replaces_pattern`,
+  `space_reset`, `standard_cell`, `stencil_gray_half`, `stencil_gray_opaque`,
+  `stencil_outside_components`, `stencil_partial_coverage`, `stencil_recolor`, `stencil_rgb_half`,
+  `stencil_rgb_opaque`, `stencil_srgb_half`, `stencil_srgb_opaque`, `stroke_dash`,
+  `stroke_ellipse_colored`, `stroke_ellipse_stencil`, `stroke_horizontal_colored`, `stroke_horizontal_stencil`,
+  `stroke_narrow`, `stroke_rectangle_colored`, `stroke_rectangle_stencil`, `stroke_rectangle_width`,
+  `stroke_restored`, `stroke_scaled_ctm`, `stroke_segments`, `stroke_slanted_colored`,
+  `stroke_slanted_stencil`, `tiling_raw_maximum`, `tiling_raw_negative`, `tiling_raw_three`,
+  `tiling_raw_values`, `transparency_bounded`, `transparency_unbounded`, `undefined_colored_base`,
+  `undefined_default_space`, `undefined_pattern_after_solid`, `undefined_stencil_color`, `undefined_stencil_no_base`,
+  `unequal_steps`, `whole_constantSpacing`, `whole_constantSpacingMinimalDistortion`, `whole_noDistortion`,
+  `zero_height`, `zero_width`, `zero_x_step`, `zero_y_step`.

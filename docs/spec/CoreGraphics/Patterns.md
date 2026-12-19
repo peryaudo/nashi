@@ -196,25 +196,18 @@ are zero. These results describe the observed inputs.
 - U14–U16. The full 240-pixel fills now show that noDistortion gives alternating opaque A and
   clear at all 21 pairs of ideal 10.4-step samples, for x, y and matrix scale (1.3, 1) with step 8
   (`fractional_x_noDistortion`, `fractional_y_noDistortion`, `fractional_matrix_noDistortion`).
-  The two constant-spacing modes agree with each other for each geometry, but the proposed
-  11-pixel repeat does not explain their samples. At coordinates 11n + 2.5 and 11n + 8.5, n = 0…20,
-  the x and y pairs (M = opaque A, G = clear, P = A with alpha 0.807843) are
-  MG MG PM GM GM GM GP GG MG MG MG MG PM GM GM GM GP GG MG MG MG.
-  The matrix-scaled pairs are MG MG MM GM GM GM GM GG MG MG MG MG MM GM GM GM GM GG MG MG MG.
-  The additional 106.5 and 112.5 samples in each case are clear and opaque A, respectively.
+  The two constant-spacing modes agree with each other for each geometry. At centers
+  10n + 2.5 and 10n + 7.5 (n = 0…20), and the additional centers 102.5 and 107.5,
+  every pair is opaque A then clear, for direct x and y steps and the matrix-scaled step.
   See `fractional_x_constantSpacing`, `fractional_x_constantSpacingMinimalDistortion`,
   `fractional_y_constantSpacing`, `fractional_y_constantSpacingMinimalDistortion`,
   `fractional_matrix_constantSpacing`, `fractional_matrix_constantSpacingMinimalDistortion`.
-  These observations include sample positions that turn out to be near a mark edge; they do
-  not establish a general spacing or distortion rule for the constant-spacing modes.
   The six `coverage_fractional_*` public goldens resolve the repeat: each complete 240-pixel
   alpha sequence consists of 24 identical ten-pixel periods. On direct x and y steps, the period
   is [1, 1, 1, 1, 206/255, 0, 0, 0, 0, 0]; with matrix scale (1.3, 1) it is
   [1, 1, 1, 1, 1, 0, 0, 0, 0, 0]. Both constant-spacing modes have identical coverage for
-  each geometry. The revised interior point probes therefore record centers at 10n + 2.5 and
-  10n + 7.5 (n = 0…20), with additional centers 102.5 and 107.5 to distinguish the ten-pixel
-  and ideal 10.4-pixel lattices. These point probes need refreshed goldens; the complete coverage
-  goldens remain the oracle evidence for the spacing.
+  each geometry. The ten-pixel repeat for the requested device-space step of 10.4 contradicts
+  D11 and D12, which say both constant-spacing modes keep the distance.
 - U17. All three modes paint the same standard quarters at integral geometry
   (`whole_noDistortion`, `whole_constantSpacingMinimalDistortion`, `whole_constantSpacing`).
 
@@ -407,8 +400,8 @@ oracle rejected both `compile_capturing_draw_callback` (draw callback) and
 local variable. Both compiler diagnostics were: "a C function pointer cannot be formed from a
 closure that captures context". The aliases in `api-docs/CoreGraphics.json` now state the C calling
 convention. The two probes have been repaired in place to access the same kind of mutable integer
-through the supplied `info` pointer in a capture-free closure. A fresh build must confirm the
-repaired probes. Public behavior goldens cover U1–U2 and U4–U59, including isolated inputs for the
+through the supplied `info` pointer in a capture-free closure. Both repaired probes have public
+goldens recording `compiles: true`. Public behavior goldens cover U1–U2 and U4–U59, including isolated inputs for the
 potentially invalid initializers and color-space combinations.
 
 The holdout samples the public behaviors of cell geometry and clipping, unequal and overlapping
