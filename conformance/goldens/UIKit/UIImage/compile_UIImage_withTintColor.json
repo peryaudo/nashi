@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIImage/compile_UIImage_withTintColor",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "805a382c3788b4d347e74323f0968e25de1880b79ddec9b7251d996d2ff90323"
+}

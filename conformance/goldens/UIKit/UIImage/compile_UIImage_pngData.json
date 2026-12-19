@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIImage/compile_UIImage_pngData",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "958fc1f4da6b486a1e8ffe0b57e4da0f6e5153060b33e48b9ddf0ba9fd4fc8ca"
+}

@@ -1,0 +1,23 @@
+{
+  "probe": "UIKit/UIImage/data_scale_nan",
+  "records": [
+    {
+      "key": "attributes",
+      "kind": "value",
+      "value": {
+        "alignment": [0.0, 0.0, 0.0, 0.0],
+        "cap": [0.0, 0.0, 0.0, 0.0],
+        "mode": 0,
+        "orientation": 0,
+        "pixels": [40, 24],
+        "resize": 0,
+        "rtl": false,
+        "scale": "nan",
+        "size": ["nan", "nan"]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d5f90c05d13ef6f1929251da630ef38d355816b310710d3a3e67d1647eece2e4"
+}

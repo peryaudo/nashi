@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIImage/compile_UIImage_draw_in_blendMode_alpha",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "63f969aeb0f0d434c32c299a7fd9d9d84e381bac4ca4c17161ff4a5e6ea24689"
+}

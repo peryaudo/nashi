@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIImage/equality_data",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": [false, false, false]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6ae443103729ae0822c67cc76a5415fdf8378ef952b17a5dc34d9d448a4e1521"
+}

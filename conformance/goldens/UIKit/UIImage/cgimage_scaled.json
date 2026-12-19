@@ -1,0 +1,28 @@
+{
+  "probe": "UIKit/UIImage/cgimage_scaled",
+  "records": [
+    {
+      "key": "attributes",
+      "kind": "value",
+      "value": {
+        "alignment": [0.0, 0.0, 0.0, 0.0],
+        "cap": [0.0, 0.0, 0.0, 0.0],
+        "mode": 0,
+        "orientation": 2,
+        "pixels": [40, 24],
+        "resize": 0,
+        "rtl": false,
+        "scale": 2.0,
+        "size": [12.0, 20.0]
+      }
+    },
+    {
+      "key": "same",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "833585ea606d247bff50b05b65f7c0bd6d8e998b61ec1417e9dcb08cbfae950a"
+}

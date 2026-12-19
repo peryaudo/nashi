@@ -1,0 +1,35 @@
+{
+  "probe": "UIKit/UIImage/jpeg_exif_8",
+  "records": [
+    {
+      "key": "attributes",
+      "kind": "value",
+      "value": {
+        "alignment": [0.0, 0.0, 0.0, 0.0],
+        "cap": [0.0, 0.0, 0.0, 0.0],
+        "mode": 0,
+        "orientation": 2,
+        "pixels": [40, 24],
+        "resize": 0,
+        "rtl": false,
+        "scale": 1.0,
+        "size": [24.0, 40.0]
+      }
+    },
+    {
+      "key": "samples",
+      "kind": "sample",
+      "value": [
+        [0.117647, 0.705882, 0.352941, 1.0],
+        [0.709804, 0.392157, 0.082353, 1.0],
+        [0.819608, 0.235294, 0.078431, 1.0],
+        [0.156863, 0.27451, 0.862745, 1.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "846f0d81788ed563c78914b3c2672647a02f100ef07ebde6a9b9dc72e5737396"
+}

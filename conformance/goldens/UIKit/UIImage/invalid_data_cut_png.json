@@ -1,0 +1,35 @@
+{
+  "probe": "UIKit/UIImage/invalid_data_cut_png",
+  "records": [
+    {
+      "key": "attributes",
+      "kind": "value",
+      "value": {
+        "alignment": [0.0, 0.0, 0.0, 0.0],
+        "cap": [0.0, 0.0, 0.0, 0.0],
+        "mode": 0,
+        "orientation": 0,
+        "pixels": [40, 24],
+        "resize": 0,
+        "rtl": false,
+        "scale": 1.0,
+        "size": [40.0, 24.0]
+      }
+    },
+    {
+      "key": "samples",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d7ecbc6f83f9bc39d6ecff861205bf50f75c8ae1b2b81d0753b1020ba247948e"
+}

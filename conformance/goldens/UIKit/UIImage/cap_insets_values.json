@@ -1,0 +1,188 @@
+{
+  "probe": "UIKit/UIImage/cap_insets_values",
+  "records": [
+    {
+      "key": "default_0.0",
+      "kind": "value",
+      "value": {
+        "alignment": [0.0, 0.0, 0.0, 0.0],
+        "cap": [0.0, 0.0, 0.0, 0.0],
+        "mode": 0,
+        "orientation": 0,
+        "pixels": [40, 24],
+        "resize": 0,
+        "rtl": false,
+        "scale": 1.0,
+        "size": [40.0, 24.0]
+      }
+    },
+    {
+      "key": "stretch_0.0",
+      "kind": "value",
+      "value": {
+        "alignment": [0.0, 0.0, 0.0, 0.0],
+        "cap": [0.0, 0.0, 0.0, 0.0],
+        "mode": 0,
+        "orientation": 0,
+        "pixels": [40, 24],
+        "resize": 1,
+        "rtl": false,
+        "scale": 1.0,
+        "size": [40.0, 24.0]
+      }
+    },
+    {
+      "key": "reset_0.0",
+      "kind": "value",
+      "value": {
+        "alignment": [0.0, 0.0, 0.0, 0.0],
+        "cap": [0.0, 0.0, 0.0, 0.0],
+        "mode": 0,
+        "orientation": 0,
+        "pixels": [40, 24],
+        "resize": 0,
+        "rtl": false,
+        "scale": 1.0,
+        "size": [40.0, 24.0]
+      }
+    },
+    {
+      "key": "default_8.0",
+      "kind": "value",
+      "value": {
+        "alignment": [0.0, 0.0, 0.0, 0.0],
+        "cap": [8.0, 8.0, 8.0, 8.0],
+        "mode": 0,
+        "orientation": 0,
+        "pixels": [40, 24],
+        "resize": 0,
+        "rtl": false,
+        "scale": 1.0,
+        "size": [40.0, 24.0]
+      }
+    },
+    {
+      "key": "stretch_8.0",
+      "kind": "value",
+      "value": {
+        "alignment": [0.0, 0.0, 0.0, 0.0],
+        "cap": [8.0, 8.0, 8.0, 8.0],
+        "mode": 0,
+        "orientation": 0,
+        "pixels": [40, 24],
+        "resize": 1,
+        "rtl": false,
+        "scale": 1.0,
+        "size": [40.0, 24.0]
+      }
+    },
+    {
+      "key": "reset_8.0",
+      "kind": "value",
+      "value": {
+        "alignment": [0.0, 0.0, 0.0, 0.0],
+        "cap": [0.0, 0.0, 0.0, 0.0],
+        "mode": 0,
+        "orientation": 0,
+        "pixels": [40, 24],
+        "resize": 0,
+        "rtl": false,
+        "scale": 1.0,
+        "size": [40.0, 24.0]
+      }
+    },
+    {
+      "key": "default_-2.0",
+      "kind": "value",
+      "value": {
+        "alignment": [0.0, 0.0, 0.0, 0.0],
+        "cap": [-2.0, -2.0, -2.0, -2.0],
+        "mode": 0,
+        "orientation": 0,
+        "pixels": [40, 24],
+        "resize": 0,
+        "rtl": false,
+        "scale": 1.0,
+        "size": [40.0, 24.0]
+      }
+    },
+    {
+      "key": "stretch_-2.0",
+      "kind": "value",
+      "value": {
+        "alignment": [0.0, 0.0, 0.0, 0.0],
+        "cap": [-2.0, -2.0, -2.0, -2.0],
+        "mode": 0,
+        "orientation": 0,
+        "pixels": [40, 24],
+        "resize": 1,
+        "rtl": false,
+        "scale": 1.0,
+        "size": [40.0, 24.0]
+      }
+    },
+    {
+      "key": "reset_-2.0",
+      "kind": "value",
+      "value": {
+        "alignment": [0.0, 0.0, 0.0, 0.0],
+        "cap": [0.0, 0.0, 0.0, 0.0],
+        "mode": 0,
+        "orientation": 0,
+        "pixels": [40, 24],
+        "resize": 0,
+        "rtl": false,
+        "scale": 1.0,
+        "size": [40.0, 24.0]
+      }
+    },
+    {
+      "key": "default_30.0",
+      "kind": "value",
+      "value": {
+        "alignment": [0.0, 0.0, 0.0, 0.0],
+        "cap": [30.0, 30.0, 30.0, 30.0],
+        "mode": 0,
+        "orientation": 0,
+        "pixels": [40, 24],
+        "resize": 0,
+        "rtl": false,
+        "scale": 1.0,
+        "size": [40.0, 24.0]
+      }
+    },
+    {
+      "key": "stretch_30.0",
+      "kind": "value",
+      "value": {
+        "alignment": [0.0, 0.0, 0.0, 0.0],
+        "cap": [30.0, 30.0, 30.0, 30.0],
+        "mode": 0,
+        "orientation": 0,
+        "pixels": [40, 24],
+        "resize": 1,
+        "rtl": false,
+        "scale": 1.0,
+        "size": [40.0, 24.0]
+      }
+    },
+    {
+      "key": "reset_30.0",
+      "kind": "value",
+      "value": {
+        "alignment": [0.0, 0.0, 0.0, 0.0],
+        "cap": [0.0, 0.0, 0.0, 0.0],
+        "mode": 0,
+        "orientation": 0,
+        "pixels": [40, 24],
+        "resize": 0,
+        "rtl": false,
+        "scale": 1.0,
+        "size": [40.0, 24.0]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "827ac38fd3a8f367383b08eb907c109991219ba2d6dc31baaf84b769a8f640c8"
+}

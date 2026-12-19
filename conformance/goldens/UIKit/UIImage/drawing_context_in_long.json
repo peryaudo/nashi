@@ -1,0 +1,32 @@
+{
+  "probe": "UIKit/UIImage/drawing_context_in_long",
+  "records": [
+    {
+      "key": "ctm",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "clip",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "interpolation",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "samples",
+      "kind": "sample",
+      "value": [
+        [0.509804, 0.368627, 0.439216, 1.0],
+        [0.45098, 0.447059, 0.439216, 1.0],
+        [0.121569, 0.376471, 0.717647, 1.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2ebfd6ef9873f6737562fc7c7e647fb6f107ed676998ca069f8d496ef000c952"
+}

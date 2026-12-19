@@ -1,0 +1,16 @@
+{
+  "probe": "UIKit/UIImage/lilac_birch_atoll",
+  "records": [
+    {
+      "key": "samples",
+      "kind": "sample",
+      "value": [
+        [0.823529, 0.235294, 0.078431, 1.0],
+        [0.705882, 0.392157, 0.078431, 1.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "19feb34865936969eeb59e8ca68a7274033c3bbeba9531c7dd2a7e30bb6d7a70"
+}

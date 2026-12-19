@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIImage/compile_UIImage_withHorizontallyFlippedOrientation",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "005a0463ac016e1c47401a1576b4c9f9b269a5d5c088fa1367145bd35df518d8"
+}

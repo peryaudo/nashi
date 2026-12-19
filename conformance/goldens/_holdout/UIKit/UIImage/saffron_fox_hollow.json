@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIImage/saffron_fox_hollow",
+  "records": [
+    {
+      "key": "format",
+      "kind": "value",
+      "value": [2.0, 0.0, -1.0, 0.0, 0.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4d2a2a38c64b061fe41343dbf0f880aa08d95f7b28b41e5c1a980c9e009fc69b"
+}

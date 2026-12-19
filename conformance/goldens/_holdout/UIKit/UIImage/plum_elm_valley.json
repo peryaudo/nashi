@@ -1,0 +1,17 @@
+{
+  "probe": "UIKit/UIImage/plum_elm_valley",
+  "records": [
+    {
+      "key": "samples",
+      "kind": "sample",
+      "value": [
+        [0.411765, 0.117647, 0.039216, 0.501961],
+        [0.176471, 0.098039, 0.019608, 0.25098],
+        [0.0, 0.0, 0.0, 0.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "32ecb98eb12983d358e21d3af66008ea6c7951b88846d43b6761ae575854701d"
+}

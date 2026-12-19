@@ -1,0 +1,188 @@
+{
+  "probe": "UIKit/UIImage/rendering_mode_copies",
+  "records": [
+    {
+      "key": "row_0_0",
+      "kind": "value",
+      "value": {
+        "alignment": [0.0, 0.0, 0.0, 0.0],
+        "cap": [0.0, 0.0, 0.0, 0.0],
+        "mode": 0,
+        "orientation": 0,
+        "pixels": [40, 24],
+        "resize": 0,
+        "rtl": false,
+        "scale": 1.0,
+        "size": [40.0, 24.0]
+      }
+    },
+    {
+      "key": "identity_0_0",
+      "kind": "value",
+      "value": [true, true]
+    },
+    {
+      "key": "row_0_1",
+      "kind": "value",
+      "value": {
+        "alignment": [0.0, 0.0, 0.0, 0.0],
+        "cap": [0.0, 0.0, 0.0, 0.0],
+        "mode": 1,
+        "orientation": 0,
+        "pixels": [40, 24],
+        "resize": 0,
+        "rtl": false,
+        "scale": 1.0,
+        "size": [40.0, 24.0]
+      }
+    },
+    {
+      "key": "identity_0_1",
+      "kind": "value",
+      "value": [false, true]
+    },
+    {
+      "key": "row_0_2",
+      "kind": "value",
+      "value": {
+        "alignment": [0.0, 0.0, 0.0, 0.0],
+        "cap": [0.0, 0.0, 0.0, 0.0],
+        "mode": 2,
+        "orientation": 0,
+        "pixels": [40, 24],
+        "resize": 0,
+        "rtl": false,
+        "scale": 1.0,
+        "size": [40.0, 24.0]
+      }
+    },
+    {
+      "key": "identity_0_2",
+      "kind": "value",
+      "value": [false, true]
+    },
+    {
+      "key": "row_1_0",
+      "kind": "value",
+      "value": {
+        "alignment": [0.0, 0.0, 0.0, 0.0],
+        "cap": [0.0, 0.0, 0.0, 0.0],
+        "mode": 0,
+        "orientation": 0,
+        "pixels": [40, 24],
+        "resize": 0,
+        "rtl": false,
+        "scale": 1.0,
+        "size": [40.0, 24.0]
+      }
+    },
+    {
+      "key": "identity_1_0",
+      "kind": "value",
+      "value": [false, true]
+    },
+    {
+      "key": "row_1_1",
+      "kind": "value",
+      "value": {
+        "alignment": [0.0, 0.0, 0.0, 0.0],
+        "cap": [0.0, 0.0, 0.0, 0.0],
+        "mode": 1,
+        "orientation": 0,
+        "pixels": [40, 24],
+        "resize": 0,
+        "rtl": false,
+        "scale": 1.0,
+        "size": [40.0, 24.0]
+      }
+    },
+    {
+      "key": "identity_1_1",
+      "kind": "value",
+      "value": [true, true]
+    },
+    {
+      "key": "row_1_2",
+      "kind": "value",
+      "value": {
+        "alignment": [0.0, 0.0, 0.0, 0.0],
+        "cap": [0.0, 0.0, 0.0, 0.0],
+        "mode": 2,
+        "orientation": 0,
+        "pixels": [40, 24],
+        "resize": 0,
+        "rtl": false,
+        "scale": 1.0,
+        "size": [40.0, 24.0]
+      }
+    },
+    {
+      "key": "identity_1_2",
+      "kind": "value",
+      "value": [false, true]
+    },
+    {
+      "key": "row_2_0",
+      "kind": "value",
+      "value": {
+        "alignment": [0.0, 0.0, 0.0, 0.0],
+        "cap": [0.0, 0.0, 0.0, 0.0],
+        "mode": 0,
+        "orientation": 0,
+        "pixels": [40, 24],
+        "resize": 0,
+        "rtl": false,
+        "scale": 1.0,
+        "size": [40.0, 24.0]
+      }
+    },
+    {
+      "key": "identity_2_0",
+      "kind": "value",
+      "value": [false, true]
+    },
+    {
+      "key": "row_2_1",
+      "kind": "value",
+      "value": {
+        "alignment": [0.0, 0.0, 0.0, 0.0],
+        "cap": [0.0, 0.0, 0.0, 0.0],
+        "mode": 1,
+        "orientation": 0,
+        "pixels": [40, 24],
+        "resize": 0,
+        "rtl": false,
+        "scale": 1.0,
+        "size": [40.0, 24.0]
+      }
+    },
+    {
+      "key": "identity_2_1",
+      "kind": "value",
+      "value": [false, true]
+    },
+    {
+      "key": "row_2_2",
+      "kind": "value",
+      "value": {
+        "alignment": [0.0, 0.0, 0.0, 0.0],
+        "cap": [0.0, 0.0, 0.0, 0.0],
+        "mode": 2,
+        "orientation": 0,
+        "pixels": [40, 24],
+        "resize": 0,
+        "rtl": false,
+        "scale": 1.0,
+        "size": [40.0, 24.0]
+      }
+    },
+    {
+      "key": "identity_2_2",
+      "kind": "value",
+      "value": [true, true]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "56db8e623a10eca1eb6dcaf9e1f35e67620f89ce95e36849d52e100db8fd3d57"
+}

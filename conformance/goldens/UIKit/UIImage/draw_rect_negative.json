@@ -1,0 +1,17 @@
+{
+  "probe": "UIKit/UIImage/draw_rect_negative",
+  "records": [
+    {
+      "key": "samples",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cb6a91c83fe913576c217f36b20b0f802e443634342fbf257cdd238fe2b8acb2"
+}

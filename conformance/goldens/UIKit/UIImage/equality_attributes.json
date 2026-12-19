@@ -1,0 +1,53 @@
+{
+  "probe": "UIKit/UIImage/equality_attributes",
+  "records": [
+    {
+      "key": "pair_0",
+      "kind": "value",
+      "value": [false, true]
+    },
+    {
+      "key": "pair_1",
+      "kind": "value",
+      "value": [false, true]
+    },
+    {
+      "key": "pair_2",
+      "kind": "value",
+      "value": [false, true]
+    },
+    {
+      "key": "pair_3",
+      "kind": "value",
+      "value": [false, true]
+    },
+    {
+      "key": "pair_4",
+      "kind": "value",
+      "value": [true, true]
+    },
+    {
+      "key": "pair_5",
+      "kind": "value",
+      "value": [true, true]
+    },
+    {
+      "key": "pair_6",
+      "kind": "value",
+      "value": [false, true]
+    },
+    {
+      "key": "pair_7",
+      "kind": "value",
+      "value": [true, true]
+    },
+    {
+      "key": "tints",
+      "kind": "value",
+      "value": [false, true, true, true]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "684f6beb24b2c09334ed45ff2735a28bd23abf716dc3fbbed81b8fa5803d247a"
+}

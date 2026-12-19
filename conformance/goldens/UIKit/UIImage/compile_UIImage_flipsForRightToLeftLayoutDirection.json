@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIImage/compile_UIImage_flipsForRightToLeftLayoutDirection",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d4fac2e1d9e746f0b1e188da5189f8d3b6768f3aa921ae16103cf5e6e6e03254"
+}

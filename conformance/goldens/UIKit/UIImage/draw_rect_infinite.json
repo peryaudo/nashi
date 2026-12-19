@@ -1,0 +1,17 @@
+{
+  "probe": "UIKit/UIImage/draw_rect_infinite",
+  "records": [
+    {
+      "key": "samples",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b6f8114cda16662b567e436902065207397cc8cfc6429488f6689db871ef7637"
+}

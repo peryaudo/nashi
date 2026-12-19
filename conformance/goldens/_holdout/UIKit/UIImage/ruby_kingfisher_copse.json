@@ -1,0 +1,28 @@
+{
+  "probe": "UIKit/UIImage/ruby_kingfisher_copse",
+  "records": [
+    {
+      "key": "attributes",
+      "kind": "value",
+      "value": {
+        "alignment": [0.0, 0.0, 0.0, 0.0],
+        "cap": [0.0, 0.0, 0.0, 0.0],
+        "mode": 0,
+        "orientation": 3,
+        "pixels": [48, 32],
+        "resize": 0,
+        "rtl": false,
+        "scale": 3.0,
+        "size": [10.666667, 16.0]
+      }
+    },
+    {
+      "key": "same",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "29a4bece30a08e975346bf9a0dd0406210257307eebc32f1cceb80870a809ce2"
+}

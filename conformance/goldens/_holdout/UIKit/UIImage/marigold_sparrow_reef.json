@@ -1,0 +1,17 @@
+{
+  "probe": "UIKit/UIImage/marigold_sparrow_reef",
+  "records": [
+    {
+      "key": "samples",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "01267d5fb799abb7301429c866efd3c22419c2f8451fbbb4a5b1e5f117ea0477"
+}

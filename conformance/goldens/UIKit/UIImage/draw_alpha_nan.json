@@ -1,0 +1,16 @@
+{
+  "probe": "UIKit/UIImage/draw_alpha_nan",
+  "records": [
+    {
+      "key": "samples",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5a241984765259c19b51189f12476efb746b54c291249c1362017e7c72229ac5"
+}

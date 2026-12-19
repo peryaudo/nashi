@@ -1,0 +1,17 @@
+{
+  "probe": "UIKit/UIImage/indigo_lark_island",
+  "records": [
+    {
+      "key": "samples",
+      "kind": "sample",
+      "value": [
+        [0.823529, 0.235294, 0.078431, 1.0],
+        [0.705882, 0.392157, 0.078431, 1.0],
+        [0.0, 0.0, 0.0, 0.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "395681327470e3ff0d8e85c6779eb5b134841e4c0ebd168fdf3915064adc6e28"
+}

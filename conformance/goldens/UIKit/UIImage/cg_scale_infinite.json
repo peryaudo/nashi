@@ -1,0 +1,23 @@
+{
+  "probe": "UIKit/UIImage/cg_scale_infinite",
+  "records": [
+    {
+      "key": "attributes",
+      "kind": "value",
+      "value": {
+        "alignment": [0.0, 0.0, 0.0, 0.0],
+        "cap": [0.0, 0.0, 0.0, 0.0],
+        "mode": 0,
+        "orientation": 0,
+        "pixels": [40, 24],
+        "resize": 0,
+        "rtl": false,
+        "scale": "inf",
+        "size": [0.0, 0.0]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a6fdea180a6d22bf104bf758aa8ce41bbd4b792780783075fb9a3c9fd9ea5aca"
+}

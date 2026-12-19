@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIImage/copper_swan_dune",
+  "records": [
+    {
+      "key": "pair",
+      "kind": "value",
+      "value": [false, true]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "054ef296dda15887012329ae91376c3ebde4b7a3bf677259b866d90542ec1918"
+}

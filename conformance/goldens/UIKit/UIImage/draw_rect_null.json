@@ -1,0 +1,17 @@
+{
+  "probe": "UIKit/UIImage/draw_rect_null",
+  "records": [
+    {
+      "key": "samples",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f9ddd20108b08cdc7fb49f5d860931df64fef2c83e5d8f3349f22f8e71cdca51"
+}

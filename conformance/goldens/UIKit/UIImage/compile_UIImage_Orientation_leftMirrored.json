@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIImage/compile_UIImage_Orientation_leftMirrored",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b4270a68f7a95ca5c2e6df8e66e0430ef57a093d45fbc666f79f8853a32b587a"
+}

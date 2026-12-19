@@ -1,0 +1,20 @@
+{
+  "probe": "UIKit/UIImage/pearl_cedar_field",
+  "records": [
+    {
+      "key": "plain",
+      "kind": "value",
+      "value": {
+        "animated": false,
+        "baseline": [],
+        "duration": 0.0,
+        "hdr": false,
+        "rtl": false,
+        "symbol": false
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a19cb032afcf350109925d5ecd537d5cc50cbe4f75f0f0e5da3b454daa01da66"
+}

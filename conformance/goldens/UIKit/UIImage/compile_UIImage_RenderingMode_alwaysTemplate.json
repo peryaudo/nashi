@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIImage/compile_UIImage_RenderingMode_alwaysTemplate",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "788b3c971e58847d4c33ade7bfebd3b3d9f64eda5186a02e160f48aa08fc0d42"
+}

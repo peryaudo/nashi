@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIImage/compile_conformances_UIImage",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3b721777af2c017f2c184d18bb70f0b7cab72526d9a5c8d7d52535001c06bb46"
+}

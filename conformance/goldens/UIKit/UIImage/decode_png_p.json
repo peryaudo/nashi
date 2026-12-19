@@ -1,0 +1,59 @@
+{
+  "probe": "UIKit/UIImage/decode_png_p",
+  "records": [
+    {
+      "key": "attributes",
+      "kind": "value",
+      "value": {
+        "alignment": [0.0, 0.0, 0.0, 0.0],
+        "cap": [0.0, 0.0, 0.0, 0.0],
+        "mode": 0,
+        "orientation": 0,
+        "pixels": [40, 24],
+        "resize": 0,
+        "rtl": false,
+        "scale": 1.0,
+        "size": [40.0, 24.0]
+      }
+    },
+    {
+      "key": "format",
+      "kind": "value",
+      "value": {
+        "alpha": 0,
+        "bitmap": 0,
+        "bits": 8,
+        "model": 5,
+        "pixelBits": 8,
+        "space": ""
+      }
+    },
+    {
+      "key": "samples",
+      "kind": "sample",
+      "value": [
+        [0.8, 0.2, 0.2, 1.0],
+        [0.0, 0.8, 0.4, 1.0],
+        [0.0, 0.2, 0.8, 1.0],
+        [0.6, 0.4, 0.0, 1.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0]
+      ]
+    },
+    {
+      "key": "sourceFormat",
+      "kind": "value",
+      "value": {
+        "alpha": 0,
+        "bitmap": 0,
+        "bits": 8,
+        "model": 5,
+        "pixelBits": 8,
+        "space": ""
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "13a9e3fcf9e719a883701a3423a6aa338a223b8b82a1e41a38de3562fb303a82"
+}

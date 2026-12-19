@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIImage/compile_UIImage_RenderingMode_alwaysOriginal",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0ebead4b03b68c70ecb6ad01344919072fc2662ac382efd5edfd672f0731fea0"
+}

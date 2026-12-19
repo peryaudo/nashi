@@ -1,0 +1,20 @@
+{
+  "probe": "UIKit/UIImage/plain_bitmap",
+  "records": [
+    {
+      "key": "plain",
+      "kind": "value",
+      "value": {
+        "animated": false,
+        "baseline": [],
+        "duration": 0.0,
+        "hdr": false,
+        "rtl": false,
+        "symbol": false
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6f44c7391c8b74633ac6e33c184fe69ee3223b6326706af5c543365293a968cb"
+}

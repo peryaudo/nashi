@@ -1,0 +1,18 @@
+{
+  "probe": "UIKit/UIImage/resizing_raw_values",
+  "records": [
+    {
+      "key": "raw",
+      "kind": "value",
+      "value": [0, 1]
+    },
+    {
+      "key": "invalid",
+      "kind": "value",
+      "value": [-1, 2, 100]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e06728153da46ee0bbe7b48a0bce70c17f8f4b8aec57307daa145eb0fb3f5be4"
+}

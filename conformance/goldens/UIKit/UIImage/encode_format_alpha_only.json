@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIImage/encode_format_alpha_only",
+  "records": [
+    {
+      "key": "created",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "881f04918fab4917a495a2fcb5745ca3c87d7833bcc4a34783e326ee1b648806"
+}

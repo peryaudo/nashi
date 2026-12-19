@@ -1,0 +1,35 @@
+{
+  "probe": "UIKit/UIImage/jade_moss_creek",
+  "records": [
+    {
+      "key": "attributes",
+      "kind": "value",
+      "value": {
+        "alignment": [0.0, 0.0, 0.0, 0.0],
+        "cap": [0.0, 0.0, 0.0, 0.0],
+        "mode": 2,
+        "orientation": 0,
+        "pixels": [48, 32],
+        "resize": 0,
+        "rtl": false,
+        "scale": 1.0,
+        "size": [48.0, 32.0]
+      }
+    },
+    {
+      "key": "samples",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.0, 0.0, 1.0],
+        [0.0, 0.0, 0.0, 1.0],
+        [0.0, 0.0, 0.0, 1.0],
+        [0.0, 0.0, 0.0, 1.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7e7beb50706f7d76746109d378246c0c6d92d24fb197ae98e7a830cd3fe45e6b"
+}

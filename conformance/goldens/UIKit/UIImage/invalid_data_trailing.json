@@ -1,0 +1,35 @@
+{
+  "probe": "UIKit/UIImage/invalid_data_trailing",
+  "records": [
+    {
+      "key": "attributes",
+      "kind": "value",
+      "value": {
+        "alignment": [0.0, 0.0, 0.0, 0.0],
+        "cap": [0.0, 0.0, 0.0, 0.0],
+        "mode": 0,
+        "orientation": 0,
+        "pixels": [40, 24],
+        "resize": 0,
+        "rtl": false,
+        "scale": 1.0,
+        "size": [40.0, 24.0]
+      }
+    },
+    {
+      "key": "samples",
+      "kind": "sample",
+      "value": [
+        [0.823529, 0.235294, 0.078431, 1.0],
+        [0.117647, 0.705882, 0.352941, 1.0],
+        [0.156863, 0.27451, 0.862745, 1.0],
+        [0.705882, 0.392157, 0.078431, 1.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ffab5a7496d63378bc6282d2c23c58633285b4944c76b97a400e23c78203cd36"
+}

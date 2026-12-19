@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIImage/compile_UIImage_withAlignmentRectInsets",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "975dde40617514c93190eb0bb0f6a11ded3abe4c4c4f473fb4c0d9f85e2bf53d"
+}

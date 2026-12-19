@@ -1,0 +1,43 @@
+{
+  "probe": "UIKit/UIImage/scarlet_thistle_lagoon",
+  "records": [
+    {
+      "key": "pair_0",
+      "kind": "value",
+      "value": [true, true, true]
+    },
+    {
+      "key": "pair_1",
+      "kind": "value",
+      "value": [true, true, false]
+    },
+    {
+      "key": "pair_2",
+      "kind": "value",
+      "value": [false, false, false]
+    },
+    {
+      "key": "pair_3",
+      "kind": "value",
+      "value": [false, false, false]
+    },
+    {
+      "key": "pair_4",
+      "kind": "value",
+      "value": [true, true, false]
+    },
+    {
+      "key": "empty",
+      "kind": "value",
+      "value": [true, true]
+    },
+    {
+      "key": "other",
+      "kind": "value",
+      "value": [false, false, false]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7a98aad20f6b8723aa8f64b7d8330ae34838d10b87419aedade7d0fb729c69a7"
+}

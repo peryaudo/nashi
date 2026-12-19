@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIImage/invalid_data_signature",
+  "records": [
+    {
+      "key": "attributes",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cf90041fa65047868d77400cf7135b8889a135dc25cbeb368866dc54ffd8a992"
+}

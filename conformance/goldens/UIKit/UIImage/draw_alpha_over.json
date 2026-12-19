@@ -1,0 +1,16 @@
+{
+  "probe": "UIKit/UIImage/draw_alpha_over",
+  "records": [
+    {
+      "key": "samples",
+      "kind": "sample",
+      "value": [
+        [0.823529, 0.235294, 0.078431, 1.0],
+        [0.705882, 0.392157, 0.078431, 1.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3edbe3179e695d925cdf37d339a650bb1c06b604fb1e30f93e6b054a84eb956a"
+}

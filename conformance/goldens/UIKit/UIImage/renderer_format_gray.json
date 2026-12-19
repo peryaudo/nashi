@@ -1,0 +1,28 @@
+{
+  "probe": "UIKit/UIImage/renderer_format_gray",
+  "records": [
+    {
+      "key": "format_1.0",
+      "kind": "value",
+      "value": [1.0, 1.0, -1.0, 0.0, 0.0]
+    },
+    {
+      "key": "same_1.0",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "format_2.0",
+      "kind": "value",
+      "value": [2.0, 1.0, -1.0, 0.0, 0.0]
+    },
+    {
+      "key": "same_2.0",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "56de07f15ce1d1758ecdfd1fb02c64f0cbf9ce4a9848e5e38b1035aedb456f1e"
+}

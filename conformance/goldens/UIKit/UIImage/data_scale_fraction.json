@@ -1,0 +1,23 @@
+{
+  "probe": "UIKit/UIImage/data_scale_fraction",
+  "records": [
+    {
+      "key": "attributes",
+      "kind": "value",
+      "value": {
+        "alignment": [0.0, 0.0, 0.0, 0.0],
+        "cap": [0.0, 0.0, 0.0, 0.0],
+        "mode": 0,
+        "orientation": 0,
+        "pixels": [40, 24],
+        "resize": 0,
+        "rtl": false,
+        "scale": 0.5,
+        "size": [80.0, 48.0]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d3d899af26d548418b81b5377c14da8870eac22fb192441437501ca91c2d685f"
+}

@@ -1,0 +1,43 @@
+{
+  "probe": "UIKit/UIImage/encode_format_wide_sixteen",
+  "records": [
+    {
+      "key": "attributes",
+      "kind": "value",
+      "value": {
+        "alignment": [0.0, 0.0, 0.0, 0.0],
+        "cap": [0.0, 0.0, 0.0, 0.0],
+        "mode": 0,
+        "orientation": 0,
+        "pixels": [40, 24],
+        "resize": 0,
+        "rtl": false,
+        "scale": 1.0,
+        "size": [40.0, 24.0]
+      }
+    },
+    {
+      "key": "header",
+      "kind": "value",
+      "value": [137, 80, 78, 71, 13, 10, 26, 10, 0, 0, 0, 13, 73, 72, 68, 82, 0, 0, 0, 40, 0, 0, 0, 24, 16, 6, 0, 0, 0]
+    },
+    {
+      "key": "chunks",
+      "kind": "value",
+      "value": ["IHDR", "iCCP", "cICP", "eXIf", "pHYs", "iDOT", "IDAT", "IDAT", "IEND"]
+    },
+    {
+      "key": "repeat",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "jpeg",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7f7cb6535bc6da571662a04204c476620a159c109374be72ac797f57f4f8bdea"
+}

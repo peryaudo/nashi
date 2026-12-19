@@ -1,0 +1,43 @@
+{
+  "probe": "UIKit/UIImage/equality_backing",
+  "records": [
+    {
+      "key": "pair_0",
+      "kind": "value",
+      "value": [true, true, true]
+    },
+    {
+      "key": "pair_1",
+      "kind": "value",
+      "value": [true, true, false]
+    },
+    {
+      "key": "pair_2",
+      "kind": "value",
+      "value": [false, false, false]
+    },
+    {
+      "key": "pair_3",
+      "kind": "value",
+      "value": [false, false, false]
+    },
+    {
+      "key": "pair_4",
+      "kind": "value",
+      "value": [true, true, false]
+    },
+    {
+      "key": "empty",
+      "kind": "value",
+      "value": [true, true]
+    },
+    {
+      "key": "other",
+      "kind": "value",
+      "value": [false, false, false]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3bd39869639cc7164b62a7a3db422292caf6496bae2330fa67536e126e481b59"
+}

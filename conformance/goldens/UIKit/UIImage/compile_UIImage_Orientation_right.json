@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIImage/compile_UIImage_Orientation_right",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3fcda487f6c1b1cd0a0610772789847dbedd372bb0f8d4f4cb8558c163fcc0d3"
+}

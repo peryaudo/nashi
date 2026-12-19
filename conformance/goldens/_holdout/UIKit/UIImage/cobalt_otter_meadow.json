@@ -1,0 +1,35 @@
+{
+  "probe": "UIKit/UIImage/cobalt_otter_meadow",
+  "records": [
+    {
+      "key": "attributes",
+      "kind": "value",
+      "value": {
+        "alignment": [0.0, 0.0, 0.0, 0.0],
+        "cap": [0.0, 0.0, 0.0, 0.0],
+        "mode": 0,
+        "orientation": 7,
+        "pixels": [48, 32],
+        "resize": 0,
+        "rtl": false,
+        "scale": 1.0,
+        "size": [32.0, 48.0]
+      }
+    },
+    {
+      "key": "samples",
+      "kind": "sample",
+      "value": [
+        [0.705882, 0.392157, 0.078431, 1.0],
+        [0.117647, 0.705882, 0.352941, 1.0],
+        [0.156863, 0.27451, 0.862745, 1.0],
+        [0.823529, 0.235294, 0.078431, 1.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "219bc860a1f1472135bf72fca759ffe89fb09c88cb80d0da4d0056b78c7bb79a"
+}

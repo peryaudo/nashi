@@ -1,0 +1,20 @@
+{
+  "probe": "UIKit/UIImage/plain_data",
+  "records": [
+    {
+      "key": "plain",
+      "kind": "value",
+      "value": {
+        "animated": false,
+        "baseline": [],
+        "duration": 0.0,
+        "hdr": false,
+        "rtl": false,
+        "symbol": false
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "464d6e4688cc3c0b7ce70b7626d3024836028f3e449e6611c61166aa236bdbf7"
+}

@@ -1,0 +1,98 @@
+{
+  "probe": "UIKit/UIImage/size_7_5",
+  "records": [
+    {
+      "key": "s_1.0_0",
+      "kind": "value",
+      "value": {
+        "alignment": [0.0, 0.0, 0.0, 0.0],
+        "cap": [0.0, 0.0, 0.0, 0.0],
+        "mode": 0,
+        "orientation": 0,
+        "pixels": [7, 5],
+        "resize": 0,
+        "rtl": false,
+        "scale": 1.0,
+        "size": [7.0, 5.0]
+      }
+    },
+    {
+      "key": "s_1.0_3",
+      "kind": "value",
+      "value": {
+        "alignment": [0.0, 0.0, 0.0, 0.0],
+        "cap": [0.0, 0.0, 0.0, 0.0],
+        "mode": 0,
+        "orientation": 3,
+        "pixels": [7, 5],
+        "resize": 0,
+        "rtl": false,
+        "scale": 1.0,
+        "size": [5.0, 7.0]
+      }
+    },
+    {
+      "key": "s_2.0_0",
+      "kind": "value",
+      "value": {
+        "alignment": [0.0, 0.0, 0.0, 0.0],
+        "cap": [0.0, 0.0, 0.0, 0.0],
+        "mode": 0,
+        "orientation": 0,
+        "pixels": [7, 5],
+        "resize": 0,
+        "rtl": false,
+        "scale": 2.0,
+        "size": [3.5, 2.5]
+      }
+    },
+    {
+      "key": "s_2.0_3",
+      "kind": "value",
+      "value": {
+        "alignment": [0.0, 0.0, 0.0, 0.0],
+        "cap": [0.0, 0.0, 0.0, 0.0],
+        "mode": 0,
+        "orientation": 3,
+        "pixels": [7, 5],
+        "resize": 0,
+        "rtl": false,
+        "scale": 2.0,
+        "size": [2.5, 3.5]
+      }
+    },
+    {
+      "key": "s_3.0_0",
+      "kind": "value",
+      "value": {
+        "alignment": [0.0, 0.0, 0.0, 0.0],
+        "cap": [0.0, 0.0, 0.0, 0.0],
+        "mode": 0,
+        "orientation": 0,
+        "pixels": [7, 5],
+        "resize": 0,
+        "rtl": false,
+        "scale": 3.0,
+        "size": [2.333333, 1.666667]
+      }
+    },
+    {
+      "key": "s_3.0_3",
+      "kind": "value",
+      "value": {
+        "alignment": [0.0, 0.0, 0.0, 0.0],
+        "cap": [0.0, 0.0, 0.0, 0.0],
+        "mode": 0,
+        "orientation": 3,
+        "pixels": [7, 5],
+        "resize": 0,
+        "rtl": false,
+        "scale": 3.0,
+        "size": [1.666667, 2.333333]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "42b6ebf89cbc036f2b9bb1566ea1bd286fe43bfd634d6052262d6c21429f57ff"
+}

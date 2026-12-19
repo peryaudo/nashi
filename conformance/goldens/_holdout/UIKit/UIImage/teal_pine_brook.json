@@ -1,0 +1,35 @@
+{
+  "probe": "UIKit/UIImage/teal_pine_brook",
+  "records": [
+    {
+      "key": "attributes",
+      "kind": "value",
+      "value": {
+        "alignment": [2.0, 3.0, 4.0, 5.0],
+        "cap": [0.0, 0.0, 0.0, 0.0],
+        "mode": 0,
+        "orientation": 0,
+        "pixels": [48, 32],
+        "resize": 0,
+        "rtl": false,
+        "scale": 1.0,
+        "size": [48.0, 32.0]
+      }
+    },
+    {
+      "key": "samples",
+      "kind": "sample",
+      "value": [
+        [0.823529, 0.235294, 0.078431, 1.0],
+        [0.117647, 0.705882, 0.352941, 1.0],
+        [0.156863, 0.27451, 0.862745, 1.0],
+        [0.705882, 0.392157, 0.078431, 1.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "40151ccd0fb9c3fcefa6ef2d0a490189124d3f50072112ee8d1ea69f12f53f94"
+}

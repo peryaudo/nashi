@@ -1,0 +1,35 @@
+{
+  "probe": "UIKit/UIImage/silver_larch_cove",
+  "records": [
+    {
+      "key": "attributes",
+      "kind": "value",
+      "value": {
+        "alignment": [0.0, 0.0, 0.0, 0.0],
+        "cap": [0.0, 0.0, 0.0, 0.0],
+        "mode": 0,
+        "orientation": 1,
+        "pixels": [48, 32],
+        "resize": 0,
+        "rtl": false,
+        "scale": 2.0,
+        "size": [24.0, 16.0]
+      }
+    },
+    {
+      "key": "samples",
+      "kind": "sample",
+      "value": [
+        [0.705882, 0.392157, 0.078431, 1.0],
+        [0.156863, 0.27451, 0.862745, 1.0],
+        [0.117647, 0.705882, 0.352941, 1.0],
+        [0.823529, 0.235294, 0.078431, 1.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c9af287c7f38aa7b78719964cef404f30d26c7dba053343cae65293e08f99fb3"
+}

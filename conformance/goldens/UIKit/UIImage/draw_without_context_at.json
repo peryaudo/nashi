@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIImage/draw_without_context_at",
+  "records": [
+    {
+      "key": "returned",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cdba94ebb3edea92b15eabe7bfcb2af85a05d9724bd86815ba5ce0bed064f385"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIImage/compile_conformances_UIImage_ResizingMode",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d8f48d81b0ac7b69fbcf8f39c7877761d707a4a8dcc32c975adc24ad61883069"
+}

@@ -1,0 +1,16 @@
+{
+  "probe": "UIKit/UIImage/draw_alpha_negative",
+  "records": [
+    {
+      "key": "samples",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "19a2dc60a2d0a3e710297b4c5a415fcb0516f9385df73fc49bb5c21149ba676d"
+}

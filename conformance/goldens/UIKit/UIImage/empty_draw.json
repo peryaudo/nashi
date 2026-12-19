@@ -1,0 +1,15 @@
+{
+  "probe": "UIKit/UIImage/empty_draw",
+  "records": [
+    {
+      "key": "samples",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.0, 0.0, 0.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f60ce1a8bfb698480c53ba7468a23ee1e1bc15f021c7f6cb39613083ff549ef4"
+}

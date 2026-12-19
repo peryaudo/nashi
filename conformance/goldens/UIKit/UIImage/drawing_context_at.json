@@ -1,0 +1,32 @@
+{
+  "probe": "UIKit/UIImage/drawing_context_at",
+  "records": [
+    {
+      "key": "ctm",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "clip",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "interpolation",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "samples",
+      "kind": "sample",
+      "value": [
+        [0.823529, 0.235294, 0.078431, 1.0],
+        [0.705882, 0.392157, 0.078431, 1.0],
+        [0.121569, 0.376471, 0.717647, 1.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7f0c1747bfc72dd76f86a975889fd4b5ccb3eeb72657702d529efa347d512d7c"
+}

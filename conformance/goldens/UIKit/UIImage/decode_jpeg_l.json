@@ -1,0 +1,59 @@
+{
+  "probe": "UIKit/UIImage/decode_jpeg_l",
+  "records": [
+    {
+      "key": "attributes",
+      "kind": "value",
+      "value": {
+        "alignment": [0.0, 0.0, 0.0, 0.0],
+        "cap": [0.0, 0.0, 0.0, 0.0],
+        "mode": 0,
+        "orientation": 0,
+        "pixels": [40, 24],
+        "resize": 0,
+        "rtl": false,
+        "scale": 1.0,
+        "size": [40.0, 24.0]
+      }
+    },
+    {
+      "key": "format",
+      "kind": "value",
+      "value": {
+        "alpha": 0,
+        "bitmap": 0,
+        "bits": 8,
+        "model": 0,
+        "pixelBits": 8,
+        "space": "kCGColorSpaceGenericGrayGamma2_2"
+      }
+    },
+    {
+      "key": "samples",
+      "kind": "sample",
+      "value": [
+        [0.392157, 0.392157, 0.392157, 1.0],
+        [0.490196, 0.490196, 0.490196, 1.0],
+        [0.305882, 0.305882, 0.305882, 1.0],
+        [0.45098, 0.45098, 0.45098, 1.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0]
+      ]
+    },
+    {
+      "key": "sourceFormat",
+      "kind": "value",
+      "value": {
+        "alpha": 0,
+        "bitmap": 0,
+        "bits": 8,
+        "model": 0,
+        "pixelBits": 8,
+        "space": "kCGColorSpaceGenericGrayGamma2_2"
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9b64bb15efbdbd8708711e602bc998f9cac87955e1ae9fa95d4fe0304a0ecb39"
+}

@@ -1,0 +1,38 @@
+{
+  "probe": "UIKit/UIImage/cerulean_fox_prairie",
+  "records": [
+    {
+      "key": "header_false",
+      "kind": "value",
+      "value": [137, 80, 78, 71, 13, 10, 26, 10, 0, 0, 0, 13, 73, 72, 68, 82, 0, 0, 0, 48, 0, 0, 0, 32, 8, 6, 0, 0, 0]
+    },
+    {
+      "key": "chunks_false",
+      "kind": "value",
+      "value": ["IHDR", "sRGB", "eXIf", "pHYs", "iDOT", "IDAT", "IDAT", "IEND"]
+    },
+    {
+      "key": "repeat_false",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "header_true",
+      "kind": "value",
+      "value": [137, 80, 78, 71, 13, 10, 26, 10, 0, 0, 0, 13, 73, 72, 68, 82, 0, 0, 0, 48, 0, 0, 0, 32, 8, 6, 0, 0, 0]
+    },
+    {
+      "key": "chunks_true",
+      "kind": "value",
+      "value": ["IHDR", "sRGB", "eXIf", "pHYs", "iDOT", "IDAT", "IDAT", "IEND"]
+    },
+    {
+      "key": "repeat_true",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "28efed6078967c4a5aba420221d9302e27b69dd402d694d9baa845ab60221663"
+}

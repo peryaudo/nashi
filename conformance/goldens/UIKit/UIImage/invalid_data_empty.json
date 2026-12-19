@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIImage/invalid_data_empty",
+  "records": [
+    {
+      "key": "attributes",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "56946aa61493d142423a46771793f3cfad829451e2592dc485eb0905482820b3"
+}
