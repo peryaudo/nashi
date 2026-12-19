@@ -227,7 +227,8 @@ macOS-only ones without compile probes, and the target declares none of the thre
 `constant_black*`, `constant_white*` and `constant_clear*` build the same values through the component
 initializers; they say nothing about the three properties. U24 has no answer on iOS.
 
-Every public probe of the area has a golden.
+Every public probe of U1–U24 has a golden. The probes added for U25–U29 await
+the oracle.
 
 ## Probe coverage
 
@@ -254,12 +255,23 @@ written as hexadecimal strings alongside their numerical values:
 - U24: the unavailable properties cannot be probed on iOS. Repaired public
   probes observe explicitly constructed black, white and transparent values,
   equality, alpha copy and conversion.
+- U25–U29: public probes now sample the generic gray curve below and around
+  1/32, conversion from generic gray and generic RGB into the device and named
+  spaces, conversion from the six spaces into each generic space, nonfinite
+  extended components converted to bounded and extended destinations, and
+  conversion to the original generic or device space object. The probes record
+  numerical components and the destination space name; the nonfinite probes
+  distinguish nil, NaN, positive and negative infinity, and finite values.
+  The own-space probes also record identity, equality and Float precision.
 
 The holdout repeats public behaviors with other inputs for component creation,
 range handling, copies and alpha changes, color and space equality, invalid name
 and raw-value lookup, conversion between spaces, extended-range round trips,
 rounding, rendering intent and conversion from the generic initializers. The
 compile probes and reflected-name checks are public.
+The additional holdout coverage samples the low generic gray curve, generic
+source conversions, conversion into a generic space, nonfinite extended
+components and own-space conversion with different inputs.
 
 ## Oracle answers
 
@@ -381,5 +393,5 @@ page or Apple open source read for this memo gives the arithmetic.
 
 ## Not probed
 
-U25 to U29 above, with their inputs. The last bits need no further samples of the same kind: the
-present ramps reject every candidate tried.
+U25 to U29 have new probes awaiting oracle answers. The last bits need no
+further samples of the same kind: the present ramps reject every candidate tried.
