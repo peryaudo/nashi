@@ -5,6 +5,14 @@ internal import NashiRuntime
 internal import CNashiPixman
 import Glibc
 
+private enum RectanglePathBuilder { case context, immutable, mutable }
+
+private struct UnboundedRectangle {
+    var rect: CGRect
+    var transform: CGAffineTransform
+    var builder: RectanglePathBuilder
+}
+
 public final class CGContext: Hashable {
     private struct State {
         var transform = CGAffineTransform.identity
@@ -25,7 +33,7 @@ public final class CGContext: Hashable {
     private var state = State()
     private var path = PathCore()
     private var pathBounds = CGRect.null
-    private var unboundedPathRectangles: [(rect: CGRect, transform: CGAffineTransform)] = []
+    private var unboundedPathRectangles: [UnboundedRectangle] = []
     private var stack: [State] = []
     private var layers: [TransparencyLayer] = []
     private let storage: UnsafeMutableRawPointer
@@ -346,40 +354,67 @@ public final class CGContext: Hashable {
     public func clip(using rule: CGPathFillRule = .winding) {
         var shape = path
         var bounds = pathBounds
-        var hasUnboundedCoverage = false
-        for (rect, transform) in unboundedPathRectangles {
+        var quantization: PathCore.ScanQuantization?
+        for entry in unboundedPathRectangles {
+            let rect = entry.rect, transform = entry.transform
             if rect.size.width == -.infinity || rect.size.height == -.infinity {
                 bounds = bounds.union(deviceBounds)
                 continue
             }
             let determinant = (-transform.b * transform.c).addingProduct(transform.a, transform.d)
             guard determinant.isFinite, determinant != 0 else { continue }
-            let viewport = deviceBounds.applying(transform.inverted())
-            let visible = rect.intersection(viewport)
-            guard !visible.isNull else { continue }
-            bounds = bounds.union(visible.applying(transform))
-            hasUnboundedCoverage = true
-            // The positive-infinite path clips in the oracle have diagonal
-            // coverage across the finite edge rather than an axis-aligned ray.
             let horizontal = rect.size.width == .infinity
-            let distance = horizontal ? viewport.maxX - rect.minX + 1 : viewport.maxY - rect.minY + 1
-            let offset = horizontal ? CGPoint(x: distance, y: -distance) : CGPoint(x: -distance, y: distance)
-            let first = CGPoint(x: rect.minX, y: rect.minY)
-            let second = horizontal ? CGPoint(x: first.x, y: rect.maxY) : CGPoint(x: rect.maxX, y: first.y)
+            let first = CGPoint(x: rect.minX, y: rect.minY).applying(transform)
+            let second = (horizontal ? CGPoint(x: rect.minX, y: rect.maxY) :
+                CGPoint(x: rect.maxX, y: rect.minY)).applying(transform)
+            guard [first.x, first.y, second.x, second.y].allSatisfy({ $0.isFinite }) else { continue }
+            let axis = horizontal ? CGPoint(x: transform.a, y: transform.b) : CGPoint(x: transform.c, y: transform.d)
+            let mutableTransform = entry.builder == .mutable && transform != .identity
+            let rectangular = entry.builder == .immutable && transform == .identity
+            let edgeBounds = CGRect(x: min(first.x, second.x), y: min(first.y, second.y),
+                                    width: abs(first.x - second.x), height: abs(first.y - second.y))
+            let reported: CGRect
+            if mutableTransform {
+                reported = edgeBounds.intersection(deviceBounds)
+            } else {
+                let minX = axis.x < 0 ? 0 : edgeBounds.minX
+                let minY = axis.y < 0 ? 0 : edgeBounds.minY
+                let maxX = axis.x != 0 ? CGFloat(width) : edgeBounds.maxX
+                let maxY = axis.y != 0 ? CGFloat(height) : edgeBounds.maxY
+                reported = maxX >= minX && maxY >= minY
+                    ? CGRect(x: minX, y: minY, width: maxX - minX, height: maxY - minY).intersection(deviceBounds) : .null
+            }
+            guard !reported.isNull else { continue }
+            bounds = bounds.union(reported)
+            // The complete identity maps establish an axis-aligned ray for
+            // immutable rectangles and a diagonal ray for the other builders.
+            // With a nonidentity CTM the observed rays follow device signs;
+            // their exact slopes and edge quantization remain unspecified.
+            let direction: CGPoint
+            if rectangular {
+                direction = axis
+                if quantization == nil { quantization = .truncate }
+            } else {
+                direction = mutableTransform ? CGPoint(x: -1, y: -1) :
+                    CGPoint(x: axis.x > 0 ? 1 : -1, y: axis.y > 0 ? 1 : -1)
+                quantization = .fixedPoint
+            }
+            let distance = 2 * max(abs(first.x), abs(first.y), abs(second.x), abs(second.y), CGFloat(width), CGFloat(height)) + 1
+            let offset = CGPoint(x: direction.x * distance, y: direction.y * distance)
             let farFirst = CGPoint(x: first.x + offset.x, y: first.y + offset.y)
             let farSecond = CGPoint(x: second.x + offset.x, y: second.y + offset.y)
             let points = horizontal ? [first, farFirst, farSecond, second] : [first, second, farSecond, farFirst]
-            shape.elements.append(.move(points[0].applying(transform)))
-            shape.elements += points.dropFirst().map { .line($0.applying(transform)) }
+            shape.elements.append(.move(points[0]))
+            shape.elements += points.dropFirst().map { .line($0) }
             shape.elements.append(.close)
         }
         beginPath()
         guard !shape.elements.isEmpty else { return }
-        intersectClip(shape, bounds: bounds, rule: rule, scanline: hasUnboundedCoverage)
+        intersectClip(shape, bounds: bounds, rule: rule, quantization: quantization)
     }
-    private func intersectClip(_ shape: PathCore, bounds: CGRect, rule: CGPathFillRule, scanline: Bool = false) {
+    private func intersectClip(_ shape: PathCore, bounds: CGRect, rule: CGPathFillRule, quantization: PathCore.ScanQuantization? = nil) {
         let finiteShape = shape.finiteContours
-        var mask = finiteShape.coverage(width: width, height: height, rule: rule, scanline: scanline)
+        var mask = finiteShape.coverage(width: width, height: height, rule: rule, quantization: quantization)
         if let old = state.clip {
             for i in mask.indices { mask[i] = Self.multiply(mask[i], old[i]) }
         }
@@ -403,17 +438,19 @@ public final class CGContext: Hashable {
     }
     public func addRect(_ rect: CGRect) {
         guard !rect.isNull, ![rect.origin.x, rect.origin.y, rect.size.width, rect.size.height].contains(where: { $0.isNaN }) else { return }
-        addPath(CGPath(rect: rect, transform: nil))
-        if finiteTransform, rect.origin.x.isFinite, rect.origin.y.isFinite,
-           !rect.size.width.isFinite || !rect.size.height.isFinite {
-            unboundedPathRectangles.append((rect, ctm))
-        }
+        appendPath(CGPath(rect: rect, transform: nil), builder: .context)
     }
     public func addEllipse(in rect: CGRect) { addPath(CGPath(ellipseIn: rect, transform: nil)) }
     public func addPath(_ path: CGPath) {
+        appendPath(path, builder: path is CGMutablePath ? .mutable : .immutable)
+    }
+    private func appendPath(_ path: CGPath, builder: RectanglePathBuilder) {
         guard finiteTransform else { return }
         self.path.elements += path.core.applying(ctm).elements
         pathBounds = pathBounds.union(path.bounds(applying: ctm))
+        unboundedPathRectangles += path.unboundedRectangles.map {
+            UnboundedRectangle(rect: $0.rect, transform: $0.transform.concatenating(ctm), builder: builder)
+        }
     }
     public func closePath() {
         guard !isPathEmpty, path.elements.last != .close else { return }
@@ -428,6 +465,7 @@ public final class CGContext: Hashable {
 
 public class CGPath: Hashable {
     fileprivate var core = PathCore()
+    fileprivate var unboundedRectangles: [(rect: CGRect, transform: CGAffineTransform)] = []
     private var boundPoints: [CGPoint] = []
     fileprivate init() {}
 
@@ -452,6 +490,11 @@ public class CGPath: Hashable {
     }
     fileprivate func appendRectangle(_ rect: CGRect, transform: CGAffineTransform) {
         appendShape(PathCore.rectangle(rect), rect: rect, transform: transform)
+        if rect.origin.x.isFinite, rect.origin.y.isFinite,
+           !rect.size.width.isNaN, !rect.size.height.isNaN,
+           !rect.size.width.isFinite || !rect.size.height.isFinite {
+            unboundedRectangles.append((rect, transform))
+        }
     }
     fileprivate func bounds(applying transform: CGAffineTransform) -> CGRect {
         boundPoints.reduce(CGRect.null) { bounds, point in

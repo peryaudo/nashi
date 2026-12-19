@@ -106,6 +106,8 @@ extension PathCore {
         return min(max(value, min(u, v)), max(u, v))
     }
 
+    enum ScanQuantization { case nearest, truncate, fixedPoint }
+
     private struct ScanEdge: Hashable {
         let x0: Int
         let y0: Int
@@ -119,7 +121,7 @@ extension PathCore {
     // coverage. Splitting the contours into independent alpha masks would
     // lose both cancellation and even-odd parity.
     private func denseCoverage(left: Int, bottom: Int, width: Int, height: Int,
-                               rule: CGPathFillRule) -> [UInt8] {
+                               rule: CGPathFillRule, quantization: ScanQuantization) -> [UInt8] {
         let units = 64
         var edges: [ScanEdge: Int] = [:]
         for polyline in flattened(tolerance: 1 / CGFloat(units)) {
@@ -186,13 +188,19 @@ extension PathCore {
             for column in 0..<width {
                 fullArea += difference[column]
                 let fraction = (area[column] + fullArea) / Double(units * units)
-                bitmap[(height - row - 1) * width + column] = UInt8(clamping: Int((fraction * 255).rounded()))
+                let byte: Double
+                switch quantization {
+                case .nearest: byte = (fraction * 255).rounded()
+                case .truncate: byte = (fraction * 255).rounded(.down)
+                case .fixedPoint: byte = (fraction * 256).rounded()
+                }
+                bitmap[(height - row - 1) * width + column] = UInt8(clamping: Int(byte))
             }
         }
         return bitmap
     }
 
-    func coverage(width: Int, height: Int, rule: CGPathFillRule, scanline: Bool = false) -> [UInt8] {
+    func coverage(width: Int, height: Int, rule: CGPathFillRule, quantization: ScanQuantization? = nil) -> [UInt8] {
         var result = [UInt8](repeating: 0, count: width * height)
         guard !elements.isEmpty else { return result }
         let original = outline()
@@ -210,7 +218,7 @@ extension PathCore {
                 // Each coordinate and the total extent must fit the rasterizer's
                 // signed range, even for paths originating far from this tile.
                 let safeRadius: CGFloat = 0x1000000 / 128 - 1
-                let direct = !scanline && original.points.count <= Int(Int16.max) && original.points.allSatisfy {
+                let direct = quantization == nil && original.points.count <= Int(Int16.max) && original.points.allSatisfy {
                     abs($0.x - CGFloat(left)) <= safeRadius && abs($0.y - CGFloat(bottom)) <= safeRadius
                 }
                 let region = CGRect(x: left - 1, y: bottom - 1, width: w + 2, height: h + 2)
@@ -219,7 +227,7 @@ extension PathCore {
                 let points = clipped.points
                 guard !points.isEmpty else { continue }
                 var tile: [UInt8]
-                if !scanline, let count = Int16(exactly: points.count), let contourCount = Int16(exactly: clipped.contours.count) {
+                if quantization == nil, let count = Int16(exactly: points.count), let contourCount = Int16(exactly: clipped.contours.count) {
                     var tags = clipped.tags
                     var contours = clipped.contours.map { Int16($0) }
                     var vectors = points.map { point in
@@ -244,7 +252,7 @@ extension PathCore {
                     }
                     guard error == 0 else { nashiUnimplemented("CGContext path rasterization") }
                 } else {
-                    tile = clippedPath.denseCoverage(left: left, bottom: bottom, width: w, height: h, rule: rule)
+                    tile = clippedPath.denseCoverage(left: left, bottom: bottom, width: w, height: h, rule: rule, quantization: quantization ?? .nearest)
                 }
                 for row in 0..<h {
                     let offset = (height - bottom - h + row) * width + left

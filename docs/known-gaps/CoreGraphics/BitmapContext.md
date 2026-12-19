@@ -1,26 +1,16 @@
 <!-- SPDX-License-Identifier: Apache-2.0 -->
 # CoreGraphics/BitmapContext
 
-Rectangle drawing and bitmap creation are judged on the Nashi target.
-The public `make conform FILTER=CoreGraphics/BitmapContext` run reported
-160/215 PASS (55 TRAP). All 55 traps are the probes listed below.
-The following public probes wait for BitmapContextPaths (path creation,
-path filling, ellipse drawing, and clipping, including clip state):
+Rectangle drawing, bitmap creation, paths and clipping are judged on the Nashi target.
+The latest public `make conform FILTER=CoreGraphics/BitmapContext` run reported
+226/227 PASS (1 FAIL). The previously listed 55 path and clip traps now pass.
 
-- begin_path, clear_state
-- clip_bounds_transformed, clip_discards_path, clip_empty_array, clip_empty_array_restricted
-- clip_empty_path, clip_empty_path_restricted, clip_empty_rect, clip_even_odd, clip_intersection
-- clip_negative_rect, clip_path, clip_rect, clip_rect_union, closed_triangle
-- context_ellipse_absolute_winding, context_rect_absolute_winding
-- ellipse_discards_path, ellipse_initializer_absolute_winding, ellipse_negative, ellipse_path
-- empty_ellipse, empty_fill_path, fill_discards_path, fill_ellipse, line_without_point
-- mutable_ellipse_absolute_winding, mutable_rect_absolute_winding, mutable_rounded_absolute_winding
-- nested_ellipse_evenOdd, nested_ellipse_winding, nested_rect_evenOdd, nested_rect_winding, nested_state
-- open_triangle, path_fixed_at_add, path_survives_state, path_transform_order
-- rect_initializer_absolute_winding, rect_path_init, rect_path_transform, reset_clip
-- rounded_above_half, rounded_both_dimensions_above_half, rounded_equal_radii_oblong, rounded_half
-- rounded_initializer_absolute_winding, rounded_mutable, rounded_negative, rounded_one_dimension_above_half
-- rounded_radii, rounded_unequal, rounded_zero, unmatched_restore
+`clip_infinite_extent_coverage` fails on exact alpha bytes of clips with one
+positive infinite path extent. The complete maps establish the general shape
+and the constructor differences, but the diagonal edge slopes vary with shifts
+and transforms. The remaining failure awaits the oracle observations described
+under "Not probed" in the BitmapContext memo and is a probe finding rather
+than an absent-module or absent-type gap.
 
 Unsupported creation inputs trap pending implementation and oracle coverage:
 color spaces beyond DeviceRGB, sRGB and DeviceGray, component widths other

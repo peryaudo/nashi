@@ -339,6 +339,11 @@ Paths
 Each is "Unspecified: confirm with a probe"; the inputs named would settle it.
 
 - A bitmap too large to allocate.
+- For positive infinite path extents, the exact ray equations and edge
+  quantization, including shifted rectangles under identity. Record nonfinite path elements before and
+  after addition and full clip coverage for the same rectangles and transforms
+  in `clip_infinite_extent_coverage` on different bitmap sizes. This would
+  distinguish finite raster clipping endpoints from fixed infinite directions.
 - Drawing from more than one thread.
 - Creation with component widths other than the recorded 5- and 8-bit requests, floating-point
   components, and additional destination color-space models. Vary the width and component
@@ -503,24 +508,31 @@ rasterization and edge quantization.
   integrates coverage on the scanline grid, rounding half coverage to 128
   as recorded in these samples.
 
-Unspecified, awaiting the oracle:
-
-- `clip_infinite_extent_coverage` records the full coverage map of path clips
-  with one positive infinite extent. It uses 16-by-16 bitmaps, transposing
-  the input rectangle between infinite width and infinite height. The initial
-  rectangle starts at (4, 4) with finite extent 5. Independent shifts along
-  each axis, finite extents 3 and 8, origins outside the bitmap along either
-  axis, and fractional origins and extents vary this geometry under identity.
-  The initial rectangle is also added under translation, nonuniform scale,
-  rotation with translation, shear and reflection. Each of these inputs is
-  constructed separately through the context rectangle builder, an immutable
-  rectangle path and a mutable rectangle path. The probe records emptiness
-  before clipping and the clip bounds and nullness under the addition CTM
-  and after concatenating its inverse. A subsequent opaque full-bitmap fill
-  records every alpha byte of the resulting coverage in memory-row order.
-  The complete maps distinguish the geometry of both edges of the region,
-  their dependence on the finite extent and origin, and whether the CTM
-  transforms an already unbounded contour or changes how it is constructed.
+- `clip_infinite_extent_coverage` records complete alpha maps and clip bounds
+  for 78 combinations. Under identity, the context builder and mutable builder
+  give a strip extending diagonally from the finite edge in device coordinates.
+  Varying the origin or finite extent retains this general shape, but does not
+  always retain exactly parallel edges. The immutable builder
+  instead gives an axis-aligned unbounded rectangle. All three report the
+  nominal unbounded rectangle intersected with the bitmap. Fractional identity
+  maps are consistent with rounding coverage on a 256-unit scale for the
+  diagonal strips and truncating on a 255-unit scale for the immutable rectangle.
+- Under the tested nonidentity CTMs, the context and immutable builder give
+  identical maps and nominal bounds. The finite edge follows the transform,
+  but the direction of the unbounded edges changes with the signs of the
+  transformed unbounded axis. The mutable builder reports only the transformed
+  finite edge bounds and its coverage extends down and left in the tested cases.
+  The exact slopes and last-byte quantization of these edges remain unsettled,
+  even under identity: shifting the finite axis of the context width case
+  produces successive edge alpha bytes 129, 131, 134, 137 and 139 where the
+  parallel-ray implementation gives 128. The translated mutable width has one
+  edge with alpha 128 along
+  the diagonal and the other with successive intermediate bytes 130, 135, 141,
+  146, 151 and 155. The finite-edge and ray-sign model does not determine these
+  drifting slopes. A further oracle observation of nonfinite path elements
+  before and after transformation, and complete maps at different bitmap sizes
+  with identical rectangle and transform, would distinguish a finite raster
+  clipping endpoint from a fixed infinite direction and quantify the rounding.
 
 For outlines exceeding the signed FreeType point count, each tile first clips
 and flattens contours to its neighborhood. If the resulting outline still
