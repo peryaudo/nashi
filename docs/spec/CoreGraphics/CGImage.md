@@ -2,9 +2,8 @@
 # CoreGraphics/CGImage
 
 Spec memo for `CGImage` and `CGDataProvider` as values (PROMPT.md §7.6 step 2, a baseline area:
-nothing under `Sources/`). Documentation summaries are in our own words. No golden of this area
-exists yet, so this memo states no oracle answer of its own; every open point is under
-"Unspecified". Goldens of other areas are cited by name where they bear on a point.
+nothing under `Sources/`). Documentation summaries are in our own words. The oracle answers below
+cite the committed public goldens in `conformance/goldens/CoreGraphics/CGImage/`.
 
 ## Sources
 
@@ -185,7 +184,7 @@ the device gray space; F19 repeats F3 in sRGB and F20 repeats F1 in generic gray
 
 F21 to F24 put the case's raw value into `CGBitmapInfo(rawValue:)` by a bitwise or.
 
-## Unspecified: confirm with a probe
+## Questions investigated
 
 Types and constants
 - U1. The raw value of every case of `CGImageAlphaInfo`, `CGImageByteOrderInfo` and
@@ -297,12 +296,197 @@ Core Foundation names
 
 A call that ends the process is recorded only as such, with its precondition and the neighboring inputs that return.
 
+## Oracle answers
+
+Names below refer to `.json` goldens in this area's public golden directory. Each of the 129
+`compile_*` goldens records `compiles: true`, including the recorded Sendable, CaseIterable and
+CustomDebugStringConvertible requirements. The observations are for the tested arguments.
+
+Types and constants
+
+- U1–U2. `values_CGImageAlphaInfo` records raw values 0 through 7, in the order none,
+  premultipliedLast, premultipliedFirst, last, first, noneSkipLast, noneSkipFirst, alphaOnly.
+  `allCases` has that order and debug text is the corresponding case name.
+  `values_CGImageByteOrderInfo` records mask 28672, orderDefault 0, order16Little 4096,
+  order32Little 8192, order16Big 12288 and order32Big 16384.
+  `values_CGImagePixelFormatInfo` records mask 983040, packed 0, RGB555 65536, RGB565 131072,
+  RGB101010 196608 and RGBCIF10 262144. The latter two enumerations exclude the mask from
+  `allCases`, in the listed order, and print its debug text as `init(rawValue: 28672)` and
+  `init(rawValue: 983040)` respectively. Other debug texts are the case names. All three
+  raw-value initializers return a value with raw value 123456 for that unknown input.
+  `bitmap_constants` records alphaInfoMask 31, floatInfoMask 3840, byteOrderMask 28672,
+  floatComponents 256, byteOrderDefault 0, byteOrder16Little 4096, byteOrder32Little 8192,
+  byteOrder16Big 12288, byteOrder32Big 16384, host16 4096 and host32 8192. Its whole debug
+  text domain uses `CGBitmapInfo(alpha: .none, component: .integer, byteOrder: .orderDefault, pixelFormat: .packed)`
+  for default, changing the named field for each flag. The masks use `.init(rawValue: 31)`,
+  `.init(rawValue: 3840)` and `.init(rawValue: 28672)` in the alpha, component and byteOrder
+  fields respectively. The float flag uses `.float`, and the host constants print their
+  corresponding little-endian cases.
+- U3. The eight `reflected_*` goldens record `__C.` as the prefix. CGImage, CGDataProvider,
+  CFData and CFURL have a `Ref` suffix. The two callback structures and the two enumerations
+  have their Swift spelling without the suffix.
+
+Creation and readback
+
+- U4 and U13. The table below gives the returned layout (component bits, pixel bits, stride),
+  alpha, bitmap flags and pixel format as raw values. The probe name is also the golden citation.
+  All non-nil rows retain the source dimensions, color space, byte order and every source byte
+  in order, including padding. In particular BGRA and the 16-bit little-endian rows do not reorder
+  bytes. Each count is twice the recorded stride. The 5-, 16- and 32-bit component rows contradict
+  the restricted list in [get]. RGB555 gains a pixel-format flag even when none was passed.
+
+  | Row | Golden | Layout | Alpha | Bitmap | Pixel format |
+  |---|---|---|---:|---:|---:|
+  | F1 | `format_gray8` | 8,8,7 | 0 | 0 | 0 |
+  | F2 | `format_rgb24` | 8,24,13 | 0 | 0 | 0 |
+  | F3 | `format_rgba` | 8,32,16 | 1 | 1 | 0 |
+  | F4 | `format_argb` | 8,32,16 | 2 | 2 | 0 |
+  | F5 | `format_straight_rgba` | 8,32,16 | 3 | 3 | 0 |
+  | F6 | `format_straight_argb` | 8,32,16 | 4 | 4 | 0 |
+  | F7 | `format_skip_last` | 8,32,16 | 5 | 5 | 0 |
+  | F8 | `format_skip_first` | 8,32,16 | 6 | 6 | 0 |
+  | F9 | `format_bgra` | 8,32,16 | 2 | 8194 | 0 |
+  | F10 | `format_rgba_big` | 8,32,16 | 1 | 16385 | 0 |
+  | F11 | `format_rgb555` | 5,16,10 | 6 | 69638 | 65536 |
+  | F12 | `format_rgba16` | 16,64,28 | 1 | 4097 | 0 |
+  | F13 | `format_rgba_float` | 32,128,52 | 1 | 8449 | 0 |
+  | F14 | `format_rgba_half` | 16,64,28 | 1 | 4353 | 0 |
+  | F15 | `format_gray_alpha` | 8,16,10 | 1 | 1 | 0 |
+  | F15 | `format_gray_straight` | 8,16,10 | 3 | 3 | 0 |
+  | F16 | `format_alpha_gray` | nil | | | |
+  | F17 | `format_gray1` | 1,1,6 | 0 | 0 | 0 |
+  | F17 | `format_gray2` | 2,2,7 | 0 | 0 | 0 |
+  | F17 | `format_gray4` | 4,4,9 | 0 | 0 | 0 |
+  | F18 | `format_gray16` | 16,16,10 | 0 | 4096 | 0 |
+  | F19 | `format_srgb` | 8,32,16 | 1 | 1 | 0 |
+  | F20 | `format_gamma_gray` | 8,8,7 | 0 | 0 | 0 |
+  | F21 | `format_packed555` | 5,16,10 | 6 | 69638 | 65536 |
+  | F22 | `format_packed565_five` | 5,16,10 | 0 | 135168 | 131072 |
+  | F22 | `format_packed565_six` | nil | | | |
+  | F23 | `format_rgb101010_noneSkipFirst` | 10,32,16 | 6 | 204806 | 196608 |
+  | F23 | `format_rgb101010_noneSkipLast` | 10,32,16 | 5 | 204805 | 196608 |
+  | F24 | `format_rgbcif10_noneSkipFirst` | nil | | | |
+  | F24 | `format_rgbcif10_noneSkipLast` | nil | | | |
+
+- U5. `create_zero_width`, `create_zero_height`, `create_negative_width`, `create_negative_height`,
+  `create_short_stride`, `create_zero_stride`, `create_short_pixel`, `create_five_component`,
+  `create_zero_component`, `create_alpha_rgb`, `create_wrong_space` and `create_invalid_alpha`
+  all return nil. `create_odd_stride` accepts 13 bytes per row and returns all 26 bytes.
+- U6. For a 3-by-2 RGBA image with stride 16, `create_short_row` and `create_below_last_row`
+  return nil. `create_short_byte`, `create_last_padding` and `create_extra_bytes` succeed
+  and return the original 31, 28 and 40 bytes respectively. This is consistent with requiring
+  the last row's pixel bytes, without its padding. `create_bit_row_minimum` accepts eight bytes
+  for a 9-by-2 1-bit image with stride six, and returns all eight; `create_bit_row_below_minimum`
+  returns nil. `create_empty` has no provider, so does not reach image creation.
+- U7. `decode_nil` returns nil. `decode_different` and `decode_identity` return the full six
+  input values, unchanged after mutation of the input memory; the identity array is retained.
+  `decode_gray` and `decode_mask` both return [0.8, 0.2].
+- U8. `intent_defaultIntent` returns false and intent 0. The four `intent_absoluteColorimetric`,
+  `intent_relativeColorimetric`, `intent_perceptual` and `intent_saturation` goldens return true
+  and intents 1, 2, 3 and 4 respectively as passed.
+- U9. `format_rgba`, `snapshot_rgba_16`, `copy_image` and `crop_inside` all record nil `utType`.
+- U10. `mask_1_1`, `mask_2_2`, `mask_4_4` and `mask_8_8` preserve layout and bytes, with
+  nil space and decode, mask true, alpha and bitmap flags 0, default intent. `mask_16_16` and
+  `mask_3_3` return nil. `mask_4_8` succeeds but repacks the 9-by-2 image to 4 bits per pixel,
+  stride 5, bytes [0,0,0,0,0,0,0,17,17,16]. Thus the properties need not return the original
+  parameters as [get] suggests.
+- U11. `image_equality` records equality, identity and hash agreement all as
+  [true,false,false,true,true] for self, a second creation, copy(), same-space copy and
+  whole-bounds crop. Equality follows object identity in these observations.
+- U12. `provider_equality` records self equality, equality of two providers from one CFData,
+  and equality of the image's provider to the original and a repeated read as [true,false,true,true].
+  Identity agrees for the latter three comparisons, and the two distinct providers' hashes differ.
+- U14. `provider_mutable_false` and `provider_mutable_true` return [99,2,3,4] after mutation,
+  even after an earlier read of [1,2,3,4]. `provider_memory_8_false` and `provider_memory_8_true`
+  similarly return [99,2,3,4,5,6,7,8]. `memory_image_false` and `memory_image_true` confirm
+  the image sees its caller-memory provider's change to [91,2,3,4,5,6,7,8], including after
+  prior readback. Thus these providers continue observing the source. The earlier byte array in
+  `provider_memory_8_true` and the retained `Data` in `memory_image_true` keep the original bytes.
+
+Copies and crops
+
+- U15. `copy_image` and `copy_mask` preserve properties and the complete original bytes.
+- U16. `crop_inside` keeps the source stride 24 and returns bytes 29 through 64 (36 bytes),
+  starting at the first crop pixel and ending at the last, with intervening row bytes.
+  `crop_nested` has the same stride and returns bytes 57 through 64. `crop_bit` repacks to
+  layout [1,1,1] at size 5-by-2, returning only [4]; `crop_mask` repacks to [2,2,2] at
+  size 5-by-2, returning only [4,8]. Both byte counts are smaller than stride times height.
+- U17. `copy_srgb` and `copy_gray` change the name to kCGColorSpaceSRGB and
+  kCGColorSpaceGenericGrayGamma2_2 respectively, preserving the samples and layout.
+  `copy_mismatch` and `copy_mask_space` give nil. `copy_alpha` has no source;
+  `copy_alpha_snapshot` has a source with alpha raw value 0 despite requesting alphaOnly
+  on the context, and returns nil for the color-space copy. Neither establishes a copy of
+  a source whose alphaInfo is alphaOnly.
+- U18. For the 5-by-4 RGBA source, `crop_fractional` gives 2-by-2 starting at byte 1;
+  `crop_left` 2-by-2 starting at 25; `crop_right` 1-by-2 starting at 41;
+  `crop_top` 3-by-1 starting at 5; `crop_bottom` 3-by-1 starting at 77;
+  `crop_negative` 2-by-2 starting at 29. `crop_touch`, `crop_outside`, `crop_zero_width`,
+  `crop_null` and `crop_zero` return nil. `crop_infinite` returns the whole 5-by-4 image and
+  all 96 bytes. `crop_zero_fraction` gives 1-by-1 with bytes 1 through 4.
+  `crop_nan` (NaN x, y 0, width and height 2) succeeds with size 5-by-2 and bytes 1 through 44;
+  it spans the source width in that case.
+
+Snapshots
+
+- U19. All eight `snapshot_rgba_*`, `snapshot_bgra_*`, `snapshot_skip_*` and `snapshot_gray_*`
+  goldens create the context and image, keep the context stride, and read all bytes including
+  padding. Automatic stride is 32 for each; explicit stride is 16 for RGB and 8 for gray.
+  Alpha and bitmap flags are respectively 1/1, 2/8194, 5/5 and 0/0. All are non-masks,
+  shouldInterpolate true, default intent, nil decode and nil utType.
+- U20. `snapshot_fill_read`, `snapshot_fill_unread`, `snapshot_memory_read`,
+  `snapshot_memory_unread`, `snapshot_caller_read` and `snapshot_caller_unread` keep the
+  original 32 bytes after the change, regardless of whether the image bytes were read earlier.
+- U21. `snapshot_equality` records false for both equality and identity, and bytes 1 through 8
+  after the context is gone.
+
+Data providers
+
+- U22. `provider_empty` and both `provider_memory_0_*` return nil, with nil data. `provider_bytes`
+  and `provider_single` return the initial bytes on both reads.
+- U23. Both `provider_memory_8_*` record no release before the pool drains, then one release
+  with size 8 and matching data pointer (the callback receives the info needed to access its
+  state); the zero-size variants never call release. `memory_image_false`
+  and `memory_image_true` record no release while the image exists, one after the image goes,
+  and still one after the earlier Data is gone. In the true variant that earlier Data retains
+  the original bytes.
+- U24. `provider_bytes`, `provider_single`, `provider_filename_file` and `provider_url_file`
+  have non-nil info. `provider_memory_8_*` report info different from the passed pointer;
+  `memory_nil_info` is non-nil even for nil input. `direct_position`, `direct_pointer`,
+  `direct_both` and `sequential_reads` match their passed info; `direct_nil_info` and
+  `sequential_nil_info` return nil info. `sequential_missing_rewind` reports different info.
+- U25. `direct_pointer` and `direct_both` call nothing at creation, then pointer once on first
+  read, reuse it on the second, and releasePointer followed by releaseInfo after the pool.
+  `direct_position` requests (0,8) on each read, then releaseInfo when the provider goes.
+  `direct_short` repeats at (0,8), (2,6), (4,4), (6,2) on each read and returns all eight bytes.
+  `direct_nil_pointer` returns nil on each read with three pointer calls per read, then releaseInfo.
+  `direct_neither`, `direct_version` and `direct_negative` give nil without calling callbacks.
+- U26. `sequential_reads` and `sequential_missing_skip` call nothing at creation and on each
+  read log rewind, get(65536), get(65528), rewind, returning bytes 10 through 17.
+  `sequential_missing_rewind` obtains those bytes and releases info during creation, with no
+  later calls for reads. `sequential_missing` gives nil without calls.
+- U27. `direct_image` and `sequential_image` call nothing during provider or image creation.
+  The image reads bytes 10 through 17. The direct provider logs position(0,8), the sequential
+  one logs rewind, get(65536), get(65528), rewind.
+- U28. `direct_image` and `sequential_image` release info once after the image goes, with no
+  release at the earlier provider drop. The U25 and U26 failed initializers log no release.
+  `sequential_missing_rewind` is an exception to retaining info until destruction, as above.
+- U29. `provider_filename_absent`, `provider_filename_folder`, `provider_url_absent` and
+  `provider_url_folder` give nil. `provider_filename_file` and `provider_url_file` return
+  [5,13,27], as do `provider_filename_remove`, `provider_filename_rewrite`, `provider_url_remove`
+  and `provider_url_rewrite` after changing the file before the first read.
+- U30. `callback_defaults` records versions [0,0] and all four function members nil in both structs.
+- U31. `cf_roundtrip` confirms the five casts compile with Foundation, preserves [2,7,19] and
+  https://example.invalid/a, and records true for CFData equality and hash agreement.
+
 ## Not probed
 
 Each is "Unspecified: confirm with a probe"; the inputs named would settle it.
 
 - CMYK, indexed and Lab images: their spaces have no entries yet (`docs/known-gaps.md`,
   CoreGraphics/CGColor). One image per layout once they do.
+- U17, `copy(colorSpace:)` when the source's actual alphaInfo is alphaOnly. Neither recorded
+  creation route produces that source. If another public route can make one, record the actual
+  source alpha mode, copy existence, properties and bytes.
 - Images whose size in bytes overflows or cannot be allocated: `bytesPerRow * height` just above
   `Int.max`.
 - A `releaseData`, pointer or position function that returns more bytes than asked.
