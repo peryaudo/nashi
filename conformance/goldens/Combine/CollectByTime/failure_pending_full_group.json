@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/CollectByTime/failure_pending_full_group",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["up gets subscriber", "up hands over 0", "clock #0 schedule after 1050 interval 50 tolerance 7 options 3 at now 1000", "down gets subscription at 1000", "up handed over 0", "down requests unlimited", "up subscription 0 request unlimited", "down request returned", "-- advanced to 1010", "up sends 1", "up gets back max 0", "up sends 2", "up gets back max 0", "up sends 3", "clock #1 schedule options 3 at now 1010", "up gets back max 0", "-- group scheduled: calls 2, stored 2, cancels 0, now 1010, now reads 1, tolerance reads 1", "up sends failure boom", "clock #0 cancelled at now 1010", "clock #2 schedule options 3 at now 1010", "up fail returned", "clock runs #1 due 1010 at now 1010", "down gets [1, 2, 3] at 1010", "down returns max 0", "clock ran #1", "clock runs #2 due 1010 at now 1010", "down gets failure boom at 1010", "clock ran #2", "-- advanced to 1010", "-- advanced to 1100", "-- end: calls 3, stored 0, cancels 1, now 1100, now reads 1, tolerance reads 1"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "db1886831bd1d1dbbe9b9ce9d6031627f37979883617b52b42e5fc7e3a3e62df"
+}
