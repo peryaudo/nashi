@@ -81827,7 +81827,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/sortdescriptor/init(_:order:)-1t1a5",
-      "area": "Foundation/SortDescriptor"
+      "area": "Foundation/SortDescriptor",
+      "compileProbe": "Foundation/SortDescriptor/compile_object_init_Double"
     },
     {
       "name": "SortDescriptor.init(_:order:)",
@@ -81845,7 +81846,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/sortdescriptor/init(_:order:)-29e6k",
-      "area": "Foundation/SortDescriptor"
+      "area": "Foundation/SortDescriptor",
+      "compileProbe": "Foundation/SortDescriptor/compile_object_init_UInt_optional"
     },
     {
       "name": "SortDescriptor.init(_:order:)",
@@ -81863,7 +81865,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/sortdescriptor/init(_:order:)-29pto",
-      "area": "Foundation/SortDescriptor"
+      "area": "Foundation/SortDescriptor",
+      "compileProbe": "Foundation/SortDescriptor/compile_object_init_Float_optional"
     },
     {
       "name": "SortDescriptor.init(_:order:)",
@@ -81881,7 +81884,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/sortdescriptor/init(_:order:)-2u61k",
-      "area": "Foundation/SortDescriptor"
+      "area": "Foundation/SortDescriptor",
+      "compileProbe": "Foundation/SortDescriptor/compile_object_init_Int8"
     },
     {
       "name": "SortDescriptor.init(_:order:)",
@@ -81899,7 +81903,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/sortdescriptor/init(_:order:)-3fgjr",
-      "area": "Foundation/SortDescriptor"
+      "area": "Foundation/SortDescriptor",
+      "compileProbe": "Foundation/SortDescriptor/compile_object_init_Int32_optional"
     },
     {
       "name": "SortDescriptor.init(_:order:)",
@@ -81917,7 +81922,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/sortdescriptor/init(_:order:)-3iwfh",
-      "area": "Foundation/SortDescriptor"
+      "area": "Foundation/SortDescriptor",
+      "compileProbe": "Foundation/SortDescriptor/compile_object_init_UUID_optional"
     },
     {
       "name": "SortDescriptor.init(_:order:)",
@@ -81935,7 +81941,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/sortdescriptor/init(_:order:)-3wlt2",
-      "area": "Foundation/SortDescriptor"
+      "area": "Foundation/SortDescriptor",
+      "compileProbe": "Foundation/SortDescriptor/compile_object_init_UInt64_optional"
     },
     {
       "name": "SortDescriptor.init(_:order:)",
@@ -81953,7 +81960,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/sortdescriptor/init(_:order:)-3wozy",
-      "area": "Foundation/SortDescriptor"
+      "area": "Foundation/SortDescriptor",
+      "compileProbe": "Foundation/SortDescriptor/compile_descriptor_generic_optional"
     },
     {
       "name": "SortDescriptor.init(_:order:)",
@@ -81971,7 +81979,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/sortdescriptor/init(_:order:)-49ozr",
-      "area": "Foundation/SortDescriptor"
+      "area": "Foundation/SortDescriptor",
+      "compileProbe": "Foundation/SortDescriptor/compile_object_init_UInt16"
     },
     {
       "name": "SortDescriptor.init(_:order:)",
@@ -81989,7 +81998,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/sortdescriptor/init(_:order:)-4b7jd",
-      "area": "Foundation/SortDescriptor"
+      "area": "Foundation/SortDescriptor",
+      "compileProbe": "Foundation/SortDescriptor/compile_object_init_Int16"
     },
     {
       "name": "SortDescriptor.init(_:order:)",
@@ -82007,7 +82017,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/sortdescriptor/init(_:order:)-4doe9",
-      "area": "Foundation/SortDescriptor"
+      "area": "Foundation/SortDescriptor",
+      "compileProbe": "Foundation/SortDescriptor/compile_descriptor_generic_key"
     },
     {
       "name": "SortDescriptor.init(_:order:)",
@@ -82025,7 +82036,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/sortdescriptor/init(_:order:)-4uo4r",
-      "area": "Foundation/SortDescriptor"
+      "area": "Foundation/SortDescriptor",
+      "compileProbe": "Foundation/SortDescriptor/compile_object_init_Double_optional"
     },
     {
       "name": "SortDescriptor.init(_:order:)",
@@ -82043,7 +82055,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/sortdescriptor/init(_:order:)-4z0c9",
-      "area": "Foundation/SortDescriptor"
+      "area": "Foundation/SortDescriptor",
+      "compileProbe": "Foundation/SortDescriptor/compile_object_init_UUID"
     },
     {
       "name": "SortDescriptor.init(_:order:)",
@@ -82061,7 +82074,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/sortdescriptor/init(_:order:)-51msp",
-      "area": "Foundation/SortDescriptor"
+      "area": "Foundation/SortDescriptor",
+      "compileProbe": "Foundation/SortDescriptor/compile_object_init_Int32"
     },
     {
       "name": "SortDescriptor.init(_:order:)",
@@ -82079,7 +82093,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/sortdescriptor/init(_:order:)-52see",
-      "area": "Foundation/SortDescriptor"
+      "area": "Foundation/SortDescriptor",
+      "compileProbe": "Foundation/SortDescriptor/compile_object_init_UInt64"
     },
     {
       "name": "SortDescriptor.init(_:order:)",
@@ -82097,7 +82112,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/sortdescriptor/init(_:order:)-5lbot",
-      "area": "Foundation/SortDescriptor"
+      "area": "Foundation/SortDescriptor",
+      "compileProbe": "Foundation/SortDescriptor/compile_object_init_UInt32_optional"
     },
     {
       "name": "SortDescriptor.init(_:order:)",
@@ -82115,7 +82131,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/sortdescriptor/init(_:order:)-5myfn",
-      "area": "Foundation/SortDescriptor"
+      "area": "Foundation/SortDescriptor",
+      "compileProbe": "Foundation/SortDescriptor/compile_object_init_Int"
     },
     {
       "name": "SortDescriptor.init(_:order:)",
@@ -82133,7 +82150,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/sortdescriptor/init(_:order:)-5s8d4",
-      "area": "Foundation/SortDescriptor"
+      "area": "Foundation/SortDescriptor",
+      "compileProbe": "Foundation/SortDescriptor/compile_object_init_Bool"
     },
     {
       "name": "SortDescriptor.init(_:order:)",
@@ -82151,7 +82169,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/sortdescriptor/init(_:order:)-5y1wt",
-      "area": "Foundation/SortDescriptor"
+      "area": "Foundation/SortDescriptor",
+      "compileProbe": "Foundation/SortDescriptor/compile_object_init_Int64_optional"
     },
     {
       "name": "SortDescriptor.init(_:order:)",
@@ -82169,7 +82188,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/sortdescriptor/init(_:order:)-7rdjb",
-      "area": "Foundation/SortDescriptor"
+      "area": "Foundation/SortDescriptor",
+      "compileProbe": "Foundation/SortDescriptor/compile_object_init_Date_optional"
     },
     {
       "name": "SortDescriptor.init(_:order:)",
@@ -82187,7 +82207,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/sortdescriptor/init(_:order:)-86gfd",
-      "area": "Foundation/SortDescriptor"
+      "area": "Foundation/SortDescriptor",
+      "compileProbe": "Foundation/SortDescriptor/compile_object_init_Bool_optional"
     },
     {
       "name": "SortDescriptor.init(_:order:)",
@@ -82205,7 +82226,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/sortdescriptor/init(_:order:)-8flg7",
-      "area": "Foundation/SortDescriptor"
+      "area": "Foundation/SortDescriptor",
+      "compileProbe": "Foundation/SortDescriptor/compile_object_init_UInt32"
     },
     {
       "name": "SortDescriptor.init(_:order:)",
@@ -82223,7 +82245,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/sortdescriptor/init(_:order:)-8jc9k",
-      "area": "Foundation/SortDescriptor"
+      "area": "Foundation/SortDescriptor",
+      "compileProbe": "Foundation/SortDescriptor/compile_object_init_Float"
     },
     {
       "name": "SortDescriptor.init(_:order:)",
@@ -82241,7 +82264,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/sortdescriptor/init(_:order:)-8tm2c",
-      "area": "Foundation/SortDescriptor"
+      "area": "Foundation/SortDescriptor",
+      "compileProbe": "Foundation/SortDescriptor/compile_object_init_UInt"
     },
     {
       "name": "SortDescriptor.init(_:order:)",
@@ -82259,7 +82283,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/sortdescriptor/init(_:order:)-95o7r",
-      "area": "Foundation/SortDescriptor"
+      "area": "Foundation/SortDescriptor",
+      "compileProbe": "Foundation/SortDescriptor/compile_object_init_UInt8"
     },
     {
       "name": "SortDescriptor.init(_:order:)",
@@ -82277,7 +82302,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/sortdescriptor/init(_:order:)-9noh7",
-      "area": "Foundation/SortDescriptor"
+      "area": "Foundation/SortDescriptor",
+      "compileProbe": "Foundation/SortDescriptor/compile_object_init_Int16_optional"
     },
     {
       "name": "SortDescriptor.init(_:order:)",
@@ -82295,7 +82321,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/sortdescriptor/init(_:order:)-9xg3w",
-      "area": "Foundation/SortDescriptor"
+      "area": "Foundation/SortDescriptor",
+      "compileProbe": "Foundation/SortDescriptor/compile_object_init_Date"
     },
     {
       "name": "SortDescriptor.init(_:order:)",
@@ -82313,7 +82340,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/sortdescriptor/init(_:order:)-ks7r",
-      "area": "Foundation/SortDescriptor"
+      "area": "Foundation/SortDescriptor",
+      "compileProbe": "Foundation/SortDescriptor/compile_object_init_UInt16_optional"
     },
     {
       "name": "SortDescriptor.init(_:order:)",
@@ -82331,7 +82359,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/sortdescriptor/init(_:order:)-kwgp",
-      "area": "Foundation/SortDescriptor"
+      "area": "Foundation/SortDescriptor",
+      "compileProbe": "Foundation/SortDescriptor/compile_object_init_UInt8_optional"
     },
     {
       "name": "SortDescriptor.init(_:order:)",
@@ -82349,7 +82378,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/sortdescriptor/init(_:order:)-qlnj",
-      "area": "Foundation/SortDescriptor"
+      "area": "Foundation/SortDescriptor",
+      "compileProbe": "Foundation/SortDescriptor/compile_object_init_Int_optional"
     },
     {
       "name": "SortDescriptor.init(_:order:)",
@@ -82367,7 +82397,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/sortdescriptor/init(_:order:)-rnot",
-      "area": "Foundation/SortDescriptor"
+      "area": "Foundation/SortDescriptor",
+      "compileProbe": "Foundation/SortDescriptor/compile_object_init_Int64"
     },
     {
       "name": "SortDescriptor.init(_:order:)",
@@ -82385,7 +82416,8 @@
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/foundation/sortdescriptor/init(_:order:)-z7th",
-      "area": "Foundation/SortDescriptor"
+      "area": "Foundation/SortDescriptor",
+      "compileProbe": "Foundation/SortDescriptor/compile_object_init_Int8_optional"
     },
     {
       "name": "SortDescriptor.keyPath",

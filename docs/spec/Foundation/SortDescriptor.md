@@ -316,6 +316,13 @@ The following answers cite the public `Foundation/SortDescriptor` goldens:
 
 ## Probe coverage
 
+All 32 documented `SortDescriptor.init(_:order:)` entries link to existing public
+compile probes in the API inventory. The generic value and optional value forms
+use `compile_descriptor_generic_key` and `compile_descriptor_generic_optional`.
+The 30 NSObject forms use the corresponding `compile_object_init_*` probes.
+Their oracle goldens record successful compilation; the NSObject probes compile
+the initializer inside a function without invoking it.
+
 The public probes cover stability, order mutation, nil placement, numeric string ordering,
 descriptor properties, equality, coding, selector conversion, comparator chains, NaN, and
 string comparator defaults. Default string ordering uses lowercase ASCII words with digit
