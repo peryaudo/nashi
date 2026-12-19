@@ -55,7 +55,6 @@ public protocol NetServiceBrowserDelegate: NSObjectProtocol {}
 public protocol NSXPCProxyCreating {}
 public protocol NSXPCListenerDelegate: NSObjectProtocol {}
 public protocol NSExtensionRequestHandling: NSObjectProtocol {}
-public protocol ProgressReporting: NSObjectProtocol {}
 public protocol StreamDelegate: NSObjectProtocol {}
 public protocol PortDelegate: NSObjectProtocol {}
 public protocol NSMachPortDelegate: PortDelegate {}
