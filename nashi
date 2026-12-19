@@ -2,6 +2,7 @@
 # SPDX-License-Identifier: Apache-2.0
 
 import argparse
+import base64
 import fcntl
 import hashlib
 import json
@@ -755,8 +756,47 @@ def run_app(root, args):
     return launch(root, args, name)
 
 
+def unique_json_object(pairs):
+    result = {}
+    for key, value in pairs:
+        if key in result:
+            raise ValueError(f"duplicate fixture key {key}")
+        result[key] = value
+    return result
+
+
+def network_fixtures(directory):
+    # Input and session snapshot formats: docs/spec/NashiHost/NetworkStub.md.
+    directory = directory_entry(directory.absolute())
+    manifest = regular_file(directory / "fixtures.json")
+    fixtures = json.loads(manifest.read_text(encoding="utf-8"), object_pairs_hook=unique_json_object)
+    if not isinstance(fixtures, dict):
+        raise ValueError(f"{manifest}: expected a URL-to-response object")
+    responses = {}
+    for url, fixture in fixtures.items():
+        if not url or not isinstance(fixture, dict) or set(fixture) != {"status", "headers", "body"}:
+            raise ValueError(f"invalid fixture for {url!r}")
+        status, headers, body = fixture["status"], fixture["headers"], fixture["body"]
+        if type(status) is not int or not 100 <= status <= 599:
+            raise ValueError(f"invalid fixture status for {url}")
+        if not isinstance(headers, dict) or any(not isinstance(value, str) for value in headers.values()):
+            raise ValueError(f"invalid fixture headers for {url}")
+        if len({key.lower() for key in headers}) != len(headers):
+            raise ValueError(f"duplicate fixture header for {url}")
+        if not isinstance(body, str) or not body or Path(body).is_absolute() or ".." in Path(body).parts:
+            raise ValueError(f"invalid fixture body path for {url}")
+        path = directory
+        for part in Path(body).parts[:-1]:
+            path = directory_entry(path / part)
+        data = regular_file(directory / body).read_bytes()
+        responses[url] = {"status": status, "headers": headers,
+                          "body": base64.b64encode(data).decode("ascii")}
+    return responses
+
+
 def launch(root, args, name):
     executable, container = installed_app(root, name)
+    fixtures = network_fixtures(args.fixtures) if args.fixtures is not None else None
     sessions = private_directory(root / "sessions", create=True)
     session = uuid.uuid4().hex
     directory = sessions / session
@@ -767,6 +807,11 @@ def launch(root, args, name):
         (directory / "app").symlink_to(name)
         env = dict(os.environ, NASHI_DATA_CONTAINER=str(container),
                    NASHI_SESSION_DIRECTORY=str(directory))
+        env.pop("NASHI_NETWORK_FIXTURES", None)
+        if fixtures is not None:
+            snapshot = directory / "network-fixtures.json"
+            snapshot.write_text(json.dumps(fixtures), encoding="utf-8")
+            env["NASHI_NETWORK_FIXTURES"] = str(snapshot)
         with (directory / "output.log").open("xb") as log:
             child = subprocess.Popen([executable, *args.arg], env=env, stdin=subprocess.DEVNULL,
                                      stdout=log, stderr=subprocess.STDOUT, start_new_session=True)
@@ -851,6 +896,7 @@ def main():
     run.add_argument("path", nargs="?")
     run.add_argument("--arg", action="append", default=[])
     run.add_argument("--wait", action="store_true", help="wait for the app to exit")
+    run.add_argument("--fixtures", type=Path, help="answer URL loads exclusively from this fixture directory")
     tree = commands.add_parser("tree", help="print the session snapshot document")
     screenshot = commands.add_parser("screenshot", help="write the session image as PNG")
     screenshot.add_argument("-o", "--output", type=Path, default=Path("screenshot.png"))

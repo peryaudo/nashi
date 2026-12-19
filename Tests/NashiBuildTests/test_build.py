@@ -34,6 +34,74 @@ class BuildTests(unittest.TestCase):
         (package / "Package.swift").write_text(manifest)
         return package
 
+    def test_network_fixtures(self):
+        with tempfile.TemporaryDirectory(prefix="nashi-network-") as scratch:
+            scratch = Path(scratch)
+            executable = scratch / "network-app"
+            flags = json.loads((REPOSITORY / ".build/nashi-target/flags.json").read_bytes())
+            compiled = subprocess.run(
+                [flags["swiftc"], "-target", flags["triple"], "-swift-version", "6",
+                 *flags["swiftc_flags"], str(HERE / "NetworkFixtureApp.swift"),
+                 *flags["link_flags"], "-o", str(executable)],
+                capture_output=True, text=True, timeout=120)
+            self.assertEqual(compiled.returncode, 0, compiled.stderr)
+
+            def command(*args, status=0):
+                result = subprocess.run([REPOSITORY / "nashi", *args], cwd=scratch,
+                                        capture_output=True, text=True, timeout=10)
+                self.assertEqual(result.returncode, status, result.stderr)
+                return result
+
+            command("install", "network-app", executable)
+            fixtures = scratch / "fixtures"
+            fixtures.mkdir()
+            manifest = fixtures / "fixtures.json"
+            (fixtures / "text").write_text("fixture contents")
+            (fixtures / ".binary").write_bytes(bytes([0, 255, 13, 10]))
+            responses = {
+                "https://first.invalid/items?q=one": {
+                    "status": 201, "headers": {"X-Fixture": "first"}, "body": "text"},
+                "https://second.invalid/image": {
+                    "status": 404, "headers": {"Content-Type": "application/octet-stream"}, "body": ".binary"},
+            }
+            manifest.write_text(json.dumps(responses))
+            session = command("run", "network-app", "--fixtures", fixtures, "--wait").stdout.strip()
+            log = scratch / ".nashi/sessions" / session / "output.log"
+            self.assertEqual(log.read_text(), "missing fixture: https://first.invalid/items?q=two\nfixture loads verified\n")
+
+            for invalid_status in (True, 99, 600, 200.0, float("nan"), float("inf")):
+                responses["https://first.invalid/items?q=one"]["status"] = invalid_status
+                manifest.write_text(json.dumps(responses))
+                result = command("run", "network-app", "--fixtures", fixtures, "--wait", status=1)
+                self.assertIn("invalid fixture status for https://first.invalid/items?q=one", result.stderr)
+            responses["https://first.invalid/items?q=one"]["status"] = 201
+            manifest.write_text(json.dumps(responses))
+            body = fixtures / "text"
+            body.unlink()
+            for kind in ("directory", "symlink", "fifo"):
+                if kind == "directory":
+                    body.mkdir()
+                elif kind == "symlink":
+                    body.symlink_to(fixtures / ".binary")
+                else:
+                    os.mkfifo(body)
+                result = command("run", "network-app", "--fixtures", fixtures, "--wait", status=1)
+                self.assertIn(f"{body} must be a regular file", result.stderr)
+                if kind == "directory":
+                    body.rmdir()
+                else:
+                    body.unlink()
+            result = command("run", "network-app", "--fixtures", fixtures, "--wait", status=1)
+            self.assertIn(str(body), result.stderr)
+            (fixtures / "Text").write_text("fixture contents")
+            result = command("run", "network-app", "--fixtures", fixtures, "--wait", status=1)
+            self.assertIn(str(body), result.stderr)
+            manifest.write_text('{"https://first.invalid/": {}, "https://first.invalid/": {}}')
+            result = command("run", "network-app", "--fixtures", fixtures, "--wait", status=1)
+            self.assertIn("duplicate fixture key https://first.invalid/", result.stderr)
+            self.assertEqual({path.name for path in (scratch / ".nashi/sessions").iterdir()},
+                             {session, "latest"})
+
     def test_session_requests(self):
         with tempfile.TemporaryDirectory(prefix="nashi-requests-") as scratch:
             scratch = Path(scratch) / ("nested-" + "x" * 100)
