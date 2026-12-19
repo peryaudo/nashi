@@ -211,7 +211,7 @@ Components
   oracle probably reports their qualified names under `__C`; U3 decides. If it does, the probes
   that record those names stay unchanged and failing and are named in `docs/known-gaps.md`, as
   ADR-0248 decided for the geometry types.
-- All declarations are implemented on the target. The target judge printed 262/264 public probes passing, with the two reflected-name probes failing for the importer-module difference.
+- All declarations are implemented on the target. The target judge printed 266/268 public probes passing, with the two reflected-name probes failing for the importer-module difference.
 
 ## Probe coverage
 
@@ -277,15 +277,20 @@ equality, components, reflection and coding behaviors with other values. The pub
   a large finite shear, and the NaN case (15) gives NaN scales and rotation
   with zero shear.
 
-## Follow-up probes awaiting oracle observations
+## Follow-up oracle observations
 
 - U15: `rectangle_large_origin_extent` records the raw transformed origin and
-  extent bits with x = 1e16, width = 1 and scale = 2. At this magnitude the
-  two candidate width calculations differ: transformed-edge subtraction
-  gives zero, while direct extent scaling gives two.
+  extent bits with x = 1e16, width = 1 and scale = 2. The oracle gives
+  origin x = 2e16 and width zero, agreeing with transformed-edge subtraction.
+  Direct extent scaling would give two.
 - U24: `decomposition_zero_first_row` records the components and recomposed
-  matrix of (0, 0, 3, 4, 5, 6), including whether recomposition equals the source.
+  matrix of (0, 0, 3, 4, 5, 6). The oracle gives scale (0, 4), shear 0.75,
+  rotation zero and translation (5, 6). Recomposing gives the original matrix.
 - U23: `decomposition_reflected_x_bits` and `decomposition_reflected_y_bits`
   record raw bits for every component and every recomposed matrix entry for
-  scales (-1, 1) and (1, -1). These reveal residuals and signed zeros hidden
-  by the six-decimal observations in `decomposition_7/8`.
+  scales (-1, 1) and (1, -1). Both give scale (-1, 1). The former gives
+  positive-zero rotation, shear -1.2246467991473532e-16, and negative-zero b
+  in the recomposed matrix. The latter gives rotation -pi, negative-zero shear,
+  and positive residual b and c of 1.2246467991473532e-16. These observations
+  are consistent with shifting the angle by a signed half-turn after computing
+  shear from the original angle.
