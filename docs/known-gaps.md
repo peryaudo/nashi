@@ -975,7 +975,7 @@ Members with a documentation page that the area of the view as a hierarchy over 
 ## CoreGraphics/Stroke
 
 - 2026-12-18 (baseline): `make conform FILTER=CoreGraphics/Stroke` reported
-  `public 0/177 PASS (177 FAIL)`. The public probes await CoreGraphics on
+  `public 0/184 PASS (184 FAIL)`. The public probes await CoreGraphics on
   Linux (`build_error`, `no such module 'CoreGraphics'`). The affected probes are:
 
   `compile_CGContext_drawPath_using`, `compile_CGContext_setLineCap`, `compile_CGContext_setLineDash_phase_lengths`, `compile_CGContext_setLineJoin`,
@@ -997,9 +997,10 @@ Members with a documentation page that the area of the view as a hierarchy over 
   `u10_combined_global`, `u10_combined_ink`, `u11_cap_butt`, `u11_cap_round`,
   `u11_cap_square`, `u11_slanted_butt`, `u11_slanted_round`, `u11_slanted_square`,
   `u12_join_bevel`, `u12_join_miter`, `u12_join_round`, `u13_limit_above`,
-  `u13_limit_below`, `u13_limit_equal`, `u14_default_limit_10_5`, `u14_default_limit_12`,
+  `u13_limit_below`, `u13_limit_equal`, `u14_default_limit_10`, `u14_default_limit_10_01`,
+  `u14_default_limit_10_5`, `u14_default_limit_12`,
   `u14_default_limit_16`, `u14_default_limit_2`, `u14_default_limit_4`, `u14_default_limit_8`,
-  `u14_default_limit_9_5`, `u15_limit_negative`, `u15_limit_small`, `u15_limit_zero`,
+  `u14_default_limit_9_5`, `u14_default_limit_9_99`, `u15_limit_negative`, `u15_limit_small`, `u15_limit_zero`,
   `u16_reversal_bevel`, `u16_reversal_miter`, `u16_reversal_round`, `u17_seam_both`,
   `u17_seam_closed`, `u17_seam_explicit`, `u18_close_butt`, `u18_close_round`,
   `u18_close_square`, `u18_equal_butt`, `u18_equal_round`, `u18_equal_square`,
@@ -1019,7 +1020,8 @@ Members with a documentation page that the area of the view as a hierarchy over 
   `u31_origin_ellipse_direct`, `u31_origin_ellipse_path`, `u31_origin_rect_direct`, `u31_origin_rect_path`,
   `u32_late_scale`, `u33_late_dash_scale`, `u34_nonuniform`, `u35_miter_scaled`,
   `u36_mirrored`, `u36_rotated`, `u37_singular`, `u38_clip_ellipse`,
-  `u38_clip_rect`, `u39_open_fillstroke`, `u40_mode_eofill`, `u40_mode_eofillstroke`,
+  `u38_clip_ellipse_round`, `u38_clip_ellipse_square`, `u38_clip_rect`,
+  `u38_clip_rect_round`, `u38_clip_rect_square`, `u39_open_fillstroke`, `u40_mode_eofill`, `u40_mode_eofillstroke`,
   `u40_mode_fill`, `u40_mode_fillstroke`, `u40_mode_stroke`, `u40_reference_eofill`,
   `u40_reference_fill`, `u40_reference_stroke`, `u41_values_cglinecap`, `u41_values_cglinejoin`,
   `u41_values_cgpathdrawingmode`.

@@ -148,12 +148,11 @@ State
   (`u02_width_zero`, `u02_width_negative`, `u02_width_larger_negative`,
   `u02_width_positive`). All empty the path. With state width 20, rectangle
   width 0 paints nothing, width 12 paints at 4 but not 8 points from the
-  edge, and width -12 paints at offsets 0, 4 and 8, consistent with retaining
-  width 20. The subsequent line stroke still paints 6 points off the path
+  edge, and width -12 uses the state's width 20: offsets 0, 4 and 8 are
+  painted and samples 12 points inward and outward are clear.
+  The subsequent line stroke still paints 6 points off the path
   (`u02_rect_width_zero`, `u02_rect_width_positive`,
-  `u02_rect_width_negative`). The revised negative-width probe samples
-  12 points inward and outward to distinguish width 20 from greater extents;
-  its new observations await the oracle.
+  `u02_rect_width_negative`).
 - U3. Width 0.25 centered on a row yields alpha 63/255 and premultiplied
   RGB (50,19,6)/255, while width 1 gives opaque ink. Other sampled rows
   are clear (`u03_width_quarter`, `u03_width_one`).
@@ -204,9 +203,13 @@ Caps and joins
   10.5, 12, 16 (`u14_default_limit_2`, `u14_default_limit_4`,
   `u14_default_limit_8`, `u14_default_limit_9_5`,
   `u14_default_limit_10_5`, `u14_default_limit_12`, `u14_default_limit_16`).
-  The limit lies in the bracket 9.5 to 10.5. The new probes at ratios
-  9.99, 10 and 10.01 refine this bracket (`u14_default_limit_9_99`,
-  `u14_default_limit_10`, `u14_default_limit_10_01`); oracle answers pending.
+  The refined probes retain the miter at ratio 9.99 and bevel at computed
+  ratios 10 and 10.01 (`u14_default_limit_9_99`, `u14_default_limit_10`,
+  `u14_default_limit_10_01`). This brackets the default transition between
+  9.99 and 10. U13 retains the miter at equality for its explicit limit of
+  1.25 and exact apex geometry. The default-ratio-10 probe uses rounded
+  coordinates for its apex arms, so its bevel does not establish a general
+  strict comparison rule at equality.
 - U15. After limit 10, small, zero and negative limits produce bevels
   at the tested right angle (`u15_limit_small`, `u15_limit_zero`,
   `u15_limit_negative`).
@@ -222,8 +225,12 @@ Caps and joins
 Degenerate paths
 - U18. Width 24: lone move paints nothing for any cap. Equal-point line,
   move followed by closePath, and equal-point segment pair paint nothing
-  with butt, a disc with round and an axis-aligned square with square
-  (diagonal offsets 7 painted, 10 clear, axial offsets 14 clear).
+  with butt, a disc with round and samples consistent with a square of side
+  24 rotated by 45 degrees with square caps. All four axial offsets 14
+  are painted, diagonal offsets (7, 7) are painted, diagonal offsets
+  (10, 10) are clear and axial offsets 20 are clear. A rotated square has
+  corners about 16.97 points from the center along the axes
+  (`u18_equal_square`, `u18_close_square`, `u18_pair_square`).
   All empty the path (`u18_move_*`, `u18_equal_*`,
   `u18_close_*`, `u18_pair_*`).
 - U19. Empty path strokePath and five draw modes return normally,
@@ -298,11 +305,14 @@ Transformations and clips
 - U38. Rect and ellipse clips cut coverage while retaining dash
   alignment to the original path. A line outside the clip paints
   where its width reaches in. Sampled gaps and outside points
-  remain clear (`u38_clip_rect`, `u38_clip_ellipse`). New round- and
-  square-cap variants use a 16-point dash and 40-point gap. The first dash
-  ends outside the clip, but its cap reaches inside. Samples capture that
-  cap, the gap, the next cap and the unpainted region outside the clip.
-  Oracle answers pending (`u38_clip_rect_round`, `u38_clip_rect_square`,
+  remain clear (`u38_clip_rect`, `u38_clip_ellipse`). Round- and square-cap
+  variants use a 16-point dash and 40-point gap. The cap of the first dash,
+  which ends outside the clip, paints inside it at (50, 80). The gap at
+  (62, 80) stays clear and the next dash and its cap keep their alignment.
+  Samples (50, 90) and (70, 90) are painted with square caps and clear
+  with round caps. Outside samples remain clear, consistent with applying
+  the clip to the painted stroke including the original caps
+  (`u38_clip_rect_round`, `u38_clip_rect_square`,
   `u38_clip_ellipse_round`, `u38_clip_ellipse_square`).
 
 Drawing modes and enumerations
@@ -318,8 +328,8 @@ Drawing modes and enumerations
   bevel=2; fill=0, eoFill=1, stroke=2, fillStroke=3, eoFillStroke=4.
   Named cases all round-trip. Each init(rawValue:) returns non-nil
   for all tested inputs (0 through 5, -1, Int32.max), including
-  unnamed values. The revised probes also record the returned raw value
-  for each input; those new observations await the oracle
+  unnamed values. The returned rawValue equals every tested input in
+  each enumeration, including 3, 4, 5, -1 and Int32.max
   (`u41_values_cglinecap`, `u41_values_cglinejoin`,
   `u41_values_cgpathdrawingmode`).
 
