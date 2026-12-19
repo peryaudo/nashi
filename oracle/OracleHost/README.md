@@ -89,7 +89,9 @@ of the refusal; otherwise the report is on standard output only and nothing is t
    asked for to `<work>/stage`, and has `tools/gen-registry` write the table of that stage. The
    bytes copied are the bytes hashed for `source_sha256`.
 3. Builds ProbeKit as a module and the app from `Sources/`, the table, and the staged probes, with
-   `xcrun --sdk iphonesimulator swiftc`. When the build fails, every probe that has an error
+   `xcrun --sdk iphonesimulator swiftc`. The host force-loads the ProbeKit static archive so that
+   source-set conformances discovered through runtime casts are linked into the app.
+   When the build fails, every probe that has an error
    diagnostic in its source or in its row of the table is `build_error` with those diagnostics, and
    the app is built again without them. A failed build with an error that is about no probe (in
    the host, in ProbeKit, or with no place in a source at all), or with no error about a probe,

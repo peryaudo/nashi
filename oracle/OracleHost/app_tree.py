@@ -38,7 +38,7 @@ def build(root, work, pin, source):
     main = os.path.join(work, "main.swift")
     with open(main, "wb") as stream:
         stream.write(source)
-    args = ["-module-name", run.APP_NAME, "-I", work, "-L", work, "-lProbeKit", "-o", os.path.join(app, run.APP_NAME),
+    args = ["-module-name", run.APP_NAME] + run.probekit_link_arguments(work) + ["-o", os.path.join(app, run.APP_NAME),
             main, os.path.join(capture, "Capture.swift"), obj]
     status, output = run.swiftc(pin, args)
     if status != 0:

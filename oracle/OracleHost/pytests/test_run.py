@@ -274,6 +274,10 @@ class Goldens(OracleRunCase):
             self.assertRegex(target, r"\A(arm64|x86_64)-apple-ios26\.2-simulator\Z")
             self.assertEqual(call["args"][call["args"].index("-swift-version") + 1], "6")
         self.assertIn(os.path.join(self.root, "conformance", "ProbeKit", "Sources", "Recorder.swift"), builds[0]["args"])
+        archive = builds[0]["args"][builds[0]["args"].index("-o") + 1]
+        link = builds[1]["args"]
+        index = link.index("-force_load")
+        self.assertEqual(link[index - 1:index + 3], ["-Xlinker", "-force_load", "-Xlinker", archive])
         sources = [a for a in builds[1]["args"] if a.endswith(".swift")]
         self.assertEqual(sorted(os.path.basename(s) for s in sources),
                          ["HostRun.swift", "RegisteredProbes.swift", "SnapshotSelfTest.swift", "count.swift", "main.swift"])

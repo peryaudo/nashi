@@ -47,7 +47,9 @@ names.
 The core names nothing of another set. A set adds what it has by extending a type of the core
 (`Recorder.clock`, `Recorder.snapshot`, `Recorder.samples`) or by a conformance that the core looks for at run time
 (`Parts.swift`): the conversion of a recorded value asks the geometry and the object set when
-they are there, and `ProbeStart` asks the run-loop set. A build with every set, which the Mac's
+they are there, and `ProbeStart` asks the run-loop set. The oracle host force-loads the static
+ProbeKit archive so the objects that supply these conformances are included in the executable.
+A build with every set, which the Mac's
 and the package's are, records what it did before the sets were told apart; a build without a
 set refuses the values of that set like any other value that cannot be made into JSON, and has
 no `r.clock`, `ProbeRunLoop`, `r.snapshot`, `r.samples`, or `r.screenshot` to compile against. No `#if` and

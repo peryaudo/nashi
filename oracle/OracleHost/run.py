@@ -517,6 +517,13 @@ def swiftc(pin, arguments):
     return status, (out + err)
 
 
+def probekit_link_arguments(build_dir):
+    # Some source sets contribute only conformances discovered by a runtime cast.
+    # Load every archive member so those conformances reach the host as well.
+    return ["-I", build_dir, "-Xlinker", "-force_load", "-Xlinker",
+            os.path.join(build_dir, "libProbeKit.a")]
+
+
 def blame(log, stage, table_path, probes):
     """The diagnostics of a failed build by the probe they are about, and whether an error is
     about something that is not a probe. A diagnostic is about the probe whose source it is in,
@@ -605,7 +612,7 @@ def build_host(root, pin, python, build_dir, stage, output, host, probes):
     if status != 0:
         raise Stop(EXIT_FAILED, "tools/gen-registry wrote no table for the probes to run:\n%s" % shorten(err or out))
     empty_directory(os.path.dirname(output))
-    status, text = swiftc(pin, ["-module-name", APP_NAME, "-I", build_dir, "-L", build_dir, "-lProbeKit", "-o", output]
+    status, text = swiftc(pin, ["-module-name", APP_NAME] + probekit_link_arguments(build_dir) + ["-o", output]
                           + host + [table_path] + [os.path.join(stage, probe.staged()) for probe in probes])
     return status, text, table_path
 

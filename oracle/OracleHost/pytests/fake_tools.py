@@ -50,8 +50,12 @@ def compile_swift(machine, args):
                 f.write("ProbeKit")
         return
     include = option(args, "-I")
-    if module != "OracleHost" or not os.path.exists(os.path.join(include, "ProbeKit.swiftmodule")) or "-lProbeKit" not in args \
-            or not os.path.exists(os.path.join(option(args, "-L"), "libProbeKit.a")):
+    if include is None:
+        fail("<unknown>:0: error: no such module 'ProbeKit'")
+    archive = os.path.join(include, "libProbeKit.a")
+    force_load = ["-Xlinker", "-force_load", "-Xlinker", archive]
+    if module != "OracleHost" or not os.path.exists(os.path.join(include, "ProbeKit.swiftmodule")) \
+            or not os.path.exists(archive) or not any(args[i:i + len(force_load)] == force_load for i in range(len(args))):
         fail("<unknown>:0: error: no such module 'ProbeKit'")
     table = [s for s in sources if os.path.basename(s) == "RegisteredProbes.swift"]
     entry = [s for s in sources if os.path.basename(s) == "main.swift"]
