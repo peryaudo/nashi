@@ -1,0 +1,115 @@
+{
+  "probe": "ImageIO/ImageDestination/png_mutable_provider_after_add",
+  "records": [
+    {
+      "key": "providerBefore",
+      "kind": "value",
+      "value": [30, 90, 180, 255]
+    },
+    {
+      "key": "providerAfter",
+      "kind": "value",
+      "value": [195, 45, 105, 255]
+    },
+    {
+      "key": "finalized",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "empty",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "readable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "type",
+      "kind": "value",
+      "value": "public.png"
+    },
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "status",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "container_fileSizeMatches",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "container",
+      "kind": "value",
+      "value": {}
+    },
+    {
+      "key": "frame_0_status",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "frame_0",
+      "kind": "value",
+      "value": {
+        "ColorModel": "RGB",
+        "Depth": 8,
+        "PixelHeight": 32,
+        "PixelWidth": 48,
+        "ProfileName": "sRGB IEC61966-2.1",
+        "{Exif}": {
+          "ColorSpace": 1,
+          "PixelXDimension": 48,
+          "PixelYDimension": 32
+        },
+        "{PNG}": {
+          "Chromaticities": [0.3127, 0.329, 0.64, 0.33, 0.3, 0.6, 0.15, 0.06],
+          "Gamma": 0.45455,
+          "InterlaceType": 0,
+          "sRGBIntent": 0
+        }
+      }
+    },
+    {
+      "key": "frame_0_size",
+      "kind": "value",
+      "value": [48, 32]
+    },
+    {
+      "key": "frame_0_layout",
+      "kind": "value",
+      "value": [8, 32, 5]
+    },
+    {
+      "key": "frame_0_provider",
+      "kind": "value",
+      "value": [
+        [195, 45, 105, 255],
+        [195, 45, 105, 255],
+        [195, 45, 105, 255],
+        [195, 45, 105, 255]
+      ]
+    },
+    {
+      "key": "frame_0_drawn",
+      "kind": "value",
+      "value": [
+        [195, 45, 105, 255],
+        [195, 45, 105, 255],
+        [195, 45, 105, 255],
+        [195, 45, 105, 255]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "429927c172c324e17eeb47b1817b5c3c53c065c0f7bce0002bbfbc6e9eb0f434"
+}
