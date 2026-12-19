@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIView/compile_UIView_translatesAutoresizingMaskIntoConstraints",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b00d99d2b9007c4dd8138af2ff7a28060d2dbcb77a873224563984a3a5aca2b6"
+}

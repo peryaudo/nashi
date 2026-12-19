@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIView/compile_UIView_conforms_CALayerDelegate",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "49c623f90f6431be3426f3f9ae5964c0930ec8aaf76c4e72d5332ca5f69532d8"
+}

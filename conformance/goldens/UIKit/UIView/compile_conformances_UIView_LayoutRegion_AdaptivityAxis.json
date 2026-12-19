@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIView/compile_conformances_UIView_LayoutRegion_AdaptivityAxis",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "54f5e438668860261c80c959343ba92800082907f122338a40d163655eb70659"
+}

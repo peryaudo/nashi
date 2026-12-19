@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIView/compile_UIView_appliedContentSizeCategoryLimitsDescription",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "48d9d12cd62fae58011ee7885f01948bb939b70139094228d4a74b85147a1d38"
+}

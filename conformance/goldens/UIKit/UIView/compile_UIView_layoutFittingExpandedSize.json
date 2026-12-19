@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIView/compile_UIView_layoutFittingExpandedSize",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d707a93d8eac75b7f7925349620744638eccfbb1895e8e6f1b3c7389cf5afd9b"
+}

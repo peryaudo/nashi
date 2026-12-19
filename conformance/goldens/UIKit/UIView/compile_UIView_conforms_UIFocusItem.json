@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIView/compile_UIView_conforms_UIFocusItem",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a0996685b0c952fb37f7b118b94854f377467b12d99c46324459d223f7e4f9d1"
+}

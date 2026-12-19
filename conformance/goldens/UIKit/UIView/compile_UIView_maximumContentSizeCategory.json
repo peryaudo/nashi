@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIView/compile_UIView_maximumContentSizeCategory",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "dd6d74df35060455579f20ef9d16fc4c8cb513c2ccbc1d5ca33b5dd0d663c921"
+}

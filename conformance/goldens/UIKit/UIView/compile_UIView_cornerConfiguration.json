@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIView/compile_UIView_cornerConfiguration",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8e15f85036536cb834a5c5b8323e9e0f56959d426415f2d111cd3e221f988594"
+}

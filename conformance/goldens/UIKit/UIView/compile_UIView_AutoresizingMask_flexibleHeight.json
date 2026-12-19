@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIView/compile_UIView_AutoresizingMask_flexibleHeight",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "252e67807bf54ffc49d6dc81af4660f15b29ec91a4daf9981f6d5b53ad92fbc7"
+}

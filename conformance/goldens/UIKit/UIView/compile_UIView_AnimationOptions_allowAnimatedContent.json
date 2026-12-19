@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIView/compile_UIView_AnimationOptions_allowAnimatedContent",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1d4121c70a922710fb15f316e0c58dd04fa4d5fb41877f298f7fcae432f4d2bc"
+}

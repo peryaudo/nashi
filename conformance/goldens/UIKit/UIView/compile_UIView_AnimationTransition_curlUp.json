@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIView/compile_UIView_AnimationTransition_curlUp",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "eb5ddec417520d17ca7742ba7afd32ae351bfc2736a056fd68d59dd652a7c993"
+}

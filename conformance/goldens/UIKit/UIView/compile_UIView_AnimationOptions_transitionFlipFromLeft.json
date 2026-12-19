@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIView/compile_UIView_AnimationOptions_transitionFlipFromLeft",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "440c2f80104a6ae6abd074f43fb71685a029a342c08e68bf8532d43096d43bd3"
+}

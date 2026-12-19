@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIView/compile_UIView_AnimationOptions_overrideInheritedOptions",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a5eaf86bd83ac5ddc0add0cd25e96295c93d612c0c87794bf885a09568712369"
+}

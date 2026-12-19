@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIView/compile_UIView_isMultipleTouchEnabled",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "802597b2de11172f314d66db8e6e5b29ef36db593e36c87c03e0f3db39aa6fda"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIView/compile_UIView_centerXAnchor",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4f0cc737955400667fe48b9d2eb0f0fcc2c087e75803a7e6f40dade0e4d33065"
+}

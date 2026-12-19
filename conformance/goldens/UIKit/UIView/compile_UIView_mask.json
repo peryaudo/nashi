@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIView/compile_UIView_mask",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "483f2daf5167e43fc0bf4dc6cbbb7068128816f6176f67beb2a52bf877fc2b3a"
+}

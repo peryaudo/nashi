@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIView/compile_conformances_UIView_AnimationTransition",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cc0d73649418fd50c74075f41d748f71c7e8d25484fbace0886aa576971959d9"
+}

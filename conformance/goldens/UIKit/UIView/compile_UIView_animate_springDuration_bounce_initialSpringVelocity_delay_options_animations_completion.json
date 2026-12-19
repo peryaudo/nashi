@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIView/compile_UIView_animate_springDuration_bounce_initialSpringVelocity_delay_options_animations_completion",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c182b074a5fd1cfe426b5bb60c84d294abaafe1fd4c220a51ddeb46b5c256db4"
+}

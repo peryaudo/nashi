@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIView/compile_UIView_conforms_UIPasteConfigurationSupporting",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2885206848b4682039785475667531a5fe75c694eefcbaec41df939d2c2a627f"
+}

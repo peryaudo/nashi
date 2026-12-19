@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIView/compile_UIView_anchorPoint",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "960409f4d593031f38a83697f4d81d78305e712e13c1322fbb9091decc97cdc5"
+}

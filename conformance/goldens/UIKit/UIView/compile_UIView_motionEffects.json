@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIView/compile_UIView_motionEffects",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "989400dd088138b1c5c06162e985782438698d1f66b850e6b715b18006f2938f"
+}

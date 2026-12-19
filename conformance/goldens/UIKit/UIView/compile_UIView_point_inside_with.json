@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIView/compile_UIView_point_inside_with",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e74e97c75001739baa85420fb924e69c079f18f0e26b51eab510ef4039a56469"
+}

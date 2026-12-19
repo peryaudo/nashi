@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIView/compile_UIView_contentCompressionResistancePriority_for",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7d7878828956ac79fa2a4a5cfc6ab675d538acd81cd6500d1764f88eef917c2f"
+}

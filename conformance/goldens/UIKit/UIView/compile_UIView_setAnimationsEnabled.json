@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIView/compile_UIView_setAnimationsEnabled",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a9c755ac419f49ecebdc87285002869647b6036068e1209c531820d9356bded7"
+}

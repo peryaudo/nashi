@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIView/compile_UIView_SystemAnimation_delete",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0bd60f7f27f0f547531b0600c6d12ca6a40f35254d40e50a9a1bb8d412580b96"
+}

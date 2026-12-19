@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIView/compile_UIView_layoutMarginsDidChange",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5266e16b50c43c3e6076e71ab555c71f413f6907268808c3e411c3e985df2b0b"
+}

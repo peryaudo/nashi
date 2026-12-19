@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIView/compile_UIView_conforms_UIAccessibilityIdentification",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b74772201dd61eee3bb6e3e2d1067ba280004a8e515719374c62499e3ef80b5c"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIView/compile_conformances_UIView_Invalidations_IntrinsicContentSize",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "29d90ba288810292b618ee47ef6e2599a09b1c6bc3bdc8bbd386990d041a6241"
+}

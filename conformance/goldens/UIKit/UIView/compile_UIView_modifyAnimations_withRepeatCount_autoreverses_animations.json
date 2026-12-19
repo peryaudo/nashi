@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIView/compile_UIView_modifyAnimations_withRepeatCount_autoreverses_animations",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "700742c28744304988dfeb80d6fea336382141ec085a02a9e73566b765a2dce7"
+}

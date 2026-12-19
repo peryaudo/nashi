@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIView/compile_UIView_ContentMode_scaleToFill",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9af6e8a450ea0c7324b02f9743fe0db5f1574edfe60ff91aec67257842d3885d"
+}

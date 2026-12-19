@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIView/compile_UIView_rightAnchor",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a186a51e48c4a913372737575f2f62d2fe9019084ace32613feb9a3563f2b0ad"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIView/compile_UIView_isExclusiveTouch",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "adb54498e54a1d72f699307c51cc35ec807eea4b128bfcc51f0fd271ec40fdb7"
+}

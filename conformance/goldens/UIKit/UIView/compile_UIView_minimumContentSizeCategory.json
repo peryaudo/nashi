@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIView/compile_UIView_minimumContentSizeCategory",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1053d7a8ad948e4935dc38901093794b8021e15883211188eba590cd9db4b806"
+}

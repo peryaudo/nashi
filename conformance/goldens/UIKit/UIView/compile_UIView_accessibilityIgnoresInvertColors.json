@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIView/compile_UIView_accessibilityIgnoresInvertColors",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3ddc67e486e0d827a5016cf36de9b27bc3a56250b941e6f38883237a74b254e0"
+}

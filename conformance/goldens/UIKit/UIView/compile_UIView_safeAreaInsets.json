@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIView/compile_UIView_safeAreaInsets",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "90c4f0585236cae0708f9653ddc71cfa6cfc452db217e25635d47682d089f92e"
+}

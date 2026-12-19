@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIView/compile_UIView_KeyframeAnimationOptions_overrideInheritedOptions",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3923c179ecdea6e65ae20dec576a09840b1d296f1af5854f25f5e7cd61cca05e"
+}

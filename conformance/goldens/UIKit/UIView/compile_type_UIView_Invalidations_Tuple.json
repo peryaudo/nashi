@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIView/compile_type_UIView_Invalidations_Tuple",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a4667207fc731027787787bca4ca4b7ebf3ccb6a7a4789e9d9be1a95da1eb405"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIView/compile_UIView_keyboardLayoutGuide",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "252117c267cdd4a4b1a24059299b428dd065a649c982d7a67a910014c73a4bc8"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIView/compile_UIView_conforms_UICoordinateSpace",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8b99fa71a974e2cc1449e2fd5fc71dc1d6136aae687bb5b08a50cfa1c81ec834"
+}

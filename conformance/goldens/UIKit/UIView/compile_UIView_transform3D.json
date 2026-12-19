@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIView/compile_UIView_transform3D",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fff1cffa215c04fead84aae64710d36f7a3d01ab41690b46eb8702128401b058"
+}

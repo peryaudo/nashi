@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIView/compile_UIView_Invalidating_init_wrappedValue_4",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "212ea98530fe2af2dfa072cbc528a19047e82f8f748a53846d6f7d93f1ed59c6"
+}

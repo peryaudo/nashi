@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIView/compile_UIView_preservesSuperviewLayoutMargins",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "823dade77403c19250b589568efe3ce221fe68f236dd85e39a630ea23b81d2e4"
+}

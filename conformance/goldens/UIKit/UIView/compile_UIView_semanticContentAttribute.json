@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIView/compile_UIView_semanticContentAttribute",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e61b7be01a884bb4cbf057d4e132d7a45d8d808dfe332e495c5de1d1244366e7"
+}

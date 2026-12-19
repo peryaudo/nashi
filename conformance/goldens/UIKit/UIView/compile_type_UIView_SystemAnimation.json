@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIView/compile_type_UIView_SystemAnimation",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3ad83a9edaf0ee710ca75d2169adbc752920cf8b5984f55cb5394ede54a9abcf"
+}

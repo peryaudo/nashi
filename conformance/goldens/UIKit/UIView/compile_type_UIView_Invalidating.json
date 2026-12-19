@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIView/compile_type_UIView_Invalidating",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "45b3b6d18328a7869aece6049ff9312ff3af99b51432b9b7d2d27de711d9e2e7"
+}

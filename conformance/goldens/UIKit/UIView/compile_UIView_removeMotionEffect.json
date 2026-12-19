@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIView/compile_UIView_removeMotionEffect",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "23767090e8c6a030b5b1ad8379da5756bb166bc06dbffdc326880a1c6a0e3793"
+}

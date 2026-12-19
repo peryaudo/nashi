@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIView/compile_UIView_isOpaque",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "888cb2d16f284213382a7c38cb1b77d75bfdd038fe125e38e152ea05f6b4f541"
+}

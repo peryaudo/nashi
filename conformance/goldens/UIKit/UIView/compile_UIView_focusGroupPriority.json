@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIView/compile_UIView_focusGroupPriority",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ffcf5522c518a8f9e3b6bb8c812d0242b3a8f4f64e48a45c9a7ae4dbcc937b9a"
+}

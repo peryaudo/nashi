@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIView/compile_UIView_ContentMode_scaleAspectFit",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "81d191e7b5faabe0ea05dc83762a768c595e7cb7fd25d102eb54423d4ae040a5"
+}

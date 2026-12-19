@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIView/compile_UIView_readableContentGuide",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "43e59639799b81b37f409b7f4861b8e39517885570bf2e1a3bde40a95d2dcd86"
+}

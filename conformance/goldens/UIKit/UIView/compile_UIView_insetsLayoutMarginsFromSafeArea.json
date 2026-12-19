@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIView/compile_UIView_insetsLayoutMarginsFromSafeArea",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ad72729a77babd7a93523c3033f1fa736a3b10731712d033e9ba22e51e086385"
+}

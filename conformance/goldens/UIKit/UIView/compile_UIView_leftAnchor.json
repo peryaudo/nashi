@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIView/compile_UIView_leftAnchor",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1b3f2bf4637aed6f9616b67ee3992b38fac5837d5120a25857df498453496650"
+}

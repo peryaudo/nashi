@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIView/compile_UIView_layoutFittingCompressedSize",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a697a5ce01f533e988f13352b7d185e427b69f8430510fef199e58ecf7f4065f"
+}

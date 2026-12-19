@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIView/compile_UIView_leadingAnchor",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e1bb9e4489c252c507f7215952404197164646e245257956c6e0b93f38e87067"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIView/compile_UIView_exerciseAmbiguityInLayout",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d9b924caff008d87fc9e1623a46297d5ac0a3cec0803a65ca5ff94e0db02815f"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIView/compile_UIView_KeyframeAnimationOptions_repeat",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6954b7f31a5c608953d1376e273d874a8c28fc8261b610f0c602024289359dc3"
+}

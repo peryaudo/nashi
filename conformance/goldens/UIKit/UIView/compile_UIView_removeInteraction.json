@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIView/compile_UIView_removeInteraction",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2f985d6b035e2983ce4ffb0501db7417b23216e734387781966d155c12b914bf"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIView/compile_UIView_KeyframeAnimationOptions_calculationModeLinear",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bfbf7b605b515a7a79931a80e5da453f6d3a8174a36adaaa2bdabe1ecdbde818"
+}

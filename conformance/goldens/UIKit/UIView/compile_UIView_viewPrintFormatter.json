@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIView/compile_UIView_viewPrintFormatter",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8f77ef92771cf6b5a42694f1b0970a60bc9332bdb739f638a0a9755815b6b6c2"
+}

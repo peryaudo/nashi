@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIView/compile_UIView_contentScaleFactor",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "687fc5ebb2c9273efa335fba89072143e70b64f38c486211b6023b80b39bf513"
+}

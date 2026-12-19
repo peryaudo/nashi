@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIView/compile_UIView_sizeThatFits",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "aef7acd4bb6899dd4a7c0c7fe2f85b55c57595df5e980e05c06c7f5ee3aceeb2"
+}

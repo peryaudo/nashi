@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIView/compile_UIView_isUserInteractionEnabled",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "818c568ffe271172acaa7b172ce5565881789d39aac8bf92de80f387bcf512a0"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIView/compile_UIView_conforms_UITraitEnvironment",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "25295244a5ef5cf9aaa8e47c93d16d0714ef5886a154c4e2b097f0c99aac6f7c"
+}

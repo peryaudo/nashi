@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIView/compile_UIView_setNeedsDisplay_rect",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1b896db58160f19853fae7780b40072eb0abc0e1035abddc92e0c79b5a2c7d71"
+}

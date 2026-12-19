@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIView/compile_UIView_addGestureRecognizer",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "54a2b7743e51674b2d78e1c3d4d1c702c40922c03a2cf0b57603bb2c8d1df651"
+}

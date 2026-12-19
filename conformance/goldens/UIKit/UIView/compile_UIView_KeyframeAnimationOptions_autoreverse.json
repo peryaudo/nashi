@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIView/compile_UIView_KeyframeAnimationOptions_autoreverse",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d154b557697001a900bb341e5952d861c88396fcc4945069be1878ba45ab2ddf"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIView/compile_UIView_layoutMargins",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f96ca51adfeba312c5cf65c86e6111cb3cb37497c53cc2d100fa908e3c22e5e2"
+}

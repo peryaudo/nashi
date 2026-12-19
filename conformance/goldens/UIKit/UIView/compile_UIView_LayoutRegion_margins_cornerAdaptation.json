@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIView/compile_UIView_LayoutRegion_margins_cornerAdaptation",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ac7f69980027a26bd75427d3e6228464438c30a591247b94cf20d8c5fd388845"
+}

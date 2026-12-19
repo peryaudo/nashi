@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIView/compile_UIView_scalesLargeContentImage",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8b36088615b49840ee67dc280c31b697b263f8cccb173c7d02db4eb221671b05"
+}

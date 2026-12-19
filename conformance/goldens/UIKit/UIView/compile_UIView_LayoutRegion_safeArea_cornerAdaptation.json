@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIView/compile_UIView_LayoutRegion_safeArea_cornerAdaptation",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "65f82b5a39559733175d10b0e7829d19ad9ddf1ee6dc0438570f38169f361477"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIView/compile_UIView_systemLayoutSizeFitting",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e464a18533d53d73a156a8cf81f0f1524d0261264bd1ed92bfe4a96dc308479c"
+}

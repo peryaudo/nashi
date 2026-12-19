@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIView/compile_UIView_effectiveUserInterfaceLayoutDirection",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "86003be2e20151035f7c22aeef6117ea1380cdc43a5793b4b1c29b68bb714e3f"
+}

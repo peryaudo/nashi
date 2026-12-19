@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIView/compile_UIView_hoverStyle",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "adfbf1d12f685402b3485329256fd1976e41f35bd20bcf6d5c50e8589ff55981"
+}

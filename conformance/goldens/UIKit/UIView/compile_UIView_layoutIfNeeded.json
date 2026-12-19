@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIView/compile_UIView_layoutIfNeeded",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9af95cb614ea06ec4dc58d036836f2c7d29a1f39e9cfb4a153b43a131f91d39a"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIView/compile_UIView_heightAnchor",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d6b1ac80e59d558a6c0c6a2f17a240b18dcf4e147dd09fe69a0a7630b2832c01"
+}

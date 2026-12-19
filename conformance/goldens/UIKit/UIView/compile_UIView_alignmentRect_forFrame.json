@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIView/compile_UIView_alignmentRect_forFrame",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8c30de736f015d04c5e258c8a4ab8e64999997396ce4aa0db8d294d883a86287"
+}

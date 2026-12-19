@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIView/compile_UIView_resizableSnapshotView_from_afterScreenUpdates_withCapInsets",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8aa1fd140a1cfb1cdd945a28e3cd9766de2cbdfdf5d580adb3857344bcfe395f"
+}

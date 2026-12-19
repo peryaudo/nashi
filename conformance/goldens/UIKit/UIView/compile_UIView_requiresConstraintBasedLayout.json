@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIView/compile_UIView_requiresConstraintBasedLayout",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b780e715da3d19f1625b1f4f573f354855d875b3415ad6ccbd36001b3e696ac3"
+}

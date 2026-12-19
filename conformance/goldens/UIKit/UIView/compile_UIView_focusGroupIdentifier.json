@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIView/compile_UIView_focusGroupIdentifier",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "db4366e257e55972eb1c101852fc4f0fb1ba230631c26adfabc14fd17474470f"
+}

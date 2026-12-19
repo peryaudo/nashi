@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIView/compile_UIView_gestureRecognizerShouldBegin",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "595e6e49c8814503b9fbd11657af864523dc9c6dbc42079a2c42399e99c0492d"
+}

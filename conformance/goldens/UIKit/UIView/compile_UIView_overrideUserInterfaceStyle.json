@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIView/compile_UIView_overrideUserInterfaceStyle",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6e5cba7944826b45ba0cf2cdb350f5acbc3e3f683b7ed10e552b207e0ab7e223"
+}

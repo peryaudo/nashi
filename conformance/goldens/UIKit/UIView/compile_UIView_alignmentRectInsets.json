@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIView/compile_UIView_alignmentRectInsets",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4bbd0facf5c49b655fff94bae390259e7bc645c3bb209506eeab70e88eedfd27"
+}

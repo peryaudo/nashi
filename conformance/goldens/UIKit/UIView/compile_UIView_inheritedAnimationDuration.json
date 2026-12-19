@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIView/compile_UIView_inheritedAnimationDuration",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5edc7b875d4937ae35c9e7ef76c3144393efdbe48899faec2058b239f626a85c"
+}

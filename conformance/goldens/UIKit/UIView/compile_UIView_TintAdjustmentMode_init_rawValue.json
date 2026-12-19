@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIView/compile_UIView_TintAdjustmentMode_init_rawValue",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "51beab7b7120df0fd017b91c2ea6b225637f7bf61616149c24f19c30ae663674"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIView/compile_UIView_firstBaselineAnchor",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "75defb1b2ef3dd5519697087a6de62682bbc1cf5d9f081d9de30edc8929ea04d"
+}

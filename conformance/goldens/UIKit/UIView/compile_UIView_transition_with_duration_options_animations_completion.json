@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIView/compile_UIView_transition_with_duration_options_animations_completion",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4208ae75b9baa147eae0880646f633a87dcac94f8cf3a2fa1731cfbc19e169f0"
+}

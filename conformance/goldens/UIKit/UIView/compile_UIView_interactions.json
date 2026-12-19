@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIView/compile_UIView_interactions",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "20cef3cca9253cb68628aab6cce805c01b34521dd35b29280ec0f403a6c083d1"
+}

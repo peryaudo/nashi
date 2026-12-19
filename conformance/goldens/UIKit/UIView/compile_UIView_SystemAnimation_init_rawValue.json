@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIView/compile_UIView_SystemAnimation_init_rawValue",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "39e8bbe280036c3591c849dce58be3a568140e3d191ddb35f3959b9c6466440d"
+}

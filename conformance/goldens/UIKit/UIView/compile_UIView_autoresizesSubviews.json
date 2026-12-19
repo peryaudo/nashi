@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIView/compile_UIView_autoresizesSubviews",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6551dac8d98a99be31eaea5b64d33ef1a1c72788b3358bec212dd25c638749bc"
+}

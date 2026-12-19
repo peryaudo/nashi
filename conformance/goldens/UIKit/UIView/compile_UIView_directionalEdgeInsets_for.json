@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIView/compile_UIView_directionalEdgeInsets_for",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6fd2e4e65712c6bef4d8170eaff4755f30f8eefe8e83155e20c06b2ed739faf5"
+}

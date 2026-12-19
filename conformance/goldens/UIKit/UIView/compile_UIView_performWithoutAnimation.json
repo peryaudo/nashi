@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIView/compile_UIView_performWithoutAnimation",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "844c1d88c3150c6b348f3830e5c3ea93ccdc1d54357febbb84de2b416a7c6f9a"
+}

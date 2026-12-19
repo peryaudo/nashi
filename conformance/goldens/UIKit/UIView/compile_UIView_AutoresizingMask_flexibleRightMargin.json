@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIView/compile_UIView_AutoresizingMask_flexibleRightMargin",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "97e7c4389d6b9b35f864c69e89b33146f4233a3a311e60076e5caf0096830e82"
+}

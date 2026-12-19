@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIView/compile_UIView_hasAmbiguousLayout",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4a3e40cf676b3e1ae3de08ceb8f4169f79f87e0263faf21dfe1228978ae24f97"
+}

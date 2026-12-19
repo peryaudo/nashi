@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIView/compile_UIView_contentMode",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a3b1104dc5b8aeb30654c83e1d72d85a56a29f571489d7bbb99a6ed0e3e2aee0"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIView/compile_UIView_safeAreaInsetsDidChange",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5f9a60279bb2712fa45a62c0a1f24a2d1b76d0943c77fce7a730739637355a33"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIView/compile_UIView_contentHuggingPriority_for",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d0c15d5d6ea0b23d22551863b5550976619f15c22eaea0884378556f8e93584b"
+}

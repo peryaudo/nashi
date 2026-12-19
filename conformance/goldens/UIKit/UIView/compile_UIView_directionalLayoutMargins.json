@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIView/compile_UIView_directionalLayoutMargins",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "01d3ffdb5df633d7cc814413f1f3c3d01c4850cd4e192729021e77854c8f29a7"
+}

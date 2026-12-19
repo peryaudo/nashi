@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIView/compile_UIView_safeAreaLayoutGuide",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "787e63d1caa8f4bfbfaea0b76f2c88d5b78c6ea869693b33957067fa70ef0c23"
+}

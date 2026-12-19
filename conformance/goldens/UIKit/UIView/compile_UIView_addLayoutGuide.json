@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIView/compile_UIView_addLayoutGuide",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "519ca1185bd8d36ccc7ec04084513f48b59757e7148baf47bc0068bdc6fa9811"
+}

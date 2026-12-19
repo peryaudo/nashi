@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIView/compile_UIView_AnimationOptions_transitionFlipFromTop",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "953aefa5278b6ad243bbf87251efd84f2eb6e4e64d376e2a9406bbcf9e25dfef"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIView/compile_UIView_focusEffect",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9767bcbcdc658ed78dd9e52b346d973f5e6dabc1bdad70c8d30ade19b97a5291"
+}

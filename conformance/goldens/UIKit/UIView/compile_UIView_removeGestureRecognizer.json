@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIView/compile_UIView_removeGestureRecognizer",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "64292df2c7057f5735de079ff50404c276964747028e7b91a46450de6f43425b"
+}

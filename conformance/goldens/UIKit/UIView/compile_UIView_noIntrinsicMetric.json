@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIView/compile_UIView_noIntrinsicMetric",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d55636081ae245bbf69cb986309c8f43b153b501cdab1608c2bdd9e979391b4b"
+}

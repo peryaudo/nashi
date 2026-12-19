@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIView/compile_UIView_TintAdjustmentMode_automatic",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a6bb070aeb17ada07ce26bf512cad57e0111145d310d5ac3e9b757be315a8360"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIView/compile_UIView_snapshotView_afterScreenUpdates",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d0710c974f78ced111b01e412091ddcad464545e42540ef9afa45d9047ffb677"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIView/compile_UIView_widthAnchor",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "233c59220ba26ba181c105c1eb04c31602c79a457d393ec6549e4d54066c9148"
+}

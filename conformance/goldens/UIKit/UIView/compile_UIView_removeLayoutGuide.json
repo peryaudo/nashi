@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIView/compile_UIView_removeLayoutGuide",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "139c82423942e00933da2fcd815b1e8bd2fe8de82937d320923fdd6112ab0900"
+}

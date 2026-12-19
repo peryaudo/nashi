@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIView/compile_UIView_setNeedsDisplay",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f5f559d454d42b498362ac1b0aa7582385e7ead4ecea314b465e1d7d5e1b67f2"
+}

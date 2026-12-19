@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIView/compile_UIView_updatePropertiesIfNeeded",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "18e00246d10971959d10943fb8a7c3d473174ae3e11e9746e9dd904a1bc1820f"
+}

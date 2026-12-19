@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIView/compile_UIView_LayoutRegion_readableContent_cornerAdaptation",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bf651c20168123d0938cc259787958b98d10b9eaf7f957887e8d0f0202d9df69"
+}

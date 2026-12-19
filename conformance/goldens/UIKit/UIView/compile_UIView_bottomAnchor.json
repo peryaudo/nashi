@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIView/compile_UIView_bottomAnchor",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "874e98fe41ae70b14ad790880a5d97e555115379f7a2c1563e2eaecf2820c8c1"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIView/compile_UIView_largeContentTitle",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bca2bacc785c9d7313d491cdd9aee4f2c0e0e21753d506e33b747ee9a350272a"
+}

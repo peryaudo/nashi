@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIView/compile_UIView_canBecomeFocused",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2c11c4d5a361f07f38172d2f51a172522ec25756d946438ef5c8aee5ea052d76"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIView/compile_UIView_clearsContextBeforeDrawing",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "367249b67ebe14e9d8055b911d0526d76a8087680efda90f1bada99f1ea463e2"
+}

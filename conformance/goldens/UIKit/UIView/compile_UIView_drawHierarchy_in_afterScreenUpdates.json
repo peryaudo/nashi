@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIView/compile_UIView_drawHierarchy_in_afterScreenUpdates",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0bacc81e52ee288e8cb99b50283c1f3b38fbdb1714275e9746e081503a47c55c"
+}

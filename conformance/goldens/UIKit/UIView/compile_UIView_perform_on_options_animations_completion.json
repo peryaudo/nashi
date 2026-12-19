@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIView/compile_UIView_perform_on_options_animations_completion",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b368ef6906943c250ffa746d483f01e0de73333bf2b1de5338e129f972a3c760"
+}

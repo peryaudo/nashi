@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIView/compile_UIView_AnimationOptions_preferredFramesPerSecond30",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "aafcd02c0b015d5e204be7d5bac769cc61e53091bdfee7a24320193bd5aa7c20"
+}

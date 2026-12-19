@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIView/compile_conformances_UIView_KeyframeAnimationOptions",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fc3506c147c95ca4f08dba8944ed2bc10d81ff8827cfe7b3a234a88a5c54fc0a"
+}

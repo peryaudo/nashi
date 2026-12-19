@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIView/compile_UIView_autoresizingMask",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "54bdb1f8291da7a8e988479823e73ecac3099077a9bd1003013bc0768347dffd"
+}

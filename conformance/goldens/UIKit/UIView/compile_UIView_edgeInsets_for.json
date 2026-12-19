@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIView/compile_UIView_edgeInsets_for",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d51363f054ec8aed6734df43fb4f94b6125cc907cf3f03be84c80b58781ef277"
+}

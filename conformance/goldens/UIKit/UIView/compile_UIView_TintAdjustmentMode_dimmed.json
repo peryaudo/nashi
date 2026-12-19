@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIView/compile_UIView_TintAdjustmentMode_dimmed",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fccaa8fb41377c81ffe0a5cf85ac372ff8e4baa085193e460c03e73c56cc084d"
+}

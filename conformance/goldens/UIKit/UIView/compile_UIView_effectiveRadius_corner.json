@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIView/compile_UIView_effectiveRadius_corner",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0b59b21113fa26a2279b9a3def10957af0369f95d8395fbb9b6ee93dfc1f8b0b"
+}

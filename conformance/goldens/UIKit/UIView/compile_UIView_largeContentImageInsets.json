@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIView/compile_UIView_largeContentImageInsets",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "629214e7c1d9797bde8d495491e039cdb3f1d43fe92456a6f8203b2e022b7940"
+}

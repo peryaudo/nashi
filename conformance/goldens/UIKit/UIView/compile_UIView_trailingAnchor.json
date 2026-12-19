@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIView/compile_UIView_trailingAnchor",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c02bb27d89e85741be8cc6a5e045de047ef904378acac72006736bda4e17f020"
+}
