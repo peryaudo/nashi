@@ -2,6 +2,9 @@
 #import <Foundation/Foundation.h>
 #import <objc/runtime.h>
 #include <stdlib.h>
+#include <fcntl.h>
+#include <stdio.h>
+#include <unistd.h>
 
 static Class nashiFixtureProtocolClass(void) {
     Class type = NSClassFromString(@"NashiFixtureProtocol");
@@ -41,6 +44,17 @@ static void interceptSessionCreation(void) {
 }
 
 __attribute__((constructor)) static void installScenario(void) {
+    const char *exchange = getenv("NASHI_SCENARIO_EXCHANGE");
+    if (exchange) {
+        NSString *path = [@(exchange) stringByAppendingPathComponent:@"app-stderr.txt"];
+        int fd = open(path.fileSystemRepresentation, O_WRONLY | O_CREAT | O_APPEND, 0600);
+        if (fd < 0) {
+            perror("Opening scenario standard error file");
+        } else {
+            if (dup2(fd, STDERR_FILENO) < 0) perror("Redirecting scenario standard error");
+            if (fd != STDERR_FILENO && close(fd) < 0) perror("Closing scenario standard error file");
+        }
+    }
     // This process is the application under UI control, not the unit test host.
     if (unsetenv("XCTestConfigurationFilePath") != 0) abort();
     for (NSString *name in @[@"defaultSessionConfiguration", @"ephemeralSessionConfiguration"]) {

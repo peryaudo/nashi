@@ -370,8 +370,8 @@ Fixture interception is installed before app startup by supplying a URLProtocol
 to default and ephemeral URLSession configurations and at URLSession creation.
 The UI-controlled app process clears the unit-test-host environment marker so that
 apps with a unit-test-only entry point can launch normally. The registered protocol
-claims all HTTP and HTTPS requests and terminates the run for an unmatched
-request. This path is intended for apps using these URLSession configurations;
+claims all HTTP and HTTPS requests, answers an unmatched request with a URL
+loading error, and records its method and URL in the exchange directory. This path is intended for apps using these URLSession configurations;
 background sessions, raw sockets and WebKit networking require separate
 interception before a scenario using them can run with the same guarantee.
 The pinned Countries app uses a default URLSession configuration in
@@ -379,9 +379,13 @@ AppEnvironment.swift and shares that session across its web repositories.
 
 A successful result contains `result: 1`, `ok: true`, `exit: 0`,
 the ProbeKit `schema`, `scenario_sha256`, `oracle_env_sha256`, and
-`steps: [{"id": "...", "tree": {...}}, ...]`, in scenario order. The daemon
+`steps: [{"id": "...", "tree": {...}}, ...]`, in scenario order, and
+`unmatched_requests`, an array of objects with `method` and `url`. The daemon
 checks the digests, step sequence and snapshot nodes. Failures have
-`ok: false`, an exit status from the app-tree table and a diagnostic.
+`ok: false`, an exit status from the app-tree table and a diagnostic. For a failed
+scenario step the diagnostic starts with the XCUITest app state, unmatched
+requests, app standard error and newly created app or test crash reports,
+followed by Xcode's diagnostic.
 No probe goldens are written. The landing judge runs
 `python3 harness/tests/test_oracle_app_scenario.py --live`; the ordinary
 test mode checks the fixture and scenario format without a Mac.

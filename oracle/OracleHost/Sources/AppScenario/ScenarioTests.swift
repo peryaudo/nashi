@@ -34,7 +34,7 @@ final class ScenarioTests: XCTestCase {
 
     @MainActor
     func testScenario() throws {
-        continueAfterFailure = false
+        continueAfterFailure = true
         let directory = URL(fileURLWithPath: try XCTUnwrap(ProcessInfo.processInfo.environment["NASHI_SCENARIO_EXCHANGE"]))
         let manifest = try JSONDecoder().decode(Manifest.self,
             from: Data(contentsOf: directory.appendingPathComponent("scenario.json")))
@@ -45,21 +45,35 @@ final class ScenarioTests: XCTestCase {
         app.launchEnvironment["TZ"] = try XCTUnwrap(ProcessInfo.processInfo.environment["NASHI_SCENARIO_TZ"])
         app.launchArguments = ["-AppleLocale", locale, "-AppleLanguages", "(\(language))"]
         for (index, step) in manifest.steps.enumerated() {
+            func captureState() throws {
+                try Data("\(step.id): \(app.state) (\(app.state.rawValue))\n".utf8).write(
+                    to: directory.appendingPathComponent("app-state.txt"), options: .atomic)
+            }
+            try captureState()
             switch step.action {
             case "launch":
                 app.launch()
             case "tap", "type":
                 let target = element(try XCTUnwrap(step.element), in: app)
-                XCTAssertTrue(target.waitForExistence(timeout: 20), "\(step.id): \(app.debugDescription)")
+                guard target.waitForExistence(timeout: 20) else {
+                    try captureState()
+                    XCTFail("\(step.id): \(app.debugDescription)")
+                    return
+                }
                 target.tap()
                 if step.action == "type" {
                     target.typeText(try XCTUnwrap(step.text))
                 }
             default:
                 XCTFail("Unknown action \(step.action)")
+                return
             }
-            XCTAssertTrue(element(step.wait, in: app).waitForExistence(timeout: 20),
-                          "\(step.id): \(app.debugDescription)")
+            try captureState()
+            guard element(step.wait, in: app).waitForExistence(timeout: 20) else {
+                try captureState()
+                XCTFail("\(step.id): \(app.debugDescription)")
+                return
+            }
             // Let UI animations settle before requesting the in-process UIKit snapshot.
             Thread.sleep(forTimeInterval: 1)
             try Data().write(to: directory.appendingPathComponent("request-\(index)"), options: .atomic)
@@ -68,8 +82,11 @@ final class ScenarioTests: XCTestCase {
             while !FileManager.default.fileExists(atPath: tree.path), Date() < deadline {
                 Thread.sleep(forTimeInterval: 0.05)
             }
-            XCTAssertTrue(FileManager.default.fileExists(atPath: tree.path), step.id)
-            XCTAssertEqual(app.state, .runningForeground, step.id)
+            try captureState()
+            guard FileManager.default.fileExists(atPath: tree.path), app.state == .runningForeground else {
+                XCTFail("\(step.id): missing snapshot or app is no longer foreground")
+                return
+            }
         }
         app.terminate()
     }

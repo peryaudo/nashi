@@ -36,12 +36,19 @@ final class FixtureProtocol: URLProtocol {
                   let index = manifest.fixtures.firstIndex(where: {
                       $0.url == url.absoluteString && $0.method == request.httpMethod
                   }) else {
-                fatalError("Unmatched scenario request: \(request.httpMethod ?? "") \(request.url?.absoluteString ?? "")")
+                let unmatched = ["method": request.httpMethod ?? "", "url": request.url?.absoluteString ?? ""]
+                guard let exchange = ProcessInfo.processInfo.environment["NASHI_SCENARIO_EXCHANGE"] else {
+                    throw URLError(.resourceUnavailable)
+                }
+                let path = URL(fileURLWithPath: exchange).appendingPathComponent("unmatched-\(UUID().uuidString).json")
+                try JSONEncoder().encode(unmatched).write(to: path, options: .atomic)
+                client?.urlProtocol(self, didFailWithError: URLError(.resourceUnavailable))
+                return
             }
             let fixture = manifest.fixtures[index]
             let body = try Data(contentsOf: root.appendingPathComponent(fixture.file))
             guard let exchange = ProcessInfo.processInfo.environment["NASHI_SCENARIO_EXCHANGE"] else {
-                fatalError("Missing scenario exchange directory")
+                throw URLError(.resourceUnavailable)
             }
             try Data().write(to: URL(fileURLWithPath: exchange).appendingPathComponent("served-\(index)"), options: .atomic)
             let response = HTTPURLResponse(url: url, statusCode: 200, httpVersion: "HTTP/1.1",
@@ -50,7 +57,8 @@ final class FixtureProtocol: URLProtocol {
             client?.urlProtocol(self, didLoad: body)
             client?.urlProtocolDidFinishLoading(self)
         } catch {
-            fatalError("Scenario fixture could not be read: \(error)")
+            FileHandle.standardError.write(Data("Scenario fixture could not be read: \(error)\n".utf8))
+            client?.urlProtocol(self, didFailWithError: error)
         }
     }
 

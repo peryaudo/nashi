@@ -155,6 +155,69 @@ def project_for(project, target_name, instrumentation, kit, exchange, pin):
     ET.ElementTree(scheme).write(schemes / "NashiScenario.xcscheme", encoding="utf-8", xml_declaration=True)
 
 
+def unmatched_requests(exchange):
+    requests = []
+    for path in sorted(exchange.glob("unmatched-*.json")):
+        value = run.strict_json(run.read_regular(str(path), "unmatched request"), "unmatched request")
+        if (not isinstance(value, dict) or set(value) != {"method", "url"}
+                or not all(isinstance(item, str) for item in value.values())):
+            raise ValueError("invalid unmatched request: " + path.name)
+        requests.append(value)
+    return requests
+
+
+def diagnostic_file(path):
+    if not path.exists() and not path.is_symlink():
+        return "(not recorded)"
+    return run.read_regular(str(path), path.name).decode("utf-8", "replace")
+
+
+def crash_paths(target):
+    directory = Path.home() / "Library/Logs/DiagnosticReports"
+    return set(directory.glob(target + "-*.ips")) | set(directory.glob("NashiScenario-Runner-*.ips"))
+
+
+def crash_diagnostics(paths, target):
+    reports = []
+    for path in sorted(paths):
+        try:
+            data = run.read_regular(str(path), "crash report").decode("utf-8")
+            # An IPS report has a single-line metadata object before its JSON body.
+            _, _, body = data.partition("\n")
+            report = run.strict_json(body.encode(), "crash report")
+            exception = report["exception"]
+            termination = report["termination"]
+            frames = []
+            for thread in report["threads"]:
+                for frame in thread.get("frames", []):
+                    image_index = frame["imageIndex"]
+                    if type(image_index) is not int or image_index < 0:
+                        raise ValueError("invalid crash frame image index")
+                    image = report["usedImages"][image_index]
+                    if image.get("name") in {target, target + ".debug.dylib", "NashiScenario", "NashiScenario.debug.dylib"}:
+                        frames.append({"image": image["name"], "symbol": frame.get("symbol"),
+                                       "imageOffset": frame.get("imageOffset")})
+            reports.append({"signal": exception.get("signal"), "exceptionType": exception.get("type"),
+                            "termination": termination, "frames": frames})
+        except (ValueError, KeyError, TypeError, IndexError, UnicodeError) as error:
+            reports.append({"report": path.name, "error": str(error)})
+    return reports
+
+
+def failure_diagnostics(exchange, crashes, target, message):
+    def diagnostic(read):
+        try:
+            return read()
+        except ValueError as error:
+            return "(could not read diagnostic: " + str(error) + ")"
+    state = diagnostic(lambda: diagnostic_file(exchange / "app-state.txt"))
+    unmatched = diagnostic(lambda: unmatched_requests(exchange))
+    stderr = diagnostic(lambda: diagnostic_file(exchange / "app-stderr.txt"))
+    return ("App state: " + state + "\nUnmatched requests: " + json.dumps(unmatched)
+            + "\nApp standard error:\n" + stderr + "\nCrash reports: "
+            + json.dumps(crash_diagnostics(crashes, target)) + "\n" + message)
+
+
 def execute(root, work, app_name, pin):
     directory = root / "apps" / app_name
     doc, data = manifest(directory)
@@ -181,6 +244,7 @@ def execute(root, work, app_name, pin):
     import app_tree
     app_tree.BUNDLE_ID = "dev.nashi.OracleScenario"
     app_tree.uninstall_if_present(udid)
+    existing_crashes = crash_paths(doc["target"])
     try:
         command(["xcodebuild", "-project", project, "-scheme", "NashiScenario", "-destination",
                  "platform=iOS Simulator,id=" + udid, "-derivedDataPath", work / "derived",
@@ -197,11 +261,14 @@ def execute(root, work, app_name, pin):
                     or tree["records"][0].get("kind") != "snapshot" or tree["records"][0].get("key") != "tree"):
                 raise ValueError("invalid step snapshot for " + step["id"])
             snapshots.append({"id": step["id"], "tree": tree["records"][0]["value"]})
-        return snapshots, run.sha256(data)
-    except run.Stop as error:
+        return snapshots, run.sha256(data), unmatched_requests(exchange)
+    except (run.Stop, ValueError) as error:
         served = [fixture["url"] for index, fixture in enumerate(doc["fixtures"])
                   if (exchange / ("served-%d" % index)).is_file()]
-        raise run.Stop(error.status, error.message + "\nServed fixtures: " + json.dumps(served)) from error
+        message = error.message if isinstance(error, run.Stop) else str(error)
+        diagnostic = failure_diagnostics(exchange, crash_paths(doc["target"]) - existing_crashes,
+                                         doc["target"], message + "\nServed fixtures: " + json.dumps(served))
+        raise run.Stop(error.status if isinstance(error, run.Stop) else run.EXIT_FAILED, diagnostic) from error
     finally:
         app_tree.uninstall_if_present(udid)
 
@@ -221,9 +288,9 @@ def main(argv):
         differences = run.environment_differences(str(root), pin)
         if differences:
             raise run.Stop(run.EXIT_ENVIRONMENT, "\n".join(differences))
-        steps, scenario_digest = execute(root, work, args.app, pin)
+        steps, scenario_digest, unmatched = execute(root, work, args.app, pin)
         result.update(ok=True, exit=0, schema=run.RESULT_SCHEMA, oracle_env_sha256=digest,
-                      scenario_sha256=scenario_digest, steps=steps)
+                      scenario_sha256=scenario_digest, steps=steps, unmatched_requests=unmatched)
     except run.Stop as error:
         result.update(exit=error.status, error=error.message)
     except Exception as error:

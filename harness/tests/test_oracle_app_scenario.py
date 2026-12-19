@@ -55,6 +55,38 @@ class ScenarioTests(unittest.TestCase):
                 app_scenario.manifest(directory)
 
 
+    def test_failure_diagnostic_preserves_app_evidence_and_filters_frames(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            exchange = Path(tmp)
+            (exchange / "app-state.txt").write_text("country: notRunning (1)\n")
+            (exchange / "app-stderr.txt").write_text("app error\n")
+            request = {"method": "GET", "url": "https://example.invalid/unmatched"}
+            (exchange / "unmatched-a.json").write_text(json.dumps(request))
+            crash = exchange / "Example-crash.ips"
+            crash.write_text("{}\n" + json.dumps({
+                "exception": {"signal": "SIGABRT", "type": "EXC_CRASH"},
+                "termination": {"namespace": "SIGNAL", "code": 6},
+                "usedImages": [{"name": "Example.debug.dylib"}, {"name": "UIKit"},
+                               {"name": "NashiScenario"}],
+                "threads": [{"frames": [{"imageIndex": 0, "symbol": "appFunction"},
+                                        {"imageIndex": 1, "symbol": "frameworkFunction"},
+                                        {"imageIndex": 2, "symbol": "testFunction"}]}],
+            }))
+            diagnostic = app_scenario.failure_diagnostics(exchange, {crash}, "Example", "[...]\nXcode output")
+            head, sep, tail = diagnostic.partition("[...]\n")
+            self.assertEqual((sep, tail), ("[...]\n", "Xcode output"))
+            self.assertTrue(head.startswith("App state: country: notRunning (1)\n"))
+            self.assertIn("Unmatched requests: " + json.dumps([request]), head)
+            self.assertIn("App standard error:\napp error\n", head)
+            report = json.loads(head.split("Crash reports: ", 1)[1])
+            self.assertEqual(report, [{"signal": "SIGABRT", "exceptionType": "EXC_CRASH",
+                                       "termination": {"namespace": "SIGNAL", "code": 6}, "frames": [
+                                           {"image": "Example.debug.dylib", "symbol": "appFunction", "imageOffset": None},
+                                           {"image": "NashiScenario", "symbol": "testFunction", "imageOffset": None}]}])
+            (exchange / "unmatched-a.json").write_text('{}')
+            with self.assertRaises(ValueError):
+                app_scenario.unmatched_requests(exchange)
+
     def test_build_uses_probe_kit_deployment_and_work_directory_caches(self):
         pin = {"runtime": {"version": "26.2"}, "locale": "en_US", "timezone": "UTC"}
         project = {
@@ -122,7 +154,8 @@ class ScenarioTests(unittest.TestCase):
                     patch.object(app_scenario.run, "prepare_simulator", return_value="device"), \
                     patch.object(app_tree, "BUNDLE_ID"), \
                     patch.object(app_tree, "uninstall_if_present"):
-                steps, _ = app_scenario.execute(root, work, "example", pin)
+                steps, _, unmatched = app_scenario.execute(root, work, "example", pin)
+            self.assertEqual(unmatched, [])
             self.assertEqual(steps, [{"id": "launch", "tree": {}}])
             self.assertEqual([argv[0] for argv in commands], ["plutil", "xcodebuild"])
             self.assertEqual(swiftc.call_args.args[0], pin)
@@ -143,6 +176,7 @@ def live():
     test = unittest.TestCase()
     test.assertIs(result["ok"], True)
     test.assertEqual(result["schema"], 1)
+    test.assertIsInstance(result["unmatched_requests"], list)
     test.assertEqual([step["id"] for step in result["steps"]],
                      ["launch", "search", "country", "flag", "close", "back"])
     print("oracle app-scenario: six validated snapshots")

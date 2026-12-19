@@ -1132,6 +1132,11 @@ def job_app_scenario(job):
                     raise ValueError("scenario report has the wrong inputs or steps")
                 for step in report["steps"]:
                     check_app_node(step.get("tree"))
+                unmatched = report.get("unmatched_requests")
+                if (not isinstance(unmatched, list) or any(
+                        not isinstance(request, dict) or set(request) != {"method", "url"}
+                        or not all(isinstance(value, str) for value in request.values()) for request in unmatched)):
+                    raise ValueError("scenario report has invalid unmatched requests")
             elif not isinstance(report.get("error"), str) or not report["error"]:
                 raise ValueError("the scenario failure has no diagnostic")
             return report
