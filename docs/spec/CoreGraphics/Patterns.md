@@ -39,17 +39,20 @@ from [BlendModes.md](BlendModes.md), and of colors from [CGColor.md](CGColor.md)
 
 ## Scope
 
-The 34 entries of `api-docs/CoreGraphics.json` with `"area": "CoreGraphics/Patterns"`: `CGPattern`,
+The 29 entries of `api-docs/CoreGraphics.json` with `"area": "CoreGraphics/Patterns"`: `CGPattern`,
 `CGPatternTiling` and `CGPatternCallbacks` with all the members their pages list, the two callback
-type aliases, five methods of `CGContext` (`setFillPattern`, `setStrokePattern`, `setPatternPhase`,
-`setFillColorSpace`, `setStrokeColorSpace`), `CGColorSpace.init(patternBaseSpace:)`,
+type aliases, `CGColorSpace.init(patternBaseSpace:)`,
 `CGColor.init(patternSpace:pattern:components:)` and `CGColor.pattern`.
+
+This area also specifies the behavior of five methods of `CGContext` (`setFillPattern`,
+`setStrokePattern`, `setPatternPhase`, `setFillColorSpace`, `setStrokeColorSpace`). Their API entries
+and the compile probes named by those entries belong to `CoreGraphics/CGContext`.
 
 - The two color-space setters and the pattern color space are here because [fp] and [sp] require a
   pattern space to be current. The two `CGColor` pattern members have API inventory entries.
 - `CGColorSpace.baseColorSpace` belongs to `CoreGraphics/ColorSpaces`.
 - The component-pointer overloads of `setFillColor(_:)` and `setStrokeColor(_:)`, which [fcs] and
-  [scs] refer to, have no entry.
+  [scs] refer to, have entries in `CoreGraphics/CGContext` and are outside the behavior covered here.
 - The C functions `CGPatternRetain` and `CGPatternRelease`, listed by [P], have no entry, as in the
   other areas, nor has `SendableMetatype`, listed by [T].
 - `rawValue` of the tiling has no link on [T]. Its entry cites the page of the `RawRepresentable`
@@ -68,8 +71,9 @@ their data through `info`. The U3 oracle compiler diagnostics establish that bot
 are C-convention function pointers, as now recorded in the API inventory.
 Components and callbacks are passed as pointers (`&callbacks`, an array).
 
-**Compile probes.** Each entry names its probe in `compileProbe`; the conformances of a type share the
-probe `compile_conformances_<Type>`.
+**Compile probes.** Each of the 29 Patterns entries names its probe in `compileProbe`; the conformances
+of a type share the probe `compile_conformances_<Type>`. The five additional `compile_CGContext_*`
+probes here exercise the methods whose entries name compile probes in `CoreGraphics/CGContext`.
 
 ## Documented behavior
 
