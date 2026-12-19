@@ -48,7 +48,9 @@ https://developer.apple.com/library/archive/documentation/GraphicsImaging/Concep
 
 ## Scope
 
-The 129 entries of `api-docs/CoreGraphics.json` with `"area": "CoreGraphics/CGImage"`:
+The 129 entries below, of those in `api-docs/CoreGraphics.json` with `"area": "CoreGraphics/CGImage"`.
+The area also holds the entries of `CGImageAlphaInfo` and `CGBitmapInfo` that `CoreGraphics/BitmapContext`
+probes, and those that complete its types, which [CGImageInventory.md](CGImageInventory.md) describes.
 
 - `CGImage`: its two initializers from raw data, the properties, `copy()`, `copy(colorSpace:)`,
   `cropping(to:)`; and `CGContext.makeImage()`.
@@ -67,7 +69,7 @@ How the entries were transcribed: a platform without a version on the page is le
 `deprecatedAt`, and is not deprecated for the oracle's SDK. Each entry has a compile probe of its
 own. `Copyable`, `Escapable` and `SendableMetatype` have no entries.
 
-Not in this area: masking (`masking(_:)`, `copy(maskingColorComponents:)`) and what they do when
+Not specified here: masking (`masking(_:)`, `copy(maskingColorComponents:)`) and what they do when
 drawn (`CoreGraphics/ClipMasks`), drawing, that of an image mask by itself included
 (`CoreGraphics/ImageDrawing`), and what
 `docs/known-gaps/CoreGraphics/CGImage.md` lists.
