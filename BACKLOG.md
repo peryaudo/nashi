@@ -16,7 +16,6 @@ line is gone. A completed milestone is one line under "Completed milestones". Ot
 
 ## M5 One vertical slice (started behind M4, ADR-0251)
 
-- [ ] fix UIKit/SolidColorViewsHoldout -- No holdout probe of `UIKit/SolidColorViews` whose views have finite geometry and corner radii no larger than a view of ordinary size can show fails on the target; a holdout probe of corner radii or geometry that are non-finite or beyond that range may stay failing as the public ones named in `docs/known-gaps/UIKit/SolidColorViews.md` do, and the item's result says, without naming a probe, whether any failing holdout probe of the area lies outside that class.
 
 ## M6 First app first: trials and oracle (ADR-0261)
 
