@@ -339,15 +339,6 @@ Paths
 Each is "Unspecified: confirm with a probe"; the inputs named would settle it.
 
 - A bitmap too large to allocate.
-- The nonfinite rectangle path elements before and after addition to a context.
-  For the shifted, scaled and translated mutable cases of
-  `clip_infinite_extent_sizes` and `clip_infinite_extent_corner_sweep`, record
-  each element kind and coordinate (including signed infinities, NaNs and
-  finite bit patterns) through `CGPath.applyWithBlock` and `CGContext.path`.
-  Compare clipping those paths with explicit finite contours of known endpoint
-  coordinates and slopes on the same bitmaps. The existing coverage maps
-  establish size-dependent drift but do not determine the endpoint conversion
-  or the coverage rounding that produces it.
 - Drawing from more than one thread.
 - Creation with component widths other than the recorded 5- and 8-bit requests, floating-point
   components, and additional destination color-space models. Vary the width and component
@@ -571,10 +562,11 @@ The ray-sign model gives the correct general direction, but the follow-up
 maps do not establish the finite raster endpoint or exact slope and rounding
 rule. The same scaled rectangle yields different edge bytes on 16-, 32- and
 64-square contexts, and the same bitmap size yields different drift after
-quarter-point changes to its corners. Exact reproduction therefore awaits
-observations of the path elements and their floating-point coordinates before
-and after addition, followed by comparison with explicit finite contours
-whose endpoints and slopes are known.
+quarter-point changes to its corners. Exact reproduction of this nonfinite
+geometry is outside the `CoreGraphics/BitmapContextPaths` goal. Its existing
+probes retain their oracle results, and the discrepancies are recorded in
+`docs/known-gaps/CoreGraphics/BitmapContext.md`. No further probes are requested
+for nonfinite path or clip coordinates or extents.
 
 For outlines exceeding the signed FreeType point count, each tile first clips
 and flattens contours to its neighborhood. If the resulting outline still
