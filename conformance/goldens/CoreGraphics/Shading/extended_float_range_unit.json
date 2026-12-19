@@ -1,0 +1,45 @@
+{
+  "probe": "CoreGraphics/Shading/extended_float_range_unit",
+  "records": [
+    {
+      "key": "functionCreated",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "shadingCreated",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "contextCreated",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "bitsPerComponent",
+      "kind": "value",
+      "value": 32
+    },
+    {
+      "key": "bitsPerPixel",
+      "kind": "value",
+      "value": 128
+    },
+    {
+      "key": "components",
+      "kind": "value",
+      "value": [
+        [0.0, 0.25, 1.0, 1.0],
+        [0.217391, 0.25, 0.782609, 1.0],
+        [0.73913, 0.25, 0.26087, 1.0],
+        [1.0, 0.25, 0.0, 1.0],
+        [1.0, 0.25, 0.0, 1.0],
+        [1.0, 0.25, 0.0, 1.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d98c7651f6cd5f4220475c24a5f2a4172530399e2dc19ee34495c0f558da99c6"
+}

@@ -1,0 +1,40 @@
+{
+  "probe": "CoreGraphics/Shading/extended_float_fill_control",
+  "records": [
+    {
+      "key": "colorCreated",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "contextCreated",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "bitsPerComponent",
+      "kind": "value",
+      "value": 32
+    },
+    {
+      "key": "bitsPerPixel",
+      "kind": "value",
+      "value": 128
+    },
+    {
+      "key": "components",
+      "kind": "value",
+      "value": [
+        [-0.25, 0.5, 1.25, 1.0],
+        [-0.25, 0.5, 1.25, 1.0],
+        [-0.25, 0.5, 1.25, 1.0],
+        [-0.25, 0.5, 1.25, 1.0],
+        [-0.25, 0.5, 1.25, 1.0],
+        [-0.25, 0.5, 1.25, 1.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "61bdf0806d28a365c9a647de88e3f9265e08bbde95921b474114dd0e0969e9c8"
+}

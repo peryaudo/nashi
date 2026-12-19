@@ -1,0 +1,60 @@
+{
+  "probe": "CoreGraphics/Shading/callback_live_display_p3",
+  "records": [
+    {
+      "key": "functionCreation",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "shadingCreation",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "firstDrawing",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "firstSamples",
+      "kind": "sample",
+      "value": [
+        [0.2, 0.141176, 0.0, 1.0],
+        [0.2, 0.380392, 0.0, 1.0],
+        [0.2, 0.705882, 0.0, 1.0],
+        [0.2, 0.878431, 0.0, 1.0],
+        [0.0, 0.0, 0.0, 0.0]
+      ]
+    },
+    {
+      "key": "firstRead",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "secondDrawing",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "secondSamples",
+      "kind": "sample",
+      "value": [
+        [0.737255, 0.215686, 0.109804, 1.0],
+        [0.745098, 0.403922, 0.145098, 1.0],
+        [0.784314, 0.709804, 0.231373, 1.0],
+        [0.815686, 0.878431, 0.282353, 1.0],
+        [0.0, 0.0, 0.0, 0.0]
+      ]
+    },
+    {
+      "key": "secondRead",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "78d600781e086921b11a9b29dbd68456209f53404e16b89928abe6bbde07742a"
+}
