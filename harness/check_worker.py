@@ -79,8 +79,9 @@ def validate(commands, check):
         fixed.add(flaky.VALIDATE)
     if "FUZZ_TESTS" in check:
         fixed.add(check["FUZZ_TESTS"])
-    if "APP_TREE_LIVE" in check:
-        fixed.add(check["APP_TREE_LIVE"])
+    for key in ("APP_TREE_LIVE", "APP_SCENARIO_LIVE"):
+        if key in check:
+            fixed.add(check[key])
     for command, lines in commands.items():
         if command in fixed or re.fullmatch(PROBES, command) or re.fullmatch(FUZZ, command) or script_lint(command, lines):
             continue

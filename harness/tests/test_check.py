@@ -84,6 +84,14 @@ class CheckOwners(unittest.TestCase):
         self.assertEqual(check_owner(app_tree_judge), "implementer")
         validate({app_tree_judge: []}, CHECK)
 
+    def test_scenario_changes_run_the_live_oracle_judge(self):
+        judge = CHECK["APP_SCENARIO_LIVE"]
+        for path in ("oracle/OracleHost/app_scenario.py", "oracle/OracleHost/Sources/AppScenario/Capture.swift",
+                     "apps/clean-architecture-swiftui/scenario.json"):
+            self.assertEqual(CHECK["tool_tests"]([path], False).count(judge), 1)
+        self.assertEqual(check_owner(judge), "implementer")
+        validate({judge: []}, CHECK)
+
     def test_oracle_unavailable_has_a_separate_landing_result(self):
         app_tree_judge = CHECK["APP_TREE_LIVE"]
         run_landing_checks = CHECK["main"]

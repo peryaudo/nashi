@@ -328,3 +328,57 @@ table above with "the batch has a document" for "every probe has a golden": 0 fo
 - No fuzz batch has run against the Mac yet: the tests run it against the stand-ins named below.
 - Nothing here has run against the Mac: the tests run the daemon against a stand-in `ssh` that
   runs the same commands on Linux, and against the stand-ins of `oracle/OracleHost/pytests`.
+
+## App scenario (version 1)
+
+Request with `harness/oracle-request --kind app-scenario --app <name>`.
+The job has `kind: "app-scenario"`, `app: "<name>"`, an absolute worktree,
+and an empty probes array. The daemon sends the app directory's scenario,
+fixtures and source tree (excluding hidden files), the pinned environment,
+ProbeKit and its public class lists, and the scenario runner. The source must
+already exist at `apps/<name>/src` (use `tools/clone-apps <name>`).
+The checkout-daemon option uses the same shared lock as app-tree verification.
+
+The scenario at `apps/<name>/scenario.json` is an object with integer
+`version: 1`, the Xcode project filename (`project`), its application
+target name (`target`), and two arrays:
+
+- `fixtures` entries have a unique pair of HTTP `method` and absolute
+  `url`, a regular `file` directly under `fixtures/`, and a
+  `contentType`. The fixture protocol supplies a 200 response containing the
+  file bytes. All listed fixtures must be served at least once.
+- `steps` entries have a unique `id`, an `action` (`launch` first,
+  followed by `tap` or `type`), and a `wait` element query. Tap and type
+  specify an `element`, and type specifies nonempty `text`. An element
+  query has a `type` (`staticText`, `button`, `searchField`, or `image`)
+  and optionally a `label` identifying the element. There are at most 30 steps.
+
+The Mac runner copies the app source to its work directory, adds a UI-testing
+target and test-only recording and fixture sources to the copied Xcode project,
+and invokes xcodebuild test on the pinned simulator. The original app sources
+are unchanged. The test uses XCUIApplication for interaction and requests
+an in-process ProbeKit snapshot after the wait element appears and animations
+settle. The exchange directory holds request markers and atomic capture
+documents, one per step. See Apple's public documentation for the API
+entry points:
+<https://developer.apple.com/documentation/xctest/xcuiapplication>,
+<https://developer.apple.com/documentation/foundation/urlprotocol>,
+<https://developer.apple.com/documentation/foundation/urlsessionconfiguration/protocolclasses>.
+
+Fixture interception is installed before app startup by supplying a URLProtocol
+to default and ephemeral URLSession configurations. The registered protocol
+claims all HTTP and HTTPS requests and terminates the run for an unmatched
+request. This path is intended for apps using these URLSession configurations;
+background sessions, raw sockets and WebKit networking require separate
+interception before a scenario using them can run with the same guarantee.
+The pinned Countries app uses a default URLSession configuration in
+AppEnvironment.swift and shares that session across its web repositories.
+
+A successful result contains `result: 1`, `ok: true`, `exit: 0`,
+the ProbeKit `schema`, `scenario_sha256`, `oracle_env_sha256`, and
+`steps: [{"id": "...", "tree": {...}}, ...]`, in scenario order. The daemon
+checks the digests, step sequence and snapshot nodes. Failures have
+`ok: false`, an exit status from the app-tree table and a diagnostic.
+No probe goldens are written. The landing judge runs
+`python3 harness/tests/test_oracle_app_scenario.py --live`; the ordinary
+test mode checks the fixture and scenario format without a Mac.

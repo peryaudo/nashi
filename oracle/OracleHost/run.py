@@ -1876,4 +1876,7 @@ if __name__ == "__main__":
         # Use the same process entry point so older daemons recognize a surviving Mac run.
         import app_tree
         sys.exit(app_tree.main(sys.argv[2:]))
+    if sys.argv[1:2] == ["--app-scenario"]:
+        import app_scenario
+        sys.exit(app_scenario.main(sys.argv[2:]))
     sys.exit(main(sys.argv[1:]))
