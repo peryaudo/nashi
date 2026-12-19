@@ -1,0 +1,13 @@
+{
+  "probe": "SwiftUI/FirstAppInventory/compile_ownership_member_StrokeStyle_init_lineWidth",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "57c2a8ce62f1b7ec1cb13000c5327659565fe45750e3f49c8dd45c1b6fadbeac"
+}

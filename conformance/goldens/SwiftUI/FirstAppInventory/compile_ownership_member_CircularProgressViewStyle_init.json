@@ -1,0 +1,13 @@
+{
+  "probe": "SwiftUI/FirstAppInventory/compile_ownership_member_CircularProgressViewStyle_init",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2d8bb3c18958993b0540b481fe4f8b52ad23cb718ca3d9d8fd1ead6cf12292b5"
+}

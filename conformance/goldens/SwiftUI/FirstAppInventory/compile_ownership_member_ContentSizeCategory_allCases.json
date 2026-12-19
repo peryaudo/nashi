@@ -1,0 +1,13 @@
+{
+  "probe": "SwiftUI/FirstAppInventory/compile_ownership_member_ContentSizeCategory_allCases",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "63f1ad1b9ae1cf26eda7b4a99c5ac3b1b8d76a8d275c87b3ad7f4d5abe5facc1"
+}
