@@ -159,7 +159,7 @@ in both directions. Numbers in parentheses are the original questions.
 - U1. Both reflected and Objective-C names are `CALayer` (`class_names`).
   The supplemental `class_objc_name` probe records the Objective-C name
   independently for judgment despite the target's reflected-name gap. Its
-  oracle answer is pending.
+  golden records `CALayer`.
 - U2. The individual `*_default` goldens confirm the table, with frame (0, 0, 0, 0)
   and nil superlayer. `borderColor_default_components` gives sRGB
   (`kCGColorSpaceSRGB`), four components (0, 0, 0, 1), and equality between new layers.
@@ -566,7 +566,11 @@ using both overloads. Inputs include the child center, parent pivot,
 offset position and off-center samples. The component classifications
 and finite numeric components distinguish ray/plane degeneracy when
 the rotated plane contains the eye from the offset-plane intersection.
-The public oracle answers are pending.
+The first inward point in each of the four point goldens has negative
+infinity in both coordinates. The corresponding first inward rectangle in
+each of the four rectangle goldens has the infinite rectangle sentinel's
+components. These edge-on perspective cases remain known gaps for the
+target; see `docs/known-gaps/QuartzCore/CALayer.md` for the judge results.
 
 ## Not probed
 
