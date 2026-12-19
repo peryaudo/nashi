@@ -25,6 +25,10 @@ open class CALayer: NSObject {
         get { nashiUnimplemented("CALayer.cornerRadius") }
         set { nashiUnimplemented("CALayer.cornerRadius") }
     }
+    open var masksToBounds: Bool {
+        get { nashiUnimplemented("CALayer.masksToBounds") }
+        set { nashiUnimplemented("CALayer.masksToBounds") }
+    }
     open var opacity: Float {
         get { nashiUnimplemented("CALayer.opacity") }
         set { nashiUnimplemented("CALayer.opacity") }

@@ -79,3 +79,11 @@ declaration only.
   with a completion handler
   (https://developer.apple.com/documentation/uikit/uiview/animatekeyframes(withduration:delay:options:animations:completion:)).
   No other animation page shows one. Compile probes tell the two forms apart by the type each is assigned to.
+
+## Target structural snapshots
+
+The declarations used by `snapshot_clips`, `snapshot_order`,
+`snapshot_transform`, `snapshot_subclass`, `snapshot_visibility`,
+`snapshot_nested` and `snapshot_tint` are present on the target. All seven compiled and linked against the target
+recorder and trapped in `UIView.init(frame:)` on direct execution. These probes await the hierarchy, layout, appearance and layer model
+implementations in `UIKit/UIViewOnTarget` and `QuartzCore/CALayerOnTarget`.
