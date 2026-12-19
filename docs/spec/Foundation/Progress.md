@@ -414,6 +414,11 @@ are exercised by the repaired probes.
   `parent_zero_total`, `parent_negative_total`, and `finished_child_rewind`
   establish weighted partial contributions. Rewinding a finished child changes
   the parent fraction but leaves its credited completed count intact.
+  The TypeIndex probes `compile_Progress_finishedChildCountIncreases` and
+  `compile_Progress_finishedChildTotalDecreases` record a further credit when
+  a finished child's fraction increases. `compile_Progress_grandchildFinishesTwice`
+  records the credit propagating through both ancestors after a grandchild rewinds
+  and finishes again. The parent contribution stays capped at one.
 - Q5–Q8: `implicit_two_children` contradicts D15's equal-share description:
   the first child receives the portion and the second receives none.
   `current_nested` and `current_second_thread` establish a per-thread stack.
@@ -421,7 +426,10 @@ are exercised by the repaired probes.
   total and no attachment. `designated_current_constructor` establishes attachment.
   `add_finished`, `add_partial`, `add_negative_pending`, `add_zero_pending`,
   `add_excess_pending` establish immediate partial or finished credit, negative
-  pending credit only at finish, and portions exceeding the total.
+  pending credit only at finish, and portions exceeding the total. The TypeIndex
+  public probe `compile_Progress_negativePendingWithChild` also observes a
+  negative partial contribution when the parent has a positive completed
+  count. The resulting displayed fraction is clamped to zero.
 - Q9–Q12: `unfinished_child_lifetime`, `finished_child_lifetime`,
   `released_parent` establish strong ownership until finish and weak parent
   ownership. `bad_self_child` and `bad_ancestor_child` return without ending

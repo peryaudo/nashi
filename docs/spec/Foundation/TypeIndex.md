@@ -822,16 +822,16 @@ and child total 4. Completing the child gives parent completed 5 and fraction 0.
 the child's completed count to 2 leaves parent completed 5 but reduces its fraction to 0.3.
 Increasing the child's total to 8 leaves parent completed 5 but reduces its fraction to 0.2.
 The completed count retains the credited units, while the fraction continues to reflect the
-child's current weighted fraction. The implementation retains the child relation and subtracts
-already credited work from the fraction calculation before including the child's current work.
+child's current weighted fraction. The owning Progress implementation retains the child's
+parent link and updates the parent's partial fraction to account for credited work.
 `compile_Progress_childFinishesTwice` starts with parent total 10, completed 1, pending 4,
 and child total 4. On the first completion the parent's completed count is 5 and fraction 0.5.
 Reducing the child's completed count to 2 leaves parent completed 5 and fraction 0.3.
 Completing all four child units again increases the parent's completed count to 9 but restores
 its fraction only to 0.5. Thus a renewed transition to completion credits the assigned
 units again, and the fraction reflects the child's current weighted work regardless of how
-many times its units have been credited. The implementation records cumulative credited units
-separately from the child's current completion state.
+many times its units have been credited. The owning Progress implementation keeps completed
+counts and weighted partial fractions separately.
 
 `compile_Progress_finishedChildSameCount` establishes that assigning the same completed
 count twice to an already finished child leaves the parent unchanged. With parent total 10,

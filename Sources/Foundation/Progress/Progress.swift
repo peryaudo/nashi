@@ -374,7 +374,10 @@ open class Progress: NSObject, @unchecked Sendable {
             countState = new
             update.account?()
             if old.ratio.value != new.ratio.value || old.finished != new.finished {
-                parentUpdate = scheduleParentUpdate(new, finishes: new.finished && !old.finished)
+                // The TypeIndex oracle records another credit when the finished
+                // child's fraction changes, including above one.
+                let finishes = new.finished && (!old.finished || new.ratio.value >= 1)
+                parentUpdate = scheduleParentUpdate(new, finishes: finishes)
             }
             Self.treeLock.unlock()
             break
@@ -398,7 +401,7 @@ open class Progress: NSObject, @unchecked Sendable {
     }
 
     private func contribution(_ ratio: ProgressRatio, portion: Int64) -> WeightedContribution {
-        guard portion > 0 else { return WeightedContribution(ratio: .zero, total: total) }
+        guard portion != 0 else { return WeightedContribution(ratio: .zero, total: total) }
         let units = ratio.clampedToUnit.multiplied(by: ProgressRatio(Int128(portion)))
         let fraction = total > 0 ? units.multiplied(by: ProgressRatio(1, Int128(total))).fittingCountRange() : units
         return WeightedContribution(ratio: fraction, total: total)

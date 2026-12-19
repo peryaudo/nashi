@@ -858,7 +858,9 @@ Left open under PROMPT.md §4.4 (a process item is queued only when a judge is w
 
 ## Foundation/TypeIndex
 
-- The target run of `make conform FILTER=Foundation/TypeIndex` reports 334/355 PASS (21 FAIL), with no ratchet failures.
+- After rebasing onto the dedicated Progress area, `make conform FILTER=Foundation/TypeIndex`
+  reports 334/355 PASS (21 FAIL) and 10/10 regression cases PASS. The Progress-area judge
+  reports its existing 336/360 PASS (24 FAIL) and 10/10 regression cases PASS.
   `compile_CFBridgingRetain` waits for CoreFoundation's `CFTypeRef`, which has no target
   declaration. Its documented signature is `CFBridgingRetain(_:) -> CFTypeRef?`.
 - The reflected Objective-C class names differ from the target's Swift type names in
