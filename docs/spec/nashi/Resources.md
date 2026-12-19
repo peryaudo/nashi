@@ -48,6 +48,8 @@ a compiled color asset in the oracle host's main bundle. The oracle's current
 Swift-only host build has no asset-catalog compilation or resource fixture
 input (`oracle/OracleHost/run.py`, `build_host`). A positive universal sRGB
 lookup requires that facility before it can be observed on both platforms.
+The successful named-color result remains unverified against the oracle and
+is tracked in `docs/known-gaps/nashi/Resources.md`.
 
 Apple documents interpolated localized values at
 https://developer.apple.com/documentation/swift/string/localizationvalue.
@@ -57,8 +59,9 @@ arguments in reverse order, and an explicit formatting locale. The returned
 string distinguishes a successful translated lookup with substitution from
 fallback to the development string. The overload declarations for interpolation
 are still missing from Apple's documentation (see the LocalizedStrings memo).
-The new probe needs an oracle answer and a permitted source for the declarations
-before the target can compile the same literal.
+The existing probe still has no oracle answer. The interpolation overloads
+remain the responsibility of their declaring areas. Resource integration uses
+a plain localized format key and formats the result afterwards.
 
 The Xcode project plan continues to describe its resource paths for the
 subsequent Xcode build item.
