@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIBezierPath/compile_UIBezierPath_init_selector_ovalInRect",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "40c0289cce11bc680dd7e8d882375ba41cdb2664daa68968dbdfd5a3b0ee5391"
+}
