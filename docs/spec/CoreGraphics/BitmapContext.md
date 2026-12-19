@@ -336,6 +336,14 @@ Each is "Unspecified: confirm with a probe"; the inputs named would settle it.
 - `NaN` and infinite coordinates, sizes or angles.
 - A bitmap too large to allocate.
 - Drawing from more than one thread.
+- `CGBlendMode.RawValue`'s concrete type and whether `init(rawValue:)` preserves an
+  unrecognized value. The grouped conformance probe establishes `RawRepresentable`,
+  which requires both the initializer and the property, and `enum_values` records
+  the raw values of normal and copy. A probe could record the raw type and the
+  result of initializing with the maximum representable value.
+- `CGImageAlphaInfo.allCases`: the separate CaseIterable conformance probe establishes
+  the requirement, but does not record its collection type or the ordered raw values
+  of its elements. A probe reading the collection would settle both.
 
 ## Probe coverage
 

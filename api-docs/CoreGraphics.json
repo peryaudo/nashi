@@ -2907,6 +2907,28 @@
       "compileProbe": "CoreGraphics/BitmapContext/compile_conformances_CGBlendMode"
     },
     {
+      "name": "CGBlendMode.init(rawValue:)",
+      "kind": "init",
+      "declaration": "init?(rawValue: RawValue)",
+      "requirementOf": "RawRepresentable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/rawrepresentable/init(rawvalue:)",
+      "area": "CoreGraphics/BitmapContext",
+      "compileProbe": "CoreGraphics/BitmapContext/compile_conformances_CGBlendMode"
+    },
+    {
+      "name": "CGBlendMode.rawValue",
+      "kind": "property",
+      "declaration": "var rawValue: RawValue { get }",
+      "requirementOf": "RawRepresentable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/rawrepresentable/rawvalue-swift.property",
+      "area": "CoreGraphics/BitmapContext",
+      "compileProbe": "CoreGraphics/BitmapContext/compile_conformances_CGBlendMode"
+    },
+    {
       "name": "CGBlendMode.normal",
       "kind": "case",
       "declaration": "case normal",
@@ -2954,6 +2976,17 @@
       "availability": {},
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/coregraphics/cgimagealphainfo",
+      "area": "CoreGraphics/BitmapContext",
+      "compileProbe": "CoreGraphics/BitmapContext/compile_conforms_CGImageAlphaInfo_CaseIterable"
+    },
+    {
+      "name": "CGImageAlphaInfo.allCases",
+      "kind": "property",
+      "declaration": "static var allCases: AllCases { get }",
+      "requirementOf": "CaseIterable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/caseiterable/allcases-swift.type.property",
       "area": "CoreGraphics/BitmapContext",
       "compileProbe": "CoreGraphics/BitmapContext/compile_conforms_CGImageAlphaInfo_CaseIterable"
     },
