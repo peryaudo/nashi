@@ -136,6 +136,39 @@ final class SnapshotTests: XCTestCase {
         }
     }
 
+    func testSampleBitmapRoundsUpAndSelectsContainingPixel() throws {
+        let bitmap = try SampleBitmap(width: 3.25, height: 2.5, key: "k")
+        XCTAssertEqual(bitmap.width, 4)
+        XCTAssertEqual(bitmap.height, 3)
+        let first = try bitmap.pixel(x: 0, y: 0, key: "k")
+        XCTAssertEqual(first.column, 0)
+        XCTAssertEqual(first.row, 0)
+        let last = try bitmap.pixel(x: 3.24, y: 2.49, key: "k")
+        XCTAssertEqual(last.column, 3)
+        XCTAssertEqual(last.row, 2)
+        let largest = try SampleBitmap(width: 2048, height: 2048, key: "k")
+        XCTAssertEqual(largest.width, 2048)
+        XCTAssertEqual(largest.height, 2048)
+    }
+
+    func testSampleBitmapRejectsInvalidSizesAndPoints() throws {
+        for invalid in [Double.nan, .infinity, -.infinity, -1, 0, 2048.001, .greatestFiniteMagnitude] {
+            for (width, height) in [(invalid, 1.0), (1.0, invalid)] {
+                assertFails("samples(\"k\"): each side must be above 0 and at most 2048.0 points") {
+                    _ = try SampleBitmap(width: width, height: height, key: "k")
+                }
+            }
+        }
+        let bitmap = try SampleBitmap(width: 3.25, height: 3.25, key: "k")
+        for invalid in [Double.nan, .infinity, -.infinity, -0.01, 3.25, 4, .greatestFiniteMagnitude] {
+            for (x, y) in [(invalid, 1.0), (1.0, invalid)] {
+                assertFails("samples(\"k\"): point (\(x), \(y)) is outside the bitmap") {
+                    _ = try bitmap.pixel(x: x, y: y, key: "k")
+                }
+            }
+        }
+    }
+
     /// A screenshot allocates a bitmap as large as the view, so the bounds have an upper limit too.
     func testTheBoundsOfAScreenshotMustBeFiniteWithAnAreaAndNotHuge() {
         XCTAssertNoThrow(try Recorder.check(screenshotBounds: [0, 0, 1, 1], key: "k"))

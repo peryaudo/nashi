@@ -29,3 +29,16 @@ The target's UIKit source set does not yet supply the snapshot API. This probe
 awaits UIKit and the target snapshot support described in ProbeKit's README.
 `make conform FILTER=UIKit/Snapshot` reports 0/1 PASS (1 FAIL), with a build
 error at the UIKit import because that module is unavailable on the target.
+
+## View samples
+
+ProbeKit's sampling API uses the layout procedure of `snapshot` and the layer rendering API
+documented at https://developer.apple.com/documentation/quartzcore/calayer/render(in:).
+It records premultiplied RGBA bitmap bytes using the convention in
+[BitmapContext](../CoreGraphics/BitmapContext.md#how-the-probes-record) and the sample tolerance
+of PROMPT.md §7.3. The input and output schema is in the ProbeKit README.
+
+Not probed yet: the simulator baseline must sample the interior and exterior of a half-transparent
+blue subview of a red root view, with a requested size different from its initial size. Asymmetric
+sample positions distinguish top-left from bottom-left coordinates. A separate translucent root
+and a nonzero bounds origin would settle the stored alpha and bounds-origin behavior.

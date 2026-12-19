@@ -45,12 +45,12 @@ second since `Foundation/RunLoop` is implemented there); each other set waits fo
 names.
 
 The core names nothing of another set. A set adds what it has by extending a type of the core
-(`Recorder.clock`, `Recorder.snapshot`) or by a conformance that the core looks for at run time
+(`Recorder.clock`, `Recorder.snapshot`, `Recorder.samples`) or by a conformance that the core looks for at run time
 (`Parts.swift`): the conversion of a recorded value asks the geometry and the object set when
 they are there, and `ProbeStart` asks the run-loop set. A build with every set, which the Mac's
 and the package's are, records what it did before the sets were told apart; a build without a
 set refuses the values of that set like any other value that cannot be made into JSON, and has
-no `r.clock`, `ProbeRunLoop`, `r.snapshot`, or `r.screenshot` to compile against. No `#if` and
+no `r.clock`, `ProbeRunLoop`, `r.snapshot`, `r.samples`, or `r.screenshot` to compile against. No `#if` and
 no compiler flag tells the builds apart.
 
 ## API for probes
@@ -84,6 +84,14 @@ no compiler flag tells the builds apart.
   structure. Stops the probe when a side of the size is negative, not finite, or above 10,000
   points, when the root view has a transform (its frame is then undefined; put it in a container),
   and when the host gave the recorder no public class names.
+- `r.samples(key, view, size:, points:)` (UIKit only): gives the view the size, lays it out,
+  and renders its layer with `CALayer.render(in:)` into an 8-bit premultiplied RGBA device RGB
+  bitmap at one pixel per point. The bitmap dimensions are rounded up. Pass a nonempty array of
+  `CGPoint` values relative to the top left of the view. A sample reads the containing pixel and
+  records its four stored components divided by 255, in input order, with kind `sample` (2/255
+  tolerance per component). A size with either side outside (0, 2048], a transformed root view,
+  or a point outside the requested size stops the probe. Use interior points away from edges and
+  sample only content drawn by the probe itself.
 - `r.screenshot(key, view)` (UIKit only): keeps a PNG for people to look at; never compared. The key
   becomes a file name: letters, digits, `.`, `_`, `-`, not starting with `.`, and unique apart from
   letter case. A view whose bounds are not finite, have no area, or have a side above 2,048 points

@@ -122,6 +122,32 @@ private func numbers(_ values: [Double]) -> JSONValue {
     .array(values.map { .number($0) })
 }
 
+/// A one-pixel-per-point bitmap, with coordinates measured from its top left.
+struct SampleBitmap {
+    let width: Int
+    let height: Int
+    private let pointWidth: Double
+    private let pointHeight: Double
+
+    init(width: Double, height: Double, key: String) throws {
+        let limit = Recorder.longestScreenshotSide
+        guard width > 0, height > 0, width <= limit, height <= limit else {
+            throw ProbeKitError("samples(\"\(key)\"): each side must be above 0 and at most \(limit) points, not \(width) x \(height)")
+        }
+        pointWidth = width
+        pointHeight = height
+        self.width = Int(width.rounded(.up))
+        self.height = Int(height.rounded(.up))
+    }
+
+    func pixel(x: Double, y: Double, key: String) throws -> (column: Int, row: Int) {
+        guard x >= 0, y >= 0, x < pointWidth, y < pointHeight else {
+            throw ProbeKitError("samples(\"\(key)\"): point (\(x), \(y)) is outside the bitmap")
+        }
+        return (Int(x), Int(y))
+    }
+}
+
 extension Recorder {
     /// Records a snapshot. Without the list of documented classes every node would be written as
     /// `"<private>"`, which the comparator does not compare, so that is an error of the host.

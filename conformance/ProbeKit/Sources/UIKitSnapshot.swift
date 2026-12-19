@@ -33,6 +33,53 @@ extension Recorder {
         stopOnError { try recordSnapshot(key, root: root) }
     }
 
+    /// Lays out the view and records the premultiplied RGBA of each point, in input order.
+    /// Points are relative to the top left of the view, at one pixel per point.
+    public func samples(_ key: String, _ view: UIView, size: CGSize, points: [CGPoint]) {
+        let bitmap = stopOnError {
+            try SampleBitmap(width: Double(size.width), height: Double(size.height), key: key)
+        }
+        guard !points.isEmpty else {
+            probeKitFailure("samples(\"\(key)\"): at least one point is required")
+        }
+        let pixels = stopOnError {
+            try points.map { try bitmap.pixel(x: Double($0.x), y: Double($0.y), key: key) }
+        }
+        let carried = MainThreadValue(value: view)
+        let colors = MainActor.assumeIsolated { () -> [[Double]] in
+            let view = carried.value
+            guard CATransform3DIsIdentity(view.layer.transform) else {
+                probeKitFailure("samples(\"\(key)\"): the root view has a transform, so its frame is not defined")
+            }
+            view.frame = CGRect(origin: view.frame.origin, size: size)
+            view.setNeedsLayout()
+            view.layoutIfNeeded()
+
+            let colorSpace = CGColorSpaceCreateDeviceRGB()
+            let info = CGBitmapInfo.byteOrder32Big.rawValue | CGImageAlphaInfo.premultipliedLast.rawValue
+            guard let context = CGContext(data: nil, width: bitmap.width, height: bitmap.height,
+                                          bitsPerComponent: 8, bytesPerRow: bitmap.width * 4,
+                                          space: colorSpace, bitmapInfo: info),
+                  let data = context.data else {
+                probeKitFailure("samples(\"\(key)\"): could not allocate the bitmap")
+            }
+            context.clear(CGRect(x: 0, y: 0, width: bitmap.width, height: bitmap.height))
+            context.translateBy(x: 0, y: CGFloat(bitmap.height))
+            context.scaleBy(x: 1, y: -1)
+            context.translateBy(x: -view.bounds.minX, y: -view.bounds.minY)
+            view.layer.render(in: context)
+
+            return withExtendedLifetime(context) {
+                pixels.map { pixel in
+                    let offset = pixel.row * context.bytesPerRow + pixel.column * 4
+                    let bytes = data.advanced(by: offset).assumingMemoryBound(to: UInt8.self)
+                    return (0..<4).map { Double(bytes[$0]) / 255 }
+                }
+            }
+        }
+        record(key, colors, as: .sample)
+    }
+
     /// Renders `view` offscreen to a PNG kept under `key`. Call on the main thread.
     /// Screenshots are for people to look at and never decide pass or fail. A view whose bounds
     /// have no area, are not finite, or have a side above 2,048 points stops the probe.
