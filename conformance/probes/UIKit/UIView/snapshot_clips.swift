@@ -19,4 +19,6 @@ func probe_UIKit_UIView_snapshot_clips(_ r: Recorder) {
     a.clipsToBounds = true
     c.frame = CGRect(x: 50,y: 60,width: 80,height: 90)
     r.snapshot("tree",root,size:CGSize(width: 180,height: 200))
+    r.record("clipsToBounds", a.clipsToBounds)
+    r.record("masksToBounds", a.layer.masksToBounds)
 }

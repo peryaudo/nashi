@@ -13,6 +13,12 @@ func probe_UIKit_UIView_tint_pattern_boundary(_ r: Recorder) {
         UIColor.red.setFill()
         context.fill(CGRect(x:0,y:0,width:4,height:4))
     }
-    v.tintColor = UIColor(patternImage:image)
+    let child = UIView()
+    v.addSubview(child)
+    let pattern = UIColor(patternImage: image)
+    v.tintColor = pattern
     r.record("assigned",v.tintColor != nil)
+    r.record("equal", v.tintColor == pattern)
+    r.record("childEqual", child.tintColor == pattern)
+    r.record("inherited", child.tintColor == v.tintColor)
 }

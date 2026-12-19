@@ -22,4 +22,5 @@ func probe_UIKit_UIView_layer_tree_detach(_ r: Recorder) {
         (children + [extra]).first { $0.layer === layer }?.tag ?? -1
     })
     r.record("parent",children[1].superview === v)
+    r.record("parentNil", children[1].superview == nil)
 }

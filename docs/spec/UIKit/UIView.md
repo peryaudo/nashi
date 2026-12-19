@@ -618,3 +618,21 @@ The second oracle run observed that insertSubview at index -1 left the inserted
 view's superview nil and both ordering arrays unchanged. The separate callback
 probe recorded no superview-move or did-add callbacks and likewise found no
 superview.
+
+## Additional probe coverage from review
+
+- V25 records whether the detached subview's superview is nil, as well as its
+  identity relative to the previous parent.
+- V29 adds the window ancestor case. V50 records the nil test on a newly
+  constructed window before inserting any child.
+- V45 records the callback sequence and the RGBA components observed in each
+  callback during attachment and detachment of explicit and inherited-tint
+  subtrees, clearing an explicit tint, and assigning an equal tint in a window.
+- V54 records rectangle conversion to and from another detached tree and
+  another window, alongside layer conversions and the self conversion.
+- V59 includes both clipping flags alongside the clipping snapshot.
+- V65 now tests each sign of infinity independently in each rectangle, point,
+  and affine-transform component. The original positive-infinity probes
+  record the first component. The remaining cases await oracle observations.
+- V66 compares the assigned pattern tint to the receiver's effective tint
+  and the child's effective tint.

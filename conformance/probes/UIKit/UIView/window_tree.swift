@@ -8,6 +8,7 @@ import ProbeKit
 @MainActor
 func probe_UIKit_UIView_window_tree(_ r: Recorder) {
     let w = UIWindow(frame: CGRect(x: 10,y: 20,width: 200,height: 300))
+    r.record("newWindowNil", w.window == nil)
     let a = UIView(), b = UIView()
     w.addSubview(a); a.addSubview(b)
     r.record("hidden", w.isHidden)
