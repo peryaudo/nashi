@@ -125,8 +125,10 @@ set is bounded.
 
 The following answers refer to public goldens in
 `conformance/goldens/CoreGraphics/Gradients/`. Names or name families in backticks
-identify the JSON files in that directory (without the .json suffix). Numerical
-interpretations use the sample tolerance above.
+identify the JSON files in that directory (without the .json suffix).
+The sample tolerance is the conformance threshold. The geometric and color
+interpolation rules below describe the overall behavior, with additional
+quantization and rounding observable beyond that threshold (U15, U17, U21).
 
 ### Creation
 
@@ -158,9 +160,21 @@ interpretations use the sample tolerance above.
   device gray. All three produce identical gray samples, approximately 0.157, 0.435
   and 0.776 at t = 3.5/32, 11.5/32 and 23.5/32. This is brighter than the explicit
   device RGB ramp and is consistent with D4's different interpolation space.
-  The samples alone do not establish its exact transfer curve.
+  The 52 interior samples of the longer neutral ramps are identical for
+  device RGB, sRGB and gray inputs. The device RGB and sRGB chromatic ramps
+  from (0.08, 0.75, 0.3) to (0.92, 0.12, 0.65) also have identical samples.
+  Mixed gray/RGB colors succeed, with a neutral gray 0.2 transitioning
+  toward RGB (0.9, 0.3, 0.65).
+  These observations support conversion to a common interpolation space.
+  Using effective ramp parameters estimated by averaging the three RGB
+  channel positions in the bounded headroom ramp (U15), an exponent of
+  1.8 followed by sRGB encoding approximates
+  the neutral curve within 2/255. Independent channel conversion using that
+  exponent and the sRGB transfer curve can deviate by about 10/255 in the
+  chromatic ramp. The exact chromatic conversion remains undetermined.
   (`implicit_space_device`, `implicit_space_srgb`, `implicit_space_gray`,
-  `black_white_device`)
+  `black_white_device`, `implicit_space_*_curve`,
+  `headroom_curve_default_bounded`)
 - U8. Both gray-only and mixed gray/RGB arrays create gradients in device RGB and
   sRGB. The gray ramp from 0.2 to 0.8 agrees with interpolating equal RGB channels.
   The mixed ramp from gray 0.2 to RGB (0.9, 0.3, 0.1) agrees with interpolation
@@ -196,32 +210,60 @@ interpretations use the sample tolerance above.
   For an extended sRGB gradient with components in 0...1, headroom 2 makes the
   ramp darker in the 8-bit device RGB context than the older initializer does.
   At t = 11.5/32, RGB is approximately (0.365, 0.416, 0.533) instead of
-  (0.400, 0.459, 0.584), with alpha 1 in both. The tone mapping function is
-  not established by these samples. (`headroom_srgb_*`, `headroom_extended_*`,
-  `headroom_paint`, `headroom_paint_default`)
+  (0.400, 0.459, 0.584), with alpha 1 in both. On the longer ramps,
+  headroom 1 gives exactly the same samples as the older initializer, both
+  for bounded components and for components (0.2, 0.55, 1.2) to (2, 1.4, 0.4).
+  Headrooms 2 and 4 darken the ramps progressively. For example, at pixel
+  (32, 32) the bounded ramp gives RGB approximately (0.506, 0.502, 0.494)
+  by default and at headroom 1, (0.463, 0.459, 0.451) at 2 and
+  (0.404, 0.404, 0.396) at 4. Above-range components can remain clipped to
+  1 or become visible below 1 as headroom increases. The samples establish
+  these tone-mapping changes; the continuous mapping for arbitrary colors
+  and headrooms remains undetermined. (`headroom_srgb_*`,
+  `headroom_extended_*`, `headroom_paint`, `headroom_paint_default`,
+  `headroom_curve_default_*`, `headroom_curve_1_*`,
+  `headroom_curve_2_*`, `headroom_curve_4_*`)
 
 ### Colors along the ramp
 
-- U15. The black-to-white 16-point ramp gives approximately 0.518 at column 24,
-  compared with the pixel-center parameter (24.5 - 16)/16 = 0.53125.
-  The difference exceeds 2/255, and the samples at the same column on different
-  rows differ by one byte. The pixel evaluation and quantization rules therefore
-  remain open. (`pixel_position`)
-  The new `quantization_linear_*` and `quantization_radial_*` probes sample
-  black-to-white ramps of lengths 16, 32 and 1024 at identical pixel-center
-  parameters, clear of the painted ends. Linear probes sample two rows to
-  reveal row-dependent rounding or dithering. Their oracle observations
-  are pending.
+- U15. The black-to-white 16-point ramp gives 132/255 and 131/255 at
+  column 24 on two rows, compared with the pixel-center parameter
+  (24.5 - 16)/16 = 0.53125. The deviations are about 3.5/255 and 4.5/255.
+  (`pixel_position`)
+  The matched linear and concentric radial black-to-white ramps of lengths
+  16, 32 and 1024 show that the deviation depends on the ramp length. On
+  their common sample row the largest deviations from ideal pixel-center
+  interpolation are respectively about 4.47, 2.83 and 1.00 bytes for
+  linear drawing, and 3.47, 3.11 and 0.98 bytes for radial drawing.
+  Linear versus radial samples differ by at most one byte at each matched
+  parameter, and the two sampled linear rows also differ by at most one byte.
+  (`quantization_linear_*`, `quantization_radial_*`)
+  These results support quantizing the interpolation parameter before
+  computing the color. For lengths 16 and 32, replacing t by
+  (floor(N*t) + 0.5)/N with N = 30 and 46 respectively approximates the
+  recorded black-to-white values within one byte. The 56-point bounded
+  headroom ramp has uneven successive increments, for example red bytes
+  46, 48, 52, 57, 60, and agrees within one byte per channel with the
+  same midpoint model using N = 62. (`headroom_curve_default_bounded`)
+  These are candidate quantization grids inferred from the recorded ramps;
+  the general rule selecting N and the exact spatial rounding/dithering
+  pattern remain open.
 - U16. Device RGB and sRGB both interpolate the encoded components. Black-to-white
   samples at t = 11.5/32 are approximately 0.357 in both spaces.
   (`black_white_device`, `black_white_srgb`)
-- U17. Both initializers interpolate the unpremultiplied components and alpha,
-  then premultiply. For opaque red to transparent blue, the t = 11.5/32 sample
-  is approximately (0.412, 0, 0.231, 0.643). (`alpha_interpolation_colors`,
+- U17. Both initializers' samples support interpolation of the unpremultiplied
+  components and alpha, followed by premultiplication. For opaque red to
+  transparent blue, the t = 3.5/32 sample is approximately
+  (0.773, 0, 0.106, 0.878), whereas ideal interpolation then premultiplication
+  gives (0.793, 0, 0.097, 0.891). The red deviation is about 5/255 and the
+  alpha deviation about 3/255. The sample supports the quantized-parameter
+  behavior in U15. The t = 11.5/32 sample is approximately
+  (0.412, 0, 0.231, 0.643). (`alpha_interpolation_colors`,
   `alpha_interpolation_components`)
 - U18. With stops [0.25, 0.75], the sampled ramp uses the first color in the
-  first quarter of the axis and leaves the area beyond the axis ends clear.
-  The last quarter inside the axis has no sample. The uneven three-stop
+  first quarter of the axis and the last color in the last quarter (pixel
+  (44, 32), approximately (0.847, 0.647, 0.2, 1)). The area beyond the
+  axis ends remains clear. The uneven three-stop
   and implicit three-stop ramps agree
   with piecewise interpolation at [0, 0.2, 1] and [0, 0.5, 1].
   Both initializers agree. (`missing_endpoints_*`, `uneven_stops_*`,
@@ -233,10 +275,14 @@ interpretations use the sample tolerance above.
   Each option extends only its own end, in its endpoint color. The two interior
   samples on a diagonal perpendicular agree.
   (`horizontal_option_*`, `vertical_option_*`, `diagonal_option_*`)
-- U20. For coincident points (16, 32), empty options paint nothing at the samples.
+- U20. For coincident points (16, 32), empty options leave all ten current
+  samples clear, including pixels (8, 24) and (24, 40).
   Before-start alone paints the start color at the sampled columns left of x = 16,
   after-end alone paints the end color at the sampled columns right of x = 16,
-  and both paint both sides. (`coincident_option_*`)
+  and both paint both sides. The two additional samples above and below the
+  point agree with the corresponding left and right regions. The current
+  probes sample away from x = 16 and do not record column 16 itself.
+  (`coincident_option_*`)
 
 ### Radial geometry
 
@@ -249,7 +295,9 @@ rule, with the larger allowed t winning when two circles cover a point.
 - U21. With concentric radii 8 and 24, the annulus is painted with the ramp.
   Before-start fills the hole and after-end fills the exterior. Exchanging
   radii reverses the ramp and exchanges which option fills the hole and exterior.
-  The sample at (48.5, 32.5) agrees with t near 0.532 for increasing radii.
+  For increasing radii the geometric t at (48.5, 32.5) is near 0.532.
+  The measured red 0.510 differs from the ideal ramp value 0.522 by about
+  3/255, consistent with the additional parameter quantization in U15.
   (`concentric_option_*`, `contracting_option_*`)
 - U22. With start (26, 32) radius 0 and end (32, 32) radius 24, samples at
   (16.5, 32.5), (44.5, 32.5) and (32.5, 44.5) agree with t approximately
@@ -280,9 +328,11 @@ rule, with the larger allowed t winning when two circles cover a point.
 - U27. With empty options and concentric radii -8 to 24, the samples agree
   with radii 8 to 24. Radii 8 to -8 leave all samples clear, which also agrees
   with the degenerate equal-radius case U26 if both radii are made positive.
-  The rule for a negative end radius needs another observation.
-  (`negative_start_radius`, `negative_end_radius`,
-  `concentric_option_0`)
+  For radii 24 to -8 every sample is identical to 24 to 8 and differs
+  from 24 to 0. Thus the observed negative start and end radii act as their
+  absolute values. (`negative_start_radius`, `negative_end_radius`,
+  `concentric_option_0`, `contracting_end_negative`,
+  `contracting_end_positive`, `contracting_end_zero`)
 
 ### Context state
 
@@ -321,17 +371,12 @@ rule, with the larger allowed t winning when two circles cover a point.
 
 Each needs further oracle observation; the inputs named would settle it.
 
-- U7. The precise conversion for the implicit gradient space: compare nil
-  colorsSpace against explicit device RGB, sRGB and linear sRGB with neutral
-  and chromatic endpoints over a longer ramp.
-- U14. The headroom tone mapping curve: compare headrooms 1, 2 and 4 with
-  neutral and chromatic ramps, including extended components above 1.
-- U18. For both initializers with stops [0.25, 0.75] and no options, sample
-  t = 0.875 to confirm the nearest-color behavior at the upper end of D5.
-- U20. Coincident linear points: samples above and below the point on opposite
-  sides of the boundary observe the degenerate behavior without sampling its edge.
-- U27. Negative end radius: compare the concentric radii 24 to -8 with
-  24 to 8 and 24 to 0, sampling inside the inner disc and the annulus.
+- Quantization grid selection and spatial rounding/dithering (U15): the
+  observed beyond-tolerance deviations are already covered. Compare
+  black-to-white ramps of further lengths (e.g. 8, 24, 48, 64, 128) and
+  orientations, with identical parameters in both geometries, and record
+  each byte across multiple rows to distinguish grid selection from
+  spatial rounding.
 
 - Pattern and indexed color spaces (D1: refused, but whether as `nil` is not told): their initializers
   have no entry yet. One call of each older initializer with each such space would settle it.
