@@ -16,7 +16,7 @@ line is gone. A completed milestone is one line under "Completed milestones". Ot
 
 ## M5 One vertical slice (started behind M4, ADR-0251)
 
-- [ ] fuzz Foundation/fuzz-trial-serialization -- `fuzz/Foundation/run --seeds 100000 104999` reports zero diffs with the serialization, formatter and value-type operations in the generator.
+- [ ] fix UIKit/SolidColorViewsHoldout -- No holdout probe of `UIKit/SolidColorViews` whose views have finite geometry and corner radii no larger than a view of ordinary size can show fails on the target; a holdout probe of corner radii or geometry that are non-finite or beyond that range may stay failing as the public ones named in `docs/known-gaps/UIKit/SolidColorViews.md` do, and the item's result says, without naming a probe, whether any failing holdout probe of the area lies outside that class.
 
 ## M6 First app first: trials and oracle (ADR-0261)
 
@@ -122,3 +122,4 @@ line is gone. A completed milestone is one line under "Completed milestones". Ot
 - [ ] fix UIKit/AppLaunchReentrantPresentation after=UIKit/AppLaunch,UIKit/SolidColorViewsOnTarget,NashiHost/RunAndTree -- A window shown, hidden or made key, and a root controller replaced, removed or moved to another window, from inside the window's or the controller's own presentation, key or appearance callbacks behave on the target as the oracle records, so that the probes `docs/known-gaps/UIKit/AppLaunch.md` names for these cases pass and their entries are removed; cases the probes do not yet separate get probes first.
 - [ ] fix QuartzCore/CornerRadiusExtremes after=UIKit/SolidColorViewsOnTarget,NashiHost/RunAndTree -- Layers whose corner radius or geometry is non-finite, or finite and beyond what a view of ordinary size can show, render and clip on the target as the oracle records, so that the probes `docs/known-gaps/UIKit/SolidColorViews.md` names for these cases pass and their entries are removed; cases the probes do not yet separate get probes first.
 - [ ] fix UIKit/AppLaunchQuarantined -- Have the probe author make the selected quarantined probes of `UIKit/AppLaunch` record what does not vary between simulator runs (some holdout probes). Have the oracle answer again and clear quarantine by §7.2, or explain why it cannot in `docs/known-gaps/UIKit/AppLaunch.md`.
+- [ ] fuzz Foundation/fuzz-trial-serialization -- `fuzz/Foundation/run --seeds 100000 104999` reports zero diffs with the serialization, formatter and value-type operations in the generator.
