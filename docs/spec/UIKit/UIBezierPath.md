@@ -2,8 +2,9 @@
 # UIKit/UIBezierPath
 
 Spec memo for `UIBezierPath` (PROMPT.md §7.6 step 2, a baseline area: nothing under `Sources/`).
-Statements under "Documented behavior" are own-words summaries of the cited pages. The oracle has not
-run for this area: everything under "Unspecified" is a question, not an answer.
+Statements under "Documented behavior" are own-words summaries of the cited pages.
+Public oracle observations are summarized below. Where they differ from the documentation,
+the recorded observations govern.
 
 ## Sources
 
@@ -185,143 +186,220 @@ untransformed rectangle in the default coordinates [RC]. The raw values are not 
   starts with belong to `UIKit/UIGraphicsImageRenderer`.
 - All probes run on the main thread.
 
-## Unspecified: confirm with a probe
+## Public oracle answers
 
-Where the documentation answers, the probe still checks it; the sentence then gives the documented answer.
+All probe names below refer to JSON goldens under `conformance/goldens/UIKit/UIBezierPath/`.
+The 47 compile goldens record `compiles: true`, including the three conformance groups and
+the option set's members on iOS.
 
 Elements of the initializers
-- Q1. The exact elements of `init(rect:)` for (10, 20, 30, 40): whether the last side is a line element
-  or only the close. Also for width -30 and height -40 (standardized, or walked from the given origin),
-  width 0, `.null` and `.zero` (empty path, or a degenerate rectangle).
-- Q2. Direction of each shape, read from the order of the elements: [rect], [oval], [round] and [corners]
-  say clockwise, [rev] says counterclockwise for a rectangle. The shapes of [BC], counterclockwise with y
-  up, are clockwise on screen when the same coordinates are drawn with y down.
-- Q3. `init(ovalIn:)` for (10, 20, 60, 40) and for a square: the starting point, the number of curves and
-  their control points to 1e-6, and whether the path ends in a close. Also a negative size and width 0.
-- Q4. `init(roundedRect:cornerRadius:)` in (10, 20, 200, 160) with radius 20: the elements. They show
-  whether a corner is a quarter circle leaving the side at distance 20, as `CGPath` makes it [BC], or
-  another curve that starts elsewhere on the side.
-- Q5. How that shape changes as the radius grows, for (0, 0, 100, 100) and radii 10, 25, 30, 35, 40,
-  49, 50, 51 and 80: whether one formula holds up to the clamp, and what 50 and 80 give (documented: the same).
-  And for the oblong (0, 0, 200, 60) with radii 15, 25, 30 and 90: whether the clamp uses the shorter side
-  for both directions (circular corners) or each side its own half.
-- Q6. Radius 0 (plain rectangle elements, or degenerate curves), radius -10, and a rectangle of negative size.
-- Q7. `init(roundedRect:byRoundingCorners:cornerRadii:)` in (10, 20, 200, 160): the elements for each
-  single corner, for `[.topLeft, .bottomRight]`, for `.allCorners` and for `[]`, with radii 20 by 20. Whether
-  `.allCorners` gives the elements of Q4. Which corner of the drawn shape each constant names.
-- Q8. Unequal radii 40 by 15: whether both are used (elliptical corners) or only one, and which. Radii
-  120 by 30 in the same rectangle, with halves 100 and 80: clamp per axis or proportional
-  reduction. Radii with one component 0, and negative ones.
-- Q9. The raw values of the five `UIRectCorner` constants, recorded whole: nothing generates them. Whether
-  `allCorners` equals the union of the four, and whether `init(rawValue:)` keeps unknown bits (`1 << 8`).
+
+- Q1. `rect_normal`: move to (10,20), lines to (40,20), (40,60), (10,60), then close.
+  Negative dimensions are standardized (`rect_negative`). Zero width and zero size retain
+  all five elements (`rect_zero_width`, `rect_zero`). A null rectangle retains the same
+  commands with infinite coordinates and is nonempty (`rect_null`).
+- Q2. The rectangle, oval and rounded shapes traverse clockwise in UIKit coordinates
+  (`rect_normal`, `oval_normal`, `rounded_normal`, `corners_all`). This agrees with the
+  initializer pages and contradicts [rev] for the rectangle.
+- Q3. `oval_normal`, `oval_square`: start at the right midpoint, four cubics through the
+  bottom, left, top and right midpoints, then close. Controls are recorded in the goldens
+  (e.g. first control (70,51.045695) for the oblong). Negative size is standardized
+  (`oval_negative`); zero width retains four degenerate cubics and close (`oval_zero_width`).
+- Q4. `rounded_normal`: start (40.5733,20), leave the top side at (179.4267,20).
+  Each corner uses three cubics with a redundant line after the first cubic. The
+  offset along the side is 30.5733 for radius 20. The final element is a line to the
+  start, without a close element, contrary to the closed-subpath description in [round].
+- Q5. For the 100-square, start offsets are 15.28665, 38.216625 and 45.85995 for
+  radii 10, 25 and 30 (`rounded_square_10`, `rounded_square_25`, `rounded_square_30`).
+  At 35 the geometry jumps to a full round with zero-length elements surrounding
+  each quarter-circle cubic. Radii 35, 40, 49, 50, 51 and 80 give identical elements
+  (`rounded_square_35`, `rounded_square_40`, `rounded_square_49`, `rounded_square_50`,
+  `rounded_square_51`, `rounded_square_80`). This reaches the full round before half
+  the side. The precise transition is unmeasured. For the 200-by-60 oblong,
+  `rounded_oblong_15` has offset 22.929975 on each axis, `rounded_oblong_25` and
+  `rounded_oblong_30` have collapsed vertical side segments and changed corner controls,
+  and `rounded_oblong_90` starts at (100,0) with a quarter circle from (170,0) to
+  (200,30). The larger horizontal offset contradicts a uniform clamp to the shorter half-side.
+- Q6. `rounded_zero` has square corners, an explicit return line and another redundant
+  line, no close. `rounded_negative_radius` extends outside the input rectangle.
+  `rounded_negative_size` traverses the negative-size rectangle with round corners and
+  degenerate segments, bounds (-190,-140,200,160).
+- Q7. `corners_top_left`, `corners_top_right`, `corners_bottom_left`,
+  `corners_bottom_right` round the respective named screen corners.
+  `corners_diagonal` rounds top-left and bottom-right, `corners_all` matches
+  `rounded_normal`, and `corners_none` matches `rounded_zero`. All end with a
+  return line instead of a close, contrary to [corners]' closed-path description.
+- Q8. `corners_unequal` uses the width 40 for both axes (start offset 61.1466).
+  `corners_zero_x` gives square corners, `corners_zero_y` matches radius 20.
+  `corners_clamp` starts (110,20) and has a circular quarter from (130,20) to
+  (210,100), with degenerate elements around it. `corners_negative` extends
+  outside the rectangle. These observations contradict independent elliptical radii.
+- Q9. `corner_values` records 1, 2, 4, 8, 18446744073709551615 in the stated
+  corner order. The union of the four differs from allCorners; unknown bit 256 survives.
 
 Arcs
-- Q10. The elements of `init(arcCenter:...)` at (50, 60) with radius 40 for 0 to π/2, 0 to 3π/4 and
-  0 to 2π, both directions: how the sweep is divided into curves (one per quarter turn and a rest, or
-  equal parts) and the control points. Whether the full circle is closed by an element (documented: open).
-- Q11. Angles that need reduction: 0 to -π/2 and π/2 to 0 clockwise, 0 to 3π, -π to 3π, 2π to 0, in both
-  directions, and equal angles (nothing, a move alone, or a circle). Each recorded by elements and current point.
-- Q12. Radius 0, and radius -40 (as 40, as the opposite side of the circle, or nothing).
-- Q13. `addArc` when the current point is elsewhere: whether a line element goes to the start of the
-  arc. When it is exactly the start: whether a line of length 0 appears. On an empty path: whether it starts with
-  a move or does nothing, as a line does.
-- Q14. `addArc` right after `close()`: which point the connecting line leaves.
+
+- Q10. `arc_quarter_true`, `arc_quarter_false`, `arc_three_quarters_true`,
+  `arc_three_quarters_false`, `arc_full_true`, `arc_full_false`: start at
+  (90,60), cubics divided at quarter turns with a final partial turn. The true
+  quarter has controls (90,82.09139), (72.09139,100) and end (50,100). Full
+  turns have four cubics and no close. Both directions of a positive full turn
+  produce a circle.
+- Q11. `arc_negative_angle_true` and `arc_backward_true` take three quarter turns
+  clockwise; the corresponding false probes take one counterclockwise.
+  `arc_extra_turn_true` gives six cubics while `arc_extra_turn_false` gives two.
+  `arc_two_turns_true` gives eight cubics while `arc_two_turns_false` gives only
+  a move. `arc_full_backward_false` gives four and `arc_full_backward_true` only a
+  move. Equal angles give one move (`arc_equal_true`, `arc_equal_false`).
+- Q12. `arc_radius_zero` has a move and degenerate cubic at the center.
+  `arc_radius_negative` starts on the opposite side (10,60) and ends at (50,20).
+- Q13. `add_arc_elsewhere` adds a connecting line, `add_arc_aligned` adds even
+  a zero-length line, and `add_arc_empty` starts with a move.
+- Q14. `add_arc_closed` appends a line directly after the close to (90,60),
+  then the arc cubic, without an intervening move.
 
 Building and state
-- Q15. `addLine`, `addCurve` and `addQuadCurve` on an empty path: elements, `isEmpty` and `currentPoint`
-  afterwards (documented: nothing happens).
-- Q16. Two `move(to:)` in a row, and a `move(to:)` at the end: whether the elements keep each move.
-- Q17. `close()` on an empty path, after a lone move, twice in a row, and on a subpath whose last point
-  already is the first.
-- Q18. After `close()`: `currentPoint` (documented: the first point), and whether a following
-  `addLine(to:)` inserts a move element before its line.
-- Q19. `addQuadCurve` stays quadratic in `cgPath`, or is raised to a cubic.
-- Q20. `removeAllPoints()`: whether `isEmpty`, `currentPoint` and `bounds` are those of a new path, and
-  whether line width, cap, join, miter limit, flatness, fill rule and dash survive.
-- Q21. `append(_:)`: the elements for a rectangle appended to an open line, with the current point
-  after it; an empty argument; the receiver itself as the argument. Whether any attribute of the argument
-  is taken over.
-- Q22. `reversing()` of a rectangle, of an open polyline, of a cubic and a quadratic curve (control
-  points exchanged), and of two subpaths, one closed and one open: the elements. They show the starting point
-  of the reversed closed subpath and whether the order of the subpaths is kept or turned round too.
-- Q23. `reversing()` of an empty path, of a lone move, and of a path that goes on after `close()` without a
-  move. Whether the new path has the attributes of the old, dash included.
-- Q24. `apply(_:)` with a translation, a scale of unequal factors, a rotation and a scale of 0 on one
-  axis: elements, `currentPoint`, `bounds`. On an empty path too. Line width and dash after a scale of 2
-  (documented effect is on points only).
-- Q25. `copy()`: equal elements, all attributes kept, and independence in both directions.
-- Q26. `==` and `hash` between two paths built alike, between a path and its copy, and of a path with
-  itself: by identity or by value. Record the equality of the hashes, never a hash.
+
+- Q15. `line_empty`, `cubic_empty`, `quad_empty` stay empty with current
+  point (0,0), null bounds and no elements.
+- Q16. `move_twice` replaces the first lone move. `move_trailing` retains a
+  move after a drawn segment.
+- Q17. `close_empty` stays empty; `close_move` adds a close to a lone move;
+  `close_twice` equals `close_normal`; `close_already_at_origin` retains
+  the explicit return line and close.
+- Q18. `close_normal` has current point (10,20), the first point, as documented.
+  `line_after_close`, `quad_after_close`, `cubic_after_close` append their
+  corresponding element immediately after the close with no move.
+- Q19. `quad_normal` retains a quadratic element with its original control.
+- Q20. `remove_all`, `remove_empty` give the empty state with null bounds
+  and (0,0) current point. All changed attributes survive in `remove_all`.
+  `remove_then_rebuild` can start a fresh subpath.
+- Q21. `append_rect` appends the rectangle's five commands independently,
+  ending at its start. `append_empty` leaves the line intact. `append_self`
+  duplicates the line subpath. `append_attributes` preserves receiver attributes.
+- Q22. `reverse_rect` starts at the last explicit vertex (10,60) and
+  walks back to (10,20), then closes. `reverse_polyline` starts at its last
+  point. `reverse_curves` exchanges cubic controls and preserves the quadratic
+  control. `reverse_mixed` preserves subpath order.
+- Q23. `reverse_empty` remains empty, `reverse_move` retains the move,
+  and `reverse_after_close` yields move (80,20), line (0,0), move (40,50),
+  line (10,20), close. `reverse_attributes` resets every attribute to its
+  default, including dash and fill rule.
+- Q24. `apply_translation`, `apply_scale`, `apply_rotation`,
+  `apply_singular` record the transformed coordinates including controls,
+  endpoint and tight bounds. Zero x scale collapses x to zero.
+  `apply_empty` remains empty, and `apply_attributes` keeps every attribute.
+- Q25. `copy_independence` records equal initial geometry and all
+  attributes. Removing the original's points leaves the copy's geometry intact,
+  and moving the copy leaves the original empty.
+- Q26. `equality_hash` records equality true for distinct equal paths,
+  a copy and self, while hash equality is false, false, true respectively.
+  Equal paths can have unequal hashes.
 
 Reading
-- Q27. `bounds` of an empty path (zero, or null with infinite origin), of a lone move at (30, 40), of a
-  horizontal line, of a cubic whose controls lie outside its curve (documented: included), and of a
-  rectangle followed by a distant lone move (the move counted or not).
-- Q28. `cgPath` read before a change and looked at after it: whether the earlier value keeps its elements.
-  Whether it is a `CGMutablePath` at run time, asked with `is CGMutablePath`.
-- Q29. The setter of `cgPath` and `init(cgPath:)` with a mutable path changed afterwards: no effect
-  (documented for the setter). Which attributes survive the setter. Setting an empty path.
-- Q30. `contains(_:)` inside an open triangle (documented false, while `fill()` paints it), and in a path
-  with one open and one closed subpath.
-- Q31. `contains(_:)` on each of the four sides and corners of a rectangle, and on the diagonal of a closed
-  triangle.
-- Q32. `contains(_:)` in the hole of nested rectangles of equal direction under both rules, and under
-  nonzero with the inner one reversed. On an empty path.
+
+- Q27. `bounds_empty` is null, `bounds_move` is (30,40,0,0),
+  `bounds_horizontal` is (10,20,40,0), and `bounds_distant_move` includes
+  the distant move in (10,20,290,380). `bounds_controls` gives
+  (4.725849,19.556909,75.274151,49.67386), excluding external control points,
+  contrary to [bounds].
+- Q28. `cgpath_snapshot` records the old elements unchanged after an
+  additional line, and reports true for `is CGMutablePath`.
+- Q29. `cgpath_initializer` and `cgpath_setter` retain the initial two
+  elements despite later mutation of the supplied path. The initializer has
+  default attributes and the setter retains changed attributes.
+  `cgpath_set_empty` gives the empty state.
+- Q30. `contains_open` and `contains_mixed` report true for points in
+  open subpaths, contrary to [contains] and [G].
+- Q31. `contains_rect_edges` reports true at all four sides and corners.
+  `contains_closed` reports true at the interior and diagonal sample.
+- Q32. `contains_nested_winding` includes the hole; `contains_nested_even_odd`
+  and `contains_nested_reversed` exclude it. `contains_empty` is false throughout.
 
 Attributes
-- Q33. All defaults on a path from each initializer. The stored value of 0.6 for `flatness` (as a
-  `Double`, or through single precision: 0.6 and 0.60000002 differ by less than the tolerance, so
-  record `flatness == 0.6` too).
-- Q34. Values read back after setting `lineWidth` 0 and -3, `miterLimit` 0 and -1, `flatness` 0 and -1:
-  stored, or clamped.
-- Q35. `getLineDash` on a path without a dash: count and phase, and whether the array is touched.
-  After `setLineDash([5, 2, 3, 2], count: 4, phase: 6)`: all three. After an odd count ([5, 2, 3]):
-  3 values, or the pattern doubled. After a phase of -3 and of 30 on a length of 12: kept, or reduced.
-  After `setLineDash(nil, count: 0, phase: 0)`: the dash removed or kept; and with phase 4: the phase read back.
-- Q36. Whether `count` is also an input that limits what is written: a buffer of 8 marked values,
-  `count` holding 2, a pattern of 4. The buffer must be as large as the pattern whatever `count` says.
+
+- Q33. `defaults_empty`, `defaults_rect`, `defaults_oval`,
+  `defaults_rounded`, `defaults_corners`, `defaults_arc`, `defaults_cgpath`
+  agree with the documented table, with `flatness == 0.6` true and empty dash.
+- Q34. `attribute_lineWidth`, `attribute_miterLimit`, `attribute_flatness`
+  store zero and the tested negative values unchanged. `attribute_lineCapStyle`,
+  `attribute_lineJoinStyle` and `attribute_usesEvenOddFillRule` read back
+  the assigned values.
+- Q35. `dash_default` leaves the buffer untouched, count and phase zero.
+  `dash_even` returns [5,2,3,2], phase 6, count 4. `dash_odd` returns
+  three lengths unchanged. `dash_negative_phase` and `dash_large_phase`
+  preserve -3 and 30. `dash_clear` and `dash_clear_phase` both return
+  zero count and phase and leave the array untouched.
+- Q36. `dash_even` writes all four lengths despite input count 2,
+  replacing count with 4 and leaving the extra four buffer slots untouched.
 
 Drawing
-- Q37. `fill()` on an open triangle is painted; under both fill rules for nested rectangles; and
-  with the line width at 20, whether the fill grows (documented: not).
-- Q38. `stroke()` of a horizontal line from (30, 40) to (90, 40) at width 24: painted across the width on
-  both sides of the axis; 6 points beyond an end painted for `square` and `round`, not for `butt`; 10
-  points beyond it and 10 off the axis painted for `square` only (14.1 from the end, outside the half disc).
-- Q39. Joins at a right angle at width 40, sampled on the outer diagonal: 17 points out on each axis only
-  `miter` paints, 12 out on each `miter` and `round`, not `bevel`. And an acute angle of 30 degrees, whose miter ratio is 3.86, with limits 10, 4 and 3 (miter, miter, bevel).
-- Q40. A dash of 20-10 at width 12 on a straight line with phases 0 and 15, sampled in the middle of
-  dashes and gaps. Whether the pattern restarts at the next subpath; whether it goes on round a corner; what
-  a pattern of odd count paints in its second round.
-- Q41. A subpath of length 0 (move, and a line to the same point; move and `close()`) with width 24 under each
-  cap: a dot, a square or nothing. For the square cap, sample along both axes at distances about 5, 10
-  and 15, and along the diagonals, to distinguish a disk, an axis-aligned square, a rotated square and
-  a smaller square.
-- Q42. A translucent stroke that crosses itself: painted once at the crossing.
-- Q43. `stroke()` with width 0 and width -12: what is painted at points 2 or more away from the line,
-  and for -12 on both sides of the axis within the 12-point band. The pixels of the thinnest line itself
-  lie on its edge and are not sampled.
-- Q44. Attributes of the context against those of the path: `cgContext.setLineWidth(20)` before `stroke()`
-  of a path of width 4 (documented: 4), and a dash set on the context before stroking a path without one.
-- Q45. After `stroke()` with width 20 and after `fill()`, whether the line width, dash, blend mode
-  and colors of the context are the former ones, seen by drawing with `cgContext` next.
-- Q46. A path under construction in the context before the call: `cgContext.addRect(_:)`, then `fill()`
-  of another path: whether the rectangle is painted too, and what `isPathEmpty` gives afterwards. The same
-  for `addClip()`.
-- Q47. A scaled and translated context: the width of the line and the dash scale with it.
-- Q48. Global alpha and mode of the context: `cgContext.setAlpha(0.5)` before `fill()`, and before
-  `fill(with: .normal, alpha: 0.5)`: multiplied (0.25) or replaced (0.5), as `setAlpha` replaces [BC].
-  `cgContext.setBlendMode(.copy)` before `fill()` with a translucent color over an opaque background.
-- Q49. `fill(with:alpha:)` and `stroke(with:alpha:)` with `.normal` and `.copy`, alpha 0.5 on an opaque and a
-  translucent color over a background; alpha -0.5 and 1.5 (documented: clamped).
-- Q50. `addClip()` then a fill of the whole image: the inside only; nested rectangles under both rules;
-  two clips in turn (intersection); an open triangle (closed or no area); restored by `restoreGState()`.
-- Q51. `addClip()` with an empty path: everything clipped, or the clip unchanged, as `CGContext` leaves
-  it [BC]. Start from a restricted clip, to tell unchanged from reset.
-- Q52. `fill()`, `stroke()` and `addClip()` with no current context: whether they return.
+
+`renderer_control` confirms the pixel method: the interior (30,40) records
+(0.8,0.301961,0.101961,1), and (30,90) and (10,40) remain transparent.
+The sample rows confirm the intended top-down orientation and channel order.
+
+- Q37. `fill_open_triangle` paints the interior, `fill_nested_false`
+  includes the inner rectangle, `fill_nested_true` excludes it, and
+  `fill_width` shows no expansion from the line width.
+- Q38. `stroke_cap_butt`, `stroke_cap_round`, `stroke_cap_square`
+  confirm the documented cap coverage at the sampled positions.
+- Q39. `stroke_join_miter`, `stroke_join_round`, `stroke_join_bevel`
+  confirm the documented join coverage. `stroke_miter_limit_10` and
+  `stroke_miter_limit_4` paint the sampled acute tip, `stroke_miter_limit_3`
+  cuts it off.
+- Q40. `stroke_dash_phase_0` and `stroke_dash_phase_15` show the phase
+  shift. `stroke_dash_subpaths` restarts on the second subpath;
+  `stroke_dash_corner` continues across the corner; `stroke_dash_odd`
+  alternates paint/gap across the second pattern repetition.
+- Q41. `stroke_zero_line_butt`, `stroke_zero_close_butt` paint nothing
+  at the samples. `stroke_zero_line_round`, `stroke_zero_close_round`
+  paint the center and nearby axial point. `stroke_zero_line_square` and
+  `stroke_zero_close_square` give matching samples, painting the center,
+  axial offsets 5, 9, 14 and -15 in the tested directions, but leaving both
+  near diagonal samples transparent. These samples fit a rotated square.
+- Q42. `stroke_crossing` gives the crossing and both ordinary line
+  samples identical premultiplied color (0.101961,0.34902,0.2,0.501961),
+  consistent with a single composite.
+- Q43. `stroke_width_zero` and `stroke_width_negative` paint none
+  of the sampled points. This does not resolve edge coverage of width zero.
+- Q44. `stroke_overrides_context` paints the narrow path width, while
+  `stroke_overrides_dash` retains the context's dash when the path has
+  none, contrary to a blanket replacement of context attributes in [G].
+- Q45. `stroke_restores_context`, `fill_restores_context`,
+  `stroke_restores_blend_and_color`, `fill_restores_blend_and_color`
+  show that the prior context width, dash, blend mode and colors are
+  retained for subsequent CGContext drawing.
+- Q46. `context_path_fill` and `context_path_addClip` both include
+  the existing context rectangle along with the supplied path and
+  consume the context path (`pathEmpty` true).
+- Q47. `stroke_transformed` confirms the sampled width and dash
+  transform with the context.
+- Q48. `fill_context_alpha_false` and `fill_context_alpha_true`
+  both yield alpha 0.501961, so explicit alpha replaces the context
+  alpha in this case. `fill_context_copy` retains the context copy mode.
+- Q49. The `fill_blend_*` and `stroke_blend_*` goldens record matching
+  results for each tested mode, explicit alpha (-0.5, 0.5, 1.5) and source
+  alpha (0.5, 1). Explicit alpha clamps to 0...1. Normal composites onto
+  the background, copy replaces it with the premultiplied source at
+  the resulting alpha, including transparent black at negative alpha.
+  Outside samples keep the background.
+- Q50. `clip_rect` clips outside, `clip_nested_winding` retains the
+  inner rectangle, `clip_nested_even` excludes it, `clip_intersection`
+  retains only the intersection, `clip_open` treats the triangle as
+  closed, and `clip_restored` paints everywhere sampled after restoration.
+- Q51. `clip_empty_restricted` keeps the existing restricted clip.
+- Q52. `fill_without_context`, `stroke_without_context`,
+  `addClip_without_context` all record return.
 
 ## Not probed
 
 Each is "Unspecified: confirm with a probe"; the inputs named would settle it.
+
+- Rounded corners: the transition between the three nondegenerate corner cubics
+  and the full round lies between radius 30 and 35 on a 100-by-100 square.
+  Record the full element sequences at radii 31, 32, 32.5, 33, 34 and at
+  proportionally scaled sizes to determine the transition and intermediate curves.
 
 - `NaN` and infinite coordinates, radii, angles, widths and transforms; very large angles.
 - `setLineDash` with a negative length, all lengths 0, a negative count, or a nil pattern with a count above 0.
