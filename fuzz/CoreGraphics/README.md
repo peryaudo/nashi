@@ -1,0 +1,62 @@
+<!-- SPDX-License-Identifier: Apache-2.0 -->
+# CoreGraphics geometry differential fuzzer
+
+See the [shared format and commands](../minimize/README.md).
+Run the Linux side for seeds 0 through 999 with
+`tools/conform --fuzz CoreGraphics --seeds 0 1000`.
+The differential command is `fuzz/CoreGraphics/run --seeds 0 999`.
+
+The generator uses SplitMix64 independently for every seed. Each operation
+has fresh operands and no dependency on prior operations, so removal of any
+operation preserves a runnable case. The format 1 operation objects contain
+`op` and `values`, an array of finite decimal strings. Strings retain the
+small magnitudes through ProbeKit's six-place output rounding. Generated
+coefficients include zero, negative zero, positive and negative fractions and
+integers, independently multiplied by scales from 1e-150 through 1e150.
+The integer constructor experiment uses signed integers through ±1,000,000.
+Equality experiments also choose identical operands half the time before the
+transform identity substitution. Containment sometimes uses identical rectangles
+and their stored origin as the point. The transform experiment sometimes uses
+the identity as its first operand.
+
+Results use ordinary numeric components, with finite nonzero magnitudes below
+1e-6 represented as a signed binary significand and exponent pair to preserve
+small results. Nonfinite results use ProbeKit's normal representation.
+Hash values are compared within a single execution only. The API scope and
+behavior are established by the public probes and observations in
+[Geometry](../../docs/spec/CoreGraphics/Geometry.md) and
+[CGAffineTransform](../../docs/spec/CoreGraphics/CGAffineTransform.md).
+
+| Operation | Operand count | APIs/results | Case share |
+|---|---:|---|---:|
+| point | 4 | CGPoint default, zero, component mutation, CGFloat/Double initializers, equality, equalTo, hashing, coding, debug description, mirror labels | 100% |
+| size | 4 | CGSize default, zero, component mutation, CGFloat/Double initializers, equality, equalTo, hashing, coding, debug description, mirror labels | 100% |
+| vector | 4 | CGVector default, zero, component mutation, CGFloat/Double initializers, equality, hashing, coding, debug description, mirror labels | 100% |
+| rect | 8 | CGRect default, zero, null, infinite, origin/size mutation, initializers, equality, equalTo, hashing, coding, debug description, mirror labels | 100% |
+| integerConstruct | 4 | Integer initializers of CGPoint, CGSize, CGVector, CGRect | 100% |
+| rectBounds | 4 | min/mid/max X and Y, width, height, isEmpty, isNull, isInfinite, standardized, integral | 100% |
+| rectContains | 10 | contains rectangle and point | 100% |
+| rectInset | 6 | insetBy | 100% |
+| rectOffset | 6 | offsetBy | 100% |
+| rectUnion | 8 | union | 100% |
+| rectIntersection | 8 | intersection, intersects | 100% |
+| rectDivide | 5 | divided at distance from each of the four edges | 100% |
+| transform | 12 | CGAffineTransform default, identity, labeled/unlabeled initializers, component mutation, isIdentity, equality, hashing, coding | 100% |
+| transformConstruct | 3 | rotation, scale and translation initializers | 100% |
+| transformConcat | 12 | concatenating | 100% |
+| transformInvert | 6 | inverted | 100% |
+| transformRotate | 7 | rotated | 100% |
+| transformScale | 8 | scaledBy | 100% |
+| transformTranslate | 8 | translatedBy | 100% |
+| transformComponents | 6 | initialize from scale, shear, rotation and translation components | 100% |
+| transformDecompose | 6 | decomposed, including all component getters | 100% |
+| pointApply | 8 | CGPoint.applying | 100% |
+| sizeApply | 8 | CGSize.applying | 100% |
+| rectApply | 10 | CGRect.applying | 100% |
+
+The input decoder refuses missing and nonfinite operands, incorrect arities,
+unknown operations and invalid or duplicate case identifiers before executing
+any case. Only finite inputs are generated, although operations may produce
+nonfinite outputs. The simulator trial will identify additional exclusions,
+if any. Type-only conformances and unavailable APIs are outside the value
+experiments.

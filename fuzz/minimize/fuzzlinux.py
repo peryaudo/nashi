@@ -22,7 +22,7 @@ GENERATOR = "Generator"
 # One launch runs a whole batch, so a batch gets what a probe gets for itself, many times over.
 DEFAULT_TIMEOUT = 120.0
 MAX_GENERATED = 1000
-TARGET_MODULES = frozenset({"Foundation"})
+TARGET_MODULES = frozenset({"Foundation", "CoreGraphics"})
 TARGET_OUT = (".build", "nashi-target")
 TARGET_WITHOUT = tuple(name for name, group in target.PROBE_SETS.items() if group not in target.TARGET_SETS)
 
