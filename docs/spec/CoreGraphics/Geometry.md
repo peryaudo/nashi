@@ -465,11 +465,15 @@ bit-encoding probe sources.
   as `3fb9999999999998`, agreeing with subtracting twice the inset from the
   standardized extent.
 
-## Not probed
+## Pending oracle observation
 
-- `CGRectEdge.init(rawValue:)` through a generic `T: RawRepresentable` function, with
-  T equal to CGRectEdge and raw values 0, 4 and UInt32.max. Record whether each returns
-  nil and the resulting raw value when it succeeds.
+- U4: `rect_edge_raw_generic` calls `T.init(rawValue:)` through `T: RawRepresentable`,
+  with T equal to CGRectEdge and raw values 0, 4 and UInt32.max. It records nil status
+  and the resulting raw value when initialization succeeds, to compare the protocol
+  requirement's behavior with the direct initializer in `rect_edge_raw_invalid`.
+  The generic result awaits oracle observation.
+
+## Not probed
 
 No golden records the following, and this memo states no answer for them. All are non-finite
 operands, for which this area adds no probe (ADR-0248 as amended). The inputs named here would settle
