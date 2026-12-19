@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIViewController/compile_UIViewController_dismiss_animated_completion",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bb8bdd94cd2ba868d3b04e7848c3ff6c4c65ff81d5d16cdcbb9bf8af8f4b52e7"
+}

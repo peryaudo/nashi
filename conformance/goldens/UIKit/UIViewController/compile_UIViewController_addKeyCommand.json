@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIViewController/compile_UIViewController_addKeyCommand",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "16c6981dca97a4a2bccd64501a8b54d3a041415e39758f4021e73aeca6f8e2dd"
+}

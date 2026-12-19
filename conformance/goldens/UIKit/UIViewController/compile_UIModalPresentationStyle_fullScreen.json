@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIViewController/compile_UIModalPresentationStyle_fullScreen",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4501699f2b7e4746f40b81cf78cb2a59a1354d9a9e9ab48b9788292bfd05fda9"
+}

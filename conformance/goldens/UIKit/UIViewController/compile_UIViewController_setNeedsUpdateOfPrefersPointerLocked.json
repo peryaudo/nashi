@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIViewController/compile_UIViewController_setNeedsUpdateOfPrefersPointerLocked",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "da2f4b95918e905918941cf22525eba06374477d5ceed628513b9d5858952404"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIViewController/compile_UIViewController_navigationItem",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "542cb2b007545a2bea284b191b19796bc9a2bc22b496aab23658a057444d9995"
+}

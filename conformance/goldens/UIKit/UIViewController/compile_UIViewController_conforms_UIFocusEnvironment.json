@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIViewController/compile_UIViewController_conforms_UIFocusEnvironment",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "042f256c3718c09432539b7511be84d69915f0e1dae1c55fb5fe9f6760834dbe"
+}

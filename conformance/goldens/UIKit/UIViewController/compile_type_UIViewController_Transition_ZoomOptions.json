@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIViewController/compile_type_UIViewController_Transition_ZoomOptions",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "af4ed4b607fde098448d99d22072bd21018e0a8465e7741485fcd9970c53480a"
+}

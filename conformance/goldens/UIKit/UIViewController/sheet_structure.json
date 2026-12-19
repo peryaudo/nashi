@@ -1,0 +1,431 @@
+{
+  "probe": "UIKit/UIViewController/sheet_structure",
+  "records": [
+    {
+      "key": "completed",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "frame",
+      "kind": "value",
+      "value": [0.0, 0.0, 402.0, 812.0]
+    },
+    {
+      "key": "sheet",
+      "kind": "snapshot",
+      "value": {
+        "alpha": 1.0,
+        "backgroundColor": null,
+        "bounds": [0.0, 0.0, 402.0, 874.0],
+        "children": [
+          {
+            "alpha": 1.0,
+            "backgroundColor": null,
+            "bounds": [0.0, 0.0, 402.0, 874.0],
+            "children": [
+              {
+                "alpha": 1.0,
+                "backgroundColor": null,
+                "bounds": [0.0, 0.0, 402.0, 874.0],
+                "children": [
+                  {
+                    "alpha": 1.0,
+                    "backgroundColor": null,
+                    "bounds": [0.0, 0.0, 402.0, 874.0],
+                    "children": [],
+                    "class": "UIView",
+                    "frame": [0.0, 0.0, 402.0, 874.0],
+                    "isHidden": false,
+                    "layer": {
+                      "bounds": [0.0, 0.0, 402.0, 874.0],
+                      "cornerRadius": 0.0,
+                      "opacity": 1.0,
+                      "position": [201.0, 437.0],
+                      "transform": [1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0]
+                    },
+                    "rootFrame": [0.0, 0.0, 402.0, 874.0],
+                    "tintColor": [0.524182, 0.524182, 0.524182, 0.8]
+                  },
+                  {
+                    "alpha": 1.0,
+                    "backgroundColor": [0.0, 0.0, 0.0, 0.2],
+                    "bounds": [0.0, 0.0, 1206.0, 2622.0],
+                    "children": [],
+                    "class": "<private>",
+                    "frame": [-402.0, -874.0, 1206.0, 2622.0],
+                    "isHidden": false,
+                    "layer": {
+                      "bounds": [0.0, 0.0, 1206.0, 2622.0],
+                      "cornerRadius": 0.0,
+                      "opacity": 1.0,
+                      "position": [201.0, 437.0],
+                      "transform": [1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0]
+                    },
+                    "rootFrame": [-402.0, -874.0, 1206.0, 2622.0],
+                    "tintColor": [0.0, 0.533333, 1.0, 1.0]
+                  }
+                ],
+                "class": "<private>",
+                "frame": [0.0, 0.0, 402.0, 874.0],
+                "isHidden": false,
+                "layer": {
+                  "bounds": [0.0, 0.0, 402.0, 874.0],
+                  "cornerRadius": 0.0,
+                  "opacity": 1.0,
+                  "position": [201.0, 437.0],
+                  "transform": [1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0]
+                },
+                "rootFrame": [0.0, 0.0, 402.0, 874.0],
+                "tintColor": [0.0, 0.533333, 1.0, 1.0]
+              }
+            ],
+            "class": "<private>",
+            "frame": [0.0, 0.0, 402.0, 874.0],
+            "isHidden": false,
+            "layer": {
+              "bounds": [0.0, 0.0, 402.0, 874.0],
+              "cornerRadius": 0.0,
+              "opacity": 1.0,
+              "position": [201.0, 437.0],
+              "transform": [1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0]
+            },
+            "rootFrame": [0.0, 0.0, 402.0, 874.0],
+            "tintColor": [0.0, 0.533333, 1.0, 1.0]
+          },
+          {
+            "alpha": 1.0,
+            "backgroundColor": null,
+            "bounds": [0.0, 0.0, 402.0, 874.0],
+            "children": [
+              {
+                "alpha": 1.0,
+                "backgroundColor": [0.933333, 0.933333, 1.0, 0.0],
+                "bounds": [0.0, 0.0, 1206.0, 2622.0],
+                "children": [],
+                "class": "<private>",
+                "frame": [-402.0, -874.0, 1206.0, 2622.0],
+                "isHidden": false,
+                "layer": {
+                  "bounds": [0.0, 0.0, 1206.0, 2622.0],
+                  "cornerRadius": 0.0,
+                  "opacity": 1.0,
+                  "position": [201.0, 437.0],
+                  "transform": [1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0]
+                },
+                "rootFrame": [-402.0, -874.0, 1206.0, 2622.0],
+                "tintColor": [0.0, 0.533333, 1.0, 1.0]
+              },
+              {
+                "alpha": 1.0,
+                "backgroundColor": [1.0, 1.0, 1.0, 1.0],
+                "bounds": [0.0, 0.0, 402.0, 812.0],
+                "children": [
+                  {
+                    "alpha": 0.0,
+                    "backgroundColor": null,
+                    "bounds": [0.0, 0.0, 702.0, 1112.0],
+                    "children": [],
+                    "class": "<private>",
+                    "frame": [-150.0, -150.0, 702.0, 1112.0],
+                    "isHidden": false,
+                    "layer": {
+                      "bounds": [0.0, 0.0, 702.0, 1112.0],
+                      "cornerRadius": 0.0,
+                      "opacity": 0.0,
+                      "position": [201.0, 406.0],
+                      "transform": [1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0]
+                    },
+                    "rootFrame": [-150.0, -88.0, 702.0, 1112.0],
+                    "tintColor": [0.0, 0.533333, 1.0, 1.0]
+                  },
+                  {
+                    "alpha": 1.0,
+                    "backgroundColor": null,
+                    "bounds": [0.0, 0.0, 402.0, 812.0],
+                    "children": [
+                      {
+                        "alpha": 1.0,
+                        "backgroundColor": null,
+                        "bounds": [0.0, 0.0, 402.0, 812.0],
+                        "children": [
+                          {
+                            "alpha": 1.0,
+                            "backgroundColor": null,
+                            "bounds": [0.0, 0.0, 402.0, 812.0],
+                            "children": [],
+                            "class": "UIView",
+                            "frame": [0.0, 0.0, 402.0, 812.0],
+                            "isHidden": false,
+                            "layer": {
+                              "bounds": [0.0, 0.0, 402.0, 812.0],
+                              "cornerRadius": 0.0,
+                              "opacity": 1.0,
+                              "position": [201.0, 406.0],
+                              "transform": [1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0]
+                            },
+                            "rootFrame": [0.0, 62.0, 402.0, 812.0],
+                            "tintColor": [0.0, 0.533333, 1.0, 1.0]
+                          }
+                        ],
+                        "class": "UIView",
+                        "frame": [0.0, 0.0, 402.0, 812.0],
+                        "isHidden": false,
+                        "layer": {
+                          "bounds": [0.0, 0.0, 402.0, 812.0],
+                          "cornerRadius": 0.0,
+                          "opacity": 1.0,
+                          "position": [201.0, 406.0],
+                          "transform": [1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0]
+                        },
+                        "rootFrame": [0.0, 62.0, 402.0, 812.0],
+                        "tintColor": [0.0, 0.533333, 1.0, 1.0]
+                      }
+                    ],
+                    "class": "UIView",
+                    "frame": [0.0, 0.0, 402.0, 812.0],
+                    "isHidden": false,
+                    "layer": {
+                      "bounds": [0.0, 0.0, 402.0, 812.0],
+                      "cornerRadius": 0.0,
+                      "opacity": 1.0,
+                      "position": [201.0, 406.0],
+                      "transform": [1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0]
+                    },
+                    "rootFrame": [0.0, 62.0, 402.0, 812.0],
+                    "tintColor": [0.0, 0.533333, 1.0, 1.0]
+                  }
+                ],
+                "class": "<private>",
+                "frame": [0.0, 62.0, 402.0, 812.0],
+                "isHidden": false,
+                "layer": {
+                  "bounds": [0.0, 0.0, 402.0, 812.0],
+                  "cornerRadius": 0.0,
+                  "opacity": 1.0,
+                  "position": [201.0, 406.0],
+                  "transform": [1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0]
+                },
+                "rootFrame": [0.0, 62.0, 402.0, 812.0],
+                "tintColor": [0.0, 0.533333, 1.0, 1.0]
+              }
+            ],
+            "class": "<private>",
+            "frame": [0.0, 0.0, 402.0, 874.0],
+            "isHidden": false,
+            "layer": {
+              "bounds": [0.0, 0.0, 402.0, 874.0],
+              "cornerRadius": 0.0,
+              "opacity": 1.0,
+              "position": [201.0, 437.0],
+              "transform": [1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0]
+            },
+            "rootFrame": [0.0, 0.0, 402.0, 874.0],
+            "tintColor": [0.0, 0.533333, 1.0, 1.0]
+          }
+        ],
+        "class": "UIWindow",
+        "frame": [0.0, 0.0, 402.0, 874.0],
+        "isHidden": false,
+        "layer": {
+          "bounds": [0.0, 0.0, 402.0, 874.0],
+          "cornerRadius": 0.0,
+          "opacity": 1.0,
+          "position": [201.0, 437.0],
+          "transform": [1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0]
+        },
+        "rootFrame": [0.0, 0.0, 402.0, 874.0],
+        "tintColor": null
+      }
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": [
+        {
+          "animated": "-",
+          "attached": false,
+          "destination": "-",
+          "destinationContains": false,
+          "dismissing": false,
+          "event": "load",
+          "insets": [0.0, 0.0, 0.0, 0.0],
+          "loaded": true,
+          "movingIn": false,
+          "movingOut": false,
+          "parent": "-",
+          "presented": "-",
+          "presenter": "A",
+          "presenting": true,
+          "who": "B",
+          "window": false
+        },
+        {
+          "animated": "-",
+          "attached": false,
+          "destination": "-",
+          "destinationContains": false,
+          "dismissing": false,
+          "event": "didLoad",
+          "insets": [0.0, 0.0, 0.0, 0.0],
+          "loaded": true,
+          "movingIn": false,
+          "movingOut": false,
+          "parent": "-",
+          "presented": "-",
+          "presenter": "A",
+          "presenting": true,
+          "who": "B",
+          "window": false
+        },
+        {
+          "animated": "-",
+          "attached": false,
+          "destination": "-",
+          "destinationContains": false,
+          "dismissing": false,
+          "event": "presentReturned",
+          "insets": [0.0, 0.0, 0.0, 0.0],
+          "loaded": true,
+          "movingIn": false,
+          "movingOut": false,
+          "parent": "-",
+          "presented": "-",
+          "presenter": "A",
+          "presenting": true,
+          "who": "B",
+          "window": false
+        },
+        {
+          "animated": "false",
+          "attached": true,
+          "destination": "-",
+          "destinationContains": false,
+          "dismissing": false,
+          "event": "willAppear",
+          "insets": [0.0, 0.0, 0.0, 0.0],
+          "loaded": true,
+          "movingIn": false,
+          "movingOut": false,
+          "parent": "-",
+          "presented": "-",
+          "presenter": "A",
+          "presenting": true,
+          "who": "B",
+          "window": false
+        },
+        {
+          "animated": "-",
+          "attached": true,
+          "destination": "-",
+          "destinationContains": false,
+          "dismissing": false,
+          "event": "safeArea",
+          "insets": [0.0, 0.0, 34.0, 0.0],
+          "loaded": true,
+          "movingIn": false,
+          "movingOut": false,
+          "parent": "-",
+          "presented": "-",
+          "presenter": "A",
+          "presenting": true,
+          "who": "B",
+          "window": true
+        },
+        {
+          "animated": "false",
+          "attached": true,
+          "destination": "-",
+          "destinationContains": false,
+          "dismissing": false,
+          "event": "isAppearing",
+          "insets": [0.0, 0.0, 34.0, 0.0],
+          "loaded": true,
+          "movingIn": false,
+          "movingOut": false,
+          "parent": "-",
+          "presented": "-",
+          "presenter": "A",
+          "presenting": true,
+          "who": "B",
+          "window": true
+        },
+        {
+          "animated": "-",
+          "attached": true,
+          "destination": "-",
+          "destinationContains": false,
+          "dismissing": false,
+          "event": "willLayout",
+          "insets": [0.0, 0.0, 34.0, 0.0],
+          "loaded": true,
+          "movingIn": false,
+          "movingOut": false,
+          "parent": "-",
+          "presented": "-",
+          "presenter": "A",
+          "presenting": true,
+          "who": "B",
+          "window": true
+        },
+        {
+          "animated": "-",
+          "attached": true,
+          "destination": "-",
+          "destinationContains": false,
+          "dismissing": false,
+          "event": "didLayout",
+          "insets": [0.0, 0.0, 34.0, 0.0],
+          "loaded": true,
+          "movingIn": false,
+          "movingOut": false,
+          "parent": "-",
+          "presented": "-",
+          "presenter": "A",
+          "presenting": true,
+          "who": "B",
+          "window": true
+        },
+        {
+          "animated": "false",
+          "attached": true,
+          "destination": "-",
+          "destinationContains": false,
+          "dismissing": false,
+          "event": "didAppear",
+          "insets": [0.0, 0.0, 34.0, 0.0],
+          "loaded": true,
+          "movingIn": false,
+          "movingOut": false,
+          "parent": "-",
+          "presented": "-",
+          "presenter": "A",
+          "presenting": true,
+          "who": "B",
+          "window": true
+        },
+        {
+          "animated": "-",
+          "attached": true,
+          "destination": "-",
+          "destinationContains": false,
+          "dismissing": false,
+          "event": "presentationCompletion",
+          "insets": [0.0, 0.0, 34.0, 0.0],
+          "loaded": true,
+          "movingIn": false,
+          "movingOut": false,
+          "parent": "-",
+          "presented": "-",
+          "presenter": "A",
+          "presenting": false,
+          "who": "B",
+          "window": true
+        }
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2417f7eac4caa8ee0f9770ed27e7637d3fcd4f7a70b1a47dfbb3e45462d9fe8f"
+}

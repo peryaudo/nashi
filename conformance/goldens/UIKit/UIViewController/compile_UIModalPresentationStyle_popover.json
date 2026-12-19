@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIViewController/compile_UIModalPresentationStyle_popover",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e7558e27daef02f87b06d720726a030bf296aab33bf891ac96d7508530751f9f"
+}

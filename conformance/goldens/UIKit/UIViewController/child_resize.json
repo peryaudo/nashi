@@ -1,0 +1,73 @@
+{
+  "probe": "UIKit/UIViewController/child_resize",
+  "records": [
+    {
+      "key": "childFrame",
+      "kind": "value",
+      "value": [10.0, 90.0, 120.0, 150.0]
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": [
+        {
+          "animated": "-",
+          "attached": true,
+          "destination": "-",
+          "destinationContains": false,
+          "dismissing": false,
+          "event": "safeArea",
+          "insets": [62.0, 0.0, 0.0, 0.0],
+          "loaded": true,
+          "movingIn": false,
+          "movingOut": false,
+          "parent": "-",
+          "presented": "-",
+          "presenter": "-",
+          "presenting": false,
+          "who": "A",
+          "window": true
+        },
+        {
+          "animated": "-",
+          "attached": true,
+          "destination": "-",
+          "destinationContains": false,
+          "dismissing": false,
+          "event": "willLayout",
+          "insets": [62.0, 0.0, 0.0, 0.0],
+          "loaded": true,
+          "movingIn": false,
+          "movingOut": false,
+          "parent": "-",
+          "presented": "-",
+          "presenter": "-",
+          "presenting": false,
+          "who": "A",
+          "window": true
+        },
+        {
+          "animated": "-",
+          "attached": true,
+          "destination": "-",
+          "destinationContains": false,
+          "dismissing": false,
+          "event": "didLayout",
+          "insets": [62.0, 0.0, 0.0, 0.0],
+          "loaded": true,
+          "movingIn": false,
+          "movingOut": false,
+          "parent": "-",
+          "presented": "-",
+          "presenter": "-",
+          "presenting": false,
+          "who": "A",
+          "window": true
+        }
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b46249095685ff457a71a41ac120133fe219d6c73cecbf337b8faf6eae2a0217"
+}

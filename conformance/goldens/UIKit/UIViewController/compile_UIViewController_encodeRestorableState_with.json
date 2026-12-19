@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIViewController/compile_UIViewController_encodeRestorableState_with",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d2a033f7cf00f1fc1611da8731cc84af3bb705c045bf4cdd750a4776e8dc6c20"
+}

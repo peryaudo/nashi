@@ -1,0 +1,68 @@
+{
+  "probe": "UIKit/UIViewController/silver_departure_sequence",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": [
+        {
+          "animated": "-",
+          "attached": true,
+          "destination": "-",
+          "destinationContains": false,
+          "dismissing": false,
+          "event": "willMove",
+          "insets": [0.0, 0.0, 0.0, 0.0],
+          "loaded": true,
+          "movingIn": false,
+          "movingOut": false,
+          "parent": "A",
+          "presented": "-",
+          "presenter": "-",
+          "presenting": false,
+          "who": "B",
+          "window": true
+        },
+        {
+          "animated": "false",
+          "attached": true,
+          "destination": "-",
+          "destinationContains": false,
+          "dismissing": false,
+          "event": "willDisappear",
+          "insets": [0.0, 0.0, 0.0, 0.0],
+          "loaded": true,
+          "movingIn": false,
+          "movingOut": true,
+          "parent": "A",
+          "presented": "-",
+          "presenter": "-",
+          "presenting": false,
+          "who": "B",
+          "window": true
+        },
+        {
+          "animated": "-",
+          "attached": false,
+          "destination": "-",
+          "destinationContains": false,
+          "dismissing": false,
+          "event": "didMove",
+          "insets": [0.0, 0.0, 0.0, 0.0],
+          "loaded": true,
+          "movingIn": false,
+          "movingOut": false,
+          "parent": "-",
+          "presented": "-",
+          "presenter": "-",
+          "presenting": false,
+          "who": "B",
+          "window": false
+        }
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2ce5c33f17e5838799ece902e0d95791d84d7ffb8713ccb77541dc444d21ff86"
+}

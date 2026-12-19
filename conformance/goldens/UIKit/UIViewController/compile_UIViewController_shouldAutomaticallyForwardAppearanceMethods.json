@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIViewController/compile_UIViewController_shouldAutomaticallyForwardAppearanceMethods",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "eba1b1fed6558fb8ae952530ffd637fdafce00853c98f1392ca5228faaf06538"
+}

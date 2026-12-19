@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIViewController/compile_UIViewController_viewSafeAreaInsetsDidChange",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4d8b2daef08aa64f53720ecdda8cf3f536e399d698ca938c075c71a66d80de87"
+}

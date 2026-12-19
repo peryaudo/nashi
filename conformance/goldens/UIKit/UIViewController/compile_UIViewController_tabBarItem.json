@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIViewController/compile_UIViewController_tabBarItem",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7b11d5c0c7defbdabf8088327480ff7e8a41aa41a7f55fd0ab5e7ed792020cac"
+}

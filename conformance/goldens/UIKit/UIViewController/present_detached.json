@@ -1,0 +1,55 @@
+{
+  "probe": "UIKit/UIViewController/present_detached",
+  "records": [
+    {
+      "key": "state",
+      "kind": "value",
+      "value": [false, false, false]
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": [
+        {
+          "animated": "-",
+          "attached": false,
+          "destination": "-",
+          "destinationContains": false,
+          "dismissing": false,
+          "event": "load",
+          "insets": [0.0, 0.0, 0.0, 0.0],
+          "loaded": true,
+          "movingIn": false,
+          "movingOut": false,
+          "parent": "-",
+          "presented": "-",
+          "presenter": "-",
+          "presenting": false,
+          "who": "A",
+          "window": false
+        },
+        {
+          "animated": "-",
+          "attached": false,
+          "destination": "-",
+          "destinationContains": false,
+          "dismissing": false,
+          "event": "didLoad",
+          "insets": [0.0, 0.0, 0.0, 0.0],
+          "loaded": true,
+          "movingIn": false,
+          "movingOut": false,
+          "parent": "-",
+          "presented": "-",
+          "presenter": "-",
+          "presenting": false,
+          "who": "A",
+          "window": false
+        }
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "43bc49b93d65d0d8c14d1a6f9be72970cfe9ce4d0dda4d6d80362add4e65f10a"
+}

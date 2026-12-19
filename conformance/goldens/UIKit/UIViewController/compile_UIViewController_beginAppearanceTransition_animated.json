@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIViewController/compile_UIViewController_beginAppearanceTransition_animated",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "380c60bc2a1b9f75fed01c6e0719283301fd103db09a1ff73e1a23338c5bf1b9"
+}

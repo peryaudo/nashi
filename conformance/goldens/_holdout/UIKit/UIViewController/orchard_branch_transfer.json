@@ -1,0 +1,96 @@
+{
+  "probe": "UIKit/UIViewController/orchard_branch_transfer",
+  "records": [
+    {
+      "key": "counts",
+      "kind": "value",
+      "value": [0, 1]
+    },
+    {
+      "key": "parent",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": [
+        {
+          "animated": "-",
+          "attached": false,
+          "destination": "C",
+          "destinationContains": true,
+          "dismissing": false,
+          "event": "willMove",
+          "insets": [],
+          "loaded": false,
+          "movingIn": false,
+          "movingOut": false,
+          "parent": "C",
+          "presented": "-",
+          "presenter": "-",
+          "presenting": false,
+          "who": "B",
+          "window": false
+        },
+        {
+          "animated": "-",
+          "attached": false,
+          "destination": "-",
+          "destinationContains": false,
+          "dismissing": false,
+          "event": "willMove",
+          "insets": [],
+          "loaded": false,
+          "movingIn": false,
+          "movingOut": false,
+          "parent": "C",
+          "presented": "-",
+          "presenter": "-",
+          "presenting": false,
+          "who": "B",
+          "window": false
+        },
+        {
+          "animated": "-",
+          "attached": false,
+          "destination": "-",
+          "destinationContains": false,
+          "dismissing": false,
+          "event": "didMove",
+          "insets": [],
+          "loaded": false,
+          "movingIn": false,
+          "movingOut": false,
+          "parent": "-",
+          "presented": "-",
+          "presenter": "-",
+          "presenting": false,
+          "who": "B",
+          "window": false
+        },
+        {
+          "animated": "-",
+          "attached": false,
+          "destination": "A",
+          "destinationContains": true,
+          "dismissing": false,
+          "event": "willMove",
+          "insets": [],
+          "loaded": false,
+          "movingIn": false,
+          "movingOut": false,
+          "parent": "A",
+          "presented": "-",
+          "presenter": "-",
+          "presenting": false,
+          "who": "B",
+          "window": false
+        }
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9afab8fffa4388de3f08f32f32508b7f2a755b71553e3817327b89f0f527c798"
+}

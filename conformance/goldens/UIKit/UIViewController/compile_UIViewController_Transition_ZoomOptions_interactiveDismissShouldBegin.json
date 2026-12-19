@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIViewController/compile_UIViewController_Transition_ZoomOptions_interactiveDismissShouldBegin",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3650f54772b35e8b9f9cf74d519b13f76010dbce4ce639caaa13aff19bb91732"
+}

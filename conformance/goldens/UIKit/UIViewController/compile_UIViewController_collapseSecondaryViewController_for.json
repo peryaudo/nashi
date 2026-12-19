@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIViewController/compile_UIViewController_collapseSecondaryViewController_for",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ecd87320c7fe99dc057234546eb2ccb4ef5fb184e08b92f9b48034c86cb21c5c"
+}

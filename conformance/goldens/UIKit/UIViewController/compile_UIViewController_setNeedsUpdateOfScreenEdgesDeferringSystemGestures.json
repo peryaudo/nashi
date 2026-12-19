@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIViewController/compile_UIViewController_setNeedsUpdateOfScreenEdgesDeferringSystemGestures",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "72e49585e24009e9fa1971993e2a185a1d6fd04b237b5b90a01a05e9f2051ebb"
+}

@@ -1,0 +1,160 @@
+{
+  "probe": "UIKit/UIViewController/dismiss_fullScreen_b",
+  "records": [
+    {
+      "key": "completed",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "dismissed",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "attached",
+      "kind": "value",
+      "value": [true, false]
+    },
+    {
+      "key": "cleared",
+      "kind": "value",
+      "value": [true, true]
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": [
+        {
+          "animated": "-",
+          "attached": true,
+          "destination": "-",
+          "destinationContains": false,
+          "dismissing": true,
+          "event": "dismissReturned",
+          "insets": [62.0, 0.0, 34.0, 0.0],
+          "loaded": true,
+          "movingIn": false,
+          "movingOut": false,
+          "parent": "-",
+          "presented": "-",
+          "presenter": "A",
+          "presenting": false,
+          "who": "B",
+          "window": true
+        },
+        {
+          "animated": "false",
+          "attached": true,
+          "destination": "-",
+          "destinationContains": false,
+          "dismissing": true,
+          "event": "willDisappear",
+          "insets": [62.0, 0.0, 34.0, 0.0],
+          "loaded": true,
+          "movingIn": false,
+          "movingOut": false,
+          "parent": "-",
+          "presented": "-",
+          "presenter": "A",
+          "presenting": false,
+          "who": "B",
+          "window": true
+        },
+        {
+          "animated": "false",
+          "attached": false,
+          "destination": "-",
+          "destinationContains": false,
+          "dismissing": false,
+          "event": "willAppear",
+          "insets": [62.0, 0.0, 34.0, 0.0],
+          "loaded": true,
+          "movingIn": false,
+          "movingOut": false,
+          "parent": "-",
+          "presented": "B",
+          "presenter": "-",
+          "presenting": false,
+          "who": "A",
+          "window": false
+        },
+        {
+          "animated": "false",
+          "attached": true,
+          "destination": "-",
+          "destinationContains": false,
+          "dismissing": false,
+          "event": "isAppearing",
+          "insets": [62.0, 0.0, 34.0, 0.0],
+          "loaded": true,
+          "movingIn": false,
+          "movingOut": false,
+          "parent": "-",
+          "presented": "B",
+          "presenter": "-",
+          "presenting": false,
+          "who": "A",
+          "window": true
+        },
+        {
+          "animated": "false",
+          "attached": true,
+          "destination": "-",
+          "destinationContains": false,
+          "dismissing": false,
+          "event": "didAppear",
+          "insets": [62.0, 0.0, 34.0, 0.0],
+          "loaded": true,
+          "movingIn": false,
+          "movingOut": false,
+          "parent": "-",
+          "presented": "-",
+          "presenter": "-",
+          "presenting": false,
+          "who": "A",
+          "window": true
+        },
+        {
+          "animated": "false",
+          "attached": false,
+          "destination": "-",
+          "destinationContains": false,
+          "dismissing": true,
+          "event": "didDisappear",
+          "insets": [62.0, 0.0, 34.0, 0.0],
+          "loaded": true,
+          "movingIn": false,
+          "movingOut": false,
+          "parent": "-",
+          "presented": "-",
+          "presenter": "-",
+          "presenting": false,
+          "who": "B",
+          "window": false
+        },
+        {
+          "animated": "-",
+          "attached": false,
+          "destination": "-",
+          "destinationContains": false,
+          "dismissing": false,
+          "event": "dismissCompletion",
+          "insets": [62.0, 0.0, 34.0, 0.0],
+          "loaded": true,
+          "movingIn": false,
+          "movingOut": false,
+          "parent": "-",
+          "presented": "-",
+          "presenter": "-",
+          "presenting": false,
+          "who": "B",
+          "window": false
+        }
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5ba52ffa8f8f9866390de4ba97265f7a437cca7fbe5139e1d970b6c917f0b9ee"
+}

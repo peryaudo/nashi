@@ -1,0 +1,91 @@
+{
+  "probe": "UIKit/UIViewController/children_order",
+  "records": [
+    {
+      "key": "order",
+      "kind": "value",
+      "value": ["B", "D"]
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": [
+        {
+          "animated": "-",
+          "attached": false,
+          "destination": "A",
+          "destinationContains": true,
+          "dismissing": false,
+          "event": "willMove",
+          "insets": [],
+          "loaded": false,
+          "movingIn": false,
+          "movingOut": false,
+          "parent": "A",
+          "presented": "-",
+          "presenter": "-",
+          "presenting": false,
+          "who": "B",
+          "window": false
+        },
+        {
+          "animated": "-",
+          "attached": false,
+          "destination": "A",
+          "destinationContains": true,
+          "dismissing": false,
+          "event": "willMove",
+          "insets": [],
+          "loaded": false,
+          "movingIn": false,
+          "movingOut": false,
+          "parent": "A",
+          "presented": "-",
+          "presenter": "-",
+          "presenting": false,
+          "who": "C",
+          "window": false
+        },
+        {
+          "animated": "-",
+          "attached": false,
+          "destination": "A",
+          "destinationContains": true,
+          "dismissing": false,
+          "event": "willMove",
+          "insets": [],
+          "loaded": false,
+          "movingIn": false,
+          "movingOut": false,
+          "parent": "A",
+          "presented": "-",
+          "presenter": "-",
+          "presenting": false,
+          "who": "D",
+          "window": false
+        },
+        {
+          "animated": "-",
+          "attached": false,
+          "destination": "-",
+          "destinationContains": false,
+          "dismissing": false,
+          "event": "didMove",
+          "insets": [],
+          "loaded": false,
+          "movingIn": false,
+          "movingOut": false,
+          "parent": "-",
+          "presented": "-",
+          "presenter": "-",
+          "presenting": false,
+          "who": "C",
+          "window": false
+        }
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8c4e2df10b8973867bf3c85dfe61c242b1876f86c36477af766b2eb11f7112d2"
+}

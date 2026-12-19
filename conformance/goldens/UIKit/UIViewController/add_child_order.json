@@ -1,0 +1,47 @@
+{
+  "probe": "UIKit/UIViewController/add_child_order",
+  "records": [
+    {
+      "key": "children",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "parent",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "loaded",
+      "kind": "value",
+      "value": [false, false]
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": [
+        {
+          "animated": "-",
+          "attached": false,
+          "destination": "A",
+          "destinationContains": true,
+          "dismissing": false,
+          "event": "willMove",
+          "insets": [],
+          "loaded": false,
+          "movingIn": false,
+          "movingOut": false,
+          "parent": "A",
+          "presented": "-",
+          "presenter": "-",
+          "presenting": false,
+          "who": "B",
+          "window": false
+        }
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "122080e0bcbee9b66842256afeb10211cba38188b945917b2579543f83f94b21"
+}

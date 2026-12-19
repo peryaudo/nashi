@@ -1,0 +1,60 @@
+{
+  "probe": "UIKit/UIViewController/unattached_safe_area",
+  "records": [
+    {
+      "key": "before",
+      "kind": "value",
+      "value": [0.0, 0.0, 0.0, 0.0]
+    },
+    {
+      "key": "after",
+      "kind": "value",
+      "value": [0.0, 0.0, 0.0, 0.0]
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": [
+        {
+          "animated": "-",
+          "attached": false,
+          "destination": "-",
+          "destinationContains": false,
+          "dismissing": false,
+          "event": "load",
+          "insets": [0.0, 0.0, 0.0, 0.0],
+          "loaded": true,
+          "movingIn": false,
+          "movingOut": false,
+          "parent": "-",
+          "presented": "-",
+          "presenter": "-",
+          "presenting": false,
+          "who": "A",
+          "window": false
+        },
+        {
+          "animated": "-",
+          "attached": false,
+          "destination": "-",
+          "destinationContains": false,
+          "dismissing": false,
+          "event": "didLoad",
+          "insets": [0.0, 0.0, 0.0, 0.0],
+          "loaded": true,
+          "movingIn": false,
+          "movingOut": false,
+          "parent": "-",
+          "presented": "-",
+          "presenter": "-",
+          "presenting": false,
+          "who": "A",
+          "window": false
+        }
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2d79f94064c34cd31796742d2f45777d6f9bb557ce2c79be77eb18cea55a9181"
+}

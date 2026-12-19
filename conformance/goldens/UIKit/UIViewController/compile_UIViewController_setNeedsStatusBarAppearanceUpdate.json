@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIViewController/compile_UIViewController_setNeedsStatusBarAppearanceUpdate",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "90a8c3928de791291c0146782874279cc73e1c4bfb33c7f25e030fc889510f0d"
+}

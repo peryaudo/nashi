@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIViewController/compile_UIViewController_modalPresentationCapturesStatusBarAppearance",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "dde36fbda1f5a7dd17e42a737cc0291aad0ea2b1d85a33d7f9698b79fbb9609e"
+}

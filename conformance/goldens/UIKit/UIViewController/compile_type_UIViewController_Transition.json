@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIViewController/compile_type_UIViewController_Transition",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bf1e4ac4c26567e9e419da16437a67d6ef41e227dd2235f5a6791a01e6403c82"
+}

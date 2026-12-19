@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIViewController/compile_UIViewController_Transition_ZoomOptions_conforms_NSCopying",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ab1dceb9d2f2f5748ac1f8330d11be467beb861f5cf5a46fa52142e6f80e996c"
+}

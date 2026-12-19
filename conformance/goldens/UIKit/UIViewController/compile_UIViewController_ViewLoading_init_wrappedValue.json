@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIViewController/compile_UIViewController_ViewLoading_init_wrappedValue",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "593e5e16ce3b7cfdae0db5461d05cb87b87ed594443e64324a890d7444c9dbd8"
+}

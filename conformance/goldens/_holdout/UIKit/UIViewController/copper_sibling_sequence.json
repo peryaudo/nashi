@@ -1,0 +1,109 @@
+{
+  "probe": "UIKit/UIViewController/copper_sibling_sequence",
+  "records": [
+    {
+      "key": "children",
+      "kind": "value",
+      "value": ["B", "C"]
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": [
+        {
+          "animated": "-",
+          "attached": false,
+          "destination": "A",
+          "destinationContains": true,
+          "dismissing": false,
+          "event": "willMove",
+          "insets": [],
+          "loaded": false,
+          "movingIn": false,
+          "movingOut": false,
+          "parent": "A",
+          "presented": "-",
+          "presenter": "-",
+          "presenting": false,
+          "who": "C",
+          "window": false
+        },
+        {
+          "animated": "-",
+          "attached": false,
+          "destination": "A",
+          "destinationContains": true,
+          "dismissing": false,
+          "event": "willMove",
+          "insets": [],
+          "loaded": false,
+          "movingIn": false,
+          "movingOut": false,
+          "parent": "A",
+          "presented": "-",
+          "presenter": "-",
+          "presenting": false,
+          "who": "B",
+          "window": false
+        },
+        {
+          "animated": "-",
+          "attached": false,
+          "destination": "-",
+          "destinationContains": false,
+          "dismissing": false,
+          "event": "willMove",
+          "insets": [],
+          "loaded": false,
+          "movingIn": false,
+          "movingOut": false,
+          "parent": "A",
+          "presented": "-",
+          "presenter": "-",
+          "presenting": false,
+          "who": "C",
+          "window": false
+        },
+        {
+          "animated": "-",
+          "attached": false,
+          "destination": "-",
+          "destinationContains": false,
+          "dismissing": false,
+          "event": "didMove",
+          "insets": [],
+          "loaded": false,
+          "movingIn": false,
+          "movingOut": false,
+          "parent": "-",
+          "presented": "-",
+          "presenter": "-",
+          "presenting": false,
+          "who": "C",
+          "window": false
+        },
+        {
+          "animated": "-",
+          "attached": false,
+          "destination": "A",
+          "destinationContains": true,
+          "dismissing": false,
+          "event": "willMove",
+          "insets": [],
+          "loaded": false,
+          "movingIn": false,
+          "movingOut": false,
+          "parent": "A",
+          "presented": "-",
+          "presenter": "-",
+          "presenting": false,
+          "who": "C",
+          "window": false
+        }
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b7219895ecb38469cac83fdb504ab257aed604a2391e74562797397257c0482d"
+}

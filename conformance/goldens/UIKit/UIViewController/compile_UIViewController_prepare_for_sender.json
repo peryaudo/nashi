@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIViewController/compile_UIViewController_prepare_for_sender",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6399e38c06feb9a339a73f66f03b98a5e032424f2b7d01f7e54a62b5d2d212f5"
+}

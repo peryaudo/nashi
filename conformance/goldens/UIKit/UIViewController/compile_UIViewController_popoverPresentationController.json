@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIViewController/compile_UIViewController_popoverPresentationController",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ca237172d7be76e9fddc99cc4fa42ffe6a5d16edaecb094b940fb5ef7a5d96c0"
+}

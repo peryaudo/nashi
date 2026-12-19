@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIViewController/compile_UIViewController_conforms_UIAppearanceContainer",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c5b52eab50773ded3ea729e1e6eaab80dd59a72b31fabb572c3011f6176b36a4"
+}

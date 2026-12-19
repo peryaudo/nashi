@@ -1,0 +1,50 @@
+{
+  "probe": "UIKit/UIViewController/hide_show_window",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": [
+        {
+          "animated": "-",
+          "attached": true,
+          "destination": "-",
+          "destinationContains": false,
+          "dismissing": false,
+          "event": "afterHide",
+          "insets": [62.0, 0.0, 34.0, 0.0],
+          "loaded": true,
+          "movingIn": false,
+          "movingOut": false,
+          "parent": "-",
+          "presented": "-",
+          "presenter": "-",
+          "presenting": false,
+          "who": "A",
+          "window": true
+        },
+        {
+          "animated": "-",
+          "attached": true,
+          "destination": "-",
+          "destinationContains": false,
+          "dismissing": false,
+          "event": "afterShow",
+          "insets": [62.0, 0.0, 34.0, 0.0],
+          "loaded": true,
+          "movingIn": false,
+          "movingOut": false,
+          "parent": "-",
+          "presented": "-",
+          "presenter": "-",
+          "presenting": false,
+          "who": "A",
+          "window": true
+        }
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "00fef9e14b82bfec67c11ce202fd2f64db030986fbb6c12c022db1dee6172a23"
+}

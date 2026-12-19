@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIViewController/compile_UIViewController_prefersStatusBarHidden",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7050c4491ecc37bde01df99bfb94557b89a6fb274dd207570e26cb93332ac2f2"
+}

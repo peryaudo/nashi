@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIViewController/compile_UIViewController_updateTraitsIfNeeded",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7216bdfb64b52eb3076b8a5c9457cb3b43073079c15886c7a9164f1d6c0aa492"
+}

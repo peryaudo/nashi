@@ -1,0 +1,23 @@
+{
+  "probe": "UIKit/UIViewController/style_raw_domain",
+  "records": [
+    {
+      "key": "raw",
+      "kind": "value",
+      "value": [-2, -1, 0, 1, 2, 3, 4, 5, 6, 7]
+    },
+    {
+      "key": "roundTrip",
+      "kind": "value",
+      "value": [-2, -1, 0, 1, 2, 3, 4, 5, 6, 7]
+    },
+    {
+      "key": "outside",
+      "kind": "value",
+      "value": [-3, 8]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d3892ac7e971d7148b9bca9127b33c3b702345d9a9396696d2c0be4614583499"
+}

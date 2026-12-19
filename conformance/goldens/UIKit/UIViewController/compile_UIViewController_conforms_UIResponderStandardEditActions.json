@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIViewController/compile_UIViewController_conforms_UIResponderStandardEditActions",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b81002997836f12e1f3f970f042fc9a43015ecb2eecaab5db2878ad01ca924fe"
+}

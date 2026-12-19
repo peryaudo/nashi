@@ -1,0 +1,78 @@
+{
+  "probe": "UIKit/UIViewController/dismiss_stack_b",
+  "records": [
+    {
+      "key": "completed",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "references",
+      "kind": "value",
+      "value": [true, false, true, false]
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": [
+        {
+          "animated": "false",
+          "attached": true,
+          "destination": "-",
+          "destinationContains": false,
+          "dismissing": true,
+          "event": "willDisappear",
+          "insets": [62.0, 0.0, 34.0, 0.0],
+          "loaded": true,
+          "movingIn": false,
+          "movingOut": false,
+          "parent": "-",
+          "presented": "-",
+          "presenter": "B",
+          "presenting": false,
+          "who": "C",
+          "window": true
+        },
+        {
+          "animated": "false",
+          "attached": false,
+          "destination": "-",
+          "destinationContains": false,
+          "dismissing": true,
+          "event": "didDisappear",
+          "insets": [62.0, 0.0, 34.0, 0.0],
+          "loaded": true,
+          "movingIn": false,
+          "movingOut": false,
+          "parent": "-",
+          "presented": "-",
+          "presenter": "-",
+          "presenting": false,
+          "who": "C",
+          "window": false
+        },
+        {
+          "animated": "-",
+          "attached": false,
+          "destination": "-",
+          "destinationContains": false,
+          "dismissing": false,
+          "event": "completion",
+          "insets": [62.0, 0.0, 34.0, 0.0],
+          "loaded": true,
+          "movingIn": false,
+          "movingOut": false,
+          "parent": "-",
+          "presented": "-",
+          "presenter": "-",
+          "presenting": false,
+          "who": "C",
+          "window": false
+        }
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "90c567b0451444f596c04b435be4ffc65775753d6b8454150e7d0a70b301f9c8"
+}

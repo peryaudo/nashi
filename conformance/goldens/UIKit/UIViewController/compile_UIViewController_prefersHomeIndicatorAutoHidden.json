@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIViewController/compile_UIViewController_prefersHomeIndicatorAutoHidden",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ae0e66c5b8357ff2d24bbe9b1102fef705be5a552ba917d7899bee1fd3d20813"
+}

@@ -1,0 +1,28 @@
+{
+  "probe": "UIKit/UIViewController/edge_mutation",
+  "records": [
+    {
+      "key": "top",
+      "kind": "value",
+      "value": [-5.0, 2.0, 3.0, 4.0]
+    },
+    {
+      "key": "left",
+      "kind": "value",
+      "value": [-5.0, 0.0, 3.0, 4.0]
+    },
+    {
+      "key": "bottom",
+      "kind": "value",
+      "value": [-5.0, 0.0, 17.0, 4.0]
+    },
+    {
+      "key": "right",
+      "kind": "value",
+      "value": [-5.0, 0.0, 17.0, -20.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ff2fbbb6038058156e1755c46b9bce56b763d2decf514aba114e2ba871577b94"
+}

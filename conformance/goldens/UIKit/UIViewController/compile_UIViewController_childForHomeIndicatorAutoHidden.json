@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIViewController/compile_UIViewController_childForHomeIndicatorAutoHidden",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9c8b20e8df88adc7104e99bff514c2f0acc41a0bcfeeef2175d2c9df6aabe7f9"
+}

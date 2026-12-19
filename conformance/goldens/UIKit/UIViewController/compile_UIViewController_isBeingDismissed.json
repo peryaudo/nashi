@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIViewController/compile_UIViewController_isBeingDismissed",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "985d24c6c23e0dbc4bb6ade41f9bd2bcb96c60e70f7b72fdd56bdc144443d393"
+}

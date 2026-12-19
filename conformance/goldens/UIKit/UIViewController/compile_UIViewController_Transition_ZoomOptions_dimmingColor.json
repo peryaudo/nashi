@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIViewController/compile_UIViewController_Transition_ZoomOptions_dimmingColor",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a2f48087e5a003de7eb155a83140be2b09ae3a7689d7477d702bebee9aa4e2af"
+}

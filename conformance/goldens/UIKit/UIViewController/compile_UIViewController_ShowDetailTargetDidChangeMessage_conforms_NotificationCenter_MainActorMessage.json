@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIViewController/compile_UIViewController_ShowDetailTargetDidChangeMessage_conforms_NotificationCenter_MainActorMessage",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b05d3115dc5cacd91ab9cbb71b43c06937e7ac6467169cd93c291d157db91628"
+}

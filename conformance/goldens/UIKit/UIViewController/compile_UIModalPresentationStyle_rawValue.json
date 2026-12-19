@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIViewController/compile_UIModalPresentationStyle_rawValue",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d420f1e9d6ca0bf23de3f4785671e2b00c7518c130bba2cf7768c25f95fbaa95"
+}

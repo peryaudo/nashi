@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIViewController/compile_UIViewController_conforms_NSExtensionRequestHandling",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ef0c06736eaf9d8f95e7157a3862a4299e8f9983d9b03e7c61da74570620b949"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIViewController/compile_UIViewController_setNeedsUpdateOfSupportedInterfaceOrientations",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "698825b61f2fc35702ecdc325533908e0db78d417c47af13470aad3ace3e6838"
+}

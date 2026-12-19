@@ -1,0 +1,78 @@
+{
+  "probe": "UIKit/UIViewController/additional_after_show",
+  "records": [
+    {
+      "key": "immediate",
+      "kind": "value",
+      "value": [72.0, 20.0, 64.0, 40.0]
+    },
+    {
+      "key": "settled",
+      "kind": "value",
+      "value": [72.0, 20.0, 64.0, 40.0]
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": [
+        {
+          "animated": "-",
+          "attached": true,
+          "destination": "-",
+          "destinationContains": false,
+          "dismissing": false,
+          "event": "safeArea",
+          "insets": [72.0, 20.0, 64.0, 40.0],
+          "loaded": true,
+          "movingIn": false,
+          "movingOut": false,
+          "parent": "-",
+          "presented": "-",
+          "presenter": "-",
+          "presenting": false,
+          "who": "A",
+          "window": true
+        },
+        {
+          "animated": "-",
+          "attached": true,
+          "destination": "-",
+          "destinationContains": false,
+          "dismissing": false,
+          "event": "willLayout",
+          "insets": [72.0, 20.0, 64.0, 40.0],
+          "loaded": true,
+          "movingIn": false,
+          "movingOut": false,
+          "parent": "-",
+          "presented": "-",
+          "presenter": "-",
+          "presenting": false,
+          "who": "A",
+          "window": true
+        },
+        {
+          "animated": "-",
+          "attached": true,
+          "destination": "-",
+          "destinationContains": false,
+          "dismissing": false,
+          "event": "didLayout",
+          "insets": [72.0, 20.0, 64.0, 40.0],
+          "loaded": true,
+          "movingIn": false,
+          "movingOut": false,
+          "parent": "-",
+          "presented": "-",
+          "presenter": "-",
+          "presenting": false,
+          "who": "A",
+          "window": true
+        }
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fe2648a2b3eefa62598e4f11ef44c81cfc2a2ce7d592ff9c91acfa059f4f9ed8"
+}

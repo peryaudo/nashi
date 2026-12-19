@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIViewController/compile_UIViewController_edgesForExtendedLayout",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f0002d4bc425d54e13e1d6f5a35c5c20dc67b6f5be6d3b741e8414efa061f2c9"
+}

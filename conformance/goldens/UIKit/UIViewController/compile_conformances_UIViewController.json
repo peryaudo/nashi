@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIViewController/compile_conformances_UIViewController",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9eed761a43ff94a3bbaac1175e64cddd8fd150c2839586e6841047a19bb34b57"
+}

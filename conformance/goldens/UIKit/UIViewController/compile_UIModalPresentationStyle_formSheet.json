@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIViewController/compile_UIModalPresentationStyle_formSheet",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1dfd1618f73dae73fd25f285e6a1febcdb9b8b2d351e3eb1d1a87d3b1d1936a5"
+}

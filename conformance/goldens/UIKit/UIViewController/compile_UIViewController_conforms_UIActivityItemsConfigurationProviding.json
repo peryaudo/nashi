@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIViewController/compile_UIViewController_conforms_UIActivityItemsConfigurationProviding",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "81e4bcd3e30cfb2c8a1f498e6ddf620844a0f13e5b3d1ce65ec12a4e2fd97c07"
+}

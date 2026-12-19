@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIViewController/compile_UIViewController_didReceiveMemoryWarning",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "98af2da155cef6f04873129c97e1a410f2c3987ec52abb8eb9f07244fd3d2fcf"
+}

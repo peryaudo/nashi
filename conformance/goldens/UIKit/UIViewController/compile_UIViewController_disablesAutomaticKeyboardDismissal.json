@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIViewController/compile_UIViewController_disablesAutomaticKeyboardDismissal",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c4f8fe31b7b4fd89ec258e4778d99bce90c81d0a7aba4f0a7a507364fec5a1ed"
+}

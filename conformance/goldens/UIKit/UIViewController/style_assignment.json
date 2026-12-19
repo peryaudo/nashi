@@ -1,0 +1,18 @@
+{
+  "probe": "UIKit/UIViewController/style_assignment",
+  "records": [
+    {
+      "key": "default",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "assigned",
+      "kind": "value",
+      "value": [2, -1, 0, 1, 2, 3, 4, 5, 6, 7]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2697d71b4d5e8493b878f4cd759e2c28ee10d0194fd783e9cf7741682935b93c"
+}

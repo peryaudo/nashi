@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIViewController/compile_UIModalPresentationStyle_overCurrentContext",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cf84f1bb2f2b39e1c3a345dd879bb616f0a8a2d8b5596ca12b04c24e2cdcfad0"
+}

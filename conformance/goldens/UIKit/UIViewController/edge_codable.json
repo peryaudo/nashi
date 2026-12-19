@@ -1,0 +1,33 @@
+{
+  "probe": "UIKit/UIViewController/edge_codable",
+  "records": [
+    {
+      "key": "encoded",
+      "kind": "value",
+      "value": "[1,2,3,4]"
+    },
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "decode0",
+      "kind": "value",
+      "value": "valueNotFound"
+    },
+    {
+      "key": "decode1",
+      "kind": "value",
+      "value": "typeMismatch"
+    },
+    {
+      "key": "decode2",
+      "kind": "value",
+      "value": "valueNotFound"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7f371c7b368d8ce74887cacfef8dd160a90cef6c61e3460b10e74dc113df1742"
+}

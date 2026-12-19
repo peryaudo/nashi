@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIViewController/compile_UIViewController_interactionActivityTrackingBaseName",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2c01333345f41fb2b623ccef8a202ddb87342f493bc4d55804b1bb8ee7ff89ac"
+}

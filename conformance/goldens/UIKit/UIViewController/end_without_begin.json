@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIViewController/end_without_begin",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "05e58201528c3f13fc835d84aef867d9e112cc97c2cee3d64044443f48b8da1e"
+}

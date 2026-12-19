@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIViewController/compile_UIEdgeInsets_zero",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c7bf895fa6f634eb44701ffbb316cb05c6b944c422130f17c6373f6e79d848c7"
+}

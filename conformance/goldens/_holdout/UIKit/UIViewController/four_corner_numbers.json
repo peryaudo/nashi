@@ -1,0 +1,23 @@
+{
+  "probe": "UIKit/UIViewController/four_corner_numbers",
+  "records": [
+    {
+      "key": "initial",
+      "kind": "value",
+      "value": [-2.0, 6.0, 10.0, -14.0]
+    },
+    {
+      "key": "changed",
+      "kind": "value",
+      "value": [-2.0, 12.0, 10.0, -14.0]
+    },
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6142c43967ebb513ba57106ac1f98513c40b0bd9413cb13586564314d6c51cb4"
+}

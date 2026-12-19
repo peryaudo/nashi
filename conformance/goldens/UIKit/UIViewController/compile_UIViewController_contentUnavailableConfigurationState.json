@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIViewController/compile_UIViewController_contentUnavailableConfigurationState",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e993ee9c609b1bc008b38c125741aa3935bb92c318382676f0e7f3e3e272bd4e"
+}

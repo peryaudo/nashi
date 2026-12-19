@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIViewController/compile_UIViewController_ShowDetailTargetDidChangeMessage_viewController",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "db7ecf86422b67844b18835a0ebba609823ad7a58003465afa90dd74ffe6db6c"
+}

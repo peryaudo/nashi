@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIViewController/compile_UIViewController_shouldPerformSegue_withIdentifier_sender",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "973d0172d9d857906435e5b92ecc79f73ef104c62ac412df29877871b876e0c6"
+}

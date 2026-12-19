@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIViewController/compile_UIViewController_supportedInterfaceOrientations",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9ca939edbb3f6773977726fb7a7ff70160066b1ba7bbacf149a604fc326e6a0c"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIViewController/compile_UIViewController_Transition_ZoomOptions_alignmentRectProvider",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f05968a500d8b59a9e75884ce7dcb4eab95b056bb360cfc5093422ba902268d7"
+}

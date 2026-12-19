@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIViewController/compile_UIViewController_preferredInterfaceOrientationForPresentation",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "735e1b9b6e53cb604ac732a9793816b8047f291d8b2e01d997b7c0530c5091cc"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIViewController/compile_UIEdgeInsets_init_top_left_bottom_right",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f4a7ad5039d47f84151f02f55a64c91ac9cd2bd642a329e6975a0795176f594a"
+}

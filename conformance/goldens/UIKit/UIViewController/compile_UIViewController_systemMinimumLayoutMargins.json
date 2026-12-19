@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIViewController/compile_UIViewController_systemMinimumLayoutMargins",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b9bfba29a32101ae4d2026caf73ce39e0e91a02af03c2f602a61124906a078d1"
+}

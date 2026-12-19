@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIViewController/compile_UIViewController_restoresFocusAfterTransition",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0055f721cd1cd6aa5ed6f4cb2d8dc5991db034e71c30080bf56ac7851ad84c55"
+}

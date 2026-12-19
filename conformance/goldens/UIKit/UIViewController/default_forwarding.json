@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIViewController/default_forwarding",
+  "records": [
+    {
+      "key": "forward",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ef9e0d6481b6d02d6fca116804f63570b4579ae3c80ce81f51680cd1184f1d4e"
+}

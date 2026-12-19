@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIViewController/compile_UIViewController_canPerformUnwindSegueAction_from_sender",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5c2f6a506de9ecd3e3490331d1909e6f9719cb924c1bcd68fee30aa1d641623e"
+}

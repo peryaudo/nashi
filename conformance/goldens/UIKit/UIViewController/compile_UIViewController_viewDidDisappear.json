@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIViewController/compile_UIViewController_viewDidDisappear",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "01f4ed1b06f1eabe5709baf6d15fe8a9e7c3c7e231c3b36ca13c4da393bd15b2"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIViewController/compile_UIViewController_isBeingPresented",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "11ef0400bb77b1c17ab68d6cf9b261b4a8ea727ae34faa58e6e25ba8dc80d758"
+}

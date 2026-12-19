@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIViewController/exception_name",
+  "records": [
+    {
+      "key": "name",
+      "kind": "value",
+      "value": "UIViewControllerHierarchyInconsistency"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a4fec1306511b523a5944f1d243852cc5df32fa4306df7c8bdbf495f133cebb8"
+}

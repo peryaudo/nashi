@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIViewController/compile_UIViewController_prefersInterfaceOrientationLocked",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "357169c6a07fb7e89c080e119e9f2fba8806045e74221268276a4d19e380f4b0"
+}

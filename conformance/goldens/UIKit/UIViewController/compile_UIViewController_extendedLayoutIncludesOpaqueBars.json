@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIViewController/compile_UIViewController_extendedLayoutIncludesOpaqueBars",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "589c9e684d8d3e8314178deda74ba4091ec3a03b2b0c1d1636e14d6dced6d071"
+}

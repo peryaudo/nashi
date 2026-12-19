@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIViewController/compile_UIViewController_performsActionsWhilePresentingModally",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2ebf6d8fe9a1a7208af398832eeb18e90b24f7a360ed582181de1fbf136ca0de"
+}

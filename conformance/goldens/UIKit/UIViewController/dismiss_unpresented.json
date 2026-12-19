@@ -1,0 +1,18 @@
+{
+  "probe": "UIKit/UIViewController/dismiss_unpresented",
+  "records": [
+    {
+      "key": "completion",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f16a78c76f5f6db417b272bdd02a0408f8ed41a27068dacba36d8155e8ed3506"
+}

@@ -1,0 +1,27 @@
+{
+  "probe": "UIKit/UIViewController/edge_values",
+  "records": [
+    {
+      "key": "values",
+      "kind": "value",
+      "value": [
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [1.0, 2.0, 3.0, 4.0]
+      ]
+    },
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": [true, false, false, false, false]
+    },
+    {
+      "key": "boundary",
+      "kind": "value",
+      "value": [true, false]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1777de3bc185e1ca9ff1ab26034198962cde960ab03a62c24d24920afbdcf641"
+}

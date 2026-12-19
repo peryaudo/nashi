@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIViewController/compile_UIViewController_Transition_ZoomOptions_dimmingVisualEffect",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6a5207898c6ab3ac2726ff95a7326b76a9e7ba6ba4aaf53f7130bdbd5074b37c"
+}

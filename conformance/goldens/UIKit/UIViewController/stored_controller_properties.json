@@ -1,0 +1,23 @@
+{
+  "probe": "UIKit/UIViewController/stored_controller_properties",
+  "records": [
+    {
+      "key": "initial",
+      "kind": "value",
+      "value": [false, false, true, true, false]
+    },
+    {
+      "key": "flags",
+      "kind": "value",
+      "value": [true, true]
+    },
+    {
+      "key": "title",
+      "kind": "value",
+      "value": "Details"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9c3431dd093643a5e49ad38cc09eb0b00152ed99202517a5ae38fcc81792bf56"
+}

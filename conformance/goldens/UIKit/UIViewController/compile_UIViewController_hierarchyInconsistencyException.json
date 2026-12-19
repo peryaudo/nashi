@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIViewController/compile_UIViewController_hierarchyInconsistencyException",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "720edda0ce03d97a016f3efdda2a7b0cbef06e1c9592cc73122fcf101a677970"
+}
