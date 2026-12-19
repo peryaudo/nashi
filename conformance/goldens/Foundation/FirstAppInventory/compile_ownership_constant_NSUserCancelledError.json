@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/FirstAppInventory/compile_ownership_constant_NSUserCancelledError",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6292ecf0b6d273b3916fce73404abf9ded64ed7c33c97bca4018a9392b7019ff"
+}

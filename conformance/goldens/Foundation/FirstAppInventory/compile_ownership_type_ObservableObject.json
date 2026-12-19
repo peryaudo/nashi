@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/FirstAppInventory/compile_ownership_type_ObservableObject",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4613f1c2c27f2f4590bca074491ba2522f5ae2e212574a170f288d22ac40e88a"
+}
