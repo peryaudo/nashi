@@ -279,7 +279,10 @@ Operations on lines
   intersection, for the subtraction, for both or for neither? A line that touches only the corner:
   (-50, 50)–(50, -50).
 - U52. The rule: line (-50, 50)–(150, 50) with the nested rectangles of U32 under both rules. A receiver
-  that crosses or repeats itself: is it normalized, or kept piece by piece?
+  that crosses or repeats itself: is it normalized, or kept piece by piece? For the self-crossing
+  receiver, use (-50, -50), (150, 150), (150, -50), (-50, 150), with `A` for line intersection
+  and `R(0, 0, 30, 100)` for line subtraction. Both results can retain the crossing at (50, 50);
+  the complete element lists show whether it is split or preserved.
 - U53. Curves as the line: `C` with `R(0, -200, 200, 400)`; a quadratic cut once. Types, counts and
   end points. A curved other: line (-200, 0)–(200, 0) with `C`.
 - U54. An empty receiver, an empty other, a lone move as the receiver, an other without area (a line).
