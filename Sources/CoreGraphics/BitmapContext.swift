@@ -25,6 +25,7 @@ public final class CGContext: Hashable {
     private var state = State()
     private var path = PathCore()
     private var pathBounds = CGRect.null
+    private var unboundedPathRectangles: [(rect: CGRect, transform: CGAffineTransform)] = []
     private var stack: [State] = []
     private var layers: [TransparencyLayer] = []
     private let storage: UnsafeMutableRawPointer
@@ -163,8 +164,13 @@ public final class CGContext: Hashable {
                   rect.size.width != -.infinity, rect.size.height != -.infinity else { continue }
             // Infinite extents need a finite outline for rasterization. Finite
             // input geometry is retained for the clip's reported bounds.
-            let visible = clippedToViewport || !rect.size.width.isFinite || !rect.size.height.isFinite
-                ? rect.intersection(viewport) : rect
+            var rectangle = rect
+            if !clippedToViewport {
+                if !rectangle.size.width.isFinite { rectangle.size.height = 0 }
+                else if !rectangle.size.height.isFinite { rectangle.size.width = 0 }
+            }
+            let visible = clippedToViewport || !rectangle.size.width.isFinite || !rectangle.size.height.isFinite
+                ? rectangle.intersection(viewport) : rectangle
             guard !visible.isNull, !clippedToViewport || !visible.isEmpty else { continue }
             result.elements += PathCore.rectangle(visible).applying(ctm).elements
         }
@@ -284,8 +290,12 @@ public final class CGContext: Hashable {
     public func clip(to rect: CGRect) { clip(to: [rect]) }
     public func clip(to rects: [CGRect]) {
         beginPath()
-        let shape = rectangles(rects, clippedToViewport: false)
-        guard !shape.elements.isEmpty else { return }
+        let accepted = rects.filter {
+            $0.origin.x.isFinite && $0.origin.y.isFinite && !$0.size.width.isNaN && !$0.size.height.isNaN &&
+                $0.size.width != -.infinity && $0.size.height != -.infinity
+        }
+        guard !accepted.isEmpty else { return }
+        let shape = rectangles(accepted, clippedToViewport: false)
         intersectClip(shape, bounds: shape.finiteContours.controlBounds, rule: .winding)
     }
 
@@ -334,15 +344,42 @@ public final class CGContext: Hashable {
         }
     }
     public func clip(using rule: CGPathFillRule = .winding) {
-        let shape = path
-        let bounds = pathBounds
+        var shape = path
+        var bounds = pathBounds
+        var hasUnboundedCoverage = false
+        for (rect, transform) in unboundedPathRectangles {
+            if rect.size.width == -.infinity || rect.size.height == -.infinity {
+                bounds = bounds.union(deviceBounds)
+                continue
+            }
+            let determinant = (-transform.b * transform.c).addingProduct(transform.a, transform.d)
+            guard determinant.isFinite, determinant != 0 else { continue }
+            let viewport = deviceBounds.applying(transform.inverted())
+            let visible = rect.intersection(viewport)
+            guard !visible.isNull else { continue }
+            bounds = bounds.union(visible.applying(transform))
+            hasUnboundedCoverage = true
+            // The positive-infinite path clips in the oracle have diagonal
+            // coverage across the finite edge rather than an axis-aligned ray.
+            let horizontal = rect.size.width == .infinity
+            let distance = horizontal ? viewport.maxX - rect.minX + 1 : viewport.maxY - rect.minY + 1
+            let offset = horizontal ? CGPoint(x: distance, y: -distance) : CGPoint(x: -distance, y: distance)
+            let first = CGPoint(x: rect.minX, y: rect.minY)
+            let second = horizontal ? CGPoint(x: first.x, y: rect.maxY) : CGPoint(x: rect.maxX, y: first.y)
+            let farFirst = CGPoint(x: first.x + offset.x, y: first.y + offset.y)
+            let farSecond = CGPoint(x: second.x + offset.x, y: second.y + offset.y)
+            let points = horizontal ? [first, farFirst, farSecond, second] : [first, second, farSecond, farFirst]
+            shape.elements.append(.move(points[0].applying(transform)))
+            shape.elements += points.dropFirst().map { .line($0.applying(transform)) }
+            shape.elements.append(.close)
+        }
         beginPath()
         guard !shape.elements.isEmpty else { return }
-        intersectClip(shape, bounds: bounds, rule: rule)
+        intersectClip(shape, bounds: bounds, rule: rule, scanline: hasUnboundedCoverage)
     }
-    private func intersectClip(_ shape: PathCore, bounds: CGRect, rule: CGPathFillRule) {
+    private func intersectClip(_ shape: PathCore, bounds: CGRect, rule: CGPathFillRule, scanline: Bool = false) {
         let finiteShape = shape.finiteContours
-        var mask = finiteShape.coverage(width: width, height: height, rule: rule)
+        var mask = finiteShape.coverage(width: width, height: height, rule: rule, scanline: scanline)
         if let old = state.clip {
             for i in mask.indices { mask[i] = Self.multiply(mask[i], old[i]) }
         }
@@ -350,7 +387,7 @@ public final class CGContext: Hashable {
         state.clipBounds = (state.clipBounds ?? deviceBounds).intersection(bounds)
     }
     public func resetClip() { state.clip = nil; state.clipBounds = nil }
-    public func beginPath() { path = PathCore(); pathBounds = .null }
+    public func beginPath() { path = PathCore(); pathBounds = .null; unboundedPathRectangles = [] }
     public func move(to point: CGPoint) {
         let p = point.applying(ctm)
         guard p.x.isFinite, p.y.isFinite else { return }
@@ -367,6 +404,10 @@ public final class CGContext: Hashable {
     public func addRect(_ rect: CGRect) {
         guard !rect.isNull, ![rect.origin.x, rect.origin.y, rect.size.width, rect.size.height].contains(where: { $0.isNaN }) else { return }
         addPath(CGPath(rect: rect, transform: nil))
+        if finiteTransform, rect.origin.x.isFinite, rect.origin.y.isFinite,
+           !rect.size.width.isFinite || !rect.size.height.isFinite {
+            unboundedPathRectangles.append((rect, ctm))
+        }
     }
     public func addEllipse(in rect: CGRect) { addPath(CGPath(ellipseIn: rect, transform: nil)) }
     public func addPath(_ path: CGPath) {

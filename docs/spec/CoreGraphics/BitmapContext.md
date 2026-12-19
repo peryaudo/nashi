@@ -339,6 +339,11 @@ Paths
 Each is "Unspecified: confirm with a probe"; the inputs named would settle it.
 
 - A bitmap too large to allocate.
+- The full coverage map of path clips with one positive infinite extent, particularly
+  the edge opposite the descending boundary sampled in `clip_nonfinite_rectangles`. Change the
+  rectangle origin and finite extent, vary the CTM at addition, and compare the
+  context builder against immutable and mutable path additions. Record complete
+  bitmap coverage and bounds for each construction to distinguish the geometry.
 - Drawing from more than one thread.
 - Creation with component widths other than the recorded 5- and 8-bit requests, floating-point
   components, and additional destination color-space models. Vary the width and component
@@ -483,21 +488,34 @@ rasterization and edge quantization.
   the null rectangle to the current path leaves it empty. Every clip call
   leaves an empty current path.
 
-Unspecified, awaiting the oracle:
+- `clip_nonfinite_rectangles` records unchanged bounds and samples for NaN
+  in any rectangle component or positive infinite origins in both entry
+  points. Direct clipping also leaves the prior clip unchanged for negative
+  infinite origins and extents. In contrast, adding a rectangle with negative
+  infinite origin and clipping produces null bounds and transparent samples;
+  negative infinite extents preserve the reported prior bounds but leave all
+  samples transparent. Both entry points retain the prior clip for
+  `CGRect.infinite`, and yield null bounds and transparent samples when the
+  positive infinite extent starts beyond the bitmap.
+- A direct clip with positive infinite width and finite height reports the
+  visible width and zero height; with positive infinite height it reports
+  zero width and the visible height. Both leave all sampled pixels transparent.
+  The corresponding path clips report the intersection of their nominal
+  unbounded rectangle bounds with the prior clip. Their samples include
+  opaque and half-covered pixels on a descending diagonal despite some
+  lying outside the reported bounds. The current implementation extends
+  the finite edge diagonally in the direction of the infinite extent and
+  integrates coverage on the scanline grid, rounding half coverage to 128
+  as recorded in these samples. The full geometry remains unspecified under
+  "Not probed".
 
-- `clip_nonfinite_rectangles` compares `clip(to:)` with `addRect` followed
-  by `clip()` for nonfinite rectangles under the identity CTM. It replaces
-  each component of (20, 20, 24, 24) independently with NaN, positive infinity
-  and negative infinity. It also tries `CGRect.infinite`, an infinite width
-  starting at x = 72, and an infinite height starting at y = 72. Each case
-  starts with a fresh 64-by-64 context or a prior clip of (12, 12, 40, 40).
-  It records clip bounds and their null flag, path emptiness (before the
-  path clip and after either clip), and the exact RGBA bytes of a subsequent
-  full-bitmap fill. The samples include points on either side of the finite
-  extent of the input rectangle, points in the restricted clip, and points
-  outside it. These distinguish preserving the prior clip, emptying it,
-  and retaining the visible portion of an unbounded rectangle, including
-  when the unbounded extent begins beyond the bitmap.
+For outlines exceeding the signed FreeType point count, each tile first clips
+and flattens contours to its neighborhood. If the resulting outline still
+exceeds the limit, a scanline sweep accumulates signed crossings together on
+the 26.6 grid to evaluate winding or parity before producing coverage. This
+keeps large overlapping sets of contours within the rasterizer's representable
+range without compositing separate fill masks. The bitmap path unit checks
+exercise oversized rectangle arrays, paths, clips and a long single contour.
 
 ### Additional public oracle answers
 

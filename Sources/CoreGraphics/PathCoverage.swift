@@ -6,15 +6,15 @@ internal import NashiRuntime
 // The FreeType outline rasterizer chosen in ADR-0252. Coordinates are in
 // device space, with the bottom row corresponding to y = 0.
 extension PathCore {
-    private func outline() -> (points: [CGPoint], tags: [CChar], contours: [Int16]) {
+    private func outline() -> (points: [CGPoint], tags: [CChar], contours: [Int]) {
         var points: [CGPoint] = []
         var tags: [CChar] = []
-        var contours: [Int16] = []
+        var contours: [Int] = []
         var start: CGPoint?
         var closed = false
         func finish() {
-            if let index = Int16(exactly: points.count - 1),
-               index >= 0, contours.last != index { contours.append(index) }
+            let index = points.count - 1
+            if index >= 0, contours.last != index { contours.append(index) }
         }
         func append(_ point: CGPoint, tag: CChar = 1) {
             points.append(point)
@@ -106,7 +106,93 @@ extension PathCore {
         return min(max(value, min(u, v)), max(u, v))
     }
 
-    func coverage(width: Int, height: Int, rule: CGPathFillRule) -> [UInt8] {
+    private struct ScanEdge: Hashable {
+        let x0: Int
+        let y0: Int
+        let x1: Int
+        let y1: Int
+    }
+
+    // A tile with more vertices than FT_Outline can represent may still have
+    // every contour crossing the same pixel. Sweep the clipped linear edges
+    // together in that case, maintaining signed winding before assigning any
+    // coverage. Splitting the contours into independent alpha masks would
+    // lose both cancellation and even-odd parity.
+    private func denseCoverage(left: Int, bottom: Int, width: Int, height: Int,
+                               rule: CGPathFillRule) -> [UInt8] {
+        let units = 64
+        var edges: [ScanEdge: Int] = [:]
+        for polyline in flattened(tolerance: 1 / CGFloat(units)) {
+            let vertices = polyline.points.map {
+                (x: Int((($0.x - CGFloat(left)) * CGFloat(units)).rounded()),
+                 y: Int((($0.y - CGFloat(bottom)) * CGFloat(units)).rounded()))
+            }
+            guard var a = vertices.last else { continue }
+            for b in vertices {
+                if a.y != b.y {
+                    let upward = a.y < b.y
+                    let low = upward ? a : b, high = upward ? b : a
+                    let edge = ScanEdge(x0: low.x, y0: low.y, x1: high.x, y1: high.y)
+                    edges[edge, default: 0] += upward ? 1 : -1
+                }
+                a = b
+            }
+        }
+        var starts: [Int: [ScanEdge]] = [:]
+        var ends: [Int: [ScanEdge]] = [:]
+        for (edge, winding) in edges where winding != 0 {
+            let first = max(0, edge.y0), last = min(height * units, edge.y1)
+            if first < last {
+                starts[first, default: []].append(edge)
+                ends[last, default: []].append(edge)
+            }
+        }
+        var active: Set<ScanEdge> = []
+        var bitmap = [UInt8](repeating: 0, count: width * height)
+        for row in 0..<height {
+            var area = [Double](repeating: 0, count: width)
+            var difference = [Double](repeating: 0, count: width + 1)
+            for subrow in (row * units)..<((row + 1) * units) {
+                for edge in ends[subrow] ?? [] { active.remove(edge) }
+                for edge in starts[subrow] ?? [] { active.insert(edge) }
+                let y = Double(subrow) + 0.5
+                let crossings = active.map { edge in
+                    let x = Double(edge.x0) + (y - Double(edge.y0)) * Double(edge.x1 - edge.x0) / Double(edge.y1 - edge.y0)
+                    return (x: x, winding: edges[edge]!)
+                }.sorted { $0.x < $1.x }
+                var winding = 0
+                var previous = 0.0
+                for crossing in crossings {
+                    if rule == .evenOdd ? winding % 2 != 0 : winding != 0 {
+                        let low = max(0, previous), high = min(Double(width * units), crossing.x)
+                        if low < high {
+                            let first = Int(low / Double(units))
+                            let last = min(width - 1, Int(high / Double(units)))
+                            if first == last {
+                                area[first] += high - low
+                            } else {
+                                area[first] += Double((first + 1) * units) - low
+                                area[last] += high - Double(last * units)
+                                difference[first + 1] += Double(units)
+                                difference[last] -= Double(units)
+                            }
+                        }
+                    }
+                    winding += crossing.winding
+                    previous = crossing.x
+                }
+            }
+            var fullArea = 0.0
+            for column in 0..<width {
+                fullArea += difference[column]
+                let fraction = (area[column] + fullArea) / Double(units * units)
+                bitmap[(height - row - 1) * width + column] = UInt8(clamping: Int((fraction * 255).rounded()))
+            }
+        }
+        return bitmap
+    }
+
+    func coverage(width: Int, height: Int, rule: CGPathFillRule, scanline: Bool = false) -> [UInt8] {
         var result = [UInt8](repeating: 0, count: width * height)
         guard !elements.isEmpty else { return result }
         let original = outline()
@@ -124,40 +210,42 @@ extension PathCore {
                 // Each coordinate and the total extent must fit the rasterizer's
                 // signed range, even for paths originating far from this tile.
                 let safeRadius: CGFloat = 0x1000000 / 128 - 1
-                let direct = original.points.allSatisfy {
+                let direct = !scanline && original.points.count <= Int(Int16.max) && original.points.allSatisfy {
                     abs($0.x - CGFloat(left)) <= safeRadius && abs($0.y - CGFloat(bottom)) <= safeRadius
                 }
                 let region = CGRect(x: left - 1, y: bottom - 1, width: w + 2, height: h + 2)
-                let clipped = direct ? original : clippedForRaster(in: region).outline()
+                let clippedPath = direct ? self : clippedForRaster(in: region)
+                let clipped = direct ? original : clippedPath.outline()
                 let points = clipped.points
-                var tags = clipped.tags
-                var contours = clipped.contours
                 guard !points.isEmpty else { continue }
-                guard let count = Int16(exactly: points.count),
-                      let contourCount = Int16(exactly: contours.count) else {
-                    nashiUnimplemented("CGContext path rasterization")
-                }
-                var vectors = points.map { point in
-                    FT_Vector(x: Int(((point.x - CGFloat(left)) * 64).rounded()),
-                              y: Int(((point.y - CGFloat(bottom)) * 64).rounded()))
-                }
-                var tile = [UInt8](repeating: 0, count: w * h)
-                let error = vectors.withUnsafeMutableBufferPointer { vertices in
-                    tags.withUnsafeMutableBufferPointer { curveTags in
-                        contours.withUnsafeMutableBufferPointer { ends in
-                            tile.withUnsafeMutableBufferPointer { bytes in
-                                var outline = FT_Outline(n_contours: contourCount, n_points: count,
-                                    points: vertices.baseAddress, tags: curveTags.baseAddress,
-                                    contours: ends.baseAddress, flags: rule == .evenOdd ? 2 : 0)
-                                var bitmap = FT_Bitmap(rows: UInt32(h), width: UInt32(w), pitch: Int32(w),
-                                    buffer: bytes.baseAddress, num_grays: 256, pixel_mode: 2,
-                                    palette_mode: 0, palette: nil)
-                                return FT_Outline_Get_Bitmap(library, &outline, &bitmap)
+                var tile: [UInt8]
+                if !scanline, let count = Int16(exactly: points.count), let contourCount = Int16(exactly: clipped.contours.count) {
+                    var tags = clipped.tags
+                    var contours = clipped.contours.map { Int16($0) }
+                    var vectors = points.map { point in
+                        FT_Vector(x: Int(((point.x - CGFloat(left)) * 64).rounded()),
+                                  y: Int(((point.y - CGFloat(bottom)) * 64).rounded()))
+                    }
+                    tile = [UInt8](repeating: 0, count: w * h)
+                    let error = vectors.withUnsafeMutableBufferPointer { vertices in
+                        tags.withUnsafeMutableBufferPointer { curveTags in
+                            contours.withUnsafeMutableBufferPointer { ends in
+                                tile.withUnsafeMutableBufferPointer { bytes in
+                                    var outline = FT_Outline(n_contours: contourCount, n_points: count,
+                                        points: vertices.baseAddress, tags: curveTags.baseAddress,
+                                        contours: ends.baseAddress, flags: rule == .evenOdd ? 2 : 0)
+                                    var bitmap = FT_Bitmap(rows: UInt32(h), width: UInt32(w), pitch: Int32(w),
+                                        buffer: bytes.baseAddress, num_grays: 256, pixel_mode: 2,
+                                        palette_mode: 0, palette: nil)
+                                    return FT_Outline_Get_Bitmap(library, &outline, &bitmap)
+                                }
                             }
                         }
                     }
+                    guard error == 0 else { nashiUnimplemented("CGContext path rasterization") }
+                } else {
+                    tile = clippedPath.denseCoverage(left: left, bottom: bottom, width: w, height: h, rule: rule)
                 }
-                guard error == 0 else { nashiUnimplemented("CGContext path rasterization") }
                 for row in 0..<h {
                     let offset = (height - bottom - h + row) * width + left
                     result.replaceSubrange(offset..<(offset + w), with: tile[(row * w)..<((row + 1) * w)])
