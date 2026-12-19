@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/CollectByTime/interval_negative",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["up gets subscriber", "up hands over 0", "clock #0 schedule after 950 interval -50 tolerance 7 options 3 at now 1000", "down gets subscription at 1000", "up handed over 0", "down requests unlimited", "up subscription 0 request unlimited", "down request returned", "-- end: calls 1, stored 1, cancels 0, now 1000, now reads 1, tolerance reads 1"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c9aeb1c0f160746d177e6fd975896a69f6fb4a6afce6558fd54aa040f6e3e49e"
+}

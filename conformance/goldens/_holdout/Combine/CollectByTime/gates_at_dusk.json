@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/CollectByTime/gates_at_dusk",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["up gets subscriber", "up hands over 0", "clock #0 schedule after 1060 interval 60 tolerance 7 options 3 at now 1000", "down gets subscription at 1000", "up handed over 0", "down requests unlimited", "up subscription 0 request unlimited", "down request returned", "down cancels", "up subscription 0 cancel", "clock #0 cancelled at now 1000", "down cancel returned", "down cancels", "down cancel returned", "-- end: calls 1, stored 0, cancels 1, now 1000, now reads 1, tolerance reads 1"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "42396e146229046dfc9123ed7e1698fc5396c558b160c000b8d1372f3c8efd64"
+}

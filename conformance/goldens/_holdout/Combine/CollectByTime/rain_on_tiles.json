@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/CollectByTime/rain_on_tiles",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["up gets subscriber", "up hands over 0", "clock #0 schedule after 1060 interval 60 tolerance 7 options 3 at now 1000", "down gets subscription at 1000", "up handed over 0", "down requests unlimited", "up subscription 0 request unlimited", "down request returned", "-- advanced to 1030", "up sends 8", "up gets back max 1", "up sends 9", "up gets back max 1", "up sends failure bang", "clock #0 cancelled at now 1030", "clock #1 schedule options 3 at now 1030", "up fail returned", "-- failed: calls 2, stored 1, cancels 1, now 1030, now reads 1, tolerance reads 1", "clock runs #1 due 1030 at now 1030", "down gets failure bang at 1030", "clock ran #1", "-- advanced to 1120", "-- end: calls 2, stored 0, cancels 1, now 1120, now reads 1, tolerance reads 1"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "628ad41f2db56816dcef36f65e29e0b5e6985d6b47fac689b1833543afc308f2"
+}

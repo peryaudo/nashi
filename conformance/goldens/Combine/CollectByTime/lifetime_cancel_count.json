@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/CollectByTime/lifetime_cancel_count",
+  "records": [
+    {
+      "key": "downAlive",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "upSubscriptionAlive",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["up gets subscriber", "up hands over 0", "clock #0 schedule after 1050 interval 50 tolerance 7 options 3 at now 1000", "down gets subscription at 1000", "up handed over 0", "down requests unlimited", "up subscription 0 request unlimited", "down request returned", "up sends 1", "up gets back max 0", "up subscription 0 cancel", "clock #0 cancelled at now 1000"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "93c88d37171b6c799868d8780c0c1d37ed5bcdb4a8ded84d32a2c39f46dba500"
+}

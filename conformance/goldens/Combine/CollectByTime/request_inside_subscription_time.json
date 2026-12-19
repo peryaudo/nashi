@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/CollectByTime/request_inside_subscription_time",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["up gets subscriber", "up hands over 0", "clock #0 schedule after 1050 interval 50 tolerance 7 options 3 at now 1000", "down gets subscription at 1000", "down requests max 2", "up subscription 0 request max 1", "down request returned", "up handed over 0", "-- end: calls 1, stored 1, cancels 0, now 1000, now reads 1, tolerance reads 1"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5311a95020fde55654a11389d880f7539886d91bc5d9e1d4aa9ff4889bede4fe"
+}

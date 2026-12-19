@@ -1,0 +1,38 @@
+{
+  "probe": "Combine/CollectByTime/subscription_identity_count",
+  "records": [
+    {
+      "key": "subscriberDescription",
+      "kind": "value",
+      "value": "CollectByTime"
+    },
+    {
+      "key": "subscriberChildren",
+      "kind": "value",
+      "value": 6
+    },
+    {
+      "key": "subscriptionDescription",
+      "kind": "value",
+      "value": "CollectByTime"
+    },
+    {
+      "key": "subscriptionChildren",
+      "kind": "value",
+      "value": 6
+    },
+    {
+      "key": "sameSubscription",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["up gets subscriber", "up hands over 0", "clock #0 schedule after 1050 interval 50 tolerance 7 options 3 at now 1000", "down gets subscription at 1000", "up handed over 0", "-- end: calls 1, stored 1, cancels 0, now 1000, now reads 1, tolerance reads 1"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e396577b7b4006702b14ccb2ce6392ada4518b2b0df6061debf6d2066a0179e3"
+}

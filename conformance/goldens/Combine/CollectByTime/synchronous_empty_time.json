@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/CollectByTime/synchronous_empty_time",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["clock #0 schedule after 1050 interval 50 tolerance 7 options 3 at now 1000", "down gets subscription at 1000", "down requests unlimited", "down request returned", "clock #0 cancelled at now 1000", "clock #1 schedule options 3 at now 1000", "clock runs #1 due 1000 at now 1000", "down gets finished at 1000", "clock ran #1", "-- advanced to 1100"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "feb6097e108c979357c535dcba0f9c36b2a636a678841276f20e6674508c60ec"
+}

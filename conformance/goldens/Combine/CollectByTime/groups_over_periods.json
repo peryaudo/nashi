@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/CollectByTime/groups_over_periods",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["up gets subscriber", "up hands over 0", "clock #0 schedule after 1050 interval 50 tolerance 7 options 3 at now 1000", "down gets subscription at 1000", "up handed over 0", "down requests unlimited", "up subscription 0 request unlimited", "down request returned", "-- advanced to 1010", "up sends 1", "up gets back max 1", "-- advanced to 1020", "up sends 2", "up gets back max 1", "clock runs #0 due 1050 at now 1050", "down gets [1, 2] at 1050", "down returns max 0", "clock ran #0", "-- advanced to 1060", "up sends 3", "up gets back max 1", "clock runs #0 due 1100 at now 1100", "down gets [3] at 1100", "down returns max 0", "clock ran #0", "-- advanced to 1140", "up sends 4", "up gets back max 1", "clock runs #0 due 1150 at now 1150", "down gets [4] at 1150", "down returns max 0", "clock ran #0", "clock runs #0 due 1200 at now 1200", "clock ran #0", "-- advanced to 1200", "-- end: calls 1, stored 1, cancels 0, now 1200, now reads 1, tolerance reads 1"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7edea323a61ff00e1bb91f4c97415eb46589e642bdcd39696f029dd50e0d0a27"
+}

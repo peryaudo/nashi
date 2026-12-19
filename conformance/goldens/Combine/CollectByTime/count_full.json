@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/CollectByTime/count_full",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["up gets subscriber", "up hands over 0", "clock #0 schedule after 1050 interval 50 tolerance 7 options 3 at now 1000", "down gets subscription at 1000", "up handed over 0", "down requests unlimited", "up subscription 0 request unlimited", "down request returned", "-- advanced to 1010", "up sends 1", "up gets back max 0", "up sends 2", "up gets back max 0", "up sends 3", "clock #1 schedule options 3 at now 1010", "up gets back max 0", "-- full: calls 2, stored 2, cancels 0, now 1010, now reads 1, tolerance reads 1", "-- end: calls 2, stored 2, cancels 0, now 1010, now reads 1, tolerance reads 1"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2a8cc993c48253a181d84829dff0e933e302344c24cee6dd685e85b78ebc6195"
+}

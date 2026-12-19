@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/CollectByTime/boats_beside_pier",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["up gets subscriber", "up hands over 0", "clock #0 schedule after 1060 interval 60 tolerance 7 options 3 at now 1000", "down gets subscription at 1000", "up handed over 0", "-- advanced to 1015", "down requests unlimited", "up subscription 0 request unlimited", "down request returned", "-- advanced to 1035", "up sends 1", "up gets back max 1", "clock runs #0 due 1060 at now 1060", "down gets [1] at 1060", "down returns max 0", "clock ran #0", "-- advanced to 1060", "-- advanced to 1075", "-- advanced to 1095", "-- end: calls 1, stored 1, cancels 0, now 1095, now reads 1, tolerance reads 1"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ea676ac1d8134944873b1fa230891d392ccfef57104e71831399b133030d9d68"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/CollectByTime/coins_in_cupboard",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["up gets subscriber", "up hands over 0", "clock #0 schedule after 1060 interval 60 tolerance 7 options 3 at now 1000", "down gets subscription at 1000", "up handed over 0", "up sends 8", "up gets back max 0", "up sends 9", "up gets back max 0", "up sends 10", "up gets back max 0", "up sends 11", "up gets back max 0", "up sends 12", "up gets back max 0", "down requests max 1", "up subscription 0 request max 4", "down request returned", "clock runs #0 due 1060 at now 1060", "down gets [8, 9, 10, 11, 12] at 1060", "down returns max 0", "clock ran #0", "clock runs #0 due 1120 at now 1120", "clock ran #0", "-- advanced to 1120", "-- end: calls 1, stored 1, cancels 0, now 1120, now reads 1, tolerance reads 1"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8932d63657248c32601049ebc39a8af0adfc8a76916d54aaa797d99bf3ea40d4"
+}

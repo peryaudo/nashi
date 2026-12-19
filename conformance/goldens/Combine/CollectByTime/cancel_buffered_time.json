@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/CollectByTime/cancel_buffered_time",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["up gets subscriber", "up hands over 0", "clock #0 schedule after 1050 interval 50 tolerance 7 options 3 at now 1000", "down gets subscription at 1000", "up handed over 0", "down requests unlimited", "up subscription 0 request unlimited", "down request returned", "-- advanced to 1020", "up sends 1", "up gets back max 1", "up sends 2", "up gets back max 1", "down cancels", "up subscription 0 cancel", "clock #0 cancelled at now 1020", "down cancel returned", "-- advanced to 1100", "-- end: calls 1, stored 0, cancels 1, now 1100, now reads 1, tolerance reads 1"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1e82d089ec25b967a4df58bebaed87b7147590cb997c3582edac2e32610add13"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/CollectByTime/upstream_direct_count",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["up gets subscriber", "up hands over 0", "down gets subscription at 1000", "up handed over 0", "down requests unlimited", "up subscription 0 request unlimited", "down request returned", "up sends 5", "down gets 5 at 1000", "down returns max 0", "up gets back max 0", "clock #0 schedule options 3 at now 1000", "clock runs #0 due 1000 at now 1000", "scheduled directly", "clock ran #0", "-- advanced to 1050"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a58188b3727fb6c09933a7a6fb61279d38414f6ec338eb9e547f441a3042ff30"
+}

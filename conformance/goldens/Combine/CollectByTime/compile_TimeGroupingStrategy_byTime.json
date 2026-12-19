@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/CollectByTime/compile_TimeGroupingStrategy_byTime",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6b8770045c6eacfd42fb6e85339634d032bd74bbababa92891753cdee47ea19c"
+}

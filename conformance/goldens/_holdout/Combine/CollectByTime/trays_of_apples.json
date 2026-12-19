@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/CollectByTime/trays_of_apples",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["up gets subscriber", "up hands over 0", "clock #0 schedule after 1060 interval 60 tolerance 7 options 3 at now 1000", "down gets subscription at 1000", "up handed over 0", "down requests unlimited", "up subscription 0 request unlimited", "down request returned", "-- advanced to 1010", "up sends 8", "up gets back max 0", "up sends 9", "up gets back max 0", "up sends 10", "up gets back max 0", "up sends 11", "clock #1 schedule options 3 at now 1010", "up gets back max 0", "-- full: calls 2, stored 2, cancels 0, now 1010, now reads 1, tolerance reads 1", "-- end: calls 2, stored 2, cancels 0, now 1010, now reads 1, tolerance reads 1"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6ab3e88c311be4b85e4f5c370ac34813210b82e05f0d6c52863fd823eca190c3"
+}

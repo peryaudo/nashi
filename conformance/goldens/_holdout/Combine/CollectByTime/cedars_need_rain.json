@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/CollectByTime/cedars_need_rain",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["up gets subscriber", "up hands over 0", "clock #0 schedule after 1050 interval 50 tolerance 7 options 3 at now 1000", "down gets subscription at 1000", "up handed over 0", "down requests max 3", "up subscription 0 request max 12", "down request returned", "down requests unlimited", "up subscription 0 request unlimited", "down request returned", "-- end: calls 1, stored 1, cancels 0, now 1000, now reads 1, tolerance reads 1"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "586a389144f20fdb51b501a3ccbfdcbbef910b49f9c0abe363dda605f1d9c261"
+}

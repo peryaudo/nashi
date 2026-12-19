@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/CollectByTime/windows_face_garden",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["up gets subscriber", "up hands over 0", "clock #0 schedule after 1060 interval 60 tolerance 7 options 3 at now 1000", "down gets subscription at 1000", "up handed over 0", "down requests unlimited", "up subscription 0 request unlimited", "down request returned", "up sends 8", "up gets back max 0", "up sends finished", "clock #0 cancelled at now 1000", "clock #1 schedule options 3 at now 1000", "clock #2 schedule options 3 at now 1000", "up finish returned", "clock runs #0 by hand at now 1000", "clock ran #0", "-- end: calls 3, stored 2, cancels 1, now 1000, now reads 1, tolerance reads 1"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e3b600fa86b3ed925de08f28a49ed5c7c124da633e60ba9ea12a2599a4ae808e"
+}

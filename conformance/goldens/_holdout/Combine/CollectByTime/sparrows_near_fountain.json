@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/CollectByTime/sparrows_near_fountain",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["up gets subscriber", "up hands over 0", "clock #0 schedule after 1060 interval 60 tolerance 7 options 3 at now 1000", "down gets subscription at 1000", "up handed over 0", "down requests unlimited", "up subscription 0 request unlimited", "down request returned", "up sends 8", "up gets back max 1", "clock runs #0 by hand at now 1000", "down gets [8] at 1000", "down returns max 0", "clock ran #0", "-- after action: calls 1, stored 1, cancels 0, now 1000, now reads 1, tolerance reads 1", "-- end: calls 1, stored 1, cancels 0, now 1000, now reads 1, tolerance reads 1"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6083e3f269a09165ba2ee283893b5bc0da02159eedd496df03eed3ee22aae779"
+}

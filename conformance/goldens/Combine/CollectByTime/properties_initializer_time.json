@@ -1,0 +1,38 @@
+{
+  "probe": "Combine/CollectByTime/properties_initializer_time",
+  "records": [
+    {
+      "key": "sameUpstream",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "case",
+      "kind": "value",
+      "value": "time"
+    },
+    {
+      "key": "sameScheduler",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "stride",
+      "kind": "value",
+      "value": 50
+    },
+    {
+      "key": "options",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["-- end: calls 0, stored 0, cancels 0, now 1000, now reads 0, tolerance reads 0"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a88ae8b4587fd8e993d2cb774d18a502aebdac3ea1fd7e59cb58c80d8d422392"
+}

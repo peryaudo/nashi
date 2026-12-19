@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/CollectByTime/cancel_inside_timed_group_time",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["up gets subscriber", "up hands over 0", "clock #0 schedule after 1050 interval 50 tolerance 7 options 3 at now 1000", "down gets subscription at 1000", "up handed over 0", "down requests unlimited", "up subscription 0 request unlimited", "down request returned", "up sends 1", "up gets back max 1", "clock runs #0 due 1050 at now 1050", "down gets [1] at 1050", "down cancels", "up subscription 0 cancel", "clock #0 cancelled at now 1050", "down cancel returned", "down returns max 0", "clock ran #0", "-- advanced to 1100", "-- end: calls 1, stored 0, cancels 1, now 1100, now reads 1, tolerance reads 1"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3dbac9a7b1be21b3507c4adb3ecae93931f36b3265a42b21fd108fe723eb75bc"
+}

@@ -1,0 +1,43 @@
+{
+  "probe": "Combine/CollectByTime/clover_near_path",
+  "records": [
+    {
+      "key": "sameUpstream",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "case",
+      "kind": "value",
+      "value": "count"
+    },
+    {
+      "key": "sameScheduler",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "stride",
+      "kind": "value",
+      "value": 60
+    },
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "options",
+      "kind": "value",
+      "value": 8
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["-- end: calls 0, stored 0, cancels 0, now 1000, now reads 0, tolerance reads 0"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bbee394ec2848bb82c0b982dfcaba454e7180190e677620a1b82df1f0c5740a4"
+}

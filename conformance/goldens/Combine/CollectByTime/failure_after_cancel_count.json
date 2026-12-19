@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/CollectByTime/failure_after_cancel_count",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["up gets subscriber", "up hands over 0", "clock #0 schedule after 1050 interval 50 tolerance 7 options 3 at now 1000", "down gets subscription at 1000", "up handed over 0", "down requests unlimited", "up subscription 0 request unlimited", "down request returned", "down cancels", "up subscription 0 cancel", "clock #0 cancelled at now 1000", "down cancel returned", "up sends failure boom", "up fail returned", "-- end: calls 1, stored 0, cancels 1, now 1000, now reads 1, tolerance reads 1"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "25b98fd0f4036b0e1caf0af8ce02dd661e352b4462850c77f695d817b506ed0c"
+}

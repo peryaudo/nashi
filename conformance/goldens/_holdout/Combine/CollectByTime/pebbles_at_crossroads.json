@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/CollectByTime/pebbles_at_crossroads",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["up gets subscriber", "up hands over 0", "clock #0 schedule after 1040 interval 40 tolerance 7 options 3 at now 1000", "down gets subscription at 1000", "up handed over 0", "down requests unlimited", "up subscription 0 request unlimited", "down request returned", "up sends 8", "up gets back max 1", "clock runs #0 due 1040 at now 1040", "down gets [8] at 1040", "down returns max 0", "clock ran #0", "-- advanced to 1040", "up sends 9", "up gets back max 1", "clock runs #0 due 1080 at now 1080", "down gets [9] at 1080", "down returns max 0", "clock ran #0", "-- advanced to 1080", "-- end: calls 1, stored 1, cancels 0, now 1080, now reads 1, tolerance reads 1"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "30413a0edde7b998ffd015570c096a47e8bd574869a478f3b751bcc15f9da6d1"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/CollectByTime/orchard_baskets_ripen",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["up gets subscriber", "up hands over 0", "clock #0 schedule after 1050 interval 50 tolerance 7 options 3 at now 1000", "down gets subscription at 1000", "up handed over 0", "down requests unlimited", "up subscription 0 request unlimited", "down request returned", "-- advanced to 1015", "up sends 8", "up gets back max 1", "-- advanced to 1030", "up sends 9", "up gets back max 1", "clock runs #0 due 1050 at now 1050", "down gets [8, 9] at 1050", "down returns max 0", "clock ran #0", "-- advanced to 1070", "up sends 10", "up gets back max 1", "clock runs #0 due 1100 at now 1100", "down gets [10] at 1100", "down returns max 0", "clock ran #0", "clock runs #0 due 1150 at now 1150", "clock ran #0", "clock runs #0 due 1200 at now 1200", "clock ran #0", "-- advanced to 1200", "-- end: calls 1, stored 1, cancels 0, now 1200, now reads 1, tolerance reads 1"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "04f9d5370c17a1ff32235d653e24c968d80c6875bf59776279f765e2cedf37e0"
+}

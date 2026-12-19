@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/CollectByTime/swallows_leave_nest",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["up gets subscriber", "up hands over 0", "clock #0 schedule after 1060 interval 60 tolerance 7 options 3 at now 1000", "down gets subscription at 1000", "up handed over 0", "down requests unlimited", "up subscription 0 request unlimited", "down request returned", "-- advanced to 1030", "up sends 8", "up gets back max 1", "up sends 9", "up gets back max 1", "down cancels", "up subscription 0 cancel", "clock #0 cancelled at now 1030", "down cancel returned", "-- advanced to 1120", "-- end: calls 1, stored 0, cancels 1, now 1120, now reads 1, tolerance reads 1"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "74a23ba9830ad1434fee36e3a2d4739081b4a77893b370ac521b799266d57e95"
+}

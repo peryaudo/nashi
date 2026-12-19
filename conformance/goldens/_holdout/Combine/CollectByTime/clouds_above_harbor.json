@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/CollectByTime/clouds_above_harbor",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["up gets subscriber", "up hands over 0", "clock #0 schedule after 1060 interval 60 tolerance 7 options 3 at now 1000", "down gets subscription at 1000", "up handed over 0", "down requests unlimited", "up subscription 0 request unlimited", "down request returned", "-- advanced to 1030", "up sends 8", "up gets back max 0", "up sends 9", "up gets back max 0", "up sends finished", "clock #0 cancelled at now 1030", "clock #1 schedule options 3 at now 1030", "clock #2 schedule options 3 at now 1030", "up finish returned", "clock runs #1 due 1030 at now 1030", "down gets [8, 9] at 1030", "down returns max 0", "clock ran #1", "clock runs #2 due 1030 at now 1030", "down gets finished at 1030", "clock ran #2", "-- advanced to 1120", "-- end: calls 3, stored 0, cancels 1, now 1120, now reads 1, tolerance reads 1"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "af3a65619cf4dfefa29d65dcc1b4461d1a01203aea342689b21451dca48bd336"
+}
