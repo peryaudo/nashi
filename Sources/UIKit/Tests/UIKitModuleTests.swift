@@ -220,6 +220,17 @@ final class UIKitImportTests: XCTestCase {
         XCTAssertTrue(try execute([compiled.program.path]).silentSuccess)
     }
 
+    func testFirstAppFrameworkImportsResolveOnTarget() throws {
+        let build = try ModuleBuild.made()
+        let flags = try Flags.read(repository.appendingPathComponent(".build/nashi-target"))
+        for module in ["SwiftUI", "SwiftData", "UserNotifications", "CoreText"] {
+            let compiled = try build.compile("import \(module)\n", name: "import-\(module)", with: flags)
+            XCTAssertTrue(compiled.ended.silentSuccess, compiled.ended.everything)
+            let ran = try execute([compiled.program.path])
+            XCTAssertTrue(ran.silentSuccess, ran.everything)
+        }
+    }
+
     func testUIKitReexportsQuartzCoreAndFoundation() throws {
         let build = try ModuleBuild.made()
         let source = """

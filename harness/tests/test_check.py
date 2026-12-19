@@ -119,6 +119,22 @@ class CheckOwners(unittest.TestCase):
         self.assertEqual(modules(["Sources/ImageIO/ImageIO.swift"], available), ["ImageIO", "UIKit"])
         self.assertEqual(modules(["Sources/Combine/Publisher.swift"], available), ["Combine"])
 
+    def test_first_app_module_dependencies_select_clients(self):
+        modules = CHECK["affected_modules"]
+        available = {"CoreText", "SwiftUI", "SwiftData", "UserNotifications"}
+        for module, clients in (
+            ("Foundation", sorted(available)),
+            ("CoreGraphics", sorted(available)),
+            ("UIKit", ["SwiftUI"]),
+            ("Combine", ["SwiftUI"]),
+            ("QuartzCore", ["SwiftUI"]),
+            ("ImageIO", ["SwiftUI"]),
+        ):
+            with self.subTest(module=module):
+                self.assertEqual(modules([f"Sources/{module}/A.swift"], available), clients)
+        for module in available:
+            self.assertEqual(modules([f"Sources/{module}/A.swift"], available), [module])
+
     def test_cross_area_promotion_selects_the_other_module_for_check(self):
         modules = CHECK["affected_modules"]
         paths = ["Sources/UIKit/UIView.swift", "conformance/probes/Combine/Operators/public.swift"]

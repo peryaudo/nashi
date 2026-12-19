@@ -27,7 +27,7 @@ class BuildToolsSilentTests(unittest.TestCase):
             destination.parent.mkdir(parents=True, exist_ok=True)
             shutil.copyfile(ROOT / name, destination)
         (self.tree / "ThirdParty").mkdir()
-        for module in ("Combine", "ImageIO", "QuartzCore", "NashiHost", "nashi"):
+        for module in ("Combine", "ImageIO", "QuartzCore", "CoreText", "SwiftUI", "SwiftData", "UserNotifications", "NashiHost", "nashi"):
             (self.tree / "Sources" / module).mkdir(parents=True)
         (self.tree / "Sources/NashiHost/Swift").mkdir()
         self.script("fake-swiftc", 'for arg in "$@"; do if [ "${output:-}" = yes ]; then touch "$arg"; exit 0; fi; if [ "$arg" = -o ]; then output=yes; fi; done; exit 1\n')
@@ -65,7 +65,8 @@ class BuildToolsSilentTests(unittest.TestCase):
         commands = [line for line in log.splitlines() if line.startswith(b"$ ")]
         ordered = [next(i for i, line in enumerate(commands) if marker in line) for marker in (
             FRAMEWORKS.encode(), b"--module QuartzCore", b"--frameworks " + str(self.tree / ".build/nashi-target/QuartzCore").encode(),
-            b"-module-name NashiHost", b"-module-name nashi ")]
+            b"-module-name Combine", b"-module-name CoreText", b"-module-name SwiftUI",
+            b"-module-name SwiftData", b"-module-name UserNotifications", b"-module-name NashiHost", b"-module-name nashi ")]
         self.assertEqual(ordered, sorted(set(ordered)))
         self.assertTrue((self.tree / ".build/nashi-target/bin/nashi").is_file())
         _, log = self.build(0)

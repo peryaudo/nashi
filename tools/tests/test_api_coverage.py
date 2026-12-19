@@ -828,12 +828,13 @@ class RealTreeTest(unittest.TestCase):
     def test_every_module_of_api_docs_is_reported(self):
         modules = sorted(name[:-5] for name in os.listdir(os.path.join(REPO, "api-docs")) if name.endswith(".json"))
         self.assertIn("Combine", modules)
+        self.assertTrue({"CoreText", "SwiftUI", "SwiftData", "UserNotifications"}.issubset(modules))
         for module in modules:
             with self.subTest(module=module):
                 done = subprocess.run([sys.executable, TOOL, module, "--json"], capture_output=True, text=True, timeout=TIMEOUT)
                 self.assertEqual(done.returncode, 0, done.stderr)
                 report = json.loads(done.stdout)
-                if module == "UIKit" and report["symbols"] == 0:
+                if module in {"UIKit", "CoreText", "SwiftUI", "SwiftData", "UserNotifications"} and report["symbols"] == 0:
                     self.assertEqual(report["current"], 0)
                 else:
                     self.assertGreater(report["current"], 0)
