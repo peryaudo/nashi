@@ -12,7 +12,7 @@ open class UIScreen: NSObject {
     open class var main: UIScreen { device }
     // screen_metrics and screen_identity, docs/spec/UIKit/AppLaunch.md.
     open var bounds: CGRect { CGRect(x: 0, y: 0, width: 402, height: 874) }
-    open var scale: CGFloat { 3 }
+    open var scale: CGFloat { /* docs/spec/UIKit/AppLaunch.md Q1: pinned device. */ 3 }
     open var nativeBounds: CGRect { CGRect(x: 0, y: 0, width: bounds.width * scale, height: bounds.height * scale) }
     open var nativeScale: CGFloat { scale }
 }

@@ -576,7 +576,7 @@ open class UIWindow: UIView {
     }
     open var screen: UIScreen = .main
     open var isKeyWindow: Bool { Self.keyWindow === self }
-    open var canBecomeKey: Bool { true }
+    open var canBecomeKey: Bool { /* D20: eligible unless overridden. */ true }
     open override var isHidden: Bool {
         get { super.isHidden }
         set {
@@ -605,8 +605,8 @@ open class UIWindow: UIView {
         guard isKeyWindow else { return }
         becomeKey()
     }
-    open func becomeKey() {}
-    open func resignKey() {}
+    open func becomeKey() { /* D21: default callback does nothing. */ }
+    open func resignKey() { /* D21: default callback does nothing. */ }
 
     // Q12: the hierarchy contains two intermediate containers.
     private func presentRoot() {

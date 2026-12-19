@@ -40,11 +40,11 @@ open class UIViewController: UIResponder, @preconcurrency NSCoding {
         loadView()
         viewDidLoad()
     }
-    // Default callbacks (memo D25, D28–D30).
-    open func viewDidLoad() {}
-    open func viewWillAppear(_ animated: Bool) {}
-    open func viewIsAppearing(_ animated: Bool) {}
-    open func viewDidAppear(_ animated: Bool) {}
-    open func viewWillLayoutSubviews() {}
-    open func viewDidLayoutSubviews() {}
+    // The loading and appearance machinery invokes these subclass hooks.
+    open func viewDidLoad() { /* D25: loadViewIfNeeded delivers the callback. */ }
+    open func viewWillAppear(_ animated: Bool) { /* D28: UIWindow drives appearance. */ }
+    open func viewIsAppearing(_ animated: Bool) { /* D29: UIWindow drives appearance. */ }
+    open func viewDidAppear(_ animated: Bool) { /* D28: UIWindow drives appearance. */ }
+    open func viewWillLayoutSubviews() { /* D30: default callback does nothing. */ }
+    open func viewDidLayoutSubviews() { /* D30: default callback does nothing. */ }
 }
