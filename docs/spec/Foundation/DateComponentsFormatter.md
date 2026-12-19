@@ -442,6 +442,12 @@ the digits and preserves the sampled brief spacing in Arabic, Persian, Hindi
 and Kannada. Both sampled Italian regions keep short spacing in brief. French
 in France keeps nonbreaking spaces, while French in Canada removes the ordinary
 spaces in the sampled brief forms and retains the nonbreaking space for month.
+`names_brief_spacing_inherited_locales` extends the paired single-unit
+comparison beyond the 1,040 inventory identifiers to `es_AU` and `en_Latn_US`.
+It records complete brief and short strings for each of the seven units at
+0, 1, 2, 3, 11, 100 and 1,000,000. These pairs test spacing inheritance for
+an additional Spanish region and an explicit English script and region,
+including zero and the million-count input. The oracle observations are pending.
 `names_brief_languages_4` records unisolated Pashto short and brief labels when
 the unit label falls back to Latin script and compact Pashto brief days and
 minutes. It also shows the Odia brief week with the short spacing.
@@ -695,9 +701,8 @@ fields, with the trailing positional fields still padded to two digits.
 
 ## Not probed
 
-- Brief spacing in locale identifiers outside the 1,040 inventory identifiers,
-  for example `es_AU` and `en_Latn_US`: record brief and short for every unit
-  at 0, 1, 2, 3, 11, 100 and 1,000,000 to check language and region inheritance.
+- Brief spacing in locale identifiers outside the inventory and the additional
+  regional, script and numbering-system probes above.
 - Arbitrary locale keywords and unit combinations outside the inventory
   masks. The list inputs exercise script fallback where the formatter
   produces it. Explicit numbering-system overrides in the Fulah regions
