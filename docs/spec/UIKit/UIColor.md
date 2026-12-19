@@ -408,6 +408,24 @@ additional probes above. The twelve documented failures remain unchanged.
 The target judge reports 188/200 public probes passing. Both additional
 probes pass and the twelve documented known gaps remain unchanged.
 
+## Additional equality and description probes awaiting oracle observations
+
+- U20–U24. `equality_nonnative_cgcolor` compares UIColor pairs backed by
+  separately constructed Quartz colors of each nonnative space in U7,
+  with equal or unequal components, opposite signs of zero and NaN in
+  the first component. It also compares two UIColors made from a shared
+  NaN-containing Quartz color, and equal-component pairs across device
+  RGB and sRGB, and device gray and gamma 2.2 gray. The source component
+  bits, equality operators in both directions, hash agreement of equal
+  pairs and Set count distinguish numerical equality from bitwise or
+  Quartz-object equality. Raw hashes are not recorded.
+- U26. `description_cgcolor_alpha` compares descriptions and debug
+  descriptions of Quartz-backed colors with alpha -0.5, 1.5 and NaN in
+  extended sRGB, extended gray, sRGB and both extended linear spaces.
+  It records both source and exposed Quartz alpha bits so the description
+  can be compared with the original and clamped values, including where
+  the original alpha differs from the one retained by `cgColor`.
+
 ## Ended the process
 
 - Oracle request `001797650861441-b34cfb2c`: reading `cgColor` on a `UIColor`
