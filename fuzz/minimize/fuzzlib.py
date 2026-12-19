@@ -60,7 +60,11 @@ class Failed(Exception):
 
 
 class LinuxResultTooLarge(Failed):
-    """A successful Linux run wrote more than the result reader can read."""
+    """The document of a Linux run, or the result made of it, is more than its reader reads."""
+
+
+# How conformance/ProbeKit/Linux/runner.py refuses a document over its limit, as tools/conform ends.
+LARGE_DOCUMENT = re.compile(r"something that is not its result document: (the document is larger than [0-9]+ bytes)\s*\Z")
 
 
 class Unreachable(Exception):
@@ -251,8 +255,11 @@ class Sides:
         except OSError as error:
             raise Failed("%s cannot be run (%s)" % (argv[0], type(error).__name__))
         if done.returncode != 0:
-            raise Failed("the Linux run failed (tools/conform --fuzz exited with status %d):\n%s"
-                         % (done.returncode, done.stderr.decode("utf-8", "replace")[-4000:]))
+            said = done.stderr.decode("utf-8", "replace")[-4000:]
+            large = LARGE_DOCUMENT.search(said)
+            if large:
+                raise LinuxResultTooLarge(large[1])
+            raise Failed("the Linux run failed (tools/conform --fuzz exited with status %d):\n%s" % (done.returncode, said))
         try:
             result = loads(read_regular(output, "the result of tools/conform --fuzz"), "the result of tools/conform --fuzz")
             if not isinstance(result, dict) or result.get("fuzz") != FORMAT or not isinstance(result.get("source_sha256"), str) \

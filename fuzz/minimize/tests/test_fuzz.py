@@ -56,6 +56,10 @@ if "--seeds" in args:
         cases[0]["id"] = "t0"
 else:
     cases = json.load(open(args[args.index("--input") + 1]))["cases"]
+if mode == "large-document" and len(cases) > 300 or mode == "large-document-seed" and any(case["id"] == "s6" for case in cases):
+    sys.stderr.write("conform: the host wrote for Model/Fuzz/Interpreter something that is not its result document: "
+                     "the document is larger than 16777216 bytes\n")
+    sys.exit(3)
 outcomes = {}
 for case in cases:
     values = [op.get("value", op["op"]) for op in case["ops"]]
@@ -483,6 +487,49 @@ class FuzzRun(SidesCase):
         self.assertEqual(json.loads(out), expected)
         self.assertEqual(len(self.lines("conform")), 4)
         self.assertEqual(len(self.lines("oracle")), 3)
+
+    def test_batch_is_split_when_the_linux_host_writes_too_large_a_document(self):
+        self.git_tree()
+        args = ["--seeds", "0", "999", "--work", self.work]
+        status, out, _ = self.command(fuzzlib.main_run, "Model", args, self.root)
+        self.assertEqual(status, fuzzlib.EXIT_DIFFS)
+        expected = json.loads(out)
+        with open(os.path.join(self.work, "batch-0-1000.json")) as f:
+            expected_batch = json.load(f)
+        shutil.rmtree(self.work)
+        self.mode("conform", "large-document")
+        status, out, _ = self.command(fuzzlib.main_run, "Model", args, self.root)
+        self.assertEqual((status, json.loads(out)), (fuzzlib.EXIT_DIFFS, expected))
+        self.assertEqual([call[-2:] for call in self.lines("conform")[1:]],
+                         [["0", "1000"], ["0", "500"], ["0", "250"], ["250", "250"],
+                          ["500", "500"], ["500", "250"], ["750", "250"]])
+        ids = ["s%d" % seed for seed in range(1000)]
+        self.assertEqual([call["ids"] for call in self.lines("oracle")[1:]], [ids[:250], ids[250:500], ids[500:750], ids[750:]])
+        with open(os.path.join(self.work, "batch-0-1000.json")) as f:
+            self.assertEqual(json.load(f), expected_batch)
+
+    def test_single_seed_with_a_large_document_fails_the_run_with_its_seed(self):
+        self.git_tree()
+        self.mode("conform", "large-document-seed")
+        status, out, err = self.command(fuzzlib.main_run, "Model",
+                                        ["--seeds", "6", "7", "--work", self.work], self.root)
+        self.assertEqual((status, out), (fuzzlib.EXIT_FAILED, ""))
+        self.assertIn("seed 6 (s6): the document is larger than 16777216 bytes", err)
+        self.assertEqual(self.lines("oracle"), [])
+
+    def test_refusal_of_a_large_document_is_the_one_the_runner_words(self):
+        path = os.path.join(self.work, "document.json")
+        os.makedirs(self.work, exist_ok=True)
+        with open(path, "wb") as f:
+            f.write(b"x" * 9)
+        with self.assertRaises(ValueError) as refusal:
+            runner.read_regular(path, "the document", 8)
+        with open(runner.__file__) as f:
+            self.assertIn('"the host wrote for %s something that is not its result document: %s" % (current.shown(), error)', f.read())
+        said = "conform: the host wrote for M/Fuzz/Interpreter something that is not its result document: %s"
+        self.assertTrue(fuzzlib.LARGE_DOCUMENT.search(said % refusal.exception + "\n"))
+        for other in ("the document is not JSON", "the document is larger than 8 bytes; and more"):
+            self.assertFalse(fuzzlib.LARGE_DOCUMENT.search(said % other))
 
     def test_single_seed_with_a_large_linux_result_fails_the_run_with_its_seed(self):
         self.git_tree()
