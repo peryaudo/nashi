@@ -73,38 +73,39 @@ class CheckOwners(unittest.TestCase):
         self.assertEqual(select([], True).count(command), 1)
 
     def test_app_tree_changes_run_the_live_oracle_judge(self):
-        command = CHECK["APP_TREE_LIVE"]
-        select = CHECK["tool_tests"]
-        for path in ("harness/oracle-daemon", "harness/oracle-request", "oracle/OracleHost/app_tree.py",
-                     "oracle/OracleHost/Sources/AppTree/Capture.swift", "conformance/ProbeKit/Sources/UIKitSnapshot.swift",
-                     "Tests/NashiBuildTests/MinimalApp/Sources/MinimalApp/main.swift"):
-            with self.subTest(path=path):
-                self.assertEqual(select([path], False).count(command), 1)
-        self.assertNotIn(command, select(["Sources/Foundation/demo.swift"], False))
-        self.assertEqual(check_owner(command), "implementer")
-        validate({command: []}, CHECK)
+        app_tree_judge = CHECK["APP_TREE_LIVE"]
+        plan_checks = CHECK["tool_tests"]
+        for changed_path in ("harness/oracle-daemon", "harness/oracle-request", "oracle/OracleHost/app_tree.py",
+                             "oracle/OracleHost/Sources/AppTree/Capture.swift", "conformance/ProbeKit/Sources/UIKitSnapshot.swift",
+                             "Tests/NashiBuildTests/MinimalApp/Sources/MinimalApp/main.swift"):
+            with self.subTest(changed_path=changed_path):
+                self.assertEqual(plan_checks([changed_path], False).count(app_tree_judge), 1)
+        self.assertNotIn(app_tree_judge, plan_checks(["Sources/Foundation/CheckPlannerUnrelatedFixture.swift"], False))
+        self.assertEqual(check_owner(app_tree_judge), "implementer")
+        validate({app_tree_judge: []}, CHECK)
 
     def test_oracle_unavailable_has_a_separate_landing_result(self):
-        command = CHECK["APP_TREE_LIVE"]
-        main = CHECK["main"]
-        for live_status, other_status, expected in ((6, 0, 6), (1, 0, 1), (6, 1, 1), (0, 0, 0)):
-            with self.subTest(live_status=live_status, other_status=other_status), tempfile.TemporaryDirectory() as root:
-                def git(*args, **options):
-                    return {"merge-base": "base\n", "diff": "oracle/OracleHost/app_tree.py\0", "ls-files": ""}[args[0]]
+        app_tree_judge = CHECK["APP_TREE_LIVE"]
+        run_landing_checks = CHECK["main"]
+        for app_tree_exit, integrity_exit, expected_exit in ((6, 0, 6), (1, 0, 1), (6, 1, 1), (0, 0, 0)):
+            with self.subTest(app_tree_exit=app_tree_exit, integrity_exit=integrity_exit), tempfile.TemporaryDirectory() as fixture_root:
+                def fixture_git(*git_arguments, **git_options):
+                    return {"merge-base": "appTreeFixtureBase\n", "diff": "oracle/OracleHost/app_tree.py\0", "ls-files": ""}[git_arguments[0]]
 
-                def phase(name, commands, phases):
-                    return [(check, live_status if check == command else other_status if check == "tools/lint-integrity" else 0, "diagnostic")
-                            for check in commands]
+                def fixture_phase(phase_name, selected_checks, phase_timings):
+                    return [(selected_check, app_tree_exit if selected_check == app_tree_judge else
+                             integrity_exit if selected_check == "tools/lint-integrity" else 0, "appTreeCheckFixtureDiagnostic")
+                            for selected_check in selected_checks]
 
-                output = io.StringIO()
-                with patch.dict(main.__globals__, WT=root, git=git, phase=phase, flaky_entries=lambda: {},
-                                HoldoutNames=lambda root: None, failed_output=lambda command, body, held: body), \
-                        patch("os.listdir", return_value=[]), patch.dict(os.environ, {"FULL": ""}), redirect_stdout(output):
-                    self.assertEqual(main(), expected)
-                phases = json.loads((Path(root) / ".build/check-phases.json").read_text())
-                self.assertEqual(phases.get("oracle_waiting"), True if expected == 6 else None)
-                self.assertEqual("make check: FAILED (status 1): " + command in output.getvalue(), live_status == 1)
-                self.assertNotIn("make check: FAILED (status 6)", output.getvalue())
+                check_stdout = io.StringIO()
+                with patch.dict(run_landing_checks.__globals__, WT=fixture_root, git=fixture_git, phase=fixture_phase, flaky_entries=lambda: {},
+                                HoldoutNames=lambda fixture_root: None, failed_output=lambda check_name, check_text, catalog: check_text), \
+                        patch("os.listdir", return_value=[]), patch.dict(os.environ, {"FULL": ""}), redirect_stdout(check_stdout):
+                    self.assertEqual(run_landing_checks(), expected_exit)
+                phase_timings = json.loads((Path(fixture_root) / ".build/check-phases.json").read_text())
+                self.assertEqual(phase_timings.get("oracle_waiting"), True if expected_exit == 6 else None)
+                self.assertEqual("make check: FAILED (status 1): " + app_tree_judge in check_stdout.getvalue(), app_tree_exit == 1)
+                self.assertNotIn("make check: FAILED (status 6)", check_stdout.getvalue())
 
     def test_coregraphics_change_checks_foundation_clients(self):
         modules = CHECK["affected_modules"]
