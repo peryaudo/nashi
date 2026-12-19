@@ -1,0 +1,13 @@
+{
+  "probe": "UserNotifications/FirstAppInventory/compile_ownership_member_current",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fcaef3a55d12b6396b14d124c13434d0f48d7017353265f78326d060143f1aaa"
+}
