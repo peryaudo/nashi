@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIView/descendant_window",
+  "records": [
+    {
+      "key": "descendant",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e360e20ef827893af89429542044fae6d6841cfe0b28adde1e06abcc83cc1c44"
+}

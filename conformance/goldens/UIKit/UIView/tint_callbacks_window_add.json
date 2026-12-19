@@ -1,0 +1,25 @@
+{
+  "probe": "UIKit/UIView/tint_callbacks_window_add",
+  "records": [
+    {
+      "key": "order",
+      "kind": "value",
+      "value": ["c"]
+    },
+    {
+      "key": "converted",
+      "kind": "value",
+      "value": [true]
+    },
+    {
+      "key": "colors",
+      "kind": "value",
+      "value": [
+        [0.0, 1.0, 0.0, 1.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bd1dfd6bd8e93310a34c4d27c68e9e2ff9630db0a6931b9f2c9dd3093de76517"
+}

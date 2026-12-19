@@ -1,0 +1,26 @@
+{
+  "probe": "UIKit/UIView/tint_callbacks_window_clear",
+  "records": [
+    {
+      "key": "order",
+      "kind": "value",
+      "value": ["b", "c"]
+    },
+    {
+      "key": "converted",
+      "kind": "value",
+      "value": [true, true]
+    },
+    {
+      "key": "colors",
+      "kind": "value",
+      "value": [
+        [1.0, 0.0, 0.0, 1.0],
+        [1.0, 0.0, 0.0, 1.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "83aed6eefc30ce1b691b619cc6e20b3b04e2f8b9c2a629266ba5ee0af7b0d5f4"
+}

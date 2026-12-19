@@ -2,6 +2,11 @@
   "probe": "UIKit/UIView/window_tree",
   "records": [
     {
+      "key": "newWindowNil",
+      "kind": "value",
+      "value": true
+    },
+    {
       "key": "hidden",
       "kind": "value",
       "value": true
@@ -29,5 +34,5 @@
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "2a41ce96517e1d045fc6be2a13d8670f6f2da15fc737beb7f06f6011ff89bd90"
+  "source_sha256": "ec78f667dae659342a1f8725a6ca9e2fefaba3a5846f84d0e55ee98f1ca12a66"
 }

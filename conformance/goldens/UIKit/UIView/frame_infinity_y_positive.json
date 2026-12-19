@@ -1,0 +1,53 @@
+{
+  "probe": "UIKit/UIView/frame_infinity_y_positive",
+  "records": [
+    {
+      "key": "frame",
+      "kind": "value",
+      "value": [10.0, "+Infinity", 40.0, 60.0]
+    },
+    {
+      "key": "bounds",
+      "kind": "value",
+      "value": [12.0, -8.0, 40.0, 60.0]
+    },
+    {
+      "key": "center",
+      "kind": "value",
+      "value": [30.0, "+Infinity"]
+    },
+    {
+      "key": "position",
+      "kind": "value",
+      "value": [30.0, "+Infinity"]
+    },
+    {
+      "key": "layerFrame",
+      "kind": "value",
+      "value": [10.0, "+Infinity", 40.0, 60.0]
+    },
+    {
+      "key": "layerBounds",
+      "kind": "value",
+      "value": [12.0, -8.0, 40.0, 60.0]
+    },
+    {
+      "key": "anchor",
+      "kind": "value",
+      "value": [0.5, 0.5]
+    },
+    {
+      "key": "transform",
+      "kind": "value",
+      "value": [1.0, 0.0, 0.0, 1.0, 0.0, 0.0]
+    },
+    {
+      "key": "layerTransform",
+      "kind": "value",
+      "value": [1.0, 0.0, 0.0, 1.0, 0.0, 0.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c4c90cae554addc94e20c58287276aea4fd4f5d08dfce224878ad520e359c8d6"
+}

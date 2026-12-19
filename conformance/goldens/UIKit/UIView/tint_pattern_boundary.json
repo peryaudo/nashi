@@ -5,9 +5,24 @@
       "key": "assigned",
       "kind": "value",
       "value": true
+    },
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "childEqual",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "inherited",
+      "kind": "value",
+      "value": true
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "80848294d81b680281ec188d96c9d47fb8b86ff8a2265332e8afb3549d12e4e6"
+  "source_sha256": "22f5e1c8984770e784089511b0a0347acf3dd404adf12f2a22aa81f1579ea7b2"
 }

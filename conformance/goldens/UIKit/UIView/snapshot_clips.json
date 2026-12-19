@@ -78,9 +78,19 @@
         "rootFrame": [10.0, -15.0, 180.0, 200.0],
         "tintColor": [0.0, 0.533333, 1.0, 1.0]
       }
+    },
+    {
+      "key": "clipsToBounds",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "masksToBounds",
+      "kind": "value",
+      "value": true
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "ceb86d9bf5fb21648b179767da41e54aef5099196ce89ae93eebba26c6920a6b"
+  "source_sha256": "96cf63e4e21377e117084956f60b2b6d145cc584f80bfab4b1c7009c52f1fcc5"
 }

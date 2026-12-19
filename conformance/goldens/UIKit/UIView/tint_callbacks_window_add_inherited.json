@@ -1,0 +1,26 @@
+{
+  "probe": "UIKit/UIView/tint_callbacks_window_add_inherited",
+  "records": [
+    {
+      "key": "order",
+      "kind": "value",
+      "value": ["b", "c"]
+    },
+    {
+      "key": "converted",
+      "kind": "value",
+      "value": [true, true]
+    },
+    {
+      "key": "colors",
+      "kind": "value",
+      "value": [
+        [1.0, 0.0, 0.0, 1.0],
+        [1.0, 0.0, 0.0, 1.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "747a460b571856b2a825ccf0a85824fc870bfa541bbb46ba5e03aae8954d93b8"
+}

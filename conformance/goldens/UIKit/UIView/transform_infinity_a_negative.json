@@ -1,0 +1,53 @@
+{
+  "probe": "UIKit/UIView/transform_infinity_a_negative",
+  "records": [
+    {
+      "key": "frame",
+      "kind": "value",
+      "value": [-8.988465674311579e+307, -8.988465674311579e+307, 1.7976931348623157e+308, 1.7976931348623157e+308]
+    },
+    {
+      "key": "bounds",
+      "kind": "value",
+      "value": [12.0, -8.0, 90.0, 60.0]
+    },
+    {
+      "key": "center",
+      "kind": "value",
+      "value": [75.0, 70.0]
+    },
+    {
+      "key": "position",
+      "kind": "value",
+      "value": [75.0, 70.0]
+    },
+    {
+      "key": "layerFrame",
+      "kind": "value",
+      "value": [-8.988465674311579e+307, -8.988465674311579e+307, 1.7976931348623157e+308, 1.7976931348623157e+308]
+    },
+    {
+      "key": "layerBounds",
+      "kind": "value",
+      "value": [12.0, -8.0, 90.0, 60.0]
+    },
+    {
+      "key": "anchor",
+      "kind": "value",
+      "value": [0.5, 0.5]
+    },
+    {
+      "key": "transform",
+      "kind": "value",
+      "value": ["-Infinity", 0.0, 0.0, 1.0, 0.0, 0.0]
+    },
+    {
+      "key": "layerTransform",
+      "kind": "value",
+      "value": ["-Infinity", 0.0, 0.0, 1.0, 0.0, 0.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a5037ee14b6aec444ff784f03d4ee279273087e8937fb871c6c4acacea8d8e91"
+}

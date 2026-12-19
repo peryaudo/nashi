@@ -1,0 +1,53 @@
+{
+  "probe": "UIKit/UIView/bounds_infinity_x_negative",
+  "records": [
+    {
+      "key": "frame",
+      "kind": "value",
+      "value": [55.0, 40.0, 40.0, 60.0]
+    },
+    {
+      "key": "bounds",
+      "kind": "value",
+      "value": ["-Infinity", 20.0, 40.0, 60.0]
+    },
+    {
+      "key": "center",
+      "kind": "value",
+      "value": [75.0, 70.0]
+    },
+    {
+      "key": "position",
+      "kind": "value",
+      "value": [75.0, 70.0]
+    },
+    {
+      "key": "layerFrame",
+      "kind": "value",
+      "value": [55.0, 40.0, 40.0, 60.0]
+    },
+    {
+      "key": "layerBounds",
+      "kind": "value",
+      "value": ["-Infinity", 20.0, 40.0, 60.0]
+    },
+    {
+      "key": "anchor",
+      "kind": "value",
+      "value": [0.5, 0.5]
+    },
+    {
+      "key": "transform",
+      "kind": "value",
+      "value": [1.0, 0.0, 0.0, 1.0, 0.0, 0.0]
+    },
+    {
+      "key": "layerTransform",
+      "kind": "value",
+      "value": [1.0, 0.0, 0.0, 1.0, 0.0, 0.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e07c21fd4e26e3d1a5aaa608daa71d4e44784211ebf9adfee8822b9f123d58a7"
+}

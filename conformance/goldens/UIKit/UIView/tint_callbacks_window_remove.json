@@ -1,0 +1,23 @@
+{
+  "probe": "UIKit/UIView/tint_callbacks_window_remove",
+  "records": [
+    {
+      "key": "order",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "converted",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "colors",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1d17807fefcc3cb186723a3791a5ec11dce4b4729cbe500f9c1d9934d64e30b9"
+}

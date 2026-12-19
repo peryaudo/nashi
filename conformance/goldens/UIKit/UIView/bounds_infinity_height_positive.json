@@ -1,0 +1,53 @@
+{
+  "probe": "UIKit/UIView/bounds_infinity_height_positive",
+  "records": [
+    {
+      "key": "frame",
+      "kind": "value",
+      "value": [55.0, "-Infinity", 40.0, "+Infinity"]
+    },
+    {
+      "key": "bounds",
+      "kind": "value",
+      "value": [10.0, 20.0, 40.0, "+Infinity"]
+    },
+    {
+      "key": "center",
+      "kind": "value",
+      "value": [75.0, 70.0]
+    },
+    {
+      "key": "position",
+      "kind": "value",
+      "value": [75.0, 70.0]
+    },
+    {
+      "key": "layerFrame",
+      "kind": "value",
+      "value": [55.0, "-Infinity", 40.0, "+Infinity"]
+    },
+    {
+      "key": "layerBounds",
+      "kind": "value",
+      "value": [10.0, 20.0, 40.0, "+Infinity"]
+    },
+    {
+      "key": "anchor",
+      "kind": "value",
+      "value": [0.5, 0.5]
+    },
+    {
+      "key": "transform",
+      "kind": "value",
+      "value": [1.0, 0.0, 0.0, 1.0, 0.0, 0.0]
+    },
+    {
+      "key": "layerTransform",
+      "kind": "value",
+      "value": [1.0, 0.0, 0.0, 1.0, 0.0, 0.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ddbf4a00badbb523c631c3695ab594ce5281f8b75d9ef398c5a9bd2a0b0fa51c"
+}
