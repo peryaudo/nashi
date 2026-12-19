@@ -211,21 +211,37 @@ Elements of the initializers
   start, without a close element, contrary to the closed-subpath description in [round].
 - Q5. For the 100-square, start offsets are 15.28665, 38.216625 and 45.85995 for
   radii 10, 25 and 30 (`rounded_square_10`, `rounded_square_25`, `rounded_square_30`).
-  At 35 the geometry jumps to a full round with zero-length elements surrounding
-  each quarter-circle cubic. Radii 35, 40, 49, 50, 51 and 80 give identical elements
-  (`rounded_square_35`, `rounded_square_40`, `rounded_square_49`, `rounded_square_50`,
-  `rounded_square_51`, `rounded_square_80`). This reaches the full round before half
-  the side. The precise transition is unmeasured. New probes record full element sequences at
-  radii 31, 32, 32.5, 33 and 34 on the 100-square, and the same radius-to-side ratios
-  on 50- and 200-point squares. Their oracle results are pending. For the 200-by-60 oblong,
+  Radii 31, 32 and 32.5 retain the three nondegenerate corner cubics and start at
+  offsets 47.388615, 48.91728 and 49.681612 (`rounded_square_31`, `rounded_square_32`,
+  `rounded_square_32_5`). At 33 the geometry is a full round with zero-length elements
+  surrounding each quarter-circle cubic. Radii 33, 34, 35, 40, 49, 50, 51 and 80
+  give identical elements (`rounded_square_33`, `rounded_square_34`, `rounded_square_35`,
+  `rounded_square_40`, `rounded_square_49`, `rounded_square_50`, `rounded_square_51`,
+  `rounded_square_80`). This reaches the full round before half the side. The transition
+  scales with the side in the measured squares: for side lengths 50 and 200, the
+  radius-to-side ratios 0.31, 0.32 and 0.325 retain the three corner cubics, while 0.33
+  and 0.34 yield the full round (`rounded_square_size_50_ratio_31`,
+  `rounded_square_size_50_ratio_32`, `rounded_square_size_50_ratio_32_5`,
+  `rounded_square_size_50_ratio_33`, `rounded_square_size_50_ratio_34`,
+  `rounded_square_size_200_ratio_31`, `rounded_square_size_200_ratio_32`,
+  `rounded_square_size_200_ratio_32_5`, `rounded_square_size_200_ratio_33`,
+  `rounded_square_size_200_ratio_34`). For the 200-by-60 oblong,
   `rounded_oblong_15` has offset 22.929975 on each axis, `rounded_oblong_25` and
   `rounded_oblong_30` have collapsed vertical side segments and changed corner controls,
   and `rounded_oblong_90` starts at (100,0) with a quarter circle from (170,0) to
   (200,30). The larger horizontal offset contradicts a uniform clamp to the shorter half-side.
-  Additional full element probes for the 200-by-60 oblong at radii 19, 20, 35, 40, 60, 65 and 66
-  bracket the changes in corner controls and side collapse. The 60-by-200 oblong is sampled
-  at radii 15 through 90 across the same regimes to test whether the behavior is symmetric
-  when the short side is horizontal. Oracle results are pending.
+  `rounded_oblong_19` still has three nondegenerate corner cubics, whereas the vertical
+  side is collapsed from radius 20 through 65, with identical upper-right cubic controls
+  and changing horizontal start offsets (`rounded_oblong_20`, `rounded_oblong_25`,
+  `rounded_oblong_30`, `rounded_oblong_35`, `rounded_oblong_40`, `rounded_oblong_60`,
+  `rounded_oblong_65`). At radius 66 both side offsets are half their respective lengths
+  and the elements match radius 90 (`rounded_oblong_66`, `rounded_oblong_90`).
+  For the 60-by-200 rectangle, the analogous side collapse occurs between 19 and 20
+  on the horizontal side and between 65 and 66 on the vertical side. The intermediate
+  upper-right controls remain identical from 20 through 65, while the vertical end
+  of the following line changes (`rounded_tall_15`, `rounded_tall_19`, `rounded_tall_20`,
+  `rounded_tall_25`, `rounded_tall_30`, `rounded_tall_35`, `rounded_tall_40`,
+  `rounded_tall_60`, `rounded_tall_65`, `rounded_tall_66`, `rounded_tall_90`).
 - Q6. `rounded_zero` has square corners, an explicit return line and another redundant
   line, no close. `rounded_negative_radius` extends outside the input rectangle.
   `rounded_negative_size` traverses the negative-size rectangle with round corners and
@@ -235,12 +251,21 @@ Elements of the initializers
   `corners_diagonal` rounds top-left and bottom-right, `corners_all` matches
   `rounded_normal`, and `corners_none` matches `rounded_zero`. All end with a
   return line instead of a close, contrary to [corners]' closed-path description.
-  Additional public probes on a 160-by-80 rectangle round one corner, two diagonal corners,
-  two corners on the same side, and three corners, each at radii 36, 55 and 120.
-  The radius 36 puts the ordinary corner offset beyond half the short side alone,
-  55 beyond the full short side alone (and half both sides), and 120 beyond both full side lengths. Their full element
-  sequences will show how oversized radii affect both rounded and unrounded corners.
-  Oracle results are pending.
+  On a 160-by-80 rectangle, the oversized radii affect the selected corners jointly.
+  At 36 the single and diagonal cases retain ordinary corner cubics, with 10 and 14
+  elements respectively (`corners_single_oversized_36`, `corners_diagonal_oversized_36`).
+  The same-side and three-corner cases already have collapsed vertical segments and
+  altered controls (`corners_same_side_oversized_36`, `corners_three_oversized_36`).
+  At 55 the single and diagonal cases have collapsed vertical segments and degenerate
+  cubics at unrounded corners (`corners_single_oversized_55`, `corners_diagonal_oversized_55`).
+  The same-side case preserves the corner controls from radius 36 with changed horizontal
+  offsets (`corners_same_side_oversized_55`). The three-corner case starts at the top
+  midpoint and has 22 elements (`corners_three_oversized_55`). At 120 all four cases
+  start at (90,20). The single and same-side cases retain sharp unselected corners
+  with degenerate cubic elements, while the diagonal and three-corner cases give
+  identical fully rounded geometry (`corners_single_oversized_120`,
+  `corners_same_side_oversized_120`, `corners_diagonal_oversized_120`,
+  `corners_three_oversized_120`).
 - Q8. `corners_unequal` uses the width 40 for both axes (start offset 61.1466).
   `corners_zero_x` gives square corners, `corners_zero_y` matches radius 20.
   `corners_clamp` starts (110,20) and has a circular quarter from (130,20) to

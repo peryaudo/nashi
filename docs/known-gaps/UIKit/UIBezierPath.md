@@ -9,11 +9,11 @@
   have full pages. Neither has an `api-docs` entry; a target app that calls one is the reason to add it.
 
 - 2026-12-18 (baseline) `make conform FILTER=UIKit/UIBezierPath` printed
-  `UIKit/UIBezierPath: public 0/260 PASS (260 FAIL)` and
-  `conform: 0/260 PASS (260 FAIL); not everything passes`.
+  `UIKit/UIBezierPath: public 0/305 PASS (305 FAIL)` and
+  `conform: 0/305 PASS (305 FAIL); not everything passes`.
   The Linux baseline lacks UIKit, including UIBezierPath and UIRectCorner, and
   therefore cannot build these probes. The later `area UIKit/UIBezierPath` item
-  owes all 260 failures, with the renderer and drawing prerequisites supplied by
+  owes all 305 failures, with the renderer and drawing prerequisites supplied by
   their respective areas. No TRAP or NO_GOLDEN results. Every public probe below
   (relative to UIKit/UIBezierPath) is FAIL.
 
@@ -143,8 +143,20 @@
   - `corners_bottom_right`
   - `corners_clamp`
   - `corners_diagonal`
+  - `corners_diagonal_oversized_120`
+  - `corners_diagonal_oversized_36`
+  - `corners_diagonal_oversized_55`
   - `corners_negative`
   - `corners_none`
+  - `corners_same_side_oversized_120`
+  - `corners_same_side_oversized_36`
+  - `corners_same_side_oversized_55`
+  - `corners_single_oversized_120`
+  - `corners_single_oversized_36`
+  - `corners_single_oversized_55`
+  - `corners_three_oversized_120`
+  - `corners_three_oversized_36`
+  - `corners_three_oversized_55`
   - `corners_top_left`
   - `corners_top_right`
   - `corners_unequal`
@@ -223,18 +235,51 @@
   - `rounded_negative_size`
   - `rounded_normal`
   - `rounded_oblong_15`
+  - `rounded_oblong_19`
+  - `rounded_oblong_20`
   - `rounded_oblong_25`
   - `rounded_oblong_30`
+  - `rounded_oblong_35`
+  - `rounded_oblong_40`
+  - `rounded_oblong_60`
+  - `rounded_oblong_65`
+  - `rounded_oblong_66`
   - `rounded_oblong_90`
   - `rounded_square_10`
   - `rounded_square_25`
   - `rounded_square_30`
+  - `rounded_square_31`
+  - `rounded_square_32`
+  - `rounded_square_32_5`
+  - `rounded_square_33`
+  - `rounded_square_34`
   - `rounded_square_35`
   - `rounded_square_40`
   - `rounded_square_49`
   - `rounded_square_50`
   - `rounded_square_51`
   - `rounded_square_80`
+  - `rounded_square_size_200_ratio_31`
+  - `rounded_square_size_200_ratio_32`
+  - `rounded_square_size_200_ratio_32_5`
+  - `rounded_square_size_200_ratio_33`
+  - `rounded_square_size_200_ratio_34`
+  - `rounded_square_size_50_ratio_31`
+  - `rounded_square_size_50_ratio_32`
+  - `rounded_square_size_50_ratio_32_5`
+  - `rounded_square_size_50_ratio_33`
+  - `rounded_square_size_50_ratio_34`
+  - `rounded_tall_15`
+  - `rounded_tall_19`
+  - `rounded_tall_20`
+  - `rounded_tall_25`
+  - `rounded_tall_30`
+  - `rounded_tall_35`
+  - `rounded_tall_40`
+  - `rounded_tall_60`
+  - `rounded_tall_65`
+  - `rounded_tall_66`
+  - `rounded_tall_90`
   - `rounded_zero`
   - `stroke_blend_copy_0_5_0_5`
   - `stroke_blend_copy_0_5_1`
