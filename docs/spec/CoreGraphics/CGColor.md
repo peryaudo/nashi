@@ -170,7 +170,9 @@ Declarations
   in Swift.
 - U2. The names `String(reflecting:)` gives for `CGColor`, `CGColorSpace`, `CFString`,
   `CGColorSpaceModel` and `CGColorRenderingIntent`: the Swift name under `CoreGraphics`,
-  the C name under `__C`, with or without `Ref`.
+  the C name under `__C`, with or without `Ref`. Also compare the declared metatype
+  with `type(of:)` of constructed color and color space instances, including when
+  the instances are stored as `Any`.
 - U3. Whether `CGColorSpace`'s conformance to `Sendable`, and `CGColor`'s, compile in a `@Sendable` use.
 
 Enumerations
@@ -192,7 +194,10 @@ Spaces
   initializer.
 - U11. Equality and hash of two spaces made apart from the same name; of two device RGB spaces; of
   device RGB and sRGB; of sRGB and extended sRGB; of the space a color returns and the one
-  it was made with. Identity (`===`) of two spaces made from one name.
+  it was made with. Identity (`===`) of two spaces made from one name, including
+  GenericRGB, GenericGray, ExtendedLinearSRGB and ExtendedLinearGray. Compare each
+  with the space of a color constructed by the corresponding generic RGB or gray
+  initializer, to distinguish shared objects from distinct instances.
 
 Components
 - U12. Precision: whether 0.1 and 1.0/3.0 come back with the bits of the `Double`, or of the nearest
@@ -445,16 +450,23 @@ multiple of a rounded logarithm, to base 2 and to base e; the exponent in `Float
 best missed 12 of 45 for RGB, where returning the input misses 11, and 16 of 45 for gray. No documentation
 page or Apple open source read for this memo gives the arithmetic.
 
-## Not probed
+## Additional observations awaiting oracle answers
 
-- Repeated name lookup and identity for the generic RGB, generic gray, extended linear
-  RGB and extended linear gray names. The implementation shares these names as it does
-  the four named spaces measured in U6–U11. Compare separately constructed spaces and,
-  for the generic names, the space of a component-initialized color with its name lookup.
-- The dynamic Swift type name of a color or color space instance, through `type(of:)`
-  and through an `Any` value. The reflection probes currently record only the declared
-  metatype. A local imported-class experiment showed the Swift backing object's dynamic
-  type name; the simulator's instance name has not been measured.
+- U11: `space_identity_generic_rgb`, `space_identity_generic_gray`,
+  `space_identity_extended_linear_rgb` and `space_identity_extended_linear_gray`
+  record acceptance and identity of two separate name lookups, and identity
+  against the space returned by the corresponding generic color initializer.
+  The existing generic name-lookup goldens identify the two generic names and
+  establish equality. These probes distinguish equality from object identity.
+- U2: `reflect_CGColor_instance` and `reflect_CGColorSpace_instance` record
+  `String(reflecting: type(of: instance))` for constructed instances, both directly
+  and through `Any`. The existing reflection goldens establish the declared
+  metatype names. These probes distinguish those names from any dynamic instance
+  type name. The earlier local imported-class experiment returned the Swift backing
+  object's dynamic name, so the simulator observation is needed to establish the
+  corresponding behavior.
+
+## Not probed
 
 The ramps reject every complete decode and encode candidate tried, and the separate linear stages of
 U30 to U38 did not settle them either. Left for the color spaces of M6, with what would tell the answers apart:
