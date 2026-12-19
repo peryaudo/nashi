@@ -1,0 +1,13 @@
+{
+  "probe": "CoreGraphics/CGPath/compile_CGMutablePath_closeSubpath",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "dfcf08667556d0d6363fdb0ef9f470fa1da4e70ccdef8f916e830375494a8f22"
+}

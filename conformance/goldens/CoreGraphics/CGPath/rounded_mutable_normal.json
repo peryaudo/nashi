@@ -1,0 +1,181 @@
+{
+  "probe": "CoreGraphics/CGPath/rounded_mutable_normal",
+  "records": [
+    {
+      "key": "recognized",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "output",
+      "kind": "value",
+      "value": [1.0, 2.0, 3.0, 4.0]
+    },
+    {
+      "key": "nilPointer",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "elements",
+      "kind": "value",
+      "value": [
+        {
+          "bits": [
+            ["4059000000000000", "403e000000000000"]
+          ],
+          "points": [
+            [100.0, 30.0]
+          ],
+          "type": "moveToPoint"
+        },
+        {
+          "bits": [
+            ["4059000000000000", "4049000000000000"]
+          ],
+          "points": [
+            [100.0, 50.0]
+          ],
+          "type": "addLineToPoint"
+        },
+        {
+          "bits": [
+            ["4059000000000000", "404bc2ecaab45a4c"],
+            ["4056c2ecaab45a4c", "404e000000000000"],
+            ["4054000000000000", "404e000000000000"]
+          ],
+          "points": [
+            [100.0, 55.522847],
+            [91.045695, 60.0],
+            [80.0, 60.0]
+          ],
+          "type": "addCurveToPoint"
+        },
+        {
+          "bits": [
+            ["4034000000000000", "404e000000000000"]
+          ],
+          "points": [
+            [20.0, 60.0]
+          ],
+          "type": "addLineToPoint"
+        },
+        {
+          "bits": [
+            ["4021e89aaa5d2da5", "404e000000000000"],
+            ["3cc85e43246cd379", "404bc2ecaab45a4c"],
+            ["0", "4049000000000000"]
+          ],
+          "points": [
+            [8.954305, 60.0],
+            [0.0, 55.522847],
+            [0.0, 50.0]
+          ],
+          "type": "addCurveToPoint"
+        },
+        {
+          "bits": [
+            ["3cf4000000000000", "4023ffffffffffff"]
+          ],
+          "points": [
+            [0.0, 10.0]
+          ],
+          "type": "addLineToPoint"
+        },
+        {
+          "bits": [
+            ["3cfa1790c91b34de", "4011e89aaa5d2da4"],
+            ["4021e89aaa5d2daa", "bcc85e43246cd379"],
+            ["4034000000000002", "0"]
+          ],
+          "points": [
+            [0.0, 4.477153],
+            [8.954305, 0.0],
+            [20.0, 0.0]
+          ],
+          "type": "addCurveToPoint"
+        },
+        {
+          "bits": [
+            ["4054000000000000", "0"]
+          ],
+          "points": [
+            [80.0, 0.0]
+          ],
+          "type": "addLineToPoint"
+        },
+        {
+          "bits": [
+            ["4056c2ecaab45a4c", "3cb85e43246cd379"],
+            ["4059000000000000", "4011e89aaa5d2da5"],
+            ["4059000000000000", "4024000000000000"]
+          ],
+          "points": [
+            [91.045695, 0.0],
+            [100.0, 4.477153],
+            [100.0, 10.0]
+          ],
+          "type": "addCurveToPoint"
+        },
+        {
+          "bits": [],
+          "points": [],
+          "type": "closeSubpath"
+        }
+      ]
+    },
+    {
+      "key": "empty",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "current",
+      "kind": "value",
+      "value": [100.0, 30.0]
+    },
+    {
+      "key": "controlBox",
+      "kind": "value",
+      "value": [0.0, 0.0, 100.0, 60.0]
+    },
+    {
+      "key": "controlBoxNull",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "controlBoxInfinite",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "controlBoxBits",
+      "kind": "value",
+      "value": ["0", "0", "4059000000000000", "404e000000000000"]
+    },
+    {
+      "key": "pathBox",
+      "kind": "value",
+      "value": [0.0, 0.0, 100.0, 60.0]
+    },
+    {
+      "key": "pathBoxNull",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "pathBoxInfinite",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "pathBoxBits",
+      "kind": "value",
+      "value": ["0", "0", "4059000000000000", "404e000000000000"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bfef26b284914eb7d5eddbd316977772b3f3bd3965ad1679d5cdf2a1e4c2c2e3"
+}

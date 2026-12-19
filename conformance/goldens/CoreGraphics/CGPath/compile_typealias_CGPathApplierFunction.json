@@ -1,0 +1,13 @@
+{
+  "probe": "CoreGraphics/CGPath/compile_typealias_CGPathApplierFunction",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "44a4e528739ab756db08f6afe0a418886a42de8555fc8da0e72d99d09974047d"
+}

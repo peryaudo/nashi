@@ -1,0 +1,13 @@
+{
+  "probe": "CoreGraphics/CGPath/compile_CGMutablePath_addArc_tangent1End_tangent2End_radius_transform",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "896aed3cd8f9bd4692d59a523b93d01a64fda7d1feca18e2d2a4c0c93c4b4beb"
+}

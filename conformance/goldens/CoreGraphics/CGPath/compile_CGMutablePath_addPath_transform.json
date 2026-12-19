@@ -1,0 +1,13 @@
+{
+  "probe": "CoreGraphics/CGPath/compile_CGMutablePath_addPath_transform",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "da6cedc70f264a7dfa8766b166202c961076ea1bebf74f62b183157758a92799"
+}

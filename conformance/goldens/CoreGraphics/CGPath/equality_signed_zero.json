@@ -1,0 +1,23 @@
+{
+  "probe": "CoreGraphics/CGPath/equality_signed_zero",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "hashAgrees",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "selfEqual",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ae9639a974a57374f623020eaad2283747470ecf200fe61515d68a365460f509"
+}

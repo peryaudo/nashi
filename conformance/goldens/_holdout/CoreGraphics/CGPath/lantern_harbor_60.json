@@ -1,0 +1,18 @@
+{
+  "probe": "CoreGraphics/CGPath/lantern_harbor_60",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "hashAgrees",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "86d31009f8efb57a48180585d9d6aae6c8819ecfe8de4227c8df2c9db2cfabb3"
+}

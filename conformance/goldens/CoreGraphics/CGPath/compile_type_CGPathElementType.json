@@ -1,0 +1,13 @@
+{
+  "probe": "CoreGraphics/CGPath/compile_type_CGPathElementType",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a521835915464dda618b0ded0d381cb82b5d1be795ffbe8d6cdd9856529410c2"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "CoreGraphics/CGPath/equality_same_initializer",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "hashAgrees",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "58d35436070a84bf4d4e1cb09dcea1fc0e45575970799383b7b3b8b5979604c7"
+}

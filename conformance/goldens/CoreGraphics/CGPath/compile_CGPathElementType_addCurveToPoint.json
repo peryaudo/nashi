@@ -1,0 +1,13 @@
+{
+  "probe": "CoreGraphics/CGPath/compile_CGPathElementType_addCurveToPoint",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1e60fd1ca509cb283ce323d9e2facf185c99484667b0ac464ec2f92f31b83735"
+}

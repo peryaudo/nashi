@@ -1,0 +1,13 @@
+{
+  "probe": "CoreGraphics/CGPath/compile_typealias_CGPathApplyBlock",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7af7b659e5be6bbc0f26dc66f1df6119a4546ee3253429fd78fcaa277e799c4f"
+}

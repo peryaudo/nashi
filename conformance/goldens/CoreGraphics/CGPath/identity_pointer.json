@@ -1,0 +1,13 @@
+{
+  "probe": "CoreGraphics/CGPath/identity_pointer",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": [true, true, true]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2806a90d0c66995d059d1b1b2b0cb79a79337db0546adb6a53cacf9f3a836c4b"
+}

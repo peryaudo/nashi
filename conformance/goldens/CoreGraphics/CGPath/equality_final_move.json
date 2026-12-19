@@ -1,0 +1,18 @@
+{
+  "probe": "CoreGraphics/CGPath/equality_final_move",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "hashAgrees",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "95123e0d6db21c9a5a6ca5778e2f4b9915c48dad77c0d47e4b811cac895a3b49"
+}

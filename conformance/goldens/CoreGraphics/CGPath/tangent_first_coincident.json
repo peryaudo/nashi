@@ -1,0 +1,74 @@
+{
+  "probe": "CoreGraphics/CGPath/tangent_first_coincident",
+  "records": [
+    {
+      "key": "elements",
+      "kind": "value",
+      "value": [
+        {
+          "points": [
+            [0.0, 0.0]
+          ],
+          "type": "moveToPoint"
+        },
+        {
+          "points": [
+            [0.0, 0.0]
+          ],
+          "type": "addLineToPoint"
+        },
+        {
+          "points": [
+            [0.0, 0.0],
+            [0.0, 0.0],
+            [0.0, 0.0]
+          ],
+          "type": "addCurveToPoint"
+        }
+      ]
+    },
+    {
+      "key": "empty",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "current",
+      "kind": "value",
+      "value": [0.0, 0.0]
+    },
+    {
+      "key": "controlBox",
+      "kind": "value",
+      "value": [0.0, 0.0, 0.0, 0.0]
+    },
+    {
+      "key": "controlBoxNull",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "controlBoxInfinite",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "pathBox",
+      "kind": "value",
+      "value": [0.0, 0.0, 0.0, 0.0]
+    },
+    {
+      "key": "pathBoxNull",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "pathBoxInfinite",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e4b5b9664281333c82b9b5c4f4e58e79561cf11aef424eef640dd0e0b8207ab1"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "CoreGraphics/CGPath/equality_milli",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "hashAgrees",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "88897c8f648b64456335c0282e2b648ec340638e20a42911f1e7771a025b291b"
+}

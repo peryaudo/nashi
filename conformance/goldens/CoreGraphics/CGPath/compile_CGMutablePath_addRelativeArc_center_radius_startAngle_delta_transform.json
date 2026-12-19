@@ -1,0 +1,13 @@
+{
+  "probe": "CoreGraphics/CGPath/compile_CGMutablePath_addRelativeArc_center_radius_startAngle_delta_transform",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c002336eb7c8507fbb8a35aec08af199e5504dd4dcbb46e0ae22d5bec907cb76"
+}

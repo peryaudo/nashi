@@ -1,0 +1,13 @@
+{
+  "probe": "CoreGraphics/CGPath/compile_CGMutablePath_addArc_center_radius_startAngle_endAngle_clockwise_transform",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4c36a8a6f5b58edd6352ed5dcb66a53b33585d02edd0e9fd3410c593f5ee26f6"
+}

@@ -1,0 +1,23 @@
+{
+  "probe": "CoreGraphics/CGPath/equality_set_mutation",
+  "records": [
+    {
+      "key": "equalBefore",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "setCount",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "equalAfter",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1832999b82b6f46bd55ae30c2dfa0b021402472e39bdff87b95864377309fcc0"
+}

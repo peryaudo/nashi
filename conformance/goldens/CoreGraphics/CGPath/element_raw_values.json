@@ -1,0 +1,18 @@
+{
+  "probe": "CoreGraphics/CGPath/element_raw_values",
+  "records": [
+    {
+      "key": "raw",
+      "kind": "value",
+      "value": [0, 1, 2, 3, 4]
+    },
+    {
+      "key": "decoded",
+      "kind": "value",
+      "value": [-1, 0, 1, 2, 3, 4, 5, 2147483647]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9f8b02a315f99212e5813dc40b740107ac80c5920f50efcfc1a678ecead60184"
+}

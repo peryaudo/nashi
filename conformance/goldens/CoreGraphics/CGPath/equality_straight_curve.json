@@ -1,0 +1,18 @@
+{
+  "probe": "CoreGraphics/CGPath/equality_straight_curve",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "hashAgrees",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9dae50e54d1bf7789ee987ada4f7b9f346c070baf9e1b7f90a00e55a49666970"
+}

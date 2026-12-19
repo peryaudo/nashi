@@ -1,0 +1,13 @@
+{
+  "probe": "CoreGraphics/CGPath/compile_CGMutablePath_addQuadCurve_to_control_transform",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ffbb4cf5c49f9f463a5f39e68cf7fc795697e85eff8324f0182ea7e87f7bf6dd"
+}

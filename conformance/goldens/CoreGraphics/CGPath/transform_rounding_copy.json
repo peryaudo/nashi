@@ -1,0 +1,78 @@
+{
+  "probe": "CoreGraphics/CGPath/transform_rounding_copy",
+  "records": [
+    {
+      "key": "copyExists",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "elements",
+      "kind": "value",
+      "value": [
+        {
+          "bits": [
+            ["3c90000000000000", "3ff0000000000000"]
+          ],
+          "points": [
+            [0.0, 1.0]
+          ],
+          "type": "moveToPoint"
+        }
+      ]
+    },
+    {
+      "key": "empty",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "current",
+      "kind": "value",
+      "value": [0.0, 1.0]
+    },
+    {
+      "key": "controlBox",
+      "kind": "value",
+      "value": [0.0, 1.0, 0.0, 0.0]
+    },
+    {
+      "key": "controlBoxNull",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "controlBoxInfinite",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "controlBoxBits",
+      "kind": "value",
+      "value": ["3c90000000000000", "3ff0000000000000", "0", "0"]
+    },
+    {
+      "key": "pathBox",
+      "kind": "value",
+      "value": [0.0, 1.0, 0.0, 0.0]
+    },
+    {
+      "key": "pathBoxNull",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "pathBoxInfinite",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "pathBoxBits",
+      "kind": "value",
+      "value": ["3c90000000000000", "3ff0000000000000", "0", "0"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4ec3f662303f550b431f3582a98f87dde2990428fd31aef90da4edfbb566c3ea"
+}

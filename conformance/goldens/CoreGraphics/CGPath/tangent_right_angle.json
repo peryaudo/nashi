@@ -1,0 +1,95 @@
+{
+  "probe": "CoreGraphics/CGPath/tangent_right_angle",
+  "records": [
+    {
+      "key": "elements",
+      "kind": "value",
+      "value": [
+        {
+          "bits": [
+            ["0", "0"]
+          ],
+          "points": [
+            [0.0, 0.0]
+          ],
+          "type": "moveToPoint"
+        },
+        {
+          "bits": [
+            ["4044000000000000", "0"]
+          ],
+          "points": [
+            [40.0, 0.0]
+          ],
+          "type": "addLineToPoint"
+        },
+        {
+          "bits": [
+            ["4046c2ecaab45a4b", "3cb85e43246cd37a"],
+            ["4049000000000000", "4011e89aaa5d2da5"],
+            ["4049000000000000", "4024000000000000"]
+          ],
+          "points": [
+            [45.522847, 0.0],
+            [50.0, 4.477153],
+            [50.0, 10.0]
+          ],
+          "type": "addCurveToPoint"
+        }
+      ]
+    },
+    {
+      "key": "empty",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "current",
+      "kind": "value",
+      "value": [50.0, 10.0]
+    },
+    {
+      "key": "controlBox",
+      "kind": "value",
+      "value": [0.0, 0.0, 50.0, 10.0]
+    },
+    {
+      "key": "controlBoxNull",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "controlBoxInfinite",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "controlBoxBits",
+      "kind": "value",
+      "value": ["0", "0", "4049000000000000", "4024000000000000"]
+    },
+    {
+      "key": "pathBox",
+      "kind": "value",
+      "value": [0.0, 0.0, 50.0, 10.0]
+    },
+    {
+      "key": "pathBoxNull",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "pathBoxInfinite",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "pathBoxBits",
+      "kind": "value",
+      "value": ["0", "0", "4049000000000000", "4024000000000000"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "68e0f1e5f7e7a85d2710100dc73f67e1c163ef079884d00576cc3d911d4e2b7e"
+}

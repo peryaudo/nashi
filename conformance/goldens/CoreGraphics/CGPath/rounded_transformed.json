@@ -1,0 +1,120 @@
+{
+  "probe": "CoreGraphics/CGPath/rounded_transformed",
+  "records": [
+    {
+      "key": "elements",
+      "kind": "value",
+      "value": [
+        {
+          "points": [
+            [71.60254, 75.980762]
+          ],
+          "type": "moveToPoint"
+        },
+        {
+          "points": [
+            [61.60254, 93.30127]
+          ],
+          "type": "addLineToPoint"
+        },
+        {
+          "points": [
+            [58.841117, 98.084196],
+            [48.847885, 97.484372],
+            [39.282032, 91.961524]
+          ],
+          "type": "addCurveToPoint"
+        },
+        {
+          "points": [
+            [-12.679492, 61.961524]
+          ],
+          "type": "addLineToPoint"
+        },
+        {
+          "points": [
+            [-22.245344, 56.438677],
+            [-27.761424, 48.084196],
+            [-25.0, 43.30127]
+          ],
+          "type": "addCurveToPoint"
+        },
+        {
+          "points": [
+            [-5.0, 8.660254]
+          ],
+          "type": "addLineToPoint"
+        },
+        {
+          "points": [
+            [-2.238576, 3.877328],
+            [7.754656, 4.477153],
+            [17.320508, 10.0]
+          ],
+          "type": "addCurveToPoint"
+        },
+        {
+          "points": [
+            [69.282032, 40.0]
+          ],
+          "type": "addLineToPoint"
+        },
+        {
+          "points": [
+            [78.847885, 45.522847],
+            [84.363964, 53.877328],
+            [81.60254, 58.660254]
+          ],
+          "type": "addCurveToPoint"
+        },
+        {
+          "points": [],
+          "type": "closeSubpath"
+        }
+      ]
+    },
+    {
+      "key": "empty",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "current",
+      "kind": "value",
+      "value": [71.60254, 75.980762]
+    },
+    {
+      "key": "controlBox",
+      "kind": "value",
+      "value": [-30.0, 0.0, 116.60254, 101.961524]
+    },
+    {
+      "key": "controlBoxNull",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "controlBoxInfinite",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "pathBox",
+      "kind": "value",
+      "value": [-25.711914, 5.431288, 108.026368, 91.098948]
+    },
+    {
+      "key": "pathBoxNull",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "pathBoxInfinite",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "50525e58a931c2b76632a0c9688cd152ee4c336f429048924cbef6353bb5cf34"
+}

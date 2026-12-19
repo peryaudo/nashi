@@ -1,0 +1,18 @@
+{
+  "probe": "CoreGraphics/CGPath/equality_adjacent",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "hashAgrees",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a45a61de137e6edec42afc9ef04dcfef777d1d23232153dd253176a7f8adc77a"
+}

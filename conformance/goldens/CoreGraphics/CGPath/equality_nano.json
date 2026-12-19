@@ -1,0 +1,18 @@
+{
+  "probe": "CoreGraphics/CGPath/equality_nano",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "hashAgrees",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7f9fc001d0f38c04b304f70a8fb28f95959747c45d2e2a8a49f3eb77f0026466"
+}

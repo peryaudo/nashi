@@ -1,0 +1,18 @@
+{
+  "probe": "CoreGraphics/CGPath/meadow_compass_1_1",
+  "records": [
+    {
+      "key": "winding",
+      "kind": "value",
+      "value": [true, false]
+    },
+    {
+      "key": "evenOdd",
+      "kind": "value",
+      "value": [true, false]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0b4873f7b3e5235f379cf825f1d61296f6a9d964b2455e3f3461af4e28d451d5"
+}

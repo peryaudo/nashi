@@ -1,0 +1,120 @@
+{
+  "probe": "CoreGraphics/CGPath/rounded_initializer_transformed",
+  "records": [
+    {
+      "key": "elements",
+      "kind": "value",
+      "value": [
+        {
+          "points": [
+            [-200.0, 90.0]
+          ],
+          "type": "moveToPoint"
+        },
+        {
+          "points": [
+            [-200.0, 150.0]
+          ],
+          "type": "addLineToPoint"
+        },
+        {
+          "points": [
+            [-200.0, 166.568542],
+            [-182.09139, 180.0],
+            [-160.0, 180.0]
+          ],
+          "type": "addCurveToPoint"
+        },
+        {
+          "points": [
+            [-40.0, 180.0]
+          ],
+          "type": "addLineToPoint"
+        },
+        {
+          "points": [
+            [-17.90861, 180.0],
+            [0.0, 166.568542],
+            [0.0, 150.0]
+          ],
+          "type": "addCurveToPoint"
+        },
+        {
+          "points": [
+            [0.0, 30.0]
+          ],
+          "type": "addLineToPoint"
+        },
+        {
+          "points": [
+            [0.0, 13.431458],
+            [-17.90861, 0.0],
+            [-40.0, 0.0]
+          ],
+          "type": "addCurveToPoint"
+        },
+        {
+          "points": [
+            [-160.0, 0.0]
+          ],
+          "type": "addLineToPoint"
+        },
+        {
+          "points": [
+            [-182.09139, 0.0],
+            [-200.0, 13.431458],
+            [-200.0, 30.0]
+          ],
+          "type": "addCurveToPoint"
+        },
+        {
+          "points": [],
+          "type": "closeSubpath"
+        }
+      ]
+    },
+    {
+      "key": "empty",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "current",
+      "kind": "value",
+      "value": [-200.0, 90.0]
+    },
+    {
+      "key": "controlBox",
+      "kind": "value",
+      "value": [-200.0, 0.0, 200.0, 180.0]
+    },
+    {
+      "key": "controlBoxNull",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "controlBoxInfinite",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "pathBox",
+      "kind": "value",
+      "value": [-200.0, 0.0, 200.0, 180.0]
+    },
+    {
+      "key": "pathBoxNull",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "pathBoxInfinite",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "255f7ff7d63a15e744b66e27af9168013d77b7c5e736c8cf3081fb249e4210fa"
+}

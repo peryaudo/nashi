@@ -1,0 +1,82 @@
+{
+  "probe": "CoreGraphics/CGPath/stored_precision",
+  "records": [
+    {
+      "key": "elements",
+      "kind": "value",
+      "value": [
+        {
+          "bits": [
+            ["3fb999999999999a", "3ff0000000001000"]
+          ],
+          "points": [
+            [0.1, 1.0]
+          ],
+          "type": "moveToPoint"
+        },
+        {
+          "bits": [
+            ["7e37e43c8800759c", "0"]
+          ],
+          "points": [
+            [1e+300, 0.0]
+          ],
+          "type": "addLineToPoint"
+        }
+      ]
+    },
+    {
+      "key": "empty",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "current",
+      "kind": "value",
+      "value": [1e+300, 0.0]
+    },
+    {
+      "key": "controlBox",
+      "kind": "value",
+      "value": [0.1, 0.0, 1e+300, 1.0]
+    },
+    {
+      "key": "controlBoxNull",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "controlBoxInfinite",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "controlBoxBits",
+      "kind": "value",
+      "value": ["3fb999999999999a", "0", "7e37e43c8800759c", "3ff0000000001000"]
+    },
+    {
+      "key": "pathBox",
+      "kind": "value",
+      "value": [0.1, 0.0, 1e+300, 1.0]
+    },
+    {
+      "key": "pathBoxNull",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "pathBoxInfinite",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "pathBoxBits",
+      "kind": "value",
+      "value": ["3fb999999999999a", "0", "7e37e43c8800759c", "3ff0000000001000"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "599cc53de8ca4c979428f364423bd3f919e1e62def8675ad3b7615ca677f29aa"
+}

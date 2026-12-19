@@ -1,0 +1,18 @@
+{
+  "probe": "CoreGraphics/CGPath/callback_info",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "nilInfoCalls",
+      "kind": "value",
+      "value": 2
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "eb8e69d90400869c4e3d25d152cc826e4d37f9fb64d5a9802d6142cb66745547"
+}
