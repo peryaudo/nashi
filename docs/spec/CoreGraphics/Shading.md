@@ -3,7 +3,7 @@
 
 Spec memo for `CGShading`, `CGFunction` with its callback table, and `CGContext.drawShading(_:)`
 (PROMPT.md §7.6 step 2, a baseline area: nothing under `Sources/`). Documentation statements are
-own-words summaries of the cited pages. The oracle has recorded 198 public goldens. The numbered observations below describe their coverage.
+own-words summaries of the cited pages. The oracle has recorded 198 public goldens. The numbered observations below describe their coverage and identify the new probes awaiting oracle answers.
 
 ## Sources
 
@@ -107,7 +107,10 @@ user space with y up and name the pixel whose center is (x + 0.5, y + 0.5), colu
 - Keep every sampled center at least 1.5 pixels from the painted area's edge, from a clip's edge,
   from a circle that bounds the shading, and from a parameter where the color jumps.
 - Sample at least three points inside the ramp at unequal distances, two points with the same
-  parameter, and points outside on both sides.
+  parameter, and points outside on both sides where the geometry permits this.
+- U26's extended destination probes instead request 32-bit floating-point RGBA, record the
+  unscaled component values, and sample only interior points of the drawn colors. They use the
+  same row orientation as the 8-bit samples.
 - The plain function is linear between (0.15, 0.35, 0.8, 1) and (0.85, 0.65, 0.2, 1) with domain
   [0, 1] and range [0, 1] four times: the colors of the gradient probes, so that the goldens
   of the two areas can be compared. Axis (16, 32) to (48, 32); concentric radii 8 and 24 about
@@ -140,7 +143,12 @@ explicit C-convention function types, and the three headroom member probes.
   `dimensions_1_negative1`). This measures creation only.
 - U6. Reversed domain and reversed range both create objects
   (`reversed_domain`, `reversed_range`), despite D2's ordered-bound requirement.
-  Their evaluation behavior remains unmeasured.
+  Their evaluation behavior remains unmeasured. The new `reversed_domain_drawing`
+  and `reversed_range_drawing` probes draw the created objects, record the
+  callback's minimum and maximum input under a lock, and sample the painted ramp.
+  Red and green both receive the input, with only red subject to the reversed
+  range in the second probe. The samples can distinguish clamping to one bound,
+  reversal of the ramp and ordinary evaluation. Oracle answers are pending.
 - U7. Two inputs and three outputs create an object (`dimensions_2_3`).
 - U8. Self equality and repeated self hash equality are true; separately created
   objects with the same arguments compare unequal (`function_identity`,
@@ -204,7 +212,16 @@ explicit C-convention function types, and the three headroom member probes.
   `callback_supplied_sequential_changed`), and changed red is 204/255 instead
   of 51/255. This accounts for `callback_stages` and `changed_callback_state`.
   The cache behavior for different simultaneous CTMs or destination spaces
-  remains unmeasured. D16 does not describe caching.
+  remains unmeasured. D16 does not describe caching. The new
+  `callback_live_scaled`, `callback_live_translated`, `callback_live_srgb`
+  and `callback_live_display_p3` probes retain both contexts, change the
+  callback color between draws, and change only the second context's scale,
+  translation or destination space, respectively. They record the call flag
+  separately after each draw and read, together with interior bitmap samples.
+  The destination space variants use the named RGB spaces (see
+  https://developer.apple.com/documentation/coregraphics/cgcolorspace/displayp3
+  and https://developer.apple.com/documentation/coregraphics/cgcolorspace/srgb).
+  Oracle answers are pending.
 - U21. The callback ran on the calling thread in `calling_thread`.
 
 ### Colors
@@ -227,7 +244,21 @@ explicit C-convention function types, and the three headroom member probes.
   `outside_srgb_false`, `outside_srgb_true`, `outside_extended_false`,
   `outside_extended_true`). The first interior gray is black, the next
   55/255 and the last two 244/255. The 8-bit destination does not reveal at
-  which stage clipping occurs.
+  which stage clipping occurs. The new `extended_float_range_nil` and
+  `extended_float_range_unit` probes use an extended sRGB shading and a
+  destination of the same space, requesting 32-bit floating-point components
+  with premultiplied-last alpha. Red and blue vary beyond both unit bounds,
+  while green and alpha are fixed. The only difference is the function's
+  range pointer. `extended_float_fill_control` draws a solid extended sRGB
+  color outside the unit interval into the same format to check whether the
+  destination can store those components. All three record context creation
+  and actual component and pixel bit depths. The raw components are recorded
+  as values because ProbeKit's sample kind accepts only the interval [0, 1].
+  See BitmapContext.md [Qctx] for bitmap pixel formats, CGColor.md [Names] for
+  extended sRGB, and the public bitmap flags
+  https://developer.apple.com/documentation/coregraphics/cgbitmapinfo/floatcomponents
+  and https://developer.apple.com/documentation/coregraphics/cgbitmapinfo/byteorder32little.
+  These probes await oracle answers.
 - U27. Color output limits and alpha limit apply: the first interior red
   is 32/255, consistent with 0.25 times 0.5, and alpha is 127 or 128/255
   throughout the sampled interior (`restricted_range`).
