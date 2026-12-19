@@ -55,7 +55,8 @@ type aliases, five methods of `CGContext` (`setFillPattern`, `setStrokePattern`,
 - `rawValue` of the tiling has no link on [T]. Its entry cites the page of the `RawRepresentable`
   requirement, https://developer.apple.com/documentation/swift/rawrepresentable/rawvalue-swift.property,
   with the type that [T] gives for `init(rawValue:)`.
-- Pixels on the edge of a cell, of a mark or of the painted shape are not recorded.
+- Color samples are taken away from cell, mark and shape edges. U14–U16 also measure
+  alpha coverage along complete rows or columns to determine the fractional repeat geometry.
 - Contexts made by UIKit, where [Qpat] says the pattern space is flipped too, belong to the areas of
   UIKit drawing.
 - Availability is what each page states. [P], [T], [cb], [draw], [rel] and their members without a
@@ -63,7 +64,8 @@ type aliases, five methods of `CGContext` (`setFillPattern`, `setStrokePattern`,
 
 **Names.** Both callback pages write plain Swift function types, and the structure's fields are optional
 of them. The archived guide shows C function pointers. Probes pass closures that capture nothing, and reach
-their data through `info` (see Not probed). Components and callbacks are passed as pointers (`&callbacks`, an array).
+their data through `info`. U3 has separate compile probes that try capturing closures (see below).
+Components and callbacks are passed as pointers (`&callbacks`, an array).
 
 **Compile probes.** Each entry names its probe in `compileProbe`; the conformances of a type share the
 probe `compile_conformances_<Type>`.
@@ -133,7 +135,8 @@ with y up and name a pixel center: (x + 0.5, y + 0.5) is column x, row 63 - y (B
   each other in x or y.
 - Every sampled center keeps at least 1.5 pixels from the edge of a mark, of a cell and of the shape,
   after all transformations. Where distortion is allowed (D10 to D12) and the geometry is not whole
-  pixels, keep 2.
+  pixels, keep 2. The fractional repeat measurements use alpha coverage only, recording every
+  pixel along the center row or column to locate the actual mark boundaries.
 - The callback must not depend on how often it is called. What it sees goes to storage behind `info`, and a
   probe records that it was called at all, not the number of calls.
 - Keep the pattern, the storage behind `info` and the context alive until the pixels are read, except
@@ -203,6 +206,12 @@ are zero. These results describe the observed inputs.
   `fractional_matrix_constantSpacing`, `fractional_matrix_constantSpacingMinimalDistortion`.
   These observations include sample positions that turn out to be near a mark edge; they do
   not establish a general spacing or distortion rule for the constant-spacing modes.
+  The six separate `coverage_fractional_*` public probes measure the full sequence of 240
+  alpha coverages, in increasing base-space x or y, for the same direct step and scaled-matrix
+  geometries and both constant-spacing modes. Each pixel records the premultiplied bitmap's
+  alpha byte divided by 255. This measures the widths and positions of marks and gaps, including
+  partial coverage, without assuming a period or treating their edges as interior RGBA samples.
+  The oracle has yet to run these probes.
 - U17. All three modes paint the same standard quarters at integral geometry
   (`whole_noDistortion`, `whole_constantSpacingMinimalDistortion`, `whole_constantSpacing`).
 
@@ -367,14 +376,9 @@ are zero. These results describe the observed inputs.
 
 The following questions remain outside the recorded answers; the inputs named would settle them.
 
-- U3. Compile a closure that captures a local variable, separately as `drawPattern` and as
-  `releaseInfo`; record each compiler diagnostic or successful build. The existing compile probes
-  use capture-free closures.
-
-- What the three tilings do within their one pixel: whole rows of U14 and U15, in which the width of each mark and gap
-  is counted, for steps of 10.25, 10.4, 10.5 and 10.75, including the matrix-scaled geometry and the
-  corresponding columns for U16. Record the mark and gap positions and coverage to distinguish the
-  repeat intervals and locate interior samples for the constant-spacing modes.
+- What the three tilings do within their one pixel for steps of 10.25, 10.5 and 10.75:
+  whole rows and columns like the new U14–U16 coverage probes. The no-distortion mode's complete
+  coverage series at step 10.4 is also outside the new measurements.
 - The antialiased edges of cells and marks, and seams between abutting cells under rotation or
   fractional scale: whole bitmaps as in `CoreGraphics/EdgeCoverage`.
 - How often the callback is called, and with a context of what size, scale and class: an implementation detail that
@@ -391,8 +395,13 @@ complete with the three cases and the three unnamed numbers.
 
 ## Probe coverage
 
-The compile probes exercise the declarations and conformances in the API inventory. Public behavior goldens cover U1–U2 and U4–U59, including isolated inputs for the potentially invalid
-initializers and color-space combinations.
+The compile probes exercise the declarations and conformances in the API inventory. U3 now has
+`compile_capturing_draw_callback` and `compile_capturing_release_callback`, each assigning a closure
+that mutates its own captured local variable to the corresponding callback type. The oracle must
+record each compiler outcome separately. A successful build records `compiles = true`; a rejected
+assignment will require preserving the compiler diagnostic in this memo, since the probe runner
+cannot produce a runtime golden for a rejected build. Public behavior goldens cover U1–U2 and
+U4–U59, including isolated inputs for the potentially invalid initializers and color-space combinations.
 
 The holdout samples the public behaviors of cell geometry and clipping, unequal and overlapping
 steps, integral and fractional tiling, matrix and CTM mappings, phase and graphics-state restore,
