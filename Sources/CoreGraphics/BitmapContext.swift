@@ -34,11 +34,18 @@ public final class CGContext: Hashable {
                  bitmapInfo: UInt32) {
         let alpha = CGImageAlphaInfo(rawValue: bitmapInfo & 31)!
         let order = bitmapInfo & ~UInt32(31)
-        guard width > 0, height > 0, bitsPerComponent == 8,
-              order == 0 || order == CGBitmapInfo.byteOrder32Big.rawValue,
-              alpha == .premultipliedLast || alpha == .premultipliedFirst || alpha == .noneSkipLast,
-              space.model == .rgb || space.model == .monochrome else { return nil }
-        let pixelBytes = space.numberOfComponents + 1
+        guard width > 0, height > 0, bitsPerComponent != 5, alpha != .last else { return nil }
+        let rgb = space == CGColorSpaceCreateDeviceRGB() || space.name == CGColorSpace.sRGB
+        let gray = space == CGColorSpaceCreateDeviceGray()
+        guard bitsPerComponent == 8, rgb || gray, alpha.rawValue <= 7,
+              [UInt32(0), 4096, 8192, 12288, 16384].contains(order) else {
+            nashiUnimplemented("CGContext.init(data:width:height:bitsPerComponent:bytesPerRow:space:bitmapInfo:)")
+        }
+        let rgbFormat = rgb && [UInt32(1), 2, 5, 6].contains(alpha.rawValue)
+            && (order == 0 || order == 8192 || order == CGBitmapInfo.byteOrder32Big.rawValue)
+        let grayFormat = gray && [UInt32(0), 1, 5, 7].contains(alpha.rawValue) && order == 0
+        guard rgbFormat || grayFormat, data == nil || bytesPerRow != 0 else { return nil }
+        let pixelBytes = rgb ? 4 : (alpha.rawValue == 0 || alpha.rawValue == 7 ? 1 : 2)
         let (minimum, overflow) = width.multipliedReportingOverflow(by: pixelBytes)
         guard !overflow, minimum <= Int.max - 31 else { return nil }
         let stride = bytesPerRow == 0 && data == nil ? (minimum + 31) & ~31 : bytesPerRow
@@ -72,11 +79,15 @@ public final class CGContext: Hashable {
     }
 
     public func setFillColor(_ color: CGColor) {
-        let components = color.components!
-        if color.colorSpace?.model == .monochrome {
-            setFillColor(gray: components[0], alpha: color.alpha)
+        guard let destination = colorSpace,
+              let converted = color.converted(to: destination, intent: .defaultIntent, options: nil),
+              let components = converted.components else {
+            nashiUnimplemented("CGContext.setFillColor(_:)")
+        }
+        if destination.model == .monochrome {
+            setFillColor(gray: components[0], alpha: converted.alpha)
         } else {
-            setFillColor(red: components[0], green: components[1], blue: components[2], alpha: color.alpha)
+            setFillColor(red: components[0], green: components[1], blue: components[2], alpha: converted.alpha)
         }
     }
     public func setFillColor(gray: CGFloat, alpha: CGFloat) {
@@ -101,7 +112,10 @@ public final class CGContext: Hashable {
         }
     }
     public func setAlpha(_ alpha: CGFloat) { state.alpha = Self.clamp(alpha) }
-    public func setBlendMode(_ mode: CGBlendMode) { state.blend = mode }
+    public func setBlendMode(_ mode: CGBlendMode) {
+        guard mode == .normal || mode == .copy else { nashiUnimplemented("CGContext.setBlendMode(_:)") }
+        state.blend = mode
+    }
     public func fill(_ rect: CGRect) { fill([rect]) }
     public func fill(_ rects: [CGRect]) { draw(rects, clear: false) }
     public func clear(_ rect: CGRect) { draw([rect], clear: true) }
@@ -113,22 +127,26 @@ public final class CGContext: Hashable {
         let inverse = ctm.inverted()
         let rects = rects.filter { !$0.isEmpty }
         guard !rects.isEmpty else { return }
-        guard clear || state.blend == .normal || state.blend == .copy else {
-            nashiUnimplemented("CGContext blend mode")
-        }
         guard let w = Int32(exactly: width), let h = Int32(exactly: height),
               let stride = Int32(exactly: bytesPerRow) else {
-            nashiUnimplemented("CGContext raster dimensions")
+            nashiUnimplemented(clear ? "CGContext.clear(_:)" : "CGContext.fill(_:)")
         }
-        let monochrome = bitsPerPixel == 16
-        let format = alphaInfo == .premultipliedFirst ? PIXMAN_b8g8r8a8 : PIXMAN_a8b8g8r8
+        let monochrome = bitsPerPixel != 32
+        let first = alphaInfo.rawValue == 2 || alphaInfo.rawValue == 6
+        let littleEndian = bitmapInfo.rawValue & ~UInt32(31) == 8192
+        let format: pixman_format_code_t
+        if littleEndian {
+            format = first ? PIXMAN_a8r8g8b8 : PIXMAN_r8g8b8a8
+        } else {
+            format = first ? PIXMAN_b8g8r8a8 : PIXMAN_a8b8g8r8
+        }
         // Pixman has no interleaved gray/alpha format. Expand one scanline to RGBA,
         // composite on that scanline, and pack the gray and alpha bytes back.
         let destinationImage = monochrome
             ? pixman_image_create_bits(PIXMAN_a8b8g8r8, w, 1, nil, 0)
             : pixman_image_create_bits(format, w, h, storage.assumingMemoryBound(to: UInt32.self), stride)
         guard let destination = destinationImage else {
-            nashiUnimplemented("CGContext raster allocation")
+            nashiUnimplemented(clear ? "CGContext.clear(_:)" : "CGContext.fill(_:)")
         }
         defer { pixman_image_unref(destination) }
         let alpha = clear ? 0 : state.colorAlpha * state.alpha
@@ -136,23 +154,25 @@ public final class CGContext: Hashable {
         var color = pixman_color_t(red: channel(state.red), green: channel(state.green),
                                   blue: channel(state.blue), alpha: channel(1))
         guard let source = pixman_image_create_solid_fill(&color) else {
-            nashiUnimplemented("CGContext raster allocation")
+            nashiUnimplemented(clear ? "CGContext.clear(_:)" : "CGContext.fill(_:)")
         }
         defer { pixman_image_unref(source) }
         let operation = clear || state.blend == .copy ? PIXMAN_OP_SRC : PIXMAN_OP_OVER
-        let grayFirst = alphaInfo != .premultipliedFirst
-        let grayOffset = grayFirst ? 0 : 1
-        let alphaOffset = grayFirst ? 1 : 0
         let scanline = monochrome ? UnsafeMutableRawPointer(pixman_image_get_data(destination)!).assumingMemoryBound(to: UInt8.self) : nil
         for row in 0..<height {
             let bitmapRow = storage.advanced(by: row * bytesPerRow).assumingMemoryBound(to: UInt8.self)
             if let scanline {
                 for x in 0..<width {
-                    let gray = bitmapRow[x * 2 + grayOffset]
+                    let offset = x * (bitsPerPixel / 8)
+                    let gray = alphaInfo.rawValue == 7 ? 0 : bitmapRow[offset]
                     scanline[x * 4] = gray
                     scanline[x * 4 + 1] = gray
                     scanline[x * 4 + 2] = gray
-                    scanline[x * 4 + 3] = bitmapRow[x * 2 + alphaOffset]
+                    if bitsPerPixel == 16 {
+                        scanline[x * 4 + 3] = bitmapRow[offset + 1]
+                    } else {
+                        scanline[x * 4 + 3] = alphaInfo.rawValue == 7 ? bitmapRow[offset] : 255
+                    }
                 }
             }
             var start: Int?
@@ -169,8 +189,11 @@ public final class CGContext: Hashable {
             }
             if let scanline {
                 for x in 0..<width {
-                    bitmapRow[x * 2 + grayOffset] = scanline[x * 4]
-                    bitmapRow[x * 2 + alphaOffset] = scanline[x * 4 + 3]
+                    let offset = x * (bitsPerPixel / 8)
+                    bitmapRow[offset] = scanline[x * 4 + (alphaInfo.rawValue == 7 ? 3 : 0)]
+                    if bitsPerPixel == 16 {
+                        bitmapRow[offset + 1] = scanline[x * 4 + 3]
+                    }
                 }
             }
         }

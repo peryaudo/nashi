@@ -19,3 +19,12 @@ path filling, ellipse drawing, and clipping, including clip state):
 - rounded_above_half, rounded_both_dimensions_above_half, rounded_equal_radii_oblong, rounded_half
 - rounded_initializer_absolute_winding, rounded_mutable, rounded_negative, rounded_one_dimension_above_half
 - rounded_radii, rounded_unequal, rounded_zero, unmatched_restore
+
+Unsupported creation inputs trap pending implementation and oracle coverage:
+color spaces beyond DeviceRGB, sRGB and DeviceGray, component widths other
+than 8 (except the observed 5-bit rejection), and raw alpha and order flags
+outside the observed domains. The recorded unsupported format pairs and zero
+caller stride return nil.
+
+Blend modes other than normal and copy trap at `setBlendMode(_:)`. These modes
+await their own implementation and observations.

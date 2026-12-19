@@ -447,7 +447,7 @@ belongs to EdgeCoverage.
   The oracle retains the nonfinite results of affine multiplication, including NaN from zero
   times infinity. All sampled pixels remain transparent after each transformation.
 
-### Additional observations awaiting oracle answers
+### Additional creation and color conversion oracle answers
 
 - `color_generic_rgb` and `color_generic_gray` use the public `CGColor(red:green:blue:alpha:)`
   and `CGColor(gray:alpha:)` initializers. `color_extended_rgb`, `color_extended_linear_rgb`,
@@ -476,5 +476,33 @@ belongs to EdgeCoverage.
   sentinel bytes placed in the padding before drawing. This distinguishes rejecting zero stride
   from inferring one and tests whether the padding is preserved.
 
-The oracle must establish the results of these new observations before they can be used as
-implementation specifications.
+The color samples are consistent with converting each CGColor from its own space
+using the conversion described in the CGColor memo before clamping and
+premultiplying. For example the generic-gray 0.5 with alpha 0.6 has byte 88
+instead of the numeric gray setter's 77 in all three destinations. Extended RGB
+conversion to gray retains out-of-range inputs until after conversion (88 rather
+than 77 for the second tested color). The extended linear source samples also
+show the transfer-function conversion. The DeviceRGB and sRGB object fills into
+DeviceGray both give [75, 153], [106, 153], [51, 255], and DeviceGray and gamma
+gray objects both give [5, 153], [32, 179], [128, 255].
+
+For both order-format probes the oracle records the following complete results
+for the 8-bit requests in the tested domains:
+
+- RGB accepts alpha raw values 1, 2, 5 and 6 with order 0, 8192 or 16384.
+  All other tested pairs return nil. The pixel size is 32 bits. Order 8192
+  reverses the bytes of the corresponding order-0 layout. Order 16384 has the
+  order-0 layout. Alpha 5 and 6 store the same bytes as 1 and 2 respectively.
+- DeviceGray accepts alpha raw values 0, 1, 5 and 7 with order 0 only. All other
+  tested pairs return nil. Values 0 and 7 have one byte per pixel, respectively
+  premultiplied gray and alpha in the samples. Values 1 and 5 have two bytes,
+  premultiplied gray followed by alpha. For the opaque and translucent fills,
+  the gray bytes are 145 and 58 and the alpha bytes 255 and 102.
+- `create_caller_strides` returns nil for zero stride in both spaces, and accepts
+  all three tested nonzero strides with pointer identity and the recorded
+  padding sentinel bytes preserved.
+
+The supported bitmap spaces are DeviceRGB, sRGB and DeviceGray. Other component
+widths and raw order/alpha inputs outside the observed domain trap pending
+implementation, except for the previously observed five-bit rejection.
+Blend modes other than normal and copy are outside the implemented scope.
