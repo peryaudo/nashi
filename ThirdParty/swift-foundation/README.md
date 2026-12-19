@@ -1032,7 +1032,7 @@ Files changed: `Sources/FoundationEssentials/AttributedString/AttributeContainer
 ### `gregorian-negative-month-clamp`
 
 Adjust the year used to cap the day when carrying a negative month in Gregorian
-date arithmetic. The oracle regressions and the remaining uncertainty about century
-boundaries are recorded in `docs/spec/Foundation/Calendar.md`.
+date arithmetic by subtracting the month quotient before the day clamp. The oracle
+regressions and century-boundary probe are recorded in `docs/spec/Foundation/Calendar.md`.
 
 Files changed: `Sources/FoundationEssentials/Calendar/Calendar_Gregorian.swift`.

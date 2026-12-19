@@ -381,13 +381,13 @@ Arithmetic
   The Foundation regressions `s100627`, `s102537` and `s103645` record February 28 when
   subtracting 48 months from February 29, 2000. `s103507` records March 1, 2002 when
   subtracting 24 months from February 29, 2004, and `s104800` records March 1, 1990 when
-  subtracting 47 months from January 29, 1994. These results are consistent with checking
-  the month length two years after the resulting year when carrying a negative month,
-  then constructing the date in the actual resulting year.
-  `date_byAdding_value_months_across_century` subtracts 72 and 24 months from February 29,
-  2104 in UTC and records the resulting year, month and day for each. These inputs test
-  whether the proposed two-year offset for checking month length holds around the
-  Gregorian century boundary. The oracle result is pending.
+  subtracting 47 months from January 29, 1994. `date_byAdding_value_months_across_century`
+  records March 1 of 2098 and 2102 when subtracting 72 and 24 months respectively from
+  February 29, 2104 in UTC. The two-year offset previously inferred for the month-length
+  check would have clamped the 2098 result to February 28. All the observations are
+  consistent with subtracting the truncated quotient of the negative month divided by 12
+  from the starting year, then subtracting one more year for the day clamp. Date
+  construction continues to carry the month quotient into the year by addition.
 - Days against hours across a daylight-saving change, and a sum that lands in the gap:
   `date_byAdding_components_day_across_spring_forward`,
   `date_byAdding_components_hours_across_spring_forward`, `date_byAdding_components_day_into_gap`,

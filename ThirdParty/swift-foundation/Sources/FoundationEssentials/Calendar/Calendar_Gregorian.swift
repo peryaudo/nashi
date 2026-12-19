@@ -2306,9 +2306,15 @@ package final class _CalendarGregorian: _CalendarProtocol, @unchecked Sendable {
             return
         }
 
-        // Month arithmetic checks the day against a different year when the
-        // unnormalized month is negative (Foundation calendar regressions).
-        let daysInMonth = numberOfDaysInMonth(month, year: month < 1 ? year + 2 : year)
+        let daysInMonth: Int
+        if month < 1 {
+            // The negative month quotient is subtracted for the day clamp,
+            // while date construction carries it into the year by addition.
+            let (quotient, remainder) = month.quotientAndRemainder(dividingBy: 12)
+            daysInMonth = numberOfDaysInMonth(remainder + 12, year: year - quotient - 1)
+        } else {
+            daysInMonth = numberOfDaysInMonth(month, year: year)
+        }
         if day > daysInMonth {
             dateComponent.day = daysInMonth
         } else if day < 1 {
