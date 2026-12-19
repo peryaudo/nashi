@@ -1,0 +1,13 @@
+{
+  "probe": "SwiftData/FirstAppInventory/compile_ownership_member_Query_init",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a4d825ff131fecd8fa1b4ca5f95b45ad14ba64ab5d2394ca4535890df355216f"
+}

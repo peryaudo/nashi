@@ -1,0 +1,13 @@
+{
+  "probe": "SwiftData/FirstAppInventory/compile_ownership_macro_Attribute",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "56629f82c65b088b22cf2f0ad59be8af75e880a0630dd43a08a77584a76cf6ee"
+}
