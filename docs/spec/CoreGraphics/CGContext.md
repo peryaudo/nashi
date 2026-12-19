@@ -101,24 +101,28 @@ Twelve entries have `"compileProbe": null`. None of them is a current entry, so 
   path) and calls nothing. A settable property needs a writable key path. The entries from
   iOS 18.0 and 26.0 may need an availability condition.
 
-## Unspecified: confirm with a probe
+## Oracle answers to the declaration questions
 
-- U1. Whether the SDK of the pinned Xcode 26.3 declares [new] and [newR]. Their pages state iOS 2.0
-  and 4.0, but they are the replacements for declarations deprecated only from iOS 27.3.
+The following public goldens under `conformance/goldens/CoreGraphics/CGContext/` each record
+`compiles: true` for the pinned Xcode 26.3 SDK.
+
+- U1. Both bitmap initializers [new] and [newR] are declared: the goldens of
   `compile_CGContext_init_data_bitmapInfo` and `compile_CGContext_init_data_release_bitmapInfo`
-  decide it, each for its own entry: a closure whose color space is `CGColorSpace?` and whose bitmap
-  information is `CGBitmapInfo` builds only if the initializer is there. If a probe does not build
-  because the SDK lacks the initializer, its entry follows the precedent of U23 in
-  [Geometry.md](Geometry.md): the platforms become `null` and the entry names no
-  compile probe, so that it is not current for the pinned SDK. The probe source is then the probe
-  author's to repair, as it was there.
-- U2. Whether the default arguments above are in the pinned SDK. The probes of
-  `draw(_:in:byTiling:)`, `draw(_:in:by:options:)` and `AuxiliaryInfo.init(maximumBitDepth:)` should
-  refer to the member once with the argument and once without it, as `draw(image, in: rect)`,
-  `draw(image, in: rect, options: nil)` and `AuxiliaryInfo()`. The last is also satisfied by
-  `init()`, so it does not settle that default.
-- U3. Whether the two pairs of color overloads are distinct declarations in the pinned SDK: the probes
-  of the `_components` form pass a value of the static type `UnsafePointer<CGFloat>`.
+  confirm references typed with `CGColorSpace?` and `CGBitmapInfo`. Their entries retain the
+  documented availability and compile probes.
+- U2. Both image drawing methods accept the documented omitted argument. The goldens of
+  `compile_CGContext_draw_image_in_byTiling` and `compile_CGContext_draw_image_in_by_options`
+  confirm that `draw(image, in: rect)` and `draw(image, in: rect, options: nil)` compile.
+  The argument values themselves come from [member].
+- U3. Both component color overloads are declared. The goldens of
+  `compile_CGContext_setFillColor_components` and `compile_CGContext_setStrokeColor_components`
+  confirm references typed with `UnsafePointer<CGFloat>`.
+
+## Unspecified
+
+- U2 (remaining). The golden of `compile_CGContext_AuxiliaryInfo_init_maximumBitDepth` records
+  `compiles: true` for both the typed initializer reference and `AuxiliaryInfo()`. The latter
+  can resolve to the separate `init()`, so the default of `maximumBitDepth` remains unverified.
 
 ## Not probed
 

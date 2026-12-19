@@ -690,7 +690,12 @@ Left open under PROMPT.md §4.4 (a process item is queued only when a judge is w
 
 ## CoreGraphics/BitmapContext
 
-- 2026-12-18 (spec): `CGContext.init(data:width:height:bitsPerComponent:bytesPerRow:space:bitmapInfo:)` with a `CGBitmapInfo` (https://developer.apple.com/documentation/coregraphics/cgcontext/init(data:width:height:bitspercomponent:bytesperrow:space:bitmapinfo:)-10b3i) replaces the `UInt32` form, deprecated from iOS 27.3, and the pinned Xcode 26.3 is not expected to declare it. Since 2026-12-19 it has an entry in `CoreGraphics/CGContext`, and U1 of `docs/spec/CoreGraphics/CGContext.md` asks whether that SDK declares it.
+- 2026-12-19 (oracle, closed): the pinned Xcode 26.3 declares
+  `CGContext.init(data:width:height:bitsPerComponent:bytesPerRow:space:bitmapInfo:)` with
+  `CGBitmapInfo`. The golden
+  `conformance/goldens/CoreGraphics/CGContext/compile_CGContext_init_data_bitmapInfo.json`
+  records `compiles: true`, resolving U1 of `docs/spec/CoreGraphics/CGContext.md` for this
+  initializer.
 
 - 2026-12-18 (baseline): `make conform FILTER=CoreGraphics/BitmapContext` reported public
   0/160 PASS (160 FAIL, zero TRAP). The Linux diagnostics report `build_error`, including

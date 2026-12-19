@@ -66,11 +66,11 @@ in `api-docs/CoreGraphics.json` only those of `CGPathFillRule` have this area.
 
 **The initializer to call.** The documentation shows two. [old] takes the bitmap information as a
 `UInt32` and a non-optional color space, and is deprecated from iOS 27.3. [new] takes a
-`CGBitmapInfo` and an optional color space; it states iOS 2.0, but it is the replacement that came
-with that deprecation, so the pinned Xcode 26.3 (`oracle/ORACLE_ENV.json`) is not expected to
-declare it. Every probe here calls [old], passing
-`CGImageAlphaInfo.premultipliedLast.rawValue`. Both have entries in `CoreGraphics/CGContext`, whose
-memo asks whether the pinned SDK declares [new] ([CGContext.md](CGContext.md), U1).
+`CGBitmapInfo` and an optional color space; its page states iOS 2.0. The pinned Xcode 26.3
+(`oracle/ORACLE_ENV.json`) declares [new], as confirmed by `compiles: true` in the oracle golden
+`conformance/goldens/CoreGraphics/CGContext/compile_CGContext_init_data_bitmapInfo.json`.
+Every probe here calls [old], passing `CGImageAlphaInfo.premultipliedLast.rawValue`. Both
+initializers have entries in `CoreGraphics/CGContext` ([CGContext.md](CGContext.md), U1).
 
 **Compile probes.** Each entry transcribed for this memo names its probe in `compileProbe`. The conformances to
 `CaseIterable`, `CustomDebugStringConvertible` and `CustomReflectable` have a probe each, apart from
