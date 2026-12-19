@@ -1,0 +1,13 @@
+{
+  "probe": "CoreGraphics/CGAffineTransform/scaled_infinite_second_row",
+  "records": [
+    {
+      "key": "components",
+      "kind": "value",
+      "value": [4.0, 6.0, "+Infinity", 15.0, 7.0, -11.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1a462e3f32a9ecbaf4d801c8d5e9686cc48f6e7ad65499fb66034336f74b033c"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "CoreGraphics/CGAffineTransform/decomposition_scale_recovery_three_half_turns",
+  "records": [
+    {
+      "key": "components",
+      "kind": "value",
+      "value": [1.0, 1.0, 0.0, 3.141593, 0.0, 0.0]
+    },
+    {
+      "key": "componentBits",
+      "kind": "value",
+      "value": ["3ff0000000000000", "3ff0000000000000", "bcacb3b399d747f4", "400921fb54442d17", "0", "0"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "143ceed8f3a42a8378973af8ff3eb516c82d634ecb654f5936c89e36e500ad4a"
+}

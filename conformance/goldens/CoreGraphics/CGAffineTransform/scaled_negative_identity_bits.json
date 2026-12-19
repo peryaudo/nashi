@@ -1,0 +1,28 @@
+{
+  "probe": "CoreGraphics/CGAffineTransform/scaled_negative_identity_bits",
+  "records": [
+    {
+      "key": "components",
+      "kind": "value",
+      "value": [-1.0, 0.0, 0.0, -1.0, 0.0, 0.0]
+    },
+    {
+      "key": "bits",
+      "kind": "value",
+      "value": ["bff0000000000000", "8000000000000000", "8000000000000000", "bff0000000000000", "0", "0"]
+    },
+    {
+      "key": "rotation",
+      "kind": "value",
+      "value": -3.141593
+    },
+    {
+      "key": "rotationBits",
+      "kind": "value",
+      "value": "c00921fb54442d18"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "95cdf678f71e656fce0275ac86d97eb9975db30f418ab76fb81b5f4a45f58003"
+}

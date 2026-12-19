@@ -1,0 +1,18 @@
+{
+  "probe": "CoreGraphics/CGAffineTransform/decomposition_scale_recovery_tie",
+  "records": [
+    {
+      "key": "components",
+      "kind": "value",
+      "value": [1.414214, 1.414214, 1.0, 0.785398, 0.0, 0.0]
+    },
+    {
+      "key": "componentBits",
+      "kind": "value",
+      "value": ["3ff6a09e667f3bcc", "3ff6a09e667f3bcd", "3fefffffffffffff", "3fe921fb54442d18", "0", "0"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b62682ff490866aa970664b1a554a4456ddb55f25508a3c4b244d50ac67c3f01"
+}
