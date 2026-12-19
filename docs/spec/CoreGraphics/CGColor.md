@@ -681,3 +681,8 @@ with all previously passing probes still passing. Both saturation probes still f
 finite-bit comparison, though every component classification matches. Each has eight finite
 component bit discrepancies, all one Float step below the oracle in magnitude. The other
 remaining failures are unchanged and are listed in `docs/known-gaps.md`.
+
+After the item scope was bounded to solid colors, a fresh public judge run again reported
+228/327 PASS (99 FAIL). All 99 failing probe names occur in the known-gaps list: nine
+C-import differences and 90 conversion arithmetic differences. None of the area's probes
+is listed in `conformance/PASSING.txt` at this point.
