@@ -185,13 +185,19 @@ statement about Apple's code; the goldens decide.
   backdrop both may give the source.
 - U8. The blend mode at the end: whether the group goes into the context under the mode set before
   begin, under `normal`, or under a mode set inside the layer. Record it for every mode: with
-  one opaque group and with a translucent one. The pages do not name the blend mode there at all.
+  one opaque group and with a translucent one, at outer alphas 1 and 0.5. The pages do not name
+  the blend mode there at all.
 - U9. Global alpha and group: two overlapping opaque fills under an outer alpha of 0.5. One object
   gives a uniform stored alpha and only the upper color in the overlap. Also: color alpha,
-  an alpha set inside the layer and the outer alpha together (product or replacement).
+  an alpha set inside the layer and the outer alpha together (product or replacement). For every
+  mode, distinguish whether the outer alpha scales the premultiplied group before blending or
+  interpolates the full blend result with the backdrop. The alternatives differ for the modes
+  listed in U13, among others.
 - U13. The reach of the group at its end under `copy`, `clear`, `sourceIn`, `sourceOut`,
   `destinationIn` and `destinationAtop`: pixels the group did not paint, inside and outside the clip;
-  and the same for a layer that holds no drawing.
+  and the same for a layer that holds no drawing. Repeat at an outer alpha of 0.5 to distinguish
+  whether the unpainted part of the group is composited with scaled source alpha or the mode
+  result is interpolated with the original backdrop.
 - U14. Whether the layer is isolated: a `multiply` or `destinationOver` fill inside it acts on the
   layer's own content only, not on what the context held before. `clear(_:)` and a `.clear` fill inside
   it: whether they remove layer content only.
@@ -210,7 +216,10 @@ statement about Apple's code; the goldens decide.
 - U20. Unbalanced calls: `endTransparencyLayer()` without a begin; a layer begun and never ended,
   with `data` read afterwards; `saveGState()` before begin and `restoreGState()` inside, then the end;
   `saveGState()` inside and the end without a restore. Whether each returns, and what later drawing
-  and state show. Each belongs in a probe of its own, since the process may end.
+  and state show. For the save and restore cases, assign distinct fill colors, alphas and CTMs
+  at each state level, paint separate bands before and after the unmatched state call, and
+  record the resulting pixels and the CTM after ending the layer. Each belongs in a probe of
+  its own, since the process may end.
 
 ## Inputs that separate the candidates
 
