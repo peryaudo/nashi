@@ -4,7 +4,8 @@
 Spec memo for the start of a minimal app that has no scenes: the entry point, the application object and
 its delegate, the main screen, a window with a root view controller, and the loading and sizing of that
 controller's view (PROMPT.md §7.6 step 2). Statements under "Documented behavior" are own-words summaries
-of the cited pages. The public probe goldens record the answers listed below. Standalone launch evidence remains pending.
+of the cited pages. The public probe goldens record the answers listed
+below. What only an app's own launch shows is not verified against the oracle; see "Standalone launch".
 
 ## Sources
 
@@ -98,7 +99,9 @@ Launch callbacks
 - D8. `applicationDidBecomeActive(_:)` is called in an app without scenes, and `didBecomeActiveNotification` is posted
   after it; with scenes only the notification comes [active]. The method is deprecated from iOS 26.0.
 - D9. A sceneless app is inactive at launch [state], in particular during the `will` method [will].
-- D10. For a direct launch the options "may be empty"; with scenes they are nil [will], [did]. See Q4.
+- D10. The launch options are a dictionary of the reasons for the launch. Both pages allow it to have no entries when
+  the app was launched directly, and name nil only for an app that supports scenes [will], [did]. So in this
+  area, sceneless and launched directly, both methods get an empty dictionary and not nil. See Q4.
 - D11. The methods' results matter only for a URL or an activity the app was opened with [will], [did].
 - D12. `makeKeyAndVisible()` during the launch methods does not put the window on the screen at once; UIKit waits for
   the `did` method to finish [will]. See Q9 for what this means for the callbacks and the properties.
@@ -160,14 +163,14 @@ Application object, read from inside a running app
 
 - Q3. The raw values of `UIApplication.State`: `active`, `inactive`, `background`, and `init(rawValue:)` for -1 and 3. The page
   gives no numbers; see the public oracle observations for the raw values.
-- Q4. For a direct launch: the launch options nil or an empty dictionary, in the `will` and in the `did` method.
-- Q5. `NSStringFromClass` and `type(of:)` of `UIApplication.shared`; whether `shared` is the object passed to the delegate's
-  methods; whether `shared.delegate` is already set in the delegate's `init()`.
+- Q4 (standalone launch only). For a direct launch: the launch options nil or an empty dictionary, in the `will` and in the `did` method.
+- Q5. `NSStringFromClass` and `type(of:)` of `UIApplication.shared`. Standalone launch only: whether `shared` is the object
+  passed to the delegate's methods; whether `shared.delegate` is already set in the delegate's `init()`.
 - Q6. `LaunchOptionsKey(rawValue:)`: the string comes back unchanged, also when empty; equality and hash follow the
   string; a dictionary with these keys bridges to one with `NSString` keys and back.
 - Q7. The `rawValue` of the two notification names. These are data of their own: record each name.
 
-Launch order (needs an app of its own; see "Advice to the probe author")
+Launch order (standalone launch only; see "Standalone launch")
 
 - Q8. The whole log of one launch: delegate `init()`, `will`, `did`, the notification of D7, `applicationDidBecomeActive(_:)` and the
   notification of D8, interleaved with the root controller's log, with `applicationState` at each entry. In particular whether
@@ -228,7 +231,7 @@ The following answers are from the public goldens in `conformance/goldens/UIKit/
   `application_reflected_class` records UIApplication as the reflected class.
   The repaired probe installs its own delegate in both hosts and restores the previous delegate.
   Its fresh golden records sameShared, hasDelegate and sameDelegate as true. Creation and
-  installation by the entry point still need standalone launch evidence.
+  installation by the entry point are not observed.
 - Q6–Q7: `launch_key_strings` confirms unchanged strings including empty, equality, hashing and lookup;
   `launch_key_bridge` confirms dictionary round trip. `launch_notification_names` gives
   UIApplicationDidFinishLaunchingNotification and UIApplicationDidBecomeActiveNotification.
@@ -269,10 +272,8 @@ The following answers are from the public goldens in `conformance/goldens/UIKit/
   can read `UIApplication.shared`, make windows and controllers, and run the main run loop for a bounded time.
 - For those two functions, the compile probes assign them to a variable of their type without calling them. For `main()`, a delegate
   class in the probe, not marked `@main`.
-- Q4, Q8 and Q9 need an app of their own. The `app-tree` request (`oracle/README.md`, "App tree") builds a one-file app, with
-  `@main` or with top-level code, and gives back the tree of its key window. An app can put its log into that tree as structure, for
-  example one subview per event whose frame encodes the event's number and the state, added after the app became active. Such a
-  result is not a golden; until a place for it is settled, it is evidence to be cited by its source and request.
+- Q4, Q8, Q9 and the launch part of Q5 cannot be seen from such a probe. They are gaps of this area: write no probe
+  for them and ask for no oracle request.
 - Give every window a strong reference, hide it at the end of the probe and set its root controller to nil, so that the next probe does
   not find it key. Read `isKeyWindow` only of the probe's own windows.
 - Do not record `applicationState` of the host: whether the host is already active when a probe runs is a matter of time.
@@ -282,10 +283,10 @@ The following answers are from the public goldens in `conformance/goldens/UIKit/
 
 ## Not probed
 
-- A launch for a URL, an activity, a notification or a shortcut, and the launch options it brings: the app-tree request only launches
-  directly. A launch with a URL would settle it.
+- A launch for a URL, an activity, a notification or a shortcut, and the launch options it brings. A standalone app
+  launched with a URL would settle the first.
 - A main nib file, `UIMainStoryboardFile`, and a nil delegate class without either.
-- A principal class that is also the delegate (D3): an app-tree app that names one subclass of `UIApplication` for both.
+- A principal class that is also the delegate (D3): a standalone app that names one subclass of `UIApplication` for both.
 - A delegate or principal class name that does not exist: the same app with such a name; it may end the process.
 - Rotation, other devices, a second screen, and assigning `screen`.
 - A window hidden and shown again after its root appeared, or hidden before the deferred appearance
@@ -308,222 +309,35 @@ The holdout samples the public behaviors of window construction, hidden root ins
 replacement, showing and hierarchy, first appearance callbacks, view resizing, first access, resetting and assigning the
 controller view, and string keys, with other inputs.
 
-Q4, Q5 (delegate creation and callback identity), Q8 and Q9 require standalone oracle launches.
-The target unit test `UIKitAppLaunchTests.testBothApplicationEntryPoints` now compiles and runs
-both entry points, verifies the documented delegate and notification sequence, checks the
-appearance sequence and root hierarchy, and requires both activation and appearance to complete.
-It does not impose an ordering between the two sequences. The oracle app-tree experiment is
-pending and its results must be recorded separately from the probe goldens. The target also has
-a regression test for replacement during loading and appearance and for hiding during appearance;
-these checks prevent completing stale presentation work, with no claim of additional oracle answers.
+## Standalone launch
 
-A one-file source for the app-tree experiment follows. Each marker's x coordinate is its event
-number, its y coordinate is its position in the log, its width is one plus the application state
-raw value, and its height is one plus the event-specific flags. A bounded log keeps the experiment
-small even if UIKit performs repeated layout passes. The markers are plain views.
+Probes run in a host that has already launched, so the points here have no golden. They are not verified against the
+oracle and no statement below says that the target matches it. `docs/known-gaps/UIKit/AppLaunch.md` names them, and
+the backlog item `UIKit/AppLaunchStandalone` compares them once a launch log can be recorded.
 
-```swift
-// SPDX-License-Identifier: Apache-2.0
-import UIKit
+Where the documentation speaks, the target has to follow it:
 
-@MainActor
-final class LaunchLog {
-    static let shared = LaunchLog()
-    private var frames: [CGRect] = []
-    weak var container: UIView?
+| Point | Rule |
+|---|---|
+| Making of the application and the delegate, and setting `delegate` | D1, D4, D5; the delegate exists before the `will` method, D6 |
+| Launch options of `will` and `did` (Q4) | an empty dictionary in both, D10 |
+| Order of the delegate's callbacks and the launch notification | `will`, `did`, then the notification after `did` has returned, D6, D7 |
+| `userInfo` and `object` of the launch notification | no `userInfo`, the application object, D7 |
+| Activation | `applicationDidBecomeActive(_:)`, then its notification, both after `did` has returned, D6, D8 |
+| `applicationState` in the `will` method | inactive, D9 |
+| Window shown in the `did` method | on the screen only after the method has finished, D12 |
+| Order of the appearance and layout callbacks among themselves | D28 |
 
-    func append(_ event: Int, flags: Int = 0) {
-        guard frames.count < 32 else { return }
-        let frame = CGRect(x: CGFloat(event), y: CGFloat(frames.count * 2),
-                           width: CGFloat(UIApplication.shared.applicationState.rawValue + 1),
-                           height: CGFloat(flags + 1))
-        frames.append(frame)
-        container?.addSubview(UIView(frame: frame))
-    }
+The pages read do not say the following. The target's answer is a choice, not a specification:
 
-    func install(in container: UIView) {
-        self.container = container
-        for frame in frames {
-            container.addSubview(UIView(frame: frame))
-        }
-    }
-}
+- Q5: whether `shared.delegate` is already set while the delegate's `init()` runs.
+- Q8: how the launch notification and the activation callbacks interleave with the controller's loading, appearance and
+  layout callbacks, and the state at each entry other than that of D9.
+- Q9: `isHidden`, `isKeyWindow`, and the loading and attachment of the root view directly after `makeKeyAndVisible()`
+  in the `did` method, and which appearance callbacks have come by then. In the running host `makeKeyAndVisible()` loads the
+  view and calls `viewWillAppear(_:)` before it returns, and the rest follow at a turn of the run loop (Q15); that a
+  launch does the same is an assumption.
 
-final class LaunchController: UIViewController {
-    override func loadView() {
-        LaunchLog.shared.append(4)
-        view = UIView(frame: .zero)
-        let markers = UIView(frame: CGRect(x: 10, y: 20, width: 100, height: 100))
-        view.addSubview(markers)
-        LaunchLog.shared.install(in: markers)
-    }
-
-    override func viewDidLoad() {
-        super.viewDidLoad()
-        LaunchLog.shared.append(5)
-    }
-
-    override func viewWillAppear(_ animated: Bool) {
-        super.viewWillAppear(animated)
-        LaunchLog.shared.append(6, flags: animated ? 1 : 0)
-    }
-
-    override func viewIsAppearing(_ animated: Bool) {
-        super.viewIsAppearing(animated)
-        LaunchLog.shared.append(7, flags: animated ? 1 : 0)
-    }
-
-    override func viewWillLayoutSubviews() {
-        super.viewWillLayoutSubviews()
-        LaunchLog.shared.append(8)
-    }
-
-    override func viewDidLayoutSubviews() {
-        super.viewDidLayoutSubviews()
-        LaunchLog.shared.append(9)
-    }
-
-    override func viewDidAppear(_ animated: Bool) {
-        super.viewDidAppear(animated)
-        LaunchLog.shared.append(10, flags: animated ? 1 : 0)
-    }
-}
-
-@main
-final class LaunchDelegate: UIResponder, UIApplicationDelegate {
-    var window: UIWindow?
-
-    override init() {
-        super.init()
-        LaunchLog.shared.append(1, flags: UIApplication.shared.delegate == nil ? 0 : 1)
-        NotificationCenter.default.addObserver(
-            self, selector: #selector(finished(_:)),
-            name: UIApplication.didFinishLaunchingNotification, object: nil)
-        NotificationCenter.default.addObserver(
-            self, selector: #selector(active(_:)),
-            name: UIApplication.didBecomeActiveNotification, object: nil)
-    }
-
-    private func flags(_ app: UIApplication, _ options: [UIApplication.LaunchOptionsKey: Any]?) -> Int {
-        let optionStatus = options == nil ? 0 : (options!.isEmpty ? 1 : 2)
-        return optionStatus + (app === UIApplication.shared ? 4 : 0)
-            + (app.delegate === self ? 8 : 0)
-    }
-
-    func application(_ app: UIApplication, willFinishLaunchingWithOptions options: [UIApplication.LaunchOptionsKey: Any]?) -> Bool {
-        LaunchLog.shared.append(2, flags: flags(app, options))
-        return true
-    }
-
-    func application(_ app: UIApplication, didFinishLaunchingWithOptions options: [UIApplication.LaunchOptionsKey: Any]?) -> Bool {
-        LaunchLog.shared.append(3, flags: flags(app, options))
-        let controller = LaunchController()
-        let window = UIWindow(frame: UIScreen.main.bounds)
-        self.window = window
-        window.rootViewController = controller
-        window.makeKeyAndVisible()
-        let flags = (window.isHidden ? 1 : 0) + (window.isKeyWindow ? 2 : 0)
-            + (controller.isViewLoaded ? 4 : 0)
-            + (controller.viewIfLoaded?.window === window ? 8 : 0)
-        LaunchLog.shared.append(11, flags: flags)
-        return true
-    }
-
-    @objc private func finished(_ note: Notification) {
-        let flags = (note.userInfo == nil ? 0 : 1)
-            + ((note.object as? UIApplication) === UIApplication.shared ? 2 : 0)
-        LaunchLog.shared.append(12, flags: flags)
-    }
-
-    func applicationDidBecomeActive(_ application: UIApplication) {
-        let flags = (application === UIApplication.shared ? 1 : 0)
-            + (application.delegate === self ? 2 : 0)
-        LaunchLog.shared.append(13, flags: flags)
-    }
-
-    @objc private func active(_ note: Notification) {
-        LaunchLog.shared.append(14)
-    }
-}
-```
-
-Run this source once with the `@main` attribute. For a second app-tree request, remove that
-attribute and append the following top-level entry point to the otherwise identical source:
-
-```swift
-UIApplicationMain(CommandLine.argc, CommandLine.unsafeArgv, nil,
-                  NSStringFromClass(LaunchDelegate.self))
-```
-
-Decode the rows of both returned trees in their recorded order. Events 1, 2 and 3 give delegate
-initialization and launch options (flags 0, 1 and 2 for nil, empty and nonempty, plus 4 for shared
-application identity and 8 for delegate identity in the two launch methods). Events 4 through 10
-give loading, appearance and layout. Event 11 records the immediate result of making the window
-key and visible. Events 12 through 14 give the launch notification, activation callback and
-activation notification. The marker width records application state throughout. Run both sources
-in fresh app containers and retain the two request IDs, source hashes and decoded logs as
-public oracle evidence in this memo. The app-tree capture starts once the first key window exists,
-so the presence of events 10, 12, 13 and 14 must be verified before treating a log as complete.
-If capture precedes any of those events, the capture facility needs a completion condition for
-this experiment before Q8 can be settled. The ordinary area-probe request cannot perform either
-standalone launch.
-
-## Target standalone observations
-
-The two target entry points were run using the marker source above with a Linux-only capture
-at the end of `LaunchLog.append`. Once events 10, 12, 13 and 14 were present, capture checked
-that the marker container was in a window and its children's frames matched the recorded
-frames, printed the decoded rows, and exited. Each process was bounded to ten seconds.
-Both runs exited successfully and printed the same rows (event, application state raw value,
-flags), in this order:
-
-| Event | State | Flags |
-|---:|---:|---:|
-| 1 | 1 | 0 |
-| 2 | 1 | 12 |
-| 3 | 1 | 12 |
-| 4 | 1 | 0 |
-| 5 | 1 | 0 |
-| 6 | 1 | 0 |
-| 11 | 1 | 14 |
-| 12 | 1 | 2 |
-| 7 | 1 | 0 |
-| 8 | 1 | 0 |
-| 9 | 1 | 0 |
-| 10 | 1 | 0 |
-| 13 | 0 | 3 |
-| 14 | 0 | 0 |
-
-These are target results only. The flow still needs to capture and decode both standalone
-oracle logs before deciding whether the ordering, state and flags match.
-
-## Outstanding oracle comparison
-
-The flow needs two separate app-tree requests for the standalone observations above. Materialize
-the first Swift block in "Probe coverage" as `launch-at-main.swift` and the same block with
-`@main` removed and the top-level entry point appended as `launch-direct.swift`. From the item
-worktree the flow requests each source using the existing app-tree interface:
-
-```sh
-harness/oracle-request --kind app-tree --app-source launch-at-main.swift
-harness/oracle-request --kind app-tree --app-source launch-direct.swift
-```
-
-For each successful result, locate the marker container in the root controller view by its
-frame (10, 20, 100, 100). Its direct children's frames are in container coordinates. Read
-them in increasing y order, requiring y to start at zero and increase by two. Decode each
-frame [x, y, width, height] into the row (x, width minus one, height minus one).
-Compare the full ordered list independently to the target table. The required observations are:
-
-- Q4: flags modulo four in rows 2 and 3, distinguishing nil, empty and nonempty launch options.
-- Q5: delegate installation in row 1, shared and delegate identity in rows 2, 3 and 13.
-- Q8: order of rows 1 through 14, including any repeated layout events, and application
-  state at every event.
-- Q9: the four window and controller flags in row 11, with the position of that row
-  relative to the appearance callbacks.
-
-Retain both request IDs and source hashes with their decoded lists and record each comparison
-against the target. The existing ordinary area goldens cannot settle this task because their
-host has already launched. These requests must complete through the flow, since the probe
-author does not request the oracle. A successful app-tree result that lacks the appearance or
-activation events is incomplete evidence for the launch sequence.
+The unit test `UIKitAppLaunchTests.testBothApplicationEntryPoints` starts an app by each of the two entry points and
+checks the documented order on the target. It imposes no order between activation and appearance. Such a test shows
+what the target does; it is no evidence about the oracle.

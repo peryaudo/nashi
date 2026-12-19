@@ -37,12 +37,24 @@ cannot be observed yet.
 - The default argument `= nil` the pages show for the launch options of the delegate's two launch methods, which a requirement written in Swift
   cannot have.
 
-## Evidence that is not a probe
+## Not verified against the oracle: a standalone launch
 
-The ordinary probes run in an already launched host. Standalone target tests run both entry
-points and the memo records the decoded target marker logs. Its "Outstanding oracle comparison"
-section now specifies the two app-tree requests for Q4, Q5, Q8 and Q9. The request IDs and
-complete decoded oracle logs are still needed to compare launch behavior.
+The probes run in a host app that has already launched, so none of them sees a launch, by `UIApplicationMain` or by the
+`@main` delegate. The following have no oracle record and must not be reported as matching:
+
+- The launch options passed to the `will` and the `did` method. The pages name nil only for an app with scenes, so the
+  target is to pass an empty dictionary for a direct launch.
+- The creation of the application and the delegate by the entry point, whether `UIApplication.shared.delegate` is set
+  in the delegate's `init()`, and the identity of the application object passed to the delegate's methods.
+- The interleaving of the delegate's callbacks, the two notifications, the controller's loading, appearance and
+  layout callbacks, and the activation, with `applicationState` at each. The documentation orders the delegate's callbacks and
+  notifications among themselves, and the appearance callbacks among themselves, but not the two against each other.
+- The state of the window and its controller inside the `did` method, directly after `makeKeyAndVisible()`: `isHidden`,
+  `isKeyWindow`, and whether the view is loaded and attached.
+
+"Standalone launch" in the memo says which points the documentation settles and which are the target's choice. The
+unit tests of both entry points check the target against the documentation only. This area asks for no probe or oracle
+request for these points; the backlog items `harness/oracle-app-launch-log` and `UIKit/AppLaunchStandalone` take them up.
 
 ## Public probe gaps
 
@@ -53,5 +65,4 @@ The repaired public geometry, scale and delegate probes pass on the target. The 
 AppLaunch conformance run reports 94 of 95 passing, with only the reflected-class gap above.
 
 The public application identity probe installs a delegate locally and restores the prior value.
-This checks the delegate property in both probe hosts. Initial creation and installation of the
-delegate by either app entry point still require the two standalone app-tree requests in the memo.
+This checks the delegate property in both probe hosts, not the installation of a delegate by an entry point.
