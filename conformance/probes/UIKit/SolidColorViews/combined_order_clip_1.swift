@@ -14,7 +14,7 @@ func probe_UIKit_SolidColorViews_combined_order_clip_1(_ r: Recorder) {
     v2.backgroundColor = .blue
     v1.addSubview(v2)
     v1.layer.masksToBounds = true
-    let v3 = UIView(frame: CGRect(x: 18, y: 32, width: 58, height: 46))
+    let v3 = UIView(frame: CGRect(x: 48, y: 25, width: 30, height: 24))
     v3.backgroundColor = .green
     root.addSubview(v3)
     root.sendSubviewToBack(v1)
@@ -22,11 +22,11 @@ func probe_UIKit_SolidColorViews_combined_order_clip_1(_ r: Recorder) {
     let size = CGSize(width: 120, height: 100)
     r.snapshot("tree", root, size: size)
     r.samples("rgba", root, size: size, points: [
-        CGPoint(x: 23.5, y: 43.5),
-        CGPoint(x: 23.5, y: 71.5),
-        CGPoint(x: 45.5, y: 51.5),
-        CGPoint(x: 71.5, y: 37.5),
-        CGPoint(x: 83.5, y: 31.5),
-        CGPoint(x: 103.5, y: 83.5),
+        CGPoint(x: 23.5, y: 53.5),
+        CGPoint(x: 35.5, y: 53.5),
+        CGPoint(x: 55.5, y: 53.5),
+        CGPoint(x: 55.5, y: 42.5),
+        CGPoint(x: 84.5, y: 54.5),
+        CGPoint(x: 110.5, y: 83.5),
     ])
 }

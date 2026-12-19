@@ -14,14 +14,18 @@ func probe_UIKit_SolidColorViews_combined_hidden_clip_2(_ r: Recorder) {
     v2.backgroundColor = .blue
     v1.addSubview(v2)
     v1.clipsToBounds = true
-    v1.isHidden = true
+    let v3 = UIView(frame: CGRect(x: 10, y: -12, width: 26, height: 30))
+    v3.backgroundColor = .green
+    v1.addSubview(v3)
+    v3.isHidden = true
     r.record("clip_1", [v1.clipsToBounds, v1.layer.masksToBounds])
     let size = CGSize(width: 120, height: 100)
     r.snapshot("tree", root, size: size)
     r.samples("rgba", root, size: size, points: [
-        CGPoint(x: 23.5, y: 43.5),
-        CGPoint(x: 45.5, y: 51.5),
-        CGPoint(x: 77.5, y: 37.5),
-        CGPoint(x: 103.5, y: 83.5),
+        CGPoint(x: 23.5, y: 53.5),
+        CGPoint(x: 35.5, y: 53.5),
+        CGPoint(x: 68.5, y: 65.5),
+        CGPoint(x: 105.5, y: 85.5),
+        CGPoint(x: 48.5, y: 30.5),
     ])
 }

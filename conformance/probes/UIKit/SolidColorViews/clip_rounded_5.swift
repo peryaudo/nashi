@@ -22,5 +22,9 @@ func probe_UIKit_SolidColorViews_clip_rounded_5(_ r: Recorder) {
         CGPoint(x: 45.5, y: 39.5),
         CGPoint(x: 69.5, y: 63.5),
         CGPoint(x: 95.5, y: 75.5),
+        CGPoint(x: 27.5, y: 21.5),
+        CGPoint(x: 27.5, y: 58.5),
+        CGPoint(x: 64.5, y: 21.5),
+        CGPoint(x: 64.5, y: 58.5),
     ])
 }

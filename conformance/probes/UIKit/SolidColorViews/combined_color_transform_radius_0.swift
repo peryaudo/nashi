@@ -26,5 +26,7 @@ func probe_UIKit_SolidColorViews_combined_color_transform_radius_0(_ r: Recorder
         CGPoint(x: 79.5, y: 39.5),
         CGPoint(x: 79.5, y: 65.5),
         CGPoint(x: 95.5, y: 43.5),
+        CGPoint(x: 43.5, y: 35.5),
+        CGPoint(x: 100.5, y: 80.5),
     ])
 }

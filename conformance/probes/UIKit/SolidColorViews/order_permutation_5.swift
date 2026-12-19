@@ -14,7 +14,7 @@ func probe_UIKit_SolidColorViews_order_permutation_5(_ r: Recorder) {
     v2.backgroundColor = .blue
     root.addSubview(v2)
     let v3 = UIView(frame: CGRect(x: 8, y: 12, width: 58, height: 55))
-    v3.backgroundColor = .red
+    v3.backgroundColor = .magenta
     root.addSubview(v3)
     let size = CGSize(width: 120, height: 100)
     r.snapshot("tree", root, size: size)

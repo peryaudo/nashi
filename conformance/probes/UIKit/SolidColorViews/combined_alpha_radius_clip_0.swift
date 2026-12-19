@@ -29,5 +29,8 @@ func probe_UIKit_SolidColorViews_combined_alpha_radius_clip_0(_ r: Recorder) {
         CGPoint(x: 81.5, y: 37.5),
         CGPoint(x: 97.5, y: 25.5),
         CGPoint(x: 103.5, y: 83.5),
+        CGPoint(x: 31.5, y: 26.5),
+        CGPoint(x: 88.5, y: 71.5),
+        CGPoint(x: 88.5, y: 26.5),
     ])
 }

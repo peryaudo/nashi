@@ -6,7 +6,7 @@ and as colors at points away from edges (PROMPT.md §7.6 step 2, a baseline area
 `Sources/`). "Documented behavior" holds own-words summaries of the cited pages. "Unspecified"
 marks what the pages do not say. Only statements that cite a golden are oracle answers.
 
-State of this memo (2026-12-18): no probe of this area has run on the oracle.
+State of this memo (2026-12-18): the first public golden set exists. The repairs and expanded large-radius grid probes await a fresh oracle run.
 
 ## Sources
 
@@ -159,6 +159,18 @@ shorter side; it is used as given, each corner cut by its own circle; or it is i
 | 36×60 | 30 | the same | (3.5, 12.5): the same |
 | 40×40 | 30, 100 | the same | (10.5, 4.5): the same |
 
+The first oracle goldens already rule out the three simple answers as a complete rule.
+For 60×36 at radius 60, `radius_background_11` recorded the corner points (1.5, 1.5)
+and (3.5, 3.5) as filled but (12.5, 3.5) as empty. At 40×40, radius 100
+(`radius_background_14`) recorded every sampled interior point as filled, whereas radius 30
+(`radius_background_13`) recorded the corner and (10.5, 4.5) as empty. The new public
+probes pair background and clipping on square (40×40), wide (60×36), and tall (36×60)
+views, at radii 21, 24, 30, 36, 40, 48, 60, 80, 100, 120 and 160. They record a sparse
+interior grid with points near the candidate circular contours omitted. Determine the new
+contours from the oracle answers before stating a rule, and check sample clearance against
+any additional contours those answers reveal. The grid is sampled at five-point intervals,
+with separate center and exterior controls.
+
 ## How every probe records
 
 1. Make a root `UIView(frame:)` at (0, 0) with its final size, 120×100 unless the case needs
@@ -183,9 +195,10 @@ shorter side; it is used as given, each corner cut by its own circle; or it is i
 
 ## Probe plan
 
-332 public probe sources: the 330 listed below, plus an opaque mid-component color
-for U6 and a rotated clipping view with a nonzero bounds origin for U16. The counts
-are source counts; oracle build and runtime results are pending. Sample points are fixed
+398 public probe sources: the 330 listed below, plus an opaque mid-component color
+for U6, a rotated clipping view with a nonzero bounds origin for U16, and 66 paired
+large-radius grid probes for U11 and U13. The counts
+are source counts; oracle build and runtime results for the revised probes are pending. Sample points are fixed
 pixel centers chosen from the interiors of regions separated by the rectangular, rounded,
 and transformed outlines, including possible untransformed placements.
 
@@ -310,7 +323,10 @@ Three probes per row. With a transform, the three are a translation, an unequal 
 | hidden, clip | 3 | | |
 
 Put the features on one view in some probes of a row and on parent and child in others. With a clip,
-always include a child that reaches outside.
+always include a child that reaches outside. For hidden plus clip, a visible child crosses
+the clip boundary and another child is hidden in a distinct position. For the sibling
+permutations, use a contrasting palette independent of the simple overlap series. For the
+all-around clip, set clipping before adding the child and compare with the later-set case.
 
 ## Not probed
 

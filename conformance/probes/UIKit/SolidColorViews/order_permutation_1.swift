@@ -8,7 +8,7 @@ func probe_UIKit_SolidColorViews_order_permutation_1(_ r: Recorder) {
     root.backgroundColor = .white
     root.tintColor = .black
     let v1 = UIView(frame: CGRect(x: 8, y: 12, width: 58, height: 55))
-    v1.backgroundColor = .red
+    v1.backgroundColor = .magenta
     root.addSubview(v1)
     let v2 = UIView(frame: CGRect(x: 34, y: 26, width: 58, height: 55))
     v2.backgroundColor = .green

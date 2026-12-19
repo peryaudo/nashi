@@ -21,5 +21,7 @@ func probe_UIKit_SolidColorViews_radius_nested_2(_ r: Recorder) {
         CGPoint(x: 11.5, y: 19.5),
         CGPoint(x: 47.5, y: 45.5),
         CGPoint(x: 109.5, y: 11.5),
+        CGPoint(x: 9.5, y: 8.5),
+        CGPoint(x: 17.5, y: 15.5),
     ])
 }

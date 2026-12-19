@@ -13,7 +13,7 @@ func probe_UIKit_SolidColorViews_order_overlap_3(_ r: Recorder) {
     let v2 = UIView(frame: CGRect(x: 21, y: 19, width: 58, height: 55))
     v2.backgroundColor = .blue
     root.addSubview(v2)
-    let v3 = UIView(frame: CGRect(x: 34, y: 26, width: 58, height: 55))
+    let v3 = UIView(frame: CGRect(x: 39, y: 4, width: 52, height: 48))
     v3.backgroundColor = .green
     root.addSubview(v3)
     let size = CGSize(width: 120, height: 100)
@@ -23,6 +23,8 @@ func probe_UIKit_SolidColorViews_order_overlap_3(_ r: Recorder) {
         CGPoint(x: 27.5, y: 25.5),
         CGPoint(x: 49.5, y: 41.5),
         CGPoint(x: 69.5, y: 21.5),
+        CGPoint(x: 45.5, y: 7.5),
+        CGPoint(x: 45.5, y: 60.5),
         CGPoint(x: 71.5, y: 67.5),
         CGPoint(x: 85.5, y: 33.5),
         CGPoint(x: 103.5, y: 15.5),

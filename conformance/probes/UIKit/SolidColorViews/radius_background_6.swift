@@ -16,5 +16,9 @@ func probe_UIKit_SolidColorViews_radius_background_6(_ r: Recorder) {
     r.samples("rgba", root, size: size, points: [
         CGPoint(x: 43.5, y: 37.5),
         CGPoint(x: 97.5, y: 75.5),
+        CGPoint(x: 27.5, y: 21.5),
+        CGPoint(x: 27.5, y: 54.5),
+        CGPoint(x: 84.5, y: 21.5),
+        CGPoint(x: 84.5, y: 54.5),
     ])
 }

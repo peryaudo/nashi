@@ -15,7 +15,7 @@ func probe_UIKit_SolidColorViews_combined_order_transform_clip_1(_ r: Recorder) 
     v1.addSubview(v2)
     v1.layer.masksToBounds = true
     v1.transform = CGAffineTransform.identity.scaledBy(x: 1.5, y: 0.75)
-    let v3 = UIView(frame: CGRect(x: 18, y: 32, width: 58, height: 46))
+    let v3 = UIView(frame: CGRect(x: 48, y: 25, width: 30, height: 24))
     v3.backgroundColor = .green
     root.addSubview(v3)
     root.sendSubviewToBack(v1)
@@ -23,15 +23,13 @@ func probe_UIKit_SolidColorViews_combined_order_transform_clip_1(_ r: Recorder) 
     let size = CGSize(width: 120, height: 100)
     r.snapshot("tree", root, size: size)
     r.samples("rgba", root, size: size, points: [
-        CGPoint(x: 5.5, y: 45.5),
-        CGPoint(x: 23.5, y: 73.5),
-        CGPoint(x: 25.5, y: 45.5),
-        CGPoint(x: 33.5, y: 27.5),
-        CGPoint(x: 33.5, y: 69.5),
-        CGPoint(x: 41.5, y: 51.5),
-        CGPoint(x: 69.5, y: 35.5),
-        CGPoint(x: 83.5, y: 39.5),
-        CGPoint(x: 95.5, y: 37.5),
-        CGPoint(x: 103.5, y: 83.5),
+        CGPoint(x: 9.5, y: 45.5),
+        CGPoint(x: 20.5, y: 45.5),
+        CGPoint(x: 33.5, y: 54.5),
+        CGPoint(x: 53.5, y: 54.5),
+        CGPoint(x: 55.5, y: 40.5),
+        CGPoint(x: 85.5, y: 55.5),
+        CGPoint(x: 98.5, y: 60.5),
+        CGPoint(x: 110.5, y: 83.5),
     ])
 }
