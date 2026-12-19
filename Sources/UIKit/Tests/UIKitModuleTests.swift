@@ -51,7 +51,6 @@ struct SymbolGraph: Decodable {
         }
 
         var names: Names
-        var pathComponents: [String]
     }
 
     var module: Module
