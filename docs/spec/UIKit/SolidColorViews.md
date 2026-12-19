@@ -6,10 +6,11 @@ and as colors at points away from edges (PROMPT.md §7.6 step 2, a baseline area
 `Sources/`). "Documented behavior" holds own-words summaries of the cited pages. "Unspecified"
 marks what the pages do not say. Only statements that cite a golden are oracle answers.
 
-State of this memo (2026-12-18): all 398 public probes have oracle goldens. The Linux baseline
+State of this memo (2026-12-19): the previous 398 public probes have oracle goldens. The Linux baseline
 reported 0/398 PASS (398 FAIL). The oversized-radius revisions received oracle goldens at
 `245120c6e7` and the subsequent sample-removal revision at `978679b8da`.
 The target conformance run on 2026-12-19 reported 398/398 public probes passing.
+The new nonfinite-radius probes await oracle observation (U21).
 
 ## Sources
 
@@ -183,6 +184,7 @@ follow the answers.
 | U18 | Does the root's own corner radius leave the bitmap's corner empty? | Cut corner `[0, 0, 0, 0]` or the root's color. |
 | U19 | Does a stack of many translucent layers stay within the tolerance of the exact product? | 4 to 8 full overlaps, compared with the working model. |
 | U20 | Which frame does the snapshot hold for a transformed view (D11 leaves it undefined)? | Compare with the bounding rectangle rule of the [CALayer memo](../QuartzCore/CALayer.md#frame-reading). |
+| U21 (pending) | How do NaN and both signed infinities in `cornerRadius` affect background rendering and child clipping (D13–D14)? | For each input, `radius_nonfinite_*_background` and `radius_nonfinite_*_clip` independently record the stored radius, tree and sampled coverage, or expose process termination. The center, near-corner and side-interior points distinguish rectangular, rounded and absent coverage. The exterior point is inside the overflowing child, and the distant point is a root-color control. |
 
 **Large radii.** Points are in the view's own coordinates. The original candidate answers were
 limiting the radius to half the shorter side, cutting each corner independently by its own circle,
@@ -293,10 +295,10 @@ colors. The true exterior contour and the distance to it from those positions re
 
 ## Probe plan
 
-398 public probe sources: the 330 listed below, plus an opaque mid-component color
+404 public probe sources: the 330 listed below, plus an opaque mid-component color
 for U6, a rotated clipping view with a nonzero bounds origin for U16, and 66 paired
-large-radius grid probes for U11 and U13. The counts
-are source counts and all 398 have oracle goldens. The latest oversized-radius grids have binary
+large-radius grid probes for U11 and U13, and six nonfinite-radius probes for U21.
+The original 398 have oracle goldens. The latest oversized-radius grids have binary
 coverage at all retained points. Sample points are fixed pixel centers chosen to distinguish
 the interiors of regions separated by the rectangular, rounded, and transformed outlines,
 including possible untransformed placements. The clearance limits of oversized exterior contours
@@ -305,7 +307,8 @@ are described above.
 The holdout samples nesting, sibling ordering, alpha and hiding, translucent colors,
 transforms, corner radii, clipping and the pair/triple interactions from the same public
 case families, using a different canvas, root color and positions. The source set is under
-`conformance/holdout/`. A public probe found impossible is replaced in the same family,
+`conformance/holdout/`. It also samples nonfinite-radius background and clipped-child coverage
+with different geometry and root color. A public probe found impossible is replaced in the same family,
 so that the area keeps 300 or more.
 
 ### N. Nesting (30)
@@ -430,8 +433,10 @@ all-around clip, set clipping before adding the child and compare with the later
 
 ## Not probed
 
-- `cornerRadius` or a transform with NaN or infinity. A probe assigning each to a child of an opaque
-  root would settle it; the calls may end the process. Nonfinite radii remain unsupported in rendering.
+- A transform with NaN or infinity. A probe assigning each to a child of an opaque
+  root would settle it; the calls may end the process. Nonfinite radius rendering is now U21.
+  The [CALayer memo](../QuartzCore/CALayer.md) records model getters preserving all three nonfinite
+  radius inputs. How they render remains pending oracle observation.
   Nonfinite layer opacity is covered by [LayerRender](../QuartzCore/LayerRender.md) U3; UIView alpha
   assignments with nonfinite values have no separate observation here.
 - `isOpaque` set by hand with a translucent color (D17): the same tree with both values.
