@@ -445,6 +445,28 @@ rasterization and edge quantization.
   path afterward and opaque interior pixels. A singular CTM applied after
   path construction does not suppress the existing device-space path fill.
 
+Unspecified, awaiting the oracle:
+
+- `path_construction_singular_ctm` first scales a fresh context by (0, 1).
+  It constructs a rectangle, ellipse and prebuilt immutable path in separate
+  current paths, recording `isPathEmpty` for each. It also records emptiness
+  after a move and after a subsequent line. This distinguishes rejecting a
+  shape from retaining a collapsed path or individual points.
+- `clip_singular_ctm` compares clipping after adding a rectangle as a path
+  and clipping directly to the same rectangle under a singular CTM.
+  It records emptiness, clip bounds and their null flags before and after
+  clipping, and samples a full finite-rectangle fill and a fill of
+  `CGRect.infinite`. The latter tests whether the infinite-rectangle case
+  paints through a clip even with a singular CTM. Bounds are recorded again
+  after restoring the graphics state, with full-fill samples as a control.
+  The documented CTM property is read-only [ctm]. Each public CTM-changing
+  operation multiplies the current transform, which cannot increase the rank
+  of a singular matrix [Qaff]. Restoring a saved invertible CTM also restores
+  its clip [gs]. Thus a full fill with an invertible CTM while retaining the
+  clip established under a singular CTM cannot be arranged by these public
+  operations. The bounds and fills under the singular CTM test the clip
+  without restoring it, and the restored-state fill checks the control.
+
 ### Additional public oracle answers
 
 - `gray_bitmap_format` records bits per component and pixel, explicit and automatic stride,
