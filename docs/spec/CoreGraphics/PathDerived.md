@@ -199,7 +199,9 @@ Dashed copy
 - U22. Zeros: [0, 20] (pieces of length zero, kept as a move and a line, or dropped), [20, 0] (one line, or
   five abutting pieces), [0, 0] (own probe, through `harness/limited` on Linux).
 - U23. [20, -10], [-20, 10], [NaN, 10], [.infinity, 10], [20, .infinity]; phase NaN and infinite (own
-  probe each).
+  probe each). The infinite phase on the U17 line with lengths [30, 10] timed out after 10 seconds
+  on the oracle (request 001797674198473-198aa5d9); that probe was discarded. No result is known
+  for that input. The finite phases of U18 remain as controls.
 - U24. Corners and closing. (0, 0), (100, 0), (100, 100) with [30, 10]: the piece 80–110 has both lines
   with the corner between. `A` with [60, 30]: the last piece, 360–400, ends where the first begins; five
   subpaths, or four with the two joined through the corner (0, 0)? Is a close element ever present?
