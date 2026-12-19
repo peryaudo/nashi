@@ -373,28 +373,44 @@ dictionaries, layouts and sample values.
   an update to an ordinary source. PNG remains complete with count 1,
   and the call returns.
 
-## Unspecified: remaining inputs to confirm with probes
+## Unspecified: new probes awaiting oracle observations
 
-- U15. PNG tRNS for grayscale and RGB without a palette: whole properties
-  and samples.
-- U20. APNG delay denominator zero: per-frame and container delay values.
-- U23. Cache, float and subsample options: the whole property dictionaries
-  at creation and copy time, including whether subsampling alters dimensions.
-- U26. Compare last-first and sequential requests on the same animation
-  bytes, sampling the same patches and recording the layout of each frame.
-- U34. Confirm the Exif thumbnail is recognized (for example by recording
-  the thumbnail metadata, or using independently encoded Exif thumbnail data);
-  compare its pixels and size against the main image under the four make
-  settings and limits smaller and larger than the embedded size.
-- U35. Non-numeric, NaN and infinite maximum size, and extreme aspect ratios
-  whose scaled short side is below one, with dimensions or nil recorded.
-- U36. PNG unequal pHYs with transform true/false, and orientation transform
-  absent on a rotated JPEG, recording dimensions and quadrants.
-- U41. Incremental replacement with a different format before and after
-  finalization, recording type, count, both statuses, properties and image.
-- U45. Incremental creation with correct/wrong/unknown/empty or numeric hint,
-  and empty/unknown-key options, before and after feeding data, with type,
-  count, both statuses, properties and image presence recorded.
+- U15. `properties_png_{gray,rgb}_trns` and `decode_png_{gray,rgb}_trns`
+  use nonpalette transparent color keys matching two quadrants. They record
+  whole image properties, layout and both provider and drawn samples.
+- U20. `properties_png_sequence_zero_denominator` sets both frame delay
+  denominators to zero, with distinct nonzero numerators. The whole frame
+  and container dictionaries retain the delay values.
+- U23. The `properties_png_cache_*`, `properties_png_rgb16_float_*` and
+  `properties_{png,jpeg}_odd_subsample_*` probes record complete container
+  and frame dictionaries with nil options, options at source creation, and
+  options at property copy time. The subsample inputs are 47 × 31.
+- U26. `frame_order_*` uses identical bytes in independent sequential and
+  last-first sources, capturing all three indexed layouts, provider and drawn
+  samples at the same patch locations. The inputs cover GIF and APNG previous
+  and background disposal, WebP background disposal, and both blend modes.
+- U34. `properties_jpeg_exif_thumbnail` records the whole dictionaries and
+  thumbnail metadata key explicitly. The new fixture has complete IFD0,
+  Exif IFD and IFD1 directories, a red 320 × 240 primary and a blue 160 × 120
+  compressed thumbnail. The installed Linux libexif independently extracted
+  the exact thumbnail JPEG bytes. `thumbnail_jpeg_exif_without_primary_scan`
+  omits the primary entropy scan and checks the primary and thumbnail on
+  independent sources. Recognition by ImageIO still awaits an oracle result.
+  The `thumbnail_jpeg_exif_*` selection probes cover all four make settings
+  without a size limit and at maxima 80 and 240.
+- U35. The string, NaN, positive and negative infinity `thumbnail_limit_*`
+  inputs record image dimensions or nil without recording the nonfinite inputs.
+  The aspect variants use 96 × 2 and 2 × 96 PNGs with limits 1, 8 and 24.
+- U36. `thumbnail_png_phys_{70,71}_{true,false}` uses unequal pHYs densities
+  with and without physical units. `thumbnail_orientation_*_omitted` omits
+  the transform on JPEG orientations 2–8. Both record dimensions and samples.
+- U41. `incremental_replace_format_{before,after}_final` replaces full PNG
+  bytes by full JPEG bytes, then finalizes the replacement, recording type,
+  count, statuses, properties and image presence at each step.
+- U45. `incremental_options_*` records the same observations before feeding
+  bytes, at a six-byte PNG prefix, at full data and at finalization. Options
+  include nil, empty, correct/wrong/unknown/empty/numeric hints, and an unknown
+  key.
 
 ## Not probed
 
@@ -426,8 +442,8 @@ APNG and WebP patches distinguish source and over blending. Odd JPEG and PNG dim
 exercise subsampling rounding at factors 2, 4 and 8. Progressive JPEG and two-frame GIF
 prefix probes cover every length, fresh and growing. The partial PNG cuts include complete
 scanlines (all even rows for Adam7), and the JPEG cut is inside the entropy scan after
-received bands. The committed goldens record these additions. The remaining incremental
-permutations are listed under Unspecified.
+received bands. The committed goldens record these additions. The new coverage listed under
+Unspecified awaits oracle observations.
 
 ## Target implementation
 
