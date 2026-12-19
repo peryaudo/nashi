@@ -618,7 +618,7 @@ Left open under PROMPT.md §4.4 (a process item is queued only when a judge is w
 - 2026-12-13 `Foundation/UUID` (spec): `UUID.random(using:)` (iOS 26.4) is not declared by the SDK of the iOS 26.2 oracle, so neither its signature nor its behavior is observed; its compile probe `compile_random_using_guarded` names it on Darwin only when built by Swift 6.3 or later (Xcode 26.4), so the golden of Xcode 26.3 attests nothing about the signature; only an oracle pinned to the iOS 26.4 SDK or later can (`docs/spec/Foundation/UUID.md`, "Not probed").
 - 2026-12-13 `Foundation/KVO` (spec): the observer overrides of the collections (`NSArray.addObserver(_:toObjectsAt:forKeyPath:options:context:)` and its removal and plain-observer members, and the corresponding members of `NSOrderedSet` and `NSSet`) are not in `api-docs` or declared; they belong to the collection areas. The methods `willChange(_:valuesAt:forKey:)`/`didChange(_:valuesAt:forKey:)` cannot be overridden while `IndexSet` has no Objective-C bridge.
 - 2026-12-18 `Foundation/DateComponentsFormatter`: `make conform
-  FILTER=Foundation/DateComponentsFormatter` reported 867/867 public probes
+  FILTER=Foundation/DateComponentsFormatter` reported 871/871 public probes
   passing and all 10 regression cases passing. Apple locale resources supply the list patterns, decimal patterns,
   default numbering systems, regional grouping symbols and short plural unit
   labels. Brief uses the locale/unit spacing rule in the
@@ -627,7 +627,9 @@ Left open under PROMPT.md §4.4 (a process item is queued only when a judge is w
   `names_brief_spacing_inherited_locales` probe for `es_AU` and `en_Latn_US`.
   The spell-out script fallback in the memo resolves the 21 previously
   failing inventory shards (`lists_locale_inventory_spellOut_01` through
-  `_07` and `_15` through `_28`). No public failures remain.
+  `_07` and `_15` through `_28`). The four additional script fallback probes
+  for zero, compound amounts and numbering-system overrides also pass.
+  No public failures remain.
 - 2026-12-14 `Foundation/URLProtocol`: `canonical_accept_language_fresh_ja_pair`, `canonical_accept_language_fresh_ja_single`, `canonical_accept_language_ja_single`, `canonical_accept_language_long`, `canonical_accept_language_short_ja` and `canonical_accept_language_switch_fr_to_ja` fail on the target. Their goldens depend on probe order in the oracle's shared process (ADR-0227). The target computes the header from the effective preferred languages at each call. See U3 of [the memo](spec/Foundation/URLProtocol.md).
 
 - 2026-12-14 `Foundation/AttributedString` (spec): the nine Markdown initializers of `AttributedString` and the initializers and properties of `AttributedString.MarkdownParsingOptions` are declared with `nashiUnimplemented` bodies; the vendored swift-foundation has no Markdown parser and leaves the presentation-intent, source-position and list-delimiter attributes it would produce out of its build (`docs/spec/Foundation/AttributedString.md`, "Markdown").

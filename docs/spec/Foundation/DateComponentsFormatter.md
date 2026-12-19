@@ -275,6 +275,28 @@ The decimal cases correspond to explicit root parents in Apple's ICU
 parent in that data. The Urdu and Punjabi script-name variants distinguish
 spell-out behavior even where the general locale data aliases them.
 
+The four `spellOut_script_fallback_*_hours` goldens extend the observed
+amounts to zero, 21 and 1234 in the listed locales and regional variants.
+The `english_hours` shard records English words for `ur_Arab`, `hi_Latn`
+and `pa_Aran_PK`, independent of the sampled numbering-system overrides.
+Base Urdu, its `ur_Aran` variants and Gurmukhi Punjabi retain the lunar-day
+words (empty number text for zero); base Hindi retains Hindi number words.
+The `adlam_hours` shard records Fulah words for the Latin-script controls
+and decimal digits for the Adlam variants. The latter use U+2E41 grouping
+for Adlam and Latin digits and U+066C for Arabic digits. The `arabic_hours`
+and `cyrillic_hours` shards likewise retain the base-language words in
+their controls and record decimal digits in the script fallback locales.
+For 1234 with Latin digits, Malay Arabic script uses a comma except in
+Brunei, where it uses a period; Punjabi Arabic script uses a comma, and
+Azerbaijani and Bosnian Cyrillic use a period. The sampled Arabic and
+extended Arabic digit overrides use U+066C grouping. The decimal cases
+retain the locale's numeric formatting, including the numbering-system
+override, whereas the word cases retain their selected spell-out rules.
+In particular `cyrillic_hours` records Azerbaijani words with Arabic
+numbering without the literal decimal-pattern prefix present in Apple's
+`locales/az.txt`. Insert the spelled number into the unit pattern itself,
+using the numeric amount to choose the plural category.
+
 Positional formatting uses the narrow ICU units list for calendar labels and
 appends any clock with a space. Clock fields use Apple's ICU duration patterns,
 with the toolchain's ICU as fallback. The `lists_locale_inventory_positional_*` goldens
@@ -736,14 +758,6 @@ fields, with the trailing positional fields still padded to two digits.
 - Spell-out counts outside the inventories for the locales with lunar day rules.
   A Bengali formatter spelling zero, 16, 31 and 100 would distinguish ICU's
   behavior outside the recorded counts, including beyond the lunar month.
-- The spell-out inventories establish script fallback for counts 1–3.
-  Four additional public probes (`spellOut_script_fallback_english_hours`,
-  `spellOut_script_fallback_adlam_hours`, `spellOut_script_fallback_arabic_hours`
-  and `spellOut_script_fallback_cyrillic_hours`) await oracle observations of
-  0, 21 and 1234 hours. They compare all recorded affected script/region
-  variants with base-language or other-script controls and explicit
-  numbering-system overrides. The full strings distinguish words, digit
-  selection and grouping, including the zero amount.
 - Moving archive bytes written on one platform to the other: a probe runs on one side and
   cannot read what the other side produced. U35 instead decodes, on both, an archive written
   by the probe with the keys and value types U30 recorded; its calendar entry is left out.

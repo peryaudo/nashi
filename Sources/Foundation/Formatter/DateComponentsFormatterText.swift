@@ -73,11 +73,11 @@ internal struct DurationText {
             text = parts.joined(separator: " ")
         } else {
             let width = style == .positional ? .abbreviated : style
-            var parts = amounts.compactMap { unitText($0, style: width) }
-            guard parts.count == amounts.count else { return nil }
-            if style == .spellOut {
-                spellOutNumbers(in: &parts, amounts: amounts)
+            let words = style == .spellOut ? spelledNumbers(amounts) : nil
+            let parts = amounts.enumerated().compactMap { index, amount in
+                unitText(amount, style: width, spelledNumber: words?[index])
             }
+            guard parts.count == amounts.count else { return nil }
             guard let joined = join(parts, style: width) else { return nil }
             text = joined
         }
@@ -145,7 +145,7 @@ internal struct DurationText {
         localeInteger(value, clockWidth: minimumDigits)
     }
 
-    private func spellOutNumbers(in parts: inout [String], amounts: [DurationAmount]) {
+    private func spelledNumbers(_ amounts: [DurationAmount]) -> [String?]? {
         // The spell-out locale has its own script fallback, independent of
         // the locale used for unit labels and decimal symbols.
         let languageScript = localeBase.split(whereSeparator: { $0 == "_" || $0 == "-" })
@@ -153,7 +153,7 @@ internal struct DurationText {
         let ruleLocale: String
         switch languageScript {
         case "az_Cyrl", "bs_Cyrl", "ff_Adlm", "ms_Arab", "pa_Arab":
-            return
+            return nil
         case "hi_Latn", "pa_Aran", "ur_Arab":
             ruleLocale = "en"
         default:
@@ -165,18 +165,16 @@ internal struct DurationText {
         guard let formatter = pattern.withUnsafeBufferPointer({
             swift_unum_open(rules == nil ? UNUM_SPELLOUT : UNUM_PATTERN_RULEBASED,
                             $0.baseAddress, Int32($0.count), ruleLocale, nil, &status)
-        }) else { return }
+        }) else { return nil }
         defer { swift_unum_close(formatter) }
-        guard status.rawValue <= 0 else { return }
-        for index in parts.indices {
-            if let range = decimalRange(in: parts[index]),
-               let words = read({ swift_unum_formatInt64(formatter, Int64(amounts[index].value), $0, $1, nil, &$2) }) {
-                parts[index].replaceSubrange(range, with: words)
-            }
+        guard status.rawValue <= 0 else { return nil }
+        return amounts.map { amount in
+            read { swift_unum_formatInt64(formatter, Int64(amount.value), $0, $1, nil, &$2) }
         }
     }
 
-    private func unitText(_ amount: DurationAmount, style: DateComponentsFormatter.UnitsStyle) -> String? {
+    private func unitText(_ amount: DurationAmount, style: DateComponentsFormatter.UnitsStyle,
+                          spelledNumber: String? = nil) -> String? {
         let width: AppleICULocaleData.Width
         switch style {
         case .full, .spellOut: width = .long
@@ -195,7 +193,7 @@ internal struct DurationText {
             if let pattern = pattern(plural) ?? pattern("other") {
                 let adjusted = style == .brief && compactsBriefLabel(amount.unit)
                     ? pattern.replacingOccurrences(of: " ", with: "") : pattern
-                return adjusted.replacingOccurrences(of: "{0}", with: digits)
+                return adjusted.replacingOccurrences(of: "{0}", with: spelledNumber ?? digits)
             }
             let icuWidth: String
             switch width {
@@ -204,7 +202,10 @@ internal struct DurationText {
             case .narrow: icuWidth = "narrow"
             }
             let skeleton = "precision-integer measure-unit/duration-\(unit) unit-width-\(icuWidth)"
-            guard let text = formatInteger(amount.value, skeleton: skeleton) else { return nil }
+            guard var text = formatInteger(amount.value, skeleton: skeleton) else { return nil }
+            if let spelledNumber, let range = decimalRange(in: text) {
+                text.replaceSubrange(range, with: spelledNumber)
+            }
             return style == .brief && compactsBriefLabel(amount.unit) ? removingLabelSpaces(from: text) : text
         }
 
