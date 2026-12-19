@@ -840,7 +840,7 @@ def build(out, swiftc, timeout, third_party, official, foundation_sources, earli
     raster_libraries = [flag for package in raster_packages
                         for flag in pkg_config_flags("--libs", package, timeout)]
     codec_packages = ["libjpeg", "libwebpdemux", "libwebp"]
-    # Some distributions ship gif_lib.h and libgif but no pkg-config file.
+    # Some distributions ship the GIF header and library but no pkg-config file.
     try:
         gif = subprocess.run(["pkg-config", "--exists", "libgif"], timeout=timeout)
     except (OSError, subprocess.TimeoutExpired) as error:
