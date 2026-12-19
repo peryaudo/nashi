@@ -88,13 +88,15 @@ open class CALayer: NSObject, NSSecureCoding {
         set {
             let next = newValue ?? []
             for child in next { validateInsertion(child) }
-            for child in children where child.parent === self { child.parent = nil }
+            let previous = children
+            for child in previous where child.parent === self { child.parent = nil }
             children = []
             for child in next {
-                if child.parent !== self { child.removeFromSuperlayer() }
+                if child.parent !== self { child.detachFromParent() }
                 child.parent = self
             }
             children = next
+            withExtendedLifetime(previous) {}
         }
     }
     private func validateInsertion(_ layer: CALayer) {
@@ -109,7 +111,7 @@ open class CALayer: NSObject, NSSecureCoding {
         validateInsertion(layer)
         var destination = min(index, children.count)
         if layer.parent === self, let old = self.index(of: layer), old < destination { destination -= 1 }
-        layer.removeFromSuperlayer()
+        layer.detachFromParent()
         children.insert(layer, at: destination)
         layer.parent = self
     }
@@ -121,7 +123,9 @@ open class CALayer: NSObject, NSSecureCoding {
     open func insertSublayer(_ layer: CALayer, below sibling: CALayer?) {
         insert(layer, at: sibling.map { index(of: $0) ?? children.count } ?? 0)
     }
-    open func removeFromSuperlayer() {
+    open func removeFromSuperlayer() { detachFromParent() }
+
+    private func detachFromParent() {
         if let parent, let index = parent.index(of: self) { parent.children.remove(at: index) }
         parent = nil
     }
@@ -129,7 +133,7 @@ open class CALayer: NSObject, NSSecureCoding {
         precondition(index(of: oldLayer) != nil, "Old layer must be a child")
         guard oldLayer !== newLayer else { return }
         validateInsertion(newLayer)
-        newLayer.removeFromSuperlayer()
+        newLayer.detachFromParent()
         let index = index(of: oldLayer)!
         children[index] = newLayer
         oldLayer.parent = nil
