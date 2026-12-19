@@ -623,4 +623,41 @@ The target output of `linear_gray_to_generic_gray` confirms the independent calc
   Additional holdout coverage uses different large input magnitudes and varies another
   RGB channel.
 
-The oracle answers to U37 and U38 are pending.
+U37: All transformed components in the three mixed probes stay in the linear segment.
+The observed output divided by 16 exposes the signed matrix accumulation. Using the six
+positive coefficients from U36, the green product rounded to Float, and fused additions of
+the red and blue terms, the 48 recorded inputs constrain the negative coefficients as follows:
+
+| term | value |
+|---|---|
+| red row, blue column | -0.0021534201223403215 |
+| green row, red column | -0.020008111372590065 |
+| green row, blue column | -0.034222252666950226 |
+
+The red-row term is the midpoint of the eleven consecutive Float values from
+-0.00215342128649354 through -0.0021534189581871033 that match all 48 mixed observations
+with this accumulation. The two green-row terms are constrained to the stated values with
+this accumulation. The same calculation matches all three rows of the 48 observations.
+The source uses these measured coefficients rather than the earlier estimated negative terms.
+
+U38: Both `linear_decode_extended_srgb_saturation` and
+`linear_decode_extended_gray_saturation` record identical decoded values for the varied
+channel. At 1.13e16 the decoded value is 2.961976166565598e38; at 1.19e16 it is
+3.3535889311929044e38. At 1.2e16 and the remaining larger sampled magnitudes, including
+infinity, the magnitude is Float.greatestFiniteMagnitude. There is an intervening NaN region:
+all three Float neighbors of 1.197252e16 produce NaN for either sign. The rounded Float
+product of log2 of the scaled input and gamma 2.4 is exactly 128 at all six inputs, and
+above 128 for the larger magnitudes. The separate decoding implementation therefore uses
+Float logarithm and exponential, returning NaN at that representational overflow boundary
+and the largest finite Float above it. This distinguishes the separate linear decode from the
+lower saturation point of gray-to-encoded-RGB conversion. The magnitude at the sampled
+1.1348349420568576e16 input and its neighbors is finite, about 2.9924886179251394e38.
+The exact exponential rounding remains open. For example, a Float logarithm and correctly
+rounded exponential predicts 1.3937815113479225e19 for input 1e8, where the oracle records
+1.3937816212990853e19.
+
+The public judge reported 228/327 PASS. All three mixed low-matrix probes pass,
+with all previously passing probes still passing. Both saturation probes still fail the
+finite-bit comparison, though every component classification matches. Each has eight finite
+component bit discrepancies, all one Float step below the oracle in magnitude. The other
+remaining failures are unchanged and are listed in `docs/known-gaps.md`.

@@ -67,6 +67,28 @@ public final class CGColor: @unchecked Sendable, Hashable {
         return copysign(result, value)
     }
 
+    // A separated conversion to a linear space has an observable Float power
+    // overflow boundary, before the encoded destination's transfer function.
+    private static func decodedLinearSpace(_ value: Double) -> Double {
+        let magnitude = abs(Float(value))
+        let result: Float
+        if magnitude <= 0.04045 {
+            result = magnitude * (1 / Float(12.92))
+        } else {
+            let base = Float(0.055 / 1.055).addingProduct(Float(1 / 1.055), magnitude)
+            let exponent = log2f(base) * 2.4
+            let overflowBoundary = Float(Float.greatestFiniteMagnitude.exponent + 1)
+            if exponent > overflowBoundary {
+                result = Float.greatestFiniteMagnitude
+            } else if exponent == overflowBoundary {
+                result = .nan
+            } else {
+                result = exp2f(exponent)
+            }
+        }
+        return Double(copysignf(result, Float(value)))
+    }
+
     private static func encoded(_ value: Double) -> Double {
         let magnitude = abs(value)
         let result = magnitude <= 0.0031308 ? 12.92 * magnitude : 1.055 * pow(magnitude, 1 / 2.4) - 0.055
@@ -103,13 +125,13 @@ public final class CGColor: @unchecked Sendable, Hashable {
 
     private static func toGenericRGB(_ rgb: [Double]) -> [Double] {
         let (r, g, b) = (Float(rgb[0]), Float(rgb[1]), Float(rgb[2]))
-        // The inverse-curve primary ramps determine the positive coefficients in
-        // the linear segment. The remaining terms follow from the inverse matrix.
+        // The primary and low mixed linear ramps determine the inverse coefficients
+        // and constrain the Float accumulation (spec memo U36–U37).
         let red = (0.02729376219213009 * g).addingProduct(0.9748595952987671, r)
-        let green = (1.0542303323745728 * g).addingProduct(-0.02000814, r)
+        let green = (1.0542303323745728 * g).addingProduct(-0.020008111372590065, r)
         let blue = (0.001555427210405469 * g).addingProduct(0.001683750539086759, r)
-        return [Double(red.addingProduct(-0.0021533575, b)),
-                Double(green.addingProduct(-0.03422227, b)),
+        return [Double(red.addingProduct(-0.0021534201223403215, b)),
+                Double(green.addingProduct(-0.034222252666950226, b)),
                 Double(blue.addingProduct(0.9967608451843262, b))]
     }
 
@@ -148,6 +170,8 @@ public final class CGColor: @unchecked Sendable, Hashable {
             channels = input.map { Double(Float($0)) }
         } else if sourceGeneric {
             channels = input.map(Self.genericLinear)
+        } else if destination.linear {
+            channels = input.map(Self.decodedLinearSpace)
         } else {
             channels = input.map { Self.linear($0, gray: sourceGray) }
         }

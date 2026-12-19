@@ -919,9 +919,9 @@ Probes that need the types to be imported from C. They stay unchanged and failin
 | `reflect_CFString` | `__C.CFStringRef` | `Swift.String` |
 | `space_equality_srgb`, `space_equality_extended_srgb`, `space_equality_gamma_gray`, `space_equality_extended_gray` | `identical` true: two spaces made from one name are one object | `identical` false; equality and hash agree. The initializer of a Swift class cannot return an existing object |
 
-The public judge after the inverse-curve correction reported 225/322 PASS (97 FAIL). Besides
-the nine permitted C-import failures above, these 88 conversion probes remain failing and
-block the item goal:
+The public judge after the mixed-matrix and linear-decoding correction reported 228/327 PASS
+(99 FAIL). Besides the nine permitted C-import failures above, these 90 conversion probes
+remain failing and block the item goal:
 
 - `conversion_ramp_device_gray_to_extended_gray`, `conversion_ramp_device_gray_to_extended_srgb`,
   `conversion_ramp_device_rgb_to_extended_gray`, `conversion_ramp_device_rgb_to_extended_srgb`,
@@ -975,5 +975,9 @@ block the item goal:
   `linear_rgb_to_generic_rgb_neutral`, `linear_rgb_to_generic_rgb_red` still differ in
   exact component bits. The target now uses measured positive inverse matrix coefficients
   and a Float logarithm and exponential for the inverse generic power. For the 55 gray-to-gray
-  inputs, 45 agree exactly and the other ten differ by one Float step. The negative inverse
-  matrix terms cannot be measured from clipped primary outputs.
+  inputs, 45 agree exactly and the other ten differ by one Float step. The negative inverse matrix terms are now constrained by the mixed inputs, which pass.
+
+- `linear_decode_extended_gray_saturation` and `linear_decode_extended_srgb_saturation`
+  agree on all classifications, including the six NaNs at the overflow boundary and the
+  signed finite saturation of larger values and infinities. Eight finite components in
+  each probe (four magnitudes and their negatives) remain one Float step below the oracle.
