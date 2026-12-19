@@ -327,3 +327,36 @@ from the oracle's three channels, so the generic profile matrix remains open.
 The five rendering intents give the same results at each tested alpha in
 `convert_intents_srgb`, `convert_intents_extended_srgb`,
 `convert_intents_device_rgb` and `convert_intents_gamma_gray`.
+
+### Additional conversion measurements awaiting oracle
+
+The conversion precision, generic RGB profile and luminance findings prompted
+three groups of public probes. Each probe records the exact hexadecimal Double
+bits of the stored source and returned destination components, including alpha,
+plus the destination's decimal component values. A nil result is recorded as
+nil. The probes use bounded, deterministic sweeps and the default rendering
+intent with nil options.
+
+- `conversion_ramp_*` samples the twelve ordered conversions among sRGB,
+  extended sRGB, gamma 2.2 gray and extended gray. Each sweep covers 33 evenly
+  spaced levels between zero and one, the Float values immediately on either
+  side of 0.0031308, 0.04045 and one (two steps in each direction), and extended
+  inputs below zero and above one where the source admits them. The RGB to RGB
+  pair also varies green, blue and all three channels together. Device RGB and
+  device gray have additional sweeps to both extended spaces.
+- `generic_rgb_*_ramp` varies each primary separately and all three channels
+  together across 33 levels and neighboring Float values at the same three
+  anchors. `generic_rgb_mixed_conversion` samples independent unequal channels
+  and channel permutations. All these conversions originate with the generic
+  RGB convenience initializer and target sRGB.
+- `gray_luminance_*` samples unequal RGB mixtures and permutations, and
+  independently perturbs every channel one Float step above and below neutral
+  at five intensities. Both standard and extended RGB are converted to each
+  gray space. Extended RGB additionally supplies mixtures of negative, positive
+  and above-one channels, as well as all-negative colors.
+
+The holdout exercises the ramp and mixed-color measurements with other inputs,
+including generic RGB mixtures and extended negative-channel gray conversion.
+These additions address the unresolved rounding, profile and luminance questions
+above. Their goldens are pending, so they do not yet establish any candidate
+transfer function, matrix or arithmetic precision.

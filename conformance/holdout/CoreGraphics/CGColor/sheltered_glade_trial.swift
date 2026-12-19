@@ -1,0 +1,24 @@
+// SPDX-License-Identifier: Apache-2.0
+import CoreGraphics
+import Foundation
+import ProbeKit
+
+func probe_CoreGraphics_CGColor_sheltered_glade_trial(_ r: Recorder) {
+    let source = CGColorSpace(name: CGColorSpace.extendedGray)!
+    let destination = CGColorSpace(name: CGColorSpace.genericGrayGamma2_2)!
+    var values = (0...24).map { CGFloat($0) / 24 }
+    let anchors: [Float] = [0.003, 0.041, 0.9999999]
+    for anchor in anchors {
+        values += [CGFloat(anchor.nextDown.nextDown), CGFloat(anchor.nextDown),
+                   CGFloat(anchor), CGFloat(anchor.nextUp), CGFloat(anchor.nextUp.nextUp)]
+    }
+    values += [-1.25, -1, -0.5, -0.125, -0.04045, -0.0031308, 1.125, 1.5]
+    for (index, value) in values.enumerated() {
+        let key = String(index)
+        let original = CGColor(colorSpace: source, components: [value, 0.37])!
+        let converted = original.converted(to: destination, intent: .defaultIntent, options: nil)
+        r.record(key + ".inputBits", original.components?.map { String(Double($0).bitPattern, radix: 16) })
+        r.record(key + ".outputBits", converted?.components?.map { String(Double($0).bitPattern, radix: 16) })
+        r.record(key + ".output", converted?.components?.map { Double($0) })
+    }
+}
