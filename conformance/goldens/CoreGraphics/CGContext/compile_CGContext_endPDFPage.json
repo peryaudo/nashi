@@ -1,0 +1,13 @@
+{
+  "probe": "CoreGraphics/CGContext/compile_CGContext_endPDFPage",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1398091f0ea29506335ddc2f4e9ae40e7ab0165f1e048e8aacc9261670791ffe"
+}

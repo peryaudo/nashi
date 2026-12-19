@@ -1,0 +1,13 @@
+{
+  "probe": "CoreGraphics/CGContext/compile_CGContext_typeID",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b1d85b5331217785f04ce0e7e149890fa902c0360152d66f54ec509ebe7c5edb"
+}

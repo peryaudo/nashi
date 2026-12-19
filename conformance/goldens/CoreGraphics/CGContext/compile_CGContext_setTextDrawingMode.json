@@ -1,0 +1,13 @@
+{
+  "probe": "CoreGraphics/CGContext/compile_CGContext_setTextDrawingMode",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3fdc432459300d22d8595a5ea9359a2884cede8687cb580977fba06c9203c69a"
+}

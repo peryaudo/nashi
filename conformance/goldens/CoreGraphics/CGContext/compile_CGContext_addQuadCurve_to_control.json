@@ -1,0 +1,13 @@
+{
+  "probe": "CoreGraphics/CGContext/compile_CGContext_addQuadCurve_to_control",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3bb58559d511c65f3f54042708f5a8feab15e21fbf779301168ddfd6affef116"
+}

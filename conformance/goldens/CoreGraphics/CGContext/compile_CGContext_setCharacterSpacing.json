@@ -1,0 +1,13 @@
+{
+  "probe": "CoreGraphics/CGContext/compile_CGContext_setCharacterSpacing",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "36a2fba609bbd024e9845ddc2006b7ac50581ebcad77ee6b1a0022f4054108a5"
+}

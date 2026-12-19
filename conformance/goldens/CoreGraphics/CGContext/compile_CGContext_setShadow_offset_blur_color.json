@@ -1,0 +1,13 @@
+{
+  "probe": "CoreGraphics/CGContext/compile_CGContext_setShadow_offset_blur_color",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f4dbb115c35fcd635bd5ba83613cfc2face9369fcaf6dd7aef93342b19622e77"
+}

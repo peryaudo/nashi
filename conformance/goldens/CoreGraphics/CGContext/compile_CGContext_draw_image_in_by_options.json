@@ -1,0 +1,13 @@
+{
+  "probe": "CoreGraphics/CGContext/compile_CGContext_draw_image_in_by_options",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a6fd345a47833f88c1b80b0e30f914cf2a03377c9ee377fac53dd8e89064cb2a"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "CoreGraphics/CGContext/compile_CGContext_AuxiliaryInfo_maximumBitDepth",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "69dcdc0b2b99de98ce82f0dc527c0dd9de28623d266f6b9a6960a224a06e6383"
+}

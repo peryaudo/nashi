@@ -1,0 +1,13 @@
+{
+  "probe": "CoreGraphics/CGContext/compile_CGContext_setEDRTargetHeadroom",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "663fa1f0fd6821a3ad0679c593fb75cf7ab95caebdbe1d5d69dbbe3dfcc8481a"
+}

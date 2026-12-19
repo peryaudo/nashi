@@ -1,0 +1,13 @@
+{
+  "probe": "CoreGraphics/CGContext/compile_type_CGBitmapContextReleaseDataCallback",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a75659ca3024dd86546b4dd6c8e12e4182c177d21c6abfe9c38c54c137e63955"
+}

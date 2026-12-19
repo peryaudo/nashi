@@ -1,0 +1,13 @@
+{
+  "probe": "CoreGraphics/CGContext/compile_CGContext_boundingBoxOfPath",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6fd208bfa6b6734c3e3f9646633ec40f04a8c5e385c93cb70e3d7bfddab961d0"
+}

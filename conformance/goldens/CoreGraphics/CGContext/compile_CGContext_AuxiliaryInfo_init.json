@@ -1,0 +1,13 @@
+{
+  "probe": "CoreGraphics/CGContext/compile_CGContext_AuxiliaryInfo_init",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c0fa11dcad53bb88de336982dfc630a50b6cf5db8f29d416ba1ee95ce7c5f72f"
+}

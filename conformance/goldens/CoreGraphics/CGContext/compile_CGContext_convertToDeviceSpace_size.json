@@ -1,0 +1,13 @@
+{
+  "probe": "CoreGraphics/CGContext/compile_CGContext_convertToDeviceSpace_size",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "170a432e1314f836189e4a411736dbe65d09c0fccfb9111ef6aff75464e776a0"
+}

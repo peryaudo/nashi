@@ -1,0 +1,13 @@
+{
+  "probe": "CoreGraphics/CGContext/compile_CGContext_setAllowsFontSubpixelPositioning",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f7d4dff8ba71541ab328930b864edcbb9fb6efdcca82c4f263156150c0cd217e"
+}

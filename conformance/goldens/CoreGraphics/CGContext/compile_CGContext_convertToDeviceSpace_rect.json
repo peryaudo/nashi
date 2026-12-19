@@ -1,0 +1,13 @@
+{
+  "probe": "CoreGraphics/CGContext/compile_CGContext_convertToDeviceSpace_rect",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "79cf52b1b1200b0c1c3d1f55fb5893bb1aed930b67cc5b2d4a751743e454c5df"
+}

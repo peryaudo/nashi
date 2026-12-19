@@ -1,0 +1,13 @@
+{
+  "probe": "CoreGraphics/CGContext/compile_CGContext_currentPointOfPath",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "abe60979d25eecf2b4530c3d8f3b732ddfe0f63506d5dec1e3bcf07b8d6b2151"
+}

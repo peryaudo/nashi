@@ -1,0 +1,13 @@
+{
+  "probe": "CoreGraphics/CGContext/compile_CGContext_addArc_center_radius_startAngle_endAngle_clockwise",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "de0d5b410d6e9c42559d70286eb475c94e60fc26d0d9c1a19e2b08e3c37cb865"
+}

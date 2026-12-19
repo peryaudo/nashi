@@ -1,0 +1,13 @@
+{
+  "probe": "CoreGraphics/CGContext/compile_CGContext_addDocumentMetadata",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "08f8fb430f1c0ef7c99a5e26bf4ce0efac4522e7f684075c58b410d02a965c93"
+}

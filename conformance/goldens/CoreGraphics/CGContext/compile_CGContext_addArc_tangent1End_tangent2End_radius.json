@@ -1,0 +1,13 @@
+{
+  "probe": "CoreGraphics/CGContext/compile_CGContext_addArc_tangent1End_tangent2End_radius",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3490efec98b04f036e9fbc3936f9f92daeaf4d3493ad8d92dbb5d0d4044bf786"
+}

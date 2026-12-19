@@ -1,0 +1,13 @@
+{
+  "probe": "CoreGraphics/CGContext/compile_CGContext_setShouldSmoothFonts",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4ac94cd34615859ba500460e67ce5a0bcf5f14fa4a859a3bf6cb2078b82b8584"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "CoreGraphics/CGContext/compile_CGContext_replacePathWithStrokedPath",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f5a63100c1971b2e1a09393b82ab508f4fdd6241ee6641b7f44e5a9fcb92a4d6"
+}

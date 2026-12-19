@@ -1,0 +1,13 @@
+{
+  "probe": "CoreGraphics/CGContext/compile_CGContext_init_url_mediaBox",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9ecdf3ae706adff291ee7e4c97ca04629dd8cd052eb209c8ca52bbf0521da19e"
+}

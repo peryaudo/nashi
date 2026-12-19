@@ -1,0 +1,13 @@
+{
+  "probe": "CoreGraphics/CGContext/compile_CGContext_setAllowsFontSubpixelQuantization",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "dc6c8cb95469bcbc7eb627ded0f5bdbd174d6420f3f27277c95bd1475ef703c2"
+}
