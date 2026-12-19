@@ -85,13 +85,20 @@ public func CATransform3DMakeScale(_ sx: CGFloat, _ sy: CGFloat, _ sz: CGFloat) 
 }
 
 public func CATransform3DMakeRotation(_ angle: CGFloat, _ x: CGFloat, _ y: CGFloat, _ z: CGFloat) -> CATransform3D {
-    let length = (x * x + y * y + z * z).squareRoot()
-    guard length >= CGFloat.leastNormalMagnitude.squareRoot() || length.isNaN else { return CATransform3DIdentity }
-    let reciprocal = 1 / length
+    let squaredLength = x * x + y * y + z * z
+    if squaredLength < CGFloat.ulpOfOne { return CATransform3DIdentity }
+    let reciprocal = 1 / squaredLength.squareRoot()
     let x = x * reciprocal, y = y * reciprocal, z = z * reciprocal
     var c = CGFloat(cos(Double(angle))), s = CGFloat(sin(Double(angle)))
-    if abs(c) == 1 { s = CGFloat(copysign(0, Double(angle))) }
-    if abs(s) == 1 { c = 0 }
+    let angularTolerance = CGFloat(Float.ulpOfOne)
+    if abs(s) < angularTolerance {
+        s = 0
+        c = c.sign == .minus ? -1 : 1
+    }
+    if abs(c) < angularTolerance {
+        c = 0
+        s = s.sign == .minus ? -1 : 1
+    }
     let k = 1 - c
     // Preserve the unaffected axis for rotations about a coordinate axis.
     if abs(x) == 1 && y == 0 && z == 0 {
@@ -104,9 +111,9 @@ public func CATransform3DMakeRotation(_ angle: CGFloat, _ x: CGFloat, _ y: CGFlo
         return CATransform3D(entries: [c, z * s, 0, 0, -z * s, c, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1])
     }
     return CATransform3D(entries: [
-        c + x * x * k, (z * s).addingProduct(x * k, y), (-y * s).addingProduct(x * k, z), 0,
-        (-z * s).addingProduct(x * k, y), c + y * y * k, (x * s).addingProduct(y * k, z), 0,
-        (y * s).addingProduct(x * k, z), (-x * s).addingProduct(y * k, z), c + z * z * k, 0,
+        (x * x).addingProduct(c, 1 - x * x), (z * s).addingProduct(x * k, y), (-y * s).addingProduct(x * k, z), 0,
+        (-z * s).addingProduct(x * k, y), (y * y).addingProduct(c, 1 - y * y), (x * s).addingProduct(y * k, z), 0,
+        (y * s).addingProduct(x * k, z), (-x * s).addingProduct(y * k, z), (z * z).addingProduct(c, 1 - z * z), 0,
         0, 0, 0, 1])
 }
 
@@ -131,7 +138,6 @@ public func CATransform3DScale(_ t: CATransform3D, _ sx: CGFloat, _ sy: CGFloat,
 
 public func CATransform3DRotate(_ t: CATransform3D, _ angle: CGFloat, _ x: CGFloat, _ y: CGFloat, _ z: CGFloat) -> CATransform3D {
     let rotation = CATransform3DMakeRotation(angle, x, y, z)
-    if CATransform3DIsIdentity(rotation) { return t }
     return CATransform3DConcat(rotation, t)
 }
 

@@ -248,19 +248,38 @@ The public goldens establish the expected values for these probes.
   `get_affine_nonaffine_fields` confirm direct copying of the six entries, including when the
   input is non-affine and has a nonunit homogeneous coordinate.
 
-## Additional probes awaiting oracle values
+## Additional oracle observations
 
-- `rotation_normalization_cutoff` records matrix bits of coordinate and mixed axes around the
-  squared-length normal/subnormal and overflow boundaries, and at intermediate lengths up to one.
-- `rotation_small_angle_cutoff` records matrix bits of coordinate and mixed axes at positive and
-  negative small angles around the point where cosine rounds to one. `rotation_cardinal_neighbors`
-  records the exact turns and the adjacent representable angles for coordinate and mixed axes.
-- `concat_nonfinite_affine` records the full matrix bits with infinity, negative infinity and NaN
-  in the linear or translation entry of either or both affine operands.
-- `rotate_nonfinite_zero_angle` records source and result matrix bits for nonfinite affine and
-  spatial inputs, signed zero angles, and zero, unit and mixed axes.
+- `rotation_normalization_cutoff` records identity for coordinate and mixed axes at every
+  tested length through 1e-10, including around the normal/subnormal squared-length boundary.
+  At 0.5 and near one the axis is normalized. At the squared-length overflow boundary the
+  finite side normalizes and the overflowing side produces cosine on all three spatial diagonal
+  entries. The mixed-axis result at the finite overflow neighbor also confirms reciprocal-length
+  multiplication.
+- `rotation_small_angle_cutoff` records identity through 1e-7 and rotation from 1e-6 through
+  1e-4, for either sign and for both coordinate and mixed axes. The suppressed sine is positive
+  zero even for negative angles. `rotation_cardinal_neighbors` records exact cardinal sine and
+  cosine bits for the tested quarter, half, three-quarter and full turns and their immediately
+  adjacent representable angles, for coordinate and mixed axes. The mixed-axis half-turn
+  diagonal bits are consistent with the fused form `v*v + c*(1-v*v)` (where `v` is the
+  corresponding normalized axis component), which also agrees with the other tested rotations.
+- `concat_nonfinite_affine` records NaNs from multiplication by fixed zero entries in affine
+  operands. The general four-product concatenation applies to affine matrices as well.
+- `rotate_nonfinite_zero_angle` records the result of identity concatenation for either signed
+  zero angle and all three tested axes, with propagation of nonfinite entries and loss of the
+  original negative zero. Even a rotation constructed as identity takes the concatenation path.
 
 ## Not probed
+
+- The exact normalization cutoff remains between the recorded squared lengths at 1e-10 and
+  0.5. The implementation uses the double-precision ULP at one (`CGFloat.ulpOfOne`) for the
+  squared-length comparison. Record full matrix bits at the square root of that value and its
+  immediate neighbors, and axes of length 1e-8, 1e-6, 1e-4 and 1e-2, including mixed axes.
+- The exact angular snapping cutoff remains between 1e-7 and 1e-6 radians near zero. The
+  implementation uses `Float.ulpOfOne` as the sine/cosine tolerance pending observations at
+  neighboring angles around that value. Record full matrix bits at both signs of `Float.ulpOfOne`
+  converted to CGFloat and its immediate neighbors, and offsets of those magnitudes around
+  quarter turns.
 
 - The arithmetic order of general inverses is not uniquely identified by the recorded matrices.
   Record inverses of dense matrices with widely differing magnitudes and cancellation in multiple
@@ -269,5 +288,5 @@ The public goldens establish the expected values for these probes.
 ## Target verification
 
 `make build` completed with zero errors and warnings. The target conformance judge
-reported 103/104 public probes passing, with `reflected_type` differing in its
+reported 108/109 public probes passing, with `reflected_type` differing in its
 importer-module qualification (see `docs/known-gaps/QuartzCore/CATransform3D.md`).
