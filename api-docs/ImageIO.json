@@ -2634,6 +2634,543 @@
       "url": "https://developer.apple.com/documentation/corefoundation/cftypeid",
       "area": "ImageIO/ImageSource",
       "compileProbe": "ImageIO/ImageSource/compile_typealias_CFTypeID"
+    },
+    {
+      "name": "CGImageDestination",
+      "kind": "class",
+      "declaration": "class CGImageDestination",
+      "availability": {
+        "iOS": "4.0",
+        "iPadOS": "4.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.8",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/imageio/cgimagedestination",
+      "area": "ImageIO/ImageDestination",
+      "compileProbe": "ImageIO/ImageDestination/compile_type_CGImageDestination"
+    },
+    {
+      "name": "CGImageDestination:Equatable",
+      "kind": "conformance",
+      "declaration": "extension CGImageDestination : Equatable",
+      "availability": {
+        "iOS": "4.0",
+        "iPadOS": "4.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.8",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/imageio/cgimagedestination",
+      "area": "ImageIO/ImageDestination",
+      "compileProbe": "ImageIO/ImageDestination/compile_conformances_CGImageDestination"
+    },
+    {
+      "name": "CGImageDestination:Hashable",
+      "kind": "conformance",
+      "declaration": "extension CGImageDestination : Hashable",
+      "availability": {
+        "iOS": "4.0",
+        "iPadOS": "4.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.8",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/imageio/cgimagedestination",
+      "area": "ImageIO/ImageDestination",
+      "compileProbe": "ImageIO/ImageDestination/compile_conformances_CGImageDestination"
+    },
+    {
+      "name": "CGImageDestination.==(_:_:)",
+      "kind": "operator",
+      "declaration": "static func == (lhs: CGImageDestination, rhs: CGImageDestination) -> Bool",
+      "requirementOf": "Equatable",
+      "availability": {
+        "iOS": "4.0",
+        "iPadOS": "4.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.8",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/equatable/==(_:_:)",
+      "area": "ImageIO/ImageDestination",
+      "compileProbe": "ImageIO/ImageDestination/compile_CGImageDestination_equal"
+    },
+    {
+      "name": "CGImageDestination.hash(into:)",
+      "kind": "method",
+      "declaration": "func hash(into hasher: inout Hasher)",
+      "requirementOf": "Hashable",
+      "availability": {
+        "iOS": "4.0",
+        "iPadOS": "4.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.8",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/hashable/hash(into:)",
+      "area": "ImageIO/ImageDestination",
+      "compileProbe": "ImageIO/ImageDestination/compile_CGImageDestination_hash"
+    },
+    {
+      "name": "CGImageDestination.hashValue",
+      "kind": "property",
+      "declaration": "var hashValue: Int { get }",
+      "requirementOf": "Hashable",
+      "availability": {
+        "iOS": "4.0",
+        "iPadOS": "4.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.8",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/hashable/hashvalue",
+      "area": "ImageIO/ImageDestination",
+      "compileProbe": "ImageIO/ImageDestination/compile_CGImageDestination_hashValue"
+    },
+    {
+      "name": "CGImageDestinationCreateWithData(_:_:_:_:)",
+      "kind": "function",
+      "declaration": "func CGImageDestinationCreateWithData(_ data: CFMutableData, _ type: CFString, _ count: Int, _ options: CFDictionary?) -> CGImageDestination?",
+      "availability": {
+        "iOS": "4.0",
+        "iPadOS": "4.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.4",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/imageio/cgimagedestinationcreatewithdata(_:_:_:_:)",
+      "area": "ImageIO/ImageDestination",
+      "compileProbe": "ImageIO/ImageDestination/compile_CGImageDestinationCreateWithData"
+    },
+    {
+      "name": "CGImageDestinationCreateWithURL(_:_:_:_:)",
+      "kind": "function",
+      "declaration": "func CGImageDestinationCreateWithURL(_ url: CFURL, _ type: CFString, _ count: Int, _ options: CFDictionary?) -> CGImageDestination?",
+      "availability": {
+        "iOS": "4.0",
+        "iPadOS": "4.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.4",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/imageio/cgimagedestinationcreatewithurl(_:_:_:_:)",
+      "area": "ImageIO/ImageDestination",
+      "compileProbe": "ImageIO/ImageDestination/compile_CGImageDestinationCreateWithURL"
+    },
+    {
+      "name": "CGImageDestinationAddImage(_:_:_:)",
+      "kind": "function",
+      "declaration": "func CGImageDestinationAddImage(_ idst: CGImageDestination, _ image: CGImage, _ properties: CFDictionary?)",
+      "availability": {
+        "iOS": "4.0",
+        "iPadOS": "4.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.4",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/imageio/cgimagedestinationaddimage(_:_:_:)",
+      "area": "ImageIO/ImageDestination",
+      "compileProbe": "ImageIO/ImageDestination/compile_CGImageDestinationAddImage"
+    },
+    {
+      "name": "CGImageDestinationAddImageFromSource(_:_:_:_:)",
+      "kind": "function",
+      "declaration": "func CGImageDestinationAddImageFromSource(_ idst: CGImageDestination, _ isrc: CGImageSource, _ index: Int, _ properties: CFDictionary?)",
+      "availability": {
+        "iOS": "4.0",
+        "iPadOS": "4.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.4",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/imageio/cgimagedestinationaddimagefromsource(_:_:_:_:)",
+      "area": "ImageIO/ImageDestination",
+      "compileProbe": "ImageIO/ImageDestination/compile_CGImageDestinationAddImageFromSource"
+    },
+    {
+      "name": "CGImageDestinationSetProperties(_:_:)",
+      "kind": "function",
+      "declaration": "func CGImageDestinationSetProperties(_ idst: CGImageDestination, _ properties: CFDictionary?)",
+      "availability": {
+        "iOS": "4.0",
+        "iPadOS": "4.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.4",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/imageio/cgimagedestinationsetproperties(_:_:)",
+      "area": "ImageIO/ImageDestination",
+      "compileProbe": "ImageIO/ImageDestination/compile_CGImageDestinationSetProperties"
+    },
+    {
+      "name": "CGImageDestinationFinalize(_:)",
+      "kind": "function",
+      "declaration": "func CGImageDestinationFinalize(_ idst: CGImageDestination) -> Bool",
+      "availability": {
+        "iOS": "4.0",
+        "iPadOS": "4.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.4",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/imageio/cgimagedestinationfinalize(_:)",
+      "area": "ImageIO/ImageDestination",
+      "compileProbe": "ImageIO/ImageDestination/compile_CGImageDestinationFinalize"
+    },
+    {
+      "name": "CGImageDestinationCopyTypeIdentifiers()",
+      "kind": "function",
+      "declaration": "func CGImageDestinationCopyTypeIdentifiers() -> CFArray",
+      "availability": {
+        "iOS": "4.0",
+        "iPadOS": "4.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.4",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/imageio/cgimagedestinationcopytypeidentifiers()",
+      "area": "ImageIO/ImageDestination",
+      "compileProbe": "ImageIO/ImageDestination/compile_CGImageDestinationCopyTypeIdentifiers"
+    },
+    {
+      "name": "CGImageDestinationGetTypeID()",
+      "kind": "function",
+      "declaration": "func CGImageDestinationGetTypeID() -> CFTypeID",
+      "availability": {
+        "iOS": "4.0",
+        "iPadOS": "4.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.4",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/imageio/cgimagedestinationgettypeid()",
+      "area": "ImageIO/ImageDestination",
+      "compileProbe": "ImageIO/ImageDestination/compile_CGImageDestinationGetTypeID"
+    },
+    {
+      "name": "kCGImageDestinationLossyCompressionQuality",
+      "kind": "property",
+      "declaration": "let kCGImageDestinationLossyCompressionQuality: CFString",
+      "availability": {
+        "iOS": "4.0",
+        "iPadOS": "4.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.4",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/imageio/kcgimagedestinationlossycompressionquality",
+      "area": "ImageIO/ImageDestination",
+      "compileProbe": "ImageIO/ImageDestination/compile_constant_kCGImageDestinationLossyCompressionQuality"
+    },
+    {
+      "name": "kCGImageDestinationBackgroundColor",
+      "kind": "property",
+      "declaration": "let kCGImageDestinationBackgroundColor: CFString",
+      "availability": {
+        "iOS": "4.0",
+        "iPadOS": "4.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.4",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/imageio/kcgimagedestinationbackgroundcolor",
+      "area": "ImageIO/ImageDestination",
+      "compileProbe": "ImageIO/ImageDestination/compile_constant_kCGImageDestinationBackgroundColor"
+    },
+    {
+      "name": "kCGImageDestinationDateTime",
+      "kind": "property",
+      "declaration": "let kCGImageDestinationDateTime: CFString",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.8",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/imageio/kcgimagedestinationdatetime",
+      "area": "ImageIO/ImageDestination",
+      "compileProbe": "ImageIO/ImageDestination/compile_constant_kCGImageDestinationDateTime"
+    },
+    {
+      "name": "kCGImageDestinationEmbedThumbnail",
+      "kind": "property",
+      "declaration": "let kCGImageDestinationEmbedThumbnail: CFString",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/imageio/kcgimagedestinationembedthumbnail",
+      "area": "ImageIO/ImageDestination",
+      "compileProbe": "ImageIO/ImageDestination/compile_constant_kCGImageDestinationEmbedThumbnail"
+    },
+    {
+      "name": "kCGImageDestinationImageMaxPixelSize",
+      "kind": "property",
+      "declaration": "let kCGImageDestinationImageMaxPixelSize: CFString",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/imageio/kcgimagedestinationimagemaxpixelsize",
+      "area": "ImageIO/ImageDestination",
+      "compileProbe": "ImageIO/ImageDestination/compile_constant_kCGImageDestinationImageMaxPixelSize"
+    },
+    {
+      "name": "kCGImageDestinationOptimizeColorForSharing",
+      "kind": "property",
+      "declaration": "let kCGImageDestinationOptimizeColorForSharing: CFString",
+      "availability": {
+        "iOS": "9.3",
+        "iPadOS": "9.3",
+        "macCatalyst": "13.1",
+        "macOS": "10.12",
+        "tvOS": "9.2",
+        "visionOS": "1.0",
+        "watchOS": "2.2"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/imageio/kcgimagedestinationoptimizecolorforsharing",
+      "area": "ImageIO/ImageDestination",
+      "compileProbe": "ImageIO/ImageDestination/compile_constant_kCGImageDestinationOptimizeColorForSharing"
+    },
+    {
+      "name": "kCGImageDestinationOrientation",
+      "kind": "property",
+      "declaration": "let kCGImageDestinationOrientation: CFString",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.8",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/imageio/kcgimagedestinationorientation",
+      "area": "ImageIO/ImageDestination",
+      "compileProbe": "ImageIO/ImageDestination/compile_constant_kCGImageDestinationOrientation"
+    },
+    {
+      "name": "kCGImagePropertyPNGCompressionFilter",
+      "kind": "property",
+      "declaration": "let kCGImagePropertyPNGCompressionFilter: CFString",
+      "availability": {
+        "iOS": "9.0",
+        "iPadOS": "9.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.11",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/imageio/kcgimagepropertypngcompressionfilter",
+      "area": "ImageIO/ImageDestination",
+      "compileProbe": "ImageIO/ImageDestination/compile_constant_kCGImagePropertyPNGCompressionFilter"
+    },
+    {
+      "name": "IMAGEIO_PNG_NO_FILTERS",
+      "kind": "property",
+      "declaration": "var IMAGEIO_PNG_NO_FILTERS: Int32 { get }",
+      "availability": {
+        "iOS": "4.0",
+        "iPadOS": "4.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.8",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/imageio/imageio_png_no_filters",
+      "area": "ImageIO/ImageDestination",
+      "compileProbe": "ImageIO/ImageDestination/compile_constant_IMAGEIO_PNG_NO_FILTERS"
+    },
+    {
+      "name": "IMAGEIO_PNG_FILTER_NONE",
+      "kind": "property",
+      "declaration": "var IMAGEIO_PNG_FILTER_NONE: Int32 { get }",
+      "availability": {
+        "iOS": "4.0",
+        "iPadOS": "4.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.8",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/imageio/imageio_png_filter_none",
+      "area": "ImageIO/ImageDestination",
+      "compileProbe": "ImageIO/ImageDestination/compile_constant_IMAGEIO_PNG_FILTER_NONE"
+    },
+    {
+      "name": "IMAGEIO_PNG_FILTER_SUB",
+      "kind": "property",
+      "declaration": "var IMAGEIO_PNG_FILTER_SUB: Int32 { get }",
+      "availability": {
+        "iOS": "4.0",
+        "iPadOS": "4.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.8",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/imageio/imageio_png_filter_sub",
+      "area": "ImageIO/ImageDestination",
+      "compileProbe": "ImageIO/ImageDestination/compile_constant_IMAGEIO_PNG_FILTER_SUB"
+    },
+    {
+      "name": "IMAGEIO_PNG_FILTER_UP",
+      "kind": "property",
+      "declaration": "var IMAGEIO_PNG_FILTER_UP: Int32 { get }",
+      "availability": {
+        "iOS": "4.0",
+        "iPadOS": "4.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.8",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/imageio/imageio_png_filter_up",
+      "area": "ImageIO/ImageDestination",
+      "compileProbe": "ImageIO/ImageDestination/compile_constant_IMAGEIO_PNG_FILTER_UP"
+    },
+    {
+      "name": "IMAGEIO_PNG_FILTER_AVG",
+      "kind": "property",
+      "declaration": "var IMAGEIO_PNG_FILTER_AVG: Int32 { get }",
+      "availability": {
+        "iOS": "4.0",
+        "iPadOS": "4.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.8",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/imageio/imageio_png_filter_avg",
+      "area": "ImageIO/ImageDestination",
+      "compileProbe": "ImageIO/ImageDestination/compile_constant_IMAGEIO_PNG_FILTER_AVG"
+    },
+    {
+      "name": "IMAGEIO_PNG_FILTER_PAETH",
+      "kind": "property",
+      "declaration": "var IMAGEIO_PNG_FILTER_PAETH: Int32 { get }",
+      "availability": {
+        "iOS": "4.0",
+        "iPadOS": "4.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.8",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/imageio/imageio_png_filter_paeth",
+      "area": "ImageIO/ImageDestination",
+      "compileProbe": "ImageIO/ImageDestination/compile_constant_IMAGEIO_PNG_FILTER_PAETH"
+    },
+    {
+      "name": "CFMutableData",
+      "kind": "class",
+      "declaration": "class CFMutableData",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/corefoundation/cfmutabledata",
+      "area": "ImageIO/ImageDestination",
+      "compileProbe": "ImageIO/ImageDestination/compile_type_CFMutableData"
+    },
+    {
+      "name": "CFMutableData:Equatable",
+      "kind": "conformance",
+      "declaration": "extension CFMutableData : Equatable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/corefoundation/cfmutabledata",
+      "area": "ImageIO/ImageDestination",
+      "compileProbe": "ImageIO/ImageDestination/compile_conformances_CFMutableData"
+    },
+    {
+      "name": "CFMutableData:Hashable",
+      "kind": "conformance",
+      "declaration": "extension CFMutableData : Hashable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/corefoundation/cfmutabledata",
+      "area": "ImageIO/ImageDestination",
+      "compileProbe": "ImageIO/ImageDestination/compile_conformances_CFMutableData"
     }
   ]
 }
