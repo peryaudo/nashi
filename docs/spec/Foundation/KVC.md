@@ -292,6 +292,11 @@ Probe names below are relative to `Foundation/KVC`.
   `NSRange(location: 1, length: 3)` returns a non-nil value that passes the NSValue
   test and fails the NSNumber test. For that same range, `g6_range_fields` records
   `objCType` as `{_NSRange=QQ}` and reads location 1 and length 3 from `rangeValue`.
+  The public probes `g6_point_bytes`, `g6_size_bytes` and `g6_rect_bytes` cover
+  getter boxing for CGPoint, CGSize and CGRect respectively. Each reads a property
+  with distinct, nonzero components through `value(forKey:)`, records the box's
+  literal `objCType` and copies its bytes with `getValue(_:size:)` to record every
+  component. The oracle will establish the encodings and component values.
 - G9. `g9_accessor_order` returns 1, 2, 3, 4 as each earlier method is removed from
   `getK`, `k`, `isK`, `_k`, confirming G1.
 - G10. With only `getK` available, `g10_get_prefix` returns 11 for `k`.
