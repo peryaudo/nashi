@@ -264,3 +264,23 @@ settle them. They stay open in the gaps file.
 - Intermediate views of the system between root view and window are counted, not named.
 - Keep "without injection" probes free of any injected tap, so they can be recorded and judged before the injection exists.
 - Do not work around the missing injection by calling `touchesBegan` and reporting it as a tap; Q10 is about forwarding only.
+
+## Probe coverage
+
+The compile probes cover the TouchEvents entries in api-docs, including a separate
+check of the state setter (Q2). Public value probes cover the enumeration domains,
+button masks, detached touch and event objects, recognizer defaults and property
+storage, hit-testing boundaries and traversal, responder links and direct touch
+forwarding, recognizer attachment and ownership, and action dispatch.
+
+Q12–Q18 still require the public tap-injection facility described above. The direct
+forwarding probes exercise Q10 only and provide no evidence about physical touch
+delivery. No oracle results have been recorded yet.
+
+## Holdout coverage
+
+The protected sources under `conformance/holdout/` sample point containment,
+overlap ordering, transforms of coordinate origins, protruding descendants,
+visibility and opacity eligibility, recognizer construction, required tap counts,
+attachment and replacement, and direct responder forwarding. Each has a public
+counterpart.
