@@ -3,8 +3,7 @@
 
 Spec memo for the drawing cycle of a `UIView` subclass that overrides `draw(_:)` (PROMPT.md §7.6
 step 2, a baseline area: nothing under `Sources/`). Statements under "Documented behavior" are
-own-words summaries of the cited pages. Every numbered question is "Unspecified: confirm with a
-probe". The oracle has not run for this area yet, so this memo holds no oracle answer of its own.
+own-words summaries of the cited pages. The oracle answers below cite the public goldens committed for this baseline.
 
 ## Sources
 
@@ -137,120 +136,196 @@ a point (x, y) of the content is shown at `bounds.origin + (ox + sx x, oy + sy y
 | `scaleAspectFill` | both max(W/w, H/h) | the same |
 | the nine places | 1, 1 | 0, (W - w)/2 or W - w; 0, (H - h)/2 or H - h |
 
-## Questions posed to the oracle
+## Oracle answers
 
-Unspecified: confirm with a probe, all of them. "Cycle" is a way to make drawing happen, see
-"How the probes record". "Log" is the list of calls of `draw(_:)`, each with its rectangle.
+The citations below are public probe IDs relative to `UIKit/DrawRect`; each refers to
+the corresponding JSON in `conformance/goldens/UIKit/DrawRect/`. A suffix pattern
+refers to all matching public goldens from this area. The compile goldens also
+confirm the declarations and conformances listed above.
 
-Values
-- Q1. The defaults of the four properties, read from a plain `UIView` and from a subclass that draws, in no
-  window; `layer.isOpaque`, `layer.contentsScale`, `layer.contentsGravity` and
-  `layer.needsDisplayOnBoundsChange` beside them. Is `contentScaleFactor` then 1, the scale of the screen,
-  or another number? The layer's own default for `isOpaque` is the opposite of the view's.
-- Q2. The raw value of each of the 13 cases. No rule generates them, so the domain is recorded whole (R68).
-- Q3. `ContentMode(rawValue:)` for -1, 13 and 100: nil, or a value; if a value, its `rawValue`.
-- Q4. Which property of the view changes which of the layer, in both directions: for each content mode the
-  layer's `contentsGravity` and `needsDisplayOnBoundsChange`; both values of `isOpaque`; a scale of 1, 2 and 3. Then set
-  the layer's value and read the view's. The reverse gravity mapping probes cover all twelve
-  gravities used by the modes with the bounds-change flag false, and read the mode again
-  after setting and clearing the flag separately.
-- Q5. Does setting `backgroundColor` to an opaque color, a translucent one, `.clear` or nil change `isOpaque` of the
-  view or of the layer?
-- Q6. `contentScaleFactor` set to 0, to -1, to 0.5 and to 1.5: the value read back, the layer's value, and the
-  transform and log of the next cycle. One value for each probe.
+### Values
 
-When `draw(_:)` is called
-- Q7. A new view in no window: is it marked before anything is done (`layer.needsDisplay()`), and for which of
-  `init()`, `init(frame:)` with zero size, and `init(frame:)` with a size? The same for a plain `UIView`.
-- Q8. Which of these make a first call, and how many: `layoutIfNeeded()`, `layer.displayIfNeeded()` on the view, on its
-  superview, `layer.render(in:)`, one run loop turn, `CATransaction.flush()`; for a view in no window, in a
-  hidden window, and in a shown one.
-- Q9. What `render(in:)` does with a view that was never displayed: no drawing; a call that fills the backing
-  store (`layer.contents` is not nil afterwards, the mark is gone); or a call that draws straight into the given context
-  (still marked, `contents` nil). What does a second `render(in:)` do? The transform at entry (Q22) also tells them apart.
-- Q10. A second cycle with nothing marked: no call.
-- Q11. `setNeedsDisplay()` once, and three times, before one cycle: the log. Nothing in the log until the cycle.
-- Q12. Is `layer.contents` nil before the first cycle, between `setNeedsDisplay()` and the cycle ([Lsnd] says
-  the content goes), and after it? Is it nil after a cycle for a plain `UIView`, with and without a mark?
-- Q13. Is `draw(_:)` called for: zero width, zero height and zero size; `isHidden`; `alpha` 0; a hidden
-  superview; a position wholly outside a clipping superview? If not, is it called after that condition ends, with no
-  new mark?
-- Q14. After a first cycle, which of these alone make a further call: adding to a superview, removing and adding
-  again, moving into a window; setting `backgroundColor`, `alpha`, `tintColor`, `isHidden` and back,
-  `isOpaque`, `clearsContextBeforeDrawing`, `contentMode`, `contentScaleFactor` (a new value, the same value)?
-  One property for each probe.
-- Q15. `setNeedsDisplay()` from inside `draw(_:)`, done only in the first call: is the view marked afterwards,
-  and does the next cycle call again? The probe sets a limit of calls, so that it ends in either case.
-- Q16. Order of the calls for a marked parent, two children and a grandchild in one cycle. For `render(in:)` and
-  for a shown window separately.
-- Q17. `draw(_:)` called directly, outside any cycle: the current context inside is nil. `super.draw(rect)` from
-  the override: no change of samples.
+- Q1. Both plain and drawing views have mode 0, opaque and clears true, layer opaque
+  true, gravity resize and bounds-change false. Detached plain view and layer scale
+  are 1; the drawing subclass and its layer are 3 on the pinned screen
+  (`defaults_plain`, `defaults_subclass`). D14's screen-scale default is thus
+  conditional on the view, even when detached.
+- Q2–Q3. The complete named-case table below follows `mode_raw_values`. All named
+  cases round-trip. Raw values -1, 13 and 100 also round-trip as values
+  (`mode_invalid_minus_1`, `mode_invalid_13`, `mode_invalid_100`).
 
-Change of bounds
-- Q18. For each of the 13 modes, after a first cycle at 60×40, separately: a new size of 90×80; a new bounds origin
-  with the same size; a new `center` only; the same `bounds` assigned again. The log after one more cycle, and
-  `layer.needsDisplay()` before it. D4 expects a call for `.redraw` at the new size; whether the origin
-  alone counts as a change of the bounds is not said, nor is the rectangle.
-- Q19. As Q18, with size changed through `frame`, and with a transform of scale 2 (D5), for `.redraw` and `.scaleToFill`.
-- Q20. A size changed twice before the first cycle, and changed and changed back after it, for `.redraw`.
-- Q21. `setNeedsDisplay()` together with a new size, for `.scaleToFill` and `.topLeft`: one call with the new bounds.
+| Mode | Raw value | Gravity set by view | Bounds-change flag |
+|---|---:|---|---|
+| scaleToFill | 0 | resize | false |
+| scaleAspectFit | 1 | resizeAspect | false |
+| scaleAspectFill | 2 | resizeAspectFill | false |
+| redraw | 3 | resize | true |
+| center | 4 | center | false |
+| top | 5 | bottom | false |
+| bottom | 6 | top | false |
+| left | 7 | left | false |
+| right | 8 | right | false |
+| topLeft | 9 | bottomLeft | false |
+| topRight | 10 | bottomRight | false |
+| bottomLeft | 11 | topLeft | false |
+| bottomRight | 12 | topRight | false |
 
-The rectangle and the context
-- Q22. At the first call, for bounds (0, 0, 60, 40) and for (11, 7, 60, 40), at scale 1, 2 and 3: `rect`,
-  `ctm`, `boundingBoxOfClipPath`, `width`, `height` and `bitsPerPixel` of the context. Is the rectangle the bounds, with
-  their origin? Is the vertical factor of the transform negative (bitmap rows upward) or positive? Beware that
-  the context is documented only as a `CGContext`, so the bitmap numbers may be 0.
-- Q23. A view larger than its clipping superview, and one half outside it: is the rectangle "visible bounds" in
-  the sense of what can be seen, or the whole bounds?
-- Q24. `setNeedsDisplay(_:)` after a first cycle, bounds (0, 0, 60, 40): `rect` and the clip for (10, 5, 20, 10). Is it that
-  rectangle or the whole bounds? Does a probe's fill of the whole bounds then change pixels outside it?
-- Q25. Two rectangles before one cycle: disjoint, (5, 5, 10, 10) and (40, 20, 10, 10); overlapping; one in the
-  other; equal. One call with the union rectangle, one call with the whole bounds, or two calls; and does the
-  clip exclude the space between them (a fill of the bounds, sampled at (25, 18))?
-- Q26. A rectangle and then `setNeedsDisplay()`, and the other order.
-- Q27. A rectangle partly outside the bounds (-10, -10, 30, 30), wholly outside (100, 100, 10, 10), of zero size, with
-  negative width and height (30, 15, -20, -10), `.null`, and `.infinite`: marked or not, the log. One for each probe.
-- Q28. A fractional rectangle (10.3, 5.3, 20.2, 10.2) at scale 1 and 2: given as it is, or extended to whole points or
-  pixels?
-- Q29. A partial rectangle before the first cycle: is the first rectangle still the whole bounds?
-- Q30. A partial rectangle with a bounds origin of (11, 7), and one combined with a new size under
-  `.scaleToFill`.
-- Q31. The current context before the cycle, inside the call, in a function called from it, and after the cycle: nil or
-  not, and inside, the same object twice.
-- Q32. The state of the context at entry, which has few getters. By sampling: a fill with no color set, and a
-  stroke of width 10 with no color set; a fill of color alpha 1, which shows the context's alpha and blend mode.
-  By value: `isPathEmpty`.
-- Q33. Does state left by one call reach the next: fill color, a translation, a clip, a path? The second call
-  records what it finds at entry and then draws.
+- Q4. The table's gravity and flag are from `layer_mapping_*`. Reading the mode
+  after changing the layer derives it from the gravity with the vertical names
+  reversed as in the table, unless the layer's bounds-change flag is true, in
+  which case it reads redraw (3) regardless of gravity. Clearing the flag restores
+  the mode corresponding to the unchanged gravity (`gravity_mapping_*`).
+  Setting view opacity sets layer opacity, but reversing layer opacity leaves
+  view opacity unchanged (`opacity_mapping_false`, `opacity_mapping_true`).
+  Setting the view scale sets the layer scale; setting layer scale directly to
+  1.5 changes the view's scale reading to 1.5 (`scale_mapping_1`, `scale_mapping_2`,
+  `scale_mapping_3`).
+- Q5. With view opacity true, nil or solid background leaves layer opacity true;
+  clear or translucent background makes the layer nonopaque while view opacity
+  remains true (`background_opacity_*`).
+- Q6. Zero resets both scales to 3 and draws at 3; -1 stores -1 in both and no
+  drawing occurs in the cycle. 0.5 and 1.5 are stored and used in the transform
+  (`scale_zero`, `scale_negative`, `scale_half`, `scale_fraction`).
 
-`isOpaque`, `clearsContextBeforeDrawing`, background
-- Q34. A view that draws one opaque square and leaves the rest, over a green sibling, for both values of `isOpaque` and a
-  background of nil, opaque red, and red of alpha 0.5: the pixel beside the square. With the default opacity true
-  and no background, is it transparent, black, or something else? D12 calls this unpredictable, see the note below.
-- Q35. The same with `context.clear(_:)` over part of the bounds inside `draw(_:)`: is the hole transparent, black, or
-  does the background show? This tells whether the background is painted into the bitmap or behind it.
-- Q36. Does a translucent fill over an opaque background blend with the background's color?
-- Q37. A second whole draw that paints a smaller square than the first, for both values of `clearsContextBeforeDrawing`
-  and of `isOpaque`: is the first square gone where the second call does not paint?
-- Q38. A partial redraw after which the call paints nothing: inside the rectangle, and outside it, are the old pixels kept?
-  For both values of `clearsContextBeforeDrawing`.
-- Q39. Background color changed after the first cycle without a mark: does the sample show the new color around the
-  drawn content, and did Q14 log a call?
+### Drawing cycle
 
-The result at points
-- Q40. A drawing of four unequal rectangles in different colors: position and orientation, at scale 1, 2 and 3, with
-  bounds origin (0, 0) and (11, 7).
-- Q41. The same content drawn at 60×40 and shown at 90×80, 30×20, 90×20 and 30×80 without a new draw, for each
-  mode except `.redraw`: the samples against the working model, with the content outside the bounds
-  visible or not, for `clipsToBounds` false and true. Run it at scale 1 and 2: a content placed by pixels instead of points
-  moves with the scale.
-- Q42. The same for `.redraw`: the new drawing at the new size.
-- Q43. Order of layers: background, drawn content, subviews. A subview over the drawing, with `alpha` 0.5 on the view, as a
-  group ([SCV] U1).
-- Q44. `cornerRadius` 12 on a view that fills its bounds in `draw(_:)`: is the drawing cut without `clipsToBounds`, and
-  with it? At interior points as in [SCV].
-- Q45. Drawing outside the bounds in `draw(_:)`: nothing appears there, also with `clipsToBounds` false.
-- Q46. `contentScaleFactor` changed after the first cycle without a mark: does Q14 log a call, and do samples stay in place?
+- Q7. The drawing subclass starts marked and the plain view starts unmarked for
+  default, zero-frame and sized initializers (`initial_mark_*`).
+- Q8. For the tested detached and hidden-window views, calling the view layer's
+  displayIfNeeded or render(in:) gives one first call; layout, parent display,
+  flush and run-loop turn give none. In the shown window, flush and waiting for
+  drawing on the run loop also give one call. All before logs are empty. The window
+  cases draw at scale 3 and detached at scale 1 (`first_detached_*`,
+  `first_hidden_window_*`, `first_shown_window_*`).
+- Q9. First render gives one call, leaves contents nonnil and clears the mark;
+  second render adds no call (`render_twice`).
+- Q10–Q11. Unmarked subsequent display adds no call; one or three whole-view
+  invalidations mark immediately without drawing, coalescing into one further
+  full-bounds call (`unchanged_cycle`, `invalidate_whole_1`, `invalidate_whole_3`).
+- Q12. Contents starts nil, becomes nonnil after display, remains nonnil when
+  invalidated and after redisplay. This contradicts D7's account of [Lsnd] for
+  the view's backing layer. Plain view contents stays nil after display with
+  and without invalidation (`contents_lifecycle`, `plain_contents_lifecycle`).
+- Q13. Zero width, height or both produce no call even after the size is restored
+  and displayIfNeeded is called again. Hidden view, zero alpha, hidden parent
+  and wholly outside a clipping parent each draw once on direct display and
+  do not draw again after the condition is removed (`visibility_*`).
+- Q14. Background change, scale change 1 to 2, and moving into a window (scale
+  changes to 3) mark and produce one further call. Attach, reattach, alpha, tint,
+  hide/unhide, opacity, clears, mode, and same scale do not mark or add a call
+  in the tested mutations (`mutation_*`).
+- Q15. Invalidating once inside the first call leaves the mark false afterward
+  and the next display adds no call (`invalidate_during_call`).
+- Q16. With parent 0, children 1 and 2, grandchild 3 of 1, the recorded paint order
+  is [0,0,1,3,2] for render and [0,2,1,3] for window flush
+  (`hierarchy_order_render`, `hierarchy_order_window_flush`).
+- Q17. Direct draw records a call with no current context; super.draw leaves the
+  sampled magenta fill unchanged (`direct_call`, `super_drawing`).
+
+### Geometry
+
+- Q18. For all thirteen modes only redraw marks on bounds size or origin change,
+  and its second call uses the full new bounds. Center-only and same-bounds
+  assignments leave every mode unmarked (`geometry_*_size`,
+  `geometry_*_origin`, `geometry_*_center`, `geometry_*_same`).
+- Q19. Frame size change marks redraw only; a scale-2 transform alone marks
+  neither redraw nor scaleToFill (`geometry_redraw_frame`,
+  `geometry_scaleToFill_frame`, `geometry_redraw_transform`,
+  `geometry_scaleToFill_transform`). D5 does not imply a redraw on transform.
+- Q20. Two size changes before initial display give one call at final size.
+  Changing size and back under redraw still marks and draws at original size
+  (`resize_before_first`, `resize_back`).
+- Q21. Whole invalidation plus size change produces one further call with new
+  bounds under scaleToFill or topLeft (`resize_and_mark_*`).
+
+### Rectangle and context
+
+- Q22. At scales s = 1, 2, 3 for bounds (x,y,w,h) of the tested sizes and origins,
+  rect and clip both equal bounds; CTM is (s,0,0,-s,-s*x,s*(h+y)). Context
+  width, height and bitsPerPixel read zero (`entry_*_zero`, `entry_*_offset`).
+- Q23. A clipping ancestor, including one hiding half the view, does not reduce
+  the draw rectangle or clip (`clipped_rect_large`, `clipped_rect_half`).
+  D8 and D11's visible-area description is narrower than observed here.
+- Q24–Q26. One partial rectangle, two disjoint, overlapping, contained or equal
+  rectangles, and whole plus partial in either order all mark and coalesce to
+  one additional full-bounds call with full clip; all interior samples including
+  those outside the requested union are blue. This differs from D2 and D8's
+  partial invalidation description (`partial_single`, `partial_pair_*`,
+  `partial_whole_first`, `partial_whole_last`).
+- Q27–Q28. Partly or wholly outside, zero-size, negative extents, null, infinite,
+  and fractional rectangles at scales 1 and 2 all mark and produce a whole-bounds
+  call. No trap occurred in these cases (`dirty_*`).
+- Q29–Q30. Partial before first call gives full bounds; partial with offset bounds
+  keeps the entire offset rectangle; partial plus resize gives the new full bounds
+  (`partial_before_first`, `partial_offset`, `partial_resize`).
+- Q31. Context absent before and after, present inside and same object when
+  read twice (`context_lifetime`).
+- Q32. Path empty at entry, default fill and stroke black, explicit opaque orange
+  yields opaque orange (consistent with alpha 1)
+  (`entry_paint_state`). The blend mode is not distinguished by these
+  nonoverlapping opaque fills.
+- Q33. Second call resets path, CTM, clip and fill to their entry values even if
+  the first changes them (`context_state_next_call`).
+
+### Opacity, clearing, background
+
+The opaque/unpainted answers below describe the pinned simulator's samples;
+D12 and D13 expressly permit unpredictable results in these cases.
+
+- Q34. Outside the opaque square, with nil background the nonopaque view shows
+  the green parent and opaque view black. With solid red both show red, with
+  translucent red both show the blend over green (`opacity_square_*`).
+- Q35. The cleared hole shows green for nil/nonopaque and translucent background
+  with either opacity, black for nil/opaque and solid background with either
+  opacity. Thus the solid background does not show through a cleared hole
+  (`opacity_clear_*`).
+- Q36. The translucent fill blends over the opaque background, giving
+  (0.54902,0.14902,0.45098,1) at the three covered sample points
+  (`translucent_over_background`).
+- Q37. All four cases draw twice, with the second smaller blue square. In
+  `repaint_smaller_true_false` the outside samples show green parent, in
+  `repaint_smaller_true_true` and `repaint_smaller_false_true` they retain
+  the first magenta fill, and in `repaint_smaller_false_false` they are blue.
+  The last observation differs from simply retaining the previous bitmap
+  outside the second square. See the exact sampled points in those public probes.
+- Q38. With clearing false the empty partial redraw retains the first magenta
+  fill everywhere sampled; with clearing true all sampled points show parent
+  green, and render adds a third call after the two display calls
+  (`partial_empty_false`, `partial_empty_true`).
+- Q39. Changing the background marks and draws a second time; the blue square
+  is surrounded by the replacement yellow background (`background_replacement`,
+  `mutation_background`).
+
+### Sampled content
+
+- Q40. At scales 1, 2, 3, with zero or offset origin, the four patch samples
+  are red, blue, yellow and purple in the same order; each draws once
+  (`pattern_*_zero`, `pattern_*_offset`).
+- Q41. For every mode except redraw the placement matrix records one original
+  draw and no additional draw on resize or render. The interior samples for
+  the enlarged 90×80 bounds show stretched scaleToFill, centered aspect fit
+  and fill, and unscaled content at the nine named placements as in the
+  working model. Across the matrix (including Q42), all 3,860 recorded
+  sample colors agree with that model at the probe's pixel centers.
+  Corresponding scale-1 and scale-2 sample arrays are identical. Content
+  extending outside the new bounds is visible with clipping false and
+  replaced by the green parent at exterior sample points with clipping true.
+  This applies to oversized aspect-fill and named-position content.
+  The individual sample arrays are the oracle for each configuration
+  (`placement_<mode>_<width>_<height>_<scale>_<clips>`).
+- Q42. Under redraw the matrix records a second call with the new bounds;
+  the fixed-size painted patches are drawn at the original point coordinates
+  and clipped by the new backing bounds (`placement_redraw_*`).
+- Q43. The overlap sample shows the subview above the drawing and background;
+  samples with parent-view alpha 0.5 are the composited group over green
+  (`drawing_layer_order`).
+- Q44. Without clipsToBounds the corner sample is painted magenta; with it
+  the corner shows green parent while both interior samples stay magenta
+  (`rounded_drawing_false`, `rounded_drawing_true`).
+- Q45. The sample outside either side of the bounds is green with clipsToBounds
+  false; inside it is blue (`outside_drawing`).
+- Q46. Scale change 1 to 2 produces a second call with scale-2 transform and
+  preserves the four patch samples (`scale_replacement_samples`).
 
 ## How the probes record
 
@@ -261,10 +336,9 @@ The result at points
    the transform into plain numbers (PROMPT.md §7.3, 1e-6), not `.geometry`: a tolerance of one pixel would hide
    Q28. Null and infinite rectangles are recorded with the default kind.
 3. Never keep the context after the call. Record facts about it, and identity only as a comparison made inside the call.
-4. The cycle for views in no window is `layer.displayIfNeeded()` on each view. Q8 and Q9 decide whether it
-   draws; until then each probe records the log length after its cycle, so that a cycle that did nothing is
-   seen in the golden and not read as an answer. A control records one drawing that is known to have
-   happened, by its sample.
+4. The cycle for views in no window is `layer.displayIfNeeded()` on each view, confirmed by Q8 and Q9.
+   Each probe records the call log after its cycle, including cycles that did nothing.
+   A sampling control records the resulting drawing.
 5. `r.samples` sets the frame, lays out, and calls `render(in:)` (ProbeKit's README), which may itself call
    `draw(_:)`. Give it the size the view already has, record the log before and after it, and for content modes
    give the view its new size before the call. Its bitmap has one pixel per point whatever the view's scale is.
@@ -294,13 +368,19 @@ result differs between two runs is not a fact to match and moves to "Not probed"
 
 ## Not probed
 
-Nothing here has an answer.
+The following inputs remain outside the recorded answers.
 
 - Other screens than the pinned device's. Input that would settle it: Q1 and Q22 in a shown window on a device of
   another scale.
 - Very large bounds, for which a layer may not use one bitmap. Input: the log for a view of 5,000 by 5,000 points,
   within a memory limit.
 - NaN and infinity as `contentScaleFactor`. Input: one value for each probe, then one cycle.
+- Assigning a mode constructed with an unnamed raw value (-1, 13, 100) to a view.
+  Record the readback mode, gravity, bounds-change flag and next display log.
+  Q3 establishes construction and raw-value readback only.
+- Q32's default blend mode. Draw a translucent color over a previously painted
+  opaque contrasting color without changing the blend mode and record the overlap
+  sample to distinguish normal blending from copy.
 - An unbalanced `saveGState()` or `restoreGState()` left by `draw(_:)`. Input: each alone, then a second cycle.
 - Wide color and extended range content of the backing store. Input: a fill with a color
   outside sRGB, read from a bitmap that can hold it.
@@ -314,4 +394,5 @@ The holdout set samples the public behaviors of geometry changes and content pla
 context entry and lifetime, drawing triggers, visibility, invalidation, repainting,
 background and opacity interactions, composition, clipping, and scale changes with
 different inputs. The protected sources are under `conformance/holdout/`.
-Oracle confirmation is pending.
+The public oracle goldens are present. The Linux baseline is listed in
+[known gaps](../../known-gaps/UIKit/DrawRect.md).
