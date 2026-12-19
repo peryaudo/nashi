@@ -1,0 +1,33 @@
+{
+  "probe": "CoreGraphics/ClipMasks/zircon_starlit_horizon",
+  "records": [
+    {
+      "key": "sourceExists",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "mExists",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "resultExists",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "samples",
+      "kind": "sample",
+      "value": [
+        [0.4, 0.101961, 0.2, 0.501961],
+        [0.4, 0.101961, 0.2, 0.501961],
+        [0.4, 0.101961, 0.2, 0.501961],
+        [0.4, 0.101961, 0.2, 0.501961]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "69907af9287ca4b5e2e4d92d26616a511dad4e064637f233dc822046a2d43c25"
+}

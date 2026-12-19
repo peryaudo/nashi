@@ -1,0 +1,18 @@
+{
+  "probe": "CoreGraphics/ClipMasks/key_alpha_premultipliedFirst_straight",
+  "records": [
+    {
+      "key": "sourceExists",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "resultExists",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8218ee61e3d69ad4d7cde08d1788a2053cb2c4835bdd3c091fae40eb8df739e5"
+}

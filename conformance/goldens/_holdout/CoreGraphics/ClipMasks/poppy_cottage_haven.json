@@ -1,0 +1,24 @@
+{
+  "probe": "CoreGraphics/ClipMasks/poppy_cottage_haven",
+  "records": [
+    {
+      "key": "mExists",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "samples",
+      "kind": "sample",
+      "value": [
+        [0.752941, 0.752941, 0.752941, 0.752941],
+        [0.937255, 0.937255, 0.937255, 0.937255],
+        [0.752941, 0.752941, 0.752941, 0.752941],
+        [0.0, 0.0, 0.0, 1.0],
+        [0.0, 0.0, 0.0, 0.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ee31c44a2f090a6296fdfab8ca715ec2ffcb023b1fde7e3133c8d612eb0ce787"
+}

@@ -1,0 +1,23 @@
+{
+  "probe": "CoreGraphics/ClipMasks/masking_restricted_mask_gray_alpha",
+  "records": [
+    {
+      "key": "sourceExists",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "mExists",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "resultExists",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "121546751fd861f0ffd928cc990cd83c2b29e929c3bbee7653b216882dbdc31b"
+}

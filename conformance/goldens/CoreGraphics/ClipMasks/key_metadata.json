@@ -1,0 +1,48 @@
+{
+  "probe": "CoreGraphics/ClipMasks/key_metadata",
+  "records": [
+    {
+      "key": "sourceExists",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "resultExists",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "dimensions",
+      "kind": "value",
+      "value": [4, 3, 8, 32, 16]
+    },
+    {
+      "key": "alpha",
+      "kind": "value",
+      "value": 5
+    },
+    {
+      "key": "isMask",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "hasColorSpace",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "sameColorSpace",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "providerBytes",
+      "kind": "value",
+      "value": [125, 65, 10, 255, 100, 65, 10, 255, 150, 65, 10, 255, 125, 50, 10, 255, 125, 80, 10, 255, 125, 65, 0, 255, 125, 65, 20, 255, 99, 65, 10, 255, 151, 65, 10, 255, 125, 49, 10, 255, 125, 81, 10, 255, 125, 65, 21, 255]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a5d22b07aad61cfd5811fc50cb781db6199fe3e348fcb9a26ff21be1ebcc2e66"
+}

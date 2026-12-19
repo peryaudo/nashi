@@ -1,0 +1,21 @@
+{
+  "probe": "CoreGraphics/ClipMasks/heather_valley_song",
+  "records": [
+    {
+      "key": "mExists",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "samples",
+      "kind": "sample",
+      "value": [
+        [0.352941, 0.219608, 0.388235, 0.619608],
+        [0.4, 0.101961, 0.2, 0.501961]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "86330857f2b93010f7ccbb62886c7210ea1b3eb0e634e74c0269479b242aee77"
+}

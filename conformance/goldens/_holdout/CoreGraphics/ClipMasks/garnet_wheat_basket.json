@@ -1,0 +1,29 @@
+{
+  "probe": "CoreGraphics/ClipMasks/garnet_wheat_basket",
+  "records": [
+    {
+      "key": "sourceExists",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "resultExists",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "samples",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.0, 0.0, 1.0],
+        [0.8, 0.2, 0.4, 1.0],
+        [0.8, 0.2, 0.4, 1.0],
+        [1.0, 1.0, 1.0, 1.0],
+        [0.8, 0.2, 0.4, 1.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "51c68a739119ae901f84d5e481199f677489600b25f7508dff0e80dca557b276"
+}

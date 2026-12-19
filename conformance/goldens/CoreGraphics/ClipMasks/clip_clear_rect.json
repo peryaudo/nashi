@@ -1,0 +1,21 @@
+{
+  "probe": "CoreGraphics/ClipMasks/clip_clear_rect",
+  "records": [
+    {
+      "key": "mExists",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "samples",
+      "kind": "sample",
+      "value": [
+        [0.4, 0.098039, 0.2, 0.498039],
+        [0.8, 0.2, 0.4, 1.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3767c4be4175e9625250924a80d1684acb241069fa80bd4832df6c436c4a7a93"
+}

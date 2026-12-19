@@ -1,0 +1,21 @@
+{
+  "probe": "CoreGraphics/ClipMasks/clip_image_alpha_0_10_10",
+  "records": [
+    {
+      "key": "mExists",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "samples",
+      "kind": "sample",
+      "value": [
+        [0.098039, 0.298039, 0.498039, 0.498039],
+        [0.0, 0.0, 0.0, 0.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b530e4cb5ef24a339be2aea2209755782e76f81a3ed87e21ce94116d210c3cb0"
+}

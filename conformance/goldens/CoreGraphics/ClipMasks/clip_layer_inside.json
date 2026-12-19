@@ -1,0 +1,24 @@
+{
+  "probe": "CoreGraphics/ClipMasks/clip_layer_inside",
+  "records": [
+    {
+      "key": "mExists",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "samples",
+      "kind": "sample",
+      "value": [
+        [0.501961, 0.501961, 0.501961, 0.501961],
+        [0.74902, 0.74902, 0.74902, 0.74902],
+        [0.501961, 0.501961, 0.501961, 0.501961],
+        [0.0, 0.0, 0.0, 1.0],
+        [0.0, 0.0, 0.0, 0.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "782cddb16467f95a14960a0315aebe4d85e6c641c8e4442d9037451ec1cc3539"
+}

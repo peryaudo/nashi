@@ -1,0 +1,39 @@
+{
+  "probe": "CoreGraphics/ClipMasks/masking_derived_crop",
+  "records": [
+    {
+      "key": "sourceExists",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "mExists",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "resultExists",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "derivedExists",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "samples",
+      "kind": "sample",
+      "value": [
+        [0.047059, 0.015686, 0.070588, 0.117647],
+        [0.121569, 0.023529, 0.078431, 0.196078],
+        [0.168627, 0.203922, 0.254902, 0.431373],
+        [0.321569, 0.239216, 0.2, 0.509804],
+        [0.0, 0.0, 0.0, 0.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "634510612334aabf23ec6f898fc8f6b80f3dc7d27b59068c364bcb96eec89e55"
+}

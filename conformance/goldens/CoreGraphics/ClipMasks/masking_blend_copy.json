@@ -1,0 +1,33 @@
+{
+  "probe": "CoreGraphics/ClipMasks/masking_blend_copy",
+  "records": [
+    {
+      "key": "sourceExists",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "mExists",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "resultExists",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "samples",
+      "kind": "sample",
+      "value": [
+        [0.4, 0.101961, 0.2, 0.501961],
+        [0.4, 0.101961, 0.2, 0.501961],
+        [0.4, 0.101961, 0.2, 0.501961],
+        [0.4, 0.101961, 0.2, 0.501961]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "228ffdde9a20e64a2527f2954cd3b0454122aa2f796d61626fb2cbc55b428212"
+}

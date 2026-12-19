@@ -1,0 +1,36 @@
+{
+  "probe": "CoreGraphics/ClipMasks/clip_restricted_masked",
+  "records": [
+    {
+      "key": "originalExists",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "innerExists",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "mExists",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "samples",
+      "kind": "sample",
+      "value": [
+        [0.501961, 0.501961, 0.501961, 0.501961],
+        [0.501961, 0.501961, 0.501961, 0.501961],
+        [0.501961, 0.501961, 0.501961, 0.501961],
+        [0.501961, 0.501961, 0.501961, 0.501961],
+        [0.501961, 0.501961, 0.501961, 0.501961],
+        [0.501961, 0.501961, 0.501961, 0.501961],
+        [0.0, 0.0, 0.0, 0.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3a33a459a62d880b4fb6264bdc679dc6e1931d82f87ac64244e3fc883726fa60"
+}

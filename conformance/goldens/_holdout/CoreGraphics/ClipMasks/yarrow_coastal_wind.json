@@ -1,0 +1,33 @@
+{
+  "probe": "CoreGraphics/ClipMasks/yarrow_coastal_wind",
+  "records": [
+    {
+      "key": "sourceExists",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "mExists",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "resultExists",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "samples",
+      "kind": "sample",
+      "value": [
+        [0.4, 0.101961, 0.2, 0.501961],
+        [0.4, 0.101961, 0.2, 0.501961],
+        [0.4, 0.101961, 0.2, 0.501961],
+        [0.4, 0.101961, 0.2, 0.501961]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8fc5ea2b08c6412d0eda83853320760b5104f2b0ef8dadc80db9240aa3513fba"
+}

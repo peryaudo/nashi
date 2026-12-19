@@ -1,0 +1,27 @@
+{
+  "probe": "CoreGraphics/ClipMasks/jasmine_rose_arbor",
+  "records": [
+    {
+      "key": "sourceExists",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "resultExists",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "samples",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.0, 0.0, 0.0],
+        [0.2, 0.313725, 0.392157, 1.0],
+        [0.8, 0.2, 0.4, 1.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9783afd8655550208c3df395ea84412bdff330472e89ae5b0e1ce0ad9f1f84cd"
+}

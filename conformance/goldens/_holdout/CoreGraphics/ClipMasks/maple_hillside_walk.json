@@ -1,0 +1,23 @@
+{
+  "probe": "CoreGraphics/ClipMasks/maple_hillside_walk",
+  "records": [
+    {
+      "key": "mExists",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "samples",
+      "kind": "sample",
+      "value": [
+        [0.4, 0.101961, 0.2, 0.501961],
+        [0.290196, 0.176471, 0.313725, 0.501961],
+        [0.101961, 0.301961, 0.501961, 0.501961],
+        [0.4, 0.101961, 0.2, 0.501961]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9a66ac469e5ef7c123c33081557838a9c50b619a4f85b11274c0d964f1ea77e5"
+}

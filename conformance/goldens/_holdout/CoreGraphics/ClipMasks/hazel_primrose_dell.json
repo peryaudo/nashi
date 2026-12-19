@@ -1,0 +1,29 @@
+{
+  "probe": "CoreGraphics/ClipMasks/hazel_primrose_dell",
+  "records": [
+    {
+      "key": "sourceExists",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "resultExists",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "samples",
+      "kind": "sample",
+      "value": [
+        [1.0, 1.0, 1.0, 1.0],
+        [0.87451, 0.87451, 0.87451, 1.0],
+        [0.8, 0.2, 0.4, 1.0],
+        [0.8, 0.2, 0.4, 1.0],
+        [0.8, 0.2, 0.4, 1.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4ca0548d46bcc18376fc8d1d24ba79d7f8bece2190aefc07c9f2148cd9c7a852"
+}

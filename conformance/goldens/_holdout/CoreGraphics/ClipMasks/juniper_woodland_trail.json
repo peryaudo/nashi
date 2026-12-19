@@ -1,0 +1,33 @@
+{
+  "probe": "CoreGraphics/ClipMasks/juniper_woodland_trail",
+  "records": [
+    {
+      "key": "sourceExists",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "mExists",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "resultExists",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "samples",
+      "kind": "sample",
+      "value": [
+        [0.145098, 0.243137, 0.341176, 0.486275],
+        [0.145098, 0.243137, 0.341176, 0.486275],
+        [0.145098, 0.243137, 0.341176, 0.486275],
+        [0.0, 0.0, 0.0, 0.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1dab53d3ff61f1cc7cf5c99b39d52fa69291e2cfb4fd7a654e59747a559ddf6f"
+}

@@ -1,0 +1,28 @@
+{
+  "probe": "CoreGraphics/ClipMasks/key_restricted_masked",
+  "records": [
+    {
+      "key": "originalExists",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "mExists",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "sourceExists",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "resultExists",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fc33fe1e0056117d9046a00ea2abe4f3099d87d1c2b939faefee928b77856a00"
+}

@@ -1,0 +1,21 @@
+{
+  "probe": "CoreGraphics/ClipMasks/copper_harbor_twilight",
+  "records": [
+    {
+      "key": "mExists",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "samples",
+      "kind": "sample",
+      "value": [
+        [0.372549, 0.168627, 0.313725, 0.572549],
+        [0.4, 0.101961, 0.2, 0.501961]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "09b0cbf3d4fe8eef9459f2bb940aa962aaeaea21df0ec63dd7ff93da7e5db57b"
+}

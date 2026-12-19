@@ -1,0 +1,22 @@
+{
+  "probe": "CoreGraphics/ClipMasks/clip_image_depth_1",
+  "records": [
+    {
+      "key": "mExists",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "samples",
+      "kind": "sample",
+      "value": [
+        [1.0, 1.0, 1.0, 1.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fd0ee024a20dabfd99cfdc62867cc8d94bca1327d01d462e69b28f4b11b7d6b7"
+}

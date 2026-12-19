@@ -1,0 +1,34 @@
+{
+  "probe": "CoreGraphics/ClipMasks/masking_tiled",
+  "records": [
+    {
+      "key": "sourceExists",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "mExists",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "resultExists",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "samples",
+      "kind": "sample",
+      "value": [
+        [0.105882, 0.54902, 0.521569, 0.666667],
+        [0.168627, 0.203922, 0.254902, 0.431373],
+        [0.105882, 0.54902, 0.521569, 0.666667],
+        [0.168627, 0.203922, 0.254902, 0.431373],
+        [0.0, 0.0, 0.0, 0.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "48af94d49db499f16f20cff0d2bf9e7d03ef5f1a20e2b5c65d1d427bd4b6ec36"
+}

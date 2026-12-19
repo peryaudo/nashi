@@ -1,0 +1,33 @@
+{
+  "probe": "CoreGraphics/ClipMasks/elm_orchard_breeze",
+  "records": [
+    {
+      "key": "sourceExists",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "mExists",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "resultExists",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "samples",
+      "kind": "sample",
+      "value": [
+        [0.090196, 0.14902, 0.207843, 0.294118],
+        [0.090196, 0.14902, 0.207843, 0.294118],
+        [0.090196, 0.14902, 0.207843, 0.294118],
+        [0.0, 0.0, 0.0, 0.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3996f16a2ec98cad02e194dd66036a324eb997f4ae5dd2a483d7e1cdb394fdf1"
+}

@@ -1,0 +1,23 @@
+{
+  "probe": "CoreGraphics/ClipMasks/clip_path_hole_second",
+  "records": [
+    {
+      "key": "mExists",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "samples",
+      "kind": "sample",
+      "value": [
+        [0.666667, 0.666667, 0.666667, 0.666667],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.588235, 0.588235, 0.588235, 0.588235],
+        [0.0, 0.0, 0.0, 0.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c3d1603d20ef72e2fc45f1dc02b046b9e59ab600f9d63989fee0d744164d8f6f"
+}

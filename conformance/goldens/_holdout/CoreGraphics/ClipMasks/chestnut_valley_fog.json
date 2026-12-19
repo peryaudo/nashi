@@ -1,0 +1,39 @@
+{
+  "probe": "CoreGraphics/ClipMasks/chestnut_valley_fog",
+  "records": [
+    {
+      "key": "sourceExists",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "mExists",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "resultExists",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "derivedExists",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "samples",
+      "kind": "sample",
+      "value": [
+        [0.054902, 0.015686, 0.082353, 0.137255],
+        [0.137255, 0.023529, 0.086275, 0.215686],
+        [0.176471, 0.211765, 0.266667, 0.45098],
+        [0.333333, 0.25098, 0.207843, 0.529412],
+        [0.0, 0.0, 0.0, 0.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0ef8409da8ca85ac2536f026a600758a740da2ed436d3f094652b7e26a8241ec"
+}

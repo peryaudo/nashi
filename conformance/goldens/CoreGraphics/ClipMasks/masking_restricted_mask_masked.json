@@ -1,0 +1,33 @@
+{
+  "probe": "CoreGraphics/ClipMasks/masking_restricted_mask_masked",
+  "records": [
+    {
+      "key": "sourceExists",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "originalExists",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "innerExists",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "mExists",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "resultExists",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f1aa6df3c06670114bc140db7d02dbe09fb40d55513d1660a77bbe1dda98c082"
+}

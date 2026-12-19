@@ -1,0 +1,24 @@
+{
+  "probe": "CoreGraphics/ClipMasks/clip_interpolation_default_true",
+  "records": [
+    {
+      "key": "mExists",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "samples",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.0, 0.0, 0.0],
+        [0.247059, 0.247059, 0.247059, 0.247059],
+        [0.752941, 0.752941, 0.752941, 0.752941],
+        [1.0, 1.0, 1.0, 1.0],
+        [0.0, 0.0, 0.0, 0.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2cf4dc56df12a8fe6a8dc1201e5e7e29062990c3a65be1d489b06f15df76876c"
+}

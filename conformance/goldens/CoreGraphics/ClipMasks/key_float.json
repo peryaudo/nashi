@@ -1,0 +1,29 @@
+{
+  "probe": "CoreGraphics/ClipMasks/key_float",
+  "records": [
+    {
+      "key": "sourceExists",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "resultExists",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "samples",
+      "kind": "sample",
+      "value": [
+        [0.12549, 0.501961, 0.501961, 1.0],
+        [0.8, 0.2, 0.4, 1.0],
+        [0.8, 0.2, 0.4, 1.0],
+        [0.74902, 0.501961, 0.501961, 1.0],
+        [0.8, 0.2, 0.4, 1.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d550ef3e97b650b74750a67c540897ac89f15f6003c0d47a7f503a0f77c563a9"
+}

@@ -1,0 +1,23 @@
+{
+  "probe": "CoreGraphics/ClipMasks/clip_blend_destinationAtop",
+  "records": [
+    {
+      "key": "mExists",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "samples",
+      "kind": "sample",
+      "value": [
+        [0.4, 0.101961, 0.2, 0.501961],
+        [0.45098, 0.25098, 0.45098, 0.752941],
+        [0.498039, 0.4, 0.698039, 1.0],
+        [0.4, 0.101961, 0.2, 0.501961]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c19723212694a5063d73ddd3b7add2b68ea96bcb244dd9ff6c24a1b86fa96b3c"
+}

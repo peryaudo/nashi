@@ -1,0 +1,29 @@
+{
+  "probe": "CoreGraphics/ClipMasks/dune_prairie_sunset",
+  "records": [
+    {
+      "key": "sourceExists",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "resultExists",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "samples",
+      "kind": "sample",
+      "value": [
+        [0.8, 0.2, 0.4, 1.0],
+        [0.8, 0.2, 0.4, 1.0],
+        [0.192157, 0.313725, 0.392157, 1.0],
+        [0.8, 0.2, 0.4, 1.0],
+        [0.8, 0.2, 0.4, 1.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c1031b0f28b65e3872c7f2e53e0fa3e0a1089b0b157597b48ac23dc73545a2f0"
+}

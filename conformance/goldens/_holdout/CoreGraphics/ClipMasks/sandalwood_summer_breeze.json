@@ -1,0 +1,21 @@
+{
+  "probe": "CoreGraphics/ClipMasks/sandalwood_summer_breeze",
+  "records": [
+    {
+      "key": "mExists",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "samples",
+      "kind": "sample",
+      "value": [
+        [0.858824, 0.858824, 0.858824, 0.858824],
+        [0.0, 0.0, 0.0, 0.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b0d55f687df9dbe03c74a2124490287a7070158553cc4e09dbda61cc452cbff5"
+}

@@ -1,0 +1,26 @@
+{
+  "probe": "CoreGraphics/ClipMasks/clip_operation_image",
+  "records": [
+    {
+      "key": "mExists",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "sourceExists",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "samples",
+      "kind": "sample",
+      "value": [
+        [0.196078, 0.235294, 0.294118, 0.501961],
+        [0.0, 0.0, 0.0, 0.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4cc360996c9ae4c5fa882e261f4d213860781203cca78f3bad239172bfb76d36"
+}

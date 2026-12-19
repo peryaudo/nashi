@@ -1,0 +1,22 @@
+{
+  "probe": "CoreGraphics/ClipMasks/clip_reduced",
+  "records": [
+    {
+      "key": "mExists",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "samples",
+      "kind": "sample",
+      "value": [
+        [0.941176, 0.941176, 0.941176, 0.941176],
+        [0.941176, 0.941176, 0.941176, 0.941176],
+        [0.0, 0.0, 0.0, 0.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a80477bf64835276b054262972f49111c49eb91125929bd9968d629e7b66bf0b"
+}

@@ -1,0 +1,33 @@
+{
+  "probe": "CoreGraphics/ClipMasks/masking_alpha_premultipliedLast_gray",
+  "records": [
+    {
+      "key": "sourceExists",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "mExists",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "resultExists",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "samples",
+      "kind": "sample",
+      "value": [
+        [0.101961, 0.301961, 0.501961, 0.501961],
+        [0.058824, 0.180392, 0.298039, 0.298039],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5e33278f0a20f25ba7f0634d03fffd0ebc72b9942185902d74f69ada429174d0"
+}

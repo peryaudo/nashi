@@ -1,0 +1,24 @@
+{
+  "probe": "CoreGraphics/ClipMasks/briar_forest_evening",
+  "records": [
+    {
+      "key": "mExists",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "samples",
+      "kind": "sample",
+      "value": [
+        [0.062745, 0.062745, 0.062745, 0.062745],
+        [0.313725, 0.313725, 0.313725, 0.313725],
+        [0.627451, 0.627451, 0.627451, 0.627451],
+        [0.941176, 0.941176, 0.941176, 0.941176],
+        [0.0, 0.0, 0.0, 0.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "29780f51dbb95512758054dad2b1e9e9adabc5208ac9835ccc877142b2dae4c3"
+}

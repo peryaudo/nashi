@@ -1,0 +1,28 @@
+{
+  "probe": "CoreGraphics/ClipMasks/clip_draw_blend_sourceIn",
+  "records": [
+    {
+      "key": "mExists",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "sourceExists",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "samples",
+      "kind": "sample",
+      "value": [
+        [0.4, 0.101961, 0.2, 0.501961],
+        [0.25098, 0.2, 0.34902, 0.501961],
+        [0.101961, 0.301961, 0.501961, 0.501961],
+        [0.4, 0.101961, 0.2, 0.501961]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d762a40c9884944e1597c4469a9039749c236f70cd2eee6d84cfa03739e1cb93"
+}

@@ -1,0 +1,24 @@
+{
+  "probe": "CoreGraphics/ClipMasks/granite_canyon_echo",
+  "records": [
+    {
+      "key": "mExists",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "samples",
+      "kind": "sample",
+      "value": [
+        [0.062745, 0.062745, 0.062745, 0.062745],
+        [0.313725, 0.313725, 0.313725, 0.313725],
+        [0.627451, 0.627451, 0.627451, 0.627451],
+        [0.941176, 0.941176, 0.941176, 0.941176],
+        [0.0, 0.0, 0.0, 0.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "040d99ea6e1a72567f4c0b488a582cb1ac8aa4b4f59ae3591ce586533c8aee3d"
+}

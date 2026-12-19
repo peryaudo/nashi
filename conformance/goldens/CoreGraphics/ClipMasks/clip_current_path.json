@@ -1,0 +1,18 @@
+{
+  "probe": "CoreGraphics/ClipMasks/clip_current_path",
+  "records": [
+    {
+      "key": "mExists",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "pathEmpty",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f898e0663b83ccd6d4aa45b6319a1c1015dd4a54214332078ca776de06aac254"
+}

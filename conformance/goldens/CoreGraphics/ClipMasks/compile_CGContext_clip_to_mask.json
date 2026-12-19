@@ -1,0 +1,13 @@
+{
+  "probe": "CoreGraphics/ClipMasks/compile_CGContext_clip_to_mask",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b02cb2da29a656eb1c12769680f98ac61d6543a290e52a064b1ec445880ee818"
+}

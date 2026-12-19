@@ -1,0 +1,32 @@
+{
+  "probe": "CoreGraphics/ClipMasks/masking_mask_depth_1",
+  "records": [
+    {
+      "key": "sourceExists",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "mExists",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "resultExists",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "samples",
+      "kind": "sample",
+      "value": [
+        [0.156863, 0.470588, 0.784314, 1.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "10cee10fd59c0ff71c2fab44fba82bb0cbf4c106c2587d86fb55bf018b6f8b5c"
+}

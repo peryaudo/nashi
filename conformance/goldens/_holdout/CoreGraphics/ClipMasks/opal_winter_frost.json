@@ -1,0 +1,23 @@
+{
+  "probe": "CoreGraphics/ClipMasks/opal_winter_frost",
+  "records": [
+    {
+      "key": "mExists",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "samples",
+      "kind": "sample",
+      "value": [
+        [0.4, 0.101961, 0.2, 0.501961],
+        [0.4, 0.101961, 0.2, 0.501961],
+        [0.4, 0.101961, 0.2, 0.501961],
+        [0.4, 0.101961, 0.2, 0.501961]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7001882fa8a1833958d61b3da8cb3900759713458f5af4a2ba58ca787b4cf7da"
+}

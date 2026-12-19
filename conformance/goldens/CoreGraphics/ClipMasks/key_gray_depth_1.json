@@ -1,0 +1,27 @@
+{
+  "probe": "CoreGraphics/ClipMasks/key_gray_depth_1",
+  "records": [
+    {
+      "key": "sourceExists",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "resultExists",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "samples",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.0, 0.0, 1.0],
+        [0.8, 0.2, 0.4, 1.0],
+        [0.8, 0.2, 0.4, 1.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "60df70e5ceee9e7aa970defe06f4a2b66582d35fe111a207e3b9982f071eaa0c"
+}

@@ -1,0 +1,29 @@
+{
+  "probe": "CoreGraphics/ClipMasks/key_rgb555",
+  "records": [
+    {
+      "key": "sourceExists",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "resultExists",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "samples",
+      "kind": "sample",
+      "value": [
+        [0.290196, 0.482353, 0.482353, 1.0],
+        [0.8, 0.2, 0.4, 1.0],
+        [0.8, 0.2, 0.4, 1.0],
+        [0.67451, 0.482353, 0.482353, 1.0],
+        [0.8, 0.2, 0.4, 1.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a7eb0f370b39685f58e715930323b1f20e553044ce18252cdae995048fded2e5"
+}

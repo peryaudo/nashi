@@ -1,0 +1,33 @@
+{
+  "probe": "CoreGraphics/ClipMasks/masking_source_rgb16",
+  "records": [
+    {
+      "key": "sourceExists",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "mExists",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "resultExists",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "samples",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.0, 0.0, 0.0],
+        [0.078431, 0.231373, 0.384314, 0.501961],
+        [0.152941, 0.458824, 0.764706, 1.0],
+        [0.0, 0.0, 0.0, 0.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "efbf2dcda7e3b3c960d75bfb029da3a58cb46440f30cf5deabf9403ce88daa6b"
+}

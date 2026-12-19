@@ -1,0 +1,23 @@
+{
+  "probe": "CoreGraphics/ClipMasks/nectar_summer_haven",
+  "records": [
+    {
+      "key": "mExists",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "samples",
+      "kind": "sample",
+      "value": [
+        [0.4, 0.101961, 0.2, 0.501961],
+        [0.290196, 0.176471, 0.313725, 0.501961],
+        [0.098039, 0.298039, 0.498039, 0.498039],
+        [0.4, 0.101961, 0.2, 0.501961]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5c74913176a70b1bc86a4cc66f34442c0884d550ee0e08d65a5310379943825e"
+}

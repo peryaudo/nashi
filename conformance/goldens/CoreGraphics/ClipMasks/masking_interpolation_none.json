@@ -1,0 +1,34 @@
+{
+  "probe": "CoreGraphics/ClipMasks/masking_interpolation_none",
+  "records": [
+    {
+      "key": "sourceExists",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "mExists",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "resultExists",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "samples",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.156863, 0.470588, 0.784314, 1.0],
+        [0.156863, 0.470588, 0.784314, 1.0],
+        [0.0, 0.0, 0.0, 0.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c8b5d67b9f165801b0788acf5c28c263e6c6e88302bf233d8e21d37e3c0c9f0b"
+}

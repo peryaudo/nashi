@@ -1,0 +1,23 @@
+{
+  "probe": "CoreGraphics/ClipMasks/kelp_ocean_swell",
+  "records": [
+    {
+      "key": "mExists",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "samples",
+      "kind": "sample",
+      "value": [
+        [0.4, 0.101961, 0.2, 0.501961],
+        [0.25098, 0.062745, 0.12549, 0.313725],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.4, 0.101961, 0.2, 0.501961]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ebd91a4dd2fb8797ae7e1959ac9258425811a0336ee6decf0209980431ca8079"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "CoreGraphics/ClipMasks/compile_CGImage_masking",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9e08c43b12d776e35b53c53d07ef2cf22060cc0b7e796d0001f2e143bdf797ce"
+}

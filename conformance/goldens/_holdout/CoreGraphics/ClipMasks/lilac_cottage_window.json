@@ -1,0 +1,23 @@
+{
+  "probe": "CoreGraphics/ClipMasks/lilac_cottage_window",
+  "records": [
+    {
+      "key": "mExists",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "samples",
+      "kind": "sample",
+      "value": [
+        [0.4, 0.101961, 0.2, 0.501961],
+        [0.321569, 0.286275, 0.498039, 0.686275],
+        [0.2, 0.6, 1.0, 1.0],
+        [0.4, 0.101961, 0.2, 0.501961]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a76e3258a548f6c18a5bbdf9857d08cc38ea745e63d6f74b66e294685ef8ef58"
+}
