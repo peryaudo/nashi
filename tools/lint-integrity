@@ -74,6 +74,7 @@ import subprocess
 import sys
 import tempfile
 import unittest
+import unittest.mock
 
 sys.dont_write_bytecode = True
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -109,7 +110,7 @@ C_FAMILY = (".c", ".h", ".m", ".mm", ".cpp")
 # The fakes of PROMPT.md §8 L6, which §2.3 item 2 exempts from the stub check.
 L6_FAKES = {"CoreLocation", "UserNotifications", "StoreKit", "PhotosUI", "AVFoundation", "MapKit", "WebKit"}
 SWIFT_DECLS_FORMAT = 3
-BUILT = []  # holds True once this process has built tools/swift-decls
+BUILT = []  # holds the directory of this process's tools/swift-decls once it is built
 # The requirements of the standard library's protocols that Nashi's types implement, each with the
 # protocols it inherits (swiftlang/swift, stdlib/public/core: Equatable.swift, Hashable.swift,
 # Comparable.swift, OutputStream.swift, Mirror.swift, PlaygroundDisplay.swift, Codable.swift,
@@ -196,17 +197,30 @@ def walk_under(root, top, suffixes=None):
                 yield os.path.join(base, name)
 
 
+def built_swift_decls():
+    """tools/swift-decls, built, under a name of this process: a build of the worktree that runs
+    beside this one (tools/check) takes the shared file away while it links it anew."""
+    for _ in range(5):
+        built = subprocess.run(["bash", "-c", ". harness/env.sh && swift build --product swift-decls"], cwd=ROOT,
+                               stdin=subprocess.DEVNULL, capture_output=True, text=True, errors="replace")
+        if built.returncode != 0:
+            raise CannotCheck("swift build --product swift-decls ended with status %d: %s" % (built.returncode, (built.stdout + built.stderr)[-2000:]))
+        own = tempfile.TemporaryDirectory(prefix="lint-integrity-", dir=os.path.join(ROOT, ".build"))
+        try:
+            os.link(os.path.join(ROOT, ".build", "debug", "swift-decls"), os.path.join(own.name, "swift-decls"))
+            return own
+        except FileNotFoundError:
+            own.cleanup()  # the next build waits for the one that is linking
+    raise CannotCheck("swift build --product swift-decls left no .build/debug/swift-decls in 5 builds")
+
+
 def swift_decls(root, paths):
     """The report of tools/swift-decls on `paths`, checked against the format of its README."""
     if not paths:
         return {}
     if not BUILT:
-        built = subprocess.run(["bash", "-c", ". harness/env.sh && swift build --product swift-decls"], cwd=ROOT,
-                               stdin=subprocess.DEVNULL, capture_output=True, text=True, errors="replace")
-        if built.returncode != 0:
-            raise CannotCheck("swift build --product swift-decls ended with status %d: %s" % (built.returncode, (built.stdout + built.stderr)[-2000:]))
-        BUILT.append(True)
-    tool = os.path.join(ROOT, ".build", "debug", "swift-decls")
+        BUILT.append(built_swift_decls())
+    tool = os.path.join(BUILT[0].name, "swift-decls")
     done = subprocess.run([tool] + paths, cwd=root, stdin=subprocess.DEVNULL, capture_output=True, text=True, errors="replace")
     if done.returncode != 0:
         raise CannotCheck("tools/swift-decls ended with status %d: %s" % (done.returncode, done.stderr.strip()[-2000:]))
@@ -1268,6 +1282,32 @@ class SelfTest(unittest.TestCase):
         first = len(good)
         self.assertEqual(errors, ["BACKLOG.md:%d: a ticked line; the line of a finished item is deleted (tools/next-work --done)" % (first + i) for i in range(len(ticked))]
                          + ["BACKLOG.md:%d: tools/next-work cannot read this item line; its docstring gives the form" % (first + len(ticked) + i) for i in range(len(unread))])
+
+    def test_swift_decls_outlives_a_build_that_links_it_anew(self):
+        shared = os.path.join(self.root, ".build/debug/swift-decls")
+        builds = []
+
+        def build(*args, **kwargs):
+            # The first build is followed at once by another's link: the file is gone.
+            builds.append(args)
+            if len(builds) > 1:
+                self.write(".build/debug/swift-decls", "#!/bin/sh\necho first\n")
+                os.chmod(shared, 0o755)
+            return subprocess.CompletedProcess(args, 0, "", "")
+
+        os.makedirs(os.path.join(self.root, ".build"), exist_ok=True)
+        with unittest.mock.patch.dict(globals(), ROOT=self.root), unittest.mock.patch.object(subprocess, "run", build):
+            own = built_swift_decls()
+        self.addCleanup(own.cleanup)
+        self.assertEqual(len(builds), 2)
+        os.remove(shared)
+        self.assertEqual(subprocess.run([os.path.join(own.name, "swift-decls")], capture_output=True, text=True).stdout, "first\n")
+
+        def empty(*args, **kwargs):
+            return subprocess.CompletedProcess(args, 0, "", "")
+        with unittest.mock.patch.dict(globals(), ROOT=self.root), unittest.mock.patch.object(subprocess, "run", empty):
+            with self.assertRaises(CannotCheck):
+                built_swift_decls()
 
     def test_no_settings_file_or_agent_names_a_cache_lifetime(self):
         agent = "---\nname: a\nmodel: b\n%s---\n\nThrottle little; a prompt cache must not expire.\n"
