@@ -53,6 +53,9 @@ func probe_CoreGraphics_PathDerived_set_subtracting_sliver_nano(_ r: Recorder) {
     let b = rect(1e-9, 0)
     let result = a.subtracting(b, using: .winding)
     r.record("path", describe(result, [pt(25, 25), pt(75, 75), pt(125, 125), pt(125, 25)], full: true))
+    let width = Double(result.boundingBoxOfPath.width)
+    r.record("widthInBillionths", width * 1e9)
+    r.record("widthBits", String(width.bitPattern, radix: 16))
     r.record("equalsFirst", result == a)
     r.record("equalsSecond", result == b)
 }

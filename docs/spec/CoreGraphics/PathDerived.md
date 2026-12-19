@@ -403,7 +403,10 @@ quadratic, cubic, close. The goldens retain the full numerical records.
   `pattern_lengths_{zero_dash,zero_gap,all_zero}`.
 - U23. Negative lengths behave as their magnitudes. NaN dash, infinite dash
   and NaN phase retain a single whole line; infinite gap retains 0–20. Infinite
-  phase has no golden (discard recorded above).
+  phase timed out and has no golden (discard recorded above). An infinite phase
+  is outside the observed terminating inputs; repeat runs of that same call
+  cannot be relied on to finish. The finite phase controls establish behavior
+  on terminating inputs without assigning a result to infinity.
   `pattern_lengths_{negative_dash,negative_gap,nan,infinite_dash,infinite_gap}`,
   `pattern_phase_nan`.
 - U24. The corner dash retains both lines through the corner. The closed
@@ -481,7 +484,9 @@ quadratic, cubic, close. The goldens retain the full numerical records.
   operation order are 4, 6, 8, 12. Intersection box (0,-86.512562,100,173.025124)
   differs from the ideal-circle prediction. `set_{union,intersection,subtracting,symmetricDifference}_{half_plane,circles}`.
 - U46. All four subtraction slivers are nonempty, including nano whose
-  width rounds to zero in the golden. Union has four lines for nano and micro,
+  width rounds to zero in the initial golden. The revised nano probe records
+  the width in billionths of a point and its binary64 bit pattern; a new oracle
+  observation is pending. Union has four lines for nano and micro,
   three for milli and tenth; scaled overlap retains the topology at both sizes.
   `set_{union,subtracting}_sliver_{nano,micro,milli,tenth}`,
   `set_{union,intersection,subtracting,symmetricDifference}_scale_{small,large}`.
@@ -526,11 +531,19 @@ quadratic, cubic, close. The goldens retain the full numerical records.
 - U58. Circle thresholds 10, 1, .1, .01 give 8, 32, 128, 256 lines with
   deviations from the ideal circle 7.612047, .50423, .031942, .019694.
   The last exceeds its threshold, so the ideal-circle error bound is refuted;
-  the cubic-to-chord error bound itself remains unmeasured. Threshold 10
+  the cubic-to-chord error bound itself remains unmeasured in the initial
+  goldens. The revised probes sample the original path’s Bézier elements at
+  512 equal parameter intervals per curve and record the maximum sampled
+  distance to the nearest output line segment, including closing segments.
+  This measures a lower estimate of the maximum geometric deviation; a value
+  above threshold disproves the bound, while a smaller value does not prove
+  it over all parameter values. Threshold 10
   retains the four original joints. `flatten_circle_{ten,one,tenth,hundredth}`.
 - U59. Quadratic gets 8 and 32 lines, cubic 16 and 64, at thresholds 1 and
   .1. Recorded vertices occur at uniform parameter subdivisions for these
-  curves. Straight cubic still gets four lines, small circle four.
+  curves. Straight cubic still gets four lines, small circle four. The same
+  sampled deviation measurement is added to all six U59 probes; the new
+  observations for U58–U59 are pending.
   `flatten_{quadratic,cubic}_{one,tenth}`, `flatten_{straight,small_circle}`.
 - U60. Square retains rectangle status and elements but records false equality;
   open, final move and empty paths record true equality. Circle thresholds
@@ -564,9 +577,10 @@ stands for its input only.
 - Paths with very many elements, very long dash patterns, and thresholds above 0 and below 1e-3: their
   cost is not bounded by anything documented.
 - Whether SwiftUI's `Path` operations give the same results: that belongs to SwiftUI.
-- Infinite dash phase on a 100-point line with lengths [30,10] needs an oracle result; the earlier run timed out.
-- The unrounded nano sliver of U46 needs a higher-precision box or element bits.
-- The curve-to-chord error in U58–U59 needs measurement against the input Bézier itself; the ideal-circle comparison includes the input approximation error.
+- Infinite dash phase on a 100-point line with lengths [30,10]: the oracle timed out,
+  so the probe was discarded. No numerical result is recorded.
+- The exact continuous maximum deviation of each original Bézier from the
+  flattened chords between the sampled parameter values of U58–U59.
 - Use from several threads.
 
 ## Holdout coverage

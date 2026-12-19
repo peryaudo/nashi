@@ -51,6 +51,84 @@ private func describe(_ p: CGPath, _ points: [CGPoint] = [], full: Bool = true, 
     return result
 }
 
+// Sample the original Bézier curves and measure distance to the nearest output chord.
+// A fixed grid of 512 intervals per input curve gives a bounded lower estimate
+// of the maximum error; it includes the midpoints of the observed subdivisions.
+private func sampledDeviation(from original: CGPath, to flattened: CGPath) -> Double? {
+    var chords: [(start: CGPoint, end: CGPoint)] = []
+    var previous = CGPoint.zero
+    var start = CGPoint.zero
+    flattened.applyWithBlock { pointer in
+        let element = pointer.pointee
+        switch element.type {
+        case .moveToPoint:
+            previous = element.points[0]
+            start = previous
+        case .addLineToPoint, .closeSubpath:
+            let end = element.type == .closeSubpath ? start : element.points[0]
+            if chords.count <= 1024 { chords.append((previous, end)) }
+            previous = end
+        default: break
+        }
+    }
+    guard !chords.isEmpty, chords.count <= 1024 else { return nil }
+    // Store the projection coefficients once per chord.
+    let segments = chords.map { chord in
+        let x = Double(chord.start.x)
+        let y = Double(chord.start.y)
+        let dx = Double(chord.end.x) - x
+        let dy = Double(chord.end.y) - y
+        return (x: x, y: y, dx: dx, dy: dy, lengthSquared: dx * dx + dy * dy)
+    }
+    var maxSquared = 0.0
+    func sample(_ x: Double, _ y: Double) {
+        var nearest = Double.infinity
+        for segment in segments {
+            let offsetX = x - segment.x
+            let offsetY = y - segment.y
+            let projection = segment.lengthSquared == 0 ? 0 :
+                (offsetX * segment.dx + offsetY * segment.dy) / segment.lengthSquared
+            let t = min(1, max(0, projection))
+            let ex = offsetX - t * segment.dx
+            let ey = offsetY - t * segment.dy
+            nearest = min(nearest, ex * ex + ey * ey)
+        }
+        maxSquared = max(maxSquared, nearest)
+    }
+    previous = .zero
+    original.applyWithBlock { pointer in
+        let element = pointer.pointee
+        switch element.type {
+        case .moveToPoint, .addLineToPoint:
+            previous = element.points[0]
+        case .addQuadCurveToPoint, .addCurveToPoint:
+            let a = previous
+            let b = element.points[0]
+            let c = element.points[1]
+            let isCubic = element.type == .addCurveToPoint
+            let d = isCubic ? element.points[2] : c
+            for i in 0...512 {
+                let t = Double(i) / 512
+                let u = 1 - t
+                if isCubic {
+                    let weights = (u * u * u, 3 * u * u * t, 3 * u * t * t, t * t * t)
+                    let x = weights.0 * Double(a.x) + weights.1 * Double(b.x) + weights.2 * Double(c.x) + weights.3 * Double(d.x)
+                    let y = weights.0 * Double(a.y) + weights.1 * Double(b.y) + weights.2 * Double(c.y) + weights.3 * Double(d.y)
+                    sample(x, y)
+                } else {
+                    let weights = (u * u, 2 * u * t, t * t)
+                    let x = weights.0 * Double(a.x) + weights.1 * Double(b.x) + weights.2 * Double(c.x)
+                    let y = weights.0 * Double(a.y) + weights.1 * Double(b.y) + weights.2 * Double(c.y)
+                    sample(x, y)
+                }
+            }
+            previous = d
+        default: break
+        }
+    }
+    return maxSquared.squareRoot()
+}
+
 func probe_CoreGraphics_PathDerived_flatten_straight(_ r: Recorder) {
     let p = cubic(pt(30, 0), pt(70, 0))
     let result = p.flattened(threshold: 1)
@@ -58,4 +136,5 @@ func probe_CoreGraphics_PathDerived_flatten_straight(_ r: Recorder) {
     r.record("equal", result == p)
     var recognized = CGRect.zero
     r.record("rectangle", result.isRect(&recognized))
+    r.record("sampledBezierDeviation", sampledDeviation(from: p, to: result))
 }
