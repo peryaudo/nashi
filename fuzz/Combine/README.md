@@ -64,6 +64,7 @@ Operators, applied in the order they stand in, each `{"op": "operator", "name": 
 | `catch` | `k` | replaces a failure by `Just` of its code plus `k` |
 | `append`, `prepend` | `values` | the sequence overloads |
 | `collect` | `count` (absent: all) | `collect`, then the sum of each array |
+| `collectByTime`, `collectByTimeOrCount` | `ticks` (default 1), `count` for time or count (default 1) | `collect(.byTime(...))` or `collect(.byTimeOrCount(...))` on the case clock, then the wrapping sum of each array |
 | `delay`, `debounce`, `timeout` | `ticks` (default 1), optional timeout `code` | schedule using the case clock; timeout uses the coded custom error when present |
 | `throttle` | `ticks` (default 1), `latest` (default true) | throttle using the case clock |
 | `receiveOn`, `subscribeOn` | | `receive(on:)` and `subscribe(on:)` using the case clock |
@@ -168,7 +169,8 @@ inside an operation as well as the operations selectable by the generator.
 | ErrorHandling | `Catch`, `Retry` | `catch`, `retry` (finite count). |
 | ErrorHandling | `TryCatch`, `AssertNoFailure` | `tryCatch` can throw or recover; intentional process-ending assertions are excluded. |
 | Schedulers | `ReceiveOn`, `SubscribeOn` | `receiveOn`, `subscribeOn` use the case clock. |
-| Timing | `Debounce`, `Throttle`, `Delay`, `Timeout`, `MeasureInterval` | `debounce`, `throttle`, `delay`, `timeout`, `measureInterval` use the case clock. Time-based collect is unavailable in the Linux framework declarations. |
+| Timing | `Debounce`, `Throttle`, `Delay`, `Timeout`, `MeasureInterval` | `debounce`, `throttle`, `delay`, `timeout`, `measureInterval` use the case clock. |
+| CollectByTime | `CollectByTime`, `TimeGroupingStrategy` | `collectByTime`, `collectByTimeOrCount` use both strategies on the case clock. |
 | Connectable | `ConnectablePublisher`, `MakeConnectable`, `Multicast`, `Share`, `Autoconnect` | `makeConnectable`, `multicast`, `share`, `autoconnect`, numbered subscribers, and explicit `connect` and `disconnect` events. |
 | Future | `Future`, `Deferred` | `source: future` (pending or resolved, success or failure), `source: deferred` (factory calls logged). |
 | Debugging | `HandleEvents`, `Print`, `Breakpoint` | `handleEvents` and `print` record callbacks and diagnostic lines; breakpoint operators are absent. |
@@ -233,15 +235,19 @@ exclusion rule, the next of the list is taken.
 
 A random 45% share of the remaining single-operator cases instead selects a timing operator alone over a passthrough
 subject with the original demand and main-source events. Boundary cases explicitly attach.
-The generator intersperses advances of 0...6 ticks and ends with an advance. Timed intervals
+The generator intersperses advances of 0...6 ticks and ends with an advance. Time-or-count collects
+use counts of 1...3, or zero in boundary cases without finite positive demand (X20). Timed intervals
 are 1...5 ticks. The clock starts at zero for every case and queues work at its scheduled
 deadline (or the current time for immediate work). Equal deadlines run in insertion order.
 Repeating work runs at each interval until cancelled. No work runs during scheduling itself,
-including timeout's initial timer (Timing.md, "Ended the process", X19). Advance zero drains
+including timeout's initial timer (Timing.md, "Ended the process", X19) or a collection timer
+(CollectByTime.md, "Ended the process"). Advance zero drains
 work due now; no implicit drain occurs at the end of a case. The interpreter bounds interval
 and advance inputs to 1...1000 and 0...1000 respectively, to keep repeated work bounded.
 The self-check holds every timing operator, both throttle choices and both timeout outcomes,
-including cancellation of a pending timeout and measurement at each separate deadline during
+and time-only and time-or-count collection, including count-triggered groups, final delivery,
+failure, cancellation and the safe zero count boundary. It also checks
+cancellation of a pending timeout and measurement at each separate deadline during
 a single advance. The expectations follow `timeout_silence_finished`, `timeout_cancel` and
 `delay_then_measure` in the Timing area's oracle records.
 
@@ -252,6 +258,20 @@ head of `Generator.swift`, each with the place that records the precondition; `c
 every generated case to them. A fuzz run reports further such inputs as `simulator_crashes`, and
 each becomes a rule there. So does an input it reports as `unstable`, whose three runs in the
 simulator did not record the same: no record of it can be compared (X14).
+
+## Time-based collection exclusions
+
+X6 excludes an explicit zero request to either time-based collection subscription. The oracle
+crashed on this live request for both strategies (CollectByTime.md, "Ended the process"). X19
+requires a positive interval and a scheduler that queues actions, avoiding the immediate scheduler
+subscription that ended the process in the same memo.
+
+X20 keeps the time-or-count count nonnegative (a negative count with a finite request crashed).
+With count zero, `request_finite_zero_count` records that a finite request forwards zero to the
+upstream, which ends a subject's subscription under X6. The generator conservatively keeps out
+zero counts with positive finite initial, returned, or explicit request demand, even if an event
+would occur after cancellation. With unlimited demand and no such requests, `count_zero` records
+single-element groups. The self-check verifies the safe zero-count case and the exclusions.
 
 ## A demand of zero
 
@@ -530,5 +550,4 @@ logs; and it requires the interpreter to refuse unknown operations and out-of-ra
 
 ## Not here yet
 
-- Time-based `collect` requires the missing `Publishers.TimeGroupingStrategy` and time-based collect declarations.
 - Upstream requests and cancellation are observed at the `handleEvents` or `print` stage when present.

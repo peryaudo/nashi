@@ -321,13 +321,17 @@ private enum CombineFuzzInterpreter {
             }.eraseToAnyPublisher()
         }
         switch op.name ?? "" {
-        case "delay", "debounce", "throttle", "timeout":
+        case "delay", "debounce", "throttle", "timeout", "collectByTime", "collectByTimeOrCount":
             let ticks = op.ticks ?? 1
             guard (1...1000).contains(ticks) else { unusable("time interval outside 1...1000") }
             let interval = CombineFuzzClock.Stride(ticks)
             switch op.name {
             case "delay": return up.delay(for: interval, scheduler: clock).eraseToAnyPublisher()
             case "debounce": return up.debounce(for: interval, scheduler: clock).eraseToAnyPublisher()
+            case "collectByTime":
+                return up.collect(.byTime(clock, interval)).map { sum($0) }.eraseToAnyPublisher()
+            case "collectByTimeOrCount":
+                return up.collect(.byTimeOrCount(clock, interval, op.count ?? 1)).map { sum($0) }.eraseToAnyPublisher()
             case "throttle": return up.throttle(for: interval, scheduler: clock, latest: op.latest ?? true).eraseToAnyPublisher()
             default:
                 let error: (() -> CombineFuzzFailure)? = op.code.map { code in { CombineFuzzFailure(code: code) } }

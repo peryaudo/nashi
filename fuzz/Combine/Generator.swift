@@ -72,6 +72,10 @@
 //       "Ended the process" and Swift's range construction).
 //   X19 timed intervals are positive, and the clock queues every action until advance.
 //       Timeout must hand over its subscription before a timer action runs (Timing.md, "Ended the process").
+//   X20 time-or-count collects use nonnegative counts. Zero is generated only without finite
+//       initial, returned, or explicit positive demand: it forwards zero to the subject
+//       (CollectByTime.md, request_finite_zero_count; README.md, "A demand of zero").
+//       X6 also excludes explicit zero requests to either time collection strategy.
 import Foundation
 import ProbeKit
 
@@ -203,13 +207,22 @@ private enum CombineFuzzGenerator {
         return ["id": "s\(seed)", "seed": seed, "class": boundary ? "boundary" : "valid", "ops": ops]
     }
 
-    static let timed = ["delay", "debounce", "throttle", "timeout", "receiveOn", "subscribeOn", "measureInterval"]
+    static let timed = ["delay", "debounce", "throttle", "timeout", "receiveOn", "subscribeOn", "measureInterval", "collectByTime", "collectByTimeOrCount"]
 
     static func timeCase(_ original: [Op], boundary: Bool, _ random: inout CombineFuzzRandom) -> [Op] {
         let name = random.pick(timed)
         var op: Op = ["op": "operator", "name": name]
-        if ["delay", "debounce", "throttle", "timeout"].contains(name) {
+        if ["delay", "debounce", "throttle", "timeout", "collectByTime", "collectByTimeOrCount"].contains(name) {
             op["ticks"] = random.between(1, 5)
+        }
+        if name == "collectByTimeOrCount" {
+            op["count"] = random.between(1, 3)
+            if boundary && !original.contains(where: { item in
+                (kind(item) == "demand" && ((item["initial"] as? Int ?? 0) > 0 || (item["each"] as? Int ?? 0) > 0)) ||
+                (kind(item) == "request" && (count(item) ?? 0) > 0)
+            }) && random.chance(50) {
+                op["count"] = 0
+            }
         }
         if name == "throttle" { op["latest"] = random.chance(50) }
         if name == "timeout" && random.chance(50) { op["code"] = random.between(1, 3) }

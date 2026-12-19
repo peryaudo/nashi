@@ -20,7 +20,7 @@ SINGLE_OPERATORS = (
     "replaceError", "catch", "append", "prepend", "collect", "flatMap", "buffer", "retry", "allSatisfy", "contains", "merge",
     "zip", "combineLatest",
 )
-TIMED = ("delay", "debounce", "throttle", "timeout", "receiveOn", "subscribeOn", "measureInterval")
+TIMED = ("delay", "debounce", "throttle", "timeout", "receiveOn", "subscribeOn", "measureInterval", "collectByTime", "collectByTimeOrCount")
 OPERATORS = SINGLE_OPERATORS + TIMED + (
     "share", "multicast", "makeConnectable", "autoconnect", "switchToLatest",
     "appendPublisher", "prependPublisher", "dropUntilOutput", "prefixUntilOutput",
@@ -34,7 +34,7 @@ SETUP = ("source", "demand", "subscriber")
 SOURCES = ("passthrough", "current", "published", "assignPublished", "future", "deferred", "just", "empty", "fail", "record", "sequence", "text")
 SUBSCRIBERS = ("recording", "sink", "assign")
 # The most a count may be in a valid case, and the least, by operator.
-VALID_COUNTS = {"prefix": (1, 3), "dropFirst": (1, 3), "outputAt": (0, 3), "collect": (1, 3), "flatMap": (1, 2), "buffer": (1, 3), "retry": (0, 2), "outputIn": (0, 3)}
+VALID_COUNTS = {"prefix": (1, 3), "dropFirst": (1, 3), "outputAt": (0, 3), "collect": (1, 3), "collectByTimeOrCount": (1, 3), "flatMap": (1, 2), "buffer": (1, 3), "retry": (0, 2), "outputIn": (0, 3)}
 
 
 def op(name, **fields):
@@ -253,6 +253,19 @@ def advance(ticks):
 # Timing.md D/H/T/M answers and Schedulers.md R/U answers establish these
 # delivery boundaries. Advancing zero also drains work scheduled for now.
 FIXED += [
+    # CollectByTime.md G3, C1-C3, C7, E1/E4 and X1.
+    ("collect_by_time_clock", [op("collectByTime", ticks=3), send(2), advance(2), send(4), advance(1),
+                                advance(3), send(7), FINISH, advance(0)],
+     ["subscription", "> send", "> advance", "> send", "> advance", "value 6", "> advance", "> send",
+      "> finish", "> advance", "value 7", "finished"]),
+    ("collect_by_time_or_count_clock", [op("collectByTimeOrCount", ticks=3, count=2), send(2), send(4),
+                                        advance(0), send(7), advance(3), send(9), event("fail", code=4), advance(0)],
+     ["subscription", "> send", "> send", "> advance", "value 6", "> send", "> advance", "value 7",
+      "> send", "> fail", "> advance", "failure 4"]),
+    ("collect_by_time_or_count_zero", [op("collectByTimeOrCount", ticks=3, count=0), send(7), advance(0)],
+     ["subscription", "> send", "> advance", "value 7"]),
+    ("collect_by_time_cancel", [op("collectByTime", ticks=3), send(7), CANCEL, advance(3)],
+     ["subscription", "> send", "> cancel", "> advance"]),
     ("delay_clock", [op("delay", ticks=3), send(7), advance(2), advance(1), FINISH, advance(3)],
      ["subscription", "> send", "> advance", "> advance", "value 7", "> finish", "> advance", "finished"]),
     ("debounce_clock", [op("debounce", ticks=3), send(7), advance(2), send(8), advance(1), advance(2)],
@@ -293,6 +306,8 @@ REFUSED = [
     ("excessive_advance", [advance(1001)]),
     ("nonpositive_interval", [op("timeout", ticks=0)]),
     ("excessive_interval", [op("delay", ticks=1001)]),
+    ("zero_collect_interval", [op("collectByTime", ticks=0)]),
+    ("excessive_collect_interval", [op("collectByTimeOrCount", ticks=1001, count=2)]),
     ("operator", [op("noSuchOperator")]),
     ("operation", [{"op": "noSuchOperation"}]),
     ("prefetch", [op("buffer", count=2, prefetch="noSuchPrefetch", whenFull="dropNewest")]),
@@ -673,7 +688,7 @@ def excluded(case):
     sent_first, first_request = 0, None
     for item in ops:
         name = item.get("name")
-        if name in ("delay", "debounce", "throttle", "timeout") and not 1 <= item.get("ticks", 1) <= 1000:
+        if name in ("delay", "debounce", "throttle", "timeout", "collectByTime", "collectByTimeOrCount") and not 1 <= item.get("ticks", 1) <= 1000:
             found.append("X19: a nonpositive or excessive time interval")
         if item["op"] == "advance" and not 0 <= item.get("ticks", 0) <= 1000:
             found.append("X19: a negative or excessive time advance")
@@ -687,7 +702,8 @@ def excluded(case):
         if item["op"] == "request" and item.get("count", 0) < 0:
             found.append("X1: a request below zero")
         if item["op"] == "operator" and item.get("count", 0) < 0:
-            found.append("X2 or X5: a count of %s below zero" % name)
+            rule = "X20" if name == "collectByTimeOrCount" else "X2 or X5"
+            found.append("%s: a count of %s below zero" % (rule, name))
         if name == "outputIn" and (item.get("lower", 0) < 0 or item.get("count", 3) < item.get("lower", 0)):
             found.append("X18: a negative lower bound or reversed output range")
         if name == "outputAt" and item.get("count", 0) > INT_MAX - 2:
@@ -704,6 +720,11 @@ def excluded(case):
             counted = True
         if item["op"] == "demand" and item.get("initial", 0) > 0:
             counted = True
+    if any(item.get("name") == "collectByTimeOrCount" and item.get("count") == 0 for item in chain) and any(
+        (item["op"] == "demand" and (item.get("initial", 0) > 0 or item.get("each", 0) > 0)) or
+        (item["op"] == "request" and item.get("count", 0) > 0) for item in ops
+    ):
+        found.append("X20: a time-or-count collect with zero count and finite demand")
     for index, item in enumerate(chain):
         if item.get("count") != 0 or not zero_ends(names[:index], False):
             continue
@@ -844,6 +865,26 @@ def rules_against_the_record():
             problems.append("no exclusion rule keeps out %s, which ended the simulator's host or did not record the same twice" % name)
         if not ended and bool(rules) != (name in KEPT_OUT):
             problems.append("%s ran to its end in the simulator and %s" % (name, "; ".join(rules) or "is in KEPT_OUT, but no rule keeps it out"))
+    # CollectByTime.md, "Ended the process" and request_finite_zero_count. The latter
+    # forwards zero upstream, which the subject case of X6 establishes as process-ending.
+    collect_time = op("collectByTime", ticks=3)
+    collect_count = op("collectByTimeOrCount", ticks=3, count=3)
+    collect_zero = op("collectByTimeOrCount", ticks=3, count=0)
+    collection_cases = [
+        ("time request zero", [collect_time, request(0)], "X6"),
+        ("time-or-count request zero", [collect_count, request(0)], "X6"),
+        ("negative count", [op("collectByTimeOrCount", ticks=3, count=-1), request(2)], "X20"),
+        ("zero count initial demand", [event("demand", initial=2), collect_zero], "X20"),
+        ("zero count returned demand", [event("demand", each=2), collect_zero, send(1), advance(0)], "X20"),
+        ("zero count explicit demand", [collect_zero, request(2)], "X20"),
+        ("zero count unlimited", [collect_zero, send(1), advance(0)], None),
+        ("positive count finite demand", [collect_count, request(2)], None),
+        ("time finite demand", [collect_time, request(2)], None),
+    ]
+    for name, ops, rule in collection_cases:
+        rules = [reason.split(":")[0] for reason in excluded({"ops": ops})]
+        if rules != ([rule] if rule else []):
+            problems.append(f"collection exclusion for {name}: expected {rule}, got {rules}")
     return problems
 
 
@@ -983,6 +1024,18 @@ def verify(answers):
             if not any(any(item.get("name") == name for item in ops)
                        and any(item["op"] == "advance" for item in ops) for ops in cases):
                 problems.append(f"no {population} {name} case advances time")
+    if not any(any(item.get("name") == "collectByTimeOrCount" and item.get("count") == 0 for item in ops)
+               for ops in expanded_boundaries):
+        problems.append("no boundary time-or-count collect with count zero")
+    for count in (1, 2, 3):
+        if not any(any(item.get("name") == "collectByTimeOrCount" and item.get("count") == count for item in ops)
+                   for ops in expanded_valid):
+            problems.append(f"no valid time-or-count collect with count {count}")
+    for name in ("collectByTime", "collectByTimeOrCount"):
+        if not any(any(item.get("name") == name for item in ops)
+                   and any(item["op"] == "demand" and item.get("initial", 0) > 0 for item in ops)
+                   for ops in expanded_valid):
+            problems.append(f"no valid {name} case with finite initial demand")
     for latest in (False, True):
         if not any(any(item.get("name") == "throttle" and item.get("latest") is latest for item in ops)
                    for ops in expanded):
