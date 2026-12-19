@@ -147,8 +147,9 @@ def fresh(directory):
         shutil.rmtree(directory)
 
 
-def swift_module(module, files, out, flags, threads, log_path):
+def swift_module(module, files, out, flags, threads, log_path, private_flags=None):
     """Compile `files` as the module `module` for the Nashi target into `out` and add it to `flags`."""
+    private_flags = private_flags or {"swiftc_flags": [], "link_flags": []}
     include, lib = os.path.join(out, "include"), os.path.join(out, "lib")
     fresh(out)
     os.makedirs(include)
@@ -156,7 +157,8 @@ def swift_module(module, files, out, flags, threads, log_path):
     status = run([flags["swiftc"], "-target", flags["triple"], "-swift-version", SWIFT_VERSION, "-module-name", module,
                   "-parse-as-library", "-O", "-whole-module-optimization", *threads_option(threads), "-enable-library-evolution",
                   "-emit-module", "-emit-module-path", os.path.join(include, module + ".swiftmodule"), "-emit-library", "-module-link-name", module,
-                  *flags["swiftc_flags"], *flags["link_flags"],
+                  *flags["swiftc_flags"], *private_flags["swiftc_flags"],
+                  *flags["link_flags"], *private_flags["link_flags"],
                   "-Xlinker", "-soname", "-Xlinker", "lib%s.so" % module, "-Xlinker", "--no-undefined",
                   *files, "-o", os.path.join(lib, "lib%s.so" % module)], log_path)
     if status != 0:
@@ -193,12 +195,28 @@ def pkg_config_flags(option, *packages):
         raise Failed("%s: %s" % (" ".join(command), error))
 
 
+def coretext_flags(log_path):
+    command = [LIMITED, os.path.join(WT, "tools", "build-harfbuzz")]
+    try:
+        with open(log_path, "a") as log:
+            result = subprocess.run(command, env=ENV, cwd=WT, stdin=subprocess.DEVNULL,
+                                    stdout=subprocess.PIPE, stderr=log, text=True, check=True)
+        flags = json.loads(result.stdout)
+        if (not isinstance(flags, dict) or set(flags) != {"swiftc_flags", "link_flags"}
+                or any(not isinstance(values, list) or not all(isinstance(value, str) for value in values)
+                       for values in flags.values())):
+            raise ValueError("invalid private compiler flags")
+        return flags
+    except (OSError, ValueError, subprocess.CalledProcessError) as error:
+        raise Failed("tools/build-harfbuzz: %s" % error)
+
+
 def target_modules(log_path, threads):
     """Step 2: every module of Sources/ for the Nashi target, unless what it made is newer than every source."""
     sources = os.path.join(WT, "Sources")
     final = os.path.join(TARGET_OUT, "flags.json")
     if (up_to_date(final, "Sources", "ThirdParty", "toolchain", os.path.join("tools", "build"),
-                   os.path.join("harness", "target_modules.py"))
+                   os.path.join("harness", "target_modules.py"), os.path.join("tools", "build-harfbuzz"))
             and os.path.isfile(read_flags(final)["swiftc"])
             and all(os.path.isfile(os.path.join(TARGET_OUT, "bin", name)) for name in TARGET_EXECUTABLES)):
         return
@@ -240,7 +258,8 @@ def target_modules(log_path, threads):
             flags["swiftc_flags"] += [argument for flag in png_cflags for argument in ("-Xcc", flag)]
             flags["clang_flags"] += png_cflags
             flags["link_flags"] += pkg_config_flags("--libs", "libpng", "zlib")
-        swift_module(module, files[module], os.path.join(TARGET_OUT, module), flags, threads, log_path)
+        private_flags = coretext_flags(log_path) if module == "CoreText" else None
+        swift_module(module, files[module], os.path.join(TARGET_OUT, module), flags, threads, log_path, private_flags)
     for executable in TARGET_EXECUTABLES:
         output = os.path.join(TARGET_OUT, "bin", executable)
         os.makedirs(os.path.dirname(output), exist_ok=True)

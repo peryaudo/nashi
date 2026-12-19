@@ -22,7 +22,7 @@ class BuildToolsSilentTests(unittest.TestCase):
         self.addCleanup(scratch.cleanup)
         self.tree = Path(scratch.name)
         subprocess.run(["git", "init", "-q"], cwd=self.tree, check=True, timeout=10)
-        for name in ("tools/build", "harness/checkout_env.py", "harness/target_modules.py", "toolchain/SWIFT_VERSION"):
+        for name in ("tools/build", "tools/build-harfbuzz", "harness/checkout_env.py", "harness/target_modules.py", "toolchain/SWIFT_VERSION"):
             destination = self.tree / name
             destination.parent.mkdir(parents=True, exist_ok=True)
             shutil.copyfile(ROOT / name, destination)
@@ -85,6 +85,35 @@ class BuildToolsSilentTests(unittest.TestCase):
         for library in libraries:
             self.assertIn(library, command)
         self.assertIn(("-I", str(self.tree / "Sources/NashiHost/PNG")), pairs)
+
+    def add_coretext(self, output):
+        (self.tree / "Sources/CoreText").mkdir()
+        with (self.tree / "harness/target_modules.py").open("a") as modules:
+            modules.write('\nTARGET_SWIFT_MODULES = ("Combine", "CoreText", "NashiHost")\n')
+        self.script("tools/build-harfbuzz", output)
+
+    def test_text_flags_reach_only_coretext(self):
+        private = dict(swiftc_flags=["-I", "private-harfbuzz", "-Xcc", "-Iprivate-freetype"],
+                       link_flags=["-lnashi-harfbuzz", "-lfreetype"])
+        self.add_coretext("printf '%s\\n' " + shlex.quote(json.dumps(private)) + "\n")
+        _, log = self.build(0)
+        for module in ("Combine", "CoreText", "NashiHost", "nashi"):
+            commands = [line.decode().split() for line in log.splitlines()
+                        if ("-module-name " + module + " ").encode() in line]
+            self.assertEqual(len(commands), 1, module)
+            command = commands[0]
+            for flag in ("private-harfbuzz", "-Iprivate-freetype", "-lnashi-harfbuzz", "-lfreetype"):
+                self.assertEqual(flag in command, module == "CoreText", (module, flag))
+        flags = json.loads((self.tree / ".build/nashi-target/flags.json").read_text())
+        for value in ("private-harfbuzz", "-Iprivate-freetype", "-lnashi-harfbuzz", "-lfreetype"):
+            for key in ("swiftc_flags", "clang_flags", "link_flags"):
+                self.assertNotIn(value, flags[key])
+
+    def test_malformed_text_flags_fail_coretext_build(self):
+        self.add_coretext("printf '%s\\n' '{\"swiftc_flags\":[]}'\n")
+        report, log = self.build(3)
+        self.assertIn("invalid private compiler flags", report["tail"])
+        self.assertNotIn(b"-module-name CoreText", log)
 
     def test_missing_png_dependency_fails_the_build(self):
         env = dict(os.environ, PKG_CONFIG_LIBDIR=str(self.tree / "absent"), PKG_CONFIG_PATH="")

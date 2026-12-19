@@ -79,7 +79,8 @@ final class Frameworks: @unchecked Sendable {
     /// and every C source without automatic reference counting, every other Objective-C source
     /// with it, and the Swift sources with `Helpers.h` as their bridging header when there is one.
     /// The compilers must not say a word. Answers the program.
-    func program(_ name: String, in programs: URL, manual: Set<String> = ["manual.m"]) throws -> URL {
+    func program(_ name: String, in programs: URL, manual: Set<String> = ["manual.m"],
+                 extraSwiftFlags: [String] = [], extraLinkFlags: [String] = []) throws -> URL {
         let sources = programs.appendingPathComponent(name)
         let work = try fresh(name)
         let names = try FileManager.default.contentsOfDirectory(atPath: sources.path).sorted()
@@ -96,8 +97,8 @@ final class Frameworks: @unchecked Sendable {
         let swift = names.filter { $0.hasSuffix(".swift") }.map { sources.appendingPathComponent($0).path }
         let header = names.contains("Helpers.h") ? ["-import-objc-header", sources.appendingPathComponent("Helpers.h").path] : []
         let target = work.appendingPathComponent(name)
-        let command = [flags.swiftc, "-target", flags.triple] + flags.swiftc_flags + ["-module-name", name] + header + swift + objects
-            + flags.link_flags + ["-o", target.path]
+        let command = [flags.swiftc, "-target", flags.triple] + flags.swiftc_flags + extraSwiftFlags + ["-module-name", name] + header + swift + objects
+            + flags.link_flags + extraLinkFlags + ["-o", target.path]
         let ended = try execute(command, in: work)
         guard ended.status == 0, ended.everything.isEmpty else {
             throw TestFailure(description: "\(command.joined(separator: " "))\nstatus \(ended.status)\n\(ended.everything)")
@@ -178,7 +179,24 @@ class FrameworkTestCase: XCTestCase {
 final class FrameworkBuildTests: FrameworkTestCase {
     func testTextShapingWithLiberationSans() throws {
         let frameworks = try frameworks()
-        let executable = try frameworks.program("TextShaping", in: runtimePrograms)
+        struct TextFlags: Decodable {
+            let swiftc_flags: [String]
+            let link_flags: [String]
+        }
+        let build = try execute([repository.appendingPathComponent("tools/build-harfbuzz").path])
+        guard build.status == 0 && !build.signalled && build.errors.isEmpty else {
+            throw TestFailure(description: "HarfBuzz build status \(build.status): \(build.everything)")
+        }
+        let flags = try JSONDecoder().decode(TextFlags.self, from: Data(build.output.utf8))
+        let executable = try frameworks.program("TextShaping", in: runtimePrograms,
+                                                extraSwiftFlags: flags.swiftc_flags, extraLinkFlags: flags.link_flags)
+        let dependencies = try execute(["/usr/bin/env", "ldd", executable.path])
+        XCTAssertEqual(dependencies.status, 0, dependencies.everything)
+        XCTAssertEqual(dependencies.errors, "")
+        XCTAssertFalse(dependencies.output.contains("not found"))
+        for forbidden in ["libharfbuzz", "libglib-2.0", "libgraphite2"] {
+            XCTAssertFalse(dependencies.output.contains(forbidden), dependencies.output)
+        }
         for weight in ["Regular", "Bold"] {
             let font = repository.appendingPathComponent("conformance/fonts/LiberationSans-\(weight).ttf")
             let ended = try execute([executable.path, font.path])
@@ -207,21 +225,11 @@ final class FrameworkBuildTests: FrameworkTestCase {
         XCTAssertEqual(frameworks.flags.version, 1)
         XCTAssertTrue(frameworks.flags.triple.hasSuffix("-nashi-linux-gnu"), frameworks.flags.triple)
         let resources = built.appendingPathComponent("lib/swift")
-        func pkgConfig(_ option: String, _ package: String) throws -> [String] {
-            let ended = try execute(["/usr/bin/env", "pkg-config", option, package])
-            XCTAssertEqual(ended.status, 0, ended.everything)
-            XCTAssertEqual(ended.errors, "")
-            return ended.output.split(whereSeparator: \.isWhitespace).map(String.init)
-        }
-        let textCFlags = try pkgConfig("--cflags", "harfbuzz") + pkgConfig("--cflags", "freetype2")
-        let textLibraries = try pkgConfig("--libs", "harfbuzz") + pkgConfig("--libs", "freetype2")
         XCTAssertEqual(frameworks.flags.swiftc_flags, [
             "-I", built.appendingPathComponent("include").path,
             "-resource-dir", resources.path,
             "-module-cache-path", built.appendingPathComponent("obj/module-cache").path,
-            "-I", repository.appendingPathComponent("Sources/ObjCRuntime/HarfBuzz").path,
-            "-I", repository.appendingPathComponent("Sources/CoreGraphics/FreeType").path,
-        ] + textCFlags.flatMap { ["-Xcc", $0] })
+        ])
         let arch = try XCTUnwrap(frameworks.flags.triple.split(separator: "-").first)
         for file in ["libobjc.so", "libobjc.so.A", "\(arch)/libobjc.so", "\(arch)/libobjc.so.A", "\(arch)/objcrt.o"] {
             let linked = resources.appendingPathComponent("nashi/\(file)")
@@ -229,9 +237,9 @@ final class FrameworkBuildTests: FrameworkTestCase {
             XCTAssertTrue(FileManager.default.fileExists(atPath: linked.path), file)
             XCTAssertEqual(linked.resolvingSymlinksInPath().path, local.resolvingSymlinksInPath().path, file)
         }
-        XCTAssertEqual(frameworks.flags.clang_flags, ["-isystem", built.appendingPathComponent("include").path] + textCFlags)
+        XCTAssertEqual(frameworks.flags.clang_flags, ["-isystem", built.appendingPathComponent("include").path])
         let lib = built.appendingPathComponent("lib").path
-        XCTAssertEqual(frameworks.flags.link_flags, ["-L", lib, "-Xlinker", "-rpath", "-Xlinker", lib] + textLibraries)
+        XCTAssertEqual(frameworks.flags.link_flags, ["-L", lib, "-Xlinker", "-rpath", "-Xlinker", lib])
     }
 
     func testFoundationHeaderIncludesEveryHeaderOfEveryPart() throws {

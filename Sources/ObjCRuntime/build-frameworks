@@ -843,12 +843,6 @@ def build(out, swiftc, timeout, third_party, official, foundation_sources, earli
                      for flag in pkg_config_flags("--cflags", package, timeout)]
     raster_libraries = [flag for package in raster_packages
                         for flag in pkg_config_flags("--libs", package, timeout)]
-    text_cflags = pkg_config_flags("--cflags", "harfbuzz", timeout)
-    text_cflags += pkg_config_flags("--cflags", "freetype2", timeout)
-    text_libraries = pkg_config_flags("--libs", "harfbuzz", timeout)
-    text_libraries += pkg_config_flags("--libs", "freetype2", timeout)
-    text_imports = ["-I", os.path.join(SOURCES, "ObjCRuntime", "HarfBuzz"),
-                    "-I", os.path.join(SOURCES, "CoreGraphics", "FreeType")]
     codec_packages = ["libjpeg", "libwebpdemux", "libwebp"]
     # Some distributions ship the GIF header and library but no pkg-config file.
     try:
@@ -981,10 +975,8 @@ def build(out, swiftc, timeout, third_party, official, foundation_sources, earli
     os.makedirs(os.path.join(out, "toolchain"))
     os.symlink(os.path.dirname(os.path.dirname(swiftc)), os.path.join(out, "toolchain", "usr"))
     flags = {"version": 1, "triple": triple, "swiftc": swiftc, "clang": clang,
-             "swiftc_flags": ["-I", include, *swift_resources(out), *text_imports,
-                              *(argument for flag in text_cflags for argument in ("-Xcc", flag))],
-             "clang_flags": ["-isystem", include, *text_cflags],
-             "link_flags": ["-L", lib, "-Xlinker", "-rpath", "-Xlinker", lib, *text_libraries]}
+             "swiftc_flags": ["-I", include, *swift_resources(out)], "clang_flags": ["-isystem", include],
+             "link_flags": ["-L", lib, "-Xlinker", "-rpath", "-Xlinker", lib]}
     with open(os.path.join(out, "flags.json"), "w") as f:
         json.dump(flags, f, indent=1)
         f.write("\n")

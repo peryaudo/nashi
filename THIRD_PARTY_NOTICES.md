@@ -58,9 +58,7 @@ inside it, where they show as a diff against the release placed there unmodified
 | giflib (openbsd-reallocarray.c) | system (5.2.2) | ISC | system | Same as libgif | Allocation helper in giflib (ADR-0256) |
 | GJS | system (tested with 1.80.2) | MIT OR LGPL-2.0-or-later | test-only | https://download.gnome.org/sources/gjs/ | Executes the profiler browser page in its tests (ADR-0127) |
 | freetype2 | system (tested with FreeType 2.13.2, pkg-config 26.1.20) | FTL | system | https://freetype.org/; /usr/share/doc/libfreetype-dev/copyright | CoreGraphics outline coverage, ADR-0253 |
-| harfbuzz | system (tested with 8.3.0) | MIT | system | https://github.com/harfbuzz/harfbuzz; /usr/share/doc/libharfbuzz-dev/copyright | CoreText OpenType shaping, ADR-0264 |
-| harfbuzz (hb-ucd.cc) | system (8.3.0) | ISC | system | Same as harfbuzz | Unicode character data lookup, ADR-0264 |
-| harfbuzz (Unicode emoji data) | system (8.3.0) | Unicode-DFS-2016 | system | Same as harfbuzz | Unicode emoji table, ADR-0264 |
+| harfbuzz | 8.3.0 | MIT | vendored | https://github.com/harfbuzz/harfbuzz/releases/download/8.3.0/harfbuzz-8.3.0.tar.xz | CoreText OpenType shaping, private static build with FreeType and platform C/math/thread and compiler runtime routines (libstdc++, libgcc_s); existing FreeType transitive dependencies on the development host are zlib, libpng, bzip2 (BSD-variant) and Brotli (MIT); ISC Unicode lookup and Unicode-DFS-2016 emoji data (see ThirdParty/harfbuzz/UNICODE-LICENSE.txt), ADR-0264 |
 | pixman-1 | system (tested with 0.42.2) | MIT | system | https://www.pixman.org/; /usr/share/doc/libpixman-1-dev/copyright | CoreGraphics compositing, ADR-0253 |
 | Blend2D | 0.11.4 | Zlib | test-only | https://blend2d.com/download/blend2d-0.11.4.zip | Raster trial JIT and no-JIT builds, ADR-0252 |
 | AsmJit | 1.13.0 (bundled in Blend2D 0.11.4) | Zlib | test-only | Blend2D release archive, blend2d/3rdparty/asmjit/LICENSE.md | Blend2D JIT trial, ADR-0252 |
@@ -109,6 +107,8 @@ shipped with libpsl keeps the BSD-3-Clause license.
 - `ThirdParty/libpsl/src/suffixes_dafsa.h`: MPL-2.0
 - `ThirdParty/libpsl/src/lookup_string_in_fixed_set.c`: BSD-3-Clause
 - `ThirdParty/libpsl/src/psl-make-dafsa`: BSD-3-Clause
+
+- `ThirdParty/harfbuzz/src/hb-ucd.cc`: ISC
 
 ## Code and data adapted into files under ThirdParty/
 

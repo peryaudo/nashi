@@ -321,10 +321,16 @@ comparison aid:
   pixman 0.42.2, contributors listed in
   /usr/share/doc/libpixman-1-dev/copyright, MIT-style license.
 
-System text shaping library (ADR-0264):
+Text shaping library (ADR-0264):
   HarfBuzz 8.3.0, copyright Behdad Esfahbod, Google, Adobe, Red Hat,
-  and contributors listed in /usr/share/doc/libharfbuzz-dev/copyright;
-  MIT, ISC (hb-ucd.cc) and Unicode-DFS-2016 (Unicode emoji data).
+  and contributors listed in ThirdParty/harfbuzz/COPYING; MIT, ISC
+  (hb-ucd.cc, copyright Grigori Goronzy) and Unicode-DFS-2016 (Unicode
+  emoji data, ThirdParty/harfbuzz/UNICODE-LICENSE.txt). Built privately
+  with system FreeType and platform C, math and thread routines, and
+  the compiler runtimes libstdc++ and libgcc_s used by Swift. On the
+  development host the existing FreeType also uses zlib, libpng, bzip2
+  (Julian Seward, BSD-variant, /usr/share/doc/libbz2-1.0/copyright) and
+  Brotli (Brotli Authors, MIT, /usr/share/doc/libbrotli1/copyright).
 
 Raster comparison aid (tools/raster-trial, ADR-0252):
   Blend2D 0.11.4, Copyright (c) 2017-2024 The Blend2D Authors,

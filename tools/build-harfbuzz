@@ -1,0 +1,69 @@
+#!/usr/bin/env python3
+# SPDX-License-Identifier: Apache-2.0
+"""Build the pinned text shaper and print private Swift compiler and linker flags as JSON.
+
+The object has no optional external shaping backends. The pkg-config file is local to
+this build, and the flags are consumed only by CoreText and its dependency test.
+"""
+import fcntl
+import json
+import os
+from pathlib import Path
+import shlex
+import stat
+import subprocess
+import sys
+import tempfile
+
+ROOT = Path(__file__).resolve().parent.parent
+SOURCE = ROOT / "ThirdParty/harfbuzz/src"
+BUILD = ROOT / ".build/harfbuzz-private"
+
+
+def pkg_config(option, package):
+    return shlex.split(subprocess.check_output(["pkg-config", option, str(package)], text=True))
+
+
+def build():
+    BUILD.mkdir(parents=True, exist_ok=True)
+    archive = BUILD / "libnashi-harfbuzz.a"
+    pc = BUILD / "nashi-harfbuzz.pc"
+    with (BUILD / "lock").open("a") as lock:
+        fcntl.flock(lock, fcntl.LOCK_EX)
+        inputs = [Path(__file__), *SOURCE.rglob("*")]
+        for path in inputs:
+            mode = path.lstat().st_mode
+            if not stat.S_ISREG(mode) and not stat.S_ISDIR(mode):
+                raise ValueError(f"unexpected source entry: {path}")
+        freetype = pkg_config("--cflags", "freetype2")
+        if not archive.is_file() or any(path.stat().st_mtime_ns > archive.stat().st_mtime_ns for path in inputs):
+            with tempfile.TemporaryDirectory(dir=BUILD) as scratch:
+                obj = Path(scratch) / "harfbuzz.o"
+                made = Path(scratch) / archive.name
+                subprocess.run(["c++", "-std=c++11", "-Os", "-fPIC", "-fno-exceptions", "-fno-rtti",
+                                "-DHAVE_FREETYPE", "-DHAVE_PTHREAD", "-DHAVE_SYS_MMAN_H", "-DHAVE_MMAP",
+                                "-DHAVE_MPROTECT", "-DHAVE_UNISTD_H", "-pthread", *freetype, "-c", str(SOURCE / "harfbuzz.cc"),
+                                "-o", str(obj)], check=True)
+                subprocess.run(["ar", "rcs", str(made), str(obj)], check=True)
+                os.replace(made, archive)
+        pc.write_text(f"""Name: nashi-harfbuzz
+Description: Pinned HarfBuzz with FreeType and built-in Unicode data
+Version: 8.3.0
+Requires: freetype2
+Cflags: -I{shlex.quote(str(SOURCE))}
+Libs: -L{shlex.quote(str(BUILD))} -lnashi-harfbuzz -lm
+""")
+        cflags = pkg_config("--cflags", pc)
+        libraries = pkg_config("--libs", pc)
+    return {"swiftc_flags": ["-I", str(ROOT / "Sources/ObjCRuntime/HarfBuzz"),
+                             "-I", str(ROOT / "Sources/CoreGraphics/FreeType"),
+                             *(argument for flag in cflags for argument in ("-Xcc", flag))],
+            "link_flags": [*libraries, "-Xlinker", "--exclude-libs", "-Xlinker", archive.name]}
+
+
+if __name__ == "__main__":
+    try:
+        print(json.dumps(build()))
+    except (OSError, ValueError, subprocess.CalledProcessError) as error:
+        print(f"build-harfbuzz: {error}", file=sys.stderr)
+        sys.exit(1)
