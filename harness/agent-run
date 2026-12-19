@@ -472,6 +472,11 @@ def await_long_run_start(child, deadline):
     return 1, "", "long-run: timed out waiting for the command to start"
 
 
+# A discard reads the history of the passing lists and every cached answer: 12 s on a quiet machine.
+# tools/conform waits a little longer (SUPERVISED_FORGET_TIMEOUT), so that it hears of a timeout here.
+DISCARD_SECONDS = 120
+
+
 def discard_cache(request, role, deadline, scratch):
     if role != "probe-author":
         return 2, "", "oracle-daemon: only a probe-author session can discard oracle cache entries"
@@ -506,9 +511,8 @@ def serve_long_run(listener, role, deadline, sandboxed, scratch=None, diagnostic
             if not request or len(request) > MAX_REQUEST:
                 raise ValueError("invalid long-run request size")
             command = parse_json(request)
-            limit = min(deadline, time.monotonic() + 20)
             if isinstance(command, list) and command[:1] == ["discard-cache"]:
-                result = discard_cache(command, role, limit, scratch)
+                result = discard_cache(command, role, min(deadline, time.monotonic() + DISCARD_SECONDS), scratch)
             elif allow_start:
                 result = start_long_run(command, role, min(deadline, time.monotonic() + 15),
                                         sandboxed, scratch, diagnostics)

@@ -6,8 +6,10 @@ temporary directories; the cache of this repository is never touched."""
 import hashlib
 import json
 import os
+import re
 import runpy
 import shutil
+import socket
 import subprocess
 import sys
 import tempfile
@@ -126,6 +128,7 @@ class SupervisedDiscard(Case):
 import ctypes
 import errno
 import os
+import re
 import runpy
 import sys
 
@@ -248,6 +251,29 @@ runpy.run_path(conform, run_name='__main__')
         self.assertEqual(self.supervised_discard("probe-author"), (
             2, "", "conform: the probe is not discarded: the last oracle answer was a build error\n"))
         self.assertEqual((files(self.tree.root), files(self.cache)), before)
+
+    def test_the_broker_gives_a_discard_two_minutes_and_the_tool_waits_longer(self):
+        harness = os.path.join(REPO, "harness")
+        with patch.object(sys, "path", [harness, *sys.path]):
+            runner = runpy.run_path(os.path.join(harness, "agent-run"))["serve_long_run"].__globals__
+        given = []
+
+        def discard(command, role, deadline, scratch):
+            given.append(deadline - time.monotonic())
+            return 0, "", ""
+
+        for left in (600, 30):
+            with runner["broker_socket"]() as (path, listener), patch.dict(runner, discard_cache=discard), \
+                    socket.socket(socket.AF_UNIX, socket.SOCK_SEQPACKET) as client:
+                client.connect(os.path.join(path, "long-run.sock"))
+                client.sendall(json.dumps(["discard-cache", "M/A/p"]).encode())
+                runner["serve_long_run"](listener, "probe-author", time.monotonic() + left, False)
+                self.assertEqual(json.loads(client.recv(4096)), [0, "", ""])
+        self.assertAlmostEqual(given[0], 120, delta=5)
+        self.assertAlmostEqual(given[1], 30, delta=5)
+        with open(os.path.join(REPO, "tools", "conform")) as tool:
+            waits = int(re.search(r"^SUPERVISED_FORGET_TIMEOUT = ([0-9]+)", tool.read(), re.M)[1])
+        self.assertGreater(waits, runner["DISCARD_SECONDS"])
 
     def test_probe_author_discards_through_the_daemon(self):
         self.quarantined("M/A/p")

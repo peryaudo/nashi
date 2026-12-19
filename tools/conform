@@ -529,6 +529,7 @@ def judge_modules(root, modules, holdout, results, write, target_areas=frozenset
 
 DISCARD_FAILED = 5
 FORGET_TIMEOUT = 600
+SUPERVISED_FORGET_TIMEOUT = 130  # more than DISCARD_SECONDS of harness/agent-run
 # Only these fixed refusals from the daemon or broker are safe to relay.
 FORGET_REFUSALS = {
     "an oracle request for the probe or its area is outstanding",
@@ -562,7 +563,7 @@ def supervised_forget(path, probe_id):
     step = "connect to the agent-run broker"
     try:
         with socket.socket(socket.AF_UNIX, socket.SOCK_SEQPACKET) as connection:
-            connection.settimeout(25)
+            connection.settimeout(SUPERVISED_FORGET_TIMEOUT)
             connection.connect(path)
             step = "send the cache discard request to agent-run"
             connection.sendall(json.dumps(["discard-cache", probe_id]).encode())
