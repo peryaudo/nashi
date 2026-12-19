@@ -502,12 +502,21 @@ Each new geometry record includes the classification of every component
 components with a zero placeholder for each nonfinite component. The
 public oracle goldens record the classifications and values described above.
 
+The supplemental `convert_singular_perspective_*` public probes extend U43
+to an exactly zero x scale combined with m34 = -1/200. They concatenate
+the perspective directly after scale (0, 2, 1), after a subsequent z
+translation of 50, and after a subsequent x rotation of pi/6. The three
+matrices distinguish an unchanged homogeneous divisor on the layer plane,
+a constant changed divisor, and a divisor varying with the input y
+coordinate. Points and rectangles are converted between the singular layer
+and its parent, and between the singular layer and a translated, scaled
+sibling. Both overloads record both directions, with classifications and
+finite numeric components as above. The oracle answers are pending and
+will determine whether the affine forward-map fallback extends to these
+singular non-affine transforms.
+
 ## Not probed
 
-- Conversion into a singular non-affine spatial transform (for example,
-  a zero x scale combined with perspective) needs point and rectangle
-  probes in both directions to determine whether the affine forward-map
-  fallback also applies to that case.
 - Temporary retention of a detached child or a parent before the implicit
   transaction commits awaits the transaction area. The existing lifetime
   probes observe survival but do not identify the owner or the ordering of
