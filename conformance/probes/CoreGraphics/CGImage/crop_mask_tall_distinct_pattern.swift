@@ -4,7 +4,12 @@ import Foundation
 import ProbeKit
 
 func probe_CoreGraphics_CGImage_crop_mask_tall_distinct_pattern(_ r: Recorder) {
-    let sourceBytes = Data((0..<192).map { UInt8(($0 % 16) * 16 + $0 / 16) })
+    var sourceBytes = Data()
+    for index in 0..<192 {
+        let high = (index % 16) * 16
+        let low = index / 16
+        sourceBytes.append(UInt8(high + low))
+    }
     let provider = CGDataProvider(data: sourceBytes as CFData)!
     let source = CGImage(maskWidth: 13, height: 24, bitsPerComponent: 2, bitsPerPixel: 2, bytesPerRow: 8, provider: provider, decode: nil, shouldInterpolate: false)
     r.record("sourceExists", source != nil)
