@@ -1,0 +1,116 @@
+{
+  "probe": "UIKit/UIViewController/presentation_before_rejected_call",
+  "records": [
+    {
+      "key": "parent",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "rootInstalled",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "hasPresentation",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "completed",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "attached",
+      "kind": "value",
+      "value": [true, false]
+    },
+    {
+      "key": "references",
+      "kind": "value",
+      "value": [false, false]
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": [
+        {
+          "animated": "-",
+          "attached": false,
+          "destination": "A",
+          "destinationContains": true,
+          "dismissing": false,
+          "event": "willMove",
+          "insets": [],
+          "loaded": false,
+          "movingIn": false,
+          "movingOut": false,
+          "parent": "A",
+          "presented": "-",
+          "presenter": "-",
+          "presenting": false,
+          "who": "B",
+          "window": false
+        },
+        {
+          "animated": "-",
+          "attached": false,
+          "destination": "-",
+          "destinationContains": false,
+          "dismissing": false,
+          "event": "presentReturned",
+          "insets": [],
+          "loaded": false,
+          "movingIn": false,
+          "movingOut": false,
+          "parent": "A",
+          "presented": "-",
+          "presenter": "-",
+          "presenting": false,
+          "who": "B",
+          "window": false
+        },
+        {
+          "animated": "-",
+          "attached": false,
+          "destination": "-",
+          "destinationContains": false,
+          "dismissing": false,
+          "event": "load",
+          "insets": [0.0, 0.0, 0.0, 0.0],
+          "loaded": true,
+          "movingIn": false,
+          "movingOut": false,
+          "parent": "A",
+          "presented": "-",
+          "presenter": "-",
+          "presenting": false,
+          "who": "B",
+          "window": false
+        },
+        {
+          "animated": "-",
+          "attached": false,
+          "destination": "-",
+          "destinationContains": false,
+          "dismissing": false,
+          "event": "didLoad",
+          "insets": [0.0, 0.0, 0.0, 0.0],
+          "loaded": true,
+          "movingIn": false,
+          "movingOut": false,
+          "parent": "A",
+          "presented": "-",
+          "presenter": "-",
+          "presenting": false,
+          "who": "B",
+          "window": false
+        }
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "becbba0261db0bf9138678d69c5ad923b95927f1cec8690b32452c1fde18c939"
+}

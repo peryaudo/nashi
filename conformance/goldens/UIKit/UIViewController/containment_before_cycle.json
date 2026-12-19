@@ -1,0 +1,57 @@
+{
+  "probe": "UIKit/UIViewController/containment_before_cycle",
+  "records": [
+    {
+      "key": "childChildren",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "rootHasParent",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "children",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "parent",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "loaded",
+      "kind": "value",
+      "value": [false, false]
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": [
+        {
+          "animated": "-",
+          "attached": false,
+          "destination": "A",
+          "destinationContains": true,
+          "dismissing": false,
+          "event": "willMove",
+          "insets": [],
+          "loaded": false,
+          "movingIn": false,
+          "movingOut": false,
+          "parent": "A",
+          "presented": "-",
+          "presenter": "-",
+          "presenting": false,
+          "who": "B",
+          "window": false
+        }
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "72225bd8e0eedc7e6cce101c41b1e21f61eee3891a955bdfcbed8bfeaf390660"
+}
