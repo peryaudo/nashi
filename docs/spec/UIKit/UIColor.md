@@ -375,6 +375,23 @@ oracle and target bits from the current judge diagnostics recorded there.
 The target judge reports 186/198 public probes passing, including all six
 additional probes above. The twelve documented failures remain unchanged.
 
+## Further probes awaiting oracle observations
+
+- U13. `getHue_nonfinite_combinations` independently crosses finite RGB
+  controls, NaN, positive infinity and negative infinity in all three
+  positions. It also permutes finite positive and negative extrema and zero,
+  immediately below, at and above the overflow boundary of the difference of
+  the extrema, and at magnitude 1e308. The success flag and exact component
+  bits will distinguish the treatment of mixed nonfinite inputs and finite
+  chroma overflow.
+- U26. `description_number_boundaries` records description and debug
+  description for native RGB and white with values on both sides of 1e-4
+  and 1e6, including inputs that round across those boundaries, a finite
+  value of magnitude 1e308, both signs of zero and quiet NaN, and both
+  infinities. The strings will settle the switch to exponent notation,
+  rounding near the switch and formatting of signed zero and nonfinite
+  components. The input bits distinguish the two NaN signs.
+
 ## Ended the process
 
 - Oracle request `001797650861441-b34cfb2c`: reading `cgColor` on a `UIColor`
