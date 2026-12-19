@@ -4,7 +4,7 @@
 Spec memo for `CGPath` and `CGMutablePath` as values, apart from drawing (PROMPT.md §7.6, a baseline
 area: nothing under `Sources/`). "Documented behavior" is an own-words summary of the cited pages.
 "Candidate rules" is Nashi's own derivation, to be checked. "Recorded by the oracle" holds what the
-goldens of this area say; the rest of the area's probes await the oracle.
+goldens of this area say. Both oracle runs are incorporated below.
 
 ## Sources
 
@@ -157,6 +157,11 @@ Elements and callbacks
   value, not nil, for -1, 5 and `Int32.max` too, and keeps the number (`element_raw_values`).
 - `apply(info:function:)` calls once per element; what the function writes through `info` arrives, and a
   nil `info` arrives as nil (`callback_info`).
+- The block receives both points when forwarded through a non-escaping parameter
+  (`block_forwarding`). The element initializer and subsequent assignment retain the supplied
+  pointer, and the type and points can both be reassigned (`element_pointer_storage`).
+- A non-capturing literal can be bound to `CGPathApplierFunction` and passed to `apply`
+  (`compile_CGPath_apply_info_function`).
 
 One move, and precision
 - A path with one move is not empty, has that point as `currentPoint`, and both boxes are the
@@ -168,6 +173,73 @@ One move, and precision
   rounded (`transform_rounding_move`, `transform_rounding_copy`). The probes use the point (e, 1) and
   `c = -f`, which is the same sum as the one U38 states.
 
+Moves, lines and curves (U4–U10)
+- An empty path has zero current point and two null boxes (`empty_path`). Two direct moves retain
+  only the last, including for the boxes (`consecutive_moves`). A move after a rectangle contributes
+  to both boxes (`move_after_rectangle`).
+- A line, quadratic or cubic on an empty path adds nothing (`line_without_move`,
+  `quadratic_without_move`, `cubic_without_move`). Coincident endpoints and controls are retained
+  (`line_coincident`, `quadratic_coincident`, `cubic_coincident`). Quadratics retain their own
+  element type and their control and endpoint (`quadratic_element`).
+- Zero points in `addLines` leave the path unchanged, one adds a move, and three add a move and
+  two lines, both on a new path and after a subpath (`lines_none`, `lines_one`, `lines_three` and
+  their `_after_subpath` variants). The supplied transform changes the new points but leaves the
+  existing move intact (`lines_transformed`); the individual move, line and curve methods likewise
+  transform their new points (`move_transformed`, `line_transformed`, `quadratic_transformed`,
+  `cubic_transformed`).
+- Non-finite moves and endpoints are discarded (`move_nan`, `move_infinity`, `line_nan`,
+  `line_infinity`, `curve_nan_endpoint`, `curve_infinity_endpoint`, `quadratic_nan_endpoint`,
+  `quadratic_infinity_endpoint`). A non-finite control is retained, even though the resulting
+  curve has a finite endpoint. A NaN control becomes (NaN, NaN); an infinite x control becomes
+  (+inf, NaN) with the default transform. For the recorded curves the path box contains only
+  the two finite endpoints, and the control box has infinite width for the infinite controls
+  and finite endpoint bounds for NaN controls. Containment is false at the sampled point
+  (`curve_nan`, `curve_nan_control2`, `curve_infinity`, `curve_infinity_control2`,
+  `quadratic_nan_control`, `quadratic_infinity_control`).
+
+Closing (U11–U13)
+- Closing an empty path does nothing. Closing a move alone adds a close, closing twice adds only
+  one close, and a return line is retained before a close (`close_empty`, `close_move`,
+  `close_twice`, `close_returned`). No additional explicit line is inserted and the current
+  point returns to the subpath start (`close_triangle`).
+- A line or arc after closing continues from that start without a new move. Closing again
+  returns to the original start (`line_after_close`, `arc_after_close`, `reclose_after_line`,
+  `reclose_after_arc`).
+
+Rectangles (U14–U16)
+- Both constructors begin at the minimum corner and emit three lines counterclockwise, then
+  close. The current point is that corner (`rectangle_initializer_normal`,
+  `rectangle_mutable_normal`). Negative sizes are standardized; zero sizes retain all five
+  elements, including coincident points (both `rectangle_*_negative_width`, `_negative_height`,
+  `_zero_width`, `_zero_height`, `_zero_both` families).
+- The null rectangle initializer retains five elements with (+inf, +inf) points and null boxes.
+  The mutable form retains NaN points and NaN-origin, zero-size boxes. Infinite rectangles
+  have finite extreme coordinates ±8.988465674311579e307 and infinite-rectangle boxes
+  (`rectangle_*_null`, `rectangle_*_infinite`).
+- Rotation, shear, reflection and singular scale act on the original corners in order, rather
+  than reconstructing an axis-aligned rectangle (`rectangle_*_rotated`, `_sheared`, `_reflected`,
+  `_singular`). `addRects` builds successive closed subpaths, transforms each one, and leaves
+  the path alone for an empty array (`rectangles_multiple`, `rectangles_transformed`,
+  `rectangles_none`, `rectangles_none_after_move`).
+
+Ellipses (U17–U19)
+- Both builders emit a move at the rightmost point, four counterclockwise cubics returning to
+  that point, and a close, against the direction stated in [ell]. The square of radius 1000
+  has control offsets of 552.2847498 exactly in the recorded doubles
+  (`ellipse_initializer_normal`, `ellipse_mutable_normal`, `ellipse_handle_precision`).
+- Negative sizes use standardized extremes, and zero sizes preserve all four curves
+  (`ellipse_*_negative_width`, `_negative_height`, `_zero_width`, `_zero_height`, `_zero_both`).
+  Null and infinite ellipses behave like the rectangle cases above, with four cubics
+  instead of three lines (`ellipse_*_null`, `ellipse_*_infinite`).
+- The fractional ellipse's leftmost x is 0.09999999999999998 and bottom y is
+  0.19999999999999996, but the path box has exactly the input rectangle's bits
+  (`ellipse_fractional_extremes`).
+- Reflection, rotation, shear and singular scale preserve the elements and transform their
+  points to the recorded numerical precision (`ellipse_*_reflected`, `_rotated`, `_sheared`,
+  `_singular`). The constructed rotated ellipse differs in low bits from mapping the
+  untransformed elements individually through `CGPoint.applying`
+  (`ellipse_rotation_control_points`).
+
 Rounded rectangles (both constructions gave the same elements except for `.null`)
 - Start at the middle of the right side, then counterclockwise in y-up coordinates: a line up to the
   corner, a cubic, and so on for four lines and four cubics, the last cubic ending at the bottom of the
@@ -175,14 +247,15 @@ Rounded rectangles (both constructions gave the same elements except for `.null`
   (`rounded_initializer_normal`, `rounded_mutable_normal`).
 - The first corner's handles are 0.5522847498 of the radius, cut at ten decimals: for radii (20, 10) a
   control y has the bits of 55.522847498000004, where the exact constant would give 55.5228474983.
-  Later corners carry rounding noise in the last bits, up to about 1e-15 off a side, and the golden holds
-  those bits.
+  Later corners carry rounding noise: x near zero reaches about 5.79e-15, and a coordinate
+  near 20 is 20.000000000000007 (`rounded_initializer_normal`, which holds the bits).
 - Each radius is limited on its own to half its side. At exactly half, the lines of length zero
   are kept (`rounded_*_half_width`, `rounded_*_half_both`, `rounded_*_excess_width`,
   `rounded_*_excess_both`).
-- If both radii are zero, if only the width radius is zero, or if the width radius is negative, the
+- If both radii are zero, or either radius is zero or negative, the
   result is a plain rectangle: a move to the minimum corner, three lines counterclockwise, a close.
-  `isRect` is true for it (`rounded_*_zero_both`, `rounded_*_zero_width`, `rounded_*_negative`). A
+  `isRect` is true for it (`rounded_*_zero_both`, `rounded_*_zero_width`, `rounded_*_negative`,
+  `rounded_*_zero_height`, `rounded_*_negative_height`). A
   rectangle of width zero with radii (5, 5) gives the same five elements, collapsed, and is still
   recognized (`rounded_*_empty`).
 - `.null` gives those five elements too and `isRect` is true. With the initializer and no transform all
@@ -193,9 +266,53 @@ Rounded rectangles (both constructions gave the same elements except for `.null`
   right side's middle (`rounded_initializer_transformed`); a rotation by `.pi/6` likewise
   (`rounded_transformed`), where `boundingBox` is wider than `boundingBoxOfPath`.
 
-`isRect`
+`isRect` (U39–U41)
 - On false the rectangle behind the pointer is left as it was. A nil pointer is accepted and gives the
   same answer (all `rounded_*` goldens that ask).
+- True for rectangles from the builder, single `addRects`, appending a rectangle to an empty
+  path, copies and mutable copies, including nil, identity, translation and positive scale
+  transforms (`recognition_initializer`, `recognition_single_add_rects`,
+  `recognition_append_rectangle`, `recognition_copy*`, `recognition_mutable_copy*`,
+  `recognition_initializer_scale`, `recognition_initializer_translation`,
+  `recognition_mutable_scale`, `recognition_mutable_translation`). The output is the standardized
+  rectangle, even for negative size or zero width (`recognition_negative`,
+  `recognition_zero_width`).
+- False for hand-drawn rectangles regardless of the tested start corner, direction, closing
+  or returning line, and for the extra side point, near corner, straight curve and three sides
+  (`recognition_hand`, `recognition_other_start`, `recognition_clockwise`, `recognition_open`,
+  `recognition_returned`, `recognition_returned_closed`, `recognition_extra_side_point`,
+  `recognition_near_corner`, `recognition_straight_curve`, `recognition_three_sides`).
+  Also false for reflection, a quarter turn or oblique rotation, empty or move-only paths,
+  moves added before or after a rectangle, and doubled rectangles (`recognition_mirror`,
+  `recognition_quarter`, `recognition_oblique`, `recognition_empty`, `recognition_move`,
+  `recognition_move_before`, `recognition_move_after`, `recognition_double`).
+
+Arcs by angles (U23–U29)
+- A 135-degree sweep has a quarter then a 45-degree cubic. An arc beginning at 45 degrees
+  with a 90-degree sweep is a single cubic. Sweeps just above and below a quarter by 1e-9
+  both report one cubic (`relative_sweep_10`, `arc_axis_crossing`, `relative_sweep_7`,
+  `relative_sweep_8`). The exact bits of the quarter handle correspond to 0.5522847498
+  times the radius, and the 30-degree first control y is 17.55366634498611 at radius 100
+  (`relative_sweep_10`, `relative_sweep_9`).
+- For `addArc`, the sampled sweeps in the requested direction are retained, including multiple
+  turns. Opposite sweeps wrap to the requested direction; +2π clockwise is a full clockwise
+  circle while -2π counterclockwise gives zero. The respective cubic counts for false/true, by the probe
+  indices 0 through 11, are (0,0), (1,4), (1,3), (2,3), (2,2), (3,1), (4,4),
+  (3,1), (0,4), (5,3), (3,5), (8,0) (`angular_sweep_*`).
+- Relative arcs preserve multiple turns: 2.5π gives five cubics and 6π gives twelve; ±2π
+  give four, ±π/2 one, and zero none (`relative_sweep_0` through `relative_sweep_6`).
+  The equivalent relative and absolute sweeps agree bit for bit for center (13, -7),
+  radius 31, start π/7 and delta 3π/4 (`relative_absolute_arc_precision`).
+- The start is added as a move on an empty path (even for zero sweep) or a joining line
+  on an existing path, including when the current point equals the start or is 1e-9 away
+  (`arc_join_*`, `relative_join_*`, `relative_sweep_0`).
+- Zero radius retains a degenerate cubic, negative radius reverses the radial offsets,
+  NaN and infinite radii retain NaN coordinates, NaN end angle or delta leaves only the
+  initial move, and infinite end angle or delta leaves the empty path
+  (`arc_radius_*`, `relative_radius_*`, `arc_angle_nan`, `arc_angle_infinite`,
+  `relative_delta_nan`, `relative_delta_infinite`).
+- Translation, scale and reflection transform the new arc points, retaining the existing
+  move (`arc_transform_*`, `relative_transform_*`).
 
 Arcs by tangents, from (0, 0) unless said otherwise
 - The right-angle corner of U30 gives a line to (40, 0) and one cubic to (50, 10), with the handle
@@ -222,14 +339,77 @@ Arcs by tangents, from (0, 0) unless said otherwise
   (`tangent_transform_translation`, `tangent_transform_scale`). With scale (0, 1) and current point (0, 0)
   the process goes on: a line to (0, 0) and a cubic to (0, 10) (`tangent_transform_singular`).
 
+Appending (U35–U36)
+- Appending an empty path has no effect. Appending a lone move after a move retains both,
+  unlike two direct moves; both boxes include both points (`append_empty`,
+  `append_empty_to_empty`, `append_move`).
+- Appending an open path allows the next line to continue from the endpoint. After a closed
+  appended rectangle a repeated close adds nothing and a line continues from the start
+  (`append_open`, `append_closed`). Self-append duplicates the elements; transformed append
+  transforms the points; changing the source leaves the receiver unchanged
+  (`append_self`, `append_transformed`, `append_mutation`).
+
+Boxes (U42–U44)
+- The cubic and quadratic arches of U42 have control-box heights 100 and path-box heights
+  75 and 50 respectively. The cubic with two extrema has path-box x = -28.8675134594813,
+  width = 57.73502691896259 in the recorded doubles (`bounds_cubic_arch`,
+  `bounds_quadratic_arch`, `bounds_cubic_two_extrema`).
+- For the monotone cubic both boxes are (0, 0, 100, 100); for the straight quadratic
+  overshoot the widths are 100 and 52.631579. In the second-subpath curve case the control
+  height is 150 and path height 100 (`bounds_monotone`, `bounds_overshoot`,
+  `bounds_second_subpath`).
+- Both boxes include a final move, and a horizontal line has zero-height boxes
+  (`bounds_final_move`, `bounds_horizontal_line`). The untransformed ellipse and rounded
+  rectangle have the input box to sampled precision. The rotated rectangle has the
+  axis-aligned box of its transformed corners (`ellipse_initializer_normal`,
+  `rounded_initializer_normal`, `rectangle_initializer_rotated`).
+- For the rotated ellipse the control box is the transformed rectangle's box, wider
+  than the actual control points, while the path box is smaller
+  (`ellipse_initializer_rotated`, `rectangle_initializer_rotated`).
+
+Containment (U45–U50)
+- All four corners and side midpoints of the rectangle are included under either rule
+  and in either direction; points 1e-9 inside are included and outside excluded
+  (`containment_boundary_clockwise`, `containment_boundary_counterclockwise`).
+- For nested rectangles with the same direction and overlapping rectangles, the multiply
+  covered interior is included by winding and excluded by even-odd. Opposite nested
+  directions exclude the inner interior under both rules. The star's center is included
+  only by winding, and its sampled arms by both (`containment_nested_same`,
+  `containment_nested_opposite`, `containment_overlap`, `containment_star`).
+- The open triangle includes its interior. A line contains sampled points on its segment
+  and a lone move contains its sampled location. The empty path contains none of the
+  tested points (`containment_open_triangle`, `containment_line`, `containment_move`,
+  `containment_empty`).
+- Along the circle's 45-degree direction the three radii up through 99.99 are included
+  and those from 100.01 up excluded. The quadratic includes (50, 49.9), excludes
+  (50, 50.1) and (50, 75) (`containment_circle`, `containment_quadratic`).
+- Translation, scaling and rotation transform the point; the singular case excludes
+  both sampled points (`containment_transform_translation`, `containment_transform_scale`,
+  `containment_transform_rotation`, `containment_transform_singular`). Both rules exclude
+  the tested non-finite points (`containment_nan`, `containment_infinite`).
+
+Copies (U51–U53)
+- All six combinations of empty, immutable and mutable paths with `copy()` and
+  `mutableCopy()` gave a non-nil equal path with the same elements and distinct object
+  identity (`copy_empty_*`, `copy_immutable_*`, `copy_mutable_*`).
+- Mutating an original leaves its copy unchanged. A mutable copy continues from the
+  stored endpoint, closes to the original start and changes independently
+  (`copy_original_mutation`, `mutable_copy_independence`).
+- The transformed mutable copy rotates the ellipse, preserves all elements under
+  singular scale, preserves the ellipse under nil, leaves an empty path empty, and
+  continues a closed rectangle with a line and no move
+  (`mutable_copy_rotation`, `mutable_copy_singular`, `mutable_copy_nil`,
+  `mutable_copy_empty`, `mutable_copy_closed`).
+
 Equality (hashes agreed in every pair found equal)
 - Equal: two rectangles from the initializer; the initializer against `addRect`; nil against a pointer to
   the identity; two empty paths (`equality_same_initializer`, `equality_mutable_rectangle`,
   `identity_pointer`, `equality_empty`).
 - Not equal: the initializer's rectangle against a move, three lines and a close drawn by hand from its
-  minimum corner (`equality_hand_rectangle`). Whether their elements differ is open until
-  `rectangle_initializer_normal` is recorded. If they are the same, equality looks at more than the
-  elements, against [eq].
+  minimum corner (`equality_hand_rectangle`). Both constructions report the same element kinds
+  in the same order, starting at the minimum corner (`rectangle_initializer_normal`,
+  `recognition_hand`). The hand-drawn rectangle is also not recognized by `isRect`.
+  Reading: equality depends on construction information beyond the reported elements, against [eq].
 - Not equal: another start corner, the other direction, no close, one more final move, a straight
   curve for a line (`equality_start`, `equality_direction`, `equality_open`, `equality_final_move`,
   `equality_straight_curve`).
@@ -239,16 +419,18 @@ Equality (hashes agreed in every pair found equal)
   compare, since `stored_precision` shows -0.0 being stored as +0.0.
 - A copy equal to its original counts once in a set beside it, and no longer equals it after the original
   gets another move (`equality_set_mutation`).
+- Two cubics with otherwise identical elements containing a NaN control compare unequal,
+  but a path compares equal to itself (`equality_nan`).
 
 ## Candidate rules
 
 To compare the recordings with; none is an oracle answer.
 
-- Arc of sweep `s`, radius `r`: each cubic covers an angle `a` of at most a right angle, with handles of
-  length `(4/3) * tan(a/4) * r` along the tangents. For a quarter this is 0.5522847498307935 `r`, but
-  tangent arcs and rounded corners were recorded with 0.5522847498; ellipses and arcs by angles may do the
-  same.
-- Arcs by angles are divided as tangent arcs were: quarters from the start, then the rest.
+- For non-quarter cubics, the mathematical tangent handle length is
+  `(4/3) * tan(a/4) * r`. Exact arithmetic and rounding for general sweeps remain to be
+  inferred from the recorded bits. The recorded quarter constant for ellipses, arcs and
+  rounded rectangles is 0.5522847498. Near-quarter sweeps suggest a tolerance whose
+  threshold is still unknown.
 - Extremes of a curve: where the derivative of a coordinate is zero inside the segment.
 - Containment: open subpaths count as closed, as they do in a fill.
 
@@ -265,10 +447,10 @@ To compare the recordings with; none is an oracle answer.
 
 ## Unspecified: confirm with a probe
 
-Answered in "Recorded by the oracle", and kept here for the numbers the probes cite: U2, U9, U20, U21,
-U30 to U34 and U38. Answered in part: U1 (`info`), U4 (one move), U22 (a zero height radius alone and a
-negative height radius were not tried), U37 (nil and identity), U41 (false, nil pointer), U54 to U57.
-Every other unit is open.
+The questions retain their numbers for probe references. The recordings cover U1–U57
+for the sampled cases. U23–U24 still leave the exact angle tolerance and general rounding rule
+undetermined, U30 lacks the exact bits of the 45-degree tangent-arc handle, and U48 leaves
+the general precision of curved containment undetermined.
 
 Declarations
 - U1. `apply(info:function:)`: is the function type a C function pointer (a literal that captures a local
@@ -353,7 +535,9 @@ Arcs by angles
 Arcs by tangents
 - U30. A right-angle corner: current (0, 0), tangents (50, 0) and (50, 50), radius 10: the line ends at
   (40, 0) and the arc at (50, 10). One curve? Which handles? Then an acute (45 degrees) and an obtuse (135)
-  corner, and a right turn as well as a left turn.
+  corner, and a right turn as well as a left turn. The quarter handle is recorded; the 45-degree
+  remainder in `tangent_acute` and the sole cubic in `tangent_obtuse` have only six-decimal
+  coordinates. Record the controls and endpoints as bits to settle their rounding.
 - U31. Current point exactly at the arc's start (40, 0): no line. Radius 80 in the corner of U30, which puts
   the start behind the current point at (-30, 0): line backwards, or limited.
 - U32. Degenerate input, one per probe: three points on a line going on, and turning back; `tangent1End`
@@ -436,6 +620,11 @@ Equality
 
 ## Not probed
 
+- U23–U24: the threshold for adding a cubic just above a quarter turn and whether the
+  remaining angle is rounded away or folded into the first cubic. Compare counts and coordinate
+  bits at π/2 ± 1e-9, ± 1e-8, ± 1e-7, and ± 1e-6 with center zero and radius 100.
+- U48: the precision of containment between the circle's sampled radii. Along 45 degrees
+  of radius 100, sample radii 100 ± 1e-3, ± 1e-5, and ± 1e-7 under both rules.
 - Changing a path from within its own `apply`, and reading an element's points after the callback:
   nothing documents either, and the answer could depend on memory.
 - Use from several threads.
