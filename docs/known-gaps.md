@@ -11,12 +11,14 @@ Things Nashi does not do, with the reason. Entries are added by the decision rul
 
 - Time-based `Publisher.collect(_:options:)` is absent from the Linux Combine declarations
   and `api-docs/Combine.json`. [The Timing memo](spec/Combine/Timing.md) now records
-  the oracle observations. The fuzzer and these three public probes await the strategy
+  the oracle observations. The fuzzer and these seven public probes await the strategy
   type, publisher and operator declarations from the spec author:
   `collect_by_time_deadline_demand`, `collect_by_time_completion_order`,
-  `collect_by_time_cancel_pending`.
-  The Timing judge reported 243/246 public probes passing and 9/9 regression cases
-  passing. These three fail to build because the compiler resolves collect to
+  `collect_by_time_cancel_pending`, `collect_by_time_empty_windows`,
+  `collect_by_time_failure_pending`, `collect_by_time_completion_exhausted`,
+  `collect_by_time_returned_demand`.
+  The Timing judge reported 243/250 public probes passing and 9/9 regression cases
+  passing. These seven fail to build because the compiler resolves collect to
   the existing integer-count overload. None is listed in PASSING.txt.
 
 ## CoreGraphics/EdgeCoverage

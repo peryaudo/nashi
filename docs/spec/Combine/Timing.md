@@ -1282,27 +1282,26 @@ The API list and Linux declarations still lack the overload, its publisher
 and its strategy type. Implementation awaits the spec author's declarations
 and API entries.
 
-### Further oracle questions (time-based collect)
+### Further oracle answers (time-based collect)
 
-The earlier records leave the following questions open. These additional
-public probes use the same three-tick scheduler and record arrays, scheduler
-calls, upstream requests, and completion ordering.
+The four additional probes use the same three-tick scheduler. Their goldens
+record the following behavior.
 
-- `collect_by_time_empty_windows`: request three arrays, advance through two
-  empty intervals, then send an element at tick 7 and advance to tick 9.
-  The arrays and events distinguish empty deliveries from suppressed windows.
-- `collect_by_time_failure_pending`: request one array, send one element,
-  fail at tick 2 and advance through tick 6. The events determine whether the
-  pending array is discarded or delivered, when failure is delivered, and
-  whether the repeating action is cancelled.
-- `collect_by_time_completion_exhausted`: request one array and use it at the
-  first deadline, send another element at tick 4, finish at tick 5, then advance
-  to tick 9, request one more array and advance to tick 12. The arrays and events show whether completion flushes the pending
-  array despite exhausted demand, drops it, or waits for a request.
-- `collect_by_time_returned_demand`: request one array and return one additional
-  unit of demand from its first delivery. Send another element in each of the
-  next two windows. The arrays and requests distinguish demand accounting and
-  upstream requests attributable to returned demand.
+- `collect_by_time_empty_windows`: the repeating action runs at ticks 3 and 6
+  under a demand of three arrays but delivers no empty arrays. After an
+  element arrives at tick 7, the action at tick 9 delivers [71].
+- `collect_by_time_failure_pending`: failure at tick 2 cancels the repeating
+  action, discards the pending array, and schedules one immediate action.
+  The action delivers failure at tick 2 when the clock is advanced to tick 6.
+- `collect_by_time_completion_exhausted`: normal completion schedules delivery
+  of the pending [92] and then completion even though delivery of [91] used
+  the only requested array. Both actions run at tick 5. A later request at
+  tick 9 does not request anything upstream.
+- `collect_by_time_returned_demand`: returning one additional unit of demand
+  from delivery of [101] allows delivery of [102] at the next deadline.
+  Returning zero from that delivery leaves no demand for [103] at tick 9.
+  No additional upstream request is attributable to the returned demand;
+  each upstream element independently causes a request of one.
 
 The probes record upstream requests and cancellation through `handleEvents`,
 scheduler calls and their arguments, and downstream arrays and completion in
