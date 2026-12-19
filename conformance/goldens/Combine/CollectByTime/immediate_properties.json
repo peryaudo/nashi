@@ -1,0 +1,23 @@
+{
+  "probe": "Combine/CollectByTime/immediate_properties",
+  "records": [
+    {
+      "key": "sameUpstream",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "interval",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "nilOptions",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c23d760478d48261531c12a5d66a38d54acabf21f728c8d3478257306a4b4067"
+}
