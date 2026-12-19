@@ -1,0 +1,163 @@
+{
+  "probe": "Foundation/DateComponentsFormatter/spellOut_script_fallback_cyrillic_hours",
+  "records": [
+    {
+      "key": "hours",
+      "kind": "value",
+      "value": [0, 21, 1234]
+    },
+    {
+      "key": "az",
+      "kind": "value",
+      "value": ["sıfır saat", "iyirmi bir saat", "bir min iki yüz otuz dörd saat"]
+    },
+    {
+      "key": "az@numbers=latn",
+      "kind": "value",
+      "value": ["sıfır saat", "iyirmi bir saat", "bir min iki yüz otuz dörd saat"]
+    },
+    {
+      "key": "az@numbers=arab",
+      "kind": "value",
+      "value": ["sıfır saat", "iyirmi bir saat", "bir min iki yüz otuz dörd saat"]
+    },
+    {
+      "key": "az_Latn",
+      "kind": "value",
+      "value": ["sıfır saat", "iyirmi bir saat", "bir min iki yüz otuz dörd saat"]
+    },
+    {
+      "key": "az_Latn@numbers=latn",
+      "kind": "value",
+      "value": ["sıfır saat", "iyirmi bir saat", "bir min iki yüz otuz dörd saat"]
+    },
+    {
+      "key": "az_Latn@numbers=arab",
+      "kind": "value",
+      "value": ["sıfır saat", "iyirmi bir saat", "bir min iki yüz otuz dörd saat"]
+    },
+    {
+      "key": "az_Latn_AZ",
+      "kind": "value",
+      "value": ["sıfır saat", "iyirmi bir saat", "bir min iki yüz otuz dörd saat"]
+    },
+    {
+      "key": "az_Latn_AZ@numbers=latn",
+      "kind": "value",
+      "value": ["sıfır saat", "iyirmi bir saat", "bir min iki yüz otuz dörd saat"]
+    },
+    {
+      "key": "az_Latn_AZ@numbers=arab",
+      "kind": "value",
+      "value": ["sıfır saat", "iyirmi bir saat", "bir min iki yüz otuz dörd saat"]
+    },
+    {
+      "key": "az_Cyrl",
+      "kind": "value",
+      "value": ["0 h", "21 h", "1.234 h"]
+    },
+    {
+      "key": "az_Cyrl@numbers=latn",
+      "kind": "value",
+      "value": ["0 h", "21 h", "1.234 h"]
+    },
+    {
+      "key": "az_Cyrl@numbers=arab",
+      "kind": "value",
+      "value": ["٠ h", "٢١ h", "١٬٢٣٤ h"]
+    },
+    {
+      "key": "az_Cyrl_AZ",
+      "kind": "value",
+      "value": ["0 h", "21 h", "1.234 h"]
+    },
+    {
+      "key": "az_Cyrl_AZ@numbers=latn",
+      "kind": "value",
+      "value": ["0 h", "21 h", "1.234 h"]
+    },
+    {
+      "key": "az_Cyrl_AZ@numbers=arab",
+      "kind": "value",
+      "value": ["٠ h", "٢١ h", "١٬٢٣٤ h"]
+    },
+    {
+      "key": "bs",
+      "kind": "value",
+      "value": ["nula sati", "dvadeset jedan sat", "jedinica hiljada dvesta trideset četiri sata"]
+    },
+    {
+      "key": "bs@numbers=latn",
+      "kind": "value",
+      "value": ["nula sati", "dvadeset jedan sat", "jedinica hiljada dvesta trideset četiri sata"]
+    },
+    {
+      "key": "bs@numbers=arab",
+      "kind": "value",
+      "value": ["nula sati", "dvadeset jedan sat", "jedinica hiljada dvesta trideset četiri sata"]
+    },
+    {
+      "key": "bs_Latn",
+      "kind": "value",
+      "value": ["nula sati", "dvadeset jedan sat", "jedinica hiljada dvesta trideset četiri sata"]
+    },
+    {
+      "key": "bs_Latn@numbers=latn",
+      "kind": "value",
+      "value": ["nula sati", "dvadeset jedan sat", "jedinica hiljada dvesta trideset četiri sata"]
+    },
+    {
+      "key": "bs_Latn@numbers=arab",
+      "kind": "value",
+      "value": ["nula sati", "dvadeset jedan sat", "jedinica hiljada dvesta trideset četiri sata"]
+    },
+    {
+      "key": "bs_Latn_BA",
+      "kind": "value",
+      "value": ["nula sati", "dvadeset jedan sat", "jedinica hiljada dvesta trideset četiri sata"]
+    },
+    {
+      "key": "bs_Latn_BA@numbers=latn",
+      "kind": "value",
+      "value": ["nula sati", "dvadeset jedan sat", "jedinica hiljada dvesta trideset četiri sata"]
+    },
+    {
+      "key": "bs_Latn_BA@numbers=arab",
+      "kind": "value",
+      "value": ["nula sati", "dvadeset jedan sat", "jedinica hiljada dvesta trideset četiri sata"]
+    },
+    {
+      "key": "bs_Cyrl",
+      "kind": "value",
+      "value": ["0 сати", "21 сат", "1.234 сата"]
+    },
+    {
+      "key": "bs_Cyrl@numbers=latn",
+      "kind": "value",
+      "value": ["0 сати", "21 сат", "1.234 сата"]
+    },
+    {
+      "key": "bs_Cyrl@numbers=arab",
+      "kind": "value",
+      "value": ["٠ сати", "٢١ сат", "١٬٢٣٤ сата"]
+    },
+    {
+      "key": "bs_Cyrl_BA",
+      "kind": "value",
+      "value": ["0 сати", "21 сат", "1.234 сата"]
+    },
+    {
+      "key": "bs_Cyrl_BA@numbers=latn",
+      "kind": "value",
+      "value": ["0 сати", "21 сат", "1.234 сата"]
+    },
+    {
+      "key": "bs_Cyrl_BA@numbers=arab",
+      "kind": "value",
+      "value": ["٠ сати", "٢١ сат", "١٬٢٣٤ сата"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "746b8e6fa950c077ef38ce653528e6a3d2354cb1b09f340b49fc6ae83df1f694"
+}

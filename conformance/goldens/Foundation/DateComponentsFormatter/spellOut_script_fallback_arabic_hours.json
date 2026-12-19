@@ -1,0 +1,213 @@
+{
+  "probe": "Foundation/DateComponentsFormatter/spellOut_script_fallback_arabic_hours",
+  "records": [
+    {
+      "key": "hours",
+      "kind": "value",
+      "value": [0, 21, 1234]
+    },
+    {
+      "key": "ms",
+      "kind": "value",
+      "value": ["kosong jam", "dua puluh satu jam", "seribu dua ratus tiga puluh empat jam"]
+    },
+    {
+      "key": "ms@numbers=latn",
+      "kind": "value",
+      "value": ["kosong jam", "dua puluh satu jam", "seribu dua ratus tiga puluh empat jam"]
+    },
+    {
+      "key": "ms@numbers=arab",
+      "kind": "value",
+      "value": ["kosong jam", "dua puluh satu jam", "seribu dua ratus tiga puluh empat jam"]
+    },
+    {
+      "key": "ms@numbers=arabext",
+      "kind": "value",
+      "value": ["kosong jam", "dua puluh satu jam", "seribu dua ratus tiga puluh empat jam"]
+    },
+    {
+      "key": "ms_MY",
+      "kind": "value",
+      "value": ["kosong jam", "dua puluh satu jam", "seribu dua ratus tiga puluh empat jam"]
+    },
+    {
+      "key": "ms_MY@numbers=latn",
+      "kind": "value",
+      "value": ["kosong jam", "dua puluh satu jam", "seribu dua ratus tiga puluh empat jam"]
+    },
+    {
+      "key": "ms_MY@numbers=arab",
+      "kind": "value",
+      "value": ["kosong jam", "dua puluh satu jam", "seribu dua ratus tiga puluh empat jam"]
+    },
+    {
+      "key": "ms_MY@numbers=arabext",
+      "kind": "value",
+      "value": ["kosong jam", "dua puluh satu jam", "seribu dua ratus tiga puluh empat jam"]
+    },
+    {
+      "key": "ms_BN",
+      "kind": "value",
+      "value": ["kosong jam", "dua puluh satu jam", "seribu dua ratus tiga puluh empat jam"]
+    },
+    {
+      "key": "ms_BN@numbers=latn",
+      "kind": "value",
+      "value": ["kosong jam", "dua puluh satu jam", "seribu dua ratus tiga puluh empat jam"]
+    },
+    {
+      "key": "ms_BN@numbers=arab",
+      "kind": "value",
+      "value": ["kosong jam", "dua puluh satu jam", "seribu dua ratus tiga puluh empat jam"]
+    },
+    {
+      "key": "ms_BN@numbers=arabext",
+      "kind": "value",
+      "value": ["kosong jam", "dua puluh satu jam", "seribu dua ratus tiga puluh empat jam"]
+    },
+    {
+      "key": "ms_Arab",
+      "kind": "value",
+      "value": ["0 جم", "21 جم", "1,234 جم"]
+    },
+    {
+      "key": "ms_Arab@numbers=latn",
+      "kind": "value",
+      "value": ["0 جم", "21 جم", "1,234 جم"]
+    },
+    {
+      "key": "ms_Arab@numbers=arab",
+      "kind": "value",
+      "value": ["٠ جم", "٢١ جم", "١٬٢٣٤ جم"]
+    },
+    {
+      "key": "ms_Arab@numbers=arabext",
+      "kind": "value",
+      "value": ["۰ جم", "۲۱ جم", "۱٬۲۳۴ جم"]
+    },
+    {
+      "key": "ms_Arab_BN",
+      "kind": "value",
+      "value": ["0 جم", "21 جم", "1.234 جم"]
+    },
+    {
+      "key": "ms_Arab_BN@numbers=latn",
+      "kind": "value",
+      "value": ["0 جم", "21 جم", "1.234 جم"]
+    },
+    {
+      "key": "ms_Arab_BN@numbers=arab",
+      "kind": "value",
+      "value": ["٠ جم", "٢١ جم", "١٬٢٣٤ جم"]
+    },
+    {
+      "key": "ms_Arab_BN@numbers=arabext",
+      "kind": "value",
+      "value": ["۰ جم", "۲۱ جم", "۱٬۲۳۴ جم"]
+    },
+    {
+      "key": "ms_Arab_MY",
+      "kind": "value",
+      "value": ["0 جم", "21 جم", "1,234 جم"]
+    },
+    {
+      "key": "ms_Arab_MY@numbers=latn",
+      "kind": "value",
+      "value": ["0 جم", "21 جم", "1,234 جم"]
+    },
+    {
+      "key": "ms_Arab_MY@numbers=arab",
+      "kind": "value",
+      "value": ["٠ جم", "٢١ جم", "١٬٢٣٤ جم"]
+    },
+    {
+      "key": "ms_Arab_MY@numbers=arabext",
+      "kind": "value",
+      "value": ["۰ جم", "۲۱ جم", "۱٬۲۳۴ جم"]
+    },
+    {
+      "key": "pa",
+      "kind": "value",
+      "value": [" ਘੰਟਾ", "ਵਦੀ ਛਟੀ ਘੰਟੇ", "ਮੱਸਿਆ ਘੰਟੇ"]
+    },
+    {
+      "key": "pa@numbers=latn",
+      "kind": "value",
+      "value": [" ਘੰਟਾ", "ਵਦੀ ਛਟੀ ਘੰਟੇ", "ਮੱਸਿਆ ਘੰਟੇ"]
+    },
+    {
+      "key": "pa@numbers=arab",
+      "kind": "value",
+      "value": [" ਘੰਟਾ", "ਵਦੀ ਛਟੀ ਘੰਟੇ", "ਮੱਸਿਆ ਘੰਟੇ"]
+    },
+    {
+      "key": "pa@numbers=arabext",
+      "kind": "value",
+      "value": [" ਘੰਟਾ", "ਵਦੀ ਛਟੀ ਘੰਟੇ", "ਮੱਸਿਆ ਘੰਟੇ"]
+    },
+    {
+      "key": "pa_Guru",
+      "kind": "value",
+      "value": [" ਘੰਟਾ", "ਵਦੀ ਛਟੀ ਘੰਟੇ", "ਮੱਸਿਆ ਘੰਟੇ"]
+    },
+    {
+      "key": "pa_Guru@numbers=latn",
+      "kind": "value",
+      "value": [" ਘੰਟਾ", "ਵਦੀ ਛਟੀ ਘੰਟੇ", "ਮੱਸਿਆ ਘੰਟੇ"]
+    },
+    {
+      "key": "pa_Guru@numbers=arab",
+      "kind": "value",
+      "value": [" ਘੰਟਾ", "ਵਦੀ ਛਟੀ ਘੰਟੇ", "ਮੱਸਿਆ ਘੰਟੇ"]
+    },
+    {
+      "key": "pa_Guru@numbers=arabext",
+      "kind": "value",
+      "value": [" ਘੰਟਾ", "ਵਦੀ ਛਟੀ ਘੰਟੇ", "ਮੱਸਿਆ ਘੰਟੇ"]
+    },
+    {
+      "key": "pa_Arab",
+      "kind": "value",
+      "value": ["۰ h", "۲۱ h", "۱٬۲۳۴ h"]
+    },
+    {
+      "key": "pa_Arab@numbers=latn",
+      "kind": "value",
+      "value": ["0 h", "21 h", "1,234 h"]
+    },
+    {
+      "key": "pa_Arab@numbers=arab",
+      "kind": "value",
+      "value": ["٠ h", "٢١ h", "١٬٢٣٤ h"]
+    },
+    {
+      "key": "pa_Arab@numbers=arabext",
+      "kind": "value",
+      "value": ["۰ h", "۲۱ h", "۱٬۲۳۴ h"]
+    },
+    {
+      "key": "pa_Arab_PK",
+      "kind": "value",
+      "value": ["۰ h", "۲۱ h", "۱٬۲۳۴ h"]
+    },
+    {
+      "key": "pa_Arab_PK@numbers=latn",
+      "kind": "value",
+      "value": ["0 h", "21 h", "1,234 h"]
+    },
+    {
+      "key": "pa_Arab_PK@numbers=arab",
+      "kind": "value",
+      "value": ["٠ h", "٢١ h", "١٬٢٣٤ h"]
+    },
+    {
+      "key": "pa_Arab_PK@numbers=arabext",
+      "kind": "value",
+      "value": ["۰ h", "۲۱ h", "۱٬۲۳۴ h"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "14875fdc25baa92f6690d3678df1ce69750c1686e419a7cd1865b3169ef83fd8"
+}

@@ -1,0 +1,363 @@
+{
+  "probe": "Foundation/DateComponentsFormatter/spellOut_script_fallback_english_hours",
+  "records": [
+    {
+      "key": "hours",
+      "kind": "value",
+      "value": [0, 21, 1234]
+    },
+    {
+      "key": "ur",
+      "kind": "value",
+      "value": [" گھنٹے", "بدی ششٹھی گھنٹے", "اماوس گھنٹے"]
+    },
+    {
+      "key": "ur@numbers=latn",
+      "kind": "value",
+      "value": [" گھنٹے", "بدی ششٹھی گھنٹے", "اماوس گھنٹے"]
+    },
+    {
+      "key": "ur@numbers=arab",
+      "kind": "value",
+      "value": [" گھنٹے", "بدی ششٹھی گھنٹے", "اماوس گھنٹے"]
+    },
+    {
+      "key": "ur@numbers=arabext",
+      "kind": "value",
+      "value": [" گھنٹے", "بدی ششٹھی گھنٹے", "اماوس گھنٹے"]
+    },
+    {
+      "key": "ur@numbers=deva",
+      "kind": "value",
+      "value": [" گھنٹے", "بدی ششٹھی گھنٹے", "اماوس گھنٹے"]
+    },
+    {
+      "key": "ur_Arab",
+      "kind": "value",
+      "value": ["zero گھنٹے", "twenty-one گھنٹے", "one thousand two hundred thirty-four گھنٹے"]
+    },
+    {
+      "key": "ur_Arab@numbers=latn",
+      "kind": "value",
+      "value": ["zero گھنٹے", "twenty-one گھنٹے", "one thousand two hundred thirty-four گھنٹے"]
+    },
+    {
+      "key": "ur_Arab@numbers=arab",
+      "kind": "value",
+      "value": ["zero گھنٹے", "twenty-one گھنٹے", "one thousand two hundred thirty-four گھنٹے"]
+    },
+    {
+      "key": "ur_Arab@numbers=arabext",
+      "kind": "value",
+      "value": ["zero گھنٹے", "twenty-one گھنٹے", "one thousand two hundred thirty-four گھنٹے"]
+    },
+    {
+      "key": "ur_Arab@numbers=deva",
+      "kind": "value",
+      "value": ["zero گھنٹے", "twenty-one گھنٹے", "one thousand two hundred thirty-four گھنٹے"]
+    },
+    {
+      "key": "ur_Arab_IN",
+      "kind": "value",
+      "value": ["zero گھنٹے", "twenty-one گھنٹے", "one thousand two hundred thirty-four گھنٹے"]
+    },
+    {
+      "key": "ur_Arab_IN@numbers=latn",
+      "kind": "value",
+      "value": ["zero گھنٹے", "twenty-one گھنٹے", "one thousand two hundred thirty-four گھنٹے"]
+    },
+    {
+      "key": "ur_Arab_IN@numbers=arab",
+      "kind": "value",
+      "value": ["zero گھنٹے", "twenty-one گھنٹے", "one thousand two hundred thirty-four گھنٹے"]
+    },
+    {
+      "key": "ur_Arab_IN@numbers=arabext",
+      "kind": "value",
+      "value": ["zero گھنٹے", "twenty-one گھنٹے", "one thousand two hundred thirty-four گھنٹے"]
+    },
+    {
+      "key": "ur_Arab_IN@numbers=deva",
+      "kind": "value",
+      "value": ["zero گھنٹے", "twenty-one گھنٹے", "one thousand two hundred thirty-four گھنٹے"]
+    },
+    {
+      "key": "ur_Arab_PK",
+      "kind": "value",
+      "value": ["zero گھنٹے", "twenty-one گھنٹے", "one thousand two hundred thirty-four گھنٹے"]
+    },
+    {
+      "key": "ur_Arab_PK@numbers=latn",
+      "kind": "value",
+      "value": ["zero گھنٹے", "twenty-one گھنٹے", "one thousand two hundred thirty-four گھنٹے"]
+    },
+    {
+      "key": "ur_Arab_PK@numbers=arab",
+      "kind": "value",
+      "value": ["zero گھنٹے", "twenty-one گھنٹے", "one thousand two hundred thirty-four گھنٹے"]
+    },
+    {
+      "key": "ur_Arab_PK@numbers=arabext",
+      "kind": "value",
+      "value": ["zero گھنٹے", "twenty-one گھنٹے", "one thousand two hundred thirty-four گھنٹے"]
+    },
+    {
+      "key": "ur_Arab_PK@numbers=deva",
+      "kind": "value",
+      "value": ["zero گھنٹے", "twenty-one گھنٹے", "one thousand two hundred thirty-four گھنٹے"]
+    },
+    {
+      "key": "ur_Aran_IN",
+      "kind": "value",
+      "value": [" گھنٹے", "بدی ششٹھی گھنٹے", "اماوس گھنٹے"]
+    },
+    {
+      "key": "ur_Aran_IN@numbers=latn",
+      "kind": "value",
+      "value": [" گھنٹے", "بدی ششٹھی گھنٹے", "اماوس گھنٹے"]
+    },
+    {
+      "key": "ur_Aran_IN@numbers=arab",
+      "kind": "value",
+      "value": [" گھنٹے", "بدی ششٹھی گھنٹے", "اماوس گھنٹے"]
+    },
+    {
+      "key": "ur_Aran_IN@numbers=arabext",
+      "kind": "value",
+      "value": [" گھنٹے", "بدی ششٹھی گھنٹے", "اماوس گھنٹے"]
+    },
+    {
+      "key": "ur_Aran_IN@numbers=deva",
+      "kind": "value",
+      "value": [" گھنٹے", "بدی ششٹھی گھنٹے", "اماوس گھنٹے"]
+    },
+    {
+      "key": "ur_Aran_PK",
+      "kind": "value",
+      "value": [" گھنٹے", "بدی ششٹھی گھنٹے", "اماوس گھنٹے"]
+    },
+    {
+      "key": "ur_Aran_PK@numbers=latn",
+      "kind": "value",
+      "value": [" گھنٹے", "بدی ششٹھی گھنٹے", "اماوس گھنٹے"]
+    },
+    {
+      "key": "ur_Aran_PK@numbers=arab",
+      "kind": "value",
+      "value": [" گھنٹے", "بدی ششٹھی گھنٹے", "اماوس گھنٹے"]
+    },
+    {
+      "key": "ur_Aran_PK@numbers=arabext",
+      "kind": "value",
+      "value": [" گھنٹے", "بدی ششٹھی گھنٹے", "اماوس گھنٹے"]
+    },
+    {
+      "key": "ur_Aran_PK@numbers=deva",
+      "kind": "value",
+      "value": [" گھنٹے", "بدی ششٹھی گھنٹے", "اماوس گھنٹے"]
+    },
+    {
+      "key": "hi",
+      "kind": "value",
+      "value": ["शून्य घंटा", "इक्कीस घंटे", "एक हज़ार दो सौ चौंतीस घंटे"]
+    },
+    {
+      "key": "hi@numbers=latn",
+      "kind": "value",
+      "value": ["शून्य घंटा", "इक्कीस घंटे", "एक हज़ार दो सौ चौंतीस घंटे"]
+    },
+    {
+      "key": "hi@numbers=arab",
+      "kind": "value",
+      "value": ["शून्य घंटा", "इक्कीस घंटे", "एक हज़ार दो सौ चौंतीस घंटे"]
+    },
+    {
+      "key": "hi@numbers=arabext",
+      "kind": "value",
+      "value": ["शून्य घंटा", "इक्कीस घंटे", "एक हज़ार दो सौ चौंतीस घंटे"]
+    },
+    {
+      "key": "hi@numbers=deva",
+      "kind": "value",
+      "value": ["शून्य घंटा", "इक्कीस घंटे", "एक हज़ार दो सौ चौंतीस घंटे"]
+    },
+    {
+      "key": "hi_IN",
+      "kind": "value",
+      "value": ["शून्य घंटा", "इक्कीस घंटे", "एक हज़ार दो सौ चौंतीस घंटे"]
+    },
+    {
+      "key": "hi_IN@numbers=latn",
+      "kind": "value",
+      "value": ["शून्य घंटा", "इक्कीस घंटे", "एक हज़ार दो सौ चौंतीस घंटे"]
+    },
+    {
+      "key": "hi_IN@numbers=arab",
+      "kind": "value",
+      "value": ["शून्य घंटा", "इक्कीस घंटे", "एक हज़ार दो सौ चौंतीस घंटे"]
+    },
+    {
+      "key": "hi_IN@numbers=arabext",
+      "kind": "value",
+      "value": ["शून्य घंटा", "इक्कीस घंटे", "एक हज़ार दो सौ चौंतीस घंटे"]
+    },
+    {
+      "key": "hi_IN@numbers=deva",
+      "kind": "value",
+      "value": ["शून्य घंटा", "इक्कीस घंटे", "एक हज़ार दो सौ चौंतीस घंटे"]
+    },
+    {
+      "key": "hi_Latn",
+      "kind": "value",
+      "value": ["zero ghanta", "twenty-one ghante", "one thousand two hundred thirty-four ghante"]
+    },
+    {
+      "key": "hi_Latn@numbers=latn",
+      "kind": "value",
+      "value": ["zero ghanta", "twenty-one ghante", "one thousand two hundred thirty-four ghante"]
+    },
+    {
+      "key": "hi_Latn@numbers=arab",
+      "kind": "value",
+      "value": ["zero ghanta", "twenty-one ghante", "one thousand two hundred thirty-four ghante"]
+    },
+    {
+      "key": "hi_Latn@numbers=arabext",
+      "kind": "value",
+      "value": ["zero ghanta", "twenty-one ghante", "one thousand two hundred thirty-four ghante"]
+    },
+    {
+      "key": "hi_Latn@numbers=deva",
+      "kind": "value",
+      "value": ["zero ghanta", "twenty-one ghante", "one thousand two hundred thirty-four ghante"]
+    },
+    {
+      "key": "hi_Latn_IN",
+      "kind": "value",
+      "value": ["zero ghanta", "twenty-one ghante", "one thousand two hundred thirty-four ghante"]
+    },
+    {
+      "key": "hi_Latn_IN@numbers=latn",
+      "kind": "value",
+      "value": ["zero ghanta", "twenty-one ghante", "one thousand two hundred thirty-four ghante"]
+    },
+    {
+      "key": "hi_Latn_IN@numbers=arab",
+      "kind": "value",
+      "value": ["zero ghanta", "twenty-one ghante", "one thousand two hundred thirty-four ghante"]
+    },
+    {
+      "key": "hi_Latn_IN@numbers=arabext",
+      "kind": "value",
+      "value": ["zero ghanta", "twenty-one ghante", "one thousand two hundred thirty-four ghante"]
+    },
+    {
+      "key": "hi_Latn_IN@numbers=deva",
+      "kind": "value",
+      "value": ["zero ghanta", "twenty-one ghante", "one thousand two hundred thirty-four ghante"]
+    },
+    {
+      "key": "pa",
+      "kind": "value",
+      "value": [" ਘੰਟਾ", "ਵਦੀ ਛਟੀ ਘੰਟੇ", "ਮੱਸਿਆ ਘੰਟੇ"]
+    },
+    {
+      "key": "pa@numbers=latn",
+      "kind": "value",
+      "value": [" ਘੰਟਾ", "ਵਦੀ ਛਟੀ ਘੰਟੇ", "ਮੱਸਿਆ ਘੰਟੇ"]
+    },
+    {
+      "key": "pa@numbers=arab",
+      "kind": "value",
+      "value": [" ਘੰਟਾ", "ਵਦੀ ਛਟੀ ਘੰਟੇ", "ਮੱਸਿਆ ਘੰਟੇ"]
+    },
+    {
+      "key": "pa@numbers=arabext",
+      "kind": "value",
+      "value": [" ਘੰਟਾ", "ਵਦੀ ਛਟੀ ਘੰਟੇ", "ਮੱਸਿਆ ਘੰਟੇ"]
+    },
+    {
+      "key": "pa@numbers=deva",
+      "kind": "value",
+      "value": [" ਘੰਟਾ", "ਵਦੀ ਛਟੀ ਘੰਟੇ", "ਮੱਸਿਆ ਘੰਟੇ"]
+    },
+    {
+      "key": "pa_Guru",
+      "kind": "value",
+      "value": [" ਘੰਟਾ", "ਵਦੀ ਛਟੀ ਘੰਟੇ", "ਮੱਸਿਆ ਘੰਟੇ"]
+    },
+    {
+      "key": "pa_Guru@numbers=latn",
+      "kind": "value",
+      "value": [" ਘੰਟਾ", "ਵਦੀ ਛਟੀ ਘੰਟੇ", "ਮੱਸਿਆ ਘੰਟੇ"]
+    },
+    {
+      "key": "pa_Guru@numbers=arab",
+      "kind": "value",
+      "value": [" ਘੰਟਾ", "ਵਦੀ ਛਟੀ ਘੰਟੇ", "ਮੱਸਿਆ ਘੰਟੇ"]
+    },
+    {
+      "key": "pa_Guru@numbers=arabext",
+      "kind": "value",
+      "value": [" ਘੰਟਾ", "ਵਦੀ ਛਟੀ ਘੰਟੇ", "ਮੱਸਿਆ ਘੰਟੇ"]
+    },
+    {
+      "key": "pa_Guru@numbers=deva",
+      "kind": "value",
+      "value": [" ਘੰਟਾ", "ਵਦੀ ਛਟੀ ਘੰਟੇ", "ਮੱਸਿਆ ਘੰਟੇ"]
+    },
+    {
+      "key": "pa_Guru_IN",
+      "kind": "value",
+      "value": [" ਘੰਟਾ", "ਵਦੀ ਛਟੀ ਘੰਟੇ", "ਮੱਸਿਆ ਘੰਟੇ"]
+    },
+    {
+      "key": "pa_Guru_IN@numbers=latn",
+      "kind": "value",
+      "value": [" ਘੰਟਾ", "ਵਦੀ ਛਟੀ ਘੰਟੇ", "ਮੱਸਿਆ ਘੰਟੇ"]
+    },
+    {
+      "key": "pa_Guru_IN@numbers=arab",
+      "kind": "value",
+      "value": [" ਘੰਟਾ", "ਵਦੀ ਛਟੀ ਘੰਟੇ", "ਮੱਸਿਆ ਘੰਟੇ"]
+    },
+    {
+      "key": "pa_Guru_IN@numbers=arabext",
+      "kind": "value",
+      "value": [" ਘੰਟਾ", "ਵਦੀ ਛਟੀ ਘੰਟੇ", "ਮੱਸਿਆ ਘੰਟੇ"]
+    },
+    {
+      "key": "pa_Guru_IN@numbers=deva",
+      "kind": "value",
+      "value": [" ਘੰਟਾ", "ਵਦੀ ਛਟੀ ਘੰਟੇ", "ਮੱਸਿਆ ਘੰਟੇ"]
+    },
+    {
+      "key": "pa_Aran_PK",
+      "kind": "value",
+      "value": ["zero h", "twenty-one h", "one thousand two hundred thirty-four h"]
+    },
+    {
+      "key": "pa_Aran_PK@numbers=latn",
+      "kind": "value",
+      "value": ["zero h", "twenty-one h", "one thousand two hundred thirty-four h"]
+    },
+    {
+      "key": "pa_Aran_PK@numbers=arab",
+      "kind": "value",
+      "value": ["zero h", "twenty-one h", "one thousand two hundred thirty-four h"]
+    },
+    {
+      "key": "pa_Aran_PK@numbers=arabext",
+      "kind": "value",
+      "value": ["zero h", "twenty-one h", "one thousand two hundred thirty-four h"]
+    },
+    {
+      "key": "pa_Aran_PK@numbers=deva",
+      "kind": "value",
+      "value": ["zero h", "twenty-one h", "one thousand two hundred thirty-four h"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5add78492810ab2ff2aba405ddb940cded5d6aae57c5ac7b4d31441004dc17b5"
+}

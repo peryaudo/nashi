@@ -1,0 +1,333 @@
+{
+  "probe": "Foundation/DateComponentsFormatter/spellOut_script_fallback_adlam_hours",
+  "records": [
+    {
+      "key": "hours",
+      "kind": "value",
+      "value": [0, 21, 1234]
+    },
+    {
+      "key": "ff",
+      "kind": "value",
+      "value": ["ɓolum h", "noogas e goʼo h", "ujunere goʼo e temedere ɗiɗi e cepanze tati e nawi h"]
+    },
+    {
+      "key": "ff@numbers=latn",
+      "kind": "value",
+      "value": ["ɓolum h", "noogas e goʼo h", "ujunere goʼo e temedere ɗiɗi e cepanze tati e nawi h"]
+    },
+    {
+      "key": "ff@numbers=adlm",
+      "kind": "value",
+      "value": ["ɓolum h", "noogas e goʼo h", "ujunere goʼo e temedere ɗiɗi e cepanze tati e nawi h"]
+    },
+    {
+      "key": "ff@numbers=arab",
+      "kind": "value",
+      "value": ["ɓolum h", "noogas e goʼo h", "ujunere goʼo e temedere ɗiɗi e cepanze tati e nawi h"]
+    },
+    {
+      "key": "ff_Latn",
+      "kind": "value",
+      "value": ["ɓolum h", "noogas e goʼo h", "ujunere goʼo e temedere ɗiɗi e cepanze tati e nawi h"]
+    },
+    {
+      "key": "ff_Latn@numbers=latn",
+      "kind": "value",
+      "value": ["ɓolum h", "noogas e goʼo h", "ujunere goʼo e temedere ɗiɗi e cepanze tati e nawi h"]
+    },
+    {
+      "key": "ff_Latn@numbers=adlm",
+      "kind": "value",
+      "value": ["ɓolum h", "noogas e goʼo h", "ujunere goʼo e temedere ɗiɗi e cepanze tati e nawi h"]
+    },
+    {
+      "key": "ff_Latn@numbers=arab",
+      "kind": "value",
+      "value": ["ɓolum h", "noogas e goʼo h", "ujunere goʼo e temedere ɗiɗi e cepanze tati e nawi h"]
+    },
+    {
+      "key": "ff_Latn_GN",
+      "kind": "value",
+      "value": ["ɓolum h", "noogas e goʼo h", "ujunere goʼo e temedere ɗiɗi e cepanze tati e nawi h"]
+    },
+    {
+      "key": "ff_Latn_GN@numbers=latn",
+      "kind": "value",
+      "value": ["ɓolum h", "noogas e goʼo h", "ujunere goʼo e temedere ɗiɗi e cepanze tati e nawi h"]
+    },
+    {
+      "key": "ff_Latn_GN@numbers=adlm",
+      "kind": "value",
+      "value": ["ɓolum h", "noogas e goʼo h", "ujunere goʼo e temedere ɗiɗi e cepanze tati e nawi h"]
+    },
+    {
+      "key": "ff_Latn_GN@numbers=arab",
+      "kind": "value",
+      "value": ["ɓolum h", "noogas e goʼo h", "ujunere goʼo e temedere ɗiɗi e cepanze tati e nawi h"]
+    },
+    {
+      "key": "ff_Adlm",
+      "kind": "value",
+      "value": ["𞥐 𞤲𞤶𞤢𞤥𞤲𞤣𞤭", "𞥒𞥑 𞤲𞤶𞤢𞤥𞤤𞤭", "𞥑⹁𞥒𞥓𞥔 𞤲𞤶𞤢𞤥𞤤𞤭"]
+    },
+    {
+      "key": "ff_Adlm@numbers=latn",
+      "kind": "value",
+      "value": ["0 𞤲𞤶𞤢𞤥𞤲𞤣𞤭", "21 𞤲𞤶𞤢𞤥𞤤𞤭", "1⹁234 𞤲𞤶𞤢𞤥𞤤𞤭"]
+    },
+    {
+      "key": "ff_Adlm@numbers=adlm",
+      "kind": "value",
+      "value": ["𞥐 𞤲𞤶𞤢𞤥𞤲𞤣𞤭", "𞥒𞥑 𞤲𞤶𞤢𞤥𞤤𞤭", "𞥑⹁𞥒𞥓𞥔 𞤲𞤶𞤢𞤥𞤤𞤭"]
+    },
+    {
+      "key": "ff_Adlm@numbers=arab",
+      "kind": "value",
+      "value": ["٠ 𞤲𞤶𞤢𞤥𞤲𞤣𞤭", "٢١ 𞤲𞤶𞤢𞤥𞤤𞤭", "١٬٢٣٤ 𞤲𞤶𞤢𞤥𞤤𞤭"]
+    },
+    {
+      "key": "ff_Adlm_BF",
+      "kind": "value",
+      "value": ["𞥐 𞤲𞤶𞤢𞤥𞤲𞤣𞤭", "𞥒𞥑 𞤲𞤶𞤢𞤥𞤤𞤭", "𞥑⹁𞥒𞥓𞥔 𞤲𞤶𞤢𞤥𞤤𞤭"]
+    },
+    {
+      "key": "ff_Adlm_BF@numbers=latn",
+      "kind": "value",
+      "value": ["0 𞤲𞤶𞤢𞤥𞤲𞤣𞤭", "21 𞤲𞤶𞤢𞤥𞤤𞤭", "1⹁234 𞤲𞤶𞤢𞤥𞤤𞤭"]
+    },
+    {
+      "key": "ff_Adlm_BF@numbers=adlm",
+      "kind": "value",
+      "value": ["𞥐 𞤲𞤶𞤢𞤥𞤲𞤣𞤭", "𞥒𞥑 𞤲𞤶𞤢𞤥𞤤𞤭", "𞥑⹁𞥒𞥓𞥔 𞤲𞤶𞤢𞤥𞤤𞤭"]
+    },
+    {
+      "key": "ff_Adlm_BF@numbers=arab",
+      "kind": "value",
+      "value": ["٠ 𞤲𞤶𞤢𞤥𞤲𞤣𞤭", "٢١ 𞤲𞤶𞤢𞤥𞤤𞤭", "١٬٢٣٤ 𞤲𞤶𞤢𞤥𞤤𞤭"]
+    },
+    {
+      "key": "ff_Adlm_CM",
+      "kind": "value",
+      "value": ["𞥐 𞤲𞤶𞤢𞤥𞤲𞤣𞤭", "𞥒𞥑 𞤲𞤶𞤢𞤥𞤤𞤭", "𞥑⹁𞥒𞥓𞥔 𞤲𞤶𞤢𞤥𞤤𞤭"]
+    },
+    {
+      "key": "ff_Adlm_CM@numbers=latn",
+      "kind": "value",
+      "value": ["0 𞤲𞤶𞤢𞤥𞤲𞤣𞤭", "21 𞤲𞤶𞤢𞤥𞤤𞤭", "1⹁234 𞤲𞤶𞤢𞤥𞤤𞤭"]
+    },
+    {
+      "key": "ff_Adlm_CM@numbers=adlm",
+      "kind": "value",
+      "value": ["𞥐 𞤲𞤶𞤢𞤥𞤲𞤣𞤭", "𞥒𞥑 𞤲𞤶𞤢𞤥𞤤𞤭", "𞥑⹁𞥒𞥓𞥔 𞤲𞤶𞤢𞤥𞤤𞤭"]
+    },
+    {
+      "key": "ff_Adlm_CM@numbers=arab",
+      "kind": "value",
+      "value": ["٠ 𞤲𞤶𞤢𞤥𞤲𞤣𞤭", "٢١ 𞤲𞤶𞤢𞤥𞤤𞤭", "١٬٢٣٤ 𞤲𞤶𞤢𞤥𞤤𞤭"]
+    },
+    {
+      "key": "ff_Adlm_GH",
+      "kind": "value",
+      "value": ["𞥐 𞤲𞤶𞤢𞤥𞤲𞤣𞤭", "𞥒𞥑 𞤲𞤶𞤢𞤥𞤤𞤭", "𞥑⹁𞥒𞥓𞥔 𞤲𞤶𞤢𞤥𞤤𞤭"]
+    },
+    {
+      "key": "ff_Adlm_GH@numbers=latn",
+      "kind": "value",
+      "value": ["0 𞤲𞤶𞤢𞤥𞤲𞤣𞤭", "21 𞤲𞤶𞤢𞤥𞤤𞤭", "1⹁234 𞤲𞤶𞤢𞤥𞤤𞤭"]
+    },
+    {
+      "key": "ff_Adlm_GH@numbers=adlm",
+      "kind": "value",
+      "value": ["𞥐 𞤲𞤶𞤢𞤥𞤲𞤣𞤭", "𞥒𞥑 𞤲𞤶𞤢𞤥𞤤𞤭", "𞥑⹁𞥒𞥓𞥔 𞤲𞤶𞤢𞤥𞤤𞤭"]
+    },
+    {
+      "key": "ff_Adlm_GH@numbers=arab",
+      "kind": "value",
+      "value": ["٠ 𞤲𞤶𞤢𞤥𞤲𞤣𞤭", "٢١ 𞤲𞤶𞤢𞤥𞤤𞤭", "١٬٢٣٤ 𞤲𞤶𞤢𞤥𞤤𞤭"]
+    },
+    {
+      "key": "ff_Adlm_GM",
+      "kind": "value",
+      "value": ["𞥐 𞤲𞤶𞤢𞤥𞤲𞤣𞤭", "𞥒𞥑 𞤲𞤶𞤢𞤥𞤤𞤭", "𞥑⹁𞥒𞥓𞥔 𞤲𞤶𞤢𞤥𞤤𞤭"]
+    },
+    {
+      "key": "ff_Adlm_GM@numbers=latn",
+      "kind": "value",
+      "value": ["0 𞤲𞤶𞤢𞤥𞤲𞤣𞤭", "21 𞤲𞤶𞤢𞤥𞤤𞤭", "1⹁234 𞤲𞤶𞤢𞤥𞤤𞤭"]
+    },
+    {
+      "key": "ff_Adlm_GM@numbers=adlm",
+      "kind": "value",
+      "value": ["𞥐 𞤲𞤶𞤢𞤥𞤲𞤣𞤭", "𞥒𞥑 𞤲𞤶𞤢𞤥𞤤𞤭", "𞥑⹁𞥒𞥓𞥔 𞤲𞤶𞤢𞤥𞤤𞤭"]
+    },
+    {
+      "key": "ff_Adlm_GM@numbers=arab",
+      "kind": "value",
+      "value": ["٠ 𞤲𞤶𞤢𞤥𞤲𞤣𞤭", "٢١ 𞤲𞤶𞤢𞤥𞤤𞤭", "١٬٢٣٤ 𞤲𞤶𞤢𞤥𞤤𞤭"]
+    },
+    {
+      "key": "ff_Adlm_GN",
+      "kind": "value",
+      "value": ["𞥐 𞤲𞤶𞤢𞤥𞤲𞤣𞤭", "𞥒𞥑 𞤲𞤶𞤢𞤥𞤤𞤭", "𞥑⹁𞥒𞥓𞥔 𞤲𞤶𞤢𞤥𞤤𞤭"]
+    },
+    {
+      "key": "ff_Adlm_GN@numbers=latn",
+      "kind": "value",
+      "value": ["0 𞤲𞤶𞤢𞤥𞤲𞤣𞤭", "21 𞤲𞤶𞤢𞤥𞤤𞤭", "1⹁234 𞤲𞤶𞤢𞤥𞤤𞤭"]
+    },
+    {
+      "key": "ff_Adlm_GN@numbers=adlm",
+      "kind": "value",
+      "value": ["𞥐 𞤲𞤶𞤢𞤥𞤲𞤣𞤭", "𞥒𞥑 𞤲𞤶𞤢𞤥𞤤𞤭", "𞥑⹁𞥒𞥓𞥔 𞤲𞤶𞤢𞤥𞤤𞤭"]
+    },
+    {
+      "key": "ff_Adlm_GN@numbers=arab",
+      "kind": "value",
+      "value": ["٠ 𞤲𞤶𞤢𞤥𞤲𞤣𞤭", "٢١ 𞤲𞤶𞤢𞤥𞤤𞤭", "١٬٢٣٤ 𞤲𞤶𞤢𞤥𞤤𞤭"]
+    },
+    {
+      "key": "ff_Adlm_GW",
+      "kind": "value",
+      "value": ["𞥐 𞤲𞤶𞤢𞤥𞤲𞤣𞤭", "𞥒𞥑 𞤲𞤶𞤢𞤥𞤤𞤭", "𞥑⹁𞥒𞥓𞥔 𞤲𞤶𞤢𞤥𞤤𞤭"]
+    },
+    {
+      "key": "ff_Adlm_GW@numbers=latn",
+      "kind": "value",
+      "value": ["0 𞤲𞤶𞤢𞤥𞤲𞤣𞤭", "21 𞤲𞤶𞤢𞤥𞤤𞤭", "1⹁234 𞤲𞤶𞤢𞤥𞤤𞤭"]
+    },
+    {
+      "key": "ff_Adlm_GW@numbers=adlm",
+      "kind": "value",
+      "value": ["𞥐 𞤲𞤶𞤢𞤥𞤲𞤣𞤭", "𞥒𞥑 𞤲𞤶𞤢𞤥𞤤𞤭", "𞥑⹁𞥒𞥓𞥔 𞤲𞤶𞤢𞤥𞤤𞤭"]
+    },
+    {
+      "key": "ff_Adlm_GW@numbers=arab",
+      "kind": "value",
+      "value": ["٠ 𞤲𞤶𞤢𞤥𞤲𞤣𞤭", "٢١ 𞤲𞤶𞤢𞤥𞤤𞤭", "١٬٢٣٤ 𞤲𞤶𞤢𞤥𞤤𞤭"]
+    },
+    {
+      "key": "ff_Adlm_LR",
+      "kind": "value",
+      "value": ["𞥐 𞤲𞤶𞤢𞤥𞤲𞤣𞤭", "𞥒𞥑 𞤲𞤶𞤢𞤥𞤤𞤭", "𞥑⹁𞥒𞥓𞥔 𞤲𞤶𞤢𞤥𞤤𞤭"]
+    },
+    {
+      "key": "ff_Adlm_LR@numbers=latn",
+      "kind": "value",
+      "value": ["0 𞤲𞤶𞤢𞤥𞤲𞤣𞤭", "21 𞤲𞤶𞤢𞤥𞤤𞤭", "1⹁234 𞤲𞤶𞤢𞤥𞤤𞤭"]
+    },
+    {
+      "key": "ff_Adlm_LR@numbers=adlm",
+      "kind": "value",
+      "value": ["𞥐 𞤲𞤶𞤢𞤥𞤲𞤣𞤭", "𞥒𞥑 𞤲𞤶𞤢𞤥𞤤𞤭", "𞥑⹁𞥒𞥓𞥔 𞤲𞤶𞤢𞤥𞤤𞤭"]
+    },
+    {
+      "key": "ff_Adlm_LR@numbers=arab",
+      "kind": "value",
+      "value": ["٠ 𞤲𞤶𞤢𞤥𞤲𞤣𞤭", "٢١ 𞤲𞤶𞤢𞤥𞤤𞤭", "١٬٢٣٤ 𞤲𞤶𞤢𞤥𞤤𞤭"]
+    },
+    {
+      "key": "ff_Adlm_MR",
+      "kind": "value",
+      "value": ["𞥐 𞤲𞤶𞤢𞤥𞤲𞤣𞤭", "𞥒𞥑 𞤲𞤶𞤢𞤥𞤤𞤭", "𞥑⹁𞥒𞥓𞥔 𞤲𞤶𞤢𞤥𞤤𞤭"]
+    },
+    {
+      "key": "ff_Adlm_MR@numbers=latn",
+      "kind": "value",
+      "value": ["0 𞤲𞤶𞤢𞤥𞤲𞤣𞤭", "21 𞤲𞤶𞤢𞤥𞤤𞤭", "1⹁234 𞤲𞤶𞤢𞤥𞤤𞤭"]
+    },
+    {
+      "key": "ff_Adlm_MR@numbers=adlm",
+      "kind": "value",
+      "value": ["𞥐 𞤲𞤶𞤢𞤥𞤲𞤣𞤭", "𞥒𞥑 𞤲𞤶𞤢𞤥𞤤𞤭", "𞥑⹁𞥒𞥓𞥔 𞤲𞤶𞤢𞤥𞤤𞤭"]
+    },
+    {
+      "key": "ff_Adlm_MR@numbers=arab",
+      "kind": "value",
+      "value": ["٠ 𞤲𞤶𞤢𞤥𞤲𞤣𞤭", "٢١ 𞤲𞤶𞤢𞤥𞤤𞤭", "١٬٢٣٤ 𞤲𞤶𞤢𞤥𞤤𞤭"]
+    },
+    {
+      "key": "ff_Adlm_NE",
+      "kind": "value",
+      "value": ["𞥐 𞤲𞤶𞤢𞤥𞤲𞤣𞤭", "𞥒𞥑 𞤲𞤶𞤢𞤥𞤤𞤭", "𞥑⹁𞥒𞥓𞥔 𞤲𞤶𞤢𞤥𞤤𞤭"]
+    },
+    {
+      "key": "ff_Adlm_NE@numbers=latn",
+      "kind": "value",
+      "value": ["0 𞤲𞤶𞤢𞤥𞤲𞤣𞤭", "21 𞤲𞤶𞤢𞤥𞤤𞤭", "1⹁234 𞤲𞤶𞤢𞤥𞤤𞤭"]
+    },
+    {
+      "key": "ff_Adlm_NE@numbers=adlm",
+      "kind": "value",
+      "value": ["𞥐 𞤲𞤶𞤢𞤥𞤲𞤣𞤭", "𞥒𞥑 𞤲𞤶𞤢𞤥𞤤𞤭", "𞥑⹁𞥒𞥓𞥔 𞤲𞤶𞤢𞤥𞤤𞤭"]
+    },
+    {
+      "key": "ff_Adlm_NE@numbers=arab",
+      "kind": "value",
+      "value": ["٠ 𞤲𞤶𞤢𞤥𞤲𞤣𞤭", "٢١ 𞤲𞤶𞤢𞤥𞤤𞤭", "١٬٢٣٤ 𞤲𞤶𞤢𞤥𞤤𞤭"]
+    },
+    {
+      "key": "ff_Adlm_NG",
+      "kind": "value",
+      "value": ["𞥐 𞤲𞤶𞤢𞤥𞤲𞤣𞤭", "𞥒𞥑 𞤲𞤶𞤢𞤥𞤤𞤭", "𞥑⹁𞥒𞥓𞥔 𞤲𞤶𞤢𞤥𞤤𞤭"]
+    },
+    {
+      "key": "ff_Adlm_NG@numbers=latn",
+      "kind": "value",
+      "value": ["0 𞤲𞤶𞤢𞤥𞤲𞤣𞤭", "21 𞤲𞤶𞤢𞤥𞤤𞤭", "1⹁234 𞤲𞤶𞤢𞤥𞤤𞤭"]
+    },
+    {
+      "key": "ff_Adlm_NG@numbers=adlm",
+      "kind": "value",
+      "value": ["𞥐 𞤲𞤶𞤢𞤥𞤲𞤣𞤭", "𞥒𞥑 𞤲𞤶𞤢𞤥𞤤𞤭", "𞥑⹁𞥒𞥓𞥔 𞤲𞤶𞤢𞤥𞤤𞤭"]
+    },
+    {
+      "key": "ff_Adlm_NG@numbers=arab",
+      "kind": "value",
+      "value": ["٠ 𞤲𞤶𞤢𞤥𞤲𞤣𞤭", "٢١ 𞤲𞤶𞤢𞤥𞤤𞤭", "١٬٢٣٤ 𞤲𞤶𞤢𞤥𞤤𞤭"]
+    },
+    {
+      "key": "ff_Adlm_SL",
+      "kind": "value",
+      "value": ["𞥐 𞤲𞤶𞤢𞤥𞤲𞤣𞤭", "𞥒𞥑 𞤲𞤶𞤢𞤥𞤤𞤭", "𞥑⹁𞥒𞥓𞥔 𞤲𞤶𞤢𞤥𞤤𞤭"]
+    },
+    {
+      "key": "ff_Adlm_SL@numbers=latn",
+      "kind": "value",
+      "value": ["0 𞤲𞤶𞤢𞤥𞤲𞤣𞤭", "21 𞤲𞤶𞤢𞤥𞤤𞤭", "1⹁234 𞤲𞤶𞤢𞤥𞤤𞤭"]
+    },
+    {
+      "key": "ff_Adlm_SL@numbers=adlm",
+      "kind": "value",
+      "value": ["𞥐 𞤲𞤶𞤢𞤥𞤲𞤣𞤭", "𞥒𞥑 𞤲𞤶𞤢𞤥𞤤𞤭", "𞥑⹁𞥒𞥓𞥔 𞤲𞤶𞤢𞤥𞤤𞤭"]
+    },
+    {
+      "key": "ff_Adlm_SL@numbers=arab",
+      "kind": "value",
+      "value": ["٠ 𞤲𞤶𞤢𞤥𞤲𞤣𞤭", "٢١ 𞤲𞤶𞤢𞤥𞤤𞤭", "١٬٢٣٤ 𞤲𞤶𞤢𞤥𞤤𞤭"]
+    },
+    {
+      "key": "ff_Adlm_SN",
+      "kind": "value",
+      "value": ["𞥐 𞤲𞤶𞤢𞤥𞤲𞤣𞤭", "𞥒𞥑 𞤲𞤶𞤢𞤥𞤤𞤭", "𞥑⹁𞥒𞥓𞥔 𞤲𞤶𞤢𞤥𞤤𞤭"]
+    },
+    {
+      "key": "ff_Adlm_SN@numbers=latn",
+      "kind": "value",
+      "value": ["0 𞤲𞤶𞤢𞤥𞤲𞤣𞤭", "21 𞤲𞤶𞤢𞤥𞤤𞤭", "1⹁234 𞤲𞤶𞤢𞤥𞤤𞤭"]
+    },
+    {
+      "key": "ff_Adlm_SN@numbers=adlm",
+      "kind": "value",
+      "value": ["𞥐 𞤲𞤶𞤢𞤥𞤲𞤣𞤭", "𞥒𞥑 𞤲𞤶𞤢𞤥𞤤𞤭", "𞥑⹁𞥒𞥓𞥔 𞤲𞤶𞤢𞤥𞤤𞤭"]
+    },
+    {
+      "key": "ff_Adlm_SN@numbers=arab",
+      "kind": "value",
+      "value": ["٠ 𞤲𞤶𞤢𞤥𞤲𞤣𞤭", "٢١ 𞤲𞤶𞤢𞤥𞤤𞤭", "١٬٢٣٤ 𞤲𞤶𞤢𞤥𞤤𞤭"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8cd9dc94230c940a9d970d26e757b062b0021f332f36c99b18a46312204e133f"
+}
