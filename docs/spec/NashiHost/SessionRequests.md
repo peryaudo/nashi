@@ -25,7 +25,7 @@ The image provider supplies positive integer point dimensions and a positive
 integer scale. Pixel dimensions are the point dimensions multiplied by scale.
 The pixel buffer is straight-alpha RGBA, row-major from the upper left,
 with four bytes per pixel and no row padding. Overflow or a mismatched
-buffer length produces an error. NashiHost encodes those pixels with libpng
+buffer length produces an error. The shared NashiRuntime encoder uses libpng
 without resampling.
 
 The CLI selects the latest session by default or an explicit session ID.
@@ -37,8 +37,8 @@ and a failing exit status. Connection retries allow the app time to start.
 
 UIApplicationMain installs a request source on the main queue when the launcher
 supplies a session directory. A request observes the current key window after
-laying it out. The transport is shared with NashiHost's explicit providers and
-can be built below UIKit without depending on UIKit or PNG encoding.
+laying it out. The transport and PNG encoder are shared with NashiHost's explicit providers
+and built below UIKit without depending on UIKit.
 
 Tree responses use the snapshot node schema in conformance/ProbeKit/README.md.
 Public view classes are named and other classes are represented by `<private>`.
@@ -53,3 +53,15 @@ have the public geometry, appearance and layer attributes captured there. Two
 private containers lie between the window and root view. The comparison uses
 PROMPT.md §7.3 through the existing snapshot comparator, including the
 window-coordinate frame of the public node beneath the containers.
+
+Screenshot responses render the key window's layer tree in its bounds coordinates
+using `CALayer.render(in:)` (see [LayerRender](../QuartzCore/LayerRender.md)).
+The bitmap dimensions are the window bounds size multiplied by `window.screen.scale`
+and rounded up to whole pixels. The context maps the bounds origin to the upper
+left and scales each point by the screen scale. The premultiplied bitmap is
+converted to straight-alpha RGBA before encoding. A missing key window, invalid
+geometry, or bitmap/PNG creation failure produces an error response.
+The pinned device scale is recorded by `screen_metrics` in
+[AppLaunch](../UIKit/AppLaunch.md). The screenshot integration test checks opaque
+red and blue view interiors, their scaled frame edges and adjacent white pixels
+in the decoded PNG from a launched minimal app.

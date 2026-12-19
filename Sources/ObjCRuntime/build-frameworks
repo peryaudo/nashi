@@ -834,6 +834,10 @@ def build(out, swiftc, timeout, third_party, official, foundation_sources, earli
     threads = allowed_threads()
     ffi_cflags = pkg_config_flags("--cflags", "libffi", timeout)
     ffi_libraries = pkg_config_flags("--libs", "libffi", timeout)
+    png_cflags = pkg_config_flags("--cflags", "libpng", timeout)
+    png_libraries = pkg_config_flags("--libs", "libpng", timeout)
+    png_flags = ["-I", os.path.join(SOURCES, "NashiHost", "PNG"), *png_libraries]
+    png_flags += [argument for flag in png_cflags for argument in ("-Xcc", flag)]
     raster_packages = ("freetype2", "pixman-1")
     raster_cflags = [flag for package in raster_packages
                      for flag in pkg_config_flags("--cflags", package, timeout)]
@@ -914,7 +918,7 @@ def build(out, swiftc, timeout, third_party, official, foundation_sources, earli
     # The steps in the order of the serial build. NashiRuntime and the objects of ObjectiveC come
     # before ObjectiveC, which imports NashiRuntime; Foundation is compiled against all the others,
     # which need nothing of each other. A Swift compiler holds all the threads, a C compiler one.
-    runtime = [Step(lambda: swift_library("NashiRuntime", "NashiRuntime", nashi_runtime, []), threads)] + compiling(runtime_commands)
+    runtime = [Step(lambda: swift_library("NashiRuntime", "NashiRuntime", nashi_runtime, png_flags), threads)] + compiling(runtime_commands)
     objective_c_module = Step(lambda: swift_library("ObjectiveC", "swiftObjectiveC", runtime_swift + runtime_objects, ["-import-underlying-module"]),
                               threads, runtime)
     combine_directory = os.path.join(SOURCES, "Combine")

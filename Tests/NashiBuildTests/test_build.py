@@ -114,6 +114,58 @@ class BuildTests(unittest.TestCase):
                 for pid in pids:
                     os.kill(pid, signal.SIGTERM)
 
+    def test_running_app_screenshot_renders_view_colors_at_device_scale(self):
+        with tempfile.TemporaryDirectory(prefix="nashi-app-screenshot-") as scratch:
+            package = self.make_package(scratch)
+            source = package / "Sources/MinimalApp/main.swift"
+            source.write_text(source.read_text() + """
+class ScreenshotAppDelegate: UIResponder, UIApplicationDelegate {
+    var window: UIWindow?
+    func application(_ application: UIApplication, didFinishLaunchingWithOptions options: [UIApplication.LaunchOptionsKey: Any]?) -> Bool {
+        let window = UIWindow(frame: UIScreen.main.bounds)
+        let controller = UIViewController()
+        controller.view.backgroundColor = .white
+        let red = UIView(frame: CGRect(x: 10, y: 20, width: 100, height: 40))
+        red.backgroundColor = UIColor(red: 1, green: 0, blue: 0, alpha: 1)
+        controller.view.addSubview(red)
+        let blue = UIView(frame: CGRect(x: 200, y: 300, width: 40, height: 30))
+        blue.backgroundColor = UIColor(red: 0, green: 0, blue: 1, alpha: 1)
+        controller.view.addSubview(blue)
+        window.rootViewController = controller
+        self.window = window
+        window.makeKeyAndVisible()
+        return true
+    }
+}
+UIApplicationMain(CommandLine.argc, CommandLine.unsafeArgv, nil, NSStringFromClass(ScreenshotAppDelegate.self))
+""")
+            verifier = Path(scratch) / "verifier"
+            flags = json.loads((REPOSITORY / ".build/nashi-target/flags.json").read_bytes())
+            compiled = subprocess.run(
+                [flags["swiftc"], "-target", flags["triple"], "-swift-version", "6",
+                 *flags["swiftc_flags"], str(HERE / "SessionProvider.swift"),
+                 *flags["link_flags"], "-o", str(verifier)],
+                capture_output=True, text=True, timeout=120)
+            self.assertEqual(compiled.returncode, 0, compiled.stderr)
+
+            def command(*arguments):
+                result = subprocess.run([REPOSITORY / "nashi", *arguments, "--json"], cwd=package,
+                                        capture_output=True, text=True, timeout=120)
+                self.assertEqual(result.returncode, 0, result.stderr)
+                return json.loads(result.stdout)
+
+            command("build")
+            session = command("run")["session"]
+            pid = int((package / ".nashi/sessions" / session / "pid").read_text())
+            try:
+                image = Path(scratch) / "window.png"
+                self.assertEqual(command("screenshot", "-o", image)["path"], str(image))
+                verified = subprocess.run([verifier, "verify-window", image], capture_output=True,
+                                          text=True, timeout=10)
+                self.assertEqual(verified.returncode, 0, verified.stderr)
+            finally:
+                os.kill(pid, signal.SIGTERM)
+
     def test_running_app_tree_matches_oracle(self):
         fixture = HERE / "fixtures/001797679586372-f1a257b6.json"
         comparator = runpy.run_path(str(REPOSITORY / "tools/comparator/compare.py"))

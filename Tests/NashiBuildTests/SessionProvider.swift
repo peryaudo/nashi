@@ -8,7 +8,34 @@ let pixels: [UInt8] = [
     0, 0, 255, 0, 19, 43, 81, 192
 ]
 
-if CommandLine.arguments.count == 3 && CommandLine.arguments[1] == "verify" {
+if CommandLine.arguments.count == 3 && CommandLine.arguments[1] == "verify-window" {
+    var reader = png_image()
+    reader.version = UInt32(PNG_IMAGE_VERSION)
+    defer { png_image_free(&reader) }
+    precondition(png_image_begin_read_from_file(&reader, CommandLine.arguments[2]) == 1)
+    let width = 402 * 3, height = 874 * 3
+    precondition(reader.width == UInt32(width) && reader.height == UInt32(height))
+    reader.format = UInt32(PNG_FORMAT_FLAG_COLOR | PNG_FORMAT_FLAG_ALPHA)
+    var decoded = [UInt8](repeating: 0, count: width * height * 4)
+    let result = decoded.withUnsafeMutableBytes {
+        png_image_finish_read(&reader, nil, $0.baseAddress, 0, nil)
+    }
+    precondition(result == 1)
+    func expect(_ x: Int, _ y: Int, _ color: [UInt8]) {
+        let offset = (y * width + x) * 4
+        precondition(Array(decoded[offset..<(offset + 4)]) == color,
+                     "Unexpected color at \(x), \(y): \(decoded[offset..<(offset + 4)])")
+    }
+    // Check both interior and adjacent exterior pixels at the scaled frame edges.
+    expect(30, 60, [255, 0, 0, 255])
+    expect(329, 179, [255, 0, 0, 255])
+    expect(29, 60, [255, 255, 255, 255])
+    expect(330, 179, [255, 255, 255, 255])
+    expect(600, 900, [0, 0, 255, 255])
+    expect(719, 989, [0, 0, 255, 255])
+    expect(600, 899, [255, 255, 255, 255])
+    expect(719, 990, [255, 255, 255, 255])
+} else if CommandLine.arguments.count == 3 && CommandLine.arguments[1] == "verify" {
     var reader = png_image()
     reader.version = UInt32(PNG_IMAGE_VERSION)
     defer { png_image_free(&reader) }

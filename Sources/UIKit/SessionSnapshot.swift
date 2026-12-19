@@ -17,9 +17,55 @@ internal func sessionSnapshotResponse(_ request: UInt8) -> SessionResponse {
         } catch {
             return .failure("session tree contains non-finite geometry or appearance")
         }
-    case 2: return .failure("session provides no screenshot")
+    case 2:
+        guard let window = UIWindow.keyWindow else { return .failure("session provides no screenshot") }
+        window.layoutIfNeeded()
+        return screenshot(window)
     default: return .failure("unknown session request")
     }
+}
+
+// LayerRender.md describes rendering in the receiver's bounds coordinates.
+@MainActor
+private func screenshot(_ window: UIWindow) -> SessionResponse {
+    let bounds = window.bounds
+    let scale = window.screen.scale
+    guard scale.isFinite, scale > 0, bounds.origin.x.isFinite, bounds.origin.y.isFinite,
+          let width = UInt32(exactly: (bounds.width * scale).rounded(.up)), width > 0,
+          let height = UInt32(exactly: (bounds.height * scale).rounded(.up)), height > 0 else {
+        return .failure("session window has invalid screenshot geometry")
+    }
+    let (pixelCount, overflow) = Int(width).multipliedReportingOverflow(by: Int(height))
+    let (byteCount, byteOverflow) = pixelCount.multipliedReportingOverflow(by: 4)
+    guard !overflow, !byteOverflow,
+          let context = CGContext(data: nil, width: Int(width), height: Int(height),
+                                  bitsPerComponent: 8, bytesPerRow: Int(width) * 4,
+                                  space: CGColorSpaceCreateDeviceRGB(),
+                                  bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue),
+          let data = context.data else {
+        return .failure("session could not allocate screenshot bitmap")
+    }
+    // UIKit coordinates grow downwards; bitmap-context device coordinates grow upwards.
+    context.translateBy(x: 0, y: CGFloat(height))
+    context.scaleBy(x: scale, y: -scale)
+    context.translateBy(x: -bounds.origin.x, y: -bounds.origin.y)
+    window.layer.render(in: context)
+    var rgba = withExtendedLifetime(context) {
+        Array(UnsafeRawBufferPointer(start: data, count: byteCount))
+    }
+    // PNG stores straight alpha. Preserve clear pixels and undo premultiplication elsewhere.
+    for offset in stride(from: 0, to: rgba.count, by: 4) {
+        let alpha = Int(rgba[offset + 3])
+        if alpha > 0 && alpha < 255 {
+            for channel in offset..<(offset + 3) {
+                rgba[channel] = UInt8(clamping: (Int(rgba[channel]) * 255 + alpha / 2) / alpha)
+            }
+        }
+    }
+    guard let png = encodeSessionPNG(width: width, height: height, rgba: rgba) else {
+        return .failure("session could not encode screenshot PNG")
+    }
+    return .success(png)
 }
 
 private enum SnapshotError: Error {
