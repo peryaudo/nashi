@@ -4,6 +4,7 @@
 // the search path is what makes `canImport(UIKit)` true. Sources/UIKit/build-module builds it.
 
 @_exported import Foundation
+@_exported import ImageIO
 @_exported import QuartzCore
 
 @_cdecl("_NashiBundleMetadata_UIKit")

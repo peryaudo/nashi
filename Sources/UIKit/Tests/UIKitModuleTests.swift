@@ -211,6 +211,13 @@ final class UIKitImportTests: XCTestCase {
         XCTAssertTrue(without.ended.errors.contains("error: no such module 'UIKit'"), without.ended.errors)
     }
 
+    func testImportImageIOResolvesOnTarget() throws {
+        let build = try ModuleBuild.made()
+        let compiled = try build.compile("import ImageIO\n", name: "import-imageio", with: build.below)
+        XCTAssertTrue(compiled.ended.silentSuccess, compiled.ended.everything)
+        XCTAssertTrue(try execute([compiled.program.path]).silentSuccess)
+    }
+
     func testUIKitReexportsQuartzCoreAndFoundation() throws {
         let build = try ModuleBuild.made()
         let source = """

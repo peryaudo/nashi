@@ -179,10 +179,10 @@ final class FrameworkBuildTests: FrameworkTestCase {
     func testBuildHoldsTheModulesTheirLibrariesAndTheFlags() throws {
         let frameworks = try frameworks()
         let built = frameworks.built
-        for library in ["libNashiRuntime.so", "libswiftObjectiveC.so", "libCoreGraphics.so", "libFoundation.so"] {
+        for library in ["libNashiRuntime.so", "libswiftObjectiveC.so", "libCoreGraphics.so", "libFoundation.so", "libImageIO.so"] {
             XCTAssertTrue(FileManager.default.fileExists(atPath: built.appendingPathComponent("lib/\(library)").path), library)
         }
-        for module in ["NashiRuntime", "ObjectiveC", "CoreGraphics", "Foundation"] {
+        for module in ["NashiRuntime", "ObjectiveC", "CoreGraphics", "Foundation", "ImageIO"] {
             XCTAssertTrue(FileManager.default.fileExists(atPath: built.appendingPathComponent("include/\(module).swiftmodule").path), module)
         }
         XCTAssertEqual(frameworks.flags.version, 1)

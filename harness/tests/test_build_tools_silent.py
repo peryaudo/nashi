@@ -27,7 +27,7 @@ class BuildToolsSilentTests(unittest.TestCase):
             destination.parent.mkdir(parents=True, exist_ok=True)
             shutil.copyfile(ROOT / name, destination)
         (self.tree / "ThirdParty").mkdir()
-        for module in ("Combine", "QuartzCore", "NashiHost", "nashi"):
+        for module in ("Combine", "ImageIO", "QuartzCore", "NashiHost", "nashi"):
             (self.tree / "Sources" / module).mkdir(parents=True)
         (self.tree / "Sources/NashiHost/Swift").mkdir()
         self.script("fake-swiftc", 'for arg in "$@"; do if [ "${output:-}" = yes ]; then touch "$arg"; exit 0; fi; if [ "$arg" = -o ]; then output=yes; fi; done; exit 1\n')
@@ -147,6 +147,11 @@ class CoreGraphicsDependencyTests(unittest.TestCase):
                         if ("-module-name", "CoreGraphics") in zip(command, command[1:])]
             self.assertEqual(len(graphics), 1)
             command = graphics[0]
+            imageio = [invocation for invocation in commands
+                       if ("-module-name", "ImageIO") in zip(invocation, invocation[1:])]
+            self.assertEqual(len(imageio), 1)
+            self.assertLess(commands.index(command), commands.index(imageio[0]))
+            self.assertIn(str(ROOT / "Sources/ImageIO/ImageIO.swift"), imageio[0])
             self.assertEqual(command[0], str(compiler))
             pairs = list(zip(command, command[1:]))
             for package, directory in (("freetype2", "FreeType"), ("pixman-1", "Pixman")):

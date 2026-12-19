@@ -109,13 +109,14 @@ class CheckOwners(unittest.TestCase):
 
     def test_coregraphics_change_checks_foundation_clients(self):
         modules = CHECK["affected_modules"]
-        available = {"Combine", "CoreGraphics", "Foundation", "QuartzCore", "UIKit"}
+        available = {"Combine", "CoreGraphics", "Foundation", "ImageIO", "QuartzCore", "UIKit"}
         for path in ("Sources/CoreGraphics/Geometry.swift",
                      "ThirdParty/swift-corelibs-foundation/Sources/CoreGraphics/CGFloat.swift"):
-            self.assertEqual(modules([path], available), ["CoreGraphics", "Foundation", "QuartzCore", "UIKit"])
+            self.assertEqual(modules([path], available), ["CoreGraphics", "Foundation", "ImageIO", "QuartzCore", "UIKit"])
             self.assertEqual(modules([path], {"Foundation"}), ["Foundation"])
         self.assertEqual(modules(["Sources/QuartzCore/Transform.swift"], available), ["QuartzCore", "UIKit"])
-        self.assertEqual(modules(["Sources/Foundation/Date.swift"], available), ["Foundation", "UIKit"])
+        self.assertEqual(modules(["Sources/Foundation/Date.swift"], available), ["Foundation", "ImageIO", "UIKit"])
+        self.assertEqual(modules(["Sources/ImageIO/ImageIO.swift"], available), ["ImageIO", "UIKit"])
         self.assertEqual(modules(["Sources/Combine/Publisher.swift"], available), ["Combine"])
 
     def test_cross_area_promotion_selects_the_other_module_for_check(self):
