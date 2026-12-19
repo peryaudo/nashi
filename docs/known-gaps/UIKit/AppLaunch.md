@@ -39,8 +39,10 @@ cannot be observed yet.
 
 ## Evidence that is not a probe
 
-The order of the launch callbacks cannot be recorded by a probe, since the probe host is already launched. It needs the app-tree request,
-whose result is no golden. The memo lists the questions (Q4, Q8, Q9).
+The ordinary probes run in an already launched host. Standalone target tests run both entry
+points and the memo records the decoded target marker logs. Its "Outstanding oracle comparison"
+section now specifies the two app-tree requests for Q4, Q5, Q8 and Q9. The request IDs and
+complete decoded oracle logs are still needed to compare launch behavior.
 
 ## Public probe gaps
 
