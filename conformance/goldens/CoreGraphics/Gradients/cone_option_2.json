@@ -1,0 +1,26 @@
+{
+  "probe": "CoreGraphics/Gradients/cone_option_2",
+  "records": [
+    {
+      "key": "created",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "samples",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.85098, 0.65098, 0.2, 1.0],
+        [0.85098, 0.65098, 0.2, 1.0],
+        [0.847059, 0.647059, 0.2, 1.0],
+        [0.847059, 0.647059, 0.2, 1.0],
+        [0.0, 0.0, 0.0, 0.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a0edf0c0532dbbe7d48711c29ccc8402f12e6530ea03414454d76d9e1611d498"
+}

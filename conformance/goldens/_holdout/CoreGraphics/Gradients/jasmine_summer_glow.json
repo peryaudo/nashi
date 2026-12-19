@@ -1,0 +1,13 @@
+{
+  "probe": "CoreGraphics/Gradients/jasmine_summer_glow",
+  "records": [
+    {
+      "key": "created",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "92f9757b55cd326fe89c23d5421a45bf20391426295e5c7a9db4ada8848d9a8f"
+}

@@ -1,0 +1,27 @@
+{
+  "probe": "CoreGraphics/Gradients/few_colors_1_explicit",
+  "records": [
+    {
+      "key": "created",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "samples",
+      "kind": "sample",
+      "value": [
+        [0.152941, 0.352941, 0.8, 1.0],
+        [0.14902, 0.34902, 0.8, 1.0],
+        [0.14902, 0.34902, 0.8, 1.0],
+        [0.14902, 0.34902, 0.8, 1.0],
+        [0.14902, 0.34902, 0.8, 1.0],
+        [0.14902, 0.34902, 0.8, 1.0],
+        [0.14902, 0.34902, 0.8, 1.0],
+        [0.14902, 0.34902, 0.8, 1.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "661ec23dd81fb80e69a7d1b1d5cd0bb84e0131f6229e7e022dfe8d57cb2c7d4e"
+}

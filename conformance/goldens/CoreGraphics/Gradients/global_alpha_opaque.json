@@ -1,0 +1,27 @@
+{
+  "probe": "CoreGraphics/Gradients/global_alpha_opaque",
+  "records": [
+    {
+      "key": "created",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "samples",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.117647, 0.192157, 0.364706, 0.501961],
+        [0.2, 0.231373, 0.294118, 0.501961],
+        [0.329412, 0.286275, 0.180392, 0.501961],
+        [0.329412, 0.286275, 0.184314, 0.501961],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e4c6bc2a0cfff68b96eeff323eac6081bcf3480e695bfa6b28f3d4e8ea2d8a94"
+}

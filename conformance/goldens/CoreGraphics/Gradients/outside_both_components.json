@@ -1,0 +1,13 @@
+{
+  "probe": "CoreGraphics/Gradients/outside_both_components",
+  "records": [
+    {
+      "key": "created",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7f016fcac70c2f866d4e066b28450f760d86f1176ce79cd41b88ef82ed031175"
+}

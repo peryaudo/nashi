@@ -1,0 +1,27 @@
+{
+  "probe": "CoreGraphics/Gradients/duplicate_last_colors",
+  "records": [
+    {
+      "key": "created",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "samples",
+      "kind": "sample",
+      "value": [
+        [1.0, 0.0, 0.0, 1.0],
+        [1.0, 0.0, 0.0, 1.0],
+        [0.878431, 0.117647, 0.0, 1.0],
+        [0.643137, 0.356863, 0.0, 1.0],
+        [0.270588, 0.72549, 0.0, 1.0],
+        [0.270588, 0.729412, 0.0, 1.0],
+        [0.0, 1.0, 0.0, 1.0],
+        [0.0, 1.0, 0.0, 1.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "43662c7dac10464eb1b44cbd3fd3cc110b8cdf049c53ce160381caa4521e8844"
+}

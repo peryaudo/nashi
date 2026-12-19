@@ -1,0 +1,13 @@
+{
+  "probe": "CoreGraphics/Gradients/few_colors_0_explicit",
+  "records": [
+    {
+      "key": "created",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0158a6fbf63ac307d9a381ab26f50f12b3978f91184f65637f3568cf55d1394e"
+}

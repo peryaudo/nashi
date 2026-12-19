@@ -1,0 +1,26 @@
+{
+  "probe": "CoreGraphics/Gradients/cedar_ridge_passage_dawn",
+  "records": [
+    {
+      "key": "created",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "samples",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.423529, 0.52549, 0.380392, 1.0],
+        [0.505882, 0.439216, 0.513725, 1.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "521d9167231544128c15ae8a46dc230496b02204a53b917a2e2e21568bcfb67b"
+}

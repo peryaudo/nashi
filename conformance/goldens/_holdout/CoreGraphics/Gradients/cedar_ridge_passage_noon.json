@@ -1,0 +1,26 @@
+{
+  "probe": "CoreGraphics/Gradients/cedar_ridge_passage_noon",
+  "records": [
+    {
+      "key": "created",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "samples",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.0, 0.0, 0.0],
+        [0.247059, 0.698039, 0.098039, 1.0],
+        [0.25098, 0.698039, 0.098039, 1.0],
+        [0.423529, 0.52549, 0.380392, 1.0],
+        [0.505882, 0.439216, 0.513725, 1.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6691f506283f8632de545f506935cde505f7033e9577ef84b9b3073fbc3ab065"
+}

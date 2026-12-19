@@ -1,0 +1,27 @@
+{
+  "probe": "CoreGraphics/Gradients/uneven_stops_colors",
+  "records": [
+    {
+      "key": "created",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "samples",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.4, 0.596078, 0.0, 1.0],
+        [0.0, 0.8, 0.2, 1.0],
+        [0.0, 0.337255, 0.658824, 1.0],
+        [0.0, 0.341176, 0.662745, 1.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c06b877934addafa0bb6ac1ba7b0c68a3033a1e0d1fb40b89839c7c224e97d44"
+}

@@ -1,0 +1,33 @@
+{
+  "probe": "CoreGraphics/Gradients/option_bits",
+  "records": [
+    {
+      "key": "before",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "after",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "empty",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "union",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "unknown",
+      "kind": "value",
+      "value": 4294967295
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e3963b61606e4885565fa3c436ccc84b513ce50a15228a3e5c58cf2a342b8cf7"
+}

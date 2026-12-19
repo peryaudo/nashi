@@ -1,0 +1,27 @@
+{
+  "probe": "CoreGraphics/Gradients/implicit_stops_colors",
+  "records": [
+    {
+      "key": "created",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "samples",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.760784, 0.239216, 0.0, 1.0],
+        [0.282353, 0.717647, 0.0, 1.0],
+        [0.0, 0.541176, 0.454902, 1.0],
+        [0.0, 0.545098, 0.458824, 1.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b786596ce85d21969d61be6138b54af24e3bb65f71be8dc660f3699b1791bf98"
+}

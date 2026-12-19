@@ -1,0 +1,27 @@
+{
+  "probe": "CoreGraphics/Gradients/conversion_srgb_same",
+  "records": [
+    {
+      "key": "created",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "samples",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.270588, 0.270588, 0.270588, 1.0],
+        [0.415686, 0.415686, 0.415686, 1.0],
+        [0.635294, 0.635294, 0.635294, 1.0],
+        [0.639216, 0.639216, 0.639216, 1.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0b6116db60f1643ba15ccbe48b45cffed09fcc5e774352d08ade60a255702479"
+}

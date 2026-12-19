@@ -1,0 +1,13 @@
+{
+  "probe": "CoreGraphics/Gradients/compile_CGContext_drawLinearGradient_start_end_options",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "38274177957c8b94bd8236ce45b8690dc7152460d001dbb729c12cc027354ee3"
+}

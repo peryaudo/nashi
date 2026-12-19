@@ -1,0 +1,27 @@
+{
+  "probe": "CoreGraphics/Gradients/linear_srgb_colors",
+  "records": [
+    {
+      "key": "created",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "samples",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.231373, 0.384314, 0.72549, 1.0],
+        [0.4, 0.458824, 0.584314, 1.0],
+        [0.658824, 0.568627, 0.360784, 1.0],
+        [0.658824, 0.568627, 0.364706, 1.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d8b996e1bca150c1d7b6d4ce474c4f2b2f3ddcbca135802131489cf38db5ca8c"
+}

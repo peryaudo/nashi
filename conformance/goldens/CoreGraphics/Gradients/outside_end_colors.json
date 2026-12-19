@@ -1,0 +1,13 @@
+{
+  "probe": "CoreGraphics/Gradients/outside_end_colors",
+  "records": [
+    {
+      "key": "created",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cd5b852e92af7689addad640169c75e3ee6ca1126a101e0c5de12bd3181f3b1f"
+}

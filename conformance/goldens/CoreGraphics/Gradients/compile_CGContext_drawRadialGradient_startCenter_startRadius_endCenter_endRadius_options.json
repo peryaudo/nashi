@@ -1,0 +1,13 @@
+{
+  "probe": "CoreGraphics/Gradients/compile_CGContext_drawRadialGradient_startCenter_startRadius_endCenter_endRadius_options",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "508767c7eb06a42e5e30766ee955b81101ccb4f68c469275a6936b58a634ad4e"
+}

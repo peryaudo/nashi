@@ -1,0 +1,27 @@
+{
+  "probe": "CoreGraphics/Gradients/reversed_components",
+  "records": [
+    {
+      "key": "created",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "samples",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.764706, 0.611765, 0.270588, 1.0],
+        [0.6, 0.541176, 0.415686, 1.0],
+        [0.337255, 0.431373, 0.635294, 1.0],
+        [0.341176, 0.431373, 0.639216, 1.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8757e0fb42092b9a50735f65d9ca604eca6ac8748c377f9eee9f7bbddf3056e4"
+}

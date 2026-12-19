@@ -1,0 +1,13 @@
+{
+  "probe": "CoreGraphics/Gradients/compile_CGGradient_contentHeadroom",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "562ffad8db439f90e1a2971c7426871fa1ae300dafb1ff600859215455271f38"
+}

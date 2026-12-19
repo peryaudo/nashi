@@ -1,0 +1,13 @@
+{
+  "probe": "CoreGraphics/Gradients/headroom_paint",
+  "records": [
+    {
+      "key": "created",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b523092f3d55ef6eda3270ee371c7472e532af64ea3f99db9870bdd62dab5ed1"
+}

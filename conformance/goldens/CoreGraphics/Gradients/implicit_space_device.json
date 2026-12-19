@@ -1,0 +1,27 @@
+{
+  "probe": "CoreGraphics/Gradients/implicit_space_device",
+  "records": [
+    {
+      "key": "created",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "samples",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.156863, 0.156863, 0.156863, 1.0],
+        [0.435294, 0.435294, 0.435294, 1.0],
+        [0.776471, 0.776471, 0.776471, 1.0],
+        [0.776471, 0.776471, 0.776471, 1.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ac94996b6fdf9133a52a48998c52e44d03ebe3d20d4837defde0845cc2968a8a"
+}

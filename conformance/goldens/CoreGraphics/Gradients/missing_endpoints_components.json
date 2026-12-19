@@ -1,0 +1,27 @@
+{
+  "probe": "CoreGraphics/Gradients/missing_endpoints_components",
+  "records": [
+    {
+      "key": "created",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "samples",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.14902, 0.34902, 0.8, 1.0],
+        [0.301961, 0.415686, 0.670588, 1.0],
+        [0.819608, 0.635294, 0.223529, 1.0],
+        [0.819608, 0.639216, 0.227451, 1.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3f72100ffa521a64ea7b838bc373be9875e94b8ddaf7afe74e7889237cd53369"
+}

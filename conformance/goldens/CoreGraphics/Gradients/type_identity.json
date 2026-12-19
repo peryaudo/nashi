@@ -1,0 +1,18 @@
+{
+  "probe": "CoreGraphics/Gradients/type_identity",
+  "records": [
+    {
+      "key": "gradient",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "color",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5925eb3bbfd1b6f48088de195da1c65e299e08403084c517d856de4b0e74ace1"
+}

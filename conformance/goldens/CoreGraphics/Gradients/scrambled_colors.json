@@ -1,0 +1,27 @@
+{
+  "probe": "CoreGraphics/Gradients/scrambled_colors",
+  "records": [
+    {
+      "key": "created",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "samples",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.521569, 0.0, 0.478431, 1.0],
+        [0.0, 0.215686, 0.784314, 1.0],
+        [0.0, 0.956863, 0.043137, 1.0],
+        [0.0, 0.956863, 0.043137, 1.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bc9cde4c5a49023995021dd7c8facfc3b378d3c390c2d245dd9a172976458ff3"
+}

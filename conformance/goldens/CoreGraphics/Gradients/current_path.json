@@ -1,0 +1,32 @@
+{
+  "probe": "CoreGraphics/Gradients/current_path",
+  "records": [
+    {
+      "key": "created",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "pathEmpty",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "samples",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.231373, 0.384314, 0.72549, 1.0],
+        [0.4, 0.458824, 0.584314, 1.0],
+        [0.658824, 0.568627, 0.360784, 1.0],
+        [0.658824, 0.568627, 0.364706, 1.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1e2d6b97378e7900bedc5f4a308aacd7f25519962ff895c625821d584e007530"
+}

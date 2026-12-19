@@ -1,0 +1,27 @@
+{
+  "probe": "CoreGraphics/Gradients/alpha_interpolation_colors",
+  "records": [
+    {
+      "key": "created",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "samples",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.772549, 0.0, 0.105882, 0.878431],
+        [0.411765, 0.0, 0.231373, 0.643137],
+        [0.070588, 0.0, 0.196078, 0.270588],
+        [0.07451, 0.0, 0.2, 0.270588],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "48d33a474260c615d55a5b014d3be596b0bcf56db3b80d97aa8976b0345e676f"
+}

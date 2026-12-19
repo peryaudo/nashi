@@ -1,0 +1,27 @@
+{
+  "probe": "CoreGraphics/Gradients/orchid_valley_routes_dawn",
+  "records": [
+    {
+      "key": "created",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "samples",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.321569, 0.631373, 0.215686, 1.0],
+        [0.462745, 0.490196, 0.439216, 1.0],
+        [0.635294, 0.313725, 0.717647, 1.0],
+        [0.635294, 0.313725, 0.717647, 1.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4c8d5d72e4df322395089f4810b5c6fe9b18d2c0ae8cb46aede834cda749d854"
+}

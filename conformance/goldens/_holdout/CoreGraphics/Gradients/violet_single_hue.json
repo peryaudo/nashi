@@ -1,0 +1,13 @@
+{
+  "probe": "CoreGraphics/Gradients/violet_single_hue",
+  "records": [
+    {
+      "key": "created",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3c0199bc3be759b32fb53903d476f114ee786b4caac74cc9593eb52151e36f64"
+}

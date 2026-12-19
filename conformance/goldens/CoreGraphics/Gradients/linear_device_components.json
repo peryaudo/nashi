@@ -1,0 +1,27 @@
+{
+  "probe": "CoreGraphics/Gradients/linear_device_components",
+  "records": [
+    {
+      "key": "created",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "samples",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.231373, 0.384314, 0.72549, 1.0],
+        [0.4, 0.458824, 0.584314, 1.0],
+        [0.658824, 0.568627, 0.360784, 1.0],
+        [0.658824, 0.568627, 0.364706, 1.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ace58d7b179cd0f34cdcdadf75a37c4af838918a442217eae096b3802d095153"
+}

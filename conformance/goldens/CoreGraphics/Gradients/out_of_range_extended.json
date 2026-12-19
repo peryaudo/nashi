@@ -1,0 +1,27 @@
+{
+  "probe": "CoreGraphics/Gradients/out_of_range_extended",
+  "records": [
+    {
+      "key": "created",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "samples",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.176471, 0.270588, 1.0],
+        [0.215686, 0.537255, 0.415686, 1.0],
+        [0.956863, 1.0, 0.635294, 1.0],
+        [0.956863, 1.0, 0.639216, 1.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "77fc01c608bfe984cdd0e58c863f98392b0ef95364b296e5625fbbc2c603fedc"
+}

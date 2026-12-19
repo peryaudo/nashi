@@ -1,0 +1,33 @@
+{
+  "probe": "CoreGraphics/Gradients/ash_pair_comparison",
+  "records": [
+    {
+      "key": "self",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "same",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "different",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "sameHash",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "differentHash",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7bf61285b915cbfc8586f8b030dd3d8111c6f88f15fbaf5f3e2e70810b6e674a"
+}

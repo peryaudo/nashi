@@ -1,0 +1,18 @@
+{
+  "probe": "CoreGraphics/Gradients/headroom_default_device_components",
+  "records": [
+    {
+      "key": "created",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "headroom",
+      "kind": "value",
+      "value": 1.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "52c878ac33307d21686bf7e1cdc31af1601730389d19e471e332040353cd1af9"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "CoreGraphics/Gradients/negative_count",
+  "records": [
+    {
+      "key": "created",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9f43a6f76e731e9a44320cd152779e1c318c00c3d0428985241c00788f7b0df7"
+}

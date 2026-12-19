@@ -1,0 +1,27 @@
+{
+  "probe": "CoreGraphics/Gradients/linear_clip_disjoint",
+  "records": [
+    {
+      "key": "created",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "samples",
+      "kind": "sample",
+      "value": [
+        [0.152941, 0.352941, 0.8, 1.0],
+        [0.152941, 0.352941, 0.8, 1.0],
+        [0.235294, 0.384314, 0.729412, 1.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.85098, 0.65098, 0.2, 1.0],
+        [0.0, 0.0, 0.0, 0.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "95b04c29f667c4da62ac8a8754e5d83c64420e135cdf99b9b433fbb7d3b56a3d"
+}

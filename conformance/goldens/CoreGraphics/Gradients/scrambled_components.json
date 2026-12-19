@@ -1,0 +1,27 @@
+{
+  "probe": "CoreGraphics/Gradients/scrambled_components",
+  "records": [
+    {
+      "key": "created",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "samples",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.521569, 0.0, 0.478431, 1.0],
+        [0.0, 0.215686, 0.784314, 1.0],
+        [0.0, 0.956863, 0.043137, 1.0],
+        [0.0, 0.956863, 0.043137, 1.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5070bdd11bc2e9ae1557198f1828063a8d2f669003b4b30e097cd516a4703f3b"
+}

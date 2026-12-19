@@ -1,0 +1,13 @@
+{
+  "probe": "CoreGraphics/Gradients/headroom_srgb_two",
+  "records": [
+    {
+      "key": "created",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "85eafd20491b9d3c05e58cba8d398f861b10b5f27391ccfe3ecbfbe2ffa7c1f4"
+}

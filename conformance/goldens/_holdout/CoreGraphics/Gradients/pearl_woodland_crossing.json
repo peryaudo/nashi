@@ -1,0 +1,13 @@
+{
+  "probe": "CoreGraphics/Gradients/pearl_woodland_crossing",
+  "records": [
+    {
+      "key": "created",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "37be6aebd3a027377d0aae26290013a21b4e51ad69504064d3bcda76f45690e3"
+}

@@ -1,0 +1,33 @@
+{
+  "probe": "CoreGraphics/Gradients/equality_hash",
+  "records": [
+    {
+      "key": "self",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "same",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "different",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "sameHash",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "differentHash",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a216d23b94504e2841f2d1a5d24b716a0dc48dced49ccc00a7f31349cdf02e30"
+}

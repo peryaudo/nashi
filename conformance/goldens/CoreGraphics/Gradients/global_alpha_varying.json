@@ -1,0 +1,27 @@
+{
+  "probe": "CoreGraphics/Gradients/global_alpha_varying",
+  "records": [
+    {
+      "key": "created",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "samples",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.388235, 0.0, 0.054902, 0.439216],
+        [0.207843, 0.0, 0.117647, 0.321569],
+        [0.035294, 0.0, 0.098039, 0.137255],
+        [0.039216, 0.0, 0.101961, 0.137255],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3cb93baef44a684b86703899868fd131af9b4f92e3d29388ec00aa0f26dbee14"
+}

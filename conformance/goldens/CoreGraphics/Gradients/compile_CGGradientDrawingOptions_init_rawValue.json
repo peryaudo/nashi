@@ -1,0 +1,13 @@
+{
+  "probe": "CoreGraphics/Gradients/compile_CGGradientDrawingOptions_init_rawValue",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e7a3fc0d3d227fc34613de46862d64ec9217a0ef1587515f7ae3ee91f62ff4ca"
+}

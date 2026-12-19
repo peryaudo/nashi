@@ -1,0 +1,26 @@
+{
+  "probe": "CoreGraphics/Gradients/cedar_ridge_passage_dusk",
+  "records": [
+    {
+      "key": "created",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "samples",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.74902, 0.2, 0.898039, 1.0],
+        [0.74902, 0.2, 0.898039, 1.0],
+        [0.74902, 0.2, 0.898039, 1.0],
+        [0.74902, 0.2, 0.898039, 1.0],
+        [0.0, 0.0, 0.0, 0.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "35d595877de5a39c9e5c3aae929d0d226de380f297f25e8b596a3a9763744ec8"
+}

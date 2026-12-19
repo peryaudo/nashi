@@ -1,0 +1,27 @@
+{
+  "probe": "CoreGraphics/Gradients/maple_twilight_crossing",
+  "records": [
+    {
+      "key": "created",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "samples",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.827451, 0.168627, 0.0, 1.0],
+        [0.486275, 0.513725, 0.0, 1.0],
+        [0.0, 0.905882, 0.094118, 1.0],
+        [0.0, 0.905882, 0.094118, 1.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "71b39b7567dbbc54b96d1ae86e732e2a380b03a5f4e76fcb7fe5eea21d6062fe"
+}

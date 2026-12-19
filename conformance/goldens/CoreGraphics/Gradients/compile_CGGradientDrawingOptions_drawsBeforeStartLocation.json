@@ -1,0 +1,13 @@
+{
+  "probe": "CoreGraphics/Gradients/compile_CGGradientDrawingOptions_drawsBeforeStartLocation",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a30f97980729562d888f8bad81556576f2efefbb72f17615a2c34ed86d4a8ffd"
+}

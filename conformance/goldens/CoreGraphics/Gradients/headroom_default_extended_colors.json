@@ -1,0 +1,18 @@
+{
+  "probe": "CoreGraphics/Gradients/headroom_default_extended_colors",
+  "records": [
+    {
+      "key": "created",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "headroom",
+      "kind": "value",
+      "value": 0.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d8b6d8cf1909ea80c055524f1a219a08d46d004ee8c7f99fb3d3f2d1b6fcc7f5"
+}

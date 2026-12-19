@@ -1,0 +1,18 @@
+{
+  "probe": "CoreGraphics/Gradients/headroom_extended_negative",
+  "records": [
+    {
+      "key": "created",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "headroom",
+      "kind": "value",
+      "value": 0.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d31d81248e576e0ad436a96cd4fcd1b2097c8ff1057131b9a351a41e74b0fe54"
+}

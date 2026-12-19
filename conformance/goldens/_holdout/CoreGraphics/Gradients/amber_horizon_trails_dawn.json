@@ -1,0 +1,27 @@
+{
+  "probe": "CoreGraphics/Gradients/amber_horizon_trails_dawn",
+  "records": [
+    {
+      "key": "created",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "samples",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.321569, 0.631373, 0.215686, 1.0],
+        [0.462745, 0.490196, 0.439216, 1.0],
+        [0.635294, 0.313725, 0.717647, 1.0],
+        [0.635294, 0.313725, 0.713725, 1.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "29b158a7bdc460d4e8d1e4480830b9f5773cde473745334f70b64bc8bb72ba7a"
+}

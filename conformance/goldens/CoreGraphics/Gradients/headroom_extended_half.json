@@ -1,0 +1,18 @@
+{
+  "probe": "CoreGraphics/Gradients/headroom_extended_half",
+  "records": [
+    {
+      "key": "created",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "headroom",
+      "kind": "value",
+      "value": 1.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "aafb04f8ef4ed86db2182157ebef2a2f3441c80c947f508a7fc6f009864410cc"
+}

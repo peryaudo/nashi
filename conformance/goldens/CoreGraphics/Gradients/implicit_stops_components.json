@@ -1,0 +1,27 @@
+{
+  "probe": "CoreGraphics/Gradients/implicit_stops_components",
+  "records": [
+    {
+      "key": "created",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "samples",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.760784, 0.239216, 0.0, 1.0],
+        [0.282353, 0.717647, 0.0, 1.0],
+        [0.0, 0.541176, 0.454902, 1.0],
+        [0.0, 0.545098, 0.458824, 1.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4d8bdee2e112d395fe7077cf3933c5a04e756129cbd68848c96a8036a426dd56"
+}

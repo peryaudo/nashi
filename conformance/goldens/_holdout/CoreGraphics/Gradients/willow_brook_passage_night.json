@@ -1,0 +1,27 @@
+{
+  "probe": "CoreGraphics/Gradients/willow_brook_passage_night",
+  "records": [
+    {
+      "key": "created",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "samples",
+      "kind": "sample",
+      "value": [
+        [0.25098, 0.701961, 0.101961, 1.0],
+        [0.384314, 0.564706, 0.317647, 1.0],
+        [0.529412, 0.423529, 0.545098, 1.0],
+        [0.647059, 0.301961, 0.733333, 1.0],
+        [0.752941, 0.2, 0.901961, 1.0],
+        [0.74902, 0.2, 0.898039, 1.0],
+        [0.74902, 0.2, 0.898039, 1.0],
+        [0.0, 0.0, 0.0, 0.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6abe2c2c34fea7a44bd3a1dfb61c43c34e1c43e2f2a95b7c6961c659bca58be2"
+}

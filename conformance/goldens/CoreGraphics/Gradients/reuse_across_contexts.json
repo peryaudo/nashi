@@ -1,0 +1,40 @@
+{
+  "probe": "CoreGraphics/Gradients/reuse_across_contexts",
+  "records": [
+    {
+      "key": "linear",
+      "kind": "sample",
+      "value": [
+        [0.505882, 0.501961, 0.494118, 1.0],
+        [0.752941, 0.607843, 0.286275, 1.0],
+        [0.764706, 0.611765, 0.270588, 1.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0]
+      ]
+    },
+    {
+      "key": "radial",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.0, 0.0, 0.0],
+        [0.298039, 0.411765, 0.666667, 1.0],
+        [0.34902, 0.435294, 0.631373, 1.0],
+        [0.698039, 0.584314, 0.329412, 1.0],
+        [0.0, 0.0, 0.0, 0.0]
+      ]
+    },
+    {
+      "key": "sameLinear",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "sameRadial",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "210beeaa30afab67bc514a25cfaef2ac53a8e26fe347dd4d4214d1b5c40aa25b"
+}

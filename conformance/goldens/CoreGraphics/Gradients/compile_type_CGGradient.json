@@ -1,0 +1,13 @@
+{
+  "probe": "CoreGraphics/Gradients/compile_type_CGGradient",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f60ca97d56a383b1fc94de0c311fa0fc2e6731d73f9f73ecbf46070da40bbad9"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "CoreGraphics/Gradients/compile_CGGradient_init_colorSpace_colorComponents_locations_count",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "62b19ecea37a659a145a7df2a14e0d4861f8bf251908d3f082b3612328849175"
+}
