@@ -44,7 +44,7 @@ private func observe(_ p: CGPath, _ r: Recorder, bits: Bool = false) {
 
 func probe_CoreGraphics_CGPath_containment_empty(_ r: Recorder) {
     let p = CGMutablePath()
-    
+
     let points: [CGPoint] = [CGPoint(x: 0, y: 0), CGPoint(x: 3, y: 3), CGPoint(x: 5, y: 0), CGPoint(x: 9, y: 9)]
     r.record("winding", points.map { p.contains($0) })
     r.record("evenOdd", points.map { p.contains($0, using: .evenOdd) })

@@ -48,6 +48,6 @@ func probe_CoreGraphics_CGPath_append_move(_ r: Recorder) {
     let q = CGMutablePath()
     q.move(to: CGPoint(x: 4, y: 5))
     p.addPath(q)
-    
+
     observe(p, r)
 }

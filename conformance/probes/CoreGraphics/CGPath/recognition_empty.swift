@@ -44,7 +44,7 @@ private func observe(_ p: CGPath, _ r: Recorder, bits: Bool = false) {
 
 func probe_CoreGraphics_CGPath_recognition_empty(_ r: Recorder) {
     let p = CGMutablePath()
-    
+
     var output = CGRect(x: 1, y: 2, width: 3, height: 4)
     r.record("recognized", p.isRect(&output))
     r.record("output", output)

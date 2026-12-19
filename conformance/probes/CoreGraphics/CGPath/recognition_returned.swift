@@ -45,7 +45,7 @@ private func observe(_ p: CGPath, _ r: Recorder, bits: Bool = false) {
 func probe_CoreGraphics_CGPath_recognition_returned(_ r: Recorder) {
     let p = CGMutablePath()
     p.addLines(between: [CGPoint(x: 0, y: 0), CGPoint(x: 10, y: 0), CGPoint(x: 10, y: 10), CGPoint(x: 0, y: 10), CGPoint(x: 0, y: 0)])
-    
+
     var output = CGRect(x: 1, y: 2, width: 3, height: 4)
     r.record("recognized", p.isRect(&output))
     r.record("output", output)

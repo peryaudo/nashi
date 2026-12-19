@@ -44,6 +44,6 @@ private func observe(_ p: CGPath, _ r: Recorder, bits: Bool = false) {
 
 func probe_CoreGraphics_CGPath_empty_path(_ r: Recorder) {
     let p = CGMutablePath()
-    
+
     observe(p, r)
 }
