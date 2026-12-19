@@ -220,6 +220,10 @@ the complete dictionaries, layouts and samples.
   These observed null cases qualify [from]'s stated removal behavior.
 - U19. Both `*_context_mutation` give the read-back color of the image made
   before the context was changed, PNG (51,179,77,255), JPEG approximately (51,179,78,255).
+  Both `*_mutable_provider_after_add` records show the provider changing
+  from (30,90,180,255) to (195,45,105,255) between add and finalize.
+  The PNG read-back equals the changed color and JPEG gives
+  approximately (195,46,106,255), establishing capture after add.
 
 ### Properties
 
@@ -243,7 +247,9 @@ the complete dictionaries, layouts and samples.
 - U22. `png_text_ascii` and `png_text_unicode` retain Author, Copyright,
   Description, Software and Title (Example or Café 東京), and TIFF
   Copyright. Comment, creation time and modification time are absent from
-  the PNG dictionary. The equal input strings leave the origins of derived
+  the PNG dictionary. Exif UserComment and IPTC Byline, Caption/Abstract,
+  CopyrightNotice and ObjectName also contain the same input text (Byline
+  is an array). The equal input strings leave the origins of derived
   Exif, IPTC and TIFF text values uncertain. `png_text_distinct_values` asks
   each text property with different content, including distinct creation and
   modification times. `png_physical` gives Gamma 0.5, chromaticities as in the
@@ -258,8 +264,12 @@ the complete dictionaries, layouts and samples.
   JPEG JFIF density remains 72/72. Consult the complete dictionaries
   for the tested metadata.
 - U25. Both `*_wrong_dimensions` return the actual RGB 48 × 32 image.
-- U26. Both `*_wrong_properties` finalize false in the combined
-  wrong-type and unknown-key case.
+- U26. `png_wrong_properties` finalizes false with empty data, while
+  `jpeg_wrong_properties` finalizes true with ordinary read-back. Both
+  `*_invalid_string_dpi` and `*_invalid_unknown_property` finalize true
+  with default read-back. `png_invalid_numeric_png_dictionary` finalizes
+  false with empty data, while `jpeg_invalid_numeric_png_dictionary`
+  finalizes true with default read-back.
 - U27. `png_animation_loop_{0,1,3}`, `png_animation_frame_loop`,
   `png_animation_destination_delay` and `png_animation_unclamped`
   give container LoopCount 0, 1 and 3 for the respective destination values,
@@ -276,9 +286,10 @@ the complete dictionaries, layouts and samples.
   quality 0.5 matches the default encoding, while conflicting image quality
   1.0 matches the image-only quality 1.0 encoding. The tested destination
   properties do not propagate these options in those observations. The
-  `png_set_twice_animation_*` records show the loop count of the second
-  PNG dictionary (or zero when it has only a delay). This establishes behavior
-  within that top-level key. To distinguish whole-dictionary replacement from
+  `png_set_twice_animation_*` records show LoopCount 0 for loop then delay,
+  3 for delay then loop, and 1 for loop and delay then loop. All three
+  records give frame delays of 0.1 even when the destination supplies 0.5.
+  The loop count follows the second PNG dictionary. To distinguish whole-dictionary replacement from
   top-level merging, the new animation probes set loop count 3, then nil,
   an empty dictionary or a dictionary with only DPI keys. The before/after
   variants set the same loop count on either side of adding three images.
@@ -286,7 +297,7 @@ the complete dictionaries, layouts and samples.
 ### Options
 
 - U29. `jpeg_quality_comparison` records increasing sizes for 0, 0.5, 1.
-  The default matches none of these, -1 matches 0, and 2 matches 0.5
+  The default matches none of these, -1 matches 0, and 2 matches 1
   for the tested gradient. The `jpeg_quality_*` records give the sampled
   colors at each quality; `png_quality_*` preserve the ordinary pixels.
 - U30. `jpeg_alpha_default` and `jpeg_alpha_alpha` give white for
@@ -328,7 +339,12 @@ the complete dictionaries, layouts and samples.
   pixel. PNG premultiplied first and last give [8,32,1] and second-quadrant
   provider/drawn bytes [90,30,55,128]; gray-alpha gives [8,16,3], provider
   [143,128] and drawn [72,72,72,128]. The `png_alpha_*` records
-  give exact premultiplied samples for the transparent regions.
+  give exact premultiplied samples for the transparent regions. Both
+  `*_layout_straight_last_half_alpha` finalize successfully. The PNG
+  provider and drawn bytes agree at [95,33,54,127], [22,92,46,128],
+  [13,41,111,128], [115,85,17,127]. The JPEG draws opaque samples
+  approximately (223,161,182), (150,219,173), (140,168,239),
+  (243,212,145), consistent with blending against white.
 - U37. `jpeg_flat_{black,white,red,green,blue}` give respectively
   (0,0,0), (255,255,255), (254,0,0), (0,255,1), (0,0,254) in byte
   units, with opaque alpha. The quadrant sample records are
@@ -337,18 +353,6 @@ the complete dictionaries, layouts and samples.
   record the flat samples. The JPEG comparison uses 2/255 tolerance.
 
 ## Not probed
-
-- U19: context.makeImage supplies a snapshot, so the read-back cannot
-  distinguish taking the pixels at add from taking them at finalize.
-  A mutable data provider changed between the calls would distinguish them.
-- U26: the combined wrong-properties probe does not isolate the failing key.
-  Test the string DPIWidth, numeric PNG dictionary and unknown property separately.
-- U28: the tested destination DPI and quality do not propagate, so the
-  consecutive setter records cannot distinguish whether destination dictionaries
-  merge or replace. Two calls with distinct observable PNG animation properties
-  would help distinguish the cases.
-- U36: a straight-last RGBA image (including half-transparent samples)
-  through both formats has no separate layout record.
 
 - Encoded size and bytes, time and memory. No page states them, and they change with the compressor.
 - Other formats of the supported list, HEIC among them: one image each with its read-back.
@@ -377,11 +381,9 @@ formats. For U36 the straight-last probes use odd RGB values with alpha 127 or
 128 throughout the four quadrants. These complement the existing alpha background
 probes, whose PNG and JPEG oracle results already demonstrate straight-alpha input.
 
-The follow-up U28 DPI setter observations (`png_set_twice_dpi` and
-`jpeg_set_twice_dpi`) still report no supplied destination resolution or orientation.
-The gradient comparisons (`jpeg_set_quality_conflict_before` and
-`jpeg_set_quality_conflict_after`) also show that setting destination quality alone
-matches the default. In contrast, `png_animation_destination_delay` reports the
-supplied loop count and frame delay. The new consecutive-setter animation probes
-use these two observable destination properties, changing the second dictionary
-and reversing the order to distinguish replacement from merging of PNG properties.
+The follow-up U28 animation observations show that destination loop count is
+applied, while supplying a destination delay of 0.5 still reads back the
+default delay of 0.1. The new public probes distinguish whole-dictionary
+replacement from top-level merging using loop count with a second dictionary
+that has no PNG key, an empty dictionary or nil, and test setting it after
+adding all images.
