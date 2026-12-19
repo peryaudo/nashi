@@ -1,0 +1,143 @@
+{
+  "probe": "CoreGraphics/RecordedGeometry/geometry_values",
+  "records": [
+    {
+      "key": "point",
+      "kind": "value",
+      "value": [1.25, -2.5]
+    },
+    {
+      "key": "size",
+      "kind": "value",
+      "value": [3.5, 4.25]
+    },
+    {
+      "key": "rect",
+      "kind": "value",
+      "value": [-1.0, 2.0, 3.0, 4.0]
+    },
+    {
+      "key": "pointArray",
+      "kind": "value",
+      "value": [
+        [1.25, -2.5]
+      ]
+    },
+    {
+      "key": "sizeArray",
+      "kind": "value",
+      "value": [
+        [3.5, 4.25]
+      ]
+    },
+    {
+      "key": "rectArray",
+      "kind": "value",
+      "value": [
+        [-1.0, 2.0, 3.0, 4.0]
+      ]
+    },
+    {
+      "key": "pointDictionary",
+      "kind": "value",
+      "value": {
+        "value": [1.25, -2.5]
+      }
+    },
+    {
+      "key": "sizeDictionary",
+      "kind": "value",
+      "value": {
+        "value": [3.5, 4.25]
+      }
+    },
+    {
+      "key": "rectDictionary",
+      "kind": "value",
+      "value": {
+        "value": [-1.0, 2.0, 3.0, 4.0]
+      }
+    },
+    {
+      "key": "optionalPoint",
+      "kind": "value",
+      "value": [1.25, -2.5]
+    },
+    {
+      "key": "optionalSize",
+      "kind": "value",
+      "value": [3.5, 4.25]
+    },
+    {
+      "key": "optionalRect",
+      "kind": "value",
+      "value": [-1.0, 2.0, 3.0, 4.0]
+    },
+    {
+      "key": "nilPoint",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "nilSize",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "nilRect",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "optionalPointArray",
+      "kind": "value",
+      "value": [
+        [1.25, -2.5],
+        null
+      ]
+    },
+    {
+      "key": "optionalSizeArray",
+      "kind": "value",
+      "value": [
+        [3.5, 4.25],
+        null
+      ]
+    },
+    {
+      "key": "optionalRectArray",
+      "kind": "value",
+      "value": [
+        [-1.0, 2.0, 3.0, 4.0],
+        null
+      ]
+    },
+    {
+      "key": "optionalPointDictionary",
+      "kind": "value",
+      "value": {
+        "none": null,
+        "some": [1.25, -2.5]
+      }
+    },
+    {
+      "key": "optionalSizeDictionary",
+      "kind": "value",
+      "value": {
+        "none": null,
+        "some": [3.5, 4.25]
+      }
+    },
+    {
+      "key": "optionalRectDictionary",
+      "kind": "value",
+      "value": {
+        "none": null,
+        "some": [-1.0, 2.0, 3.0, 4.0]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "db2f171a9583607c0d3f97560c267065785e16f103bb927426acd350acc7aa99"
+}
