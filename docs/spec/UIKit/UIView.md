@@ -434,6 +434,15 @@ Layer-backed behavior, confirmed and qualified by the observations below:
   With the same initial order, `mixed_sublayers_at_2` gives layers
   1,bare,5,2,3,4 and views 1,5,2,3,4. `mixed_sublayers_at_4` gives layers
   1,bare,2,3,5,4 and views 1,2,3,5,4.
+  The indexing rule for exchange remains open. The new probes
+  `mixed_sublayers_exchange_0_2` and `mixed_sublayers_exchange_0_1`
+  exchange the indicated positions in the same mixed tree. Exchanging 0 and 2
+  would give layers 2,bare,1,3,4 if layers are counted, or exchange view 1
+  with view 3 if views are counted. Exchanging 0 and 1 distinguishes a swap
+  involving the bare layer from a swap of views 1 and 2.
+  `mixed_sublayers_below` inserts view 5 below view 2 and distinguishes
+  placement before the bare layer from placement immediately before layer 2.
+  These three probes await oracle observations.
 - V25. `layer_tree_detach`: removing layer 2 removes view 2 from the
   parent's subviews, leaving both arrays at 1,3,4, and the detached
   view's superview is nil. `layer_tree_reorder`:
