@@ -87,6 +87,28 @@ final class BlendCoreTests: XCTestCase {
         XCTAssertEqual(BlendOperation(blendModeRawValue: 15), .luminosity)
     }
 
+    func testFractionalCoverageOfDestructiveModes() {
+        let source = BlendPixel(0.4, 0.2, 0.1, 0.5)
+        let destination = BlendPixel(0.1, 0.2, 0.3, 0.5)
+        // Half coverage averages the destination with the full composite.
+        // With global alpha 1/2, sourceIn contributes 1/4 of the source,
+        // and destinationIn contributes 1/4 of the destination.
+        let cases: [(BlendOperation, BlendPixel, BlendPixel)] = [
+            (.clear, .init(0.05, 0.1, 0.15, 0.25), .init(0.05, 0.1, 0.15, 0.25)),
+            (.copy, .init(0.15, 0.15, 0.175, 0.375), .init(0.25, 0.2, 0.2, 0.5)),
+            (.sourceIn, .init(0.1, 0.125, 0.1625, 0.3125), .init(0.15, 0.15, 0.175, 0.375)),
+            (.destinationIn, .init(0.0625, 0.125, 0.1875, 0.3125), .init(0.075, 0.15, 0.225, 0.375)),
+        ]
+        for (mode, halfAlpha, fullAlpha) in cases {
+            assertPixel(mode.composite(source: source, destination: destination,
+                                       coverage: 0.5, globalAlpha: 0.5),
+                        halfAlpha, "\(mode) half global alpha")
+            assertPixel(mode.composite(source: source, destination: destination,
+                                       coverage: 0.5, globalAlpha: 1),
+                        fullAlpha, "\(mode) full global alpha")
+        }
+    }
+
     func testCoverageAndAlphaLimits() {
         let source = BlendPixel(0.5, 0, 0, 0.5)
         let destination = BlendPixel(0, 0.5, 0, 0.5)

@@ -5,9 +5,7 @@ Spec memo for compositing in a bitmap `CGContext`: the blend modes, the global a
 transparency layers (PROMPT.md §7.6 step 2, a baseline area: nothing under `Sources/`).
 Documentation statements are own-words summaries of the cited pages.
 
-State of this memo (2026-12-18): oracle goldens exist for all 293 public probes. The observations below cite the public golden names in `conformance/goldens/CoreGraphics/BlendModes/` unless another area is named.
-
-The additional public probe `fractional_coverage_global_alpha` awaits its oracle answer.
+State of this memo (2026-12-19): oracle goldens exist for all 294 public probes. The observations below cite the public golden names in `conformance/goldens/CoreGraphics/BlendModes/` unless another area is named.
 
 The public golden `bounded_group_composite` records identical samples for a layer
 bounded by a rectangle and a layer under an equivalent outer clip, with copy mode
@@ -361,13 +359,29 @@ This supports multiplying source alpha before composition.
 unchanged, and `copy_nan_alpha` gives (0,0,0,0) at center with the
 same outside backdrop. NaN global alpha behaves as zero in these modes.
 
-**Fractional coverage with destructive modes (oracle answer pending).**
+**Fractional coverage with destructive modes.**
 `fractional_coverage_global_alpha` fills a rectangle spanning x = 0.5 to 2.5
 over a translucent destination with clear, copy, sourceIn and destinationIn,
-at global alpha 0.5 and 1. The edge bytes distinguish interpolation between
-the full composite and the original destination from scaling source alpha
-by coverage before evaluating the mode. In particular, the latter would
-clear the edge completely for clear mode regardless of partial coverage.
+at global alpha 0.5 and 1. Its two half-covered edges have matching bytes.
+The untouched destination is (102,13,51,128) in every sample. The edge
+and interior bytes are:
+
+| Mode | Global alpha | Edge | Interior |
+|---|---:|---|---|
+| clear | 0.5 and 1 | (51,7,26,64) | (0,0,0,0) |
+| copy | 0.5 | (58,40,48,102) | (15,69,46,77) |
+| copy | 1 | (66,75,71,140) | (31,138,92,153) |
+| sourceIn | 0.5 | (55,24,38,83) | (8,35,23,39) |
+| sourceIn | 1 | (59,42,49,102) | (16,69,46,77) |
+| destinationIn | 0.5 | (66,8,33,83) | (31,4,15,39) |
+| destinationIn | 1 | (82,10,41,102) | (61,8,31,77) |
+
+Each edge channel is within one byte of the arithmetic mean of the
+interior and untouched channel. These samples support the existing
+compositing core's coverage interpolation,
+`R = (1 - coverage) D + coverage composite(S * globalAlpha, D)`.
+In particular, clear leaves half the destination at the edge regardless
+of global alpha. Exact intermediate byte rounding remains unspecified.
 
 **U12.** In the noneSkipLast format, the center's stored RGBA-sized bytes are
 as follows, even though the fourth byte has no declared alpha semantics.
