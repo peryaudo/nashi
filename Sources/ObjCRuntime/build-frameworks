@@ -826,6 +826,11 @@ def build(out, swiftc, timeout, third_party, official, foundation_sources, earli
     threads = allowed_threads()
     ffi_cflags = pkg_config_flags("--cflags", "libffi", timeout)
     ffi_libraries = pkg_config_flags("--libs", "libffi", timeout)
+    raster_packages = ("freetype2", "pixman-1")
+    raster_cflags = [flag for package in raster_packages
+                     for flag in pkg_config_flags("--cflags", package, timeout)]
+    raster_libraries = [flag for package in raster_packages
+                        for flag in pkg_config_flags("--libs", package, timeout)]
     empty(out)
     include, lib, objects = (os.path.join(out, name) for name in ("include", "lib", "obj"))
     os.makedirs(lib)
@@ -895,7 +900,11 @@ def build(out, swiftc, timeout, third_party, official, foundation_sources, earli
                           threads, runtime[:1])
     graphics_directory = os.path.join(SOURCES, "CoreGraphics")
     graphics_sources = [os.path.join(graphics_directory, name) for name in tree_files(graphics_directory, ".swift")]
-    graphics_module = Step(lambda: swift_library("CoreGraphics", "CoreGraphics", graphics_sources + derived["CoreGraphics"], ["-lm"]), threads)
+    graphics_flags = ["-lm", "-I", os.path.join(graphics_directory, "FreeType"),
+                      "-I", os.path.join(graphics_directory, "Pixman")]
+    graphics_flags += [argument for flag in raster_cflags for argument in ("-Xcc", flag)]
+    graphics_flags += raster_libraries
+    graphics_module = Step(lambda: swift_library("CoreGraphics", "CoreGraphics", graphics_sources + derived["CoreGraphics"], graphics_flags), threads)
     steps = runtime + [objective_c_module, combine_module, graphics_module]
     if earlier is not None:
         made_value_types = taken_value_types(out, earlier)

@@ -1,0 +1,5 @@
+// SPDX-License-Identifier: Apache-2.0
+module CNashiFreeType [system] {
+    header "shim.h"
+    export *
+}

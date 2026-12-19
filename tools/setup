@@ -22,6 +22,7 @@ for tool in genrb pkgdata; do
   command -v "$tool" >/dev/null || miss "$tool (icu-devtools, for Foundation locale data)"
 done
 pkg-config --exists libpng zlib || miss "libpng and zlib (install libpng-dev and zlib1g-dev)"
+pkg-config --exists freetype2 pixman-1 || miss "FreeType and pixman (install libfreetype-dev and libpixman-1-dev)"
 command -v codex >/dev/null || miss "codex (harness/agent-run runs the implementer with it; `codex login` once)"
 if [ -f "$HOME/.nashi.env" ]; then
   [ -n "${ORACLE_HOST:-}" ] && [ -n "${ORACLE_REPO_DIR:-}" ] || miss "ORACLE_HOST and ORACLE_REPO_DIR in ~/.nashi.env"
