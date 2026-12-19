@@ -3,19 +3,18 @@
 """Replay failed landing commands. See failure-origin.md and check-signature.md, version 1."""
 import json
 import os
-from contextlib import contextmanager
 from pathlib import Path
 import re
 import runpy
 import subprocess
 import sys
-import tempfile
 
 sys.dont_write_bytecode = True
 from check_worker import Unavailable, worker
 from flaky_observations import append as record, landing_rows
 from flaky_tests import ITEM_ID
 from holdout_names import HoldoutNames, fail
+from origin_worktrees import cleanup, main_tree as owned_main_tree
 
 ROOT = Path(__file__).resolve().parent.parent
 
@@ -41,19 +40,8 @@ def replay_reason(status, reason, label):
     return f"{label} check replay failed"
 
 
-@contextmanager
 def main_tree(revision):
-    parent_dir = ROOT / ".worktrees"
-    if parent_dir.is_symlink():
-        fail("invalid worktree directory")
-    parent_dir.mkdir(exist_ok=True)
-    with tempfile.TemporaryDirectory(dir=parent_dir, prefix=".origin-") as parent:
-        tree = Path(parent) / "main"
-        git("worktree", "add", "--quiet", "--detach", tree, revision)
-        try:
-            yield tree
-        finally:
-            git("worktree", "remove", "--force", tree)
+    return owned_main_tree(ROOT, revision)
 
 
 def recheck(revision, units):
@@ -151,6 +139,12 @@ def classify(item):
                                     for unit in varying]
     return answer
 
+
+if __name__ == "__main__":
+    try:
+        cleanup(ROOT)
+    except (OSError, ValueError, subprocess.CalledProcessError):
+        fail("cannot clean temporary checkouts")
 
 if __name__ == "__main__" and sys.argv[1:2] == ["--recheck"]:
     try:

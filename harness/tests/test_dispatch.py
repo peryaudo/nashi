@@ -36,7 +36,7 @@ from unittest.mock import Mock, call, patch
 
 HARNESS = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ROOT = os.path.dirname(HARNESS)
-COPIED = ["tools/dispatch", "harness/dispatch_watch.py", "harness/dispatch_journal.py", "harness/dispatch-alarm-phrases.txt", "tools/next-work", "tools/check", "harness/run-flow", "harness/flow_common.py",
+COPIED = ["harness/origin_worktrees.py", "harness/run_supervisor.py", "harness/long_run_worker.py", "tools/dispatch", "harness/dispatch_watch.py", "harness/dispatch_journal.py", "harness/dispatch-alarm-phrases.txt", "tools/next-work", "tools/check", "harness/run-flow", "harness/flow_common.py",
           "harness/checkout_env.py", "harness/target_modules.py", "harness/check_worker.py", "harness/phase_resume.py",
           "harness/item", "harness/land", "harness/commit-main", "harness/commit-goldens",
           "harness/check-signature", "harness/check_details.py", "harness/adr-purpose",
@@ -8871,6 +8871,93 @@ os.execv = stop_then_fail
 
 
 class DispatchTest(Scratch):
+    def test_startup_removes_only_dead_origin_checkouts(self):
+        parent = Path(self.root, ".worktrees")
+        owner = subprocess.Popen([sys.executable, "-c", "import time; time.sleep(30)"])
+        dead_start = Path(f"/proc/{owner.pid}/stat").read_text().rsplit(")", 1)[1].split()[19]
+        owner.terminate()
+        owner.wait(timeout=5)
+        start = Path(f"/proc/{os.getpid()}/stat").read_text().rsplit(")", 1)[1].split()[19]
+        live = parent / f".origin-{os.getpid()}-{start}-live" / "main"
+        for startup in ("failure-origin", "dispatch"):
+            with self.subTest(startup=startup):
+                stale = parent / f".origin-{owner.pid}-{dead_start}-stale" / "main"
+                git(self.root, "worktree", "add", "--detach", str(stale), "main")
+                git(self.root, "worktree", "lock", str(stale))
+                missing = parent / f".origin-{owner.pid}-{dead_start}-missing" / "main"
+                git(self.root, "worktree", "add", "--detach", str(missing), "main")
+                shutil.rmtree(missing.parent)
+                abandoned = parent / f".origin-{owner.pid}-{dead_start}-abandoned"
+                abandoned.mkdir()
+                if not live.exists():
+                    git(self.root, "worktree", "add", "--detach", str(live), "main")
+                if startup == "failure-origin":
+                    result = subprocess.run(["harness/failure-origin"], cwd=self.root, env=scratch_env(),
+                                            capture_output=True, text=True, timeout=5)
+                    self.assertIn("usage:", result.stderr)
+                else:
+                    self.assertEqual(self.dispatch("pause").returncode, 0)
+                    self.start()
+                    self.wait_for(lambda e: e["event"] == "dispatcher-started")
+                    self.stop()
+                listed = git(self.root, "worktree", "list", "--porcelain")
+                self.assertFalse(stale.parent.exists())
+                self.assertNotIn(str(stale), listed)
+                self.assertNotIn(str(missing), listed)
+                self.assertFalse(abandoned.exists())
+                self.assertTrue(live.is_dir())
+                self.assertIn(str(live), listed)
+
+    def test_origin_cleanup_rejects_non_directory_owned_entries(self):
+        parent = Path(self.root, ".worktrees")
+        parent.mkdir()
+        entry = parent / ".origin-1-0-invalid"
+        target = parent / "untouched"
+        target.mkdir()
+        for kind in ("file", "symlink", "fifo"):
+            with self.subTest(kind=kind):
+                if kind == "file":
+                    entry.touch()
+                elif kind == "symlink":
+                    entry.symlink_to(target)
+                else:
+                    os.mkfifo(entry)
+                result = subprocess.run(["harness/failure-origin"], cwd=self.root, env=scratch_env(),
+                                        capture_output=True, text=True, timeout=5)
+                self.assertEqual(result.returncode, 2)
+                self.assertIn("cannot clean temporary checkouts", result.stderr)
+                self.assertTrue(os.path.lexists(entry))
+                self.assertTrue(target.is_dir())
+                entry.unlink()
+
+    def test_cancel_reaps_a_child_that_started_its_own_session(self):
+        write(Path(self.root, "harness/run-flow"), """#!/usr/bin/env python3
+import os, signal, time
+from pathlib import Path
+if os.fork() == 0:
+    os.setsid()
+    signal.signal(signal.SIGTERM, signal.SIG_IGN)
+    Path(".git/detached-child").write_text(str(os.getpid()))
+while True:
+    time.sleep(0.1)
+""", 0o755)
+        self.start()
+        started = self.wait_for(lambda e: e["event"] == "item-started")
+        pidfile = Path(self.root, ".git/detached-child")
+        deadline = time.monotonic() + 5
+        while not pidfile.exists() and time.monotonic() < deadline:
+            time.sleep(0.01)
+        pid = int(pidfile.read_text())
+        self.assertEqual(os.getpgid(pid), pid)
+        self.stop()
+        self.assertEqual(os.getpgid(pid), pid)
+        self.start()
+        self.assertEqual(self.dispatch("cancel", ITEM).returncode, 0)
+        self.wait_for(lambda e: e["event"] == "item-cancelled", seconds=20)
+        for process in (started["pid"], pid):
+            with self.assertRaises(ProcessLookupError):
+                os.kill(process, 0)
+
     def test_failed_park_leaves_the_conflict_result_pending(self):
         dispatcher = self.load_script("tools/dispatch")
         loop = dispatcher.Loop()

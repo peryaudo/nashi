@@ -26,6 +26,13 @@ itself failed. It repeats a script mode check by inspecting the file.
 It removes the temporary worktree even after a failed build. Replay
 output stays in memory.
 
+Temporary checkouts live at `.worktrees/.origin-<pid>-<start>-<random>/main`,
+where `start` is the owner process start time from Linux `/proc`. Both the
+dispatcher and failure-origin remove abandoned checkouts and their Git
+registrations at startup, preserving live owners even during concurrent
+replays. The dispatcher also cleans abandoned checkouts when cancelling an
+item.
+
 - `varying` means the unit disappeared on the unchanged item, regardless
   of the replay on main.
 - `main` means the unit failed again on both trees.

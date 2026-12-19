@@ -76,6 +76,14 @@ initially write metadata with only this field. They add the start phase and
 reason once selected. The dispatcher tracks only entries
 with a registered item ID.
 
+Dispatcher-started area and fix runs also record `supervisor`, the PID of
+a dedicated Linux child subreaper. The existing `pid` remains the flow
+process ID for checkpoints. The supervisor stays alive until the flow and
+all its descendants have exited and been reaped, including processes that
+changed sessions or process groups. Cancellation signals the supervisor
+and waits for cleanup before parking the item. Stopping or replacing the
+dispatcher leaves the supervisor running with its item.
+
 The flow functions and their embedded schemas, prompts and lists stay in
 memory for the run. The driver also loads `checkout_env.py`,
 `holdout_names.py` and `rebase_owners.py` at startup. Step output, run state and inputs from the
