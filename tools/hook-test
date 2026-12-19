@@ -209,6 +209,8 @@ CASES = [
     (DENY, "", bash("grep -r UIView /x/UIKit.framework/Modules/UIKit.swiftmodule/arm64.swiftinterface"), "searching a swiftinterface"),
     (DENY, "", bash("find /Applications/Xcode.app -name '*.tbd'"), "searching Xcode for tbd files"),
     (DENY, "", tool("Read", file_path="/Applications/Xcode.app/Contents/Developer/Platforms/iPhoneOS.platform/x.h"), "Read of an SDK header"),
+    (DENY, "", tool("Read", file_path="/tmp/ImageIO.tbd"), "Read of an ImageIO SDK stub"),
+    (DENY, "", tool("Read", file_path="/tmp/ImageIO.swiftinterface"), "Read of an ImageIO SDK interface"),
     (DENY, "", tool("Grep", pattern="UIView", path="/Library/Developer/CoreSimulator"), "Grep of the simulator runtime"),
     (DENY, "", tool("Glob", pattern="**/*.swiftinterface"), "Glob for swiftinterface files"),
     (DENY, "", tool("Write", file_path="AGENTS.md", content="x"), "creating AGENTS.md"),

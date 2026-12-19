@@ -22,7 +22,8 @@ Pending the ImageSource baseline. UIKit-only visibility has not been observed.
 
 ## Target implementation
 
-`Sources/UIKit/UIKit.swift` provisionally re-exports the empty ImageIO module.
+`Sources/UIKit/UIKit.swift` will re-export ImageIO if U1 establishes that
+visibility on the simulator.
 `UIKitImportTests.testImportImageIOResolvesOnTarget` passed with the target
 frameworks built by `make build`. It verifies the explicit import; the
 UIKit-only visibility of a public ImageIO declaration awaits U1.
