@@ -10057,6 +10057,17 @@
       "area": "UIKit/UIBezierPath",
       "compileProbe": null,
       "note": "The iOS oracle compiler reports this spelling was obsoleted in Swift 3 and renamed to init(ovalIn:)."
+    },
+    {
+      "name": "UIView.ContentMode.rawValue",
+      "kind": "property",
+      "declaration": "var rawValue: Int { get }",
+      "requirementOf": "RawRepresentable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/rawrepresentable/rawvalue-swift.property",
+      "area": "UIKit/DrawRect",
+      "compileProbe": "UIKit/DrawRect/compile_ContentMode_rawValue"
     }
   ]
 }
