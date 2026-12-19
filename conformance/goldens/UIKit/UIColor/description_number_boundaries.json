@@ -1,0 +1,683 @@
+{
+  "probe": "UIKit/UIColor/description_number_boundaries",
+  "records": [
+    {
+      "key": "belowSmall.inputBits",
+      "kind": "value",
+      "value": "3f1a36e1334e458f"
+    },
+    {
+      "key": "belowSmall.rgb.description.containsAddress",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "belowSmall.rgb.description",
+      "kind": "value",
+      "value": "UIExtendedSRGBColorSpace 9.99999e-05 0.4 0.6 0.7"
+    },
+    {
+      "key": "belowSmall.rgb.debug.containsAddress",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "belowSmall.rgb.debug",
+      "kind": "value",
+      "value": "UIExtendedSRGBColorSpace 9.99999e-05 0.4 0.6 0.7"
+    },
+    {
+      "key": "belowSmall.white.description.containsAddress",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "belowSmall.white.description",
+      "kind": "value",
+      "value": "UIExtendedGrayColorSpace 9.99999e-05 0.7"
+    },
+    {
+      "key": "belowSmall.white.debug.containsAddress",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "belowSmall.white.debug",
+      "kind": "value",
+      "value": "UIExtendedGrayColorSpace 9.99999e-05 0.7"
+    },
+    {
+      "key": "roundToSmall.inputBits",
+      "kind": "value",
+      "value": "3f1a36e2bf21436a"
+    },
+    {
+      "key": "roundToSmall.rgb.description.containsAddress",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "roundToSmall.rgb.description",
+      "kind": "value",
+      "value": "UIExtendedSRGBColorSpace 0.0001 0.4 0.6 0.7"
+    },
+    {
+      "key": "roundToSmall.rgb.debug.containsAddress",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "roundToSmall.rgb.debug",
+      "kind": "value",
+      "value": "UIExtendedSRGBColorSpace 0.0001 0.4 0.6 0.7"
+    },
+    {
+      "key": "roundToSmall.white.description.containsAddress",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "roundToSmall.white.description",
+      "kind": "value",
+      "value": "UIExtendedGrayColorSpace 0.0001 0.7"
+    },
+    {
+      "key": "roundToSmall.white.debug.containsAddress",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "roundToSmall.white.debug",
+      "kind": "value",
+      "value": "UIExtendedGrayColorSpace 0.0001 0.7"
+    },
+    {
+      "key": "atSmall.inputBits",
+      "kind": "value",
+      "value": "3f1a36e2eb1c432d"
+    },
+    {
+      "key": "atSmall.rgb.description.containsAddress",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "atSmall.rgb.description",
+      "kind": "value",
+      "value": "UIExtendedSRGBColorSpace 0.0001 0.4 0.6 0.7"
+    },
+    {
+      "key": "atSmall.rgb.debug.containsAddress",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "atSmall.rgb.debug",
+      "kind": "value",
+      "value": "UIExtendedSRGBColorSpace 0.0001 0.4 0.6 0.7"
+    },
+    {
+      "key": "atSmall.white.description.containsAddress",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "atSmall.white.description",
+      "kind": "value",
+      "value": "UIExtendedGrayColorSpace 0.0001 0.7"
+    },
+    {
+      "key": "atSmall.white.debug.containsAddress",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "atSmall.white.debug",
+      "kind": "value",
+      "value": "UIExtendedGrayColorSpace 0.0001 0.7"
+    },
+    {
+      "key": "aboveSmall.inputBits",
+      "kind": "value",
+      "value": "3f1a36f419282b53"
+    },
+    {
+      "key": "aboveSmall.rgb.description.containsAddress",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "aboveSmall.rgb.description",
+      "kind": "value",
+      "value": "UIExtendedSRGBColorSpace 0.000100001 0.4 0.6 0.7"
+    },
+    {
+      "key": "aboveSmall.rgb.debug.containsAddress",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "aboveSmall.rgb.debug",
+      "kind": "value",
+      "value": "UIExtendedSRGBColorSpace 0.000100001 0.4 0.6 0.7"
+    },
+    {
+      "key": "aboveSmall.white.description.containsAddress",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "aboveSmall.white.description",
+      "kind": "value",
+      "value": "UIExtendedGrayColorSpace 0.000100001 0.7"
+    },
+    {
+      "key": "aboveSmall.white.debug.containsAddress",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "aboveSmall.white.debug",
+      "kind": "value",
+      "value": "UIExtendedGrayColorSpace 0.000100001 0.7"
+    },
+    {
+      "key": "belowLarge.inputBits",
+      "kind": "value",
+      "value": "412e847e00000000"
+    },
+    {
+      "key": "belowLarge.rgb.description.containsAddress",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "belowLarge.rgb.description",
+      "kind": "value",
+      "value": "UIExtendedSRGBColorSpace 999999 0.4 0.6 0.7"
+    },
+    {
+      "key": "belowLarge.rgb.debug.containsAddress",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "belowLarge.rgb.debug",
+      "kind": "value",
+      "value": "UIExtendedSRGBColorSpace 999999 0.4 0.6 0.7"
+    },
+    {
+      "key": "belowLarge.white.description.containsAddress",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "belowLarge.white.description",
+      "kind": "value",
+      "value": "UIExtendedGrayColorSpace 999999 0.7"
+    },
+    {
+      "key": "belowLarge.white.debug.containsAddress",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "belowLarge.white.debug",
+      "kind": "value",
+      "value": "UIExtendedGrayColorSpace 999999 0.7"
+    },
+    {
+      "key": "roundToLarge.inputBits",
+      "kind": "value",
+      "value": "412e847fcccccccd"
+    },
+    {
+      "key": "roundToLarge.rgb.description.containsAddress",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "roundToLarge.rgb.description",
+      "kind": "value",
+      "value": "UIExtendedSRGBColorSpace 1e+06 0.4 0.6 0.7"
+    },
+    {
+      "key": "roundToLarge.rgb.debug.containsAddress",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "roundToLarge.rgb.debug",
+      "kind": "value",
+      "value": "UIExtendedSRGBColorSpace 1e+06 0.4 0.6 0.7"
+    },
+    {
+      "key": "roundToLarge.white.description.containsAddress",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "roundToLarge.white.description",
+      "kind": "value",
+      "value": "UIExtendedGrayColorSpace 1e+06 0.7"
+    },
+    {
+      "key": "roundToLarge.white.debug.containsAddress",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "roundToLarge.white.debug",
+      "kind": "value",
+      "value": "UIExtendedGrayColorSpace 1e+06 0.7"
+    },
+    {
+      "key": "atLarge.inputBits",
+      "kind": "value",
+      "value": "412e848000000000"
+    },
+    {
+      "key": "atLarge.rgb.description.containsAddress",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "atLarge.rgb.description",
+      "kind": "value",
+      "value": "UIExtendedSRGBColorSpace 1e+06 0.4 0.6 0.7"
+    },
+    {
+      "key": "atLarge.rgb.debug.containsAddress",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "atLarge.rgb.debug",
+      "kind": "value",
+      "value": "UIExtendedSRGBColorSpace 1e+06 0.4 0.6 0.7"
+    },
+    {
+      "key": "atLarge.white.description.containsAddress",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "atLarge.white.description",
+      "kind": "value",
+      "value": "UIExtendedGrayColorSpace 1e+06 0.7"
+    },
+    {
+      "key": "atLarge.white.debug.containsAddress",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "atLarge.white.debug",
+      "kind": "value",
+      "value": "UIExtendedGrayColorSpace 1e+06 0.7"
+    },
+    {
+      "key": "aboveLarge.inputBits",
+      "kind": "value",
+      "value": "412e849400000000"
+    },
+    {
+      "key": "aboveLarge.rgb.description.containsAddress",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "aboveLarge.rgb.description",
+      "kind": "value",
+      "value": "UIExtendedSRGBColorSpace 1.00001e+06 0.4 0.6 0.7"
+    },
+    {
+      "key": "aboveLarge.rgb.debug.containsAddress",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "aboveLarge.rgb.debug",
+      "kind": "value",
+      "value": "UIExtendedSRGBColorSpace 1.00001e+06 0.4 0.6 0.7"
+    },
+    {
+      "key": "aboveLarge.white.description.containsAddress",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "aboveLarge.white.description",
+      "kind": "value",
+      "value": "UIExtendedGrayColorSpace 1.00001e+06 0.7"
+    },
+    {
+      "key": "aboveLarge.white.debug.containsAddress",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "aboveLarge.white.debug",
+      "kind": "value",
+      "value": "UIExtendedGrayColorSpace 1.00001e+06 0.7"
+    },
+    {
+      "key": "veryLarge.inputBits",
+      "kind": "value",
+      "value": "7fe1ccf385ebc8a0"
+    },
+    {
+      "key": "veryLarge.rgb.description.containsAddress",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "veryLarge.rgb.description",
+      "kind": "value",
+      "value": "UIExtendedSRGBColorSpace 1e+308 0.4 0.6 0.7"
+    },
+    {
+      "key": "veryLarge.rgb.debug.containsAddress",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "veryLarge.rgb.debug",
+      "kind": "value",
+      "value": "UIExtendedSRGBColorSpace 1e+308 0.4 0.6 0.7"
+    },
+    {
+      "key": "veryLarge.white.description.containsAddress",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "veryLarge.white.description",
+      "kind": "value",
+      "value": "UIExtendedGrayColorSpace 1e+308 0.7"
+    },
+    {
+      "key": "veryLarge.white.debug.containsAddress",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "veryLarge.white.debug",
+      "kind": "value",
+      "value": "UIExtendedGrayColorSpace 1e+308 0.7"
+    },
+    {
+      "key": "positiveZero.inputBits",
+      "kind": "value",
+      "value": "0"
+    },
+    {
+      "key": "positiveZero.rgb.description.containsAddress",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "positiveZero.rgb.description",
+      "kind": "value",
+      "value": "UIExtendedSRGBColorSpace 0 0.4 0.6 0.7"
+    },
+    {
+      "key": "positiveZero.rgb.debug.containsAddress",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "positiveZero.rgb.debug",
+      "kind": "value",
+      "value": "UIExtendedSRGBColorSpace 0 0.4 0.6 0.7"
+    },
+    {
+      "key": "positiveZero.white.description.containsAddress",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "positiveZero.white.description",
+      "kind": "value",
+      "value": "UIExtendedGrayColorSpace 0 0.7"
+    },
+    {
+      "key": "positiveZero.white.debug.containsAddress",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "positiveZero.white.debug",
+      "kind": "value",
+      "value": "UIExtendedGrayColorSpace 0 0.7"
+    },
+    {
+      "key": "negativeZero.inputBits",
+      "kind": "value",
+      "value": "8000000000000000"
+    },
+    {
+      "key": "negativeZero.rgb.description.containsAddress",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "negativeZero.rgb.description",
+      "kind": "value",
+      "value": "UIExtendedSRGBColorSpace -0 0.4 0.6 0.7"
+    },
+    {
+      "key": "negativeZero.rgb.debug.containsAddress",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "negativeZero.rgb.debug",
+      "kind": "value",
+      "value": "UIExtendedSRGBColorSpace -0 0.4 0.6 0.7"
+    },
+    {
+      "key": "negativeZero.white.description.containsAddress",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "negativeZero.white.description",
+      "kind": "value",
+      "value": "UIExtendedGrayColorSpace -0 0.7"
+    },
+    {
+      "key": "negativeZero.white.debug.containsAddress",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "negativeZero.white.debug",
+      "kind": "value",
+      "value": "UIExtendedGrayColorSpace -0 0.7"
+    },
+    {
+      "key": "positiveNaN.inputBits",
+      "kind": "value",
+      "value": "7ff8000000000000"
+    },
+    {
+      "key": "positiveNaN.rgb.description.containsAddress",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "positiveNaN.rgb.description",
+      "kind": "value",
+      "value": "UIExtendedSRGBColorSpace nan 0.4 0.6 0.7"
+    },
+    {
+      "key": "positiveNaN.rgb.debug.containsAddress",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "positiveNaN.rgb.debug",
+      "kind": "value",
+      "value": "UIExtendedSRGBColorSpace nan 0.4 0.6 0.7"
+    },
+    {
+      "key": "positiveNaN.white.description.containsAddress",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "positiveNaN.white.description",
+      "kind": "value",
+      "value": "UIExtendedGrayColorSpace nan 0.7"
+    },
+    {
+      "key": "positiveNaN.white.debug.containsAddress",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "positiveNaN.white.debug",
+      "kind": "value",
+      "value": "UIExtendedGrayColorSpace nan 0.7"
+    },
+    {
+      "key": "negativeNaN.inputBits",
+      "kind": "value",
+      "value": "fff8000000000000"
+    },
+    {
+      "key": "negativeNaN.rgb.description.containsAddress",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "negativeNaN.rgb.description",
+      "kind": "value",
+      "value": "UIExtendedSRGBColorSpace nan 0.4 0.6 0.7"
+    },
+    {
+      "key": "negativeNaN.rgb.debug.containsAddress",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "negativeNaN.rgb.debug",
+      "kind": "value",
+      "value": "UIExtendedSRGBColorSpace nan 0.4 0.6 0.7"
+    },
+    {
+      "key": "negativeNaN.white.description.containsAddress",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "negativeNaN.white.description",
+      "kind": "value",
+      "value": "UIExtendedGrayColorSpace nan 0.7"
+    },
+    {
+      "key": "negativeNaN.white.debug.containsAddress",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "negativeNaN.white.debug",
+      "kind": "value",
+      "value": "UIExtendedGrayColorSpace nan 0.7"
+    },
+    {
+      "key": "positiveInfinity.inputBits",
+      "kind": "value",
+      "value": "7ff0000000000000"
+    },
+    {
+      "key": "positiveInfinity.rgb.description.containsAddress",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "positiveInfinity.rgb.description",
+      "kind": "value",
+      "value": "UIExtendedSRGBColorSpace inf 0.4 0.6 0.7"
+    },
+    {
+      "key": "positiveInfinity.rgb.debug.containsAddress",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "positiveInfinity.rgb.debug",
+      "kind": "value",
+      "value": "UIExtendedSRGBColorSpace inf 0.4 0.6 0.7"
+    },
+    {
+      "key": "positiveInfinity.white.description.containsAddress",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "positiveInfinity.white.description",
+      "kind": "value",
+      "value": "UIExtendedGrayColorSpace inf 0.7"
+    },
+    {
+      "key": "positiveInfinity.white.debug.containsAddress",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "positiveInfinity.white.debug",
+      "kind": "value",
+      "value": "UIExtendedGrayColorSpace inf 0.7"
+    },
+    {
+      "key": "negativeInfinity.inputBits",
+      "kind": "value",
+      "value": "fff0000000000000"
+    },
+    {
+      "key": "negativeInfinity.rgb.description.containsAddress",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "negativeInfinity.rgb.description",
+      "kind": "value",
+      "value": "UIExtendedSRGBColorSpace -inf 0.4 0.6 0.7"
+    },
+    {
+      "key": "negativeInfinity.rgb.debug.containsAddress",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "negativeInfinity.rgb.debug",
+      "kind": "value",
+      "value": "UIExtendedSRGBColorSpace -inf 0.4 0.6 0.7"
+    },
+    {
+      "key": "negativeInfinity.white.description.containsAddress",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "negativeInfinity.white.description",
+      "kind": "value",
+      "value": "UIExtendedGrayColorSpace -inf 0.7"
+    },
+    {
+      "key": "negativeInfinity.white.debug.containsAddress",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "negativeInfinity.white.debug",
+      "kind": "value",
+      "value": "UIExtendedGrayColorSpace -inf 0.7"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "212a01eb8c0ad9a0b52b5e8d188a3c4ef6f2f0a6434e6a5a02cbc51240d270ed"
+}
