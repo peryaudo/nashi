@@ -1,0 +1,908 @@
+{
+  "probe": "QuartzCore/CATransform3D/rotation_snapping_ulp_boundary",
+  "records": [
+    {
+      "key": "coordinate_0_0_0",
+      "kind": "value",
+      "value": ["3ff0000000000000", "0", "0", "0", "8000000000000000", "3ff0000000000000", "0", "0", "0", "0", "3ff0000000000000", "0", "0", "0", "0", "3ff0000000000000"]
+    },
+    {
+      "key": "mixed_0_0_0",
+      "kind": "value",
+      "value": ["3ff0000000000000", "0", "0", "0", "0", "3ff0000000000000", "0", "0", "0", "0", "3ff0000000000000", "0", "0", "0", "0", "3ff0000000000000"]
+    },
+    {
+      "key": "coordinate_0_0_1",
+      "kind": "value",
+      "value": ["3ff0000000000000", "0", "0", "0", "8000000000000000", "3ff0000000000000", "0", "0", "0", "0", "3ff0000000000000", "0", "0", "0", "0", "3ff0000000000000"]
+    },
+    {
+      "key": "mixed_0_0_1",
+      "kind": "value",
+      "value": ["3ff0000000000000", "0", "0", "0", "0", "3ff0000000000000", "0", "0", "0", "0", "3ff0000000000000", "0", "0", "0", "0", "3ff0000000000000"]
+    },
+    {
+      "key": "coordinate_0_1_0",
+      "kind": "value",
+      "value": ["3fefffffffffffc0", "be7fffffffffffea", "0", "0", "3e7fffffffffffea", "3fefffffffffffc0", "0", "0", "0", "0", "3ff0000000000000", "0", "0", "0", "0", "3ff0000000000000"]
+    },
+    {
+      "key": "mixed_0_1_0",
+      "kind": "value",
+      "value": ["3fefffffffffffe0", "3ceffffffffffffe", "3e76a09e667f3bbc", "0", "3ceffffffffffffe", "3fefffffffffffe0", "be76a09e667f3bbc", "0", "be76a09e667f3bbc", "3e76a09e667f3bbc", "3fefffffffffffc0", "0", "0", "0", "0", "3ff0000000000000"]
+    },
+    {
+      "key": "coordinate_0_1_1",
+      "kind": "value",
+      "value": ["3fefffffffffffc0", "3e7fffffffffffea", "0", "0", "be7fffffffffffea", "3fefffffffffffc0", "0", "0", "0", "0", "3ff0000000000000", "0", "0", "0", "0", "3ff0000000000000"]
+    },
+    {
+      "key": "mixed_0_1_1",
+      "kind": "value",
+      "value": ["3fefffffffffffe0", "3ceffffffffffffe", "be76a09e667f3bbc", "0", "3ceffffffffffffe", "3fefffffffffffe0", "3e76a09e667f3bbc", "0", "3e76a09e667f3bbc", "be76a09e667f3bbc", "3fefffffffffffc0", "0", "0", "0", "0", "3ff0000000000000"]
+    },
+    {
+      "key": "coordinate_0_2_0",
+      "kind": "value",
+      "value": ["3fefffffffffffc0", "be7fffffffffffeb", "0", "0", "3e7fffffffffffeb", "3fefffffffffffc0", "0", "0", "0", "0", "3ff0000000000000", "0", "0", "0", "0", "3ff0000000000000"]
+    },
+    {
+      "key": "mixed_0_2_0",
+      "kind": "value",
+      "value": ["3fefffffffffffe0", "3ceffffffffffffe", "3e76a09e667f3bbd", "0", "3ceffffffffffffe", "3fefffffffffffe0", "be76a09e667f3bbd", "0", "be76a09e667f3bbd", "3e76a09e667f3bbd", "3fefffffffffffc0", "0", "0", "0", "0", "3ff0000000000000"]
+    },
+    {
+      "key": "coordinate_0_2_1",
+      "kind": "value",
+      "value": ["3fefffffffffffc0", "3e7fffffffffffeb", "0", "0", "be7fffffffffffeb", "3fefffffffffffc0", "0", "0", "0", "0", "3ff0000000000000", "0", "0", "0", "0", "3ff0000000000000"]
+    },
+    {
+      "key": "mixed_0_2_1",
+      "kind": "value",
+      "value": ["3fefffffffffffe0", "3ceffffffffffffe", "be76a09e667f3bbd", "0", "3ceffffffffffffe", "3fefffffffffffe0", "3e76a09e667f3bbd", "0", "3e76a09e667f3bbd", "be76a09e667f3bbd", "3fefffffffffffc0", "0", "0", "0", "0", "3ff0000000000000"]
+    },
+    {
+      "key": "coordinate_0_3_0",
+      "kind": "value",
+      "value": ["3fefffffffffffc0", "be7fffffffffffed", "0", "0", "3e7fffffffffffed", "3fefffffffffffc0", "0", "0", "0", "0", "3ff0000000000000", "0", "0", "0", "0", "3ff0000000000000"]
+    },
+    {
+      "key": "mixed_0_3_0",
+      "kind": "value",
+      "value": ["3fefffffffffffe0", "3ceffffffffffffe", "3e76a09e667f3bbf", "0", "3ceffffffffffffe", "3fefffffffffffe0", "be76a09e667f3bbf", "0", "be76a09e667f3bbf", "3e76a09e667f3bbf", "3fefffffffffffc0", "0", "0", "0", "0", "3ff0000000000000"]
+    },
+    {
+      "key": "coordinate_0_3_1",
+      "kind": "value",
+      "value": ["3fefffffffffffc0", "3e7fffffffffffed", "0", "0", "be7fffffffffffed", "3fefffffffffffc0", "0", "0", "0", "0", "3ff0000000000000", "0", "0", "0", "0", "3ff0000000000000"]
+    },
+    {
+      "key": "mixed_0_3_1",
+      "kind": "value",
+      "value": ["3fefffffffffffe0", "3ceffffffffffffe", "be76a09e667f3bbf", "0", "3ceffffffffffffe", "3fefffffffffffe0", "3e76a09e667f3bbf", "0", "3e76a09e667f3bbf", "be76a09e667f3bbf", "3fefffffffffffc0", "0", "0", "0", "0", "3ff0000000000000"]
+    },
+    {
+      "key": "coordinate_0_4_0",
+      "kind": "value",
+      "value": ["3fefffffffffffc0", "be7fffffdfffffeb", "0", "0", "3e7fffffdfffffeb", "3fefffffffffffc0", "0", "0", "0", "0", "3ff0000000000000", "0", "0", "0", "0", "3ff0000000000000"]
+    },
+    {
+      "key": "mixed_0_4_0",
+      "kind": "value",
+      "value": ["3fefffffffffffe0", "3ceffffffffffffe", "3e76a09e4fde9d57", "0", "3ceffffffffffffe", "3fefffffffffffe0", "be76a09e4fde9d57", "0", "be76a09e4fde9d57", "3e76a09e4fde9d57", "3fefffffffffffc0", "0", "0", "0", "0", "3ff0000000000000"]
+    },
+    {
+      "key": "coordinate_0_4_1",
+      "kind": "value",
+      "value": ["3fefffffffffffc0", "3e7fffffdfffffeb", "0", "0", "be7fffffdfffffeb", "3fefffffffffffc0", "0", "0", "0", "0", "3ff0000000000000", "0", "0", "0", "0", "3ff0000000000000"]
+    },
+    {
+      "key": "mixed_0_4_1",
+      "kind": "value",
+      "value": ["3fefffffffffffe0", "3ceffffffffffffe", "be76a09e4fde9d57", "0", "3ceffffffffffffe", "3fefffffffffffe0", "3e76a09e4fde9d57", "0", "3e76a09e4fde9d57", "be76a09e4fde9d57", "3fefffffffffffc0", "0", "0", "0", "0", "3ff0000000000000"]
+    },
+    {
+      "key": "coordinate_0_5_0",
+      "kind": "value",
+      "value": ["3fefffffffffffc0", "be8000001ffffff5", "0", "0", "3e8000001ffffff5", "3fefffffffffffc0", "0", "0", "0", "0", "3ff0000000000000", "0", "0", "0", "0", "3ff0000000000000"]
+    },
+    {
+      "key": "mixed_0_5_0",
+      "kind": "value",
+      "value": ["3fefffffffffffe0", "3ceffffffffffffe", "3e76a09e93c07889", "0", "3ceffffffffffffe", "3fefffffffffffe0", "be76a09e93c07889", "0", "be76a09e93c07889", "3e76a09e93c07889", "3fefffffffffffc0", "0", "0", "0", "0", "3ff0000000000000"]
+    },
+    {
+      "key": "coordinate_0_5_1",
+      "kind": "value",
+      "value": ["3fefffffffffffc0", "3e8000001ffffff5", "0", "0", "be8000001ffffff5", "3fefffffffffffc0", "0", "0", "0", "0", "3ff0000000000000", "0", "0", "0", "0", "3ff0000000000000"]
+    },
+    {
+      "key": "mixed_0_5_1",
+      "kind": "value",
+      "value": ["3fefffffffffffe0", "3ceffffffffffffe", "be76a09e93c07889", "0", "3ceffffffffffffe", "3fefffffffffffe0", "3e76a09e93c07889", "0", "3e76a09e93c07889", "be76a09e93c07889", "3fefffffffffffc0", "0", "0", "0", "0", "3ff0000000000000"]
+    },
+    {
+      "key": "coordinate_0_6_0",
+      "kind": "value",
+      "value": ["3fefffffffffffba", "be80c6f7a0b5ed81", "0", "0", "3e80c6f7a0b5ed81", "3fefffffffffffba", "0", "0", "0", "0", "3ff0000000000000", "0", "0", "0", "0", "3ff0000000000000"]
+    },
+    {
+      "key": "mixed_0_6_0",
+      "kind": "value",
+      "value": ["3fefffffffffffdd", "3cf17fffffffffff", "3e77ba004188697f", "0", "3cf17fffffffffff", "3fefffffffffffdd", "be77ba004188697f", "0", "be77ba004188697f", "3e77ba004188697f", "3fefffffffffffba", "0", "0", "0", "0", "3ff0000000000000"]
+    },
+    {
+      "key": "coordinate_0_6_1",
+      "kind": "value",
+      "value": ["3fefffffffffffba", "3e80c6f7a0b5ed81", "0", "0", "be80c6f7a0b5ed81", "3fefffffffffffba", "0", "0", "0", "0", "3ff0000000000000", "0", "0", "0", "0", "3ff0000000000000"]
+    },
+    {
+      "key": "mixed_0_6_1",
+      "kind": "value",
+      "value": ["3fefffffffffffdd", "3cf17fffffffffff", "be77ba004188697f", "0", "3cf17fffffffffff", "3fefffffffffffdd", "3e77ba004188697f", "0", "3e77ba004188697f", "be77ba004188697f", "3fefffffffffffba", "0", "0", "0", "0", "3ff0000000000000"]
+    },
+    {
+      "key": "coordinate_0_7_0",
+      "kind": "value",
+      "value": ["3fefffffffffff9b", "be8421f5f40d8361", "0", "0", "3e8421f5f40d8361", "3fefffffffffff9b", "0", "0", "0", "0", "3ff0000000000000", "0", "0", "0", "0", "3ff0000000000000"]
+    },
+    {
+      "key": "mixed_0_7_0",
+      "kind": "value",
+      "value": ["3fefffffffffffcd", "3cf93fffffffffff", "3e7c78cd1b707e8f", "0", "3cf93fffffffffff", "3fefffffffffffcd", "be7c78cd1b707e8f", "0", "be7c78cd1b707e8f", "3e7c78cd1b707e8f", "3fefffffffffff9b", "0", "0", "0", "0", "3ff0000000000000"]
+    },
+    {
+      "key": "coordinate_0_7_1",
+      "kind": "value",
+      "value": ["3fefffffffffff9b", "3e8421f5f40d8361", "0", "0", "be8421f5f40d8361", "3fefffffffffff9b", "0", "0", "0", "0", "3ff0000000000000", "0", "0", "0", "0", "3ff0000000000000"]
+    },
+    {
+      "key": "mixed_0_7_1",
+      "kind": "value",
+      "value": ["3fefffffffffffcd", "3cf93fffffffffff", "be7c78cd1b707e8f", "0", "3cf93fffffffffff", "3fefffffffffffcd", "3e7c78cd1b707e8f", "0", "3e7c78cd1b707e8f", "be7c78cd1b707e8f", "3fefffffffffff9b", "0", "0", "0", "0", "3ff0000000000000"]
+    },
+    {
+      "key": "coordinate_0_8_0",
+      "kind": "value",
+      "value": ["3fefffffffffff4c", "be8ad7f29abcaf16", "0", "0", "3e8ad7f29abcaf16", "3fefffffffffff4c", "0", "0", "0", "0", "3ff0000000000000", "0", "0", "0", "0", "3ff0000000000000"]
+    },
+    {
+      "key": "mixed_0_8_0",
+      "kind": "value",
+      "value": ["3fefffffffffffa6", "3d067fffffffffff", "3e82fb3367a05450", "0", "3d067fffffffffff", "3fefffffffffffa6", "be82fb3367a05450", "0", "be82fb3367a05450", "3e82fb3367a05450", "3fefffffffffff4c", "0", "0", "0", "0", "3ff0000000000000"]
+    },
+    {
+      "key": "coordinate_0_8_1",
+      "kind": "value",
+      "value": ["3fefffffffffff4c", "3e8ad7f29abcaf16", "0", "0", "be8ad7f29abcaf16", "3fefffffffffff4c", "0", "0", "0", "0", "3ff0000000000000", "0", "0", "0", "0", "3ff0000000000000"]
+    },
+    {
+      "key": "mixed_0_8_1",
+      "kind": "value",
+      "value": ["3fefffffffffffa6", "3d067fffffffffff", "be82fb3367a05450", "0", "3d067fffffffffff", "3fefffffffffffa6", "3e82fb3367a05450", "0", "3e82fb3367a05450", "be82fb3367a05450", "3fefffffffffff4c", "0", "0", "0", "0", "3ff0000000000000"]
+    },
+    {
+      "key": "coordinate_0_9_0",
+      "kind": "value",
+      "value": ["3feffffffffffe6b", "be9421f5f40d8321", "0", "0", "3e9421f5f40d8321", "3feffffffffffe6b", "0", "0", "0", "0", "3ff0000000000000", "0", "0", "0", "0", "3ff0000000000000"]
+    },
+    {
+      "key": "mixed_0_9_0",
+      "kind": "value",
+      "value": ["3fefffffffffff35", "3d194fffffffffff", "3e8c78cd1b707e34", "0", "3d194fffffffffff", "3fefffffffffff35", "be8c78cd1b707e34", "0", "be8c78cd1b707e34", "3e8c78cd1b707e34", "3feffffffffffe6b", "0", "0", "0", "0", "3ff0000000000000"]
+    },
+    {
+      "key": "coordinate_0_9_1",
+      "kind": "value",
+      "value": ["3feffffffffffe6b", "3e9421f5f40d8321", "0", "0", "be9421f5f40d8321", "3feffffffffffe6b", "0", "0", "0", "0", "3ff0000000000000", "0", "0", "0", "0", "3ff0000000000000"]
+    },
+    {
+      "key": "mixed_0_9_1",
+      "kind": "value",
+      "value": ["3fefffffffffff35", "3d194fffffffffff", "be8c78cd1b707e34", "0", "3d194fffffffffff", "3fefffffffffff35", "3e8c78cd1b707e34", "0", "3e8c78cd1b707e34", "be8c78cd1b707e34", "3feffffffffffe6b", "0", "0", "0", "0", "3ff0000000000000"]
+    },
+    {
+      "key": "coordinate_0_10_0",
+      "kind": "value",
+      "value": ["3feffffffffffb9a", "bea0c6f7a0b5ecc8", "0", "0", "3ea0c6f7a0b5ecc8", "3feffffffffffb9a", "0", "0", "0", "0", "3ff0000000000000", "0", "0", "0", "0", "3ff0000000000000"]
+    },
+    {
+      "key": "mixed_0_10_0",
+      "kind": "value",
+      "value": ["3feffffffffffdcd", "3d3197ffffffffff", "3e97ba0041886879", "0", "3d3197ffffffffff", "3feffffffffffdcd", "be97ba0041886879", "0", "be97ba0041886879", "3e97ba0041886879", "3feffffffffffb9a", "0", "0", "0", "0", "3ff0000000000000"]
+    },
+    {
+      "key": "coordinate_0_10_1",
+      "kind": "value",
+      "value": ["3feffffffffffb9a", "3ea0c6f7a0b5ecc8", "0", "0", "bea0c6f7a0b5ecc8", "3feffffffffffb9a", "0", "0", "0", "0", "3ff0000000000000", "0", "0", "0", "0", "3ff0000000000000"]
+    },
+    {
+      "key": "mixed_0_10_1",
+      "kind": "value",
+      "value": ["3feffffffffffdcd", "3d3197ffffffffff", "be97ba0041886879", "0", "3d3197ffffffffff", "3feffffffffffdcd", "3e97ba0041886879", "0", "3e97ba0041886879", "be97ba0041886879", "3feffffffffffb9a", "0", "0", "0", "0", "3ff0000000000000"]
+    },
+    {
+      "key": "coordinate_0_11_0",
+      "kind": "value",
+      "value": ["3feffffffffff61b", "bea92a737110e1bc", "0", "0", "3ea92a737110e1bc", "3feffffffffff61b", "0", "0", "0", "0", "3ff0000000000000", "0", "0", "0", "0", "3ff0000000000000"]
+    },
+    {
+      "key": "mixed_0_11_0",
+      "kind": "value",
+      "value": ["3feffffffffffb0d", "3d43c9ffffffffff", "3ea1cb8031264d57", "0", "3d43c9ffffffffff", "3feffffffffffb0d", "bea1cb8031264d57", "0", "bea1cb8031264d57", "3ea1cb8031264d57", "3feffffffffff61b", "0", "0", "0", "0", "3ff0000000000000"]
+    },
+    {
+      "key": "coordinate_0_11_1",
+      "kind": "value",
+      "value": ["3feffffffffff61b", "3ea92a737110e1bc", "0", "0", "bea92a737110e1bc", "3feffffffffff61b", "0", "0", "0", "0", "3ff0000000000000", "0", "0", "0", "0", "3ff0000000000000"]
+    },
+    {
+      "key": "mixed_0_11_1",
+      "kind": "value",
+      "value": ["3feffffffffffb0d", "3d43c9ffffffffff", "bea1cb8031264d57", "0", "3d43c9ffffffffff", "3feffffffffffb0d", "3ea1cb8031264d57", "0", "3ea1cb8031264d57", "bea1cb8031264d57", "3feffffffffff61b", "0", "0", "0", "0", "3ff0000000000000"]
+    },
+    {
+      "key": "coordinate_0_12_0",
+      "kind": "value",
+      "value": ["3fefffffffffee68", "beb0c6f7a0b5ea7a", "0", "0", "3eb0c6f7a0b5ea7a", "3fefffffffffee68", "0", "0", "0", "0", "3ff0000000000000", "0", "0", "0", "0", "3ff0000000000000"]
+    },
+    {
+      "key": "mixed_0_12_0",
+      "kind": "value",
+      "value": ["3feffffffffff734", "3d5197ffffffffff", "3ea7ba0041886537", "0", "3d5197ffffffffff", "3feffffffffff734", "bea7ba0041886537", "0", "bea7ba0041886537", "3ea7ba0041886537", "3fefffffffffee68", "0", "0", "0", "0", "3ff0000000000000"]
+    },
+    {
+      "key": "coordinate_0_12_1",
+      "kind": "value",
+      "value": ["3fefffffffffee68", "3eb0c6f7a0b5ea7a", "0", "0", "beb0c6f7a0b5ea7a", "3fefffffffffee68", "0", "0", "0", "0", "3ff0000000000000", "0", "0", "0", "0", "3ff0000000000000"]
+    },
+    {
+      "key": "mixed_0_12_1",
+      "kind": "value",
+      "value": ["3feffffffffff734", "3d5197ffffffffff", "bea7ba0041886537", "0", "3d5197ffffffffff", "3feffffffffff734", "3ea7ba0041886537", "0", "3ea7ba0041886537", "bea7ba0041886537", "3fefffffffffee68", "0", "0", "0", "0", "3ff0000000000000"]
+    },
+    {
+      "key": "coordinate_1_0_0",
+      "kind": "value",
+      "value": ["3e7ad7f29b46988c", "3fefffffffffffd3", "0", "0", "bfefffffffffffd3", "3e7ad7f29b46988c", "0", "0", "0", "0", "3ff0000000000000", "0", "0", "0", "0", "3ff0000000000000"]
+    },
+    {
+      "key": "mixed_1_0_0",
+      "kind": "value",
+      "value": ["3fe000001ad7f29a", "3fdfffffca501ac8", "bfe6a09e667f3bac", "0", "3fdfffffca501ac8", "3fe000001ad7f29a", "3fe6a09e667f3bac", "0", "3fe6a09e667f3bac", "bfe6a09e667f3bac", "3e7ad7f29b46988c", "0", "0", "0", "0", "3ff0000000000000"]
+    },
+    {
+      "key": "coordinate_1_0_1",
+      "kind": "value",
+      "value": ["0", "3ff0000000000000", "0", "0", "bff0000000000000", "0", "0", "0", "0", "0", "3ff0000000000000", "0", "0", "0", "0", "3ff0000000000000"]
+    },
+    {
+      "key": "mixed_1_0_1",
+      "kind": "value",
+      "value": ["3fdffffffffffffe", "3fdffffffffffffe", "bfe6a09e667f3bcc", "0", "3fdffffffffffffe", "3fdffffffffffffe", "3fe6a09e667f3bcc", "0", "3fe6a09e667f3bcc", "bfe6a09e667f3bcc", "0", "0", "0", "0", "0", "3ff0000000000000"]
+    },
+    {
+      "key": "coordinate_1_1_0",
+      "kind": "value",
+      "value": ["3e80000000234c42", "3fefffffffffffc0", "0", "0", "bfefffffffffffc0", "3e80000000234c42", "0", "0", "0", "0", "3ff0000000000000", "0", "0", "0", "0", "3ff0000000000000"]
+    },
+    {
+      "key": "mixed_1_1_0",
+      "kind": "value",
+      "value": ["3fe000001fffffff", "3fdfffffbffffffd", "bfe6a09e667f3b9f", "0", "3fdfffffbffffffd", "3fe000001fffffff", "3fe6a09e667f3b9f", "0", "3fe6a09e667f3b9f", "bfe6a09e667f3b9f", "3e80000000234c42", "0", "0", "0", "0", "3ff0000000000000"]
+    },
+    {
+      "key": "coordinate_1_1_1",
+      "kind": "value",
+      "value": ["be7fffffffb96752", "3fefffffffffffc0", "0", "0", "bfefffffffffffc0", "be7fffffffb96752", "0", "0", "0", "0", "3ff0000000000000", "0", "0", "0", "0", "3ff0000000000000"]
+    },
+    {
+      "key": "mixed_1_1_1",
+      "kind": "value",
+      "value": ["3fdfffffbfffffff", "3fe000001fffffff", "bfe6a09e667f3b9f", "0", "3fe000001fffffff", "3fdfffffbfffffff", "3fe6a09e667f3b9f", "0", "3fe6a09e667f3b9f", "bfe6a09e667f3b9f", "be7fffffffb96752", "0", "0", "0", "0", "3ff0000000000000"]
+    },
+    {
+      "key": "coordinate_1_2_0",
+      "kind": "value",
+      "value": ["3e80000000234c42", "3fefffffffffffc0", "0", "0", "bfefffffffffffc0", "3e80000000234c42", "0", "0", "0", "0", "3ff0000000000000", "0", "0", "0", "0", "3ff0000000000000"]
+    },
+    {
+      "key": "mixed_1_2_0",
+      "kind": "value",
+      "value": ["3fe000001fffffff", "3fdfffffbffffffd", "bfe6a09e667f3b9f", "0", "3fdfffffbffffffd", "3fe000001fffffff", "3fe6a09e667f3b9f", "0", "3fe6a09e667f3b9f", "bfe6a09e667f3b9f", "3e80000000234c42", "0", "0", "0", "0", "3ff0000000000000"]
+    },
+    {
+      "key": "coordinate_1_2_1",
+      "kind": "value",
+      "value": ["be7fffffffb96752", "3fefffffffffffc0", "0", "0", "bfefffffffffffc0", "be7fffffffb96752", "0", "0", "0", "0", "3ff0000000000000", "0", "0", "0", "0", "3ff0000000000000"]
+    },
+    {
+      "key": "mixed_1_2_1",
+      "kind": "value",
+      "value": ["3fdfffffbfffffff", "3fe000001fffffff", "bfe6a09e667f3b9f", "0", "3fe000001fffffff", "3fdfffffbfffffff", "3fe6a09e667f3b9f", "0", "3fe6a09e667f3b9f", "bfe6a09e667f3b9f", "be7fffffffb96752", "0", "0", "0", "0", "3ff0000000000000"]
+    },
+    {
+      "key": "coordinate_1_3_0",
+      "kind": "value",
+      "value": ["3e80000000234c42", "3fefffffffffffc0", "0", "0", "bfefffffffffffc0", "3e80000000234c42", "0", "0", "0", "0", "3ff0000000000000", "0", "0", "0", "0", "3ff0000000000000"]
+    },
+    {
+      "key": "mixed_1_3_0",
+      "kind": "value",
+      "value": ["3fe000001fffffff", "3fdfffffbffffffd", "bfe6a09e667f3b9f", "0", "3fdfffffbffffffd", "3fe000001fffffff", "3fe6a09e667f3b9f", "0", "3fe6a09e667f3b9f", "bfe6a09e667f3b9f", "3e80000000234c42", "0", "0", "0", "0", "3ff0000000000000"]
+    },
+    {
+      "key": "coordinate_1_3_1",
+      "kind": "value",
+      "value": ["be7fffffffb96752", "3fefffffffffffc0", "0", "0", "bfefffffffffffc0", "be7fffffffb96752", "0", "0", "0", "0", "3ff0000000000000", "0", "0", "0", "0", "3ff0000000000000"]
+    },
+    {
+      "key": "mixed_1_3_1",
+      "kind": "value",
+      "value": ["3fdfffffbfffffff", "3fe000001fffffff", "bfe6a09e667f3b9f", "0", "3fe000001fffffff", "3fdfffffbfffffff", "3fe6a09e667f3b9f", "0", "3fe6a09e667f3b9f", "bfe6a09e667f3b9f", "be7fffffffb96752", "0", "0", "0", "0", "3ff0000000000000"]
+    },
+    {
+      "key": "coordinate_1_4_0",
+      "kind": "value",
+      "value": ["3e7fffffe0469883", "3fefffffffffffc0", "0", "0", "bfefffffffffffc0", "3e7fffffe0469883", "0", "0", "0", "0", "3ff0000000000000", "0", "0", "0", "0", "3ff0000000000000"]
+    },
+    {
+      "key": "mixed_1_4_0",
+      "kind": "value",
+      "value": ["3fe000001fffffdf", "3fdfffffc000003e", "bfe6a09e667f3b9f", "0", "3fdfffffc000003e", "3fe000001fffffdf", "3fe6a09e667f3b9f", "0", "3fe6a09e667f3b9f", "bfe6a09e667f3b9f", "3e7fffffe0469883", "0", "0", "0", "0", "3ff0000000000000"]
+    },
+    {
+      "key": "coordinate_1_4_1",
+      "kind": "value",
+      "value": ["be7fffffdfb96752", "3fefffffffffffc0", "0", "0", "bfefffffffffffc0", "be7fffffdfb96752", "0", "0", "0", "0", "3ff0000000000000", "0", "0", "0", "0", "3ff0000000000000"]
+    },
+    {
+      "key": "mixed_1_4_1",
+      "kind": "value",
+      "value": ["3fdfffffc000003f", "3fe000001fffffdf", "bfe6a09e667f3b9f", "0", "3fe000001fffffdf", "3fdfffffc000003f", "3fe6a09e667f3b9f", "0", "3fe6a09e667f3b9f", "bfe6a09e667f3b9f", "be7fffffdfb96752", "0", "0", "0", "0", "3ff0000000000000"]
+    },
+    {
+      "key": "coordinate_1_5_0",
+      "kind": "value",
+      "value": ["3e80000020234c42", "3fefffffffffffc0", "0", "0", "bfefffffffffffc0", "3e80000020234c42", "0", "0", "0", "0", "3ff0000000000000", "0", "0", "0", "0", "3ff0000000000000"]
+    },
+    {
+      "key": "mixed_1_5_0",
+      "kind": "value",
+      "value": ["3fe000002000003f", "3fdfffffbfffff7e", "bfe6a09e667f3b9f", "0", "3fdfffffbfffff7e", "3fe000002000003f", "3fe6a09e667f3b9f", "0", "3fe6a09e667f3b9f", "bfe6a09e667f3b9f", "3e80000020234c42", "0", "0", "0", "0", "3ff0000000000000"]
+    },
+    {
+      "key": "coordinate_1_5_1",
+      "kind": "value",
+      "value": ["be8000001fdcb3a9", "3fefffffffffffc0", "0", "0", "bfefffffffffffc0", "be8000001fdcb3a9", "0", "0", "0", "0", "3ff0000000000000", "0", "0", "0", "0", "3ff0000000000000"]
+    },
+    {
+      "key": "mixed_1_5_1",
+      "kind": "value",
+      "value": ["3fdfffffbfffff7f", "3fe0000020000040", "bfe6a09e667f3b9f", "0", "3fe0000020000040", "3fdfffffbfffff7f", "3fe6a09e667f3b9f", "0", "3fe6a09e667f3b9f", "bfe6a09e667f3b9f", "be8000001fdcb3a9", "0", "0", "0", "0", "3ff0000000000000"]
+    },
+    {
+      "key": "coordinate_1_6_0",
+      "kind": "value",
+      "value": ["3e80c6f7a0a34c40", "3fefffffffffffba", "0", "0", "bfefffffffffffba", "3e80c6f7a0a34c40", "0", "0", "0", "0", "3ff0000000000000", "0", "0", "0", "0", "3ff0000000000000"]
+    },
+    {
+      "key": "mixed_1_6_0",
+      "kind": "value",
+      "value": ["3fe00000218def40", "3fdfffffbce4217c", "bfe6a09e667f3b9b", "0", "3fdfffffbce4217c", "3fe00000218def40", "3fe6a09e667f3b9b", "0", "3fe6a09e667f3b9b", "bfe6a09e667f3b9b", "3e80c6f7a0a34c40", "0", "0", "0", "0", "3ff0000000000000"]
+    },
+    {
+      "key": "coordinate_1_6_1",
+      "kind": "value",
+      "value": ["be80c6f7a05cb3a7", "3fefffffffffffba", "0", "0", "bfefffffffffffba", "be80c6f7a05cb3a7", "0", "0", "0", "0", "3ff0000000000000", "0", "0", "0", "0", "3ff0000000000000"]
+    },
+    {
+      "key": "mixed_1_6_1",
+      "kind": "value",
+      "value": ["3fdfffffbce4217d", "3fe00000218def40", "bfe6a09e667f3b9b", "0", "3fe00000218def40", "3fdfffffbce4217d", "3fe6a09e667f3b9b", "0", "3fe6a09e667f3b9b", "bfe6a09e667f3b9b", "be80c6f7a05cb3a7", "0", "0", "0", "0", "3ff0000000000000"]
+    },
+    {
+      "key": "coordinate_1_7_0",
+      "kind": "value",
+      "value": ["3e8421f5f4234c37", "3fefffffffffff9b", "0", "0", "bfefffffffffff9b", "3e8421f5f4234c37", "0", "0", "0", "0", "3ff0000000000000", "0", "0", "0", "0", "3ff0000000000000"]
+    },
+    {
+      "key": "mixed_1_7_0",
+      "kind": "value",
+      "value": ["3fe000002843ebe7", "3fdfffffaf78282e", "bfe6a09e667f3b85", "0", "3fdfffffaf78282e", "3fe000002843ebe7", "3fe6a09e667f3b85", "0", "3fe6a09e667f3b85", "bfe6a09e667f3b85", "3e8421f5f4234c37", "0", "0", "0", "0", "3ff0000000000000"]
+    },
+    {
+      "key": "coordinate_1_7_1",
+      "kind": "value",
+      "value": ["be8421f5f3dcb39e", "3fefffffffffff9b", "0", "0", "bfefffffffffff9b", "be8421f5f3dcb39e", "0", "0", "0", "0", "3ff0000000000000", "0", "0", "0", "0", "3ff0000000000000"]
+    },
+    {
+      "key": "mixed_1_7_1",
+      "kind": "value",
+      "value": ["3fdfffffaf78282f", "3fe000002843ebe7", "bfe6a09e667f3b85", "0", "3fe000002843ebe7", "3fdfffffaf78282f", "3fe6a09e667f3b85", "0", "3fe6a09e667f3b85", "bfe6a09e667f3b85", "be8421f5f3dcb39e", "0", "0", "0", "0", "3ff0000000000000"]
+    },
+    {
+      "key": "coordinate_1_8_0",
+      "kind": "value",
+      "value": ["3e8ad7f29aa34c1a", "3fefffffffffff4c", "0", "0", "bfefffffffffff4c", "3e8ad7f29aa34c1a", "0", "0", "0", "0", "3ff0000000000000", "0", "0", "0", "0", "3ff0000000000000"]
+    },
+    {
+      "key": "mixed_1_8_0",
+      "kind": "value",
+      "value": ["3fe0000035afe534", "3fdfffff94a03593", "bfe6a09e667f3b4d", "0", "3fdfffff94a03593", "3fe0000035afe534", "3fe6a09e667f3b4d", "0", "3fe6a09e667f3b4d", "bfe6a09e667f3b4d", "3e8ad7f29aa34c1a", "0", "0", "0", "0", "3ff0000000000000"]
+    },
+    {
+      "key": "coordinate_1_8_1",
+      "kind": "value",
+      "value": ["be8ad7f29a5cb381", "3fefffffffffff4c", "0", "0", "bfefffffffffff4c", "be8ad7f29a5cb381", "0", "0", "0", "0", "3ff0000000000000", "0", "0", "0", "0", "3ff0000000000000"]
+    },
+    {
+      "key": "mixed_1_8_1",
+      "kind": "value",
+      "value": ["3fdfffff94a03595", "3fe0000035afe534", "bfe6a09e667f3b4d", "0", "3fe0000035afe534", "3fdfffff94a03595", "3fe6a09e667f3b4d", "0", "3fe6a09e667f3b4d", "bfe6a09e667f3b4d", "be8ad7f29a5cb381", "0", "0", "0", "0", "3ff0000000000000"]
+    },
+    {
+      "key": "coordinate_1_9_0",
+      "kind": "value",
+      "value": ["3e9421f5f411a5d1", "3feffffffffffe6b", "0", "0", "bfeffffffffffe6b", "3e9421f5f411a5d1", "0", "0", "0", "0", "3ff0000000000000", "0", "0", "0", "0", "3ff0000000000000"]
+    },
+    {
+      "key": "mixed_1_9_0",
+      "kind": "value",
+      "value": ["3fe000005087d7cf", "3fdfffff5ef0505e", "bfe6a09e667f3aae", "0", "3fdfffff5ef0505e", "3fe000005087d7cf", "3fe6a09e667f3aae", "0", "3fe6a09e667f3aae", "bfe6a09e667f3aae", "3e9421f5f411a5d1", "0", "0", "0", "0", "3ff0000000000000"]
+    },
+    {
+      "key": "coordinate_1_9_1",
+      "kind": "value",
+      "value": ["be9421f5f3ee5985", "3feffffffffffe6b", "0", "0", "bfeffffffffffe6b", "be9421f5f3ee5985", "0", "0", "0", "0", "3ff0000000000000", "0", "0", "0", "0", "3ff0000000000000"]
+    },
+    {
+      "key": "mixed_1_9_1",
+      "kind": "value",
+      "value": ["3fdfffff5ef0505f", "3fe000005087d7cf", "bfe6a09e667f3aae", "0", "3fe000005087d7cf", "3fdfffff5ef0505f", "3fe6a09e667f3aae", "0", "3fe6a09e667f3aae", "bfe6a09e667f3aae", "be9421f5f3ee5985", "0", "0", "0", "0", "3ff0000000000000"]
+    },
+    {
+      "key": "coordinate_1_10_0",
+      "kind": "value",
+      "value": ["3ea0c6f7a0c8d24e", "3feffffffffffb9a", "0", "0", "bfeffffffffffb9a", "3ea0c6f7a0c8d24e", "0", "0", "0", "0", "3ff0000000000000", "0", "0", "0", "0", "3ff0000000000000"]
+    },
+    {
+      "key": "mixed_1_10_0",
+      "kind": "value",
+      "value": ["3fe000008637bd05", "3fdffffef39085f2", "bfe6a09e667f38b0", "0", "3fdffffef39085f2", "3fe000008637bd05", "3fe6a09e667f38b0", "0", "3fe6a09e667f38b0", "bfe6a09e667f38b0", "3ea0c6f7a0c8d24e", "0", "0", "0", "0", "3ff0000000000000"]
+    },
+    {
+      "key": "coordinate_1_10_1",
+      "kind": "value",
+      "value": ["bea0c6f7a0b72c28", "3feffffffffffb9a", "0", "0", "bfeffffffffffb9a", "bea0c6f7a0b72c28", "0", "0", "0", "0", "3ff0000000000000", "0", "0", "0", "0", "3ff0000000000000"]
+    },
+    {
+      "key": "mixed_1_10_1",
+      "kind": "value",
+      "value": ["3fdffffef39085f3", "3fe000008637bd05", "bfe6a09e667f38b0", "0", "3fe000008637bd05", "3fdffffef39085f3", "3fe6a09e667f38b0", "0", "3fe6a09e667f38b0", "bfe6a09e667f38b0", "bea0c6f7a0b72c28", "0", "0", "0", "0", "3ff0000000000000"]
+    },
+    {
+      "key": "coordinate_1_11_0",
+      "kind": "value",
+      "value": ["3ea92a737128d07b", "3feffffffffff61b", "0", "0", "bfeffffffffff61b", "3ea92a737128d07b", "0", "0", "0", "0", "3ff0000000000000", "0", "0", "0", "0", "3ff0000000000000"]
+    },
+    {
+      "key": "mixed_1_11_0",
+      "kind": "value",
+      "value": ["3fe00000c9539b88", "3fdffffe6d58c8eb", "bfe6a09e667f34cd", "0", "3fdffffe6d58c8eb", "3fe00000c9539b88", "3fe6a09e667f34cd", "0", "3fe6a09e667f34cd", "bfe6a09e667f34cd", "3ea92a737128d07b", "0", "0", "0", "0", "3ff0000000000000"]
+    },
+    {
+      "key": "coordinate_1_11_1",
+      "kind": "value",
+      "value": ["bea92a7371172a55", "3feffffffffff61b", "0", "0", "bfeffffffffff61b", "bea92a7371172a55", "0", "0", "0", "0", "3ff0000000000000", "0", "0", "0", "0", "3ff0000000000000"]
+    },
+    {
+      "key": "mixed_1_11_1",
+      "kind": "value",
+      "value": ["3fdffffe6d58c8ed", "3fe00000c9539b88", "bfe6a09e667f34cd", "0", "3fe00000c9539b88", "3fdffffe6d58c8ed", "3fe6a09e667f34cd", "0", "3fe6a09e667f34cd", "bfe6a09e667f34cd", "bea92a7371172a55", "0", "0", "0", "0", "3ff0000000000000"]
+    },
+    {
+      "key": "coordinate_1_12_0",
+      "kind": "value",
+      "value": ["3eb0c6f7a0b46676", "3fefffffffffee68", "0", "0", "bfefffffffffee68", "3eb0c6f7a0b46676", "0", "0", "0", "0", "3ff0000000000000", "0", "0", "0", "0", "3ff0000000000000"]
+    },
+    {
+      "key": "mixed_1_12_0",
+      "kind": "value",
+      "value": ["3fe000010c6f7a0a", "3fdffffde7210be7", "bfe6a09e667f2f5b", "0", "3fdffffde7210be7", "3fe000010c6f7a0a", "3fe6a09e667f2f5b", "0", "3fe6a09e667f2f5b", "bfe6a09e667f2f5b", "3eb0c6f7a0b46676", "0", "0", "0", "0", "3ff0000000000000"]
+    },
+    {
+      "key": "coordinate_1_12_1",
+      "kind": "value",
+      "value": ["beb0c6f7a0ab9363", "3fefffffffffee68", "0", "0", "bfefffffffffee68", "beb0c6f7a0ab9363", "0", "0", "0", "0", "3ff0000000000000", "0", "0", "0", "0", "3ff0000000000000"]
+    },
+    {
+      "key": "mixed_1_12_1",
+      "kind": "value",
+      "value": ["3fdffffde7210be9", "3fe000010c6f7a0a", "bfe6a09e667f2f5b", "0", "3fe000010c6f7a0a", "3fdffffde7210be9", "3fe6a09e667f2f5b", "0", "3fe6a09e667f2f5b", "bfe6a09e667f2f5b", "beb0c6f7a0ab9363", "0", "0", "0", "0", "3ff0000000000000"]
+    },
+    {
+      "key": "coordinate_2_0_0",
+      "kind": "value",
+      "value": ["bff0000000000000", "0", "0", "0", "8000000000000000", "bff0000000000000", "0", "0", "0", "0", "3ff0000000000000", "0", "0", "0", "0", "3ff0000000000000"]
+    },
+    {
+      "key": "mixed_2_0_0",
+      "kind": "value",
+      "value": ["bcb0000000000000", "3feffffffffffffe", "0", "0", "3feffffffffffffe", "bcb0000000000000", "0", "0", "0", "0", "bff0000000000000", "0", "0", "0", "0", "3ff0000000000000"]
+    },
+    {
+      "key": "coordinate_2_0_1",
+      "kind": "value",
+      "value": ["bff0000000000000", "0", "0", "0", "8000000000000000", "bff0000000000000", "0", "0", "0", "0", "3ff0000000000000", "0", "0", "0", "0", "3ff0000000000000"]
+    },
+    {
+      "key": "mixed_2_0_1",
+      "kind": "value",
+      "value": ["bcb0000000000000", "3feffffffffffffe", "0", "0", "3feffffffffffffe", "bcb0000000000000", "0", "0", "0", "0", "bff0000000000000", "0", "0", "0", "0", "3ff0000000000000"]
+    },
+    {
+      "key": "coordinate_2_1_0",
+      "kind": "value",
+      "value": ["bfefffffffffffc0", "3e8000000046988e", "0", "0", "be8000000046988e", "bfefffffffffffc0", "0", "0", "0", "0", "3ff0000000000000", "0", "0", "0", "0", "3ff0000000000000"]
+    },
+    {
+      "key": "mixed_2_1_0",
+      "kind": "value",
+      "value": ["3cee000000000002", "3fefffffffffffde", "be76a09e66e31240", "0", "3fefffffffffffde", "3cee000000000002", "3e76a09e66e31240", "0", "3e76a09e66e31240", "be76a09e66e31240", "bfefffffffffffc0", "0", "0", "0", "0", "3ff0000000000000"]
+    },
+    {
+      "key": "coordinate_2_1_1",
+      "kind": "value",
+      "value": ["bfefffffffffffc0", "be7fffffff72ceb9", "0", "0", "3e7fffffff72ceb9", "bfefffffffffffc0", "0", "0", "0", "0", "3ff0000000000000", "0", "0", "0", "0", "3ff0000000000000"]
+    },
+    {
+      "key": "mixed_2_1_1",
+      "kind": "value",
+      "value": ["3cee000000000002", "3fefffffffffffde", "3e76a09e661b653a", "0", "3fefffffffffffde", "3cee000000000002", "be76a09e661b653a", "0", "be76a09e661b653a", "3e76a09e661b653a", "bfefffffffffffc0", "0", "0", "0", "0", "3ff0000000000000"]
+    },
+    {
+      "key": "coordinate_2_2_0",
+      "kind": "value",
+      "value": ["bfefffffffffffc0", "3e8000000046988e", "0", "0", "be8000000046988e", "bfefffffffffffc0", "0", "0", "0", "0", "3ff0000000000000", "0", "0", "0", "0", "3ff0000000000000"]
+    },
+    {
+      "key": "mixed_2_2_0",
+      "kind": "value",
+      "value": ["3cee000000000002", "3fefffffffffffde", "be76a09e66e31240", "0", "3fefffffffffffde", "3cee000000000002", "3e76a09e66e31240", "0", "3e76a09e66e31240", "be76a09e66e31240", "bfefffffffffffc0", "0", "0", "0", "0", "3ff0000000000000"]
+    },
+    {
+      "key": "coordinate_2_2_1",
+      "kind": "value",
+      "value": ["bfefffffffffffc0", "be7fffffff72ceb9", "0", "0", "3e7fffffff72ceb9", "bfefffffffffffc0", "0", "0", "0", "0", "3ff0000000000000", "0", "0", "0", "0", "3ff0000000000000"]
+    },
+    {
+      "key": "mixed_2_2_1",
+      "kind": "value",
+      "value": ["3cee000000000002", "3fefffffffffffde", "3e76a09e661b653a", "0", "3fefffffffffffde", "3cee000000000002", "be76a09e661b653a", "0", "be76a09e661b653a", "3e76a09e661b653a", "bfefffffffffffc0", "0", "0", "0", "0", "3ff0000000000000"]
+    },
+    {
+      "key": "coordinate_2_3_0",
+      "kind": "value",
+      "value": ["bfefffffffffffc0", "3e8000000046988e", "0", "0", "be8000000046988e", "bfefffffffffffc0", "0", "0", "0", "0", "3ff0000000000000", "0", "0", "0", "0", "3ff0000000000000"]
+    },
+    {
+      "key": "mixed_2_3_0",
+      "kind": "value",
+      "value": ["3cee000000000002", "3fefffffffffffde", "be76a09e66e31240", "0", "3fefffffffffffde", "3cee000000000002", "3e76a09e66e31240", "0", "3e76a09e66e31240", "be76a09e66e31240", "bfefffffffffffc0", "0", "0", "0", "0", "3ff0000000000000"]
+    },
+    {
+      "key": "coordinate_2_3_1",
+      "kind": "value",
+      "value": ["bfefffffffffffc0", "be7fffffff72ceb9", "0", "0", "3e7fffffff72ceb9", "bfefffffffffffc0", "0", "0", "0", "0", "3ff0000000000000", "0", "0", "0", "0", "3ff0000000000000"]
+    },
+    {
+      "key": "mixed_2_3_1",
+      "kind": "value",
+      "value": ["3cee000000000002", "3fefffffffffffde", "3e76a09e661b653a", "0", "3fefffffffffffde", "3cee000000000002", "be76a09e661b653a", "0", "be76a09e661b653a", "3e76a09e661b653a", "bfefffffffffffc0", "0", "0", "0", "0", "3ff0000000000000"]
+    },
+    {
+      "key": "coordinate_2_4_0",
+      "kind": "value",
+      "value": ["bfefffffffffffc0", "3e7fffffe08d311c", "0", "0", "be7fffffe08d311c", "bfefffffffffffc0", "0", "0", "0", "0", "3ff0000000000000", "0", "0", "0", "0", "3ff0000000000000"]
+    },
+    {
+      "key": "mixed_2_4_0",
+      "kind": "value",
+      "value": ["3cee000000000002", "3fefffffffffffde", "be76a09e504273d9", "0", "3fefffffffffffde", "3cee000000000002", "3e76a09e504273d9", "0", "3e76a09e504273d9", "be76a09e504273d9", "bfefffffffffffc0", "0", "0", "0", "0", "3ff0000000000000"]
+    },
+    {
+      "key": "coordinate_2_4_1",
+      "kind": "value",
+      "value": ["bfefffffffffffc0", "be7fffffdf72ceb9", "0", "0", "3e7fffffdf72ceb9", "bfefffffffffffc0", "0", "0", "0", "0", "3ff0000000000000", "0", "0", "0", "0", "3ff0000000000000"]
+    },
+    {
+      "key": "mixed_2_4_1",
+      "kind": "value",
+      "value": ["3cee000000000002", "3fefffffffffffde", "3e76a09e4f7ac6d3", "0", "3fefffffffffffde", "3cee000000000002", "be76a09e4f7ac6d3", "0", "be76a09e4f7ac6d3", "3e76a09e4f7ac6d3", "bfefffffffffffc0", "0", "0", "0", "0", "3ff0000000000000"]
+    },
+    {
+      "key": "coordinate_2_5_0",
+      "kind": "value",
+      "value": ["bfefffffffffffc0", "3e8000002046988e", "0", "0", "be8000002046988e", "bfefffffffffffc0", "0", "0", "0", "0", "3ff0000000000000", "0", "0", "0", "0", "3ff0000000000000"]
+    },
+    {
+      "key": "mixed_2_5_0",
+      "kind": "value",
+      "value": ["3cee000000000002", "3fefffffffffffde", "be76a09e94244f0d", "0", "3fefffffffffffde", "3cee000000000002", "3e76a09e94244f0d", "0", "3e76a09e94244f0d", "be76a09e94244f0d", "bfefffffffffffc0", "0", "0", "0", "0", "3ff0000000000000"]
+    },
+    {
+      "key": "coordinate_2_5_1",
+      "kind": "value",
+      "value": ["bfefffffffffffc0", "be8000001fb9675d", "0", "0", "3e8000001fb9675d", "bfefffffffffffc0", "0", "0", "0", "0", "3ff0000000000000", "0", "0", "0", "0", "3ff0000000000000"]
+    },
+    {
+      "key": "mixed_2_5_1",
+      "kind": "value",
+      "value": ["3cee000000000002", "3fefffffffffffde", "3e76a09e935ca208", "0", "3fefffffffffffde", "3cee000000000002", "be76a09e935ca208", "0", "be76a09e935ca208", "3e76a09e935ca208", "bfefffffffffffc0", "0", "0", "0", "0", "3ff0000000000000"]
+    },
+    {
+      "key": "coordinate_2_6_0",
+      "kind": "value",
+      "value": ["bfefffffffffffba", "3e80c6f7a146988d", "0", "0", "be80c6f7a146988d", "bfefffffffffffba", "0", "0", "0", "0", "3ff0000000000000", "0", "0", "0", "0", "3ff0000000000000"]
+    },
+    {
+      "key": "mixed_2_6_0",
+      "kind": "value",
+      "value": ["3cf0800000000001", "3fefffffffffffdb", "be77ba00425500f6", "0", "3fefffffffffffdb", "3cf0800000000001", "3e77ba00425500f6", "0", "3e77ba00425500f6", "be77ba00425500f6", "bfefffffffffffba", "0", "0", "0", "0", "3ff0000000000000"]
+    },
+    {
+      "key": "coordinate_2_6_1",
+      "kind": "value",
+      "value": ["bfefffffffffffba", "be80c6f7a0b9675b", "0", "0", "3e80c6f7a0b9675b", "bfefffffffffffba", "0", "0", "0", "0", "3ff0000000000000", "0", "0", "0", "0", "3ff0000000000000"]
+    },
+    {
+      "key": "mixed_2_6_1",
+      "kind": "value",
+      "value": ["3cf0800000000001", "3fefffffffffffdb", "3e77ba00418d53ef", "0", "3fefffffffffffdb", "3cf0800000000001", "be77ba00418d53ef", "0", "be77ba00418d53ef", "3e77ba00418d53ef", "bfefffffffffffba", "0", "0", "0", "0", "3ff0000000000000"]
+    },
+    {
+      "key": "coordinate_2_7_0",
+      "kind": "value",
+      "value": ["bfefffffffffff9b", "3e8421f5f4469884", "0", "0", "be8421f5f4469884", "bfefffffffffff9b", "0", "0", "0", "0", "3ff0000000000000", "0", "0", "0", "0", "3ff0000000000000"]
+    },
+    {
+      "key": "mixed_2_7_0",
+      "kind": "value",
+      "value": ["3cf8400000000002", "3fefffffffffffcd", "be7c78cd1bc138a7", "0", "3fefffffffffffcd", "3cf8400000000002", "3e7c78cd1bc138a7", "0", "3e7c78cd1bc138a7", "be7c78cd1bc138a7", "bfefffffffffff9b", "0", "0", "0", "0", "3ff0000000000000"]
+    },
+    {
+      "key": "coordinate_2_7_1",
+      "kind": "value",
+      "value": ["bfefffffffffff9b", "be8421f5f3b96752", "0", "0", "3e8421f5f3b96752", "bfefffffffffff9b", "0", "0", "0", "0", "3ff0000000000000", "0", "0", "0", "0", "3ff0000000000000"]
+    },
+    {
+      "key": "mixed_2_7_1",
+      "kind": "value",
+      "value": ["3cf8400000000002", "3fefffffffffffcd", "3e7c78cd1af98ba1", "0", "3fefffffffffffcd", "3cf8400000000002", "be7c78cd1af98ba1", "0", "be7c78cd1af98ba1", "3e7c78cd1af98ba1", "bfefffffffffff9b", "0", "0", "0", "0", "3ff0000000000000"]
+    },
+    {
+      "key": "coordinate_2_8_0",
+      "kind": "value",
+      "value": ["bfefffffffffff4c", "3e8ad7f29b469866", "0", "0", "be8ad7f29b469866", "bfefffffffffff4c", "0", "0", "0", "0", "3ff0000000000000", "0", "0", "0", "0", "3ff0000000000000"]
+    },
+    {
+      "key": "mixed_2_8_0",
+      "kind": "value",
+      "value": ["3d06000000000001", "3fefffffffffffa4", "be82fb336801d8f0", "0", "3fefffffffffffa4", "3d06000000000001", "3e82fb336801d8f0", "0", "3e82fb336801d8f0", "be82fb336801d8f0", "bfefffffffffff4c", "0", "0", "0", "0", "3ff0000000000000"]
+    },
+    {
+      "key": "coordinate_2_8_1",
+      "kind": "value",
+      "value": ["bfefffffffffff4c", "be8ad7f29ab96735", "0", "0", "3e8ad7f29ab96735", "bfefffffffffff4c", "0", "0", "0", "0", "3ff0000000000000", "0", "0", "0", "0", "3ff0000000000000"]
+    },
+    {
+      "key": "mixed_2_8_1",
+      "kind": "value",
+      "value": ["3d06000000000001", "3fefffffffffffa4", "3e82fb33679e026d", "0", "3fefffffffffffa4", "3d06000000000001", "be82fb33679e026d", "0", "be82fb33679e026d", "3e82fb33679e026d", "bfefffffffffff4c", "0", "0", "0", "0", "3ff0000000000000"]
+    },
+    {
+      "key": "coordinate_2_9_0",
+      "kind": "value",
+      "value": ["bfeffffffffffe6b", "3e9421f5f4234bf7", "0", "0", "be9421f5f4234bf7", "bfeffffffffffe6b", "0", "0", "0", "0", "3ff0000000000000", "0", "0", "0", "0", "3ff0000000000000"]
+    },
+    {
+      "key": "mixed_2_9_0",
+      "kind": "value",
+      "value": ["3d19100000000002", "3fefffffffffff34", "be8c78cd1b8f4d0a", "0", "3fefffffffffff34", "3d19100000000002", "3e8c78cd1b8f4d0a", "0", "3e8c78cd1b8f4d0a", "be8c78cd1b8f4d0a", "bfeffffffffffe6b", "0", "0", "0", "0", "3ff0000000000000"]
+    },
+    {
+      "key": "coordinate_2_9_1",
+      "kind": "value",
+      "value": ["bfeffffffffffe6b", "be9421f5f3dcb35f", "0", "0", "3e9421f5f3dcb35f", "bfeffffffffffe6b", "0", "0", "0", "0", "3ff0000000000000", "0", "0", "0", "0", "3ff0000000000000"]
+    },
+    {
+      "key": "mixed_2_9_1",
+      "kind": "value",
+      "value": ["3d19100000000002", "3fefffffffffff34", "3e8c78cd1b2b7689", "0", "3fefffffffffff34", "3d19100000000002", "be8c78cd1b2b7689", "0", "be8c78cd1b2b7689", "3e8c78cd1b2b7689", "bfeffffffffffe6b", "0", "0", "0", "0", "3ff0000000000000"]
+    },
+    {
+      "key": "coordinate_2_10_0",
+      "kind": "value",
+      "value": ["bfeffffffffffb9a", "3ea0c6f7a0d1a561", "0", "0", "bea0c6f7a0d1a561", "bfeffffffffffb9a", "0", "0", "0", "0", "3ff0000000000000", "0", "0", "0", "0", "3ff0000000000000"]
+    },
+    {
+      "key": "mixed_2_10_0",
+      "kind": "value",
+      "value": ["3d31880000000001", "3feffffffffffdcc", "be97ba0041af9c94", "0", "3feffffffffffdcc", "3d31880000000001", "3e97ba0041af9c94", "0", "3e97ba0041af9c94", "be97ba0041af9c94", "bfeffffffffffb9a", "0", "0", "0", "0", "3ff0000000000000"]
+    },
+    {
+      "key": "coordinate_2_10_1",
+      "kind": "value",
+      "value": ["bfeffffffffffb9a", "bea0c6f7a0ae5915", "0", "0", "3ea0c6f7a0ae5915", "bfeffffffffffb9a", "0", "0", "0", "0", "3ff0000000000000", "0", "0", "0", "0", "3ff0000000000000"]
+    },
+    {
+      "key": "mixed_2_10_1",
+      "kind": "value",
+      "value": ["3d31880000000001", "3feffffffffffdcc", "3e97ba00417db153", "0", "3feffffffffffdcc", "3d31880000000001", "be97ba00417db153", "0", "be97ba00417db153", "3e97ba00417db153", "bfeffffffffffb9a", "0", "0", "0", "0", "3ff0000000000000"]
+    },
+    {
+      "key": "coordinate_2_11_0",
+      "kind": "value",
+      "value": ["bfeffffffffff61b", "3ea92a737111a38e", "0", "0", "bea92a737111a38e", "bfeffffffffff61b", "0", "0", "0", "0", "3ff0000000000000", "0", "0", "0", "0", "3ff0000000000000"]
+    },
+    {
+      "key": "mixed_2_11_0",
+      "kind": "value",
+      "value": ["3d43c20000000001", "3feffffffffffb0d", "bea1cb803126d664", "0", "3feffffffffffb0d", "3d43c20000000001", "3ea1cb803126d664", "0", "3ea1cb803126d664", "bea1cb803126d664", "bfeffffffffff61b", "0", "0", "0", "0", "3ff0000000000000"]
+    },
+    {
+      "key": "coordinate_2_11_1",
+      "kind": "value",
+      "value": ["bfeffffffffff61b", "bea92a7370ee5742", "0", "0", "3ea92a7370ee5742", "bfeffffffffff61b", "0", "0", "0", "0", "3ff0000000000000", "0", "0", "0", "0", "3ff0000000000000"]
+    },
+    {
+      "key": "mixed_2_11_1",
+      "kind": "value",
+      "value": ["3d43c20000000001", "3feffffffffffb0d", "3ea1cb80310de0c3", "0", "3feffffffffffb0d", "3d43c20000000001", "bea1cb80310de0c3", "0", "bea1cb80310de0c3", "3ea1cb80310de0c3", "bfeffffffffff61b", "0", "0", "0", "0", "3ff0000000000000"]
+    },
+    {
+      "key": "coordinate_2_12_0",
+      "kind": "value",
+      "value": ["bfefffffffffee68", "3eb0c6f7a0c8d000", "0", "0", "beb0c6f7a0c8d000", "bfefffffffffee68", "0", "0", "0", "0", "3ff0000000000000", "0", "0", "0", "0", "3ff0000000000000"]
+    },
+    {
+      "key": "mixed_2_12_0",
+      "kind": "value",
+      "value": ["3d51940000000001", "3feffffffffff733", "bea7ba0041a31e81", "0", "3feffffffffff733", "3d51940000000001", "3ea7ba0041a31e81", "0", "3ea7ba0041a31e81", "bea7ba0041a31e81", "bfefffffffffee68", "0", "0", "0", "0", "3ff0000000000000"]
+    },
+    {
+      "key": "coordinate_2_12_1",
+      "kind": "value",
+      "value": ["bfefffffffffee68", "beb0c6f7a0b729da", "0", "0", "3eb0c6f7a0b729da", "bfefffffffffee68", "0", "0", "0", "0", "3ff0000000000000", "0", "0", "0", "0", "3ff0000000000000"]
+    },
+    {
+      "key": "mixed_2_12_1",
+      "kind": "value",
+      "value": ["3d51940000000001", "3feffffffffff733", "3ea7ba00418a28e1", "0", "3feffffffffff733", "3d51940000000001", "bea7ba00418a28e1", "0", "bea7ba00418a28e1", "3ea7ba00418a28e1", "bfefffffffffee68", "0", "0", "0", "0", "3ff0000000000000"]
+    },
+    {
+      "key": "neighbor_0_0_0",
+      "kind": "value",
+      "value": ["3e80000000a34c42", "3fefffffffffffc0", "0", "0", "bfefffffffffffc0", "3e80000000a34c42", "0", "0", "0", "0", "3ff0000000000000", "0", "0", "0", "0", "3ff0000000000000"]
+    },
+    {
+      "key": "mixedNeighbor_0_0_0",
+      "kind": "value",
+      "value": ["3fe0000020000000", "3fdfffffbffffffc", "bfe6a09e667f3b9f", "0", "3fdfffffbffffffc", "3fe0000020000000", "3fe6a09e667f3b9f", "0", "3fe6a09e667f3b9f", "bfe6a09e667f3b9f", "3e80000000a34c42", "0", "0", "0", "0", "3ff0000000000000"]
+    },
+    {
+      "key": "neighbor_0_0_1",
+      "kind": "value",
+      "value": ["3e80000000234c42", "3fefffffffffffc0", "0", "0", "bfefffffffffffc0", "3e80000000234c42", "0", "0", "0", "0", "3ff0000000000000", "0", "0", "0", "0", "3ff0000000000000"]
+    },
+    {
+      "key": "mixedNeighbor_0_0_1",
+      "kind": "value",
+      "value": ["3fe000001fffffff", "3fdfffffbffffffd", "bfe6a09e667f3b9f", "0", "3fdfffffbffffffd", "3fe000001fffffff", "3fe6a09e667f3b9f", "0", "3fe6a09e667f3b9f", "bfe6a09e667f3b9f", "3e80000000234c42", "0", "0", "0", "0", "3ff0000000000000"]
+    },
+    {
+      "key": "neighbor_0_0_2",
+      "kind": "value",
+      "value": ["3e7fffffff469883", "3fefffffffffffc0", "0", "0", "bfefffffffffffc0", "3e7fffffff469883", "0", "0", "0", "0", "3ff0000000000000", "0", "0", "0", "0", "3ff0000000000000"]
+    },
+    {
+      "key": "mixedNeighbor_0_0_2",
+      "kind": "value",
+      "value": ["3fe000001ffffffe", "3fdfffffc0000000", "bfe6a09e667f3b9f", "0", "3fdfffffc0000000", "3fe000001ffffffe", "3fe6a09e667f3b9f", "0", "3fe6a09e667f3b9f", "bfe6a09e667f3b9f", "3e7fffffff469883", "0", "0", "0", "0", "3ff0000000000000"]
+    },
+    {
+      "key": "neighbor_0_1_0",
+      "kind": "value",
+      "value": ["be7ffffffeb96752", "3fefffffffffffc0", "0", "0", "bfefffffffffffc0", "be7ffffffeb96752", "0", "0", "0", "0", "3ff0000000000000", "0", "0", "0", "0", "3ff0000000000000"]
+    },
+    {
+      "key": "mixedNeighbor_0_1_0",
+      "kind": "value",
+      "value": ["3fdfffffc0000001", "3fe000001ffffffe", "bfe6a09e667f3b9f", "0", "3fe000001ffffffe", "3fdfffffc0000001", "3fe6a09e667f3b9f", "0", "3fe6a09e667f3b9f", "bfe6a09e667f3b9f", "be7ffffffeb96752", "0", "0", "0", "0", "3ff0000000000000"]
+    },
+    {
+      "key": "neighbor_0_1_1",
+      "kind": "value",
+      "value": ["be7fffffffb96752", "3fefffffffffffc0", "0", "0", "bfefffffffffffc0", "be7fffffffb96752", "0", "0", "0", "0", "3ff0000000000000", "0", "0", "0", "0", "3ff0000000000000"]
+    },
+    {
+      "key": "mixedNeighbor_0_1_1",
+      "kind": "value",
+      "value": ["3fdfffffbfffffff", "3fe000001fffffff", "bfe6a09e667f3b9f", "0", "3fe000001fffffff", "3fdfffffbfffffff", "3fe6a09e667f3b9f", "0", "3fe6a09e667f3b9f", "bfe6a09e667f3b9f", "be7fffffffb96752", "0", "0", "0", "0", "3ff0000000000000"]
+    },
+    {
+      "key": "neighbor_0_1_2",
+      "kind": "value",
+      "value": ["be800000005cb3a9", "3fefffffffffffc0", "0", "0", "bfefffffffffffc0", "be800000005cb3a9", "0", "0", "0", "0", "3ff0000000000000", "0", "0", "0", "0", "3ff0000000000000"]
+    },
+    {
+      "key": "mixedNeighbor_0_1_2",
+      "kind": "value",
+      "value": ["3fdfffffbffffffd", "3fe0000020000000", "bfe6a09e667f3b9f", "0", "3fe0000020000000", "3fdfffffbffffffd", "3fe6a09e667f3b9f", "0", "3fe6a09e667f3b9f", "bfe6a09e667f3b9f", "be800000005cb3a9", "0", "0", "0", "0", "3ff0000000000000"]
+    },
+    {
+      "key": "neighbor_1_0_0",
+      "kind": "value",
+      "value": ["bfefffffffffffc0", "3e8000000146988e", "0", "0", "be8000000146988e", "bfefffffffffffc0", "0", "0", "0", "0", "3ff0000000000000", "0", "0", "0", "0", "3ff0000000000000"]
+    },
+    {
+      "key": "mixedNeighbor_1_0_0",
+      "kind": "value",
+      "value": ["3cee000000000002", "3fefffffffffffde", "be76a09e684d1c26", "0", "3fefffffffffffde", "3cee000000000002", "3e76a09e684d1c26", "0", "3e76a09e684d1c26", "be76a09e684d1c26", "bfefffffffffffc0", "0", "0", "0", "0", "3ff0000000000000"]
+    },
+    {
+      "key": "neighbor_1_0_1",
+      "kind": "value",
+      "value": ["bfefffffffffffc0", "3e8000000046988e", "0", "0", "be8000000046988e", "bfefffffffffffc0", "0", "0", "0", "0", "3ff0000000000000", "0", "0", "0", "0", "3ff0000000000000"]
+    },
+    {
+      "key": "mixedNeighbor_1_0_1",
+      "kind": "value",
+      "value": ["3cee000000000002", "3fefffffffffffde", "be76a09e66e31240", "0", "3fefffffffffffde", "3cee000000000002", "3e76a09e66e31240", "0", "3e76a09e66e31240", "be76a09e66e31240", "bfefffffffffffc0", "0", "0", "0", "0", "3ff0000000000000"]
+    },
+    {
+      "key": "neighbor_1_0_2",
+      "kind": "value",
+      "value": ["bfefffffffffffc0", "3e7ffffffe8d311c", "0", "0", "be7ffffffe8d311c", "bfefffffffffffc0", "0", "0", "0", "0", "3ff0000000000000", "0", "0", "0", "0", "3ff0000000000000"]
+    },
+    {
+      "key": "mixedNeighbor_1_0_2",
+      "kind": "value",
+      "value": ["3cee000000000002", "3fefffffffffffde", "be76a09e65790859", "0", "3fefffffffffffde", "3cee000000000002", "3e76a09e65790859", "0", "3e76a09e65790859", "be76a09e65790859", "bfefffffffffffc0", "0", "0", "0", "0", "3ff0000000000000"]
+    },
+    {
+      "key": "neighbor_1_1_0",
+      "kind": "value",
+      "value": ["bfefffffffffffc0", "be7ffffffd72ceb9", "0", "0", "3e7ffffffd72ceb9", "bfefffffffffffc0", "0", "0", "0", "0", "3ff0000000000000", "0", "0", "0", "0", "3ff0000000000000"]
+    },
+    {
+      "key": "mixedNeighbor_1_1_0",
+      "kind": "value",
+      "value": ["3cee000000000002", "3fefffffffffffde", "3e76a09e64b15b53", "0", "3fefffffffffffde", "3cee000000000002", "be76a09e64b15b53", "0", "be76a09e64b15b53", "3e76a09e64b15b53", "bfefffffffffffc0", "0", "0", "0", "0", "3ff0000000000000"]
+    },
+    {
+      "key": "neighbor_1_1_1",
+      "kind": "value",
+      "value": ["bfefffffffffffc0", "be7fffffff72ceb9", "0", "0", "3e7fffffff72ceb9", "bfefffffffffffc0", "0", "0", "0", "0", "3ff0000000000000", "0", "0", "0", "0", "3ff0000000000000"]
+    },
+    {
+      "key": "mixedNeighbor_1_1_1",
+      "kind": "value",
+      "value": ["3cee000000000002", "3fefffffffffffde", "3e76a09e661b653a", "0", "3fefffffffffffde", "3cee000000000002", "be76a09e661b653a", "0", "be76a09e661b653a", "3e76a09e661b653a", "bfefffffffffffc0", "0", "0", "0", "0", "3ff0000000000000"]
+    },
+    {
+      "key": "neighbor_1_1_2",
+      "kind": "value",
+      "value": ["bfefffffffffffc0", "be80000000b9675d", "0", "0", "3e80000000b9675d", "bfefffffffffffc0", "0", "0", "0", "0", "3ff0000000000000", "0", "0", "0", "0", "3ff0000000000000"]
+    },
+    {
+      "key": "mixedNeighbor_1_1_2",
+      "kind": "value",
+      "value": ["3cee000000000002", "3fefffffffffffde", "3e76a09e67856f21", "0", "3fefffffffffffde", "3cee000000000002", "be76a09e67856f21", "0", "be76a09e67856f21", "3e76a09e67856f21", "bfefffffffffffc0", "0", "0", "0", "0", "3ff0000000000000"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0fe270a2ab1708087a67906c530b78b7893bc1392c3487e4d6343cda1c758b55"
+}
