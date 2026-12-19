@@ -77,7 +77,8 @@ Compares a file with the pins and then with the tally, and writes nothing. The A
 file must list exactly the pinned apps and their commits. Where no pinned app has anything at
 `apps/<name>/src` (the root worktree, where the clones are not kept) only that is compared, and
 the output says that the counts were not compared. Where some clones are present and others are
-not, the check fails as any run does.
+not, the program fails as any run does; `tools/api-usage/run --check <file>` therefore tallies the
+clones of the main checkout when the worktree it runs in has only some of them.
 
 ## Exit status
 

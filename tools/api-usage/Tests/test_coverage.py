@@ -571,5 +571,43 @@ sys.exit(module["main"]())
         self.assertTrue(self.cli("--complete")["complete"])
 
 
+class RunTests(unittest.TestCase):
+    """tools/api-usage/run in a worktree that holds none, some or all of the clones."""
+
+    def arguments(self, cloned, *arguments):
+        """What the program is given in a worktree with the clones of `cloned`, of alpha and beta in the main checkout."""
+        with tempfile.TemporaryDirectory(prefix="nashi-api-usage-run-") as scratch:
+            main, item = Path(scratch).resolve() / "main", Path(scratch).resolve() / "item"
+            for path, text in (("tools/api-usage/run", (TOOL.parent / "run").read_text()),
+                               ("harness/env.sh", "swift() { :; }\n"), ("apps/PINS.json", "{}\n"), (".gitignore", "src/\n")):
+                (main / path).parent.mkdir(parents=True, exist_ok=True)
+                (main / path).write_text(text)
+            git = ["git", "-C", str(main), "-c", "user.name=t", "-c", "user.email=t@example.com"]
+            for command in (["init", "-q"], ["add", "tools", "harness", "apps", ".gitignore"], ["commit", "-qm", "tree"],
+                            ["worktree", "add", "-q", "--detach", str(item)]):
+                subprocess.run(git + command, check=True, capture_output=True, timeout=60)
+            for root, names in ((main, ("alpha", "beta")), (item, cloned)):
+                for name in names:
+                    (root / "apps" / name / "src").mkdir(parents=True)
+            program = item / ".build/debug/api-usage"
+            program.parent.mkdir(parents=True)
+            program.write_text('#!/bin/sh\nprintf "%s\\n" "$@"\n')
+            program.chmod(0o755)
+            done = subprocess.run(["bash", str(item / "tools/api-usage/run"), *arguments], cwd=item,
+                                  capture_output=True, text=True, timeout=60)
+            self.assertEqual(done.returncode, 0, done.stderr)
+            return done.stdout.replace(str(main), "MAIN").splitlines()
+
+    def test_a_check_with_some_of_the_clones_tallies_those_of_the_main_checkout(self):
+        check = ["--check", "docs/api-usage.md"]
+        self.assertEqual(self.arguments(["alpha"], *check), ["--apps", "MAIN/apps", *check])
+        self.assertEqual(self.arguments([], *check), check)
+        self.assertEqual(self.arguments(["alpha", "beta"], *check), check)
+
+    def test_only_the_plain_check_is_redirected(self):
+        for arguments in (["--out", "x.md"], ["--check", "x.md", "--apps", "apps"]):
+            self.assertEqual(self.arguments(["alpha"], *arguments), arguments)
+
+
 if __name__ == "__main__":
     unittest.main()

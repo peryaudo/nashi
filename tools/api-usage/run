@@ -9,4 +9,19 @@ if [ "$status" -ne 0 ]; then
     echo "api-usage: swift build ended with status $status; nothing was tallied" >&2
     exit 5
 fi
+# A worktree that cloned some of the apps for its own work is compared with the main checkout's
+# clones, which hold them all (README.md, "--check").
+if [ "${1:-}" = --check ] && [ "$#" -eq 2 ]; then
+    common="$(git -C "$root" rev-parse --path-format=absolute --git-common-dir)" || exit 5
+    main="${common%/.git}"
+    here=0 absent=0
+    for source in "$main"/apps/*/src; do
+        app="${source%/src}"
+        if [ -e "apps/${app##*/}/src" ]; then here=1; else absent=1; fi
+    done
+    if [ "$here" -eq 1 ] && [ "$absent" -eq 1 ]; then
+        echo "api-usage: only some of the apps are cloned here; comparing with the clones under $main/apps" >&2
+        set -- --apps "$main/apps" "$@"
+    fi
+fi
 exec "$root/.build/debug/api-usage" "$@"
