@@ -25,11 +25,15 @@ The oracle golden `UIKit/Snapshot/nested_views.json` records:
   are `[50, 40]`, `[39, 28]`, and `[15, 15]`, respectively. All three layer
   transforms are the 16-component identity and each layer's bounds match its view.
 
-The target's UIKit source set does not yet supply these APIs. The structural
-probe awaits UIKit and the target snapshot support described in ProbeKit's README.
-The sample probes also await the target bitmap rendering and sampling support.
-`make conform FILTER=UIKit/Snapshot` reports 0/3 PASS (3 FAIL), all build errors
-at the UIKit import because that module is unavailable on the target.
+The target declares the view and layer properties read by a structural snapshot
+in `Sources/UIKit/UIView.swift` and `Sources/QuartzCore/CALayer.swift`, using
+the signatures from their respective API inventories. Their accessors trap
+until the model implementations are supplied by `UIKit/UIViewOnTarget` and
+`QuartzCore/CALayerOnTarget`. The structural probe also awaits the target snapshot
+support described in ProbeKit's README. The sample probes await target bitmap
+rendering and sampling support. At the baseline before UIKit was available,
+`make conform FILTER=UIKit/Snapshot` reported 0/3 PASS (3 FAIL), all build errors
+at the UIKit import.
 
 ## View samples
 
