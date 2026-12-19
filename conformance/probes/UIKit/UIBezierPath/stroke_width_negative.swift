@@ -26,7 +26,7 @@ func probe_UIKit_UIBezierPath_stroke_width_negative(_ r: Recorder) {
                            bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue)!
     bitmap.draw(image.cgImage!, in: CGRect(x: 0, y: 0, width: 160, height: 140))
     let bytes = bitmap.data!.assumingMemoryBound(to: UInt8.self)
-    let points: [(Int, Int)] = [(60, 42), (60, 50), (20, 60), (60, 40)]
+    let points: [(Int, Int)] = [(60, 36), (60, 43), (60, 50), (20, 60)]
     let samples = points.map { x, y in
         let offset = y * bitmap.bytesPerRow + x * 4
         return (0..<4).map { Double(bytes[offset + $0]) / 255 }

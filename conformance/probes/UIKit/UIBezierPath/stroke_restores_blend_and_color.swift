@@ -35,7 +35,7 @@ func probe_UIKit_UIBezierPath_stroke_restores_blend_and_color(_ r: Recorder) {
                            bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue)!
     bitmap.draw(image.cgImage!, in: CGRect(x: 0, y: 0, width: 160, height: 140))
     let bytes = bitmap.data!.assumingMemoryBound(to: UInt8.self)
-    let points: [(Int, Int)] = [(35, 40), (115, 45), (115, 75), (10, 110)]
+    let points: [(Int, Int)] = [(50, 30), (50, 55), (115, 45), (115, 75), (10, 110)]
     let samples = points.map { x, y in
         let offset = y * bitmap.bytesPerRow + x * 4
         return (0..<4).map { Double(bytes[offset + $0]) / 255 }

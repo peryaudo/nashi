@@ -27,7 +27,7 @@ func probe_UIKit_UIBezierPath_stroke_zero_close_square(_ r: Recorder) {
                            bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue)!
     bitmap.draw(image.cgImage!, in: CGRect(x: 0, y: 0, width: 160, height: 140))
     let bytes = bitmap.data!.assumingMemoryBound(to: UInt8.self)
-    let points: [(Int, Int)] = [(50, 60), (56, 60), (40, 50), (70, 80)]
+    let points: [(Int, Int)] = [(50, 60), (55, 60), (50, 65), (59, 60), (50, 69), (39, 49), (60, 70), (64, 60), (50, 74), (35, 60), (50, 45), (70, 80)]
     let samples = points.map { x, y in
         let offset = y * bitmap.bytesPerRow + x * 4
         return (0..<4).map { Double(bytes[offset + $0]) / 255 }

@@ -27,7 +27,7 @@ func probe_UIKit_UIBezierPath_stroke_dash_phase_15(_ r: Recorder) {
                            bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue)!
     bitmap.draw(image.cgImage!, in: CGRect(x: 0, y: 0, width: 160, height: 140))
     let bytes = bitmap.data!.assumingMemoryBound(to: UInt8.self)
-    let points: [(Int, Int)] = [(35, 40), (45, 40), (54, 40), (65, 40), (75, 40), (84, 40), (105, 40), (115, 40), (20, 60)]
+    let points: [(Int, Int)] = [(32, 40), (40, 40), (55, 40), (70, 40), (85, 40), (100, 40), (115, 40), (20, 60)]
     let samples = points.map { x, y in
         let offset = y * bitmap.bytesPerRow + x * 4
         return (0..<4).map { Double(bytes[offset + $0]) / 255 }

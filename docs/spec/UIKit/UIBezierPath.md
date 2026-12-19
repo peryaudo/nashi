@@ -293,10 +293,13 @@ Drawing
   dashes and gaps. Whether the pattern restarts at the next subpath; whether it goes on round a corner; what
   a pattern of odd count paints in its second round.
 - Q41. A subpath of length 0 (move, and a line to the same point; move and `close()`) with width 24 under each
-  cap: a dot, a square or nothing.
+  cap: a dot, a square or nothing. For the square cap, sample along both axes at distances about 5, 10
+  and 15, and along the diagonals, to distinguish a disk, an axis-aligned square, a rotated square and
+  a smaller square.
 - Q42. A translucent stroke that crosses itself: painted once at the crossing.
 - Q43. `stroke()` with width 0 and width -12: what is painted at points 2 or more away from the line,
-  and for -12 on it. The pixels of the thinnest line itself lie on its edge and are not sampled.
+  and for -12 on both sides of the axis within the 12-point band. The pixels of the thinnest line itself
+  lie on its edge and are not sampled.
 - Q44. Attributes of the context against those of the path: `cgContext.setLineWidth(20)` before `stroke()`
   of a path of width 4 (documented: 4), and a dash set on the context before stroking a path without one.
 - Q45. After `stroke()` with width 20 and after `fill()`, whether the line width, dash, blend mode
