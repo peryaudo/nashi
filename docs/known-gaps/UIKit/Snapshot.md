@@ -11,5 +11,10 @@ The following probes remain unskipped:
   it directly with the target toolchain reaches the `UIView.init(frame:)`
   unimplemented API trap. It awaits `QuartzCore/CALayerOnTarget` and
   `UIKit/UIViewOnTarget`.
-- `sample_offset_bounds` and `sample_translucent_child` additionally await
-  `harness/probekit-view-samples` and `QuartzCore/LayerRender`.
+- `sample_offset_bounds` and `sample_translucent_child` now typecheck against
+  the Nashi target recorder with `r.samples`. In `harness/probekit-view-samples`,
+  `sample_offset_bounds` also linked with a main-actor entry point calling the
+  unchanged public probe with its `Recorder`. The executable exited with status
+  132 and printed `nashi: unimplemented API reached: UIView.init(frame:)`.
+  Both await `UIKit/UIViewOnTarget` and `QuartzCore/LayerRender` for compared
+  results.

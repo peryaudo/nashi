@@ -27,6 +27,10 @@ open class UIView: UIResponder {
         get { nashiUnimplemented("UIView.bounds") }
         set { nashiUnimplemented("UIView.bounds") }
     }
+    open var center: CGPoint {
+        get { nashiUnimplemented("UIView.center") }
+        set { nashiUnimplemented("UIView.center") }
+    }
     open var transform: CGAffineTransform {
         get { nashiUnimplemented("UIView.transform") }
         set { nashiUnimplemented("UIView.transform") }
@@ -54,7 +58,9 @@ open class UIView: UIResponder {
     open func tintColorDidChange() { nashiUnimplemented("UIView.tintColorDidChange()") }
     open var window: UIWindow? { nashiUnimplemented("UIView.window") }
     open func addSubview(_ view: UIView) { nashiUnimplemented("UIView.addSubview(_:)") }
+    open func insertSubview(_ view: UIView, at index: Int) { nashiUnimplemented("UIView.insertSubview(_:at:)") }
     open func bringSubviewToFront(_ view: UIView) { nashiUnimplemented("UIView.bringSubviewToFront(_:)") }
+    open func sendSubviewToBack(_ view: UIView) { nashiUnimplemented("UIView.sendSubviewToBack(_:)") }
     open func convert(_ rect: CGRect, to view: UIView?) -> CGRect { nashiUnimplemented("UIView.convert(_:to:)") }
     open func setNeedsLayout() { nashiUnimplemented("UIView.setNeedsLayout()") }
     open func layoutIfNeeded() { nashiUnimplemented("UIView.layoutIfNeeded()") }

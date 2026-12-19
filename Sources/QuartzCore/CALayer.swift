@@ -13,6 +13,10 @@ open class CALayer: NSObject {
         get { nashiUnimplemented("CALayer.position") }
         set { nashiUnimplemented("CALayer.position") }
     }
+    open var anchorPoint: CGPoint {
+        get { nashiUnimplemented("CALayer.anchorPoint") }
+        set { nashiUnimplemented("CALayer.anchorPoint") }
+    }
     open var bounds: CGRect {
         get { nashiUnimplemented("CALayer.bounds") }
         set { nashiUnimplemented("CALayer.bounds") }
