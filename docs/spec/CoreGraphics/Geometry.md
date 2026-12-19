@@ -424,15 +424,18 @@ bit-encoding probe sources.
 - Holdout coverage includes alternate outside-bound union inputs and large-distance
   inset and offset inputs on the y axis.
 
-### Finite rounding probes awaiting oracle answers
+### Finite rounding oracle answers
 
-- U10: `rect_center_rounding` records midpoint bits for origin (0.1, 0.2) and size
-  (0.4, 0.5). The two center formulas round differently for these finite inputs.
+- U10: `rect_center_rounding` records midpoint bits `3fd3333333333334` and
+  `3fdccccccccccccd` for origin (0.1, 0.2) and size (0.4, 0.5). These agree with
+  the existing minimum-plus-half-extent calculation, distinguishing it from
+  averaging the minimum and maximum edges on these inputs.
   Holdout coverage also samples midpoint rounding with alternate finite inputs.
-- U18: `rect_contains_rounding` records self-containment for a rectangle with origin
+- U18: `rect_contains_rounding` records true for self-containment of a rectangle with origin
   (0.1, 0.1) and size (0.2, 0.2). Subtracting the origin from the computed far edge
-  rounds to a different width and height from the stored values. This distinguishes
-  a numerical-edge containment test from equality with a union computed from those edges.
+  rounds to a different width and height from the stored values. The oracle agrees
+  with the existing numerical-edge containment test, differing from the documented
+  equality with a union computed from those edges.
 
 ## Not probed
 
