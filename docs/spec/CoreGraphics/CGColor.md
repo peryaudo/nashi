@@ -599,3 +599,28 @@ The public judge after this change reported 225/322 PASS, with all previously pa
 public probes still passing. All ten new inverse-curve probes fail the exact bit comparison.
 The target output of `linear_gray_to_generic_gray` confirms the independent calculation:
 45 of 55 component values agree exactly and ten differ by one Float step.
+
+## Low inverse-matrix inputs and decoding saturation
+
+- U37 (extends U36). The three `linear_rgb_to_generic_rgb_low_mixed_*` probes vary one
+  linear RGB channel at a time over exact binary fractions, using two small positive
+  background values in the other channels. The inputs were chosen from the inverse
+  matrix estimates above to keep all transformed channels strictly between zero and
+  1/512, before generic encoding. If the oracle follows the observed linear segment,
+  its nonclipped output divided by 16 gives the transformed channel. Differences
+  between inputs with one varied channel then expose even the negative matrix
+  coefficients, for which the isolated primary outputs were clipped. Exact input
+  and output component bit patterns also constrain accumulation rounding. Additional
+  holdout coverage varies a channel with other background and sample values.
+- U38 (extends U31). `linear_decode_extended_srgb_saturation` and
+  `linear_decode_extended_gray_saturation` convert extended encoded components into
+  the corresponding extended linear spaces. They cover positive and negative
+  magnitudes from 1e8 through 1e40, Float neighbors of the two estimated transition
+  magnitudes from U28 and U31, and both infinities. This observes the decoding stage
+  separately from encoding and luminance. The probes record component classifications,
+  numerical finite outputs and their exact Double bit patterns, including alpha,
+  distinguishing a finite plateau from overflow to infinity and nil conversion.
+  Additional holdout coverage uses different large input magnitudes and varies another
+  RGB channel.
+
+The oracle answers to U37 and U38 are pending.
