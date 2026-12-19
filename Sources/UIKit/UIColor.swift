@@ -209,6 +209,7 @@ open class UIColor: NSObject, NSCopying, @unchecked Sendable {
         guard let other = object as? UIColor else { return false }
         if self === other { return true }
         guard let quartz, let theirs = other.quartz else { return false }
+        if !native && !other.native { return quartz == theirs }
         return componentAlpha == other.componentAlpha && quartz.colorSpace == theirs.colorSpace &&
             quartz.components == theirs.components
     }
@@ -216,9 +217,13 @@ open class UIColor: NSObject, NSCopying, @unchecked Sendable {
     open override var hash: Int {
         guard let quartz else { return super.hash }
         var hasher = Hasher()
-        hasher.combine(quartz.colorSpace)
-        hasher.combine(quartz.components)
-        hasher.combine(componentAlpha)
+        if native {
+            hasher.combine(quartz.colorSpace)
+            hasher.combine(quartz.components)
+            hasher.combine(componentAlpha)
+        } else {
+            hasher.combine(quartz)
+        }
         return hasher.finalize()
     }
 
@@ -230,7 +235,8 @@ open class UIColor: NSObject, NSCopying, @unchecked Sendable {
         case CGColorSpace.extendedGray: label = "UIExtendedGrayColorSpace"
         default: label = space.model == .rgb ? "kCGColorSpaceModelRGB" : "kCGColorSpaceModelMonochrome"
         }
-        let components = ([label] + values.map { $0.isNaN ? "nan" : String(format: "%g", Double($0)) }).joined(separator: " ")
+        let colorComponents = Array(values.dropLast()) + [componentAlpha]
+        let components = ([label] + colorComponents.map { $0.isNaN ? "nan" : String(format: "%g", Double($0)) }).joined(separator: " ")
         if space.name == "kCGColorSpaceExtendedLinearSRGB" {
             return components + " contentHeadroom=undefined"
         }

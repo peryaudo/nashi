@@ -238,7 +238,7 @@ The public oracle goldens answer the following:
 - U10–U15. Native gray repeats its component for RGB; RGB converts to gray through a color space conversion at Float precision. Hue is in the positive circle and saturation is zero when maximum RGB is nonpositive or there is no chroma. All optional-output combinations succeed for initialized colors (getRed_gray, getWhite_rgb, getHue_rgb, getHue_achromatic, getHue_extended, hsb_roundtrip and optional-output probes).
 - U16–U17. Native colors clamp replacement alpha and retain identity for unchanged alpha. Non-extended Quartz colors preserve even out-of-range replacement alpha and return a distinct UIColor for unchanged alpha, contrary to the unconditional clamp wording in [A] (withAlpha_rgb, withAlpha_gray, withAlpha_cgcolor and withAlpha_same_*).
 - U18–U19. All fixed colors have the documented components in the extended spaces. darkText is gray zero with alpha one; lightText is gray one with alpha 0.6. Each fixed color is a singleton (fixed_cgcolor, fixed_getRed, fixed_getWhite, fixed_getHue, fixed_identity).
-- U20–U24. Equality requires matching space and Double components, including alpha. Signed zero compares equal, distinct NaNs compare unequal, and self-comparison succeeds. Noncolors compare unequal and equal pairs have equal hashes (equality_* and isEqual_other_types, fixed_equality_gray and fixed_equality_rgb).
+- U20–U24. Native extended color equality requires matching space and Double components, including alpha. Signed zero compares equal, distinct NaNs compare unequal, and self-comparison succeeds. Noncolors compare unequal and equal pairs have equal hashes (equality_* and isEqual_other_types, fixed_equality_gray and fixed_equality_rgb). Nonnative Quartz-backed equality is covered separately below.
 - U25–U26. Copying returns self. Descriptions use a space label and components formatted to six significant digits (copy_identity, description_format).
 - U27. UIColor() compiles; both reads compare identical, and the three getters return false without modifying outputs (default_initializer, default_getRed, default_getWhite, default_getHue).
 - U28. reflect_UIColor records UIColor.
@@ -408,23 +408,28 @@ additional probes above. The twelve documented failures remain unchanged.
 The target judge reports 188/200 public probes passing. Both additional
 probes pass and the twelve documented known gaps remain unchanged.
 
-## Additional equality and description probes awaiting oracle observations
+## Additional oracle observations of Quartz-backed equality and descriptions
 
-- U20–U24. `equality_nonnative_cgcolor` compares UIColor pairs backed by
-  separately constructed Quartz colors of each nonnative space in U7,
-  with equal or unequal components, opposite signs of zero and NaN in
-  the first component. It also compares two UIColors made from a shared
-  NaN-containing Quartz color, and equal-component pairs across device
-  RGB and sRGB, and device gray and gamma 2.2 gray. The source component
-  bits, equality operators in both directions, hash agreement of equal
-  pairs and Set count distinguish numerical equality from bitwise or
-  Quartz-object equality. Raw hashes are not recorded.
-- U26. `description_cgcolor_alpha` compares descriptions and debug
-  descriptions of Quartz-backed colors with alpha -0.5, 1.5 and NaN in
-  extended sRGB, extended gray, sRGB and both extended linear spaces.
-  It records both source and exposed Quartz alpha bits so the description
-  can be compared with the original and clamped values, including where
-  the original alpha differs from the one retained by `cgColor`.
+- U20–U24. `equality_nonnative_cgcolor` records equal UIColor pairs for
+  separately constructed Quartz colors with identical component bits,
+  including a quiet NaN, and for two UIColors backed by the same NaN-containing
+  Quartz color. Opposite signs of zero and differing components compare
+  unequal. All eight tested nonnative RGB and gray spaces, including the two
+  linear spaces, agree on these results. Equal-component cross-space pairs
+  (device RGB and sRGB, device gray and gamma 2.2 gray) compare unequal.
+  Equality is symmetric and equal pairs have equal hashes and collapse to
+  one Set member; unequal pairs retain two. These observations agree with
+  delegating equality and hashing to the retained CGColor, whose equality
+  compares component bits and space (CoreGraphics/CGColor memo).
+- U26. `description_cgcolor_alpha` records the original alpha in both
+  description properties for all five tested spaces. Native extended sRGB
+  and extended gray print `-0.5` and `1.5` although their exposed `cgColor`
+  clamps those alphas to zero and one. The sRGB and extended linear spaces
+  retain and print the supplied alpha. All five print `nan` for NaN alpha.
+  Extended linear RGB keeps its `contentHeadroom=undefined` suffix.
+
+The target judge reports 190/202 public probes passing, including both
+additional probes. The twelve documented known gaps remain unchanged.
 
 ## Ended the process
 

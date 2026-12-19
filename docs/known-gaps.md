@@ -1011,7 +1011,7 @@ arithmetic or for the identity of instances. Keys are those of the golden of the
 (`docs/spec/CoreGraphics/CGColor.md`, "Last bits"); the probes of `CoreGraphics/CGColor` that wait for
 it are named in that section above. The probes record these bits as text, which is compared exactly.
 
-The current target judge reports 188/200 PASS, with the same twelve failures.
+The current target judge reports 190/202 PASS, with the same twelve failures.
 Representative exact mismatches from its diagnostics are below. Each conversion
 probe has at least one such mismatch. Hue and saturation are computed from the
 converted RGB components, so their differences propagate from those inputs.
