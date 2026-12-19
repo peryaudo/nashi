@@ -162,6 +162,81 @@ if CommandLine.arguments.contains("wait") {
                     else:
                         executable.unlink()
 
+    def test_run_uses_latest_successful_build_across_configurations_and_names(self):
+        with tempfile.TemporaryDirectory(prefix="nashi-published-") as scratch:
+            package = self.make_package(scratch)
+            launcher = REPOSITORY / "nashi"
+
+            def command(*arguments, status=0):
+                result = subprocess.run([launcher, *arguments, "--json"], cwd=package,
+                                        capture_output=True, text=True, timeout=120)
+                self.assertEqual(result.returncode, status, result.stderr)
+                if status == 0:
+                    return json.loads(result.stdout)
+                self.assertEqual(result.stdout, "")
+
+            def verify_run(expected):
+                session = command("run", "--wait")["session"]
+                log = package / ".nashi/sessions" / session / "output.log"
+                self.assertEqual(log.read_text(), expected + "\n")
+
+            source = package / "Sources/MinimalApp/main.swift"
+            debug = command("build")
+            verify_run("MinimalApp")
+            latest = package / ".build/nashi/latest"
+            latest.unlink()
+            verify_run("MinimalApp")  # A build from before publication records existed.
+            source.write_text('import UIKit\nprint("Release update")\n')
+            release = command("build", "--configuration", "release")
+            self.assertTrue(Path(debug["executable"]).is_file())
+            newer = Path(release["bundle"]).stat().st_mtime_ns + 1_000_000_000
+            os.utime(debug["bundle"], ns=(newer, newer))
+            verify_run("Release update")
+
+            source.write_text('import UIKit\n#error("failed update")\n')
+            command("build", status=3)
+            verify_run("Release update")
+
+            source.parent.rename(source.parent.with_name("RenamedApp"))
+            source = package / "Sources/RenamedApp/main.swift"
+            source.write_text('import UIKit\nprint("Renamed executable")\n')
+            manifest = package / "Package.swift"
+            manifest.write_text(MANIFEST.replace('executableTarget(name: "MinimalApp")',
+                                                 'executableTarget(name: "RenamedApp")'))
+            plist = package / "Info.plist"
+            plist.write_text(plist.read_text().replace("MinimalApp", "RenamedApp"))
+            renamed = command("build")
+            self.assertTrue(Path(debug["executable"]).is_file())
+            self.assertTrue(Path(release["executable"]).is_file())
+            self.assertTrue(Path(renamed["executable"]).is_file())
+            verify_run("Renamed executable")
+
+            target = latest.readlink()
+            latest.unlink()
+            for kind in ("file", "directory", "fifo", "absolute", "outside", "missing"):
+                with self.subTest(kind=kind):
+                    if kind == "file":
+                        latest.touch()
+                    elif kind == "directory":
+                        latest.mkdir()
+                    elif kind == "fifo":
+                        os.mkfifo(latest)
+                    elif kind == "absolute":
+                        latest.symlink_to(renamed["executable"])
+                    elif kind == "outside":
+                        latest.symlink_to("../debug/RenamedApp.app/RenamedApp")
+                    else:
+                        latest.symlink_to("debug/Missing.app/Missing")
+                    command("run", status=1)
+                    if kind == "directory":
+                        source.write_text('import UIKit\nprint("Unpublished update")\n')
+                        command("build", status=1)
+                        latest.rmdir()
+                    else:
+                        latest.unlink()
+            latest.symlink_to(target)
+            verify_run("Renamed executable")
+
     def test_build_and_compiler_diagnostics(self):
         with tempfile.TemporaryDirectory(prefix="nashi-app-") as scratch:
             package = self.make_package(scratch)

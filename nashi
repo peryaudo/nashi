@@ -70,10 +70,13 @@ def regular_file(path):
 
 
 def publish_bundle(staged, bundle):
-    # Serialize publication by concurrent builds of the same configuration.
-    directory_fd = os.open(bundle.parent, os.O_RDONLY | os.O_DIRECTORY)
+    # Serialize publication across all configurations of this package.
+    products = bundle.parent.parent
+    directory_fd = os.open(products, os.O_RDONLY | os.O_DIRECTORY)
     try:
         fcntl.flock(directory_fd, fcntl.LOCK_EX)
+        latest = staged.parent / "latest"
+        latest.symlink_to((bundle / bundle.stem).relative_to(products))
         previous = staged.parent / "previous"
         if os.path.lexists(bundle):
             if not stat.S_ISDIR(bundle.lstat().st_mode):
@@ -81,6 +84,11 @@ def publish_bundle(staged, bundle):
             bundle.rename(previous)
         try:
             staged.rename(bundle)
+            try:
+                latest.replace(products / "latest")
+            except OSError:
+                bundle.rename(staged)
+                raise
         except OSError:
             if previous.exists():
                 previous.rename(bundle)
@@ -225,25 +233,56 @@ def app_for_session(root, session):
     return app_id(str((session_directory(root, session) / "app").readlink()))
 
 
+def executable_in_bundle(bundle):
+    if not stat.S_ISDIR(bundle.lstat().st_mode):
+        raise ValueError(f"{bundle} must be a directory")
+    executable = regular_file(bundle / bundle.stem)
+    if not os.access(executable, os.X_OK):
+        raise ValueError(f"{executable} must be executable")
+    return executable
+
+
 def built_executable(package):
+    products = package / ".build" / "nashi"
+    if not os.path.lexists(products):
+        return None
+    directory_fd = os.open(products, os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW)
+    try:
+        fcntl.flock(directory_fd, fcntl.LOCK_SH)
+        return published_executable(products)
+    finally:
+        os.close(directory_fd)
+
+
+def published_executable(products):
+    latest = products / "latest"
+    if os.path.lexists(latest):
+        if not stat.S_ISLNK(latest.lstat().st_mode):
+            raise ValueError(f"{latest} must be a symbolic link")
+        target = latest.readlink()
+        if (len(target.parts) != 3 or target.parts[0] not in ("debug", "release")
+                or target.parent.suffix != ".app" or target.name != target.parent.stem):
+            raise ValueError(f"{latest} must identify a built executable relative to {products}")
+        directory = products / target.parts[0]
+        if not stat.S_ISDIR(directory.lstat().st_mode):
+            raise ValueError(f"{directory} must be a directory")
+        return executable_in_bundle(products / target.parent)
+
+    # Builds made before the publication record was introduced can still be run.
+    # Their bundle modification times are the only available ordering information.
+    candidates = []
     for configuration in ("debug", "release"):
-        directory = package / ".build" / "nashi" / configuration
+        directory = products / configuration
         if not os.path.lexists(directory):
             continue
         if not stat.S_ISDIR(directory.lstat().st_mode):
             raise ValueError(f"{directory} must be a directory")
-        bundles = sorted(path for path in directory.iterdir() if path.name.endswith(".app"))
-        if not bundles:
-            continue
-        if len(bundles) != 1:
-            raise ValueError(f"expected one built app in {directory}")
-        bundle = bundles[0]
-        if not stat.S_ISDIR(bundle.lstat().st_mode):
-            raise ValueError(f"{bundle} must be a directory")
-        executable = regular_file(bundle / bundle.stem)
-        if not os.access(executable, os.X_OK):
-            raise ValueError(f"{executable} must be executable")
-        return executable
+        for bundle in directory.iterdir():
+            if bundle.name.endswith(".app"):
+                executable = executable_in_bundle(bundle)
+                candidates.append((bundle.stat().st_mtime_ns, executable))
+    if candidates:
+        return max(candidates)[1]
     return None
 
 
