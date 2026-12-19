@@ -498,11 +498,14 @@ Each needs further oracle observation; the inputs named would settle it.
   cell index: repeat the fractional-cell probes with finer offsets between
   +0.001 and +0.01 at several cells of each ramp.
 - U15. Whether the linear rounding offsets recur beyond rows 16 through 31,
-  and what determines the radial rounding phase: repeat the length-24 and
-  length-48 consecutive-row strips on a common bitmap size, sampling rows
-  32 through 47 as well as 16 through 31. Translate the geometry and sample
-  columns together by integer horizontal offsets to distinguish dependence
-  on bitmap coordinates from dependence on gradient-relative coordinates.
+  and what determines the radial rounding phase: the pending
+  `quantization_phase_linear_*` and `quantization_phase_radial_*` probes
+  use a common 96×64 bitmap for lengths 24 and 48. They record all pixel
+  centers at integer distances 2 through length − 2 from the start on
+  memory rows 16–47, with both geometry and sampled columns shifted by
+  0, 1, 8 and 16 pixels. This permits comparisons at identical parameters
+  across rows and horizontal phases, including shifts by a full candidate
+  period of 16 pixels. Oracle observations are pending.
 - Pattern and indexed color spaces (D1: refused, but whether as `nil` is not told): their initializers
   have no entry yet. One call of each older initializer with each such space would settle it.
 - A color array that holds something other than a `CGColor`, and a locations or component array shorter than
@@ -522,4 +525,5 @@ vertical and diagonal axes, concentric radial circles, cylinders and cones with 
 extension combinations. It also varies interior locations, repeated locations, out-of-range
 locations and alpha interpolation, clips, scaling, global alpha, copy blending, single-color
 creation, headroom, option bits, equality and spatial rounding across consecutive
-bitmap rows. The public probes observe the same behaviors.
+bitmap rows, including translated radial geometry for spatial phase comparisons.
+The public probes observe the same behaviors.
