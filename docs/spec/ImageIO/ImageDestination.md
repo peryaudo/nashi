@@ -348,3 +348,23 @@ maximum size, date, sharing color space, contradictory dimensions, destination p
 quality, alpha background, small images, TIFF/Exif, context mutation, PNG animation, filters
 and text, JPEG JFIF, and adding from a source. It uses different quadrant colors and image
 sizes from the public observations where applicable. The public observations above are from the committed oracle goldens.
+
+The U19 public mutable-provider probes use an `NSMutableData` backing store and
+sample the provider before and after mutating it between add and finalize. This
+also distinguishes a provider that copied the input from a destination that
+captured the pixels on add. The input technique follows the oracle observation in
+`CoreGraphics/CGImage/provider_mutable_false`.
+
+For U26 the three invalid property inputs are now tested independently in both
+formats. For U36 the straight-last probes use odd RGB values with alpha 127 or
+128 throughout the four quadrants. These complement the existing alpha background
+probes, whose PNG and JPEG oracle results already demonstrate straight-alpha input.
+
+The follow-up U28 DPI setter observations (`png_set_twice_dpi` and
+`jpeg_set_twice_dpi`) still report no supplied destination resolution or orientation.
+The gradient comparisons (`jpeg_set_quality_conflict_before` and
+`jpeg_set_quality_conflict_after`) also show that setting destination quality alone
+matches the default. In contrast, `png_animation_destination_delay` reports the
+supplied loop count and frame delay. The new consecutive-setter animation probes
+use these two observable destination properties, changing the second dictionary
+and reversing the order to distinguish replacement from merging of PNG properties.
