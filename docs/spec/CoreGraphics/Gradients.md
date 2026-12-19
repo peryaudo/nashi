@@ -107,8 +107,8 @@ The drawn area
 The setup is that of BitmapContext.md, "How the probes record": 64×64 pixels, 8 bits per component,
 device RGB, `premultipliedLast`, the stored premultiplied bytes divided by 255, kind `.sample`
 (tolerance 2/255 per component). One drawing per context. The quantization probes use
-strips of height 12 and width 24 plus the ramp length, so even the longest dense sample
-set is bounded.
+strips of height 12 and width 24 plus the ramp length, or square contexts with side
+32 plus the ramp length for the spatial comparisons (at most 160×160 pixels).
 
 - The first row in memory is the top one (BitmapContext.md, U1). The points below are in user space
   with y up, and name the center of a pixel: the point (x + 0.5, y + 0.5) is column x, row 63 - y.
@@ -247,7 +247,16 @@ quantization and rounding observable beyond that threshold (U15, U17, U21).
   same midpoint model using N = 62. (`headroom_curve_default_bounded`)
   These are candidate quantization grids inferred from the recorded ramps;
   the general rule selecting N and the exact spatial rounding/dithering
-  pattern remain open.
+  pattern remain open. The new quantization probes add lengths 8, 24, 48, 64 and 128.
+  The strip probes sample half-pixel parameters in both geometries. The spatial
+  probes use a common pixel-centered origin, horizontal, vertical and diagonal
+  directions, and seven parallel offsets. They record pixel positions alongside
+  RGBA samples, with identical positions for the two geometries and identical
+  ramp parameters on the central line of each orientation. The other offsets
+  vary radial distance while preserving the linear projection. All sampled
+  positions are at least 1.5 pixels from both geometries’ ends. The new
+  oracle observations are pending. (`quantization_spatial_*`, `quantization_linear_*`,
+  `quantization_radial_*`)
 - U16. Device RGB and sRGB both interpolate the encoded components. Black-to-white
   samples at t = 11.5/32 are approximately 0.357 in both spaces.
   (`black_white_device`, `black_white_srgb`)
@@ -370,13 +379,6 @@ rule, with the larger allowed t winning when two circles cover a point.
 ## Not probed
 
 Each needs further oracle observation; the inputs named would settle it.
-
-- Quantization grid selection and spatial rounding/dithering (U15): the
-  observed beyond-tolerance deviations are already covered. Compare
-  black-to-white ramps of further lengths (e.g. 8, 24, 48, 64, 128) and
-  orientations, with identical parameters in both geometries, and record
-  each byte across multiple rows to distinguish grid selection from
-  spatial rounding.
 
 - Pattern and indexed color spaces (D1: refused, but whether as `nil` is not told): their initializers
   have no entry yet. One call of each older initializer with each such space would settle it.
