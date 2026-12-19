@@ -22905,6 +22905,243 @@
       "compileProbe": "Combine/Timing/compile_MeasureInterval_scheduler"
     },
     {
+      "name": "Publisher.collect(_:options:)",
+      "kind": "method",
+      "declaration": "func collect<S>(_ strategy: Publishers.TimeGroupingStrategy<S>, options: S.SchedulerOptions? = nil) -> Publishers.CollectByTime<Self, S>",
+      "where": "S : Scheduler",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publisher/collect(_:options:)",
+      "area": "Combine/CollectByTime",
+      "compileProbe": "Combine/CollectByTime/compile_Publisher_collect_options"
+    },
+    {
+      "name": "Publishers.TimeGroupingStrategy",
+      "kind": "enum",
+      "declaration": "enum TimeGroupingStrategy<Context> where Context : Scheduler",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/timegroupingstrategy",
+      "area": "Combine/CollectByTime",
+      "compileProbe": "Combine/CollectByTime/compile_type_TimeGroupingStrategy"
+    },
+    {
+      "name": "Publishers.TimeGroupingStrategy.byTime(_:_:)",
+      "kind": "case",
+      "declaration": "case byTime(Context, Context.SchedulerTimeType.Stride)",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/timegroupingstrategy/bytime(_:_:)",
+      "area": "Combine/CollectByTime",
+      "compileProbe": "Combine/CollectByTime/compile_TimeGroupingStrategy_byTime"
+    },
+    {
+      "name": "Publishers.TimeGroupingStrategy.byTimeOrCount(_:_:_:)",
+      "kind": "case",
+      "declaration": "case byTimeOrCount(Context, Context.SchedulerTimeType.Stride, Int)",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/timegroupingstrategy/bytimeorcount(_:_:_:)",
+      "area": "Combine/CollectByTime",
+      "compileProbe": "Combine/CollectByTime/compile_TimeGroupingStrategy_byTimeOrCount"
+    },
+    {
+      "name": "Publishers.CollectByTime",
+      "kind": "struct",
+      "declaration": "struct CollectByTime<Upstream, Context> where Upstream : Publisher, Context : Scheduler",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/collectbytime",
+      "area": "Combine/CollectByTime",
+      "compileProbe": "Combine/CollectByTime/compile_type_CollectByTime"
+    },
+    {
+      "name": "Publishers.CollectByTime:Publisher",
+      "kind": "conformance",
+      "declaration": "extension Publishers.CollectByTime : Publisher",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/collectbytime",
+      "area": "Combine/CollectByTime",
+      "compileProbe": "Combine/CollectByTime/compile_conformances_CollectByTime"
+    },
+    {
+      "name": "Publishers.CollectByTime.Output",
+      "kind": "typealias",
+      "declaration": "typealias Output = [Upstream.Output]",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/collectbytime/output",
+      "area": "Combine/CollectByTime",
+      "compileProbe": "Combine/CollectByTime/compile_conformances_CollectByTime"
+    },
+    {
+      "name": "Publishers.CollectByTime.Failure",
+      "kind": "typealias",
+      "declaration": "typealias Failure = Upstream.Failure",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/collectbytime/failure",
+      "area": "Combine/CollectByTime",
+      "compileProbe": "Combine/CollectByTime/compile_conformances_CollectByTime"
+    },
+    {
+      "name": "Publishers.CollectByTime.receive(subscriber:)",
+      "kind": "method",
+      "declaration": "func receive<S>(subscriber: S)",
+      "where": "S : Subscriber, Upstream.Failure == S.Failure, S.Input == [Upstream.Output]",
+      "requirementOf": "Publisher",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publisher/receive(subscriber:)",
+      "area": "Combine/CollectByTime",
+      "compileProbe": "Combine/CollectByTime/compile_conformances_CollectByTime"
+    },
+    {
+      "name": "Publishers.CollectByTime.init(upstream:strategy:options:)",
+      "kind": "init",
+      "declaration": "init(upstream: Upstream, strategy: Publishers.TimeGroupingStrategy<Context>, options: Context.SchedulerOptions?)",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/collectbytime/init(upstream:strategy:options:)",
+      "area": "Combine/CollectByTime",
+      "compileProbe": "Combine/CollectByTime/compile_CollectByTime_init"
+    },
+    {
+      "name": "Publishers.CollectByTime.upstream",
+      "kind": "property",
+      "declaration": "let upstream: Upstream",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/collectbytime/upstream",
+      "area": "Combine/CollectByTime",
+      "compileProbe": "Combine/CollectByTime/compile_CollectByTime_upstream"
+    },
+    {
+      "name": "Publishers.CollectByTime.strategy",
+      "kind": "property",
+      "declaration": "let strategy: Publishers.TimeGroupingStrategy<Context>",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/collectbytime/strategy",
+      "area": "Combine/CollectByTime",
+      "compileProbe": "Combine/CollectByTime/compile_CollectByTime_strategy"
+    },
+    {
+      "name": "Publishers.CollectByTime.options",
+      "kind": "property",
+      "declaration": "let options: Context.SchedulerOptions?",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/combine/publishers/collectbytime/options",
+      "area": "Combine/CollectByTime",
+      "compileProbe": "Combine/CollectByTime/compile_CollectByTime_options"
+    },
+    {
       "name": "ConnectablePublisher",
       "kind": "protocol",
       "declaration": "protocol ConnectablePublisher<Output, Failure> : Publisher",

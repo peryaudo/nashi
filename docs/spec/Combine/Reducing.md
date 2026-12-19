@@ -86,7 +86,7 @@ overloads of these operators on `docs/spec/Combine/Sequence.md`.
 - None of the thirteen types declares an overload of an operator for itself: their pages list an
   initializer, the two aliases, the properties, and for five of them `==`.
 - Out: `collect(_:options:)` and `Publishers.CollectByTime` with `TimeGroupingStrategy`
-  [collectByTime], which need a scheduler (`Combine/Timing`). Out as well: the overloads of these
+  [collectByTime], which need a scheduler (`Combine/CollectByTime`). Out as well: the overloads of these
   operators that `Publishers.Sequence`, `Optional.Publisher`, and `Result.Publisher` declare
   (`Combine/Sequence`), and those of `Just`; `Publishers.Output`, the page the lists of [Reduce] and
   [TryReduce] link under "Output" although it is another publisher (`Combine/SequenceOperators`);
