@@ -1,0 +1,20 @@
+{
+  "probe": "QuartzCore/LayerRender/context_copy_blend",
+  "records": [
+    {
+      "key": "rgba",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.0, 0.0, 0.0],
+        [0.501961, 0.07451, 0.0, 0.501961],
+        [0.0, 0.490196, 0.0, 0.501961],
+        [0.0, 0.490196, 0.0, 0.501961],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6f7ceee27ff337ca55160f6bd2a90bb42d389a5e1bcbed48b8e73f098c5db8d3"
+}

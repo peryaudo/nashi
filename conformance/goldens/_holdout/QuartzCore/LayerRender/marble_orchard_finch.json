@@ -1,0 +1,19 @@
+{
+  "probe": "QuartzCore/LayerRender/marble_orchard_finch",
+  "records": [
+    {
+      "key": "rgba",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.976471, 0.0, 1.0],
+        [0.007843, 0.588235, 0.501961, 1.0],
+        [0.501961, 0.560784, 0.0, 1.0],
+        [0.501961, 0.560784, 0.0, 1.0],
+        [0.0, 0.976471, 0.0, 1.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f83feba814465a137bfeef395daf4b45dd60a1b233f1597acc2b358b0f8b5d5b"
+}

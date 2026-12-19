@@ -1,0 +1,22 @@
+{
+  "probe": "QuartzCore/LayerRender/opacity_negative_infinity",
+  "records": [
+    {
+      "key": "stored",
+      "kind": "value",
+      "value": "-Infinity"
+    },
+    {
+      "key": "rgba",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1f47bbdc9a0ac1ab637bf0a5f350c01c1572a1a05f09d5638c09f4681ec765ee"
+}

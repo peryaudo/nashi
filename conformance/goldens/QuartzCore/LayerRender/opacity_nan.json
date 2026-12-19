@@ -1,0 +1,22 @@
+{
+  "probe": "QuartzCore/LayerRender/opacity_nan",
+  "records": [
+    {
+      "key": "stored",
+      "kind": "value",
+      "value": "NaN"
+    },
+    {
+      "key": "rgba",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d0649948c9d5b6a95c05ef543c4d4c548ec668ad78c6eff91ca109281b3874c3"
+}
