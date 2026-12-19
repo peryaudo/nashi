@@ -6677,6 +6677,599 @@
       "url": "https://developer.apple.com/documentation/coregraphics/cgcontext/drawradialgradient(_:startcenter:startradius:endcenter:endradius:options:)",
       "area": "CoreGraphics/Gradients",
       "compileProbe": "CoreGraphics/Gradients/compile_CGContext_drawRadialGradient_startCenter_startRadius_endCenter_endRadius_options"
+    },
+    {
+      "name": "CGContext.setStrokeColor(_:)",
+      "kind": "method",
+      "declaration": "func setStrokeColor(_ color: CGColor)",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.3",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgcontext/setstrokecolor(_:)-1sskg",
+      "area": "CoreGraphics/Stroke",
+      "compileProbe": "CoreGraphics/Stroke/compile_CGContext_setStrokeColor_color"
+    },
+    {
+      "name": "CGContext.setStrokeColor(gray:alpha:)",
+      "kind": "method",
+      "declaration": "func setStrokeColor(gray: CGFloat, alpha: CGFloat)",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgcontext/setstrokecolor(gray:alpha:)",
+      "area": "CoreGraphics/Stroke",
+      "compileProbe": "CoreGraphics/Stroke/compile_CGContext_setStrokeColor_gray_alpha"
+    },
+    {
+      "name": "CGContext.setStrokeColor(red:green:blue:alpha:)",
+      "kind": "method",
+      "declaration": "func setStrokeColor(red: CGFloat, green: CGFloat, blue: CGFloat, alpha: CGFloat)",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgcontext/setstrokecolor(red:green:blue:alpha:)",
+      "area": "CoreGraphics/Stroke",
+      "compileProbe": "CoreGraphics/Stroke/compile_CGContext_setStrokeColor_red_green_blue_alpha"
+    },
+    {
+      "name": "CGContext.setLineWidth(_:)",
+      "kind": "method",
+      "declaration": "func setLineWidth(_ width: CGFloat)",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgcontext/setlinewidth(_:)",
+      "area": "CoreGraphics/Stroke",
+      "compileProbe": "CoreGraphics/Stroke/compile_CGContext_setLineWidth"
+    },
+    {
+      "name": "CGContext.setLineCap(_:)",
+      "kind": "method",
+      "declaration": "func setLineCap(_ cap: CGLineCap)",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgcontext/setlinecap(_:)",
+      "area": "CoreGraphics/Stroke",
+      "compileProbe": "CoreGraphics/Stroke/compile_CGContext_setLineCap"
+    },
+    {
+      "name": "CGContext.setLineJoin(_:)",
+      "kind": "method",
+      "declaration": "func setLineJoin(_ join: CGLineJoin)",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgcontext/setlinejoin(_:)",
+      "area": "CoreGraphics/Stroke",
+      "compileProbe": "CoreGraphics/Stroke/compile_CGContext_setLineJoin"
+    },
+    {
+      "name": "CGContext.setMiterLimit(_:)",
+      "kind": "method",
+      "declaration": "func setMiterLimit(_ limit: CGFloat)",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgcontext/setmiterlimit(_:)",
+      "area": "CoreGraphics/Stroke",
+      "compileProbe": "CoreGraphics/Stroke/compile_CGContext_setMiterLimit"
+    },
+    {
+      "name": "CGContext.setLineDash(phase:lengths:)",
+      "kind": "method",
+      "declaration": "func setLineDash(phase: CGFloat, lengths: [CGFloat])",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "7.0",
+        "macOS": "10.9",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgcontext/setlinedash(phase:lengths:)",
+      "area": "CoreGraphics/Stroke",
+      "compileProbe": "CoreGraphics/Stroke/compile_CGContext_setLineDash_phase_lengths"
+    },
+    {
+      "name": "CGContext.strokePath()",
+      "kind": "method",
+      "declaration": "func strokePath()",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgcontext/strokepath()",
+      "area": "CoreGraphics/Stroke",
+      "compileProbe": "CoreGraphics/Stroke/compile_CGContext_strokePath"
+    },
+    {
+      "name": "CGContext.stroke(_:)",
+      "kind": "method",
+      "declaration": "func stroke(_ rect: CGRect)",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgcontext/stroke(_:)",
+      "area": "CoreGraphics/Stroke",
+      "compileProbe": "CoreGraphics/Stroke/compile_CGContext_stroke_rect"
+    },
+    {
+      "name": "CGContext.stroke(_:width:)",
+      "kind": "method",
+      "declaration": "func stroke(_ rect: CGRect, width: CGFloat)",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgcontext/stroke(_:width:)",
+      "area": "CoreGraphics/Stroke",
+      "compileProbe": "CoreGraphics/Stroke/compile_CGContext_stroke_rect_width"
+    },
+    {
+      "name": "CGContext.strokeEllipse(in:)",
+      "kind": "method",
+      "declaration": "func strokeEllipse(in rect: CGRect)",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.4",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgcontext/strokeellipse(in:)",
+      "area": "CoreGraphics/Stroke",
+      "compileProbe": "CoreGraphics/Stroke/compile_CGContext_strokeEllipse_in"
+    },
+    {
+      "name": "CGContext.strokeLineSegments(between:)",
+      "kind": "method",
+      "declaration": "func strokeLineSegments(between points: [CGPoint])",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "7.0",
+        "macOS": "10.9",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgcontext/strokelinesegments(between:)",
+      "area": "CoreGraphics/Stroke",
+      "compileProbe": "CoreGraphics/Stroke/compile_CGContext_strokeLineSegments_between"
+    },
+    {
+      "name": "CGContext.drawPath(using:)",
+      "kind": "method",
+      "declaration": "func drawPath(using mode: CGPathDrawingMode)",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgcontext/drawpath(using:)",
+      "area": "CoreGraphics/Stroke",
+      "compileProbe": "CoreGraphics/Stroke/compile_CGContext_drawPath_using"
+    },
+    {
+      "name": "CGLineCap",
+      "kind": "enum",
+      "declaration": "enum CGLineCap",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cglinecap",
+      "area": "CoreGraphics/Stroke",
+      "compileProbe": "CoreGraphics/Stroke/compile_type_CGLineCap"
+    },
+    {
+      "name": "CGLineCap:BitwiseCopyable",
+      "kind": "conformance",
+      "declaration": "extension CGLineCap : BitwiseCopyable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cglinecap",
+      "area": "CoreGraphics/Stroke",
+      "compileProbe": "CoreGraphics/Stroke/compile_conformances_CGLineCap"
+    },
+    {
+      "name": "CGLineCap:Equatable",
+      "kind": "conformance",
+      "declaration": "extension CGLineCap : Equatable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cglinecap",
+      "area": "CoreGraphics/Stroke",
+      "compileProbe": "CoreGraphics/Stroke/compile_conformances_CGLineCap"
+    },
+    {
+      "name": "CGLineCap:Hashable",
+      "kind": "conformance",
+      "declaration": "extension CGLineCap : Hashable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cglinecap",
+      "area": "CoreGraphics/Stroke",
+      "compileProbe": "CoreGraphics/Stroke/compile_conformances_CGLineCap"
+    },
+    {
+      "name": "CGLineCap:RawRepresentable",
+      "kind": "conformance",
+      "declaration": "extension CGLineCap : RawRepresentable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cglinecap",
+      "area": "CoreGraphics/Stroke",
+      "compileProbe": "CoreGraphics/Stroke/compile_conformances_CGLineCap"
+    },
+    {
+      "name": "CGLineCap:Sendable",
+      "kind": "conformance",
+      "declaration": "extension CGLineCap : Sendable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cglinecap",
+      "area": "CoreGraphics/Stroke",
+      "compileProbe": "CoreGraphics/Stroke/compile_conformances_CGLineCap"
+    },
+    {
+      "name": "CGLineCap.butt",
+      "kind": "case",
+      "declaration": "case butt",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cglinecap/butt",
+      "area": "CoreGraphics/Stroke",
+      "compileProbe": "CoreGraphics/Stroke/compile_CGLineCap_butt"
+    },
+    {
+      "name": "CGLineCap.round",
+      "kind": "case",
+      "declaration": "case round",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cglinecap/round",
+      "area": "CoreGraphics/Stroke",
+      "compileProbe": "CoreGraphics/Stroke/compile_CGLineCap_round"
+    },
+    {
+      "name": "CGLineCap.square",
+      "kind": "case",
+      "declaration": "case square",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cglinecap/square",
+      "area": "CoreGraphics/Stroke",
+      "compileProbe": "CoreGraphics/Stroke/compile_CGLineCap_square"
+    },
+    {
+      "name": "CGLineCap.init(rawValue:)",
+      "kind": "init",
+      "declaration": "init?(rawValue: Int32)",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cglinecap/init(rawvalue:)",
+      "area": "CoreGraphics/Stroke",
+      "compileProbe": "CoreGraphics/Stroke/compile_CGLineCap_init_rawValue"
+    },
+    {
+      "name": "CGLineCap.rawValue",
+      "kind": "property",
+      "declaration": "var rawValue: Int32 { get }",
+      "requirementOf": "RawRepresentable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/rawrepresentable/rawvalue-swift.property",
+      "area": "CoreGraphics/Stroke",
+      "compileProbe": "CoreGraphics/Stroke/compile_CGLineCap_rawValue"
+    },
+    {
+      "name": "CGLineJoin",
+      "kind": "enum",
+      "declaration": "enum CGLineJoin",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cglinejoin",
+      "area": "CoreGraphics/Stroke",
+      "compileProbe": "CoreGraphics/Stroke/compile_type_CGLineJoin"
+    },
+    {
+      "name": "CGLineJoin:BitwiseCopyable",
+      "kind": "conformance",
+      "declaration": "extension CGLineJoin : BitwiseCopyable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cglinejoin",
+      "area": "CoreGraphics/Stroke",
+      "compileProbe": "CoreGraphics/Stroke/compile_conformances_CGLineJoin"
+    },
+    {
+      "name": "CGLineJoin:Equatable",
+      "kind": "conformance",
+      "declaration": "extension CGLineJoin : Equatable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cglinejoin",
+      "area": "CoreGraphics/Stroke",
+      "compileProbe": "CoreGraphics/Stroke/compile_conformances_CGLineJoin"
+    },
+    {
+      "name": "CGLineJoin:Hashable",
+      "kind": "conformance",
+      "declaration": "extension CGLineJoin : Hashable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cglinejoin",
+      "area": "CoreGraphics/Stroke",
+      "compileProbe": "CoreGraphics/Stroke/compile_conformances_CGLineJoin"
+    },
+    {
+      "name": "CGLineJoin:RawRepresentable",
+      "kind": "conformance",
+      "declaration": "extension CGLineJoin : RawRepresentable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cglinejoin",
+      "area": "CoreGraphics/Stroke",
+      "compileProbe": "CoreGraphics/Stroke/compile_conformances_CGLineJoin"
+    },
+    {
+      "name": "CGLineJoin:Sendable",
+      "kind": "conformance",
+      "declaration": "extension CGLineJoin : Sendable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cglinejoin",
+      "area": "CoreGraphics/Stroke",
+      "compileProbe": "CoreGraphics/Stroke/compile_conformances_CGLineJoin"
+    },
+    {
+      "name": "CGLineJoin.miter",
+      "kind": "case",
+      "declaration": "case miter",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cglinejoin/miter",
+      "area": "CoreGraphics/Stroke",
+      "compileProbe": "CoreGraphics/Stroke/compile_CGLineJoin_miter"
+    },
+    {
+      "name": "CGLineJoin.round",
+      "kind": "case",
+      "declaration": "case round",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cglinejoin/round",
+      "area": "CoreGraphics/Stroke",
+      "compileProbe": "CoreGraphics/Stroke/compile_CGLineJoin_round"
+    },
+    {
+      "name": "CGLineJoin.bevel",
+      "kind": "case",
+      "declaration": "case bevel",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cglinejoin/bevel",
+      "area": "CoreGraphics/Stroke",
+      "compileProbe": "CoreGraphics/Stroke/compile_CGLineJoin_bevel"
+    },
+    {
+      "name": "CGLineJoin.init(rawValue:)",
+      "kind": "init",
+      "declaration": "init?(rawValue: Int32)",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cglinejoin/init(rawvalue:)",
+      "area": "CoreGraphics/Stroke",
+      "compileProbe": "CoreGraphics/Stroke/compile_CGLineJoin_init_rawValue"
+    },
+    {
+      "name": "CGLineJoin.rawValue",
+      "kind": "property",
+      "declaration": "var rawValue: Int32 { get }",
+      "requirementOf": "RawRepresentable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/rawrepresentable/rawvalue-swift.property",
+      "area": "CoreGraphics/Stroke",
+      "compileProbe": "CoreGraphics/Stroke/compile_CGLineJoin_rawValue"
+    },
+    {
+      "name": "CGPathDrawingMode",
+      "kind": "enum",
+      "declaration": "enum CGPathDrawingMode",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgpathdrawingmode",
+      "area": "CoreGraphics/Stroke",
+      "compileProbe": "CoreGraphics/Stroke/compile_type_CGPathDrawingMode"
+    },
+    {
+      "name": "CGPathDrawingMode:BitwiseCopyable",
+      "kind": "conformance",
+      "declaration": "extension CGPathDrawingMode : BitwiseCopyable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgpathdrawingmode",
+      "area": "CoreGraphics/Stroke",
+      "compileProbe": "CoreGraphics/Stroke/compile_conformances_CGPathDrawingMode"
+    },
+    {
+      "name": "CGPathDrawingMode:Equatable",
+      "kind": "conformance",
+      "declaration": "extension CGPathDrawingMode : Equatable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgpathdrawingmode",
+      "area": "CoreGraphics/Stroke",
+      "compileProbe": "CoreGraphics/Stroke/compile_conformances_CGPathDrawingMode"
+    },
+    {
+      "name": "CGPathDrawingMode:Hashable",
+      "kind": "conformance",
+      "declaration": "extension CGPathDrawingMode : Hashable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgpathdrawingmode",
+      "area": "CoreGraphics/Stroke",
+      "compileProbe": "CoreGraphics/Stroke/compile_conformances_CGPathDrawingMode"
+    },
+    {
+      "name": "CGPathDrawingMode:RawRepresentable",
+      "kind": "conformance",
+      "declaration": "extension CGPathDrawingMode : RawRepresentable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgpathdrawingmode",
+      "area": "CoreGraphics/Stroke",
+      "compileProbe": "CoreGraphics/Stroke/compile_conformances_CGPathDrawingMode"
+    },
+    {
+      "name": "CGPathDrawingMode:Sendable",
+      "kind": "conformance",
+      "declaration": "extension CGPathDrawingMode : Sendable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgpathdrawingmode",
+      "area": "CoreGraphics/Stroke",
+      "compileProbe": "CoreGraphics/Stroke/compile_conformances_CGPathDrawingMode"
+    },
+    {
+      "name": "CGPathDrawingMode.fill",
+      "kind": "case",
+      "declaration": "case fill",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgpathdrawingmode/fill",
+      "area": "CoreGraphics/Stroke",
+      "compileProbe": "CoreGraphics/Stroke/compile_CGPathDrawingMode_fill"
+    },
+    {
+      "name": "CGPathDrawingMode.eoFill",
+      "kind": "case",
+      "declaration": "case eoFill",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgpathdrawingmode/eofill",
+      "area": "CoreGraphics/Stroke",
+      "compileProbe": "CoreGraphics/Stroke/compile_CGPathDrawingMode_eoFill"
+    },
+    {
+      "name": "CGPathDrawingMode.stroke",
+      "kind": "case",
+      "declaration": "case stroke",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgpathdrawingmode/stroke",
+      "area": "CoreGraphics/Stroke",
+      "compileProbe": "CoreGraphics/Stroke/compile_CGPathDrawingMode_stroke"
+    },
+    {
+      "name": "CGPathDrawingMode.fillStroke",
+      "kind": "case",
+      "declaration": "case fillStroke",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgpathdrawingmode/fillstroke",
+      "area": "CoreGraphics/Stroke",
+      "compileProbe": "CoreGraphics/Stroke/compile_CGPathDrawingMode_fillStroke"
+    },
+    {
+      "name": "CGPathDrawingMode.eoFillStroke",
+      "kind": "case",
+      "declaration": "case eoFillStroke",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgpathdrawingmode/eofillstroke",
+      "area": "CoreGraphics/Stroke",
+      "compileProbe": "CoreGraphics/Stroke/compile_CGPathDrawingMode_eoFillStroke"
+    },
+    {
+      "name": "CGPathDrawingMode.init(rawValue:)",
+      "kind": "init",
+      "declaration": "init?(rawValue: Int32)",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgpathdrawingmode/init(rawvalue:)",
+      "area": "CoreGraphics/Stroke",
+      "compileProbe": "CoreGraphics/Stroke/compile_CGPathDrawingMode_init_rawValue"
+    },
+    {
+      "name": "CGPathDrawingMode.rawValue",
+      "kind": "property",
+      "declaration": "var rawValue: Int32 { get }",
+      "requirementOf": "RawRepresentable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/rawrepresentable/rawvalue-swift.property",
+      "area": "CoreGraphics/Stroke",
+      "compileProbe": "CoreGraphics/Stroke/compile_CGPathDrawingMode_rawValue"
     }
   ]
 }

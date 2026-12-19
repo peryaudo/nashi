@@ -971,3 +971,7 @@ Members with a documentation page that the area of the view as a hierarchy over 
   They remain unskipped and are owed by
   `UIKit/UIViewOnTarget`. See the [memo](spec/UIKit/UIView.md#oracle-answers)
   for the oracle observations.
+
+## CoreGraphics/Stroke
+
+- 2026-12-18 (spec): these members of `CGContext` have documentation pages and no `api-docs` entry, since the area does not cover them (`docs/spec/CoreGraphics/Stroke.md`, "Scope"): `setStrokeColor(_:)` with a pointer to components (https://developer.apple.com/documentation/coregraphics/cgcontext/setstrokecolor(_:)-4pd8p), `setStrokeColorSpace(_:)` (https://developer.apple.com/documentation/coregraphics/cgcontext/setstrokecolorspace(_:)), `setStrokeColor(cyan:magenta:yellow:black:alpha:)` (https://developer.apple.com/documentation/coregraphics/cgcontext/setstrokecolor(cyan:magenta:yellow:black:alpha:)), `replacePathWithStrokedPath()` (https://developer.apple.com/documentation/coregraphics/cgcontext/replacepathwithstrokedpath()) and `setFlatness(_:)` (https://developer.apple.com/documentation/coregraphics/cgcontext/setflatness(_:)).
