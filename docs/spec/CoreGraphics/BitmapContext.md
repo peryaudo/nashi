@@ -338,12 +338,6 @@ Paths
 
 Each is "Unspecified: confirm with a probe"; the inputs named would settle it.
 
-- The rule that rounds a component to a byte. The goldens hold single values: 0.25, 0.5 and 0.75
-  are stored as 64, 128 and 191 (`gray_fill`), and a half-opaque 0 over an opaque 1 as 127
-  (`normal_blend`, red). The tolerance of 2/255 does not hold an implementation to them. Exact
-  bytes over a range of components and alphas would settle the rule. The additions below await
-  oracle answers.
-- `NaN` and infinite coordinates, sizes or angles. The additions below await oracle answers.
 - A bitmap too large to allocate.
 - Drawing from more than one thread.
 
@@ -399,33 +393,47 @@ quantization, and nonfinite global alpha with different fill or destination valu
 
 BitmapContextFills uses the U1–U17 rectangle observations and U19–U21
 for state and transformations. Clip and path operations await BitmapContextPaths.
-Rectangle pixels are sampled at their centers for now; the fractional edge coverage
-and quantization rules belong to EdgeCoverage.
+Rectangle pixels are sampled at their centers for now; fractional edge coverage
+belongs to EdgeCoverage.
 
-### Additional public observations awaiting oracle answers
+### Additional public oracle answers
 
 - `gray_bitmap_format` records bits per component and pixel, explicit and automatic stride,
   and alpha and bitmap information for DeviceGray with premultiplied-last alpha. Exact integer
   bytes from a partial-alpha gray fill and two different partial-alpha RGB fills distinguish
   gray-plus-alpha storage from RGBA and distinguish alternative RGB-to-gray conversions.
+  The oracle records 16 bits per pixel, automatic stride 64 at width 20, explicit stride 80,
+  and both alpha and bitmap information 1. The four samples are [71, 102], [75, 153],
+  [106, 153] and [0, 0]. The results are consistent with direct gray and the RGB-to-device-gray
+  conversion already implemented from the CGColor memo, followed by premultiplication.
 - `normal_blend_quantization` initializes caller memory to known transparent, translucent and
   opaque premultiplied pixels. Four asymmetric fill colors with different color alphas and five
   global alphas are drawn independently over each destination. The interior pixel is recorded as
   four integer bytes with exact comparison, in destination, color, global-alpha order. This
   distinguishes rounding of the source before compositing, rounding of the blended result, and
-  the quantization of global alpha.
+  the quantization of global alpha. All 60 recorded pixels match rounding each premultiplied
+  source component (using the product of the two alphas) to the nearest byte, then adding the
+  destination byte multiplied by the complement of the quantized source alpha and rounded
+  to the nearest byte.
 - `nonfinite_rgb_components`, `nonfinite_rgb_alpha`, `nonfinite_gray_components`,
   `nonfinite_gray_alpha`, `nonfinite_global_alpha`, and `nonfinite_color_object` record the
   result of NaN, positive infinity and negative infinity on a fresh bitmap. The color-object
   case also records whether the public CGColor initializer succeeds. These distinguish clamping,
-  treating invalid values as zero, and retaining the prior fill color or alpha.
+  treating invalid values as zero, and retaining the prior fill color or alpha. The samples
+  show NaN and negative infinity behaving as zero, and positive infinity as one. All six
+  tested color object initializations succeed.
 - `nonfinite_fill_rect` and `nonfinite_clear_rect` try each nonfinite value separately as x, y,
   width and height, recording interior samples after the operation. They distinguish leaving
-  the destination unchanged from treating an infinite extent as covering the bitmap.
+  the destination unchanged from treating an infinite extent as covering the bitmap. A positive
+  infinite width or height paints or clears all three samples with the other extent spanning
+  the bitmap. The tested NaN and negative-infinite extents and all nonfinite origins leave
+  the samples unchanged.
 - `nonfinite_translate`, `nonfinite_scale`, `nonfinite_rotate`, and `nonfinite_concatenate`
   record the six CTM components and the resulting interior pixel. ProbeKit encodes nonfinite
   floating-point values as their canonical strings. The observations distinguish rejecting a
   transformation, retaining nonfinite CTM components, and suppressing subsequent drawing.
+  The oracle retains the nonfinite results of affine multiplication, including NaN from zero
+  times infinity. All sampled pixels remain transparent after each transformation.
 
 Other unprobed creation inputs include caller memory with a zero stride, explicit stride
 padding, and alternative byte orders.
