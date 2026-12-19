@@ -1,0 +1,22 @@
+{
+  "probe": "UIKit/UIBezierPath/close_normal",
+  "records": [
+    {
+      "key": "state",
+      "kind": "value",
+      "value": {
+        "bounds": [10.0, 20.0, 30.0, 30.0],
+        "elements": [
+          [0.0, 10.0, 20.0],
+          [1.0, 40.0, 50.0],
+          [4.0]
+        ],
+        "empty": false,
+        "point": [10.0, 20.0]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "73fdebf36d7d601b995386c202bcf64a8ef902355c4c3688c891d61de8e0e686"
+}

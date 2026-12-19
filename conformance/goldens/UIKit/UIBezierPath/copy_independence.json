@@ -1,0 +1,61 @@
+{
+  "probe": "UIKit/UIBezierPath/copy_independence",
+  "records": [
+    {
+      "key": "initial",
+      "kind": "value",
+      "value": {
+        "bounds": [4.725849, 19.556909, 75.274151, 49.67386],
+        "elements": [
+          [0.0, 10.0, 20.0],
+          [3.0, -20.0, 80.0, 90.0, -30.0, 40.0, 50.0],
+          [2.0, 60.0, 100.0, 80.0, 20.0]
+        ],
+        "empty": false,
+        "point": [80.0, 20.0]
+      }
+    },
+    {
+      "key": "attributes",
+      "kind": "value",
+      "value": {
+        "cap": 1,
+        "dash": [5.0, 2.0, 3.0],
+        "evenOdd": true,
+        "exactFlatness": false,
+        "flatness": 0.25,
+        "join": 2,
+        "miter": 4.0,
+        "phase": 2.0,
+        "width": 7.0
+      }
+    },
+    {
+      "key": "afterOriginalChange",
+      "kind": "value",
+      "value": {
+        "bounds": [4.725849, 19.556909, 75.274151, 49.67386],
+        "elements": [
+          [0.0, 10.0, 20.0],
+          [3.0, -20.0, 80.0, 90.0, -30.0, 40.0, 50.0],
+          [2.0, 60.0, 100.0, 80.0, 20.0]
+        ],
+        "empty": false,
+        "point": [80.0, 20.0]
+      }
+    },
+    {
+      "key": "original",
+      "kind": "value",
+      "value": {
+        "bounds": ["+Infinity", "+Infinity", 0.0, 0.0],
+        "elements": [],
+        "empty": true,
+        "point": [0.0, 0.0]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c042072dc766f643f1ea888af745355eb56036b96775714c6bc50ac315d2e317"
+}

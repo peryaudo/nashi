@@ -1,0 +1,25 @@
+{
+  "probe": "UIKit/UIBezierPath/woven_mat",
+  "records": [
+    {
+      "key": "state",
+      "kind": "value",
+      "value": {
+        "bounds": [10.0, 20.0, 180.0, 160.0],
+        "elements": [
+          [0.0, 10.0, 20.0],
+          [1.0, 190.0, 20.0],
+          [1.0, 190.0, 180.0],
+          [1.0, 10.0, 180.0],
+          [1.0, 10.0, 20.0],
+          [1.0, 10.0, 20.0]
+        ],
+        "empty": false,
+        "point": [10.0, 20.0]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "36a8ee77210ae5d5e3502ec8a09c1a8e4dc6658dbf4461833610b72619fd0630"
+}

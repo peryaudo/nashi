@@ -1,0 +1,23 @@
+{
+  "probe": "UIKit/UIBezierPath/quad_after_close",
+  "records": [
+    {
+      "key": "state",
+      "kind": "value",
+      "value": {
+        "bounds": [10.0, 20.0, 30.0, 40.0],
+        "elements": [
+          [0.0, 10.0, 20.0],
+          [1.0, 40.0, 50.0],
+          [4.0],
+          [2.0, 20.0, 80.0, 40.0, 50.0]
+        ],
+        "empty": false,
+        "point": [40.0, 50.0]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0f31265ebd727415230e451a04fe420284f4d8ae3bfa5a6673390d0af600ae56"
+}

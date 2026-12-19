@@ -1,0 +1,20 @@
+{
+  "probe": "UIKit/UIBezierPath/stepping_stones",
+  "records": [
+    {
+      "key": "state",
+      "kind": "value",
+      "value": {
+        "bounds": [55.0, 65.0, 0.0, 0.0],
+        "elements": [
+          [0.0, 55.0, 65.0]
+        ],
+        "empty": false,
+        "point": [55.0, 65.0]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "df26254eb6220c3103c2799aa58b215fbaf53e1eff4eb01e02e4b8df48034e8a"
+}

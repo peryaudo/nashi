@@ -1,0 +1,23 @@
+{
+  "probe": "UIKit/UIBezierPath/defaults_rounded",
+  "records": [
+    {
+      "key": "attributes",
+      "kind": "value",
+      "value": {
+        "cap": 0,
+        "dash": [],
+        "evenOdd": false,
+        "exactFlatness": true,
+        "flatness": 0.6,
+        "join": 0,
+        "miter": 10.0,
+        "phase": 0.0,
+        "width": 1.0
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cbfa48f0cd322afc957e49a5c695d6222abe2c9808ebcd7fc96c7b85cbc778bf"
+}

@@ -1,0 +1,23 @@
+{
+  "probe": "UIKit/UIBezierPath/dash_large_phase",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "phase",
+      "kind": "value",
+      "value": 30.0
+    },
+    {
+      "key": "buffer",
+      "kind": "value",
+      "value": [5.0, 2.0, 3.0, 2.0, -99.0, -99.0, -99.0, -99.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "839b09343a1fbda78823ab04e1c25809702b46d5c6f0537dcf6a0218ea41c688"
+}

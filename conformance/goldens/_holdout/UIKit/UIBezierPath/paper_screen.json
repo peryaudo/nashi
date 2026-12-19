@@ -1,0 +1,24 @@
+{
+  "probe": "UIKit/UIBezierPath/paper_screen",
+  "records": [
+    {
+      "key": "state",
+      "kind": "value",
+      "value": {
+        "bounds": [10.0, 20.0, 0.0, 65.0],
+        "elements": [
+          [0.0, 10.0, 20.0],
+          [1.0, 10.0, 20.0],
+          [1.0, 10.0, 85.0],
+          [1.0, 10.0, 85.0],
+          [4.0]
+        ],
+        "empty": false,
+        "point": [10.0, 20.0]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "eb60867050d81121d8f4b63f529790f3268015ea25922a2f7a7e32c641691a69"
+}

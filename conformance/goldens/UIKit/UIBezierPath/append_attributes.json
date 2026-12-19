@@ -1,0 +1,23 @@
+{
+  "probe": "UIKit/UIBezierPath/append_attributes",
+  "records": [
+    {
+      "key": "attributes",
+      "kind": "value",
+      "value": {
+        "cap": 1,
+        "dash": [5.0, 2.0, 3.0],
+        "evenOdd": true,
+        "exactFlatness": false,
+        "flatness": 0.25,
+        "join": 2,
+        "miter": 4.0,
+        "phase": 2.0,
+        "width": 7.0
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "00712a11247fd185530ea706a5e15f06d99964c8edc548a77ff5ac6dc5e2cd00"
+}

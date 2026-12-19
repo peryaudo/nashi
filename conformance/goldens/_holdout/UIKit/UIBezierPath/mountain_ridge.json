@@ -1,0 +1,23 @@
+{
+  "probe": "UIKit/UIBezierPath/mountain_ridge",
+  "records": [
+    {
+      "key": "value0",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "value1",
+      "kind": "value",
+      "value": -1.0
+    },
+    {
+      "key": "value2",
+      "kind": "value",
+      "value": 5.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b3e3f94fcb43eaf0d92d434f90972948c212177119aef70731758a7546c838ce"
+}

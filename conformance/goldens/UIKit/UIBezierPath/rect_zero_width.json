@@ -1,0 +1,24 @@
+{
+  "probe": "UIKit/UIBezierPath/rect_zero_width",
+  "records": [
+    {
+      "key": "state",
+      "kind": "value",
+      "value": {
+        "bounds": [10.0, 20.0, 0.0, 40.0],
+        "elements": [
+          [0.0, 10.0, 20.0],
+          [1.0, 10.0, 20.0],
+          [1.0, 10.0, 60.0],
+          [1.0, 10.0, 60.0],
+          [4.0]
+        ],
+        "empty": false,
+        "point": [10.0, 20.0]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "14805c7417ed73978bcd201bb6218427cc3fd0e0204bb11614cfc03e53cf1d66"
+}

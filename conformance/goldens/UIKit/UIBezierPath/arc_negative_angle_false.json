@@ -1,0 +1,21 @@
+{
+  "probe": "UIKit/UIBezierPath/arc_negative_angle_false",
+  "records": [
+    {
+      "key": "state",
+      "kind": "value",
+      "value": {
+        "bounds": [50.0, 20.0, 40.0, 40.0],
+        "elements": [
+          [0.0, 90.0, 60.0],
+          [3.0, 90.0, 37.90861, 72.09139, 20.0, 50.0, 20.0]
+        ],
+        "empty": false,
+        "point": [50.0, 20.0]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "da6c94467b5e1fdd8e6b079c1f48d8e88514b3f29f614b2ec82f3357793a61ed"
+}

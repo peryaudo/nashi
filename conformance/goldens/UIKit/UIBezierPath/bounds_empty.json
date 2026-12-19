@@ -1,0 +1,18 @@
+{
+  "probe": "UIKit/UIBezierPath/bounds_empty",
+  "records": [
+    {
+      "key": "state",
+      "kind": "value",
+      "value": {
+        "bounds": ["+Infinity", "+Infinity", 0.0, 0.0],
+        "elements": [],
+        "empty": true,
+        "point": [0.0, 0.0]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "238a16e469c5ce4ebdc626c19aabcdb7cb43b5b758fdfc0265544222ba2ac3f5"
+}

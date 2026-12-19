@@ -1,0 +1,22 @@
+{
+  "probe": "UIKit/UIBezierPath/arc_three_quarters_true",
+  "records": [
+    {
+      "key": "state",
+      "kind": "value",
+      "value": {
+        "bounds": [21.715729, 60.0, 68.284271, 40.0],
+        "elements": [
+          [0.0, 90.0, 60.0],
+          [3.0, 90.0, 82.09139, 72.09139, 100.0, 50.0, 100.0],
+          [3.0, 39.39134, 100.0, 29.217184, 95.785726, 21.715729, 88.284271]
+        ],
+        "empty": false,
+        "point": [21.715729, 88.284271]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8e91338ccde3a0890a1ef42bdcf545f75883704b9d4ae1a20e832d4f85e27cc3"
+}

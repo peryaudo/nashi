@@ -1,0 +1,23 @@
+{
+  "probe": "UIKit/UIBezierPath/reverse_attributes",
+  "records": [
+    {
+      "key": "attributes",
+      "kind": "value",
+      "value": {
+        "cap": 0,
+        "dash": [],
+        "evenOdd": false,
+        "exactFlatness": true,
+        "flatness": 0.6,
+        "join": 0,
+        "miter": 10.0,
+        "phase": 0.0,
+        "width": 1.0
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2cd71723e635ea0dbf6bc4d7eccecb6a2a5722319c450fce3e1945dace30d692"
+}

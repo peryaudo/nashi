@@ -1,0 +1,22 @@
+{
+  "probe": "UIKit/UIBezierPath/iron_horseshoe",
+  "records": [
+    {
+      "key": "state",
+      "kind": "value",
+      "value": {
+        "bounds": [70.0, 60.0, 20.0, 34.641016],
+        "elements": [
+          [0.0, 90.0, 60.0],
+          [1.0, 90.0, 60.0],
+          [3.0, 90.0, 74.290624, 82.376043, 87.495704, 70.0, 94.641016]
+        ],
+        "empty": false,
+        "point": [70.0, 94.641016]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fba20d363ddd7717e5173909a660db8aa13ad58a04b72fed56ae9037fd4e0cec"
+}

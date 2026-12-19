@@ -1,0 +1,23 @@
+{
+  "probe": "UIKit/UIBezierPath/striped_scarf",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "phase",
+      "kind": "value",
+      "value": 7.0
+    },
+    {
+      "key": "buffer",
+      "kind": "value",
+      "value": [5.0, 2.0, 3.0, 2.0, -99.0, -99.0, -99.0, -99.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e8464466cc6aa88f075bbc2035e2ce7607b34d19d7ef78b3dcd60da3746ce001"
+}

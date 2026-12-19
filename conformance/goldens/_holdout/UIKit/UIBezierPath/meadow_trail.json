@@ -1,0 +1,21 @@
+{
+  "probe": "UIKit/UIBezierPath/meadow_trail",
+  "records": [
+    {
+      "key": "state",
+      "kind": "value",
+      "value": {
+        "bounds": [20.0, 25.0, 30.0, 48.75],
+        "elements": [
+          [0.0, 20.0, 25.0],
+          [3.0, 20.0, 90.0, 50.0, 90.0, 50.0, 25.0]
+        ],
+        "empty": false,
+        "point": [50.0, 25.0]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "904768c44d24d56b9538396c8fb152bb9f8df63f2d3e919cd5209ca32c4c4bda"
+}

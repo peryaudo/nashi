@@ -1,0 +1,22 @@
+{
+  "probe": "UIKit/UIBezierPath/telescope_mount",
+  "records": [
+    {
+      "key": "state",
+      "kind": "value",
+      "value": {
+        "bounds": [-240.0, 9.778455, 225.822453, 24.83693],
+        "elements": [
+          [0.0, -30.0, 10.0],
+          [3.0, 60.0, 40.0, -270.0, -15.0, -120.0, 25.0],
+          [2.0, -180.0, 50.0, -240.0, 10.0]
+        ],
+        "empty": false,
+        "point": [-240.0, 10.0]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1cdedc9c8bd7e640afd71b40d841d44898011c9e65a1980c810343cfc915fc43"
+}

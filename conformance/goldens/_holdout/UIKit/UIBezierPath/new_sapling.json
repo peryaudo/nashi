@@ -1,0 +1,20 @@
+{
+  "probe": "UIKit/UIBezierPath/new_sapling",
+  "records": [
+    {
+      "key": "state",
+      "kind": "value",
+      "value": {
+        "bounds": [65.0, 75.0, 0.0, 0.0],
+        "elements": [
+          [0.0, 65.0, 75.0]
+        ],
+        "empty": false,
+        "point": [65.0, 75.0]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ff853b57698fe5dd154b19a36241967321854a7576ca47ae63b60a5b3ec30ff1"
+}

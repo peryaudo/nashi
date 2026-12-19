@@ -1,0 +1,24 @@
+{
+  "probe": "UIKit/UIBezierPath/quilt_patch",
+  "records": [
+    {
+      "key": "state",
+      "kind": "value",
+      "value": {
+        "bounds": [6.0, 9.0, 56.0, 31.0],
+        "elements": [
+          [0.0, 6.0, 40.0],
+          [1.0, 62.0, 40.0],
+          [1.0, 62.0, 9.0],
+          [1.0, 6.0, 9.0],
+          [4.0]
+        ],
+        "empty": false,
+        "point": [6.0, 40.0]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4a5ad34c06279ab3b1060006f2a0a74a6058e48b270b5d218b916c05d62d656f"
+}

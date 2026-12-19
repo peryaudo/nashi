@@ -1,0 +1,23 @@
+{
+  "probe": "UIKit/UIBezierPath/attribute_lineWidth",
+  "records": [
+    {
+      "key": "value0",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "value1",
+      "kind": "value",
+      "value": -3.0
+    },
+    {
+      "key": "value2",
+      "kind": "value",
+      "value": 12.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ec8b57a04ef17fa5e8ae3e589c4fdf5f70ae1d69c72da47e765b99a562cffa0e"
+}

@@ -1,0 +1,23 @@
+{
+  "probe": "UIKit/UIBezierPath/dash_even",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "phase",
+      "kind": "value",
+      "value": 6.0
+    },
+    {
+      "key": "buffer",
+      "kind": "value",
+      "value": [5.0, 2.0, 3.0, 2.0, -99.0, -99.0, -99.0, -99.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f78cb30b7b26703bf5fc00cf44f67ca1dc99e38c021025152b292892f0b0e29d"
+}

@@ -1,0 +1,24 @@
+{
+  "probe": "UIKit/UIBezierPath/arc_full_backward_false",
+  "records": [
+    {
+      "key": "state",
+      "kind": "value",
+      "value": {
+        "bounds": [10.0, 20.0, 80.0, 80.0],
+        "elements": [
+          [0.0, 90.0, 60.0],
+          [3.0, 90.0, 37.90861, 72.09139, 20.0, 50.0, 20.0],
+          [3.0, 27.90861, 20.0, 10.0, 37.90861, 10.0, 60.0],
+          [3.0, 10.0, 82.09139, 27.90861, 100.0, 50.0, 100.0],
+          [3.0, 72.09139, 100.0, 90.0, 82.09139, 90.0, 60.0]
+        ],
+        "empty": false,
+        "point": [90.0, 60.0]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e26bb9cbb2ece3cf602c0c45b617d1fb5e9eb30cacc1ebcda275b02536f3bab7"
+}

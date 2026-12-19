@@ -1,0 +1,18 @@
+{
+  "probe": "UIKit/UIBezierPath/bent_reed",
+  "records": [
+    {
+      "key": "state",
+      "kind": "value",
+      "value": {
+        "bounds": ["+Infinity", "+Infinity", 0.0, 0.0],
+        "elements": [],
+        "empty": true,
+        "point": [0.0, 0.0]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7b4581c629903452a879d2748e78a787b87a7afee184a637feb1b2385d4114ad"
+}

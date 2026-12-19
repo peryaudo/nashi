@@ -1,0 +1,23 @@
+{
+  "probe": "UIKit/UIBezierPath/line_after_close",
+  "records": [
+    {
+      "key": "state",
+      "kind": "value",
+      "value": {
+        "bounds": [10.0, 20.0, 30.0, 30.0],
+        "elements": [
+          [0.0, 10.0, 20.0],
+          [1.0, 40.0, 50.0],
+          [4.0],
+          [1.0, 40.0, 50.0]
+        ],
+        "empty": false,
+        "point": [40.0, 50.0]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "dcb7d22f1bb3fd234702926c59b6b37bc40b1fe548a6afe53d37d49ac7f97995"
+}

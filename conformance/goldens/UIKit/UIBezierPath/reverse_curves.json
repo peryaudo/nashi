@@ -1,0 +1,22 @@
+{
+  "probe": "UIKit/UIBezierPath/reverse_curves",
+  "records": [
+    {
+      "key": "state",
+      "kind": "value",
+      "value": {
+        "bounds": [4.725849, 19.556909, 75.274151, 49.67386],
+        "elements": [
+          [0.0, 80.0, 20.0],
+          [2.0, 60.0, 100.0, 40.0, 50.0],
+          [3.0, 90.0, -30.0, -20.0, 80.0, 10.0, 20.0]
+        ],
+        "empty": false,
+        "point": [10.0, 20.0]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b0c31b97f428bc48363be18e2cf35c9c55d2b03fd0aa658f7cb0028acb78d56b"
+}

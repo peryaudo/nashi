@@ -1,0 +1,22 @@
+{
+  "probe": "UIKit/UIBezierPath/drifting_cloud",
+  "records": [
+    {
+      "key": "state",
+      "kind": "value",
+      "value": {
+        "bounds": [-6.274151, 36.556909, 75.274151, 49.67386],
+        "elements": [
+          [0.0, -1.0, 37.0],
+          [3.0, -31.0, 97.0, 79.0, -13.0, 29.0, 67.0],
+          [2.0, 49.0, 117.0, 69.0, 37.0]
+        ],
+        "empty": false,
+        "point": [69.0, 37.0]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f6efe0ec88003a0e1dd29e9ebc2bc54948c1a326a4b42d3447536e3b46dcfd95"
+}

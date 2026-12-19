@@ -1,0 +1,20 @@
+{
+  "probe": "UIKit/UIBezierPath/remove_then_rebuild",
+  "records": [
+    {
+      "key": "state",
+      "kind": "value",
+      "value": {
+        "bounds": [80.0, 90.0, 0.0, 0.0],
+        "elements": [
+          [0.0, 80.0, 90.0]
+        ],
+        "empty": false,
+        "point": [80.0, 90.0]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "af68757222ba54912f0d5d7e52be99f920c456fee91365a8db2de48ad79cf17c"
+}

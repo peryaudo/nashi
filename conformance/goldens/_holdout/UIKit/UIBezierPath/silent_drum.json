@@ -1,0 +1,23 @@
+{
+  "probe": "UIKit/UIBezierPath/silent_drum",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "phase",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "buffer",
+      "kind": "value",
+      "value": [-99.0, -99.0, -99.0, -99.0, -99.0, -99.0, -99.0, -99.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "60c2c780b7f5b7fa36599eb161925b0711abf6b92b847576080a6b0d1ecfbec5"
+}

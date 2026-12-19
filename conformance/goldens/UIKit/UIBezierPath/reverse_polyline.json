@@ -1,0 +1,22 @@
+{
+  "probe": "UIKit/UIBezierPath/reverse_polyline",
+  "records": [
+    {
+      "key": "state",
+      "kind": "value",
+      "value": {
+        "bounds": [10.0, 20.0, 70.0, 30.0],
+        "elements": [
+          [0.0, 80.0, 20.0],
+          [1.0, 40.0, 50.0],
+          [1.0, 10.0, 20.0]
+        ],
+        "empty": false,
+        "point": [10.0, 20.0]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3432dbee0a679bd37d4eabf71b80f023988bb34d46358088c77143d5408b4a78"
+}

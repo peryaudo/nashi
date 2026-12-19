@@ -1,0 +1,23 @@
+{
+  "probe": "UIKit/UIBezierPath/add_arc_elsewhere",
+  "records": [
+    {
+      "key": "state",
+      "kind": "value",
+      "value": {
+        "bounds": [10.0, 20.0, 80.0, 80.0],
+        "elements": [
+          [0.0, 10.0, 20.0],
+          [1.0, 40.0, 50.0],
+          [1.0, 90.0, 60.0],
+          [3.0, 90.0, 82.09139, 72.09139, 100.0, 50.0, 100.0]
+        ],
+        "empty": false,
+        "point": [50.0, 100.0]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3165f92dee9df33fad53ca7a3fab1ebd122d290e7bbbbcc9098f7186b4189d29"
+}

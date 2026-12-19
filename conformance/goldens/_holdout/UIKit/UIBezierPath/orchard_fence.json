@@ -1,0 +1,24 @@
+{
+  "probe": "UIKit/UIBezierPath/orchard_fence",
+  "records": [
+    {
+      "key": "state",
+      "kind": "value",
+      "value": {
+        "bounds": [-18.0, 13.0, 25.0, 51.0],
+        "elements": [
+          [0.0, -18.0, 13.0],
+          [1.0, 7.0, 13.0],
+          [1.0, 7.0, 64.0],
+          [1.0, -18.0, 64.0],
+          [4.0]
+        ],
+        "empty": false,
+        "point": [-18.0, 13.0]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0d465e77297aeee565dc4769977a10b59e26081b04c457ab93955e345536afca"
+}

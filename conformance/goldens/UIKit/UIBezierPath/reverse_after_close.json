@@ -1,0 +1,24 @@
+{
+  "probe": "UIKit/UIBezierPath/reverse_after_close",
+  "records": [
+    {
+      "key": "state",
+      "kind": "value",
+      "value": {
+        "bounds": [0.0, 0.0, 80.0, 50.0],
+        "elements": [
+          [0.0, 80.0, 20.0],
+          [1.0, 0.0, 0.0],
+          [0.0, 40.0, 50.0],
+          [1.0, 10.0, 20.0],
+          [4.0]
+        ],
+        "empty": false,
+        "point": [40.0, 50.0]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e37ad2ecfb97e73eebdfddd0d8d90e9fd1cd11f0c59859cd02c5ce4b0abbd012"
+}

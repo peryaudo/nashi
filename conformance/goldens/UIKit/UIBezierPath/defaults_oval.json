@@ -1,0 +1,23 @@
+{
+  "probe": "UIKit/UIBezierPath/defaults_oval",
+  "records": [
+    {
+      "key": "attributes",
+      "kind": "value",
+      "value": {
+        "cap": 0,
+        "dash": [],
+        "evenOdd": false,
+        "exactFlatness": true,
+        "flatness": 0.6,
+        "join": 0,
+        "miter": 10.0,
+        "phase": 0.0,
+        "width": 1.0
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "76d2f01bee508b0696fa4c30f6f3e144e9c9c24e14fccd2227f7bf812a14951a"
+}

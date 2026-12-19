@@ -1,0 +1,23 @@
+{
+  "probe": "UIKit/UIBezierPath/level_field",
+  "records": [
+    {
+      "key": "value0",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "value1",
+      "kind": "value",
+      "value": -1.0
+    },
+    {
+      "key": "value2",
+      "kind": "value",
+      "value": 0.35
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "35b7014daf98018379f22fa1d7c545a13e4f746dcd683de2c63e43b0f4a7d53b"
+}

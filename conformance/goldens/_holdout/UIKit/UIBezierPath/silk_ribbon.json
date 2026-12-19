@@ -1,0 +1,22 @@
+{
+  "probe": "UIKit/UIBezierPath/silk_ribbon",
+  "records": [
+    {
+      "key": "state",
+      "kind": "value",
+      "value": {
+        "bounds": [9.0, 18.0, 51.0, 36.565217],
+        "elements": [
+          [0.0, 9.0, 18.0],
+          [2.0, 23.0, 76.0, 60.0, 42.0],
+          [4.0]
+        ],
+        "empty": false,
+        "point": [9.0, 18.0]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4a75bff22babb1d8a326d70ca7fc827d17c05555d6898b4f188d60eddf6c16ed"
+}

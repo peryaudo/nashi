@@ -1,0 +1,26 @@
+{
+  "probe": "UIKit/UIBezierPath/railway_carriage",
+  "records": [
+    {
+      "key": "state",
+      "kind": "value",
+      "value": {
+        "bounds": [10.0, 20.0, 45.0, 40.0],
+        "elements": [
+          [0.0, 10.0, 20.0],
+          [1.0, 40.0, 50.0],
+          [0.0, 10.0, 20.0],
+          [1.0, 55.0, 20.0],
+          [1.0, 55.0, 60.0],
+          [1.0, 10.0, 60.0],
+          [4.0]
+        ],
+        "empty": false,
+        "point": [10.0, 20.0]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c8dd9db358029ecbb2079948acd0709830b39d31c3225c0985451eeadc7bb034"
+}

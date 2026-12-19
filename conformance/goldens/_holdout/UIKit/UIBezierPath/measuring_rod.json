@@ -1,0 +1,23 @@
+{
+  "probe": "UIKit/UIBezierPath/measuring_rod",
+  "records": [
+    {
+      "key": "value0",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "value1",
+      "kind": "value",
+      "value": -3.0
+    },
+    {
+      "key": "value2",
+      "kind": "value",
+      "value": 15.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c204c7a337f597df6c90d9495cc491047f445365e1d6417f74f0ef34fa2d4446"
+}

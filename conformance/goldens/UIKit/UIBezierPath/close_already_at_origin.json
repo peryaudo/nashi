@@ -1,0 +1,23 @@
+{
+  "probe": "UIKit/UIBezierPath/close_already_at_origin",
+  "records": [
+    {
+      "key": "state",
+      "kind": "value",
+      "value": {
+        "bounds": [10.0, 20.0, 30.0, 30.0],
+        "elements": [
+          [0.0, 10.0, 20.0],
+          [1.0, 40.0, 50.0],
+          [1.0, 10.0, 20.0],
+          [4.0]
+        ],
+        "empty": false,
+        "point": [10.0, 20.0]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f9502f96e4065aa5a58fc9406f19f8a37d94c3888207d19b72f02a20b4887f04"
+}

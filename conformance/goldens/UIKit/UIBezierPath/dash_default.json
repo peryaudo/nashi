@@ -1,0 +1,23 @@
+{
+  "probe": "UIKit/UIBezierPath/dash_default",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "phase",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "buffer",
+      "kind": "value",
+      "value": [-99.0, -99.0, -99.0, -99.0, -99.0, -99.0, -99.0, -99.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "82846a65baaf000cd8789bb1878b845c19551864499437b7a924898fefaf3c06"
+}

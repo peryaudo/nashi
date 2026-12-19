@@ -1,0 +1,24 @@
+{
+  "probe": "UIKit/UIBezierPath/rect_null",
+  "records": [
+    {
+      "key": "state",
+      "kind": "value",
+      "value": {
+        "bounds": ["+Infinity", "+Infinity", 0.0, 0.0],
+        "elements": [
+          [0.0, "+Infinity", "+Infinity"],
+          [1.0, "+Infinity", "+Infinity"],
+          [1.0, "+Infinity", "+Infinity"],
+          [1.0, "+Infinity", "+Infinity"],
+          [4.0]
+        ],
+        "empty": false,
+        "point": ["+Infinity", "+Infinity"]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0d665c8c141ea0ea5a58becbd5931bb599dd7a9ad3ba2703a618f91dbf8f053e"
+}

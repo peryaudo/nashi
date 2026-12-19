@@ -1,0 +1,23 @@
+{
+  "probe": "UIKit/UIBezierPath/echo_chamber",
+  "records": [
+    {
+      "key": "state",
+      "kind": "value",
+      "value": {
+        "bounds": [10.0, 20.0, 35.0, 45.0],
+        "elements": [
+          [0.0, 10.0, 20.0],
+          [1.0, 45.0, 65.0],
+          [0.0, 10.0, 20.0],
+          [1.0, 45.0, 65.0]
+        ],
+        "empty": false,
+        "point": [45.0, 65.0]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1e45af6ef5f9be6a993ccf7b4052dbffb01969158f7a153fe7ab7a04c4c1f507"
+}

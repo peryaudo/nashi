@@ -1,0 +1,22 @@
+{
+  "probe": "UIKit/UIBezierPath/add_arc_aligned",
+  "records": [
+    {
+      "key": "state",
+      "kind": "value",
+      "value": {
+        "bounds": [50.0, 60.0, 40.0, 40.0],
+        "elements": [
+          [0.0, 90.0, 60.0],
+          [1.0, 90.0, 60.0],
+          [3.0, 90.0, 82.09139, 72.09139, 100.0, 50.0, 100.0]
+        ],
+        "empty": false,
+        "point": [50.0, 100.0]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "67c78dd231a1cacccc70401885d4c1e8ec316eb8e4d2ea1b250c10f364056bee"
+}

@@ -1,0 +1,25 @@
+{
+  "probe": "UIKit/UIBezierPath/corners_zero_x",
+  "records": [
+    {
+      "key": "state",
+      "kind": "value",
+      "value": {
+        "bounds": [10.0, 20.0, 200.0, 160.0],
+        "elements": [
+          [0.0, 10.0, 20.0],
+          [1.0, 210.0, 20.0],
+          [1.0, 210.0, 180.0],
+          [1.0, 10.0, 180.0],
+          [1.0, 10.0, 20.0],
+          [1.0, 10.0, 20.0]
+        ],
+        "empty": false,
+        "point": [10.0, 20.0]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5871f731763cbf02392366a668f9e6db75bdce122b6a24b5136b20241022d55e"
+}

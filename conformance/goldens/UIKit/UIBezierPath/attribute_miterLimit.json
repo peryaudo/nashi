@@ -1,0 +1,23 @@
+{
+  "probe": "UIKit/UIBezierPath/attribute_miterLimit",
+  "records": [
+    {
+      "key": "value0",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "value1",
+      "kind": "value",
+      "value": -1.0
+    },
+    {
+      "key": "value2",
+      "kind": "value",
+      "value": 3.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1aad9f7de2df327fb51eecd10ee192f76c33e99880569742754b8dc712a9fc83"
+}

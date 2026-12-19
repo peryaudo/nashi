@@ -1,0 +1,25 @@
+{
+  "probe": "UIKit/UIBezierPath/bounds_distant_move",
+  "records": [
+    {
+      "key": "state",
+      "kind": "value",
+      "value": {
+        "bounds": [10.0, 20.0, 290.0, 380.0],
+        "elements": [
+          [0.0, 10.0, 20.0],
+          [1.0, 40.0, 20.0],
+          [1.0, 40.0, 60.0],
+          [1.0, 10.0, 60.0],
+          [4.0],
+          [0.0, 300.0, 400.0]
+        ],
+        "empty": false,
+        "point": [300.0, 400.0]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2783f63361d701a9ce9f9d939618670df8c8a23d9b72dc0a26acd6eb3bf265ca"
+}

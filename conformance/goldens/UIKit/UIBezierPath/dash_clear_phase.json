@@ -1,0 +1,23 @@
+{
+  "probe": "UIKit/UIBezierPath/dash_clear_phase",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "phase",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "buffer",
+      "kind": "value",
+      "value": [-99.0, -99.0, -99.0, -99.0, -99.0, -99.0, -99.0, -99.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "356616e846c4fd71691deb8914c69ea2eb705f044804332268e52b84eb2fa578"
+}

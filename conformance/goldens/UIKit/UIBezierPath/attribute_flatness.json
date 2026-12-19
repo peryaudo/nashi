@@ -1,0 +1,23 @@
+{
+  "probe": "UIKit/UIBezierPath/attribute_flatness",
+  "records": [
+    {
+      "key": "value0",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "value1",
+      "kind": "value",
+      "value": -1.0
+    },
+    {
+      "key": "value2",
+      "kind": "value",
+      "value": 0.25
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "048fc7bf63b80ffbb457f6ce88682ce43c811bf73fbce09ee1c069ed53c1ab09"
+}

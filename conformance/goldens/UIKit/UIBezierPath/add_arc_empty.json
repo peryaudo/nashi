@@ -1,0 +1,21 @@
+{
+  "probe": "UIKit/UIBezierPath/add_arc_empty",
+  "records": [
+    {
+      "key": "state",
+      "kind": "value",
+      "value": {
+        "bounds": [50.0, 60.0, 40.0, 40.0],
+        "elements": [
+          [0.0, 90.0, 60.0],
+          [3.0, 90.0, 82.09139, 72.09139, 100.0, 50.0, 100.0]
+        ],
+        "empty": false,
+        "point": [50.0, 100.0]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e3df94bcecc05678552b68e41aef7f4e65fbece8225ffbe0604eeb908de8a2c1"
+}

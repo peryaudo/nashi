@@ -1,0 +1,23 @@
+{
+  "probe": "UIKit/UIBezierPath/dash_negative_phase",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "phase",
+      "kind": "value",
+      "value": -3.0
+    },
+    {
+      "key": "buffer",
+      "kind": "value",
+      "value": [5.0, 2.0, 3.0, 2.0, -99.0, -99.0, -99.0, -99.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "24362461764fd37c89aa8ce7f3c9b3608eadeac1319b8cf6e91005400841e8b4"
+}

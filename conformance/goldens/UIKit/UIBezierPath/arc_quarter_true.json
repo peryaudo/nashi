@@ -1,0 +1,21 @@
+{
+  "probe": "UIKit/UIBezierPath/arc_quarter_true",
+  "records": [
+    {
+      "key": "state",
+      "kind": "value",
+      "value": {
+        "bounds": [50.0, 60.0, 40.0, 40.0],
+        "elements": [
+          [0.0, 90.0, 60.0],
+          [3.0, 90.0, 82.09139, 72.09139, 100.0, 50.0, 100.0]
+        ],
+        "empty": false,
+        "point": [50.0, 100.0]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "65b05b52703bdd2426b2da1deb62c309b2d4d37f6321bc88a104c2eccba95421"
+}

@@ -1,0 +1,21 @@
+{
+  "probe": "UIKit/UIBezierPath/arc_radius_zero",
+  "records": [
+    {
+      "key": "state",
+      "kind": "value",
+      "value": {
+        "bounds": [50.0, 60.0, 0.0, 0.0],
+        "elements": [
+          [0.0, 50.0, 60.0],
+          [3.0, 50.0, 60.0, 50.0, 60.0, 50.0, 60.0]
+        ],
+        "empty": false,
+        "point": [50.0, 60.0]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8db3357056f82176f9d7665cd9a7bafff7f89bc223578ecee94523bbaac063df"
+}

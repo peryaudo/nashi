@@ -1,0 +1,23 @@
+{
+  "probe": "UIKit/UIBezierPath/dash_odd",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "phase",
+      "kind": "value",
+      "value": 6.0
+    },
+    {
+      "key": "buffer",
+      "kind": "value",
+      "value": [5.0, 2.0, 3.0, -99.0, -99.0, -99.0, -99.0, -99.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7f0528fed6c9ba575cc6880f27a3bd19c07e38d28a3e77af3d85f86178c2346b"
+}

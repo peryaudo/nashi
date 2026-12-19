@@ -1,0 +1,22 @@
+{
+  "probe": "UIKit/UIBezierPath/apply_scale",
+  "records": [
+    {
+      "key": "state",
+      "kind": "value",
+      "value": {
+        "bounds": [9.451698, 58.670728, 150.548302, 149.02158],
+        "elements": [
+          [0.0, 20.0, 60.0],
+          [3.0, -40.0, 240.0, 180.0, -90.0, 80.0, 150.0],
+          [2.0, 120.0, 300.0, 160.0, 60.0]
+        ],
+        "empty": false,
+        "point": [160.0, 60.0]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0c2b9bc945853fae8d4911f484931dc26b0b985794c6badf7fce596a2895816a"
+}

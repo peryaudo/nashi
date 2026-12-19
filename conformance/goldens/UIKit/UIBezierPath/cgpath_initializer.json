@@ -1,0 +1,36 @@
+{
+  "probe": "UIKit/UIBezierPath/cgpath_initializer",
+  "records": [
+    {
+      "key": "state",
+      "kind": "value",
+      "value": {
+        "bounds": [4.0, 7.0, 26.0, 33.0],
+        "elements": [
+          [0.0, 4.0, 7.0],
+          [1.0, 30.0, 40.0]
+        ],
+        "empty": false,
+        "point": [30.0, 40.0]
+      }
+    },
+    {
+      "key": "attributes",
+      "kind": "value",
+      "value": {
+        "cap": 0,
+        "dash": [],
+        "evenOdd": false,
+        "exactFlatness": true,
+        "flatness": 0.6,
+        "join": 0,
+        "miter": 10.0,
+        "phase": 0.0,
+        "width": 1.0
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1bcc632d5f5a6ad12f3751a9147158dea41237a57cef1dfc5194f4c7258676bc"
+}

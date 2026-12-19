@@ -1,0 +1,20 @@
+{
+  "probe": "UIKit/UIBezierPath/distant_beacon",
+  "records": [
+    {
+      "key": "state",
+      "kind": "value",
+      "value": {
+        "bounds": [42.0, 52.0, 0.0, 0.0],
+        "elements": [
+          [0.0, 42.0, 52.0]
+        ],
+        "empty": false,
+        "point": [42.0, 52.0]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f8a96d841a9377440d0f79559eceedb0740b91aa33e502c712572ca20cb78f80"
+}

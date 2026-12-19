@@ -1,0 +1,25 @@
+{
+  "probe": "UIKit/UIBezierPath/rounded_zero",
+  "records": [
+    {
+      "key": "state",
+      "kind": "value",
+      "value": {
+        "bounds": [10.0, 20.0, 200.0, 160.0],
+        "elements": [
+          [0.0, 10.0, 20.0],
+          [1.0, 210.0, 20.0],
+          [1.0, 210.0, 180.0],
+          [1.0, 10.0, 180.0],
+          [1.0, 10.0, 20.0],
+          [1.0, 10.0, 20.0]
+        ],
+        "empty": false,
+        "point": [10.0, 20.0]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "49b13ddafee2851d1e51bd3ca62ccdac0aec87b1cbb10fd79d6849dc20623fda"
+}
