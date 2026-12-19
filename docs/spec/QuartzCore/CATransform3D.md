@@ -187,9 +187,16 @@ Conversions
   not affine, one for each of the ten entries of the derived rule, with six different free entries:
   the six entries copied, the identity, or a projection that divides by `m44` (use `m44 = 2`).
 
-## Not probed
+## Probe coverage
 
-Nothing has been probed. Every item above is open.
+The compile probes cover all 35 declarations (U1), importing QuartzCore and ProbeKit.
+The public value probes cover U2–U21: layout and reflection, initialization and
+field mutation, makers and operation order, numerical boundaries and arithmetic
+rounding, inversion and singularity, the three predicates, and affine conversions.
+The holdout samples memberwise initialization and field mutation, translation,
+scaling and rotation (including signed zero, nonfinite inputs and unusual axes),
+composition and inversion, predicates, and both affine conversions with different inputs.
+The oracle has yet to establish the expected values for these probes.
 
 ## For the implementer
 
