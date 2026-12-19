@@ -623,7 +623,7 @@ which preserve the destination. Rounding the destination contribution or
 using a denominator of 256 fails some recorded values. This confirms the
 packed-gray rule used by the current rectangle implementation.
 
-### sRGB pixel format domain (awaiting oracle answers)
+### sRGB pixel format domain
 
 `create_srgb_order_formats` repeats the DeviceRGB order-format matrix
 with an sRGB destination. It requests each of the eight alpha raw values
@@ -634,11 +634,19 @@ information and bitmap information, and exact integer bytes at interior
 pixels of opaque and translucent RGB (0.2, 0.6, 0.9) fills with alpha
 1 and 0.4 respectively. The matched inputs distinguish a shared
 DeviceRGB/sRGB format table and byte layout from destination-specific
-acceptance or storage. The probe awaits its first oracle answer.
+acceptance or storage.
 
-The recorded bitmap spaces are DeviceRGB, sRGB and DeviceGray. The
-DeviceRGB and DeviceGray 8-bit alpha/order domains tested above have
-oracle answers; the matching sRGB domain awaits the new probe's results.
+The `create_srgb_order_formats` golden records the same acceptance and byte
+layout as `create_rgb_order_formats` across all 40 pairs. Twelve succeed:
+alpha raw values 1, 2, 5 and 6 at orders 0, 8192 and 16384. Every successful
+request returns 32 bits per pixel, stride 64, and the requested alpha and
+bitmap information. In RGBA order the opaque and translucent samples are
+[51, 153, 230, 255] and [20, 61, 92, 102]. Alpha 2 and 6 store the alpha
+first at orders 0 and 16384; order 8192 reverses each corresponding
+default-order byte layout. All other tested pairs return nil.
+
+The recorded bitmap spaces are DeviceRGB, sRGB and DeviceGray. All three
+8-bit alpha/order domains tested above have oracle answers.
 Other component widths and raw order/alpha inputs beyond those domains
 remain unspecified except for the five-bit DeviceRGB, premultipliedLast,
 default-order rejection recorded by `create_five_bits`. Other five-bit
