@@ -431,6 +431,32 @@ probes pass and the twelve documented known gaps remain unchanged.
 The target judge reports 190/202 public probes passing, including both
 additional probes. The twelve documented known gaps remain unchanged.
 
+## Additional fixed-color coverage awaiting oracle observations
+
+The landing judge reported overfit for UIKit/UIColor. The public coverage review
+identified these additional cases within the fixed-color scope:
+
+- U5–U6. `hsb_finite_sector_boundaries` samples the representable hues adjacent
+  to every sector boundary using several saturation/brightness pairs, including
+  extended saturation. `hsb_finite_extended_interactions` samples multiple
+  rotations and sextant interiors with varied saturation and brightness,
+  including simultaneous extended components and signed zero brightness.
+  Existing public probes vary many of these parameters in isolation. The
+  new probes record the exact stored RGB component bits for their interaction.
+- U12–U13. `getHue_finite_component_orderings` permutes finite native RGB
+  components across all six channel orders. It includes positive and mixed-sign
+  colors, tied extrema other than the primaries, nearly achromatic components,
+  and signed zero and subnormal chroma. Success and exact HSB output bits
+  distinguish channel selection and arithmetic at these boundaries.
+- U16. `withAlpha_native_getter_interaction` records native RGB getter and
+  stored component bits after replacing alpha with signed zeros, finite values,
+  infinities and NaN on RGB, white, HSB and fixed named colors. It also checks
+  the retained original components after the replacements. This observes how
+  each creation route interacts with the alpha clamp and native getter.
+
+These are independent native-color observations. No additional color-space
+conversion arithmetic or instance identity is measured.
+
 ## Ended the process
 
 - Oracle request `001797650861441-b34cfb2c`: reading `cgColor` on a `UIColor`
