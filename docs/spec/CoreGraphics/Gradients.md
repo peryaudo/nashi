@@ -519,6 +519,18 @@ rule, with the larger allowed t winning when two circles cover a point.
 
 Each needs further oracle observation; the inputs named would settle it.
 
+- Exact repeated-stop ties: sample a ramp with two differently colored stops
+  at the same interior location, and repeated zero and one locations, with
+  the effective interpolation parameter exactly on the tie. The arithmetic
+  uses the outgoing interior color and the incoming final color, consistent
+  with the one-sided samples in U5.
+- Degenerate geometry boundaries: sample coincident linear endpoints at the
+  same x coordinate as the endpoint, identical circles on their common rim,
+  and internally tangent circles at their common tangent point. The arithmetic
+  leaves these ambiguous points uncovered. Nonfinite coordinates, radii,
+  locations, or components have no arithmetic result pending observation.
+
+
 - U15. The exact grid transition for fractional device-space lengths:
   black-to-white linear and radial strips at lengths between 238 and 239
   and between 254 and 255, with all interior samples recorded.

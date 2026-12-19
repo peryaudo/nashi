@@ -62,6 +62,11 @@ final class ValueTypesTests: XCTestCase {
         XCTAssertTrue(exported.silentSuccess, exported.everything)
     }
 
+    func testGradientCoreArithmetic() throws {
+        let source = repository.appendingPathComponent("Sources/CoreGraphics/GradientCore.swift")
+        try expectChecks(56, of: try FrameworkBuild.made().program("GradientCore", in: valueTypePrograms, with: [source]))
+    }
+
     func testGeometryValuesPassThroughObjectiveC() throws {
         try expectChecks(5, of: try FrameworkBuild.made().program("GeometryValues", in: valueTypePrograms))
     }
