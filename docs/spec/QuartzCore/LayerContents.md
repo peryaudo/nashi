@@ -273,3 +273,12 @@ Composition
 - `minificationFilterBias` other than 0 with `trilinear`: the image of U23 with biases -1 and 1.
 - These properties under a transform, and layers with a mask or filters: the layouts above with a
   rotation of 90 degrees, and with each such property set.
+
+## Probe coverage
+
+The public set records the raw constants and setter values, placement and clipping,
+coordinate direction, cropped and nine-part contents, resolution and filters,
+composition, image formats and opacity, including layers that draw their own content.
+The holdout set samples placement, cropping, resolution, nine-part scaling,
+opacity and background composition, overflow clipping and rounded clipping
+with variations in image resolution, geometry, rectangles or colors.
