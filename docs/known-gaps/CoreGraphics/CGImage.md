@@ -3,9 +3,9 @@
 
 ## Linux baseline
 
-`make conform FILTER=CoreGraphics/CGImage` reported `public 0/355 PASS (355 FAIL)`
+`make conform FILTER=CoreGraphics/CGImage` reported `public 0/361 PASS (361 FAIL)`
 with zero TRAP. The probes fail at build time because the target build lacks the
-CoreGraphics module. All 355 listed below (129 compile and 226 behavior probes) remain
+CoreGraphics module. All 361 listed below (129 compile and 232 behavior probes) remain
 unskipped and are owed by the later CGImage implementation area, after CoreGraphics
 and its prerequisite types are available.
 
@@ -59,12 +59,14 @@ and its prerequisite types are available.
 - `crop_four_bit_perturb_5_8`, `crop_four_bit_perturb_9_8`, `crop_four_bit_perturb_24_8`, `crop_four_bit_perturb_5_10`, `crop_four_bit_perturb_24_10`
 - `crop_four_bit_perturb_24_8_w5_h4`, `crop_four_bit_perturb_24_8_w5_h5`, `crop_four_bit_perturb_24_7_w5_h3`, `crop_four_bit_perturb_24_7_w7_h3`
 - `crop_four_bit_perturb_24_9_w5_h3`, `crop_four_bit_perturb_24_9_w7_h3`, `crop_four_bit_perturb_24_10_w7_h3`
+- `crop_four_bit_perturb_24_8_w5_h6`, `crop_four_bit_perturb_24_9_w5_h6`, `crop_four_bit_perturb_24_10_w5_h6`
 - `crop_four_bit_one_row`, `crop_four_bit_three_rows`, `crop_four_bit_tall`, `crop_four_bit_tall_distinct_pattern`
 - `crop_four_bit_tall_other_origin`, `crop_four_bit_tall_two_rows`, `crop_four_bit_tall_wide_crop`, `crop_four_bit_tall_wide_stride`
 - `crop_infinite`, `crop_inside`, `crop_left`, `crop_mask`
 - `crop_mask_aligned`, `crop_mask_aligned_offset`, `crop_mask_left_edge`, `crop_mask_offset_row`
 - `crop_mask_perturb_5_8`, `crop_mask_perturb_9_8`, `crop_mask_perturb_24_8`, `crop_mask_perturb_5_10`, `crop_mask_perturb_24_10`
 - `crop_mask_perturb_24_8_w5_h4`, `crop_mask_perturb_24_8_w5_h5`
+- `crop_mask_perturb_24_8_w5_h6`, `crop_mask_perturb_24_9_w5_h6`, `crop_mask_perturb_24_10_w5_h6`
 - `crop_mask_one_row`, `crop_mask_three_rows`, `crop_mask_tall`, `crop_mask_tall_distinct_pattern`
 - `crop_mask_tall_other_origin`, `crop_mask_tall_two_rows`, `crop_mask_tall_wide_crop`, `crop_mask_tall_wide_stride`
 - `crop_nan`, `crop_negative`, `crop_nested`, `crop_null`

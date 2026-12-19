@@ -569,8 +569,33 @@ Copies and crops
     packed row starts at 0, output byte 4 takes bytes 10 and 11, byte 5 takes
     bytes 11 and 30, and byte 6 takes bytes 30 and 31.
 
-  The six-row width-5 cases at depths 2 and 4 described in U16 await oracle
-  answers for the source positions and returned counts in this exceptional layout.
+  The six additional width-5 perturbation goldens use y 0, source height 24
+  and crop height 6. All have `H*p > S` and start packed row 1 at `S`.
+  The three 2-bit cases return all 12 bytes. The 4-bit case where `H*p = 2*S`
+  also returns all 18 bytes:
+
+  | Public probe | S | p | Zero-based source row starts | Count |
+  | --- | --- | --- | --- | --- |
+  | `crop_mask_perturb_24_8_w5_h6` | 8 | 2 | 0, 8, 52, 84, 110, 130 | 12 |
+  | `crop_mask_perturb_24_9_w5_h6` | 9 | 2 | 0, 9, 60, 97, 127, 150 | 12 |
+  | `crop_mask_perturb_24_10_w5_h6` | 10 | 2 | 0, 10, 68, 110, 144, 170 | 12 |
+  | `crop_four_bit_perturb_24_9_w5_h6` | 9 | 3 | 0, 9, 54, 63, 96, 117 | 18 |
+
+  In all three 2-bit six-row cases, the numbers of source bytes skipped between
+  the end of one packed row and the start of the next are `(S-p)` times
+  1, 7, 5, 4, 3 in order. The earlier `crop_mask_perturb_24_8_w5_h5` gives
+  multipliers 1, 6, 4, 3. The full-length 4-bit six-row case gives multipliers
+  1, 7, 1, 5, 3.
+
+  The other two goldens return partial packed data, with the nibble contributions
+  described using the same zero-based indices as above:
+
+  - `crop_four_bit_perturb_24_8_w5_h6` returns 8 bytes at stride 3. The first
+    two packed rows start at 0 and 8. Output byte 6 takes source bytes 16 and 17;
+    byte 7 takes bytes 17 and 48.
+  - `crop_four_bit_perturb_24_10_w5_h6` returns 11 bytes at stride 3. The first
+    three packed rows start at 0, 10 and 62. Output byte 9 takes source bytes
+    72 and 73; byte 10 takes bytes 73 and 102.
 - U17. `copy_srgb` and `copy_gray` change the name to kCGColorSpaceSRGB and
   kCGColorSpaceGenericGrayGamma2_2 respectively, preserving the samples and layout.
   `copy_mismatch` and `copy_mask_space` give nil. `copy_alpha` has no source;
@@ -664,8 +689,8 @@ Each is "Unspecified: confirm with a probe"; the inputs named would settle it.
   known to produce the required source. A public route that does so would allow recording
   the actual source alpha mode, copy existence, properties and bytes.
 - U16, `cropping(to:)` for unaligned sub-byte crops with `H*p > S`: a general
-  rule for the subsequent source positions and partial output length. The six-row
-  byte-perturbation cases described in U16 have been added and await oracle answers.
+  rule for the subsequent source positions and partial output length remains
+  unspecified beyond the recorded cases in U16.
 - Images whose size in bytes overflows or cannot be allocated: `bytesPerRow * height` just above
   `Int.max`.
 - A `releaseData`, pointer or position function that returns more bytes than asked.
