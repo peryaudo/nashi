@@ -10027,7 +10027,7 @@
     {
       "name": "UIBezierPath.init(CGPath:)",
       "kind": "init",
-      "declaration": "convenience init(CGPath: CGPath)",
+      "declaration": "@available(swift, obsoleted: 3.0, renamed: \"init(cgPath:)\") convenience init(CGPath: CGPath)",
       "availability": {
         "iOS": "3.2",
         "iPadOS": "3.2",
@@ -10035,15 +10035,16 @@
         "visionOS": "1.0",
         "watchOS": "2.0"
       },
-      "deprecated": false,
+      "deprecated": true,
       "url": "https://developer.apple.com/documentation/uikit/uibezierpath/init(cgpath:)-7bop1",
       "area": "UIKit/UIBezierPath",
-      "compileProbe": "UIKit/UIBezierPath/compile_UIBezierPath_init_selector_CGPath"
+      "compileProbe": "UIKit/UIBezierPath/compile_UIBezierPath_init_selector_CGPath",
+      "note": "The iOS oracle compiler reports this spelling was obsoleted in Swift 3 and renamed to init(cgPath:). The compile probe checks the current spelling."
     },
     {
       "name": "UIBezierPath.init(ovalInRect:)",
       "kind": "init",
-      "declaration": "convenience init(ovalInRect rect: CGRect)",
+      "declaration": "@available(swift, obsoleted: 3.0, renamed: \"init(ovalIn:)\") convenience init(ovalInRect rect: CGRect)",
       "availability": {
         "iOS": "3.2",
         "iPadOS": "3.2",
@@ -10051,10 +10052,11 @@
         "visionOS": "1.0",
         "watchOS": "2.0"
       },
-      "deprecated": false,
+      "deprecated": true,
       "url": "https://developer.apple.com/documentation/uikit/uibezierpath/init(ovalinrect:)",
       "area": "UIKit/UIBezierPath",
-      "compileProbe": "UIKit/UIBezierPath/compile_UIBezierPath_init_selector_ovalInRect"
+      "compileProbe": "UIKit/UIBezierPath/compile_UIBezierPath_init_selector_ovalInRect",
+      "note": "The iOS oracle compiler reports this spelling was obsoleted in Swift 3 and renamed to init(ovalIn:). The compile probe checks the current spelling."
     }
   ]
 }
