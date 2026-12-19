@@ -12,9 +12,9 @@
       "value": [0.0, 0.0, 0.0, 0.0]
     },
     {
-      "key": "6,50",
+      "key": "56,6",
       "kind": "sample",
-      "value": [0.0, 0.301961, 0.6, 0.6]
+      "value": [0.0, 0.0, 0.0, 0.0]
     },
     {
       "key": "10,48",
@@ -24,5 +24,5 @@
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "14bf8f46f8fc006b2ae73f9ddb3e79ebd1c9320b662ef30f79e366b57bd0d462"
+  "source_sha256": "0fcfbf2b992c411b9a6568684bfadc256e225126dc6f38adc2aa396e77cbe617"
 }
