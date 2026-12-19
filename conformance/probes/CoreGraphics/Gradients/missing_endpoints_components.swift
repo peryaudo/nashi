@@ -17,8 +17,8 @@ func probe_CoreGraphics_Gradients_missing_endpoints_components(_ r: Recorder) {
                                 bitsPerComponent: 8, bytesPerRow: size * 4,
                                 space: CGColorSpaceCreateDeviceRGB(),
                                 bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue)!
-        context.drawLinearGradient(gradient, start: CGPoint(x: 16, y: 32), end: CGPoint(x: 48, y: 32), options: [])
-        let points = [(4, 32), (12, 32), (19, 32), (27, 32), (39, 32), (39, 12), (50, 32), (60, 32)]
+        context.drawLinearGradient(gradient, start: CGPoint(x: 16.5, y: 32), end: CGPoint(x: 48.5, y: 32), options: [])
+        let points = [(4, 32), (12, 32), (20, 32), (27, 32), (36, 32), (36, 12), (44, 32), (52, 32), (60, 32)]
         let samples = points.map { x, y in
             let offset = ((size - 1 - y) * size + x) * 4
             return (0..<4).map { Double(buffer[offset + $0]) / 255 }
