@@ -1,0 +1,68 @@
+{
+  "probe": "CoreGraphics/CGColor/convert_generic_rgb_nan_to_extended_srgb",
+  "records": [
+    {
+      "key": "0.present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "0.space",
+      "kind": "value",
+      "value": "kCGColorSpaceExtendedSRGB"
+    },
+    {
+      "key": "0.classification",
+      "kind": "value",
+      "value": ["nan", "nan", "nan", "finite"]
+    },
+    {
+      "key": "0.finiteValues",
+      "kind": "value",
+      "value": [null, null, null, 0.7]
+    },
+    {
+      "key": "1.present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "1.space",
+      "kind": "value",
+      "value": "kCGColorSpaceExtendedSRGB"
+    },
+    {
+      "key": "1.classification",
+      "kind": "value",
+      "value": ["nan", "nan", "nan", "finite"]
+    },
+    {
+      "key": "1.finiteValues",
+      "kind": "value",
+      "value": [null, null, null, 0.7]
+    },
+    {
+      "key": "2.present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "2.space",
+      "kind": "value",
+      "value": "kCGColorSpaceExtendedSRGB"
+    },
+    {
+      "key": "2.classification",
+      "kind": "value",
+      "value": ["nan", "nan", "nan", "finite"]
+    },
+    {
+      "key": "2.finiteValues",
+      "kind": "value",
+      "value": [null, null, null, 0.7]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "81f48dd59830c37bc2ccaf65cd80ec104066446f087789c5ef525ec30b55f49f"
+}

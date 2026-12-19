@@ -1,0 +1,68 @@
+{
+  "probe": "CoreGraphics/CGColor/convert_generic_rgb_nan_to_extended_gray",
+  "records": [
+    {
+      "key": "0.present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "0.space",
+      "kind": "value",
+      "value": "kCGColorSpaceExtendedGray"
+    },
+    {
+      "key": "0.classification",
+      "kind": "value",
+      "value": ["nan", "finite"]
+    },
+    {
+      "key": "0.finiteValues",
+      "kind": "value",
+      "value": [null, 0.7]
+    },
+    {
+      "key": "1.present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "1.space",
+      "kind": "value",
+      "value": "kCGColorSpaceExtendedGray"
+    },
+    {
+      "key": "1.classification",
+      "kind": "value",
+      "value": ["nan", "finite"]
+    },
+    {
+      "key": "1.finiteValues",
+      "kind": "value",
+      "value": [null, 0.7]
+    },
+    {
+      "key": "2.present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "2.space",
+      "kind": "value",
+      "value": "kCGColorSpaceExtendedGray"
+    },
+    {
+      "key": "2.classification",
+      "kind": "value",
+      "value": ["nan", "finite"]
+    },
+    {
+      "key": "2.finiteValues",
+      "kind": "value",
+      "value": [null, 0.7]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2069ccc6d1cd5f926cccb8dd3e588647c310599d9be26d6557d9e7617de0521c"
+}

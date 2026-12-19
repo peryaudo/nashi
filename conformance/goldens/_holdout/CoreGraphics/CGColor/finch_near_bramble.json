@@ -1,0 +1,68 @@
+{
+  "probe": "CoreGraphics/CGColor/finch_near_bramble",
+  "records": [
+    {
+      "key": "0.present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "0.space",
+      "kind": "value",
+      "value": "kCGColorSpaceExtendedSRGB"
+    },
+    {
+      "key": "0.classification",
+      "kind": "value",
+      "value": ["nan", "nan", "nan", "finite"]
+    },
+    {
+      "key": "0.finiteValues",
+      "kind": "value",
+      "value": [null, null, null, 0.52]
+    },
+    {
+      "key": "1.present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "1.space",
+      "kind": "value",
+      "value": "kCGColorSpaceExtendedSRGB"
+    },
+    {
+      "key": "1.classification",
+      "kind": "value",
+      "value": ["nan", "nan", "nan", "finite"]
+    },
+    {
+      "key": "1.finiteValues",
+      "kind": "value",
+      "value": [null, null, null, 0.52]
+    },
+    {
+      "key": "2.present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "2.space",
+      "kind": "value",
+      "value": "kCGColorSpaceExtendedSRGB"
+    },
+    {
+      "key": "2.classification",
+      "kind": "value",
+      "value": ["nan", "nan", "nan", "finite"]
+    },
+    {
+      "key": "2.finiteValues",
+      "kind": "value",
+      "value": [null, null, null, 0.52]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a436c97130c7f0b773b1d41bbde69b9f4e36b96e8273ae52dcae4a88a1c7b4a4"
+}
