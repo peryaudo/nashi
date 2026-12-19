@@ -177,8 +177,8 @@ nothing else after it (R64).
 - C6. A count of 1: an array per element, and whether the timer is made at all.
 - C7. A count of 0 with an unlimited request, two elements, and an advance to 1050: an array per
   element, one at the boundary, or none. Separately, a count of -1, "last step, alone", with no
-  request before the one element. A negative count with a limited request is under "Not probed":
-  for `collect(_:)` it is recorded under "Ended the process" in `docs/spec/Combine/Reducing.md`.
+  request before the one element. A negative count with a limited request is addressed in
+  "Additional questions from implementation review" below.
 
 ### D: demand
 
@@ -295,8 +295,8 @@ The following names refer to the public goldens in this area.
   `no_demand_boundary_time`, `no_demand_boundary_count`, `no_demand_count`, `exhausted_demand_time`,
   `exhausted_demand_count`, `excess_elements`, `returned_demand_time`, `returned_demand_count`,
   and `returned_demand_full` show that a buffer persists across ticks without demand, and that
-  returned demand increases group demand without another upstream request. Count groups reserve
-  demand when scheduled. These time-only requests refine the documented count-times-demand rule.
+  returned demand from timed groups increases group demand without another upstream request.
+  Count groups reserve demand when scheduled. These time-only requests refine the documented count-times-demand rule.
 - E1–E8: `finish_buffered_time`, `finish_buffered_count`, `finish_empty_time`, `finish_empty_count`,
   `finish_after_group_time`, `finish_after_group_count`, `finish_without_demand_time`,
   `finish_without_demand_count`, `failure_buffered_time`, `failure_buffered_count`,
@@ -342,11 +342,25 @@ The following names refer to the public goldens in this area.
   without a clock the probe owns.
 - Elements, requests, and cancellations from several threads at once: every probe runs on one
   thread.
-- Cancellation or failure after scheduling a full group but before running its action: record
-  the group and terminal events with a manual scheduler.
-- Products of demand and count outside the range of `Int` (`.max(Int.max)` with the count 2), and a
-  negative count with a limited request. Settled by those calls, each the last step of a probe of
-  its own; the second may end the process, by analogy with `collect(_:)`.
+
+## Additional questions from implementation review (awaiting oracle)
+
+- Finite requests with zero or negative counts: `request_finite_zero_count` and
+  `request_finite_negative_count` ask for two arrays with counts 0 and -1, respectively.
+  The upstream request log distinguishes zero, unlimited, and no request, or a process-ending
+  call. The latter is possible by analogy with `collect(_:)` (see the Reducing memo).
+- `request_product_overflow` asks for `Int.max` arrays with count 2, and
+  `request_product_near_limit` asks for `Int.max / 2` with the same count. The upstream only
+  records requests and sends no elements, so the observation has bounded cost. The log
+  distinguishes saturation, finite multiplication, and a process-ending call.
+- `cancel_pending_full_group` and `failure_pending_full_group` fill a count-three group and
+  end the subscription before running its scheduled action. The downstream log after running
+  due actions distinguishes delivery, suppression, and the ordering of the failure.
+- `returned_demand_delivered_full` executes the first count-triggered action while the
+  downstream returns `.max(2)`, then sends two further full groups and one extra element.
+  The log records subsequent groups and any additional upstream requests. The existing
+  `returned_demand_full` changes the downstream answer before the first scheduled action runs,
+  so it does not establish the effect of positive demand returned by that action.
 
 ## Probe coverage
 
