@@ -1,0 +1,38 @@
+{
+  "probe": "CoreGraphics/CGImage/crop_mask_tall_distinct_pattern",
+  "records": [
+    {
+      "key": "sourceExists",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "exists",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "size",
+      "kind": "value",
+      "value": [5, 3]
+    },
+    {
+      "key": "layout",
+      "kind": "value",
+      "value": [2, 2, 2]
+    },
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 6
+    },
+    {
+      "key": "bytes",
+      "kind": "value",
+      "value": [0, 64, 134, 196, 139, 200]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1204c5c14f09c205ce3c076ceb0f48e0305e7af65651c8135d2ac8cdab1abad5"
+}
