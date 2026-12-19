@@ -13362,6 +13362,229 @@
       "url": "https://developer.apple.com/documentation/coregraphics/cgpatternreleaseinfocallback",
       "area": "CoreGraphics/Patterns",
       "compileProbe": "CoreGraphics/Patterns/compile_type_CGPatternReleaseInfoCallback"
+    },
+    {
+      "name": "CGPath.copy(using:)",
+      "kind": "method",
+      "declaration": "func copy(using transform: UnsafePointer<CGAffineTransform>?) -> CGPath?",
+      "availability": {
+        "iOS": "5.0",
+        "iPadOS": "5.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.7",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgpath/copy(using:)",
+      "area": "CoreGraphics/CGPath",
+      "compileProbe": "CoreGraphics/PathDerived/compile_CGPath_copy_using"
+    },
+    {
+      "name": "CGPath.copy(dashingWithPhase:lengths:transform:)",
+      "kind": "method",
+      "declaration": "func copy(dashingWithPhase phase: CGFloat, lengths: [CGFloat], transform: CGAffineTransform = .identity) -> CGPath",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "7.0",
+        "macOS": "10.9",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgpath/copy(dashingwithphase:lengths:transform:)",
+      "area": "CoreGraphics/CGPath",
+      "compileProbe": "CoreGraphics/PathDerived/compile_CGPath_copy_dashingWithPhase_lengths_transform"
+    },
+    {
+      "name": "CGPath.copy(strokingWithWidth:lineCap:lineJoin:miterLimit:transform:)",
+      "kind": "method",
+      "declaration": "func copy(strokingWithWidth lineWidth: CGFloat, lineCap: CGLineCap, lineJoin: CGLineJoin, miterLimit: CGFloat, transform: CGAffineTransform = .identity) -> CGPath",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "7.0",
+        "macOS": "10.9",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgpath/copy(strokingwithwidth:linecap:linejoin:miterlimit:transform:)",
+      "area": "CoreGraphics/CGPath",
+      "compileProbe": "CoreGraphics/PathDerived/compile_CGPath_copy_strokingWithWidth_lineCap_lineJoin_miterLimit_transform"
+    },
+    {
+      "name": "CGPath.componentsSeparated(using:)",
+      "kind": "method",
+      "declaration": "func componentsSeparated(using rule: CGPathFillRule = .winding) -> [CGPath]",
+      "availability": {
+        "iOS": "16.0",
+        "iPadOS": "16.0",
+        "macCatalyst": "16.0",
+        "macOS": "13.0",
+        "tvOS": "16.0",
+        "watchOS": "9.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgpath/componentsseparated(using:)",
+      "area": "CoreGraphics/CGPath",
+      "compileProbe": "CoreGraphics/PathDerived/compile_CGPath_componentsSeparated_using"
+    },
+    {
+      "name": "CGPath.flattened(threshold:)",
+      "kind": "method",
+      "declaration": "func flattened(threshold: CGFloat) -> CGPath",
+      "availability": {
+        "iOS": "16.0",
+        "iPadOS": "16.0",
+        "macCatalyst": "16.0",
+        "macOS": "13.0",
+        "tvOS": "16.0",
+        "watchOS": "9.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgpath/flattened(threshold:)",
+      "area": "CoreGraphics/CGPath",
+      "compileProbe": "CoreGraphics/PathDerived/compile_CGPath_flattened_threshold"
+    },
+    {
+      "name": "CGPath.intersection(_:using:)",
+      "kind": "method",
+      "declaration": "func intersection(_ other: CGPath, using rule: CGPathFillRule = .winding) -> CGPath",
+      "availability": {
+        "iOS": "16.0",
+        "iPadOS": "16.0",
+        "macCatalyst": "16.0",
+        "macOS": "13.0",
+        "tvOS": "16.0",
+        "watchOS": "9.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgpath/intersection(_:using:)",
+      "area": "CoreGraphics/CGPath",
+      "compileProbe": "CoreGraphics/PathDerived/compile_CGPath_intersection_using"
+    },
+    {
+      "name": "CGPath.intersects(_:using:)",
+      "kind": "method",
+      "declaration": "func intersects(_ other: CGPath, using rule: CGPathFillRule = .winding) -> Bool",
+      "availability": {
+        "iOS": "16.0",
+        "iPadOS": "16.0",
+        "macCatalyst": "16.0",
+        "macOS": "13.0",
+        "tvOS": "16.0",
+        "watchOS": "9.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgpath/intersects(_:using:)",
+      "area": "CoreGraphics/CGPath",
+      "compileProbe": "CoreGraphics/PathDerived/compile_CGPath_intersects_using"
+    },
+    {
+      "name": "CGPath.lineIntersection(_:using:)",
+      "kind": "method",
+      "declaration": "func lineIntersection(_ other: CGPath, using rule: CGPathFillRule = .winding) -> CGPath",
+      "availability": {
+        "iOS": "16.0",
+        "iPadOS": "16.0",
+        "macCatalyst": "16.0",
+        "macOS": "13.0",
+        "tvOS": "16.0",
+        "watchOS": "9.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgpath/lineintersection(_:using:)",
+      "area": "CoreGraphics/CGPath",
+      "compileProbe": "CoreGraphics/PathDerived/compile_CGPath_lineIntersection_using"
+    },
+    {
+      "name": "CGPath.lineSubtracting(_:using:)",
+      "kind": "method",
+      "declaration": "func lineSubtracting(_ other: CGPath, using rule: CGPathFillRule = .winding) -> CGPath",
+      "availability": {
+        "iOS": "16.0",
+        "iPadOS": "16.0",
+        "macCatalyst": "16.0",
+        "macOS": "13.0",
+        "tvOS": "16.0",
+        "watchOS": "9.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgpath/linesubtracting(_:using:)",
+      "area": "CoreGraphics/CGPath",
+      "compileProbe": "CoreGraphics/PathDerived/compile_CGPath_lineSubtracting_using"
+    },
+    {
+      "name": "CGPath.normalized(using:)",
+      "kind": "method",
+      "declaration": "func normalized(using rule: CGPathFillRule = .winding) -> CGPath",
+      "availability": {
+        "iOS": "16.0",
+        "iPadOS": "16.0",
+        "macCatalyst": "16.0",
+        "macOS": "13.0",
+        "tvOS": "16.0",
+        "watchOS": "9.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgpath/normalized(using:)",
+      "area": "CoreGraphics/CGPath",
+      "compileProbe": "CoreGraphics/PathDerived/compile_CGPath_normalized_using"
+    },
+    {
+      "name": "CGPath.subtracting(_:using:)",
+      "kind": "method",
+      "declaration": "func subtracting(_ other: CGPath, using rule: CGPathFillRule = .winding) -> CGPath",
+      "availability": {
+        "iOS": "16.0",
+        "iPadOS": "16.0",
+        "macCatalyst": "16.0",
+        "macOS": "13.0",
+        "tvOS": "16.0",
+        "watchOS": "9.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgpath/subtracting(_:using:)",
+      "area": "CoreGraphics/CGPath",
+      "compileProbe": "CoreGraphics/PathDerived/compile_CGPath_subtracting_using"
+    },
+    {
+      "name": "CGPath.symmetricDifference(_:using:)",
+      "kind": "method",
+      "declaration": "func symmetricDifference(_ other: CGPath, using rule: CGPathFillRule = .winding) -> CGPath",
+      "availability": {
+        "iOS": "16.0",
+        "iPadOS": "16.0",
+        "macCatalyst": "16.0",
+        "macOS": "13.0",
+        "tvOS": "16.0",
+        "watchOS": "9.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgpath/symmetricdifference(_:using:)",
+      "area": "CoreGraphics/CGPath",
+      "compileProbe": "CoreGraphics/PathDerived/compile_CGPath_symmetricDifference_using"
+    },
+    {
+      "name": "CGPath.union(_:using:)",
+      "kind": "method",
+      "declaration": "func union(_ other: CGPath, using rule: CGPathFillRule = .winding) -> CGPath",
+      "availability": {
+        "iOS": "16.0",
+        "iPadOS": "16.0",
+        "macCatalyst": "16.0",
+        "macOS": "13.0",
+        "tvOS": "16.0",
+        "watchOS": "9.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgpath/union(_:using:)",
+      "area": "CoreGraphics/CGPath",
+      "compileProbe": "CoreGraphics/PathDerived/compile_CGPath_union_using"
     }
   ]
 }

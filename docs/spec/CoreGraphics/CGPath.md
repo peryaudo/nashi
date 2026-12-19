@@ -59,7 +59,8 @@ Entries in `api-docs/CoreGraphics.json`:
   `CoreGraphics/BitmapContext`, which landed the type entries first: a type's entries are kept in one
   area (DECISIONS.md, 2026-12-14, Decision (2)). The 22 members added here name a compile probe of this
   area; the older ones keep theirs in `BitmapContext`, and need no second one.
-- `CGMutablePath` is now transcribed whole. `CGPath` is not: the derived paths are still missing.
+- `CGMutablePath` is now transcribed whole. `CGPath` is not: `typeID` has no entry. The
+  derived paths are entered by `CoreGraphics/PathDerived`.
 - The pages of the element and closure types name platforms without a version, so `availability` is
   empty. `CGPathElementType.rawValue` has no page of its own and carries `requirementOf`.
 - [ty] also lists `SendableMetatype`, left out as for the other enumerations.
