@@ -183,9 +183,17 @@ shorter side; it is used as given, each corner cut by its own circle; or it is i
 
 ## Probe plan
 
-330 public probes; each row states its count, one probe per listed value or combination. Holdout probes come
-on top, with other values. A public probe found impossible is replaced in the same family, so
-that the area keeps 300 or more.
+332 public probe sources: the 330 listed below, plus an opaque mid-component color
+for U6 and a rotated clipping view with a nonzero bounds origin for U16. The counts
+are source counts; oracle build and runtime results are pending. Sample points are fixed
+pixel centers chosen from the interiors of regions separated by the rectangular, rounded,
+and transformed outlines, including possible untransformed placements.
+
+The holdout samples nesting, sibling ordering, alpha and hiding, translucent colors,
+transforms, corner radii, clipping and the pair/triple interactions from the same public
+case families, using a different canvas, root color and positions. The source set is under
+`conformance/holdout/`. A public probe found impossible is replaced in the same family,
+so that the area keeps 300 or more.
 
 ### N. Nesting (30)
 
