@@ -555,6 +555,19 @@ class ProbesThatFail(OracleRunCase):
         self.assertLess(len(self.probes_built()), 32)
         self.assertEqual(self.launches(), [])
 
+    def test_repeated_unplaced_diagnostics_ignore_the_probe_set_directory(self):
+        ids = [self.probe("Foundation/Data/p%02d" % n, held=n % 2 == 1) for n in range(32)]
+        message = "While compiling @SOURCE@:3:10\nerror: compile command failed due to signal 11"
+        self.machine["compiler_dies_on"] = {i: message for i in ids}
+        self.assertEqual(self.run_oracle(*ids), 4, self.stderr)
+        self.assertIs(self.report["repeated_failure"], True)
+        source = os.path.join(self.work, "conformance", HELD, "stage", "<probe>")
+        self.assertEqual(self.report["error"], "20 consecutive probes failed to build with the same message:\n"
+                         "While compiling %s:<position>\nerror: compile command failed due to signal 11" % source)
+        self.assertEqual(self.statuses(), {i: "build_error" if n < 20 else "error" for n, i in enumerate(ids)})
+        self.assertLess(len(self.probes_built()), 32)
+        self.assertEqual(self.launches(), [])
+
     def test_different_unplaced_diagnostics_with_the_same_final_error_do_not_stop(self):
         ids = [self.probe("Foundation/Data/p%02d" % n) for n in range(23)]
         self.machine["compiler_dies_on"] = {

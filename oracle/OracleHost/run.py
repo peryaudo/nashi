@@ -725,7 +725,7 @@ def build_message(probe, body, unplaced=False):
         message = unplaced_message(probe, message)
     function = "probe_" + probe.id.replace("/", "_")
     message = re.sub(r"(?<!\d)" + str(len(function)) + re.escape(function), "<probe>", message)
-    for name in (function, probe.id + ".swift",
+    for name in (probe.staged(), function, probe.id + ".swift",
                  probe.id, probe.id.split("/")[-1] + ".swift"):
         message = message.replace(name, "<probe>")
     return message or None

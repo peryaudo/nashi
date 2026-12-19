@@ -143,7 +143,8 @@ of the refusal; otherwise the report is on standard output only and nothing is t
 
 During building, twenty consecutive probes in id order with the same compiler diagnostic
 text stop the run with status 4. The comparison omits locations, source excerpts and the
-probe's own file, id and generated function names from placed diagnostics. For an unplaced
+probe's own staged source path (including its set directory), id and generated function
+names from placed diagnostics. For an unplaced
 failure the remaining compiler output is significant too, after removing source locations and
 excerpts (including multiline crash-trace range text), temporary object names and directory
 paths, individual build directory numbers, mangled probe-name length prefixes, and stack
