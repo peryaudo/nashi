@@ -346,7 +346,10 @@ As in `CoreGraphics/BitmapContext`: RGBA, 8 bits, device RGB, `premultipliedLast
 about the format; stored premultiplied bytes divided by 255, recorded as `.sample`; sample centers
 at least 1.5 points from every edge, the edges of the overlap, of the clip and of the layer's
 rectangle included. The background is painted with `normal` on a new, transparent bitmap. Each
-drawing probe also samples a background pixel the source does not cover.
+drawing probe also samples a background pixel the source does not cover. The byte-ramp probes
+record the stored components as integer arrays, under exact comparison, to distinguish rounding
+that falls within the ordinary sample tolerance. The nonseparable-mode probes also record exact
+bytes for near-neutral and saturated color pairs.
 
 ## Holdout coverage
 
@@ -355,14 +358,26 @@ including opaque and transparent backdrops. It repeats selected group composites
 global-alpha comparisons, layer alpha and mode reset, nesting, bounded layers,
 clipping, isolation and group reach with alternate drawing inputs.
 
+## Follow-up probes awaiting oracle answers
+
+- For each of the constructible raw values -1, 28 and 1000 observed in
+  `raw_invalid`, draw over a translucent backdrop in a separate probe and record
+  return and pixels. These cases may terminate the process.
+- For `setAlpha(.nan)`, make an opaque source fill over a translucent backdrop,
+  in separate probes under `normal` and `copy`.
+- Continue each U20 unmatched save or restore sequence with a further restore,
+  recording its CTM and the pixels before and after a fill with the remaining state.
+- For every mode, record exact bytes for a bounded component ramp spanning 0, 1,
+  17, 63, 127, 128, 129, 191, 254 and 255 (as fractions of 255). Vary both
+  alphas on complementary ramps, and vary each independently with the other
+  held opaque. For the four nonseparable modes, also vary near-neutral colors
+  by individual channel and use saturated pairs with differing luminance that
+  require gamut adjustment under candidate formulas, at opaque and translucent
+  alphas. These observations refine rounding, luminance weights and bound adjustment.
+
 ## Not probed
 
 The following remain unspecified by these finite samples:
-
-- The rounding of each mode to bytes: exact bytes over a bounded ramp of components and alphas would settle it. In particular, vary the nonseparable modes over near-neutral and out-of-gamut candidate colors to refine luminance weights and bound adjustment.
-- The state stack after an unmatched save or restore inside a layer: continue each U20 sequence with a further restore and record CTM, fill, alpha and subsequent drawing.
-- `setAlpha(.nan)`: one opaque fill after it, under `normal` and under `copy`.
-- Drawing with a `CGBlendMode` made from a raw value that names no case: the result of one fill with each of -1, 28 and 1000.
 - The modes in gray, CMYK, floating-point and wide-gamut contexts: pair V in a context of each kind.
 - A non-nil `auxiliaryInfo`: an empty dictionary and one with an arbitrary key, against `nil`.
 - A shadow set before or inside a layer: for `CoreGraphics/Shadows`.
