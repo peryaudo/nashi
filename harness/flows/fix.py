@@ -954,6 +954,11 @@ class Item(ItemStart):
                     self.defect("harness/land gave no result: " + (utf16_tail(ran["tail"]) if ran else "no answer"))
                 code = ran["exit"]
             status = land.get("status", "undefined")
+            oracle_waiting = isinstance(land.get("phases"), dict) and land["phases"].get("oracle_waiting") is True
+            if status == "waiting-for-oracle" or (status == "check-failed" and oracle_waiting):
+                if code != 1 or not oracle_waiting:
+                    self.defect("invalid waiting-for-oracle result from harness/land")
+                self.finish("waiting-for-oracle", "the app-tree oracle did not answer")
             if status == "merged":
                 if code != 0 or not text(land.get("commit")):
                     self.defect("invalid merged report from harness/land")

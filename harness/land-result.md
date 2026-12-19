@@ -68,6 +68,13 @@ inspect unmerged paths, abort the rebase or restore HEAD. These rules also apply
 the retry rule in `harness/item-result.md`. A successful merge may
 include a cleanup `warning` or a failed `push` diagnostic.
 
+`waiting-for-oracle` gives the `output` file and `phases.oracle_waiting: true` when the live app-tree
+judge returns status 6 and all other checks pass. The check writes this flag into
+`.build/check-phases.json` because `make` translates a nonzero command exit status. The flow parks
+the item as `waiting-for-oracle`, with no landing failure units or implementer repair. If another check
+fails, only that ordinary failure contributes a failure unit and the live oracle check is retried on
+the next landing attempt.
+
 For `check-failed`, the flow reads [failure units](check-signature.md)
 from `output` and checks their [origin](failure-origin.md). Only `item`
 units go to workers. A landing without any follows the retry and

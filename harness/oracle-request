@@ -158,7 +158,7 @@ def publish(queue, job_id, worktree, args):
             check_tree(worktree)
             job["worktree"] = worktree
         if args.kind == "app-tree":
-            job.update(worktree=worktree, source=app_source(args.app_source))
+            job.update(worktree=worktree, source=args.app_source_text)
         if args.area is not None:
             job.update(area=args.area, probes=area_probes(worktree, args.area))
             measured = subprocess.check_output(
@@ -189,6 +189,33 @@ def app_source(path):
         raise Unusable("the app source cannot be read as UTF-8: %s" % error)
 
 
+def checkout_app_tree(args, worktree, job_id):
+    job = {"id": job_id, "kind": "app-tree", "probes": [], "worktree": worktree,
+           "source": args.app_source_text}
+    command = ["bash", "-c", '. "$1" && exec "$2" --app-tree-check "$3"', "oracle-app-tree-check",
+               os.path.join(worktree, "harness", "env.sh"), os.path.join(worktree, "harness", "oracle-daemon"),
+               str(args.unreachable)]
+    try:
+        done = subprocess.run(command, cwd=worktree, input=json.dumps(job), text=True, capture_output=True,
+                              timeout=args.timeout)
+    except subprocess.TimeoutExpired:
+        print(json.dumps({"id": job_id, "ok": False, "error": "the checkout daemon did not answer in time"}))
+        return EXIT_QUEUED
+    if done.returncode not in (0, 2, 3, 4, 6) or not done.stdout:
+        raise RuntimeError("checkout daemon failed (exit %d): %s" % (done.returncode, done.stderr))
+    result = json.loads(done.stdout)
+    if (result.get("id") != job_id or result.get("kind") != "app-tree"
+            or type(result.get("exit")) is not int or result["exit"] != done.returncode
+            or result.get("ok") is not (done.returncode == 0)):
+        raise RuntimeError("checkout daemon returned an invalid app-tree result")
+    print(json.dumps(result, indent=1))
+    return done.returncode
+
+
+def new_job_id():
+    return "%015d-%s" % (time.time_ns() // 1000000, uuid.uuid4().hex[:8])
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--kind", choices=["ping", "env", "run", "app-tree"], default="run")
@@ -203,6 +230,7 @@ def main():
     if args.kind == "app-tree":
         if not args.app_source or args.probes or args.area is not None:
             parser.error("--kind app-tree requires --app-source and takes no probe ids or area")
+        args.app_source_text = app_source(args.app_source)
     elif args.app_source is not None or args.checkout_daemon:
         parser.error("--app-source and --checkout-daemon require --kind app-tree")
     if args.area is not None:
@@ -223,30 +251,11 @@ def main():
     state = os.path.join(root, "harness", "state")
     for d in (queue, results, state):
         os.makedirs(d, exist_ok=True)
-    job_id = "%015d-%s" % (time.time_ns() // 1000000, uuid.uuid4().hex[:8])
+    job_id = new_job_id()
     checkout_daemon = os.path.join(worktree, "harness", "oracle-daemon")
     if args.checkout_daemon and not filecmp.cmp(daemon, checkout_daemon, shallow=False):
         # The root daemon may predate this request kind during its own landing check.
-        job = {"id": job_id, "kind": "app-tree", "probes": [], "worktree": worktree,
-               "source": app_source(args.app_source)}
-        command = ["bash", "-c", '. "$1" && exec "$2" --app-tree-check "$3"', "oracle-app-tree-check",
-                   os.path.join(worktree, "harness", "env.sh"), checkout_daemon,
-                   str(args.unreachable)]
-        try:
-            done = subprocess.run(command, cwd=worktree, input=json.dumps(job), text=True, capture_output=True,
-                                  timeout=args.timeout)
-        except subprocess.TimeoutExpired:
-            print(json.dumps({"id": job_id, "ok": False, "error": "the checkout daemon did not answer in time"}))
-            return EXIT_QUEUED
-        if done.returncode not in (0, 2, 3, 4, 6) or not done.stdout:
-            raise RuntimeError("checkout daemon failed (exit %d): %s" % (done.returncode, done.stderr))
-        result = json.loads(done.stdout)
-        if (result.get("id") != job_id or result.get("kind") != "app-tree"
-                or type(result.get("exit")) is not int or result["exit"] != done.returncode
-                or result.get("ok") is not (done.returncode == 0)):
-            raise RuntimeError("checkout daemon returned an invalid app-tree result")
-        print(json.dumps(result, indent=1))
-        return done.returncode
+        return checkout_app_tree(args, worktree, job_id)
     try:
         measured = publish(queue, job_id, worktree, args)
     except InvalidTree as error:
@@ -308,6 +317,16 @@ def main():
         time.sleep(0.2)
     with open(result_path) as f:
         result = json.load(f)
+    if (args.kind == "app-tree" and result.get("ok") is False and result.get("id") == job_id
+            and result.get("kind") == "app-tree" and result.get("error") == "unknown job kind 'app-tree'"
+            and "exit" not in result):
+        # An already-running pre-app-tree daemon consumed the request. Use the checkout's
+        # handler under the same lock, retiring the old service at a safe boundary.
+        args.timeout = deadline - time.monotonic()
+        if args.timeout <= 0:
+            print(json.dumps({"id": job_id, "ok": False, "error": "no app-tree result within the request deadline"}))
+            return EXIT_QUEUED
+        return checkout_app_tree(args, worktree, new_job_id())
     if measured is not None:
         result["repair_measured"] = measured
     print(json.dumps(result, indent=1))

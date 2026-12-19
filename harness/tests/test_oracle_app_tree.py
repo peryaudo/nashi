@@ -14,6 +14,7 @@ import subprocess
 import sys
 import tarfile
 import tempfile
+import time
 from types import SimpleNamespace
 import unittest
 from unittest.mock import patch
@@ -93,9 +94,37 @@ class AppTreeTests(unittest.TestCase):
             queue.mkdir()
             source = Path(directory) / "app.swift"
             source.write_text(self.source)
-            args = SimpleNamespace(kind="app-tree", probes=[], app_source=source, area=None)
+            args = SimpleNamespace(kind="app-tree", probes=[], app_source_text=self.request.app_source(source), area=None)
             self.assertIsNone(self.request.publish(queue, "test", str(ROOT), args))
             self.assertEqual(json.loads((queue / "test.json").read_text()), self.job)
+
+    def test_ordinary_request_retries_a_legacy_unknown_kind_with_the_original_source(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            (root / "harness").mkdir()
+            (root / "harness/oracle-daemon").touch()
+            source = root / "app.swift"
+            source.write_text(self.source)
+
+            def publish(queue, job_id, worktree, args):
+                source.write_text("changed after request")
+                (root / "oracle/results" / (job_id + ".json")).write_text(json.dumps({
+                    "id": job_id, "kind": "app-tree", "ok": False, "error": "unknown job kind 'app-tree'"}))
+
+            def fallback(args, worktree, job_id):
+                self.assertEqual(args.app_source_text, self.source)
+                self.assertEqual(worktree, str(root))
+                self.assertNotEqual(job_id, "initial")
+                return 0
+
+            with patch.object(self.request, "git", side_effect=[str(root), str(root / ".git")]), \
+                    patch.object(self.request, "new_job_id", side_effect=["initial", "retry"]), \
+                    patch.object(self.request, "publish", side_effect=publish), \
+                    patch.object(self.request.subprocess, "Popen"), \
+                    patch.object(self.request, "checkout_app_tree", side_effect=fallback) as checked, \
+                    patch.object(sys, "argv", ["oracle-request", "--kind", "app-tree", "--app-source", str(source)]):
+                self.assertEqual(self.request.main(), 0)
+                checked.assert_called_once()
 
     def test_daemon_sends_source_and_returns_snapshot(self):
         sent = []
@@ -160,6 +189,119 @@ class AppTreeTests(unittest.TestCase):
             with open(Path(root) / "harness/state/oracle.lock", "a+") as other:
                 fcntl.flock(other, fcntl.LOCK_EX | fcntl.LOCK_NB)
 
+    def test_shared_daemon_yields_after_current_job_for_verifier_or_source_change(self):
+        for change in ("handoff", "source"):
+            with self.subTest(change=change), tempfile.TemporaryDirectory() as directory:
+                root = Path(directory)
+                state, queue, results = root / "state", root / "oracle/queue", root / "results"
+                queue.mkdir(parents=True)
+                state.mkdir()
+                for identifier in ("first", "second"):
+                    (queue / (identifier + ".json")).write_text(json.dumps({"id": identifier, "kind": "ping"}))
+                calls = []
+                with (state / "oracle-handoff.lock").open("a+") as turn:
+                    def handler(job):
+                        calls.append(job["id"])
+                        if change == "handoff":
+                            fcntl.flock(turn, fcntl.LOCK_EX | fcntl.LOCK_NB)
+                        return {"ok": True}
+
+                    with patch.multiple(self.daemon, ROOT=str(root), STATE=str(state), QUEUE=str(queue), RESULTS=str(results),
+                                        UNREACHABLE=str(state / "unreachable"), KINDS={"ping": handler}), \
+                            patch.object(self.daemon, "set_aside_broken_cache"), patch.object(sys, "argv", ["oracle-daemon"]), \
+                            patch.object(self.daemon, "source_changed", side_effect=lambda: change == "source" and bool(calls)):
+                        self.assertEqual(self.daemon.main(), 0)
+                    self.assertEqual(calls, ["first"])
+                    self.assertTrue((results / "first.json").is_file())
+                    self.assertTrue((queue / "second.json").is_file())
+                    self.assertFalse((results / "second.json").exists())
+
+    def test_changed_daemon_source_is_detected(self):
+        with tempfile.TemporaryDirectory() as directory:
+            source = Path(directory) / "daemon"
+            source.write_bytes(b"old")
+            with patch.multiple(self.daemon, __file__=str(source), DAEMON_SOURCE=self.daemon.hashlib.sha256(b"old").digest()):
+                self.assertFalse(self.daemon.source_changed())
+                source.write_bytes(b"new")
+                self.assertTrue(self.daemon.source_changed())
+
+    def test_oracle_outage_can_end_wait_for_a_daemon_turn(self):
+        with tempfile.TemporaryDirectory() as directory:
+            marker = Path(directory) / "unreachable"
+            marker.touch()
+            with patch.object(self.daemon, "UNREACHABLE", str(marker)), \
+                    patch.object(self.daemon.time, "monotonic", side_effect=[0, 0, 1]), \
+                    patch.object(self.daemon.time, "sleep"):
+                wait = self.daemon.oracle_turn_wait(1)
+                wait()
+                with self.assertRaisesRegex(self.daemon.Unreachable, "waiting for the oracle turn"):
+                    wait()
+
+    def test_handoff_state_rejects_nonregular_locks_and_malformed_owner(self):
+        with tempfile.TemporaryDirectory() as directory, patch.object(self.daemon, "STATE", directory):
+            root = Path(directory)
+            (root / "dir").mkdir()
+            (root / "link").symlink_to(root / "dir")
+            os.mkfifo(root / "fifo")
+            for name in ("dir", "link", "fifo"):
+                with self.subTest(name=name), self.assertRaises((OSError, ValueError)):
+                    self.daemon.service_lock(name)
+            (root / "oracle-handoff-owner").write_text("invalid")
+            with self.assertRaisesRegex(ValueError, "invalid oracle-handoff-owner"):
+                self.daemon.supports_handoff("1 2")
+
+    def test_legacy_daemon_is_retired_only_after_draining_existing_job(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            state, queue = root / "harness/state", root / "oracle/queue"
+            state.mkdir(parents=True)
+            queue.mkdir(parents=True)
+            (queue / "pending.json").write_text("{}")
+            script = root / "harness/oracle-daemon"
+            script.write_text("""import fcntl, os, time
+from pathlib import Path
+root = Path(__file__).resolve().parents[1]
+with (root / 'harness/state/oracle.lock').open('a+') as lock:
+    fcntl.flock(lock, fcntl.LOCK_EX)
+    lock.write(str(os.getpid()) + '\\n')
+    lock.flush()
+    (root / 'ready').touch()
+    time.sleep(0.5)
+    (root / 'finished').touch()
+    (root / 'oracle/queue/pending.json').unlink()
+    time.sleep(30)
+""")
+            process = subprocess.Popen([sys.executable, str(script)])
+            try:
+                deadline = time.monotonic() + 5
+                while not (root / "ready").exists() and time.monotonic() < deadline:
+                    time.sleep(0.02)
+                self.assertTrue((root / "ready").exists())
+                real_sleep = time.sleep
+
+                def bounded_sleep(seconds):
+                    self.assertLess(time.monotonic(), deadline, "the legacy daemon did not yield")
+                    real_sleep(seconds)
+
+                with patch.multiple(self.daemon, STATE=str(state), UNREACHABLE=str(state / "unreachable")), patch.object(self.daemon.time, "sleep", side_effect=bounded_sleep), \
+                        (state / "oracle-handoff.lock").open("a+") as turn, (state / "oracle.lock").open("a+") as lock:
+                    fcntl.flock(turn, fcntl.LOCK_EX)
+                    self.daemon.acquire_checkout_turn(str(root), lock, self.daemon.oracle_turn_wait(5))
+                    self.assertTrue((root / "finished").exists())
+                    self.assertFalse((queue / "pending.json").exists())
+                    self.assertEqual(process.wait(timeout=2), -15)
+            finally:
+                if process.poll() is None:
+                    process.terminate()
+                    process.wait(timeout=2)
+
+    def test_live_test_preserves_oracle_unavailable_status(self):
+        with patch("subprocess.run", return_value=subprocess.CompletedProcess([], 6, "not available", "")), redirect_stdout(io.StringIO()):
+            self.assertEqual(live_test(), 6)
+        with patch("subprocess.run", return_value=subprocess.CompletedProcess([], 4, "failed tree", "")):
+            with self.assertRaisesRegex(AssertionError, "failed tree"):
+                live_test()
+
     def test_mac_capture_uses_fresh_app_container_and_uninstalls_after_capture(self):
         with patch.dict(sys.modules, {"run": self.run}):
             runner = load("app_tree_mac", ROOT / "oracle/OracleHost/app_tree.py")
@@ -218,8 +360,15 @@ def live_test():
     with tempfile.TemporaryDirectory() as scratch:
         source = Path(scratch) / "main.swift"
         source.write_text(app_source())
-        done = subprocess.run([str(ROOT / "harness/oracle-request"), "--kind", "app-tree", "--app-source", str(source),
-                               "--checkout-daemon", "--timeout", "5400"], capture_output=True, text=True, timeout=5460)
+        try:
+            done = subprocess.run([str(ROOT / "harness/oracle-request"), "--kind", "app-tree", "--app-source", str(source),
+                                   "--checkout-daemon", "--timeout", "21600"], capture_output=True, text=True, timeout=21660)
+        except subprocess.TimeoutExpired:
+            print("oracle app-tree: no result within the verification deadline")
+            return 6
+        if done.returncode == 6:
+            print(done.stdout.rstrip("\n") or done.stderr.rstrip("\n"))
+            return 6
         testcase = unittest.TestCase()
         testcase.assertEqual(done.returncode, 0, done.stdout + done.stderr)
         result = json.loads(done.stdout)
@@ -233,10 +382,11 @@ def live_test():
         testcase.assertEqual(len(views), 1)
         testcase.assertEqual(views[0]["backgroundColor"], [1, 0, 0, 1])
         print("oracle app-tree: PASS (source %s, environment %s)" % (result["source_sha256"], result["oracle_env_sha256"]))
+        return 0
 
 
 if __name__ == "__main__":
     if sys.argv[1:] == ["--live"]:
-        live_test()
+        sys.exit(live_test())
     else:
         unittest.main()

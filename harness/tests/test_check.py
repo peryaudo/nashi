@@ -1,6 +1,7 @@
 # SPDX-License-Identifier: Apache-2.0
 from contextlib import redirect_stdout
 import io
+import json
 import os
 from pathlib import Path
 import runpy
@@ -82,6 +83,28 @@ class CheckOwners(unittest.TestCase):
         self.assertNotIn(command, select(["Sources/Foundation/demo.swift"], False))
         self.assertEqual(check_owner(command), "implementer")
         validate({command: []}, CHECK)
+
+    def test_oracle_unavailable_has_a_separate_landing_result(self):
+        command = CHECK["APP_TREE_LIVE"]
+        main = CHECK["main"]
+        for live_status, other_status, expected in ((6, 0, 6), (1, 0, 1), (6, 1, 1), (0, 0, 0)):
+            with self.subTest(live_status=live_status, other_status=other_status), tempfile.TemporaryDirectory() as root:
+                def git(*args, **options):
+                    return {"merge-base": "base\n", "diff": "oracle/OracleHost/app_tree.py\0", "ls-files": ""}[args[0]]
+
+                def phase(name, commands, phases):
+                    return [(check, live_status if check == command else other_status if check == "tools/lint-integrity" else 0, "diagnostic")
+                            for check in commands]
+
+                output = io.StringIO()
+                with patch.dict(main.__globals__, WT=root, git=git, phase=phase, flaky_entries=lambda: {},
+                                HoldoutNames=lambda root: None, failed_output=lambda command, body, held: body), \
+                        patch("os.listdir", return_value=[]), patch.dict(os.environ, {"FULL": ""}), redirect_stdout(output):
+                    self.assertEqual(main(), expected)
+                phases = json.loads((Path(root) / ".build/check-phases.json").read_text())
+                self.assertEqual(phases.get("oracle_waiting"), True if expected == 6 else None)
+                self.assertEqual("make check: FAILED (status 1): " + command in output.getvalue(), live_status == 1)
+                self.assertNotIn("make check: FAILED (status 6)", output.getvalue())
 
     def test_coregraphics_change_checks_foundation_clients(self):
         modules = CHECK["affected_modules"]

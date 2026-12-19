@@ -248,7 +248,13 @@ def main():
                 results.append(step(BASH_CHECK + path))
     phases["total_s"] = round(time.monotonic() - began, 1)
     results = list(apply_quarantine(results, entries))
+    waiting = [said for command, status, said in results if command == APP_TREE_LIVE and status == 6]
+    results = [(command, status, said) for command, status, said in results if command != APP_TREE_LIVE or status != 6]
     failed = [command for command, status, _ in results if status != 0]
+    if waiting:
+        print("oracle app-tree: waiting-for-oracle\n" + "\n".join(waiting).rstrip("\n"))
+        if not failed:
+            phases["oracle_waiting"] = True
     held = HoldoutNames(WT) if failed else None
     for command, status, said in results:
         if status != 0:
@@ -265,8 +271,8 @@ def main():
     with open(os.path.join(WT, ".build", "check-phases.json"), "w") as f:
         json.dump(phases, f)
     print("make check: phases %s" % json.dumps(phases, sort_keys=True))
-    print("make check: %s" % ("ok" if not failed else "FAILED: " + "; ".join(failed)))
-    return 1 if failed else 0
+    print("make check: %s" % ("FAILED: " + "; ".join(failed) if failed else "waiting-for-oracle" if waiting else "ok"))
+    return 1 if failed else 6 if waiting else 0
 
 
 if __name__ == "__main__":

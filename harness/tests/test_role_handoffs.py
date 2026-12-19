@@ -71,6 +71,14 @@ class RoleHandoffs(unittest.TestCase):
     def assert_exchange(self, task, number, finding, summary):
         self.assertIn(f"Probe finding {number}:\n{finding}\nProbe author's answer:\nsummary:\n{summary}", task)
 
+    def test_app_tree_oracle_unavailable_parks_without_a_repair_worker(self):
+        for status in ("waiting-for-oracle", "check-failed"):
+            with self.subTest(status=status):
+                self.run_flow([work()], [], lands=[{"status": status, "phases": {"oracle_waiting": True}}])
+                self.assertEqual(self.result["status"], "waiting-for-oracle")
+                self.assertEqual(len(self.tasks("implementer")), 1)
+                self.assertFalse(any("failure-origin" in event.get("command", "") for event in self.events))
+
     def test_refusal_reaches_next_implementer_verbatim(self):
         self.run_flow([work(probeFindings=[FINDING]), work()],
                       [work(REFUSAL, probeFindings=["Current runtime excludes the API."], areas=[])])

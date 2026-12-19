@@ -25,7 +25,12 @@ golden, and the line format of `quarantine.txt` in `tools/comparator/README.md`.
 For ordinary requests there is one queue, `oracle/queue/` of the root worktree, and one daemon, `harness/oracle-daemon`
 of the root worktree, whichever worktree asks. `harness/oracle-request` of any other worktree
 (an item worktree, `.worktrees/<slug>`) writes its job there and names its own worktree in it.
-The daemon holds `harness/state/oracle.lock`, which holds its process id.
+The daemon holds `harness/state/oracle.lock`, which holds its process id. At every job boundary it
+exits cleanly if its executable has changed or a checkout verification requests a turn. A waiting
+request starts the current daemon again. The `oracle-handoff.lock` is held exclusively by checkout
+verifiers; a shared daemon checks it without blocking before starting a job. The owner records its
+PID and Linux process start time in `oracle-handoff-owner` while holding `oracle.lock`, so a verifier
+can distinguish an older daemon that cannot yield from an owner that implements the handoff.
 
 ### Shared service launch, version 1
 
@@ -91,13 +96,19 @@ including the window's class.
 The live judge uses `oracle-request --kind app-tree --checkout-daemon --app-source <file>`.
 When the daemon script differs from main's, this verification mode passes the same app-tree job
 object to the checkout's daemon on standard input, before it has been installed on main.
-When the script is identical, the judge uses the ordinary queue. The checkout daemon takes the normal root `oracle.lock`
-exclusively, waits for any running shared daemon to release it, handles just that app-tree job and
-returns its result on standard output. This single-job verification mode has no queue entry and
-never handles other jobs; ordinary requests use the root queue. The request waits up to its
-`--timeout` for the lock and result, and reports 6 if that deadline or the continuous Mac outage
-limit expires. The live judge gives the daemon time to finish its existing idle interval, and records
-the source and pinned environment digests on success. A failed or unavailable oracle fails the judge.
+When the script is identical, the judge uses the ordinary queue. If a pre-app-tree daemon answers
+that the job kind is unknown, the requester retries the same source through checkout verification.
+The checkout daemon requests an exclusive turn, takes the normal root `oracle.lock` after the
+shared daemon finishes its current job, handles just that app-tree job and returns its result on
+standard output. Shared daemons do not start another job during the turn. For the one-time transition
+from a daemon without handoff support, the verifier holds the existing queue publication lock so
+the old daemon can finish the already published jobs without new jobs replenishing them. It retires
+the verified old process only when the queue is empty, using a Linux pidfd to avoid PID reuse.
+This single-job verification mode has no queue entry and never handles other jobs. The request waits
+up to its `--timeout` for the turn and result, and reports 6 if that deadline or the continuous Mac
+outage limit expires. The live judge records the source and pinned environment digests on success;
+exit 6 parks the item as `waiting-for-oracle` through the landing result (harness/land-result.md),
+while an actual tree or build failure fails the judge.
 
 ### Probe runs
 
