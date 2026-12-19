@@ -2890,6 +2890,22 @@
       "compileProbe": "UIKit/UIView/compile_UIView_conforms_NSCoding"
     },
     {
+      "name": "UIView.encode(with:)",
+      "kind": "method",
+      "declaration": "func encode(with coder: NSCoder)",
+      "requirementOf": "NSCoding",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nscoding/encode(with:)",
+      "area": "UIKit/UIView",
+      "compileProbe": "UIKit/UIView/compile_UIView_conforms_NSCoding"
+    },
+    {
       "name": "UIView:NSTouchBarProvider",
       "kind": "conformance",
       "declaration": "extension UIView : NSTouchBarProvider",

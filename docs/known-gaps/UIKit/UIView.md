@@ -14,7 +14,7 @@ their members, so `membersTranscribed` is true. Read on 2026-12-19, one page at 
 Transcribed for the inventory. The memo says nothing of what they do, and their compile probes observe the
 declaration only.
 
-- Creation, archiving and state: `init(coder:)`, `restorationIdentifier`, `encodeRestorableState(with:)`,
+- Creation, archiving and state: `init(coder:)`, `encode(with:)`, `restorationIdentifier`, `encodeRestorableState(with:)`,
   `decodeRestorableState(with:)`.
 - Appearance: `isOpaque`, `tintAdjustmentMode`, `clearsContextBeforeDrawing`, `mask`, `cornerConfiguration`,
   `effectiveRadius(corner:)`, `overrideUserInterfaceStyle`, `hoverStyle`.
@@ -49,6 +49,8 @@ declaration only.
   transcribed here. The requirements a view gets from its protocols, which its page does not list, belong to
   those protocols. The nested raw-value types' `rawValue` requirements are included in the inventory,
   with the corresponding `*_raw_values` probes recording the getters as well as construction.
+  The `NSCoding.encode(with:)` requirement is also included for `UIView`, whose conformance is
+  checked by `compile_UIView_conforms_NSCoding`.
 - `UIResponder` and `UIWindow` have class entries only, in the areas `UIKit/UIResponder` and `UIKit/UIWindow`, with
   `membersTranscribed` false. Their compile probes stay in this area.
 
