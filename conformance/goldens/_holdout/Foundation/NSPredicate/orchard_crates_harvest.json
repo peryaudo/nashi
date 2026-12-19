@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSPredicate/orchard_crates_harvest",
+  "records": [
+    {
+      "key": "matches",
+      "kind": "value",
+      "value": [true, false, false]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0945bc54029774019effda624b88a26e2c923fcf20f6aa15af198d68a4d7d5f2"
+}
