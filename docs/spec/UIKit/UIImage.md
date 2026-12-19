@@ -509,3 +509,9 @@ drawing in renderer and pushed contexts, all 28 blend modes, rendering and
 tint, caps and alignment, encoding, renderer format and equality. The
 observations above incorporate the revised interior sample points and
 alpha-only context attempt. Remaining questions are listed under Not probed.
+
+The holdout set in `conformance/holdout/` for this area also covers the
+CGImage and data initializers, orientation, point and rectangle drawing,
+blend modes, rendering mode and tint, resizable images, PNG and JPEG
+encoding, equality, alignment insets and horizontal flipping. These behaviors
+are represented in the public set as well.
