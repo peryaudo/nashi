@@ -78,7 +78,11 @@ class UsageCoverage(unittest.TestCase):
     def test_first_app_report_reads_production_and_dependency_sources(self):
         self.docs(symbol("Value", "struct"), symbol("Value.init()", "init"),
                   symbol("Value.missing", "property", compileProbe=None),
-                  symbol("OtherValue", "struct", compileProbe=None))
+                  symbol("OtherValue", "struct", compileProbe=None),
+                  symbol("SharedName", "struct", compileProbe=None),
+                  symbol("Value.action()", "method", compileProbe=None),
+                  symbol("callback()", "function", compileProbe=None),
+                  symbol("localCallback()", "function", compileProbe=None))
         self.put("Sources/Kit/Value.swift", "public struct OtherValue {}\n")
         self.put("app/Package.swift", """// swift-tools-version: 6.1
 import PackageDescription
@@ -89,7 +93,39 @@ let package = Package(name: "Fixture", dependencies: [
     .testTarget(name: "FixtureTests", dependencies: ["Fixture"])
 ])
 """)
-        self.put("app/Sources/Fixture/App.swift", "import Kit\nlet v = Value()\nlet x = Value.missing\n")
+        self.put("api-docs/Other.json", json.dumps(dict(module="Other", symbols=[
+            symbol("Reexported", "struct", area="Other/Main", compileProbe=None),
+            symbol("SharedName", "struct", area="Other/Main", compileProbe=None)])))
+        self.put("app/Sources/Fixture/App.swift", """import Kit
+let v = Value()
+let x = Value.missing
+let reexported: Reexported
+let unknown: Uncatalogued
+let never: Never
+let shared: SharedName
+struct Own {
+    func ownMethod() { appFunction(label: 1) }
+    func action() {}
+    func run(callback: () -> Void) {
+        self.action()
+        callback()
+        ownMethod()
+        let localCallback = {}
+        localCallback()
+        let closure = { (typedCallback: () -> Void) in typedCallback() }
+        closure({})
+        let simpleClosure = { simpleCallback in simpleCallback() }
+        simpleClosure({})
+        Value.appExtension()
+        _ = Value.appProperty
+    }
+}
+extension Value {
+    static func appExtension() {}
+    static var appProperty: Int { 0 }
+}
+""")
+        self.put("app/Sources/Fixture/Functions.swift", "func appFunction(label: Int) {}\n")
         self.put("app/Sources/Fixture/Excluded.swift", "import Kit\nlet x = Excluded()\n")
         self.put("app/Tests/FixtureTests/Tests.swift", "import Kit\nlet x = Excluded()\n")
         self.put("packages/Dependency/Package.swift", """// swift-tools-version: 6.1
@@ -104,7 +140,18 @@ let package = Package(name: "Dependency", products: [.library(name: "Dependency"
         result = run(command)
         self.assertEqual(result.returncode, 0, result.stderr)
         report = output.read_text()
-        self.assertIn("| Kit | 4 | 5 | 3 | 2 |\n", report)
+        self.assertIn("| Kit | 4 | 8 | 3 | 2 |\n", report)
+        self.assertIn("| Other | 1 | 1 | 0 | 0 |\n", report)
+        self.assertIn("| Reexported | types | 1 | no | no entry | Reexported |\n", report)
+        unresolved = report.split("## Unresolved\n", 1)[1]
+        self.assertIn("| Uncatalogued | types | 1 | unknown | unknown | imports: Kit |\n", unresolved)
+        self.assertIn("| Never | types | 1 | unknown | unknown | imports: Kit |\n", unresolved)
+        self.assertIn("| SharedName | types | 1 | unknown | unknown | Kit: SharedName; Other: SharedName; imports: Kit |\n", unresolved)
+        self.assertIn("| .action() | members | 1 | unknown | unknown | app declaration also matches; Kit: Value.action(); imports: Kit |\n", unresolved)
+        for app_name in ("appFunction(label:)", "ownMethod()", "callback()", "localCallback()",
+                         "typedCallback()", "simpleCallback()", "closure(_:)", "simpleClosure(_:)",
+                         "Value.appExtension()", "Value.appProperty"):
+            self.assertNotIn("| " + app_name + " |", report)
         self.assertIn("| OtherValue | types | 1 | yes | no entry | OtherValue |\n", report)
         self.assertIn("| Value.init() | members | 1 | yes | yes | Value.init() |\n", report)
         self.assertIn("| Value.missing | members | 1 | no | no entry | Value.missing |\n", report)

@@ -293,6 +293,56 @@ private final class Collector: SyntaxVisitor {
         node.parent?.is(MemberBlockItemSyntax.self) ?? false
     }
 
+    /// In the report mode, retain the owner as well as the existing receiver-less spelling.
+    private func recordDeclaredMember(_ spelling: String) {
+        let owner = enclosingTypes.flatMap { $0 }.joined(separator: ".")
+        if extendedReferences && !owner.isEmpty {
+            facts.declaredMembers.insert(owner + "." + spelling)
+        }
+        facts.declaredMembers.insert("." + spelling)
+    }
+
+    private func binds(_ name: String, parameters: FunctionParameterListSyntax) -> Bool {
+        parameters.contains { identifier($0.secondName ?? $0.firstName) == name }
+    }
+
+    /// A bare call through a lexical parameter or local variable does not name a framework function.
+    private func isBoundValue(_ name: String, at node: DeclReferenceExprSyntax) -> Bool {
+        var ancestor = node.parent
+        while let scope = ancestor {
+            if let function = scope.as(FunctionDeclSyntax.self),
+               binds(name, parameters: function.signature.parameterClause.parameters) { return true }
+            if let initializer = scope.as(InitializerDeclSyntax.self),
+               binds(name, parameters: initializer.signature.parameterClause.parameters) { return true }
+            if let subscriptDecl = scope.as(SubscriptDeclSyntax.self),
+               binds(name, parameters: subscriptDecl.parameterClause.parameters) { return true }
+            if let closure = scope.as(ClosureExprSyntax.self), let clause = closure.signature?.parameterClause {
+                switch clause {
+                case .simpleInput(let params):
+                    if params.contains(where: { identifier($0.name) == name }) { return true }
+                case .parameterClause(let params):
+                    if params.parameters.contains(where: { identifier($0.secondName ?? $0.firstName) == name }) { return true }
+                @unknown default: break
+                }
+            }
+            if let statements = scope.as(CodeBlockItemListSyntax.self) {
+                for statement in statements {
+                    if case .decl(let declaration) = statement.item {
+                        if let function = declaration.as(FunctionDeclSyntax.self), identifier(function.name) == name {
+                            return true
+                        }
+                        if statement.endPosition <= node.position, let variable = declaration.as(VariableDeclSyntax.self),
+                           variable.bindings.contains(where: { $0.pattern.as(IdentifierPatternSyntax.self).flatMap { identifier($0.identifier) } == name }) {
+                            return true
+                        }
+                    }
+                }
+            }
+            ancestor = scope.parent
+        }
+        return false
+    }
+
     // MARK: references
 
     private func record(type name: String) {
@@ -340,7 +390,9 @@ private final class Collector: SyntaxVisitor {
 
     override func visit(_ node: FunctionDeclSyntax) -> SyntaxVisitorContinueKind {
         if isMember(node), !isOverride(node.modifiers), let name = identifier(node.name) {
-            facts.declaredMembers.insert("." + name + labels(node.signature.parameterClause))
+            recordDeclaredMember(name + labels(node.signature.parameterClause))
+        } else if extendedReferences, !isMember(node), localDepth == 0, let name = identifier(node.name) {
+            facts.declaredMembers.insert(name + labels(node.signature.parameterClause))
         }
         genericScopes.append(genericNames(node.genericParameterClause))
         return .visitChildren
@@ -349,7 +401,7 @@ private final class Collector: SyntaxVisitor {
 
     override func visit(_ node: InitializerDeclSyntax) -> SyntaxVisitorContinueKind {
         if isMember(node), !isOverride(node.modifiers) {
-            facts.declaredMembers.insert(".init" + labels(node.signature.parameterClause))
+            recordDeclaredMember("init" + labels(node.signature.parameterClause))
         }
         genericScopes.append(genericNames(node.genericParameterClause))
         return .visitChildren
@@ -366,7 +418,7 @@ private final class Collector: SyntaxVisitor {
         if isMember(node), !isOverride(node.modifiers) {
             for binding in node.bindings {
                 if let name = binding.pattern.as(IdentifierPatternSyntax.self).flatMap({ identifier($0.identifier) }) {
-                    facts.declaredMembers.insert("." + name)
+                    recordDeclaredMember(name)
                 }
             }
         }
@@ -378,7 +430,7 @@ private final class Collector: SyntaxVisitor {
             let payload = node.parameterClause.map { clause in
                 "(" + clause.parameters.map { ($0.firstName.map { unquoted($0.text) } ?? "_") + ":" }.joined() + ")"
             }
-            facts.declaredMembers.insert("." + name + (payload ?? ""))
+            recordDeclaredMember(name + (payload ?? ""))
         }
         return .visitChildren
     }
@@ -445,6 +497,9 @@ private final class Collector: SyntaxVisitor {
     }
 
     override func visit(_ node: DeclReferenceExprSyntax) -> SyntaxVisitorContinueKind {
+        if extendedReferences, let name = identifier(node.baseName), isBoundValue(name, at: node) {
+            return .visitChildren
+        }
         if let name = identifier(node.baseName), isCapitalized(name) {
             record(type: name)
             if let call = call(of: node) {

@@ -129,13 +129,10 @@ def render(root, files, external, descriptions):
     modules = imported | {p.stem for p in (root / "api-docs").iterdir() if p.suffix == ".json"}
     indices = {}
     declarations = {}
-    missing_inventory = set()
     suffixes = defaultdict(lambda: defaultdict(list))
     for module in sorted(modules):
         data = coverage.read(root, ("api-docs", module + ".json"), f"api-docs/{module}.json")
         symbols = coverage.parse_symbols(data, module, module) if data is not None else []
-        if not symbols:
-            missing_inventory.add(module)
         indices[module] = usage["index_symbols"](symbols)
         declarations[module] = declared(root, module)
         for symbol in symbols:
@@ -146,16 +143,27 @@ def render(root, files, external, descriptions):
     public = set(coverage.public_probes(root))
     counts = Counter()
     scopes = defaultdict(set)
-    common = {}
+    own = defaultdict(list)
+    for spelling in set().union(*(set(file["declaredMembers"]) for file in files)):
+        stem, labels = usage["call_parts"](spelling)
+        own[stem].append(labels)
     for file in files:
         for kind in ("types", "members"):
             for name, count in file[kind].items():
                 counts[name, kind] += count
                 imports = set(file["imports"]) - external
                 scopes[name, kind].update(imports)
-                common[name, kind] = common.get((name, kind), imports) & imports
     rows = defaultdict(list)
     for (name, kind), count in sorted(counts.items()):
+        stem, labels = usage["call_parts"](name)
+        own_stems = [stem] if "." in stem else [stem, "." + stem]
+        # Capitalized free functions are tallied as a type and an initializer-shaped call.
+        if stem.endswith(".init") and stem.count(".") == 1:
+            own_stems.append(stem.removesuffix(".init"))
+        app_match = any(
+            (kind == "types" and declared_labels is not None) or labels == declared_labels
+            or (labels is not None and declared_labels is not None and contains_labels(declared_labels, labels))
+            for spelling in own_stems for declared_labels in own.get(spelling, ()))
         candidates = []
         owners = set()
         root_name = name.partition(".")[0]
@@ -166,29 +174,37 @@ def render(root, files, external, descriptions):
                 owners.add(module)
             matches = entries.get(qualified, []) or usage["match_member_call"](qualified, functions, methods)
             if name.startswith(".") and module in scope:
-                stem, labels = usage["call_parts"](name[1:])
-                suffix_matches = suffixes[module].get(stem, ())
-                matches = [entry for documented, entry in suffix_matches if labels == documented]
-                if not matches and labels is not None:
+                member_stem, member_labels = usage["call_parts"](name[1:])
+                suffix_matches = suffixes[module].get(member_stem, ())
+                matches = [entry for documented, entry in suffix_matches if member_labels == documented]
+                if not matches and member_labels is not None:
                     matches = [entry for documented, entry in suffix_matches
-                               if documented is not None and contains_labels(documented, labels)]
+                               if documented is not None and contains_labels(documented, member_labels)]
             if matches or qualified in declarations[module]:
                 candidates.append((module, qualified, matches))
-        preferred = [item for item in candidates if item[0] in scope or root_name == item[0]]
-        candidates = preferred or candidates
-        if not candidates:
-            possible = owners or (common[name, kind] if not name.startswith(".") else set()) or scope
-            for group in sorted(possible or {"Unresolved"}):
-                status = "no" if len(possible) == 1 and not name.startswith(".") else "unknown"
-                detail = ", ".join(sorted(possible))
-                if len(possible) != 1 or name.startswith("."):
-                    detail += " (unresolved receiver or module)"
-                rows[group].append((name, kind, count, status, "no entry", detail))
+        # An explicit module qualifier can disambiguate. Ordinary imports cannot,
+        # since another module may re-export an equally named declaration.
+        explicitly_qualified = [item for item in candidates if root_name == item[0]]
+        candidates = explicitly_qualified or candidates
+        if app_match and not stem.startswith(".") and not candidates:
+            # The app declares this bare function or qualified member spelling.
             continue
-        # An incomplete inventory cannot rule out a receiver-less reference in another import.
-        if name.startswith("."):
-            for module in sorted((scope & missing_inventory) - {item[0] for item in candidates}):
-                rows[module].append((name, kind, count, "unknown", "no entry", "unresolved receiver"))
+        if not candidates or len(candidates) > 1 or name.startswith(".") or app_match:
+            # Imports constrain where a reference might be visible, but cannot establish its owner.
+            # Receiver-less members likewise cannot be attributed from their spelling alone.
+            evidence = []
+            if app_match:
+                evidence.append("app declaration also matches")
+            if candidates:
+                for module, qualified, matches in candidates:
+                    names = sorted({entry["name"] for entry in matches} or {qualified})
+                    evidence.append(module + ": " + ", ".join(names))
+            elif owners:
+                evidence.append("receiver or prefix: " + ", ".join(sorted(owners)))
+            if scope:
+                evidence.append("imports: " + ", ".join(sorted(scope)))
+            rows["Unresolved"].append((name, kind, count, "unknown", "unknown", "; ".join(evidence)))
+            continue
         for module, qualified, matches in candidates:
             names = {entry["name"] for entry in matches} or {qualified}
             probes = {entry.get("compileProbe") for entry in matches} or {None}
@@ -197,8 +213,6 @@ def render(root, files, external, descriptions):
             found = {symbol for symbol in names if symbol in declarations[module]}
             status = "yes" if found == names or checked == "yes" else "some" if found or passed else "no"
             detail = ", ".join(sorted(names))
-            if len(candidates) > 1 or name.startswith("."):
-                detail += " (unresolved receiver or module)"
             rows[module].append((name, kind, count, status, checked, detail))
     lines = ["# First app framework references", "", "Generated by `tools/api-usage/first-app`.",
              "", "| Module | Reference rows | References | Declared (yes) | Compile probe passes (yes) |",
@@ -213,9 +227,9 @@ def render(root, files, external, descriptions):
                   "Names are syntactic references. Inventory matches and public source declarations establish",
                   "candidate ownership. All `#if` branches are included. A declaration is counted when",
                   "the public Swift source declares the name or all matching compile probes pass.",
-                  "For ambiguous matches the status describes the candidates, whose identity is unverified.",
-                  "Receiver-less members and names absent from the inventories may have unresolved ownership.",
-                  "Ambiguous rows appear under each possible module. Counts may overlap.",
+                  "App-declared functions and qualified members are excluded. Receiver-less references",
+                  "and names without unique ownership evidence are listed once under Unresolved, with",
+                  "possible inventory matches and imports for review. They do not count toward any module.",
                   "See `tools/api-usage/README.md` for limitations."])
     cell = report["cell"]
     for module, group in sorted(rows.items()):

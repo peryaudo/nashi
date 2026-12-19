@@ -186,19 +186,22 @@ The internal `run --source-tallies <source-directory> [<relative-source>...]` co
 JSON above, one `apps` entry per Swift file named by its relative path. It resolves
 app-owned type names across that target, includes macro and free function spellings,
 and fails if there are no Swift files or if sources cannot be tallied. It retains
-per-file imports for module attribution.
+per-file imports and adds qualified member and free function declaration spellings to
+`declaredMembers` for the first-app report.
 
-The report lists all syntactically tallied references. It matches documented names,
-including argument labels using the cumulative coverage rules above, and matches
-receiver-less members by their suffix among imported inventories. Where the name has
-no inventory match, a single candidate module from imports is shown when possible.
-Ambiguous names appear under each possible module with their documented candidate names when available. This is
-an inventory for follow-up, since SwiftSyntax cannot determine the runtime receiver,
-resolve overloads, or discover the exports of frameworks whose inventory is absent.
-Local members and standard-library references can occur among unresolved rows.
+The report lists references after excluding syntactically identified app declarations,
+including qualified extension members and bare calls through lexical parameters or locals.
+It matches documented names, including argument labels using the cumulative coverage rules
+above. Receiver-less members are matched by suffix only to suggest candidates. A shared
+import does not establish ownership, since modules can re-export names. References without
+unique inventory or source declaration evidence appear once under Unresolved, with candidate
+inventory names, imports, and matching app member spellings where available. Unresolved
+references are excluded from framework counts. SwiftSyntax cannot determine receiver types,
+resolve overloads, or discover the exports of frameworks whose inventory is absent. Some
+local members and standard-library references can occur among unresolved rows.
 `swift-decls` supplies public source declaration names, including inactive branches.
 A passing public compile probe from `conformance/PASSING.txt` is target evidence,
-including TypeIndex compile probes. `some` means only some candidate entries qualify;
+including TypeIndex compile probes. `some` means only some matching entries qualify;
 `no entry` means there is no compile probe specified. Missing inventories are expected
-for modules still awaiting their first inventory items. The counts are reference rows,
-not distinct overloads, and ambiguous rows may appear under multiple modules.
+for modules still awaiting their first inventory items. Counts describe reference rows,
+not distinct overloads.
