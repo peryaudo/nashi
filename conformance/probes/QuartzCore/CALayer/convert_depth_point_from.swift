@@ -25,6 +25,12 @@ func probe_QuartzCore_CALayer_convert_depth_point_from(_ r: Recorder) {
     a.anchorPointZ = 20
     c.zPosition = 30
     let input = CGPoint(x: 10, y: 15)
-    r.record("v0", a.convert(input, from: b))
-    r.record("v1", c.convert(input, from: b))
+    do {
+        let converted = a.convert(input, from: b)
+        r.record("v0", [Double(converted.x), Double(converted.y)])
+    }
+    do {
+        let converted = c.convert(input, from: b)
+        r.record("v1", [Double(converted.x), Double(converted.y)])
+    }
 }

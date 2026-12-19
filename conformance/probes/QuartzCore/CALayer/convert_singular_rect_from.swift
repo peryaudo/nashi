@@ -22,8 +22,8 @@ func probe_QuartzCore_CALayer_convert_singular_rect_from(_ r: Recorder) {
     let input = CGRect(x: 10, y: 15, width: 35, height: 20)
     let result0 = b.convert(input, from: a)
     r.record("finite0", [result0.origin.x.isFinite, result0.origin.y.isFinite, result0.size.width.isFinite, result0.size.height.isFinite])
-    r.record("v0", result0)
+    r.record("v0", [Double(result0.origin.x), Double(result0.origin.y), Double(result0.size.width), Double(result0.size.height)])
     let result1 = a.convert(input, from: b)
     r.record("finite1", [result1.origin.x.isFinite, result1.origin.y.isFinite, result1.size.width.isFinite, result1.size.height.isFinite])
-    r.record("v1", result1)
+    r.record("v1", [Double(result1.origin.x), Double(result1.origin.y), Double(result1.size.width), Double(result1.size.height)])
 }

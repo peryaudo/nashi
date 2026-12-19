@@ -6,5 +6,5 @@ import ProbeKit
 
 func probe_QuartzCore_CALayer_borderWidth_default(_ r: Recorder) {
     let layer = CALayer()
-    r.record("default", layer.borderWidth)
+    r.record("default", Double(layer.borderWidth))
 }

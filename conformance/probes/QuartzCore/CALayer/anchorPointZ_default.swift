@@ -6,5 +6,5 @@ import ProbeKit
 
 func probe_QuartzCore_CALayer_anchorPointZ_default(_ r: Recorder) {
     let layer = CALayer()
-    r.record("default", layer.anchorPointZ)
+    r.record("default", Double(layer.anchorPointZ))
 }

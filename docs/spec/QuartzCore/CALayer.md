@@ -306,3 +306,26 @@ The holdout coverage in `conformance/holdout/` samples frame reading and setting
 geometry precision, tree ordering and mutation, appearance storage and independence,
 and point and rectangle conversion with other inputs. The public probes exercise
 the same behaviors. All results await the oracle.
+
+## Ended the process
+
+In oracle request 001797650712010-fb874a13, these calls raised
+`CALayerInvalid` on a model CALayer and terminated the host:
+
+- `layer.addSublayer(layer)`, with a new detached receiver. The inserted
+  layer must differ from the receiver. The boundary probe observes the
+  detached receiver and then inserts a distinct new layer.
+- `b.addSublayer(a)`, where `a` is the superlayer of `b`. Inserting a
+  layer must not create a cycle in the tree. The boundary probe builds
+  an acyclic chain and observes its links.
+- `parent.replaceSublayer(d, with: b)`, where the receiver's children
+  are A, B, C and D is detached. The old layer must be a child of the
+  receiver. The boundary probe observes the detached candidate and
+  replaces a current child instead.
+
+The three failing calls were discarded with the conformance tool. Other
+crashes in this request were caused by the recorder's handling of native
+geometry and CGFloat values. The repaired probes explicitly record Double
+components of the same values. The compiler also required typed nonfinite
+literals and separately typed matrix arrays. Those repaired sources and the
+new boundary probes still require an oracle answer.

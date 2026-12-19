@@ -9,5 +9,5 @@ func probe_QuartzCore_CALayer_transform_nan(_ r: Recorder) {
     var t = CATransform3DIdentity
     t.m11 = .nan
     layer.transform = t
-    r.record("stored", layer.transform.m11)
+    r.record("stored", Double(layer.transform.m11))
 }

@@ -9,6 +9,6 @@ func probe_QuartzCore_CALayer_borderWidth_range(_ r: Recorder) {
     layer.bounds = CGRect(x: 0, y: 0, width: 40, height: 60)
     for (index, value) in ([-3, 100, 0.1] as [CGFloat]).enumerated() {
         layer.borderWidth = value
-        r.record("stored-"+String(index), layer.borderWidth)
+        r.record("stored-"+String(index), Double(layer.borderWidth))
     }
 }

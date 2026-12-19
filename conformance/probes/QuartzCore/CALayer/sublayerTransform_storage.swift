@@ -7,6 +7,20 @@ import ProbeKit
 func probe_QuartzCore_CALayer_sublayerTransform_storage(_ r: Recorder) {
     let layer = CALayer()
     layer.sublayerTransform = CATransform3DMakeTranslation(12, 24, 36)
-    r.record("matrix", [Double(layer.sublayerTransform.m11), Double(layer.sublayerTransform.m12), Double(layer.sublayerTransform.m13), Double(layer.sublayerTransform.m14), Double(layer.sublayerTransform.m21), Double(layer.sublayerTransform.m22), Double(layer.sublayerTransform.m23), Double(layer.sublayerTransform.m24), Double(layer.sublayerTransform.m31), Double(layer.sublayerTransform.m32), Double(layer.sublayerTransform.m33), Double(layer.sublayerTransform.m34), Double(layer.sublayerTransform.m41), Double(layer.sublayerTransform.m42), Double(layer.sublayerTransform.m43), Double(layer.sublayerTransform.m44)])
-    r.record("own", [Double(layer.transform.m11), Double(layer.transform.m12), Double(layer.transform.m13), Double(layer.transform.m14), Double(layer.transform.m21), Double(layer.transform.m22), Double(layer.transform.m23), Double(layer.transform.m24), Double(layer.transform.m31), Double(layer.transform.m32), Double(layer.transform.m33), Double(layer.transform.m34), Double(layer.transform.m41), Double(layer.transform.m42), Double(layer.transform.m43), Double(layer.transform.m44)])
+    let matrix9Transform = layer.sublayerTransform
+    let matrix9: [Double] = [
+        Double(matrix9Transform.m11), Double(matrix9Transform.m12), Double(matrix9Transform.m13), Double(matrix9Transform.m14),
+        Double(matrix9Transform.m21), Double(matrix9Transform.m22), Double(matrix9Transform.m23), Double(matrix9Transform.m24),
+        Double(matrix9Transform.m31), Double(matrix9Transform.m32), Double(matrix9Transform.m33), Double(matrix9Transform.m34),
+        Double(matrix9Transform.m41), Double(matrix9Transform.m42), Double(matrix9Transform.m43), Double(matrix9Transform.m44)
+    ]
+    r.record("matrix", matrix9)
+    let matrix16Transform = layer.transform
+    let matrix16: [Double] = [
+        Double(matrix16Transform.m11), Double(matrix16Transform.m12), Double(matrix16Transform.m13), Double(matrix16Transform.m14),
+        Double(matrix16Transform.m21), Double(matrix16Transform.m22), Double(matrix16Transform.m23), Double(matrix16Transform.m24),
+        Double(matrix16Transform.m31), Double(matrix16Transform.m32), Double(matrix16Transform.m33), Double(matrix16Transform.m34),
+        Double(matrix16Transform.m41), Double(matrix16Transform.m42), Double(matrix16Transform.m43), Double(matrix16Transform.m44)
+    ]
+    r.record("own", matrix16)
 }

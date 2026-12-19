@@ -19,5 +19,8 @@ func probe_QuartzCore_CALayer_misty_valley_route_circle_outbound(_ r: Recorder) 
     root.addSublayer(b)
     a.addSublayer(c)
     a.transform = CATransform3DMakeScale(3, 2, 1)
-    r.record("v", a.convert(CGPoint(x: 24, y: 36), to: b))
+    do {
+        let converted = a.convert(CGPoint(x: 24, y: 36), to: b)
+        r.record("v", [Double(converted.x), Double(converted.y)])
+    }
 }

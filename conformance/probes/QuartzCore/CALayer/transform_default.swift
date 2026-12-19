@@ -6,5 +6,12 @@ import ProbeKit
 
 func probe_QuartzCore_CALayer_transform_default(_ r: Recorder) {
     let layer = CALayer()
-    r.record("default", [Double(layer.transform.m11), Double(layer.transform.m12), Double(layer.transform.m13), Double(layer.transform.m14), Double(layer.transform.m21), Double(layer.transform.m22), Double(layer.transform.m23), Double(layer.transform.m24), Double(layer.transform.m31), Double(layer.transform.m32), Double(layer.transform.m33), Double(layer.transform.m34), Double(layer.transform.m41), Double(layer.transform.m42), Double(layer.transform.m43), Double(layer.transform.m44)])
+    let matrix8Transform = layer.transform
+    let matrix8: [Double] = [
+        Double(matrix8Transform.m11), Double(matrix8Transform.m12), Double(matrix8Transform.m13), Double(matrix8Transform.m14),
+        Double(matrix8Transform.m21), Double(matrix8Transform.m22), Double(matrix8Transform.m23), Double(matrix8Transform.m24),
+        Double(matrix8Transform.m31), Double(matrix8Transform.m32), Double(matrix8Transform.m33), Double(matrix8Transform.m34),
+        Double(matrix8Transform.m41), Double(matrix8Transform.m42), Double(matrix8Transform.m43), Double(matrix8Transform.m44)
+    ]
+    r.record("default", matrix8)
 }

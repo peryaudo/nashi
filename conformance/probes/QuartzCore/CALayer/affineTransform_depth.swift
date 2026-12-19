@@ -11,6 +11,6 @@ func probe_QuartzCore_CALayer_affineTransform_depth(_ r: Recorder) {
     for (index, t) in [CATransform3DMakeRotation(.pi / 3, 0, 1, 0), CATransform3DMakeTranslation(3, 4, 50), perspective].enumerated() {
         layer.transform = t
         let a = layer.affineTransform()
-        r.record("a-"+String(index), [a.a, a.b, a.c, a.d, a.tx, a.ty])
+        r.record("a-"+String(index), [a.a, a.b, a.c, a.d, a.tx, a.ty].map { Double($0) })
     }
 }

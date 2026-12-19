@@ -7,5 +7,5 @@ import ProbeKit
 func probe_QuartzCore_CALayer_zPosition_nan(_ r: Recorder) {
     let layer = CALayer()
     layer.zPosition = .nan
-    r.record("stored", layer.zPosition)
+    r.record("stored", Double(layer.zPosition))
 }

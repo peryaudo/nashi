@@ -25,6 +25,12 @@ func probe_QuartzCore_CALayer_convert_depth_rect_to(_ r: Recorder) {
     a.anchorPointZ = 20
     c.zPosition = 30
     let input = CGRect(x: 10, y: 15, width: 35, height: 20)
-    r.record("v0", a.convert(input, to: b))
-    r.record("v1", c.convert(input, to: b))
+    do {
+        let converted = a.convert(input, to: b)
+        r.record("v0", [Double(converted.origin.x), Double(converted.origin.y), Double(converted.size.width), Double(converted.size.height)])
+    }
+    do {
+        let converted = c.convert(input, to: b)
+        r.record("v1", [Double(converted.origin.x), Double(converted.origin.y), Double(converted.size.width), Double(converted.size.height)])
+    }
 }

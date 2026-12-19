@@ -11,12 +11,12 @@ func probe_QuartzCore_CALayer_frame_set_order(_ r: Recorder) {
     let target = CGRect(x: 100, y: 100, width: 40, height: 60)
     layer.frame = target
     layer.anchorPoint = .zero
-    r.record("anchorAfter", layer.frame)
+    r.record("anchorAfter", [Double(layer.frame.origin.x), Double(layer.frame.origin.y), Double(layer.frame.size.width), Double(layer.frame.size.height)])
     layer.frame = target
-    r.record("anchorBefore", layer.frame)
+    r.record("anchorBefore", [Double(layer.frame.origin.x), Double(layer.frame.origin.y), Double(layer.frame.size.width), Double(layer.frame.size.height)])
     let parent = CALayer()
     parent.addSublayer(layer)
-    r.record("addedAfter", layer.frame)
+    r.record("addedAfter", [Double(layer.frame.origin.x), Double(layer.frame.origin.y), Double(layer.frame.size.width), Double(layer.frame.size.height)])
     layer.frame = target
-    r.record("addedBefore", layer.frame)
+    r.record("addedBefore", [Double(layer.frame.origin.x), Double(layer.frame.origin.y), Double(layer.frame.size.width), Double(layer.frame.size.height)])
 }

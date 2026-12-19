@@ -12,7 +12,7 @@ func probe_QuartzCore_CALayer_backgroundColor_storage(_ r: Recorder) {
         let stored = layer.backgroundColor
         r.record("same-"+String(index), stored === color)
         r.record("space-"+String(index), stored?.colorSpace?.name as String?)
-        r.record("components-"+String(index), stored?.components)
+        r.record("components-"+String(index), stored?.components?.map { Double($0) })
     }
     layer.backgroundColor = nil
     r.record("nil", layer.backgroundColor == nil)

@@ -21,7 +21,16 @@ func probe_QuartzCore_CALayer_convert_parent_map_zero_point_to(_ r: Recorder) {
     root.anchorPoint = CGPoint.zero
     root.sublayerTransform = CATransform3DMakeScale(2, 3, 1)
     let input = CGPoint(x: 10, y: 15)
-    r.record("v0", a.convert(input, to: root))
-    r.record("v1", a.convert(input, to: b))
-    r.record("v2", c.convert(input, to: root))
+    do {
+        let converted = a.convert(input, to: root)
+        r.record("v0", [Double(converted.x), Double(converted.y)])
+    }
+    do {
+        let converted = a.convert(input, to: b)
+        r.record("v1", [Double(converted.x), Double(converted.y)])
+    }
+    do {
+        let converted = c.convert(input, to: root)
+        r.record("v2", [Double(converted.x), Double(converted.y)])
+    }
 }

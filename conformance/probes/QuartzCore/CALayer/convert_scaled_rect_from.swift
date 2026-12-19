@@ -21,6 +21,12 @@ func probe_QuartzCore_CALayer_convert_scaled_rect_from(_ r: Recorder) {
     a.transform = CATransform3DMakeScale(2, 0.5, 1)
     b.transform = CATransform3DMakeScale(0.5, 3, 1)
     let input = CGRect(x: 10, y: 15, width: 35, height: 20)
-    r.record("v0", a.convert(input, from: b))
-    r.record("v1", c.convert(input, from: b))
+    do {
+        let converted = a.convert(input, from: b)
+        r.record("v0", [Double(converted.origin.x), Double(converted.origin.y), Double(converted.size.width), Double(converted.size.height)])
+    }
+    do {
+        let converted = c.convert(input, from: b)
+        r.record("v1", [Double(converted.origin.x), Double(converted.origin.y), Double(converted.size.width), Double(converted.size.height)])
+    }
 }

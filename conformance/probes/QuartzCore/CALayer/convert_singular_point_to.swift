@@ -22,8 +22,8 @@ func probe_QuartzCore_CALayer_convert_singular_point_to(_ r: Recorder) {
     let input = CGPoint(x: 10, y: 15)
     let result0 = b.convert(input, to: a)
     r.record("finite0", [result0.x.isFinite, result0.y.isFinite])
-    r.record("v0", result0)
+    r.record("v0", [Double(result0.x), Double(result0.y)])
     let result1 = a.convert(input, to: b)
     r.record("finite1", [result1.x.isFinite, result1.y.isFinite])
-    r.record("v1", result1)
+    r.record("v1", [Double(result1.x), Double(result1.y)])
 }

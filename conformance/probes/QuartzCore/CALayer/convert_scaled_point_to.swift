@@ -21,6 +21,12 @@ func probe_QuartzCore_CALayer_convert_scaled_point_to(_ r: Recorder) {
     a.transform = CATransform3DMakeScale(2, 0.5, 1)
     b.transform = CATransform3DMakeScale(0.5, 3, 1)
     let input = CGPoint(x: 10, y: 15)
-    r.record("v0", a.convert(input, to: b))
-    r.record("v1", c.convert(input, to: b))
+    do {
+        let converted = a.convert(input, to: b)
+        r.record("v0", [Double(converted.x), Double(converted.y)])
+    }
+    do {
+        let converted = c.convert(input, to: b)
+        r.record("v1", [Double(converted.x), Double(converted.y)])
+    }
 }

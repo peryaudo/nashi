@@ -19,10 +19,28 @@ func probe_QuartzCore_CALayer_convert_hierarchy_point_to(_ r: Recorder) {
     root.addSublayer(b)
     a.addSublayer(c)
     let input = CGPoint(x: 10, y: 15)
-    r.record("v0", a.convert(input, to: b))
-    r.record("v1", b.convert(input, to: a))
-    r.record("v2", root.convert(input, to: a))
-    r.record("v3", a.convert(input, to: root))
-    r.record("v4", root.convert(input, to: c))
-    r.record("v5", c.convert(input, to: root))
+    do {
+        let converted = a.convert(input, to: b)
+        r.record("v0", [Double(converted.x), Double(converted.y)])
+    }
+    do {
+        let converted = b.convert(input, to: a)
+        r.record("v1", [Double(converted.x), Double(converted.y)])
+    }
+    do {
+        let converted = root.convert(input, to: a)
+        r.record("v2", [Double(converted.x), Double(converted.y)])
+    }
+    do {
+        let converted = a.convert(input, to: root)
+        r.record("v3", [Double(converted.x), Double(converted.y)])
+    }
+    do {
+        let converted = root.convert(input, to: c)
+        r.record("v4", [Double(converted.x), Double(converted.y)])
+    }
+    do {
+        let converted = c.convert(input, to: root)
+        r.record("v5", [Double(converted.x), Double(converted.y)])
+    }
 }

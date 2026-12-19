@@ -10,8 +10,8 @@ func probe_QuartzCore_CALayer_frame_set_negative_scale(_ r: Recorder) {
     layer.position = CGPoint(x: 120, y: 90)
     layer.transform = CATransform3DMakeScale(-2, 0.5, 1)
     layer.frame = CGRect(x: 100, y: 130, width: 120, height: 70)
-    r.record("bounds", layer.bounds)
-    r.record("position", layer.position)
-    r.record("frame", layer.frame)
+    r.record("bounds", [Double(layer.bounds.origin.x), Double(layer.bounds.origin.y), Double(layer.bounds.size.width), Double(layer.bounds.size.height)])
+    r.record("position", [Double(layer.position.x), Double(layer.position.y)])
+    r.record("frame", [Double(layer.frame.origin.x), Double(layer.frame.origin.y), Double(layer.frame.size.width), Double(layer.frame.size.height)])
     r.record("finite", [layer.bounds.width.isFinite, layer.bounds.height.isFinite, layer.position.x.isFinite, layer.position.y.isFinite])
 }

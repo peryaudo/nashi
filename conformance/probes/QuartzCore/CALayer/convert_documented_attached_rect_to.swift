@@ -13,6 +13,12 @@ func probe_QuartzCore_CALayer_convert_documented_attached_rect_to(_ r: Recorder)
     parent.addSublayer(a)
     parent.addSublayer(b)
     let input = CGRect(x: 50, y: 50, width: 200, height: 200)
-    r.record("v0", a.convert(input, to: b))
-    r.record("v1", b.convert(input, to: a))
+    do {
+        let converted = a.convert(input, to: b)
+        r.record("v0", [Double(converted.origin.x), Double(converted.origin.y), Double(converted.size.width), Double(converted.size.height)])
+    }
+    do {
+        let converted = b.convert(input, to: a)
+        r.record("v1", [Double(converted.origin.x), Double(converted.origin.y), Double(converted.size.width), Double(converted.size.height)])
+    }
 }

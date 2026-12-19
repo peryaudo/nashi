@@ -20,7 +20,16 @@ func probe_QuartzCore_CALayer_rural_postcard_trip(_ r: Recorder) {
     a.addSublayer(c)
     a.transform = CATransform3DMakeScale(2, 0.5, 1)
     let input = CGRect(x: 24, y: 35, width: 35, height: 20)
-    r.record("v0", root.convert(input, from: nil))
-    r.record("v1", a.convert(input, from: nil))
-    r.record("v2", c.convert(input, from: nil))
+    do {
+        let converted = root.convert(input, from: nil)
+        r.record("v0", [Double(converted.origin.x), Double(converted.origin.y), Double(converted.size.width), Double(converted.size.height)])
+    }
+    do {
+        let converted = a.convert(input, from: nil)
+        r.record("v1", [Double(converted.origin.x), Double(converted.origin.y), Double(converted.size.width), Double(converted.size.height)])
+    }
+    do {
+        let converted = c.convert(input, from: nil)
+        r.record("v2", [Double(converted.origin.x), Double(converted.origin.y), Double(converted.size.width), Double(converted.size.height)])
+    }
 }

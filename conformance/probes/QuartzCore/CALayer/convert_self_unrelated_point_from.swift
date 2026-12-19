@@ -21,6 +21,12 @@ func probe_QuartzCore_CALayer_convert_self_unrelated_point_from(_ r: Recorder) {
     let other = CALayer()
     other.position = CGPoint(x: -120, y: 60)
     let input = CGPoint(x: 10, y: 15)
-    r.record("v0", a.convert(input, from: a))
-    r.record("v1", a.convert(input, from: other))
+    do {
+        let converted = a.convert(input, from: a)
+        r.record("v0", [Double(converted.x), Double(converted.y)])
+    }
+    do {
+        let converted = a.convert(input, from: other)
+        r.record("v1", [Double(converted.x), Double(converted.y)])
+    }
 }

@@ -6,6 +6,6 @@ import ProbeKit
 
 func probe_QuartzCore_CALayer_position_nan(_ r: Recorder) {
     let layer = CALayer()
-    layer.position = CGPoint(x: .nan, y: 20)
-    r.record("stored", layer.position)
+    layer.position = CGPoint(x: CGFloat.nan, y: 20)
+    r.record("stored", [Double(layer.position.x), Double(layer.position.y)])
 }

@@ -21,6 +21,12 @@ func probe_QuartzCore_CALayer_convert_rotation2_point_from(_ r: Recorder) {
     a.transform = CATransform3DMakeRotation(.pi / 2, 0, 0, 1)
     c.transform = CATransform3DMakeScale(2, 3, 1)
     let input = CGPoint(x: 10, y: 15)
-    r.record("v0", a.convert(input, from: b))
-    r.record("v1", c.convert(input, from: b))
+    do {
+        let converted = a.convert(input, from: b)
+        r.record("v0", [Double(converted.x), Double(converted.y)])
+    }
+    do {
+        let converted = c.convert(input, from: b)
+        r.record("v1", [Double(converted.x), Double(converted.y)])
+    }
 }

@@ -18,5 +18,8 @@ func probe_QuartzCore_CALayer_prairie_dawn_route_circle_outbound(_ r: Recorder) 
     root.addSublayer(a)
     root.addSublayer(b)
     a.addSublayer(c)
-    r.record("v", c.convert(CGPoint(x: 24, y: 36), to: b))
+    do {
+        let converted = c.convert(CGPoint(x: 24, y: 36), to: b)
+        r.record("v", [Double(converted.x), Double(converted.y)])
+    }
 }

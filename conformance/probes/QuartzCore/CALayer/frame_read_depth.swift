@@ -15,7 +15,7 @@ func probe_QuartzCore_CALayer_frame_read_depth(_ r: Recorder) {
         for (index, depth) in [CGPoint.zero, CGPoint(x: 50, y: 0), CGPoint(x: 0, y: 20)].enumerated() {
             layer.zPosition = depth.x
             layer.anchorPointZ = depth.y
-            r.record("f-"+String(perspective)+"-"+String(index), layer.frame)
+            r.record("f-"+String(perspective)+"-"+String(index), [Double(layer.frame.origin.x), Double(layer.frame.origin.y), Double(layer.frame.size.width), Double(layer.frame.size.height)])
         }
     }
 }

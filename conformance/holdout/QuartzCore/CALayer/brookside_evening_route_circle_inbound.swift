@@ -19,5 +19,8 @@ func probe_QuartzCore_CALayer_brookside_evening_route_circle_inbound(_ r: Record
     root.addSublayer(b)
     a.addSublayer(c)
     a.transform = CATransform3DMakeRotation(.pi / 6, 0, 0, 1)
-    r.record("v", a.convert(CGPoint(x: 24, y: 36), from: b))
+    do {
+        let converted = a.convert(CGPoint(x: 24, y: 36), from: b)
+        r.record("v", [Double(converted.x), Double(converted.y)])
+    }
 }

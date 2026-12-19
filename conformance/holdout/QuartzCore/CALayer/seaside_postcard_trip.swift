@@ -20,7 +20,16 @@ func probe_QuartzCore_CALayer_seaside_postcard_trip(_ r: Recorder) {
     a.addSublayer(c)
     a.transform = CATransform3DMakeScale(2, 0.5, 1)
     let input = CGPoint(x: 24, y: 35)
-    r.record("v0", root.convert(input, to: nil))
-    r.record("v1", a.convert(input, to: nil))
-    r.record("v2", c.convert(input, to: nil))
+    do {
+        let converted = root.convert(input, to: nil)
+        r.record("v0", [Double(converted.x), Double(converted.y)])
+    }
+    do {
+        let converted = a.convert(input, to: nil)
+        r.record("v1", [Double(converted.x), Double(converted.y)])
+    }
+    do {
+        let converted = c.convert(input, to: nil)
+        r.record("v2", [Double(converted.x), Double(converted.y)])
+    }
 }

@@ -6,5 +6,5 @@ import ProbeKit
 
 func probe_QuartzCore_CALayer_cornerRadius_default(_ r: Recorder) {
     let layer = CALayer()
-    r.record("default", layer.cornerRadius)
+    r.record("default", Double(layer.cornerRadius))
 }

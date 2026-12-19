@@ -19,10 +19,28 @@ func probe_QuartzCore_CALayer_convert_hierarchy_rect_from(_ r: Recorder) {
     root.addSublayer(b)
     a.addSublayer(c)
     let input = CGRect(x: 10, y: 15, width: 35, height: 20)
-    r.record("v0", a.convert(input, from: b))
-    r.record("v1", b.convert(input, from: a))
-    r.record("v2", root.convert(input, from: a))
-    r.record("v3", a.convert(input, from: root))
-    r.record("v4", root.convert(input, from: c))
-    r.record("v5", c.convert(input, from: root))
+    do {
+        let converted = a.convert(input, from: b)
+        r.record("v0", [Double(converted.origin.x), Double(converted.origin.y), Double(converted.size.width), Double(converted.size.height)])
+    }
+    do {
+        let converted = b.convert(input, from: a)
+        r.record("v1", [Double(converted.origin.x), Double(converted.origin.y), Double(converted.size.width), Double(converted.size.height)])
+    }
+    do {
+        let converted = root.convert(input, from: a)
+        r.record("v2", [Double(converted.origin.x), Double(converted.origin.y), Double(converted.size.width), Double(converted.size.height)])
+    }
+    do {
+        let converted = a.convert(input, from: root)
+        r.record("v3", [Double(converted.origin.x), Double(converted.origin.y), Double(converted.size.width), Double(converted.size.height)])
+    }
+    do {
+        let converted = root.convert(input, from: c)
+        r.record("v4", [Double(converted.origin.x), Double(converted.origin.y), Double(converted.size.width), Double(converted.size.height)])
+    }
+    do {
+        let converted = c.convert(input, from: root)
+        r.record("v5", [Double(converted.origin.x), Double(converted.origin.y), Double(converted.size.width), Double(converted.size.height)])
+    }
 }
