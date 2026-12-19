@@ -1,0 +1,38 @@
+{
+  "probe": "UIKit/DrawRect/gravity_mapping_bottomLeft",
+  "records": [
+    {
+      "key": "modeAfterGravity",
+      "kind": "value",
+      "value": 9
+    },
+    {
+      "key": "flagAfterGravity",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "modeAfterFlagSet",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "gravityAfterFlagSet",
+      "kind": "value",
+      "value": "bottomLeft"
+    },
+    {
+      "key": "modeAfterFlagCleared",
+      "kind": "value",
+      "value": 9
+    },
+    {
+      "key": "gravityAfterFlagCleared",
+      "kind": "value",
+      "value": "bottomLeft"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3b26094f632a33c9bf02fb8034fbfd852dbe41ced60e3346af877ec4900dfff9"
+}

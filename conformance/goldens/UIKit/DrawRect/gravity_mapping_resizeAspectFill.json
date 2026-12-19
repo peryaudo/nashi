@@ -1,0 +1,38 @@
+{
+  "probe": "UIKit/DrawRect/gravity_mapping_resizeAspectFill",
+  "records": [
+    {
+      "key": "modeAfterGravity",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "flagAfterGravity",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "modeAfterFlagSet",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "gravityAfterFlagSet",
+      "kind": "value",
+      "value": "resizeAspectFill"
+    },
+    {
+      "key": "modeAfterFlagCleared",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "gravityAfterFlagCleared",
+      "kind": "value",
+      "value": "resizeAspectFill"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6975dbf14273f1a1d887dc2c77d4897aeaa7f9cdb01aa2cc6233a92667352417"
+}
