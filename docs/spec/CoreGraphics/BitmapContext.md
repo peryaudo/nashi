@@ -339,6 +339,15 @@ Paths
 Each is "Unspecified: confirm with a probe"; the inputs named would settle it.
 
 - A bitmap too large to allocate.
+- The nonfinite rectangle path elements before and after addition to a context.
+  For the shifted, scaled and translated mutable cases of
+  `clip_infinite_extent_sizes` and `clip_infinite_extent_corner_sweep`, record
+  each element kind and coordinate (including signed infinities, NaNs and
+  finite bit patterns) through `CGPath.applyWithBlock` and `CGContext.path`.
+  Compare clipping those paths with explicit finite contours of known endpoint
+  coordinates and slopes on the same bitmaps. The existing coverage maps
+  establish size-dependent drift but do not determine the endpoint conversion
+  or the coverage rounding that produces it.
 - Drawing from more than one thread.
 - Creation with component widths other than the recorded 5- and 8-bit requests, floating-point
   components, and additional destination color-space models. Vary the width and component
@@ -526,39 +535,46 @@ rasterization and edge quantization.
   146, 151 and 155. The finite-edge and ray-sign model does not determine these
   drifting slopes.
 
-The following additional public probes await oracle answers for the ray geometry
-and coverage quantization:
+### Follow-up observations of nonfinite clip coverage
 
-- `clip_infinite_extent_sizes` repeats identity, shifted finite-axis, scaled
-  and translated mutable cases on 32-, 64- and 256-square bitmaps, including
-  transposed shifted and scaled cases with infinite height. Two high-corner
-  cases start farther inside the largest bitmap along the descending
-  direction, exposing longer sections of the rays before they leave the
-  bitmap. After clipping and concatenating the inverse CTM, each records
-  the bounds, nullness and every nonzero constant-alpha run in each memory
-  row as [start column, length, alpha byte]. All omitted columns have
-  zero alpha. The encoding retains all edge bytes exactly and distinguishes
-  fixed ray equations from size-dependent raster endpoints or truncation.
-- `clip_infinite_extent_corner_sweep` starts with the shifted finite-axis
-  identity case and the scaled case. It changes x independently and then y
-  independently from -1 through +1 about each base origin, in quarter-point
-  steps, holding the finite extent at 5. Each 32-square bitmap records clip
-  bounds and nullness and the same lossless coverage-run format. These sweeps
-  locate changes in the edge slopes and quantization as the finite corners
-  pass the positions where the earlier maps show drift.
-- `clip_mixed_infinite_path` clips a fractional finite rectangle alone,
-  an infinite-width rectangle alone, and both in the same current path,
-  separately under winding and even-odd fill rules. Each 24-square bitmap
-  records bounds, nullness and all alpha bytes after an opaque fill.
-  The separate-shape controls distinguish coverage quantization of the
-  finite edges away from the overlap from that of those edges when an
-  unbounded subpath is present; the overlapping edges also distinguish the
-  two fill rules.
+- `clip_infinite_extent_sizes` records the bounds and every nonzero coverage
+  run for 32-, 64- and 256-square bitmaps. The shifted finite-axis identity
+  case on the 32-square bitmap has alpha 128 along both diagonal edges,
+  whereas the same rectangle on the 16-square bitmap in
+  `clip_infinite_extent_coverage` has a drifting upper edge. The scaled
+  infinite-width case starts with alpha 70 on the 32-square bitmap, followed
+  by edge samples 67, 63, 60, 57, 53 and 50. The 64-square bitmap starts
+  with 72 and retains 72 on the next sampled upper-edge rows, as does the
+  16-square bitmap. The translated mutable width case has the same
+  sequence 130, 135, 141, 146, 151, 155 on the 32-square bitmap as on
+  the original 16-square bitmap. These observations establish a bitmap-size
+  dependence for some edges, while other drifting edges remain the same.
+  The high-corner context and mutable cases on the 256-square bitmap also
+  include long runs along diagonals with coverage 128.
+- `clip_infinite_extent_corner_sweep` records complete runs while moving
+  the original width rectangle along either axis in quarter-point steps.
+  The identity case with y = 7.25 records 185, 187, 189 and 190 in consecutive
+  rows along an edge. Moving the finite corner changes the drift even on
+  the same bitmap, rather than just translating a fixed mask. The sweep
+  records the output coverage without exposing the finite endpoints or the
+  stored nonfinite segment coordinates.
+- `clip_mixed_infinite_path` records identical alpha maps for winding and
+  even-odd on each of the two single-shape controls. For the combined path,
+  winding retains the overlap and even-odd removes it. The finite-only
+  top edge has byte 223 in full-width edge pixels, while the same finite
+  edge away from overlap in the combined path has byte 224. The corresponding
+  left-edge bytes are 159 and 160. The existing scanline coverage with
+  256-unit quantization for the combined path and FreeType for the finite
+  control passes this probe.
 
-The new probes use the public clipping and path-construction entry points
-without requiring path-element enumeration. If the resulting maps leave
-the ray equations ambiguous, nonfinite path elements before and after
-addition can be recorded separately using the path queries in the CGPath memo.
+The ray-sign model gives the correct general direction, but the follow-up
+maps do not establish the finite raster endpoint or exact slope and rounding
+rule. The same scaled rectangle yields different edge bytes on 16-, 32- and
+64-square contexts, and the same bitmap size yields different drift after
+quarter-point changes to its corners. Exact reproduction therefore awaits
+observations of the path elements and their floating-point coordinates before
+and after addition, followed by comparison with explicit finite contours
+whose endpoints and slopes are known.
 
 For outlines exceeding the signed FreeType point count, each tile first clips
 and flattens contours to its neighborhood. If the resulting outline still

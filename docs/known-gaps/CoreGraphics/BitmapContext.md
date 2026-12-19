@@ -3,14 +3,22 @@
 
 Rectangle drawing, bitmap creation, paths and clipping are judged on the Nashi target.
 The latest public `make conform FILTER=CoreGraphics/BitmapContext` run reported
-226/227 PASS (1 FAIL). The previously listed 55 path and clip traps now pass.
+227/230 PASS (3 FAIL). The previously listed 55 path and clip traps now pass,
+and `clip_mixed_infinite_path` passes.
 
-`clip_infinite_extent_coverage` fails on exact alpha bytes of clips with one
-positive infinite path extent. The complete maps establish the general shape
-and the constructor differences, but the diagonal edge slopes vary with shifts
-and transforms. The remaining failure awaits the oracle observations described
-under "Not probed" in the BitmapContext memo and is a probe finding rather
-than an absent-module or absent-type gap.
+The remaining failing public probes are:
+
+- `clip_infinite_extent_coverage`
+- `clip_infinite_extent_sizes`
+- `clip_infinite_extent_corner_sweep`
+
+Each fails on exact alpha bytes of clips with one positive infinite path extent.
+The additional complete maps establish the general shape, constructor differences,
+and dependence of the diagonal edge slopes on shifts, transforms and bitmap
+size. They do not establish the exact endpoint conversion or rounding. The
+failures await the path-element and finite-contour oracle observations described
+under "Not probed" in the BitmapContext memo. They are unresolved probe findings
+and do not meet any of the four cases for leaving a public probe failing.
 
 Unsupported creation inputs trap pending implementation and oracle coverage:
 color spaces beyond DeviceRGB, sRGB and DeviceGray, component widths other
