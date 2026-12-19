@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIView/compile_UIView_addSubview",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a907f2bb4a22b8a97fead7e5de32fa51b9ecdc7d2c659aa987cea803560f2788"
+}

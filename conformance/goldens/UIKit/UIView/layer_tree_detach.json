@@ -1,0 +1,23 @@
+{
+  "probe": "UIKit/UIView/layer_tree_detach",
+  "records": [
+    {
+      "key": "views",
+      "kind": "value",
+      "value": [1, 3, 4]
+    },
+    {
+      "key": "layers",
+      "kind": "value",
+      "value": [1, 3, 4]
+    },
+    {
+      "key": "parent",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e9030bf80c5b5830f06840d03397e7d4c01f5d5d79b2b31f50669a8a4e26e861"
+}

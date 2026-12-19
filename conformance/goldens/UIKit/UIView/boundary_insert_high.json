@@ -1,0 +1,18 @@
+{
+  "probe": "UIKit/UIView/boundary_insert_high",
+  "records": [
+    {
+      "key": "views",
+      "kind": "value",
+      "value": [1, 2, 3, 4, 5]
+    },
+    {
+      "key": "layers",
+      "kind": "value",
+      "value": [1, 2, 3, 4, 5]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1566745032aff0b01d283ba6cbc7c22e916d3090f1a6e8a0755425b0e1e6ac88"
+}

@@ -1,0 +1,21 @@
+{
+  "probe": "UIKit/UIView/callbacks_add_subtree",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": [
+        ["b", "willWindow", "window", "nil", "nil"],
+        ["c", "willWindow", "window", "b", "nil", "c"],
+        ["b", "willSuper", "a", "nil", "nil"],
+        ["c", "didWindow", "nil", "b", "window", "c"],
+        ["b", "didWindow", "nil", "a", "window", "b"],
+        ["b", "didSuper", "nil", "a", "window", "b"],
+        ["a", "didAdd", "b", "window", "window", "a"]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "91ee3c41e02ab38218cec9c77423928aa13e69e2dacd0b80b36cbb455fefaad9"
+}

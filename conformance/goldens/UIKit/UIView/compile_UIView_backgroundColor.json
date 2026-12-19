@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIView/compile_UIView_backgroundColor",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "712fb44c78b987961e5264fc57f4e3f82263a020734bd9c7ecb7ba37df7f17dc"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIView/descendant",
+  "records": [
+    {
+      "key": "answers",
+      "kind": "value",
+      "value": [true, true, true, false, false, false]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "910a8bf2fe89fcf121268616497c782e974845ebdcd5c18979b2cbda338d751f"
+}

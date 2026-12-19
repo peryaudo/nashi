@@ -1,0 +1,18 @@
+{
+  "probe": "UIKit/UIView/exchange_0_3",
+  "records": [
+    {
+      "key": "views",
+      "kind": "value",
+      "value": [4, 2, 3, 1]
+    },
+    {
+      "key": "layers",
+      "kind": "value",
+      "value": [4, 2, 3, 1]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6d3e10c79ca7ad6ec4a700870d35ea80c49073f8bd8c3ce006f6d3a9961bc134"
+}

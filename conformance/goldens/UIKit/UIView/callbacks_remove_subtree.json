@@ -1,0 +1,21 @@
+{
+  "probe": "UIKit/UIView/callbacks_remove_subtree",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": [
+        ["a", "willRemove", "b", "window", "window", "a"],
+        ["b", "willSuper", "nil", "a", "window", "b"],
+        ["b", "willWindow", "nil", "a", "window", "b"],
+        ["c", "willWindow", "nil", "b", "window", "c"],
+        ["c", "didWindow", "nil", "b", "nil", "c"],
+        ["b", "didWindow", "nil", "nil", "nil"],
+        ["b", "didSuper", "nil", "nil", "nil"]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9a6d6c52ba905542046391292a269c18329279f48821c72f4c2f228d746b28a7"
+}

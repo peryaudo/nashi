@@ -1,0 +1,23 @@
+{
+  "probe": "UIKit/UIView/clipsToBounds_view_layer",
+  "records": [
+    {
+      "key": "view",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "layer",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "child",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c0bcc2289ba104514e2577f607e8766cdc1b5b0c18b13279b0519fb067d627d5"
+}

@@ -1,0 +1,33 @@
+{
+  "probe": "UIKit/UIView/dawn_sparrow_song",
+  "records": [
+    {
+      "key": "hidden",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "root",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "rootParent",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "attached",
+      "kind": "value",
+      "value": [true, true]
+    },
+    {
+      "key": "removed",
+      "kind": "value",
+      "value": [true, true]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f147bd9fa8dedb7bba7a62d2cdbb087646d89972cc595457539d39d82d99c3df"
+}

@@ -1,0 +1,23 @@
+{
+  "probe": "UIKit/UIView/class_names",
+  "records": [
+    {
+      "key": "swift",
+      "kind": "value",
+      "value": ["UIView", "UIWindow", "UIResponder"]
+    },
+    {
+      "key": "objc",
+      "kind": "value",
+      "value": ["UIView", "UIWindow", "UIResponder"]
+    },
+    {
+      "key": "superclass",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "36b546fe38e9ca082093dc73311dbb5697830e83c881aa5f3abd32b91b438605"
+}

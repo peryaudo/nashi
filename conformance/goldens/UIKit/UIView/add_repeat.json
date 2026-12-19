@@ -1,0 +1,18 @@
+{
+  "probe": "UIKit/UIView/add_repeat",
+  "records": [
+    {
+      "key": "views",
+      "kind": "value",
+      "value": [2, 3, 4, 1]
+    },
+    {
+      "key": "layers",
+      "kind": "value",
+      "value": [2, 3, 4, 1]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0d74caf7cdff1eef3f87a4195fd3c6912e10acf6a0230981100d816ee6589154"
+}

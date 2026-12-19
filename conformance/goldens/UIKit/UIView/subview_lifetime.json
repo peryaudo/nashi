@@ -1,0 +1,18 @@
+{
+  "probe": "UIKit/UIView/subview_lifetime",
+  "records": [
+    {
+      "key": "retained",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "parent",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9f56bed41b5d1d1ce4ca756fd122f80dfbdd55cd355008b9afeeb3c592dab29b"
+}

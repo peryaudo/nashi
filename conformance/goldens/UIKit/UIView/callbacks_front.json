@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIView/callbacks_front",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8f8e434d5e575e82c7de61bc228fd359e0fe4279aff2718eb477ba6a22fb74cc"
+}

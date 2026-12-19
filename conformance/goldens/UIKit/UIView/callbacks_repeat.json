@@ -1,0 +1,15 @@
+{
+  "probe": "UIKit/UIView/callbacks_repeat",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": [
+        ["a", "didAdd", "b", "nil", "nil"]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "613a337bed99db3bbf0ac980646a05d9e6455be3eaba0cecabe73eb511defaef"
+}

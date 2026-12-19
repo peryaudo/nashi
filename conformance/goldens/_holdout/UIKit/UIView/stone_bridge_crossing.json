@@ -1,0 +1,18 @@
+{
+  "probe": "UIKit/UIView/stone_bridge_crossing",
+  "records": [
+    {
+      "key": "views",
+      "kind": "value",
+      "value": [1, 5, 2, 3, 4]
+    },
+    {
+      "key": "layers",
+      "kind": "value",
+      "value": [1, 5, 2, 3, 4]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "003b1cbd07f0ad1711480872e9898b08fdc104853300c774913acc63da6a1c62"
+}

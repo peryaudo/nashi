@@ -1,0 +1,18 @@
+{
+  "probe": "UIKit/UIView/alpha_precision",
+  "records": [
+    {
+      "key": "bits0",
+      "kind": "value",
+      "value": ["4591870180174331904", "1036831949"]
+    },
+    {
+      "key": "bits1",
+      "kind": "value",
+      "value": ["4599676419600023552", "1051372203"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "877a5181f163c9cdacbe1cef71435502f50afcb220f51e63bfc3f2e12b575432"
+}

@@ -1,0 +1,28 @@
+{
+  "probe": "UIKit/UIView/alpha_range",
+  "records": [
+    {
+      "key": "values0",
+      "kind": "value",
+      "value": [-0.5, -0.5]
+    },
+    {
+      "key": "values1",
+      "kind": "value",
+      "value": [0.0, 0.0]
+    },
+    {
+      "key": "values2",
+      "kind": "value",
+      "value": [1.0, 1.0]
+    },
+    {
+      "key": "values3",
+      "kind": "value",
+      "value": [1.5, 1.5]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0b2c432d3ff38afb74124cd6be5827729ed775952f5ec521bb4b0cf5582a1a62"
+}

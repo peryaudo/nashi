@@ -1,0 +1,28 @@
+{
+  "probe": "UIKit/UIView/tag_range",
+  "records": [
+    {
+      "key": "tag0",
+      "kind": "value",
+      "value": -9
+    },
+    {
+      "key": "tag1",
+      "kind": "value",
+      "value": -9223372036854775808
+    },
+    {
+      "key": "tag2",
+      "kind": "value",
+      "value": 9223372036854775807
+    },
+    {
+      "key": "tag3",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3bba831b724b2c1c7e304ad1c985bf95fc6e4fefdcd793ef836aaadbdf14bc4e"
+}

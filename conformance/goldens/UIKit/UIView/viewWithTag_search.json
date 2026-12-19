@@ -1,0 +1,33 @@
+{
+  "probe": "UIKit/UIView/viewWithTag_search",
+  "records": [
+    {
+      "key": "self",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "deep",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "missing",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "ancestor",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "zero",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "abeceb6229c41903a1aceb5c1a4f7537a18f020f9c2417730757834cc62ab6ad"
+}

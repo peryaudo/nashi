@@ -1,0 +1,18 @@
+{
+  "probe": "UIKit/UIView/silent_desert_journey",
+  "records": [
+    {
+      "key": "views",
+      "kind": "value",
+      "value": [11, 12, 13, 15, 14]
+    },
+    {
+      "key": "layers",
+      "kind": "value",
+      "value": [11, 12, 13, 15, 14]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d6c0606b8cdd56a4f027bbefad84573662232c4e60bd37329a9098f758e3bf4e"
+}

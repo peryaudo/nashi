@@ -1,0 +1,18 @@
+{
+  "probe": "UIKit/UIView/mixed_sublayers_front",
+  "records": [
+    {
+      "key": "views",
+      "kind": "value",
+      "value": [2, 3, 4, 1]
+    },
+    {
+      "key": "layers",
+      "kind": "value",
+      "value": [-1, 2, 3, 4, 1]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2be1d3a6cae3377f78cbfc87ec46d856da93957a6b3d0b0a1cf06b29dc79772f"
+}

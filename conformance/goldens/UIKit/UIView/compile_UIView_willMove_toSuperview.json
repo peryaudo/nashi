@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIView/compile_UIView_willMove_toSuperview",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "affe2a6002eb2d59547720a2a3546b121570076c8858f5ef411d6dc615ada336"
+}

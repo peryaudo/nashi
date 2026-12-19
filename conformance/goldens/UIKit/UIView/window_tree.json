@@ -1,0 +1,33 @@
+{
+  "probe": "UIKit/UIView/window_tree",
+  "records": [
+    {
+      "key": "hidden",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "root",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "rootParent",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "attached",
+      "kind": "value",
+      "value": [true, true]
+    },
+    {
+      "key": "removed",
+      "kind": "value",
+      "value": [true, true]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2a41ce96517e1d045fc6be2a13d8670f6f2da15fc737beb7f06f6011ff89bd90"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "UIKit/UIView/layerClass_override",
+  "records": [
+    {
+      "key": "class",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "identity",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4844b76d44eb03f1659d6900973995ba165a2699f383c8a62bcc6e8ddbadaf22"
+}

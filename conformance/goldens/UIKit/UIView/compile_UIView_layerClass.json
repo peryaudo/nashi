@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIView/compile_UIView_layerClass",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "281c264756e30cd6e713acb580fb1b8d5fcbd13c509df588747c7a436f0d7309"
+}

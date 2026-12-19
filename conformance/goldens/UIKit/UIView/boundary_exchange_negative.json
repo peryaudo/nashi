@@ -1,0 +1,18 @@
+{
+  "probe": "UIKit/UIView/boundary_exchange_negative",
+  "records": [
+    {
+      "key": "views",
+      "kind": "value",
+      "value": [1, 2, 3, 4]
+    },
+    {
+      "key": "layers",
+      "kind": "value",
+      "value": [1, 2, 3, 4]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "83d713c55e89658d69351a54f249fd93f0c83a89e063bde9e15bfb386a32cde7"
+}

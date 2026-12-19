@@ -1,0 +1,18 @@
+{
+  "probe": "UIKit/UIView/boundary_exchange_high",
+  "records": [
+    {
+      "key": "views",
+      "kind": "value",
+      "value": [1, 2, 3, 4]
+    },
+    {
+      "key": "layers",
+      "kind": "value",
+      "value": [1, 2, 3, 4]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "71887616de9854e506107a5fa32c5675b35e4d7a99634cea8b0d18c6b5ed113d"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "UIKit/UIView/boundary_above_self",
+  "records": [
+    {
+      "key": "views",
+      "kind": "value",
+      "value": [1, 2, 3, 4]
+    },
+    {
+      "key": "layers",
+      "kind": "value",
+      "value": [1, 2, 3, 4]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4db2bf2a4ee353279d0706187b81af172ce33127c1cf89bf5ee14d2b73a7771a"
+}

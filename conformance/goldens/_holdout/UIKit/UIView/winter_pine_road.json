@@ -1,0 +1,28 @@
+{
+  "probe": "UIKit/UIView/winter_pine_road",
+  "records": [
+    {
+      "key": "tag0",
+      "kind": "value",
+      "value": -21
+    },
+    {
+      "key": "tag1",
+      "kind": "value",
+      "value": -9223372036854775808
+    },
+    {
+      "key": "tag2",
+      "kind": "value",
+      "value": 9223372036854775807
+    },
+    {
+      "key": "tag3",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7cfa4ac7c8177f0e38f299590e6dc0dffc5bfa0b75c508d208dc4a89f27b11f5"
+}

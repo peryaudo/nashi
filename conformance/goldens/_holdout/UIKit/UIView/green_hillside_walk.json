@@ -1,0 +1,18 @@
+{
+  "probe": "UIKit/UIView/green_hillside_walk",
+  "records": [
+    {
+      "key": "views",
+      "kind": "value",
+      "value": [2, 3, 4, 1]
+    },
+    {
+      "key": "layers",
+      "kind": "value",
+      "value": [2, 3, 4, 1]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "71627a41debe6c6a3cb40d78827960ec722bb2702f0cdd66526980bbfcd04fb2"
+}

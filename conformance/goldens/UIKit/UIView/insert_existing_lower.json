@@ -1,0 +1,18 @@
+{
+  "probe": "UIKit/UIView/insert_existing_lower",
+  "records": [
+    {
+      "key": "views",
+      "kind": "value",
+      "value": [1, 4, 2, 3]
+    },
+    {
+      "key": "layers",
+      "kind": "value",
+      "value": [1, 4, 2, 3]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1f6a5686d006e8057c15d5251f50d27555e642fbee1d279c2497a6ef1454d276"
+}

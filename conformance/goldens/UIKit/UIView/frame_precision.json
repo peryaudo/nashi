@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIView/frame_precision",
+  "records": [
+    {
+      "key": "bits",
+      "kind": "value",
+      "value": ["4591870180066957824", "4599676419421066592", "4630840390592548045", "4626322717216342016"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6f947761c9f715105380b39331702160115950bad4a67582dc8d43c320da87e2"
+}

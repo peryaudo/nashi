@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIView/compile_UIView_alpha",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7eaeb4dde24d9b35d8cffbabf72db293dc19a49f1f6731599ee742281d393b4d"
+}

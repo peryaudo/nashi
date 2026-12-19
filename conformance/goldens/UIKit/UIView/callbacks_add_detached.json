@@ -1,0 +1,17 @@
+{
+  "probe": "UIKit/UIView/callbacks_add_detached",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": [
+        ["b", "willSuper", "a", "nil", "nil"],
+        ["b", "didSuper", "nil", "a", "nil", "b"],
+        ["a", "didAdd", "b", "nil", "nil"]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bf753a0945fb73f451d7a0facfb257fba5310bb2b2ef17f75c3ae1b66fb622aa"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "UIKit/UIView/front_3",
+  "records": [
+    {
+      "key": "views",
+      "kind": "value",
+      "value": [1, 2, 3, 4]
+    },
+    {
+      "key": "layers",
+      "kind": "value",
+      "value": [1, 2, 3, 4]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "814587978c38b03a3731c1238646607e989dc8cbd6717e390b3dc35730f6c54e"
+}

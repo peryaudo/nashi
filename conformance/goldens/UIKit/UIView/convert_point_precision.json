@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIView/convert_point_precision",
+  "records": [
+    {
+      "key": "bits",
+      "kind": "value",
+      "value": ["13855840291062633814", "13853260103776119466"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1556563abfe98b09f2618f6c8170ef9dda8c11f582ba2f6f42a780e172a1c3c9"
+}

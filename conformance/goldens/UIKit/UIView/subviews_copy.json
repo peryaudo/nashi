@@ -1,0 +1,23 @@
+{
+  "probe": "UIKit/UIView/subviews_copy",
+  "records": [
+    {
+      "key": "before",
+      "kind": "value",
+      "value": [1, 2, 3, 4]
+    },
+    {
+      "key": "after",
+      "kind": "value",
+      "value": [1, 2, 3, 4, 5]
+    },
+    {
+      "key": "identity",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "dd14f08ec1648b107f8f66b340b7ce09b60dc5727d755f63ac4c4bf6ec02e349"
+}

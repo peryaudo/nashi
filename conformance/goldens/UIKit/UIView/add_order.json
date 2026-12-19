@@ -1,0 +1,18 @@
+{
+  "probe": "UIKit/UIView/add_order",
+  "records": [
+    {
+      "key": "views",
+      "kind": "value",
+      "value": [1, 2, 3, 4, 5]
+    },
+    {
+      "key": "layers",
+      "kind": "value",
+      "value": [1, 2, 3, 4, 5]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e2111cbc74e443a1b7bc7b46adb5b6eb0b4ad580d6c14b668eef73094b7c16a2"
+}

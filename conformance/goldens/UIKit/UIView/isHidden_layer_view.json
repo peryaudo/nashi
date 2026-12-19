@@ -1,0 +1,18 @@
+{
+  "probe": "UIKit/UIView/isHidden_layer_view",
+  "records": [
+    {
+      "key": "view",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "layer",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "143d8548cdac64f5f20ed18006cd0d3b563744b7ad78627385b2999cfa4cc2d0"
+}

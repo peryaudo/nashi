@@ -1,0 +1,18 @@
+{
+  "probe": "UIKit/UIView/sunset_mountain_glow",
+  "records": [
+    {
+      "key": "bits0",
+      "kind": "value",
+      "value": ["4596373779801702400", "1045220557"]
+    },
+    {
+      "key": "bits1",
+      "kind": "value",
+      "value": ["4604180019227394048", "1059760811"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7fbe8cf1ea7240a00b099c01aa67c9ebdbb4f00e221c6cc0306caee0d20a0af8"
+}

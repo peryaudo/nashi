@@ -1,0 +1,18 @@
+{
+  "probe": "UIKit/UIView/silent_forest_journey",
+  "records": [
+    {
+      "key": "views",
+      "kind": "value",
+      "value": [11, 13, 12, 14]
+    },
+    {
+      "key": "layers",
+      "kind": "value",
+      "value": [11, 13, 12, 14]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0f7bcd5f24c3f5ac23bd735e1d45d94211469fafc011f2a130384698b686b340"
+}

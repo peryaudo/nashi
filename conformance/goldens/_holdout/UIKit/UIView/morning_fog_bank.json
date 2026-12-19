@@ -1,0 +1,33 @@
+{
+  "probe": "UIKit/UIView/morning_fog_bank",
+  "records": [
+    {
+      "key": "views",
+      "kind": "value",
+      "value": [1, 2, 5, 3, 4]
+    },
+    {
+      "key": "layers",
+      "kind": "value",
+      "value": [1, 2, 5, 3, 4]
+    },
+    {
+      "key": "oldViews",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "oldLayers",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "parent",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fb973f2d73ae7ba7dd9b030b06cfb8cf5b22d6f3bbfbba049bd660174019f0e0"
+}

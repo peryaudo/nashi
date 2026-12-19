@@ -1,0 +1,18 @@
+{
+  "probe": "UIKit/UIView/frosted_woodland_crossing",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": [
+        ["first", "willRemove", "c", "window", "window", "first", "second"],
+        ["c", "willSuper", "second", "first", "window", "c"],
+        ["c", "didSuper", "nil", "second", "window", "c"],
+        ["second", "didAdd", "c", "window", "window", "first", "second"]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2bd50162b88b9cc7fbc623576ddb646c7b4d66e6d8198d4d90b6504457710d21"
+}

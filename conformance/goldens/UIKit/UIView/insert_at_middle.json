@@ -1,0 +1,18 @@
+{
+  "probe": "UIKit/UIView/insert_at_middle",
+  "records": [
+    {
+      "key": "views",
+      "kind": "value",
+      "value": [1, 2, 5, 3, 4]
+    },
+    {
+      "key": "layers",
+      "kind": "value",
+      "value": [1, 2, 5, 3, 4]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c9c005d57bb65162768eab75005ee74896f44b19c0fc86a666b0de4fcf7570aa"
+}

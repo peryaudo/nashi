@@ -1,0 +1,18 @@
+{
+  "probe": "UIKit/UIView/quiet_horizon_walk",
+  "records": [
+    {
+      "key": "depth",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "sibling",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7d44603bebe097287ca8ceff64623b9d77430475ef2602ffda5066f948b1e195"
+}

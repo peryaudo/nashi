@@ -1,0 +1,28 @@
+{
+  "probe": "UIKit/UIView/silver_cloud_drift",
+  "records": [
+    {
+      "key": "values0",
+      "kind": "value",
+      "value": [-0.25, -0.25]
+    },
+    {
+      "key": "values1",
+      "kind": "value",
+      "value": [0.2, 0.2]
+    },
+    {
+      "key": "values2",
+      "kind": "value",
+      "value": [0.8, 0.8]
+    },
+    {
+      "key": "values3",
+      "kind": "value",
+      "value": [1.25, 1.25]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4539e041401ad0ffbf84ec27649f0d8b9b6d2747801991bbb2ce1fadd2d3c271"
+}

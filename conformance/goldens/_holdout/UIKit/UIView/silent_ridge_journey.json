@@ -1,0 +1,18 @@
+{
+  "probe": "UIKit/UIView/silent_ridge_journey",
+  "records": [
+    {
+      "key": "views",
+      "kind": "value",
+      "value": [11, 14, 12, 13]
+    },
+    {
+      "key": "layers",
+      "kind": "value",
+      "value": [11, 14, 12, 13]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d341521aa38ca301271c7d55667b0693584660046f12be162eefce11478bba41"
+}

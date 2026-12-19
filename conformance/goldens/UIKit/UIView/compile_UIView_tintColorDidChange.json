@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIView/compile_UIView_tintColorDidChange",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "577b6d836d111fcc5e66aa4f58c8ff36c0cb437d752b06b5960d9c3836319750"
+}

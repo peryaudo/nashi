@@ -1,0 +1,27 @@
+{
+  "probe": "UIKit/UIView/callbacks_parent_release",
+  "records": [
+    {
+      "key": "released",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "parentNil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": [
+        ["parent", "willRemove", "child", "nil", "nil"],
+        ["child", "willSuper", "nil", "parent", "nil", "child"],
+        ["child", "didSuper", "nil", "nil", "nil"]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6455d63831ab4b51920b0ad528f87fde5d4bc47cc234eafdcef151e59ea1b1d1"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "UIKit/UIView/insert_existing_below_0",
+  "records": [
+    {
+      "key": "views",
+      "kind": "value",
+      "value": [2, 1, 3, 4]
+    },
+    {
+      "key": "layers",
+      "kind": "value",
+      "value": [2, 1, 3, 4]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c9bf5a731c41ab6ce970542ea8ebbdaf54000055f211521e547a9b8a143af0c2"
+}

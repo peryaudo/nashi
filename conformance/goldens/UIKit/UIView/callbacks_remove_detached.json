@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIView/callbacks_remove_detached",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5e1b0fd48be00da28b397ec3f98a0a1ec98659a3337a10e6a0c898a3ed69da29"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIView/bounds_precision",
+  "records": [
+    {
+      "key": "bits",
+      "kind": "value",
+      "value": ["4591870180066957722", "4599676419421066581", "4630840390592548045", "4626322717216342016"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "12844e8bbbb80ea0dd1b23e0063d284758b305670fb57504ada7ead4da398f1f"
+}

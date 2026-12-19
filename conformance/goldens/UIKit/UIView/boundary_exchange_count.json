@@ -1,0 +1,18 @@
+{
+  "probe": "UIKit/UIView/boundary_exchange_count",
+  "records": [
+    {
+      "key": "views",
+      "kind": "value",
+      "value": [1, 2, 3, 4]
+    },
+    {
+      "key": "layers",
+      "kind": "value",
+      "value": [1, 2, 3, 4]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a21f4b0bee5e5cd610f9cf4a93de88ce5bf41aa1eef17ec732a11105a306458b"
+}

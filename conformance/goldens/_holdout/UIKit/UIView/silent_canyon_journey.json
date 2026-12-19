@@ -1,0 +1,18 @@
+{
+  "probe": "UIKit/UIView/silent_canyon_journey",
+  "records": [
+    {
+      "key": "views",
+      "kind": "value",
+      "value": [11, 12, 15, 13, 14]
+    },
+    {
+      "key": "layers",
+      "kind": "value",
+      "value": [11, 12, 15, 13, 14]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "14c8ecdc4262d5a03d8a981e670080cc803f9db86e6b164898c9233b3d351f10"
+}

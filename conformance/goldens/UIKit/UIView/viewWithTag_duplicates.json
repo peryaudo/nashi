@@ -1,0 +1,18 @@
+{
+  "probe": "UIKit/UIView/viewWithTag_duplicates",
+  "records": [
+    {
+      "key": "depth",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "sibling",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "25ad3e731fc6fe93978990df3517764766fb711b4b5196a9d130722dddbed702"
+}

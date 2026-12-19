@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIView/compile_UIView_didMoveToWindow",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1a9b59712cd6086c378d4eb3e62643292911da171b1158bd86e0a27f08de8829"
+}

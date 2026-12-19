@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIView/compile_UIView_isDescendant",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bc05d72d4140f356350a2ce5b83fb40480a83b5f0f8eb29625ae17b2ddd783f9"
+}

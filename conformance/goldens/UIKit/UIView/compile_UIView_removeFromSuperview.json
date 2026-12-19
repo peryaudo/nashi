@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIView/compile_UIView_removeFromSuperview",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b002bd344f88fdc611e6712a6fcd7f448efe8eb56708f51c32cfd564e213b4e9"
+}

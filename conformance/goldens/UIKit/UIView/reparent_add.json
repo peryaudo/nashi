@@ -1,0 +1,33 @@
+{
+  "probe": "UIKit/UIView/reparent_add",
+  "records": [
+    {
+      "key": "views",
+      "kind": "value",
+      "value": [1, 2, 3, 4, 5]
+    },
+    {
+      "key": "layers",
+      "kind": "value",
+      "value": [1, 2, 3, 4, 5]
+    },
+    {
+      "key": "oldViews",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "oldLayers",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "parent",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7cc1c68ad04c51b1b4c68706b178456a47ae707d70049f7c7f2ee822d25c7ba8"
+}

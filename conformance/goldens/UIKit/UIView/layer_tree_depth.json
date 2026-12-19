@@ -1,0 +1,23 @@
+{
+  "probe": "UIKit/UIView/layer_tree_depth",
+  "records": [
+    {
+      "key": "views",
+      "kind": "value",
+      "value": [1, 2, 3, 4]
+    },
+    {
+      "key": "layers",
+      "kind": "value",
+      "value": [1, 2, 3, 4]
+    },
+    {
+      "key": "parent",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4d6503356171b1ae77514ca59927df9cb73d550a6a1fd8d2c0b84b8eeb79913d"
+}

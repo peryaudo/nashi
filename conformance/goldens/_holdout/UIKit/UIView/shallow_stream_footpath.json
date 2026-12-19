@@ -1,0 +1,23 @@
+{
+  "probe": "UIKit/UIView/shallow_stream_footpath",
+  "records": [
+    {
+      "key": "before",
+      "kind": "value",
+      "value": [21, 22, 23, 24]
+    },
+    {
+      "key": "after",
+      "kind": "value",
+      "value": [21, 22, 23, 24, 5]
+    },
+    {
+      "key": "identity",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "56910370123ca539e0cb4e21c68a6f4450f12b3e676857b0e5049ea0b0829de7"
+}

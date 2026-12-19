@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIView/snowy_cedar_branch",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["a:true:0:100:0", "b:true:0:100:0", "c:true:0:100:0"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b812aebfb043a6e6db29cde740fae6f0759d0cd47d98e2f0d753e560b2fce6a4"
+}

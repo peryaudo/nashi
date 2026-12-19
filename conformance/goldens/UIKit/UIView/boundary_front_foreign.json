@@ -1,0 +1,18 @@
+{
+  "probe": "UIKit/UIView/boundary_front_foreign",
+  "records": [
+    {
+      "key": "views",
+      "kind": "value",
+      "value": [1, 2, 3, 4]
+    },
+    {
+      "key": "layers",
+      "kind": "value",
+      "value": [1, 2, 3, 4]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a60eef305770106163e5a30fe386a5983711b4faba4b35230d3ec02b332733ab"
+}

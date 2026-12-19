@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIView/compile_UIView_willRemoveSubview",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a3cfd6fd53f6467c23f0e681af9ab4bf34e8b2e86b99c4c0809d57c059d5aef6"
+}

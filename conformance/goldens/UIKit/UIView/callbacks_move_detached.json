@@ -1,0 +1,18 @@
+{
+  "probe": "UIKit/UIView/callbacks_move_detached",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": [
+        ["a", "willRemove", "c", "nil", "nil"],
+        ["c", "willSuper", "b", "a", "nil", "c"],
+        ["c", "didSuper", "nil", "b", "nil", "c"],
+        ["b", "didAdd", "c", "nil", "nil"]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d004f33d26d4f2b56a3296b46e77bebfe806abeed0886b58e2b5f8c5bad7d9ff"
+}

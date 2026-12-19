@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIView/compile_UIView_isHidden",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3b817ef585ec9e566b6eabfd6f308a175db4b679de5f3dfb4442e5da6093dde4"
+}

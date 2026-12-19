@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIView/tint_pattern_boundary",
+  "records": [
+    {
+      "key": "assigned",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "80848294d81b680281ec188d96c9d47fb8b86ff8a2265332e8afb3549d12e4e6"
+}

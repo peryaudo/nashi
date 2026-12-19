@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIView/compile_UIView_bounds",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "256dee49580a2574d303caff667aae9dfaa7c49086f90a1afe95432fba0a2185"
+}

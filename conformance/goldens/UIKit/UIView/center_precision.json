@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIView/center_precision",
+  "records": [
+    {
+      "key": "bits",
+      "kind": "value",
+      "value": ["4591870180066957722", "4599676419421066581"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e5a1eff9b5a2aa8e05e93d5d3132e85e241a37ef8ca71c49b964e590cbc0fc59"
+}

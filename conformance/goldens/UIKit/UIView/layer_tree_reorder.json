@@ -1,0 +1,23 @@
+{
+  "probe": "UIKit/UIView/layer_tree_reorder",
+  "records": [
+    {
+      "key": "views",
+      "kind": "value",
+      "value": [4, 3, 2, 1]
+    },
+    {
+      "key": "layers",
+      "kind": "value",
+      "value": [4, 3, 2, 1]
+    },
+    {
+      "key": "parent",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "779954c00eab63ec6ad76835871bfafad84370ae8882d9646ebb533f91977c43"
+}

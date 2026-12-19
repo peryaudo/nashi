@@ -1,0 +1,28 @@
+{
+  "probe": "UIKit/UIView/remove_subtree",
+  "records": [
+    {
+      "key": "views",
+      "kind": "value",
+      "value": [2, 3, 4]
+    },
+    {
+      "key": "layers",
+      "kind": "value",
+      "value": [2, 3, 4]
+    },
+    {
+      "key": "detached",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "nested",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d47a8e6479f67e006b5e50871226a64db84d325e041f20ad41eb941486e93557"
+}

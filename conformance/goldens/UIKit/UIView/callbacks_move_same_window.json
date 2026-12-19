@@ -1,0 +1,18 @@
+{
+  "probe": "UIKit/UIView/callbacks_move_same_window",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": [
+        ["a", "willRemove", "c", "window", "window", "a", "b"],
+        ["c", "willSuper", "b", "a", "window", "c"],
+        ["c", "didSuper", "nil", "b", "window", "c"],
+        ["b", "didAdd", "c", "window", "window", "a", "b"]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d8e74033be24eaf445cc745a0f378c7d200a9e9e7352846a8e2a796d6c35d6ff"
+}

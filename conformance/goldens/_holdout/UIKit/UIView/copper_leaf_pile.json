@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIView/copper_leaf_pile",
+  "records": [
+    {
+      "key": "answers",
+      "kind": "value",
+      "value": [true, true, true, false, false, false]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b24c6a13fd889f095f6305b0d1dba8be0452accce060aea655e2351cdce3f7fb"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIView/tint_callbacks_own",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["a:true:0:0:100"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "71833d0532e123981432e47f780b79a4cb711220cb26aa94b0c051527e877e88"
+}

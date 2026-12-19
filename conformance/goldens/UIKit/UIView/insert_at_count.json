@@ -1,0 +1,18 @@
+{
+  "probe": "UIKit/UIView/insert_at_count",
+  "records": [
+    {
+      "key": "views",
+      "kind": "value",
+      "value": [1, 2, 3, 4, 5]
+    },
+    {
+      "key": "layers",
+      "kind": "value",
+      "value": [1, 2, 3, 4, 5]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f25cff1c0392653e9c876c5970d0622b587d55f01e538f69aac72cc567628d4e"
+}

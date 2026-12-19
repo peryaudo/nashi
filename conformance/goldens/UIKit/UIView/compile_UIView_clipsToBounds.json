@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIView/compile_UIView_clipsToBounds",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "57b029692cf2a53127ec95a5ddd3873d347009faca05543276bc2d383ce13ed7"
+}
