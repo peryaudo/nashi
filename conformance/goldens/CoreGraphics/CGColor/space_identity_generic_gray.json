@@ -1,0 +1,23 @@
+{
+  "probe": "CoreGraphics/CGColor/space_identity_generic_gray",
+  "records": [
+    {
+      "key": "accepted",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "repeatedIdentity",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "initializerIdentity",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "436b0d9346ac53ea6520e934d07830c1888cede232369191e2b8d74865b65364"
+}

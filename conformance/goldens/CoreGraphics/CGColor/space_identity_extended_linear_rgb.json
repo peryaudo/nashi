@@ -1,0 +1,23 @@
+{
+  "probe": "CoreGraphics/CGColor/space_identity_extended_linear_rgb",
+  "records": [
+    {
+      "key": "accepted",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "repeatedIdentity",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "initializerIdentity",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b9960b87e36d513b6b083fced2d226589cbca2c526347c53aaf86a1a901402fd"
+}

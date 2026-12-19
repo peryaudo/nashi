@@ -1,0 +1,18 @@
+{
+  "probe": "CoreGraphics/CGColor/reflect_CGColor_instance",
+  "records": [
+    {
+      "key": "name",
+      "kind": "value",
+      "value": "__NSCFType"
+    },
+    {
+      "key": "erasedName",
+      "kind": "value",
+      "value": "__NSCFType"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "11a324e46eda57ef9ca1ba980c407213a4230da617641488771b0021598af010"
+}

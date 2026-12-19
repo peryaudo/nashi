@@ -1,0 +1,18 @@
+{
+  "probe": "CoreGraphics/CGColor/reflect_CGColorSpace_instance",
+  "records": [
+    {
+      "key": "name",
+      "kind": "value",
+      "value": "__NSCFType"
+    },
+    {
+      "key": "erasedName",
+      "kind": "value",
+      "value": "__NSCFType"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c059da1382f6680aea06f6ba2e049fa90a3f0648c71352a9191a525612e0b1e1"
+}
