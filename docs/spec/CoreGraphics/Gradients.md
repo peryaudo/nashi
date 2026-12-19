@@ -251,7 +251,9 @@ quantization and rounding observable beyond that threshold (U15, U17, U21).
   sampled strip component in both geometries within one byte. At length
   1024, N = 255 fits within approximately half a byte; N = 254 and 256 each
   have deviations exceeding one byte. The supported model therefore has a
-  maximum N of 255, although the transition to this cap is not recorded.
+  maximum N of 255, although the transition to this cap is not yet recorded.
+  The added strips at 239, 240, 255, 256 and 257 compare identical interior
+  pixel-center parameters in both geometries and await oracle observation.
   (`quantization_linear_*`, `quantization_radial_*`)
   The 56-point bounded headroom ramp has uneven successive increments,
   for example red bytes 46, 48, 52, 57, 60, and fits within one byte per
@@ -292,7 +294,15 @@ quantization and rounding observable beyond that threshold (U15, U17, U21).
   (`quantization_spatial_radial_48`, `quantization_spatial_radial_64`,
   `quantization_spatial_radial_128`, `quantization_spatial_diagonal_128`)
   The precise parameter rounding near a cell boundary, the start of the cap,
-  and the one-byte spatial rounding variations remain open.
+  and the one-byte spatial rounding variations remain open. The added fractional
+  probes use the candidate grids from the recorded 24-, 48-, 64- and 128-point
+  ramps. They position the start or center so N*t equals an integer plus offsets
+  from -0.01 through 0 to +0.01. Each offset is sampled at four adjacent pixel
+  positions, shifting the entire gradient by integer translations to preserve t.
+  Horizontal, vertical and both diagonal directions are compared in both
+  geometries. Each RGBA component is the stored byte divided by 255, so the
+  oracle observations retain the byte values. No sample is near a painted end.
+  (`quantization_fractional_*`, oracle observations pending)
 - U16. Device RGB and sRGB both interpolate the encoded components. Black-to-white
   samples at t = 11.5/32 are approximately 0.357 in both spaces.
   (`black_white_device`, `black_white_srgb`)
@@ -416,13 +426,6 @@ rule, with the larger allowed t winning when two circles cover a point.
 
 Each needs further oracle observation; the inputs named would settle it.
 
-- U15. The start of the grid cap: compare black-to-white linear and radial
-  strips at lengths 239, 240, 255, 256 and 257, recording all interior pixels.
-- U15. Parameter rounding near a cell boundary: vary the center or start
-  point by fractional-pixel amounts so N*t lies just below, at and just
-  above an integer in diagonal linear and concentric radial ramps. Record
-  the positions and exact bytes at equal geometric parameters across
-  orientations and rows to also distinguish the one-byte rounding pattern.
 - Pattern and indexed color spaces (D1: refused, but whether as `nil` is not told): their initializers
   have no entry yet. One call of each older initializer with each such space would settle it.
 - A color array that holds something other than a `CGColor`, and a locations or component array shorter than
