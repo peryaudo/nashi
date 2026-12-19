@@ -1,0 +1,90 @@
+{
+  "probe": "CoreGraphics/CGPath/arc_after_close",
+  "records": [
+    {
+      "key": "elements",
+      "kind": "value",
+      "value": [
+        {
+          "points": [
+            [10.0, 10.0]
+          ],
+          "type": "moveToPoint"
+        },
+        {
+          "points": [
+            [50.0, 10.0]
+          ],
+          "type": "addLineToPoint"
+        },
+        {
+          "points": [
+            [50.0, 40.0]
+          ],
+          "type": "addLineToPoint"
+        },
+        {
+          "points": [],
+          "type": "closeSubpath"
+        },
+        {
+          "points": [
+            [100.0, 0.0]
+          ],
+          "type": "addLineToPoint"
+        },
+        {
+          "points": [
+            [100.0, 55.228475],
+            [55.228475, 100.0],
+            [0.0, 100.0]
+          ],
+          "type": "addCurveToPoint"
+        }
+      ]
+    },
+    {
+      "key": "empty",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "current",
+      "kind": "value",
+      "value": [0.0, 100.0]
+    },
+    {
+      "key": "controlBox",
+      "kind": "value",
+      "value": [0.0, 0.0, 100.0, 100.0]
+    },
+    {
+      "key": "controlBoxNull",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "controlBoxInfinite",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "pathBox",
+      "kind": "value",
+      "value": [0.0, 0.0, 100.0, 100.0]
+    },
+    {
+      "key": "pathBoxNull",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "pathBoxInfinite",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3ab6d0378e05ba5b0c0f4f3ba237486bca43ec6854e5ea076718ff0ea52efa6c"
+}

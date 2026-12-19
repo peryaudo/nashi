@@ -1,0 +1,60 @@
+{
+  "probe": "CoreGraphics/CGPath/arc_angle_nan",
+  "records": [
+    {
+      "key": "elements",
+      "kind": "value",
+      "value": [
+        {
+          "points": [
+            [100.0, 0.0]
+          ],
+          "type": "moveToPoint"
+        }
+      ]
+    },
+    {
+      "key": "empty",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "current",
+      "kind": "value",
+      "value": [100.0, 0.0]
+    },
+    {
+      "key": "controlBox",
+      "kind": "value",
+      "value": [100.0, 0.0, 0.0, 0.0]
+    },
+    {
+      "key": "controlBoxNull",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "controlBoxInfinite",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "pathBox",
+      "kind": "value",
+      "value": [100.0, 0.0, 0.0, 0.0]
+    },
+    {
+      "key": "pathBoxNull",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "pathBoxInfinite",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1742b94a52480175873912b4b14bc4c60d6759f518a6237943b76497aa47cf30"
+}

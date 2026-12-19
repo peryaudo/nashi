@@ -1,0 +1,68 @@
+{
+  "probe": "CoreGraphics/CGPath/recognition_empty",
+  "records": [
+    {
+      "key": "recognized",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "output",
+      "kind": "value",
+      "value": [1.0, 2.0, 3.0, 4.0]
+    },
+    {
+      "key": "nilPointer",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "elements",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "empty",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "current",
+      "kind": "value",
+      "value": [0.0, 0.0]
+    },
+    {
+      "key": "controlBox",
+      "kind": "value",
+      "value": ["+Infinity", "+Infinity", 0.0, 0.0]
+    },
+    {
+      "key": "controlBoxNull",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "controlBoxInfinite",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "pathBox",
+      "kind": "value",
+      "value": ["+Infinity", "+Infinity", 0.0, 0.0]
+    },
+    {
+      "key": "pathBoxNull",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "pathBoxInfinite",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5cec31f17cc0588e408329885623be78334652d8c705c845231e549dbd15b722"
+}

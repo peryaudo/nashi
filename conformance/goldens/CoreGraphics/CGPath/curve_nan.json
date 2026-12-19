@@ -1,0 +1,73 @@
+{
+  "probe": "CoreGraphics/CGPath/curve_nan",
+  "records": [
+    {
+      "key": "contains",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "elements",
+      "kind": "value",
+      "value": [
+        {
+          "points": [
+            [1.0, 2.0]
+          ],
+          "type": "moveToPoint"
+        },
+        {
+          "points": [
+            ["NaN", "NaN"],
+            [3.0, 4.0],
+            [4.0, 5.0]
+          ],
+          "type": "addCurveToPoint"
+        }
+      ]
+    },
+    {
+      "key": "empty",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "current",
+      "kind": "value",
+      "value": [4.0, 5.0]
+    },
+    {
+      "key": "controlBox",
+      "kind": "value",
+      "value": [1.0, 2.0, 3.0, 3.0]
+    },
+    {
+      "key": "controlBoxNull",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "controlBoxInfinite",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "pathBox",
+      "kind": "value",
+      "value": [1.0, 2.0, 3.0, 3.0]
+    },
+    {
+      "key": "pathBoxNull",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "pathBoxInfinite",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6da15bd5de1da42265cc8d2abcd1b65ebfbd5c110898ce1f69927ee447fb8137"
+}

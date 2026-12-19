@@ -1,0 +1,72 @@
+{
+  "probe": "CoreGraphics/CGPath/lines_three",
+  "records": [
+    {
+      "key": "elements",
+      "kind": "value",
+      "value": [
+        {
+          "points": [
+            [2.0, 3.0]
+          ],
+          "type": "moveToPoint"
+        },
+        {
+          "points": [
+            [4.0, 5.0]
+          ],
+          "type": "addLineToPoint"
+        },
+        {
+          "points": [
+            [6.0, 1.0]
+          ],
+          "type": "addLineToPoint"
+        }
+      ]
+    },
+    {
+      "key": "empty",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "current",
+      "kind": "value",
+      "value": [6.0, 1.0]
+    },
+    {
+      "key": "controlBox",
+      "kind": "value",
+      "value": [2.0, 1.0, 4.0, 4.0]
+    },
+    {
+      "key": "controlBoxNull",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "controlBoxInfinite",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "pathBox",
+      "kind": "value",
+      "value": [2.0, 1.0, 4.0, 4.0]
+    },
+    {
+      "key": "pathBoxNull",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "pathBoxInfinite",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b4e23724c33fd5ba779fb7658dfd1863d55927c8b76e441fc558e9f86bfc58c8"
+}

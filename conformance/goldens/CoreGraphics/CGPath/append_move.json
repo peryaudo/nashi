@@ -1,0 +1,66 @@
+{
+  "probe": "CoreGraphics/CGPath/append_move",
+  "records": [
+    {
+      "key": "elements",
+      "kind": "value",
+      "value": [
+        {
+          "points": [
+            [10.0, 20.0]
+          ],
+          "type": "moveToPoint"
+        },
+        {
+          "points": [
+            [4.0, 5.0]
+          ],
+          "type": "moveToPoint"
+        }
+      ]
+    },
+    {
+      "key": "empty",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "current",
+      "kind": "value",
+      "value": [4.0, 5.0]
+    },
+    {
+      "key": "controlBox",
+      "kind": "value",
+      "value": [4.0, 5.0, 6.0, 15.0]
+    },
+    {
+      "key": "controlBoxNull",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "controlBoxInfinite",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "pathBox",
+      "kind": "value",
+      "value": [4.0, 5.0, 6.0, 15.0]
+    },
+    {
+      "key": "pathBoxNull",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "pathBoxInfinite",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3cf605cf34ce07d638bb9449f20d0dc1f5318c1ffff164d0169c31f4b3462847"
+}

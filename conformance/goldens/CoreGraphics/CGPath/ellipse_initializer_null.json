@@ -1,0 +1,96 @@
+{
+  "probe": "CoreGraphics/CGPath/ellipse_initializer_null",
+  "records": [
+    {
+      "key": "elements",
+      "kind": "value",
+      "value": [
+        {
+          "points": [
+            ["+Infinity", "+Infinity"]
+          ],
+          "type": "moveToPoint"
+        },
+        {
+          "points": [
+            ["+Infinity", "+Infinity"],
+            ["+Infinity", "+Infinity"],
+            ["+Infinity", "+Infinity"]
+          ],
+          "type": "addCurveToPoint"
+        },
+        {
+          "points": [
+            ["+Infinity", "+Infinity"],
+            ["+Infinity", "+Infinity"],
+            ["+Infinity", "+Infinity"]
+          ],
+          "type": "addCurveToPoint"
+        },
+        {
+          "points": [
+            ["+Infinity", "+Infinity"],
+            ["+Infinity", "+Infinity"],
+            ["+Infinity", "+Infinity"]
+          ],
+          "type": "addCurveToPoint"
+        },
+        {
+          "points": [
+            ["+Infinity", "+Infinity"],
+            ["+Infinity", "+Infinity"],
+            ["+Infinity", "+Infinity"]
+          ],
+          "type": "addCurveToPoint"
+        },
+        {
+          "points": [],
+          "type": "closeSubpath"
+        }
+      ]
+    },
+    {
+      "key": "empty",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "current",
+      "kind": "value",
+      "value": ["+Infinity", "+Infinity"]
+    },
+    {
+      "key": "controlBox",
+      "kind": "value",
+      "value": ["+Infinity", "+Infinity", 0.0, 0.0]
+    },
+    {
+      "key": "controlBoxNull",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "controlBoxInfinite",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "pathBox",
+      "kind": "value",
+      "value": ["+Infinity", "+Infinity", 0.0, 0.0]
+    },
+    {
+      "key": "pathBoxNull",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "pathBoxInfinite",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8fc21542e3f6fd97c91eeac7b5edacd21eefa886a7cf6a2ff62ab9ef11f9aa55"
+}

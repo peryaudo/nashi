@@ -1,0 +1,58 @@
+{
+  "probe": "CoreGraphics/CGPath/mutable_copy_empty",
+  "records": [
+    {
+      "key": "copyExists",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "elements",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "empty",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "current",
+      "kind": "value",
+      "value": [0.0, 0.0]
+    },
+    {
+      "key": "controlBox",
+      "kind": "value",
+      "value": ["+Infinity", "+Infinity", 0.0, 0.0]
+    },
+    {
+      "key": "controlBoxNull",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "controlBoxInfinite",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "pathBox",
+      "kind": "value",
+      "value": ["+Infinity", "+Infinity", 0.0, 0.0]
+    },
+    {
+      "key": "pathBoxNull",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "pathBoxInfinite",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "55568b3f7cae9e18091a3a88f7a2fdb602fa11acda517e95723906f0452fee5a"
+}

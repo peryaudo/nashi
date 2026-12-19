@@ -1,0 +1,53 @@
+{
+  "probe": "CoreGraphics/CGPath/cubic_without_move",
+  "records": [
+    {
+      "key": "elements",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "empty",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "current",
+      "kind": "value",
+      "value": [0.0, 0.0]
+    },
+    {
+      "key": "controlBox",
+      "kind": "value",
+      "value": ["+Infinity", "+Infinity", 0.0, 0.0]
+    },
+    {
+      "key": "controlBoxNull",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "controlBoxInfinite",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "pathBox",
+      "kind": "value",
+      "value": ["+Infinity", "+Infinity", 0.0, 0.0]
+    },
+    {
+      "key": "pathBoxNull",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "pathBoxInfinite",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "aa70e762b9720a3232778995c24341eedf9d088de3c9ef18847554779490872f"
+}

@@ -1,0 +1,106 @@
+{
+  "probe": "CoreGraphics/CGPath/containment_circle",
+  "records": [
+    {
+      "key": "winding",
+      "kind": "value",
+      "value": [true, true, true, false, false, false]
+    },
+    {
+      "key": "evenOdd",
+      "kind": "value",
+      "value": [true, true, true, false, false, false]
+    },
+    {
+      "key": "elements",
+      "kind": "value",
+      "value": [
+        {
+          "points": [
+            [100.0, 0.0]
+          ],
+          "type": "moveToPoint"
+        },
+        {
+          "points": [
+            [100.0, 55.228475],
+            [55.228475, 100.0],
+            [0.0, 100.0]
+          ],
+          "type": "addCurveToPoint"
+        },
+        {
+          "points": [
+            [-55.228475, 100.0],
+            [-100.0, 55.228475],
+            [-100.0, 0.0]
+          ],
+          "type": "addCurveToPoint"
+        },
+        {
+          "points": [
+            [-100.0, -55.228475],
+            [-55.228475, -100.0],
+            [0.0, -100.0]
+          ],
+          "type": "addCurveToPoint"
+        },
+        {
+          "points": [
+            [55.228475, -100.0],
+            [100.0, -55.228475],
+            [100.0, 0.0]
+          ],
+          "type": "addCurveToPoint"
+        },
+        {
+          "points": [],
+          "type": "closeSubpath"
+        }
+      ]
+    },
+    {
+      "key": "empty",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "current",
+      "kind": "value",
+      "value": [100.0, 0.0]
+    },
+    {
+      "key": "controlBox",
+      "kind": "value",
+      "value": [-100.0, -100.0, 200.0, 200.0]
+    },
+    {
+      "key": "controlBoxNull",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "controlBoxInfinite",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "pathBox",
+      "kind": "value",
+      "value": [-100.0, -100.0, 200.0, 200.0]
+    },
+    {
+      "key": "pathBoxNull",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "pathBoxInfinite",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2de59858878b2919e61bf6fa36a6f51408f29bb80b3cc472d5bdb070b8fe8f70"
+}

@@ -1,0 +1,73 @@
+{
+  "probe": "CoreGraphics/CGPath/curve_infinity",
+  "records": [
+    {
+      "key": "contains",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "elements",
+      "kind": "value",
+      "value": [
+        {
+          "points": [
+            [1.0, 2.0]
+          ],
+          "type": "moveToPoint"
+        },
+        {
+          "points": [
+            ["+Infinity", "NaN"],
+            [3.0, 4.0],
+            [4.0, 5.0]
+          ],
+          "type": "addCurveToPoint"
+        }
+      ]
+    },
+    {
+      "key": "empty",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "current",
+      "kind": "value",
+      "value": [4.0, 5.0]
+    },
+    {
+      "key": "controlBox",
+      "kind": "value",
+      "value": [1.0, 2.0, "+Infinity", 3.0]
+    },
+    {
+      "key": "controlBoxNull",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "controlBoxInfinite",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "pathBox",
+      "kind": "value",
+      "value": [1.0, 2.0, 3.0, 3.0]
+    },
+    {
+      "key": "pathBoxNull",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "pathBoxInfinite",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d872cb1055cf468a38663065d14135b3ec9111a7a25f8c81fe6c805439020082"
+}

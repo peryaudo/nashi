@@ -1,0 +1,67 @@
+{
+  "probe": "CoreGraphics/CGPath/quadratic_transformed",
+  "records": [
+    {
+      "key": "elements",
+      "kind": "value",
+      "value": [
+        {
+          "points": [
+            [10.0, 20.0]
+          ],
+          "type": "moveToPoint"
+        },
+        {
+          "points": [
+            [6.0, 45.0],
+            [14.0, 40.5]
+          ],
+          "type": "addQuadCurveToPoint"
+        }
+      ]
+    },
+    {
+      "key": "empty",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "current",
+      "kind": "value",
+      "value": [14.0, 40.5]
+    },
+    {
+      "key": "controlBox",
+      "kind": "value",
+      "value": [6.0, 20.0, 8.0, 25.0]
+    },
+    {
+      "key": "controlBoxNull",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "controlBoxInfinite",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "pathBox",
+      "kind": "value",
+      "value": [8.666667, 20.0, 5.333333, 21.186441]
+    },
+    {
+      "key": "pathBoxNull",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "pathBoxInfinite",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3593096bbd7a9c991fbe5f378c2fe5a61bdb0b95fe20178a65c279f86ae0b558"
+}

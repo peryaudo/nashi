@@ -1,0 +1,72 @@
+{
+  "probe": "CoreGraphics/CGPath/bounds_final_move",
+  "records": [
+    {
+      "key": "elements",
+      "kind": "value",
+      "value": [
+        {
+          "points": [
+            [0.0, 0.0]
+          ],
+          "type": "moveToPoint"
+        },
+        {
+          "points": [
+            [10.0, 0.0]
+          ],
+          "type": "addLineToPoint"
+        },
+        {
+          "points": [
+            [100.0, 100.0]
+          ],
+          "type": "moveToPoint"
+        }
+      ]
+    },
+    {
+      "key": "empty",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "current",
+      "kind": "value",
+      "value": [100.0, 100.0]
+    },
+    {
+      "key": "controlBox",
+      "kind": "value",
+      "value": [0.0, 0.0, 100.0, 100.0]
+    },
+    {
+      "key": "controlBoxNull",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "controlBoxInfinite",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "pathBox",
+      "kind": "value",
+      "value": [0.0, 0.0, 100.0, 100.0]
+    },
+    {
+      "key": "pathBoxNull",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "pathBoxInfinite",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f30be8162975f795f2131c5315947ea2a70f14b4b954f7b411e9c354bde9ccbd"
+}

@@ -1,0 +1,63 @@
+{
+  "probe": "CoreGraphics/CGPath/containment_empty",
+  "records": [
+    {
+      "key": "winding",
+      "kind": "value",
+      "value": [false, false, false, false]
+    },
+    {
+      "key": "evenOdd",
+      "kind": "value",
+      "value": [false, false, false, false]
+    },
+    {
+      "key": "elements",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "empty",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "current",
+      "kind": "value",
+      "value": [0.0, 0.0]
+    },
+    {
+      "key": "controlBox",
+      "kind": "value",
+      "value": ["+Infinity", "+Infinity", 0.0, 0.0]
+    },
+    {
+      "key": "controlBoxNull",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "controlBoxInfinite",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "pathBox",
+      "kind": "value",
+      "value": ["+Infinity", "+Infinity", 0.0, 0.0]
+    },
+    {
+      "key": "pathBoxNull",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "pathBoxInfinite",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6e3bb2047923e40bfbf6ad40397a0da108c8367bd1ad05ab143927b8472f4ecc"
+}

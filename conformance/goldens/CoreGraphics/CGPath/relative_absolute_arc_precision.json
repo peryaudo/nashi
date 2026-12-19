@@ -1,0 +1,26 @@
+{
+  "probe": "CoreGraphics/CGPath/relative_absolute_arc_precision",
+  "records": [
+    {
+      "key": "relative",
+      "kind": "value",
+      "value": [
+        ["0", "4044770b623e80c6", "4019cd34960c3cc6"],
+        ["3", "4040c033fb61ff24", "4035e02fba0ab5fa", "402df32ade092f2f", "403c5bc5923604d4", "bfdcd34960c3cc60", "4034ee16c47d018d"],
+        ["3", "c01f6e7dca9b6418", "40315cde5f01f7ca", "c02b17004d666cfc", "4025ff7b3b32b1b8", "c03042a879da5589", "4009e8c1d05972b8"]
+      ]
+    },
+    {
+      "key": "absolute",
+      "kind": "value",
+      "value": [
+        ["0", "4044770b623e80c6", "4019cd34960c3cc6"],
+        ["3", "4040c033fb61ff24", "4035e02fba0ab5fa", "402df32ade092f2f", "403c5bc5923604d4", "bfdcd34960c3cc60", "4034ee16c47d018d"],
+        ["3", "c01f6e7dca9b6418", "40315cde5f01f7ca", "c02b17004d666cfc", "4025ff7b3b32b1b8", "c03042a879da5589", "4009e8c1d05972b8"]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "40c361aafb46a45886d525e542fc11ed10157a34d9f7691da3408992bbbba11b"
+}

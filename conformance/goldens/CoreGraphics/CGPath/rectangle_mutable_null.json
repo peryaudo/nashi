@@ -1,0 +1,82 @@
+{
+  "probe": "CoreGraphics/CGPath/rectangle_mutable_null",
+  "records": [
+    {
+      "key": "elements",
+      "kind": "value",
+      "value": [
+        {
+          "points": [
+            ["NaN", "NaN"]
+          ],
+          "type": "moveToPoint"
+        },
+        {
+          "points": [
+            ["NaN", "NaN"]
+          ],
+          "type": "addLineToPoint"
+        },
+        {
+          "points": [
+            ["NaN", "NaN"]
+          ],
+          "type": "addLineToPoint"
+        },
+        {
+          "points": [
+            ["NaN", "NaN"]
+          ],
+          "type": "addLineToPoint"
+        },
+        {
+          "points": [],
+          "type": "closeSubpath"
+        }
+      ]
+    },
+    {
+      "key": "empty",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "current",
+      "kind": "value",
+      "value": ["NaN", "NaN"]
+    },
+    {
+      "key": "controlBox",
+      "kind": "value",
+      "value": ["NaN", "NaN", 0.0, 0.0]
+    },
+    {
+      "key": "controlBoxNull",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "controlBoxInfinite",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "pathBox",
+      "kind": "value",
+      "value": ["NaN", "NaN", 0.0, 0.0]
+    },
+    {
+      "key": "pathBoxNull",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "pathBoxInfinite",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c5f235ac10a56fa346dde81fc38c0d3791fad431435bfc1af08000334c5c9f2e"
+}

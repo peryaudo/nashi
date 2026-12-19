@@ -1,0 +1,92 @@
+{
+  "probe": "CoreGraphics/CGPath/containment_transform_rotation",
+  "records": [
+    {
+      "key": "winding",
+      "kind": "value",
+      "value": [true, false]
+    },
+    {
+      "key": "evenOdd",
+      "kind": "value",
+      "value": [true, false]
+    },
+    {
+      "key": "elements",
+      "kind": "value",
+      "value": [
+        {
+          "points": [
+            [100.0, 0.0]
+          ],
+          "type": "moveToPoint"
+        },
+        {
+          "points": [
+            [110.0, 0.0]
+          ],
+          "type": "addLineToPoint"
+        },
+        {
+          "points": [
+            [110.0, 10.0]
+          ],
+          "type": "addLineToPoint"
+        },
+        {
+          "points": [
+            [100.0, 10.0]
+          ],
+          "type": "addLineToPoint"
+        },
+        {
+          "points": [],
+          "type": "closeSubpath"
+        }
+      ]
+    },
+    {
+      "key": "empty",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "current",
+      "kind": "value",
+      "value": [100.0, 0.0]
+    },
+    {
+      "key": "controlBox",
+      "kind": "value",
+      "value": [100.0, 0.0, 10.0, 10.0]
+    },
+    {
+      "key": "controlBoxNull",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "controlBoxInfinite",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "pathBox",
+      "kind": "value",
+      "value": [100.0, 0.0, 10.0, 10.0]
+    },
+    {
+      "key": "pathBoxNull",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "pathBoxInfinite",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "95ca09716caccda1b846d65b81e02fa264f6195e08be8a8787433042e62d0d85"
+}

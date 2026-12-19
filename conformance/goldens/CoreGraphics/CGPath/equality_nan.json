@@ -1,0 +1,23 @@
+{
+  "probe": "CoreGraphics/CGPath/equality_nan",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "hashAgrees",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "selfEqual",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "99ed8ddd77ebe687bbe41c43b7918d9613903bf7007618f68fa1112fd470fabc"
+}

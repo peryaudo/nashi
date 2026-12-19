@@ -1,0 +1,97 @@
+{
+  "probe": "CoreGraphics/CGPath/copy_mutable_mutableCopy",
+  "records": [
+    {
+      "key": "exists",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "sameObject",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "elements",
+      "kind": "value",
+      "value": [
+        {
+          "points": [
+            [1.0, 2.0]
+          ],
+          "type": "moveToPoint"
+        },
+        {
+          "points": [
+            [4.0, 2.0]
+          ],
+          "type": "addLineToPoint"
+        },
+        {
+          "points": [
+            [4.0, 6.0]
+          ],
+          "type": "addLineToPoint"
+        },
+        {
+          "points": [
+            [1.0, 6.0]
+          ],
+          "type": "addLineToPoint"
+        },
+        {
+          "points": [],
+          "type": "closeSubpath"
+        }
+      ]
+    },
+    {
+      "key": "empty",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "current",
+      "kind": "value",
+      "value": [1.0, 2.0]
+    },
+    {
+      "key": "controlBox",
+      "kind": "value",
+      "value": [1.0, 2.0, 3.0, 4.0]
+    },
+    {
+      "key": "controlBoxNull",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "controlBoxInfinite",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "pathBox",
+      "kind": "value",
+      "value": [1.0, 2.0, 3.0, 4.0]
+    },
+    {
+      "key": "pathBoxNull",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "pathBoxInfinite",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "45d0c0a4a14c08d4ad3bcdbbdcce56bf3544a6997068916d6c64529e1a4da3b8"
+}

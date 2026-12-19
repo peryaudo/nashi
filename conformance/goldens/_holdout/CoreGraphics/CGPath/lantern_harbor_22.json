@@ -1,0 +1,96 @@
+{
+  "probe": "CoreGraphics/CGPath/lantern_harbor_22",
+  "records": [
+    {
+      "key": "elements",
+      "kind": "value",
+      "value": [
+        {
+          "points": [
+            [28.0, 16.0]
+          ],
+          "type": "moveToPoint"
+        },
+        {
+          "points": [
+            [28.0, 20.970563],
+            [22.403559, 25.0],
+            [15.5, 25.0]
+          ],
+          "type": "addCurveToPoint"
+        },
+        {
+          "points": [
+            [8.596441, 25.0],
+            [3.0, 20.970563],
+            [3.0, 16.0]
+          ],
+          "type": "addCurveToPoint"
+        },
+        {
+          "points": [
+            [3.0, 11.029437],
+            [8.596441, 7.0],
+            [15.5, 7.0]
+          ],
+          "type": "addCurveToPoint"
+        },
+        {
+          "points": [
+            [22.403559, 7.0],
+            [28.0, 11.029437],
+            [28.0, 16.0]
+          ],
+          "type": "addCurveToPoint"
+        },
+        {
+          "points": [],
+          "type": "closeSubpath"
+        }
+      ]
+    },
+    {
+      "key": "empty",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "current",
+      "kind": "value",
+      "value": [28.0, 16.0]
+    },
+    {
+      "key": "controlBox",
+      "kind": "value",
+      "value": [3.0, 7.0, 25.0, 18.0]
+    },
+    {
+      "key": "controlBoxNull",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "controlBoxInfinite",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "pathBox",
+      "kind": "value",
+      "value": [3.0, 7.0, 25.0, 18.0]
+    },
+    {
+      "key": "pathBoxNull",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "pathBoxInfinite",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f5b581b9176c41f9089014547ccbdafb0744a72b8cd2320b64587f4d2a6b8bc0"
+}

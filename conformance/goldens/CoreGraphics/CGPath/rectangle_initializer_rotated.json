@@ -1,0 +1,82 @@
+{
+  "probe": "CoreGraphics/CGPath/rectangle_initializer_rotated",
+  "records": [
+    {
+      "key": "elements",
+      "kind": "value",
+      "value": [
+        {
+          "points": [
+            [-1.339746, 22.320508]
+          ],
+          "type": "moveToPoint"
+        },
+        {
+          "points": [
+            [24.641016, 37.320508]
+          ],
+          "type": "addLineToPoint"
+        },
+        {
+          "points": [
+            [4.641016, 71.961524]
+          ],
+          "type": "addLineToPoint"
+        },
+        {
+          "points": [
+            [-21.339746, 56.961524]
+          ],
+          "type": "addLineToPoint"
+        },
+        {
+          "points": [],
+          "type": "closeSubpath"
+        }
+      ]
+    },
+    {
+      "key": "empty",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "current",
+      "kind": "value",
+      "value": [-1.339746, 22.320508]
+    },
+    {
+      "key": "controlBox",
+      "kind": "value",
+      "value": [-21.339746, 22.320508, 45.980762, 49.641016]
+    },
+    {
+      "key": "controlBoxNull",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "controlBoxInfinite",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "pathBox",
+      "kind": "value",
+      "value": [-21.339746, 22.320508, 45.980762, 49.641016]
+    },
+    {
+      "key": "pathBoxNull",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "pathBoxInfinite",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e5104e5a0b62b79fb7d16c78f67bcb394e8555bef427f4f7eac7f5559006bdee"
+}

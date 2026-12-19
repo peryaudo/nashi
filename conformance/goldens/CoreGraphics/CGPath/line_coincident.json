@@ -1,0 +1,66 @@
+{
+  "probe": "CoreGraphics/CGPath/line_coincident",
+  "records": [
+    {
+      "key": "elements",
+      "kind": "value",
+      "value": [
+        {
+          "points": [
+            [3.0, 4.0]
+          ],
+          "type": "moveToPoint"
+        },
+        {
+          "points": [
+            [3.0, 4.0]
+          ],
+          "type": "addLineToPoint"
+        }
+      ]
+    },
+    {
+      "key": "empty",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "current",
+      "kind": "value",
+      "value": [3.0, 4.0]
+    },
+    {
+      "key": "controlBox",
+      "kind": "value",
+      "value": [3.0, 4.0, 0.0, 0.0]
+    },
+    {
+      "key": "controlBoxNull",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "controlBoxInfinite",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "pathBox",
+      "kind": "value",
+      "value": [3.0, 4.0, 0.0, 0.0]
+    },
+    {
+      "key": "pathBoxNull",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "pathBoxInfinite",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "de6ace856aff49bdf8a2a1aeaa565290f6d1671da174eabe27069ff62b5cb6c0"
+}

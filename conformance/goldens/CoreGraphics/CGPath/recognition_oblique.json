@@ -1,0 +1,97 @@
+{
+  "probe": "CoreGraphics/CGPath/recognition_oblique",
+  "records": [
+    {
+      "key": "recognized",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "output",
+      "kind": "value",
+      "value": [1.0, 2.0, 3.0, 4.0]
+    },
+    {
+      "key": "nilPointer",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "elements",
+      "kind": "value",
+      "value": [
+        {
+          "points": [
+            [0.0, 0.0]
+          ],
+          "type": "moveToPoint"
+        },
+        {
+          "points": [
+            [8.660254, 5.0]
+          ],
+          "type": "addLineToPoint"
+        },
+        {
+          "points": [
+            [-1.339746, 22.320508]
+          ],
+          "type": "addLineToPoint"
+        },
+        {
+          "points": [
+            [-10.0, 17.320508]
+          ],
+          "type": "addLineToPoint"
+        },
+        {
+          "points": [],
+          "type": "closeSubpath"
+        }
+      ]
+    },
+    {
+      "key": "empty",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "current",
+      "kind": "value",
+      "value": [0.0, 0.0]
+    },
+    {
+      "key": "controlBox",
+      "kind": "value",
+      "value": [-10.0, 0.0, 18.660254, 22.320508]
+    },
+    {
+      "key": "controlBoxNull",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "controlBoxInfinite",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "pathBox",
+      "kind": "value",
+      "value": [-10.0, 0.0, 18.660254, 22.320508]
+    },
+    {
+      "key": "pathBoxNull",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "pathBoxInfinite",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3e31cf9f938d9aa85653d66598826c99fca6238b4beba8a41acf96666f8e09f5"
+}

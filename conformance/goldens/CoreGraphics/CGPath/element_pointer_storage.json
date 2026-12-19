@@ -1,0 +1,33 @@
+{
+  "probe": "CoreGraphics/CGPath/element_pointer_storage",
+  "records": [
+    {
+      "key": "initialPointer",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "initialPoint",
+      "kind": "value",
+      "value": [3.0, 4.0]
+    },
+    {
+      "key": "changedPointer",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "changedPoint",
+      "kind": "value",
+      "value": [9.0, 10.0]
+    },
+    {
+      "key": "changedType",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "970b64732f8672f529f9f995e3259005d47729d83189e0faf6abb1300ecbb4dc"
+}

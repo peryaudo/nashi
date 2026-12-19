@@ -1,0 +1,32 @@
+{
+  "probe": "CoreGraphics/CGPath/ellipse_rotation_control_points",
+  "records": [
+    {
+      "key": "mapped",
+      "kind": "value",
+      "value": [
+        ["0", "402d483344dcbfae", "404b520cd1372feb"],
+        ["3", "40223c809a0b5680", "40500d3d55e1c334", "bff2ccb32a8825ce", "405126a25ced05cc", "c020b2dff4f60833", "40501d899ce963f0"],
+        ["3", "c02f0c29849b0bac", "404e28e1b9cb8427", "c030dcd2eccd1ca1", "40489a7aabc38669", "c026adf32ec8d013", "4043d20cd1372feb"],
+        ["3", "c017448107eecdcc", "403e133ded55b2da", "4011e7acf6c9e8a6", "4039ada9d128a87a", "40274d200b09f7cc", "403dd20cd1372feb"],
+        ["3", "4032d334cd577da3", "4040fb37e8a2dbae", "403429f2f7d7146d", "4046899ef6aad96d", "402d483344dcbfae", "404b520cd1372feb"],
+        ["4"]
+      ]
+    },
+    {
+      "key": "constructed",
+      "kind": "value",
+      "value": [
+        ["0", "402d483344dcbfad", "404b520cd1372feb"],
+        ["3", "40223c809a0b5680", "40500d3d55e1c334", "bff2ccb32a8825c9", "405126a25ced05cc", "c020b2dff4f60832", "40501d899ce963f0"],
+        ["3", "c02f0c29849b0bab", "404e28e1b9cb8428", "c030dcd2eccd1ca0", "40489a7aabc38669", "c026adf32ec8d013", "4043d20cd1372feb"],
+        ["3", "c017448107eecdcc", "403e133ded55b2db", "4011e7acf6c9e8a6", "4039ada9d128a87a", "40274d200b09f7cc", "403dd20cd1372feb"],
+        ["3", "4032d334cd577da2", "4040fb37e8a2dbae", "403429f2f7d7146c", "4046899ef6aad96d", "402d483344dcbfad", "404b520cd1372feb"],
+        ["4"]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0ff42ead1ce02914f6ae02e707ef50d8b31eb5ed84345c4fa7d49b077888573c"
+}

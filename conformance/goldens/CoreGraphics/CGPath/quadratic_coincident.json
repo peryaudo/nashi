@@ -1,0 +1,67 @@
+{
+  "probe": "CoreGraphics/CGPath/quadratic_coincident",
+  "records": [
+    {
+      "key": "elements",
+      "kind": "value",
+      "value": [
+        {
+          "points": [
+            [3.0, 4.0]
+          ],
+          "type": "moveToPoint"
+        },
+        {
+          "points": [
+            [3.0, 4.0],
+            [3.0, 4.0]
+          ],
+          "type": "addQuadCurveToPoint"
+        }
+      ]
+    },
+    {
+      "key": "empty",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "current",
+      "kind": "value",
+      "value": [3.0, 4.0]
+    },
+    {
+      "key": "controlBox",
+      "kind": "value",
+      "value": [3.0, 4.0, 0.0, 0.0]
+    },
+    {
+      "key": "controlBoxNull",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "controlBoxInfinite",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "pathBox",
+      "kind": "value",
+      "value": [3.0, 4.0, 0.0, 0.0]
+    },
+    {
+      "key": "pathBoxNull",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "pathBoxInfinite",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "25115f0e32bccf53c6a812aa586a10ca74b77481787f5df683540a6c6ff02a81"
+}

@@ -1,0 +1,86 @@
+{
+  "probe": "CoreGraphics/CGPath/meadow_compass_0_2",
+  "records": [
+    {
+      "key": "exists",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "originalCurrent",
+      "kind": "value",
+      "value": [15.0, 3.0]
+    },
+    {
+      "key": "elements",
+      "kind": "value",
+      "value": [
+        {
+          "points": [
+            [7.0, -2.0]
+          ],
+          "type": "moveToPoint"
+        },
+        {
+          "points": [
+            [15.0, 3.0]
+          ],
+          "type": "addLineToPoint"
+        },
+        {
+          "points": [
+            [19.0, 11.0]
+          ],
+          "type": "addLineToPoint"
+        },
+        {
+          "points": [],
+          "type": "closeSubpath"
+        }
+      ]
+    },
+    {
+      "key": "empty",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "current",
+      "kind": "value",
+      "value": [7.0, -2.0]
+    },
+    {
+      "key": "controlBox",
+      "kind": "value",
+      "value": [7.0, -2.0, 12.0, 13.0]
+    },
+    {
+      "key": "controlBoxNull",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "controlBoxInfinite",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "pathBox",
+      "kind": "value",
+      "value": [7.0, -2.0, 12.0, 13.0]
+    },
+    {
+      "key": "pathBoxNull",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "pathBoxInfinite",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3c0ec75eb3bfb969a36d623c9373ddf2679d78e347d2acff169e6e3f4fcb8bbb"
+}

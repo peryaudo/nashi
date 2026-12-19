@@ -1,0 +1,67 @@
+{
+  "probe": "CoreGraphics/CGPath/lantern_harbor_58",
+  "records": [
+    {
+      "key": "elements",
+      "kind": "value",
+      "value": [
+        {
+          "points": [
+            [15.0, 7.0]
+          ],
+          "type": "moveToPoint"
+        },
+        {
+          "points": [
+            [35.0, 87.0],
+            [55.0, 7.0]
+          ],
+          "type": "addQuadCurveToPoint"
+        }
+      ]
+    },
+    {
+      "key": "empty",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "current",
+      "kind": "value",
+      "value": [55.0, 7.0]
+    },
+    {
+      "key": "controlBox",
+      "kind": "value",
+      "value": [15.0, 7.0, 40.0, 80.0]
+    },
+    {
+      "key": "controlBoxNull",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "controlBoxInfinite",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "pathBox",
+      "kind": "value",
+      "value": [15.0, 7.0, 40.0, 40.0]
+    },
+    {
+      "key": "pathBoxNull",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "pathBoxInfinite",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fa0503667f9a1e655b17db290140154ef908bb867624b8ba2baf0ca9954263ee"
+}

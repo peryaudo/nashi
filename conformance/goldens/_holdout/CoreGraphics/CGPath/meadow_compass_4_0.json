@@ -1,0 +1,66 @@
+{
+  "probe": "CoreGraphics/CGPath/meadow_compass_4_0",
+  "records": [
+    {
+      "key": "elements",
+      "kind": "value",
+      "value": [
+        {
+          "points": [
+            [9.0, 6.0]
+          ],
+          "type": "moveToPoint"
+        },
+        {
+          "points": [
+            [34.0, -11.0]
+          ],
+          "type": "addLineToPoint"
+        }
+      ]
+    },
+    {
+      "key": "empty",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "current",
+      "kind": "value",
+      "value": [34.0, -11.0]
+    },
+    {
+      "key": "controlBox",
+      "kind": "value",
+      "value": [9.0, -11.0, 25.0, 17.0]
+    },
+    {
+      "key": "controlBoxNull",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "controlBoxInfinite",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "pathBox",
+      "kind": "value",
+      "value": [9.0, -11.0, 25.0, 17.0]
+    },
+    {
+      "key": "pathBoxNull",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "pathBoxInfinite",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "eea5c4fe66af54f7437ecdf7a329c36a28be631eabcf780e653ce54a64ba0cae"
+}

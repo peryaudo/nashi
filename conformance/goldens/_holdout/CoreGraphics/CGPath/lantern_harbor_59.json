@@ -1,0 +1,87 @@
+{
+  "probe": "CoreGraphics/CGPath/lantern_harbor_59",
+  "records": [
+    {
+      "key": "copyExists",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "elements",
+      "kind": "value",
+      "value": [
+        {
+          "points": [
+            [5.656854, 15.556349]
+          ],
+          "type": "moveToPoint"
+        },
+        {
+          "points": [
+            [12.727922, 22.627417]
+          ],
+          "type": "addLineToPoint"
+        },
+        {
+          "points": [
+            [2.12132, 33.234019]
+          ],
+          "type": "addLineToPoint"
+        },
+        {
+          "points": [
+            [-4.949747, 26.162951]
+          ],
+          "type": "addLineToPoint"
+        },
+        {
+          "points": [],
+          "type": "closeSubpath"
+        }
+      ]
+    },
+    {
+      "key": "empty",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "current",
+      "kind": "value",
+      "value": [5.656854, 15.556349]
+    },
+    {
+      "key": "controlBox",
+      "kind": "value",
+      "value": [-4.949747, 15.556349, 17.67767, 17.67767]
+    },
+    {
+      "key": "controlBoxNull",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "controlBoxInfinite",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "pathBox",
+      "kind": "value",
+      "value": [-4.949747, 15.556349, 17.67767, 17.67767]
+    },
+    {
+      "key": "pathBoxNull",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "pathBoxInfinite",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fdcfc1d891594697ea40a78d4e8196789c743997cacab05c0b1629f4bf1d61b4"
+}

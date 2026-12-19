@@ -1,0 +1,101 @@
+{
+  "probe": "CoreGraphics/CGPath/mutable_copy_nil",
+  "records": [
+    {
+      "key": "exists",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "elements",
+      "kind": "value",
+      "value": [
+        {
+          "points": [
+            [31.0, 22.0]
+          ],
+          "type": "moveToPoint"
+        },
+        {
+          "points": [
+            [31.0, 33.045695],
+            [24.284271, 42.0],
+            [16.0, 42.0]
+          ],
+          "type": "addCurveToPoint"
+        },
+        {
+          "points": [
+            [7.715729, 42.0],
+            [1.0, 33.045695],
+            [1.0, 22.0]
+          ],
+          "type": "addCurveToPoint"
+        },
+        {
+          "points": [
+            [1.0, 10.954305],
+            [7.715729, 2.0],
+            [16.0, 2.0]
+          ],
+          "type": "addCurveToPoint"
+        },
+        {
+          "points": [
+            [24.284271, 2.0],
+            [31.0, 10.954305],
+            [31.0, 22.0]
+          ],
+          "type": "addCurveToPoint"
+        },
+        {
+          "points": [],
+          "type": "closeSubpath"
+        }
+      ]
+    },
+    {
+      "key": "empty",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "current",
+      "kind": "value",
+      "value": [31.0, 22.0]
+    },
+    {
+      "key": "controlBox",
+      "kind": "value",
+      "value": [1.0, 2.0, 30.0, 40.0]
+    },
+    {
+      "key": "controlBoxNull",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "controlBoxInfinite",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "pathBox",
+      "kind": "value",
+      "value": [1.0, 2.0, 30.0, 40.0]
+    },
+    {
+      "key": "pathBoxNull",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "pathBoxInfinite",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5643ece5e5a8f41409ee3ee7a6aa4b529895416d79bc805ef7781136d547697d"
+}

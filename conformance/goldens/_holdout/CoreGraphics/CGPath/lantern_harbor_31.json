@@ -1,0 +1,120 @@
+{
+  "probe": "CoreGraphics/CGPath/lantern_harbor_31",
+  "records": [
+    {
+      "key": "elements",
+      "kind": "value",
+      "value": [
+        {
+          "points": [
+            [73.0, 27.0]
+          ],
+          "type": "moveToPoint"
+        },
+        {
+          "points": [
+            [73.0, 36.0]
+          ],
+          "type": "addLineToPoint"
+        },
+        {
+          "points": [
+            [73.0, 42.075132],
+            [69.418278, 47.0],
+            [65.0, 47.0]
+          ],
+          "type": "addCurveToPoint"
+        },
+        {
+          "points": [
+            [11.0, 47.0]
+          ],
+          "type": "addLineToPoint"
+        },
+        {
+          "points": [
+            [6.581722, 47.0],
+            [3.0, 42.075132],
+            [3.0, 36.0]
+          ],
+          "type": "addCurveToPoint"
+        },
+        {
+          "points": [
+            [3.0, 18.0]
+          ],
+          "type": "addLineToPoint"
+        },
+        {
+          "points": [
+            [3.0, 11.924868],
+            [6.581722, 7.0],
+            [11.0, 7.0]
+          ],
+          "type": "addCurveToPoint"
+        },
+        {
+          "points": [
+            [65.0, 7.0]
+          ],
+          "type": "addLineToPoint"
+        },
+        {
+          "points": [
+            [69.418278, 7.0],
+            [73.0, 11.924868],
+            [73.0, 18.0]
+          ],
+          "type": "addCurveToPoint"
+        },
+        {
+          "points": [],
+          "type": "closeSubpath"
+        }
+      ]
+    },
+    {
+      "key": "empty",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "current",
+      "kind": "value",
+      "value": [73.0, 27.0]
+    },
+    {
+      "key": "controlBox",
+      "kind": "value",
+      "value": [3.0, 7.0, 70.0, 40.0]
+    },
+    {
+      "key": "controlBoxNull",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "controlBoxInfinite",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "pathBox",
+      "kind": "value",
+      "value": [3.0, 7.0, 70.0, 40.0]
+    },
+    {
+      "key": "pathBoxNull",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "pathBoxInfinite",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "97efd332080e35d21d9af5744a2401189974ea161f4272c7b04d0eea4a101cdf"
+}

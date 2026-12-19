@@ -1,0 +1,16 @@
+{
+  "probe": "CoreGraphics/CGPath/block_forwarding",
+  "records": [
+    {
+      "key": "points",
+      "kind": "value",
+      "value": [
+        [1.0, 2.0],
+        [3.0, 4.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "478a20d043bad122c8d2eb54ad3546818eb88a9ff75abc86f811184d78fd21ab"
+}

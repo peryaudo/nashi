@@ -1,0 +1,68 @@
+{
+  "probe": "CoreGraphics/CGPath/relative_radius_nan",
+  "records": [
+    {
+      "key": "elements",
+      "kind": "value",
+      "value": [
+        {
+          "points": [
+            ["NaN", "NaN"]
+          ],
+          "type": "moveToPoint"
+        },
+        {
+          "points": [
+            ["NaN", "NaN"],
+            ["NaN", "NaN"],
+            ["NaN", "NaN"]
+          ],
+          "type": "addCurveToPoint"
+        }
+      ]
+    },
+    {
+      "key": "empty",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "current",
+      "kind": "value",
+      "value": ["NaN", "NaN"]
+    },
+    {
+      "key": "controlBox",
+      "kind": "value",
+      "value": ["NaN", "NaN", "NaN", "NaN"]
+    },
+    {
+      "key": "controlBoxNull",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "controlBoxInfinite",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "pathBox",
+      "kind": "value",
+      "value": ["+Infinity", "+Infinity", "-Infinity", "-Infinity"]
+    },
+    {
+      "key": "pathBoxNull",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "pathBoxInfinite",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "66a687e70aec1675ef25c325e7d2fee761455f5340a0390c43a5e99fe7f515e3"
+}

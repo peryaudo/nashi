@@ -1,0 +1,130 @@
+{
+  "probe": "CoreGraphics/CGPath/ellipse_handle_precision",
+  "records": [
+    {
+      "key": "elements",
+      "kind": "value",
+      "value": [
+        {
+          "bits": [
+            ["408f400000000000", "0"]
+          ],
+          "points": [
+            [1000.0, 0.0]
+          ],
+          "type": "moveToPoint"
+        },
+        {
+          "bits": [
+            ["408f400000000000", "408142472ae73457"],
+            ["408142472ae73457", "408f400000000000"],
+            ["0", "408f400000000000"]
+          ],
+          "points": [
+            [1000.0, 552.28475],
+            [552.28475, 1000.0],
+            [0.0, 1000.0]
+          ],
+          "type": "addCurveToPoint"
+        },
+        {
+          "bits": [
+            ["c08142472ae73457", "408f400000000000"],
+            ["c08f400000000000", "408142472ae73457"],
+            ["c08f400000000000", "0"]
+          ],
+          "points": [
+            [-552.28475, 1000.0],
+            [-1000.0, 552.28475],
+            [-1000.0, 0.0]
+          ],
+          "type": "addCurveToPoint"
+        },
+        {
+          "bits": [
+            ["c08f400000000000", "c08142472ae73457"],
+            ["c08142472ae73457", "c08f400000000000"],
+            ["0", "c08f400000000000"]
+          ],
+          "points": [
+            [-1000.0, -552.28475],
+            [-552.28475, -1000.0],
+            [0.0, -1000.0]
+          ],
+          "type": "addCurveToPoint"
+        },
+        {
+          "bits": [
+            ["408142472ae73457", "c08f400000000000"],
+            ["408f400000000000", "c08142472ae73457"],
+            ["408f400000000000", "0"]
+          ],
+          "points": [
+            [552.28475, -1000.0],
+            [1000.0, -552.28475],
+            [1000.0, 0.0]
+          ],
+          "type": "addCurveToPoint"
+        },
+        {
+          "bits": [],
+          "points": [],
+          "type": "closeSubpath"
+        }
+      ]
+    },
+    {
+      "key": "empty",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "current",
+      "kind": "value",
+      "value": [1000.0, 0.0]
+    },
+    {
+      "key": "controlBox",
+      "kind": "value",
+      "value": [-1000.0, -1000.0, 2000.0, 2000.0]
+    },
+    {
+      "key": "controlBoxNull",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "controlBoxInfinite",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "controlBoxBits",
+      "kind": "value",
+      "value": ["c08f400000000000", "c08f400000000000", "409f400000000000", "409f400000000000"]
+    },
+    {
+      "key": "pathBox",
+      "kind": "value",
+      "value": [-1000.0, -1000.0, 2000.0, 2000.0]
+    },
+    {
+      "key": "pathBoxNull",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "pathBoxInfinite",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "pathBoxBits",
+      "kind": "value",
+      "value": ["c08f400000000000", "c08f400000000000", "409f400000000000", "409f400000000000"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "35ddf3da5f5ec0b862ffa660f808c3bcd5469b3863b1e7dc6f4b131881bbdf7e"
+}

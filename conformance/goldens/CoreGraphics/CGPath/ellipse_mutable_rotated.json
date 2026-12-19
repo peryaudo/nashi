@@ -1,0 +1,130 @@
+{
+  "probe": "CoreGraphics/CGPath/ellipse_mutable_rotated",
+  "records": [
+    {
+      "key": "elements",
+      "kind": "value",
+      "value": [
+        {
+          "bits": [
+            ["402d483344dcbfad", "404b520cd1372feb"]
+          ],
+          "points": [
+            [14.641016, 54.641016]
+          ],
+          "type": "moveToPoint"
+        },
+        {
+          "bits": [
+            ["40223c809a0b5680", "40500d3d55e1c334"],
+            ["bff2ccb32a8825c9", "405126a25ced05cc"],
+            ["c020b2dff4f60832", "40501d899ce963f0"]
+          ],
+          "points": [
+            [9.118169, 64.206869],
+            [-1.174976, 68.60366],
+            [-8.349365, 64.461524]
+          ],
+          "type": "addCurveToPoint"
+        },
+        {
+          "bits": [
+            ["c02f0c29849b0bab", "404e28e1b9cb8428"],
+            ["c030dcd2eccd1ca0", "40489a7aabc38669"],
+            ["c026adf32ec8d013", "4043d20cd1372feb"]
+          ],
+          "points": [
+            [-15.523754, 60.319389],
+            [-16.862593, 49.206869],
+            [-11.339746, 39.641016]
+          ],
+          "type": "addCurveToPoint"
+        },
+        {
+          "bits": [
+            ["c017448107eecdcc", "403e133ded55b2db"],
+            ["4011e7acf6c9e8a6", "4039ada9d128a87a"],
+            ["40274d200b09f7cc", "403dd20cd1372feb"]
+          ],
+          "points": [
+            [-5.816898, 30.075164],
+            [4.476246, 25.678372],
+            [11.650635, 29.820508]
+          ],
+          "type": "addCurveToPoint"
+        },
+        {
+          "bits": [
+            ["4032d334cd577da2", "4040fb37e8a2dbae"],
+            ["403429f2f7d7146c", "4046899ef6aad96d"],
+            ["402d483344dcbfad", "404b520cd1372feb"]
+          ],
+          "points": [
+            [18.825024, 33.962644],
+            [20.163864, 45.075164],
+            [14.641016, 54.641016]
+          ],
+          "type": "addCurveToPoint"
+        },
+        {
+          "bits": [],
+          "points": [],
+          "type": "closeSubpath"
+        }
+      ]
+    },
+    {
+      "key": "empty",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "current",
+      "kind": "value",
+      "value": [14.641016, 54.641016]
+    },
+    {
+      "key": "controlBox",
+      "kind": "value",
+      "value": [-21.339746, 22.320508, 45.980762, 49.641016]
+    },
+    {
+      "key": "controlBoxNull",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "controlBoxInfinite",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "controlBoxBits",
+      "kind": "value",
+      "value": ["c03556f997646809", "4036520cd1372feb", "4046fd899ce963f0", "4048d20cd1372feb"]
+    },
+    {
+      "key": "pathBox",
+      "kind": "value",
+      "value": [-14.743773, 28.261624, 32.788816, 37.758783]
+    },
+    {
+      "key": "pathBoxNull",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "pathBoxInfinite",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "pathBoxBits",
+      "kind": "value",
+      "value": ["c02d7ccfc99b1c07", "403c42f9d22169c7", "404064f7ea5289ea", "4042e11fd04cf60e"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8b0bf1f2e664d87706c13a204f8a2f02d4a229cfbc9938e15c338d98ce31dbd6"
+}

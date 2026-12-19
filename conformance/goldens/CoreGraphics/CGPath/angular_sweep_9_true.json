@@ -1,0 +1,84 @@
+{
+  "probe": "CoreGraphics/CGPath/angular_sweep_9_true",
+  "records": [
+    {
+      "key": "elements",
+      "kind": "value",
+      "value": [
+        {
+          "points": [
+            [100.0, 0.0]
+          ],
+          "type": "moveToPoint"
+        },
+        {
+          "points": [
+            [100.0, -55.228475],
+            [55.228475, -100.0],
+            [0.0, -100.0]
+          ],
+          "type": "addCurveToPoint"
+        },
+        {
+          "points": [
+            [-55.228475, -100.0],
+            [-100.0, -55.228475],
+            [-100.0, 0.0]
+          ],
+          "type": "addCurveToPoint"
+        },
+        {
+          "points": [
+            [-100.0, 55.228475],
+            [-55.228475, 100.0],
+            [0.0, 100.0]
+          ],
+          "type": "addCurveToPoint"
+        }
+      ]
+    },
+    {
+      "key": "empty",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "current",
+      "kind": "value",
+      "value": [0.0, 100.0]
+    },
+    {
+      "key": "controlBox",
+      "kind": "value",
+      "value": [-100.0, -100.0, 200.0, 200.0]
+    },
+    {
+      "key": "controlBoxNull",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "controlBoxInfinite",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "pathBox",
+      "kind": "value",
+      "value": [-100.0, -100.0, 200.0, 200.0]
+    },
+    {
+      "key": "pathBoxNull",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "pathBoxInfinite",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cb2da1bf9d17e5224a51ee4f817674709a0ffae79023bf3c7c31c842aac85bc7"
+}

@@ -1,0 +1,82 @@
+{
+  "probe": "CoreGraphics/CGPath/lantern_harbor_19",
+  "records": [
+    {
+      "key": "elements",
+      "kind": "value",
+      "value": [
+        {
+          "points": [
+            [3.0, 7.0]
+          ],
+          "type": "moveToPoint"
+        },
+        {
+          "points": [
+            [28.0, 7.0]
+          ],
+          "type": "addLineToPoint"
+        },
+        {
+          "points": [
+            [28.0, 25.0]
+          ],
+          "type": "addLineToPoint"
+        },
+        {
+          "points": [
+            [3.0, 25.0]
+          ],
+          "type": "addLineToPoint"
+        },
+        {
+          "points": [],
+          "type": "closeSubpath"
+        }
+      ]
+    },
+    {
+      "key": "empty",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "current",
+      "kind": "value",
+      "value": [3.0, 7.0]
+    },
+    {
+      "key": "controlBox",
+      "kind": "value",
+      "value": [3.0, 7.0, 25.0, 18.0]
+    },
+    {
+      "key": "controlBoxNull",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "controlBoxInfinite",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "pathBox",
+      "kind": "value",
+      "value": [3.0, 7.0, 25.0, 18.0]
+    },
+    {
+      "key": "pathBoxNull",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "pathBoxInfinite",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f1155e426c33225f97d9663046339e8179d9dd0469edbb7db09b3eb2dbcab5ed"
+}

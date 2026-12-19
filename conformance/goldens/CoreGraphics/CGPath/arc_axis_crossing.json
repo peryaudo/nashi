@@ -1,0 +1,86 @@
+{
+  "probe": "CoreGraphics/CGPath/arc_axis_crossing",
+  "records": [
+    {
+      "key": "elements",
+      "kind": "value",
+      "value": [
+        {
+          "bits": [
+            ["4051ad7bc01366b8", "4051ad7bc01366b7"]
+          ],
+          "points": [
+            [70.710678, 70.710678]
+          ],
+          "type": "moveToPoint"
+        },
+        {
+          "bits": [
+            ["403fa88300be6e26", "405b70d6bff731e6"],
+            ["c03fa88300be6e20", "405b70d6bff731e7"],
+            ["c051ad7bc01366b7", "4051ad7bc01366b8"]
+          ],
+          "points": [
+            [31.658249, 109.763107],
+            [-31.658249, 109.763107],
+            [-70.710678, 70.710678]
+          ],
+          "type": "addCurveToPoint"
+        }
+      ]
+    },
+    {
+      "key": "empty",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "current",
+      "kind": "value",
+      "value": [-70.710678, 70.710678]
+    },
+    {
+      "key": "controlBox",
+      "kind": "value",
+      "value": [-70.710678, 70.710678, 141.421356, 39.052429]
+    },
+    {
+      "key": "controlBoxNull",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "controlBoxInfinite",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "controlBoxBits",
+      "kind": "value",
+      "value": ["c051ad7bc01366b7", "4051ad7bc01366b7", "4061ad7bc01366b8", "404386b5ffc79660"]
+    },
+    {
+      "key": "pathBox",
+      "kind": "value",
+      "value": [-70.710678, 70.710678, 141.421356, 29.289322]
+    },
+    {
+      "key": "pathBoxNull",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "pathBoxInfinite",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "pathBoxBits",
+      "kind": "value",
+      "value": ["c051ad7bc01366b7", "4051ad7bc01366b7", "4061ad7bc01366b8", "403d4a10ffab6190"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b3d4356ca8452d0948cef981f55321501d8bd059942064ec1ddd3161b88d5d50"
+}

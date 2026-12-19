@@ -1,0 +1,24 @@
+{
+  "probe": "CoreGraphics/CGPath/cedar_orchard_fable",
+  "records": [
+    {
+      "key": "relative",
+      "kind": "value",
+      "value": [
+        ["0", "c014fca1d55d181c", "4031fe0a9a5e5802"],
+        ["3", "c021a21dce93bd34", "4036e7eac6e8d4ee", "c02d793602df6ceb", "40398aaea5d5b019", "c034c6e86a4f01ce", "4038e828c723f721"]
+      ]
+    },
+    {
+      "key": "absolute",
+      "kind": "value",
+      "value": [
+        ["0", "c014fca1d55d181c", "4031fe0a9a5e5802"],
+        ["3", "c021a21dce93bd34", "4036e7eac6e8d4ee", "c02d793602df6ceb", "40398aaea5d5b019", "c034c6e86a4f01ce", "4038e828c723f721"]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0cbad4df3c470a4e23f88e87bde1064e7d2e9f1630952feb53445eb7a9469968"
+}

@@ -1,0 +1,110 @@
+{
+  "probe": "CoreGraphics/CGPath/rectangles_multiple",
+  "records": [
+    {
+      "key": "elements",
+      "kind": "value",
+      "value": [
+        {
+          "points": [
+            [10.0, 20.0]
+          ],
+          "type": "moveToPoint"
+        },
+        {
+          "points": [
+            [40.0, 20.0]
+          ],
+          "type": "addLineToPoint"
+        },
+        {
+          "points": [
+            [40.0, 60.0]
+          ],
+          "type": "addLineToPoint"
+        },
+        {
+          "points": [
+            [10.0, 60.0]
+          ],
+          "type": "addLineToPoint"
+        },
+        {
+          "points": [],
+          "type": "closeSubpath"
+        },
+        {
+          "points": [
+            [-4.0, -6.0]
+          ],
+          "type": "moveToPoint"
+        },
+        {
+          "points": [
+            [4.0, -6.0]
+          ],
+          "type": "addLineToPoint"
+        },
+        {
+          "points": [
+            [4.0, 3.0]
+          ],
+          "type": "addLineToPoint"
+        },
+        {
+          "points": [
+            [-4.0, 3.0]
+          ],
+          "type": "addLineToPoint"
+        },
+        {
+          "points": [],
+          "type": "closeSubpath"
+        }
+      ]
+    },
+    {
+      "key": "empty",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "current",
+      "kind": "value",
+      "value": [-4.0, -6.0]
+    },
+    {
+      "key": "controlBox",
+      "kind": "value",
+      "value": [-4.0, -6.0, 44.0, 66.0]
+    },
+    {
+      "key": "controlBoxNull",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "controlBoxInfinite",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "pathBox",
+      "kind": "value",
+      "value": [-4.0, -6.0, 44.0, 66.0]
+    },
+    {
+      "key": "pathBoxNull",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "pathBoxInfinite",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "590ba33c9a6e880f314c334483905afaa51ec03c5c412dae52c2b6edbd04e2b8"
+}

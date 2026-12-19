@@ -1,0 +1,99 @@
+{
+  "probe": "CoreGraphics/CGPath/angular_sweep_3_false",
+  "records": [
+    {
+      "key": "elements",
+      "kind": "value",
+      "value": [
+        {
+          "bits": [
+            ["4059000000000000", "0"]
+          ],
+          "points": [
+            [100.0, 0.0]
+          ],
+          "type": "moveToPoint"
+        },
+        {
+          "bits": [
+            ["4059000000000000", "404b9d3eab0b86f1"],
+            ["404b9d3eab0b86f1", "4059000000000000"],
+            ["0", "4059000000000000"]
+          ],
+          "points": [
+            [100.0, 55.228475],
+            [55.228475, 100.0],
+            [0.0, 100.0]
+          ],
+          "type": "addCurveToPoint"
+        },
+        {
+          "bits": [
+            ["c03a858ac9ae1364", "4059000000000000"],
+            ["c049fa804bb292b5", "40565db75a4d8415"],
+            ["c051ad7bc01366b7", "4051ad7bc01366b8"]
+          ],
+          "points": [
+            [-26.521649, 100.0],
+            [-51.95704, 89.464316],
+            [-70.710678, 70.710678]
+          ],
+          "type": "addCurveToPoint"
+        }
+      ]
+    },
+    {
+      "key": "empty",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "current",
+      "kind": "value",
+      "value": [-70.710678, 70.710678]
+    },
+    {
+      "key": "controlBox",
+      "kind": "value",
+      "value": [-70.710678, 0.0, 170.710678, 100.0]
+    },
+    {
+      "key": "controlBoxNull",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "controlBoxInfinite",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "controlBoxBits",
+      "kind": "value",
+      "value": ["c051ad7bc01366b7", "0", "406556bde009b35c", "4059000000000000"]
+    },
+    {
+      "key": "pathBox",
+      "kind": "value",
+      "value": [-70.710678, 0.0, 170.710678, 100.0]
+    },
+    {
+      "key": "pathBoxNull",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "pathBoxInfinite",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "pathBoxBits",
+      "kind": "value",
+      "value": ["c051ad7bc01366b7", "0", "406556bde009b35c", "4059000000000000"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ae07a632f927fa336e9980c6671b305fff1791578f3e504bb08d88d9bbd9b7f7"
+}

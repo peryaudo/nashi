@@ -1,0 +1,96 @@
+{
+  "probe": "CoreGraphics/CGPath/ellipse_initializer_sheared",
+  "records": [
+    {
+      "key": "elements",
+      "kind": "value",
+      "value": [
+        {
+          "points": [
+            [73.0, 45.0]
+          ],
+          "type": "moveToPoint"
+        },
+        {
+          "points": [
+            [80.731986, 56.045695],
+            [80.284271, 62.985281],
+            [72.0, 60.5]
+          ],
+          "type": "addCurveToPoint"
+        },
+        {
+          "points": [
+            [63.715729, 58.014719],
+            [50.731986, 47.045695],
+            [43.0, 36.0]
+          ],
+          "type": "addCurveToPoint"
+        },
+        {
+          "points": [
+            [35.268014, 24.954305],
+            [35.715729, 18.014719],
+            [44.0, 20.5]
+          ],
+          "type": "addCurveToPoint"
+        },
+        {
+          "points": [
+            [52.284271, 22.985281],
+            [65.268014, 33.954305],
+            [73.0, 45.0]
+          ],
+          "type": "addCurveToPoint"
+        },
+        {
+          "points": [],
+          "type": "closeSubpath"
+        }
+      ]
+    },
+    {
+      "key": "empty",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "current",
+      "kind": "value",
+      "value": [73.0, 45.0]
+    },
+    {
+      "key": "controlBox",
+      "kind": "value",
+      "value": [29.0, 16.0, 58.0, 49.0]
+    },
+    {
+      "key": "controlBoxNull",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "controlBoxInfinite",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "pathBox",
+      "kind": "value",
+      "value": [37.481639, 19.995558, 41.036722, 41.008883]
+    },
+    {
+      "key": "pathBoxNull",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "pathBoxInfinite",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "648cfef35e4d5b2a73068ef6480e162984cde7078250eda715d1db306ba63f5c"
+}

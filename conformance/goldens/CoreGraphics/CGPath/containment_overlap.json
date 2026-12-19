@@ -1,0 +1,120 @@
+{
+  "probe": "CoreGraphics/CGPath/containment_overlap",
+  "records": [
+    {
+      "key": "winding",
+      "kind": "value",
+      "value": [true, true, true, true, false]
+    },
+    {
+      "key": "evenOdd",
+      "kind": "value",
+      "value": [true, true, false, true, false]
+    },
+    {
+      "key": "elements",
+      "kind": "value",
+      "value": [
+        {
+          "points": [
+            [0.0, 0.0]
+          ],
+          "type": "moveToPoint"
+        },
+        {
+          "points": [
+            [10.0, 0.0]
+          ],
+          "type": "addLineToPoint"
+        },
+        {
+          "points": [
+            [10.0, 10.0]
+          ],
+          "type": "addLineToPoint"
+        },
+        {
+          "points": [
+            [0.0, 10.0]
+          ],
+          "type": "addLineToPoint"
+        },
+        {
+          "points": [],
+          "type": "closeSubpath"
+        },
+        {
+          "points": [
+            [5.0, 5.0]
+          ],
+          "type": "moveToPoint"
+        },
+        {
+          "points": [
+            [15.0, 5.0]
+          ],
+          "type": "addLineToPoint"
+        },
+        {
+          "points": [
+            [15.0, 15.0]
+          ],
+          "type": "addLineToPoint"
+        },
+        {
+          "points": [
+            [5.0, 15.0]
+          ],
+          "type": "addLineToPoint"
+        },
+        {
+          "points": [],
+          "type": "closeSubpath"
+        }
+      ]
+    },
+    {
+      "key": "empty",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "current",
+      "kind": "value",
+      "value": [5.0, 5.0]
+    },
+    {
+      "key": "controlBox",
+      "kind": "value",
+      "value": [0.0, 0.0, 15.0, 15.0]
+    },
+    {
+      "key": "controlBoxNull",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "controlBoxInfinite",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "pathBox",
+      "kind": "value",
+      "value": [0.0, 0.0, 15.0, 15.0]
+    },
+    {
+      "key": "pathBoxNull",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "pathBoxInfinite",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0dde58159f390def334ede0a3123389ebf6e68da3c764f5f5f475e9ee3d10a63"
+}

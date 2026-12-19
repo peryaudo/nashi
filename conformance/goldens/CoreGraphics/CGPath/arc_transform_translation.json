@@ -1,0 +1,74 @@
+{
+  "probe": "CoreGraphics/CGPath/arc_transform_translation",
+  "records": [
+    {
+      "key": "elements",
+      "kind": "value",
+      "value": [
+        {
+          "points": [
+            [12.0, 14.0]
+          ],
+          "type": "moveToPoint"
+        },
+        {
+          "points": [
+            [200.0, 50.0]
+          ],
+          "type": "addLineToPoint"
+        },
+        {
+          "points": [
+            [200.0, 105.228475],
+            [155.228475, 150.0],
+            [100.0, 150.0]
+          ],
+          "type": "addCurveToPoint"
+        }
+      ]
+    },
+    {
+      "key": "empty",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "current",
+      "kind": "value",
+      "value": [100.0, 150.0]
+    },
+    {
+      "key": "controlBox",
+      "kind": "value",
+      "value": [12.0, 14.0, 188.0, 136.0]
+    },
+    {
+      "key": "controlBoxNull",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "controlBoxInfinite",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "pathBox",
+      "kind": "value",
+      "value": [12.0, 14.0, 188.0, 136.0]
+    },
+    {
+      "key": "pathBoxNull",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "pathBoxInfinite",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d56cb00dd42df07f2872ca29fef1a03d97919e995f61b66f713189f13acc1fea"
+}

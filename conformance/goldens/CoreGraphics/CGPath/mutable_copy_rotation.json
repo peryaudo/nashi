@@ -1,0 +1,101 @@
+{
+  "probe": "CoreGraphics/CGPath/mutable_copy_rotation",
+  "records": [
+    {
+      "key": "exists",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "elements",
+      "kind": "value",
+      "value": [
+        {
+          "points": [
+            [15.846788, 34.552559]
+          ],
+          "type": "moveToPoint"
+        },
+        {
+          "points": [
+            [10.32394, 44.118411],
+            [0.030796, 48.515203],
+            [-7.143594, 44.373067]
+          ],
+          "type": "addCurveToPoint"
+        },
+        {
+          "points": [
+            [-14.317983, 40.230931],
+            [-15.656822, 29.118411],
+            [-10.133975, 19.552559]
+          ],
+          "type": "addCurveToPoint"
+        },
+        {
+          "points": [
+            [-4.611127, 9.986706],
+            [5.682017, 5.589915],
+            [12.856406, 9.732051]
+          ],
+          "type": "addCurveToPoint"
+        },
+        {
+          "points": [
+            [20.030796, 13.874186],
+            [21.369635, 24.986706],
+            [15.846788, 34.552559]
+          ],
+          "type": "addCurveToPoint"
+        },
+        {
+          "points": [],
+          "type": "closeSubpath"
+        }
+      ]
+    },
+    {
+      "key": "empty",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "current",
+      "kind": "value",
+      "value": [15.846788, 34.552559]
+    },
+    {
+      "key": "controlBox",
+      "kind": "value",
+      "value": [-20.133975, 2.232051, 45.980762, 49.641016]
+    },
+    {
+      "key": "controlBoxNull",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "controlBoxInfinite",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "pathBox",
+      "kind": "value",
+      "value": [-13.538001, 8.173167, 32.788816, 37.758783]
+    },
+    {
+      "key": "pathBoxNull",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "pathBoxInfinite",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "09ff8d10525ae5749765eef93e722ec9eac71ab0d7f81eb10b3b657ad6a06e2d"
+}

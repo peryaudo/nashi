@@ -1,0 +1,96 @@
+{
+  "probe": "CoreGraphics/CGPath/ellipse_mutable_normal",
+  "records": [
+    {
+      "key": "elements",
+      "kind": "value",
+      "value": [
+        {
+          "points": [
+            [40.0, 40.0]
+          ],
+          "type": "moveToPoint"
+        },
+        {
+          "points": [
+            [40.0, 51.045695],
+            [33.284271, 60.0],
+            [25.0, 60.0]
+          ],
+          "type": "addCurveToPoint"
+        },
+        {
+          "points": [
+            [16.715729, 60.0],
+            [10.0, 51.045695],
+            [10.0, 40.0]
+          ],
+          "type": "addCurveToPoint"
+        },
+        {
+          "points": [
+            [10.0, 28.954305],
+            [16.715729, 20.0],
+            [25.0, 20.0]
+          ],
+          "type": "addCurveToPoint"
+        },
+        {
+          "points": [
+            [33.284271, 20.0],
+            [40.0, 28.954305],
+            [40.0, 40.0]
+          ],
+          "type": "addCurveToPoint"
+        },
+        {
+          "points": [],
+          "type": "closeSubpath"
+        }
+      ]
+    },
+    {
+      "key": "empty",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "current",
+      "kind": "value",
+      "value": [40.0, 40.0]
+    },
+    {
+      "key": "controlBox",
+      "kind": "value",
+      "value": [10.0, 20.0, 30.0, 40.0]
+    },
+    {
+      "key": "controlBoxNull",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "controlBoxInfinite",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "pathBox",
+      "kind": "value",
+      "value": [10.0, 20.0, 30.0, 40.0]
+    },
+    {
+      "key": "pathBoxNull",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "pathBoxInfinite",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d03119b7e2af619c62c3b5356cd51dcaaf353fa21a05984b8222c8f6d2f1d373"
+}

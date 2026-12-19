@@ -1,0 +1,96 @@
+{
+  "probe": "CoreGraphics/CGPath/ellipse_mutable_reflected",
+  "records": [
+    {
+      "key": "elements",
+      "kind": "value",
+      "value": [
+        {
+          "points": [
+            [-40.0, 40.0]
+          ],
+          "type": "moveToPoint"
+        },
+        {
+          "points": [
+            [-40.0, 51.045695],
+            [-33.284271, 60.0],
+            [-25.0, 60.0]
+          ],
+          "type": "addCurveToPoint"
+        },
+        {
+          "points": [
+            [-16.715729, 60.0],
+            [-10.0, 51.045695],
+            [-10.0, 40.0]
+          ],
+          "type": "addCurveToPoint"
+        },
+        {
+          "points": [
+            [-10.0, 28.954305],
+            [-16.715729, 20.0],
+            [-25.0, 20.0]
+          ],
+          "type": "addCurveToPoint"
+        },
+        {
+          "points": [
+            [-33.284271, 20.0],
+            [-40.0, 28.954305],
+            [-40.0, 40.0]
+          ],
+          "type": "addCurveToPoint"
+        },
+        {
+          "points": [],
+          "type": "closeSubpath"
+        }
+      ]
+    },
+    {
+      "key": "empty",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "current",
+      "kind": "value",
+      "value": [-40.0, 40.0]
+    },
+    {
+      "key": "controlBox",
+      "kind": "value",
+      "value": [-40.0, 20.0, 30.0, 40.0]
+    },
+    {
+      "key": "controlBoxNull",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "controlBoxInfinite",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "pathBox",
+      "kind": "value",
+      "value": [-40.0, 20.0, 30.0, 40.0]
+    },
+    {
+      "key": "pathBoxNull",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "pathBoxInfinite",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7b0f589219fd3f1055f35fc4bd616bd9ae3f039d0f37da37932531c2865c43e7"
+}
