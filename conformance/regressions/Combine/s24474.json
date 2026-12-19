@@ -1,0 +1,57 @@
+{
+ "case": {
+  "id": "s24474",
+  "ops": [
+   {
+    "name": "delay",
+    "op": "operator",
+    "ticks": 3
+   },
+   {
+    "op": "finish"
+   },
+   {
+    "op": "cancel"
+   },
+   {
+    "op": "advance",
+    "ticks": 5
+   }
+  ]
+ },
+ "differences": [
+  "case.value: expected 5 elements, got 4"
+ ],
+ "expected": {
+  "kind": "value",
+  "value": [
+   "subscription",
+   "> finish",
+   "> cancel",
+   "> advance",
+   "finished"
+  ]
+ },
+ "interpreter_sha256": "0617c94162fdc1cc5f38dded91a2bd368eec656613cd227f3dce0f76d3e61fbb",
+ "linux": {
+  "record": {
+   "kind": "value",
+   "value": [
+    "subscription",
+    "> finish",
+    "> cancel",
+    "> advance"
+   ]
+  },
+  "status": "ok"
+ },
+ "module": "Combine",
+ "oracle_env_sha256": "549b181107a6e0b776acf2bdf61b64b39a1ec3e628b39c5e1d201efaa4bcfcd4",
+ "origin": {
+  "class": "boundary",
+  "id": "s24474",
+  "seed": 24474
+ },
+ "origin_ops": 18,
+ "regression": 1
+}
