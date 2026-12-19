@@ -1,0 +1,48 @@
+{
+  "probe": "QuartzCore/CALayer/convert_singular_translation_point_to",
+  "records": [
+    {
+      "key": "first-0",
+      "kind": "value",
+      "value": [167.5, -310.0]
+    },
+    {
+      "key": "second-0",
+      "kind": "value",
+      "value": [125.0, 165.0]
+    },
+    {
+      "key": "firstFinite-0",
+      "kind": "value",
+      "value": [true, true]
+    },
+    {
+      "key": "secondFinite-0",
+      "kind": "value",
+      "value": [true, true]
+    },
+    {
+      "key": "first-1",
+      "kind": "value",
+      "value": [167.5, -170.0]
+    },
+    {
+      "key": "second-1",
+      "kind": "value",
+      "value": [125.0, 200.0]
+    },
+    {
+      "key": "firstFinite-1",
+      "kind": "value",
+      "value": [true, true]
+    },
+    {
+      "key": "secondFinite-1",
+      "kind": "value",
+      "value": [true, true]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a4159967a8f4463fc3ad0a0be38e6fe05cd21d0f80c6def02a89eb8d8e95ae05"
+}

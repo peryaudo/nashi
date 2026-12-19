@@ -1,0 +1,48 @@
+{
+  "probe": "QuartzCore/CALayer/convert_singular_translation_rect_from",
+  "records": [
+    {
+      "key": "first-0",
+      "kind": "value",
+      "value": [125.0, 165.0, 0.0, 35.0]
+    },
+    {
+      "key": "second-0",
+      "kind": "value",
+      "value": [167.5, -310.0, 0.0, 140.0]
+    },
+    {
+      "key": "firstFinite-0",
+      "kind": "value",
+      "value": [true, true, true, true]
+    },
+    {
+      "key": "secondFinite-0",
+      "kind": "value",
+      "value": [true, true, true, true]
+    },
+    {
+      "key": "first-1",
+      "kind": "value",
+      "value": [125.0, 180.0, 0.0, 20.0]
+    },
+    {
+      "key": "second-1",
+      "kind": "value",
+      "value": [167.5, -250.0, 0.0, 80.0]
+    },
+    {
+      "key": "firstFinite-1",
+      "kind": "value",
+      "value": [true, true, true, true]
+    },
+    {
+      "key": "secondFinite-1",
+      "kind": "value",
+      "value": [true, true, true, true]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e121d3a697bf0dcf3d5375ed36db9c68b19fa7bbdd4a6c41a7f05d8fd021f581"
+}

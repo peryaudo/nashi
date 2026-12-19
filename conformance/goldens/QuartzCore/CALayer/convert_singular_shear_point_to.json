@@ -1,0 +1,48 @@
+{
+  "probe": "QuartzCore/CALayer/convert_singular_shear_point_to",
+  "records": [
+    {
+      "key": "first-0",
+      "kind": "value",
+      "value": [97.5, -260.0]
+    },
+    {
+      "key": "second-0",
+      "kind": "value",
+      "value": [142.5, 190.0]
+    },
+    {
+      "key": "firstFinite-0",
+      "kind": "value",
+      "value": [true, true]
+    },
+    {
+      "key": "secondFinite-0",
+      "kind": "value",
+      "value": [true, true]
+    },
+    {
+      "key": "first-1",
+      "kind": "value",
+      "value": [123.75, -120.0]
+    },
+    {
+      "key": "second-1",
+      "kind": "value",
+      "value": [168.75, 225.0]
+    },
+    {
+      "key": "firstFinite-1",
+      "kind": "value",
+      "value": [true, true]
+    },
+    {
+      "key": "secondFinite-1",
+      "kind": "value",
+      "value": [true, true]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2a0dd2a0bed85f1151c18b180cec53a1d1d1ad87b230a4ecf0f0e1142baa934a"
+}

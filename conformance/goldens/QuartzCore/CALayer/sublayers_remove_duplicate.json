@@ -1,0 +1,33 @@
+{
+  "probe": "QuartzCore/CALayer/sublayers_remove_duplicate",
+  "records": [
+    {
+      "key": "before",
+      "kind": "value",
+      "value": [0, 0, 1]
+    },
+    {
+      "key": "after",
+      "kind": "value",
+      "value": [0, 1]
+    },
+    {
+      "key": "aDetached",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "aLinked",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "bLinked",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b2e752bb05cac30dcf927efa31ade9bfcbda4962ee70c1c07912b94206faf184"
+}

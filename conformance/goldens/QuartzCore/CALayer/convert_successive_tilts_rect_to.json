@@ -1,0 +1,48 @@
+{
+  "probe": "QuartzCore/CALayer/convert_successive_tilts_rect_to",
+  "records": [
+    {
+      "key": "first-0",
+      "kind": "value",
+      "value": [190.461538, 97.769231, 52.12191, 41.884159]
+    },
+    {
+      "key": "second-0",
+      "kind": "value",
+      "value": [-95.641965, -38.387223, 31.375962, 38.697965]
+    },
+    {
+      "key": "stepFirst-0",
+      "kind": "value",
+      "value": [190.461538, 97.769231, 52.12191, 41.884159]
+    },
+    {
+      "key": "stepSecond-0",
+      "kind": "value",
+      "value": [-95.641965, -38.387223, 31.375962, 38.697965]
+    },
+    {
+      "key": "first-1",
+      "kind": "value",
+      "value": [218.488391, 117.981364, 24.095057, 21.672025]
+    },
+    {
+      "key": "second-1",
+      "kind": "value",
+      "value": [-80.873202, -26.816261, 16.607199, 21.620222]
+    },
+    {
+      "key": "stepFirst-1",
+      "kind": "value",
+      "value": [218.488391, 117.981364, 24.095057, 21.672025]
+    },
+    {
+      "key": "stepSecond-1",
+      "kind": "value",
+      "value": [-80.873202, -26.816261, 16.607199, 21.620222]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4eb6464c5add51c143b5c21ee78f08187eee641d0192a61ae816778790ae72a0"
+}

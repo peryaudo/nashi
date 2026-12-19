@@ -1,0 +1,23 @@
+{
+  "probe": "QuartzCore/CALayer/frame_set_offset_anchor_scale_translation",
+  "records": [
+    {
+      "key": "bounds",
+      "kind": "value",
+      "value": [15.0, -25.0, 60.0, 140.0]
+    },
+    {
+      "key": "position",
+      "kind": "value",
+      "value": [100.0, 202.5]
+    },
+    {
+      "key": "frame",
+      "kind": "value",
+      "value": [100.0, 130.0, 120.0, 70.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "56bf3d9a981941ae608373e836dc93b49e18f554123ed4898ea78545e4a64d01"
+}

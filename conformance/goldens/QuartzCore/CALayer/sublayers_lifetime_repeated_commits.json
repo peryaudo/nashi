@@ -1,0 +1,68 @@
+{
+  "probe": "QuartzCore/CALayer/sublayers_lifetime_repeated_commits",
+  "records": [
+    {
+      "key": "attached",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "removedBeforeFlush",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "removedAfterFlush",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "releasedAfterCommit-1",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "controlReleased-1",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "parentEmpty-1",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "releasedAfterCommit-2",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "controlReleased-2",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "parentEmpty-2",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "releasedAfterCommit-3",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "controlReleased-3",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "parentEmpty-3",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "aab09e249cb00eed8b2e927030f936da4a666a7447d3de8d278bad8114d3f2da"
+}

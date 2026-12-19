@@ -1,0 +1,48 @@
+{
+  "probe": "QuartzCore/CALayer/convert_successive_tilts_point_to",
+  "records": [
+    {
+      "key": "first-0",
+      "kind": "value",
+      "value": [190.461538, 97.769231]
+    },
+    {
+      "key": "second-0",
+      "kind": "value",
+      "value": [-95.641965, -23.69936]
+    },
+    {
+      "key": "stepFirst-0",
+      "kind": "value",
+      "value": [190.461538, 97.769231]
+    },
+    {
+      "key": "stepSecond-0",
+      "kind": "value",
+      "value": [-95.641965, -23.69936]
+    },
+    {
+      "key": "first-1",
+      "kind": "value",
+      "value": [242.583448, 139.653389]
+    },
+    {
+      "key": "second-1",
+      "kind": "value",
+      "value": [-64.266003, -11.388312]
+    },
+    {
+      "key": "stepFirst-1",
+      "kind": "value",
+      "value": [242.583448, 139.653389]
+    },
+    {
+      "key": "stepSecond-1",
+      "kind": "value",
+      "value": [-64.266003, -11.388312]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ba0120a6dbab81a31ec5a39a29f0e833c1db4a92997c694cacbab9f838512c91"
+}

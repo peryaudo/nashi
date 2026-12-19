@@ -1,0 +1,23 @@
+{
+  "probe": "QuartzCore/CALayer/frame_set_offset_anchor_rotation30",
+  "records": [
+    {
+      "key": "bounds",
+      "kind": "value",
+      "value": [15.0, -25.0, 138.923048, 0.621778]
+    },
+    {
+      "key": "position",
+      "kind": "value",
+      "value": [130.0, 182.5]
+    },
+    {
+      "key": "frame",
+      "kind": "value",
+      "value": [99.844555, 164.730762, 120.621778, 70.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3a0d6d1cd8923d43177a549325b103b2f7e8131117de2e66d07fb7ad1623ed98"
+}

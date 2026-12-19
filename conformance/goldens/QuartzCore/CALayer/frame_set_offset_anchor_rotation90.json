@@ -1,0 +1,23 @@
+{
+  "probe": "QuartzCore/CALayer/frame_set_offset_anchor_rotation90",
+  "records": [
+    {
+      "key": "bounds",
+      "kind": "value",
+      "value": [15.0, -25.0, 70.0, 120.0]
+    },
+    {
+      "key": "position",
+      "kind": "value",
+      "value": [130.0, 182.5]
+    },
+    {
+      "key": "frame",
+      "kind": "value",
+      "value": [100.0, 165.0, 120.0, 70.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "94927c511f4c137742048e4825379e9eb93e7cc1e5df802c1987efe34b3d4a7c"
+}
