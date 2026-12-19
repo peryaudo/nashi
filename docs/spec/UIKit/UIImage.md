@@ -367,6 +367,4 @@ set in `conformance/holdout/` varies inputs for bitmap attributes, size and
 orientation, rendering and tint, cap and alignment insets, drawing and context
 state, PNG and JPEG, renderer format, plain-image attributes and equality.
 
-The oracle must establish the answers. Detailed file metadata from JPEG encoding,
-the full renderer-format color-space matrix, and exact format-specific encoding
-headers remain to be covered.
+The oracle must establish the answers. The full renderer-format color-space matrix and exact format-specific PNG encoding headers remain to be covered.

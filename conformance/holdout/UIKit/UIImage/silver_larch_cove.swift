@@ -52,6 +52,7 @@ func probe_UIKit_UIImage_silver_larch_cove(_ r: Recorder) {
     }
     func quadrants(_ image: UIImage) -> [[Double]] {
         let w = Int(image.size.width * image.scale), h = Int(image.size.height * image.scale)
+        guard w >= 8, h >= 8, w <= 128, h <= 128 else { return [] }
         let drawn = canvas(CGFloat(w+8), CGFloat(h+8)) { _ in
             image.draw(in: CGRect(x: 0, y: 0, width: w, height: h))
         }

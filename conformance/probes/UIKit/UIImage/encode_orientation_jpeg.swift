@@ -52,16 +52,41 @@ func probe_UIKit_UIImage_encode_orientation_jpeg(_ r: Recorder) {
     }
     func quadrants(_ image: UIImage) -> [[Double]] {
         let w = Int(image.size.width * image.scale), h = Int(image.size.height * image.scale)
+        guard w >= 8, h >= 8, w <= 128, h <= 128 else { return [] }
         let drawn = canvas(CGFloat(w+8), CGFloat(h+8)) { _ in
             image.draw(in: CGRect(x: 0, y: 0, width: w, height: h))
         }
         return pixels(drawn, [(w/4,h/4),(3*w/4,h/4),(w/4,3*h/4),(3*w/4,3*h/4),(w+4,h/2),(w/2,h+4)])
     }
     let orientations: [UIImage.Orientation] = [.up,.down,.left,.right,.upMirrored,.downMirrored,.leftMirrored,.rightMirrored]
+    func jpegHeader(_ data: Data) -> [String: Any] {
+        let b = Array(data)
+        var offset = 2
+        var frame: [Int] = []
+        var exif = false
+        var density: [Int] = []
+        while offset + 4 < b.count, b[offset] == 255 {
+            let marker = b[offset+1]
+            if marker == 218 || marker == 217 { break }
+            let length = Int(b[offset+2])*256+Int(b[offset+3])
+            guard length >= 2, offset+2+length <= b.count else { break }
+            let payload = Array(b[(offset+4)..<(offset+2+length)])
+            if marker == 224, payload.count >= 12, Array(payload.prefix(5)) == [74,70,73,70,0] {
+                density = Array(payload[7..<12]).map(Int.init)
+            }
+            if marker == 225, Array(payload.prefix(6)) == [69,120,105,102,0,0] { exif = true }
+            if [192,193,194].contains(marker), payload.count >= 6 {
+                frame = payload.map(Int.init)
+            }
+            offset += 2+length
+        }
+        return ["frame": frame, "exif": exif, "density": density]
+    }
     for orientation in orientations {
      let image = UIImage(cgImage: bitmap(40,24,true), scale: 2, orientation: orientation)
      if let data = image.jpegData(compressionQuality: 1), let copy = UIImage(data: data) {
-      r.record("row_\(orientation.rawValue)", row(copy))
+      r.record("header_\(orientation.rawValue)", jpegHeader(data))
+          r.record("row_\(orientation.rawValue)", row(copy))
       r.record("samples_\(orientation.rawValue)", quadrants(copy), as: .sample)
      } else { r.record("nil_\(orientation.rawValue)", true) }
     }

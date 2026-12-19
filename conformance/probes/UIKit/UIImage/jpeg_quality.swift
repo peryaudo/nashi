@@ -43,16 +43,40 @@ func probe_UIKit_UIImage_jpeg_quality(_ r: Recorder) {
     }
     func quadrants(_ image: UIImage) -> [[Double]] {
         let w = Int(image.size.width * image.scale), h = Int(image.size.height * image.scale)
+        guard w >= 8, h >= 8, w <= 128, h <= 128 else { return [] }
         let drawn = canvas(CGFloat(w+8), CGFloat(h+8)) { _ in
             image.draw(in: CGRect(x: 0, y: 0, width: w, height: h))
         }
         return pixels(drawn, [(w/4,h/4),(3*w/4,h/4),(w/4,3*h/4),(3*w/4,3*h/4),(w+4,h/2),(w/2,h+4)])
+    }
+    func jpegHeader(_ data: Data) -> [String: Any] {
+        let b = Array(data)
+        var offset = 2
+        var frame: [Int] = []
+        var exif = false
+        var density: [Int] = []
+        while offset + 4 < b.count, b[offset] == 255 {
+            let marker = b[offset+1]
+            if marker == 218 || marker == 217 { break }
+            let length = Int(b[offset+2])*256+Int(b[offset+3])
+            guard length >= 2, offset+2+length <= b.count else { break }
+            let payload = Array(b[(offset+4)..<(offset+2+length)])
+            if marker == 224, payload.count >= 12, Array(payload.prefix(5)) == [74,70,73,70,0] {
+                density = Array(payload[7..<12]).map(Int.init)
+            }
+            if marker == 225, Array(payload.prefix(6)) == [69,120,105,102,0,0] { exif = true }
+            if [192,193,194].contains(marker), payload.count >= 6 {
+                frame = payload.map(Int.init)
+            }
+            offset += 2+length
+        }
+        return ["frame": frame, "exif": exif, "density": density]
     }
     let image = UIImage(cgImage: bitmap(40,24,true))
     let low = image.jpegData(compressionQuality: 0), high = image.jpegData(compressionQuality: 1)
     for quality: CGFloat in [0,0.5,1,-1,2,.nan] {
      let data = image.jpegData(compressionQuality: quality)
      r.record("q_\(quality)", [data?.count ?? -1, data == low ? 1 : 0, data == high ? 1 : 0])
-     if let data, let copy = UIImage(data: data) { r.record("samples_\(quality)", quadrants(copy), as: .sample) }
+     if let data, let copy = UIImage(data: data) { r.record("header_\(quality)", jpegHeader(data)); r.record("samples_\(quality)", quadrants(copy), as: .sample) }
     }
 }
