@@ -219,7 +219,7 @@ Components
   oracle probably reports their qualified names under `__C`; U3 decides. If it does, the probes
   that record those names stay unchanged and failing and are named in `docs/known-gaps.md`, as
   ADR-0248 decided for the geometry types.
-- All declarations are implemented on the target. The target judge printed 285/287 public probes passing, with the two reflected-name probes failing for the importer-module difference.
+- All declarations are implemented on the target. The target judge printed 286/288 public probes passing, with the two reflected-name probes failing for the importer-module difference.
 
 ## Probe coverage
 
@@ -359,11 +359,12 @@ computes shear before flipping the scale signs and shifting the rotation.
   second product followed by a fused first product, as in prepended matrix
   multiplication. The translation remains (7, -11).
 
-## U9 first product rounding awaiting oracle observation
+## U9 first product rounding
 
 - `translated_first_product_rounding` records the translation component bits
   of `translatedBy(x:y:)` with e = 1 + 2^-27, f = 1 + 2^-26,
   a = b = e, c = d = 0, tx = ty = -f and x = e, y = 0. The
-  cancellation probes establish the accumulation order. These inputs
-  distinguish fusing the first product with the stored translation
-  (2^-54 on both axes) from rounding that product separately (zero).
+  cancellation probes establish the accumulation order. The oracle records
+  bits 0x3c90000000000000 (2^-54) on both axes, confirming that the first
+  product is fused with the stored translation. Both products in
+  `translatedBy(x:y:)` are therefore fused into the running translation.
