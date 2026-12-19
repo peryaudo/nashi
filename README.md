@@ -13,8 +13,12 @@ Nashi is at the very beginning. Nothing in the list of planned frameworks is usa
 
 | Module | Probes | Passing | Rate |
 |---|---|---|---|
-| Combine | 7183 | 7180 | 100.0% |
-| Foundation | 29356 | 28843 | 98.3% |
+| Combine | 7340 | 7337 | 100.0% |
+| CoreGraphics | 4532 | 1382 | 30.5% |
+| Foundation | 29975 | 29786 | 99.4% |
+| ImageIO | 1093 | 0 | 0.0% |
+| QuartzCore | 684 | 485 | 70.9% |
+| UIKit | 2351 | 1221 | 51.9% |
 <!-- status:end -->
 
 Known limitations: [docs/known-gaps.md](docs/known-gaps.md).
