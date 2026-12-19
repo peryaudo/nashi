@@ -355,7 +355,11 @@
         {
           "name": "gifu",
           "url": "https://github.com/kaishin/Gifu.git",
-          "commit": "f19726eaf0dfa4dbce4d3f80293c9d38c2acba53"
+          "commit": "f19726eaf0dfa4dbce4d3f80293c9d38c2acba53",
+          "defect": {
+            "file": ".gitmodules",
+            "cause": ".gitmodules gives no URL for the submodule GifuDocs; it cannot be obtained"
+          }
         },
         {
           "name": "keychain-swift",
@@ -661,7 +665,11 @@
       "name": "raivo-otp-ios-application",
       "repository": "raivo-otp/ios-application",
       "status": "pinned",
-      "commit": "8ea4901b49996b9237d8e937aa2fa14890f2d43d"
+      "commit": "8ea4901b49996b9237d8e937aa2fa14890f2d43d",
+      "packageDefect": {
+        "file": "Raivo.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved",
+        "cause": "unresolved merge conflict"
+      }
     },
     {
       "index": 13,

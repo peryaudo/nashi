@@ -27,6 +27,10 @@ on github.com), and `status`, and by status:
   was first cloned. The tool never changes it afterwards. Optional `packages` is a list of
   objects with `name` (checkout directory), `url` (HTTPS repository), and `commit` (40 digits).
   An absent list means no package pins have been recorded yet. Package pins are immutable.
+  Optional `packageDefect` records a conflicted pinned package declaration, and a package pin
+  may have `defect` for an invalid submodule declaration. Both are objects with `file` (path
+  relative to the respective checkout) and `cause` (one line). These record immutable upstream
+  metadata defects, reported as not acquired on every run, without failing other acquisitions.
 - `removed`: `reason`, one line; and `commit` if the app had been pinned. The app counts in the
   denominator of 20 and is cloned no more. docs/known-gaps.md must name its repository.
 - `unpinned`: not cloned yet. Only a run that was interrupted or failed leaves this; --check
@@ -40,7 +44,8 @@ precedence over an unlocked URL, whose default branch HEAD is pinned on first ac
 Local path dependencies remain in the app tree. When two repositories or revisions share a
 checkout name (the lowercase repository basename without .git), each directory receives a
 16-hex-digit SHA-256 suffix derived from the canonical URL and resolved revision, if any.
-An http://github.com URL is acquired over HTTPS. Invalid lock files fail with a diagnostic.
+An http://github.com URL is acquired over HTTPS. Lock files with unresolved merge conflicts
+are recorded as defects. Other invalid lock files fail with a diagnostic.
 Package pins are saved before fetching their repositories, so retries use the same commits.
 Each package checkout follows the cloning and submodule rules below.
 --check reports the package pins even when their app is absent, and checks the package clones
@@ -198,6 +203,18 @@ class Failed(Exception):
     """One app, or one check, failed: a verdict."""
 
 
+class MetadataDefect(Failed):
+    def __init__(self, file, cause, message):
+        super().__init__(message)
+        self.record = {"file": file, "cause": cause}
+
+
+def valid_defect(value):
+    return (isinstance(value, dict) and set(value) == {"file", "cause"}
+            and valid_reason(value["file"]) and valid_reason(value["cause"])
+            and all(part not in ("", ".", "..") for part in value["file"].split("/")))
+
+
 class ToolError(Exception):
     """The tool could not do its work: no verdict."""
 
@@ -328,10 +345,10 @@ class Apps:
             optional = set()
             if status == "pinned":
                 required.add("commit")
-                optional.add("packages")
+                optional.update(("packages", "packageDefect"))
             if status == "removed":
                 required.add("reason")
-                optional.update(("commit", "packages"))
+                optional.update(("commit", "packages", "packageDefect"))
             keys = set(entry)
             if not required <= keys or not keys <= required | optional:
                 raise bad("%s (%s) must have the keys %s%s" % (
@@ -341,13 +358,16 @@ class Apps:
                 raise bad("%s (%s) has a commit that is not 40 lower-case hexadecimal digits" % (where, name))
             if status == "removed" and not valid_reason(entry["reason"]):
                 raise bad("%s (%s) needs a reason of one line, at most %d characters" % (where, name, MAX_REASON))
+            if "packageDefect" in entry and not valid_defect(entry["packageDefect"]):
+                raise bad("%s has an invalid package defect" % name)
             if "packages" in entry:
                 pins = entry["packages"]
                 if not isinstance(pins, list):
                     raise bad("%s packages must be a list" % name)
                 seen = set()
                 for pin in pins:
-                    if (not isinstance(pin, dict) or set(pin) != {"name", "url", "commit"}
+                    if (not isinstance(pin, dict) or set(pin) not in ({"name", "url", "commit"}, {"name", "url", "commit", "defect"})
+                            or "defect" in pin and not valid_defect(pin["defect"])
                             or not isinstance(pin["url"], str) or not self.url_allowed(pin["url"])
                             or not isinstance(pin["commit"], str) or not COMMIT.fullmatch(pin["commit"])
                             or pin["name"] not in (package_name(pin["url"]), package_directory(pin["url"], pin["commit"]),
@@ -360,7 +380,7 @@ class Apps:
         self.validated({"schema": SCHEMA, "apps": entries})
         ordered = []
         for entry in entries:
-            ordered.append({k: entry[k] for k in ("index", "name", "repository", "status", "commit", "reason", "packages")
+            ordered.append({k: entry[k] for k in ("index", "name", "repository", "status", "commit", "reason", "packages", "packageDefect")
                             if k in entry})
         data = (json.dumps({"schema": SCHEMA, "apps": ordered}, indent=2, ensure_ascii=False) + "\n").encode("utf-8")
         directory = os.path.join(self.root, "apps")
@@ -538,13 +558,13 @@ class Apps:
                 raise Failed("%s/%s is not a directory (%s); move %s away and run again"
                              % (shown, "/".join(parts[:i + 1]), kind, seen_top))
 
-    def submodules(self, source, shown, url, fetch, seen):  # seen[0] is the clone, the rest its submodules
+    def submodules(self, source, shown, url, fetch, seen, validate_metadata=False):
         """Failed unless every submodule below `source`, at any depth, is at the commit its enclosing
         tree records; with `fetch`, the ones that are missing are fetched first. The number fetched."""
         links, declares = self.gitlinks(source, shown)
         if not links:
             return 0
-        declared = self.declared_urls(source, shown) if fetch and declares else {}
+        declared = self.declared_urls(source, shown) if (fetch or validate_metadata) and declares else {}
         fetched = 0
         for path, commit in links:
             inner, inner_shown = os.path.join(source, *path.split("/")), "%s/%s" % (shown, path)
@@ -552,11 +572,13 @@ class Apps:
             if len(seen) > MAX_SUBMODULES + 1:
                 raise Failed("%s has more than %d submodules" % (seen[0], MAX_SUBMODULES))
             inner_url = None
-            if fetch:
+            if fetch or validate_metadata:
                 urls = declared.get(path, [])
                 if len(urls) != 1:
-                    raise Failed("%s: .gitmodules gives %s for the submodule %s; it cannot be obtained"
-                                 % (shown, "%d URLs" % len(urls) if urls else "no URL", path))
+                    cause = ".gitmodules gives %s for the submodule %s; it cannot be obtained" % (
+                        "%d URLs" % len(urls) if urls else "no URL", path)
+                    file = os.path.relpath(shown + "/.gitmodules", seen[0])
+                    raise MetadataDefect(file, cause, "%s: %s" % (shown, cause))
                 inner_url = resolved(urls[0], url)
                 if not self.url_allowed(inner_url):
                     raise Failed("%s: the submodule %s has the URL %s, which is not an https:// URL; "
@@ -573,7 +595,7 @@ class Apps:
                 self.fetch_into(inner, inner_shown, "the submodule %s (%s)" % (inner_shown, inner_url[:200]),
                                 inner_url, commit)
                 fetched += 1
-            fetched += self.submodules(inner, inner_shown, inner_url, fetch, seen)
+            fetched += self.submodules(inner, inner_shown, inner_url, fetch, seen, validate_metadata)
         return fetched
 
     def complete(self, entry, fetch):
@@ -616,6 +638,9 @@ class Apps:
             if status:
                 raise Failed("cannot read %s (%s)" % (path, last_line(err)))
             if filename == "Package.resolved":
+                if all(re.search(r"^" + marker, contents, re.MULTILINE) for marker in ("<<<<<<<", "=======", ">>>>>>>")):
+                    cause = "unresolved merge conflict"
+                    raise MetadataDefect(path, cause, "%s: %s" % (path, cause))
                 try:
                     document = json.loads(contents, object_pairs_hook=no_repeats, parse_constant=no_constant)
                     pins = document["object"]["pins"] if document["version"] == 1 else document["pins"]
@@ -672,7 +697,13 @@ class Apps:
         pins = entry.get("packages", [])
         app_present = self.state(name)[0] == "at"
         if app_present:
-            requirements = self.package_requirements(entry)
+            try:
+                requirements = self.package_requirements(entry)
+            except MetadataDefect as defect:
+                self.record_defect(entry, "packageDefect", defect, entries)
+                return 0
+            if "packageDefect" in entry:
+                raise Failed("%s recorded package defect is absent from its pinned tree" % name)
             recorded = {pin["name"]: pin for pin in pins}
             for package, (url, revision) in sorted(requirements.items()):
                 if package in recorded:
@@ -694,11 +725,21 @@ class Apps:
         for pin in pins:
             try:
                 fetched += self.package_checkout(directory, shown, pin, entries is not None, verify, app_present)
+            except MetadataDefect as defect:
+                self.record_defect(pin, "defect", defect, entries)
             except Failed as failure:
                 errors.append(str(failure))
         if errors:
             raise Failed("; ".join(errors))
         return fetched
+
+    def record_defect(self, owner, key, defect, entries):
+        if owner.get(key) == defect.record:
+            return
+        if key in owner or entries is None:
+            raise Failed("%s; recorded metadata defect missing or differs; run tools/clone-apps" % defect)
+        owner[key] = defect.record
+        self.write_pins(entries)
 
     def package_checkout(self, directory, shown, pin, fetch, verify, app_present):
         fetched = 0
@@ -714,11 +755,15 @@ class Apps:
         elif fetch:
             self.fetch_into(path, label, label, pin["url"], pin["commit"])
             fetched += 1
+        elif state == "absent" and "defect" in pin:
+            return 0
         elif verify or kind != "absent" or app_present:
             raise Failed("%s is missing or unfinished; run tools/clone-apps" % label)
         else:
             return 0
-        fetched += self.submodules(path, label, pin["url"], fetch, [label])
+        fetched += self.submodules(path, label, pin["url"], fetch, [label], validate_metadata=True)
+        if "defect" in pin:
+            raise Failed("%s recorded package defect is absent from its pinned tree" % label)
         if fetch or verify:
             status, out, err = self.git_at(path, "status", "--porcelain", "--untracked-files=no")
             if status or out.strip():
@@ -773,11 +818,26 @@ class Apps:
                 say(err, "FAILED %s: %s" % (entry["name"], failure))
                 continue
             say(out, "%s %s %s" % (word, entry["name"], entry.get("commit", "-")))
+        self.report_defects(entries, out)
         if failures:
             say(err, "%d of %d apps failed" % (failures, len(names) if names else len(entries)))
             return 1
         say(out, "OK " + self.counts(entries))
         return 0
+
+    @staticmethod
+    def report_defects(entries, out):
+        for entry in entries:
+            if entry["status"] != "pinned":
+                continue
+            if "packageDefect" in entry:
+                defect = entry["packageDefect"]
+                say(out, "not acquired %s: src/%s: %s" % (entry["name"], defect["file"], defect["cause"]))
+            for pin in entry.get("packages", []):
+                if "defect" in pin:
+                    defect = pin["defect"]
+                    say(out, "not acquired %s: packages/%s/%s: %s" % (
+                        entry["name"], pin["name"], defect["file"], defect["cause"]))
 
     @staticmethod
     def counts(entries):
@@ -860,6 +920,7 @@ class Apps:
                 present += 1
             except Failed as failure:
                 errors.append(str(failure))
+        self.report_defects(entries, out)
         if errors:
             for error in errors:
                 say(err, error)
@@ -1190,6 +1251,43 @@ class SelfTest(unittest.TestCase):
         before = self.pins_bytes()
         self.clone_all()
         self.assertEqual(self.pins_bytes(), before)
+
+    def test_pinned_package_metadata_defects_are_reported_without_stopping_other_apps(self):
+        self.remote_commit("one/alpha", "Package.resolved", "{\n<<<<<<< HEAD\n[]\n=======\n{}\n>>>>>>> branch\n}\n")
+        child = self.remote_commit("lib/child", "Child.swift", "// child\n")
+        self.remote_commit("lib/broken", "Broken.swift", "// broken\n")
+        broken = self.remote_submodule("lib/broken", "Child", child, None)
+        good = self.remote_commit("lib/good", "Good.swift", "// good\n")
+        self.remote_commit("two/ios", "project.pbxproj", 'repositoryURL = "%s";\nrepositoryURL = "%s";\n' % (
+            self.url_of("lib/broken"), self.url_of("lib/good")))
+        expected = [
+            "clone-apps: not acquired alpha: src/Package.resolved: unresolved merge conflict",
+            "clone-apps: not acquired ios: packages/broken/.gitmodules: .gitmodules gives no URL for the submodule Child; it cannot be obtained",
+        ]
+        out = self.clone_all()
+        self.assertEqual([line for line in out if "not acquired" in line], expected)
+        entries = self.pins()["apps"]
+        self.assertEqual(entries[0]["packageDefect"], {"file": "Package.resolved", "cause": "unresolved merge conflict"})
+        self.assertEqual(entries[1]["packages"], [
+            {"name": "broken", "commit": broken, "url": self.url_of("lib/broken"),
+             "defect": {"file": ".gitmodules", "cause": ".gitmodules gives no URL for the submodule Child; it cannot be obtained"}},
+            {"name": "good", "commit": good, "url": self.url_of("lib/good")},
+        ])
+        self.assertEqual(self.head("gamma"), self.remotes["three/gamma"])
+        self.assertEqual(self.raw_git(os.path.join(self.root, "apps/ios/packages/good"), "rev-parse", "HEAD"), good)
+        before = self.pins_bytes()
+        with unittest.mock.patch.object(self.apps, "fetch_into", side_effect=AssertionError("network")), \
+                unittest.mock.patch.object(self.apps, "remote_url_head", side_effect=AssertionError("network")):
+            for method, argument in (("clone", []), ("clone", ["gamma"]), ("check", False), ("check", True)):
+                status, out, err = self.call(method, argument)
+                self.assertEqual((status, err), (0, []))
+                self.assertEqual([line for line in out if "not acquired" in line], expected)
+        self.assertEqual(self.pins_bytes(), before)
+        os.rename(os.path.join(self.root, "apps"), os.path.join(self.top, "apps-away"))
+        self.write(PINS, before.decode())
+        status, out, err = self.call("check", False)
+        self.assertEqual((status, err), (0, []))
+        self.assertEqual([line for line in out if "not acquired" in line], expected)
 
     def test_package_checkout_must_be_a_directory_at_its_pin(self):
         revision = self.remote_commit("lib/types", "Types.swift", "// pinned\n")
@@ -1666,7 +1764,7 @@ class SelfTest(unittest.TestCase):
             return changed(lambda d: change(d["apps"][1]))
 
         top = "apps/PINS.json: the document must be an object with exactly the keys schema and apps"
-        keys = "apps/PINS.json: entry 2 (ios) must have the keys commit, index, name, repository, status and may have packages"
+        keys = "apps/PINS.json: entry 2 (ios) must have the keys commit, index, name, repository, status and may have packageDefect, packages"
         commit = "apps/PINS.json: entry 2 (ios) has a commit that is not 40 lower-case hexadecimal digits"
         order = "apps/PINS.json: entry 2 must be ios (two/ios), in the order of PROMPT.md §9.2"
         status = "apps/PINS.json: entry 2 (ios) has no status of pinned, removed, or unpinned"
@@ -1706,7 +1804,11 @@ class SelfTest(unittest.TestCase):
             (entry(lambda e: e.update(commit=7)), commit),
             (entry(lambda e: e.update(status="removed")),
              "apps/PINS.json: entry 2 (ios) must have the keys index, name, reason, repository, status "
-             "and may have commit, packages"),
+             "and may have commit, packageDefect, packages"),
+            (entry(lambda e: e.update(packageDefect={"file": "../Package.resolved", "cause": "conflict"})),
+             "apps/PINS.json: ios has an invalid package defect"),
+            (entry(lambda e: e.update(packageDefect={"file": "Package.resolved", "cause": "two\nlines"})),
+             "apps/PINS.json: ios has an invalid package defect"),
             (entry(lambda e: e.update(removed, reason="")), reason),
             (entry(lambda e: e.update(removed, reason="two\nlines")), reason),
             (entry(lambda e: e.update(removed, reason=" padded")), reason),
