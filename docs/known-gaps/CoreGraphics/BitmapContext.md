@@ -22,9 +22,11 @@ path filling, ellipse drawing, and clipping, including clip state):
 
 Unsupported creation inputs trap pending implementation and oracle coverage:
 color spaces beyond DeviceRGB, sRGB and DeviceGray, component widths other
-than 8 (except the observed 5-bit rejection), and raw alpha and order flags
-outside the observed domains. The recorded unsupported format pairs and zero
-caller stride return nil.
+than 8, and raw alpha and order flags outside the observed domains. The
+five-bit DeviceRGB, premultipliedLast, default-order combination returns nil
+(`create_five_bits`); other five-bit formats, including the documented
+RGB noneSkipFirst layout, trap. The recorded unsupported 8-bit format pairs
+and zero caller stride return nil.
 
 Blend modes other than normal and copy trap at `setBlendMode(_:)`. These modes
 await their own implementation and observations.

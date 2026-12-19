@@ -34,7 +34,9 @@ public final class CGContext: Hashable {
                  bitmapInfo: UInt32) {
         let alpha = CGImageAlphaInfo(rawValue: bitmapInfo & 31)!
         let order = bitmapInfo & ~UInt32(31)
-        guard width > 0, height > 0, bitsPerComponent != 5, alpha != .last else { return nil }
+        guard width > 0, height > 0 else { return nil }
+        if bitsPerComponent == 5, space == CGColorSpaceCreateDeviceRGB(),
+           alpha == .premultipliedLast, order == 0 { return nil }
         let rgb = space == CGColorSpaceCreateDeviceRGB() || space.name == CGColorSpace.sRGB
         let gray = space == CGColorSpaceCreateDeviceGray()
         guard bitsPerComponent == 8, rgb || gray, alpha.rawValue <= 7,

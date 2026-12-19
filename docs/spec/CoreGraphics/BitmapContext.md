@@ -504,5 +504,7 @@ for the 8-bit requests in the tested domains:
 
 The supported bitmap spaces are DeviceRGB, sRGB and DeviceGray. Other component
 widths and raw order/alpha inputs outside the observed domain trap pending
-implementation, except for the previously observed five-bit rejection.
+implementation, except for the five-bit DeviceRGB, premultipliedLast,
+default-order rejection recorded by `create_five_bits`. Other five-bit formats
+trap, including the RGB noneSkipFirst layout documented in [Qctx].
 Blend modes other than normal and copy are outside the implemented scope.
