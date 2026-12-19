@@ -1,0 +1,13 @@
+{
+  "probe": "QuartzCore/CATransform3D/compile_CATransform3D_m42",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fabe6bb457da00f96accd71224cb6ec071c367b14c23673a70562d13479e731e"
+}

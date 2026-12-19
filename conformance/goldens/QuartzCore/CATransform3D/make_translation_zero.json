@@ -1,0 +1,13 @@
+{
+  "probe": "QuartzCore/CATransform3D/make_translation_zero",
+  "records": [
+    {
+      "key": "matrix",
+      "kind": "value",
+      "value": [1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2781deed40b1e0829e7b546064bc5eb48ea0e54fb9d5030dd8b4c0db7575c198"
+}

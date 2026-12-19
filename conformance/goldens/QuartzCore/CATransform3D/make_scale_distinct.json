@@ -1,0 +1,13 @@
+{
+  "probe": "QuartzCore/CATransform3D/make_scale_distinct",
+  "records": [
+    {
+      "key": "matrix",
+      "kind": "value",
+      "value": [3.0, 0.0, 0.0, 0.0, 0.0, -5.0, 0.0, 0.0, 0.0, 0.0, 7.0, 0.0, 0.0, 0.0, 0.0, 1.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "961da29d0e1cb21f116529cc5a9170cf5cb5d70bb0a7b2e13c6d76f893ad6df7"
+}

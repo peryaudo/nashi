@@ -1,0 +1,18 @@
+{
+  "probe": "QuartzCore/CATransform3D/translate_signed_zero",
+  "records": [
+    {
+      "key": "matrix",
+      "kind": "value",
+      "value": [1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0]
+    },
+    {
+      "key": "bits",
+      "kind": "value",
+      "value": ["3ff0000000000000", "0", "0", "0", "0", "3ff0000000000000", "0", "0", "0", "0", "3ff0000000000000", "0", "0", "0", "0", "3ff0000000000000"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e2f2cf6d9087f58c316a2c123058b12982f1a857c9768c7529a8621c43e4bb28"
+}

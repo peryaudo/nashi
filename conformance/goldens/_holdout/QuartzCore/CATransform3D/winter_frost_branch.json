@@ -1,0 +1,13 @@
+{
+  "probe": "QuartzCore/CATransform3D/winter_frost_branch",
+  "records": [
+    {
+      "key": "matrix",
+      "kind": "value",
+      "value": [-4.0, 0.0, 0.0, 0.0, 0.0, 0.25, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "77e4d43d0184a070a2d035a27832e1017f299f2db5bfbd663b6d8685957c3a79"
+}

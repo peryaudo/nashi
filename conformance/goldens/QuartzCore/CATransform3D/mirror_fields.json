@@ -1,0 +1,28 @@
+{
+  "probe": "QuartzCore/CATransform3D/mirror_fields",
+  "records": [
+    {
+      "key": "labels",
+      "kind": "value",
+      "value": ["m11", "m12", "m13", "m14", "m21", "m22", "m23", "m24", "m31", "m32", "m33", "m34", "m41", "m42", "m43", "m44"]
+    },
+    {
+      "key": "style",
+      "kind": "value",
+      "value": "Optional(Swift.Mirror.DisplayStyle.struct)"
+    },
+    {
+      "key": "childTypes",
+      "kind": "value",
+      "value": ["CGFloat", "CGFloat", "CGFloat", "CGFloat", "CGFloat", "CGFloat", "CGFloat", "CGFloat", "CGFloat", "CGFloat", "CGFloat", "CGFloat", "CGFloat", "CGFloat", "CGFloat", "CGFloat"]
+    },
+    {
+      "key": "isCGFloat",
+      "kind": "value",
+      "value": [true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4b66be6862f8dc97bda64b864940c5dcde0af158d1882dd76ff020c2da01eb46"
+}

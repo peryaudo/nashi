@@ -1,0 +1,18 @@
+{
+  "probe": "QuartzCore/CATransform3D/affine_composition",
+  "records": [
+    {
+      "key": "affine",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "depth",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b03fa967d574e5920ab7e76d2d2b4a452fac15206f58514f4abf9cd79efcfeb7"
+}

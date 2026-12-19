@@ -1,0 +1,13 @@
+{
+  "probe": "QuartzCore/CATransform3D/amber_hill_road",
+  "records": [
+    {
+      "key": "matrix",
+      "kind": "value",
+      "value": [-3.0, 2.0, 0.0, 0.0, 9.0, 4.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 17.0, -6.0, 0.0, 1.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ec6c404b99aeec0393441ede0cee5c379eb44ac9274d7c5e3081eca1215b0ab9"
+}

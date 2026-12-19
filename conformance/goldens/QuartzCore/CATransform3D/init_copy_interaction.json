@@ -1,0 +1,13 @@
+{
+  "probe": "QuartzCore/CATransform3D/init_copy_interaction",
+  "records": [
+    {
+      "key": "matrix",
+      "kind": "value",
+      "value": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c416ea0daeae91b14fcb9337002c462408cc6fccd79a9715ef3301a442109de4"
+}

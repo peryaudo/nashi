@@ -1,0 +1,13 @@
+{
+  "probe": "QuartzCore/CATransform3D/violet_harvest_lane",
+  "records": [
+    {
+      "key": "matrix",
+      "kind": "value",
+      "value": [-2.630352, -2.85206, -3.073767, -3.295475, 11.785818, 10.205947, 8.626076, 7.046206, 8.841704, 8.167276, 7.492847, 6.818419, 16.0, 15.0, 14.0, 13.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "812a1db5adbc987cb30ca0b533ed3bcdb34f4612150bb9081daf56652d00de45"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "QuartzCore/CATransform3D/compile_CATransform3DIsIdentity",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "42abb288f72c80610fdc8b3fe5a884e03ab2323fbc7f2f4a01637a8f74e1e2e4"
+}

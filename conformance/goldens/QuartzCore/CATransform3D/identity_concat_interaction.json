@@ -1,0 +1,13 @@
+{
+  "probe": "QuartzCore/CATransform3D/identity_concat_interaction",
+  "records": [
+    {
+      "key": "matrix",
+      "kind": "value",
+      "value": [21.0, 2.0, 3.0, 4.0, 5.0, 26.0, 7.0, 8.0, 9.0, 10.0, 31.0, 12.0, 13.0, 14.0, 15.0, 36.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "72ec00b1fcf0892496fd520b51771d4f8e23d207fa29c7327841cf4b516ac1e1"
+}

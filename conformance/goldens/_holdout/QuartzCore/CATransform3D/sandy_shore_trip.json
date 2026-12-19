@@ -1,0 +1,13 @@
+{
+  "probe": "QuartzCore/CATransform3D/sandy_shore_trip",
+  "records": [
+    {
+      "key": "matrix",
+      "kind": "value",
+      "value": [130.0, 120.0, 110.0, 100.0, 322.0, 328.0, 334.0, 340.0, 514.0, 536.0, 558.0, 580.0, 706.0, 744.0, 782.0, 820.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "98e26479d72e5ffe6258d12058524a40bd17e44f89db79cc74ffd5fa72f61022"
+}

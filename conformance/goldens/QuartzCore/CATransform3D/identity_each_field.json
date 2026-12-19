@@ -1,0 +1,88 @@
+{
+  "probe": "QuartzCore/CATransform3D/identity_each_field",
+  "records": [
+    {
+      "key": "field_0",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "field_1",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "field_2",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "field_3",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "field_4",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "field_5",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "field_6",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "field_7",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "field_8",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "field_9",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "field_10",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "field_11",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "field_12",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "field_13",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "field_14",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "field_15",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "588be9fd701a1346f58f2ece999836b35877120d5a9dd001a38f7f5a3ab1bbd3"
+}

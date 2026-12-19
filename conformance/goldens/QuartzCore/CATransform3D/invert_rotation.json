@@ -1,0 +1,18 @@
+{
+  "probe": "QuartzCore/CATransform3D/invert_rotation",
+  "records": [
+    {
+      "key": "matrix",
+      "kind": "value",
+      "value": [0.573138, -0.609007, 0.548292, 0.0, 0.740349, 0.671645, -0.027879, 0.0, -0.351279, 0.421906, 0.835822, 0.0, 0.0, 0.0, 0.0, 1.0]
+    },
+    {
+      "key": "bits",
+      "kind": "value",
+      "value": ["3fe257253328185d", "bfe37cfb7f60dc33", "3fe18b9b43dde002", "8000000000000000", "3fe7b0f00d2d2378", "3fe57e1c9d814dd2", "bf9c8c6301fd4bd4", "0", "bfd67b58de56ea34", "3fdb008182e9805f", "3feabf0e4ec0a6e8", "8000000000000000", "8000000000000000", "0", "8000000000000000", "3feffffffffffffe"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4b46a45298ab901a5ca3923d310e6c33b64118ecfbcf0633fc52720f968dd09a"
+}

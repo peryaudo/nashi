@@ -1,0 +1,13 @@
+{
+  "probe": "QuartzCore/CATransform3D/orchard_rain_trail",
+  "records": [
+    {
+      "key": "matrix",
+      "kind": "value",
+      "value": [1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, -9.0, 0.0, 14.0, 1.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0c2de8ea7754f451365c68e437e7a311d96c4c1ea79be86aee644bde157d5a78"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "QuartzCore/CATransform3D/memberwise_special",
+  "records": [
+    {
+      "key": "matrix",
+      "kind": "value",
+      "value": [0.0, "NaN", "+Infinity", "-Infinity", 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
+    },
+    {
+      "key": "bits",
+      "kind": "value",
+      "value": ["8000000000000000", "nan", "7ff0000000000000", "fff0000000000000", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0", "0"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d43fdf6f4e8fc5d863664681a02d9c5125ad33122b534c4e68d53eafd51d4fcf"
+}

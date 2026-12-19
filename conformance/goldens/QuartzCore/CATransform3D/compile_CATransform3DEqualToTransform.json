@@ -1,0 +1,13 @@
+{
+  "probe": "QuartzCore/CATransform3D/compile_CATransform3DEqualToTransform",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e87e84af98aa0780ecbe45cc93c1f3eacb108b5c2a88e6eb93b8f55b32cfdb9f"
+}

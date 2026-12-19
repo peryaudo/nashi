@@ -1,0 +1,13 @@
+{
+  "probe": "QuartzCore/CATransform3D/granite_shelf_edge",
+  "records": [
+    {
+      "key": "result",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5e736b52c2682bd3fe59a4334444608867299c230f93666defa37f328b130dd5"
+}

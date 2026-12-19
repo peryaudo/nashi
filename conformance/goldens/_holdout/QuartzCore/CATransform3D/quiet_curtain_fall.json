@@ -1,0 +1,13 @@
+{
+  "probe": "QuartzCore/CATransform3D/quiet_curtain_fall",
+  "records": [
+    {
+      "key": "result",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c0cbd4c2c1d4035da1f2e1c9c6f4db3ac3dad42970ad26ea121ddfd718e1aef4"
+}

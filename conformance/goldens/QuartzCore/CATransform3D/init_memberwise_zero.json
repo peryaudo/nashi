@@ -1,0 +1,13 @@
+{
+  "probe": "QuartzCore/CATransform3D/init_memberwise_zero",
+  "records": [
+    {
+      "key": "matrix",
+      "kind": "value",
+      "value": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "47ba3efea13d6329df3e6e3b997c6221960694fb56ca4f1a8a46542df621489f"
+}

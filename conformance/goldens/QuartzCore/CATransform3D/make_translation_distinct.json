@@ -1,0 +1,13 @@
+{
+  "probe": "QuartzCore/CATransform3D/make_translation_distinct",
+  "records": [
+    {
+      "key": "matrix",
+      "kind": "value",
+      "value": [1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 3.0, -5.0, 7.0, 1.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "30d35f0a4c8ecc2407dc0b5eeb40375d40e0482b5bc2c9defdcb094f83e5d427"
+}

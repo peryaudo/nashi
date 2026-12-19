@@ -1,0 +1,13 @@
+{
+  "probe": "QuartzCore/CATransform3D/frosted_bead_glimmer",
+  "records": [
+    {
+      "key": "components",
+      "kind": "value",
+      "value": [4.0, -1.0, 7.0, 9.0, -8.0, 2.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5de95851afb0d5dc463cd26b867e52108711cf7d1ced5cb94b46f1338035d2c4"
+}

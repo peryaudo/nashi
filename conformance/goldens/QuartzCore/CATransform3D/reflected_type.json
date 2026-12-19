@@ -1,0 +1,13 @@
+{
+  "probe": "QuartzCore/CATransform3D/reflected_type",
+  "records": [
+    {
+      "key": "type",
+      "kind": "value",
+      "value": "__C.CATransform3D"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5c3cd6258c8ab83e76777da6188ca25ee8a1c077ecdc5add9d5323336d40b079"
+}

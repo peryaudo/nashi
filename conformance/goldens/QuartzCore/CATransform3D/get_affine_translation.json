@@ -1,0 +1,13 @@
+{
+  "probe": "QuartzCore/CATransform3D/get_affine_translation",
+  "records": [
+    {
+      "key": "components",
+      "kind": "value",
+      "value": [1.0, 0.0, 0.0, 1.0, -8.0, 9.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8ecdba22c0c8de2579cf9c25dcdb51aa94abe0bf27160cf39bb2438bc1782f8b"
+}

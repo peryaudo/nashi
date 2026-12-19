@@ -1,0 +1,13 @@
+{
+  "probe": "QuartzCore/CATransform3D/identity_special",
+  "records": [
+    {
+      "key": "results",
+      "kind": "value",
+      "value": [true, false, true, false]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cb420fc3e2b05fcb749beb960cd8766ff865881112d9cdf957f7426bd352dd5d"
+}

@@ -1,0 +1,28 @@
+{
+  "probe": "QuartzCore/CATransform3D/affine_special",
+  "records": [
+    {
+      "key": "negativeZero",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "freeNaN",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "fixedNaN",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "homogeneous",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d980849553e3094f16a1ed1ee873488ce3ce33d14e8908df1f93129b9c605514"
+}

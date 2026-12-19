@@ -1,0 +1,18 @@
+{
+  "probe": "QuartzCore/CATransform3D/rotation_affine_bits",
+  "records": [
+    {
+      "key": "matrix",
+      "kind": "value",
+      "value": ["3febb67ae8584cab", "3fdfffffffffffff", "0", "0", "bfdfffffffffffff", "3febb67ae8584cab", "0", "0", "0", "0", "3ff0000000000000", "0", "0", "0", "0", "3ff0000000000000"]
+    },
+    {
+      "key": "affine",
+      "kind": "value",
+      "value": ["3febb67ae8584cab", "3fdfffffffffffff", "bfdfffffffffffff", "3febb67ae8584cab", "0", "0"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "dca35674c10f26a5d6cade46cb6d1c210a7f269156f83c918c55944731045cee"
+}

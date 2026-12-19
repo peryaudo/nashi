@@ -1,0 +1,13 @@
+{
+  "probe": "QuartzCore/CATransform3D/make_affine_distinct",
+  "records": [
+    {
+      "key": "matrix",
+      "kind": "value",
+      "value": [2.0, 3.0, 0.0, 0.0, 5.0, 7.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 11.0, 13.0, 0.0, 1.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fc473c19df5a7048758663164decf8749be357a72723f1c2a8748f2a1f7cd4df"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "QuartzCore/CATransform3D/invert_dense",
+  "records": [
+    {
+      "key": "matrix",
+      "kind": "value",
+      "value": [0.0518, -0.0004, -0.0026, -0.0048, -0.0034, 0.0452, -0.0062, -0.0076, -0.0086, -0.0092, 0.0402, -0.0104, -0.0138, -0.0136, -0.0134, 0.0368]
+    },
+    {
+      "key": "bits",
+      "kind": "value",
+      "value": ["3faa858793dd97f7", "bf3a36e2eb1c432d", "bf654c985f06f695", "bf73a92a30553262", "bf6bda5119ce0760", "3fa72474538ef34e", "bf79652bd3c36114", "bf7f212d77318fc6", "bf819ce075f6fd22", "bf82d77318fc5049", "3fa495182a9930bf", "bf854c985f06f695", "bf8c432ca57a786d", "bf8bda5119ce0760", "bf8b71758e219653", "3fa2d77318fc5049"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d3b16ed466f7f5a5ed71e9e9898e12ee999ba7921bac26699544398109feda39"
+}

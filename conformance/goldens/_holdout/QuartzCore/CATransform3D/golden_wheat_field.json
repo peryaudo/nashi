@@ -1,0 +1,13 @@
+{
+  "probe": "QuartzCore/CATransform3D/golden_wheat_field",
+  "records": [
+    {
+      "key": "result",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7485028aa62841f27d534039de81287585f19a7961b4766d662cf42fec31ecb0"
+}

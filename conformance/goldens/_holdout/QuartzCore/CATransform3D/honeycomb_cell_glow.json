@@ -1,0 +1,18 @@
+{
+  "probe": "QuartzCore/CATransform3D/honeycomb_cell_glow",
+  "records": [
+    {
+      "key": "matrix",
+      "kind": "value",
+      "value": ["+Infinity", 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, "NaN", 0.0, 0.0, 0.0, 0.0, 1.0]
+    },
+    {
+      "key": "bits",
+      "kind": "value",
+      "value": ["7ff0000000000000", "0", "0", "0", "0", "8000000000000000", "0", "0", "0", "0", "nan", "0", "0", "0", "0", "3ff0000000000000"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b9d5ace929ec9ab0356871c74b64b2d48115d050a3256c125c0cecfa6c36b952"
+}

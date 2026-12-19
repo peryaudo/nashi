@@ -1,0 +1,13 @@
+{
+  "probe": "QuartzCore/CATransform3D/cedar_wooden_fence",
+  "records": [
+    {
+      "key": "matrix",
+      "kind": "value",
+      "value": [2.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, -8.0, 0.0, 0.0, 0.0, 0.0, 1.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9bec22f6d8a542c00130668e19c40309b0d35f7f6edcd21ff688350898c03573"
+}

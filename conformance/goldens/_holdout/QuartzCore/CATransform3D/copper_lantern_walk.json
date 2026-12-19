@@ -1,0 +1,13 @@
+{
+  "probe": "QuartzCore/CATransform3D/copper_lantern_walk",
+  "records": [
+    {
+      "key": "matrix",
+      "kind": "value",
+      "value": [0.820537, -0.55966, -0.116186, 0.0, 0.485399, 0.789596, -0.375401, 0.0, 0.301837, 0.251634, 0.919551, 0.0, 0.0, 0.0, 0.0, 1.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "dbc8ebd1aefc0f0315e5d3802ebf553b1f2b0922dfa0e6f17a5f49112b70eb3b"
+}

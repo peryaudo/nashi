@@ -1,0 +1,13 @@
+{
+  "probe": "QuartzCore/CATransform3D/summer_vine_walk",
+  "records": [
+    {
+      "key": "components",
+      "kind": "value",
+      "value": [4.0, -1.0, 7.0, 9.0, -8.0, 2.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fe5ca256b0ac479957aaaa29bd8bd05c2f0901bd46e2e9497eba7d985add9a76"
+}

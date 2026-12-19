@@ -1,0 +1,23 @@
+{
+  "probe": "QuartzCore/CATransform3D/memory_layout",
+  "records": [
+    {
+      "key": "size",
+      "kind": "value",
+      "value": 128
+    },
+    {
+      "key": "stride",
+      "kind": "value",
+      "value": 128
+    },
+    {
+      "key": "alignment",
+      "kind": "value",
+      "value": 8
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "73accb06893b905aa2dbf9e4b5dce8785d1ac504a72f16a7a67b88bd61ccccaf"
+}

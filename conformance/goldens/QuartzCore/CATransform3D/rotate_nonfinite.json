@@ -1,0 +1,13 @@
+{
+  "probe": "QuartzCore/CATransform3D/rotate_nonfinite",
+  "records": [
+    {
+      "key": "matrix",
+      "kind": "value",
+      "value": ["NaN", 22.95885, 7.511204, 8.892977, "NaN", 12.364918, 1.257703, 0.956535, "+Infinity", 10.0, 31.0, 12.0, "NaN", 14.0, 15.0, 36.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c6f8a9be1f7b011ba87da2c901a51a1b7becf4b5b844ce2ab62c5c6a7e5c00b2"
+}

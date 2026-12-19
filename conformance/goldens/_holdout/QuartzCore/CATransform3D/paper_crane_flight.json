@@ -1,0 +1,13 @@
+{
+  "probe": "QuartzCore/CATransform3D/paper_crane_flight",
+  "records": [
+    {
+      "key": "matrix",
+      "kind": "value",
+      "value": [1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "dedf8e627a93c838662d6bd1e1f4c756d56cf1a81db82f53852f08cddffc8814"
+}

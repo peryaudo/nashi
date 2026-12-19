@@ -1,0 +1,18 @@
+{
+  "probe": "QuartzCore/CATransform3D/seaside_postcard_walk",
+  "records": [
+    {
+      "key": "matrix",
+      "kind": "value",
+      "value": [1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, "-Infinity", "NaN", 1.0]
+    },
+    {
+      "key": "bits",
+      "kind": "value",
+      "value": ["3ff0000000000000", "0", "0", "0", "0", "3ff0000000000000", "0", "0", "0", "0", "3ff0000000000000", "0", "8000000000000000", "fff0000000000000", "nan", "3ff0000000000000"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c6e6b67f42584f7a5e9311429a1c2eaf80863af4a60131456f1d4135f97730ff"
+}

@@ -1,0 +1,58 @@
+{
+  "probe": "QuartzCore/CATransform3D/get_affine_nonaffine_fields",
+  "records": [
+    {
+      "key": "components_0",
+      "kind": "value",
+      "value": [2.0, 3.0, 5.0, 7.0, 11.0, 13.0]
+    },
+    {
+      "key": "components_1",
+      "kind": "value",
+      "value": [2.0, 3.0, 5.0, 7.0, 11.0, 13.0]
+    },
+    {
+      "key": "components_2",
+      "kind": "value",
+      "value": [2.0, 3.0, 5.0, 7.0, 11.0, 13.0]
+    },
+    {
+      "key": "components_3",
+      "kind": "value",
+      "value": [2.0, 3.0, 5.0, 7.0, 11.0, 13.0]
+    },
+    {
+      "key": "components_4",
+      "kind": "value",
+      "value": [2.0, 3.0, 5.0, 7.0, 11.0, 13.0]
+    },
+    {
+      "key": "components_5",
+      "kind": "value",
+      "value": [2.0, 3.0, 5.0, 7.0, 11.0, 13.0]
+    },
+    {
+      "key": "components_6",
+      "kind": "value",
+      "value": [2.0, 3.0, 5.0, 7.0, 11.0, 13.0]
+    },
+    {
+      "key": "components_7",
+      "kind": "value",
+      "value": [2.0, 3.0, 5.0, 7.0, 11.0, 13.0]
+    },
+    {
+      "key": "components_8",
+      "kind": "value",
+      "value": [2.0, 3.0, 5.0, 7.0, 11.0, 13.0]
+    },
+    {
+      "key": "components_9",
+      "kind": "value",
+      "value": [2.0, 3.0, 5.0, 7.0, 11.0, 13.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4fdf129bee079756d5d0d08498d6467497b27a8dac9b9458300364044ac50152"
+}

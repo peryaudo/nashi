@@ -1,0 +1,13 @@
+{
+  "probe": "QuartzCore/CATransform3D/make_scale_zero",
+  "records": [
+    {
+      "key": "matrix",
+      "kind": "value",
+      "value": [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 1.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "444805b4d3a62da4bd213d8cff14a5ea337e4e381501312219c4e46322418001"
+}

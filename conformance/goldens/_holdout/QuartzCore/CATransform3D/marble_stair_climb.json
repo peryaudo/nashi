@@ -1,0 +1,18 @@
+{
+  "probe": "QuartzCore/CATransform3D/marble_stair_climb",
+  "records": [
+    {
+      "key": "matrix",
+      "kind": "value",
+      "value": [0.325909, -0.005862, -0.063306, -0.076202, -0.080109, 0.129738, 0.001172, 0.01993, -0.010942, -0.026182, 0.117233, -0.007034, -0.067214, -0.017976, 0.005862, 0.099648]
+    },
+    {
+      "key": "bits",
+      "kind": "value",
+      "value": ["3fd4dbaf918e8e42", "bf780266a3dd2fb8", "bfb034d2150219d0", "bfb381f36523b6c6", "bfb4820d014cee18", "3fc09b42b9df6324", "3f53351ee97dbfc7", "3f946870d8159bc3", "bf8668a410680a68", "bf9acf7b25ea3105", "3fbe03004cd47ba7", "bf7ccfae5e3c9faa", "bfb134ebb12b5122", "bf92683d9fc32d1e", "3f780266a3dd2fb8", "3fb9828d0e1b02b4"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "39ab5c6285bcbeed8c78046ccd58703291105f1c7db9ae5ebe2a616de0b232da"
+}

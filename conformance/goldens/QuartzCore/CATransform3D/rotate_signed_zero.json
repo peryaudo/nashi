@@ -1,0 +1,18 @@
+{
+  "probe": "QuartzCore/CATransform3D/rotate_signed_zero",
+  "records": [
+    {
+      "key": "matrix",
+      "kind": "value",
+      "value": [0.540302, 0.841471, 0.0, 0.0, -0.841471, 0.540302, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0]
+    },
+    {
+      "key": "bits",
+      "kind": "value",
+      "value": ["3fe14a280fb5068c", "3feaed548f090cee", "0", "0", "bfeaed548f090cee", "3fe14a280fb5068c", "0", "0", "0", "0", "3ff0000000000000", "0", "0", "0", "0", "3ff0000000000000"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "aa1e438a71357188ed02f465b87ba4bf0af74df48db8f96cb9a1d4297f0ac88b"
+}

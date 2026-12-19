@@ -1,0 +1,18 @@
+{
+  "probe": "QuartzCore/CATransform3D/make_affine_identity",
+  "records": [
+    {
+      "key": "matrix",
+      "kind": "value",
+      "value": [1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0]
+    },
+    {
+      "key": "bits",
+      "kind": "value",
+      "value": ["3ff0000000000000", "0", "0", "0", "0", "3ff0000000000000", "0", "0", "0", "0", "3ff0000000000000", "0", "0", "0", "0", "3ff0000000000000"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "db764c0eb48beb2d14c9b5661c7dd0a0c829488d3b468978c2e0e540545fba9b"
+}

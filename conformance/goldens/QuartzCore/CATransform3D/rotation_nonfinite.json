@@ -1,0 +1,38 @@
+{
+  "probe": "QuartzCore/CATransform3D/rotation_nonfinite",
+  "records": [
+    {
+      "key": "matrix_0",
+      "kind": "value",
+      "value": ["NaN", "NaN", "NaN", 0.0, "NaN", 0.540302, "NaN", 0.0, "NaN", "NaN", 0.540302, 0.0, 0.0, 0.0, 0.0, 1.0]
+    },
+    {
+      "key": "matrix_1",
+      "kind": "value",
+      "value": ["NaN", "NaN", "NaN", 0.0, "NaN", "NaN", "NaN", 0.0, "NaN", "NaN", "NaN", 0.0, 0.0, 0.0, 0.0, 1.0]
+    },
+    {
+      "key": "matrix_2",
+      "kind": "value",
+      "value": [1.0, 0.0, 0.0, 0.0, 0.0, "NaN", "NaN", 0.0, 0.0, "NaN", "NaN", 0.0, 0.0, 0.0, 0.0, 1.0]
+    },
+    {
+      "key": "matrix_3",
+      "kind": "value",
+      "value": [1.0, 0.0, 0.0, 0.0, 0.0, "NaN", "NaN", 0.0, 0.0, "NaN", "NaN", 0.0, 0.0, 0.0, 0.0, 1.0]
+    },
+    {
+      "key": "matrix_4",
+      "kind": "value",
+      "value": [1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0]
+    },
+    {
+      "key": "matrix_5",
+      "kind": "value",
+      "value": [1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "36ff7b6bfe127906b4665bf466f395c7d9dcac6f82ac852518eb4b92999846d3"
+}

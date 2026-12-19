@@ -1,0 +1,18 @@
+{
+  "probe": "QuartzCore/CATransform3D/willow_creek_cross",
+  "records": [
+    {
+      "key": "matrix",
+      "kind": "value",
+      "value": [1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0]
+    },
+    {
+      "key": "bits",
+      "kind": "value",
+      "value": ["3ff0000000000000", "0", "0", "0", "0", "3ff0000000000000", "0", "0", "0", "0", "3ff0000000000000", "0", "0", "0", "0", "3ff0000000000000"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "220950f5d56b3c58399bc8bbf79b2218a44dc603e3cc0865609148bf3e4b241a"
+}

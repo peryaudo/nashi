@@ -1,0 +1,13 @@
+{
+  "probe": "QuartzCore/CATransform3D/equal_composition",
+  "records": [
+    {
+      "key": "results",
+      "kind": "value",
+      "value": [true, true, false]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8c7a314f36984a3ec2ef5bb94f2b1240c648e4f34303e67893034074a6bad9d4"
+}
