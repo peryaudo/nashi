@@ -1,0 +1,28 @@
+{
+  "probe": "CoreGraphics/CGAffineTransform/rectangle_single_nan_corner",
+  "records": [
+    {
+      "key": "rectangle",
+      "kind": "value",
+      "value": ["-Infinity", 0.0, "+Infinity", "+Infinity"]
+    },
+    {
+      "key": "null",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "infinite",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "empty",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3a2b75d54b19ba763bfbd9001dbd1bf9296a4617e543f614384bbd951e4af06a"
+}
