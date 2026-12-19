@@ -480,9 +480,10 @@ Each needs further oracle observation; the inputs named would settle it.
 - U15. The precise boundary threshold and its dependence on length and
   cell index: repeat the fractional-cell probes with finer offsets between
   +0.001 and +0.01 at several cells of each ramp.
-- U15. The spatial rounding phase and row dependence: record complete
-  interior strips on at least 16 consecutive bitmap rows, at identical
-  parameters under integer translations of both linear and radial geometry.
+- U15. The spatial rounding phase and row dependence: `quantization_rows_linear_*`
+  and `quantization_rows_radial_*` record complete interior strips on 16 consecutive
+  bitmap rows at identical parameters under integer translations of the geometry,
+  for lengths 24 and 48. Oracle observations for these probes are pending.
 - Pattern and indexed color spaces (D1: refused, but whether as `nil` is not told): their initializers
   have no entry yet. One call of each older initializer with each such space would settle it.
 - A color array that holds something other than a `CGColor`, and a locations or component array shorter than
@@ -501,4 +502,5 @@ The holdout draws ramps with alternate component values and samples for linear h
 vertical and diagonal axes, concentric radial circles, cylinders and cones with all four
 extension combinations. It also varies interior locations, repeated locations, out-of-range
 locations and alpha interpolation, clips, scaling, global alpha, copy blending, single-color
-creation, headroom, option bits and equality. The public probes observe the same behaviors.
+creation, headroom, option bits, equality and spatial rounding across consecutive
+bitmap rows. The public probes observe the same behaviors.
