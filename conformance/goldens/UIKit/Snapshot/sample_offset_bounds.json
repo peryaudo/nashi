@@ -1,0 +1,19 @@
+{
+  "probe": "UIKit/Snapshot/sample_offset_bounds",
+  "records": [
+    {
+      "key": "rgba",
+      "kind": "sample",
+      "value": [
+        [0.0, 1.0, 0.0, 1.0],
+        [0.4, 0.2, 0.101961, 0.501961],
+        [0.4, 0.2, 0.101961, 0.501961],
+        [0.4, 0.2, 0.101961, 0.501961],
+        [0.4, 0.2, 0.101961, 0.501961]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6192f4bbb48ce67cd348afa363f9c44f266a14a12003b2f785af24da286583de"
+}

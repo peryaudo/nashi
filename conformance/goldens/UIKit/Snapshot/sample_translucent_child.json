@@ -1,0 +1,19 @@
+{
+  "probe": "UIKit/Snapshot/sample_translucent_child",
+  "records": [
+    {
+      "key": "rgba",
+      "kind": "sample",
+      "value": [
+        [0.498039, 0.0, 0.501961, 1.0],
+        [1.0, 0.0, 0.0, 1.0],
+        [1.0, 0.0, 0.0, 1.0],
+        [0.498039, 0.0, 0.501961, 1.0],
+        [1.0, 0.0, 0.0, 1.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "75cda7dc9207a7b62619e0de69694abb9548478bb84cddf68b5ea292a8a0b215"
+}
