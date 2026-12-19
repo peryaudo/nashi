@@ -89,8 +89,9 @@ color and geometry. As in probe snapshots, the class list controls which class n
 including the window's class.
 
 The live judge uses `oracle-request --kind app-tree --checkout-daemon --app-source <file>`.
-This verification mode passes the same app-tree job object to the checkout's daemon on standard
-input, before it has been installed on main. The daemon takes the normal root `oracle.lock`
+When the daemon script differs from main's, this verification mode passes the same app-tree job
+object to the checkout's daemon on standard input, before it has been installed on main.
+When the script is identical, the judge uses the ordinary queue. The checkout daemon takes the normal root `oracle.lock`
 exclusively, waits for any running shared daemon to release it, handles just that app-tree job and
 returns its result on standard output. This single-job verification mode has no queue entry and
 never handles other jobs; ordinary requests use the root queue. The request waits up to its

@@ -40,6 +40,7 @@ of a job that names a holdout probe only says in `holdout_result` where the full
 """
 import argparse
 import fcntl
+import filecmp
 import json
 import math
 import os
@@ -223,12 +224,13 @@ def main():
     for d in (queue, results, state):
         os.makedirs(d, exist_ok=True)
     job_id = "%015d-%s" % (time.time_ns() // 1000000, uuid.uuid4().hex[:8])
-    if args.checkout_daemon:
+    checkout_daemon = os.path.join(worktree, "harness", "oracle-daemon")
+    if args.checkout_daemon and not filecmp.cmp(daemon, checkout_daemon, shallow=False):
         # The root daemon may predate this request kind during its own landing check.
         job = {"id": job_id, "kind": "app-tree", "probes": [], "worktree": worktree,
                "source": app_source(args.app_source)}
         command = ["bash", "-c", '. "$1" && exec "$2" --app-tree-check "$3"', "oracle-app-tree-check",
-                   os.path.join(worktree, "harness", "env.sh"), os.path.join(worktree, "harness", "oracle-daemon"),
+                   os.path.join(worktree, "harness", "env.sh"), checkout_daemon,
                    str(args.unreachable)]
         try:
             done = subprocess.run(command, cwd=worktree, input=json.dumps(job), text=True, capture_output=True,
