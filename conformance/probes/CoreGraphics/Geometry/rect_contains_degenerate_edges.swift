@@ -1,0 +1,20 @@
+// SPDX-License-Identifier: Apache-2.0
+import CoreGraphics
+import Foundation
+import ProbeKit
+
+func probe_CoreGraphics_Geometry_rect_contains_degenerate_edges(_ r: Recorder) {
+    let ordinary = CGRect(x: 2, y: 3, width: 8, height: 6)
+    let cases: [(CGRect, CGRect)] = [
+        (ordinary, CGRect(x: 4, y: 5, width: 0, height: 2)),
+        (.zero, .zero),
+        (ordinary, CGRect(x: 2, y: 4, width: 0, height: 2)),
+        (ordinary, CGRect(x: 10, y: 4, width: 0, height: 2)),
+        (ordinary, CGRect(x: 4, y: 3, width: 2, height: 0)),
+        (ordinary, CGRect(x: 4, y: 9, width: 2, height: 0)),
+        (ordinary, CGRect(x: 2, y: 3, width: 0, height: 0)),
+        (CGRect(x: 4, y: 4, width: 0, height: 3), CGRect(x: 4, y: 5, width: 0, height: 3))
+    ]
+    r.record("forward", cases.map { $0.0.contains($0.1) })
+    r.record("reverse", cases.map { $0.1.contains($0.0) })
+}

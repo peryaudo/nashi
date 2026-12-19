@@ -507,3 +507,18 @@ each point for `CoreGraphics/GeometryNonFinite`.
   that edge and false at the original origin. The rectangle results are true
   when the far edges equal the computed edge and false when they equal the
   original origin. Both predicates agree with the standardized far edges.
+
+### Finite degenerate rectangle pairs awaiting oracle
+
+- U16 and U18. Unspecified: whether intersection, intersection predicates and
+  rectangle containment treat empty receivers and arguments symmetrically, and
+  whether coincident empty rectangles or an empty rectangle on an ordinary
+  rectangle's edge intersect. The documentation [Secs] defines the predicate
+  in terms of a non-null intersection, while the earlier touching tests use
+  nonempty operands. `rect_intersects_degenerate_edges`,
+  `rect_intersection_degenerate_edges` and `rect_contains_degenerate_edges`
+  record each operation independently in both orders. The pairs, in order,
+  use an interior vertical segment, two zero rectangles, vertical segments
+  on the minimum and maximum x edges, horizontal segments on the minimum
+  and maximum y edges, a point at the minimum corner, and two overlapping
+  collinear vertical segments. The oracle answers are pending.
