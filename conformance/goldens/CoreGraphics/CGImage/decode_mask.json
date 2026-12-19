@@ -1,0 +1,18 @@
+{
+  "probe": "CoreGraphics/CGImage/decode_mask",
+  "records": [
+    {
+      "key": "exists",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "decode",
+      "kind": "value",
+      "value": [0.8, 0.2]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "313cdd2fd715fa6b98055ff4e4a74c49a317759f4badf603207d5b6d93a1a778"
+}

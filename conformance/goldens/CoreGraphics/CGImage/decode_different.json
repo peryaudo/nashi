@@ -1,0 +1,23 @@
+{
+  "probe": "CoreGraphics/CGImage/decode_different",
+  "records": [
+    {
+      "key": "exists",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "before",
+      "kind": "value",
+      "value": [0.2, 0.8, 0.1, 0.7, 0.3, 0.9]
+    },
+    {
+      "key": "after",
+      "kind": "value",
+      "value": [0.2, 0.8, 0.1, 0.7, 0.3, 0.9]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fd24693d604c8f8952b7cc54a188e05a260252a9f8b0698bd645d1cd02b21514"
+}

@@ -1,0 +1,23 @@
+{
+  "probe": "CoreGraphics/CGImage/decode_identity",
+  "records": [
+    {
+      "key": "exists",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "before",
+      "kind": "value",
+      "value": [0.0, 1.0, 0.0, 1.0, 0.0, 1.0]
+    },
+    {
+      "key": "after",
+      "kind": "value",
+      "value": [0.0, 1.0, 0.0, 1.0, 0.0, 1.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a97dbcd5ab44ba52343945d66f406899c5705705d23c864d1cc4588a03610fa0"
+}

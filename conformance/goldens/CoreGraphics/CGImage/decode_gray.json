@@ -1,0 +1,18 @@
+{
+  "probe": "CoreGraphics/CGImage/decode_gray",
+  "records": [
+    {
+      "key": "exists",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "decode",
+      "kind": "value",
+      "value": [0.8, 0.2]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ca226b5cd12c27995361c10912e916d899856139cff647aa068cfd5beebc56ff"
+}

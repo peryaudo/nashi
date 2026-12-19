@@ -1,0 +1,23 @@
+{
+  "probe": "CoreGraphics/CGImage/daisy_summer_garden",
+  "records": [
+    {
+      "key": "exists",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "before",
+      "kind": "value",
+      "value": [0.1, 0.9, 0.2, 0.6, 0.4, 0.8]
+    },
+    {
+      "key": "after",
+      "kind": "value",
+      "value": [0.1, 0.9, 0.2, 0.6, 0.4, 0.8]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d54edaf5f3b1485f65a1e9f4ecab1096c72297a349162bbecf521ce7d8f44bbb"
+}
