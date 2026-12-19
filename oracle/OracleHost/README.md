@@ -30,6 +30,12 @@ unit of work as the code. The result document, the place of a golden, and the li
 | `Tests/` | XCTest cases for `Sources/Core` (`HostPlanTests`, `HostRunTests`), run by `make test` |
 | `pytests/` | tests of `oracle/run.sh` against stand-ins for Xcode's tools (`test_run.py`), of the daemon's run job (`test_daemon.py`, contract in `oracle/README.md`), and of `--input` and the daemon's fuzz batches (`test_fuzz.py`, which `test_daemon.py` loads with its own), all run by `make lint` through `test_run.py` |
 
+The snapshot self-test runs before `HostRun` is created, so an oracle run that produces a
+completed probe result also establishes that the simulator built and passed the self-test.
+The flow can verify changes to the self-test by requesting an existing small area, such as
+`Foundation/CombineMemberLookup`, on the item branch. The Linux build and the stand-in tests
+cannot establish this simulator result.
+
 ## Command line
 
 ```
