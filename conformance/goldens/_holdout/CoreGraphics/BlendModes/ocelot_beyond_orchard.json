@@ -1,0 +1,24 @@
+{
+  "probe": "CoreGraphics/BlendModes/ocelot_beyond_orchard",
+  "records": [
+    {
+      "key": "samples",
+      "kind": "sample",
+      "value": [
+        [
+          [0.0, 0.0, 0.0, 0.0],
+          [0.180392, 0.062745, 0.219608, 0.258824],
+          [0.0, 0.0, 0.0, 0.0]
+        ],
+        [
+          [0.0, 0.0, 0.0, 0.0],
+          [0.137255, 0.047059, 0.164706, 0.192157],
+          [0.0, 0.0, 0.0, 0.0]
+        ]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "710221bf6ea0a933bbbd3ea4eab2a69a89c2e366588dda733355f258a4b697a4"
+}

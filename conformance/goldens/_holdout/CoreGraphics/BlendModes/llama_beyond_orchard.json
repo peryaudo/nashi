@@ -1,0 +1,24 @@
+{
+  "probe": "CoreGraphics/BlendModes/llama_beyond_orchard",
+  "records": [
+    {
+      "key": "samples",
+      "kind": "sample",
+      "value": [
+        [
+          [0.0, 0.0, 0.0, 0.0],
+          [0.05098, 0.113725, 0.019608, 0.141176],
+          [0.0, 0.0, 0.0, 0.0]
+        ],
+        [
+          [0.0, 0.0, 0.0, 0.0],
+          [0.035294, 0.082353, 0.015686, 0.105882],
+          [0.0, 0.0, 0.0, 0.0]
+        ]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "479d19dede43557d80328e88a19fe2ecdf8f46507bd1b0f74ce94de71e22993e"
+}

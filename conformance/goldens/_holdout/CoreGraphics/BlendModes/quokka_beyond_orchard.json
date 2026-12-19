@@ -1,0 +1,24 @@
+{
+  "probe": "CoreGraphics/BlendModes/quokka_beyond_orchard",
+  "records": [
+    {
+      "key": "samples",
+      "kind": "sample",
+      "value": [
+        [
+          [0.0, 0.0, 0.0, 0.0],
+          [0.231373, 0.176471, 0.243137, 0.4],
+          [0.0, 0.0, 0.0, 0.0]
+        ],
+        [
+          [0.0, 0.0, 0.0, 0.0],
+          [0.172549, 0.133333, 0.180392, 0.298039],
+          [0.0, 0.0, 0.0, 0.0]
+        ]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9ab4bd7a90d0338f919aea69137ff4f01af2f86ed9f4d19211fc527a9ccaae70"
+}

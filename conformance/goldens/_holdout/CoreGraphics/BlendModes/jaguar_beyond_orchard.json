@@ -1,0 +1,24 @@
+{
+  "probe": "CoreGraphics/BlendModes/jaguar_beyond_orchard",
+  "records": [
+    {
+      "key": "samples",
+      "kind": "sample",
+      "value": [
+        [
+          [0.0, 0.0, 0.0, 0.0],
+          [0.141176, 0.321569, 0.058824, 0.4],
+          [0.0, 0.0, 0.0, 0.0]
+        ],
+        [
+          [0.0, 0.0, 0.0, 0.0],
+          [0.105882, 0.239216, 0.047059, 0.298039],
+          [0.0, 0.0, 0.0, 0.0]
+        ]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5a75319d446095e1afb7a0fdbc0a7c2242af8eee673b88acc40dce7aa13f9def"
+}

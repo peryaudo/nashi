@@ -1,0 +1,24 @@
+{
+  "probe": "CoreGraphics/BlendModes/lemur_beyond_orchard",
+  "records": [
+    {
+      "key": "samples",
+      "kind": "sample",
+      "value": [
+        [
+          [0.0, 0.0, 0.0, 0.0],
+          [0.090196, 0.207843, 0.039216, 0.258824],
+          [0.0, 0.0, 0.0, 0.0]
+        ],
+        [
+          [0.0, 0.0, 0.0, 0.0],
+          [0.070588, 0.156863, 0.031373, 0.192157],
+          [0.0, 0.0, 0.0, 0.0]
+        ]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "74b95e4a196cace1bbba63302367cbdf7e3699e1621272f1dc53d238bcc90f45"
+}
