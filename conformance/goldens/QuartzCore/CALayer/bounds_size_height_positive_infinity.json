@@ -1,0 +1,23 @@
+{
+  "probe": "QuartzCore/CALayer/bounds_size_height_positive_infinity",
+  "records": [
+    {
+      "key": "bounds",
+      "kind": "value",
+      "value": [10.0, 20.0, 40.0, "+Infinity"]
+    },
+    {
+      "key": "position",
+      "kind": "value",
+      "value": [100.0, 120.0]
+    },
+    {
+      "key": "frame",
+      "kind": "value",
+      "value": [90.0, "-Infinity", 40.0, "+Infinity"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "288a7f9ac9b85ca849c916fc8229f25b955fe4c07bab2d6e328f39325eb6d51f"
+}

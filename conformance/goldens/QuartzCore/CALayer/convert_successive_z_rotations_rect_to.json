@@ -1,0 +1,28 @@
+{
+  "probe": "QuartzCore/CALayer/convert_successive_z_rotations_rect_to",
+  "records": [
+    {
+      "key": "outward-direct",
+      "kind": "value",
+      "value": [84.47019, 44.186088, 28.377183, 38.983785]
+    },
+    {
+      "key": "outward-intermediate",
+      "kind": "value",
+      "value": [72.095822, 37.11502, 53.12592, 53.12592]
+    },
+    {
+      "key": "inward-direct",
+      "kind": "value",
+      "value": [-53.589624, 62.767149, 28.377183, 38.983785]
+    },
+    {
+      "key": "inward-intermediate",
+      "kind": "value",
+      "value": [-65.963993, 55.696081, 53.12592, 53.12592]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f470aee2572730f29dd9aea8d231ef8caf2d54a00adf995db211292dfca6ecc4"
+}

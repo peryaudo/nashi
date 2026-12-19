@@ -1,0 +1,13 @@
+{
+  "probe": "QuartzCore/CALayer/opacity_nonfinite_negative_infinity",
+  "records": [
+    {
+      "key": "stored",
+      "kind": "value",
+      "value": "-Infinity"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d844409456f858cc2f6eea6d829938316fecb41567ff1192bb4c1de0e369a1b5"
+}

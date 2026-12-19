@@ -1,0 +1,68 @@
+{
+  "probe": "QuartzCore/CALayer/convert_parent_anchor_z_perspective_point_to",
+  "records": [
+    {
+      "key": "child-0-0",
+      "kind": "value",
+      "value": [216.553232, 107.391304]
+    },
+    {
+      "key": "root-0-0",
+      "kind": "value",
+      "value": [-224.659838, -112.75]
+    },
+    {
+      "key": "child-0-1",
+      "kind": "value",
+      "value": [280.823113, 142.173913]
+    },
+    {
+      "key": "root-0-1",
+      "kind": "value",
+      "value": [-125.079756, -66.75]
+    },
+    {
+      "key": "child-1-0",
+      "kind": "value",
+      "value": [218.784825, 84.444444]
+    },
+    {
+      "key": "root-1-0",
+      "kind": "value",
+      "value": [-173.64683, -66.5]
+    },
+    {
+      "key": "child-1-1",
+      "kind": "value",
+      "value": [300.90745, 128.888889]
+    },
+    {
+      "key": "root-1-1",
+      "kind": "value",
+      "value": [-95.714591, -30.5]
+    },
+    {
+      "key": "child-2-0",
+      "kind": "value",
+      "value": [215.363049, 119.62963]
+    },
+    {
+      "key": "root-2-0",
+      "kind": "value",
+      "value": [-265.470245, -149.75]
+    },
+    {
+      "key": "child-2-1",
+      "kind": "value",
+      "value": [270.111466, 149.259259]
+    },
+    {
+      "key": "root-2-1",
+      "kind": "value",
+      "value": [-148.571887, -95.75]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3bb5f56cef49829040ac607099ad715b65151e9332ba805a3aee017a338ac5c2"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "QuartzCore/CALayer/borderWidth_nonfinite_nan",
+  "records": [
+    {
+      "key": "stored",
+      "kind": "value",
+      "value": "NaN"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e3d9cb31ccb188f03f14934a8c7428de9e03219bf2b96a5c5098f190c5d31eb9"
+}

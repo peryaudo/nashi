@@ -1,0 +1,13 @@
+{
+  "probe": "QuartzCore/CALayer/cornerRadius_nonfinite_negative_infinity",
+  "records": [
+    {
+      "key": "stored",
+      "kind": "value",
+      "value": "-Infinity"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3eb5fbf76b768cd46eeb155095956caf9cbb3817521de007d1650a93f625f0db"
+}

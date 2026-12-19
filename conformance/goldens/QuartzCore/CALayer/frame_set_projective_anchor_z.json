@@ -1,0 +1,23 @@
+{
+  "probe": "QuartzCore/CALayer/frame_set_projective_anchor_z",
+  "records": [
+    {
+      "key": "bounds",
+      "kind": "value",
+      "value": [15.0, -25.0, 120.0, 70.0]
+    },
+    {
+      "key": "position",
+      "kind": "value",
+      "value": [130.0, 182.5]
+    },
+    {
+      "key": "frame",
+      "kind": "value",
+      "value": [94.872686, 125.440748, 54.353036, 76.079002]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e758e9d6138d3ddbcd7c7481dd8aa951fabf5d59ba0dcaeb479393671e17c54b"
+}

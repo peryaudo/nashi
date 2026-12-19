@@ -1,0 +1,13 @@
+{
+  "probe": "QuartzCore/CALayer/cornerRadius_nonfinite_nan",
+  "records": [
+    {
+      "key": "stored",
+      "kind": "value",
+      "value": "NaN"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8344478ce1a975074690a2be630edc8e1201aec2889cf8e195d6f81e68386cdf"
+}

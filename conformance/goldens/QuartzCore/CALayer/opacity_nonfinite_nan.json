@@ -1,0 +1,13 @@
+{
+  "probe": "QuartzCore/CALayer/opacity_nonfinite_nan",
+  "records": [
+    {
+      "key": "stored",
+      "kind": "value",
+      "value": "NaN"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "018c6b8c2f6c6447230ae911d1632e860df053dfab9e3941418ca60d12ac2416"
+}

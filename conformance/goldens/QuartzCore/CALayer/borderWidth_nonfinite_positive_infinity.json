@@ -1,0 +1,13 @@
+{
+  "probe": "QuartzCore/CALayer/borderWidth_nonfinite_positive_infinity",
+  "records": [
+    {
+      "key": "stored",
+      "kind": "value",
+      "value": "+Infinity"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ff1dd782cef920e544e00d31cc6a80bc4f645496c721f0ad0c27a0e6fc4c5eb8"
+}
