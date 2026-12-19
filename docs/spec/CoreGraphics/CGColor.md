@@ -132,8 +132,9 @@ names, in `CoreGraphics`, below Foundation, which exports the module again.
   imported. The area is only done when both casts work on the target.
 - The committed `CFString` is an alias of `String`, which makes both casts compile and leaves the
   type without the identity and the reflected name of the C type. The representation the official
-  source describes is the C typedef with `objc_bridge` [CT], [CFB]; `CoreGraphics/CGColorCTypes`
-  decides it. Swift declarations replaced by C ones keep their names, signatures and `api-docs` entries.
+  source describes is the C typedef with `objc_bridge` [CT], [CFB]. The reference and
+  its NSString bridge remain for CoreFoundation. Swift declarations replaced by C ones
+  keep their names, signatures and `api-docs` entries.
 - `CFDictionary` is a name without members. The probes of this area pass nil.
 - [CFD] lists `Equatable` and `Hashable` for `CFDictionary`; they are left out with its members.
 
@@ -143,19 +144,19 @@ The two enums use the C header `CGColor.h` and the same open, frozen enum
 representation as `CGRectEdge`. Their Swift extensions preserve arbitrary signed
 32-bit raw values, as observed in U2–U5. The target compiler imports an
 `objc_bridge(id)` pointer typedef as a CF class with the reflected name of its C
-typedef. In a local compiler experiment a C factory annotated `cf_returns_retained`
-and `swift_name` imports as an initializer and returns a retained Swift backing
-object. Swift extensions of the imported class cannot declare either designated
-or convenience initializers. A C factory taking a C string imports with an
-`UnsafePointer<CChar>` parameter, and a factory taking a forward-declared NSString
-has no accessible Swift initializer in a module below Foundation. Consequently
-CGColorSpace's `init(name: CFString)` still requires the Core Foundation string
-representation and its bridge to NSString before it can be implemented as an
-imported factory. CGColor's component initializer also requires that imported
-CGColorSpace type. The existing class and alias declarations preserve those API
-signatures until then. The remaining reflection and named-space identity gaps
-are listed individually in `docs/known-gaps.md`. The public target judge reports
-230/327 PASS (97 FAIL), two more passes than before the import.
+typedef. It rejects designated and convenience initializers declared directly in
+extensions of that class. A compiler experiment with a protocol extension following
+Foundation's `SharedInstanceInitializable` pattern accepts an initializer that assigns
+`self` to an existing object. An internal protocol cannot expose a public initializer;
+constraining an extension of the classes' existing public `Hashable` conformance to the
+imported class works. Both color reference types therefore use C declarations, Swift
+extensions and private immutable Swift backing objects. `CGColorSpace.init(name:)`
+selects the shared object for each supported name, consistent with the four named-space
+identity probes in U6–U11. The `CFString` alias remains until the reference type and its
+NSString bridge can be implemented below Foundation. The public judge reports
+236/327 PASS (91 FAIL), including both color-class reflection probes and all four
+named-space identity probes. The remaining failures are `reflect_CFString` and
+the 90 conversion arithmetic probes listed in `docs/known-gaps.md`.
 
 ## Unspecified: confirm with a probe
 
@@ -445,6 +446,15 @@ best missed 12 of 45 for RGB, where returning the input misses 11, and 16 of 45 
 page or Apple open source read for this memo gives the arithmetic.
 
 ## Not probed
+
+- Repeated name lookup and identity for the generic RGB, generic gray, extended linear
+  RGB and extended linear gray names. The implementation shares these names as it does
+  the four named spaces measured in U6–U11. Compare separately constructed spaces and,
+  for the generic names, the space of a component-initialized color with its name lookup.
+- The dynamic Swift type name of a color or color space instance, through `type(of:)`
+  and through an `Any` value. The reflection probes currently record only the declared
+  metatype. A local imported-class experiment showed the Swift backing object's dynamic
+  type name; the simulator's instance name has not been measured.
 
 The ramps reject every complete decode and encode candidate tried, and the separate linear stages of
 U30 to U38 did not settle them either. Left for the color spaces of M6, with what would tell the answers apart:

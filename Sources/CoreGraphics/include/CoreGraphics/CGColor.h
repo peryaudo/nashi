@@ -3,6 +3,10 @@
 #ifndef NASHI_CGCOLOR_H
 #define NASHI_CGCOLOR_H
 
+// Core Foundation reference types (CGColor memo, What Apple's open source says).
+typedef struct __attribute__((objc_bridge(id))) NashiCGColor *CGColorRef;
+typedef struct __attribute__((objc_bridge(id))) NashiCGColorSpace *CGColorSpaceRef;
+
 // Raw values and signed representation: CGColor memo, oracle answers U2–U5.
 typedef enum __attribute__((enum_extensibility(open), swift_attr("@frozen"))) CGColorSpaceModel : int {
     CGColorSpaceModelUnknown = -1,

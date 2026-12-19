@@ -768,32 +768,26 @@ Members with a documentation page that the area of solid colors does not declare
 - 2026-12-18 `CGColor.black`, `white` and `clear` are macOS-only in Swift: the oracle compiler finds no such members on iOS. Their `api-docs` entries stay without an iOS version and the target declares none; probes of the same values use the component initializers.
 - 2026-12-18 `CFDictionary` is a name without members or conformances; the functions of `CFString` and `CFDictionary` belong to a module `CoreFoundation`, which the target lacks.
 
-The two color enumerations now use C declarations and Swift raw-value initializers
-(`CoreGraphics/CGColorCTypes`). The public target judge reports 230/327 PASS
-(97 FAIL), with both enum reflection probes now passing. The remaining reference-type probes stay unchanged
-and failing. A target compiler experiment with an `objc_bridge(id)` pointer typedef
-imports a CF class and reflects its C typedef name, but rejects both designated and
-convenience initializers in Swift extensions of that class. A C factory with
-`swift_name` imports as an initializer and can return a retained existing object.
-The name initializer needs a real CFString first: a C string parameter imports as
-`UnsafePointer<CChar>`, and a forward-declared NSString parameter gives no accessible
-initializer. CGColor depends on CGColorSpace in its own component initializer.
-The types therefore await CoreFoundation string representation and bridging that
-can be used below Foundation without a circular module dependency.
+The color types and enumerations now use C declarations and Swift extensions
+(`CoreGraphics/CGColorCTypes`). The compiler rejects direct Swift initializers in
+extensions of CF classes but accepts the initializer in an extension constrained
+to the imported class on its existing `Hashable` conformance, assigning `self`
+as in Foundation's `SharedInstanceInitializable`. Named spaces use one immutable
+object per supported name. The public target judge reports 236/327 PASS
+(91 FAIL), including both color-class reflection probes and all four named-space
+identity probes. The string reference remains a separate gap:
 
 | Probe | The oracle records | The target gives and why |
 |---|---|---|
-| `reflect_CGColor` | `__C.CGColorRef` | `CoreGraphics.CGColor`; the Swift class preserves the component initializer's CGColorSpace parameter until that reference type can be imported. |
-| `reflect_CGColorSpace` | `__C.CGColorSpaceRef` | `CoreGraphics.CGColorSpace`; its Swift name initializer takes the current CFString alias, which cannot be a C factory parameter. |
 | `reflect_CFString` | `__C.CFStringRef` | `Swift.String`; the alias preserves the existing casts until the CFString reference and NSString bridge exist below Foundation. |
-| `space_equality_srgb`, `space_equality_extended_srgb`, `space_equality_gamma_gray`, `space_equality_extended_gray` | `identical` true: two spaces made from one name are one object | `identical` false; equality and hash agree. The Swift class initializer allocates a new object, and the imported factory that could return the existing object awaits the same CFString bridge. |
 
 Probes of `converted(to:intent:options:)` whose components the target does not reproduce exactly.
 They stay unchanged and failing, and the area adds no further probe for conversion; the color
 spaces of M6 take them up (ADR-0251, amendment of 2026-12-19). The public judge after the
 mixed-matrix and linear-decoding correction reported 228/327 PASS (99 FAIL). After the
-enum import the judge reports 230/327 PASS (97 FAIL): the seven C-import failures above
-and the 90 probes named below, which are of these kinds:
+enum import the judge reported 230/327 PASS (97 FAIL). After the class import and
+shared-name initializer the judge reports 236/327 PASS (91 FAIL): `reflect_CFString`
+and the 90 conversion probes, which are of these kinds:
 
 | Kind | The oracle records | The target gives | Arithmetic tried |
 |---|---|---|---|
