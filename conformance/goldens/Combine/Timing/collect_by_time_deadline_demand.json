@@ -1,0 +1,21 @@
+{
+  "probe": "Combine/Timing/collect_by_time_deadline_demand",
+  "records": [
+    {
+      "key": "arrays",
+      "kind": "value",
+      "value": [
+        [10, 20, 30],
+        [40]
+      ]
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["now at 0", "minimum tolerance at 0", "schedule repeating #0 from 3 every 3 tolerance 0 at 0", "down subscription at 0", "down request 1 at 0", "up request 1 at 0", "up send 10 at 0", "up request 1 at 0", "advance to 2", "up send 20 at 2", "up request 1 at 2", "up send 30 at 3", "up request 1 at 3", "advance to 3", "run #0 at 3", "down value [10, 20, 30] at 3", "up send 40 at 3", "up request 1 at 3", "advance to 6", "run #0 at 6", "down request 1 at 6", "up request 1 at 6", "advance to 9", "run #0 at 9", "down value [40] at 9", "down cancel at 9", "up cancel at 9", "cancel schedule #0 at 9"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0453289d57ad3dcb51217ccda51afd243180fb6c49aec789fd9ee88235bd958a"
+}

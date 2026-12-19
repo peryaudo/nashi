@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Timing/collect_by_time_cancel_pending",
+  "records": [
+    {
+      "key": "arrays",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["now at 0", "minimum tolerance at 0", "schedule repeating #0 from 3 every 3 tolerance 0 at 0", "down subscription at 0", "down request 1 at 0", "up request 1 at 0", "up send 51 at 0", "up request 1 at 0", "advance to 2", "up send 52 at 2", "up request 1 at 2", "down cancel at 2", "up cancel at 2", "cancel schedule #0 at 2", "advance to 3", "up send 53 at 3", "advance to 6"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cb6290dd60e6d9abeb7a483bbb3cc5ec2497e98f46308df1cf127b4b031ac469"
+}
