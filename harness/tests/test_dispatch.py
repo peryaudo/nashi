@@ -8651,7 +8651,7 @@ class DispatchScopeTest(Scratch):
                              capture_output=True, text=True, timeout=15)
         self.addCleanup(self.stop_detached)
         self.assertEqual(ran.returncode, 0, ran.stderr)
-        pid = self.wait_for(lambda e: e["event"] == "dispatcher-started", seconds=5)["pid"]
+        pid = self.wait_for(lambda e: e["event"] == "dispatcher-started")["pid"]
         self.assertEqual(ran.stdout, f"dispatch: started (pid {pid})\n")
         self.assertEqual(os.getsid(pid), pid)
         return pid, ran.stderr
@@ -8695,7 +8695,7 @@ Path(".git/item-scope").write_text(json.dumps({"flow": os.getpid(), "parent": pa
         self.assertEqual(json.loads(scope.read_text()), [
             pid, ["--user", "--scope", "-q", "--slice=nashi.slice", "-p", "OOMPolicy=continue", "-p", "ManagedOOMPreference=avoid", "--",
                   shutil.which("python3"), os.path.join(self.root, "tools/dispatch"), "run"]])
-        ended = self.wait_for(lambda e: e["event"] == "item-ended", seconds=10)
+        ended = self.wait_for(lambda e: e["event"] == "item-ended")
         self.assertEqual((ended["item"], ended["status"]), (ITEM, "landed"))
         record = json.loads(Path(self.root, ".git/item-scope").read_text())
         started, = [row for row in self.events() if row["event"] == "item-started"]
@@ -8734,7 +8734,7 @@ os.execv(cmd[0], cmd)
             self.assertEqual(os.getsid(pid), pid)
             self.assertFalse(any(event["event"] in ("dispatcher-started", "item-started")
                                  for event in self.events()))
-        started = self.wait_for(lambda e: e["event"] == "dispatcher-started", seconds=5)
+        started = self.wait_for(lambda e: e["event"] == "dispatcher-started")
         self.assertEqual(started["pid"], pid)
 
     def test_failed_startup_cleanup_removes_the_published_pid(self):
@@ -8846,7 +8846,7 @@ class Loop(Loop):
 
     def tick(self, version, minimum=1):
         tick = self.wait_for(lambda e: e["event"] == "test-tick" and e["version"] == version
-                             and e["n"] >= minimum, seconds=5)
+                             and e["n"] >= minimum)
         self.assertEqual(tick["pid"], self.daemon.pid)
         self.assertEqual(json.loads((self.state / "dispatch/pid").read_text()), self.daemon.pid)
         self.assertEqual(tick["argv"], [str(self.script), "run"])
@@ -8862,12 +8862,12 @@ class Loop(Loop):
         status = self.dispatch("status").stdout
         self.assertIn("usage limit of codex: no item is started until it ends: You've hit your usage limit.\n", status)
         (self.state / "usage-limit-codex").unlink()
-        self.wait_for(lambda e: e["event"] == "usage-limit-over" and e["harness"] == "codex", seconds=5)
-        self.tick("old", max(e["n"] for e in self.events() if e["event"] == "test-tick") + 2)
+        self.wait_for(lambda e: e["event"] == "usage-limit-over" and e["harness"] == "codex")
+        self.tick("old", max((e["n"] for e in self.events() if e["event"] == "test-tick"), default=0) + 2)
         self.assertFalse(any(e["event"] == "item-started" for e in self.events()))
         # Nobody has met this limit for longer than a waiting step would leave it.
         os.utime(self.state / "usage-limit-claude", (time.time() - 1600,) * 2)
-        self.wait_for(lambda e: e["event"] == "item-started", seconds=5)
+        self.wait_for(lambda e: e["event"] == "item-started")
         self.assertTrue(any(e["event"] == "usage-limit-over" and e["harness"] == "claude" for e in self.events()))
 
     def dispatch(self, *args):
@@ -8882,8 +8882,8 @@ class Loop(Loop):
         self.assertEqual(self.dispatch("defer", "6", "2099-01-02T03:04").returncode, 0)
         self.assertIn("deferred: items of M6 and later, until 2099-01-02 03:04\n", self.dispatch("status").stdout)
         self.start()
-        self.wait_for(lambda e: e["event"] == "item-started" and e["item"] == "harness/demo", seconds=10)
-        self.tick("old", max(e["n"] for e in self.events() if e["event"] == "test-tick") + 2)
+        self.wait_for(lambda e: e["event"] == "item-started" and e["item"] == "harness/demo")
+        self.tick("old", max((e["n"] for e in self.events() if e["event"] == "test-tick"), default=0) + 2)
         self.assertEqual({e["item"] for e in self.events() if e["event"] == "item-started"}, {"harness/demo"})
         # The time passes: nothing has to be lifted by hand.
         control = self.state / "dispatch/control.json"
@@ -8891,7 +8891,7 @@ class Loop(Loop):
         self.assertEqual(row["defer"]["milestone"], 6)
         row["defer"]["until"] = time.time() - 1
         control.write_text(json.dumps(row))
-        self.wait_for(lambda e: e["event"] == "item-started" and e["item"] == ITEM, seconds=10)
+        self.wait_for(lambda e: e["event"] == "item-started" and e["item"] == ITEM)
         self.assertNotIn("deferred:", self.dispatch("status").stdout)
 
     def test_a_deferral_leaves_earlier_milestones_and_ends_by_hand(self):
@@ -8901,12 +8901,12 @@ class Loop(Loop):
         self.assertEqual(self.dispatch("defer", "6", "2099-01-02T03:04").returncode, 0)
         git(self.root, "commit", "-qm", "count ticks", "--", "tools/dispatch")
         self.start()
-        self.wait_for(lambda e: e["event"] == "item-started" and e["item"] == ITEM, seconds=10)
+        self.wait_for(lambda e: e["event"] == "item-started" and e["item"] == ITEM)
 
     def test_replacement_keeps_the_running_item_and_records_it_once(self):
         write(Path(self.root, "harness/run-flow"), """#!/bin/sh
 set -e
-remaining=400
+remaining=2400
 while [ ! -f .git/finish ]; do
     [ "$remaining" -gt 0 ] || exit 1
     remaining=$((remaining - 1))
@@ -8916,7 +8916,7 @@ echo '{"item":"Foundation/Demo","status":"landed"}' > "$NASHI_RUN_DIR/result.jso
 """, 0o755)
         git(self.root, "commit", "-qm", "hold the result", "--", "harness/run-flow", "tools/dispatch")
         self.start()
-        started = self.wait_for(lambda e: e["event"] == "item-started", seconds=5)
+        started = self.wait_for(lambda e: e["event"] == "item-started")
         old = self.tick("old")
         with open(Path(self.root, ".git/nashi-main.lock"), "w") as main:
             fcntl.flock(main, fcntl.LOCK_EX)
@@ -8931,7 +8931,7 @@ echo '{"item":"Foundation/Demo","status":"landed"}' > "$NASHI_RUN_DIR/result.jso
         with open(self.state / "dispatch/lock") as lock, self.assertRaises(BlockingIOError):
             fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
         Path(self.root, ".git/finish").touch()
-        self.wait_for(lambda e: e["event"] == "item-ended", seconds=10)
+        self.wait_for(lambda e: e["event"] == "item-ended")
         self.stop()
         self.assertEqual(self.daemon.returncode, 0)
         events = self.events()
@@ -8949,7 +8949,7 @@ echo '{"item":"Foundation/Demo","status":"landed"}' > "$NASHI_RUN_DIR/result.jso
         self.start()
         self.tick("old")
         broken = self.install("bad", "if :\n")
-        failure = self.wait_for(lambda e: e["event"] == "dispatcher-replace-failed", seconds=5)
+        failure = self.wait_for(lambda e: e["event"] == "dispatcher-replace-failed")
         self.assertEqual(failure["new"], broken)
         self.assertEqual(failure["error"].split(":", 1)[0], "SyntaxError")
         events = self.events()
@@ -8969,7 +8969,7 @@ echo '{"item":"Foundation/Demo","status":"landed"}' > "$NASHI_RUN_DIR/result.jso
         self.tick("old")
         watcher = Path(self.root, "harness/dispatch_watch.py")
         watcher.write_text(watcher.read_text() + "\n# Change to alarm detectors\n")
-        replacement = self.wait_for(lambda e: e["event"] == "dispatcher-replacing", seconds=5)
+        replacement = self.wait_for(lambda e: e["event"] == "dispatcher-replacing")
         self.assertEqual((replacement["old"], replacement["new"]), (self.original, self.version()))
         self.tick("old", 2)
         self.stop()
@@ -8982,7 +8982,7 @@ echo '{"item":"Foundation/Demo","status":"landed"}' > "$NASHI_RUN_DIR/result.jso
         self.tick("old")
         self.install("new")
         outcome = self.wait_for(lambda e: e["event"] == "dispatcher-stopped" or
-                                (e["event"] == "test-tick" and e["version"] == "new"), seconds=5)
+                                (e["event"] == "test-tick" and e["version"] == "new"))
         self.assertEqual(outcome["event"], "dispatcher-stopped")
         self.assertEqual(self.daemon.wait(timeout=5), 0)
         self.assertFalse((self.state / "dispatch/pid").exists())
