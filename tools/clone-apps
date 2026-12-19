@@ -26,6 +26,8 @@ on github.com), and `status`, and by status:
 - `pinned`: `commit`, the 40 lower-case hexadecimal digits of the commit the app was at when it
   was first cloned. The tool never changes it afterwards. Optional `packages` is a list of
   objects with `name` (checkout directory), `url` (HTTPS repository), and `commit` (40 digits).
+  For dependencies without a lock revision, `ref` records the selected full branch or tag ref
+  when the requirement is a branch or version. Explicit revision requirements need no ref.
   An absent list means no package pins have been recorded yet. Package pins are immutable.
   Optional `packageDefect` records a conflicted pinned package declaration, and a package pin
   may have `defect` for an invalid submodule declaration. Both are objects with `file` (path
@@ -40,7 +42,8 @@ Cloning
 -------
 Swift package repositories named by literal URL arguments in tracked Package.swift manifests,
 repositoryURL entries in Xcode projects, and Package.resolved files are cloned under apps/<name>/packages/<name>. Resolved revisions take
-precedence over an unlocked URL, whose default branch HEAD is pinned on first acquisition.
+precedence over an unlocked URL, whose declared revision, branch head, or highest satisfying
+version tag is pinned on first acquisition. Unsupported unlocked requirements fail explicitly.
 Local path dependencies remain in the app tree. When two repositories or revisions share a
 checkout name (the lowercase repository basename without .git), each directory receives a
 16-hex-digit SHA-256 suffix derived from the canonical URL and resolved revision, if any.
@@ -185,6 +188,101 @@ def package_key(url):
 def package_directory(url, revision):
     suffix = hashlib.sha256((package_key(url) + "\0" + (revision or "")).encode()).hexdigest()[:16]
     return package_name(url) + "-" + suffix
+
+
+def version_key(value):
+    """Semantic version precedence, accepting the conventional v-prefixed tag spelling."""
+    match = re.fullmatch(r"v?(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)"
+                         r"(?:-([0-9A-Za-z-]+(?:\.[0-9A-Za-z-]+)*))?"
+                         r"(?:\+[0-9A-Za-z-]+(?:\.[0-9A-Za-z-]+)*)?", value)
+    if not match:
+        return None
+    pre = match.group(4)
+    parts = pre.split(".") if pre else []
+    if any(part.isdigit() and len(part) > 1 and part.startswith("0") for part in parts):
+        return None
+    try:
+        major, minor, patch = map(int, match.groups()[:3])
+        identifiers = tuple((0, int(part)) if part.isdigit() else (1, part) for part in parts)
+    except ValueError:
+        return None
+    return major, minor, patch, pre is None, identifiers
+
+
+def requirement(kind, lower, upper=None):
+    if kind == "revision" and COMMIT.fullmatch(lower):
+        return kind, lower, None
+    if kind == "branch" and valid_reason(lower):
+        return kind, lower, None
+    start = version_key(lower)
+    if start is not None:
+        if kind == "exact":
+            return "version", start, start
+        if kind == "major":
+            end = (start[0] + 1, 0, 0, False, ())
+        elif kind == "minor":
+            end = (start[0], start[1] + 1, 0, False, ())
+        elif kind in ("range", "closed") and upper is not None:
+            end = version_key(upper)
+        else:
+            end = None
+        if end is not None and start < end:
+            return "closed" if kind == "closed" else "range", start, end
+    raise Failed("unsupported package requirement: %s %s%s" % (kind, lower, " " + upper if upper else ""))
+
+
+def swift_requirement(text):
+    literal = r'"([^"\n]+)"'
+    match = re.fullmatch(r'\s*(from|exact|branch|revision)\s*:\s*' + literal + r'\s*', text)
+    if match:
+        kind, value = match.groups()
+        return requirement("major" if kind == "from" else kind, value)
+    match = re.fullmatch(r'\s*\.(exact|branch|revision|upToNextMajor|upToNextMinor)\s*\(\s*'
+                         r'(?:from\s*:\s*)?' + literal + r'\s*\)\s*', text)
+    if match:
+        kind, value = match.groups()
+        return requirement({"upToNextMajor": "major", "upToNextMinor": "minor"}.get(kind, kind), value)
+    match = re.fullmatch(r'\s*' + literal + r'\s*(\.\.<|\.\.\.)\s*' + literal + r'\s*', text)
+    if match:
+        lower, operator, upper = match.groups()
+        return requirement("range" if operator == "..<" else "closed", lower, upper)
+    raise Failed("unsupported Swift package requirement: %s" % text.strip())
+
+
+def project_requirement(text):
+    fields = {}
+    for field in text.split(";"):
+        if not field.strip():
+            continue
+        match = re.fullmatch(r'\s*(\w+)\s*=\s*(?:"([^"\n]+)"|([^;\s]+))\s*', field)
+        if not match or match[1] in fields:
+            raise Failed("invalid project package requirement: %s" % text.strip())
+        fields[match[1]] = match[2] or match[3]
+    kind = fields.get("kind")
+    forms = {"branch": ("branch", "branch"), "revision": ("revision", "revision"),
+             "exactVersion": ("exact", "version"), "upToNextMajorVersion": ("major", "minimumVersion"),
+             "upToNextMinorVersion": ("minor", "minimumVersion"), "versionRange": ("range", "minimumVersion")}
+    if kind not in forms:
+        raise Failed("unsupported project package requirement: %s" % text.strip())
+    mode, field = forms[kind]
+    expected = {"kind", field} | ({"maximumVersion"} if mode == "range" else set())
+    if set(fields) != expected:
+        raise Failed("invalid project package requirement: %s" % text.strip())
+    return requirement(mode, fields[field], fields.get("maximumVersion"))
+
+
+def accepts_ref(req, ref):
+    kind, lower, upper = req
+    if kind == "branch":
+        return ref == "refs/heads/" + lower
+    if not ref.startswith("refs/tags/"):
+        return False
+    version = version_key(ref.removeprefix("refs/tags/"))
+    if version is None:
+        return False
+    if not version[3] and lower[3]:
+        return False
+    return lower <= version and (version <= upper if kind in ("closed", "version") else version < upper)
 
 
 def resolved(url, base):
@@ -366,8 +464,11 @@ class Apps:
                     raise bad("%s packages must be a list" % name)
                 seen = set()
                 for pin in pins:
-                    if (not isinstance(pin, dict) or set(pin) not in ({"name", "url", "commit"}, {"name", "url", "commit", "defect"})
+                    if (not isinstance(pin, dict) or not {"name", "url", "commit"} <= set(pin)
+                            or set(pin) - {"name", "url", "commit", "defect", "ref"}
                             or "defect" in pin and not valid_defect(pin["defect"])
+                            or "ref" in pin and (not valid_reason(pin["ref"]) or
+                                                  not pin["ref"].startswith(("refs/heads/", "refs/tags/")))
                             or not isinstance(pin["url"], str) or not self.url_allowed(pin["url"])
                             or not isinstance(pin["commit"], str) or not COMMIT.fullmatch(pin["commit"])
                             or pin["name"] not in (package_name(pin["url"]), package_directory(pin["url"], pin["commit"]),
@@ -476,6 +577,37 @@ class Apps:
         if ref != "HEAD" or not COMMIT.match(commit):
             raise Failed("%s cannot be obtained: git ls-remote gave no commit for HEAD" % repository)
         return commit
+
+    def resolve_package(self, url, requirements):
+        if not requirements:
+            raise Failed("no package requirement for %s" % url)
+        revisions = {req[1] for req in requirements if req[0] == "revision"}
+        if revisions:
+            if len(revisions) != 1 or any(req[0] != "revision" for req in requirements):
+                raise Failed("incompatible package requirements for %s" % url)
+            return {"commit": revisions.pop()}
+        branches = {req[1] for req in requirements if req[0] == "branch"}
+        if branches:
+            if len(branches) != 1 or any(req[0] != "branch" for req in requirements):
+                raise Failed("incompatible package requirements for %s" % url)
+            arguments = ["ls-remote", "--exit-code", url, "refs/heads/" + next(iter(branches))]
+        else:
+            arguments = ["ls-remote", "--exit-code", "--tags", url]
+        status, out, err = run_git(arguments, self.root, 300)
+        if status:
+            raise Failed("cannot resolve package requirement for %s (%s)" % (url, last_line(err)))
+        refs = {}
+        for line in out.splitlines():
+            commit, tab, ref = line.partition("\t")
+            if not tab or not COMMIT.fullmatch(commit) or ref in refs:
+                raise Failed("invalid git ls-remote result for %s" % url)
+            refs[ref] = commit
+        candidates = [ref for ref in refs if all(accepts_ref(req, ref) for req in requirements)]
+        if not candidates:
+            raise Failed("no ref satisfies package requirements for %s" % url)
+        ref = candidates[0] if branches else max(
+            candidates, key=lambda ref: (version_key(ref.removeprefix("refs/tags/")), ref))
+        return {"commit": refs.get(ref + "^{}", refs[ref]), "ref": ref}
 
     def fetch(self, name, repository, commit):
         """Bring apps/<name>/src, absent or partial, to `commit`."""
@@ -611,7 +743,7 @@ class Apps:
             raise Failed("cannot list package declarations (%s)" % last_line(err))
         requirements = {}
 
-        def record(url, commit=None):
+        def record(url, commit=None, declaration=None):
             if not isinstance(url, str):
                 raise Failed("unsupported package URL: %r" % url)
             url = package_location(url)
@@ -619,9 +751,11 @@ class Apps:
                 raise Failed("unsupported package URL: %r" % url)
             key = package_key(url)
             if key not in requirements:
-                requirements[key] = (url, set())
+                requirements[key] = (url, set(), [])
             if commit:
                 requirements[key][1].add(commit)
+            if declaration is not None:
+                requirements[key][2].append(declaration)
 
         for line in out.split("\0"):
             if not line:
@@ -669,21 +803,30 @@ class Apps:
                     raise Failed("invalid %s (%s)" % (path, error))
             elif filename == "project.pbxproj":
                 for match in re.finditer(r'repositoryURL\s*=\s*(?:"([^"\n]+)"|([^;\s]+))\s*;', contents):
-                    record(match.group(1) or match.group(2))
+                    body = re.match(r'\s*requirement\s*=\s*\{([^{}]*)\}\s*;', contents[match.end():])
+                    record(match.group(1) or match.group(2), declaration=(path, "project", body[1] if body else ""))
             else:
-                for url in re.findall(r'\.package\s*\(\s*(?:name\s*:\s*"[^"\n]+"\s*,\s*)?url\s*:\s*"([^"\n]+)"', contents):
-                    record(url)
+                for match in re.finditer(r'\.package\s*\(\s*(?:name\s*:\s*"[^"\n]+"\s*,\s*)?url\s*:\s*"([^"\n]+)"', contents):
+                    body = re.match(r'\s*,\s*((?:[^()]|\([^()]*\))*)\)', contents[match.end():])
+                    record(match[1], declaration=(path, "swift", body[1] if body else ""))
         grouped = {}
-        for url, revisions in requirements.values():
+        for url, revisions, declarations in requirements.values():
+            constraints = []
+            if not revisions:
+                for path, syntax, text in declarations:
+                    try:
+                        constraints.append((swift_requirement if syntax == "swift" else project_requirement)(text))
+                    except Failed as failure:
+                        raise Failed("%s: %s: %s" % (path, url, failure))
             for revision in sorted(revisions) if revisions else [None]:
-                grouped.setdefault(package_name(url), []).append((url, revision))
+                grouped.setdefault(package_name(url), []).append((url, revision, constraints))
         result = {}
         for name, locations in grouped.items():
-            for url, revision in locations:
+            for url, revision, constraints in locations:
                 directory = name if len(locations) == 1 else package_directory(url, revision)
                 if directory in result:
                     raise Failed("package checkout name collision: %s" % directory)
-                result[directory] = (url, revision)
+                result[directory] = (url, revision, constraints)
         return result
 
     def packages(self, entry, entries=None, verify=False):
@@ -705,16 +848,19 @@ class Apps:
             if "packageDefect" in entry:
                 raise Failed("%s recorded package defect is absent from its pinned tree" % name)
             recorded = {pin["name"]: pin for pin in pins}
-            for package, (url, revision) in sorted(requirements.items()):
+            for package, (url, revision, constraints) in sorted(requirements.items()):
                 if package in recorded:
                     pin = recorded[package]
                     if (package_key(pin["url"]) != package_key(url)
-                            or revision and pin["commit"] != revision):
+                            or revision and pin["commit"] != revision
+                            or any(pin["commit"] != req[1] if req[0] == "revision" else
+                                   not accepts_ref(req, pin.get("ref", "")) for req in constraints)):
                         raise Failed("%s package pin disagrees with %s" % (name, package))
                 elif entries is None:
                     raise Failed("%s lacks package pin for %s; run tools/clone-apps" % (name, package))
                 else:
-                    pin = {"name": package, "url": url, "commit": revision or self.remote_url_head(package, url)}
+                    pin = {"name": package, "url": url}
+                    pin.update({"commit": revision} if revision else self.resolve_package(url, constraints))
                     pins = sorted(pins + [pin], key=lambda p: p["name"])
                     entry["packages"] = pins
                     self.write_pins(entries)
@@ -1201,10 +1347,10 @@ class SelfTest(unittest.TestCase):
         self.remote_commit("one/alpha", "Package.resolved", json.dumps({"version": 2, "pins": [
             {"kind": "remoteSourceControl", "location": url, "state": {"revision": locked}}]}))
         other_url = self.url_of("lib/other")
-        self.remote_commit("one/alpha", "project.pbxproj", 'repositoryURL = "%s";\n' % other_url)
+        self.remote_commit("one/alpha", "project.pbxproj", 'repositoryURL = "%s"; requirement = { kind = branch; branch = main; };\n' % other_url)
         self.clone_all()
         pins = self.pins()["apps"][0]["packages"]
-        self.assertEqual(pins, [{"name": "other", "url": other_url, "commit": unlocked},
+        self.assertEqual(pins, [{"name": "other", "url": other_url, "commit": unlocked, "ref": "refs/heads/main"},
                                 {"name": "types", "url": url, "commit": locked}])
         self.remote_commit("lib/other", "Other.swift", "// newer\n")
         package = os.path.join(self.root, "apps", "alpha", "packages", "types")
@@ -1238,7 +1384,7 @@ class SelfTest(unittest.TestCase):
         remote = os.path.join(self.top, "remotes", "one/alpha")
         os.makedirs(os.path.join(remote, "nested"))
         self.remote_commit("one/alpha", "nested/Package.resolved", lock(second))
-        self.remote_commit("one/alpha", "project.pbxproj", 'repositoryURL = "%s";\n' % fork)
+        self.remote_commit("one/alpha", "project.pbxproj", 'repositoryURL = "%s"; requirement = { kind = branch; branch = main; };\n' % fork)
         self.clone_all()
         pins = self.pins()["apps"][0]["packages"]
         self.assertEqual({(pin["url"], pin["commit"]) for pin in pins},
@@ -1252,14 +1398,83 @@ class SelfTest(unittest.TestCase):
         self.clone_all()
         self.assertEqual(self.pins_bytes(), before)
 
+    def test_unlocked_manifest_and_project_requirements_choose_commits_and_refs(self):
+        expected = []
+        for syntax, app in (("swift", "one/alpha"), ("project", "two/ios")):
+            selected = {}
+            for kind in ("revision", "branch", "version"):
+                repository = "lib/%s-%s" % (syntax, kind)
+                first = self.remote_commit(repository, "Code.swift", "// first\n")
+                second = self.remote_commit(repository, "Code.swift", "// second\n")
+                latest = self.remote_commit(repository, "Code.swift", "// latest\n")
+                remote = os.path.join(self.top, "remotes", repository)
+                self.raw_git(remote, "branch", "release", first)
+                self.raw_git(remote, "tag", "1.2.0", first)
+                self.raw_git(remote, "tag", "-a", "v1.10.0", second, "-m", "release")
+                self.raw_git(remote, "tag", "2.0.0", latest)
+                self.raw_git(remote, "tag", "1.11.0-beta.1", latest)
+                pin = {"name": package_name(self.url_of(repository)), "url": self.url_of(repository),
+                       "commit": second if kind == "version" else first}
+                if kind == "branch":
+                    pin["ref"] = "refs/heads/release"
+                if kind == "version":
+                    pin["ref"] = "refs/tags/v1.10.0"
+                selected[kind] = pin
+            expected.append(sorted(selected.values(), key=lambda pin: pin["name"]))
+            revision, branch, version = (selected[kind] for kind in ("revision", "branch", "version"))
+            if syntax == "swift":
+                self.remote_commit(app, "Package.swift", '\n'.join((
+                    '.package(url: "%s", revision: "%s")' % (revision["url"], revision["commit"]),
+                    '.package(url: "%s", branch: "release")' % branch["url"],
+                    '.package(url: "%s", from: "1.2.0")' % version["url"],
+                )))
+            else:
+                self.remote_commit(app, "project.pbxproj", '\n'.join((
+                    'repositoryURL = "%s"; requirement = { kind = revision; revision = %s; };' % (revision["url"], revision["commit"]),
+                    'repositoryURL = "%s"; requirement = { kind = branch; branch = release; };' % branch["url"],
+                    'repositoryURL = "%s"; requirement = { kind = upToNextMajorVersion; minimumVersion = 1.2.0; };' % version["url"],
+                )))
+        self.clone_all()
+        entries = self.pins()["apps"]
+        for entry, pins in zip(entries[:2], expected):
+            self.assertEqual(entry["packages"], pins)
+            for pin in pins:
+                checkout = os.path.join(self.root, "apps", entry["name"], "packages", pin["name"])
+                self.assertEqual(self.raw_git(checkout, "rev-parse", "HEAD"), pin["commit"])
+                remote = pin["url"].removeprefix("file://")
+                self.raw_git(remote, "branch", "-f", "release", "HEAD")
+                self.raw_git(remote, "tag", "1.12.0", "HEAD")
+        before = self.pins_bytes()
+        with unittest.mock.patch.object(self.apps, "resolve_package", side_effect=AssertionError("network")):
+            self.clone_all()
+            self.assertEqual(self.call("check", True)[0], 0)
+        self.assertEqual(self.pins_bytes(), before)
+
+    def test_unreadable_unlocked_requirement_fails_instead_of_pinning_head(self):
+        self.remote_commit("lib/types", "Types.swift", "// types\n")
+        url = self.url_of("lib/types")
+        self.remote_commit("one/alpha", "Package.swift", '.package(url: "%s", from: minimum)\n' % url)
+        self.remote_commit("two/ios", "project.pbxproj", 'repositoryURL = "%s"; requirement = { kind = unknown; };\n' % url)
+        status, out, err = self.call("clone", [])
+        self.assertEqual(status, 1)
+        self.assertEqual(err, [
+            "clone-apps: FAILED alpha: Package.swift: %s: unsupported Swift package requirement: from: minimum" % url,
+            "clone-apps: FAILED ios: project.pbxproj: %s: unsupported project package requirement: kind = unknown;" % url,
+            "clone-apps: 2 of 3 apps failed",
+        ])
+        self.assertEqual(self.head("gamma"), self.remotes["three/gamma"])
+        for entry in self.pins()["apps"]:
+            self.assertNotIn("packages", entry)
+
     def test_pinned_package_metadata_defects_are_reported_without_stopping_other_apps(self):
         self.remote_commit("one/alpha", "Package.resolved", "{\n<<<<<<< HEAD\n[]\n=======\n{}\n>>>>>>> branch\n}\n")
         child = self.remote_commit("lib/child", "Child.swift", "// child\n")
         self.remote_commit("lib/broken", "Broken.swift", "// broken\n")
         broken = self.remote_submodule("lib/broken", "Child", child, None)
         good = self.remote_commit("lib/good", "Good.swift", "// good\n")
-        self.remote_commit("two/ios", "project.pbxproj", 'repositoryURL = "%s";\nrepositoryURL = "%s";\n' % (
-            self.url_of("lib/broken"), self.url_of("lib/good")))
+        self.remote_commit("two/ios", "project.pbxproj", 'repositoryURL = "%s"; requirement = { kind = revision; revision = %s; };\n'
+                           'repositoryURL = "%s"; requirement = { kind = revision; revision = %s; };\n' % (
+            self.url_of("lib/broken"), broken, self.url_of("lib/good"), good))
         expected = [
             "clone-apps: not acquired alpha: src/Package.resolved: unresolved merge conflict",
             "clone-apps: not acquired ios: packages/broken/.gitmodules: .gitmodules gives no URL for the submodule Child; it cannot be obtained",
@@ -1292,7 +1507,7 @@ class SelfTest(unittest.TestCase):
     def test_package_checkout_must_be_a_directory_at_its_pin(self):
         revision = self.remote_commit("lib/types", "Types.swift", "// pinned\n")
         url = self.url_of("lib/types")
-        self.remote_commit("one/alpha", "Package.swift", '.package(url: "%s", from: "1.0.0")\n' % url)
+        self.remote_commit("one/alpha", "Package.swift", '.package(url: "%s", revision: "%s")\n' % (url, revision))
         self.clone_all()
         path = os.path.join(self.root, "apps", "alpha", "packages", "types")
         os.rename(path, path + "-away")

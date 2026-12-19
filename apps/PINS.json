@@ -95,12 +95,14 @@
         {
           "name": "environmentoverrides",
           "url": "https://github.com/nalexn/EnvironmentOverrides",
-          "commit": "d0b763a678d254e51c74c48e83119bd063250ba3"
+          "commit": "d0b763a678d254e51c74c48e83119bd063250ba3",
+          "ref": "refs/tags/0.0.4"
         },
         {
           "name": "viewinspector",
           "url": "https://github.com/nalexn/ViewInspector",
-          "commit": "4d5e732cb5f49d8d819262acaab783efca172e0b"
+          "commit": "2dacb6e514be19379c605a5a11564d0f3fea89d9",
+          "ref": "refs/tags/0.10.5"
         }
       ]
     },
@@ -301,7 +303,8 @@
         {
           "name": "swiftgenplugin-46467f2489e07edc",
           "url": "https://github.com/SwiftGen/SwiftGenPlugin",
-          "commit": "879b85a470cacd70c19e22eb7e11a3aed66f4068"
+          "commit": "879b85a470cacd70c19e22eb7e11a3aed66f4068",
+          "ref": "refs/tags/6.6.2"
         },
         {
           "name": "swiftsoup",
@@ -894,77 +897,91 @@
         {
           "name": "alamofire",
           "url": "https://github.com/Alamofire/Alamofire.git",
-          "commit": "e2b7fd322870326a017e5612c99d66862e4256d2"
+          "commit": "bda9ed57d72988a3a2ada33d824583541f86eac6",
+          "ref": "refs/tags/5.12.2"
         },
         {
           "name": "alamofireimage",
           "url": "https://github.com/Alamofire/AlamofireImage.git",
-          "commit": "490f71307cd48f81d8cc2efd50aeed93e412ff98"
+          "commit": "4cf73d601c482b7d77bae47de3ef1b8bcf328ec1",
+          "ref": "refs/tags/4.4.0"
         },
         {
           "name": "bodega",
           "url": "https://github.com/mastodon/Bodega.git",
-          "commit": "8421649c0177e0cd77d124316ef7d23ff539be6a"
+          "commit": "9f64c81547e94ec86a6c7d9c29f1724a1744b914",
+          "ref": "refs/heads/require_ios15"
         },
         {
           "name": "flanimatedimage",
           "url": "https://github.com/Flipboard/FLAnimatedImage.git",
-          "commit": "d4f07b6f164d53c1212c3e54d6460738b1981e9f"
+          "commit": "d4f07b6f164d53c1212c3e54d6460738b1981e9f",
+          "ref": "refs/tags/1.0.17"
         },
         {
           "name": "kanna",
           "url": "https://github.com/tid-kijyun/Kanna.git",
-          "commit": "3c73af6d3859d9240db60aef233941a715387744"
+          "commit": "41c3d28ea0eac07e4551b28def9de1ede702e739",
+          "ref": "refs/tags/5.3.0"
         },
         {
           "name": "keychainaccess",
           "url": "https://github.com/kishikawakatsumi/KeychainAccess.git",
-          "commit": "e0c7eebc5a4465a3c4680764f26b7a61f567cdaf"
+          "commit": "84e546727d66f1adc5439debad16270d0fdd04e7",
+          "ref": "refs/tags/v4.2.2"
         },
         {
           "name": "lightchart",
           "url": "https://github.com/Bearologics/LightChart.git",
-          "commit": "a7e724e9ec3cdcaa2d0840b95780e66b870dbf1e"
+          "commit": "a7e724e9ec3cdcaa2d0840b95780e66b870dbf1e",
+          "ref": "refs/heads/master"
         },
         {
           "name": "mastoparse",
           "url": "https://github.com/mastodon/MastoParse.git",
-          "commit": "ce10e6999a6ad886a400863429e4b3f3ca004bdd"
+          "commit": "ce10e6999a6ad886a400863429e4b3f3ca004bdd",
+          "ref": "refs/heads/main"
         },
         {
           "name": "metatextkit",
           "url": "https://github.com/mastodon/MetaTextKit.git",
-          "commit": "2959963fbcb77808bd9a167ea35d21e25304c358"
+          "commit": "798f05e6e90544c0b1d3421c25296b39612e899f",
+          "ref": "refs/heads/2.2.5-xcode16"
         },
         {
           "name": "nextlevelsessionexporter",
           "url": "https://github.com/NextLevel/NextLevelSessionExporter.git",
-          "commit": "4a9336d79344370ffbdd215a6744b2e003ec78e3"
+          "commit": "1fd5ad50fa415b4b197e9b05c0cdd3cc2ee6731e"
         },
         {
           "name": "sdwebimage",
           "url": "https://github.com/SDWebImage/SDWebImage.git",
-          "commit": "c3ad5e1a9bf55c9b76d4c362430b5fcded96c502"
+          "commit": "2de3a496eaf6df9a1312862adcfd54acd73c39c0",
+          "ref": "refs/tags/5.21.7"
         },
         {
           "name": "sdwebimageswiftui",
           "url": "https://github.com/SDWebImage/SDWebImageSwiftUI.git",
-          "commit": "d1f7b2b48ef9dfbcea42c27dccff55f3eac5a28f"
+          "commit": "0e331457ca9af2f0b08bcaa138a91ffb907b004f",
+          "ref": "refs/tags/3.1.4"
         },
         {
           "name": "swift-collections",
           "url": "https://github.com/apple/swift-collections.git",
-          "commit": "c423e344e9d88520855da70b8e51c38624895e8b"
+          "commit": "c423e344e9d88520855da70b8e51c38624895e8b",
+          "ref": "refs/tags/1.7.8"
         },
         {
           "name": "swift-nio",
           "url": "https://github.com/apple/swift-nio.git",
-          "commit": "6323f1689970aba0c20c5b8c531e610e478c5a05"
+          "commit": "ba59188d8fe2b3ae302e70d8836c62a0d50fc38d",
+          "ref": "refs/tags/2.106.1"
         },
         {
           "name": "uitextview-placeholder",
           "url": "https://github.com/MainasuK/UITextView-Placeholder.git",
-          "commit": "f90ce9a6698258852a463e74a4fb3c5895e1408b"
+          "commit": "f90ce9a6698258852a463e74a4fb3c5895e1408b",
+          "ref": "refs/tags/1.4.2"
         }
       ]
     },
