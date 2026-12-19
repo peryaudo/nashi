@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIView/compile_UIView_animate_withDuration_delay_options_animations_completion",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b724ebd740b826f0872c2bb0ba4e57f5f00cbbb3244f6622e45a9b9b7dab505f"
+}

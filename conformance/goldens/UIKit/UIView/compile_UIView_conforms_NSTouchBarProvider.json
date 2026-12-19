@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIView/compile_UIView_conforms_NSTouchBarProvider",
+  "records": [
+    {
+      "key": "canImportAppKit",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a9c71a49eed869a4b7cd8e8ce7e36d3f849272cda068bab54b298f53bccdc22c"
+}

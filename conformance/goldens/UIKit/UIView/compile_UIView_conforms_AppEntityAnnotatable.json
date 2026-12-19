@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIView/compile_UIView_conforms_AppEntityAnnotatable",
+  "records": [
+    {
+      "key": "conforms",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3b72274328bf7937f2645d450e29c8bc200460fb66696fca7f6dd857d9c992b7"
+}

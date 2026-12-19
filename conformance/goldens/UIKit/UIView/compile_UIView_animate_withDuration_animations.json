@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIView/compile_UIView_animate_withDuration_animations",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "aca19f8ebe18c49ef9af1e6eeac1d83d1a0541aa966117945d086bb590e1d9b0"
+}

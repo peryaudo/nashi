@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIView/compile_UIView_animate_withDuration_delay_usingSpringWithDamping_initialSpringVelocity_options_animations_completion",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "799e4f0b5dbe196b3af6e8b657663123533ddb1796c77b37926b60a3dc3317c6"
+}

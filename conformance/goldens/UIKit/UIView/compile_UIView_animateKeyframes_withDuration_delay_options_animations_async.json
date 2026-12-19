@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIView/compile_UIView_animateKeyframes_withDuration_delay_options_animations_async",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "97ab838a42a29e6871d4c32d4e171bf240bb640001e8e9655ff1c9802b9f71c6"
+}

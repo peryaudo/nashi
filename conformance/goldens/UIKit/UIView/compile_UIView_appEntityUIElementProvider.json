@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIView/compile_UIView_appEntityUIElementProvider",
+  "records": [
+    {
+      "key": "canImportAppIntents",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c8937cc2eb84c37fc311000a073065ef3831bcada36e70fdb292e0322bbf5050"
+}

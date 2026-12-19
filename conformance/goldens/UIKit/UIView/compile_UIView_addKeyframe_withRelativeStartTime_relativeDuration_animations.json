@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIView/compile_UIView_addKeyframe_withRelativeStartTime_relativeDuration_animations",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "476ac231445a23aceffe4ab3ce12f54ccc62503dd4b74e87b1ba7465b9d6ee91"
+}

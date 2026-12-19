@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIView/compile_UIView_appEntityIdentifier",
+  "records": [
+    {
+      "key": "identifierTypeCompiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "750a23b43b970836a76dfd5c7072b8779c7060043273a9af4e63615f9bd7de4a"
+}
