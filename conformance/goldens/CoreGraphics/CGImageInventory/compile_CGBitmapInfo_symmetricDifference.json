@@ -1,0 +1,13 @@
+{
+  "probe": "CoreGraphics/CGImageInventory/compile_CGBitmapInfo_symmetricDifference",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "610f567189b3df9eaa2421bcdc18b4de9b1d85717f6260c2190a4f23c054427e"
+}

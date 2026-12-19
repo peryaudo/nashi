@@ -1,0 +1,13 @@
+{
+  "probe": "CoreGraphics/CGImageInventory/compile_CGBitmapInfo_component",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d12829c1712a2776e7fd74149133752cafdbcb61fb7c8c15380cb9507fa99808"
+}

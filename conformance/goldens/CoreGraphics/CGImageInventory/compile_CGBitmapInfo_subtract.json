@@ -1,0 +1,13 @@
+{
+  "probe": "CoreGraphics/CGImageInventory/compile_CGBitmapInfo_subtract",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c78515eb63b01c8a26aa8dcd5faacc45a4faa823b41bcb7d84a39cf8efef3f53"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "CoreGraphics/CGImageInventory/compile_CGBitmapInfo_pixelFormat",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cf0325f0d93c98c3e38470cdc258147d791f9e23e2fc007efcc95c096a838d00"
+}

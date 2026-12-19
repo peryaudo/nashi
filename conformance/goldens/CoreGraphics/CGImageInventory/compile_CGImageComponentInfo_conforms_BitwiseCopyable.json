@@ -1,0 +1,13 @@
+{
+  "probe": "CoreGraphics/CGImageInventory/compile_CGImageComponentInfo_conforms_BitwiseCopyable",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "69197584db75394b0e5e9a8c18c6b5373650e385dbf6a51dd43c429ea6c0681e"
+}

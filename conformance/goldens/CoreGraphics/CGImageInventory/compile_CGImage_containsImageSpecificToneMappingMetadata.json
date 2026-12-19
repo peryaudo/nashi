@@ -1,0 +1,13 @@
+{
+  "probe": "CoreGraphics/CGImageInventory/compile_CGImage_containsImageSpecificToneMappingMetadata",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1aedd429cbdd3f74cdd8de09671f04b449d9fdbc9118c741b2994c0a78b828f5"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "CoreGraphics/CGImageInventory/compile_CGImage_calculatedContentAverageLightLevel",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8d9d2dc9067d3441d68bd51dec1a3ff9ee8c6c6c6492141f9053f6bf7696418f"
+}

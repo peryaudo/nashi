@@ -1,0 +1,13 @@
+{
+  "probe": "CoreGraphics/CGImageInventory/compile_CGImage_copyWithCalculatedHDRStats",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "050ff52d36fea68c59fac6f3346f4badd7382d4df2104e87ef3cd3460e334fdd"
+}

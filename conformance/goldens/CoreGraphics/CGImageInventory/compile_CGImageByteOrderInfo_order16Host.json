@@ -1,0 +1,13 @@
+{
+  "probe": "CoreGraphics/CGImageInventory/compile_CGImageByteOrderInfo_order16Host",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bc2754b89e45c81ef9351cb201b957cd70634c8c4d6bdfad1106425e4a81e7bd"
+}
