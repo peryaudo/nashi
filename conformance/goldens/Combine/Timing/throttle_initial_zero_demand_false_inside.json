@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Timing/throttle_initial_zero_demand_false_inside",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["up gets subscriber", "up hands over 0", "down gets subscription at 1000", "up subscription 0 request unlimited", "up handed over 0", "up sends 1", "up gets back max 0", "-- advanced to 1000", "-- initial arrival: calls 0, stored 0, cancels 0, now 1000, now reads 3, tolerance reads 0", "-- advanced to 1010", "up sends 2", "up gets back max 0", "-- second arrival: calls 0, stored 0, cancels 0, now 1010, now reads 4, tolerance reads 0", "up sends 3", "up gets back max 0", "-- third arrival: calls 0, stored 0, cancels 0, now 1010, now reads 5, tolerance reads 0", "-- advanced to 1015", "down requests max 1", "clock #0 schedule after 1050 tolerance 7 options nil at now 1015", "down request returned", "-- requested: calls 1, stored 1, cancels 0, now 1015, now reads 6, tolerance reads 1", "clock runs #0 due 1050 at now 1050", "down gets 1 at 1050", "down returns max 0", "clock ran #0", "-- advanced to 2000", "-- end: calls 1, stored 0, cancels 0, now 2000, now reads 7, tolerance reads 1"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bf4bd9077e81707a8be1f41c0c47cd26e2f1efb037824e9c990c1008d90ea9b4"
+}
