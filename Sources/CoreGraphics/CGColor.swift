@@ -260,30 +260,14 @@ public final class CGColorSpace: @unchecked Sendable, Hashable {
 public func CGColorSpaceCreateDeviceRGB() -> CGColorSpace { CGColorSpace.deviceRGB }
 public func CGColorSpaceCreateDeviceGray() -> CGColorSpace { CGColorSpace.deviceGray }
 
-@frozen
-public struct CGColorSpaceModel: RawRepresentable, Equatable, Hashable, Sendable, BitwiseCopyable {
-    public let rawValue: Int32
-    public init?(rawValue: Int32) { self.rawValue = rawValue }
-
-    public static let unknown = Self(rawValue: -1)!
-    public static let monochrome = Self(rawValue: 0)!
-    public static let rgb = Self(rawValue: 1)!
-    public static let cmyk = Self(rawValue: 2)!
-    public static let lab = Self(rawValue: 3)!
-    public static let deviceN = Self(rawValue: 4)!
-    public static let indexed = Self(rawValue: 5)!
-    public static let pattern = Self(rawValue: 6)!
-    public static let XYZ = Self(rawValue: 7)!
+extension CGColorSpaceModel: RawRepresentable {
+    public init?(rawValue: Int32) {
+        self = unsafeBitCast(rawValue, to: CGColorSpaceModel.self)
+    }
 }
 
-@frozen
-public struct CGColorRenderingIntent: RawRepresentable, Equatable, Hashable, Sendable, BitwiseCopyable {
-    public let rawValue: Int32
-    public init?(rawValue: Int32) { self.rawValue = rawValue }
-
-    public static let defaultIntent = Self(rawValue: 0)!
-    public static let absoluteColorimetric = Self(rawValue: 1)!
-    public static let relativeColorimetric = Self(rawValue: 2)!
-    public static let perceptual = Self(rawValue: 3)!
-    public static let saturation = Self(rawValue: 4)!
+extension CGColorRenderingIntent: RawRepresentable {
+    public init?(rawValue: Int32) {
+        self = unsafeBitCast(rawValue, to: CGColorRenderingIntent.self)
+    }
 }

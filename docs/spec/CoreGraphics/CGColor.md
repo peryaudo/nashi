@@ -137,6 +137,26 @@ names, in `CoreGraphics`, below Foundation, which exports the module again.
 - `CFDictionary` is a name without members. The probes of this area pass nil.
 - [CFD] lists `Equatable` and `Hashable` for `CFDictionary`; they are left out with its members.
 
+## C import follow-up
+
+The two enums use the C header `CGColor.h` and the same open, frozen enum
+representation as `CGRectEdge`. Their Swift extensions preserve arbitrary signed
+32-bit raw values, as observed in U2–U5. The target compiler imports an
+`objc_bridge(id)` pointer typedef as a CF class with the reflected name of its C
+typedef. In a local compiler experiment a C factory annotated `cf_returns_retained`
+and `swift_name` imports as an initializer and returns a retained Swift backing
+object. Swift extensions of the imported class cannot declare either designated
+or convenience initializers. A C factory taking a C string imports with an
+`UnsafePointer<CChar>` parameter, and a factory taking a forward-declared NSString
+has no accessible Swift initializer in a module below Foundation. Consequently
+CGColorSpace's `init(name: CFString)` still requires the Core Foundation string
+representation and its bridge to NSString before it can be implemented as an
+imported factory. CGColor's component initializer also requires that imported
+CGColorSpace type. The existing class and alias declarations preserve those API
+signatures until then. The remaining reflection and named-space identity gaps
+are listed individually in `docs/known-gaps.md`. The public target judge reports
+230/327 PASS (97 FAIL), two more passes than before the import.
+
 ## Unspecified: confirm with a probe
 
 The goldens answer U1 to U29 as far as "Oracle answers" says.
