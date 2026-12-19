@@ -220,8 +220,13 @@ class XcodeProject:
         if len(matches) != 1:
             raise ValueError(f"expected one configuration named {name}")
         config = matches[0]
-        if "baseConfigurationReference" in config:
-            raise ValueError("external build configuration files are unsupported")
+        external_keys = ("baseConfigurationReference", "baseConfigurationReferenceAnchor",
+                         "baseConfigurationReferenceRelativePath")
+        references = [key for key in external_keys if key in config]
+        if references:
+            owner = obj.get("name", "project")
+            raise ValueError(f"external build configuration files are unsupported in {owner} {name}: "
+                             + ", ".join(references))
         if not isinstance(config["buildSettings"], dict):
             raise ValueError("expected a build settings dictionary")
         return config["buildSettings"]

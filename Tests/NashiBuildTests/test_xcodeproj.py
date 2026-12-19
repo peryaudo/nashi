@@ -138,6 +138,31 @@ class XcodeProjectTests(unittest.TestCase):
              "settings": {"ATTRIBUTES": ["Weak"]}},
         ])
 
+    def test_external_configurations_are_diagnosed_at_each_level(self):
+        project = PROJECT.replace("children = (group, resource);", "children = (group, resource, configFile, configFolder);")
+        project = project.replace("        app = {", """        configFile = { isa = PBXFileReference; path = Config/Build.xcconfig; sourceTree = "<group>"; };
+        configFolder = { isa = PBXFileSystemSynchronizedRootGroup; path = Config; sourceTree = "<group>"; };
+        app = {""")
+        (self.root / "Config").mkdir()
+        (self.root / "Config/Build.xcconfig").write_text("SWIFT_VERSION = 6.0\n")
+        direct = "baseConfigurationReference = configFile;"
+        anchor = "baseConfigurationReferenceAnchor = configFolder;"
+        relative = "baseConfigurationReferenceRelativePath = Build.xcconfig;"
+        for owner, references in (("project", ("pd", "pr")), ("Demo", ("td", "tr"))):
+            for configuration, ref in zip(("Debug", "Release"), references):
+                for fields in (direct, anchor + relative, anchor, relative):
+                    with self.subTest(owner=owner, configuration=configuration, fields=fields):
+                        marker = f"{ref} = {{ isa = XCBuildConfiguration;"
+                        self.file.write_text(project.replace(marker, marker + fields))
+                        message = self.build(self.project, "--configuration", configuration.lower(), status=1)
+                        keys = [key for key in ("baseConfigurationReference", "baseConfigurationReferenceAnchor",
+                                                "baseConfigurationReferenceRelativePath") if key + " =" in fields]
+                        self.assertEqual(message, f"external build configuration files are unsupported in "
+                                                  f"{owner} {configuration}: " + ", ".join(keys))
+                        other = "release" if configuration == "Debug" else "debug"
+                        self.assertEqual(self.build(self.project, "--configuration", other)["configuration"],
+                                         other.capitalize())
+
     def test_invalid_project_data(self):
         for contents in ("{", PROJECT.replace("fileRef = swift;", "fileRef = missing;"),
                          PROJECT.replace("files = (sourceBuild,)", "files = (sourceBuild, sourceBuild,)"),

@@ -42,5 +42,9 @@ referenced. Synchronized traversal ignores hidden entries, treats directories
 such as asset catalogs as resource units, and uses file suffixes to identify
 source files. Synchronized membership exceptions, external configuration files,
 other source-tree variables and cross-project target dependencies are unsupported
-and diagnosed. Build setting evaluation, other build phases, resource processing,
+and diagnosed. For the selected project or target configuration, external files
+are diagnosed for both `baseConfigurationReference` and the synchronized-folder
+form (`baseConfigurationReferenceAnchor` and `baseConfigurationReferenceRelativePath`).
+Either field of the synchronized-folder form also triggers a diagnostic when the
+other field is missing. Build setting evaluation, other build phases, resource processing,
 package resolution and compilation are subsequent work.
