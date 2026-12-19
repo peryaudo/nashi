@@ -490,3 +490,30 @@ in `convert_generic_rgb_nan_to_extended_srgb`, and the gray component is NaN in
 the existing generic RGB matrix, whose nonzero coefficients propagate a NaN from any input
 channel throughout its outputs and into luminance. Both new probes pass on the target.
 The public judge reports 220/306 PASS (86 FAIL), with the remaining failures unchanged.
+
+## Additional questions for generic spaces and equality
+
+- U33 (extends U8 and U10). Do the name strings reported by the generic gray and generic RGB
+  component initializers also work as inputs to `CGColorSpace.init(name:)`? Earlier probes
+  established the names of the returned spaces and did not attempt these lookups. The public
+  probes `space_generic_gray_name_lookup` and `space_generic_rgb_name_lookup` pass each
+  reported name to the initializer and record acceptance, returned name, model and equality
+  with the original space. The oracle answer is pending.
+- U34 (extends U18 and U27). What does conversion between the two generic spaces give in each
+  direction? `convert_generic_gray_to_generic_rgb` samples black, white, midtones and the
+  generic curve's low segment and breakpoint. `convert_generic_rgb_to_generic_gray` samples
+  the primaries, black, white, neutral and mixed colors. Both use the destination space of the
+  appropriate component initializer, and record whether conversion succeeds, destination
+  space equality and name, components and their Double bit patterns, and alpha. The results
+  can distinguish repetition of the original gray value with unchanged precision from a
+  transfer-curve round trip, and luminance in decoded versus encoded channels. Additional
+  holdout coverage uses different inputs for generic RGB to generic gray. The oracle answers
+  are pending.
+- U35 (extends U16 and U17). `equality_nan` compares one object to itself and to its
+  identity-preserving copy. Whether distinct objects with NaN components compare equal
+  remains open, as does equality of distinct objects with NaN alpha. The public probes
+  `equality_distinct_nan_component` and `equality_distinct_nan_alpha` create separate
+  generic gray colors with the same inputs, check identity, NaN preservation and component
+  bit-pattern equality, then record equality in both directions, equal hashes if equal, and
+  the Set count. These distinguish equality based on numeric values from equality that also
+  equates identical NaN bit patterns. The oracle answers are pending.
