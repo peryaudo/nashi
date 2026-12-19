@@ -427,13 +427,19 @@ and sample coordinates. The observations apply to the tested renderer and inputs
 - U34. `draw_assigned_image` records the assigned image's red and magenta
   samples and zero calls to draw(in:).
 
+## Additional probes awaiting oracle answers
+
+- U21. `nine_parts_outside_trailing_traces` and `nine_parts_outside_leading_traces`
+  record complete horizontal and vertical pixel traces with interpolation disabled
+  for centers (0.5, 0.5, 1, 1) and (-0.5, -0.5, 1, 1), respectively.
+  Both use the coordinate-encoded 32×32 source at scale 1 in a 96×80 destination.
+  In addition to the center traces, each records traces through its expected
+  unscaled outer cells, so a clear center trace cannot obscure the clipping
+  boundary on the other axis. The trailing case tests the predicted transitions
+  at x=56 and y=48, and the leading case tests extension beyond the leading edges.
+
 ## Not probed
 
-- Exact clipping boundaries for `contentsCenter` (0.5, 0.5, 1, 1) in U21:
-  record full horizontal and vertical traces with interpolation disabled through
-  the expected transitions at x=56 and y=48. Other out-of-unit centers, such as
-  (-0.5, -0.5, 1, 1) on the same image and layer, would test whether the model
-  also applies to a center extending past the leading edges.
 - `contentsRect`, `contentsCenter` and `contentsScale` with NaN or infinity: setting each, reading it back and
   drawing image A with `resize` and `center` would settle them.
 - What the screen shows as opposed to `render(in:)`. Only a screenshot of a window would tell.
