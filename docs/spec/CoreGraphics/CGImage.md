@@ -474,9 +474,47 @@ Copies and crops
   [17,97,176,152,152]. Increasing source stride to 10 or reducing crop height to two
   gives full packed length at all three depths. Changing only the byte sequence in
   `*_tall_distinct_pattern` gives [0,68,204], [0,64,134,196,139,200] and
-  [1,2,0,8,25], with the same lengths as `*_tall`. A general rule for the source
-  positions after the first packed row and the short counts remains unspecified.
-  The byte-perturbation cases described in U16 await oracle answers.
+  [1,2,0,8,25], with the same lengths as `*_tall`.
+
+  The 15 `crop_bit_perturb_*`, `crop_mask_perturb_*` and `crop_four_bit_perturb_*`
+  goldens locate the source bytes contributing to each packed output row. For the
+  three-row crops at y 0 with crop height times packed stride no greater than
+  the source stride, the observed zero-based start offsets of packed rows 0, 1
+  and 2 fit `0`, `4*S - 3*p` and `7*S - 5*p`, respectively, where `S` is the
+  source stride and `p` the packed stride. The table gives the source offsets for
+  rows 1 and 2 and the returned lengths for each probed source height. A dash
+  denotes a height/stride combination without a probe.
+
+  | Probe prefix | S | p | Row 1 | Row 2 | Height 5 count | Height 9 count | Height 24 count |
+  | --- | --- | --- | --- | --- | --- | --- | --- |
+  | `crop_bit_perturb` | 8 | 1 | 29 | 51 | 2 | 3 | 3 |
+  | `crop_bit_perturb` | 10 | 1 | 37 | 65 | 2 | - | 3 |
+  | `crop_mask_perturb` | 8 | 2 | 26 | 46 | 4 | 6 | 6 |
+  | `crop_mask_perturb` | 10 | 2 | 34 | 60 | 4 | - | 6 |
+  | `crop_four_bit_perturb` | 10 | 3 | 31 | 55 | 6 | - | 9 |
+
+  The offsets and count columns are from the goldens with suffixes `5_8`, `9_8`,
+  `24_8`, `5_10` and `24_10`. A packed row whose start is at or beyond the end
+  of the available source bytes is missing. In particular, all the row-2 offsets in the table
+  exceed the corresponding five-row source's byte length. This accounts for
+  the shorter returns from those sources. The bytes in `*_tall_two_rows` fit
+  the row-1 offset `3*S - 2*p` (22, 20 and 18 at depths 1, 2 and 4). This also
+  explains the single packed row in `crop_bit` and `crop_mask`: the source stride
+  is 4, the data length is 8, and the calculated row-1 starts are 10 and 8.
+
+  An exception occurs in the 4-bit `crop_four_bit_perturb_5_8`,
+  `crop_four_bit_perturb_9_8` and `crop_four_bit_perturb_24_8` goldens. The
+  packed stride is 3 and the data length is always 5. The first three output
+  bytes are the shifted bits from source bytes 0 through 2. Perturbing source
+  byte 8 changes the high nibble of output byte 3 to 15; perturbing source
+  byte 24 changes its low nibble and the high nibble of output byte 4 to 15;
+  perturbing source byte 25 changes the low nibble of output byte 4 to 15.
+  Increasing source height leaves these contributions and the five-byte count
+  unchanged. In `crop_four_bit_tall_wide_crop`, the width-7 crop has packed
+  stride 4 and returns twelve bytes whose shifted rows fit starts 0, 8 and 28.
+  Both exceptional layouts have crop height times packed stride greater than
+  source stride. The goldens establish these cases; further crop heights and
+  the transition around this size relation remain unprobed.
 - U17. `copy_srgb` and `copy_gray` change the name to kCGColorSpaceSRGB and
   kCGColorSpaceGenericGrayGamma2_2 respectively, preserving the samples and layout.
   `copy_mismatch` and `copy_mask_space` give nil. `copy_alpha` has no source;
@@ -569,10 +607,13 @@ Each is "Unspecified: confirm with a probe"; the inputs named would settle it.
   confirmed by `mask_8_8`. No documented construction route within this area's scope is
   known to produce the required source. A public route that does so would allow recording
   the actual source alpha mode, copy existence, properties and bytes.
-- U16, `cropping(to:)` for an unaligned sub-byte crop: the general rule for source
-  positions after the first packed row and for returned length. The byte-perturbation
-  cases described in U16 cover all source offsets at five height/stride combinations;
-  their oracle observations are pending.
+- U16, `cropping(to:)` for an unaligned sub-byte crop taller than three rows, and
+  at the boundary where crop height times packed stride equals or exceeds source
+  stride. Repeat the byte-perturbation method for a 13-by-24 source with stride 8,
+  crop width 5 and depths 1, 2 and 4, varying crop height to 4 and 5. For 4-bit
+  crops of height 3, also compare source strides 7, 9 and 10 and crop widths 5
+  and 7 where the rectangle fits. Record packed stride, returned length and
+  contribution of each source byte to the output, including partial packed rows.
 - Images whose size in bytes overflows or cannot be allocated: `bytesPerRow * height` just above
   `Int.max`.
 - A `releaseData`, pointer or position function that returns more bytes than asked.
