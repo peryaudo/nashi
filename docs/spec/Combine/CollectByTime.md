@@ -5,8 +5,10 @@ Spec memo for `collect(_:options:)` of `Publisher`, its strategy type
 `Publishers.TimeGroupingStrategy`, and the publisher it returns, `Publishers.CollectByTime`
 (PROMPT.md §7.6 step 2). Every statement is an own-words summary of the cited page; nothing is
 quoted. "Unspecified" marks what the pages do not say; each such item states the inputs that make
-the open answers differ and the value that tells them apart. The oracle has not run for this area:
-no statement below is an oracle answer.
+the open answers differ and the value that tells them apart. Goldens of the area are recorded in
+`conformance/goldens/Combine/CollectByTime/`, but their answers are not yet written into this memo:
+apart from "Ended the process", no statement below is an oracle answer, and where a golden exists it
+decides the item.
 
 ## Sources
 
@@ -303,8 +305,9 @@ actions can also be invoked directly to observe early or cancelled work.
 The holdout set samples the public behaviors for recurring groups, empty
 periods, boundary ordering, early actions, count grouping and timer phase,
 upstream demand and exhausted demand, completion, failure, and cancellation,
-with different scheduler intervals, values or counts. Oracle observations
-remain pending for both sets.
+with different scheduler intervals, values or counts. Of the public
+probes, `immediate_properties` has no golden yet, and `request_none_time` and
+`request_none_count` have none because the process ended (next section).
 
 ## Ended the process
 
