@@ -1,12 +1,12 @@
 <!-- SPDX-License-Identifier: Apache-2.0 -->
 # UIKit/DrawRect
 
-- 2026-12-19 (baseline) `make build` succeeded. Subsequently
+- 2026-12-19 (baseline) `make build` succeeded. The latest run of
   `make conform FILTER=UIKit/DrawRect` exited 2 and printed
-  `UIKit/DrawRect: public 0/447 PASS (447 FAIL)` and
-  `conform: 0/447 PASS (447 FAIL); not everything passes`.
+  `UIKit/DrawRect: public 0/463 PASS (463 FAIL)` and
+  `conform: 0/463 PASS (463 FAIL); not everything passes`.
   Linux has no UIKit module (compiler diagnostic: `no such module 'UIKit'`).
-  No TRAP or NO_GOLDEN results. The later area item owes all 447 probes once
+  No TRAP or NO_GOLDEN results. The later area item owes all 463 probes once
   UIKit, UIView, CoreGraphics context drawing, and QuartzCore layer display
   and rendering prerequisites are available. Each public probe below, relative
   to UIKit/DrawRect, has baseline result FAIL.
@@ -63,6 +63,7 @@
   - `entry_2_zero`
   - `entry_3_offset`
   - `entry_3_zero`
+  - `entry_blend_mode`
   - `entry_paint_state`
   - `first_detached_display`
   - `first_detached_flush`
@@ -171,6 +172,9 @@
   - `layer_mapping_top`
   - `layer_mapping_topLeft`
   - `layer_mapping_topRight`
+  - `mode_assign_invalid_100`
+  - `mode_assign_invalid_13`
+  - `mode_assign_invalid_minus_1`
   - `mode_invalid_100`
   - `mode_invalid_13`
   - `mode_invalid_minus_1`
@@ -204,6 +208,10 @@
   - `outside_drawing`
   - `partial_before_first`
   - `partial_empty_false`
+  - `partial_empty_pattern_false_false`
+  - `partial_empty_pattern_false_true`
+  - `partial_empty_pattern_true_false`
+  - `partial_empty_pattern_true_true`
   - `partial_empty_true`
   - `partial_offset`
   - `partial_pair_contained`
@@ -430,10 +438,15 @@
   - `placement_top_90_80_2_true`
   - `plain_contents_lifecycle`
   - `render_twice`
+  - `repaint_pattern_false_false`
+  - `repaint_pattern_false_true`
+  - `repaint_pattern_true_false`
+  - `repaint_pattern_true_true`
   - `repaint_smaller_false_false`
   - `repaint_smaller_false_true`
   - `repaint_smaller_true_false`
   - `repaint_smaller_true_true`
+  - `repaint_uniform_offset_false_false`
   - `resize_and_mark_scaleToFill`
   - `resize_and_mark_topLeft`
   - `resize_back`
@@ -445,7 +458,10 @@
   - `scale_mapping_1`
   - `scale_mapping_2`
   - `scale_mapping_3`
+  - `scale_nan`
   - `scale_negative`
+  - `scale_negative_infinity`
+  - `scale_positive_infinity`
   - `scale_replacement_samples`
   - `scale_zero`
   - `super_drawing`

@@ -153,6 +153,11 @@ confirm the declarations and conformances listed above.
 - Q2–Q3. The complete named-case table below follows `mode_raw_values`. All named
   cases round-trip. Raw values -1, 13 and 100 also round-trip as values
   (`mode_invalid_minus_1`, `mode_invalid_13`, `mode_invalid_100`).
+  Assigning any of those three unnamed values after displaying a view in
+  scaleToFill reads back mode 0, leaves gravity resize and bounds-change false,
+  and neither marks nor adds a draw call in the next cycle
+  (`mode_assign_invalid_minus_1`, `mode_assign_invalid_13`,
+  `mode_assign_invalid_100`).
 
 | Mode | Raw value | Gravity set by view | Bounds-change flag |
 |---|---:|---|---|
@@ -186,6 +191,10 @@ confirm the declarations and conformances listed above.
 - Q6. Zero resets both scales to 3 and draws at 3; -1 stores -1 in both and no
   drawing occurs in the cycle. 0.5 and 1.5 are stored and used in the transform
   (`scale_zero`, `scale_negative`, `scale_half`, `scale_fraction`).
+  NaN, positive infinity and negative infinity are each stored in both view
+  and layer, with the display mark true before displayIfNeeded. The process
+  survives that cycle with no draw call or context (`scale_nan`,
+  `scale_positive_infinity`, `scale_negative_infinity`).
 
 ### Drawing cycle
 
@@ -262,8 +271,10 @@ confirm the declarations and conformances listed above.
   read twice (`context_lifetime`).
 - Q32. Path empty at entry, default fill and stroke black, explicit opaque orange
   yields opaque orange (consistent with alpha 1)
-  (`entry_paint_state`). The blend mode is not distinguished by these
-  nonoverlapping opaque fills.
+  (`entry_paint_state`). The half-alpha fill over an opaque contrasting
+  fill gives (0.45098, 0.298039, 0.501961, 1) in the overlap, and
+  (0.05098, 0.2, 0.45098, 0.501961) over the initially clear area.
+  These samples establish normal (source-over) blending (`entry_blend_mode`).
 - Q33. Second call resets path, CTM, clip and fill to their entry values even if
   the first changes them (`context_state_next_call`).
 
@@ -288,22 +299,27 @@ D12 and D13 expressly permit unpredictable results in these cases.
   the first magenta fill, and in `repaint_smaller_false_false` they are blue.
   The last observation differs from simply retaining the previous bitmap
   outside the second square. These answers describe a uniform first drawing
-  and a second fill at the origin. Whether the behavior depends on the first
-  content or the position of the second fill is still open. The
-  `repaint_pattern_*` probes sample all four original patches, the interior
-  of an offset second fill, and the parent before and after the repaint, for
-  all four opacity and clearing combinations. The
-  `repaint_uniform_offset_false_false` control keeps the original uniform first drawing and uses
-  the same offset second fill and sample points as the pattern probes.
-  Their retention results await the oracle.
+  and a second fill at the origin, with no intervening sample render.
+  With a four-patch first drawing, an intervening sample render and an offset
+  second fill, all four opacity and clearing combinations draw twice. The
+  interior of the second fill is blue, and every sampled original patch
+  outside it shows the green parent when nonopaque or black when opaque,
+  with either clearing setting (`repaint_pattern_*`, suffixes are clears
+  then opaque). The uniform first-drawing control with the same intervening
+  render and offset fill also shows the green parent outside the blue fill
+  (`repaint_uniform_offset_false_false`). These observations leave the
+  independent effects of fill location and intervening render unsettled.
 - Q38. With clearing false the empty partial redraw retains the first magenta
   fill everywhere sampled; with clearing true all sampled points show parent
   green, and render adds a third call after the two display calls
   (`partial_empty_false`, `partial_empty_true`). These answers cover a
-  uniform first drawing. The `partial_empty_pattern_*` probes measure
-  retention separately inside and outside the invalid rectangle in each of
-  the four original patches, for both opacity and clearing settings, before
-  and after the empty draw. Their results await the oracle.
+  uniform first drawing. For a four-patch first drawing with intervening
+  sample render, the empty partial redraw retains all eight interior samples
+  inside and outside the invalid rectangle when clearing is false (either
+  opacity) or clearing and opacity are both true. With clearing true and
+  opacity false all eight samples show green parent and the sample render
+  produces a third call. The exterior parent sample is green in every case
+  (`partial_empty_pattern_*`, suffixes are clears then opaque).
 - Q39. Changing the background marks and draws a second time; the blue square
   is surrounded by the replacement yellow background (`background_replacement`,
   `mutation_background`).
@@ -378,28 +394,15 @@ background. A golden there records what the pinned simulator does. A probe of Q3
 draws its first content over the whole bounds, or says in its key that memory was never painted; one whose
 result differs between two runs is not a fact to match and moves to "Not probed".
 
-## Additional oracle questions
-
-The following probes await an oracle answer.
-
-- Q3: `mode_assign_invalid_minus_1`, `mode_assign_invalid_13` and
-  `mode_assign_invalid_100` assign the constructed unnamed values after a first
-  display. They record the view's readback, layer gravity, bounds-change flag,
-  display mark and next drawing log. Each input is isolated in case assignment
-  ends the process.
-- Q6: `scale_nan`, `scale_positive_infinity` and `scale_negative_infinity`
-  each assign one nonfinite scale to a small (8 by 8 point) view and request one
-  display cycle. They record the scales of the view and layer, the display mark
-  and the drawing log and context if the process survives.
-- Q32: `entry_blend_mode` fills two overlapping rectangles in one drawing call,
-  using an opaque contrasting color followed by a half-alpha color without
-  changing the context's blend mode. The three interior samples distinguish the
-  original fill, the overlap and the second fill over the initially clear area.
-
 ## Not probed
 
 The following inputs remain outside the recorded answers.
 
+- Q37: isolate the effect of an intervening render from the second fill's
+  location. With nonopaque view and clearing false, repeat the uniform first
+  drawing and origin second fill with an intervening sample render, and the
+  uniform first drawing and offset second fill without an intervening render.
+  Record drawing logs and interior samples inside and outside the second fill.
 - Other screens than the pinned device's. Input that would settle it: Q1 and Q22 in a shown window on a device of
   another scale.
 - Very large bounds, for which a layer may not use one bitmap. Input: the log for a view of 5,000 by 5,000 points,
