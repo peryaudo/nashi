@@ -200,24 +200,37 @@ bounds corners. The bounds origin cancels for frame geometry.
 
 ### Frame setting
 
-The identity and nonsingular affine axis-aligned cases preserve bounds.origin
-and compensate position for anchor and transform. The proposed general rule
-that every requested frame reads back unchanged fails for arbitrary rotations
-and singular transforms. The rotation samples are consistent with applying
-the inverse linear transform to the requested size vector and taking the
-absolute component magnitudes, then positioning the center of the transformed
-bounds at the requested center (the rotation samples use the center anchor).
+The sampled affine setters preserve bounds.origin. Their sizes are consistent
+with applying the inverse linear transform to the requested size vector and
+taking absolute component magnitudes. Their positions are consistent with
+the standardized requested origin plus anchorPoint times the requested size
+(componentwise), minus the transform's translation. The setter does not
+generally align the transformed bounds with the requested frame: even a
+90-degree rotation with an off-center anchor can give a different origin.
+The singular case in U16 is consistent with using the forward linear part
+when inversion fails.
 
 - U12. `frame_set_anchor` preserves origin (15, -25), sets size (120, 70)
   and positions the anchor so each reads back (100, 130, 120, 70).
 - U13. `frame_set_scale` and `frame_set_negative_scale` set size (60, 140),
   `frame_set_rotation90` sets (70, 120), and `frame_set_translation` sets
-  (120, 70) and position (130, 185). All read back the requested rectangle.
+  (120, 70) and position (130, 185). All four center-anchor cases read
+  back the requested rectangle. With anchor (0.25, 0.75),
+  `frame_set_offset_anchor_rotation90` instead stores bounds
+  (15, -25, 70, 120), position (130, 182.5), and frame (100, 165, 120, 70)
+  for the requested frame (100, 130, 120, 70).
+  `frame_set_offset_anchor_scale_translation` stores bounds
+  (15, -25, 60, 140) and position (100, 202.5) for that same request,
+  accounting for translation (30, -20), and reads back the requested frame.
 - U14. Despite the documentation's restriction on setting rotated frames,
   `frame_set_rotation30` records size (138.923048, 0.621778), frame
   (99.689111, 130, 120.621778, 70); `frame_set_rotation45` records size
   (134.350288, 35.355339), frame (100, 105, 120, 120). Both positions are
   (160, 165) and all recorded components are finite.
+  `frame_set_offset_anchor_rotation30` gives the same bounds size as the
+  center-anchor 30-degree case, position (130, 182.5), and frame
+  (99.844555, 164.730762, 120.621778, 70), consistent with the position
+  rule above.
 - U15. `frame_set_negative` standardizes the requested rectangle to
   (60, 40, 40, 60), retains bounds origin and sets position (80, 70).
 - U16. `frame_set_zero_x` with scale (0, 2) stores finite size (0, 140),
@@ -272,6 +285,8 @@ Orders below use the letters A, B, C, D for probe indices 0, 1, 2, 3.
   `sublayers_set_reordered` gives C,A,B; `sublayers_set_duplicate`
   keeps A,A,B, with both A and B linked. `reparent_setter` gives D and
   empties its former parent, despite the documented setter restriction.
+  `sublayers_remove_duplicate` removes A from A,A,B to leave A,B in the
+  list, but A.superlayer is nil and B remains linked.
 - U30. `removeFromSuperlayer_twice` leaves A,C and B detached.
   `removeFromSuperlayer_subtree` also preserves the removed layer's child link.
 - U31. `sublayers_lifetime` and `superlayer_lifetime` observe survival
@@ -284,6 +299,11 @@ Orders below use the letters A, B, C, D for probe indices 0, 1, 2, 3.
   flush but dead and unlinked afterwards. These results support parent ownership
   of attached children and no lasting child ownership of the parent. The
   earlier unflushed survival does not identify the remaining holder.
+  `sublayers_lifetime_repeated_commits` also records the attached child
+  alive after a flush and the weak child nil immediately after removal
+  and after the next flush. The child and standalone control remain
+  released and the parent empty after each of three subsequent commits
+  and flushes in separate autorelease pools.
 - U32. `sublayers_identity_snapshot` confirms identity of the child,
   subclass and parent, and a saved array of count 1 when the current count is 2.
 
@@ -346,16 +366,37 @@ root's own map. Depth and singular cases require further qualifications.
   the first child-to-parent point is (110,65), (93.333333,46.666667),
   (118.333333,74.166667), and corresponding reverse points are
   (-70,-55), (-35,-26.25), (-98,-78). These results establish depth effects
-  in the parent map; they do not alone determine all multi-level 3D
-  composition and inverse rules.
+  in the parent map. In `convert_successive_tilts_point_from`,
+  `convert_successive_tilts_point_to`, `convert_successive_tilts_rect_from`
+  and `convert_successive_tilts_rect_to`, a child has an x rotation and
+  zPosition 30, its parent has a y rotation and zPosition 40, and the root
+  has sublayer perspective m34 = -1/300. In each recorded pair, direct
+  child/root conversion equals conversion in two steps through the
+  intermediate layer, for both points and rectangles in both directions.
+  For example, the first point-to pair is (190.461538,97.769231) outward
+  and (-95.641965,-23.69936) inward; the first rectangle-to pair is
+  (190.461538,97.769231,52.12191,41.884159) outward and
+  (-95.641965,-38.387223,31.375962,38.697965) inward. This supports
+  composing the per-layer projected maps, with intermediate coordinates
+  flattened to the layer plane, for the sampled configuration.
 - U43. `convert_singular_*` returns finite points (70,-100) and (90,170)
   and rectangles of size (0,40) in both sampled directions, despite the
   destination's noninvertible scale. A general inverse-only rule is
-  insufficient. In the point-to probe, B to A returns the point obtained
-  by A's forward map followed by B's inverse map; A to B returns the
-  point obtained by B's forward map followed by A's forward map.
-  This suggests a failed-inversion fallback but does not establish where
-  inversion is attempted in the composition.
+  insufficient. In `convert_singular_point_to`, B to A returns (90,170),
+  the point obtained by B's forward map followed by A's forward map;
+  A to B returns (70,-100), obtained by A's forward map followed by
+  B's inverse map. The supplemental `convert_singular_shear_*` and
+  `convert_singular_translation_*` probes combine A's zero scale
+  with shear or translation and use a nonsingular scale on B.
+  All components of the sampled points and rectangles are finite.
+  At input (20,10), B to A returns (142.5,190) with shear and (125,165)
+  with translation, both equal to B's forward map followed by A's
+  forward map. A to B returns (97.5,-260) and (167.5,-310),
+  respectively, consistent with A's forward map followed by B's inverse.
+  The corresponding rectangle goldens record extents (26.25,35) and
+  (0,35) into A, and (26.25,140) and (0,140) into B, for the first
+  rectangle. These observations support the per-layer fallback to the
+  forward map of a singular destination layer.
 - U44. `convert_rect_negative` standardizes to (-20,-20,30,40) under
   identity and translates to (20,10,30,40). `convert_rect_empty` keeps
   zero size and translates origin (10,20) to (50,50). `convert_rect_null`
@@ -380,27 +421,6 @@ root's own map. Depth and singular cases require further qualifications.
   value in x. `transform_nan` and `transform_infinity` preserve the
   sampled matrix component. `zPosition_nan` stores NaN, while
   `zPosition_infinity` and `zPosition_signed_limits` saturate as in U3.
-
-## Supplemental probes awaiting Oracle
-
-- U13–U14: `frame_set_offset_anchor_*` sets the specified frame with
-  anchorPoint (0.25,0.75), a nonzero bounds origin, rotations of 30 and
-  90 degrees, and combined scale and translation. Each records bounds,
-  position and frame.
-- U29: `sublayers_remove_duplicate` records the order before and after
-  removing A from A,A,B, and checks both children's superlayer links.
-- U42: `convert_successive_tilts_*` uses two successive tilts around
-  different axes, nonzero zPosition at both levels and root perspective.
-  Direct point and rectangle conversions are compared with conversions
-  through the intermediate layer, using both direction labels.
-- U43: `convert_singular_translation_*` and `convert_singular_shear_*`
-  combine zero scale with translation or shear. Both directions, two
-  inputs, and component finiteness are recorded for points and rectangles.
-- U31: `sublayers_lifetime_repeated_commits` repeats the previous
-  attachment and removal test, then records weak-reference release and
-  the empty parent after three further explicit commits and flushes,
-  each in its own autorelease pool. A standalone weak control is also
-  sampled. These are bounds on the observed lifetime.
 
 ## Notes for the probes
 

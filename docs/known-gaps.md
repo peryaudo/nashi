@@ -953,11 +953,15 @@ Members with a documentation page that the area of the layer as a model does not
 - 2026-12-18 (spec) The conformances of `CALayer` to `CAMediaTiming` (a protocol of the animation areas), `NSCoding` and `NSSecureCoding`, and the key-value coding extensions of Core Animation (https://developer.apple.com/library/archive/documentation/Cocoa/Conceptual/CoreAnimation_guide/Key-ValueCodingExtensions/Key-ValueCodingExtensions.html).
 
 - 2026-12-18 (baseline): `make conform FILTER=QuartzCore/CALayer` reported
-  `public 0/232 PASS (232 FAIL)`, with zero TRAP. All 232 public probes in
+  `public 0/249 PASS (249 FAIL)`, with zero TRAP. All 249 public probes in
   `QuartzCore/CALayer` fail on Linux because the module QuartzCore is absent.
   This covers every compile probe and every behavior probe of the area,
   including the tree and nonfinite boundary probes and the supplemental
   lifetime, depth and signed-limit probes listed in the
-  [memo](spec/QuartzCore/CALayer.md#oracle-answers).
+  [memo](spec/QuartzCore/CALayer.md#oracle-answers). The rerun includes the
+  17 added probes: all four each of `convert_singular_shear_*`,
+  `convert_singular_translation_*`, and `convert_successive_tilts_*`,
+  all three `frame_set_offset_anchor_*`, `sublayers_remove_duplicate`,
+  and `sublayers_lifetime_repeated_commits`.
   They stay unskipped and are owed by `fix QuartzCore/CALayerOnTarget` after
   the declarations and CATransform3D implementation.
