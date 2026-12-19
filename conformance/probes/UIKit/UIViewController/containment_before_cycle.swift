@@ -60,20 +60,15 @@ private func attach(_ child: ObservedController, to parent: ObservedController, 
 }
 
 @MainActor
-func probe_UIKit_UIViewController_present_self(_ r: Recorder) {
+func probe_UIKit_UIViewController_containment_before_cycle(_ r: Recorder) {
     let journal = Journal()
     let a = ObservedController("A", journal)
     let b = ObservedController("B", journal)
-    let window = UIWindow(frame: UIScreen.main.bounds)
-    defer {
-        if a.presentedViewController != nil { a.dismiss(animated: false) }
-        window.isHidden = true
-        window.rootViewController = nil
-    }
-    window.rootViewController = a
-    window.makeKeyAndVisible()
-    ProbeRunLoop.run(for: 0.06)
-    a.present(a, animated: false)
-    r.record("returned", true)
+    a.addChild(b)
+    r.record("childChildren", b.children.count)
+    r.record("rootHasParent", a.parent != nil)
+    r.record("children", a.children.count)
+    r.record("parent", b.parent === a)
+    r.record("loaded", [a.isViewLoaded, b.isViewLoaded])
     r.record("events", journal.entries)
 }

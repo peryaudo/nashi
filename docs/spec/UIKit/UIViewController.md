@@ -314,3 +314,24 @@ The presenting controller A is the root of a visible key window of the screen's 
 - `currentContext`, `overCurrentContext`, `popover` and `custom` presentations. Inputs: P4 with a child that defines the context; a delegate
   that supplies a presentation controller.
 - Adaptation through a presentation controller's delegate.
+
+## Ended the process
+
+Oracle request 001797722966702-8f451a36 observed these calls ending the process:
+
+- C10, `self_containment`: a newly created controller without a window calls
+  `addChild(_:)` with itself. C10, `ancestor_containment`: a newly created
+  controller adds another as its child, and that child calls `addChild(_:)`
+  with the first controller. Containment must remain acyclic.
+- P18, `present_self`: a controller installed as the root of a visible key
+  window presents itself with animation false. P18, `present_contained`:
+  the same root first adds a second controller as a child and then presents
+  it with animation false. The oracle raised an invalid-argument exception
+  in both cases. The presented controller must be distinct from its presenter
+  and have no containment parent.
+
+The nearby valid containment cases are measured by the addition and
+reparenting probes. The nearby valid modal cases are measured by the
+full-screen presentation and child-presentation probes. Additional boundary
+probes observe the state immediately before the rejected operations and
+presentation following removal from a parent.

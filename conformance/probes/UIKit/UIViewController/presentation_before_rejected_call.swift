@@ -60,7 +60,7 @@ private func attach(_ child: ObservedController, to parent: ObservedController, 
 }
 
 @MainActor
-func probe_UIKit_UIViewController_present_contained(_ r: Recorder) {
+func probe_UIKit_UIViewController_presentation_before_rejected_call(_ r: Recorder) {
     let journal = Journal()
     let a = ObservedController("A", journal)
     let b = ObservedController("B", journal)
@@ -73,8 +73,18 @@ func probe_UIKit_UIViewController_present_contained(_ r: Recorder) {
     window.rootViewController = a
     window.makeKeyAndVisible()
     ProbeRunLoop.run(for: 0.06)
+    journal.entries.removeAll()
+    b.modalPresentationStyle = .fullScreen
+    var completed = false
     a.addChild(b)
-    a.present(b, animated: false)
-    r.record("returned", true)
+    r.record("parent", b.parent === a)
+    r.record("rootInstalled", window.rootViewController === a)
+    r.record("hasPresentation", a.presentedViewController != nil)
+    completed = true
+    b.note("presentReturned")
+    _ = ProbeRunLoop.run(until: { completed }, timeout: 0.65)
+    r.record("completed", completed)
+    r.record("attached", [a.view.window != nil, b.view.window != nil])
+    r.record("references", [a.presentedViewController === b, b.presentingViewController === a])
     r.record("events", journal.entries)
 }

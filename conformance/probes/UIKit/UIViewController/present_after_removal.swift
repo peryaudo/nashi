@@ -60,12 +60,31 @@ private func attach(_ child: ObservedController, to parent: ObservedController, 
 }
 
 @MainActor
-func probe_UIKit_UIViewController_ancestor_containment(_ r: Recorder) {
+func probe_UIKit_UIViewController_present_after_removal(_ r: Recorder) {
     let journal = Journal()
     let a = ObservedController("A", journal)
     let b = ObservedController("B", journal)
+    let window = UIWindow(frame: UIScreen.main.bounds)
+    defer {
+        if a.presentedViewController != nil { a.dismiss(animated: false) }
+        window.isHidden = true
+        window.rootViewController = nil
+    }
+    window.rootViewController = a
+    window.makeKeyAndVisible()
+    ProbeRunLoop.run(for: 0.06)
+    journal.entries.removeAll()
     a.addChild(b)
-    b.addChild(a)
-    r.record("returned", true)
+    b.willMove(toParent: nil)
+    b.removeFromParent()
+    r.record("parentCleared", b.parent == nil)
+    b.modalPresentationStyle = .fullScreen
+    var completed = false
+    a.present(b, animated: false) { b.note("presentationCompletion"); completed = true }
+    b.note("presentReturned")
+    _ = ProbeRunLoop.run(until: { completed }, timeout: 0.65)
+    r.record("completed", completed)
+    r.record("attached", [a.view.window != nil, b.view.window != nil])
+    r.record("references", [a.presentedViewController === b, b.presentingViewController === a])
     r.record("events", journal.entries)
 }
