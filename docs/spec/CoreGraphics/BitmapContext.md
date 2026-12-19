@@ -341,8 +341,9 @@ Each is "Unspecified: confirm with a probe"; the inputs named would settle it.
 - The rule that rounds a component to a byte. The goldens hold single values: 0.25, 0.5 and 0.75
   are stored as 64, 128 and 191 (`gray_fill`), and a half-opaque 0 over an opaque 1 as 127
   (`normal_blend`, red). The tolerance of 2/255 does not hold an implementation to them. Exact
-  bytes over a range of components and alphas would settle the rule.
-- `NaN` and infinite coordinates, sizes or angles.
+  bytes over a range of components and alphas would settle the rule. The additions below await
+  oracle answers.
+- `NaN` and infinite coordinates, sizes or angles. The additions below await oracle answers.
 - A bitmap too large to allocate.
 - Drawing from more than one thread.
 
@@ -391,6 +392,8 @@ rounded rectangle and ellipse paths, even-odd nested rectangles, the CTM at path
 open triangular paths, and nested graphics state. It also covers one-dimension corner clamping,
 clipping to an empty rectangle after a restricted clip, and context ellipse winding. It uses
 different component values, shape inputs or sample positions from the corresponding public observations.
+The new observations also cover DeviceGray storage and conversion, exact normal-blend
+quantization, and nonfinite global alpha with different fill or destination values.
 
 ## Rectangle implementation scope
 
@@ -399,10 +402,30 @@ for state and transformations. Clip and path operations await BitmapContextPaths
 Rectangle pixels are sampled at their centers for now; the fractional edge coverage
 and quantization rules belong to EdgeCoverage.
 
-Additional unprobed inputs: `setAlpha`, both numeric fill setters, and `setFillColor(_:)`
-with NaN or infinite components (infinity is clamped and NaN is treated as zero in
-this implementation). For `create_gray_space`, record bits per pixel, bytes per row,
-and bytes after gray and RGB fills with partial alpha to establish the format and
-conversion. For creation, record whether caller memory with a zero stride, explicit
-stride padding, or alternative byte orders is accepted. The current implementation
-supports the recorded byte orders and checks stride and allocation arithmetic.
+### Additional public observations awaiting oracle answers
+
+- `gray_bitmap_format` records bits per component and pixel, explicit and automatic stride,
+  and alpha and bitmap information for DeviceGray with premultiplied-last alpha. Exact integer
+  bytes from a partial-alpha gray fill and two different partial-alpha RGB fills distinguish
+  gray-plus-alpha storage from RGBA and distinguish alternative RGB-to-gray conversions.
+- `normal_blend_quantization` initializes caller memory to known transparent, translucent and
+  opaque premultiplied pixels. Four asymmetric fill colors with different color alphas and five
+  global alphas are drawn independently over each destination. The interior pixel is recorded as
+  four integer bytes with exact comparison, in destination, color, global-alpha order. This
+  distinguishes rounding of the source before compositing, rounding of the blended result, and
+  the quantization of global alpha.
+- `nonfinite_rgb_components`, `nonfinite_rgb_alpha`, `nonfinite_gray_components`,
+  `nonfinite_gray_alpha`, `nonfinite_global_alpha`, and `nonfinite_color_object` record the
+  result of NaN, positive infinity and negative infinity on a fresh bitmap. The color-object
+  case also records whether the public CGColor initializer succeeds. These distinguish clamping,
+  treating invalid values as zero, and retaining the prior fill color or alpha.
+- `nonfinite_fill_rect` and `nonfinite_clear_rect` try each nonfinite value separately as x, y,
+  width and height, recording interior samples after the operation. They distinguish leaving
+  the destination unchanged from treating an infinite extent as covering the bitmap.
+- `nonfinite_translate`, `nonfinite_scale`, `nonfinite_rotate`, and `nonfinite_concatenate`
+  record the six CTM components and the resulting interior pixel. ProbeKit encodes nonfinite
+  floating-point values as their canonical strings. The observations distinguish rejecting a
+  transformation, retaining nonfinite CTM components, and suppressing subsequent drawing.
+
+Other unprobed creation inputs include caller memory with a zero stride, explicit stride
+padding, and alternative byte orders.
