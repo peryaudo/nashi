@@ -1,0 +1,228 @@
+<!-- SPDX-License-Identifier: Apache-2.0 -->
+# UIKit/UIScrollView
+
+Spec memo for `UIScrollView` as a view whose bounds origin is the content offset: content size, offset and insets, and
+the programmatic change of the offset. Statements under "Documented behavior" are own-words summaries of the cited pages.
+No oracle observation has been made yet; every S-number below is open.
+
+## Sources
+
+Read 2026-12-19, one page at a time, in their JSON form under `https://developer.apple.com/tutorials/data/documentation/...`.
+`U` stands for `https://developer.apple.com/documentation/uikit`, `S` for `U/uiscrollview`.
+
+| Tag | Page |
+|---|---|
+| [SV] | S |
+| [size] | S/contentsize |
+| [offset] | S/contentoffset |
+| [setOffset] | S/setcontentoffset(_:animated:) |
+| [inset] | S/contentinset |
+| [adjusted] | S/adjustedcontentinset |
+| [behavior] | S/contentinsetadjustmentbehavior-swift.property |
+| [cases] | S/contentinsetadjustmentbehavior-swift.enum, with /automatic, /scrollableaxes, /never, /always |
+| [didChange] | S/adjustedcontentinsetdidchange() |
+| [animating] | S/isscrollanimating, S/stopscrollingandzooming() |
+| [align] | S/contentalignmentpoint |
+| [rect] | S/scrollrecttovisible(_:animated:) |
+| [delegate] | S/delegate, U/uiscrollviewdelegate |
+| [didScroll] | U/uiscrollviewdelegate/scrollviewdidscroll(_:) |
+| [didEnd] | U/uiscrollviewdelegate/scrollviewdidendscrollinganimation(_:) |
+| [clips] | U/uiview/clipstobounds |
+| [safe] | U/uiview/safeareainsets |
+| [bounds] | U/uiview/bounds |
+| [insets] | U/uiedgeinsets, with its members |
+| [insetsEqual] | U/uiedgeinsetsequaltoedgeinsets(_:_:) |
+| [overlay] | https://github.com/apple/swift/blob/swift-5.0-RELEASE/stdlib/public/SDK/UIKit/UIKit.swift (Apple's official OSS) |
+
+The other member pages of `UIScrollView` and of its nested types were read for their declarations only. Each is the `url` of
+its entry.
+
+## Scope
+
+- Behavior specified here: `contentSize`, `contentOffset`, `setContentOffset(_:animated:)`, `contentInset`,
+  `adjustedContentInset`, `contentInsetAdjustmentBehavior` with its enumeration, `adjustedContentInsetDidChange()`, the
+  relation to `bounds`, and `UIEdgeInsets`.
+- `api-docs/UIKit.json` holds under `UIKit/UIScrollView` every member the page of the class lists, its nested types with
+  their members, its conformances, and `UIEdgeInsets` whole with `UIEdgeInsetsEqualToEdgeInsets(_:_:)`. This area
+  implements these types, so it owns their entries (ADR-0186). The members outside the goal trap;
+  `docs/known-gaps/UIKit/UIScrollView.md` names them.
+- `UIScrollViewDelegate` is declared as a name without members, because `delegate` needs the type. Its entry stands under
+  `UIKit/UIScrollViewDelegate`.
+- `UIView.safeAreaInsets` is owned by `UIKit/UIView`, which has its entry. It is declared now because
+  `adjustedContentInset` depends on it. How the safe area of the pinned device reaches a view in a window is for
+  `UIKit/UIViewController`.
+
+## Declarations
+
+- The class is isolated to the main actor [SV]. It has no page for an initializer: `init(frame:)`, `init()` and
+  `init(coder:)` are those of `UIView`, inherited.
+- `delegate` is weak on its page. The Swift declaration computes the property and does not write `weak`; the
+  implementation must not retain the delegate.
+- The pages give the enumerations an initializer from `Int` and no numbers. The raw values are data of their own: record
+  the domain whole for each enumeration. `DecelerationRate` has a `CGFloat` as raw value, also without a number given.
+- The pages show `UIEdgeInsets.zero` and the two deceleration rates as `static let`. The trapping declarations are
+  computed; the implementation may store them.
+
+## Documented behavior
+
+Content
+
+- D1. `contentSize` is the size of the content in points, (0, 0) at first [size].
+- D2. `contentOffset` is the point of the content that lies at the origin of the scroll view, (0, 0) at first [offset].
+- D3. Scrolling moves the origin of the scroll view over the content: what is visible is drawn according to the new origin
+  [SV]. No page read says in so many words that the origin is that of `bounds`; S3 to S5 are to confirm it.
+- D4. The content is clipped to the frame [SV]; `clipsToBounds` is true by default for a scroll view [clips].
+- D5. The scroll view draws nothing itself except the indicators [SV].
+- D6. The content size is there for the scroll view to know where to stop scrolling [SV]. No page read says that a
+  programmatic offset is limited by it.
+
+Changing the offset
+
+- D7. `setContentOffset(_:animated:)` with false changes the offset immediately; with true the change is animated at
+  constant velocity [setOffset]. The duration is not given.
+- D8. The delegate's `scrollViewDidEndScrollingAnimation(_:)` comes at the end of that method and of
+  `scrollRectToVisible(_:animated:)`, only where an animation was requested [didEnd].
+- D9. `isScrollAnimating` tells whether a scroll is being animated; `stopScrollingAndZooming()` stops it where it is
+  [animating].
+
+Insets
+
+- D10. `contentInset` is an added distance between the content and the edges of the safe area or of the scroll view, in
+  points, zero at first [inset].
+- D11. `adjustedContentInset` is the sum, edge by edge, of `contentInset` and the part of the safe area insets that the
+  adjustment behavior lets in. It is read only [adjusted].
+- D12. `contentInsetAdjustmentBehavior` is `automatic` at first [behavior]. `never` adds nothing, `always` adds the whole
+  safe area [cases].
+- D13. `scrollableAxes` adds top and bottom where the content is higher than the scroll view or `alwaysBounceVertical` is
+  true, left and right where the content is wider than the scroll view [cases]. The page does not mention
+  `alwaysBounceHorizontal`; see S17.
+- D14. `automatic` always adjusts vertically for the content view of a controller shown by a navigation or tab bar
+  controller, and adjusts horizontally where the scroll view scrolls horizontally and the safe area is not zero there
+  [cases]. What it does outside such a controller is not said; see S16.
+- D15. The safe area insets of a view are zero while it is in no hierarchy or not visible [safe].
+- D16. `adjustedContentInsetDidChange()` is called on the scroll view when the adjusted insets change [didChange].
+
+Others that touch the goal
+
+- D17. `contentAlignmentPoint`, (0, 0) at first, places content smaller than the frame [align]. At its default it
+  asks for the top left corner.
+- D18. `delegate` is not retained [delegate]. `scrollViewDidScroll(_:)` is described for a scroll by the user [didScroll];
+  the page does not say whether a programmatic change calls it.
+
+### Edge insets
+
+- D19. `UIEdgeInsets` holds four `CGFloat` values, positive ones shrink a rectangle, negative ones grow it. `init()` and
+  `zero` give four zeros [insets].
+- D20. Two values are equal when the four fields are equal; `UIEdgeInsetsEqualToEdgeInsets(_:_:)` is the same
+  comparison, deprecated in favor of `==` [overlay], [insetsEqual].
+- D21. The coded form is an unkeyed container of four `CGFloat` values in the order top, left, bottom, right [overlay].
+  The overlay is of Swift 5.0; S22 is to confirm it on the pinned runtime.
+
+## The animated change on the target
+
+The simulator animates in real time, and the target takes the animation as ended at once on the virtual clock (the goal of
+the item). So the target holds the final offset when `setContentOffset(_:animated:)` returns, with true as with
+false, and no virtual time passes. The states between are not reproduced. A probe of the final state must therefore let the
+run loop turn until the offset has arrived, with a bound, and record only that end state. S10 records what is read
+directly after the call; if the simulator's answer there is not the final offset, the target's differs by
+this choice and the probe goes into the area's gaps file.
+
+## Unspecified: confirm with a probe
+
+Offsets and sizes are `.geometry` values, within one pixel (PROMPT.md §7.3), so the answers must lie further apart than that.
+Unless a question says otherwise: frame (30, 40, 100, 80), content 300 by 400, in no window.
+
+Creation
+
+- S1. The defaults on a new view from `init()` and `init(frame:)`: every property named in "Scope", `bounds`, `clipsToBounds`
+  with the layer's `masksToBounds`, `backgroundColor`, `isOpaque`, and the number of `subviews`. A scroll
+  view may have indicator views from the start, only after a content size is set, or none until it scrolls.
+- S2. The raw value of every case of `ContentInsetAdjustmentBehavior`, recorded whole, and `init(rawValue:)` for -1 and
+  for one above the largest: nil, or a value that keeps the number. The same for the other three enumerations, and the raw
+  values of the two deceleration rates as bits.
+
+Offset and bounds
+
+- S3. After `contentOffset` is set to (20, 35): `bounds.origin` of the view and of its layer, `bounds.size`, `frame` and
+  `center`. The origin follows, or stays at 0.
+- S4. The other way: `contentOffset` after `bounds.origin`, the whole `bounds`, or the layer's `bounds` is set.
+  One store answers all three; separate stores give the old offset.
+- S5. After an offset: the `frame` of a subview (unchanged, or moved by the offset) and its rectangle converted to the scroll
+  view's superview (moved by the offset).
+- S6. `contentOffset` outside the content: negative (-15, -25), beyond the end (500, 700), and with the content size
+  still (0, 0). Kept, or limited to the content. The same through `setContentOffset(_:animated:)` with false, and with
+  `bounces` false, where the limit may differ.
+- S7. An offset that is not on a pixel, (10.1, 1.0/3.0), as bits: kept, rounded to a pixel, or through a `Float`.
+- S8. Reducing `contentSize` while the offset lies beyond the new end; then growing the frame so that the content fits; and
+  the same two with the view laid out between. The offset is kept, or moved back to the end, at once or at layout.
+- S9. Changing `frame` and `bounds.size` with an offset of (20, 35): the offset is kept, or changed.
+
+Animated change
+
+- S10. `setContentOffset((0, 120), animated: true)` read directly after the call: the old offset or the new one. For a view
+  in no window, and in a window that is shown.
+- S11. The same after the run loop has driven it to its end, at most 2 seconds: the offset, the bounds origin and the
+  subview's converted rectangle. Equal to the values of the call with false, or not.
+- S12. An animated change to the offset the view already has; a second animated change before the first ends; and a call with
+  false, or a plain assignment, before an animated one ends. The end state: the last call wins, or the first one's target
+  comes back.
+- S13. An animated change beyond the content, as in S6: the end state kept, or limited.
+
+Insets
+
+- S14. `contentInset` (10, 20, 30, 40) set on a view with offset (0, 0), and on one with offset (20, 35): whether the
+  offset stays, or moves by the change of the top and left inset to (-20, -10). Then the inset set back to zero. Also
+  before the content size is set.
+- S15. `adjustedContentInset` for that inset in no window under each of the four behaviors: equal to `contentInset`. With a
+  negative inset too.
+- S16. In a shown window of the screen's size, with the scroll view over the whole window: `safeAreaInsets`, and
+  `adjustedContentInset` minus `contentInset` under each behavior, for content smaller than the view, higher only, wider only, and
+  both. `automatic` may equal `scrollableAxes`, `always`, or `never`. The view inside the safe area
+  beside it, where `safeAreaInsets` is zero. Record the safe area of the host with each, since the sum depends on it.
+- S17. `scrollableAxes` for small content with `alwaysBounceVertical` true, and with `alwaysBounceHorizontal` true; and
+  content exactly as high as the view, as high as the view minus the safe area, and one point higher than the view. The
+  comparison is with the height, or with the height without the insets.
+- S18. When the offset follows an adjusted inset that comes from the safe area: a scroll view at offset (0, 0) that enters
+  the shown window has the offset (0, 0) or (0, -top) after layout. The same when the behavior changes to `never` and back.
+- S19. The log of `adjustedContentInsetDidChange()` in a subclass, with `adjustedContentInset` and `contentOffset` read inside,
+  for: `contentInset` changed, set to the equal value, changed under `never`; the behavior changed with
+  no safe area; and entering the window. Once per change or not at all, before or after the new value and offset are held.
+
+Layout
+
+- S20. Whether a change of `contentOffset` or of `bounds.origin` makes the scroll view lay out: the count of
+  `layoutSubviews()` in a subclass after `layoutIfNeeded()`, for a new offset, the same offset again, a new
+  `contentSize` and a new `contentInset`. UIKit apps rely on layout for each scroll, and no page read states it.
+- S21. `contentSize` with a negative width, as bits with thirds, and with the frame left alone: kept, made 0, or rounded.
+
+Edge insets
+
+- S22. `UIEdgeInsets` through `JSONEncoder` and back: an array of four numbers in the order top, left, bottom, right, or a
+  keyed form. Equality when one field differs, for each field, for 0 and -0, and for NaN.
+  `String(reflecting:)` and `String(describing:)` of one value.
+
+Structural snapshots
+
+- S23. Each by `r.snapshot`: a scroll view with two subviews at offset (0, 0); the same at (20, 35); with
+  an inset and the offset it leads to; content smaller than the view; a scroll view inside a scroll view, both with
+  offsets; a subclass. They show which private children the simulator has and whether the root frames of the subviews
+  carry the offset.
+
+Each as a probe of its own, since the process may end. If it does, only that fact and the precondition are recorded (R66).
+
+- S24. NaN and infinity in `contentOffset`, `contentSize` and `contentInset`, one property and one value for each probe.
+
+## Notes for the probes
+
+- Probes set the content size, offset and insets explicitly and read the model values, never `presentation()`. Nothing of the
+  time an animation takes is recorded.
+- S10 to S13, S16 and S18 need a shown window. Use `UIWindow(frame:)` with an explicit frame and hide it at the end.
+- `alwaysBounceVertical`, `alwaysBounceHorizontal` and `bounces` trap on the target until their behavior is implemented;
+  S6 and S17 keep them in probes of their own.
+- The delegate is not implemented, so no probe of this area observes its calls.
+- The compile probes are named in `compileProbe`. Those of members whose types the target lacks fail there; the gaps
+  file lists them.
+
+## Not probed
+
+All of S1 to S24.

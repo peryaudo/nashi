@@ -348,6 +348,7 @@ open class UIView: UIResponder, @preconcurrency NSCoding {
         set { nashiUnimplemented("UIView.preservesSuperviewLayoutMargins") }
     }
     open func layoutMarginsDidChange() { nashiUnimplemented("UIView.layoutMarginsDidChange()") }
+    open var safeAreaInsets: UIEdgeInsets { nashiUnimplemented("UIView.safeAreaInsets") }
     open func safeAreaInsetsDidChange() { nashiUnimplemented("UIView.safeAreaInsetsDidChange()") }
     open var insetsLayoutMarginsFromSafeArea: Bool {
         get { nashiUnimplemented("UIView.insetsLayoutMarginsFromSafeArea") }

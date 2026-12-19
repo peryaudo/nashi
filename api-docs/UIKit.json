@@ -16990,6 +16990,2478 @@
       "url": "https://developer.apple.com/documentation/uikit/uiimagewritetosavedphotosalbum(_:_:_:_:)",
       "area": "UIKit/FirstAppInventory",
       "compileProbe": "UIKit/FirstAppInventory/compile_UIImageWriteToSavedPhotosAlbum"
+    },
+    {
+      "name": "UIScrollView",
+      "kind": "class",
+      "declaration": "@MainActor class UIScrollView",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiscrollview",
+      "area": "UIKit/UIScrollView",
+      "compileProbe": "UIKit/UIScrollView/compile_type_UIScrollView",
+      "membersTranscribed": true
+    },
+    {
+      "name": "UIScrollView:CVarArg",
+      "kind": "conformance",
+      "declaration": "extension UIScrollView : CVarArg",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiscrollview",
+      "area": "UIKit/UIScrollView",
+      "compileProbe": "UIKit/UIScrollView/compile_conformances_UIScrollView"
+    },
+    {
+      "name": "UIScrollView:CustomDebugStringConvertible",
+      "kind": "conformance",
+      "declaration": "extension UIScrollView : CustomDebugStringConvertible",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiscrollview",
+      "area": "UIKit/UIScrollView",
+      "compileProbe": "UIKit/UIScrollView/compile_conformances_UIScrollView"
+    },
+    {
+      "name": "UIScrollView:CustomStringConvertible",
+      "kind": "conformance",
+      "declaration": "extension UIScrollView : CustomStringConvertible",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiscrollview",
+      "area": "UIKit/UIScrollView",
+      "compileProbe": "UIKit/UIScrollView/compile_conformances_UIScrollView"
+    },
+    {
+      "name": "UIScrollView:Equatable",
+      "kind": "conformance",
+      "declaration": "extension UIScrollView : Equatable",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiscrollview",
+      "area": "UIKit/UIScrollView",
+      "compileProbe": "UIKit/UIScrollView/compile_conformances_UIScrollView"
+    },
+    {
+      "name": "UIScrollView:Hashable",
+      "kind": "conformance",
+      "declaration": "extension UIScrollView : Hashable",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiscrollview",
+      "area": "UIKit/UIScrollView",
+      "compileProbe": "UIKit/UIScrollView/compile_conformances_UIScrollView"
+    },
+    {
+      "name": "UIScrollView:NSCoding",
+      "kind": "conformance",
+      "declaration": "extension UIScrollView : NSCoding",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiscrollview",
+      "area": "UIKit/UIScrollView",
+      "compileProbe": "UIKit/UIScrollView/compile_conformances_UIScrollView"
+    },
+    {
+      "name": "UIScrollView:NSObjectProtocol",
+      "kind": "conformance",
+      "declaration": "extension UIScrollView : NSObjectProtocol",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiscrollview",
+      "area": "UIKit/UIScrollView",
+      "compileProbe": "UIKit/UIScrollView/compile_conformances_UIScrollView"
+    },
+    {
+      "name": "UIScrollView:Sendable",
+      "kind": "conformance",
+      "declaration": "extension UIScrollView : Sendable",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiscrollview",
+      "area": "UIKit/UIScrollView",
+      "compileProbe": "UIKit/UIScrollView/compile_conformances_UIScrollView"
+    },
+    {
+      "name": "UIScrollView:SendableMetatype",
+      "kind": "conformance",
+      "declaration": "extension UIScrollView : SendableMetatype",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiscrollview",
+      "area": "UIKit/UIScrollView",
+      "compileProbe": "UIKit/UIScrollView/compile_conformances_UIScrollView"
+    },
+    {
+      "name": "UIScrollView:CALayerDelegate",
+      "kind": "conformance",
+      "declaration": "extension UIScrollView : CALayerDelegate",
+      "availability": {
+        "iOS": "10.0",
+        "iPadOS": "10.0",
+        "macCatalyst": "13.1",
+        "tvOS": "10.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiscrollview",
+      "area": "UIKit/UIScrollView",
+      "compileProbe": "UIKit/UIScrollView/compile_protocols_UIScrollView"
+    },
+    {
+      "name": "UIScrollView:CLBodyIdentifiable",
+      "kind": "conformance",
+      "declaration": "extension UIScrollView : CLBodyIdentifiable",
+      "availability": {
+        "iOS": "27.0",
+        "iPadOS": "27.0",
+        "macCatalyst": "27.0",
+        "tvOS": "27.0",
+        "visionOS": "27.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiscrollview",
+      "area": "UIKit/UIScrollView",
+      "compileProbe": null
+    },
+    {
+      "name": "UIScrollView:CMBodyIdentifiable",
+      "kind": "conformance",
+      "declaration": "extension UIScrollView : CMBodyIdentifiable",
+      "availability": {
+        "iOS": "27.0",
+        "iPadOS": "27.0",
+        "macCatalyst": "27.0",
+        "visionOS": "27.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiscrollview",
+      "area": "UIKit/UIScrollView",
+      "compileProbe": null
+    },
+    {
+      "name": "UIScrollView:NSTouchBarProvider",
+      "kind": "conformance",
+      "declaration": "extension UIScrollView : NSTouchBarProvider",
+      "availability": {
+        "iOS": null,
+        "iPadOS": "13.0",
+        "macCatalyst": "13.1"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiscrollview",
+      "area": "UIKit/UIScrollView",
+      "compileProbe": null
+    },
+    {
+      "name": "UIScrollView:UIAccessibilityIdentification",
+      "kind": "conformance",
+      "declaration": "extension UIScrollView : UIAccessibilityIdentification",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiscrollview",
+      "area": "UIKit/UIScrollView",
+      "compileProbe": "UIKit/UIScrollView/compile_protocols_UIScrollView"
+    },
+    {
+      "name": "UIScrollView:UIActivityItemsConfigurationProviding",
+      "kind": "conformance",
+      "declaration": "extension UIScrollView : UIActivityItemsConfigurationProviding",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiscrollview",
+      "area": "UIKit/UIScrollView",
+      "compileProbe": "UIKit/UIScrollView/compile_protocols_UIScrollView"
+    },
+    {
+      "name": "UIScrollView:UIAppearance",
+      "kind": "conformance",
+      "declaration": "extension UIScrollView : UIAppearance",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiscrollview",
+      "area": "UIKit/UIScrollView",
+      "compileProbe": "UIKit/UIScrollView/compile_protocols_UIScrollView"
+    },
+    {
+      "name": "UIScrollView:UIAppearanceContainer",
+      "kind": "conformance",
+      "declaration": "extension UIScrollView : UIAppearanceContainer",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiscrollview",
+      "area": "UIKit/UIScrollView",
+      "compileProbe": "UIKit/UIScrollView/compile_protocols_UIScrollView"
+    },
+    {
+      "name": "UIScrollView:UICoordinateSpace",
+      "kind": "conformance",
+      "declaration": "extension UIScrollView : UICoordinateSpace",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiscrollview",
+      "area": "UIKit/UIScrollView",
+      "compileProbe": "UIKit/UIScrollView/compile_protocols_UIScrollView"
+    },
+    {
+      "name": "UIScrollView:UIDynamicItem",
+      "kind": "conformance",
+      "declaration": "extension UIScrollView : UIDynamicItem",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiscrollview",
+      "area": "UIKit/UIScrollView",
+      "compileProbe": "UIKit/UIScrollView/compile_protocols_UIScrollView"
+    },
+    {
+      "name": "UIScrollView:UIFocusEnvironment",
+      "kind": "conformance",
+      "declaration": "extension UIScrollView : UIFocusEnvironment",
+      "availability": {
+        "iOS": "9.0",
+        "iPadOS": "9.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiscrollview",
+      "area": "UIKit/UIScrollView",
+      "compileProbe": "UIKit/UIScrollView/compile_protocols_UIScrollView"
+    },
+    {
+      "name": "UIScrollView:UIFocusItem",
+      "kind": "conformance",
+      "declaration": "extension UIScrollView : UIFocusItem",
+      "availability": {
+        "iOS": "10.0",
+        "iPadOS": "10.0",
+        "macCatalyst": "13.1",
+        "tvOS": "10.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiscrollview",
+      "area": "UIKit/UIScrollView",
+      "compileProbe": "UIKit/UIScrollView/compile_protocols_UIScrollView"
+    },
+    {
+      "name": "UIScrollView:UIFocusItemContainer",
+      "kind": "conformance",
+      "declaration": "extension UIScrollView : UIFocusItemContainer",
+      "availability": {
+        "iOS": "12.0",
+        "iPadOS": "12.0",
+        "macCatalyst": "13.1",
+        "tvOS": "12.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiscrollview",
+      "area": "UIKit/UIScrollView",
+      "compileProbe": "UIKit/UIScrollView/compile_protocols_UIScrollView"
+    },
+    {
+      "name": "UIScrollView:UIFocusItemScrollableContainer",
+      "kind": "conformance",
+      "declaration": "extension UIScrollView : UIFocusItemScrollableContainer",
+      "availability": {
+        "iOS": "12.0",
+        "iPadOS": "12.0",
+        "macCatalyst": "13.1",
+        "tvOS": "12.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiscrollview",
+      "area": "UIKit/UIScrollView",
+      "compileProbe": "UIKit/UIScrollView/compile_protocols_UIScrollView"
+    },
+    {
+      "name": "UIScrollView:UILargeContentViewerItem",
+      "kind": "conformance",
+      "declaration": "extension UIScrollView : UILargeContentViewerItem",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiscrollview",
+      "area": "UIKit/UIScrollView",
+      "compileProbe": "UIKit/UIScrollView/compile_protocols_UIScrollView"
+    },
+    {
+      "name": "UIScrollView:UIPasteConfigurationSupporting",
+      "kind": "conformance",
+      "declaration": "extension UIScrollView : UIPasteConfigurationSupporting",
+      "availability": {
+        "iOS": "11.0",
+        "iPadOS": "11.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiscrollview",
+      "area": "UIKit/UIScrollView",
+      "compileProbe": "UIKit/UIScrollView/compile_protocols_UIScrollView"
+    },
+    {
+      "name": "UIScrollView:UIPopoverPresentationControllerSourceItem",
+      "kind": "conformance",
+      "declaration": "extension UIScrollView : UIPopoverPresentationControllerSourceItem",
+      "availability": {
+        "iOS": "16.0",
+        "iPadOS": "16.0",
+        "macCatalyst": "16.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiscrollview",
+      "area": "UIKit/UIScrollView",
+      "compileProbe": "UIKit/UIScrollView/compile_protocols_UIScrollView"
+    },
+    {
+      "name": "UIScrollView:UIResponderStandardEditActions",
+      "kind": "conformance",
+      "declaration": "extension UIScrollView : UIResponderStandardEditActions",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiscrollview",
+      "area": "UIKit/UIScrollView",
+      "compileProbe": "UIKit/UIScrollView/compile_protocols_UIScrollView"
+    },
+    {
+      "name": "UIScrollView:UITraitChangeObservable",
+      "kind": "conformance",
+      "declaration": "extension UIScrollView : UITraitChangeObservable",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "tvOS": "17.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiscrollview",
+      "area": "UIKit/UIScrollView",
+      "compileProbe": "UIKit/UIScrollView/compile_protocols_UIScrollView"
+    },
+    {
+      "name": "UIScrollView:UITraitEnvironment",
+      "kind": "conformance",
+      "declaration": "extension UIScrollView : UITraitEnvironment",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiscrollview",
+      "area": "UIKit/UIScrollView",
+      "compileProbe": "UIKit/UIScrollView/compile_protocols_UIScrollView"
+    },
+    {
+      "name": "UIScrollView:UIUserActivityRestoring",
+      "kind": "conformance",
+      "declaration": "extension UIScrollView : UIUserActivityRestoring",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiscrollview",
+      "area": "UIKit/UIScrollView",
+      "compileProbe": "UIKit/UIScrollView/compile_protocols_UIScrollView"
+    },
+    {
+      "name": "UIScrollView.delegate",
+      "kind": "property",
+      "declaration": "weak var delegate: (any UIScrollViewDelegate)? { get set }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiscrollview/delegate",
+      "area": "UIKit/UIScrollView",
+      "compileProbe": "UIKit/UIScrollView/compile_UIScrollView_delegate"
+    },
+    {
+      "name": "UIScrollView.contentSize",
+      "kind": "property",
+      "declaration": "var contentSize: CGSize { get set }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiscrollview/contentsize",
+      "area": "UIKit/UIScrollView",
+      "compileProbe": "UIKit/UIScrollView/compile_UIScrollView_contentSize"
+    },
+    {
+      "name": "UIScrollView.contentOffset",
+      "kind": "property",
+      "declaration": "var contentOffset: CGPoint { get set }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiscrollview/contentoffset",
+      "area": "UIKit/UIScrollView",
+      "compileProbe": "UIKit/UIScrollView/compile_UIScrollView_contentOffset"
+    },
+    {
+      "name": "UIScrollView.setContentOffset(_:animated:)",
+      "kind": "method",
+      "declaration": "func setContentOffset(_ contentOffset: CGPoint, animated: Bool)",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiscrollview/setcontentoffset(_:animated:)",
+      "area": "UIKit/UIScrollView",
+      "compileProbe": "UIKit/UIScrollView/compile_UIScrollView_setContentOffset_animated"
+    },
+    {
+      "name": "UIScrollView.adjustedContentInset",
+      "kind": "property",
+      "declaration": "var adjustedContentInset: UIEdgeInsets { get }",
+      "availability": {
+        "iOS": "11.0",
+        "iPadOS": "11.0",
+        "macCatalyst": "13.1",
+        "tvOS": "11.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiscrollview/adjustedcontentinset",
+      "area": "UIKit/UIScrollView",
+      "compileProbe": "UIKit/UIScrollView/compile_UIScrollView_adjustedContentInset"
+    },
+    {
+      "name": "UIScrollView.contentInset",
+      "kind": "property",
+      "declaration": "var contentInset: UIEdgeInsets { get set }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiscrollview/contentinset",
+      "area": "UIKit/UIScrollView",
+      "compileProbe": "UIKit/UIScrollView/compile_UIScrollView_contentInset"
+    },
+    {
+      "name": "UIScrollView.contentInsetAdjustmentBehavior",
+      "kind": "property",
+      "declaration": "var contentInsetAdjustmentBehavior: UIScrollView.ContentInsetAdjustmentBehavior { get set }",
+      "availability": {
+        "iOS": "11.0",
+        "iPadOS": "11.0",
+        "macCatalyst": "13.1",
+        "tvOS": "11.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiscrollview/contentinsetadjustmentbehavior-swift.property",
+      "area": "UIKit/UIScrollView",
+      "compileProbe": "UIKit/UIScrollView/compile_UIScrollView_contentInsetAdjustmentBehavior"
+    },
+    {
+      "name": "UIScrollView.adjustedContentInsetDidChange()",
+      "kind": "method",
+      "declaration": "func adjustedContentInsetDidChange()",
+      "availability": {
+        "iOS": "11.0",
+        "iPadOS": "11.0",
+        "macCatalyst": "13.1",
+        "tvOS": "11.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiscrollview/adjustedcontentinsetdidchange()",
+      "area": "UIKit/UIScrollView",
+      "compileProbe": "UIKit/UIScrollView/compile_UIScrollView_adjustedContentInsetDidChange"
+    },
+    {
+      "name": "UIScrollView.frameLayoutGuide",
+      "kind": "property",
+      "declaration": "var frameLayoutGuide: UILayoutGuide { get }",
+      "availability": {
+        "iOS": "11.0",
+        "iPadOS": "11.0",
+        "macCatalyst": "13.1",
+        "tvOS": "11.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiscrollview/framelayoutguide",
+      "area": "UIKit/UIScrollView",
+      "compileProbe": "UIKit/UIScrollView/compile_UIScrollView_frameLayoutGuide"
+    },
+    {
+      "name": "UIScrollView.contentLayoutGuide",
+      "kind": "property",
+      "declaration": "var contentLayoutGuide: UILayoutGuide { get }",
+      "availability": {
+        "iOS": "11.0",
+        "iPadOS": "11.0",
+        "macCatalyst": "13.1",
+        "tvOS": "11.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiscrollview/contentlayoutguide",
+      "area": "UIKit/UIScrollView",
+      "compileProbe": "UIKit/UIScrollView/compile_UIScrollView_contentLayoutGuide"
+    },
+    {
+      "name": "UIScrollView.isScrollEnabled",
+      "kind": "property",
+      "declaration": "var isScrollEnabled: Bool { get set }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiscrollview/isscrollenabled",
+      "area": "UIKit/UIScrollView",
+      "compileProbe": "UIKit/UIScrollView/compile_UIScrollView_isScrollEnabled"
+    },
+    {
+      "name": "UIScrollView.isDirectionalLockEnabled",
+      "kind": "property",
+      "declaration": "var isDirectionalLockEnabled: Bool { get set }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiscrollview/isdirectionallockenabled",
+      "area": "UIKit/UIScrollView",
+      "compileProbe": "UIKit/UIScrollView/compile_UIScrollView_isDirectionalLockEnabled"
+    },
+    {
+      "name": "UIScrollView.isPagingEnabled",
+      "kind": "property",
+      "declaration": "var isPagingEnabled: Bool { get set }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiscrollview/ispagingenabled",
+      "area": "UIKit/UIScrollView",
+      "compileProbe": "UIKit/UIScrollView/compile_UIScrollView_isPagingEnabled"
+    },
+    {
+      "name": "UIScrollView.scrollsToTop",
+      "kind": "property",
+      "declaration": "var scrollsToTop: Bool { get set }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiscrollview/scrollstotop",
+      "area": "UIKit/UIScrollView",
+      "compileProbe": "UIKit/UIScrollView/compile_UIScrollView_scrollsToTop"
+    },
+    {
+      "name": "UIScrollView.bounces",
+      "kind": "property",
+      "declaration": "var bounces: Bool { get set }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiscrollview/bounces",
+      "area": "UIKit/UIScrollView",
+      "compileProbe": "UIKit/UIScrollView/compile_UIScrollView_bounces"
+    },
+    {
+      "name": "UIScrollView.bouncesHorizontally",
+      "kind": "property",
+      "declaration": "var bouncesHorizontally: Bool { get set }",
+      "availability": {
+        "iOS": "17.4",
+        "iPadOS": "17.4",
+        "macCatalyst": "17.4",
+        "tvOS": "17.4",
+        "visionOS": "1.1"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiscrollview/bounceshorizontally",
+      "area": "UIKit/UIScrollView",
+      "compileProbe": "UIKit/UIScrollView/compile_UIScrollView_bouncesHorizontally"
+    },
+    {
+      "name": "UIScrollView.bouncesVertically",
+      "kind": "property",
+      "declaration": "var bouncesVertically: Bool { get set }",
+      "availability": {
+        "iOS": "17.4",
+        "iPadOS": "17.4",
+        "macCatalyst": "17.4",
+        "tvOS": "17.4",
+        "visionOS": "1.1"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiscrollview/bouncesvertically",
+      "area": "UIKit/UIScrollView",
+      "compileProbe": "UIKit/UIScrollView/compile_UIScrollView_bouncesVertically"
+    },
+    {
+      "name": "UIScrollView.alwaysBounceVertical",
+      "kind": "property",
+      "declaration": "var alwaysBounceVertical: Bool { get set }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiscrollview/alwaysbouncevertical",
+      "area": "UIKit/UIScrollView",
+      "compileProbe": "UIKit/UIScrollView/compile_UIScrollView_alwaysBounceVertical"
+    },
+    {
+      "name": "UIScrollView.alwaysBounceHorizontal",
+      "kind": "property",
+      "declaration": "var alwaysBounceHorizontal: Bool { get set }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiscrollview/alwaysbouncehorizontal",
+      "area": "UIKit/UIScrollView",
+      "compileProbe": "UIKit/UIScrollView/compile_UIScrollView_alwaysBounceHorizontal"
+    },
+    {
+      "name": "UIScrollView.isTracking",
+      "kind": "property",
+      "declaration": "var isTracking: Bool { get }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiscrollview/istracking",
+      "area": "UIKit/UIScrollView",
+      "compileProbe": "UIKit/UIScrollView/compile_UIScrollView_isTracking"
+    },
+    {
+      "name": "UIScrollView.isDragging",
+      "kind": "property",
+      "declaration": "var isDragging: Bool { get }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiscrollview/isdragging",
+      "area": "UIKit/UIScrollView",
+      "compileProbe": "UIKit/UIScrollView/compile_UIScrollView_isDragging"
+    },
+    {
+      "name": "UIScrollView.isDecelerating",
+      "kind": "property",
+      "declaration": "var isDecelerating: Bool { get }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiscrollview/isdecelerating",
+      "area": "UIKit/UIScrollView",
+      "compileProbe": "UIKit/UIScrollView/compile_UIScrollView_isDecelerating"
+    },
+    {
+      "name": "UIScrollView.isScrollAnimating",
+      "kind": "property",
+      "declaration": "var isScrollAnimating: Bool { get }",
+      "availability": {
+        "iOS": "17.4",
+        "iPadOS": "17.4",
+        "macCatalyst": "17.4",
+        "tvOS": "17.4",
+        "visionOS": "1.1"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiscrollview/isscrollanimating",
+      "area": "UIKit/UIScrollView",
+      "compileProbe": "UIKit/UIScrollView/compile_UIScrollView_isScrollAnimating"
+    },
+    {
+      "name": "UIScrollView.stopScrollingAndZooming()",
+      "kind": "method",
+      "declaration": "func stopScrollingAndZooming()",
+      "availability": {
+        "iOS": "17.4",
+        "iPadOS": "17.4",
+        "macCatalyst": "17.4",
+        "tvOS": "17.4",
+        "visionOS": "1.1"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiscrollview/stopscrollingandzooming()",
+      "area": "UIKit/UIScrollView",
+      "compileProbe": "UIKit/UIScrollView/compile_UIScrollView_stopScrollingAndZooming"
+    },
+    {
+      "name": "UIScrollView.decelerationRate",
+      "kind": "property",
+      "declaration": "var decelerationRate: UIScrollView.DecelerationRate { get set }",
+      "availability": {
+        "iOS": "3.0",
+        "iPadOS": "3.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiscrollview/decelerationrate-swift.property",
+      "area": "UIKit/UIScrollView",
+      "compileProbe": "UIKit/UIScrollView/compile_UIScrollView_decelerationRate"
+    },
+    {
+      "name": "UIScrollView.bottomEdgeEffect",
+      "kind": "property",
+      "declaration": "var bottomEdgeEffect: UIScrollEdgeEffect { get }",
+      "availability": {
+        "iOS": "26.0",
+        "iPadOS": "26.0",
+        "macCatalyst": "26.0",
+        "tvOS": "26.0",
+        "visionOS": "26.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiscrollview/bottomedgeeffect",
+      "area": "UIKit/UIScrollView",
+      "compileProbe": "UIKit/UIScrollView/compile_UIScrollView_bottomEdgeEffect"
+    },
+    {
+      "name": "UIScrollView.leftEdgeEffect",
+      "kind": "property",
+      "declaration": "var leftEdgeEffect: UIScrollEdgeEffect { get }",
+      "availability": {
+        "iOS": "26.0",
+        "iPadOS": "26.0",
+        "macCatalyst": "26.0",
+        "tvOS": "26.0",
+        "visionOS": "26.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiscrollview/leftedgeeffect",
+      "area": "UIKit/UIScrollView",
+      "compileProbe": "UIKit/UIScrollView/compile_UIScrollView_leftEdgeEffect"
+    },
+    {
+      "name": "UIScrollView.rightEdgeEffect",
+      "kind": "property",
+      "declaration": "var rightEdgeEffect: UIScrollEdgeEffect { get }",
+      "availability": {
+        "iOS": "26.0",
+        "iPadOS": "26.0",
+        "macCatalyst": "26.0",
+        "tvOS": "26.0",
+        "visionOS": "26.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiscrollview/rightedgeeffect",
+      "area": "UIKit/UIScrollView",
+      "compileProbe": "UIKit/UIScrollView/compile_UIScrollView_rightEdgeEffect"
+    },
+    {
+      "name": "UIScrollView.topEdgeEffect",
+      "kind": "property",
+      "declaration": "var topEdgeEffect: UIScrollEdgeEffect { get }",
+      "availability": {
+        "iOS": "26.0",
+        "iPadOS": "26.0",
+        "macCatalyst": "26.0",
+        "tvOS": "26.0",
+        "visionOS": "26.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiscrollview/topedgeeffect",
+      "area": "UIKit/UIScrollView",
+      "compileProbe": "UIKit/UIScrollView/compile_UIScrollView_topEdgeEffect"
+    },
+    {
+      "name": "UIScrollView.indicatorStyle",
+      "kind": "property",
+      "declaration": "var indicatorStyle: UIScrollView.IndicatorStyle { get set }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiscrollview/indicatorstyle-swift.property",
+      "area": "UIKit/UIScrollView",
+      "compileProbe": "UIKit/UIScrollView/compile_UIScrollView_indicatorStyle"
+    },
+    {
+      "name": "UIScrollView.showsHorizontalScrollIndicator",
+      "kind": "property",
+      "declaration": "var showsHorizontalScrollIndicator: Bool { get set }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiscrollview/showshorizontalscrollindicator",
+      "area": "UIKit/UIScrollView",
+      "compileProbe": "UIKit/UIScrollView/compile_UIScrollView_showsHorizontalScrollIndicator"
+    },
+    {
+      "name": "UIScrollView.showsVerticalScrollIndicator",
+      "kind": "property",
+      "declaration": "var showsVerticalScrollIndicator: Bool { get set }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiscrollview/showsverticalscrollindicator",
+      "area": "UIKit/UIScrollView",
+      "compileProbe": "UIKit/UIScrollView/compile_UIScrollView_showsVerticalScrollIndicator"
+    },
+    {
+      "name": "UIScrollView.horizontalScrollIndicatorInsets",
+      "kind": "property",
+      "declaration": "var horizontalScrollIndicatorInsets: UIEdgeInsets { get set }",
+      "availability": {
+        "iOS": "11.1",
+        "iPadOS": "11.1",
+        "macCatalyst": "13.1",
+        "tvOS": "11.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiscrollview/horizontalscrollindicatorinsets",
+      "area": "UIKit/UIScrollView",
+      "compileProbe": "UIKit/UIScrollView/compile_UIScrollView_horizontalScrollIndicatorInsets"
+    },
+    {
+      "name": "UIScrollView.verticalScrollIndicatorInsets",
+      "kind": "property",
+      "declaration": "var verticalScrollIndicatorInsets: UIEdgeInsets { get set }",
+      "availability": {
+        "iOS": "11.1",
+        "iPadOS": "11.1",
+        "macCatalyst": "13.1",
+        "tvOS": "11.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiscrollview/verticalscrollindicatorinsets",
+      "area": "UIKit/UIScrollView",
+      "compileProbe": "UIKit/UIScrollView/compile_UIScrollView_verticalScrollIndicatorInsets"
+    },
+    {
+      "name": "UIScrollView.automaticallyAdjustsScrollIndicatorInsets",
+      "kind": "property",
+      "declaration": "var automaticallyAdjustsScrollIndicatorInsets: Bool { get set }",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.1",
+        "tvOS": "13.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiscrollview/automaticallyadjustsscrollindicatorinsets",
+      "area": "UIKit/UIScrollView",
+      "compileProbe": "UIKit/UIScrollView/compile_UIScrollView_automaticallyAdjustsScrollIndicatorInsets"
+    },
+    {
+      "name": "UIScrollView.flashScrollIndicators()",
+      "kind": "method",
+      "declaration": "func flashScrollIndicators()",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiscrollview/flashscrollindicators()",
+      "area": "UIKit/UIScrollView",
+      "compileProbe": "UIKit/UIScrollView/compile_UIScrollView_flashScrollIndicators"
+    },
+    {
+      "name": "UIScrollView.withScrollIndicatorsShown(forContentOffsetChanges:)",
+      "kind": "method",
+      "declaration": "func withScrollIndicatorsShown(forContentOffsetChanges changes: () -> Void)",
+      "availability": {
+        "iOS": "17.4",
+        "iPadOS": "17.4",
+        "macCatalyst": "17.4",
+        "tvOS": "17.4",
+        "visionOS": "1.1"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiscrollview/withscrollindicatorsshown(forcontentoffsetchanges:)",
+      "area": "UIKit/UIScrollView",
+      "compileProbe": "UIKit/UIScrollView/compile_UIScrollView_withScrollIndicatorsShown_forContentOffsetChanges"
+    },
+    {
+      "name": "UIScrollView.refreshControl",
+      "kind": "property",
+      "declaration": "var refreshControl: UIRefreshControl? { get set }",
+      "availability": {
+        "iOS": "10.0",
+        "iPadOS": "10.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiscrollview/refreshcontrol",
+      "area": "UIKit/UIScrollView",
+      "compileProbe": "UIKit/UIScrollView/compile_UIScrollView_refreshControl"
+    },
+    {
+      "name": "UIScrollView.scrollRectToVisible(_:animated:)",
+      "kind": "method",
+      "declaration": "func scrollRectToVisible(_ rect: CGRect, animated: Bool)",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiscrollview/scrollrecttovisible(_:animated:)",
+      "area": "UIKit/UIScrollView",
+      "compileProbe": "UIKit/UIScrollView/compile_UIScrollView_scrollRectToVisible_animated"
+    },
+    {
+      "name": "UIScrollView.touchesShouldBegin(_:with:in:)",
+      "kind": "method",
+      "declaration": "func touchesShouldBegin(_ touches: Set<UITouch>, with event: UIEvent?, in view: UIView) -> Bool",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiscrollview/touchesshouldbegin(_:with:in:)",
+      "area": "UIKit/UIScrollView",
+      "compileProbe": "UIKit/UIScrollView/compile_UIScrollView_touchesShouldBegin_with_in"
+    },
+    {
+      "name": "UIScrollView.touchesShouldCancel(in:)",
+      "kind": "method",
+      "declaration": "func touchesShouldCancel(in view: UIView) -> Bool",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiscrollview/touchesshouldcancel(in:)",
+      "area": "UIKit/UIScrollView",
+      "compileProbe": "UIKit/UIScrollView/compile_UIScrollView_touchesShouldCancel_in"
+    },
+    {
+      "name": "UIScrollView.canCancelContentTouches",
+      "kind": "property",
+      "declaration": "var canCancelContentTouches: Bool { get set }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiscrollview/cancancelcontenttouches",
+      "area": "UIKit/UIScrollView",
+      "compileProbe": "UIKit/UIScrollView/compile_UIScrollView_canCancelContentTouches"
+    },
+    {
+      "name": "UIScrollView.delaysContentTouches",
+      "kind": "property",
+      "declaration": "var delaysContentTouches: Bool { get set }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiscrollview/delayscontenttouches",
+      "area": "UIKit/UIScrollView",
+      "compileProbe": "UIKit/UIScrollView/compile_UIScrollView_delaysContentTouches"
+    },
+    {
+      "name": "UIScrollView.directionalPressGestureRecognizer",
+      "kind": "property",
+      "declaration": "var directionalPressGestureRecognizer: UIGestureRecognizer { get }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiscrollview/directionalpressgesturerecognizer",
+      "area": "UIKit/UIScrollView",
+      "compileProbe": "UIKit/UIScrollView/compile_UIScrollView_directionalPressGestureRecognizer"
+    },
+    {
+      "name": "UIScrollView.panGestureRecognizer",
+      "kind": "property",
+      "declaration": "var panGestureRecognizer: UIPanGestureRecognizer { get }",
+      "availability": {
+        "iOS": "5.0",
+        "iPadOS": "5.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiscrollview/pangesturerecognizer",
+      "area": "UIKit/UIScrollView",
+      "compileProbe": "UIKit/UIScrollView/compile_UIScrollView_panGestureRecognizer"
+    },
+    {
+      "name": "UIScrollView.pinchGestureRecognizer",
+      "kind": "property",
+      "declaration": "var pinchGestureRecognizer: UIPinchGestureRecognizer? { get }",
+      "availability": {
+        "iOS": "5.0",
+        "iPadOS": "5.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiscrollview/pinchgesturerecognizer",
+      "area": "UIKit/UIScrollView",
+      "compileProbe": "UIKit/UIScrollView/compile_UIScrollView_pinchGestureRecognizer"
+    },
+    {
+      "name": "UIScrollView.zoom(to:animated:)",
+      "kind": "method",
+      "declaration": "func zoom(to rect: CGRect, animated: Bool)",
+      "availability": {
+        "iOS": "3.0",
+        "iPadOS": "3.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiscrollview/zoom(to:animated:)",
+      "area": "UIKit/UIScrollView",
+      "compileProbe": "UIKit/UIScrollView/compile_UIScrollView_zoom_to_animated"
+    },
+    {
+      "name": "UIScrollView.zoomScale",
+      "kind": "property",
+      "declaration": "var zoomScale: CGFloat { get set }",
+      "availability": {
+        "iOS": "3.0",
+        "iPadOS": "3.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiscrollview/zoomscale",
+      "area": "UIKit/UIScrollView",
+      "compileProbe": "UIKit/UIScrollView/compile_UIScrollView_zoomScale"
+    },
+    {
+      "name": "UIScrollView.setZoomScale(_:animated:)",
+      "kind": "method",
+      "declaration": "func setZoomScale(_ scale: CGFloat, animated: Bool)",
+      "availability": {
+        "iOS": "3.0",
+        "iPadOS": "3.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiscrollview/setzoomscale(_:animated:)",
+      "area": "UIKit/UIScrollView",
+      "compileProbe": "UIKit/UIScrollView/compile_UIScrollView_setZoomScale_animated"
+    },
+    {
+      "name": "UIScrollView.maximumZoomScale",
+      "kind": "property",
+      "declaration": "var maximumZoomScale: CGFloat { get set }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiscrollview/maximumzoomscale",
+      "area": "UIKit/UIScrollView",
+      "compileProbe": "UIKit/UIScrollView/compile_UIScrollView_maximumZoomScale"
+    },
+    {
+      "name": "UIScrollView.minimumZoomScale",
+      "kind": "property",
+      "declaration": "var minimumZoomScale: CGFloat { get set }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiscrollview/minimumzoomscale",
+      "area": "UIKit/UIScrollView",
+      "compileProbe": "UIKit/UIScrollView/compile_UIScrollView_minimumZoomScale"
+    },
+    {
+      "name": "UIScrollView.isZoomBouncing",
+      "kind": "property",
+      "declaration": "var isZoomBouncing: Bool { get }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiscrollview/iszoombouncing",
+      "area": "UIKit/UIScrollView",
+      "compileProbe": "UIKit/UIScrollView/compile_UIScrollView_isZoomBouncing"
+    },
+    {
+      "name": "UIScrollView.isZooming",
+      "kind": "property",
+      "declaration": "var isZooming: Bool { get }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiscrollview/iszooming",
+      "area": "UIKit/UIScrollView",
+      "compileProbe": "UIKit/UIScrollView/compile_UIScrollView_isZooming"
+    },
+    {
+      "name": "UIScrollView.isZoomAnimating",
+      "kind": "property",
+      "declaration": "var isZoomAnimating: Bool { get }",
+      "availability": {
+        "iOS": "17.4",
+        "iPadOS": "17.4",
+        "macCatalyst": "17.4",
+        "tvOS": "17.4",
+        "visionOS": "1.1"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiscrollview/iszoomanimating",
+      "area": "UIKit/UIScrollView",
+      "compileProbe": "UIKit/UIScrollView/compile_UIScrollView_isZoomAnimating"
+    },
+    {
+      "name": "UIScrollView.bouncesZoom",
+      "kind": "property",
+      "declaration": "var bouncesZoom: Bool { get set }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiscrollview/bounceszoom",
+      "area": "UIKit/UIScrollView",
+      "compileProbe": "UIKit/UIScrollView/compile_UIScrollView_bouncesZoom"
+    },
+    {
+      "name": "UIScrollView.keyboardDismissMode",
+      "kind": "property",
+      "declaration": "var keyboardDismissMode: UIScrollView.KeyboardDismissMode { get set }",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiscrollview/keyboarddismissmode-swift.property",
+      "area": "UIKit/UIScrollView",
+      "compileProbe": "UIKit/UIScrollView/compile_UIScrollView_keyboardDismissMode"
+    },
+    {
+      "name": "UIScrollView.indexDisplayMode",
+      "kind": "property",
+      "declaration": "var indexDisplayMode: UIScrollView.IndexDisplayMode { get set }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "tvOS": "10.2",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiscrollview/indexdisplaymode-swift.property",
+      "area": "UIKit/UIScrollView",
+      "compileProbe": "UIKit/UIScrollView/compile_UIScrollView_indexDisplayMode"
+    },
+    {
+      "name": "UIScrollView.contentAlignmentPoint",
+      "kind": "property",
+      "declaration": "var contentAlignmentPoint: CGPoint { get set }",
+      "availability": {
+        "iOS": "17.4",
+        "iPadOS": "17.4",
+        "macCatalyst": "17.4",
+        "tvOS": "17.4",
+        "visionOS": "1.1"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiscrollview/contentalignmentpoint",
+      "area": "UIKit/UIScrollView",
+      "compileProbe": "UIKit/UIScrollView/compile_UIScrollView_contentAlignmentPoint"
+    },
+    {
+      "name": "UIScrollView.transfersHorizontalScrollingToParent",
+      "kind": "property",
+      "declaration": "var transfersHorizontalScrollingToParent: Bool { get set }",
+      "availability": {
+        "iOS": "17.4",
+        "iPadOS": "17.4",
+        "macCatalyst": "17.4",
+        "tvOS": "17.4",
+        "visionOS": "1.1"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiscrollview/transfershorizontalscrollingtoparent",
+      "area": "UIKit/UIScrollView",
+      "compileProbe": "UIKit/UIScrollView/compile_UIScrollView_transfersHorizontalScrollingToParent"
+    },
+    {
+      "name": "UIScrollView.transfersVerticalScrollingToParent",
+      "kind": "property",
+      "declaration": "var transfersVerticalScrollingToParent: Bool { get set }",
+      "availability": {
+        "iOS": "17.4",
+        "iPadOS": "17.4",
+        "macCatalyst": "17.4",
+        "tvOS": "17.4",
+        "visionOS": "1.1"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiscrollview/transfersverticalscrollingtoparent",
+      "area": "UIKit/UIScrollView",
+      "compileProbe": "UIKit/UIScrollView/compile_UIScrollView_transfersVerticalScrollingToParent"
+    },
+    {
+      "name": "UIScrollView.scrollIndicatorInsets",
+      "kind": "property",
+      "declaration": "var scrollIndicatorInsets: UIEdgeInsets { get set }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": true,
+      "url": "https://developer.apple.com/documentation/uikit/uiscrollview/scrollindicatorinsets",
+      "area": "UIKit/UIScrollView",
+      "compileProbe": "UIKit/UIScrollView/compile_UIScrollView_scrollIndicatorInsets"
+    },
+    {
+      "name": "UIScrollView.allowsKeyboardScrolling",
+      "kind": "property",
+      "declaration": "var allowsKeyboardScrolling: Bool { get set }",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiscrollview/allowskeyboardscrolling",
+      "area": "UIKit/UIScrollView",
+      "compileProbe": "UIKit/UIScrollView/compile_UIScrollView_allowsKeyboardScrolling"
+    },
+    {
+      "name": "UIScrollView.lookToScrollAxes",
+      "kind": "property",
+      "declaration": "var lookToScrollAxes: UIAxis { get set }",
+      "availability": {
+        "iOS": null,
+        "visionOS": "26.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiscrollview/looktoscrollaxes",
+      "area": "UIKit/UIScrollView",
+      "compileProbe": null
+    },
+    {
+      "name": "UIScrollView.ContentInsetAdjustmentBehavior",
+      "kind": "enum",
+      "declaration": "enum ContentInsetAdjustmentBehavior",
+      "availability": {
+        "iOS": "11.0",
+        "iPadOS": "11.0",
+        "macCatalyst": "13.1",
+        "tvOS": "11.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiscrollview/contentinsetadjustmentbehavior-swift.enum",
+      "area": "UIKit/UIScrollView",
+      "compileProbe": "UIKit/UIScrollView/compile_type_UIScrollView_ContentInsetAdjustmentBehavior",
+      "membersTranscribed": true
+    },
+    {
+      "name": "UIScrollView.ContentInsetAdjustmentBehavior:BitwiseCopyable",
+      "kind": "conformance",
+      "declaration": "extension UIScrollView.ContentInsetAdjustmentBehavior : BitwiseCopyable",
+      "availability": {
+        "iOS": "11.0",
+        "iPadOS": "11.0",
+        "macCatalyst": "13.1",
+        "tvOS": "11.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiscrollview/contentinsetadjustmentbehavior-swift.enum",
+      "area": "UIKit/UIScrollView",
+      "compileProbe": "UIKit/UIScrollView/compile_conformances_UIScrollView_ContentInsetAdjustmentBehavior"
+    },
+    {
+      "name": "UIScrollView.ContentInsetAdjustmentBehavior:Equatable",
+      "kind": "conformance",
+      "declaration": "extension UIScrollView.ContentInsetAdjustmentBehavior : Equatable",
+      "availability": {
+        "iOS": "11.0",
+        "iPadOS": "11.0",
+        "macCatalyst": "13.1",
+        "tvOS": "11.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiscrollview/contentinsetadjustmentbehavior-swift.enum",
+      "area": "UIKit/UIScrollView",
+      "compileProbe": "UIKit/UIScrollView/compile_conformances_UIScrollView_ContentInsetAdjustmentBehavior"
+    },
+    {
+      "name": "UIScrollView.ContentInsetAdjustmentBehavior:Hashable",
+      "kind": "conformance",
+      "declaration": "extension UIScrollView.ContentInsetAdjustmentBehavior : Hashable",
+      "availability": {
+        "iOS": "11.0",
+        "iPadOS": "11.0",
+        "macCatalyst": "13.1",
+        "tvOS": "11.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiscrollview/contentinsetadjustmentbehavior-swift.enum",
+      "area": "UIKit/UIScrollView",
+      "compileProbe": "UIKit/UIScrollView/compile_conformances_UIScrollView_ContentInsetAdjustmentBehavior"
+    },
+    {
+      "name": "UIScrollView.ContentInsetAdjustmentBehavior:RawRepresentable",
+      "kind": "conformance",
+      "declaration": "extension UIScrollView.ContentInsetAdjustmentBehavior : RawRepresentable",
+      "availability": {
+        "iOS": "11.0",
+        "iPadOS": "11.0",
+        "macCatalyst": "13.1",
+        "tvOS": "11.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiscrollview/contentinsetadjustmentbehavior-swift.enum",
+      "area": "UIKit/UIScrollView",
+      "compileProbe": "UIKit/UIScrollView/compile_conformances_UIScrollView_ContentInsetAdjustmentBehavior"
+    },
+    {
+      "name": "UIScrollView.ContentInsetAdjustmentBehavior:Sendable",
+      "kind": "conformance",
+      "declaration": "extension UIScrollView.ContentInsetAdjustmentBehavior : Sendable",
+      "availability": {
+        "iOS": "11.0",
+        "iPadOS": "11.0",
+        "macCatalyst": "13.1",
+        "tvOS": "11.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiscrollview/contentinsetadjustmentbehavior-swift.enum",
+      "area": "UIKit/UIScrollView",
+      "compileProbe": "UIKit/UIScrollView/compile_conformances_UIScrollView_ContentInsetAdjustmentBehavior"
+    },
+    {
+      "name": "UIScrollView.ContentInsetAdjustmentBehavior:SendableMetatype",
+      "kind": "conformance",
+      "declaration": "extension UIScrollView.ContentInsetAdjustmentBehavior : SendableMetatype",
+      "availability": {
+        "iOS": "11.0",
+        "iPadOS": "11.0",
+        "macCatalyst": "13.1",
+        "tvOS": "11.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiscrollview/contentinsetadjustmentbehavior-swift.enum",
+      "area": "UIKit/UIScrollView",
+      "compileProbe": "UIKit/UIScrollView/compile_conformances_UIScrollView_ContentInsetAdjustmentBehavior"
+    },
+    {
+      "name": "UIScrollView.ContentInsetAdjustmentBehavior.always",
+      "kind": "case",
+      "declaration": "case always",
+      "availability": {
+        "iOS": "11.0",
+        "iPadOS": "11.0",
+        "macCatalyst": "13.1",
+        "tvOS": "11.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiscrollview/contentinsetadjustmentbehavior-swift.enum/always",
+      "area": "UIKit/UIScrollView",
+      "compileProbe": "UIKit/UIScrollView/compile_UIScrollView_ContentInsetAdjustmentBehavior_always"
+    },
+    {
+      "name": "UIScrollView.ContentInsetAdjustmentBehavior.automatic",
+      "kind": "case",
+      "declaration": "case automatic",
+      "availability": {
+        "iOS": "11.0",
+        "iPadOS": "11.0",
+        "macCatalyst": "13.1",
+        "tvOS": "11.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiscrollview/contentinsetadjustmentbehavior-swift.enum/automatic",
+      "area": "UIKit/UIScrollView",
+      "compileProbe": "UIKit/UIScrollView/compile_UIScrollView_ContentInsetAdjustmentBehavior_automatic"
+    },
+    {
+      "name": "UIScrollView.ContentInsetAdjustmentBehavior.never",
+      "kind": "case",
+      "declaration": "case never",
+      "availability": {
+        "iOS": "11.0",
+        "iPadOS": "11.0",
+        "macCatalyst": "13.1",
+        "tvOS": "11.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiscrollview/contentinsetadjustmentbehavior-swift.enum/never",
+      "area": "UIKit/UIScrollView",
+      "compileProbe": "UIKit/UIScrollView/compile_UIScrollView_ContentInsetAdjustmentBehavior_never"
+    },
+    {
+      "name": "UIScrollView.ContentInsetAdjustmentBehavior.scrollableAxes",
+      "kind": "case",
+      "declaration": "case scrollableAxes",
+      "availability": {
+        "iOS": "11.0",
+        "iPadOS": "11.0",
+        "macCatalyst": "13.1",
+        "tvOS": "11.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiscrollview/contentinsetadjustmentbehavior-swift.enum/scrollableaxes",
+      "area": "UIKit/UIScrollView",
+      "compileProbe": "UIKit/UIScrollView/compile_UIScrollView_ContentInsetAdjustmentBehavior_scrollableAxes"
+    },
+    {
+      "name": "UIScrollView.ContentInsetAdjustmentBehavior.init(rawValue:)",
+      "kind": "init",
+      "declaration": "init?(rawValue: Int)",
+      "availability": {
+        "iOS": "11.0",
+        "iPadOS": "11.0",
+        "macCatalyst": "13.1",
+        "tvOS": "11.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiscrollview/contentinsetadjustmentbehavior-swift.enum/init(rawvalue:)",
+      "area": "UIKit/UIScrollView",
+      "compileProbe": "UIKit/UIScrollView/compile_UIScrollView_ContentInsetAdjustmentBehavior_init_rawValue"
+    },
+    {
+      "name": "UIScrollView.ContentInsetAdjustmentBehavior.rawValue",
+      "kind": "property",
+      "declaration": "var rawValue: Int { get }",
+      "requirementOf": "RawRepresentable",
+      "availability": {
+        "iOS": "11.0",
+        "iPadOS": "11.0",
+        "macCatalyst": "13.1",
+        "tvOS": "11.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/rawrepresentable/rawvalue-swift.property",
+      "area": "UIKit/UIScrollView",
+      "compileProbe": "UIKit/UIScrollView/compile_UIScrollView_ContentInsetAdjustmentBehavior_rawValue"
+    },
+    {
+      "name": "UIScrollView.DecelerationRate",
+      "kind": "struct",
+      "declaration": "struct DecelerationRate",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiscrollview/decelerationrate-swift.struct",
+      "area": "UIKit/UIScrollView",
+      "compileProbe": "UIKit/UIScrollView/compile_type_UIScrollView_DecelerationRate",
+      "membersTranscribed": true
+    },
+    {
+      "name": "UIScrollView.DecelerationRate:BitwiseCopyable",
+      "kind": "conformance",
+      "declaration": "extension UIScrollView.DecelerationRate : BitwiseCopyable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiscrollview/decelerationrate-swift.struct",
+      "area": "UIKit/UIScrollView",
+      "compileProbe": "UIKit/UIScrollView/compile_conformances_UIScrollView_DecelerationRate"
+    },
+    {
+      "name": "UIScrollView.DecelerationRate:Equatable",
+      "kind": "conformance",
+      "declaration": "extension UIScrollView.DecelerationRate : Equatable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiscrollview/decelerationrate-swift.struct",
+      "area": "UIKit/UIScrollView",
+      "compileProbe": "UIKit/UIScrollView/compile_conformances_UIScrollView_DecelerationRate"
+    },
+    {
+      "name": "UIScrollView.DecelerationRate:Hashable",
+      "kind": "conformance",
+      "declaration": "extension UIScrollView.DecelerationRate : Hashable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiscrollview/decelerationrate-swift.struct",
+      "area": "UIKit/UIScrollView",
+      "compileProbe": "UIKit/UIScrollView/compile_conformances_UIScrollView_DecelerationRate"
+    },
+    {
+      "name": "UIScrollView.DecelerationRate:RawRepresentable",
+      "kind": "conformance",
+      "declaration": "extension UIScrollView.DecelerationRate : RawRepresentable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiscrollview/decelerationrate-swift.struct",
+      "area": "UIKit/UIScrollView",
+      "compileProbe": "UIKit/UIScrollView/compile_conformances_UIScrollView_DecelerationRate"
+    },
+    {
+      "name": "UIScrollView.DecelerationRate:Sendable",
+      "kind": "conformance",
+      "declaration": "extension UIScrollView.DecelerationRate : Sendable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiscrollview/decelerationrate-swift.struct",
+      "area": "UIKit/UIScrollView",
+      "compileProbe": "UIKit/UIScrollView/compile_conformances_UIScrollView_DecelerationRate"
+    },
+    {
+      "name": "UIScrollView.DecelerationRate:SendableMetatype",
+      "kind": "conformance",
+      "declaration": "extension UIScrollView.DecelerationRate : SendableMetatype",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiscrollview/decelerationrate-swift.struct",
+      "area": "UIKit/UIScrollView",
+      "compileProbe": "UIKit/UIScrollView/compile_conformances_UIScrollView_DecelerationRate"
+    },
+    {
+      "name": "UIScrollView.DecelerationRate.normal",
+      "kind": "property",
+      "declaration": "static let normal: UIScrollView.DecelerationRate",
+      "availability": {
+        "iOS": "3.0",
+        "iPadOS": "3.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiscrollview/decelerationrate-swift.struct/normal",
+      "area": "UIKit/UIScrollView",
+      "compileProbe": "UIKit/UIScrollView/compile_UIScrollView_DecelerationRate_normal"
+    },
+    {
+      "name": "UIScrollView.DecelerationRate.fast",
+      "kind": "property",
+      "declaration": "static let fast: UIScrollView.DecelerationRate",
+      "availability": {
+        "iOS": "3.0",
+        "iPadOS": "3.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiscrollview/decelerationrate-swift.struct/fast",
+      "area": "UIKit/UIScrollView",
+      "compileProbe": "UIKit/UIScrollView/compile_UIScrollView_DecelerationRate_fast"
+    },
+    {
+      "name": "UIScrollView.DecelerationRate.init(rawValue:)",
+      "kind": "init",
+      "declaration": "init(rawValue: CGFloat)",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiscrollview/decelerationrate-swift.struct/init(rawvalue:)",
+      "area": "UIKit/UIScrollView",
+      "compileProbe": "UIKit/UIScrollView/compile_UIScrollView_DecelerationRate_init_rawValue"
+    },
+    {
+      "name": "UIScrollView.DecelerationRate.rawValue",
+      "kind": "property",
+      "declaration": "var rawValue: CGFloat { get }",
+      "requirementOf": "RawRepresentable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/rawrepresentable/rawvalue-swift.property",
+      "area": "UIKit/UIScrollView",
+      "compileProbe": "UIKit/UIScrollView/compile_UIScrollView_DecelerationRate_rawValue"
+    },
+    {
+      "name": "UIScrollView.IndicatorStyle",
+      "kind": "enum",
+      "declaration": "enum IndicatorStyle",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiscrollview/indicatorstyle-swift.enum",
+      "area": "UIKit/UIScrollView",
+      "compileProbe": "UIKit/UIScrollView/compile_type_UIScrollView_IndicatorStyle",
+      "membersTranscribed": true
+    },
+    {
+      "name": "UIScrollView.IndicatorStyle:BitwiseCopyable",
+      "kind": "conformance",
+      "declaration": "extension UIScrollView.IndicatorStyle : BitwiseCopyable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiscrollview/indicatorstyle-swift.enum",
+      "area": "UIKit/UIScrollView",
+      "compileProbe": "UIKit/UIScrollView/compile_conformances_UIScrollView_IndicatorStyle"
+    },
+    {
+      "name": "UIScrollView.IndicatorStyle:Equatable",
+      "kind": "conformance",
+      "declaration": "extension UIScrollView.IndicatorStyle : Equatable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiscrollview/indicatorstyle-swift.enum",
+      "area": "UIKit/UIScrollView",
+      "compileProbe": "UIKit/UIScrollView/compile_conformances_UIScrollView_IndicatorStyle"
+    },
+    {
+      "name": "UIScrollView.IndicatorStyle:Hashable",
+      "kind": "conformance",
+      "declaration": "extension UIScrollView.IndicatorStyle : Hashable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiscrollview/indicatorstyle-swift.enum",
+      "area": "UIKit/UIScrollView",
+      "compileProbe": "UIKit/UIScrollView/compile_conformances_UIScrollView_IndicatorStyle"
+    },
+    {
+      "name": "UIScrollView.IndicatorStyle:RawRepresentable",
+      "kind": "conformance",
+      "declaration": "extension UIScrollView.IndicatorStyle : RawRepresentable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiscrollview/indicatorstyle-swift.enum",
+      "area": "UIKit/UIScrollView",
+      "compileProbe": "UIKit/UIScrollView/compile_conformances_UIScrollView_IndicatorStyle"
+    },
+    {
+      "name": "UIScrollView.IndicatorStyle:Sendable",
+      "kind": "conformance",
+      "declaration": "extension UIScrollView.IndicatorStyle : Sendable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiscrollview/indicatorstyle-swift.enum",
+      "area": "UIKit/UIScrollView",
+      "compileProbe": "UIKit/UIScrollView/compile_conformances_UIScrollView_IndicatorStyle"
+    },
+    {
+      "name": "UIScrollView.IndicatorStyle:SendableMetatype",
+      "kind": "conformance",
+      "declaration": "extension UIScrollView.IndicatorStyle : SendableMetatype",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiscrollview/indicatorstyle-swift.enum",
+      "area": "UIKit/UIScrollView",
+      "compileProbe": "UIKit/UIScrollView/compile_conformances_UIScrollView_IndicatorStyle"
+    },
+    {
+      "name": "UIScrollView.IndicatorStyle.default",
+      "kind": "case",
+      "declaration": "case `default`",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiscrollview/indicatorstyle-swift.enum/default",
+      "area": "UIKit/UIScrollView",
+      "compileProbe": "UIKit/UIScrollView/compile_UIScrollView_IndicatorStyle_default"
+    },
+    {
+      "name": "UIScrollView.IndicatorStyle.black",
+      "kind": "case",
+      "declaration": "case black",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiscrollview/indicatorstyle-swift.enum/black",
+      "area": "UIKit/UIScrollView",
+      "compileProbe": "UIKit/UIScrollView/compile_UIScrollView_IndicatorStyle_black"
+    },
+    {
+      "name": "UIScrollView.IndicatorStyle.white",
+      "kind": "case",
+      "declaration": "case white",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiscrollview/indicatorstyle-swift.enum/white",
+      "area": "UIKit/UIScrollView",
+      "compileProbe": "UIKit/UIScrollView/compile_UIScrollView_IndicatorStyle_white"
+    },
+    {
+      "name": "UIScrollView.IndicatorStyle.init(rawValue:)",
+      "kind": "init",
+      "declaration": "init?(rawValue: Int)",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiscrollview/indicatorstyle-swift.enum/init(rawvalue:)",
+      "area": "UIKit/UIScrollView",
+      "compileProbe": "UIKit/UIScrollView/compile_UIScrollView_IndicatorStyle_init_rawValue"
+    },
+    {
+      "name": "UIScrollView.IndicatorStyle.rawValue",
+      "kind": "property",
+      "declaration": "var rawValue: Int { get }",
+      "requirementOf": "RawRepresentable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/rawrepresentable/rawvalue-swift.property",
+      "area": "UIKit/UIScrollView",
+      "compileProbe": "UIKit/UIScrollView/compile_UIScrollView_IndicatorStyle_rawValue"
+    },
+    {
+      "name": "UIScrollView.KeyboardDismissMode",
+      "kind": "enum",
+      "declaration": "enum KeyboardDismissMode",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiscrollview/keyboarddismissmode-swift.enum",
+      "area": "UIKit/UIScrollView",
+      "compileProbe": "UIKit/UIScrollView/compile_type_UIScrollView_KeyboardDismissMode",
+      "membersTranscribed": true
+    },
+    {
+      "name": "UIScrollView.KeyboardDismissMode:BitwiseCopyable",
+      "kind": "conformance",
+      "declaration": "extension UIScrollView.KeyboardDismissMode : BitwiseCopyable",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiscrollview/keyboarddismissmode-swift.enum",
+      "area": "UIKit/UIScrollView",
+      "compileProbe": "UIKit/UIScrollView/compile_conformances_UIScrollView_KeyboardDismissMode"
+    },
+    {
+      "name": "UIScrollView.KeyboardDismissMode:Equatable",
+      "kind": "conformance",
+      "declaration": "extension UIScrollView.KeyboardDismissMode : Equatable",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiscrollview/keyboarddismissmode-swift.enum",
+      "area": "UIKit/UIScrollView",
+      "compileProbe": "UIKit/UIScrollView/compile_conformances_UIScrollView_KeyboardDismissMode"
+    },
+    {
+      "name": "UIScrollView.KeyboardDismissMode:Hashable",
+      "kind": "conformance",
+      "declaration": "extension UIScrollView.KeyboardDismissMode : Hashable",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiscrollview/keyboarddismissmode-swift.enum",
+      "area": "UIKit/UIScrollView",
+      "compileProbe": "UIKit/UIScrollView/compile_conformances_UIScrollView_KeyboardDismissMode"
+    },
+    {
+      "name": "UIScrollView.KeyboardDismissMode:RawRepresentable",
+      "kind": "conformance",
+      "declaration": "extension UIScrollView.KeyboardDismissMode : RawRepresentable",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiscrollview/keyboarddismissmode-swift.enum",
+      "area": "UIKit/UIScrollView",
+      "compileProbe": "UIKit/UIScrollView/compile_conformances_UIScrollView_KeyboardDismissMode"
+    },
+    {
+      "name": "UIScrollView.KeyboardDismissMode:Sendable",
+      "kind": "conformance",
+      "declaration": "extension UIScrollView.KeyboardDismissMode : Sendable",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiscrollview/keyboarddismissmode-swift.enum",
+      "area": "UIKit/UIScrollView",
+      "compileProbe": "UIKit/UIScrollView/compile_conformances_UIScrollView_KeyboardDismissMode"
+    },
+    {
+      "name": "UIScrollView.KeyboardDismissMode:SendableMetatype",
+      "kind": "conformance",
+      "declaration": "extension UIScrollView.KeyboardDismissMode : SendableMetatype",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiscrollview/keyboarddismissmode-swift.enum",
+      "area": "UIKit/UIScrollView",
+      "compileProbe": "UIKit/UIScrollView/compile_conformances_UIScrollView_KeyboardDismissMode"
+    },
+    {
+      "name": "UIScrollView.KeyboardDismissMode.none",
+      "kind": "case",
+      "declaration": "case none",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiscrollview/keyboarddismissmode-swift.enum/none",
+      "area": "UIKit/UIScrollView",
+      "compileProbe": "UIKit/UIScrollView/compile_UIScrollView_KeyboardDismissMode_none"
+    },
+    {
+      "name": "UIScrollView.KeyboardDismissMode.onDrag",
+      "kind": "case",
+      "declaration": "case onDrag",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiscrollview/keyboarddismissmode-swift.enum/ondrag",
+      "area": "UIKit/UIScrollView",
+      "compileProbe": "UIKit/UIScrollView/compile_UIScrollView_KeyboardDismissMode_onDrag"
+    },
+    {
+      "name": "UIScrollView.KeyboardDismissMode.interactive",
+      "kind": "case",
+      "declaration": "case interactive",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiscrollview/keyboarddismissmode-swift.enum/interactive",
+      "area": "UIKit/UIScrollView",
+      "compileProbe": "UIKit/UIScrollView/compile_UIScrollView_KeyboardDismissMode_interactive"
+    },
+    {
+      "name": "UIScrollView.KeyboardDismissMode.onDragWithAccessory",
+      "kind": "case",
+      "declaration": "case onDragWithAccessory",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiscrollview/keyboarddismissmode-swift.enum/ondragwithaccessory",
+      "area": "UIKit/UIScrollView",
+      "compileProbe": "UIKit/UIScrollView/compile_UIScrollView_KeyboardDismissMode_onDragWithAccessory"
+    },
+    {
+      "name": "UIScrollView.KeyboardDismissMode.interactiveWithAccessory",
+      "kind": "case",
+      "declaration": "case interactiveWithAccessory",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiscrollview/keyboarddismissmode-swift.enum/interactivewithaccessory",
+      "area": "UIKit/UIScrollView",
+      "compileProbe": "UIKit/UIScrollView/compile_UIScrollView_KeyboardDismissMode_interactiveWithAccessory"
+    },
+    {
+      "name": "UIScrollView.KeyboardDismissMode.init(rawValue:)",
+      "kind": "init",
+      "declaration": "init?(rawValue: Int)",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiscrollview/keyboarddismissmode-swift.enum/init(rawvalue:)",
+      "area": "UIKit/UIScrollView",
+      "compileProbe": "UIKit/UIScrollView/compile_UIScrollView_KeyboardDismissMode_init_rawValue"
+    },
+    {
+      "name": "UIScrollView.KeyboardDismissMode.rawValue",
+      "kind": "property",
+      "declaration": "var rawValue: Int { get }",
+      "requirementOf": "RawRepresentable",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/rawrepresentable/rawvalue-swift.property",
+      "area": "UIKit/UIScrollView",
+      "compileProbe": "UIKit/UIScrollView/compile_UIScrollView_KeyboardDismissMode_rawValue"
+    },
+    {
+      "name": "UIScrollView.IndexDisplayMode",
+      "kind": "enum",
+      "declaration": "enum IndexDisplayMode",
+      "availability": {
+        "tvOS": "10.2"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiscrollview/indexdisplaymode-swift.enum",
+      "area": "UIKit/UIScrollView",
+      "compileProbe": "UIKit/UIScrollView/compile_type_UIScrollView_IndexDisplayMode",
+      "membersTranscribed": true
+    },
+    {
+      "name": "UIScrollView.IndexDisplayMode:BitwiseCopyable",
+      "kind": "conformance",
+      "declaration": "extension UIScrollView.IndexDisplayMode : BitwiseCopyable",
+      "availability": {
+        "tvOS": "10.2"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiscrollview/indexdisplaymode-swift.enum",
+      "area": "UIKit/UIScrollView",
+      "compileProbe": "UIKit/UIScrollView/compile_conformances_UIScrollView_IndexDisplayMode"
+    },
+    {
+      "name": "UIScrollView.IndexDisplayMode:Equatable",
+      "kind": "conformance",
+      "declaration": "extension UIScrollView.IndexDisplayMode : Equatable",
+      "availability": {
+        "tvOS": "10.2"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiscrollview/indexdisplaymode-swift.enum",
+      "area": "UIKit/UIScrollView",
+      "compileProbe": "UIKit/UIScrollView/compile_conformances_UIScrollView_IndexDisplayMode"
+    },
+    {
+      "name": "UIScrollView.IndexDisplayMode:Hashable",
+      "kind": "conformance",
+      "declaration": "extension UIScrollView.IndexDisplayMode : Hashable",
+      "availability": {
+        "tvOS": "10.2"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiscrollview/indexdisplaymode-swift.enum",
+      "area": "UIKit/UIScrollView",
+      "compileProbe": "UIKit/UIScrollView/compile_conformances_UIScrollView_IndexDisplayMode"
+    },
+    {
+      "name": "UIScrollView.IndexDisplayMode:RawRepresentable",
+      "kind": "conformance",
+      "declaration": "extension UIScrollView.IndexDisplayMode : RawRepresentable",
+      "availability": {
+        "tvOS": "10.2"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiscrollview/indexdisplaymode-swift.enum",
+      "area": "UIKit/UIScrollView",
+      "compileProbe": "UIKit/UIScrollView/compile_conformances_UIScrollView_IndexDisplayMode"
+    },
+    {
+      "name": "UIScrollView.IndexDisplayMode:Sendable",
+      "kind": "conformance",
+      "declaration": "extension UIScrollView.IndexDisplayMode : Sendable",
+      "availability": {
+        "tvOS": "10.2"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiscrollview/indexdisplaymode-swift.enum",
+      "area": "UIKit/UIScrollView",
+      "compileProbe": "UIKit/UIScrollView/compile_conformances_UIScrollView_IndexDisplayMode"
+    },
+    {
+      "name": "UIScrollView.IndexDisplayMode:SendableMetatype",
+      "kind": "conformance",
+      "declaration": "extension UIScrollView.IndexDisplayMode : SendableMetatype",
+      "availability": {
+        "tvOS": "10.2"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiscrollview/indexdisplaymode-swift.enum",
+      "area": "UIKit/UIScrollView",
+      "compileProbe": "UIKit/UIScrollView/compile_conformances_UIScrollView_IndexDisplayMode"
+    },
+    {
+      "name": "UIScrollView.IndexDisplayMode.automatic",
+      "kind": "case",
+      "declaration": "case automatic",
+      "availability": {
+        "tvOS": "10.2"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiscrollview/indexdisplaymode-swift.enum/automatic",
+      "area": "UIKit/UIScrollView",
+      "compileProbe": "UIKit/UIScrollView/compile_UIScrollView_IndexDisplayMode_automatic"
+    },
+    {
+      "name": "UIScrollView.IndexDisplayMode.alwaysHidden",
+      "kind": "case",
+      "declaration": "case alwaysHidden",
+      "availability": {
+        "tvOS": "10.2"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiscrollview/indexdisplaymode-swift.enum/alwayshidden",
+      "area": "UIKit/UIScrollView",
+      "compileProbe": "UIKit/UIScrollView/compile_UIScrollView_IndexDisplayMode_alwaysHidden"
+    },
+    {
+      "name": "UIScrollView.IndexDisplayMode.init(rawValue:)",
+      "kind": "init",
+      "declaration": "init?(rawValue: Int)",
+      "availability": {
+        "tvOS": "10.2"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiscrollview/indexdisplaymode-swift.enum/init(rawvalue:)",
+      "area": "UIKit/UIScrollView",
+      "compileProbe": "UIKit/UIScrollView/compile_UIScrollView_IndexDisplayMode_init_rawValue"
+    },
+    {
+      "name": "UIScrollView.IndexDisplayMode.rawValue",
+      "kind": "property",
+      "declaration": "var rawValue: Int { get }",
+      "requirementOf": "RawRepresentable",
+      "availability": {
+        "tvOS": "10.2"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/rawrepresentable/rawvalue-swift.property",
+      "area": "UIKit/UIScrollView",
+      "compileProbe": "UIKit/UIScrollView/compile_UIScrollView_IndexDisplayMode_rawValue"
+    },
+    {
+      "name": "UIEdgeInsets",
+      "kind": "struct",
+      "declaration": "struct UIEdgeInsets",
+      "availability": {
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiedgeinsets",
+      "area": "UIKit/UIScrollView",
+      "compileProbe": "UIKit/UIScrollView/compile_type_UIEdgeInsets",
+      "membersTranscribed": true
+    },
+    {
+      "name": "UIEdgeInsets:BitwiseCopyable",
+      "kind": "conformance",
+      "declaration": "extension UIEdgeInsets : BitwiseCopyable",
+      "availability": {
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiedgeinsets",
+      "area": "UIKit/UIScrollView",
+      "compileProbe": "UIKit/UIScrollView/compile_conformances_UIEdgeInsets"
+    },
+    {
+      "name": "UIEdgeInsets:Copyable",
+      "kind": "conformance",
+      "declaration": "extension UIEdgeInsets : Copyable",
+      "availability": {
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiedgeinsets",
+      "area": "UIKit/UIScrollView",
+      "compileProbe": "UIKit/UIScrollView/compile_conformances_UIEdgeInsets"
+    },
+    {
+      "name": "UIEdgeInsets:Decodable",
+      "kind": "conformance",
+      "declaration": "extension UIEdgeInsets : Decodable",
+      "availability": {
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiedgeinsets",
+      "area": "UIKit/UIScrollView",
+      "compileProbe": "UIKit/UIScrollView/compile_conformances_UIEdgeInsets"
+    },
+    {
+      "name": "UIEdgeInsets:Encodable",
+      "kind": "conformance",
+      "declaration": "extension UIEdgeInsets : Encodable",
+      "availability": {
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiedgeinsets",
+      "area": "UIKit/UIScrollView",
+      "compileProbe": "UIKit/UIScrollView/compile_conformances_UIEdgeInsets"
+    },
+    {
+      "name": "UIEdgeInsets:Equatable",
+      "kind": "conformance",
+      "declaration": "extension UIEdgeInsets : Equatable",
+      "availability": {
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiedgeinsets",
+      "area": "UIKit/UIScrollView",
+      "compileProbe": "UIKit/UIScrollView/compile_conformances_UIEdgeInsets"
+    },
+    {
+      "name": "UIEdgeInsets:Escapable",
+      "kind": "conformance",
+      "declaration": "extension UIEdgeInsets : Escapable",
+      "availability": {
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiedgeinsets",
+      "area": "UIKit/UIScrollView",
+      "compileProbe": "UIKit/UIScrollView/compile_conformances_UIEdgeInsets"
+    },
+    {
+      "name": "UIEdgeInsets:Sendable",
+      "kind": "conformance",
+      "declaration": "extension UIEdgeInsets : Sendable",
+      "availability": {
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiedgeinsets",
+      "area": "UIKit/UIScrollView",
+      "compileProbe": "UIKit/UIScrollView/compile_conformances_UIEdgeInsets"
+    },
+    {
+      "name": "UIEdgeInsets:SendableMetatype",
+      "kind": "conformance",
+      "declaration": "extension UIEdgeInsets : SendableMetatype",
+      "availability": {
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiedgeinsets",
+      "area": "UIKit/UIScrollView",
+      "compileProbe": "UIKit/UIScrollView/compile_conformances_UIEdgeInsets"
+    },
+    {
+      "name": "UIEdgeInsets.init(top:left:bottom:right:)",
+      "kind": "init",
+      "declaration": "init(top: CGFloat, left: CGFloat, bottom: CGFloat, right: CGFloat)",
+      "availability": {
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiedgeinsets/init(top:left:bottom:right:)-6ff7",
+      "area": "UIKit/UIScrollView",
+      "compileProbe": "UIKit/UIScrollView/compile_UIEdgeInsets_init_top_left_bottom_right"
+    },
+    {
+      "name": "UIEdgeInsets.init()",
+      "kind": "init",
+      "declaration": "init()",
+      "availability": {
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiedgeinsets/init()",
+      "area": "UIKit/UIScrollView",
+      "compileProbe": "UIKit/UIScrollView/compile_UIEdgeInsets_init"
+    },
+    {
+      "name": "UIEdgeInsets.bottom",
+      "kind": "property",
+      "declaration": "var bottom: CGFloat",
+      "availability": {
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiedgeinsets/bottom",
+      "area": "UIKit/UIScrollView",
+      "compileProbe": "UIKit/UIScrollView/compile_UIEdgeInsets_bottom"
+    },
+    {
+      "name": "UIEdgeInsets.left",
+      "kind": "property",
+      "declaration": "var left: CGFloat",
+      "availability": {
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiedgeinsets/left",
+      "area": "UIKit/UIScrollView",
+      "compileProbe": "UIKit/UIScrollView/compile_UIEdgeInsets_left"
+    },
+    {
+      "name": "UIEdgeInsets.right",
+      "kind": "property",
+      "declaration": "var right: CGFloat",
+      "availability": {
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiedgeinsets/right",
+      "area": "UIKit/UIScrollView",
+      "compileProbe": "UIKit/UIScrollView/compile_UIEdgeInsets_right"
+    },
+    {
+      "name": "UIEdgeInsets.top",
+      "kind": "property",
+      "declaration": "var top: CGFloat",
+      "availability": {
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiedgeinsets/top",
+      "area": "UIKit/UIScrollView",
+      "compileProbe": "UIKit/UIScrollView/compile_UIEdgeInsets_top"
+    },
+    {
+      "name": "UIEdgeInsets.zero",
+      "kind": "property",
+      "declaration": "static let zero: UIEdgeInsets",
+      "availability": {
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiedgeinsets/zero",
+      "area": "UIKit/UIScrollView",
+      "compileProbe": "UIKit/UIScrollView/compile_UIEdgeInsets_zero"
+    },
+    {
+      "name": "UIEdgeInsets.init(from:)",
+      "kind": "init",
+      "declaration": "init(from decoder: any Decoder) throws",
+      "requirementOf": "Decodable",
+      "availability": {
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/decodable/init(from:)",
+      "area": "UIKit/UIScrollView",
+      "compileProbe": "UIKit/UIScrollView/compile_UIEdgeInsets_init_from"
+    },
+    {
+      "name": "UIEdgeInsets.encode(to:)",
+      "kind": "method",
+      "declaration": "func encode(to encoder: any Encoder) throws",
+      "requirementOf": "Encodable",
+      "availability": {
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/encodable/encode(to:)",
+      "area": "UIKit/UIScrollView",
+      "compileProbe": "UIKit/UIScrollView/compile_UIEdgeInsets_encode_to"
+    },
+    {
+      "name": "UIEdgeInsetsEqualToEdgeInsets(_:_:)",
+      "kind": "function",
+      "declaration": "func UIEdgeInsetsEqualToEdgeInsets(_ insets1: UIEdgeInsets, _ insets2: UIEdgeInsets) -> Bool",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "7.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": true,
+      "deprecatedAt": {
+        "iOS": "12.0",
+        "iPadOS": "12.0",
+        "macCatalyst": "12.0",
+        "watchOS": "5.0"
+      },
+      "url": "https://developer.apple.com/documentation/uikit/uiedgeinsetsequaltoedgeinsets(_:_:)",
+      "area": "UIKit/UIScrollView",
+      "compileProbe": "UIKit/UIScrollView/compile_UIEdgeInsetsEqualToEdgeInsets"
+    },
+    {
+      "name": "UIScrollViewDelegate",
+      "kind": "protocol",
+      "declaration": "@MainActor protocol UIScrollViewDelegate : NSObjectProtocol",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiscrollviewdelegate",
+      "area": "UIKit/UIScrollViewDelegate",
+      "compileProbe": "UIKit/UIScrollView/compile_type_UIScrollViewDelegate",
+      "membersTranscribed": false
     }
   ]
 }

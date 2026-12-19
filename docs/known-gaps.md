@@ -988,6 +988,10 @@ The members whose behavior the memo does not specify, and the entries without a 
   `UIKit/UIViewOnTarget`. See the [memo](spec/UIKit/UIView.md#oracle-answers)
   for the oracle observations.
 
+## UIKit/UIScrollView
+
+Dragging, deceleration, zooming, indicators, the delegate and the members whose types the target lacks are in [the area's file](known-gaps/UIKit/UIScrollView.md).
+
 ## UIKit/UIColor
 
 Probes of the area that stay unchanged and failing. The area adds no further probe for conversion
