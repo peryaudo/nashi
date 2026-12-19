@@ -1,0 +1,13 @@
+{
+  "probe": "CoreGraphics/ColorSpaces/compile_CGColorSpace_dcip3",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6e11a41a22f91b65009dc33cd386d0ade7affa0437d78a0e90f7e5fb89393d17"
+}

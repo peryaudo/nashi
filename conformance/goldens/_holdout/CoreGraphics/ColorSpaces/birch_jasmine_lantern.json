@@ -1,0 +1,43 @@
+{
+  "probe": "CoreGraphics/ColorSpaces/birch_jasmine_lantern",
+  "records": [
+    {
+      "key": "wide",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "output",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "hdr",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "extended",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "itur",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "pq",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "hlg",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "416a575bfa9dcfae6dd045b5de8921f61ef25edede5ac665ca5b29abf3c0589a"
+}

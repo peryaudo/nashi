@@ -1,0 +1,33 @@
+{
+  "probe": "CoreGraphics/ColorSpaces/ivory_cloud_lantern",
+  "records": [
+    {
+      "key": "accepted",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "name",
+      "kind": "value",
+      "value": "kCGColorSpaceExtendedLinearSRGB"
+    },
+    {
+      "key": "model",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "identical",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5d735d44d6294c18a97792a69461763459fd8e6a7db2eb8b69dea60f0718f759"
+}

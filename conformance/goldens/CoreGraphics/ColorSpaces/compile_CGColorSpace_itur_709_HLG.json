@@ -1,0 +1,13 @@
+{
+  "probe": "CoreGraphics/ColorSpaces/compile_CGColorSpace_itur_709_HLG",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5aef2531c6b250c6b40832e673e4ff51d2288dd457e3f55893b091de44ce08aa"
+}

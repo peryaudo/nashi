@@ -1,0 +1,13 @@
+{
+  "probe": "CoreGraphics/ColorSpaces/compile_CGColorSpace_rommrgb",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5fce2300ddc69187ef6a12c2a29307bfaacc1141db8aa6e6bc717ae40a0fed71"
+}

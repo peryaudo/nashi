@@ -1,0 +1,13 @@
+{
+  "probe": "CoreGraphics/ColorSpaces/compile_CGColorSpace_itur_2020_HLG",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "feaad928b2eb4f9fb74afd9ca6f275c0e5d8dd0017b1c9680af9c70fe0bf035a"
+}

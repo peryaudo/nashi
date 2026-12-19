@@ -1,0 +1,33 @@
+{
+  "probe": "CoreGraphics/ColorSpaces/golden_island_lantern",
+  "records": [
+    {
+      "key": "accepted",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "name",
+      "kind": "value",
+      "value": "kCGColorSpaceDisplayP3"
+    },
+    {
+      "key": "model",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "identical",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "eb33237f57f84038ec05f38797a4c62c2ebc9ae76e4e3d18a5a1fbde4fc293d9"
+}

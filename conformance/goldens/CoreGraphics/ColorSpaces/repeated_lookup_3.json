@@ -1,0 +1,113 @@
+{
+  "probe": "CoreGraphics/ColorSpaces/repeated_lookup_3",
+  "records": [
+    {
+      "key": "dcip3.identity",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "dcip3.equality",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "dcip3.hash",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "itur_709.identity",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "itur_709.equality",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "itur_709.hash",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "rommrgb.identity",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "rommrgb.equality",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "rommrgb.hash",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "itur_2020.identity",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "itur_2020.equality",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "itur_2020.hash",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "itur_2020_HLG.identity",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "itur_2020_HLG.equality",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "itur_2020_HLG.hash",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "itur_2020_PQ_EOTF.identity",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "itur_2020_PQ_EOTF.equality",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "itur_2020_PQ_EOTF.hash",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "extendedLinearITUR_2020.identity",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "extendedLinearITUR_2020.equality",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "extendedLinearITUR_2020.hash",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4e95d8ef50186e0fef205f0900ed2405c64a72e5effc27d7a4af27526fd97fb1"
+}

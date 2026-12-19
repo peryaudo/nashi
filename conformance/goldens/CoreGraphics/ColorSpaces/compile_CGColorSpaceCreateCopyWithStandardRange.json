@@ -1,0 +1,13 @@
+{
+  "probe": "CoreGraphics/ColorSpaces/compile_CGColorSpaceCreateCopyWithStandardRange",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f39c67a2855eb19bae250d239cb47473d026386e52f9ffb79b66ebc262cedca8"
+}

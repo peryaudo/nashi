@@ -1,0 +1,33 @@
+{
+  "probe": "CoreGraphics/ColorSpaces/ivory_brook_lantern",
+  "records": [
+    {
+      "key": "accepted",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "name",
+      "kind": "value",
+      "value": "kCGColorSpaceExtendedLinearSRGB"
+    },
+    {
+      "key": "model",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "identical",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ff2828769e3c428f32eee0b6722ebe20712c42264a9e627d3dd37d2e704a9de5"
+}

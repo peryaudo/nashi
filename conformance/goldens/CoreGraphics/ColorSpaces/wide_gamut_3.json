@@ -1,0 +1,43 @@
+{
+  "probe": "CoreGraphics/ColorSpaces/wide_gamut_3",
+  "records": [
+    {
+      "key": "dcip3",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "itur_709",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "rommrgb",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "itur_2020",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "itur_2020_HLG",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "itur_2020_PQ_EOTF",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "extendedLinearITUR_2020",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "05a7b884575417ecd7b9de99a7a60c99fa28860fc16c29609b86c0e389b0aae2"
+}

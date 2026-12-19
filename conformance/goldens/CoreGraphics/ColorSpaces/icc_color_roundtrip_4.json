@@ -1,0 +1,78 @@
+{
+  "probe": "CoreGraphics/ColorSpaces/icc_color_roundtrip_4",
+  "records": [
+    {
+      "key": "coreMedia709.original",
+      "kind": "color",
+      "value": [0.22824, 0.444014, 0.640007, 1.0]
+    },
+    {
+      "key": "coreMedia709.restored",
+      "kind": "color",
+      "value": [0.22824, 0.444014, 0.640007, 1.0]
+    },
+    {
+      "key": "displayP3_PQ.original",
+      "kind": "color",
+      "value": [0.0, 0.313532, 0.815602, 1.0]
+    },
+    {
+      "key": "displayP3_PQ.restored",
+      "kind": "color",
+      "value": [0.0, 0.313532, 0.815602, 1.0]
+    },
+    {
+      "key": "extendedDisplayP3.original",
+      "kind": "color",
+      "value": [0.103986, 0.405943, 0.616995, 1.0]
+    },
+    {
+      "key": "extendedDisplayP3.restored",
+      "kind": "color",
+      "value": [0.103986, 0.405943, 0.616995, 1.0]
+    },
+    {
+      "key": "extendedITUR_2020.original",
+      "kind": "color",
+      "value": [0.0, 0.381971, 0.598476, 1.0]
+    },
+    {
+      "key": "extendedITUR_2020.restored",
+      "kind": "color",
+      "value": [0.0, 0.381971, 0.598476, 1.0]
+    },
+    {
+      "key": "itur_2020_PQ.original",
+      "kind": "color",
+      "value": [0.0, 0.315971, 0.819629, 1.0]
+    },
+    {
+      "key": "itur_2020_PQ.restored",
+      "kind": "color",
+      "value": [0.0, 0.315971, 0.819629, 1.0]
+    },
+    {
+      "key": "itur_2020_sRGBGamma.original",
+      "kind": "color",
+      "value": [0.0, 0.415172, 0.620004, 1.0]
+    },
+    {
+      "key": "itur_2020_sRGBGamma.restored",
+      "kind": "color",
+      "value": [0.0, 0.415172, 0.620004, 1.0]
+    },
+    {
+      "key": "itur_2100_HLG.original",
+      "kind": "color",
+      "value": [0.0, 0.320965, 0.48502, 1.0]
+    },
+    {
+      "key": "itur_2100_HLG.restored",
+      "kind": "color",
+      "value": [0.0, 0.320965, 0.48502, 1.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0e961d1b204616062fc2212f96572f837627b5bbb556e8543bda42eaf07290d1"
+}

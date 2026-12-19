@@ -1,0 +1,33 @@
+{
+  "probe": "CoreGraphics/ColorSpaces/hollow_grove_lantern",
+  "records": [
+    {
+      "key": "accepted",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "name",
+      "kind": "value",
+      "value": "kCGColorSpaceExtendedLinearGray"
+    },
+    {
+      "key": "model",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "identical",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d054d3348fe10dae7f605a8aae8f96c2addc6446116cacdd3fafef8b7674751e"
+}

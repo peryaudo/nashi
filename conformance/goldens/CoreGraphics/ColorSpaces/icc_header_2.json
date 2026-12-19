@@ -1,0 +1,183 @@
+{
+  "probe": "CoreGraphics/ColorSpaces/icc_header_2",
+  "records": [
+    {
+      "key": "extendedLinearGray.lengthMatches",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "extendedLinearGray.signature",
+      "kind": "value",
+      "value": "acsp"
+    },
+    {
+      "key": "extendedLinearGray.color",
+      "kind": "value",
+      "value": "GRAY"
+    },
+    {
+      "key": "extendedLinearGray.connection",
+      "kind": "value",
+      "value": "XYZ "
+    },
+    {
+      "key": "extendedLinearGray.version",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "genericCMYK.lengthMatches",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "genericCMYK.signature",
+      "kind": "value",
+      "value": "acsp"
+    },
+    {
+      "key": "genericCMYK.color",
+      "kind": "value",
+      "value": "CMYK"
+    },
+    {
+      "key": "genericCMYK.connection",
+      "kind": "value",
+      "value": "Lab "
+    },
+    {
+      "key": "genericCMYK.version",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "genericRGBLinear.lengthMatches",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "genericRGBLinear.signature",
+      "kind": "value",
+      "value": "acsp"
+    },
+    {
+      "key": "genericRGBLinear.color",
+      "kind": "value",
+      "value": "RGB "
+    },
+    {
+      "key": "genericRGBLinear.connection",
+      "kind": "value",
+      "value": "XYZ "
+    },
+    {
+      "key": "genericRGBLinear.version",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "genericXYZ.lengthMatches",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "genericXYZ.signature",
+      "kind": "value",
+      "value": "acsp"
+    },
+    {
+      "key": "genericXYZ.color",
+      "kind": "value",
+      "value": "XYZ "
+    },
+    {
+      "key": "genericXYZ.connection",
+      "kind": "value",
+      "value": "XYZ "
+    },
+    {
+      "key": "genericXYZ.version",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "genericLab.lengthMatches",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "genericLab.signature",
+      "kind": "value",
+      "value": "acsp"
+    },
+    {
+      "key": "genericLab.color",
+      "kind": "value",
+      "value": "Lab "
+    },
+    {
+      "key": "genericLab.connection",
+      "kind": "value",
+      "value": "Lab "
+    },
+    {
+      "key": "genericLab.version",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "acescgLinear.lengthMatches",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "acescgLinear.signature",
+      "kind": "value",
+      "value": "acsp"
+    },
+    {
+      "key": "acescgLinear.color",
+      "kind": "value",
+      "value": "RGB "
+    },
+    {
+      "key": "acescgLinear.connection",
+      "kind": "value",
+      "value": "XYZ "
+    },
+    {
+      "key": "acescgLinear.version",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "adobeRGB1998.lengthMatches",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "adobeRGB1998.signature",
+      "kind": "value",
+      "value": "acsp"
+    },
+    {
+      "key": "adobeRGB1998.color",
+      "kind": "value",
+      "value": "RGB "
+    },
+    {
+      "key": "adobeRGB1998.connection",
+      "kind": "value",
+      "value": "XYZ "
+    },
+    {
+      "key": "adobeRGB1998.version",
+      "kind": "value",
+      "value": 2
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a6d07712b9e25558d1eaf249895fa4269b68275ca05a805d3a57b5879a463839"
+}

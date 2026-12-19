@@ -1,0 +1,18 @@
+{
+  "probe": "CoreGraphics/ColorSpaces/distant_hill_lantern",
+  "records": [
+    {
+      "key": "repeat",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "deprecated",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6ea72a6a182c10304dfd006de7c1b7af366f0fd6c354e9b605aae40a5e169eb8"
+}

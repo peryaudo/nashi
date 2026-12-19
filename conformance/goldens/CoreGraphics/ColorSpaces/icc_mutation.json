@@ -1,0 +1,13 @@
+{
+  "probe": "CoreGraphics/ColorSpaces/icc_mutation",
+  "records": [
+    {
+      "key": "profileUnchanged",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9309860d3b2e668c3bae9a1b91a259ccd00706da5518f5aaa5f967bc2d4377df"
+}

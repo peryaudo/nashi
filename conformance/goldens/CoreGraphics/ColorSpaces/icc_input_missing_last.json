@@ -1,0 +1,28 @@
+{
+  "probe": "CoreGraphics/ColorSpaces/icc_input_missing_last",
+  "records": [
+    {
+      "key": "accepted",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "name",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "model",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "count",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "07ed4a65e20326a0cd5758d22e7ad282dc73cf791e0d40054e1d838178e7e4a2"
+}

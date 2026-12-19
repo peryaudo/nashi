@@ -1,0 +1,43 @@
+{
+  "probe": "CoreGraphics/ColorSpaces/constant_text_5",
+  "records": [
+    {
+      "key": "itur_2100_PQ",
+      "kind": "value",
+      "value": "kCGColorSpaceITUR_2100_PQ"
+    },
+    {
+      "key": "itur_709_HLG",
+      "kind": "value",
+      "value": "kCGColorSpaceITUR_709_HLG"
+    },
+    {
+      "key": "itur_709_PQ",
+      "kind": "value",
+      "value": "kCGColorSpaceITUR_709_PQ"
+    },
+    {
+      "key": "linearDisplayP3",
+      "kind": "value",
+      "value": "kCGColorSpaceLinearDisplayP3"
+    },
+    {
+      "key": "linearITUR_2020",
+      "kind": "value",
+      "value": "kCGColorSpaceLinearITUR_2020"
+    },
+    {
+      "key": "sRGB",
+      "kind": "value",
+      "value": "kCGColorSpaceSRGB"
+    },
+    {
+      "key": "extendedSRGB",
+      "kind": "value",
+      "value": "kCGColorSpaceExtendedSRGB"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cef9e05a95ba729189c701913341c135f6049e1bda7aca5c78d89f7cc928b7a8"
+}

@@ -1,0 +1,68 @@
+{
+  "probe": "CoreGraphics/ColorSpaces/variant_named_comparison_4_5",
+  "records": [
+    {
+      "key": "genericGrayGamma2_2.equal",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "genericGrayGamma2_2.identical",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "genericGrayGamma2_2.name",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "linearGray.equal",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "linearGray.identical",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "linearGray.name",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "extendedGray.equal",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "extendedGray.identical",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "extendedGray.name",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "extendedLinearGray.equal",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "extendedLinearGray.identical",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "extendedLinearGray.name",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5900c989f7ff1765b1425dfd6eea0269f58e5a1b0650b178ef74ccb0e4353f98"
+}

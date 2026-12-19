@@ -1,0 +1,33 @@
+{
+  "probe": "CoreGraphics/ColorSpaces/distant_elm_lantern",
+  "records": [
+    {
+      "key": "accepted",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "name",
+      "kind": "value",
+      "value": "kCGColorSpaceGenericGrayGamma2_2"
+    },
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "identical",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "bytesEqual",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b5d6f132722017cdf393f580894175fae68641ce56b6446d72e217bc4e8167e6"
+}

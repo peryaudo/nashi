@@ -1,0 +1,48 @@
+{
+  "probe": "CoreGraphics/ColorSpaces/icc_color_roundtrip_6",
+  "records": [
+    {
+      "key": "genericGrayGamma2_2.available",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "extendedGray.available",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "genericRGB.original",
+      "kind": "color",
+      "value": [0.252791, 0.480295, 0.664904, 1.0]
+    },
+    {
+      "key": "genericRGB.restored",
+      "kind": "color",
+      "value": [0.252791, 0.480295, 0.664904, 1.0]
+    },
+    {
+      "key": "genericGray.available",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "deviceRGB.available",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "deviceGray.available",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "deviceCMYK.available",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fe785c4f68e7da51f5847c822fa882b30342cb78e1a91c3ece6c206328c04319"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "CoreGraphics/ColorSpaces/compile_CGColorSpace_extendedLinearSRGB",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d5851f5433b37d13661457dd9aa0e8a5bf027dab1d1ff34eaf4fc28e8fe3f849"
+}

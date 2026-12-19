@@ -1,0 +1,28 @@
+{
+  "probe": "CoreGraphics/ColorSpaces/icc_input_number_object",
+  "records": [
+    {
+      "key": "accepted",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "name",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "model",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "count",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d135074a91f961c8b4232aface1452b4c4e99ce4957e25720fdf0215a2492ccb"
+}

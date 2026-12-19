@@ -1,0 +1,43 @@
+{
+  "probe": "CoreGraphics/ColorSpaces/name_2",
+  "records": [
+    {
+      "key": "extendedLinearGray",
+      "kind": "value",
+      "value": "kCGColorSpaceExtendedLinearGray"
+    },
+    {
+      "key": "genericCMYK",
+      "kind": "value",
+      "value": "kCGColorSpaceGenericCMYK"
+    },
+    {
+      "key": "genericRGBLinear",
+      "kind": "value",
+      "value": "kCGColorSpaceGenericRGBLinear"
+    },
+    {
+      "key": "genericXYZ",
+      "kind": "value",
+      "value": "kCGColorSpaceGenericXYZ"
+    },
+    {
+      "key": "genericLab",
+      "kind": "value",
+      "value": "kCGColorSpaceGenericLab"
+    },
+    {
+      "key": "acescgLinear",
+      "kind": "value",
+      "value": "kCGColorSpaceACESCGLinear"
+    },
+    {
+      "key": "adobeRGB1998",
+      "kind": "value",
+      "value": "kCGColorSpaceAdobeRGB1998"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c0a0c42cc87351a95d355f3c7a47cf5a676203b09de3efa905ffc99de0315b57"
+}

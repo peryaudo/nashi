@@ -1,0 +1,33 @@
+{
+  "probe": "CoreGraphics/ColorSpaces/golden_hill_lantern",
+  "records": [
+    {
+      "key": "accepted",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "name",
+      "kind": "value",
+      "value": "kCGColorSpaceExtendedLinearDisplayP3"
+    },
+    {
+      "key": "model",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "identical",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0f1ac60e44e81cc8d1a2b5e9259f02930878c043941af5bc710003fa9e601671"
+}

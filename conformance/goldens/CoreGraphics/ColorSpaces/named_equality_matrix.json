@@ -1,0 +1,29 @@
+{
+  "probe": "CoreGraphics/ColorSpaces/named_equality_matrix",
+  "records": [
+    {
+      "key": "equalPairs",
+      "kind": "value",
+      "value": [
+        ["displayP3_PQ_EOTF", "displayP3_PQ"],
+        ["itur_2020_HLG", "itur_2100_HLG"],
+        ["itur_2020_PQ_EOTF", "itur_2020_PQ"],
+        ["itur_2020_PQ_EOTF", "itur_2100_PQ"],
+        ["itur_2020_PQ", "itur_2100_PQ"]
+      ]
+    },
+    {
+      "key": "distinctCount",
+      "kind": "value",
+      "value": 38
+    },
+    {
+      "key": "equalHashes",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e64bf8dc7539409aa9948fa6aed26e414a94d415d0d4fea70de08b0dfbdec7e0"
+}

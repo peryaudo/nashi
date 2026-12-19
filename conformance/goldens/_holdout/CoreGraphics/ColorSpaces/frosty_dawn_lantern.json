@@ -1,0 +1,13 @@
+{
+  "probe": "CoreGraphics/ColorSpaces/frosty_dawn_lantern",
+  "records": [
+    {
+      "key": "profileUnchanged",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5f12310866f05e7a331bee91f747199302a83b8d4088db29d68d72b6e72eac8e"
+}

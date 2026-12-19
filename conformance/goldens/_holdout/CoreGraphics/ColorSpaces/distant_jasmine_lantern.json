@@ -1,0 +1,18 @@
+{
+  "probe": "CoreGraphics/ColorSpaces/distant_jasmine_lantern",
+  "records": [
+    {
+      "key": "repeat",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "deprecated",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5c0e3cffed7b19e9a40dcadf924ca3a338f2e9c7061060a1ab70dec87f62c875"
+}

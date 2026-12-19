@@ -1,0 +1,18 @@
+{
+  "probe": "CoreGraphics/ColorSpaces/constant_text_6",
+  "records": [
+    {
+      "key": "genericGrayGamma2_2",
+      "kind": "value",
+      "value": "kCGColorSpaceGenericGrayGamma2_2"
+    },
+    {
+      "key": "extendedGray",
+      "kind": "value",
+      "value": "kCGColorSpaceExtendedGray"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "351150fd88dfadde45ea1dc0f2051d2bb4887f746d090a133ffdf8cfe4aa8f37"
+}

@@ -1,0 +1,43 @@
+{
+  "probe": "CoreGraphics/ColorSpaces/name_3",
+  "records": [
+    {
+      "key": "dcip3",
+      "kind": "value",
+      "value": "kCGColorSpaceDCIP3"
+    },
+    {
+      "key": "itur_709",
+      "kind": "value",
+      "value": "kCGColorSpaceITUR_709"
+    },
+    {
+      "key": "rommrgb",
+      "kind": "value",
+      "value": "kCGColorSpaceROMMRGB"
+    },
+    {
+      "key": "itur_2020",
+      "kind": "value",
+      "value": "kCGColorSpaceITUR_2020"
+    },
+    {
+      "key": "itur_2020_HLG",
+      "kind": "value",
+      "value": "kCGColorSpaceITUR_2100_HLG"
+    },
+    {
+      "key": "itur_2020_PQ_EOTF",
+      "kind": "value",
+      "value": "kCGColorSpaceITUR_2100_PQ"
+    },
+    {
+      "key": "extendedLinearITUR_2020",
+      "kind": "value",
+      "value": "kCGColorSpaceExtendedLinearITUR_2020"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f857c22b8018d7c671e44d5aff90d0f8923fbb36c470c2e8a3b7ebd565a13d0c"
+}

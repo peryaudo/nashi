@@ -1,0 +1,43 @@
+{
+  "probe": "CoreGraphics/ColorSpaces/birch_hill_lantern",
+  "records": [
+    {
+      "key": "wide",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "output",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "hdr",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "extended",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "itur",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "pq",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "hlg",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1387e3502e431a589744b6036ed0a37db2a822378589da48ee4b4d6ba61a43d2"
+}

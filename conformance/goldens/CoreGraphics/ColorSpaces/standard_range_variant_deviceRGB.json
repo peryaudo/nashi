@@ -1,0 +1,83 @@
+{
+  "probe": "CoreGraphics/ColorSpaces/standard_range_variant_deviceRGB",
+  "records": [
+    {
+      "key": "deviceRGB.present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "deviceRGB.name",
+      "kind": "value",
+      "value": "kCGColorSpaceDeviceRGB"
+    },
+    {
+      "key": "deviceRGB.model",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "deviceRGB.count",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "deviceRGB.wide",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "deviceRGB.output",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "deviceRGB.hdr",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "deviceRGB.extended",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "deviceRGB.itur",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "deviceRGB.pq",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "deviceRGB.hlg",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "deviceRGB.equalInput",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "deviceRGB.identicalInput",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "deviceRGB.equalNamed",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "deviceRGB.identicalNamed",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "75f3d78cf85546a37633a759613f044635a6b0f38e7d0f6f7f47be999332b053"
+}

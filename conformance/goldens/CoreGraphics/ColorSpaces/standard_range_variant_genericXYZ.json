@@ -1,0 +1,83 @@
+{
+  "probe": "CoreGraphics/ColorSpaces/standard_range_variant_genericXYZ",
+  "records": [
+    {
+      "key": "genericXYZ.present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "genericXYZ.name",
+      "kind": "value",
+      "value": "kCGColorSpaceGenericXYZ"
+    },
+    {
+      "key": "genericXYZ.model",
+      "kind": "value",
+      "value": 7
+    },
+    {
+      "key": "genericXYZ.count",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "genericXYZ.wide",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "genericXYZ.output",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "genericXYZ.hdr",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "genericXYZ.extended",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "genericXYZ.itur",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "genericXYZ.pq",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "genericXYZ.hlg",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "genericXYZ.equalInput",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "genericXYZ.identicalInput",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "genericXYZ.equalNamed",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "genericXYZ.identicalNamed",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9c02a8997497e4dc46e4f352da6339ed571a0a3acf5b16c8f74f6205bf3ad2f6"
+}

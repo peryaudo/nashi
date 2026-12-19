@@ -1,0 +1,33 @@
+{
+  "probe": "CoreGraphics/ColorSpaces/golden_fern_lantern",
+  "records": [
+    {
+      "key": "accepted",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "name",
+      "kind": "value",
+      "value": "kCGColorSpaceExtendedLinearDisplayP3"
+    },
+    {
+      "key": "model",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "identical",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cf864d108b53d4c7405c5e2dfc11bcb8d1e4afefa8cdad561dcdc6f6f7aa9318"
+}

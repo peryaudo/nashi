@@ -1,0 +1,43 @@
+{
+  "probe": "CoreGraphics/ColorSpaces/pq_test_2",
+  "records": [
+    {
+      "key": "extendedLinearGray",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "genericCMYK",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "genericRGBLinear",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "genericXYZ",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "genericLab",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "acescgLinear",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "adobeRGB1998",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "dae2e95bcbd3594c78188889574b19012f746cd7d639bb7ca46b0100a32e8cb2"
+}

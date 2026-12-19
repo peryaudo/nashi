@@ -1,0 +1,28 @@
+{
+  "probe": "CoreGraphics/ColorSpaces/icc_equality",
+  "records": [
+    {
+      "key": "sameBytesEqual",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "sameBytesIdentical",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "sameBytesHash",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "differentBytesEqual",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7ffdab704d0aee0baf2f3e2fa469c5fd45e0d9da2c96ba2643c55839978fb3cd"
+}

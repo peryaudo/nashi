@@ -1,0 +1,13 @@
+{
+  "probe": "CoreGraphics/ColorSpaces/compile_CGColorSpace_itur_2020_PQ_EOTF",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bb57fa0331aeea3ecaf6a5a57296fb496c522f19fdf6d01b64881021775b8f94"
+}

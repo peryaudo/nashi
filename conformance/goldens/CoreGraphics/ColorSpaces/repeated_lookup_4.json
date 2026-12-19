@@ -1,0 +1,113 @@
+{
+  "probe": "CoreGraphics/ColorSpaces/repeated_lookup_4",
+  "records": [
+    {
+      "key": "coreMedia709.identity",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "coreMedia709.equality",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "coreMedia709.hash",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "displayP3_PQ.identity",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "displayP3_PQ.equality",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "displayP3_PQ.hash",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "extendedDisplayP3.identity",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "extendedDisplayP3.equality",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "extendedDisplayP3.hash",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "extendedITUR_2020.identity",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "extendedITUR_2020.equality",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "extendedITUR_2020.hash",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "itur_2020_PQ.identity",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "itur_2020_PQ.equality",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "itur_2020_PQ.hash",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "itur_2020_sRGBGamma.identity",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "itur_2020_sRGBGamma.equality",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "itur_2020_sRGBGamma.hash",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "itur_2100_HLG.identity",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "itur_2100_HLG.equality",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "itur_2100_HLG.hash",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6dcab60593738273ca7da8cb82154065ba2b0c45756a589de9cac0da03a63902"
+}

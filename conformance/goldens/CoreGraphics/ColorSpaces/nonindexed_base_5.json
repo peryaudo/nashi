@@ -1,0 +1,43 @@
+{
+  "probe": "CoreGraphics/ColorSpaces/nonindexed_base_5",
+  "records": [
+    {
+      "key": "itur_2100_PQ",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "itur_709_HLG",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "itur_709_PQ",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "linearDisplayP3",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "linearITUR_2020",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "sRGB",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "extendedSRGB",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "506e010e0b8d3c9d5dccc51fde7162fb8716fb11ccb79179a633d9de3518f8f4"
+}

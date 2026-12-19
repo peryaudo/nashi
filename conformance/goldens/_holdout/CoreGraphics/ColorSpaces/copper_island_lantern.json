@@ -1,0 +1,28 @@
+{
+  "probe": "CoreGraphics/ColorSpaces/copper_island_lantern",
+  "records": [
+    {
+      "key": "literal",
+      "kind": "value",
+      "value": "kCGColorSpaceGenericLab"
+    },
+    {
+      "key": "name",
+      "kind": "value",
+      "value": "kCGColorSpaceGenericLab"
+    },
+    {
+      "key": "model",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 3
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a68487e91e38f3a64fd79c906400c6dbdae41419fff7cc065f690edcda9bf274"
+}

@@ -1,0 +1,68 @@
+{
+  "probe": "CoreGraphics/ColorSpaces/variant_named_comparison_2_5",
+  "records": [
+    {
+      "key": "displayP3.equal",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "displayP3.identical",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "displayP3.name",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "linearDisplayP3.equal",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "linearDisplayP3.identical",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "linearDisplayP3.name",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "extendedDisplayP3.equal",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "extendedDisplayP3.identical",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "extendedDisplayP3.name",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "extendedLinearDisplayP3.equal",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "extendedLinearDisplayP3.identical",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "extendedLinearDisplayP3.name",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "356e92ce53815fd5006d9b94c24664be1d0bf572119c053e1623e868b247eb7b"
+}

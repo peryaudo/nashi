@@ -1,0 +1,113 @@
+{
+  "probe": "CoreGraphics/ColorSpaces/repeated_lookup_1",
+  "records": [
+    {
+      "key": "displayP3.identity",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "displayP3.equality",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "displayP3.hash",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "displayP3_HLG.identity",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "displayP3_HLG.equality",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "displayP3_HLG.hash",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "displayP3_PQ_EOTF.identity",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "displayP3_PQ_EOTF.equality",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "displayP3_PQ_EOTF.hash",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "extendedLinearDisplayP3.identity",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "extendedLinearDisplayP3.equality",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "extendedLinearDisplayP3.hash",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "linearSRGB.identity",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "linearSRGB.equality",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "linearSRGB.hash",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "extendedLinearSRGB.identity",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "extendedLinearSRGB.equality",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "extendedLinearSRGB.hash",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "linearGray.identity",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "linearGray.equality",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "linearGray.hash",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b94a6614bc1a707805ba90b48a288c2f97435a38a7bb1f8797c00c88201a9ae1"
+}

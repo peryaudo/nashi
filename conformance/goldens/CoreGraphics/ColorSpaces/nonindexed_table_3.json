@@ -1,0 +1,43 @@
+{
+  "probe": "CoreGraphics/ColorSpaces/nonindexed_table_3",
+  "records": [
+    {
+      "key": "dcip3",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "itur_709",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "rommrgb",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "itur_2020",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "itur_2020_HLG",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "itur_2020_PQ_EOTF",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "extendedLinearITUR_2020",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9ae47af2dd980b23e3f3b523dc3b2773555fc9094745d18413c15419475597da"
+}

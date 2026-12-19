@@ -1,0 +1,43 @@
+{
+  "probe": "CoreGraphics/ColorSpaces/icc_length_2",
+  "records": [
+    {
+      "key": "extendedLinearGray",
+      "kind": "value",
+      "value": 356
+    },
+    {
+      "key": "genericCMYK",
+      "kind": "value",
+      "value": 55280
+    },
+    {
+      "key": "genericRGBLinear",
+      "kind": "value",
+      "value": 492
+    },
+    {
+      "key": "genericXYZ",
+      "kind": "value",
+      "value": 1936
+    },
+    {
+      "key": "genericLab",
+      "kind": "value",
+      "value": 496
+    },
+    {
+      "key": "acescgLinear",
+      "kind": "value",
+      "value": 600
+    },
+    {
+      "key": "adobeRGB1998",
+      "kind": "value",
+      "value": 560
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1e00f8f0de9f963f5dfaca243cbaa235b18567a669e1b10c106c1b1588f3a576"
+}

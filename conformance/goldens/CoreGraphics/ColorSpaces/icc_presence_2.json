@@ -1,0 +1,43 @@
+{
+  "probe": "CoreGraphics/ColorSpaces/icc_presence_2",
+  "records": [
+    {
+      "key": "extendedLinearGray",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "genericCMYK",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "genericRGBLinear",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "genericXYZ",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "genericLab",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "acescgLinear",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "adobeRGB1998",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2fb7d22bfed9f26b22e4b63d981196727816e84ea3f3012b722028ec212944bf"
+}

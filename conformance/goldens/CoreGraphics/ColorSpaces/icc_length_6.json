@@ -1,0 +1,43 @@
+{
+  "probe": "CoreGraphics/ColorSpaces/icc_length_6",
+  "records": [
+    {
+      "key": "genericGrayGamma2_2",
+      "kind": "value",
+      "value": 4508
+    },
+    {
+      "key": "extendedGray",
+      "kind": "value",
+      "value": 4508
+    },
+    {
+      "key": "genericRGB",
+      "kind": "value",
+      "value": 1992
+    },
+    {
+      "key": "genericGray",
+      "kind": "value",
+      "value": 2020
+    },
+    {
+      "key": "deviceRGB",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "deviceGray",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "deviceCMYK",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c8377b7db7fb0471fa08b4dbdf338cc455d71c6052552a141b7b3f5a27eb5d84"
+}

@@ -1,0 +1,113 @@
+{
+  "probe": "CoreGraphics/ColorSpaces/repeated_lookup_2",
+  "records": [
+    {
+      "key": "extendedLinearGray.identity",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "extendedLinearGray.equality",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "extendedLinearGray.hash",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "genericCMYK.identity",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "genericCMYK.equality",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "genericCMYK.hash",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "genericRGBLinear.identity",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "genericRGBLinear.equality",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "genericRGBLinear.hash",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "genericXYZ.identity",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "genericXYZ.equality",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "genericXYZ.hash",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "genericLab.identity",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "genericLab.equality",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "genericLab.hash",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "acescgLinear.identity",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "acescgLinear.equality",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "acescgLinear.hash",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "adobeRGB1998.identity",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "adobeRGB1998.equality",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "adobeRGB1998.hash",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6c3eac48353c26afc4456f86255b84f435fa8171704d4f451170260579be2d2b"
+}

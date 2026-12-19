@@ -1,0 +1,43 @@
+{
+  "probe": "CoreGraphics/ColorSpaces/birch_dawn_lantern",
+  "records": [
+    {
+      "key": "wide",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "output",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "hdr",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "extended",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "itur",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "pq",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "hlg",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6a68ffb1e382f0623dbb7c95982bc7996ff5999d1cdf5f9c42aecd9d9152963b"
+}

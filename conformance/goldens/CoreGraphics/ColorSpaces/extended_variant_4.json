@@ -1,0 +1,303 @@
+{
+  "probe": "CoreGraphics/ColorSpaces/extended_variant_4",
+  "records": [
+    {
+      "key": "coreMedia709.present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "coreMedia709.name",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "coreMedia709.model",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "coreMedia709.count",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "coreMedia709.wide",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "coreMedia709.output",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "coreMedia709.hdr",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "coreMedia709.extended",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "coreMedia709.itur",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "coreMedia709.pq",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "coreMedia709.hlg",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "coreMedia709.equalInput",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "coreMedia709.identicalInput",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "displayP3_PQ.present",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "extendedDisplayP3.present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "extendedDisplayP3.name",
+      "kind": "value",
+      "value": "kCGColorSpaceExtendedDisplayP3"
+    },
+    {
+      "key": "extendedDisplayP3.model",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "extendedDisplayP3.count",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "extendedDisplayP3.wide",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "extendedDisplayP3.output",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "extendedDisplayP3.hdr",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "extendedDisplayP3.extended",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "extendedDisplayP3.itur",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "extendedDisplayP3.pq",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "extendedDisplayP3.hlg",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "extendedDisplayP3.equalInput",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "extendedDisplayP3.identicalInput",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "extendedDisplayP3.equalNamed",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "extendedDisplayP3.identicalNamed",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "extendedITUR_2020.present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "extendedITUR_2020.name",
+      "kind": "value",
+      "value": "kCGColorSpaceExtendedITUR_2020"
+    },
+    {
+      "key": "extendedITUR_2020.model",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "extendedITUR_2020.count",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "extendedITUR_2020.wide",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "extendedITUR_2020.output",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "extendedITUR_2020.hdr",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "extendedITUR_2020.extended",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "extendedITUR_2020.itur",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "extendedITUR_2020.pq",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "extendedITUR_2020.hlg",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "extendedITUR_2020.equalInput",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "extendedITUR_2020.identicalInput",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "extendedITUR_2020.equalNamed",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "extendedITUR_2020.identicalNamed",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "itur_2020_PQ.present",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "itur_2020_sRGBGamma.present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "itur_2020_sRGBGamma.name",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "itur_2020_sRGBGamma.model",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "itur_2020_sRGBGamma.count",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "itur_2020_sRGBGamma.wide",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "itur_2020_sRGBGamma.output",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "itur_2020_sRGBGamma.hdr",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "itur_2020_sRGBGamma.extended",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "itur_2020_sRGBGamma.itur",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "itur_2020_sRGBGamma.pq",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "itur_2020_sRGBGamma.hlg",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "itur_2020_sRGBGamma.equalInput",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "itur_2020_sRGBGamma.identicalInput",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "itur_2100_HLG.present",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ba96e697efa396a3600d944f7181f8b430f12dbcabd077d06f4ca4f895143b16"
+}

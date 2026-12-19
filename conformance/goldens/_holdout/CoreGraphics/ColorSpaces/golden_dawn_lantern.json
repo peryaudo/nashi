@@ -1,0 +1,33 @@
+{
+  "probe": "CoreGraphics/ColorSpaces/golden_dawn_lantern",
+  "records": [
+    {
+      "key": "accepted",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "name",
+      "kind": "value",
+      "value": "kCGColorSpaceLinearSRGB"
+    },
+    {
+      "key": "model",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "identical",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a604a10c9b8d38b4d2531ea491676e4a5d30f51948d3de43cb5869f71a6bc32c"
+}

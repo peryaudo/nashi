@@ -1,0 +1,43 @@
+{
+  "probe": "CoreGraphics/ColorSpaces/icc_presence_6",
+  "records": [
+    {
+      "key": "genericGrayGamma2_2",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "extendedGray",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "genericRGB",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "genericGray",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "deviceRGB",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "deviceGray",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "deviceCMYK",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2d6e674a86cc7ba6da58fc04645ae9013501336dd086788e35a00ec0c30ab7fc"
+}

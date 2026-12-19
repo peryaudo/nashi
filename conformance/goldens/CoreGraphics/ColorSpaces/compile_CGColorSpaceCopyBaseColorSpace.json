@@ -1,0 +1,13 @@
+{
+  "probe": "CoreGraphics/ColorSpaces/compile_CGColorSpaceCopyBaseColorSpace",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9c2f3fec35b328d56c4e49aa76575a5bc86100fb73f322b2f48a389110f83be0"
+}

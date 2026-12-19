@@ -1,0 +1,68 @@
+{
+  "probe": "CoreGraphics/ColorSpaces/variant_named_comparison_3_5",
+  "records": [
+    {
+      "key": "itur_2020.equal",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "itur_2020.identical",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "itur_2020.name",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "linearITUR_2020.equal",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "linearITUR_2020.identical",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "linearITUR_2020.name",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "extendedITUR_2020.equal",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "extendedITUR_2020.identical",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "extendedITUR_2020.name",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "extendedLinearITUR_2020.equal",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "extendedLinearITUR_2020.identical",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "extendedLinearITUR_2020.name",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3968f77c5943bed19706b1a8dc343ec81a75822861e81acd4ac2d1571cf8cda0"
+}

@@ -1,0 +1,43 @@
+{
+  "probe": "CoreGraphics/ColorSpaces/wide_gamut_1",
+  "records": [
+    {
+      "key": "displayP3",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "displayP3_HLG",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "displayP3_PQ_EOTF",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "extendedLinearDisplayP3",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "linearSRGB",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "extendedLinearSRGB",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "linearGray",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ea96a25f89af0135c263f7f28bbee6bcb934ba9257888b930cc67f26b48a591d"
+}

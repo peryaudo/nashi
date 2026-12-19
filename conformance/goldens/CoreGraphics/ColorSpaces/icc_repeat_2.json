@@ -1,0 +1,78 @@
+{
+  "probe": "CoreGraphics/ColorSpaces/icc_repeat_2",
+  "records": [
+    {
+      "key": "extendedLinearGray.repeat",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "extendedLinearGray.deprecated",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "genericCMYK.repeat",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "genericCMYK.deprecated",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "genericRGBLinear.repeat",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "genericRGBLinear.deprecated",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "genericXYZ.repeat",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "genericXYZ.deprecated",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "genericLab.repeat",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "genericLab.deprecated",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "acescgLinear.repeat",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "acescgLinear.deprecated",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "adobeRGB1998.repeat",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "adobeRGB1998.deprecated",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f7815d8cda6cc84fa65b5c186eb3ca6a1959e335c34b7b7f45a61c67009efa2f"
+}

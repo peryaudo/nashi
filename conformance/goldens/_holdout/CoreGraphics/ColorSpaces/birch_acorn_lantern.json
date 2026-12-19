@@ -1,0 +1,28 @@
+{
+  "probe": "CoreGraphics/ColorSpaces/birch_acorn_lantern",
+  "records": [
+    {
+      "key": "literal",
+      "kind": "value",
+      "value": "kCGColorSpaceExtendedLinearITUR_2020"
+    },
+    {
+      "key": "name",
+      "kind": "value",
+      "value": "kCGColorSpaceExtendedLinearITUR_2020"
+    },
+    {
+      "key": "model",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 3
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0d6c948c2884cb76163174ee936cb9dd095f17721b0a0d92b7388df5d187da9d"
+}

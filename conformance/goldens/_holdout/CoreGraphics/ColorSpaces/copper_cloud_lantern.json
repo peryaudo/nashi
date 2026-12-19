@@ -1,0 +1,28 @@
+{
+  "probe": "CoreGraphics/ColorSpaces/copper_cloud_lantern",
+  "records": [
+    {
+      "key": "literal",
+      "kind": "value",
+      "value": "kCGColorSpaceITUR_2100_HLG"
+    },
+    {
+      "key": "name",
+      "kind": "value",
+      "value": "kCGColorSpaceITUR_2100_HLG"
+    },
+    {
+      "key": "model",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 3
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0f61e6b4e16a33fc694c8b8e1dc87ad9b7d820ed9388de7b0889d409be3b5298"
+}

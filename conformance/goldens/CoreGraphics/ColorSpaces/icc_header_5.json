@@ -1,0 +1,183 @@
+{
+  "probe": "CoreGraphics/ColorSpaces/icc_header_5",
+  "records": [
+    {
+      "key": "itur_2100_PQ.lengthMatches",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "itur_2100_PQ.signature",
+      "kind": "value",
+      "value": "acsp"
+    },
+    {
+      "key": "itur_2100_PQ.color",
+      "kind": "value",
+      "value": "RGB "
+    },
+    {
+      "key": "itur_2100_PQ.connection",
+      "kind": "value",
+      "value": "XYZ "
+    },
+    {
+      "key": "itur_2100_PQ.version",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "itur_709_HLG.lengthMatches",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "itur_709_HLG.signature",
+      "kind": "value",
+      "value": "acsp"
+    },
+    {
+      "key": "itur_709_HLG.color",
+      "kind": "value",
+      "value": "RGB "
+    },
+    {
+      "key": "itur_709_HLG.connection",
+      "kind": "value",
+      "value": "XYZ "
+    },
+    {
+      "key": "itur_709_HLG.version",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "itur_709_PQ.lengthMatches",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "itur_709_PQ.signature",
+      "kind": "value",
+      "value": "acsp"
+    },
+    {
+      "key": "itur_709_PQ.color",
+      "kind": "value",
+      "value": "RGB "
+    },
+    {
+      "key": "itur_709_PQ.connection",
+      "kind": "value",
+      "value": "XYZ "
+    },
+    {
+      "key": "itur_709_PQ.version",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "linearDisplayP3.lengthMatches",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "linearDisplayP3.signature",
+      "kind": "value",
+      "value": "acsp"
+    },
+    {
+      "key": "linearDisplayP3.color",
+      "kind": "value",
+      "value": "RGB "
+    },
+    {
+      "key": "linearDisplayP3.connection",
+      "kind": "value",
+      "value": "XYZ "
+    },
+    {
+      "key": "linearDisplayP3.version",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "linearITUR_2020.lengthMatches",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "linearITUR_2020.signature",
+      "kind": "value",
+      "value": "acsp"
+    },
+    {
+      "key": "linearITUR_2020.color",
+      "kind": "value",
+      "value": "RGB "
+    },
+    {
+      "key": "linearITUR_2020.connection",
+      "kind": "value",
+      "value": "XYZ "
+    },
+    {
+      "key": "linearITUR_2020.version",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "sRGB.lengthMatches",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "sRGB.signature",
+      "kind": "value",
+      "value": "acsp"
+    },
+    {
+      "key": "sRGB.color",
+      "kind": "value",
+      "value": "RGB "
+    },
+    {
+      "key": "sRGB.connection",
+      "kind": "value",
+      "value": "XYZ "
+    },
+    {
+      "key": "sRGB.version",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "extendedSRGB.lengthMatches",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "extendedSRGB.signature",
+      "kind": "value",
+      "value": "acsp"
+    },
+    {
+      "key": "extendedSRGB.color",
+      "kind": "value",
+      "value": "RGB "
+    },
+    {
+      "key": "extendedSRGB.connection",
+      "kind": "value",
+      "value": "XYZ "
+    },
+    {
+      "key": "extendedSRGB.version",
+      "kind": "value",
+      "value": 2
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0af29df12932852459fe784d916ef382b2775127e1cb4707f02ca1f15a5e6398"
+}

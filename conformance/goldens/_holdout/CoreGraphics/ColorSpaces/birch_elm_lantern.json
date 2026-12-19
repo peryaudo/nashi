@@ -1,0 +1,28 @@
+{
+  "probe": "CoreGraphics/ColorSpaces/birch_elm_lantern",
+  "records": [
+    {
+      "key": "literal",
+      "kind": "value",
+      "value": "kCGColorSpaceExtendedLinearGray"
+    },
+    {
+      "key": "name",
+      "kind": "value",
+      "value": "kCGColorSpaceExtendedLinearGray"
+    },
+    {
+      "key": "model",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "19203f49bab535a564c63f00628a4ad62cf3c9ed66e8c8b5bae3eef99cbd753f"
+}

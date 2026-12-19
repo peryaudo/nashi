@@ -1,0 +1,43 @@
+{
+  "probe": "CoreGraphics/ColorSpaces/amber_fern_lantern",
+  "records": [
+    {
+      "key": "wide",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "output",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "hdr",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "extended",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "itur",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "pq",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "hlg",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "61e05a900e2324ac835055ea166797baf492785b1f7ba16b7da1b5f54a046e3d"
+}

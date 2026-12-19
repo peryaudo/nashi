@@ -1,0 +1,43 @@
+{
+  "probe": "CoreGraphics/ColorSpaces/copper_fern_lantern",
+  "records": [
+    {
+      "key": "wide",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "output",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "hdr",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "extended",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "itur",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "pq",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "hlg",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fd15323dad252c3aa49529f88f921303868423a48934b401c2e8e9cf984c22af"
+}

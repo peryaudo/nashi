@@ -1,0 +1,43 @@
+{
+  "probe": "CoreGraphics/ColorSpaces/icc_presence_1",
+  "records": [
+    {
+      "key": "displayP3",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "displayP3_HLG",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "displayP3_PQ_EOTF",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "extendedLinearDisplayP3",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "linearSRGB",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "extendedLinearSRGB",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "linearGray",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "709babd5022b322a0c7510d03f97c7dc81bdf7240e20f6130c116c969ea3a3e3"
+}

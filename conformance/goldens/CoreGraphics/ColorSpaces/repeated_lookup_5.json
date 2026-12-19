@@ -1,0 +1,113 @@
+{
+  "probe": "CoreGraphics/ColorSpaces/repeated_lookup_5",
+  "records": [
+    {
+      "key": "itur_2100_PQ.identity",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "itur_2100_PQ.equality",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "itur_2100_PQ.hash",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "itur_709_HLG.identity",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "itur_709_HLG.equality",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "itur_709_HLG.hash",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "itur_709_PQ.identity",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "itur_709_PQ.equality",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "itur_709_PQ.hash",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "linearDisplayP3.identity",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "linearDisplayP3.equality",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "linearDisplayP3.hash",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "linearITUR_2020.identity",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "linearITUR_2020.equality",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "linearITUR_2020.hash",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "sRGB.identity",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "sRGB.equality",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "sRGB.hash",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "extendedSRGB.identity",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "extendedSRGB.equality",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "extendedSRGB.hash",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a6a68f2d22282fd0ab8197e2e7d836a78fa1093c4813072e6938bd5f59818c7a"
+}

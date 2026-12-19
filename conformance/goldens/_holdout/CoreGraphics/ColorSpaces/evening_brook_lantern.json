@@ -1,0 +1,18 @@
+{
+  "probe": "CoreGraphics/ColorSpaces/evening_brook_lantern",
+  "records": [
+    {
+      "key": "repeat",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "deprecated",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1cbab0547fb6da848f9c630157e8e50448f48e7af236f6aba7713a3af18d8043"
+}

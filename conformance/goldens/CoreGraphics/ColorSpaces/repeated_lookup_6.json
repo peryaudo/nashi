@@ -1,0 +1,113 @@
+{
+  "probe": "CoreGraphics/ColorSpaces/repeated_lookup_6",
+  "records": [
+    {
+      "key": "genericGrayGamma2_2.identity",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "genericGrayGamma2_2.equality",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "genericGrayGamma2_2.hash",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "extendedGray.identity",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "extendedGray.equality",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "extendedGray.hash",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "genericRGB.identity",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "genericRGB.equality",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "genericRGB.hash",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "genericGray.identity",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "genericGray.equality",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "genericGray.hash",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "deviceRGB.identity",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "deviceRGB.equality",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "deviceRGB.hash",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "deviceGray.identity",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "deviceGray.equality",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "deviceGray.hash",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "deviceCMYK.identity",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "deviceCMYK.equality",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "deviceCMYK.hash",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "364db63a7a50a87e0877231923162c29fe56e05f566372bf3d47e51536ef2682"
+}

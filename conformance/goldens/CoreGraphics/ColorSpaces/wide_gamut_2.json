@@ -1,0 +1,43 @@
+{
+  "probe": "CoreGraphics/ColorSpaces/wide_gamut_2",
+  "records": [
+    {
+      "key": "extendedLinearGray",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "genericCMYK",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "genericRGBLinear",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "genericXYZ",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "genericLab",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "acescgLinear",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "adobeRGB1998",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fc294cc00ed5ca072c0f5eb0a4cd468a3a1b0d14867d3edfa00de8a1e53a70d3"
+}

@@ -1,0 +1,78 @@
+{
+  "probe": "CoreGraphics/ColorSpaces/icc_repeat_1",
+  "records": [
+    {
+      "key": "displayP3.repeat",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "displayP3.deprecated",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "displayP3_HLG.repeat",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "displayP3_HLG.deprecated",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "displayP3_PQ_EOTF.repeat",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "displayP3_PQ_EOTF.deprecated",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "extendedLinearDisplayP3.repeat",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "extendedLinearDisplayP3.deprecated",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "linearSRGB.repeat",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "linearSRGB.deprecated",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "extendedLinearSRGB.repeat",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "extendedLinearSRGB.deprecated",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "linearGray.repeat",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "linearGray.deprecated",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "05b86e8ac714a22e0ef04b95874339a125cbea3847237e0361ed785e8d9ab8b6"
+}

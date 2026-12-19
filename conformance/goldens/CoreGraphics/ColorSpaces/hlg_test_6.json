@@ -1,0 +1,43 @@
+{
+  "probe": "CoreGraphics/ColorSpaces/hlg_test_6",
+  "records": [
+    {
+      "key": "genericGrayGamma2_2",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "extendedGray",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "genericRGB",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "genericGray",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "deviceRGB",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "deviceGray",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "deviceCMYK",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d2580503ff162e1b9ee2eb80691ecf6c7c3b17ce91e90e1dac39a7a2dbf9a57b"
+}

@@ -1,0 +1,78 @@
+{
+  "probe": "CoreGraphics/ColorSpaces/icc_color_roundtrip_3",
+  "records": [
+    {
+      "key": "dcip3.original",
+      "kind": "color",
+      "value": [0.034025, 0.340358, 0.568525, 1.0]
+    },
+    {
+      "key": "dcip3.restored",
+      "kind": "color",
+      "value": [0.034025, 0.340358, 0.568525, 1.0]
+    },
+    {
+      "key": "itur_709.original",
+      "kind": "color",
+      "value": [0.156, 0.367, 0.578, 1.0]
+    },
+    {
+      "key": "itur_709.restored",
+      "kind": "color",
+      "value": [0.156, 0.367, 0.578, 1.0]
+    },
+    {
+      "key": "rommrgb.original",
+      "kind": "color",
+      "value": [0.0, 0.509488, 0.689594, 1.0]
+    },
+    {
+      "key": "rommrgb.restored",
+      "kind": "color",
+      "value": [0.0, 0.509488, 0.689594, 1.0]
+    },
+    {
+      "key": "itur_2020.original",
+      "kind": "color",
+      "value": [0.0, 0.381971, 0.598476, 1.0]
+    },
+    {
+      "key": "itur_2020.restored",
+      "kind": "color",
+      "value": [0.0, 0.381971, 0.598476, 1.0]
+    },
+    {
+      "key": "itur_2020_HLG.original",
+      "kind": "color",
+      "value": [0.0, 0.320965, 0.48502, 1.0]
+    },
+    {
+      "key": "itur_2020_HLG.restored",
+      "kind": "color",
+      "value": [0.0, 0.320965, 0.48502, 1.0]
+    },
+    {
+      "key": "itur_2020_PQ_EOTF.original",
+      "kind": "color",
+      "value": [0.0, 0.315971, 0.819629, 1.0]
+    },
+    {
+      "key": "itur_2020_PQ_EOTF.restored",
+      "kind": "color",
+      "value": [0.0, 0.315971, 0.819629, 1.0]
+    },
+    {
+      "key": "extendedLinearITUR_2020.original",
+      "kind": "color",
+      "value": [0.255986, 0.682343, 0.813734, 1.0]
+    },
+    {
+      "key": "extendedLinearITUR_2020.restored",
+      "kind": "color",
+      "value": [0.255986, 0.682343, 0.813734, 1.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9d6f0e1bf18e70a26c64b59a558c1ed1143c97aa9962def402b4ed599c099281"
+}

@@ -1,0 +1,78 @@
+{
+  "probe": "CoreGraphics/ColorSpaces/icc_color_roundtrip_5",
+  "records": [
+    {
+      "key": "itur_2100_PQ.original",
+      "kind": "color",
+      "value": [0.0, 0.315971, 0.819629, 1.0]
+    },
+    {
+      "key": "itur_2100_PQ.restored",
+      "kind": "color",
+      "value": [0.0, 0.315971, 0.819629, 1.0]
+    },
+    {
+      "key": "itur_709_HLG.original",
+      "kind": "color",
+      "value": [0.150611, 0.311358, 0.47262, 1.0]
+    },
+    {
+      "key": "itur_709_HLG.restored",
+      "kind": "color",
+      "value": [0.150611, 0.311358, 0.47262, 1.0]
+    },
+    {
+      "key": "itur_709_PQ.original",
+      "kind": "color",
+      "value": [0.06943, 0.311412, 0.794295, 1.0]
+    },
+    {
+      "key": "itur_709_PQ.restored",
+      "kind": "color",
+      "value": [0.06943, 0.311412, 0.794295, 1.0]
+    },
+    {
+      "key": "linearDisplayP3.original",
+      "kind": "color",
+      "value": [0.430159, 0.671465, 0.81154, 1.0]
+    },
+    {
+      "key": "linearDisplayP3.restored",
+      "kind": "color",
+      "value": [0.430159, 0.671465, 0.81154, 1.0]
+    },
+    {
+      "key": "linearITUR_2020.original",
+      "kind": "color",
+      "value": [0.255986, 0.682343, 0.813734, 1.0]
+    },
+    {
+      "key": "linearITUR_2020.restored",
+      "kind": "color",
+      "value": [0.255986, 0.682343, 0.813734, 1.0]
+    },
+    {
+      "key": "sRGB.original",
+      "kind": "color",
+      "value": [0.2, 0.4, 0.6, 1.0]
+    },
+    {
+      "key": "sRGB.restored",
+      "kind": "color",
+      "value": [0.2, 0.4, 0.6, 1.0]
+    },
+    {
+      "key": "extendedSRGB.original",
+      "kind": "color",
+      "value": [0.2, 0.4, 0.6, 1.0]
+    },
+    {
+      "key": "extendedSRGB.restored",
+      "kind": "color",
+      "value": [0.2, 0.4, 0.6, 1.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "83d22ddb193af894a366ce0238e6b6d2203734eb084413f154daa516a68cee80"
+}

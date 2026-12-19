@@ -1,0 +1,58 @@
+{
+  "probe": "CoreGraphics/ColorSpaces/icc_color_roundtrip_2",
+  "records": [
+    {
+      "key": "extendedLinearGray.available",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "genericCMYK.available",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "genericRGBLinear.original",
+      "kind": "color",
+      "value": [0.479634, 0.666693, 0.798431, 1.0]
+    },
+    {
+      "key": "genericRGBLinear.restored",
+      "kind": "color",
+      "value": [0.479634, 0.666693, 0.798431, 1.0]
+    },
+    {
+      "key": "genericXYZ.available",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "genericLab.available",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "acescgLinear.original",
+      "kind": "color",
+      "value": [0.227459, 0.682851, 0.81834, 1.0]
+    },
+    {
+      "key": "acescgLinear.restored",
+      "kind": "color",
+      "value": [0.227459, 0.682851, 0.81834, 1.0]
+    },
+    {
+      "key": "adobeRGB1998.original",
+      "kind": "color",
+      "value": [0.0, 0.400497, 0.612443, 1.0]
+    },
+    {
+      "key": "adobeRGB1998.restored",
+      "kind": "color",
+      "value": [0.0, 0.400497, 0.612443, 1.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ed3629790b2ffa5b6071b58b9868d2fd53d85a8533f6404ce860ade19cfb7f4e"
+}

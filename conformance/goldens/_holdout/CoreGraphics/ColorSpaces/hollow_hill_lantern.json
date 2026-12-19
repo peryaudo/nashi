@@ -1,0 +1,33 @@
+{
+  "probe": "CoreGraphics/ColorSpaces/hollow_hill_lantern",
+  "records": [
+    {
+      "key": "accepted",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "name",
+      "kind": "value",
+      "value": "kCGColorSpaceExtendedLinearGray"
+    },
+    {
+      "key": "model",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "identical",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1b52cd245eee25180342639fe0a88870e04a38ec44cb8a9d3baa39f0d79cb19e"
+}

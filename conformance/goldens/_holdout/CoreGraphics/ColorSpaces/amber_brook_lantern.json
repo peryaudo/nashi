@@ -1,0 +1,43 @@
+{
+  "probe": "CoreGraphics/ColorSpaces/amber_brook_lantern",
+  "records": [
+    {
+      "key": "wide",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "output",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "hdr",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "extended",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "itur",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "pq",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "hlg",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a67265c4d4cbc9770747482c7c86141196fa735033b1fbdb8c0c1a3ae74c1513"
+}

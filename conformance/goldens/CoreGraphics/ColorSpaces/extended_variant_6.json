@@ -1,0 +1,303 @@
+{
+  "probe": "CoreGraphics/ColorSpaces/extended_variant_6",
+  "records": [
+    {
+      "key": "genericGrayGamma2_2.present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "genericGrayGamma2_2.name",
+      "kind": "value",
+      "value": "kCGColorSpaceExtendedGray"
+    },
+    {
+      "key": "genericGrayGamma2_2.model",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "genericGrayGamma2_2.count",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "genericGrayGamma2_2.wide",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "genericGrayGamma2_2.output",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "genericGrayGamma2_2.hdr",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "genericGrayGamma2_2.extended",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "genericGrayGamma2_2.itur",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "genericGrayGamma2_2.pq",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "genericGrayGamma2_2.hlg",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "genericGrayGamma2_2.equalInput",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "genericGrayGamma2_2.identicalInput",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "genericGrayGamma2_2.equalNamed",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "genericGrayGamma2_2.identicalNamed",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "extendedGray.present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "extendedGray.name",
+      "kind": "value",
+      "value": "kCGColorSpaceExtendedGray"
+    },
+    {
+      "key": "extendedGray.model",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "extendedGray.count",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "extendedGray.wide",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "extendedGray.output",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "extendedGray.hdr",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "extendedGray.extended",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "extendedGray.itur",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "extendedGray.pq",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "extendedGray.hlg",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "extendedGray.equalInput",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "extendedGray.identicalInput",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "extendedGray.equalNamed",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "extendedGray.identicalNamed",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "genericRGB.present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "genericRGB.name",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "genericRGB.model",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "genericRGB.count",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "genericRGB.wide",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "genericRGB.output",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "genericRGB.hdr",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "genericRGB.extended",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "genericRGB.itur",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "genericRGB.pq",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "genericRGB.hlg",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "genericRGB.equalInput",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "genericRGB.identicalInput",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "genericGray.present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "genericGray.name",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "genericGray.model",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "genericGray.count",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "genericGray.wide",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "genericGray.output",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "genericGray.hdr",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "genericGray.extended",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "genericGray.itur",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "genericGray.pq",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "genericGray.hlg",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "genericGray.equalInput",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "genericGray.identicalInput",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "deviceRGB.present",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "deviceGray.present",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "deviceCMYK.present",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2288645dd2551e136a571eacfefa361b10fae67da7eea15ddf5186824d38f073"
+}

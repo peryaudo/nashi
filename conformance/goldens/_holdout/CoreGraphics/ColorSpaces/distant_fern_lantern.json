@@ -1,0 +1,18 @@
+{
+  "probe": "CoreGraphics/ColorSpaces/distant_fern_lantern",
+  "records": [
+    {
+      "key": "repeat",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "deprecated",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f46f77bc91207b4f7f7ae15fa47adae8772124ecd6612e7538b5cfed59013b5f"
+}

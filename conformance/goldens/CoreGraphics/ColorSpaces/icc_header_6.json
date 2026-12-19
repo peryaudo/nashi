@@ -1,0 +1,123 @@
+{
+  "probe": "CoreGraphics/ColorSpaces/icc_header_6",
+  "records": [
+    {
+      "key": "genericGrayGamma2_2.lengthMatches",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "genericGrayGamma2_2.signature",
+      "kind": "value",
+      "value": "acsp"
+    },
+    {
+      "key": "genericGrayGamma2_2.color",
+      "kind": "value",
+      "value": "GRAY"
+    },
+    {
+      "key": "genericGrayGamma2_2.connection",
+      "kind": "value",
+      "value": "XYZ "
+    },
+    {
+      "key": "genericGrayGamma2_2.version",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "extendedGray.lengthMatches",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "extendedGray.signature",
+      "kind": "value",
+      "value": "acsp"
+    },
+    {
+      "key": "extendedGray.color",
+      "kind": "value",
+      "value": "GRAY"
+    },
+    {
+      "key": "extendedGray.connection",
+      "kind": "value",
+      "value": "XYZ "
+    },
+    {
+      "key": "extendedGray.version",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "genericRGB.lengthMatches",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "genericRGB.signature",
+      "kind": "value",
+      "value": "acsp"
+    },
+    {
+      "key": "genericRGB.color",
+      "kind": "value",
+      "value": "RGB "
+    },
+    {
+      "key": "genericRGB.connection",
+      "kind": "value",
+      "value": "XYZ "
+    },
+    {
+      "key": "genericRGB.version",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "genericGray.lengthMatches",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "genericGray.signature",
+      "kind": "value",
+      "value": "acsp"
+    },
+    {
+      "key": "genericGray.color",
+      "kind": "value",
+      "value": "GRAY"
+    },
+    {
+      "key": "genericGray.connection",
+      "kind": "value",
+      "value": "XYZ "
+    },
+    {
+      "key": "genericGray.version",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "deviceRGB.header",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "deviceGray.header",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "deviceCMYK.header",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f70577489c3714f9e6afb888100eea0f3dea6ac5dd99a844869ecf2ac78ba900"
+}

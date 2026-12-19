@@ -1,0 +1,43 @@
+{
+  "probe": "CoreGraphics/ColorSpaces/hdr_test_2",
+  "records": [
+    {
+      "key": "extendedLinearGray",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "genericCMYK",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "genericRGBLinear",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "genericXYZ",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "genericLab",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "acescgLinear",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "adobeRGB1998",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ec255e4b6fc3314c5ddeeb0f76490ac01141bc8d29fd6d6c5587c1ea0067ced9"
+}

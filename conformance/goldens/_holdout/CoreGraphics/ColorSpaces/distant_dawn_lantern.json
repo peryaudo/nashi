@@ -1,0 +1,18 @@
+{
+  "probe": "CoreGraphics/ColorSpaces/distant_dawn_lantern",
+  "records": [
+    {
+      "key": "repeat",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "deprecated",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6001f8db4693ce7f5ea9d06ce49882650934f1b3b052842a99fd2137adc665c0"
+}

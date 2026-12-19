@@ -1,0 +1,43 @@
+{
+  "probe": "CoreGraphics/ColorSpaces/itur_transfer_test_1",
+  "records": [
+    {
+      "key": "displayP3",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "displayP3_HLG",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "displayP3_PQ_EOTF",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "extendedLinearDisplayP3",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "linearSRGB",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "extendedLinearSRGB",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "linearGray",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b1044dd93ff988d3904976314f07a47b51a1a4611208f726c924ccae16b4ef02"
+}

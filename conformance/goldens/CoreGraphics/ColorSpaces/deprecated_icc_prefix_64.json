@@ -1,0 +1,28 @@
+{
+  "probe": "CoreGraphics/ColorSpaces/deprecated_icc_prefix_64",
+  "records": [
+    {
+      "key": "accepted",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "name",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "model",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "count",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "284267d393e1401fc56b5aedd6a11d231f9efd5bce437b760aa43ab32518afb3"
+}

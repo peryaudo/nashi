@@ -1,0 +1,68 @@
+{
+  "probe": "CoreGraphics/ColorSpaces/variant_named_comparison_4_2",
+  "records": [
+    {
+      "key": "genericGrayGamma2_2.equal",
+      "kind": "value",
+      "value": ["extendedGray"]
+    },
+    {
+      "key": "genericGrayGamma2_2.identical",
+      "kind": "value",
+      "value": ["extendedGray"]
+    },
+    {
+      "key": "genericGrayGamma2_2.name",
+      "kind": "value",
+      "value": "kCGColorSpaceExtendedGray"
+    },
+    {
+      "key": "linearGray.equal",
+      "kind": "value",
+      "value": ["extendedLinearGray"]
+    },
+    {
+      "key": "linearGray.identical",
+      "kind": "value",
+      "value": ["extendedLinearGray"]
+    },
+    {
+      "key": "linearGray.name",
+      "kind": "value",
+      "value": "kCGColorSpaceExtendedLinearGray"
+    },
+    {
+      "key": "extendedGray.equal",
+      "kind": "value",
+      "value": ["extendedGray"]
+    },
+    {
+      "key": "extendedGray.identical",
+      "kind": "value",
+      "value": ["extendedGray"]
+    },
+    {
+      "key": "extendedGray.name",
+      "kind": "value",
+      "value": "kCGColorSpaceExtendedGray"
+    },
+    {
+      "key": "extendedLinearGray.equal",
+      "kind": "value",
+      "value": ["extendedLinearGray"]
+    },
+    {
+      "key": "extendedLinearGray.identical",
+      "kind": "value",
+      "value": ["extendedLinearGray"]
+    },
+    {
+      "key": "extendedLinearGray.name",
+      "kind": "value",
+      "value": "kCGColorSpaceExtendedLinearGray"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "877c40b8527991bb3784334669edb051cdfef2b21581b5cc759a3b0a1876c9c4"
+}

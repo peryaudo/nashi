@@ -1,0 +1,18 @@
+{
+  "probe": "CoreGraphics/ColorSpaces/evening_dawn_lantern",
+  "records": [
+    {
+      "key": "repeat",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "deprecated",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "70fdc41809f7b13973357e597872f6d7eee267b3795089396df8d3b47e792850"
+}

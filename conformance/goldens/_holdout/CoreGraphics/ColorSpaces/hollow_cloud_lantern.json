@@ -1,0 +1,33 @@
+{
+  "probe": "CoreGraphics/ColorSpaces/hollow_cloud_lantern",
+  "records": [
+    {
+      "key": "accepted",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "name",
+      "kind": "value",
+      "value": "kCGColorSpaceExtendedLinearITUR_2020"
+    },
+    {
+      "key": "model",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "identical",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e9d6fb5570de1bcb6e83d4e42cf25f18c3b38a011a60912c36b823bf72e98e2a"
+}

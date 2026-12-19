@@ -1,0 +1,43 @@
+{
+  "probe": "CoreGraphics/ColorSpaces/wide_gamut_6",
+  "records": [
+    {
+      "key": "genericGrayGamma2_2",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "extendedGray",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "genericRGB",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "genericGray",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "deviceRGB",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "deviceGray",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "deviceCMYK",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7879bb55834fc8ca78f53f27db467ebc74cb0afbb8583884f5851b0385b29039"
+}

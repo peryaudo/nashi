@@ -1,0 +1,83 @@
+{
+  "probe": "CoreGraphics/ColorSpaces/standard_range_variant_deviceCMYK",
+  "records": [
+    {
+      "key": "deviceCMYK.present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "deviceCMYK.name",
+      "kind": "value",
+      "value": "kCGColorSpaceDeviceCMYK"
+    },
+    {
+      "key": "deviceCMYK.model",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "deviceCMYK.count",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "deviceCMYK.wide",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "deviceCMYK.output",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "deviceCMYK.hdr",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "deviceCMYK.extended",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "deviceCMYK.itur",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "deviceCMYK.pq",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "deviceCMYK.hlg",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "deviceCMYK.equalInput",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "deviceCMYK.identicalInput",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "deviceCMYK.equalNamed",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "deviceCMYK.identicalNamed",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "589511bdd45ee4747db27490e86b9bf9c265a9e5db6dbde412c177a824f3205f"
+}

@@ -1,0 +1,28 @@
+{
+  "probe": "CoreGraphics/ColorSpaces/copper_grove_lantern",
+  "records": [
+    {
+      "key": "literal",
+      "kind": "value",
+      "value": "kCGColorSpaceGenericCMYK"
+    },
+    {
+      "key": "name",
+      "kind": "value",
+      "value": "kCGColorSpaceGenericCMYK"
+    },
+    {
+      "key": "model",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 4
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "32e88eff631cce9878331a7b80cf6a2f4417223530d5b2db62489b48ce7a653d"
+}

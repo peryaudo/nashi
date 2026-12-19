@@ -1,0 +1,33 @@
+{
+  "probe": "CoreGraphics/ColorSpaces/hollow_acorn_lantern",
+  "records": [
+    {
+      "key": "accepted",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "name",
+      "kind": "value",
+      "value": "kCGColorSpaceLinearITUR_2020"
+    },
+    {
+      "key": "model",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "identical",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3cf00e5121b6d6f483caeb66f9f4372380bf66da03000d439418cbfee66465ae"
+}

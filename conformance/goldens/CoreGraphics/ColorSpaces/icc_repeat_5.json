@@ -1,0 +1,78 @@
+{
+  "probe": "CoreGraphics/ColorSpaces/icc_repeat_5",
+  "records": [
+    {
+      "key": "itur_2100_PQ.repeat",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "itur_2100_PQ.deprecated",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "itur_709_HLG.repeat",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "itur_709_HLG.deprecated",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "itur_709_PQ.repeat",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "itur_709_PQ.deprecated",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "linearDisplayP3.repeat",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "linearDisplayP3.deprecated",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "linearITUR_2020.repeat",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "linearITUR_2020.deprecated",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "sRGB.repeat",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "sRGB.deprecated",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "extendedSRGB.repeat",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "extendedSRGB.deprecated",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "aed11d5551b2fc4e305a91cbe35095f5340018e293ee519748f61c6925d0c160"
+}

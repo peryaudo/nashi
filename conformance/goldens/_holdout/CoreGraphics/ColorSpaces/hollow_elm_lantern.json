@@ -1,0 +1,33 @@
+{
+  "probe": "CoreGraphics/ColorSpaces/hollow_elm_lantern",
+  "records": [
+    {
+      "key": "accepted",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "name",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "model",
+      "kind": "value",
+      "value": -1
+    },
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "identical",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3e8fc4d08646899775804abf8eb7da62239d1601f4dbc688e020340c82ea946d"
+}

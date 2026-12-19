@@ -1,0 +1,13 @@
+{
+  "probe": "CoreGraphics/ColorSpaces/compile_CGColorSpaceIsHLGBased",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "578cdf1925dba2ca09e3f4c5b1221c0bc40d0b5752a388d1c356c136bc9f9bd5"
+}

@@ -1,0 +1,78 @@
+{
+  "probe": "CoreGraphics/ColorSpaces/icc_repeat_3",
+  "records": [
+    {
+      "key": "dcip3.repeat",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "dcip3.deprecated",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "itur_709.repeat",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "itur_709.deprecated",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "rommrgb.repeat",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "rommrgb.deprecated",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "itur_2020.repeat",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "itur_2020.deprecated",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "itur_2020_HLG.repeat",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "itur_2020_HLG.deprecated",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "itur_2020_PQ_EOTF.repeat",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "itur_2020_PQ_EOTF.deprecated",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "extendedLinearITUR_2020.repeat",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "extendedLinearITUR_2020.deprecated",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2e9dad04da72d5058a2ee536ee0e74c8430fc024798c0d8c4b1df045caf09eeb"
+}

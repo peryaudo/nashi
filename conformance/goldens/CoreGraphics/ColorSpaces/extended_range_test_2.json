@@ -1,0 +1,43 @@
+{
+  "probe": "CoreGraphics/ColorSpaces/extended_range_test_2",
+  "records": [
+    {
+      "key": "extendedLinearGray",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "genericCMYK",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "genericRGBLinear",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "genericXYZ",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "genericLab",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "acescgLinear",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "adobeRGB1998",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a409117f97812b4ee5e276839ae4846d95b315d50f2e7354a05463dca03f91eb"
+}

@@ -1,0 +1,183 @@
+{
+  "probe": "CoreGraphics/ColorSpaces/icc_header_3",
+  "records": [
+    {
+      "key": "dcip3.lengthMatches",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "dcip3.signature",
+      "kind": "value",
+      "value": "acsp"
+    },
+    {
+      "key": "dcip3.color",
+      "kind": "value",
+      "value": "RGB "
+    },
+    {
+      "key": "dcip3.connection",
+      "kind": "value",
+      "value": "XYZ "
+    },
+    {
+      "key": "dcip3.version",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "itur_709.lengthMatches",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "itur_709.signature",
+      "kind": "value",
+      "value": "acsp"
+    },
+    {
+      "key": "itur_709.color",
+      "kind": "value",
+      "value": "RGB "
+    },
+    {
+      "key": "itur_709.connection",
+      "kind": "value",
+      "value": "XYZ "
+    },
+    {
+      "key": "itur_709.version",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "rommrgb.lengthMatches",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "rommrgb.signature",
+      "kind": "value",
+      "value": "acsp"
+    },
+    {
+      "key": "rommrgb.color",
+      "kind": "value",
+      "value": "RGB "
+    },
+    {
+      "key": "rommrgb.connection",
+      "kind": "value",
+      "value": "XYZ "
+    },
+    {
+      "key": "rommrgb.version",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "itur_2020.lengthMatches",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "itur_2020.signature",
+      "kind": "value",
+      "value": "acsp"
+    },
+    {
+      "key": "itur_2020.color",
+      "kind": "value",
+      "value": "RGB "
+    },
+    {
+      "key": "itur_2020.connection",
+      "kind": "value",
+      "value": "XYZ "
+    },
+    {
+      "key": "itur_2020.version",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "itur_2020_HLG.lengthMatches",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "itur_2020_HLG.signature",
+      "kind": "value",
+      "value": "acsp"
+    },
+    {
+      "key": "itur_2020_HLG.color",
+      "kind": "value",
+      "value": "RGB "
+    },
+    {
+      "key": "itur_2020_HLG.connection",
+      "kind": "value",
+      "value": "XYZ "
+    },
+    {
+      "key": "itur_2020_HLG.version",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "itur_2020_PQ_EOTF.lengthMatches",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "itur_2020_PQ_EOTF.signature",
+      "kind": "value",
+      "value": "acsp"
+    },
+    {
+      "key": "itur_2020_PQ_EOTF.color",
+      "kind": "value",
+      "value": "RGB "
+    },
+    {
+      "key": "itur_2020_PQ_EOTF.connection",
+      "kind": "value",
+      "value": "XYZ "
+    },
+    {
+      "key": "itur_2020_PQ_EOTF.version",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "extendedLinearITUR_2020.lengthMatches",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "extendedLinearITUR_2020.signature",
+      "kind": "value",
+      "value": "acsp"
+    },
+    {
+      "key": "extendedLinearITUR_2020.color",
+      "kind": "value",
+      "value": "RGB "
+    },
+    {
+      "key": "extendedLinearITUR_2020.connection",
+      "kind": "value",
+      "value": "XYZ "
+    },
+    {
+      "key": "extendedLinearITUR_2020.version",
+      "kind": "value",
+      "value": 4
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bf4724b342d87a5eab0699850aeaae07fedbd84b226bb972d757ea242df1585a"
+}

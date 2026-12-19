@@ -1,0 +1,83 @@
+{
+  "probe": "CoreGraphics/ColorSpaces/standard_range_variant_deviceGray",
+  "records": [
+    {
+      "key": "deviceGray.present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "deviceGray.name",
+      "kind": "value",
+      "value": "kCGColorSpaceDeviceGray"
+    },
+    {
+      "key": "deviceGray.model",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "deviceGray.count",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "deviceGray.wide",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "deviceGray.output",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "deviceGray.hdr",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "deviceGray.extended",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "deviceGray.itur",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "deviceGray.pq",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "deviceGray.hlg",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "deviceGray.equalInput",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "deviceGray.identicalInput",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "deviceGray.equalNamed",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "deviceGray.identicalNamed",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a60ac60f63c7534d34a60ac140086a6db4f8bbe06ad4b4ea6adbcba3a5d21983"
+}

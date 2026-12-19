@@ -1,0 +1,28 @@
+{
+  "probe": "CoreGraphics/ColorSpaces/amber_grove_lantern",
+  "records": [
+    {
+      "key": "literal",
+      "kind": "value",
+      "value": "kCGColorSpaceITUR_2020"
+    },
+    {
+      "key": "name",
+      "kind": "value",
+      "value": "kCGColorSpaceITUR_2020"
+    },
+    {
+      "key": "model",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 3
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e5f76bc85bf08058da3218acd2d42e5b6a24de21e9644dc95cbbc92040381e46"
+}

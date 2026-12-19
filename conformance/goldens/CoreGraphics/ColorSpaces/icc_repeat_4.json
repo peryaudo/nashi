@@ -1,0 +1,78 @@
+{
+  "probe": "CoreGraphics/ColorSpaces/icc_repeat_4",
+  "records": [
+    {
+      "key": "coreMedia709.repeat",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "coreMedia709.deprecated",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "displayP3_PQ.repeat",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "displayP3_PQ.deprecated",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "extendedDisplayP3.repeat",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "extendedDisplayP3.deprecated",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "extendedITUR_2020.repeat",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "extendedITUR_2020.deprecated",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "itur_2020_PQ.repeat",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "itur_2020_PQ.deprecated",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "itur_2020_sRGBGamma.repeat",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "itur_2020_sRGBGamma.deprecated",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "itur_2100_HLG.repeat",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "itur_2100_HLG.deprecated",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "10f2d7ab0030059910e83a8f010ed2d1ffab69d84e3f4703d12775e307184b9c"
+}

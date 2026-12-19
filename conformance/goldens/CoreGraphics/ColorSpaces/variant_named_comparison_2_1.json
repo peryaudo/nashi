@@ -1,0 +1,68 @@
+{
+  "probe": "CoreGraphics/ColorSpaces/variant_named_comparison_2_1",
+  "records": [
+    {
+      "key": "displayP3.equal",
+      "kind": "value",
+      "value": ["linearDisplayP3"]
+    },
+    {
+      "key": "displayP3.identical",
+      "kind": "value",
+      "value": ["linearDisplayP3"]
+    },
+    {
+      "key": "displayP3.name",
+      "kind": "value",
+      "value": "kCGColorSpaceLinearDisplayP3"
+    },
+    {
+      "key": "linearDisplayP3.equal",
+      "kind": "value",
+      "value": ["linearDisplayP3"]
+    },
+    {
+      "key": "linearDisplayP3.identical",
+      "kind": "value",
+      "value": ["linearDisplayP3"]
+    },
+    {
+      "key": "linearDisplayP3.name",
+      "kind": "value",
+      "value": "kCGColorSpaceLinearDisplayP3"
+    },
+    {
+      "key": "extendedDisplayP3.equal",
+      "kind": "value",
+      "value": ["extendedLinearDisplayP3"]
+    },
+    {
+      "key": "extendedDisplayP3.identical",
+      "kind": "value",
+      "value": ["extendedLinearDisplayP3"]
+    },
+    {
+      "key": "extendedDisplayP3.name",
+      "kind": "value",
+      "value": "kCGColorSpaceExtendedLinearDisplayP3"
+    },
+    {
+      "key": "extendedLinearDisplayP3.equal",
+      "kind": "value",
+      "value": ["extendedLinearDisplayP3"]
+    },
+    {
+      "key": "extendedLinearDisplayP3.identical",
+      "kind": "value",
+      "value": ["extendedLinearDisplayP3"]
+    },
+    {
+      "key": "extendedLinearDisplayP3.name",
+      "kind": "value",
+      "value": "kCGColorSpaceExtendedLinearDisplayP3"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c3e3d701333f384972eecaee3c189289f42211c37505ce17edcb4740ef07437f"
+}

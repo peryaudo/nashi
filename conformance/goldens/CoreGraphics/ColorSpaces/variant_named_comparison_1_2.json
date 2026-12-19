@@ -1,0 +1,68 @@
+{
+  "probe": "CoreGraphics/ColorSpaces/variant_named_comparison_1_2",
+  "records": [
+    {
+      "key": "sRGB.equal",
+      "kind": "value",
+      "value": ["extendedSRGB"]
+    },
+    {
+      "key": "sRGB.identical",
+      "kind": "value",
+      "value": ["extendedSRGB"]
+    },
+    {
+      "key": "sRGB.name",
+      "kind": "value",
+      "value": "kCGColorSpaceExtendedSRGB"
+    },
+    {
+      "key": "linearSRGB.equal",
+      "kind": "value",
+      "value": ["extendedLinearSRGB"]
+    },
+    {
+      "key": "linearSRGB.identical",
+      "kind": "value",
+      "value": ["extendedLinearSRGB"]
+    },
+    {
+      "key": "linearSRGB.name",
+      "kind": "value",
+      "value": "kCGColorSpaceExtendedLinearSRGB"
+    },
+    {
+      "key": "extendedSRGB.equal",
+      "kind": "value",
+      "value": ["extendedSRGB"]
+    },
+    {
+      "key": "extendedSRGB.identical",
+      "kind": "value",
+      "value": ["extendedSRGB"]
+    },
+    {
+      "key": "extendedSRGB.name",
+      "kind": "value",
+      "value": "kCGColorSpaceExtendedSRGB"
+    },
+    {
+      "key": "extendedLinearSRGB.equal",
+      "kind": "value",
+      "value": ["extendedLinearSRGB"]
+    },
+    {
+      "key": "extendedLinearSRGB.identical",
+      "kind": "value",
+      "value": ["extendedLinearSRGB"]
+    },
+    {
+      "key": "extendedLinearSRGB.name",
+      "kind": "value",
+      "value": "kCGColorSpaceExtendedLinearSRGB"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0b853dd0b644151e7c3ea25650abde2830812db2f538579628831183a773f6fa"
+}

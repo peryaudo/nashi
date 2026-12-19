@@ -1,0 +1,28 @@
+{
+  "probe": "CoreGraphics/ColorSpaces/amber_elm_lantern",
+  "records": [
+    {
+      "key": "literal",
+      "kind": "value",
+      "value": "kCGColorSpaceLinearDisplayP3"
+    },
+    {
+      "key": "name",
+      "kind": "value",
+      "value": "kCGColorSpaceLinearDisplayP3"
+    },
+    {
+      "key": "model",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 3
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7ed20d68a3488d31f3ad73e9986291c5f353895d089bdb5c505d6343a6151eac"
+}

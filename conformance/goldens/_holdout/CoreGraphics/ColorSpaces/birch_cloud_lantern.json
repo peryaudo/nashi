@@ -1,0 +1,28 @@
+{
+  "probe": "CoreGraphics/ColorSpaces/birch_cloud_lantern",
+  "records": [
+    {
+      "key": "literal",
+      "kind": "value",
+      "value": "kCGColorSpaceLinearGray"
+    },
+    {
+      "key": "name",
+      "kind": "value",
+      "value": "kCGColorSpaceLinearGray"
+    },
+    {
+      "key": "model",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cb5cda026af88a4627f2cab3a7db2d40c92bab1b706e55a7320816a2b0dd7ccf"
+}

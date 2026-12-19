@@ -1,0 +1,533 @@
+{
+  "probe": "CoreGraphics/ColorSpaces/extended_linearized_variant_5",
+  "records": [
+    {
+      "key": "itur_2100_PQ.present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "itur_2100_PQ.name",
+      "kind": "value",
+      "value": "kCGColorSpaceExtendedLinearITUR_2020"
+    },
+    {
+      "key": "itur_2100_PQ.model",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "itur_2100_PQ.count",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "itur_2100_PQ.wide",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "itur_2100_PQ.output",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "itur_2100_PQ.hdr",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "itur_2100_PQ.extended",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "itur_2100_PQ.itur",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "itur_2100_PQ.pq",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "itur_2100_PQ.hlg",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "itur_2100_PQ.equalInput",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "itur_2100_PQ.identicalInput",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "itur_2100_PQ.equalNamed",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "itur_2100_PQ.identicalNamed",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "itur_709_HLG.present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "itur_709_HLG.name",
+      "kind": "value",
+      "value": "kCGColorSpaceExtendedLinearSRGB"
+    },
+    {
+      "key": "itur_709_HLG.model",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "itur_709_HLG.count",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "itur_709_HLG.wide",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "itur_709_HLG.output",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "itur_709_HLG.hdr",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "itur_709_HLG.extended",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "itur_709_HLG.itur",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "itur_709_HLG.pq",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "itur_709_HLG.hlg",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "itur_709_HLG.equalInput",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "itur_709_HLG.identicalInput",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "itur_709_HLG.equalNamed",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "itur_709_HLG.identicalNamed",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "itur_709_PQ.present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "itur_709_PQ.name",
+      "kind": "value",
+      "value": "kCGColorSpaceExtendedLinearSRGB"
+    },
+    {
+      "key": "itur_709_PQ.model",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "itur_709_PQ.count",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "itur_709_PQ.wide",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "itur_709_PQ.output",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "itur_709_PQ.hdr",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "itur_709_PQ.extended",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "itur_709_PQ.itur",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "itur_709_PQ.pq",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "itur_709_PQ.hlg",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "itur_709_PQ.equalInput",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "itur_709_PQ.identicalInput",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "itur_709_PQ.equalNamed",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "itur_709_PQ.identicalNamed",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "linearDisplayP3.present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "linearDisplayP3.name",
+      "kind": "value",
+      "value": "kCGColorSpaceExtendedLinearDisplayP3"
+    },
+    {
+      "key": "linearDisplayP3.model",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "linearDisplayP3.count",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "linearDisplayP3.wide",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "linearDisplayP3.output",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "linearDisplayP3.hdr",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "linearDisplayP3.extended",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "linearDisplayP3.itur",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "linearDisplayP3.pq",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "linearDisplayP3.hlg",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "linearDisplayP3.equalInput",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "linearDisplayP3.identicalInput",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "linearDisplayP3.equalNamed",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "linearDisplayP3.identicalNamed",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "linearITUR_2020.present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "linearITUR_2020.name",
+      "kind": "value",
+      "value": "kCGColorSpaceExtendedLinearITUR_2020"
+    },
+    {
+      "key": "linearITUR_2020.model",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "linearITUR_2020.count",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "linearITUR_2020.wide",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "linearITUR_2020.output",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "linearITUR_2020.hdr",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "linearITUR_2020.extended",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "linearITUR_2020.itur",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "linearITUR_2020.pq",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "linearITUR_2020.hlg",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "linearITUR_2020.equalInput",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "linearITUR_2020.identicalInput",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "linearITUR_2020.equalNamed",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "linearITUR_2020.identicalNamed",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "sRGB.present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "sRGB.name",
+      "kind": "value",
+      "value": "kCGColorSpaceExtendedLinearSRGB"
+    },
+    {
+      "key": "sRGB.model",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "sRGB.count",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "sRGB.wide",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "sRGB.output",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "sRGB.hdr",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "sRGB.extended",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "sRGB.itur",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "sRGB.pq",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "sRGB.hlg",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "sRGB.equalInput",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "sRGB.identicalInput",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "sRGB.equalNamed",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "sRGB.identicalNamed",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "extendedSRGB.present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "extendedSRGB.name",
+      "kind": "value",
+      "value": "kCGColorSpaceExtendedLinearSRGB"
+    },
+    {
+      "key": "extendedSRGB.model",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "extendedSRGB.count",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "extendedSRGB.wide",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "extendedSRGB.output",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "extendedSRGB.hdr",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "extendedSRGB.extended",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "extendedSRGB.itur",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "extendedSRGB.pq",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "extendedSRGB.hlg",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "extendedSRGB.equalInput",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "extendedSRGB.identicalInput",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "extendedSRGB.equalNamed",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "extendedSRGB.identicalNamed",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "61e7c47ca63cacc09a42f29331654dd8cadef119facfd8f54e26cccde50cdd77"
+}

@@ -1,0 +1,43 @@
+{
+  "probe": "CoreGraphics/ColorSpaces/extended_range_test_6",
+  "records": [
+    {
+      "key": "genericGrayGamma2_2",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "extendedGray",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "genericRGB",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "genericGray",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "deviceRGB",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "deviceGray",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "deviceCMYK",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "84241e2e33f300ef2c399746175559d1602aca5475086522f6413ed0ab55869f"
+}

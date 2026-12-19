@@ -1,0 +1,73 @@
+{
+  "probe": "CoreGraphics/ColorSpaces/icc_color_roundtrip_1",
+  "records": [
+    {
+      "key": "displayP3.original",
+      "kind": "color",
+      "value": [0.103986, 0.405943, 0.616995, 1.0]
+    },
+    {
+      "key": "displayP3.restored",
+      "kind": "color",
+      "value": [0.103986, 0.405943, 0.616995, 1.0]
+    },
+    {
+      "key": "displayP3_HLG.original",
+      "kind": "color",
+      "value": [0.073432, 0.315366, 0.485191, 1.0]
+    },
+    {
+      "key": "displayP3_HLG.restored",
+      "kind": "color",
+      "value": [0.073432, 0.315366, 0.485191, 1.0]
+    },
+    {
+      "key": "displayP3_PQ_EOTF.original",
+      "kind": "color",
+      "value": [0.0, 0.313532, 0.815602, 1.0]
+    },
+    {
+      "key": "displayP3_PQ_EOTF.restored",
+      "kind": "color",
+      "value": [0.0, 0.313532, 0.815602, 1.0]
+    },
+    {
+      "key": "extendedLinearDisplayP3.original",
+      "kind": "color",
+      "value": [0.430159, 0.671465, 0.81154, 1.0]
+    },
+    {
+      "key": "extendedLinearDisplayP3.restored",
+      "kind": "color",
+      "value": [0.430159, 0.671465, 0.81154, 1.0]
+    },
+    {
+      "key": "linearSRGB.original",
+      "kind": "color",
+      "value": [0.484529, 0.665185, 0.797738, 1.0]
+    },
+    {
+      "key": "linearSRGB.restored",
+      "kind": "color",
+      "value": [0.484529, 0.665185, 0.797738, 1.0]
+    },
+    {
+      "key": "extendedLinearSRGB.original",
+      "kind": "color",
+      "value": [0.484529, 0.665185, 0.797738, 1.0]
+    },
+    {
+      "key": "extendedLinearSRGB.restored",
+      "kind": "color",
+      "value": [0.484529, 0.665185, 0.797738, 1.0]
+    },
+    {
+      "key": "linearGray.available",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "19163b7013d33ebe9ae6848c044132980771b5348b88af24409b74d73cb5f55c"
+}

@@ -1,0 +1,43 @@
+{
+  "probe": "CoreGraphics/ColorSpaces/itur_transfer_test_6",
+  "records": [
+    {
+      "key": "genericGrayGamma2_2",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "extendedGray",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "genericRGB",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "genericGray",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "deviceRGB",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "deviceGray",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "deviceCMYK",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "825963a6a12d96f33270cf808490bc81e6c75bc1b1010df006b04324d730a0f2"
+}

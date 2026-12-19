@@ -1,0 +1,293 @@
+{
+  "probe": "CoreGraphics/ColorSpaces/extended_linearized_variant_2",
+  "records": [
+    {
+      "key": "extendedLinearGray.present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "extendedLinearGray.name",
+      "kind": "value",
+      "value": "kCGColorSpaceExtendedLinearGray"
+    },
+    {
+      "key": "extendedLinearGray.model",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "extendedLinearGray.count",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "extendedLinearGray.wide",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "extendedLinearGray.output",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "extendedLinearGray.hdr",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "extendedLinearGray.extended",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "extendedLinearGray.itur",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "extendedLinearGray.pq",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "extendedLinearGray.hlg",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "extendedLinearGray.equalInput",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "extendedLinearGray.identicalInput",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "extendedLinearGray.equalNamed",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "extendedLinearGray.identicalNamed",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "genericCMYK.present",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "genericRGBLinear.present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "genericRGBLinear.name",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "genericRGBLinear.model",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "genericRGBLinear.count",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "genericRGBLinear.wide",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "genericRGBLinear.output",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "genericRGBLinear.hdr",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "genericRGBLinear.extended",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "genericRGBLinear.itur",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "genericRGBLinear.pq",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "genericRGBLinear.hlg",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "genericRGBLinear.equalInput",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "genericRGBLinear.identicalInput",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "genericXYZ.present",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "genericLab.present",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "acescgLinear.present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "acescgLinear.name",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "acescgLinear.model",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "acescgLinear.count",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "acescgLinear.wide",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "acescgLinear.output",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "acescgLinear.hdr",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "acescgLinear.extended",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "acescgLinear.itur",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "acescgLinear.pq",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "acescgLinear.hlg",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "acescgLinear.equalInput",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "acescgLinear.identicalInput",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "adobeRGB1998.present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "adobeRGB1998.name",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "adobeRGB1998.model",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "adobeRGB1998.count",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "adobeRGB1998.wide",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "adobeRGB1998.output",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "adobeRGB1998.hdr",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "adobeRGB1998.extended",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "adobeRGB1998.itur",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "adobeRGB1998.pq",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "adobeRGB1998.hlg",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "adobeRGB1998.equalInput",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "adobeRGB1998.identicalInput",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "85f8b94122391d8d2fe464678b948171a174a7b31ca9c08aa0d1a5d34e96fa89"
+}

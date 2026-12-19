@@ -1,0 +1,43 @@
+{
+  "probe": "CoreGraphics/ColorSpaces/output_support_1",
+  "records": [
+    {
+      "key": "displayP3",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "displayP3_HLG",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "displayP3_PQ_EOTF",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "extendedLinearDisplayP3",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "linearSRGB",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "extendedLinearSRGB",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "linearGray",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "17f5284caf1c4d399ee481d96cd820bc34de0740e9fd7652ac2d5a5ca18a4256"
+}

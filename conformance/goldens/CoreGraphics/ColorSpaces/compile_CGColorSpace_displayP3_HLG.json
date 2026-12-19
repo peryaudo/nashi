@@ -1,0 +1,13 @@
+{
+  "probe": "CoreGraphics/ColorSpaces/compile_CGColorSpace_displayP3_HLG",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "18f8c0ee2250d95e10a8f08f0e9c7360fa70429772b92cb6b3d1acd527c4ab8d"
+}

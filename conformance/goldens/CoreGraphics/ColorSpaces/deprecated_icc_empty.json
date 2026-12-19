@@ -1,0 +1,28 @@
+{
+  "probe": "CoreGraphics/ColorSpaces/deprecated_icc_empty",
+  "records": [
+    {
+      "key": "accepted",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "name",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "model",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "count",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "18609523695f99ad4d09be9af4c7532c21b4ea01bad1528be1f77c5dc3a63904"
+}

@@ -1,0 +1,68 @@
+{
+  "probe": "CoreGraphics/ColorSpaces/variant_named_comparison_3_2",
+  "records": [
+    {
+      "key": "itur_2020.equal",
+      "kind": "value",
+      "value": ["extendedITUR_2020"]
+    },
+    {
+      "key": "itur_2020.identical",
+      "kind": "value",
+      "value": ["extendedITUR_2020"]
+    },
+    {
+      "key": "itur_2020.name",
+      "kind": "value",
+      "value": "kCGColorSpaceExtendedITUR_2020"
+    },
+    {
+      "key": "linearITUR_2020.equal",
+      "kind": "value",
+      "value": ["extendedLinearITUR_2020"]
+    },
+    {
+      "key": "linearITUR_2020.identical",
+      "kind": "value",
+      "value": ["extendedLinearITUR_2020"]
+    },
+    {
+      "key": "linearITUR_2020.name",
+      "kind": "value",
+      "value": "kCGColorSpaceExtendedLinearITUR_2020"
+    },
+    {
+      "key": "extendedITUR_2020.equal",
+      "kind": "value",
+      "value": ["extendedITUR_2020"]
+    },
+    {
+      "key": "extendedITUR_2020.identical",
+      "kind": "value",
+      "value": ["extendedITUR_2020"]
+    },
+    {
+      "key": "extendedITUR_2020.name",
+      "kind": "value",
+      "value": "kCGColorSpaceExtendedITUR_2020"
+    },
+    {
+      "key": "extendedLinearITUR_2020.equal",
+      "kind": "value",
+      "value": ["extendedLinearITUR_2020"]
+    },
+    {
+      "key": "extendedLinearITUR_2020.identical",
+      "kind": "value",
+      "value": ["extendedLinearITUR_2020"]
+    },
+    {
+      "key": "extendedLinearITUR_2020.name",
+      "kind": "value",
+      "value": "kCGColorSpaceExtendedLinearITUR_2020"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a49481193e3a5704f9e657b9b6a07d7d9bbe16656537dea38bd78f361c96dc8e"
+}

@@ -1,0 +1,43 @@
+{
+  "probe": "CoreGraphics/ColorSpaces/hdr_test_6",
+  "records": [
+    {
+      "key": "genericGrayGamma2_2",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "extendedGray",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "genericRGB",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "genericGray",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "deviceRGB",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "deviceGray",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "deviceCMYK",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e3f8a27e6f535a33917509e81a2fa2c3fba59b33ab599efbf8ea94d6e41fdbb2"
+}

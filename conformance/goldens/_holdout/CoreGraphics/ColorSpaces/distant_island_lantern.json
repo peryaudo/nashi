@@ -1,0 +1,33 @@
+{
+  "probe": "CoreGraphics/ColorSpaces/distant_island_lantern",
+  "records": [
+    {
+      "key": "accepted",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "name",
+      "kind": "value",
+      "value": "kCGColorSpaceAdobeRGB1998"
+    },
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "identical",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "bytesEqual",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9ee76fdea3a72ef1c7588dd25d575467b6a06d80c343f2a432fee47d7cd7cae4"
+}

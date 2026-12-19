@@ -1,0 +1,13 @@
+{
+  "probe": "CoreGraphics/ColorSpaces/frosty_brook_lantern",
+  "records": [
+    {
+      "key": "profileUnchanged",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f49b95ec37890e2d38354be0ded815e749397b635435aa7d8ce04e02ae0fe011"
+}

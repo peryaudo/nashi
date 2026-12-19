@@ -1,0 +1,13 @@
+{
+  "probe": "CoreGraphics/ColorSpaces/compile_CGColorSpace_isWideGamutRGB",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f03f8ed5e3ccf0a2f0e4c7b6c759e9e9f3b1ce69534ea5327a61a55041f3f1dd"
+}

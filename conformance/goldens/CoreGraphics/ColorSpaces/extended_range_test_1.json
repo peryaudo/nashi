@@ -1,0 +1,43 @@
+{
+  "probe": "CoreGraphics/ColorSpaces/extended_range_test_1",
+  "records": [
+    {
+      "key": "displayP3",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "displayP3_HLG",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "displayP3_PQ_EOTF",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "extendedLinearDisplayP3",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "linearSRGB",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "extendedLinearSRGB",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "linearGray",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1f51e4cdb636fdae48184398494dc93a150f48912342b194e82ee2d111db8597"
+}

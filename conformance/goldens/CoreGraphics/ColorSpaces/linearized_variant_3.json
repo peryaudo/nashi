@@ -1,0 +1,513 @@
+{
+  "probe": "CoreGraphics/ColorSpaces/linearized_variant_3",
+  "records": [
+    {
+      "key": "dcip3.present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "dcip3.name",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "dcip3.model",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "dcip3.count",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "dcip3.wide",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "dcip3.output",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "dcip3.hdr",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "dcip3.extended",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "dcip3.itur",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "dcip3.pq",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "dcip3.hlg",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "dcip3.equalInput",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "dcip3.identicalInput",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "itur_709.present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "itur_709.name",
+      "kind": "value",
+      "value": "kCGColorSpaceLinearSRGB"
+    },
+    {
+      "key": "itur_709.model",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "itur_709.count",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "itur_709.wide",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "itur_709.output",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "itur_709.hdr",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "itur_709.extended",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "itur_709.itur",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "itur_709.pq",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "itur_709.hlg",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "itur_709.equalInput",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "itur_709.identicalInput",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "itur_709.equalNamed",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "itur_709.identicalNamed",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "rommrgb.present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "rommrgb.name",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "rommrgb.model",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "rommrgb.count",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "rommrgb.wide",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "rommrgb.output",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "rommrgb.hdr",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "rommrgb.extended",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "rommrgb.itur",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "rommrgb.pq",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "rommrgb.hlg",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "rommrgb.equalInput",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "rommrgb.identicalInput",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "itur_2020.present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "itur_2020.name",
+      "kind": "value",
+      "value": "kCGColorSpaceLinearITUR_2020"
+    },
+    {
+      "key": "itur_2020.model",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "itur_2020.count",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "itur_2020.wide",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "itur_2020.output",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "itur_2020.hdr",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "itur_2020.extended",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "itur_2020.itur",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "itur_2020.pq",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "itur_2020.hlg",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "itur_2020.equalInput",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "itur_2020.identicalInput",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "itur_2020.equalNamed",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "itur_2020.identicalNamed",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "itur_2020_HLG.present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "itur_2020_HLG.name",
+      "kind": "value",
+      "value": "kCGColorSpaceLinearITUR_2020"
+    },
+    {
+      "key": "itur_2020_HLG.model",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "itur_2020_HLG.count",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "itur_2020_HLG.wide",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "itur_2020_HLG.output",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "itur_2020_HLG.hdr",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "itur_2020_HLG.extended",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "itur_2020_HLG.itur",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "itur_2020_HLG.pq",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "itur_2020_HLG.hlg",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "itur_2020_HLG.equalInput",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "itur_2020_HLG.identicalInput",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "itur_2020_HLG.equalNamed",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "itur_2020_HLG.identicalNamed",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "itur_2020_PQ_EOTF.present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "itur_2020_PQ_EOTF.name",
+      "kind": "value",
+      "value": "kCGColorSpaceLinearITUR_2020"
+    },
+    {
+      "key": "itur_2020_PQ_EOTF.model",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "itur_2020_PQ_EOTF.count",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "itur_2020_PQ_EOTF.wide",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "itur_2020_PQ_EOTF.output",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "itur_2020_PQ_EOTF.hdr",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "itur_2020_PQ_EOTF.extended",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "itur_2020_PQ_EOTF.itur",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "itur_2020_PQ_EOTF.pq",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "itur_2020_PQ_EOTF.hlg",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "itur_2020_PQ_EOTF.equalInput",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "itur_2020_PQ_EOTF.identicalInput",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "itur_2020_PQ_EOTF.equalNamed",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "itur_2020_PQ_EOTF.identicalNamed",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "extendedLinearITUR_2020.present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "extendedLinearITUR_2020.name",
+      "kind": "value",
+      "value": "kCGColorSpaceExtendedLinearITUR_2020"
+    },
+    {
+      "key": "extendedLinearITUR_2020.model",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "extendedLinearITUR_2020.count",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "extendedLinearITUR_2020.wide",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "extendedLinearITUR_2020.output",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "extendedLinearITUR_2020.hdr",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "extendedLinearITUR_2020.extended",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "extendedLinearITUR_2020.itur",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "extendedLinearITUR_2020.pq",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "extendedLinearITUR_2020.hlg",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "extendedLinearITUR_2020.equalInput",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "extendedLinearITUR_2020.identicalInput",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "extendedLinearITUR_2020.equalNamed",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "extendedLinearITUR_2020.identicalNamed",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4e11437fe7a887513d5155cc8c9f87c7a67cf28e71edfa1508d716c08518f7e7"
+}

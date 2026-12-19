@@ -1,0 +1,13 @@
+{
+  "probe": "CoreGraphics/ColorSpaces/compile_CGColorSpace_extendedDisplayP3",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "edcaf36d87a2d0b4e0ba7bb5c46d5c853a24911c1c1e892dab5ffe12631e4ba9"
+}

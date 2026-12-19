@@ -1,0 +1,43 @@
+{
+  "probe": "CoreGraphics/ColorSpaces/nonindexed_table_2",
+  "records": [
+    {
+      "key": "extendedLinearGray",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "genericCMYK",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "genericRGBLinear",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "genericXYZ",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "genericLab",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "acescgLinear",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "adobeRGB1998",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "19f3ab87a4b9db7c280eccaf80a6b303f4a9e1cb7e0dcd0134eae8c5dadd27bd"
+}

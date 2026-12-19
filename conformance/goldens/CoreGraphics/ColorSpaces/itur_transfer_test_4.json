@@ -1,0 +1,43 @@
+{
+  "probe": "CoreGraphics/ColorSpaces/itur_transfer_test_4",
+  "records": [
+    {
+      "key": "coreMedia709",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "displayP3_PQ",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "extendedDisplayP3",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "extendedITUR_2020",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "itur_2020_PQ",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "itur_2020_sRGBGamma",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "itur_2100_HLG",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f4cf0c91b5cb1d52aaf3607834248e00068c0d32ed596d96e6ef2b6ed9b015bf"
+}

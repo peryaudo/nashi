@@ -1,0 +1,43 @@
+{
+  "probe": "CoreGraphics/ColorSpaces/icc_length_3",
+  "records": [
+    {
+      "key": "dcip3",
+      "kind": "value",
+      "value": 556
+    },
+    {
+      "key": "itur_709",
+      "kind": "value",
+      "value": 556
+    },
+    {
+      "key": "rommrgb",
+      "kind": "value",
+      "value": 568
+    },
+    {
+      "key": "itur_2020",
+      "kind": "value",
+      "value": 556
+    },
+    {
+      "key": "itur_2020_HLG",
+      "kind": "value",
+      "value": 7156
+    },
+    {
+      "key": "itur_2020_PQ_EOTF",
+      "kind": "value",
+      "value": 13300
+    },
+    {
+      "key": "extendedLinearITUR_2020",
+      "kind": "value",
+      "value": 580
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7f7ed09983ca6a93814c1f035eef5b067eb2e505a590903a2750dd46bb2d5370"
+}

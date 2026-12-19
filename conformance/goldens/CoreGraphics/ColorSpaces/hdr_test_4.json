@@ -1,0 +1,43 @@
+{
+  "probe": "CoreGraphics/ColorSpaces/hdr_test_4",
+  "records": [
+    {
+      "key": "coreMedia709",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "displayP3_PQ",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "extendedDisplayP3",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "extendedITUR_2020",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "itur_2020_PQ",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "itur_2020_sRGBGamma",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "itur_2100_HLG",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f804061a5112eabe183af3c4b0a445b7f16930b165c47d1050880d69d6acb7fe"
+}

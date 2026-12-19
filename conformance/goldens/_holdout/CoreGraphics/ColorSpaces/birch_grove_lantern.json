@@ -1,0 +1,28 @@
+{
+  "probe": "CoreGraphics/ColorSpaces/birch_grove_lantern",
+  "records": [
+    {
+      "key": "literal",
+      "kind": "value",
+      "value": "kCGColorSpaceAdobeRGB1998"
+    },
+    {
+      "key": "name",
+      "kind": "value",
+      "value": "kCGColorSpaceAdobeRGB1998"
+    },
+    {
+      "key": "model",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 3
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a056bf6f500b4bf83f2882d9900c12860c298106e7a039596937f82869986533"
+}
