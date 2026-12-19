@@ -23,6 +23,19 @@ func probe_UIKit_UIImage_encode_format_float_gray(_ r: Recorder) {
      provider: provider,decode: nil,shouldInterpolate: false,intent: .defaultIntent) else { r.record("created", false); return }
     let image = UIImage(cgImage: cg)
     r.record("attributes", row(image))
-    r.record("png", image.pngData() != nil)
+    if let encoded = image.pngData() {
+        let bytes = Array(encoded)
+        r.record("header", Array(bytes.prefix(29)))
+        var offset = 8
+        var chunks = [String]()
+        while offset+12 <= bytes.count {
+            let length = bytes[offset..<offset+4].reduce(0) { $0*256+Int($1) }
+            guard length <= bytes.count-offset-12 else { break }
+            chunks.append(String(decoding: bytes[offset+4..<offset+8], as: UTF8.self))
+            offset += length+12
+        }
+        r.record("chunks", chunks)
+        r.record("repeat", encoded == image.pngData())
+    } else { r.record("png", false) }
     r.record("jpeg", image.jpegData(compressionQuality: 1) != nil)
 }
