@@ -54,8 +54,8 @@ in `api-docs/CoreGraphics.json` only those of `CGPathFillRule` have this area.
 - The entries of `CGContext` and its members are in `CoreGraphics/CGContext`
   ([CGContext.md](CGContext.md)), those of the two path types in `CoreGraphics/CGPath`, those of
   `CGBlendMode` in `CoreGraphics/BlendModes`, and those of `CGImageAlphaInfo` and `CGBitmapInfo` in
-  `CoreGraphics/CGImage`, which also lists the remaining cases of `CGImageAlphaInfo`. Their compile
-  probes written here stay here, and the entries name them.
+  `CoreGraphics/CGImage` (ADR-0186, amendment of 2026-12-19), which also lists the remaining
+  cases of `CGImageAlphaInfo`. Their compile probes written here stay here, and the entries name them.
 - The other blend modes and transparency layers are specified in `CoreGraphics/BlendModes`.
   Stroking, curves and arcs, gradients, shadows, images, text, PDF, masks and the path queries
   belong to other areas.
@@ -501,7 +501,7 @@ for the 8-bit requests in the tested domains:
   all three tested nonzero strides with pointer identity and the recorded
   padding sentinel bytes preserved.
 
-### Stride acceptance awaiting oracle answers
+### Stride acceptance
 
 The following public probes extend the creation coverage to every accepted 8-bit
 DeviceRGB and DeviceGray alpha/order combination observed by the order-format
@@ -524,9 +524,21 @@ stride on success, and pointer equality on success with caller memory.
 
 The short strides include both aligned and unaligned requests where
 applicable. The exact-minimum and padded strides provide comparison inputs.
-The zero-stride requests distinguish automatic computation from rejection
-with and without caller storage. These probes await their first oracle
-answers; the broader acceptance rule has yet to be established.
+The oracle records the same acceptance for allocated and caller memory at
+each tested nonzero stride. `create_rgb_stride_default`,
+`create_rgb_stride_little`, `create_rgb_stride_big` and
+`create_srgb_stride_matrix` accept 80, 84 and 112 and reject the other
+nonzero strides. `create_gray_stride_matrix` accepts 40, 42 and 72 for
+16-bit gray, and 20, 21, 22 and 52 for 8-bit gray, rejecting the other
+nonzero requests. Each successful nonzero request returns that stride and
+preserves the caller pointer when supplied. Zero stride with caller memory
+fails throughout; with allocated memory it succeeds with stride 96 for RGB,
+64 for 16-bit gray and 32 for 8-bit gray.
+
+These observations support the existing creation rule: a nonzero stride
+must be at least the width times the pixel size and divisible by the pixel
+size in bytes; automatic allocation rounds that minimum up to a multiple
+of 32.
 
 The supported bitmap spaces are DeviceRGB, sRGB and DeviceGray. Other component
 widths and raw order/alpha inputs outside the observed domain trap pending
