@@ -477,6 +477,20 @@ The target judge reports 195/207 public probes passing, including the four
 hue and alpha interaction probes and the equality-after-alpha-replacement probe.
 The twelve documented known gaps remain unchanged.
 
+## Holdout sample of fixed-color behavior
+
+The holdout in UIKit/UIColor also covers HSB initialization with nonfinite
+hue, saturation and brightness, tiny negative hues, sector boundaries and
+extended finite inputs. It samples native hue getters with nonfinite, tied
+and overflowing components; extended-space alpha initialization, replacement
+and equality; equality of nonnative Quartz-backed colors; extended linear
+space component preservation and alpha replacement; native numeric and Quartz
+color descriptions; optional output pointers; and fixed-color equality with
+independently constructed colors. These cases use alternative inputs from
+the corresponding public behaviors in U5–U7, U9, U12–U17, U20–U24 and U26.
+The added sample records neither instance identity nor conversion arithmetic.
+The full sample resides under `conformance/holdout/`.
+
 ## Ended the process
 
 - Oracle request `001797650861441-b34cfb2c`: reading `cgColor` on a `UIColor`
