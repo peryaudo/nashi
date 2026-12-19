@@ -1,0 +1,83 @@
+{
+  "probe": "UIKit/UIColor/equality_after_alpha_replacement",
+  "records": [
+    {
+      "key": "0.equal",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "0.reverse",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "0.hashEqual",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "0.hashValueEqual",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "0.setCount",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "1.equal",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "1.reverse",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "1.hashEqual",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "1.hashValueEqual",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "1.setCount",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "2.equal",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "2.reverse",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "2.hashEqual",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "2.hashValueEqual",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "2.setCount",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a7b2fa18d8415425ce7f9c278808378220c29a7aea63c08bc257ca1e843fc728"
+}
