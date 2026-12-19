@@ -1,0 +1,68 @@
+{
+  "probe": "QuartzCore/CATransform3D/invert_dense_cancellation",
+  "records": [
+    {
+      "key": "inverse_0",
+      "kind": "value",
+      "value": ["41502d9abea01dca", "c1402d9b17011e19", "bff1caa51fe1ac00", "3fe72e7a71d70161", "416a3666f437e127", "c15a3666f969850b", "bfcc42721720745e", "3fd0c239cc161756", "c140fe93c0277fbb", "4130fe93fbfb6ee3", "3fda4506fed242f7", "bfc02a537d0e3797", "415d5f54d75e9cde", "c14d5f54cf981b51", "bfc343d73c62fcfa", "3faa8e9197196bab"]
+    },
+    {
+      "key": "transposed_0",
+      "kind": "value",
+      "value": ["41502d9abe67118e", "416a3666f3db72b5", "c140fe93bfeb9297", "415d5f54d6f709f3", "c1402d9b16c811d2", "c15a3666f90d1698", "4130fe93fbbf81c1", "c14d5f54cf308866", "bff1caa51f0f54ef", "bfcc42721cdc2d41", "3fda450700fec529", "bfc343d741270d35", "3fe72e7a708220fe", "3fd0c239cb1d6c19", "bfc02a537bc90935", "3faa8e91944a54aa"]
+    },
+    {
+      "key": "permuted_0",
+      "kind": "value",
+      "value": ["4130fe93fceb2388", "3fda450701e5e44d", "bfc02a537e20dcff", "c140fe93c117345a", "c14d5f54d1366701", "bfc343d742dc1fa4", "3faa8e919561209a", "415d5f54d8fce88f", "c1402d9b17e54f21", "bff1caa51e85392a", "3fe72e7a71c3b115", "41502d9abf844ed9", "c15a3666fadb3ed4", "bfcc427216c25db8", "3fd0c239cbe94a92", "416a3666f5a99af0"]
+    },
+    {
+      "key": "inverse_1",
+      "kind": "value",
+      "value": ["3e31fdf771d2b1f1", "3e0f9eb1085f39f1", "3e10e7d5f9d4c714", "3e06170080fd898f", "c18277c192f0a8a6", "4165352d6b37612b", "41856a51f50edd12", "c14b9c97e1ac194c", "407eb08359d5fb2b", "40d194d0ee076021", "40c41a17bbe9f57a", "40d53c06d239e17c", "c1689facc363d19d", "414c46e73c72ac38", "416c8dc29b6a6cbc", "c132686545f748f4"]
+    },
+    {
+      "key": "transposed_1",
+      "kind": "value",
+      "value": ["3e31fdf7720dcc49", "c18277c18ff13176", "407eb08380fd1976", "c1689facbf648808", "3e0f9eb0ff33c31a", "4165352d67c60d0a", "40d194d0eb61ede2", "414c46e737db915f", "3e10e7d5edf1c879", "41856a51f194e87d", "40c41a17b8bb4ca1", "416c8dc296c7d14c", "3e0617007a5b52f6", "c14b9c97dd30a405", "40d53c06cefd196d", "c132686542fa5019"]
+    },
+    {
+      "key": "permuted_1",
+      "kind": "value",
+      "value": ["40d194d0e520907f", "40c41a17af3b29f6", "40d53c06c75c8688", "407eb083fe48f652", "414c46e72e5d63ef", "416c8dc28d31da47", "c13268653ccc4fa4", "c1689facb72051f1", "3e0f9eb0f8c0369a", "3e10e7d5eee9576b", "3e06170078e1e4e6", "3e31fdf76bc3526f", "4165352d60a76af5", "41856a51ea646f39", "c14b9c97d3eba35d", "c18277c189be08e5"]
+    },
+    {
+      "key": "inverse_2",
+      "kind": "value",
+      "value": ["bf3a9c48546a0b1c", "3f2fbdfd60a2af89", "3f40e8cbb6025169", "3f30033ed1e7b9bf", "bf3a9c485867266b", "3f2fbdfd646e2273", "3f40e8cbb863eb9b", "3f30033ed423a738", "4138cdd438f6a2ba", "c1249da8925328ce", "40d5e1e148b57203", "c12bb172ebc4c738", "3fbed9e641158cf9", "bfb0db7fa2401f46", "3fae0ccec62c7790", "3fad1b95c3f5301a"]
+    },
+    {
+      "key": "transposed_2",
+      "kind": "value",
+      "value": ["bf3a9c48546a0b1c", "bf3a9c485867266b", "4138cdd42e9836c1", "3fbed9e64e8125bb", "3f2fbdfd60a2af89", "3f2fbdfd646e2273", "c1249da89a75a7fb", "bfb0db7f9adba7b8", "3f40e8cbb6025169", "3f40e8cbb863eb9b", "40d5e1deb7abe803", "3fae0ccf822046e0", "3f30033ed1e7b9bf", "3f30033ed423a738", "c12bb172f9d041bc", "3fad1b960df177bb"]
+    },
+    {
+      "key": "permuted_2",
+      "kind": "value",
+      "value": ["c1249da8b030d081", "40d5e1df932a3b9b", "c12bb173205011a6", "4138cdd450548bac", "bfb0db7faeeba3e2", "3fae0ccfa7f85438", "3fad1b95fdc552ea", "3fbed9e6788477f3", "3f2fbdfd90cfd462", "3f40e8cbcfac4e85", "3f30033eea355100", "bf3a9c487ccd5215", "3f2fbdfd949b4752", "3f40e8cbd20de8ba", "3f30033eec713e7c", "bf3a9c4880ca6d6b"]
+    },
+    {
+      "key": "inverse_3",
+      "kind": "value",
+      "value": ["416de7e71187e5cf", "c15de7e7101fbbde", "bfb785e1bbd8ffee", "3fa6145c4f3ba8a5", "41a5f2a2cc94e540", "c195f2a2cc548d84", "bfac325e0687b808", "bfb6c39ac00a1a94", "41a504354ab4ed2c", "c19504354a7931ab", "3f8439284d37d157", "3fa1f7bb5e3eed92", "c1a8f5cb7c89cd53", "4198f5cb7c82f0d2", "3fb2fa842c7a4eb7", "3fbea4da1c4cd615"]
+    },
+    {
+      "key": "transposed_3",
+      "kind": "value",
+      "value": ["416de7e656b71a46", "41a5f2a2437a78d4", "41a50434c76be912", "c1a8f5cae09e1cd8", "c15de7e6554ef059", "c195f2a2433a211a", "c1950434c7302d95", "4198f5cae0974059", "bfb785e14b69d265", "bfac325d3a5fc8ce", "3f843927ce644a0a", "3fb2fa83b276d1c2", "3fa6145beb1ab199", "bfb6c39a20181c2b", "3fa1f7bbead3a2a3", "3fbea4d9594774f8"]
+    },
+    {
+      "key": "permuted_3",
+      "kind": "value",
+      "value": ["c1950434e11db17d", "3f8439267568f65a", "3fa1f7bb2cce1689", "41a50434e1596cfd", "4198f5caff6248ec", "3fb2fa83c2c85c3e", "3fbea4d97fbd59e2", "c1a8f5caff69256b", "c15de7e67a33f54f", "bfb785e16004b682", "3fa6145c66a9e1f1", "416de7e67b9c1f3d", "c195f2a25e4dca72", "bfac325d64ecde6e", "bfb6c39a3c94162f", "41a5f2a25e8e222d"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0668e769c1e85c8668ce67d72c6c7e3f1f0b4af97e7c322fe96ad68d3a08ec20"
+}
