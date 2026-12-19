@@ -3,7 +3,7 @@
 
 Spec memo for `UIView` as a hierarchy over its layer (PROMPT.md §7.6 step 2, a baseline area: nothing
 under `Sources/`). Statements under "Documented behavior" are own-words summaries of the cited pages.
-The oracle has not run for this area; "Candidate rules" are Nashi's guesses, each with an open point.
+The oracle observations of 2026-12-18 are summarized under "Oracle answers".
 
 ## Sources
 
@@ -157,20 +157,7 @@ Conversion
 - With nil for the other view, the conversion is to or from the window's base coordinates [convP], [convR].
 - A rectangle through a rotation becomes the smallest upright rectangle that encloses it [Pcreate].
 
-## Candidate rules
-
-Derived by Nashi from the pages and, for the layer, from the memo of
-[`CALayer`](../QuartzCore/CALayer.md#oracle-answers). Each is an open point below.
-
-- The view stores none of its geometry: `frame`, `bounds`, `center` and `transform` are the layer's `frame`,
-  `bounds`, `position` and affine transform, in both directions.
-- `alpha`, `isHidden`, `clipsToBounds` and `backgroundColor` are the layer's `opacity`, `isHidden`,
-  `masksToBounds` and `backgroundColor`, in both directions.
-- The layers of `subviews` are sublayers of the view's layer in the same order, and every change of the
-  one list changes the other.
-- Conversion between views is the conversion between their layers; nil stands for the window's layer.
-
-## Unspecified: confirm with a probe
+## Questions posed to the oracle
 
 `.geometry` values compare within one pixel and colors within 1/255 (PROMPT.md §7.3), so inputs must keep the
 answers named here further apart than that. Points that ask for bits record the bit pattern as a string
@@ -345,11 +332,260 @@ The lifetime probes drain an autorelease pool before reading a weak reference. T
 probe observes the host's standing interface style without changing it. The subclass initializer
 probe restores its read counter before returning.
 
-## Not yet answered
+## Oracle answers
 
-The oracle has run for this area. New and repaired probes still need simulator observations,
-including the additional boundary calls that may end the process. [tf3] was read only to fix
-the scope.
+Each probe name below identifies a public golden in
+`conformance/goldens/UIKit/UIView/<name>.json`. A name with alternatives in braces
+denotes each of those individual goldens. The V-numbers correspond to the questions
+above. These observations describe the model values, not rendered pixels.
+
+Layer-backed behavior, confirmed and qualified by the observations below:
+
+- The geometry accessors behave as the layer's frame, bounds, position and affine
+  transform in both directions (V6–V14). The records establish observable equivalence.
+- The appearance accessors track the layer's opacity, hidden state, masks-to-bounds
+  and background color, including the Float precision of opacity and reconstruction
+  of UIColor from the layer color (V37–V41).
+- Subview order tracks the order of the view-backed sublayers. Bare layers may
+  occupy positions between them. Direct layer removal and reordering also change
+  the view tree (V16–V27).
+- For explicit views in a tree, the observed conversions match the corresponding
+  layer conversions. For nil, use window bounds coordinates if there is a window
+  and identity otherwise, which differs from a layer conversion with nil (V51–V58).
+
+### Creation and geometry
+
+- V1. `class_names`: both Swift and Objective-C names are UIView, UIWindow and
+  UIResponder respectively, and the superclass test is true. The compile goldens
+  record successful compilation of the declarations and conformances listed in Scope.
+- V2. `init_default`, `init_frame`: zero frame for init(), and (30,40,90,60)
+  for the explicit frame with bounds (0,0,90,60) and center (75,70).
+  Layer geometry agrees, anchor is (0.5,0.5), transform identity, alpha and opacity
+  1, hidden and clipping false, both background colors nil, tag zero, zero
+  subviews, nil sublayers, superview and window nil. Layer identity and delegate
+  tests are true. Tint is covered separately by V42.
+- V3. `init_subclass`: the override receives the zero rectangle and the
+  layerClass getter is read once.
+- V4. `init_negative`: frame (60,40,40,60), bounds (-40,-60,40,60),
+  center (80,70). Negative size standardizes the frame and shifts bounds origin.
+- V5. `layerClass_override`: the overridden layer class and repeated layer
+  identity tests both succeed.
+- V6. `frame_setter`, `bounds_setter`, `center_setter`, `transform_setter`:
+  all corresponding view and layer fields agree. Frame assignment retains bounds
+  origin (12,-8), bounds assignment retains center (75,70), center assignment
+  retains bounds, and transform assignment retains center and bounds.
+- V7. `{frame,bounds,center,transform}_layer_setter`: setting the corresponding
+  layer properties produces the same records as the V6 view setters.
+- V8. `{frame,bounds,center}_precision`: bounds and center preserve the Double
+  bits of 0.1 and 1/3; the frame's calculated origin has slightly different
+  Double bits (4591870180066957824 and 4599676419421066592). No pixel rounding.
+- V9. `center_anchor_{zero,offset}`: center is position even with an off-center
+  anchor. This qualifies [center]'s midpoint description. Setting center to
+  (40,90) moves the frame origin to (40,90) with anchor zero and (17.5,45) with
+  anchor (0.25,0.75). Setting frame (17,29,65,85) gives respective centers
+  (17,29) and (33.25,92.75).
+- V10. `frame_read_{scale,translation,reflection,quarter,diagonal,sixth}`:
+  frame equals the layer's enclosing transformed rectangle for all six transforms,
+  including rotations where the documentation leaves frame undefined.
+- V11. `frame_write_{scale,translation,reflection,quarter,diagonal,sixth}`:
+  frame, bounds and position agree with the independently set bare CALayer.
+  Under the 45- and 30-degree rotation cases, the resulting frame is larger in
+  one or both dimensions than the assigned rectangle.
+- V12. `bounds_negative`: assigning (100,80,-40,-60) gives bounds
+  (60,20,40,60) and unchanged center. `frame_negative`: assigning negative
+  dimensions standardizes the frame to (60,20,40,60), while bounds origin
+  remains (12,-8).
+- V13. `transform_read_{depth,perspective,rotation}`: each non-affine 3D
+  transform tested reads as the identity affine transform.
+- V14. `transform_reset_{depth,perspective,rotation}`: setting affine scale
+  (2,3) replaces the entire matrix with its affine 4-by-4 representation.
+- V15. `bounds_child_resize`: child frame (9,17,30,20) and center (24,27)
+  remain after the parent's bounds change.
+
+### Tree and lifetime
+
+- V16. `add_order`, `insert_at_{zero,middle,count}`,
+  `insert_above_{0,1,3}`, `insert_below_{0,1,3}`: append, indexed insertion
+  and relative insertion place the new view in the advertised order, with an
+  identical layer order.
+- V17. `add_repeat`: adding the first of four again moves it to the end.
+- V18. `insert_existing_higher`, `insert_existing_lower`: the index refers
+  to the resulting order after removing the existing view. From 1,2,3,4
+  the respective results are 2,3,1,4 and 1,4,2,3.
+- V19. `insert_existing_above_{0,3}`, `insert_existing_below_{0,3}`:
+  the moved view lands immediately on the requested side of the sibling
+  in either direction.
+- V20. `front_{0,1,3}`, `back_{0,1,3}`: move to the last or first
+  position, respectively, with unchanged order if already there.
+- V21. `exchange_{0_3,1_2,3_0,2_2}`: swaps either order of indices;
+  exchanging a position with itself preserves order.
+- V22. `reparent_{add,at,above,below}`: old view array empty, old
+  sublayers nil, new superview identity true, both new orders agree.
+- V23. `remove_subtree` and `callbacks_remove_detached`: removing twice
+  leaves the root detached, descendants still attached to it, and the
+  old parent without the removed view or layer. Removing a detached
+  view produces no callbacks.
+- V24. `mixed_sublayers_{add,at,above,front,back}`: with initial layers
+  1,bare,2,3,4, add appends 5, indexed insertion at 1 puts 5 before bare,
+  above 2 puts 5 immediately after 2. Front moves 1 after 4, and back
+  moves 4 before 1. View order omits bare.
+- V25. `layer_tree_detach`: removing layer 2 removes view 2 from the
+  parent's subviews and the view no longer reports that parent as its
+  superview. `layer_tree_reorder`:
+  reversing layers reverses views while preserving parent identity.
+- V26. `layer_tree_depth`: zPosition change preserves both orders and parent.
+- V27. `subviews_copy`: previously read array stays at four elements after
+  adding a fifth, with the identity check true.
+- V28. `subview_lifetime`: parent retains the child after the outside
+  reference is released. `callbacks_parent_release`: the parent is released
+  while the child survives, and the child's parent is nil.
+- V29. `descendant`: true for self, parent and grandparent; false for the
+  inverse descendant query, siblings and an unrelated view.
+
+### Callbacks
+
+The event records also identify the observed superview, window and superview
+order inside each callback. The pseudonyms below are the probe's view labels.
+
+- V30. `callbacks_add_detached`: child's willSuper(new), child's didSuper,
+  parent's didAdd. No window callbacks in this detached setup, despite [toWindow]
+  allowing didMoveToWindow in a tree without a window.
+- V31. `callbacks_add_subtree`: willWindow on b then c, willSuper on b,
+  didWindow on c then b, didSuper on b, didAdd on a. The will callbacks see the
+  old window and did callbacks see the new window.
+- V32. `callbacks_remove_subtree`: a willRemove, b willSuper(nil), b and c
+  willWindow(nil), c and b didWindow, b didSuper. The did callbacks see nil
+  window and b has no superview by its didWindow.
+- V33. `callbacks_move_{detached,same_window,other_window}`: old parent's
+  willRemove, child's willSuper(new) while still attached to old parent,
+  child's didSuper on new parent, new parent's didAdd. Between different windows,
+  child's willWindow precedes willRemove and didWindow precedes didSuper.
+  No intermediate willSuper(nil).
+- V34. `callbacks_repeat`, `callbacks_insert`: re-adding and indexed
+  reposition produce only didAdd on the parent. `callbacks_{front,back,exchange}`:
+  no events.
+- V35. `callbacks_remove_detached`: empty event list.
+- V36. `callbacks_parent_release`: parent willRemove, child willSuper(nil)
+  while parent is still visible, child didSuper with nil parent.
+
+### Appearance
+
+- V37. `alpha_precision`: the view returns Float opacity widened to Double
+  (for 0.1, bits 4591870180174331904 versus layer Float bits 1036831949;
+  for 1/3, 4599676419600023552 versus 1051372203).
+- V38. `alpha_range`: both view and layer preserve -0.5 and 1.5,
+  as well as 0 and 1. No clamp on assignment.
+- V39. `{alpha,isHidden,clipsToBounds}_{layer_view,view_layer}`: paired
+  view and layer values agree in both directions; child retains its own default.
+- V40. `backgroundColor_storage`: identity false for both tested colors,
+  view reads RGBA (0.2,0.4,0.7,0.6) and (0.35,0.35,0.35,0.8). The gray
+  layer color has two components (0.35,0.8); clearing succeeds.
+- V41. `backgroundColor_layer`: layer red becomes view red (1,0,0,1);
+  layer nil clears view background.
+- V42. `tintColor_default`: both detached and attached values are
+  (0,0.533333,1,1) in the observed interface style.
+- V43. `tintColor_inheritance`: a descendant inherits window red, then
+  middle-view blue, then window red after clearing the middle override,
+  green after reparenting, and default blue after removal.
+- V44. `tintColor_equal_override`: explicit red remains red when inherited
+  tint becomes blue. The nil reset in V43 restores inheritance.
+- V45. `tint_callbacks_{inherit,own,same,nil,add,remove,window}`: changing
+  the top color notifies a,b,c in preorder unless b overrides, in which
+  case only a is notified. Same-color assignment produces no events.
+  Clearing b's override and adding a subtree to a red parent notify b,c;
+  removal from that red parent produces no events in the detached setup.
+  The window setup also reports a,b,c for the top color change.
+- V46. `tint_callbacks_{hidden,transparent}`: all a,b,c still receive
+  callbacks and read the new blue color during them.
+
+### Tag and window
+
+- V47. `viewWithTag_search`: receiver and deep matches succeed, missing and
+  ancestor-only searches return nil, and zero matches the receiver.
+- V48. `viewWithTag_duplicates`: depth-first match and first sibling
+  match both succeed.
+- V49. `tag_range`: -9, -9223372036854775808, 9223372036854775807 and 0
+  round-trip in the integer records.
+- V50. `window_tree`: a newly constructed window is hidden, does not
+  report itself as its own window, has no superview; children one and two
+  levels down report the window and both clear it on subtree removal.
+
+### Conversion
+
+- V51. `convert_{point,rect}_{detached,window}`: both directions for the
+  three pairs yield identical coordinates in the attached and detached
+  setups and agree with explicit layer conversions.
+- V52. `convert_{point,rect}_{scaled,rotated,chain}`: all observed transformed
+  values agree with layer conversions, including the enclosing rectangle
+  dimensions after rotation and the chained transforms.
+- V53. `convert_{point,rect}_nil`: detached root and descendant return
+  the input in either direction. Attached window itself also returns the
+  input; descendants use window bounds coordinates. For example the point
+  (17,23) from the attached root gives (57,98) to nil, versus layer
+  conversion's (75,121).
+- V54. `convert_cross_trees`: point (12,17) gives (59,77) across detached
+  trees and (-23,-30) across the two windows. Conversion to self returns
+  (12,17).
+- V55. The paired layer records in V51–V53 and V57 establish agreement
+  in those explicit conversions and the difference for nil.
+- V56. `convert_point_precision`: the converted thirds have Double bit
+  strings 13855840291062633814 and 13853260103776119466, preserving
+  fractional precision.
+- V57. `convert_rect_special`: negative-size rect standardizes to
+  (-72,-54,30,40) after conversion, empty to (-52,-34,0,0), null remains
+  (+Infinity,+Infinity,0,0) and infinite remains the infinite sentinel.
+  All four agree with the layer.
+- V58. `convert_point_singular`: conversion into the tested zero-scale
+  view returns finite (125,80).
+
+### Snapshots and boundaries
+
+- V59. `snapshot_order` records reordered children, `snapshot_nested`
+  the nested root-relative frame (11,21,25,40), `snapshot_transform`
+  the scaled grandchild root-frame (19,52,50,20), `snapshot_visibility`
+  local hidden/alpha values and unmodified descendants, `snapshot_tint`
+  inherited red and explicit blue, `snapshot_subclass` the recorder's
+  "<private>" class label, and `snapshot_clips` retains the protruding
+  child's structural frame. These are structural records, not clipping
+  pixel observations.
+- V60. `boundary_insert_high`: appends at index 10 to four children.
+  `boundary_insert_negative`: index -1 leaves both arrays unchanged and
+  the candidate's superview nil. `callbacks_insert_negative` also records
+  no callbacks. These calls return normally.
+- V61. `boundary_exchange_{count,high,negative}`: all return normally
+  with both arrays unchanged.
+- V62. `boundary_{above,below}_foreign`: normally return and append;
+  `boundary_above_self` normally returns with unchanged arrays.
+- V63. `boundary_{front,back}_foreign`: normally return with unchanged arrays.
+- V64. See "Ended the process" for cycle and self insertion. The goldens
+  `boundary_cycle_precondition` and `boundary_cycle_distinct_branch`
+  record the initial hierarchy and successful distinct-branch insertion.
+- V65. See "Ended the process" for NaN in frame, bounds and center.
+  `{frame,bounds,center}_before_nan`, `{frame,bounds,center}_finite_neighbor`
+  and `{frame,bounds,center}_finite_all_components` record the initial
+  values and valid assignments. The corresponding `{frame,bounds,center}_infinity`
+  probes return normally and preserve the infinite x component.
+  `transform_nan` and `transform_infinity` retain the nonfinite affine a
+  component in view and layer, and both frames become the infinite rectangle
+  sentinel. `alpha_nan` and `alpha_infinity` preserve the assigned values.
+- V66. `tint_pattern_boundary`: pattern-color assignment returned normally
+  and the getter was non-nil (assigned true), contrary to the exception
+  promised by [tint].
+
+## Not probed
+
+- V25: whether the old child's superview is nil after direct layer detachment
+  (the golden only tests identity against the former parent).
+- V29: descendant-of-window for an attached child has no separate record.
+- V45: callback logs for adding and removing a tinted subtree in a window,
+  and clearing tint or setting the same tint again in a window.
+- V50: whether the window's own window is nil; the golden only tests self identity.
+- V54: cross-tree rectangles and the reverse conversion direction were not recorded.
+- V59: snapshot_clips records the protruding geometry but omits the clipping flag.
+- V65: infinity in the other geometry components, negative infinity, and
+  nonfinite affine components other than a were not independently observed.
+- V66: the pattern-color probe records a non-nil getter without the resulting
+  color equality or descendant inheritance.
 
 ## Ended the process
 

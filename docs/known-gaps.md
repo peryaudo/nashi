@@ -952,3 +952,13 @@ Members with a documentation page that the area of the view as a hierarchy over 
 - 2026-12-18 (spec) `UIView`, every member its page (https://developer.apple.com/documentation/uikit/uiview) lists beyond the entries of this area: `init(coder:)`, `anchorPoint`, `transform3D`, `isOpaque`, `tintAdjustmentMode`, `mask`, corner configuration, event settings, hit testing, gesture recognizers, interactions, traits, margins and safe area, constraints, anchors, layout guides and layout passes, autoresizing and `contentMode`, layout direction, drawing and `contentScaleFactor`, focus, motion and hover effects, content size limits, state restoration, view snapshots, accessibility and large content, animation, and the nested types.
 - 2026-12-18 (spec) The conformances of `UIView` beyond the six of this area, among them `NSCoding`, `CALayerDelegate`, `UICoordinateSpace`, `UIAppearance`, `UITraitEnvironment`, `UIDynamicItem`, the focus protocols and `Sendable`.
 - 2026-12-18 (spec) `UIResponder` (https://developer.apple.com/documentation/uikit/uiresponder) and `UIWindow` (https://developer.apple.com/documentation/uikit/uiwindow) have class entries only: none of their own members and none of their conformances is transcribed. `rootViewController` and `makeKeyAndVisible()` are for `UIKit/AppLaunch`.
+
+- 2026-12-18 (baseline): `make conform FILTER=UIKit/UIView` reported
+  `public 0/217 PASS (217 FAIL)`, with zero TRAP. All 217 public probes
+  (every compile, value, callback, boundary and structural snapshot probe
+  of the area) fail on Linux because UIKit is absent
+  (`no such module 'UIKit'`). This includes the final finite-neighbor
+  and finite-all-components geometry probes and negative-index insertion
+  callback probe. They remain unskipped and are owed by
+  `UIKit/UIViewOnTarget`. See the [memo](spec/UIKit/UIView.md#oracle-answers)
+  for the oracle observations.
