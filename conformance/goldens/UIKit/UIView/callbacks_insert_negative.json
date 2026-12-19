@@ -1,0 +1,23 @@
+{
+  "probe": "UIKit/UIView/callbacks_insert_negative",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "superviewIsReceiver",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "superviewIsNil",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "95f3720546e55c742acd3bb983caf73cdd6ca872a5867cba7ce6727ac5758caf"
+}

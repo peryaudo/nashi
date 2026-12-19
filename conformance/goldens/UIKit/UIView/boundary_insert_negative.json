@@ -2,6 +2,16 @@
   "probe": "UIKit/UIView/boundary_insert_negative",
   "records": [
     {
+      "key": "superviewIsReceiver",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "superviewIsNil",
+      "kind": "value",
+      "value": true
+    },
+    {
       "key": "views",
       "kind": "value",
       "value": [1, 2, 3, 4]
@@ -14,5 +24,5 @@
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "ff19a617602517cf9b05799180b40847c186eb0e32f7ec90591fb555771f8b06"
+  "source_sha256": "b19ca39719bd3fdc473773b57fb57c22fb34c19d3b8317a27a580b7cc2182f5d"
 }
