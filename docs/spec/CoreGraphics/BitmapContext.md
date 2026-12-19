@@ -391,3 +391,18 @@ rounded rectangle and ellipse paths, even-odd nested rectangles, the CTM at path
 open triangular paths, and nested graphics state. It also covers one-dimension corner clamping,
 clipping to an empty rectangle after a restricted clip, and context ellipse winding. It uses
 different component values, shape inputs or sample positions from the corresponding public observations.
+
+## Rectangle implementation scope
+
+BitmapContextFills uses the U1–U17 rectangle observations and U19–U21
+for state and transformations. Clip and path operations await BitmapContextPaths.
+Rectangle pixels are sampled at their centers for now; the fractional edge coverage
+and quantization rules belong to EdgeCoverage.
+
+Additional unprobed inputs: `setAlpha`, both numeric fill setters, and `setFillColor(_:)`
+with NaN or infinite components (infinity is clamped and NaN is treated as zero in
+this implementation). For `create_gray_space`, record bits per pixel, bytes per row,
+and bytes after gray and RGB fills with partial alpha to establish the format and
+conversion. For creation, record whether caller memory with a zero stride, explicit
+stride padding, or alternative byte orders is accepted. The current implementation
+supports the recorded byte orders and checks stride and allocation arithmetic.

@@ -2,47 +2,150 @@
 
 // API declarations from docs/spec/CoreGraphics/BitmapContext.md.
 internal import NashiRuntime
+internal import CNashiPixman
+import Glibc
 
 public final class CGContext: Hashable {
+    private struct State {
+        var transform = CGAffineTransform.identity
+        var red: CGFloat = 0
+        var green: CGFloat = 0
+        var blue: CGFloat = 0
+        var colorAlpha: CGFloat = 1
+        var alpha: CGFloat = 1
+        var blend = CGBlendMode.normal
+    }
+
+    private var state = State()
+    private var stack: [State] = []
+    private let storage: UnsafeMutableRawPointer
+    private let ownsStorage: Bool
+    public let width: Int
+    public let height: Int
+    public let bitsPerComponent: Int
+    public let bitsPerPixel: Int
+    public let bytesPerRow: Int
+    public let colorSpace: CGColorSpace?
+    public let bitmapInfo: CGBitmapInfo
+    public let alphaInfo: CGImageAlphaInfo
+
     public init?(data: UnsafeMutableRawPointer?, width: Int, height: Int,
                  bitsPerComponent: Int, bytesPerRow: Int, space: CGColorSpace,
                  bitmapInfo: UInt32) {
-        nashiUnimplemented("CGContext.init(data:width:height:bitsPerComponent:bytesPerRow:space:bitmapInfo:)")
+        let alpha = CGImageAlphaInfo(rawValue: bitmapInfo & 31)!
+        let order = bitmapInfo & ~UInt32(31)
+        guard width > 0, height > 0, bitsPerComponent == 8,
+              order == 0 || order == CGBitmapInfo.byteOrder32Big.rawValue,
+              alpha == .premultipliedLast || alpha == .premultipliedFirst || alpha == .noneSkipLast,
+              space.model == .rgb || space.model == .monochrome else { return nil }
+        let pixelBytes = space.numberOfComponents + 1
+        let (minimum, overflow) = width.multipliedReportingOverflow(by: pixelBytes)
+        guard !overflow, minimum <= Int.max - 31 else { return nil }
+        let stride = bytesPerRow == 0 && data == nil ? (minimum + 31) & ~31 : bytesPerRow
+        guard stride >= minimum, stride % pixelBytes == 0 else { return nil }
+        let (size, sizeOverflow) = stride.multipliedReportingOverflow(by: height)
+        guard !sizeOverflow, let memory = data ?? calloc(1, size) else { return nil }
+        storage = memory
+        ownsStorage = data == nil
+        self.width = width
+        self.height = height
+        self.bitsPerComponent = bitsPerComponent
+        bitsPerPixel = pixelBytes * 8
+        self.bytesPerRow = stride
+        colorSpace = space
+        self.bitmapInfo = CGBitmapInfo(rawValue: bitmapInfo)
+        alphaInfo = alpha
     }
 
-    public static func == (lhs: CGContext, rhs: CGContext) -> Bool { nashiUnimplemented("CGContext.==") }
-    public func hash(into hasher: inout Hasher) { nashiUnimplemented("CGContext.hash(into:)") }
+    deinit { if ownsStorage { free(storage) } }
 
-    public var data: UnsafeMutableRawPointer? { nashiUnimplemented("CGContext.data") }
-    public var width: Int { nashiUnimplemented("CGContext.width") }
-    public var height: Int { nashiUnimplemented("CGContext.height") }
-    public var bitsPerComponent: Int { nashiUnimplemented("CGContext.bitsPerComponent") }
-    public var bitsPerPixel: Int { nashiUnimplemented("CGContext.bitsPerPixel") }
-    public var bytesPerRow: Int { nashiUnimplemented("CGContext.bytesPerRow") }
-    public var colorSpace: CGColorSpace? { nashiUnimplemented("CGContext.colorSpace") }
-    public var bitmapInfo: CGBitmapInfo { nashiUnimplemented("CGContext.bitmapInfo") }
-    public var alphaInfo: CGImageAlphaInfo { nashiUnimplemented("CGContext.alphaInfo") }
-    public var ctm: CGAffineTransform { nashiUnimplemented("CGContext.ctm") }
+    public static func == (lhs: CGContext, rhs: CGContext) -> Bool { lhs === rhs }
+    public func hash(into hasher: inout Hasher) { hasher.combine(ObjectIdentifier(self)) }
+
+    public var data: UnsafeMutableRawPointer? { storage }
+    public var ctm: CGAffineTransform { state.transform }
     public var boundingBoxOfClipPath: CGRect { nashiUnimplemented("CGContext.boundingBoxOfClipPath") }
     public var isPathEmpty: Bool { nashiUnimplemented("CGContext.isPathEmpty") }
 
-    public func setFillColor(_ color: CGColor) { nashiUnimplemented("CGContext.setFillColor(_:)") }
-    public func setFillColor(gray: CGFloat, alpha: CGFloat) { nashiUnimplemented("CGContext.setFillColor(gray:alpha:)") }
-    public func setFillColor(red: CGFloat, green: CGFloat, blue: CGFloat, alpha: CGFloat) {
-        nashiUnimplemented("CGContext.setFillColor(red:green:blue:alpha:)")
+    private static func clamp(_ value: CGFloat) -> CGFloat {
+        value.isNaN ? 0 : min(1, max(0, value))
     }
-    public func setAlpha(_ alpha: CGFloat) { nashiUnimplemented("CGContext.setAlpha(_:)") }
-    public func setBlendMode(_ mode: CGBlendMode) { nashiUnimplemented("CGContext.setBlendMode(_:)") }
-    public func fill(_ rect: CGRect) { nashiUnimplemented("CGContext.fill(_:)") }
-    public func fill(_ rects: [CGRect]) { nashiUnimplemented("CGContext.fill(_:)") }
-    public func clear(_ rect: CGRect) { nashiUnimplemented("CGContext.clear(_:)") }
+
+    public func setFillColor(_ color: CGColor) {
+        let components = color.components!
+        if color.colorSpace?.model == .monochrome {
+            setFillColor(gray: components[0], alpha: color.alpha)
+        } else {
+            setFillColor(red: components[0], green: components[1], blue: components[2], alpha: color.alpha)
+        }
+    }
+    public func setFillColor(gray: CGFloat, alpha: CGFloat) {
+        setFillColor(red: gray, green: gray, blue: gray, alpha: alpha)
+    }
+    public func setFillColor(red: CGFloat, green: CGFloat, blue: CGFloat, alpha: CGFloat) {
+        state.red = Self.clamp(red)
+        state.green = Self.clamp(green)
+        state.blue = Self.clamp(blue)
+        state.colorAlpha = Self.clamp(alpha)
+    }
+    public func setAlpha(_ alpha: CGFloat) { state.alpha = Self.clamp(alpha) }
+    public func setBlendMode(_ mode: CGBlendMode) { state.blend = mode }
+    public func fill(_ rect: CGRect) { fill([rect]) }
+    public func fill(_ rects: [CGRect]) { draw(rects, clear: false) }
+    public func clear(_ rect: CGRect) { draw([rect], clear: true) }
+
+    // Rectangle interiors are sampled in user space. Edge coverage is a later area.
+    private func draw(_ rects: [CGRect], clear: Bool) {
+        let determinant = ctm.a * ctm.d - ctm.b * ctm.c
+        guard determinant.isFinite, determinant != 0 else { return }
+        let inverse = ctm.inverted()
+        let rects = rects.filter { !$0.isEmpty }
+        guard !rects.isEmpty else { return }
+        guard bitsPerPixel == 32 else { nashiUnimplemented("CGContext drawing in monochrome") }
+        guard clear || state.blend == .normal || state.blend == .copy else {
+            nashiUnimplemented("CGContext blend mode")
+        }
+        guard let w = Int32(exactly: width), let h = Int32(exactly: height),
+              let stride = Int32(exactly: bytesPerRow) else {
+            nashiUnimplemented("CGContext raster dimensions")
+        }
+        let format = alphaInfo == .premultipliedFirst ? PIXMAN_b8g8r8a8 : PIXMAN_a8b8g8r8
+        guard let destination = pixman_image_create_bits(format, w, h,
+                    storage.assumingMemoryBound(to: UInt32.self), stride) else {
+            nashiUnimplemented("CGContext raster allocation")
+        }
+        defer { pixman_image_unref(destination) }
+        let alpha = clear ? 0 : state.colorAlpha * state.alpha
+        func channel(_ value: CGFloat) -> UInt16 { UInt16((value * alpha * 65535).rounded()) }
+        var color = pixman_color_t(red: channel(state.red), green: channel(state.green),
+                                  blue: channel(state.blue), alpha: channel(1))
+        guard let source = pixman_image_create_solid_fill(&color) else {
+            nashiUnimplemented("CGContext raster allocation")
+        }
+        defer { pixman_image_unref(source) }
+        let operation = clear || state.blend == .copy ? PIXMAN_OP_SRC : PIXMAN_OP_OVER
+        for row in 0..<height {
+            var start: Int?
+            for x in 0...width {
+                let point = CGPoint(x: CGFloat(x) + 0.5, y: CGFloat(height - row) - 0.5).applying(inverse)
+                let covered = x < width && rects.contains { $0.isInfinite || $0.contains(point) }
+                if covered {
+                    if start == nil { start = x }
+                } else if let first = start {
+                    pixman_image_composite32(operation, source, nil, destination,
+                                            0, 0, 0, 0, Int32(first), Int32(row), Int32(x - first), 1)
+                    start = nil
+                }
+            }
+        }
+    }
     public func fillEllipse(in rect: CGRect) { nashiUnimplemented("CGContext.fillEllipse(in:)") }
-    public func saveGState() { nashiUnimplemented("CGContext.saveGState()") }
-    public func restoreGState() { nashiUnimplemented("CGContext.restoreGState()") }
-    public func translateBy(x tx: CGFloat, y ty: CGFloat) { nashiUnimplemented("CGContext.translateBy(x:y:)") }
-    public func scaleBy(x sx: CGFloat, y sy: CGFloat) { nashiUnimplemented("CGContext.scaleBy(x:y:)") }
-    public func rotate(by angle: CGFloat) { nashiUnimplemented("CGContext.rotate(by:)") }
-    public func concatenate(_ transform: CGAffineTransform) { nashiUnimplemented("CGContext.concatenate(_:)") }
+    public func saveGState() { stack.append(state) }
+    public func restoreGState() { if let saved = stack.popLast() { state = saved } }
+    public func translateBy(x tx: CGFloat, y ty: CGFloat) { concatenate(CGAffineTransform(translationX: tx, y: ty)) }
+    public func scaleBy(x sx: CGFloat, y sy: CGFloat) { concatenate(CGAffineTransform(scaleX: sx, y: sy)) }
+    public func rotate(by angle: CGFloat) { concatenate(CGAffineTransform(rotationAngle: angle)) }
+    public func concatenate(_ transform: CGAffineTransform) { state.transform = transform.concatenating(state.transform) }
     public func clip(to rect: CGRect) { nashiUnimplemented("CGContext.clip(to:)") }
     public func clip(to rects: [CGRect]) { nashiUnimplemented("CGContext.clip(to:)") }
     public func clip(using rule: CGPathFillRule = .winding) { nashiUnimplemented("CGContext.clip(using:)") }

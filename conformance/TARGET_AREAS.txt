@@ -94,3 +94,4 @@ CoreGraphics/Geometry
 CoreGraphics/CGAffineTransform
 QuartzCore/CATransform3D
 UIKit/UIColor
+CoreGraphics/BitmapContext
