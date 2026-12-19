@@ -1,0 +1,19 @@
+{
+  "probe": "UIKit/UIBezierPath/fill_restores_context",
+  "records": [
+    {
+      "key": "pixels",
+      "kind": "sample",
+      "value": [
+        [0.2, 0.701961, 0.4, 1.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.2, 0.701961, 0.4, 1.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c3a2abc2f138619156e7ef049477e2b20cdc20fb93e9a0c551e24e082cf9010a"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "UIKit/UIBezierPath/stroke_width_negative",
+  "records": [
+    {
+      "key": "pixels",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.098039, 0.34902, 0.196078, 0.498039]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7ba5d59c594ef907bb4164d7025abd8117de54e18c88744557249392b4df04c7"
+}

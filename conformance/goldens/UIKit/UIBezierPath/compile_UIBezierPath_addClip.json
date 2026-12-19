@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIBezierPath/compile_UIBezierPath_addClip",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a20318e1ab6c43aaf772cdcdf597b38e0fc188f56557f2c78a31b5e9a3fcf2ed"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIBezierPath/contains_nested_even_odd",
+  "records": [
+    {
+      "key": "inside",
+      "kind": "value",
+      "value": [true, false, false]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "56ccd558ad06495fdf96736dff0d2f61d4c656ec0cfcc5298e71a8d720035100"
+}

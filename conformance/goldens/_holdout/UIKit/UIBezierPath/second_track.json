@@ -1,0 +1,19 @@
+{
+  "probe": "UIKit/UIBezierPath/second_track",
+  "records": [
+    {
+      "key": "pixels",
+      "kind": "sample",
+      "value": [
+        [0.2, 0.701961, 0.4, 1.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.2, 0.701961, 0.4, 1.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "afb51a9f44ebb1c15038a84304521b3b5f05caf8e4d7db1b70f6adf351ca9594"
+}

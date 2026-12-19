@@ -1,0 +1,19 @@
+{
+  "probe": "UIKit/UIBezierPath/stroke_transformed",
+  "records": [
+    {
+      "key": "pixels",
+      "kind": "sample",
+      "value": [
+        [0.2, 0.701961, 0.4, 1.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.2, 0.701961, 0.4, 1.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f8efa2745468e5cc9ae3c5c996e3395d6672704ed33a771d8b7f13c6acd62f05"
+}

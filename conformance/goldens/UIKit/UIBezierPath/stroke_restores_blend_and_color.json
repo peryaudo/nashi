@@ -1,0 +1,18 @@
+{
+  "probe": "UIKit/UIBezierPath/stroke_restores_blend_and_color",
+  "records": [
+    {
+      "key": "pixels",
+      "kind": "sample",
+      "value": [
+        [0.101961, 0.301961, 0.8, 1.0],
+        [0.364706, 0.301961, 0.537255, 1.0],
+        [0.137255, 0.45098, 0.647059, 1.0],
+        [0.101961, 0.301961, 0.8, 1.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "51990f08b1f05f7ea22ba622c7a9c236ef646640735cd4c06bc4f0255fa16369"
+}

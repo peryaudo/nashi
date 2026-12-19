@@ -1,0 +1,23 @@
+{
+  "probe": "UIKit/UIBezierPath/corner_values",
+  "records": [
+    {
+      "key": "rawValues",
+      "kind": "value",
+      "value": [1, 2, 4, 8, 18446744073709551615]
+    },
+    {
+      "key": "union",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "unknown",
+      "kind": "value",
+      "value": 256
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "341f6aa38078024784adb70b5e73fdfed2d3b1c99159134d43e5eae7d36cb8a4"
+}

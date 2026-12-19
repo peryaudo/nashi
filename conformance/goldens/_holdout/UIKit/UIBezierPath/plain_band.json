@@ -1,0 +1,18 @@
+{
+  "probe": "UIKit/UIBezierPath/plain_band",
+  "records": [
+    {
+      "key": "pixels",
+      "kind": "sample",
+      "value": [
+        [0.2, 0.701961, 0.4, 1.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "005eedcf02d60916dc9fa04611dd711ab6ce31a7c0827f81ccc4899d4fac0919"
+}

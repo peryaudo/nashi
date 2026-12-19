@@ -1,0 +1,21 @@
+{
+  "probe": "UIKit/UIBezierPath/stroke_cap_square",
+  "records": [
+    {
+      "key": "pixels",
+      "kind": "sample",
+      "value": [
+        [0.2, 0.701961, 0.4, 1.0],
+        [0.2, 0.701961, 0.4, 1.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.2, 0.701961, 0.4, 1.0],
+        [0.2, 0.701961, 0.4, 1.0],
+        [0.2, 0.701961, 0.4, 1.0],
+        [0.0, 0.0, 0.0, 0.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f66bf8a1bae6897ac6d6c8b0dcc0f79d3683eddc4e18d0812687a6189612c7fb"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIBezierPath/stroke_without_context",
+  "records": [
+    {
+      "key": "returned",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3a1002c0af6e21ef32a50d2cd7ab392c270c45cc8ddd4c00c1bd37506b1dddf4"
+}

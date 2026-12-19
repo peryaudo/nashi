@@ -1,0 +1,18 @@
+{
+  "probe": "UIKit/UIBezierPath/stroke_zero_close_round",
+  "records": [
+    {
+      "key": "pixels",
+      "kind": "sample",
+      "value": [
+        [0.2, 0.701961, 0.4, 1.0],
+        [0.2, 0.701961, 0.4, 1.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cb2b11822e932137843dade56cf32d5a3deb528b3a6a3dae9a0117ff75fada9d"
+}

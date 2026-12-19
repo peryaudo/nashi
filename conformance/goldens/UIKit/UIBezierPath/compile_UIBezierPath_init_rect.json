@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIBezierPath/compile_UIBezierPath_init_rect",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "14c1b5be97f3c3399d0b987742e33f68f479a28128190f7c207457ebde5bed55"
+}

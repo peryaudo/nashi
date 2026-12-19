@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIBezierPath/compile_UIBezierPath_miterLimit",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4dcbb374869a06cd975e7400811054b5e574da9d31964be740acb9398cc2ca80"
+}

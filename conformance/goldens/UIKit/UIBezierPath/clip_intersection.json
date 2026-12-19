@@ -1,0 +1,18 @@
+{
+  "probe": "UIKit/UIBezierPath/clip_intersection",
+  "records": [
+    {
+      "key": "pixels",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.0, 0.0, 0.0],
+        [0.8, 0.301961, 0.101961, 1.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "da7edd96a3935f78960be8a0ad69517cb21bd738c3df714a1cda33f8a745442a"
+}

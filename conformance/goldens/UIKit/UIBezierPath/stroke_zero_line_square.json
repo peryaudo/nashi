@@ -1,0 +1,18 @@
+{
+  "probe": "UIKit/UIBezierPath/stroke_zero_line_square",
+  "records": [
+    {
+      "key": "pixels",
+      "kind": "sample",
+      "value": [
+        [0.2, 0.701961, 0.4, 1.0],
+        [0.2, 0.701961, 0.4, 1.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e51109080d58efe722f34bf9db3c35b89cde8356f4c8b3b6a77f2c79144515d0"
+}

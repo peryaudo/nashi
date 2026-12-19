@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIBezierPath/contains_nested_winding",
+  "records": [
+    {
+      "key": "inside",
+      "kind": "value",
+      "value": [true, true, false]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5309d85d662ceba60662380b97bd68b62c5b584e76f496c0ede33de3a47a9eac"
+}

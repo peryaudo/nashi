@@ -1,0 +1,18 @@
+{
+  "probe": "UIKit/UIBezierPath/painted_mosaic",
+  "records": [
+    {
+      "key": "pixels",
+      "kind": "sample",
+      "value": [
+        [0.8, 0.301961, 0.101961, 1.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c43ed391f262671c89a9818b8f1dcfe1730124af3461ff02002040ddf6ac18c3"
+}

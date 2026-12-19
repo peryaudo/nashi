@@ -1,0 +1,38 @@
+{
+  "probe": "UIKit/UIBezierPath/cgpath_snapshot",
+  "records": [
+    {
+      "key": "before",
+      "kind": "value",
+      "value": [
+        [0.0, 10.0, 20.0],
+        [1.0, 40.0, 50.0]
+      ]
+    },
+    {
+      "key": "mutable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "oldAfter",
+      "kind": "value",
+      "value": [
+        [0.0, 10.0, 20.0],
+        [1.0, 40.0, 50.0]
+      ]
+    },
+    {
+      "key": "new",
+      "kind": "value",
+      "value": [
+        [0.0, 10.0, 20.0],
+        [1.0, 40.0, 50.0],
+        [1.0, 80.0, 20.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b93bbc4bcaaa7f9de0258f3733a821b4dc68d78637b99b9035dd67e61c377245"
+}

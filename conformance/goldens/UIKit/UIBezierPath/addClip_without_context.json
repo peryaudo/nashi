@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIBezierPath/addClip_without_context",
+  "records": [
+    {
+      "key": "returned",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7eff23388fe98f67fed9f8b96bc9412e350acf55a025995659d86214b906bb59"
+}

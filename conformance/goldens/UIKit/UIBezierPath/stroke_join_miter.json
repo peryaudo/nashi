@@ -1,0 +1,19 @@
+{
+  "probe": "UIKit/UIBezierPath/stroke_join_miter",
+  "records": [
+    {
+      "key": "pixels",
+      "kind": "sample",
+      "value": [
+        [0.2, 0.701961, 0.4, 1.0],
+        [0.2, 0.701961, 0.4, 1.0],
+        [0.2, 0.701961, 0.4, 1.0],
+        [0.2, 0.701961, 0.4, 1.0],
+        [0.0, 0.0, 0.0, 0.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "38c20855080c8d6f34d1de4892e1c13ee4f5f700c069b6a227c00b6715f7424e"
+}

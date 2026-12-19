@@ -1,0 +1,18 @@
+{
+  "probe": "UIKit/UIBezierPath/stroke_blend_copy_neg0_5_1",
+  "records": [
+    {
+      "key": "pixels",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.101961, 0.301961, 0.8, 1.0],
+        [0.101961, 0.301961, 0.8, 1.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "db1b82c1ee88b776cd4e85a05b86773c50e98ea36741fe368388fe15a0bb11d1"
+}

@@ -1,0 +1,19 @@
+{
+  "probe": "UIKit/UIBezierPath/beveled_arch",
+  "records": [
+    {
+      "key": "pixels",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.2, 0.701961, 0.4, 1.0],
+        [0.2, 0.701961, 0.4, 1.0],
+        [0.0, 0.0, 0.0, 0.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0cd917b8985724aa9b7fa611bca8b9f290ad890e7d284dafcae4e6d29f4f76be"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "UIKit/UIBezierPath/fill_blend_copy_neg0_5_0_5",
+  "records": [
+    {
+      "key": "pixels",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.101961, 0.301961, 0.8, 1.0],
+        [0.101961, 0.301961, 0.8, 1.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "48b74b0a8ac61b4cfb64f3603e5219f431b897c46a3cd49db66e66809fdf3d43"
+}

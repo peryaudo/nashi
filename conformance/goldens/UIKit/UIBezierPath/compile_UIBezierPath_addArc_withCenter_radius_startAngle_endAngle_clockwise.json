@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIBezierPath/compile_UIBezierPath_addArc_withCenter_radius_startAngle_endAngle_clockwise",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "351491f4022bd9ee250f955bbcc429bf6ab28fc8aa422facb83a7907bf961cc3"
+}

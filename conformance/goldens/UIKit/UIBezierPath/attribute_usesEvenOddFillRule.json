@@ -1,0 +1,18 @@
+{
+  "probe": "UIKit/UIBezierPath/attribute_usesEvenOddFillRule",
+  "records": [
+    {
+      "key": "value0",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "value1",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2b0c792fc90ba0828919e04710aa0cec5fb61b4319d55b047fd8b0cdc917e345"
+}

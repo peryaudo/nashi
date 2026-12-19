@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIBezierPath/compile_UIBezierPath_init_roundedRect_cornerRadius",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c680d1347270cd97bf298e94e954e82fbf04ba870e1edd3d8ad7237b90865875"
+}

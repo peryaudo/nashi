@@ -1,0 +1,23 @@
+{
+  "probe": "UIKit/UIBezierPath/attribute_lineJoinStyle",
+  "records": [
+    {
+      "key": "value0",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "value1",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "value2",
+      "kind": "value",
+      "value": 2
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7ddefffb5ed73a24504169ffd2f18c1116a89ef9c8557ea2ed674b095bd7ed2c"
+}

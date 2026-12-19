@@ -1,0 +1,19 @@
+{
+  "probe": "UIKit/UIBezierPath/stroke_dash_corner",
+  "records": [
+    {
+      "key": "pixels",
+      "kind": "sample",
+      "value": [
+        [0.2, 0.701961, 0.4, 1.0],
+        [0.2, 0.701961, 0.4, 1.0],
+        [0.2, 0.701961, 0.4, 1.0],
+        [0.2, 0.701961, 0.4, 1.0],
+        [0.0, 0.0, 0.0, 0.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cff640f9d3d8c0bff9a672b0df426be357f22a60fb7c377d3a40aaa6f78b61ca"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "UIKit/UIBezierPath/stroke_crossing",
+  "records": [
+    {
+      "key": "pixels",
+      "kind": "sample",
+      "value": [
+        [0.101961, 0.34902, 0.2, 0.501961],
+        [0.101961, 0.34902, 0.2, 0.501961],
+        [0.101961, 0.34902, 0.2, 0.501961],
+        [0.0, 0.0, 0.0, 0.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "daf379672aad264a34ecb17f9ff27abec4f5f978a409f8a4be080712fa880a77"
+}

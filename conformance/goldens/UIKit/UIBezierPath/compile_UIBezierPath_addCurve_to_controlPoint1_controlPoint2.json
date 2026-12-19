@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIBezierPath/compile_UIBezierPath_addCurve_to_controlPoint1_controlPoint2",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "60ad35c909d0d35016cdfedc6308bb4d9213bc7d85499005369f783b0e44542f"
+}

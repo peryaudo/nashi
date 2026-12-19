@@ -1,0 +1,18 @@
+{
+  "probe": "UIKit/UIBezierPath/crossed_ribbons",
+  "records": [
+    {
+      "key": "pixels",
+      "kind": "sample",
+      "value": [
+        [0.101961, 0.34902, 0.2, 0.501961],
+        [0.101961, 0.34902, 0.2, 0.501961],
+        [0.101961, 0.34902, 0.2, 0.501961],
+        [0.0, 0.0, 0.0, 0.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ec75987519fb6a87a213851ed3366beb664ac0a2bc1f7a434fcf7ebd8bd8fa20"
+}

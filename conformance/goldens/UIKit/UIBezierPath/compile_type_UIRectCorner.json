@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIBezierPath/compile_type_UIRectCorner",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d93190fdae12a0eab28088284d2a1f8e25fc1ed66bb5defb12def64ce285c7bc"
+}

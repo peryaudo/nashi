@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIBezierPath/contains_rect_edges",
+  "records": [
+    {
+      "key": "inside",
+      "kind": "value",
+      "value": [true, true, true, true, true, true, true, true]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "734c32a6c11c1fbf4337d1f1c854a6e71c2bd354aab8aa8c83c0f58599400d52"
+}

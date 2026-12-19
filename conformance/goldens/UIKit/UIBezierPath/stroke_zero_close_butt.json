@@ -1,0 +1,18 @@
+{
+  "probe": "UIKit/UIBezierPath/stroke_zero_close_butt",
+  "records": [
+    {
+      "key": "pixels",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "04f2d76e27db91d0bc4855e89dd42548f603accdcd0177791977b38c1e64d9e6"
+}

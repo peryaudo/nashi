@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIBezierPath/compile_UIRectCorner_bottomLeft",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b2649710ea32484fe2a7cb9253f62efe06df44b7cd6ca71d75b8e6031b9785ee"
+}

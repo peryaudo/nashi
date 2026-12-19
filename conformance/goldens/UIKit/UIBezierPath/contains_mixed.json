@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIBezierPath/contains_mixed",
+  "records": [
+    {
+      "key": "inside",
+      "kind": "value",
+      "value": [true, true, true, false]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5b12a441652edc8c56e93b1f5d3ff97a17021298788e6ed0391e645734835817"
+}

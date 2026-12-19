@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIBezierPath/contains_empty",
+  "records": [
+    {
+      "key": "inside",
+      "kind": "value",
+      "value": [false, false, false, false]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1e3ae4e9500fa778e04c7d8be0f37348e9e17a9814fee6c2226cae9cc8c8b9af"
+}

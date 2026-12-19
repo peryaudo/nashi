@@ -1,0 +1,18 @@
+{
+  "probe": "UIKit/UIBezierPath/fill_width",
+  "records": [
+    {
+      "key": "pixels",
+      "kind": "sample",
+      "value": [
+        [0.8, 0.301961, 0.101961, 1.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "52bb41c30ee5b803ec14cb7a207b3cf100789aa0feead8092b94f69e02a4aed0"
+}

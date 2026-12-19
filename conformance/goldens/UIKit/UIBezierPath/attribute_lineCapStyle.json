@@ -1,0 +1,23 @@
+{
+  "probe": "UIKit/UIBezierPath/attribute_lineCapStyle",
+  "records": [
+    {
+      "key": "value0",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "value1",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "value2",
+      "kind": "value",
+      "value": 2
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "07c70c6c2a4d546ac8289a953bff2b43cdad5e03c71a61753845b31840d6d3dc"
+}

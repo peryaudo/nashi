@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIBezierPath/contains_closed",
+  "records": [
+    {
+      "key": "inside",
+      "kind": "value",
+      "value": [true, true, false, false]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bb4fe842ce6c47fe0db320d0075c27b575a541e5074b5a878ef7ccfc3fa8db00"
+}

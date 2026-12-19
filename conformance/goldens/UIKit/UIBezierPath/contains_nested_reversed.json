@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIBezierPath/contains_nested_reversed",
+  "records": [
+    {
+      "key": "inside",
+      "kind": "value",
+      "value": [true, false, false]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "638fa389a68584772a5d08670cce109bf061aaf0a3e497c4edc26f5d8f4c0fbd"
+}

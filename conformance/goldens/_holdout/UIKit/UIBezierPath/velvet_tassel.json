@@ -1,0 +1,19 @@
+{
+  "probe": "UIKit/UIBezierPath/velvet_tassel",
+  "records": [
+    {
+      "key": "pixels",
+      "kind": "sample",
+      "value": [
+        [0.2, 0.701961, 0.4, 1.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.2, 0.701961, 0.4, 1.0],
+        [0.2, 0.701961, 0.4, 1.0],
+        [0.0, 0.0, 0.0, 0.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7fa299ac7ebf2711d13e95c5fc98c6af4c0af356d93a8a460cf5963ab42209ad"
+}

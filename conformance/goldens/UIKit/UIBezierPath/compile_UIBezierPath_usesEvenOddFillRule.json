@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIBezierPath/compile_UIBezierPath_usesEvenOddFillRule",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2af2214312009f7d7ffdcba9cdd4546593538bd2d4d92c11c74c602a9c8f05da"
+}

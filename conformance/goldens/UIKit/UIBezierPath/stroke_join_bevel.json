@@ -1,0 +1,19 @@
+{
+  "probe": "UIKit/UIBezierPath/stroke_join_bevel",
+  "records": [
+    {
+      "key": "pixels",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.2, 0.701961, 0.4, 1.0],
+        [0.2, 0.701961, 0.4, 1.0],
+        [0.0, 0.0, 0.0, 0.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "644d95fc4c37406b78a0ba60dea81186dc4a3ac49b513de4e620512289e73355"
+}

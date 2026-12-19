@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIBezierPath/fill_without_context",
+  "records": [
+    {
+      "key": "returned",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "66ec22a22ce81efd7944ba31cbe16631016db8aaa07a521f91bc9d927f15b17f"
+}

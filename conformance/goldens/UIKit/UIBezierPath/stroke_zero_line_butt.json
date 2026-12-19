@@ -1,0 +1,18 @@
+{
+  "probe": "UIKit/UIBezierPath/stroke_zero_line_butt",
+  "records": [
+    {
+      "key": "pixels",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "acb941beca7857483ab218d42d44e694b23692048cecd0716225b269efd371ab"
+}

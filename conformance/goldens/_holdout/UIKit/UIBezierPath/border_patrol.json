@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIBezierPath/border_patrol",
+  "records": [
+    {
+      "key": "inside",
+      "kind": "value",
+      "value": [true, true, true, true, true, true, true, true]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "48c112df21602651ac2921328ceb379fd1de5e99a3d3c20f1ddc78dcb75efe39"
+}

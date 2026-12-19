@@ -1,0 +1,18 @@
+{
+  "probe": "UIKit/UIBezierPath/stroke_overrides_dash",
+  "records": [
+    {
+      "key": "pixels",
+      "kind": "sample",
+      "value": [
+        [0.2, 0.701961, 0.4, 1.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.2, 0.701961, 0.4, 1.0],
+        [0.0, 0.0, 0.0, 0.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5cb9bf0e4692e86fb4c7724305daf62ffa4f1c7e412ea66892321923c3d89b2f"
+}

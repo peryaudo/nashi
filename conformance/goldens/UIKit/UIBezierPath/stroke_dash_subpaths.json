@@ -1,0 +1,19 @@
+{
+  "probe": "UIKit/UIBezierPath/stroke_dash_subpaths",
+  "records": [
+    {
+      "key": "pixels",
+      "kind": "sample",
+      "value": [
+        [0.2, 0.701961, 0.4, 1.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.2, 0.701961, 0.4, 1.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1241e71f89c1763301ad6f7e0eca26aecaed326ba46204e1a9e22055b6882259"
+}

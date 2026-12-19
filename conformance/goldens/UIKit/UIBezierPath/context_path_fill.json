@@ -1,0 +1,22 @@
+{
+  "probe": "UIKit/UIBezierPath/context_path_fill",
+  "records": [
+    {
+      "key": "pathEmpty",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "pixels",
+      "kind": "sample",
+      "value": [
+        [0.8, 0.301961, 0.101961, 1.0],
+        [0.8, 0.301961, 0.101961, 1.0],
+        [0.0, 0.0, 0.0, 0.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7bdc90649c7b7e818d6717022985b865af08c5b3b9e8ebeda743c65a85ec6531"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "UIKit/UIBezierPath/frosted_pane",
+  "records": [
+    {
+      "key": "pixels",
+      "kind": "sample",
+      "value": [
+        [0.4, 0.14902, 0.05098, 0.501961],
+        [0.4, 0.14902, 0.05098, 0.501961],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0032d1e9f9a2c957c46e7fad6ffb4513773d6ee8b65ffc619ab780f012200d34"
+}

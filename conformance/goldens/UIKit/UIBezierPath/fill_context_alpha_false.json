@@ -1,0 +1,18 @@
+{
+  "probe": "UIKit/UIBezierPath/fill_context_alpha_false",
+  "records": [
+    {
+      "key": "pixels",
+      "kind": "sample",
+      "value": [
+        [0.4, 0.14902, 0.05098, 0.501961],
+        [0.4, 0.14902, 0.05098, 0.501961],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "af8c75962caec92245471b856565db932026ae714a35f9ea0b509b6de4ace803"
+}

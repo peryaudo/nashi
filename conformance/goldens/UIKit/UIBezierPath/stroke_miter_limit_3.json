@@ -1,0 +1,18 @@
+{
+  "probe": "UIKit/UIBezierPath/stroke_miter_limit_3",
+  "records": [
+    {
+      "key": "pixels",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.2, 0.701961, 0.4, 1.0],
+        [0.0, 0.0, 0.0, 0.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0b01592265d3c69e8e7edcabf045fed656e6062897523ed3796e6f38ada30cd2"
+}

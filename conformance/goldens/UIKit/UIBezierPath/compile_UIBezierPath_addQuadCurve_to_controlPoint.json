@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIBezierPath/compile_UIBezierPath_addQuadCurve_to_controlPoint",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "67416e0ac3affd6071676bed2f27ae00caf198d8e91b4629f84b6cd0483187b1"
+}

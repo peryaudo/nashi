@@ -1,0 +1,18 @@
+{
+  "probe": "UIKit/UIBezierPath/equality_hash",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": [true, true, true]
+    },
+    {
+      "key": "sameHash",
+      "kind": "value",
+      "value": [false, false, true]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d8e58ae0671145d86c7ba2823736ce366aea46edf643733df8da07a841528a21"
+}

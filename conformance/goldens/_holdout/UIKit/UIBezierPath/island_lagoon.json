@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIBezierPath/island_lagoon",
+  "records": [
+    {
+      "key": "inside",
+      "kind": "value",
+      "value": [true, false, false]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b3bea5d7ac58c1067fcdff45cf12b4a541f0406abf21dd5c833cf92e4c0b87bb"
+}

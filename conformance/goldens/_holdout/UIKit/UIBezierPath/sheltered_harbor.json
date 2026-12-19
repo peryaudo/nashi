@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIBezierPath/sheltered_harbor",
+  "records": [
+    {
+      "key": "inside",
+      "kind": "value",
+      "value": [true, true, false, false]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bbf5133d18df41804a85de370074f9426e38577f8377012eec59a92e97ec01d8"
+}
