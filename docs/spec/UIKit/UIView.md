@@ -239,7 +239,9 @@ the callback and its argument, and, in each, `superview`, `window` and the names
   bringing to the front, sending to the back, exchanging. Whether any callback comes.
 - V35. `removeFromSuperview()` with no superview: no callback, or some.
 - V36. What the callbacks receive when the superview is released while it has a subview: whether
-  `willRemoveSubview(_:)` or the callbacks of the subview come.
+  `willRemoveSubview(_:)` or the callbacks of the subview come. For a released window with a retained
+  two-level subtree, record the order and arguments of the superview and window callbacks of each
+  level and the window properties after release.
 
 Appearance and the layer
 - V37. `alpha` set to 0.1 and 1.0/3.0, as bits, in the view and in the layer, whose `opacity` is a `Float`:
@@ -259,6 +261,8 @@ Appearance and the layer
 - V45. `tintColorDidChange()`: which views of a three-level tree receive it and in what order when the top
   color is set, with a middle view that has its own color; when the same color is set again; when nil
   is set; and when a view is added to, or removed from, a tinted superview. In a window and in none.
+  Include attachment of a wholly inherited subtree whose effective tint remains unchanged, directly
+  to a window, under an untinted parent already in a window, and under a detached untinted parent.
 - V46. `tintColorDidChange()` reached from a hidden view, from one with `alpha` 0, and the `tintColor` it reads
   inside the callback: the new one or the old one.
 
@@ -485,6 +489,9 @@ order inside each callback. The pseudonyms below are the probe's view labels.
 - V35. `callbacks_remove_detached`: empty event list.
 - V36. `callbacks_parent_release`: parent willRemove, child willSuper(nil)
   while parent is still visible, child didSuper with nil parent.
+  `callbacks_window_release` records the six callbacks on the retained child and grandchild
+  and the released window, the callback arguments and visible ancestry, and both window
+  properties and superview relationships after release. Its oracle answer is pending.
 
 ### Appearance
 
@@ -521,6 +528,13 @@ order inside each callback. The pseudonyms below are the probe's view labels.
   `tint_callbacks_window_remove`, `tint_callbacks_window_remove_inherited`,
   `tint_callbacks_window_same`: detaching either subtree or assigning the same red again produces no
   callbacks.
+  The `tint_inherited_equal_attachment_direct_window`,
+  `tint_inherited_equal_attachment_nested_window`, and
+  `tint_inherited_equal_attachment_detached` probes record the same-tint attachment of
+  an untinted root and untinted child, with no explicit tint assignment in any part of the tree.
+  They compare the standing effective colors before and after attachment and record each
+  callback in order, with the effective color read inside it. The oracle answers are pending;
+  the previously observed explicit-tint rule leaves the wholly inherited case open.
 - V46. `tint_callbacks_hidden`, `tint_callbacks_transparent`: all a,b,c still receive callbacks and
   read the new blue color during them.
 
@@ -703,6 +717,19 @@ arrays, retaining the same coordinates and comparison kind.
   on repeated layout, parent only after explicit invalidation or changes to
   either bounds origin or size, child only after child invalidation, and
   parent then child when both are dirty. A subsequent layout is clean.
+  Further public probes awaiting oracle observations distinguish:
+  - `layout_child_with_dirty_parent`: calling layoutIfNeeded on the child while only
+    its parent is dirty and while both are dirty, then calling it on the parent to
+    reveal any remaining invalidation.
+  - `layout_geometry_invalidation`: assigning equal bounds, changing frame origin
+    with equal size, and changing frame size, each on a clean parent.
+  - `layout_hierarchy_invalidation`: adding a clean subview, re-adding a subview
+    from the back and again at the front, inserting an existing subview at a
+    different index, bringing to front, sending to back, exchanging, and removing.
+    Each step records callbacks during the operation and the ensuing layout request,
+    the resulting subview order, and callbacks on a repeated layout request.
+  The holdout also samples layout calls on a child with a dirty parent and geometry
+  invalidation with changed initial and assigned coordinates.
 - `will_move_reparent` records both nested and outer move callbacks. The
   outer destination wins, while the intermediate destination's previously
   read subviews list retains the moved child despite its empty layer list.
