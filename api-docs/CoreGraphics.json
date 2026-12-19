@@ -2643,8 +2643,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/coregraphics/cgmutablepath",
       "area": "CoreGraphics/CGPath",
-      "compileProbe": "CoreGraphics/BitmapContext/compile_type_CGMutablePath",
-      "membersTranscribed": false
+      "compileProbe": "CoreGraphics/BitmapContext/compile_type_CGMutablePath"
     },
     {
       "name": "CGMutablePath:Equatable",
@@ -11447,6 +11446,593 @@
       "url": "https://developer.apple.com/documentation/coregraphics/kcgbitmapbyteorder32host",
       "area": "CoreGraphics/CGImage",
       "compileProbe": "CoreGraphics/CGImage/compile_kCGBitmapByteOrder32Host"
+    },
+    {
+      "name": "CGPath.copy()",
+      "kind": "method",
+      "declaration": "func copy() -> CGPath?",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.2",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgpath/copy()",
+      "area": "CoreGraphics/CGPath",
+      "compileProbe": "CoreGraphics/CGPath/compile_CGPath_copy"
+    },
+    {
+      "name": "CGPath.mutableCopy()",
+      "kind": "method",
+      "declaration": "func mutableCopy() -> CGMutablePath?",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.2",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgpath/mutablecopy()",
+      "area": "CoreGraphics/CGPath",
+      "compileProbe": "CoreGraphics/CGPath/compile_CGPath_mutableCopy"
+    },
+    {
+      "name": "CGPath.mutableCopy(using:)",
+      "kind": "method",
+      "declaration": "func mutableCopy(using transform: UnsafePointer<CGAffineTransform>?) -> CGMutablePath?",
+      "availability": {
+        "iOS": "5.0",
+        "iPadOS": "5.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.7",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgpath/mutablecopy(using:)",
+      "area": "CoreGraphics/CGPath",
+      "compileProbe": "CoreGraphics/CGPath/compile_CGPath_mutableCopy_using"
+    },
+    {
+      "name": "CGPath.isEmpty",
+      "kind": "property",
+      "declaration": "var isEmpty: Bool { get }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.2",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgpath/isempty",
+      "area": "CoreGraphics/CGPath",
+      "compileProbe": "CoreGraphics/CGPath/compile_CGPath_isEmpty"
+    },
+    {
+      "name": "CGPath.currentPoint",
+      "kind": "property",
+      "declaration": "var currentPoint: CGPoint { get }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.2",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgpath/currentpoint",
+      "area": "CoreGraphics/CGPath",
+      "compileProbe": "CoreGraphics/CGPath/compile_CGPath_currentPoint"
+    },
+    {
+      "name": "CGPath.boundingBox",
+      "kind": "property",
+      "declaration": "var boundingBox: CGRect { get }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.2",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgpath/boundingbox",
+      "area": "CoreGraphics/CGPath",
+      "compileProbe": "CoreGraphics/CGPath/compile_CGPath_boundingBox"
+    },
+    {
+      "name": "CGPath.boundingBoxOfPath",
+      "kind": "property",
+      "declaration": "var boundingBoxOfPath: CGRect { get }",
+      "availability": {
+        "iOS": "4.0",
+        "iPadOS": "4.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.6",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgpath/boundingboxofpath",
+      "area": "CoreGraphics/CGPath",
+      "compileProbe": "CoreGraphics/CGPath/compile_CGPath_boundingBoxOfPath"
+    },
+    {
+      "name": "CGPath.isRect(_:)",
+      "kind": "method",
+      "declaration": "func isRect(_ rect: UnsafeMutablePointer<CGRect>?) -> Bool",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.2",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgpath/isrect(_:)",
+      "area": "CoreGraphics/CGPath",
+      "compileProbe": "CoreGraphics/CGPath/compile_CGPath_isRect"
+    },
+    {
+      "name": "CGPath.contains(_:using:transform:)",
+      "kind": "method",
+      "declaration": "func contains(_ point: CGPoint, using rule: CGPathFillRule = .winding, transform: CGAffineTransform = .identity) -> Bool",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "7.0",
+        "macOS": "10.9",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgpath/contains(_:using:transform:)",
+      "area": "CoreGraphics/CGPath",
+      "compileProbe": "CoreGraphics/CGPath/compile_CGPath_contains_using_transform"
+    },
+    {
+      "name": "CGPath.apply(info:function:)",
+      "kind": "method",
+      "declaration": "func apply(info: UnsafeMutableRawPointer?, function: CGPathApplierFunction)",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.2",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgpath/apply(info:function:)",
+      "area": "CoreGraphics/CGPath",
+      "compileProbe": "CoreGraphics/CGPath/compile_CGPath_apply_info_function"
+    },
+    {
+      "name": "CGPath.applyWithBlock(_:)",
+      "kind": "method",
+      "declaration": "func applyWithBlock(_ block: (UnsafePointer<CGPathElement>) -> Void)",
+      "availability": {
+        "iOS": "11.0",
+        "iPadOS": "11.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.13",
+        "tvOS": "11.0",
+        "visionOS": "1.0",
+        "watchOS": "4.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgpath/applywithblock(_:)",
+      "area": "CoreGraphics/CGPath",
+      "compileProbe": "CoreGraphics/CGPath/compile_CGPath_applyWithBlock"
+    },
+    {
+      "name": "CGMutablePath.move(to:transform:)",
+      "kind": "method",
+      "declaration": "func move(to point: CGPoint, transform: CGAffineTransform = .identity)",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "7.0",
+        "macOS": "10.9",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgmutablepath/move(to:transform:)",
+      "area": "CoreGraphics/CGPath",
+      "compileProbe": "CoreGraphics/CGPath/compile_CGMutablePath_move_to_transform"
+    },
+    {
+      "name": "CGMutablePath.addLine(to:transform:)",
+      "kind": "method",
+      "declaration": "func addLine(to point: CGPoint, transform: CGAffineTransform = .identity)",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "7.0",
+        "macOS": "10.9",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgmutablepath/addline(to:transform:)",
+      "area": "CoreGraphics/CGPath",
+      "compileProbe": "CoreGraphics/CGPath/compile_CGMutablePath_addLine_to_transform"
+    },
+    {
+      "name": "CGMutablePath.addLines(between:transform:)",
+      "kind": "method",
+      "declaration": "func addLines(between points: [CGPoint], transform: CGAffineTransform = .identity)",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "7.0",
+        "macOS": "10.9",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgmutablepath/addlines(between:transform:)",
+      "area": "CoreGraphics/CGPath",
+      "compileProbe": "CoreGraphics/CGPath/compile_CGMutablePath_addLines_between_transform"
+    },
+    {
+      "name": "CGMutablePath.addRects(_:transform:)",
+      "kind": "method",
+      "declaration": "func addRects(_ rects: [CGRect], transform: CGAffineTransform = .identity)",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "7.0",
+        "macOS": "10.9",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgmutablepath/addrects(_:transform:)",
+      "area": "CoreGraphics/CGPath",
+      "compileProbe": "CoreGraphics/CGPath/compile_CGMutablePath_addRects_transform"
+    },
+    {
+      "name": "CGMutablePath.addCurve(to:control1:control2:transform:)",
+      "kind": "method",
+      "declaration": "func addCurve(to end: CGPoint, control1: CGPoint, control2: CGPoint, transform: CGAffineTransform = .identity)",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "7.0",
+        "macOS": "10.9",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgmutablepath/addcurve(to:control1:control2:transform:)",
+      "area": "CoreGraphics/CGPath",
+      "compileProbe": "CoreGraphics/CGPath/compile_CGMutablePath_addCurve_to_control1_control2_transform"
+    },
+    {
+      "name": "CGMutablePath.addQuadCurve(to:control:transform:)",
+      "kind": "method",
+      "declaration": "func addQuadCurve(to end: CGPoint, control: CGPoint, transform: CGAffineTransform = .identity)",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "7.0",
+        "macOS": "10.9",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgmutablepath/addquadcurve(to:control:transform:)",
+      "area": "CoreGraphics/CGPath",
+      "compileProbe": "CoreGraphics/CGPath/compile_CGMutablePath_addQuadCurve_to_control_transform"
+    },
+    {
+      "name": "CGMutablePath.addArc(center:radius:startAngle:endAngle:clockwise:transform:)",
+      "kind": "method",
+      "declaration": "func addArc(center: CGPoint, radius: CGFloat, startAngle: CGFloat, endAngle: CGFloat, clockwise: Bool, transform: CGAffineTransform = .identity)",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "7.0",
+        "macOS": "10.9",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgmutablepath/addarc(center:radius:startangle:endangle:clockwise:transform:)",
+      "area": "CoreGraphics/CGPath",
+      "compileProbe": "CoreGraphics/CGPath/compile_CGMutablePath_addArc_center_radius_startAngle_endAngle_clockwise_transform"
+    },
+    {
+      "name": "CGMutablePath.addArc(tangent1End:tangent2End:radius:transform:)",
+      "kind": "method",
+      "declaration": "func addArc(tangent1End: CGPoint, tangent2End: CGPoint, radius: CGFloat, transform: CGAffineTransform = .identity)",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "7.0",
+        "macOS": "10.9",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgmutablepath/addarc(tangent1end:tangent2end:radius:transform:)",
+      "area": "CoreGraphics/CGPath",
+      "compileProbe": "CoreGraphics/CGPath/compile_CGMutablePath_addArc_tangent1End_tangent2End_radius_transform"
+    },
+    {
+      "name": "CGMutablePath.addRelativeArc(center:radius:startAngle:delta:transform:)",
+      "kind": "method",
+      "declaration": "func addRelativeArc(center: CGPoint, radius: CGFloat, startAngle: CGFloat, delta: CGFloat, transform: CGAffineTransform = .identity)",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "7.0",
+        "macOS": "10.9",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgmutablepath/addrelativearc(center:radius:startangle:delta:transform:)",
+      "area": "CoreGraphics/CGPath",
+      "compileProbe": "CoreGraphics/CGPath/compile_CGMutablePath_addRelativeArc_center_radius_startAngle_delta_transform"
+    },
+    {
+      "name": "CGMutablePath.addPath(_:transform:)",
+      "kind": "method",
+      "declaration": "func addPath(_ path: CGPath, transform: CGAffineTransform = .identity)",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "7.0",
+        "macOS": "10.9",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgmutablepath/addpath(_:transform:)",
+      "area": "CoreGraphics/CGPath",
+      "compileProbe": "CoreGraphics/CGPath/compile_CGMutablePath_addPath_transform"
+    },
+    {
+      "name": "CGMutablePath.closeSubpath()",
+      "kind": "method",
+      "declaration": "func closeSubpath()",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.2",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgmutablepath/closesubpath()",
+      "area": "CoreGraphics/CGPath",
+      "compileProbe": "CoreGraphics/CGPath/compile_CGMutablePath_closeSubpath"
+    },
+    {
+      "name": "CGPathApplierFunction",
+      "kind": "typealias",
+      "declaration": "typealias CGPathApplierFunction = (UnsafeMutableRawPointer?, UnsafePointer<CGPathElement>) -> Void",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgpathapplierfunction",
+      "area": "CoreGraphics/CGPath",
+      "compileProbe": "CoreGraphics/CGPath/compile_typealias_CGPathApplierFunction"
+    },
+    {
+      "name": "CGPathApplyBlock",
+      "kind": "typealias",
+      "declaration": "typealias CGPathApplyBlock = (UnsafePointer<CGPathElement>) -> Void",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgpathapplyblock",
+      "area": "CoreGraphics/CGPath",
+      "compileProbe": "CoreGraphics/CGPath/compile_typealias_CGPathApplyBlock"
+    },
+    {
+      "name": "CGPathElement",
+      "kind": "struct",
+      "declaration": "struct CGPathElement",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgpathelement",
+      "area": "CoreGraphics/CGPath",
+      "compileProbe": "CoreGraphics/CGPath/compile_type_CGPathElement"
+    },
+    {
+      "name": "CGPathElement:BitwiseCopyable",
+      "kind": "conformance",
+      "declaration": "extension CGPathElement : BitwiseCopyable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgpathelement",
+      "area": "CoreGraphics/CGPath",
+      "compileProbe": "CoreGraphics/CGPath/compile_CGPathElement_conforms_BitwiseCopyable"
+    },
+    {
+      "name": "CGPathElement.init(type:points:)",
+      "kind": "init",
+      "declaration": "init(type: CGPathElementType, points: UnsafeMutablePointer<CGPoint>)",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgpathelement/init(type:points:)",
+      "area": "CoreGraphics/CGPath",
+      "compileProbe": "CoreGraphics/CGPath/compile_CGPathElement_init_type_points"
+    },
+    {
+      "name": "CGPathElement.type",
+      "kind": "property",
+      "declaration": "var type: CGPathElementType",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgpathelement/type",
+      "area": "CoreGraphics/CGPath",
+      "compileProbe": "CoreGraphics/CGPath/compile_CGPathElement_type"
+    },
+    {
+      "name": "CGPathElement.points",
+      "kind": "property",
+      "declaration": "var points: UnsafeMutablePointer<CGPoint>",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgpathelement/points",
+      "area": "CoreGraphics/CGPath",
+      "compileProbe": "CoreGraphics/CGPath/compile_CGPathElement_points"
+    },
+    {
+      "name": "CGPathElementType",
+      "kind": "enum",
+      "declaration": "enum CGPathElementType",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgpathelementtype",
+      "area": "CoreGraphics/CGPath",
+      "compileProbe": "CoreGraphics/CGPath/compile_type_CGPathElementType"
+    },
+    {
+      "name": "CGPathElementType:BitwiseCopyable",
+      "kind": "conformance",
+      "declaration": "extension CGPathElementType : BitwiseCopyable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgpathelementtype",
+      "area": "CoreGraphics/CGPath",
+      "compileProbe": "CoreGraphics/CGPath/compile_CGPathElementType_conforms_BitwiseCopyable"
+    },
+    {
+      "name": "CGPathElementType:Equatable",
+      "kind": "conformance",
+      "declaration": "extension CGPathElementType : Equatable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgpathelementtype",
+      "area": "CoreGraphics/CGPath",
+      "compileProbe": "CoreGraphics/CGPath/compile_CGPathElementType_conforms_Equatable"
+    },
+    {
+      "name": "CGPathElementType:Hashable",
+      "kind": "conformance",
+      "declaration": "extension CGPathElementType : Hashable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgpathelementtype",
+      "area": "CoreGraphics/CGPath",
+      "compileProbe": "CoreGraphics/CGPath/compile_CGPathElementType_conforms_Hashable"
+    },
+    {
+      "name": "CGPathElementType:RawRepresentable",
+      "kind": "conformance",
+      "declaration": "extension CGPathElementType : RawRepresentable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgpathelementtype",
+      "area": "CoreGraphics/CGPath",
+      "compileProbe": "CoreGraphics/CGPath/compile_CGPathElementType_conforms_RawRepresentable"
+    },
+    {
+      "name": "CGPathElementType:Sendable",
+      "kind": "conformance",
+      "declaration": "extension CGPathElementType : Sendable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgpathelementtype",
+      "area": "CoreGraphics/CGPath",
+      "compileProbe": "CoreGraphics/CGPath/compile_CGPathElementType_conforms_Sendable"
+    },
+    {
+      "name": "CGPathElementType.moveToPoint",
+      "kind": "case",
+      "declaration": "case moveToPoint",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgpathelementtype/movetopoint",
+      "area": "CoreGraphics/CGPath",
+      "compileProbe": "CoreGraphics/CGPath/compile_CGPathElementType_moveToPoint"
+    },
+    {
+      "name": "CGPathElementType.addLineToPoint",
+      "kind": "case",
+      "declaration": "case addLineToPoint",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgpathelementtype/addlinetopoint",
+      "area": "CoreGraphics/CGPath",
+      "compileProbe": "CoreGraphics/CGPath/compile_CGPathElementType_addLineToPoint"
+    },
+    {
+      "name": "CGPathElementType.addQuadCurveToPoint",
+      "kind": "case",
+      "declaration": "case addQuadCurveToPoint",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgpathelementtype/addquadcurvetopoint",
+      "area": "CoreGraphics/CGPath",
+      "compileProbe": "CoreGraphics/CGPath/compile_CGPathElementType_addQuadCurveToPoint"
+    },
+    {
+      "name": "CGPathElementType.addCurveToPoint",
+      "kind": "case",
+      "declaration": "case addCurveToPoint",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgpathelementtype/addcurvetopoint",
+      "area": "CoreGraphics/CGPath",
+      "compileProbe": "CoreGraphics/CGPath/compile_CGPathElementType_addCurveToPoint"
+    },
+    {
+      "name": "CGPathElementType.closeSubpath",
+      "kind": "case",
+      "declaration": "case closeSubpath",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgpathelementtype/closesubpath",
+      "area": "CoreGraphics/CGPath",
+      "compileProbe": "CoreGraphics/CGPath/compile_CGPathElementType_closeSubpath"
+    },
+    {
+      "name": "CGPathElementType.init(rawValue:)",
+      "kind": "init",
+      "declaration": "init?(rawValue: Int32)",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgpathelementtype/init(rawvalue:)",
+      "area": "CoreGraphics/CGPath",
+      "compileProbe": "CoreGraphics/CGPath/compile_CGPathElementType_init_rawValue"
+    },
+    {
+      "name": "CGPathElementType.rawValue",
+      "kind": "property",
+      "declaration": "var rawValue: Int32 { get }",
+      "requirementOf": "RawRepresentable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/rawrepresentable/rawvalue-swift.property",
+      "area": "CoreGraphics/CGPath",
+      "compileProbe": "CoreGraphics/CGPath/compile_CGPathElementType_rawValue"
     }
   ]
 }
