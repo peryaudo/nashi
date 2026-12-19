@@ -1,0 +1,18 @@
+{
+  "probe": "CoreGraphics/CGAffineTransform/concatenation_translation_cancellation_first",
+  "records": [
+    {
+      "key": "components",
+      "kind": "value",
+      "value": [2.0000000000000004e+16, 4e+16, 4.000000000000001e+16, 8e+16, 0.0, 0.0]
+    },
+    {
+      "key": "bits",
+      "kind": "value",
+      "value": ["4351c37937e08001", "4361c37937e08000", "4361c37937e08001", "4371c37937e08000", "0", "0"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5836c2721e70d989e53f05ea9eca80352a833c4f2a0e34f3dac968c9e0646298"
+}

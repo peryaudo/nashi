@@ -1,0 +1,18 @@
+{
+  "probe": "CoreGraphics/CGAffineTransform/rotated_general_rounding",
+  "records": [
+    {
+      "key": "components",
+      "kind": "value",
+      "value": [2.404576, 0.189296, -2.349045, 6.485689, 7.0, -11.0]
+    },
+    {
+      "key": "bits",
+      "kind": "value",
+      "value": ["40033c926c1b66a4", "3fc83addd5771bb9", "c002cad83a9990b2", "4019f1588f2481a5", "401c000000000000", "c026000000000000"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1b5b32d1c684fa5d7dcf459103dcc68280606f4fe3fd6055dcad6bf8104441d6"
+}

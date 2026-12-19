@@ -1,0 +1,18 @@
+{
+  "probe": "CoreGraphics/CGAffineTransform/point_translation_cancellation_second",
+  "records": [
+    {
+      "key": "values",
+      "kind": "value",
+      "value": [0.0, 0.0]
+    },
+    {
+      "key": "bits",
+      "kind": "value",
+      "value": ["0", "0"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b1c91dc5853b2cc718ae5e3e6620a515a278407185980f2f0d345655c3a2cf37"
+}

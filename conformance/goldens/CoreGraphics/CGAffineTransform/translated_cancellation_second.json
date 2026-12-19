@@ -1,0 +1,18 @@
+{
+  "probe": "CoreGraphics/CGAffineTransform/translated_cancellation_second",
+  "records": [
+    {
+      "key": "components",
+      "kind": "value",
+      "value": [1.0, -1.0, 1.0, 2.0, 0.0, 0.0]
+    },
+    {
+      "key": "bits",
+      "kind": "value",
+      "value": ["3ff0000000000000", "bff0000000000000", "3ff0000000000000", "4000000000000000", "0", "0"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d0f0eede8ab5b61b7c46496f75e3b6a76aa51e3ef9481ae6707ab25d55890822"
+}
