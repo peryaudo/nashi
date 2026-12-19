@@ -5,8 +5,7 @@
   "fixtures": [
     {"method": "GET", "url": "https://restcountries.com/v2/all?fields=name,translations,population,flag,alpha3Code", "file": "fixtures/countries.json", "contentType": "application/json"},
     {"method": "GET", "url": "https://restcountries.com/v2/name/Canada", "file": "fixtures/canada.json", "contentType": "application/json"},
-    {"method": "GET", "url": "https://flagcdn.com/w640/ca.jpg", "file": "fixtures/red.png", "contentType": "image/png"},
-    {"method": "GET", "url": "https://flagcdn.com/w640/jp.jpg", "file": "fixtures/blue.png", "contentType": "image/png"}
+    {"method": "GET", "url": "https://flagcdn.com/w640/ca.jpg", "file": "fixtures/red.png", "contentType": "image/png"}
   ],
   "steps": [
     {"id": "launch", "action": "launch", "wait": {"type": "staticText", "label": "Canada"}},

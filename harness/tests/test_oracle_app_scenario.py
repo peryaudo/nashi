@@ -2,15 +2,18 @@
 # SPDX-License-Identifier: Apache-2.0
 """Scenario format and live contract (oracle/README.md)."""
 import json
+import plistlib
 from pathlib import Path
 import subprocess
 import sys
 import tempfile
 import unittest
+from unittest.mock import patch
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "oracle/OracleHost"))
 import app_scenario
+import app_tree
 
 
 class ScenarioTests(unittest.TestCase):
@@ -18,7 +21,7 @@ class ScenarioTests(unittest.TestCase):
         doc, _ = app_scenario.manifest(ROOT / "apps/clean-architecture-swiftui")
         self.assertEqual([step["id"] for step in doc["steps"]],
                          ["launch", "search", "country", "flag", "close", "back"])
-        self.assertEqual(len(doc["fixtures"]), 4)
+        self.assertEqual(len(doc["fixtures"]), 3)
 
     def test_invalid_inputs(self):
         base = {"version": 1, "project": "Example.xcodeproj", "target": "Example",
@@ -47,6 +50,80 @@ class ScenarioTests(unittest.TestCase):
             fixture.mkdir()
             with self.assertRaises(ValueError):
                 app_scenario.manifest(directory)
+
+
+    def test_build_uses_probe_kit_deployment_and_work_directory_caches(self):
+        pin = {"runtime": {"version": "26.2"}, "locale": "en_US", "timezone": "UTC"}
+        project = {
+            "rootObject": "project",
+            "objects": {
+                "project": {"targets": ["app"], "mainGroup": "group", "productRefGroup": "products"},
+                "group": {"children": []},
+                "products": {"children": []},
+                "app": {"name": "Example", "productType": "com.apple.product-type.application",
+                        "buildPhases": ["sources", "resources"], "productReference": "product",
+                        "buildConfigurationList": "configs"},
+                "configs": {"buildConfigurations": ["debug", "release"]},
+                "debug": {"buildSettings": {"IPHONEOS_DEPLOYMENT_TARGET": "18.0"}},
+                "release": {"buildSettings": {"IPHONEOS_DEPLOYMENT_TARGET": "18.0"}},
+                "sources": {"isa": "PBXSourcesBuildPhase", "files": []},
+                "resources": {"isa": "PBXResourcesBuildPhase", "files": []},
+                "product": {"path": "Example.app"},
+            },
+        }
+        scenario = {"version": 1, "project": "Example.xcodeproj", "target": "Example",
+                    "steps": [{"id": "launch", "action": "launch", "wait": {"type": "button"}}],
+                    "fixtures": [{"method": "GET", "url": "https://example.invalid",
+                                  "file": "fixtures/a.json", "contentType": "application/json"}]}
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            work = root / "work"
+            app = root / "apps/example"
+            project_file = app / "src/Example.xcodeproj/project.pbxproj"
+            project_file.parent.mkdir(parents=True)
+            original = plistlib.dumps(project)
+            project_file.write_bytes(original)
+            (app / "fixtures").mkdir()
+            (app / "fixtures/a.json").write_text("{}")
+            (app / "scenario.json").write_text(json.dumps(scenario))
+            commands = []
+
+            def command(argv, **kwargs):
+                commands.append(argv)
+                if argv[0] == "plutil":
+                    return original.decode()
+                self.assertEqual(argv[0], "xcodebuild")
+                copied = work / "src/Example.xcodeproj/project.pbxproj"
+                objects = plistlib.loads(copied.read_bytes())["objects"]
+                test_target = next(obj for obj in objects.values()
+                                   if obj.get("name") == "NashiScenario"
+                                   and obj.get("isa") == "PBXNativeTarget")
+                test_config = objects[test_target["buildConfigurationList"]]["buildConfigurations"][0]
+                for key in ("debug", "release", test_config):
+                    self.assertEqual(objects[key]["buildSettings"]["IPHONEOS_DEPLOYMENT_TARGET"],
+                                     pin["runtime"]["version"])
+                for option, path in (("-packageCachePath", work / "package-cache"),
+                                     ("-clonedSourcePackagesDirPath", work / "source-packages")):
+                    self.assertEqual(argv[argv.index(option) + 1], path)
+                exchange = work / "exchange"
+                (exchange / "served-0").touch()
+                (exchange / "tree-0.json").write_text(json.dumps({
+                    "schema": app_scenario.run.RESULT_SCHEMA, "probe": "App/Scenario/Step",
+                    "screenshots": [], "records": [{"kind": "snapshot", "key": "tree", "value": {}}]}))
+                return ""
+
+            with patch.object(app_scenario, "command", side_effect=command), \
+                    patch.object(app_scenario.run, "public_class_names", return_value={"UIWindow"}), \
+                    patch.object(app_scenario.run, "swift_sources", return_value=["ProbeKit.swift"]), \
+                    patch.object(app_scenario.run, "swiftc", return_value=(0, "")) as swiftc, \
+                    patch.object(app_scenario.run, "prepare_simulator", return_value="device"), \
+                    patch.object(app_tree, "BUNDLE_ID"), \
+                    patch.object(app_tree, "uninstall_if_present"):
+                steps, _ = app_scenario.execute(root, work, "example", pin)
+            self.assertEqual(steps, [{"id": "launch", "tree": {}}])
+            self.assertEqual([argv[0] for argv in commands], ["plutil", "xcodebuild"])
+            self.assertEqual(swiftc.call_args.args[0], pin)
+            self.assertEqual(project_file.read_bytes(), original)
 
 
 def live():

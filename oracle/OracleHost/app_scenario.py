@@ -104,6 +104,7 @@ def project_for(project, target_name, instrumentation, kit, exchange, pin):
     for key in objects[app["buildConfigurationList"]]["buildConfigurations"]:
         settings = objects[key]["buildSettings"]
         settings.update(PRODUCT_BUNDLE_IDENTIFIER="dev.nashi.OracleScenario", CODE_SIGNING_ALLOWED="NO",
+                        IPHONEOS_DEPLOYMENT_TARGET=pin["runtime"]["version"],
                         SWIFT_INCLUDE_PATHS=["$(inherited)", str(kit)],
                         OTHER_LDFLAGS=["$(inherited)", "-force_load", str(kit / "libProbeKit.a")])
     product = add("PBXFileReference", explicitFileType="wrapper.cfbundle", path="NashiScenario.xctest",
@@ -116,7 +117,8 @@ def project_for(project, target_name, instrumentation, kit, exchange, pin):
     config = add("XCBuildConfiguration", name="Debug", buildSettings={
         "PRODUCT_NAME": "$(TARGET_NAME)", "PRODUCT_BUNDLE_IDENTIFIER": "dev.nashi.OracleScenarioTests",
         "GENERATE_INFOPLIST_FILE": "YES", "SWIFT_VERSION": "5.0", "TEST_TARGET_NAME": target_name,
-        "CODE_SIGNING_ALLOWED": "NO", "SDKROOT": "iphonesimulator"})
+        "CODE_SIGNING_ALLOWED": "NO", "SDKROOT": "iphonesimulator",
+        "IPHONEOS_DEPLOYMENT_TARGET": pin["runtime"]["version"]})
     configs = add("XCConfigurationList", buildConfigurations=[config], defaultConfigurationName="Debug",
                   defaultConfigurationIsVisible=0)
     proxy = add("PBXContainerItemProxy", containerPortal=root_id, proxyType=1, remoteGlobalIDString=app_id,
@@ -180,6 +182,8 @@ def execute(root, work, app_name, pin):
     try:
         command(["xcodebuild", "-project", project, "-scheme", "NashiScenario", "-destination",
                  "platform=iOS Simulator,id=" + udid, "-derivedDataPath", work / "derived",
+                 "-packageCachePath", work / "package-cache",
+                 "-clonedSourcePackagesDirPath", work / "source-packages",
                  "-parallel-testing-enabled", "NO", "test"], timeout=1500)
         for index, fixture in enumerate(doc["fixtures"]):
             run.read_regular(str(exchange / ("served-%d" % index)), "served fixture " + fixture["url"])
