@@ -50,7 +50,9 @@ The 53 entries of `api-docs/CoreGraphics.json` with `"area": "CoreGraphics/Color
 keep their entries in `CoreGraphics/CGColor`. Probes of this area use them on the new spaces, and
 use those spaces as inputs of the new members.
 
-Outside the area, listed in `docs/known-gaps/CoreGraphics/ColorSpaces.md`: calibrated, Lab, pattern,
+`init(patternBaseSpace:)` belongs to `CoreGraphics/Patterns` ([Patterns.md](Patterns.md)).
+
+Outside the area, listed in `docs/known-gaps/CoreGraphics/ColorSpaces.md`: calibrated, Lab,
 property-list, platform-reference and data-provider initializers, `copyPropertyList()`, `typeID`, and the
 `Codable` and CoreVideo conformances. Conversion of colors between the new spaces is not part of the
 item's goal either; the few conversions asked for below only identify a space or a table entry.

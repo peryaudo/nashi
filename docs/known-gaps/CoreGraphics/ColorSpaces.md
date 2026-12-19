@@ -121,7 +121,7 @@ area does not cover them (`docs/spec/CoreGraphics/ColorSpaces.md`, "Scope"):
 
 - `init(calibratedGrayWhitePoint:blackPoint:gamma:)`,
   `init(calibratedRGBWhitePoint:blackPoint:gamma:matrix:)`, `init(labWhitePoint:blackPoint:range:)`,
-  `init(patternBaseSpace:)`, `init(propertyListPlist:)`, `copyPropertyList()` and `typeID`.
+  `init(propertyListPlist:)`, `copyPropertyList()` and `typeID`.
 - `init(iccBasedNComponents:range:profile:alternate:)`, which takes its profile from a `CGDataProvider`.
 - `init(platformColorSpaceRef:)`, deprecated since iOS 15.0 and no longer supported by its page.
 - The conformances `Encodable`, `Decodable` and `CVAttachmentValueRepresentable` (CoreVideo).
