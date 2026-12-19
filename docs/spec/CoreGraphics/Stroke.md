@@ -4,7 +4,7 @@
 Spec memo for stroking in a bitmap `CGContext` (PROMPT.md §7.6 step 2, a baseline area: nothing
 under `Sources/`). Documentation statements are own-words summaries of the cited pages.
 
-State of this memo (2026-12-18): the public oracle goldens record the answers below.
+State of this memo (2026-12-18): the public oracle goldens record U1–U41 below. U42 awaits an oracle answer.
 Facts cited as `CoreGraphics/BitmapContext` U*n* are oracle answers recorded in
 [that memo](BitmapContext.md) with their goldens.
 
@@ -333,6 +333,18 @@ Drawing modes and enumerations
   (`u41_values_cglinecap`, `u41_values_cglinejoin`,
   `u41_values_cgpathdrawingmode`).
 
+- U42 (awaiting oracle). Do both direct rectangle stroke overloads honor the join and
+  miter limit at all four corners, including the lower-right starting corner (U31)?
+  Each overload has four probes with a 40-point stroke: miter at limit 10, round,
+  bevel, and miter at limit 1. The explicit-width overload has state width 8. For
+  each corner, in lower-left, lower-right, upper-right and upper-left coordinates,
+  a separate record gives outward diagonal samples at offsets (17,17), (12,12),
+  (7,7) and (24,24). By D6 the first distinguishes miter from round and bevel,
+  the second distinguishes round from bevel, the third lies inside all three
+  joins, and the fourth is outside all three. D7 predicts that the low limit
+  gives the bevel samples. The `u42_rect_state_*` and `u42_rect_explicit_*`
+  probes test these predictions independently at each corner.
+
 ## Not probed
 
 The inputs named below would settle the remaining questions.
@@ -347,7 +359,7 @@ The inputs named below would settle the remaining questions.
 ## Probe coverage
 
 The compile probes match every `compileProbe` entry in `api-docs/CoreGraphics.json`.
-Public behavior probes use the `uNN_` prefix corresponding to U1–U41 above:
+Public behavior probes use the `uNN_` prefix corresponding to U1–U42 above:
 
 | Items | Public observations |
 |---|---|
@@ -358,5 +370,6 @@ Public behavior probes use the `uNN_` prefix corresponding to U1–U41 above:
 | U23–U31 | Pattern repetition, phases, zero and negative lengths, caps at dash ends, restart across subpaths, corners and seams, and pattern origins on direct and built outlines, sampling both sides of each side midpoint as well as near corners. |
 | U32–U38 | Late CTM changes, nonuniform scaling, miter under scaling, rotation, mirroring, singular CTM and rect/path clips with butt, round and square caps and sampled gaps. |
 | U39–U41 | Open fill-and-stroke, nested outlines in all five modes with separate fill/stroke references, and the enum raw values, round trips and unnamed input checks. |
+| U42 | Four corners of direct rectangles with both stroke overloads, three joins and a low miter limit. |
 
 The holdout set samples cap and join extents, dash phases, direct rectangular and elliptical outlines, and nested outlines in the drawing modes with other inputs. Its individual files are under `conformance/holdout/`.
