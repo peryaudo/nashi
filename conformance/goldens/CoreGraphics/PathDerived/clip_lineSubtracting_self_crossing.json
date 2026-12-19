@@ -1,0 +1,82 @@
+{
+  "probe": "CoreGraphics/PathDerived/clip_lineSubtracting_self_crossing",
+  "records": [
+    {
+      "key": "path",
+      "kind": "value",
+      "value": {
+        "box": [-50.0, -50.0, 200.0, 200.0],
+        "controlBox": [-50.0, -50.0, 200.0, 200.0],
+        "counts": [3, 5, 0, 0, 0],
+        "elements": [
+          {
+            "points": [
+              [-50.0, -50.0]
+            ],
+            "type": 0
+          },
+          {
+            "points": [
+              [0.0, 0.0]
+            ],
+            "type": 1
+          },
+          {
+            "points": [
+              [30.0, 30.0]
+            ],
+            "type": 0
+          },
+          {
+            "points": [
+              [150.0, 150.0]
+            ],
+            "type": 1
+          },
+          {
+            "points": [
+              [150.0, -50.0]
+            ],
+            "type": 1
+          },
+          {
+            "points": [
+              [30.0, 70.0]
+            ],
+            "type": 1
+          },
+          {
+            "points": [
+              [0.0, 100.0]
+            ],
+            "type": 0
+          },
+          {
+            "points": [
+              [-50.0, 150.0]
+            ],
+            "type": 1
+          }
+        ],
+        "empty": false,
+        "evenOdd": [true, true, false],
+        "null": false,
+        "subpaths": 3,
+        "winding": [true, true, false]
+      }
+    },
+    {
+      "key": "equalsFirst",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "equalsSecond",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1d618a63e4f05c2a09d866d5f46c08ec5b6f159acdd1ca0a6bfc3a97d4475a92"
+}
