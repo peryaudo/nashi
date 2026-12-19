@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: Apache-2.0
-import FoundationEssentials
+public import FoundationEssentials
 import Glibc
 
 public typealias CFData = Data

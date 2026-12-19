@@ -4,7 +4,7 @@
 internal import NashiRuntime
 internal import CNashiPixman
 import Glibc
-internal import FoundationEssentials
+public import FoundationEssentials
 
 private enum RectanglePathBuilder { case context, immutable, mutable }
 
