@@ -136,11 +136,12 @@ final class ModuleBuild: @unchecked Sendable {
     }
 
     /// Compiles and links a Swift source text with `flags`; how the compiler ended, and the program.
-    func compile(_ text: String, name: String, with flags: Flags) throws -> (ended: Ended, program: URL) {
+    func compile(_ text: String, name: String, with flags: Flags, parseAsLibrary: Bool = false) throws -> (ended: Ended, program: URL) {
         let work = try fresh(name)
         let source = work.appendingPathComponent("main.swift"), program = work.appendingPathComponent("program")
         try text.write(to: source, atomically: true, encoding: .utf8)
-        let ended = try execute([flags.swiftc, "-target", flags.triple] + flags.swiftc_flags + [source.path] + flags.link_flags + ["-o", program.path], in: work)
+        let mode = parseAsLibrary ? ["-parse-as-library"] : []
+        let ended = try execute([flags.swiftc, "-target", flags.triple] + mode + flags.swiftc_flags + [source.path] + flags.link_flags + ["-o", program.path], in: work)
         return (ended, program)
     }
 
@@ -665,5 +666,176 @@ final class UIKitBuildToolTests: XCTestCase {
             XCTAssertEqual(ended.status, 2, arguments.joined(separator: " ") + "\n" + ended.everything)
             XCTAssertFalse(FileManager.default.fileExists(atPath: out), arguments.joined(separator: " "))
         }
+    }
+}
+
+final class UIKitAppLaunchTests: XCTestCase {
+    // Check the documented launch sequence (AppLaunch D6–D9, D28) and the resulting root hierarchy.
+    // The relative order of activation and appearance awaits the standalone oracle experiment.
+    func testBothApplicationEntryPoints() throws {
+        let build = try ModuleBuild.made()
+        let trace = """
+            import UIKit
+            import Glibc
+
+            @MainActor
+            final class Trace {
+                static let shared = Trace()
+                var launch: [String] = []
+                var appearance: [String] = []
+
+                func finishIfReady() {
+                    guard launch.last == "activeNote", appearance.last == "didAppear" else { return }
+                    precondition(launch == ["will", "did", "finishNote", "active", "activeNote"])
+                    precondition(appearance == ["load", "didLoad", "willAppear", "isAppearing",
+                                                "willLayout", "didLayout", "didAppear"])
+                    print("launch verified")
+                    exit(0)
+                }
+            }
+
+            final class Controller: UIViewController {
+                override func loadView() {
+                    Trace.shared.appearance.append("load")
+                    super.loadView()
+                }
+                override func viewDidLoad() { Trace.shared.appearance.append("didLoad") }
+                override func viewWillAppear(_ animated: Bool) { Trace.shared.appearance.append("willAppear") }
+                override func viewIsAppearing(_ animated: Bool) { Trace.shared.appearance.append("isAppearing") }
+                override func viewWillLayoutSubviews() { Trace.shared.appearance.append("willLayout") }
+                override func viewDidLayoutSubviews() { Trace.shared.appearance.append("didLayout") }
+                override func viewDidAppear(_ animated: Bool) {
+                    Trace.shared.appearance.append("didAppear")
+                    precondition(view.window?.rootViewController === self)
+                    Trace.shared.finishIfReady()
+                }
+            }
+            """
+        let delegate = """
+            final class LaunchDelegate: UIResponder, UIApplicationDelegate {
+                var window: UIWindow?
+
+                override init() {
+                    super.init()
+                    NotificationCenter.default.addObserver(self, selector: #selector(finished(_:)),
+                        name: UIApplication.didFinishLaunchingNotification, object: nil)
+                    NotificationCenter.default.addObserver(self, selector: #selector(active(_:)),
+                        name: UIApplication.didBecomeActiveNotification, object: nil)
+                }
+
+                func application(_ app: UIApplication, willFinishLaunchingWithOptions options: [UIApplication.LaunchOptionsKey: Any]?) -> Bool {
+                    precondition(app === UIApplication.shared && app.delegate === self)
+                    precondition(app.applicationState == .inactive)
+                    Trace.shared.launch.append("will")
+                    return true
+                }
+
+                func application(_ app: UIApplication, didFinishLaunchingWithOptions options: [UIApplication.LaunchOptionsKey: Any]?) -> Bool {
+                    Trace.shared.launch.append("did")
+                    let window = UIWindow(frame: UIScreen.main.bounds)
+                    let controller = Controller()
+                    self.window = window
+                    window.rootViewController = controller
+                    window.makeKeyAndVisible()
+                    precondition(window.isKeyWindow && !window.isHidden)
+                    precondition(controller.view.window === window && controller.view.frame == window.bounds)
+                    return true
+                }
+
+                @objc private func finished(_ note: Notification) {
+                    precondition(note.object as? UIApplication === UIApplication.shared)
+                    precondition(note.userInfo == nil)
+                    Trace.shared.launch.append("finishNote")
+                }
+
+                func applicationDidBecomeActive(_ application: UIApplication) {
+                    precondition(application === UIApplication.shared && application.applicationState == .active)
+                    Trace.shared.launch.append("active")
+                }
+
+                @objc private func active(_ note: Notification) {
+                    Trace.shared.launch.append("activeNote")
+                    Trace.shared.finishIfReady()
+                }
+            }
+            """
+        for useMain in [false, true] {
+            let source = useMain
+                ? trace + "\n@main\n" + delegate
+                : trace + "\n" + delegate + "\n_ = UIApplicationMain(CommandLine.argc, CommandLine.unsafeArgv, nil, NSStringFromClass(LaunchDelegate.self))"
+            let compiled = try build.compile(source, name: "launch-\(useMain)", with: build.flags, parseAsLibrary: useMain)
+            XCTAssertTrue(compiled.ended.silentSuccess, compiled.ended.everything)
+            let ran = try execute([compiled.program.path], seconds: 10)
+            XCTAssertEqual(ran.status, 0, ran.everything)
+            XCTAssertFalse(ran.signalled, ran.everything)
+            XCTAssertEqual(ran.output, "launch verified\n")
+        }
+    }
+
+    func testReentrantRootReplacementStopsStalePresentation() throws {
+        let build = try ModuleBuild.made()
+        let source = """
+            import UIKit
+
+            final class Controller: UIViewController {
+                var hook: ((String) -> Void)?
+                var events: [String] = []
+                func observe(_ name: String) {
+                    events.append(name)
+                    hook?(name)
+                }
+                override func loadView() { super.loadView(); observe("load") }
+                override func viewDidLoad() { observe("didLoad") }
+                override func viewWillAppear(_ animated: Bool) { observe("willAppear") }
+                override func viewIsAppearing(_ animated: Bool) { observe("isAppearing") }
+                override func viewWillLayoutSubviews() { observe("willLayout") }
+                override func viewDidLayoutSubviews() { observe("didLayout") }
+                override func viewDidAppear(_ animated: Bool) { observe("didAppear") }
+            }
+
+            @MainActor func verify() {
+                let events = ["load", "didLoad", "willAppear", "isAppearing", "willLayout", "didLayout", "didAppear"]
+                for stage in ["load", "didLoad", "willAppear", "isAppearing", "willLayout", "didLayout"] {
+                    let window = UIWindow(frame: UIScreen.main.bounds)
+                    let old = Controller()
+                    let replacement = Controller()
+                    old.hook = { name in
+                        if name == stage { window.rootViewController = replacement }
+                    }
+                    window.rootViewController = old
+                    window.makeKeyAndVisible()
+                    RunLoop.main.run(until: Date(timeIntervalSinceNow: 0.1))
+                    let last = stage == "load" ? "didLoad" : stage
+                    precondition(old.events == Array(events.prefix(through: events.firstIndex(of: last)!)))
+                    precondition(old.viewIfLoaded?.superview == nil)
+                    precondition(window.rootViewController === replacement)
+                    precondition(replacement.view.window === window)
+                    precondition(replacement.events == events)
+                    old.hook = nil
+                    window.isHidden = true
+                    window.rootViewController = nil
+                }
+
+                let window = UIWindow(frame: UIScreen.main.bounds)
+                let controller = Controller()
+                controller.hook = { name in
+                    if name == "isAppearing" { window.isHidden = true }
+                }
+                window.rootViewController = controller
+                window.makeKeyAndVisible()
+                RunLoop.main.run(until: Date(timeIntervalSinceNow: 0.1))
+                precondition(window.isHidden)
+                precondition(controller.events == Array(events.prefix(4)))
+                controller.hook = nil
+                print("reentrancy verified")
+            }
+            MainActor.assumeIsolated { verify() }
+            """
+        let compiled = try build.compile(source, name: "root-reentrancy", with: build.flags)
+        XCTAssertTrue(compiled.ended.silentSuccess, compiled.ended.everything)
+        let ran = try execute([compiled.program.path], seconds: 10)
+        XCTAssertEqual(ran.status, 0, ran.everything)
+        XCTAssertFalse(ran.signalled, ran.everything)
+        XCTAssertEqual(ran.output, "reentrancy verified\n")
     }
 }

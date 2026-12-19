@@ -19,7 +19,8 @@ declaration only.
 - Appearance: `isOpaque`, `tintAdjustmentMode`, `clearsContextBeforeDrawing`, `mask`, `cornerConfiguration`,
   `effectiveRadius(corner:)`, `overrideUserInterfaceStyle`, `hoverStyle`.
 - Geometry: `anchorPoint`, `transform3D`, `contentScaleFactor`, `contentMode`, `autoresizesSubviews`,
-  `autoresizingMask`, `sizeThatFits(_:)`, `sizeToFit()`.
+  `autoresizingMask`, `sizeThatFits(_:)`, `sizeToFit()`. The default controller view's initial
+  mask can be read (AppLaunch Q14); the public setter and general autoresizing remain unimplemented.
 - Events: the interaction and touch settings, `hitTest(_:with:)`, `point(inside:with:)`, gesture recognizers,
   interactions, `endEditing(_:)`, focus, motion effects.
 - Layout: margins, the safe area, constraints, anchors, layout guides, `LayoutRegion`, `ReservedRegion`, the

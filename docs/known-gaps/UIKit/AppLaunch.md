@@ -31,6 +31,9 @@ cannot be observed yet.
 - The attribute `@UIApplicationMain`, which belongs to the compiler. The area is about `@main` and a direct call.
 - Nib files and storyboards: `init(nibName:bundle:)` with a name, a main nib, the delegate's `window` for a storyboard.
 - Scenes (`UIKit/SceneLifecycle`).
+- General autoresizing: the default controller view reports its initial flexible width and
+  height mask, while the public mask setter and `autoresizesSubviews` are unimplemented.
+  Root views follow the window through its root layout.
 - The default argument `= nil` the pages show for the launch options of the delegate's two launch methods, which a requirement written in Swift
   cannot have.
 

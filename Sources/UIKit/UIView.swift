@@ -335,7 +335,16 @@ open class UIView: UIResponder, @preconcurrency NSCoding {
         get { nashiUnimplemented("UIView.autoresizesSubviews") }
         set { nashiUnimplemented("UIView.autoresizesSubviews") }
     }
-    open var autoresizingMask: UIView.AutoresizingMask = []
+    // The default controller view has a recorded initial mask (AppLaunch Q14).
+    // General autoresizing awaits its own implementation.
+    internal var initialAutoresizingMask: UIView.AutoresizingMask?
+    open var autoresizingMask: UIView.AutoresizingMask {
+        get {
+            guard let initialAutoresizingMask else { nashiUnimplemented("UIView.autoresizingMask") }
+            return initialAutoresizingMask
+        }
+        set { nashiUnimplemented("UIView.autoresizingMask") }
+    }
     // Default without constraints: https://developer.apple.com/documentation/uikit/uiview/layoutsubviews()
     open func layoutSubviews() {}
     // docs/spec/UIKit/UIView.md, default_layout_constants.
@@ -556,10 +565,11 @@ open class UIWindow: UIView {
         get { controller }
         set {
             guard controller !== newValue else { return }
-            presentedController?.viewIfLoaded?.removeFromSuperview()
+            let previous = presentedController
             presentedController = nil
             appearancePending = false
             controller = newValue
+            previous?.viewIfLoaded?.removeFromSuperview()
             if !isHidden { presentRoot() }
         }
     }
@@ -600,7 +610,11 @@ open class UIWindow: UIView {
     private func presentRoot() {
         guard let controller, presentedController !== controller else { return }
         presentedController = controller
-        guard let view = controller.view else { return }
+        guard let view = controller.view, presentedController === controller else { return }
+        guard !isHidden else {
+            presentedController = nil
+            return
+        }
         let outer = presentationContainer ?? WindowPresentationView(frame: bounds)
         let inner = contentContainer ?? WindowPresentationView(frame: outer.bounds)
         presentationContainer = outer
@@ -611,7 +625,7 @@ open class UIWindow: UIView {
         resizeRoot()
         appearancePending = true
         controller.viewWillAppear(false)
-        guard presentedController === controller else { return }
+        guard isPresenting(controller) else { return }
         addSubview(outer)
         RunLoop.main.perform { [weak self, weak controller] in
             MainActor.assumeIsolated {
@@ -625,13 +639,21 @@ open class UIWindow: UIView {
         contentContainer?.frame = presentationContainer?.bounds ?? bounds
         presentedController?.viewIfLoaded?.frame = contentContainer?.bounds ?? bounds
     }
+    private func isPresenting(_ controller: UIViewController) -> Bool {
+        presentedController === controller && !isHidden
+    }
+
     private func finishAppearance() {
-        guard appearancePending, !isHidden, let controller = presentedController else { return }
+        guard appearancePending, let controller = presentedController, isPresenting(controller) else { return }
         appearancePending = false
         controller.viewIsAppearing(false)
+        guard isPresenting(controller) else { return }
         controller.viewWillLayoutSubviews()
+        guard isPresenting(controller) else { return }
         super.layoutIfNeeded()
+        guard isPresenting(controller) else { return }
         controller.viewDidLayoutSubviews()
+        guard isPresenting(controller) else { return }
         controller.viewDidAppear(false)
     }
     open override func layoutSubviews() {

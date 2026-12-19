@@ -32,7 +32,7 @@ open class UIViewController: UIResponder, @preconcurrency NSCoding {
     open func loadView() {
         guard nibName == nil else { nashiUnimplemented("UIViewController.loadView()") }
         let content = UIView(frame: UIScreen.main.bounds)
-        content.autoresizingMask = [.flexibleWidth, .flexibleHeight]
+        content.initialAutoresizingMask = [.flexibleWidth, .flexibleHeight]
         view = content
     }
     open func loadViewIfNeeded() {

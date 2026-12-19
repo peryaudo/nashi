@@ -308,8 +308,14 @@ The holdout samples the public behaviors of window construction, hidden root ins
 replacement, showing and hierarchy, first appearance callbacks, view resizing, first access, resetting and assigning the
 controller view, and string keys, with other inputs.
 
-Q4, Q5 (delegate creation and callback identity), Q8 and Q9 require a standalone launch. The
-app-tree experiment is pending and its results must be recorded separately from the probe goldens.
+Q4, Q5 (delegate creation and callback identity), Q8 and Q9 require standalone oracle launches.
+The target unit test `UIKitAppLaunchTests.testBothApplicationEntryPoints` now compiles and runs
+both entry points, verifies the documented delegate and notification sequence, checks the
+appearance sequence and root hierarchy, and requires both activation and appearance to complete.
+It does not impose an ordering between the two sequences. The oracle app-tree experiment is
+pending and its results must be recorded separately from the probe goldens. The target also has
+a regression test for replacement during loading and appearance and for hiding during appearance;
+these checks prevent completing stale presentation work, with no claim of additional oracle answers.
 
 A one-file source for the app-tree experiment follows. Each marker's x coordinate is its event
 number, its y coordinate is its position in the log, its width is one plus the application state
@@ -461,3 +467,32 @@ so the presence of events 10, 12, 13 and 14 must be verified before treating a l
 If capture precedes any of those events, the capture facility needs a completion condition for
 this experiment before Q8 can be settled. The ordinary area-probe request cannot perform either
 standalone launch.
+
+## Target standalone observations
+
+The two target entry points were run using the marker source above with a Linux-only capture
+at the end of `LaunchLog.append`. Once events 10, 12, 13 and 14 were present, capture checked
+that the marker container was in a window and its children's frames matched the recorded
+frames, printed the decoded rows, and exited. Each process was bounded to ten seconds.
+Both runs exited successfully and printed the same rows (event, application state raw value,
+flags), in this order:
+
+| Event | State | Flags |
+|---:|---:|---:|
+| 1 | 1 | 0 |
+| 2 | 1 | 12 |
+| 3 | 1 | 12 |
+| 4 | 1 | 0 |
+| 5 | 1 | 0 |
+| 6 | 1 | 0 |
+| 11 | 1 | 14 |
+| 12 | 1 | 2 |
+| 7 | 1 | 0 |
+| 8 | 1 | 0 |
+| 9 | 1 | 0 |
+| 10 | 1 | 0 |
+| 13 | 0 | 3 |
+| 14 | 0 | 0 |
+
+These are target results only. The flow still needs to capture and decode both standalone
+oracle logs before deciding whether the ordering, state and flags match.
