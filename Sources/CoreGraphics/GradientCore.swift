@@ -22,14 +22,13 @@ struct GradientRamp {
 
     func color(at parameter: Double, extensionOptions: GradientExtensions = []) -> [Double]? {
         guard let t = extensionOptions.location(parameter) else { return nil }
-        // U5: a repeated zero stop suppresses the before-start extension.
-        if parameter < 0 && stops.count > 1 && stops[0].location == 0 && stops[1].location == 0 {
+        // U5: a repeated zero stop suppresses the before-start extension and its boundary.
+        if t == 0 && stops.count > 1 && stops[0].location == 0 && stops[1].location == 0 {
             return nil
         }
         if t < stops[0].location { return stops[0].components }
-        // An interior tie uses the outgoing color. At the final endpoint use
-        // the incoming color when several stops coincide at one.
-        let upper = stops.firstIndex { $0.location > t || (t == 1 && $0.location == 1) }
+        // U5: at a repeated location use the incoming color.
+        let upper = stops.firstIndex { $0.location >= t }
         guard let upper else { return stops.last!.components }
         guard upper > 0 else { return stops[0].components }
         let left = stops[upper - 1], right = stops[upper]
@@ -60,7 +59,7 @@ enum GradientGeometry {
         guard [dx, dy, px, py].allSatisfy(\.isFinite) else { return nil }
         let scale = max(abs(dx), abs(dy))
         // U20: coincident points split the plane vertically into extensions.
-        if scale == 0 { return px < 0 ? -1 : (px > 0 ? 2 : nil) }
+        if scale == 0 { return px < 0 ? -1 : (px > 0 ? 2 : 0) }
         let x = dx / scale, y = dy / scale
         let t = ((px / scale) * x + (py / scale) * y) / (x * x + y * y)
         return t.isFinite ? t : nil
@@ -75,7 +74,7 @@ enum GradientGeometry {
         guard [dx, dy, px, py, r0, r1].allSatisfy(\.isFinite) else { return nil }
         if dx == 0 && dy == 0 && r0 == r1 {
             let distance = hypot(px, py)
-            if distance == r0 { return nil }
+            if distance == r0 { return 0 }
             let t: Double = distance < r0 ? -1 : 2
             return extensionOptions.location(t) == nil ? nil : t
         }
@@ -90,7 +89,9 @@ enum GradientGeometry {
         let c = u * u + v * v - radius * radius
         let roots: [Double]
         if a == 0 {
-            guard b != 0 else { return nil }
+            // U26: at the common tangent point, every circle passes through
+            // the point and the boundary uses the start color.
+            if b == 0 { return c == 0 ? 0 : nil }
             roots = [-c / b]
         } else {
             let discriminant = b * b - 4 * a * c

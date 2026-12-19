@@ -152,6 +152,13 @@ quantization and rounding observable beyond that threshold (U15, U17, U21).
   extension is green. These repeated endpoint cases qualify D12. Both
   initializers agree. (`duplicate_middle_*`,
   `duplicate_first_*`, `duplicate_last_*`)
+  With antialiasing disabled, `repeated_interior_tie` gives red, red and
+  blue before, at and after the repeated quarter location of a length-24
+  constant-color ramp. That location is also the predicted interpolation-cell
+  midpoint (U15). The result supports the incoming color at an exact tie.
+  `repeated_start_tie` gives clear before and at the repeated zero, and
+  green afterward. `repeated_end_tie` gives green before, at and after the
+  repeated one. These endpoint samples observe coverage and color together.
 - U6. For components [-0.5, 0, 0.2, 1] to [1.5, 1.5, 0.8, 1], device RGB and sRGB
   accept the gradient and produce samples consistent with clamping the endpoints
   before interpolation. Extended sRGB preserves the out-of-range components through
@@ -428,9 +435,11 @@ quantization and rounding observable beyond that threshold (U15, U17, U21).
   Before-start alone paints the start color at the sampled columns left of x = 16,
   after-end alone paints the end color at the sampled columns right of x = 16,
   and both paint both sides. The two additional samples above and below the
-  point agree with the corresponding left and right regions. The current
-  probes sample away from x = 16 and do not record column 16 itself.
-  (`coincident_option_*`)
+  point agree with the corresponding left and right regions.
+  (`coincident_option_*`) With antialiasing disabled and coincident points
+  at (32.5, 32.5), the samples on the vertical line through the point are
+  the start color, including above and below it, with all four options.
+  (`coincident_linear_boundary`)
 
 ### Radial geometry
 
@@ -473,6 +482,13 @@ rule, with the larger allowed t winning when two circles cover a point.
   color outside, identical zero-radius circles paint the end color at all
   sampled points, and distinct zero-radius circles still leave samples clear.
   (`same_circle_option_*`, `same_point_option_*`, `distinct_points_option_*`)
+  With antialiasing disabled, the four cardinal points on the rim of the
+  identical nonzero circles have the start color with every option.
+  (`identical_radial_boundary`) For internally tangent circles with radii
+  8 and 16 and centers 8 points apart, the common leftmost point has the
+  start color with every option. The nearby interior and exterior samples
+  differ, with the before option filling the interior of the start circle.
+  (`internally_tangent_boundary`)
 - U27. With empty options and concentric radii -8 to 24, the samples agree
   with radii 8 to 24. Radii 8 to -8 leave all samples clear, which also agrees
   with the degenerate equal-radius case U26 if both radii are made positive.
@@ -515,32 +531,9 @@ rule, with the larger allowed t winning when two circles cover a point.
   gives the same sample arrays as separately created gradients.
   (`reuse_across_contexts`)
 
-## Pending oracle observations
-
-- U5. Exact repeated-stop ties. `repeated_interior_tie` uses constant red and
-  blue on either side of the repeated location 0.25. The length-24 ramp puts
-  this location at a pixel center and at an interpolation-cell midpoint
-  according to U15 (7.5/30 = 0.25). Its three samples distinguish the
-  incoming and outgoing colors and any blend. `repeated_start_tie` and
-  `repeated_end_tie` put the repeated endpoint on a pixel center and compare
-  its color with the interior and the extended region. The exact endpoint
-  samples observe drawing coverage and color together; the bitmap API does
-  not expose the interpolation parameter directly.
-- U20 and U26. Degenerate geometry boundaries. `coincident_linear_boundary`
-  puts the coincident point and its vertical line on pixel centers.
-  `identical_radial_boundary` puts all four cardinal points on the shared
-  rim at pixel centers. `internally_tangent_boundary` puts the common
-  leftmost point of two internally tangent circles on a pixel center.
-  Each probe repeats the draw with all four extension-option combinations
-  and records the boundary and nearby comparison pixels. Antialiasing is
-  disabled deliberately for these boundary observations, including the
-  repeated-stop probes. Whether drawing covers the ambiguous points and
-  which color it selects remain open until the oracle runs.
-
 ## Not probed
 
 Each needs further oracle observation; the inputs named would settle it.
-
 
 - U15. The exact grid transition for fractional device-space lengths:
   black-to-white linear and radial strips at lengths between 238 and 239
