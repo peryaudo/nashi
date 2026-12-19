@@ -7,6 +7,8 @@ Documentation statements are own-words summaries of the cited pages.
 
 State of this memo (2026-12-18): oracle goldens exist for all 293 public probes. The observations below cite the public golden names in `conformance/goldens/CoreGraphics/BlendModes/` unless another area is named.
 
+The additional public probe `fractional_coverage_global_alpha` awaits its oracle answer.
+
 The public golden `bounded_group_composite` records identical samples for a layer
 bounded by a rectangle and a layer under an equivalent outer clip, with copy mode
 and global alpha 0.5 (U13 and U18).
@@ -359,6 +361,14 @@ This supports multiplying source alpha before composition.
 unchanged, and `copy_nan_alpha` gives (0,0,0,0) at center with the
 same outside backdrop. NaN global alpha behaves as zero in these modes.
 
+**Fractional coverage with destructive modes (oracle answer pending).**
+`fractional_coverage_global_alpha` fills a rectangle spanning x = 0.5 to 2.5
+over a translucent destination with clear, copy, sourceIn and destinationIn,
+at global alpha 0.5 and 1. The edge bytes distinguish interpolation between
+the full composite and the original destination from scaling source alpha
+by coverage before evaluating the mode. In particular, the latter would
+clear the edge completely for clear mode regardless of partial coverage.
+
 **U12.** In the noneSkipLast format, the center's stored RGBA-sized bytes are
 as follows, even though the fourth byte has no declared alpha semantics.
 The outside samples are (13,230,179,255) in all five probes.
@@ -473,6 +483,14 @@ as other drawing probes. The six-decimal golden values retain enough precision t
 original byte for analysis of rounding. The nonseparable-mode probes use the same recording
 method for near-neutral and saturated color pairs.
 
+`fractional_coverage_global_alpha` deliberately samples the partially covered pixels
+to measure the interaction of coverage and blending. Each mode's recorded array
+contains one row of samples for global alpha 0.5 and one for global alpha 1.
+Within each row the samples are the left edge, interior, right edge and untouched
+destination, at memory row 4 and columns 0, 1, 2 and 4 respectively. The colors are
+pair W with destination alpha 0.5 and source alpha 0.6. The recording uses the same
+normalized premultiplied RGBA bytes as the other drawing probes.
+
 ## Holdout coverage
 
 The holdout repeats each mode with alternate color pairs and source/backdrop alphas,
@@ -504,11 +522,3 @@ Unspecified: confirm with a probe. Each point names the inputs that would settle
 - **Shadows and layers.** Whether a shadow set before the layer falls from the group as one object
   and is off inside it, as [begin] says: two overlapping fills in a layer, against the same without
   one. This belongs to `CoreGraphics/Shadows`.
-
-- **Fractional coverage with destructive modes.** The arithmetic core interpolates
-  the full composite and the original destination by coverage, after applying
-  global alpha to the source. The normal edge samples in EdgeCoverage and the
-  full-coverage samples here do not distinguish this from other treatments of
-  coverage in destructive modes. Fill a rectangle spanning x = 0.5 to 2.5
-  over a translucent destination with clear, copy, sourceIn and destinationIn,
-  at global alpha 0.5 and 1, and record edge and interior bytes.
