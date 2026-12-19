@@ -1,8 +1,7 @@
 <!-- SPDX-License-Identifier: Apache-2.0 -->
 # QuartzCore/CALayer
 
-Spec memo for `CALayer` as a model without animation (PROMPT.md §7.6 step 2, a baseline area: nothing
-under `Sources/`). Statements under "Documented behavior" are own-words summaries of the cited pages.
+Spec memo for `CALayer` as a model without animation (PROMPT.md §7.6 step 2). Statements under "Documented behavior" are own-words summaries of the cited pages.
 The public goldens supply the oracle observations below. Rules inferred from those
 observations are identified as such.
 
@@ -52,13 +51,14 @@ Read 2026-12-18, one page at a time, reference pages in their JSON form under
 
 ## Scope
 
-The entries of `api-docs/QuartzCore.json` with `"area": "QuartzCore/CALayer"`: the class, six of its
-conformances, `init()`, the geometry properties, the two affine transform methods, the sublayer tree,
-seven appearance properties, and the four conversions of points and rectangles.
+The model behavior covered here includes the class, six of its conformances, `init()`, the geometry
+properties, the two affine transform methods, the sublayer tree, seven appearance properties, and
+the four conversions of points and rectangles. The full inventory is in `api-docs/QuartzCore.json`.
 
 - `anchorPointZ`, `affineTransform()` and `setAffineTransform(_:)` are not named in the item's goal. They
   are here because the first enters the same matrix as `zPosition`, and the other two are views of `transform`.
-- The class entry carries `"membersTranscribed": false`; the members left out are in `docs/known-gaps.md`.
+- The class entry carries `"membersTranscribed": true`; further members whose behavior remains
+  unspecified are listed in `docs/known-gaps/QuartzCore/CALayer.md`.
 - `CATransform3D` and its functions belong to `QuartzCore/CATransform3D`, `CGAffineTransform` to
   `CoreGraphics/CGAffineTransform`, `CGPoint` and `CGRect` to `CoreGraphics/Geometry`, `CGColor` to
   `CoreGraphics/CGColor`. Probes use them without this area listing them.
@@ -481,3 +481,18 @@ model CALayer with zero bounds and position and identity transform:
 The probes were discarded. The boundary goldens cited in U47 observe the state
 immediately before the setters and make the same assignments with zero in place
 of NaN.
+
+## Not probed
+
+- Setting `frame` with a non-affine transform (for example, a y rotation
+  with m34 = -1/200 and anchorPointZ = 20): record the bounds, position and
+  resulting frame. The setter currently uses the inverse affine components.
+- Converting through a parent with a nonzero anchorPointZ and an independent
+  perspective transform: record both directions of point and rectangle conversion.
+- Converting a rectangle across successive rotations about z that do not cancel:
+  record direct conversion and the result of converting through the intermediate
+  layer, to distinguish corner mapping from intermediate bounding rectangles.
+- `opacity`, `cornerRadius`, `borderWidth` with positive infinity, negative infinity,
+  and NaN: record each model getter. Their storage currently preserves the supplied values.
+- Assigning infinite sizes in `frame` or `bounds` and reading the derived frame:
+  record all components and whether setting/reading terminates the process.

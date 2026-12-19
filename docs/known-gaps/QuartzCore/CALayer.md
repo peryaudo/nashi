@@ -4,123 +4,45 @@
 `api-docs/QuartzCore.json` holds every member that the page of `CALayer`
 (https://developer.apple.com/documentation/quartzcore/calayer) lists, with its nested types `DynamicRange` and
 `ToneMapMode`, so `membersTranscribed` is true. The memo `docs/spec/QuartzCore/CALayer.md` is about the layer as
-a model and was written before that. Where its "Scope" counts the entries or gives the flag as false,
-`api-docs` is right. The results of the area's earlier probes are under `QuartzCore/CALayer` in `docs/known-gaps.md`.
+a model. The results of the area's earlier baseline probes are under `QuartzCore/CALayer` in `docs/known-gaps.md`.
 
-## Linux baseline result
+## Target result
 
-On 2026-12-19, `make conform FILTER=QuartzCore/CALayer` reported
-`QuartzCore/CALayer: public 0/341 PASS (341 FAIL)`, with zero TRAP.
-The target build cannot import QuartzCore for this area. All 249 earlier
-probes still fail as recorded in `docs/known-gaps.md`, awaiting
-`fix QuartzCore/CALayerOnTarget`. The 92 added compile probes also fail
-and remain unskipped. All names below are relative to `QuartzCore/CALayer`.
+`make conform FILTER=QuartzCore/CALayer` reported public 318/341 PASS (23 FAIL).
+All probes below remain unskipped.
 
-Model members await `fix QuartzCore/CALayerOnTarget`:
+## Pending target declarations and transaction behavior
 
-- `compile_CALayer_init_layer`
-- `compile_CALayer_model`
-- `compile_CALayer_mask`
-- `compile_CALayer_isDoubleSided`
-- `compile_CALayer_maskedCorners`
-- `compile_CALayer_isOpaque`
-- `compile_CALayer_isGeometryFlipped`
-- `compile_CALayer_hitTest`
-- `compile_CALayer_contains`
-- `compile_CALayer_visibleRect`
-- `compile_CALayer_cornerCurve`
-- `compile_CALayer_cornerCurveExpansionFactor`
+These probes await QuartzCore types that have no target declaration in this area:
+
+- `compile_CALayer_conforms_CAMediaTiming` — CAMediaTiming.
+- `compile_CALayer_delegate` — CALayerDelegate.
+- `compile_CALayer_contentsGravity` — CALayerContentsGravity.
+- `compile_CALayer_maskedCorners` — CACornerMask.
+- `compile_CALayer_minificationFilter`, `compile_CALayer_magnificationFilter` — CALayerContentsFilter.
+- `compile_CALayer_edgeAntialiasingMask` — CAEdgeAntialiasingMask.
+- `compile_CALayer_contentsFormat` — CALayerContentsFormat.
+- `compile_CALayer_add_forKey`, `compile_CALayer_animation_forKey` — CAAnimation.
+- `compile_CALayer_action_forKey`, `compile_CALayer_actions`, `compile_CALayer_defaultAction_forKey` — CAAction.
+- `compile_CALayer_cornerCurve`, `compile_CALayer_cornerCurveExpansionFactor` — CALayerCornerCurve.
+- `sublayers_lifetime_flushed`, `sublayers_lifetime_repeated_commits`,
+  `superlayer_lifetime_flushed` — CATransaction.
+
+The model tree holds children strongly and parents weakly. The unflushed
+`superlayer_lifetime` probe observes additional temporary parent retention,
+and `sublayers_lifetime` observes temporary child retention after removal.
+Both await transaction lifetime behavior, including release at flush or commit.
+
+- `class_names` — the Objective-C name matches, but Swift reflects `QuartzCore.CALayer`
+  on the target and `CALayer` on the oracle.
+- `compile_CALayer_convertTime_from`, `compile_CALayer_convertTime_to` — import
+  CoreFoundation, which the target lacks. The time argument and result can use
+  Double in a compile probe instead.
 
 The rendering declaration is present and traps pending `fix QuartzCore/LayerRender`.
-On 2026-12-19, the focused target check
+Before the CALayer target build setup, on 2026-12-19, the focused check
 `make conform FILTER=QuartzCore/CALayer/compile_CALayer_render_in` reported
 0/1 PASS (1 FAIL), with `no such module 'CoreGraphics'` at the probe's import.
-The compile probe awaits the area's target build setup in
-`fix QuartzCore/CALayerOnTarget`:
-
-- `compile_CALayer_render_in`
-
-The remaining compile probes await their respective declarations on the target:
-
-- `compile_CALayer_conforms_CAMediaTiming`
-- `compile_CALayer_conforms_NSCoding`
-- `compile_CALayer_conforms_NSSecureCoding`
-- `compile_CALayer_init_remoteClientId`
-- `compile_CALayer_presentation`
-- `compile_CALayer_delegate`
-- `compile_CALayer_contents`
-- `compile_CALayer_contentsRect`
-- `compile_CALayer_contentsCenter`
-- `compile_CALayer_display`
-- `compile_CALayer_draw_in`
-- `compile_CALayer_contentsGravity`
-- `compile_CALayer_shadowOpacity`
-- `compile_CALayer_shadowRadius`
-- `compile_CALayer_shadowOffset`
-- `compile_CALayer_shadowColor`
-- `compile_CALayer_shadowPath`
-- `compile_CALayer_style`
-- `compile_CALayer_allowsEdgeAntialiasing`
-- `compile_CALayer_allowsGroupOpacity`
-- `compile_CALayer_filters`
-- `compile_CALayer_compositingFilter`
-- `compile_CALayer_backgroundFilters`
-- `compile_CALayer_minificationFilter`
-- `compile_CALayer_minificationFilterBias`
-- `compile_CALayer_magnificationFilter`
-- `compile_CALayer_edgeAntialiasingMask`
-- `compile_CALayer_contentsAreFlipped`
-- `compile_CALayer_drawsAsynchronously`
-- `compile_CALayer_shouldRasterize`
-- `compile_CALayer_rasterizationScale`
-- `compile_CALayer_contentsFormat`
-- `compile_CALayer_contentsScale`
-- `compile_CALayer_setNeedsDisplay`
-- `compile_CALayer_setNeedsDisplay_rect`
-- `compile_CALayer_needsDisplayOnBoundsChange`
-- `compile_CALayer_displayIfNeeded`
-- `compile_CALayer_needsDisplay`
-- `compile_CALayer_needsDisplay_forKey`
-- `compile_CALayer_add_forKey`
-- `compile_CALayer_animation_forKey`
-- `compile_CALayer_removeAllAnimations`
-- `compile_CALayer_removeAnimation_forKey`
-- `compile_CALayer_animationKeys`
-- `compile_CALayer_setNeedsLayout`
-- `compile_CALayer_layoutSublayers`
-- `compile_CALayer_layoutIfNeeded`
-- `compile_CALayer_needsLayout`
-- `compile_CALayer_preferredFrameSize`
-- `compile_CALayer_action_forKey`
-- `compile_CALayer_actions`
-- `compile_CALayer_defaultAction_forKey`
-- `compile_CALayer_convertTime_from`
-- `compile_CALayer_convertTime_to`
-- `compile_CALayer_scroll`
-- `compile_CALayer_scrollRectToVisible`
-- `compile_CALayer_name`
-- `compile_CALayer_shouldArchiveValue_forKey`
-- `compile_CALayer_defaultValue_forKey`
-- `compile_CALayer_preferredDynamicRange`
-- `compile_CALayer_contentsHeadroom`
-- `compile_CALayer_wantsExtendedDynamicRangeContent`
-- `compile_CALayer_init_coder`
-- `compile_CALayer_toneMapMode`
-- `compile_type_CALayer_DynamicRange`
-- `compile_conformances_CALayer_DynamicRange`
-- `compile_CALayer_DynamicRange_init_rawValue`
-- `compile_CALayer_DynamicRange_rawValue`
-- `compile_CALayer_DynamicRange_automatic`
-- `compile_CALayer_DynamicRange_standard`
-- `compile_CALayer_DynamicRange_constrainedHigh`
-- `compile_CALayer_DynamicRange_high`
-- `compile_type_CALayer_ToneMapMode`
-- `compile_conformances_CALayer_ToneMapMode`
-- `compile_CALayer_ToneMapMode_init_rawValue`
-- `compile_CALayer_ToneMapMode_rawValue`
-- `compile_CALayer_ToneMapMode_automatic`
-- `compile_CALayer_ToneMapMode_never`
-- `compile_CALayer_ToneMapMode_ifSupported`
 
 ## Entries without specified behavior
 
@@ -150,12 +72,14 @@ Their pages name no iOS, so `availability.iOS` is null and they have no compile 
   `resize(withOldSuperlayerSize:)`, `resizeSublayers(withOldSize:)`.
 - visionOS: `wantsDynamicContentScaling`.
 
-## Unspecified: confirm with a probe
+## Compile probe observations
 
 - The pages of `init(remoteClientId:)`, `visibleRect`, `scroll(_:)` and `scrollRectToVisible(_:)` name iOS without
   a version, so their `availability` leaves the version out. Whether each is there when built for iOS is
-  answered by its compile probe: it builds, or the compiler refuses the name.
+  confirmed by `compile_CALayer_init_remoteClientId`, `compile_CALayer_visibleRect`,
+  `compile_CALayer_scroll` and `compile_CALayer_scrollRectToVisible`, each recording compiled=true.
 - The page of `CALayer.ToneMapMode` lists only `init(rawValue:)`. Its values `automatic`, `never` and
   `ifSupported` have pages of their own, for example
   https://developer.apple.com/documentation/quartzcore/calayer/tonemapmode-swift.struct/automatic. Their
-  compile probes tell whether each is a member of the type.
+  compile probes `compile_CALayer_ToneMapMode_automatic`, `compile_CALayer_ToneMapMode_never` and
+  `compile_CALayer_ToneMapMode_ifSupported` record compiled=true.

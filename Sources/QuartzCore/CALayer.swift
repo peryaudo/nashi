@@ -1,41 +1,360 @@
 // SPDX-License-Identifier: Apache-2.0
 
-// Structural snapshot declarations from docs/spec/QuartzCore/CALayer.md.
+// Model geometry and tree behavior: docs/spec/QuartzCore/CALayer.md.
 import Foundation
 import CoreGraphics
 internal import NashiRuntime
 
 @objc(CALayer)
-open class CALayer: NSObject {
-    public override init() { nashiUnimplemented("CALayer.init()") }
+open class CALayer: NSObject, NSSecureCoding {
+    public override init() { super.init() }
+    public required init?(coder: NSCoder) { nashiUnimplemented("CALayer.init(coder:)") }
+    open func encode(with coder: NSCoder) { nashiUnimplemented("CALayer.encode(with:)") }
+    open class var supportsSecureCoding: Bool { nashiUnimplemented("CALayer.supportsSecureCoding") }
 
-    open var position: CGPoint {
-        get { nashiUnimplemented("CALayer.position") }
-        set { nashiUnimplemented("CALayer.position") }
+    open var position = CGPoint.zero {
+        didSet { precondition(!position.x.isNaN && !position.y.isNaN) }
     }
-    open var anchorPoint: CGPoint {
-        get { nashiUnimplemented("CALayer.anchorPoint") }
-        set { nashiUnimplemented("CALayer.anchorPoint") }
+    open var bounds = CGRect.zero {
+        didSet { bounds = Self.standardize(bounds) }
     }
-    open var bounds: CGRect {
-        get { nashiUnimplemented("CALayer.bounds") }
-        set { nashiUnimplemented("CALayer.bounds") }
+    open var anchorPoint = CGPoint(x: 0.5, y: 0.5)
+    open var anchorPointZ: CGFloat = 0
+    open var zPosition: CGFloat = 0 {
+        didSet {
+            let limit = CGFloat(Float.greatestFiniteMagnitude)
+            if zPosition > limit { zPosition = limit }
+            if zPosition < -limit { zPosition = -limit }
+        }
     }
-    open var transform: CATransform3D {
-        get { nashiUnimplemented("CALayer.transform") }
-        set { nashiUnimplemented("CALayer.transform") }
+    open var transform = CATransform3DIdentity
+    open var sublayerTransform = CATransform3DIdentity
+    open var cornerRadius: CGFloat = 0
+    open var opacity: Float = 1
+    open var isHidden = false
+    open var masksToBounds = false
+    open var backgroundColor: CGColor?
+    open var borderWidth: CGFloat = 0
+    open var borderColor: CGColor? = CGColor(srgbRed: 0, green: 0, blue: 0, alpha: 1)
+
+    private static func standardize(_ rect: CGRect) -> CGRect {
+        let x = rect.origin.x, y = rect.origin.y
+        let w = rect.size.width, h = rect.size.height
+        precondition(!x.isNaN && !y.isNaN && !w.isNaN && !h.isNaN)
+        return CGRect(x: w < 0 ? x + w : x, y: h < 0 ? y + h : y,
+                      width: abs(w), height: abs(h))
     }
-    open var cornerRadius: CGFloat {
-        get { nashiUnimplemented("CALayer.cornerRadius") }
-        set { nashiUnimplemented("CALayer.cornerRadius") }
+
+    private var anchorOffset: CGPoint {
+        CGPoint(x: anchorPoint.x * bounds.size.width, y: anchorPoint.y * bounds.size.height)
     }
-    open var masksToBounds: Bool {
-        get { nashiUnimplemented("CALayer.masksToBounds") }
-        set { nashiUnimplemented("CALayer.masksToBounds") }
+    private var anchor: CGPoint {
+        CGPoint(x: bounds.origin.x + anchorOffset.x, y: bounds.origin.y + anchorOffset.y)
     }
-    open var opacity: Float {
-        get { nashiUnimplemented("CALayer.opacity") }
-        set { nashiUnimplemented("CALayer.opacity") }
+
+    open var frame: CGRect {
+        get {
+            let offset = anchorOffset
+            let rect = CGRect(x: -offset.x, y: -offset.y, width: bounds.size.width, height: bounds.size.height)
+            let matrix = CATransform3DTranslate(transform, 0, 0, -anchorPointZ)
+            let projected = Self.mapRect(rect) { Self.project($0, matrix) }
+            return CGRect(x: projected.origin.x + position.x, y: projected.origin.y + position.y,
+                          width: projected.size.width, height: projected.size.height)
+        }
+        set {
+            let rect = Self.standardize(newValue)
+            let affine = CATransform3DGetAffineTransform(transform)
+            let inverse = affine.inverted()
+            let size = rect.size.applying(inverse)
+            bounds = CGRect(origin: bounds.origin, size: CGSize(width: abs(size.width), height: abs(size.height)))
+            position = CGPoint(x: rect.origin.x + anchorPoint.x * rect.size.width - affine.tx,
+                               y: rect.origin.y + anchorPoint.y * rect.size.height - affine.ty)
+        }
+    }
+
+    open func affineTransform() -> CGAffineTransform {
+        CATransform3DIsAffine(transform) ? CATransform3DGetAffineTransform(transform) : .identity
+    }
+    open func setAffineTransform(_ m: CGAffineTransform) { transform = CATransform3DMakeAffineTransform(m) }
+
+    private var children: [CALayer] = []
+    private weak var parent: CALayer?
+    open var superlayer: CALayer? { parent }
+    open var sublayers: [CALayer]? {
+        get { children.isEmpty ? nil : children }
+        set {
+            let next = newValue ?? []
+            for child in next { validateInsertion(child) }
+            for child in children where child.parent === self { child.parent = nil }
+            children = []
+            for child in next {
+                if child.parent !== self { child.removeFromSuperlayer() }
+                child.parent = self
+            }
+            children = next
+        }
+    }
+    private func validateInsertion(_ layer: CALayer) {
+        var ancestor: CALayer? = self
+        while let current = ancestor {
+            precondition(current !== layer, "Layer hierarchy must be acyclic")
+            ancestor = current.parent
+        }
+    }
+    private func index(of layer: CALayer) -> Int? { children.firstIndex { $0 === layer } }
+    private func insert(_ layer: CALayer, at index: Int) {
+        validateInsertion(layer)
+        var destination = min(index, children.count)
+        if layer.parent === self, let old = self.index(of: layer), old < destination { destination -= 1 }
+        layer.removeFromSuperlayer()
+        children.insert(layer, at: destination)
+        layer.parent = self
+    }
+    open func addSublayer(_ layer: CALayer) { insert(layer, at: children.count) }
+    open func insertSublayer(_ layer: CALayer, at idx: UInt32) { insert(layer, at: Int(idx)) }
+    open func insertSublayer(_ layer: CALayer, above sibling: CALayer?) {
+        insert(layer, at: sibling.flatMap { index(of: $0) }.map { $0 + 1 } ?? children.count)
+    }
+    open func insertSublayer(_ layer: CALayer, below sibling: CALayer?) {
+        insert(layer, at: sibling.map { index(of: $0) ?? children.count } ?? 0)
+    }
+    open func removeFromSuperlayer() {
+        if let parent, let index = parent.index(of: self) { parent.children.remove(at: index) }
+        parent = nil
+    }
+    open func replaceSublayer(_ oldLayer: CALayer, with newLayer: CALayer) {
+        precondition(index(of: oldLayer) != nil, "Old layer must be a child")
+        guard oldLayer !== newLayer else { return }
+        validateInsertion(newLayer)
+        newLayer.removeFromSuperlayer()
+        let index = index(of: oldLayer)!
+        children[index] = newLayer
+        oldLayer.parent = nil
+        newLayer.parent = self
+    }
+
+    // Each edge projects onto the parent plane before proceeding to the next edge.
+    private var parentMap: CATransform3D {
+        let a = anchor
+        var map = CATransform3DTranslate(transform, -a.x, -a.y, -anchorPointZ)
+        map = CATransform3DConcat(map, CATransform3DMakeTranslation(position.x, position.y, zPosition))
+        if let parent {
+            let pivot = parent.anchor
+            map = CATransform3DConcat(map, CATransform3DMakeTranslation(-pivot.x, -pivot.y, -parent.anchorPointZ))
+            map = CATransform3DConcat(map, parent.sublayerTransform)
+            map = CATransform3DConcat(map, CATransform3DMakeTranslation(pivot.x, pivot.y, parent.anchorPointZ))
+        }
+        return map
+    }
+    private static func project(_ p: CGPoint, _ t: CATransform3D) -> CGPoint {
+        let w = p.x * t.m14 + p.y * t.m24 + t.m44
+        return CGPoint(x: (p.x * t.m11 + p.y * t.m21 + t.m41) / w,
+                       y: (p.x * t.m12 + p.y * t.m22 + t.m42) / w)
+    }
+    private static func unproject(_ p: CGPoint, _ t: CATransform3D) -> CGPoint {
+        let a = t.m11 - p.x * t.m14, b = t.m21 - p.x * t.m24
+        let c = t.m12 - p.y * t.m14, d = t.m22 - p.y * t.m24
+        let x = p.x * t.m44 - t.m41, y = p.y * t.m44 - t.m42
+        let determinant = a * d - b * c
+        guard determinant != 0 else { return project(p, t) }
+        return CGPoint(x: (x * d - b * y) / determinant, y: (a * y - x * c) / determinant)
+    }
+    private static func mapRect(_ rect: CGRect, _ map: (CGPoint) -> CGPoint) -> CGRect {
+        if rect.isNull || rect.isInfinite { return rect }
+        let corners = [CGPoint(x: rect.minX, y: rect.minY), CGPoint(x: rect.maxX, y: rect.minY),
+                       CGPoint(x: rect.minX, y: rect.maxY), CGPoint(x: rect.maxX, y: rect.maxY)].map(map)
+        let xs = corners.map { $0.x }, ys = corners.map { $0.y }
+        return CGRect(x: xs.min()!, y: ys.min()!, width: xs.max()! - xs.min()!, height: ys.max()! - ys.min()!)
+    }
+    private var ancestry: [CALayer] {
+        var layers: [CALayer] = [self]
+        while let parent = layers.last?.parent { layers.append(parent) }
+        return layers
+    }
+    private static func conversionPaths(_ source: CALayer?, _ destination: CALayer?) -> ([CALayer], [CALayer]) {
+        var outward = source?.ancestry ?? [], inward = destination?.ancestry ?? []
+        while let a = outward.last, let b = inward.last, a === b {
+            outward.removeLast()
+            inward.removeLast()
+        }
+        return (outward, inward.reversed())
+    }
+    open func convert(_ p: CGPoint, to l: CALayer?) -> CGPoint {
+        let (outward, inward) = Self.conversionPaths(self, l)
+        let rootPoint = outward.reduce(p) { Self.project($0, $1.parentMap) }
+        return inward.reduce(rootPoint) { Self.unproject($0, $1.parentMap) }
+    }
+    open func convert(_ p: CGPoint, from l: CALayer?) -> CGPoint {
+        let (outward, inward) = Self.conversionPaths(l, self)
+        let rootPoint = outward.reduce(p) { Self.project($0, $1.parentMap) }
+        return inward.reduce(rootPoint) { Self.unproject($0, $1.parentMap) }
+    }
+    open func convert(_ r: CGRect, to l: CALayer?) -> CGRect { Self.mapRect(r) { convert($0, to: l) } }
+    open func convert(_ r: CGRect, from l: CALayer?) -> CGRect { Self.mapRect(r) { convert($0, from: l) } }
+
+    // Declarations recorded by the compile probes. Their runtime behavior awaits its spec memo.
+    public init(layer: Any) { nashiUnimplemented("CALayer.init(layer:)") }
+    public init(remoteClientId client_id: UInt32) { nashiUnimplemented("CALayer.init(remoteClientId:)") }
+    open func presentation() -> Self? { nashiUnimplemented("CALayer.presentation()") }
+    open func model() -> Self { nashiUnimplemented("CALayer.model()") }
+    open var contents: Any? {
+        get { nashiUnimplemented("CALayer.contents") }
+        set { nashiUnimplemented("CALayer.contents") }
+    }
+    open var contentsRect: CGRect {
+        get { nashiUnimplemented("CALayer.contentsRect") }
+        set { nashiUnimplemented("CALayer.contentsRect") }
+    }
+    open var contentsCenter: CGRect {
+        get { nashiUnimplemented("CALayer.contentsCenter") }
+        set { nashiUnimplemented("CALayer.contentsCenter") }
+    }
+    open func display() { nashiUnimplemented("CALayer.display()") }
+    open func draw(in ctx: CGContext) { nashiUnimplemented("CALayer.draw(in:)") }
+    open var mask: CALayer? {
+        get { nashiUnimplemented("CALayer.mask") }
+        set { nashiUnimplemented("CALayer.mask") }
+    }
+    open var isDoubleSided: Bool {
+        get { nashiUnimplemented("CALayer.isDoubleSided") }
+        set { nashiUnimplemented("CALayer.isDoubleSided") }
+    }
+    open var shadowOpacity: Float {
+        get { nashiUnimplemented("CALayer.shadowOpacity") }
+        set { nashiUnimplemented("CALayer.shadowOpacity") }
+    }
+    open var shadowRadius: CGFloat {
+        get { nashiUnimplemented("CALayer.shadowRadius") }
+        set { nashiUnimplemented("CALayer.shadowRadius") }
+    }
+    open var shadowOffset: CGSize {
+        get { nashiUnimplemented("CALayer.shadowOffset") }
+        set { nashiUnimplemented("CALayer.shadowOffset") }
+    }
+    open var shadowColor: CGColor? {
+        get { nashiUnimplemented("CALayer.shadowColor") }
+        set { nashiUnimplemented("CALayer.shadowColor") }
+    }
+    open var shadowPath: CGPath? {
+        get { nashiUnimplemented("CALayer.shadowPath") }
+        set { nashiUnimplemented("CALayer.shadowPath") }
+    }
+    open var style: [AnyHashable : Any]? {
+        get { nashiUnimplemented("CALayer.style") }
+        set { nashiUnimplemented("CALayer.style") }
+    }
+    open var allowsEdgeAntialiasing: Bool {
+        get { nashiUnimplemented("CALayer.allowsEdgeAntialiasing") }
+        set { nashiUnimplemented("CALayer.allowsEdgeAntialiasing") }
+    }
+    open var allowsGroupOpacity: Bool {
+        get { nashiUnimplemented("CALayer.allowsGroupOpacity") }
+        set { nashiUnimplemented("CALayer.allowsGroupOpacity") }
+    }
+    open var filters: [Any]? {
+        get { nashiUnimplemented("CALayer.filters") }
+        set { nashiUnimplemented("CALayer.filters") }
+    }
+    open var compositingFilter: Any? {
+        get { nashiUnimplemented("CALayer.compositingFilter") }
+        set { nashiUnimplemented("CALayer.compositingFilter") }
+    }
+    open var backgroundFilters: [Any]? {
+        get { nashiUnimplemented("CALayer.backgroundFilters") }
+        set { nashiUnimplemented("CALayer.backgroundFilters") }
+    }
+    open var minificationFilterBias: Float {
+        get { nashiUnimplemented("CALayer.minificationFilterBias") }
+        set { nashiUnimplemented("CALayer.minificationFilterBias") }
+    }
+    open var isOpaque: Bool {
+        get { nashiUnimplemented("CALayer.isOpaque") }
+        set { nashiUnimplemented("CALayer.isOpaque") }
+    }
+    open func contentsAreFlipped() -> Bool { nashiUnimplemented("CALayer.contentsAreFlipped()") }
+    open var isGeometryFlipped: Bool {
+        get { nashiUnimplemented("CALayer.isGeometryFlipped") }
+        set { nashiUnimplemented("CALayer.isGeometryFlipped") }
+    }
+    open var drawsAsynchronously: Bool {
+        get { nashiUnimplemented("CALayer.drawsAsynchronously") }
+        set { nashiUnimplemented("CALayer.drawsAsynchronously") }
+    }
+    open var shouldRasterize: Bool {
+        get { nashiUnimplemented("CALayer.shouldRasterize") }
+        set { nashiUnimplemented("CALayer.shouldRasterize") }
+    }
+    open var rasterizationScale: CGFloat {
+        get { nashiUnimplemented("CALayer.rasterizationScale") }
+        set { nashiUnimplemented("CALayer.rasterizationScale") }
+    }
+    open func render(in ctx: CGContext) { nashiUnimplemented("CALayer.render(in:)") }
+    open var contentsScale: CGFloat {
+        get { nashiUnimplemented("CALayer.contentsScale") }
+        set { nashiUnimplemented("CALayer.contentsScale") }
+    }
+    open func setNeedsDisplay() { nashiUnimplemented("CALayer.setNeedsDisplay()") }
+    open func setNeedsDisplay(_ r: CGRect) { nashiUnimplemented("CALayer.setNeedsDisplay(_:)") }
+    open var needsDisplayOnBoundsChange: Bool {
+        get { nashiUnimplemented("CALayer.needsDisplayOnBoundsChange") }
+        set { nashiUnimplemented("CALayer.needsDisplayOnBoundsChange") }
+    }
+    open func displayIfNeeded() { nashiUnimplemented("CALayer.displayIfNeeded()") }
+    open func needsDisplay() -> Bool { nashiUnimplemented("CALayer.needsDisplay()") }
+    open class func needsDisplay(forKey key: String) -> Bool { nashiUnimplemented("CALayer.needsDisplay(forKey:)") }
+    open func removeAllAnimations() { nashiUnimplemented("CALayer.removeAllAnimations()") }
+    open func removeAnimation(forKey key: String) { nashiUnimplemented("CALayer.removeAnimation(forKey:)") }
+    open func animationKeys() -> [String]? { nashiUnimplemented("CALayer.animationKeys()") }
+    open func setNeedsLayout() { nashiUnimplemented("CALayer.setNeedsLayout()") }
+    open func layoutSublayers() { nashiUnimplemented("CALayer.layoutSublayers()") }
+    open func layoutIfNeeded() { nashiUnimplemented("CALayer.layoutIfNeeded()") }
+    open func needsLayout() -> Bool { nashiUnimplemented("CALayer.needsLayout()") }
+    open func preferredFrameSize() -> CGSize { nashiUnimplemented("CALayer.preferredFrameSize()") }
+    open func convertTime(_ t: Double, from l: CALayer?) -> Double { nashiUnimplemented("CALayer.convertTime(_:from:)") }
+    open func convertTime(_ t: Double, to l: CALayer?) -> Double { nashiUnimplemented("CALayer.convertTime(_:to:)") }
+    open func hitTest(_ p: CGPoint) -> CALayer? { nashiUnimplemented("CALayer.hitTest(_:)") }
+    open func contains(_ p: CGPoint) -> Bool { nashiUnimplemented("CALayer.contains(_:)") }
+    open var visibleRect: CGRect { nashiUnimplemented("CALayer.visibleRect") }
+    open func scroll(_ p: CGPoint) { nashiUnimplemented("CALayer.scroll(_:)") }
+    open func scrollRectToVisible(_ r: CGRect) { nashiUnimplemented("CALayer.scrollRectToVisible(_:)") }
+    open var name: String? {
+        get { nashiUnimplemented("CALayer.name") }
+        set { nashiUnimplemented("CALayer.name") }
+    }
+    open func shouldArchiveValue(forKey key: String) -> Bool { nashiUnimplemented("CALayer.shouldArchiveValue(forKey:)") }
+    open class func defaultValue(forKey key: String) -> Any? { nashiUnimplemented("CALayer.defaultValue(forKey:)") }
+    open var preferredDynamicRange: CALayer.DynamicRange {
+        get { nashiUnimplemented("CALayer.preferredDynamicRange") }
+        set { nashiUnimplemented("CALayer.preferredDynamicRange") }
+    }
+    open var contentsHeadroom: CGFloat {
+        get { nashiUnimplemented("CALayer.contentsHeadroom") }
+        set { nashiUnimplemented("CALayer.contentsHeadroom") }
+    }
+    open var wantsExtendedDynamicRangeContent: Bool {
+        get { nashiUnimplemented("CALayer.wantsExtendedDynamicRangeContent") }
+        set { nashiUnimplemented("CALayer.wantsExtendedDynamicRangeContent") }
+    }
+    open var toneMapMode: CALayer.ToneMapMode {
+        get { nashiUnimplemented("CALayer.toneMapMode") }
+        set { nashiUnimplemented("CALayer.toneMapMode") }
+    }
+
+    public struct DynamicRange: RawRepresentable, Hashable, Sendable {
+        public let rawValue: String
+        public init(rawValue: String) { self.rawValue = rawValue }
+        public static var automatic: DynamicRange { nashiUnimplemented("CALayer.DynamicRange.automatic") }
+        public static var standard: DynamicRange { nashiUnimplemented("CALayer.DynamicRange.standard") }
+        public static var constrainedHigh: DynamicRange { nashiUnimplemented("CALayer.DynamicRange.constrainedHigh") }
+        public static var high: DynamicRange { nashiUnimplemented("CALayer.DynamicRange.high") }
+    }
+
+    public struct ToneMapMode: RawRepresentable, Hashable, Sendable {
+        public let rawValue: String
+        public init(rawValue: String) { self.rawValue = rawValue }
+        public static var automatic: ToneMapMode { nashiUnimplemented("CALayer.ToneMapMode.automatic") }
+        public static var never: ToneMapMode { nashiUnimplemented("CALayer.ToneMapMode.never") }
+        public static var ifSupported: ToneMapMode { nashiUnimplemented("CALayer.ToneMapMode.ifSupported") }
     }
 
     open func render(in ctx: CGContext) {
