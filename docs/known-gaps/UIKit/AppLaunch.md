@@ -61,8 +61,8 @@ request for these points.
 - `application_reflected_class` records UIApplication on the oracle, while Nashi's Swift class
   reflects as UIKit.UIApplication (its Objective-C name is UIApplication).
 
-The repaired public geometry, scale and delegate probes pass on the target. The latest
-AppLaunch conformance run reports 94 of 95 passing, with only the reflected-class gap above.
+The repaired public geometry, scale and delegate probes and the two additional hidden-root probes pass on the target.
+The latest AppLaunch conformance run reports 96 of 97 passing, with only the reflected-class gap above.
 
 The public application identity probe installs a delegate locally and restores the prior value.
 This checks the delegate property in both probe hosts, not the installation of a delegate by an entry point.
