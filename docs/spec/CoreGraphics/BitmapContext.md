@@ -339,11 +339,6 @@ Paths
 Each is "Unspecified: confirm with a probe"; the inputs named would settle it.
 
 - A bitmap too large to allocate.
-- The full coverage map of path clips with one positive infinite extent, particularly
-  the edge opposite the descending boundary sampled in `clip_nonfinite_rectangles`. Change the
-  rectangle origin and finite extent, vary the CTM at addition, and compare the
-  context builder against immutable and mutable path additions. Record complete
-  bitmap coverage and bounds for each construction to distinguish the geometry.
 - Drawing from more than one thread.
 - Creation with component widths other than the recorded 5- and 8-bit requests, floating-point
   components, and additional destination color-space models. Vary the width and component
@@ -506,8 +501,26 @@ rasterization and edge quantization.
   lying outside the reported bounds. The current implementation extends
   the finite edge diagonally in the direction of the infinite extent and
   integrates coverage on the scanline grid, rounding half coverage to 128
-  as recorded in these samples. The full geometry remains unspecified under
-  "Not probed".
+  as recorded in these samples.
+
+Unspecified, awaiting the oracle:
+
+- `clip_infinite_extent_coverage` records the full coverage map of path clips
+  with one positive infinite extent. It uses 16-by-16 bitmaps, transposing
+  the input rectangle between infinite width and infinite height. The initial
+  rectangle starts at (4, 4) with finite extent 5. Independent shifts along
+  each axis, finite extents 3 and 8, origins outside the bitmap along either
+  axis, and fractional origins and extents vary this geometry under identity.
+  The initial rectangle is also added under translation, nonuniform scale,
+  rotation with translation, shear and reflection. Each of these inputs is
+  constructed separately through the context rectangle builder, an immutable
+  rectangle path and a mutable rectangle path. The probe records emptiness
+  before clipping and the clip bounds and nullness under the addition CTM
+  and after concatenating its inverse. A subsequent opaque full-bitmap fill
+  records every alpha byte of the resulting coverage in memory-row order.
+  The complete maps distinguish the geometry of both edges of the region,
+  their dependence on the finite extent and origin, and whether the CTM
+  transforms an already unbounded contour or changes how it is constructed.
 
 For outlines exceeding the signed FreeType point count, each tile first clips
 and flattens contours to its neighborhood. If the resulting outline still
