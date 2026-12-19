@@ -220,8 +220,9 @@ Equality, hashing, text and coding
   for this follow-up, with each discrepancy recorded in `docs/known-gaps.md`.
   The existing non-finite operand implementation uses numerical edges for union, intersection and
   predicates, including the finite numerical bounds of `infinite`. The non-finite follow-up
-  `CoreGraphics/GeometryNonFinite` reran `make conform FILTER=CoreGraphics/Geometry` and the judge
-  reported 548/548 PASS. The remaining unobserved inputs are listed under "Not probed".
+  `CoreGraphics/GeometryNonFinite` added oracle coverage for 17 further probes. After implementing
+  their division and NaN sign-bit observations, `make conform FILTER=CoreGraphics/Geometry`
+  reported 565/565 PASS.
 
 ## Probe coverage
 
@@ -475,7 +476,7 @@ bit-encoding probe sources.
   The oracle records all three nil statuses as false and raw values `0`, `4`, and
   `4294967295`, matching direct initialization.
 
-## Additional non-finite operand probes awaiting oracle answers
+## Additional non-finite operand oracle answers
 
 - U19: `rect_divide_infinite_distances` records both slice and remainder component bits
   at negative and positive infinity from each of the four edges, for an ordinary rectangle,
@@ -494,7 +495,35 @@ bit-encoding probe sources.
   second components that are both NaN or one NaN and one finite. Their corresponding `*_nonfinite_hash` probes compare
   hashes against hashes formed by combining the two components in order, in the same process.
 
-The new probes await an oracle run. This memo states no oracle answer for those inputs yet.
+- U19: `rect_divide_infinite_distances` confirms the existing distance comparisons for all
+  four edges: negative infinity clamps to zero, positive infinity clamps to a numeric
+  extent and survives unchanged when the selected extent is NaN.
+- U7 and U9: `rect_nonfinite_classification` records false for all three classifications
+  on each of the eight inputs. `rect_nonfinite_derived` records positive infinite dimensions
+  for both signs of infinite extent. A negative infinite extent moves the minimum to
+  negative infinity and produces positive quiet NaN for both center and maximum.
+  `rect_nonfinite_standardized` records the corresponding standardized dimensions and origins.
+- U11: `rect_nonfinite_integral` records positive quiet NaN extent when the rounded
+  minimum and maximum are both negative infinity, or when the maximum is NaN from a
+  negative infinite source extent. The unaffected axis rounds outward as usual.
+- U13 to U18: `rect_nonfinite_offset`, `rect_nonfinite_inset`, `rect_nonfinite_union`,
+  `rect_nonfinite_intersection`, `rect_nonfinite_contains_point`, `rect_nonfinite_contains_rect`
+  and `rect_nonfinite_intersects_rect` agree with the existing standardized arithmetic,
+  numerical-edge extrema and predicate comparisons on the tested inputs. For example,
+  union of the negative-infinite-origin rectangle and the ordinary rectangle has infinite
+  extent on the affected axis, while intersection is null in both orders. Point containment
+  rejects all tested points with negative-infinite or NaN origin receivers and accepts
+  the interior point for positive-infinite extents.
+- U19: `rect_nonfinite_divide` returns two canonical nulls for either stored origin
+  coordinate equal to negative infinity, even though `isNull` is false. NaN origins
+  and infinite extents with finite stored origins follow the ordinary division arithmetic.
+  The maximum-edge slice of a negative-infinite extent has a positive quiet NaN cut
+  coordinate. The target uses positive quiet NaN for these invalid infinite sums and
+  for integral's invalid infinite differences, preserving the oracle's recorded sign bit.
+- U20 and U21: `cgpoint_nonfinite_equality`, `cgsize_nonfinite_equality`,
+  `cgpoint_nonfinite_hash` and `cgsize_nonfinite_hash` confirm component equality
+  (matching infinities compare equal, opposite infinities and NaNs compare unequal),
+  and component hashing in stored order for both types.
 
 ### Additional finite operand oracle answers
 

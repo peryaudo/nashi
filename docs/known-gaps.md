@@ -863,11 +863,10 @@ failures above and the 90 probes named below, which are of these kinds:
   `CGRectEdge` from the C header. The public target judge reports 548/548 PASS,
   including the layout and mirror type names, the enum text and mirrors, unknown raw
   values, and the exhaustive switch. No public geometry probe remains failing.
-- `CoreGraphics/GeometryNonFinite` reran the public Geometry judge, which reported
-  548/548 PASS, including non-finite distances, NaN extents, and operations beyond
-  the infinite rectangle's numerical bounds. The memo's "Additional non-finite operand
-  probes awaiting oracle answers" section lists the newly probed inputs pending oracle
-  observations and implementation verification.
+- `CoreGraphics/GeometryNonFinite` covered additional non-finite origins, extents,
+  distances, point and size equality and hashing. The public Geometry judge reported
+  565/565 PASS after correcting division of infinite stored origins and the NaN sign
+  in derived values, integral and maximum-edge division. No public probe remains failing.
 
 ## QuartzCore/CALayer
 

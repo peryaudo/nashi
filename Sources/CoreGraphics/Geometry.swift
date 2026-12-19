@@ -2,6 +2,17 @@
 
 // The geometry types of Core Graphics (docs/spec/CoreGraphics/Geometry.md).
 
+// Invalid arithmetic between infinities produces a positive quiet NaN.
+private func geometrySum(_ lhs: CGFloat, _ rhs: CGFloat) -> CGFloat {
+    if lhs.isInfinite && lhs == -rhs { return .nan }
+    return lhs + rhs
+}
+
+private func geometryDifference(_ lhs: CGFloat, _ rhs: CGFloat) -> CGFloat {
+    if lhs.isInfinite && lhs == rhs { return .nan }
+    return lhs - rhs
+}
+
 extension CGPoint: Hashable {
     public static func == (lhs: CGPoint, rhs: CGPoint) -> Bool {
         lhs.x == rhs.x && lhs.y == rhs.y
@@ -187,11 +198,11 @@ extension CGRect {
     }
 
     public var midX: CGFloat {
-        minX + width / 2
+        geometrySum(minX, width / 2)
     }
 
     public var maxX: CGFloat {
-        minX + width
+        geometrySum(minX, width)
     }
 
     public var minY: CGFloat {
@@ -199,11 +210,11 @@ extension CGRect {
     }
 
     public var midY: CGFloat {
-        minY + height / 2
+        geometrySum(minY, height / 2)
     }
 
     public var maxY: CGFloat {
-        minY + height
+        geometrySum(minY, height)
     }
 
     public var isEmpty: Bool {
@@ -226,7 +237,8 @@ extension CGRect {
     public var integral: CGRect {
         if isNull || isInfinite { return self }
         let x = minX.rounded(.down), y = minY.rounded(.down)
-        return CGRect(x: x, y: y, width: maxX.rounded(.up) - x, height: maxY.rounded(.up) - y)
+        return CGRect(x: x, y: y, width: geometryDifference(maxX.rounded(.up), x),
+                      height: geometryDifference(maxY.rounded(.up), y))
     }
 
     public func contains(_ point: CGPoint) -> Bool {
@@ -280,7 +292,7 @@ extension CGRect {
     }
 
     public func divided(atDistance: CGFloat, from fromEdge: CGRectEdge) -> (slice: CGRect, remainder: CGRect) {
-        if isNull { return (.null, .null) }
+        if origin.x.isInfinite || origin.y.isInfinite { return (.null, .null) }
         let rect = standardized
         let horizontal = fromEdge == .minXEdge || fromEdge == .maxXEdge
         let extent = horizontal ? width : height
@@ -294,7 +306,7 @@ extension CGRect {
             remainder.size.width -= distance
         case .maxXEdge:
             remainder.size.width -= distance
-            slice.origin.x += remainder.size.width
+            slice.origin.x = geometrySum(slice.origin.x, remainder.size.width)
             slice.size.width = distance
         case .minYEdge:
             slice.size.height = distance
@@ -302,7 +314,7 @@ extension CGRect {
             remainder.size.height -= distance
         default:
             remainder.size.height -= distance
-            slice.origin.y += remainder.size.height
+            slice.origin.y = geometrySum(slice.origin.y, remainder.size.height)
             slice.size.height = distance
         }
         return (slice, remainder)
