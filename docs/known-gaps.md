@@ -886,6 +886,17 @@ conversion probes, which are of these kinds:
   signed finite saturation of larger values and infinities. Eight finite components in
   each probe (four magnitudes and their negatives) remain one Float step below the oracle.
 
+- The U39 direct generic RGB-to-linear-gray matrix correction passes all three
+  low mixed probes. The earlier full public judge reported 231/333 PASS.
+  The three primary ramps remain failing on exact nonlinear transfer rounding.
+  Individual reruns confirm these representative mismatches:
+
+  | Probe | Record and component index | Oracle bits | Target bits |
+  |---|---|---|---|
+  | `generic_rgb_to_linear_gray_primary_red` | `2.outputBits` [0] | `3f5af4dae0000000` | `3f5af4db00000000` |
+  | `generic_rgb_to_linear_gray_primary_green` | `2.outputBits` [0] | `3f72c40660000000` | `3f72c40680000000` |
+  | `generic_rgb_to_linear_gray_primary_blue` | `2.outputBits` [0] | `3f42d27f60000000` | `3f42d27f80000000` |
+
 ## CoreGraphics/Geometry
 
 - 2026-12-18 `dictionaryRepresentation` and `init(dictionaryRepresentation:)` of `CGPoint`, `CGSize` and `CGRect` are not declared and have no `api-docs` entry: their type is `CFDictionary`, which no module of Nashi declares (`docs/spec/CoreGraphics/Geometry.md`, "Scope").
@@ -979,13 +990,6 @@ Members with a documentation page that the area of the view as a hierarchy over 
   They remain unskipped and are owed by
   `UIKit/UIViewOnTarget`. See the [memo](spec/UIKit/UIView.md#oracle-answers)
   for the oracle observations.
-
-The U39 direct generic RGB-to-linear-gray matrix correction passes all three
-low mixed probes. The three primary ramps
-`generic_rgb_to_linear_gray_primary_red`,
-`generic_rgb_to_linear_gray_primary_green`, and
-`generic_rgb_to_linear_gray_primary_blue` remain failing on exact nonlinear
-transfer rounding. The public judge reports 231/333 PASS.
 
 ## UIKit/UIColor
 
