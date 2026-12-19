@@ -37,7 +37,7 @@ func probe_QuartzCore_LayerContents_interpolation_nearest_none(_ r: Recorder) {
     layer.magnificationFilter = .nearest
     context.interpolationQuality = .none
     layer.render(in: context)
-    let points: [(Int, Int)] = [(4, 16), (12, 16), (20, 16), (28, 16), (36, 16), (44, 16), (52, 16), (60, 16)]
+    let points = (0..<64).map { ($0, 16) }
     let data = context.data!.assumingMemoryBound(to: UInt8.self)
     let samples = points.map { x, y in
         let offset = y * context.bytesPerRow + x * 4

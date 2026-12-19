@@ -33,5 +33,5 @@ func probe_QuartzCore_LayerContents_rounded_true(_ r: Recorder) {
     host.layer.addSublayer(layer)
     layer.cornerRadius = 24
     layer.masksToBounds = true
-    r.samples("rgba", host, size: size, points: [CGPoint(x: 44.5, y: 20.5), CGPoint(x: 52.5, y: 28.5), CGPoint(x: 64.5, y: 40.5), CGPoint(x: 88.5, y: 56.5)])
+    r.samples("rgba", host, size: size, points: [CGPoint(x: 44.5, y: 20.5), CGPoint(x: 52.5, y: 28.5), CGPoint(x: 76.5, y: 40.5), CGPoint(x: 100.5, y: 76.5)])
 }

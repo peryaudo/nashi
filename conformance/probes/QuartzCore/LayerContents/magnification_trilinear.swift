@@ -32,5 +32,6 @@ func probe_QuartzCore_LayerContents_magnification_trilinear(_ r: Recorder) {
     layer.contents = image
     host.layer.addSublayer(layer)
     layer.magnificationFilter = .trilinear
-    r.samples("rgba", host, size: size, points: [CGPoint(x: 44.5, y: 32.5), CGPoint(x: 52.5, y: 32.5), CGPoint(x: 60.5, y: 32.5), CGPoint(x: 68.5, y: 32.5), CGPoint(x: 76.5, y: 32.5), CGPoint(x: 84.5, y: 32.5), CGPoint(x: 92.5, y: 32.5), CGPoint(x: 100.5, y: 32.5)])
+    let points = (0..<64).map { CGPoint(x: CGFloat(40 + $0) + 0.5, y: 32.5) }
+    r.samples("rgba", host, size: size, points: points)
 }

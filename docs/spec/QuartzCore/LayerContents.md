@@ -233,8 +233,7 @@ Nine parts, image N in layout Large
   - Center partly outside, (0.5, 0.5, 1, 1), which D14 leaves undefined.
 
 Sampling
-- U22. Does `render(in:)` follow the filters? Image P with `resize` on a layer of 64×32, at x 4, 12, 20, 28, 36, 44,
-  52, 60, y 16, for `magnificationFilter` `nearest`, `linear` and `trilinear`. Nearest gives a step at 32; a linear
+- U22. Does `render(in:)` follow the filters? Image P with `resize` on a layer of 64×32, at all 64 pixel centers along y 16, for `magnificationFilter` `nearest`, `linear` and `trilinear`. Nearest gives a step at 32; a linear
   ramp between the pixel centers runs from 16 to 48; smoother filters differ from both. Repeat `nearest` and
   `linear` with the context's `interpolationQuality` set to `.none` and to `.high`, through a context the
   probe makes: which of the two settings wins?
