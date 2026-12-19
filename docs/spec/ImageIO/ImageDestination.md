@@ -257,3 +257,28 @@ quality, alpha background, small images, TIFF/Exif, context mutation, PNG animat
 and text, JPEG JFIF, and adding from a source. It uses different quadrant colors and image
 sizes from the public observations where applicable. The oracle has yet to confirm these
 observations.
+
+## Follow-up observations to distinguish property handling
+
+The first oracle observations for `*_property_orientation_*` and
+`*_option_orientation_*` give the same read-back as nil properties. In contrast,
+`png_to_png_nil`, `jpeg_tiff_exif` and `png_tiff_exif` report an orientation of 6
+alongside resolution. The public orientation matrix with both DPI keys, and the
+TIFF-only orientation probes without resolution, distinguish these conditions (U20).
+
+For U28, the initial setter probes likewise have no distinguishing metadata in
+read-back. The follow-up probes use both DPI keys and orientation, including
+conflicting values, consecutive setter calls, clearing with nil, and propagation
+to two PNG frames. The gradient JPEG probes compare data equality against separate
+quality-only encodings to distinguish the conflicting options without recording
+encoded bytes or lengths.
+
+For U14 and U15, the first oracle results of both `*_finalize_twice` probes report
+false for the second finalization and for data equality. The follow-up probes
+record the relation of lengths, prefix preservation, and the complete read-back
+after the second finalize, with and without an intervening add or setter call.
+
+For U18, source-to-destination probes now record the input dictionary as well as
+the resulting dictionary. They vary inherited resolution through top-level and
+nested TIFF keys, including removal with null, and remove a single nested key
+while leaving its neighbours unspecified. Both PNG and JPEG sources are covered.
