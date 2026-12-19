@@ -268,6 +268,13 @@ Copies and crops
   the source offset, packed stride, data length and full data bytes for every input.
   A stride or data count of -1 records a missing image or missing data respectively.
   Each case creates at most 241 images and drains the autorelease pool between inputs.
+  The `*_perturb_24_8_w5_h4` and `*_perturb_24_8_w5_h5` cases extend the same
+  unaligned crops to four and five rows at every depth. In the 4-bit layout,
+  the `crop_four_bit_perturb_24_*_w*_h3` cases compare strides 7, 9 and 10 at
+  widths 5 and 7, together with the existing `crop_four_bit_perturb_24_10`
+  (width 5). Packed stride times crop height is 9 for width 5 and 12 for width
+  7 if the observed packed strides persist. These inputs test equality with
+  the source stride as well as both sides of that boundary.
 - U17. `copy(colorSpace:)` from device RGB to sRGB and from device gray to gamma 2.2 gray: bytes
   unchanged or converted, and the space returned. To a space with another number of components and on a
   mask: nil, as documented. On an `alphaOnly` image: nil or not.
@@ -513,8 +520,8 @@ Copies and crops
   unchanged. In `crop_four_bit_tall_wide_crop`, the width-7 crop has packed
   stride 4 and returns twelve bytes whose shifted rows fit starts 0, 8 and 28.
   Both exceptional layouts have crop height times packed stride greater than
-  source stride. The goldens establish these cases; further crop heights and
-  the transition around this size relation remain unprobed.
+  source stride. The new four- and five-row crops and stride-boundary
+  perturbation cases described in U16 await oracle answers.
 - U17. `copy_srgb` and `copy_gray` change the name to kCGColorSpaceSRGB and
   kCGColorSpaceGenericGrayGamma2_2 respectively, preserving the samples and layout.
   `copy_mismatch` and `copy_mask_space` give nil. `copy_alpha` has no source;
@@ -609,11 +616,9 @@ Each is "Unspecified: confirm with a probe"; the inputs named would settle it.
   the actual source alpha mode, copy existence, properties and bytes.
 - U16, `cropping(to:)` for an unaligned sub-byte crop taller than three rows, and
   at the boundary where crop height times packed stride equals or exceeds source
-  stride. Repeat the byte-perturbation method for a 13-by-24 source with stride 8,
-  crop width 5 and depths 1, 2 and 4, varying crop height to 4 and 5. For 4-bit
-  crops of height 3, also compare source strides 7, 9 and 10 and crop widths 5
-  and 7 where the rectangle fits. Record packed stride, returned length and
-  contribution of each source byte to the output, including partial packed rows.
+  stride. The additional byte-perturbation cases described in U16 record packed
+  stride, returned length and contribution of each source byte, including partial
+  packed rows. Their oracle observations are pending.
 - Images whose size in bytes overflows or cannot be allocated: `bytesPerRow * height` just above
   `Int.max`.
 - A `releaseData`, pointer or position function that returns more bytes than asked.
