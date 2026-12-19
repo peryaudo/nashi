@@ -623,9 +623,25 @@ which preserve the destination. Rounding the destination contribution or
 using a denominator of 256 fails some recorded values. This confirms the
 packed-gray rule used by the current rectangle implementation.
 
-The supported bitmap spaces are DeviceRGB, sRGB and DeviceGray. Other component
-widths and raw order/alpha inputs outside the observed domain trap pending
-implementation, except for the five-bit DeviceRGB, premultipliedLast,
-default-order rejection recorded by `create_five_bits`. Other five-bit formats
-trap, including the RGB noneSkipFirst layout documented in [Qctx].
-Blend modes other than normal and copy are outside the implemented scope.
+### sRGB pixel format domain (awaiting oracle answers)
+
+`create_srgb_order_formats` repeats the DeviceRGB order-format matrix
+with an sRGB destination. It requests each of the eight alpha raw values
+observed in U6 crossed with orders 0, 4096, 8192, 12288 and 16384.
+Each request uses 8 bits per component, width 16, height 8, nil data and
+automatic stride. On success it records bits per pixel, stride, alpha
+information and bitmap information, and exact integer bytes at interior
+pixels of opaque and translucent RGB (0.2, 0.6, 0.9) fills with alpha
+1 and 0.4 respectively. The matched inputs distinguish a shared
+DeviceRGB/sRGB format table and byte layout from destination-specific
+acceptance or storage. The probe awaits its first oracle answer.
+
+The recorded bitmap spaces are DeviceRGB, sRGB and DeviceGray. The
+DeviceRGB and DeviceGray 8-bit alpha/order domains tested above have
+oracle answers; the matching sRGB domain awaits the new probe's results.
+Other component widths and raw order/alpha inputs beyond those domains
+remain unspecified except for the five-bit DeviceRGB, premultipliedLast,
+default-order rejection recorded by `create_five_bits`. Other five-bit
+formats, including the RGB noneSkipFirst layout documented in [Qctx],
+await observations and implementation. Blend modes other than normal
+and copy are outside the implemented scope.
