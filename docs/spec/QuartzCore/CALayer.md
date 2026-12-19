@@ -526,13 +526,18 @@ dividing by its homogeneous coordinate. With the translated matrix this
 intersection cancels the z translation. An invertible spatial transform
 whose projection is singular still follows the edge-on behavior above.
 
+The supplemental `convert_singular_z_scale_*` probes compare scale
+(2, 3, 1) with scale (2, 3, 0). Both have the same invertible
+layer-plane projection, while the latter spatial matrix is singular.
+They convert points and rectangles between the child and its parent,
+and between the child and a translated, scaled sibling. Both overloads
+record both directions, including component classifications. The inward
+results distinguish division by the x and y scale factors from use of
+the forward spatial matrix when its determinant is zero. The oracle
+answers are pending.
+
 ## Not probed
 
-- A singular spatial matrix whose layer-plane projection remains invertible,
-  such as scale (2, 3, 0), has no conversion golden. The implementation
-  inverts the layer-plane map when it is invertible. Point and rectangle
-  conversions in both directions would distinguish this from a forward-map
-  fallback based on the full spatial matrix's singularity.
 - Temporary retention of a detached child or a parent before the implicit
   transaction commits awaits the transaction area. The existing lifetime
   probes observe survival but do not identify the owner or the ordering of
