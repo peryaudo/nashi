@@ -4,7 +4,7 @@
 internal import NashiRuntime
 internal import CNashiPixman
 import Glibc
-public import FoundationEssentials
+internal import FoundationEssentials
 
 private enum RectanglePathBuilder { case context, immutable, mutable }
 
@@ -630,7 +630,7 @@ public struct CGBitmapInfo: OptionSet, Sendable, BitwiseCopyable,
     public static let floatInfoMask = Self(rawValue: 3840)
     public static let byteOrderMask = Self(rawValue: 28672)
     public static let floatComponents = Self(rawValue: 256)
-    public static let byteOrderDefault = Self(rawValue: 0)
+    public static let byteOrderDefault: Self = []
     public static let byteOrder16Little = Self(rawValue: 4096)
     public static let byteOrder32Little = Self(rawValue: 8192)
     public static let byteOrder16Big = Self(rawValue: 12288)

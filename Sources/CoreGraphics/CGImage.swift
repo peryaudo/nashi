@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: Apache-2.0
-public import FoundationEssentials
+internal import FoundationEssentials
 
 // Image metadata, validation and identity follow the CGImage memo U4–U18.
 public final class CGImage: Hashable, @unchecked Sendable {
