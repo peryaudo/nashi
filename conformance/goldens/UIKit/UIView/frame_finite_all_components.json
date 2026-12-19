@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIView/frame_finite_all_components",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": [10.0, 20.0, 40.0, 60.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9168cd0000eaea1e717c579512db3b6b810e705e0ef0f8cb546b0955a1aa27e9"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIView/bounds_finite_all_components",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": [10.0, 20.0, 40.0, 60.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "05e7ca2c21486aa812428e746c618a3ffb476656252ff2888ecf0b60aad7133a"
+}
