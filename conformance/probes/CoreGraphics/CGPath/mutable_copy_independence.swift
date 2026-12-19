@@ -30,7 +30,7 @@ private func observe(_ p: CGPath, _ r: Recorder, bits: Bool = false) {
     }
     r.record("elements", elements)
     r.record("empty", p.isEmpty)
-    r.record("current", p.currentPoint)
+    r.record("current", [Double(p.currentPoint.x), Double(p.currentPoint.y)])
     for (key, box) in [("controlBox", p.boundingBox), ("pathBox", p.boundingBoxOfPath)] {
         let values = [box.origin.x, box.origin.y, box.size.width, box.size.height].map { Double($0) }
         r.record(key, values)
@@ -49,7 +49,7 @@ func probe_CoreGraphics_CGPath_mutable_copy_independence(_ r: Recorder) {
     r.record("copyExists", true)
     p.addLine(to: CGPoint(x: 10, y: 20))
     p.closeSubpath()
-    r.record("originalCurrent", q.currentPoint)
+    r.record("originalCurrent", [Double(q.currentPoint.x), Double(q.currentPoint.y)])
     q.addLine(to: CGPoint(x: 70, y: 80))
     r.record("equalAfterMutation", p == q)
     observe(p, r)

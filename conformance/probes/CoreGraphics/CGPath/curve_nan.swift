@@ -30,7 +30,7 @@ private func observe(_ p: CGPath, _ r: Recorder, bits: Bool = false) {
     }
     r.record("elements", elements)
     r.record("empty", p.isEmpty)
-    r.record("current", p.currentPoint)
+    r.record("current", [Double(p.currentPoint.x), Double(p.currentPoint.y)])
     for (key, box) in [("controlBox", p.boundingBox), ("pathBox", p.boundingBoxOfPath)] {
         let values = [box.origin.x, box.origin.y, box.size.width, box.size.height].map { Double($0) }
         r.record(key, values)
@@ -45,7 +45,7 @@ private func observe(_ p: CGPath, _ r: Recorder, bits: Bool = false) {
 func probe_CoreGraphics_CGPath_curve_nan(_ r: Recorder) {
     let p = CGMutablePath()
     p.move(to: CGPoint(x: 1, y: 2))
-    p.addCurve(to: CGPoint(x: 4, y: 5), control1: CGPoint(x: .nan, y: 2), control2: CGPoint(x: 3, y: 4))
+    p.addCurve(to: CGPoint(x: 4, y: 5), control1: CGPoint(x: CGFloat.nan, y: 2), control2: CGPoint(x: 3, y: 4))
     r.record("contains", p.contains(.zero))
     observe(p, r)
 }

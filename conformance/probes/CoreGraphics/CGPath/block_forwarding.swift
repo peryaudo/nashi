@@ -10,5 +10,5 @@ func probe_CoreGraphics_CGPath_block_forwarding(_ r: Recorder) {
     func forward(_ block: (UnsafePointer<CGPathElement>) -> Void) { p.applyWithBlock(block) }
     var points: [CGPoint] = []
     forward { points.append($0.pointee.points[0]) }
-    r.record("points", points)
+    r.record("points", points.map { [Double($0.x), Double($0.y)] })
 }

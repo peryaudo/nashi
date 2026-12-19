@@ -30,7 +30,7 @@ private func observe(_ p: CGPath, _ r: Recorder, bits: Bool = false) {
     }
     r.record("elements", elements)
     r.record("empty", p.isEmpty)
-    r.record("current", p.currentPoint)
+    r.record("current", [Double(p.currentPoint.x), Double(p.currentPoint.y)])
     for (key, box) in [("controlBox", p.boundingBox), ("pathBox", p.boundingBoxOfPath)] {
         let values = [box.origin.x, box.origin.y, box.size.width, box.size.height].map { Double($0) }
         r.record(key, values)
@@ -44,7 +44,7 @@ private func observe(_ p: CGPath, _ r: Recorder, bits: Bool = false) {
 
 func probe_CoreGraphics_CGPath_containment_nan(_ r: Recorder) {
     let p = CGPath(rect: CGRect(x: 0, y: 0, width: 10, height: 10), transform: nil)
-    let points: [CGPoint] = [CGPoint(x: .nan, y: 5)]
+    let points: [CGPoint] = [CGPoint(x: CGFloat.nan, y: 5)]
     r.record("winding", points.map { p.contains($0) })
     r.record("evenOdd", points.map { p.contains($0, using: .evenOdd) })
     observe(p, r)

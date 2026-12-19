@@ -10,11 +10,11 @@ func probe_CoreGraphics_CGPath_element_pointer_storage(_ r: Recorder) {
         withUnsafeMutablePointer(to: &second) { b in
             var element = CGPathElement(type: .moveToPoint, points: a)
             r.record("initialPointer", element.points == a)
-            r.record("initialPoint", element.points.pointee)
+            r.record("initialPoint", [Double(element.points.pointee.x), Double(element.points.pointee.y)])
             element.type = .addLineToPoint
             element.points = b
             r.record("changedPointer", element.points == b)
-            r.record("changedPoint", element.points.pointee)
+            r.record("changedPoint", [Double(element.points.pointee.x), Double(element.points.pointee.y)])
             r.record("changedType", element.type.rawValue)
         }
     }
