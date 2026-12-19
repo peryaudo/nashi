@@ -1,0 +1,18 @@
+{
+  "probe": "QuartzCore/CALayer/position_nan_boundary",
+  "records": [
+    {
+      "key": "initial",
+      "kind": "value",
+      "value": [0.0, 0.0]
+    },
+    {
+      "key": "position",
+      "kind": "value",
+      "value": [0.0, 20.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8d59d8ee343f112837b061e35a0c93aee7c9ff24197552dd23f9f77707420b60"
+}

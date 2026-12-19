@@ -1,0 +1,23 @@
+{
+  "probe": "QuartzCore/CALayer/frame_nan_boundary",
+  "records": [
+    {
+      "key": "initial",
+      "kind": "value",
+      "value": [0.0, 0.0, 0.0, 0.0]
+    },
+    {
+      "key": "frame",
+      "kind": "value",
+      "value": [0.0, 20.0, 40.0, 50.0]
+    },
+    {
+      "key": "position",
+      "kind": "value",
+      "value": [20.0, 45.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0cfeea6b94f2ea00ed0bfcc6e5d73b365869526e5d87f8779451a79ab228a6b1"
+}

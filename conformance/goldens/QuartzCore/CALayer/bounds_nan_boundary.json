@@ -1,0 +1,18 @@
+{
+  "probe": "QuartzCore/CALayer/bounds_nan_boundary",
+  "records": [
+    {
+      "key": "initial",
+      "kind": "value",
+      "value": [0.0, 0.0, 0.0, 0.0]
+    },
+    {
+      "key": "zeroWidth",
+      "kind": "value",
+      "value": [5.0, 6.0, 0.0, 40.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d804a44a826a63779de93d75bd9d5342349a43f8c4439d53e8b1516796bd4bb5"
+}
