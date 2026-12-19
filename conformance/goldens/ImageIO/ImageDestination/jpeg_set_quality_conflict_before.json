@@ -1,0 +1,23 @@
+{
+  "probe": "ImageIO/ImageDestination/jpeg_set_quality_conflict_before",
+  "records": [
+    {
+      "key": "distinctQualities",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "destinationMatches",
+      "kind": "value",
+      "value": [false, false, true]
+    },
+    {
+      "key": "conflictMatches",
+      "kind": "value",
+      "value": [false, true, false, false]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "dbf770d8a8e705be26a59cfdc89dfdae1b0caba192a59f8e359b6ecff897bc3b"
+}

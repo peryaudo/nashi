@@ -1,0 +1,224 @@
+{
+  "probe": "ImageIO/ImageDestination/png_to_jpeg_resolution_override",
+  "records": [
+    {
+      "key": "input_empty",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "input_readable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "input_type",
+      "kind": "value",
+      "value": "public.png"
+    },
+    {
+      "key": "input_count",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "input_status",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "input_container_fileSizeMatches",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "input_container",
+      "kind": "value",
+      "value": {}
+    },
+    {
+      "key": "input_frame_0_status",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "input_frame_0",
+      "kind": "value",
+      "value": {
+        "ColorModel": "RGB",
+        "DPIHeight": 72.0,
+        "DPIWidth": 144.0,
+        "Depth": 8,
+        "Orientation": 6,
+        "PixelHeight": 32,
+        "PixelWidth": 48,
+        "ProfileName": "sRGB IEC61966-2.1",
+        "{Exif}": {
+          "ColorSpace": 1,
+          "PixelXDimension": 48,
+          "PixelYDimension": 32
+        },
+        "{IPTC}": {
+          "Byline": ["Author"],
+          "ObjectName": "Original"
+        },
+        "{PNG}": {
+          "Author": "Author",
+          "Chromaticities": [0.3127, 0.329, 0.64, 0.33, 0.3, 0.6, 0.15, 0.06],
+          "Gamma": 0.45455,
+          "InterlaceType": 0,
+          "Title": "Original",
+          "XPixelsPerMeter": 5669,
+          "YPixelsPerMeter": 2835,
+          "sRGBIntent": 0
+        },
+        "{TIFF}": {
+          "Artist": "Author",
+          "Orientation": 6,
+          "ResolutionUnit": 2,
+          "XResolution": 144.0,
+          "YResolution": 72.0
+        }
+      }
+    },
+    {
+      "key": "input_frame_0_size",
+      "kind": "value",
+      "value": [48, 32]
+    },
+    {
+      "key": "input_frame_0_layout",
+      "kind": "value",
+      "value": [8, 32, 5]
+    },
+    {
+      "key": "input_frame_0_provider",
+      "kind": "value",
+      "value": [
+        [210, 35, 70, 255],
+        [40, 180, 90, 255],
+        [25, 80, 220, 255],
+        [230, 170, 35, 255]
+      ]
+    },
+    {
+      "key": "input_frame_0_drawn",
+      "kind": "value",
+      "value": [
+        [210, 35, 70, 255],
+        [40, 180, 90, 255],
+        [25, 80, 220, 255],
+        [230, 170, 35, 255]
+      ]
+    },
+    {
+      "key": "finalized",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "empty",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "readable",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "type",
+      "kind": "value",
+      "value": "public.jpeg"
+    },
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "status",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "container_fileSizeMatches",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "container",
+      "kind": "value",
+      "value": {}
+    },
+    {
+      "key": "frame_0_status",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "frame_0",
+      "kind": "value",
+      "value": {
+        "ColorModel": "RGB",
+        "DPIHeight": 150.0,
+        "DPIWidth": 300.0,
+        "Depth": 8,
+        "Orientation": 6,
+        "PixelHeight": 32,
+        "PixelWidth": 48,
+        "ProfileName": "sRGB IEC61966-2.1",
+        "{Exif}": {
+          "ColorSpace": 1,
+          "PixelXDimension": 48,
+          "PixelYDimension": 32
+        },
+        "{IPTC}": {
+          "Byline": ["Author"],
+          "ObjectName": "Original"
+        },
+        "{JFIF}": {
+          "DensityUnit": 0,
+          "JFIFVersion": [1, 0, 1],
+          "XDensity": 300,
+          "YDensity": 150
+        },
+        "{TIFF}": {
+          "Artist": "Author",
+          "Orientation": 6,
+          "ResolutionUnit": 2,
+          "XResolution": 300.0,
+          "YResolution": 150.0
+        }
+      }
+    },
+    {
+      "key": "frame_0_size",
+      "kind": "value",
+      "value": [48, 32]
+    },
+    {
+      "key": "frame_0_layout",
+      "kind": "value",
+      "value": [8, 32, 5]
+    },
+    {
+      "key": "frame_0_drawn",
+      "kind": "sample",
+      "value": [
+        [0.823529, 0.137255, 0.27451, 1.0],
+        [0.156863, 0.705882, 0.356863, 1.0],
+        [0.098039, 0.317647, 0.862745, 1.0],
+        [0.901961, 0.670588, 0.137255, 1.0]
+      ]
+    },
+    {
+      "key": "sameProviderPixels",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0b32851622fa6a39f909ab6f3c7d225215f5a5df35fc417ee9841e57b3b9b805"
+}
