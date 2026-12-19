@@ -299,3 +299,14 @@ Nothing here has an answer.
 - An unbalanced `saveGState()` or `restoreGState()` left by `draw(_:)`. Input: each alone, then a second cycle.
 - Wide color and extended range content of the backing store. Input: a fill with a color
   outside sRGB, read from a bitmap that can hold it.
+
+## Probe coverage
+
+The public probes exercise property defaults and layer mappings, the complete content-mode
+raw-value domain, drawing triggers, invalidation rectangles, bounds and frame changes,
+context entry and state across calls, opacity and clearing, and sampled rendering.
+The holdout set samples the public behaviors of geometry changes and content placement,
+context entry and lifetime, drawing triggers, visibility, invalidation, repainting,
+background and opacity interactions, composition, clipping, and scale changes with
+different inputs. The protected sources are under `conformance/holdout/`.
+Oracle confirmation is pending.
