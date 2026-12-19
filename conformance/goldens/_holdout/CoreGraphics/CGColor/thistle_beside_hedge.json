@@ -1,0 +1,63 @@
+{
+  "probe": "CoreGraphics/CGColor/thistle_beside_hedge",
+  "records": [
+    {
+      "key": "sourceName",
+      "kind": "value",
+      "value": "kCGColorSpaceExtendedLinearSRGB"
+    },
+    {
+      "key": "destinationName",
+      "kind": "value",
+      "value": "kCGColorSpaceExtendedLinearGray"
+    },
+    {
+      "key": "0.inputBits",
+      "kind": "value",
+      "value": ["3fc0a3d70a3d70a4", "3fe6666666666666", "3fd0a3d70a3d70a4", "3fe0a3d70a3d70a4"]
+    },
+    {
+      "key": "0.outputBits",
+      "kind": "value",
+      "value": ["3fe17d0140000000", "3fe0a3d70a3d70a4"]
+    },
+    {
+      "key": "0.output",
+      "kind": "value",
+      "value": [0.546509, 0.52]
+    },
+    {
+      "key": "1.inputBits",
+      "kind": "value",
+      "value": ["3fe51eb851eb851f", "3fbeb851eb851eb8", "3fdb851eb851eb85", "3fe0a3d70a3d70a4"]
+    },
+    {
+      "key": "1.outputBits",
+      "kind": "value",
+      "value": ["3fd0926a20000000", "3fe0a3d70a3d70a4"]
+    },
+    {
+      "key": "1.output",
+      "kind": "value",
+      "value": [0.258936, 0.52]
+    },
+    {
+      "key": "2.inputBits",
+      "kind": "value",
+      "value": ["bfd999999999999a", "3fd3333333333333", "3ff3333333333333", "3fe0a3d70a3d70a4"]
+    },
+    {
+      "key": "2.outputBits",
+      "kind": "value",
+      "value": ["3fc9725960000000", "3fe0a3d70a3d70a4"]
+    },
+    {
+      "key": "2.output",
+      "kind": "value",
+      "value": [0.198802, 0.52]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b6c94652dcac3fa35127c9136ba59aad3bce82aa8c14a068698523ff1b6b214f"
+}

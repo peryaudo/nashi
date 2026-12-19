@@ -1,0 +1,458 @@
+{
+  "probe": "CoreGraphics/CGColor/oaks_across_valley",
+  "records": [
+    {
+      "key": "0.input",
+      "kind": "value",
+      "value": 500000000000000.0
+    },
+    {
+      "key": "0.present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "0.space",
+      "kind": "value",
+      "value": "kCGColorSpaceExtendedGray"
+    },
+    {
+      "key": "0.classification",
+      "kind": "value",
+      "value": ["finite", "finite"]
+    },
+    {
+      "key": "0.finiteValues",
+      "kind": "value",
+      "value": [267313429348352.0, 0.45]
+    },
+    {
+      "key": "1.input",
+      "kind": "value",
+      "value": -500000000000000.0
+    },
+    {
+      "key": "1.present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "1.space",
+      "kind": "value",
+      "value": "kCGColorSpaceExtendedGray"
+    },
+    {
+      "key": "1.classification",
+      "kind": "value",
+      "value": ["finite", "finite"]
+    },
+    {
+      "key": "1.finiteValues",
+      "kind": "value",
+      "value": [-267313429348352.0, 0.45]
+    },
+    {
+      "key": "2.input",
+      "kind": "value",
+      "value": 9000000000000000.0
+    },
+    {
+      "key": "2.present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "2.space",
+      "kind": "value",
+      "value": "kCGColorSpaceExtendedGray"
+    },
+    {
+      "key": "2.classification",
+      "kind": "value",
+      "value": ["finite", "finite"]
+    },
+    {
+      "key": "2.finiteValues",
+      "kind": "value",
+      "value": [4811644345516032.0, 0.45]
+    },
+    {
+      "key": "3.input",
+      "kind": "value",
+      "value": -9000000000000000.0
+    },
+    {
+      "key": "3.present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "3.space",
+      "kind": "value",
+      "value": "kCGColorSpaceExtendedGray"
+    },
+    {
+      "key": "3.classification",
+      "kind": "value",
+      "value": ["finite", "finite"]
+    },
+    {
+      "key": "3.finiteValues",
+      "kind": "value",
+      "value": [-4811644345516032.0, 0.45]
+    },
+    {
+      "key": "4.input",
+      "kind": "value",
+      "value": 1.12e+16
+    },
+    {
+      "key": "4.present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "4.space",
+      "kind": "value",
+      "value": "kCGColorSpaceExtendedGray"
+    },
+    {
+      "key": "4.classification",
+      "kind": "value",
+      "value": ["finite", "finite"]
+    },
+    {
+      "key": "4.finiteValues",
+      "kind": "value",
+      "value": [5987809328365568.0, 0.45]
+    },
+    {
+      "key": "5.input",
+      "kind": "value",
+      "value": -1.12e+16
+    },
+    {
+      "key": "5.present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "5.space",
+      "kind": "value",
+      "value": "kCGColorSpaceExtendedGray"
+    },
+    {
+      "key": "5.classification",
+      "kind": "value",
+      "value": ["finite", "finite"]
+    },
+    {
+      "key": "5.finiteValues",
+      "kind": "value",
+      "value": [-5987809328365568.0, 0.45]
+    },
+    {
+      "key": "6.input",
+      "kind": "value",
+      "value": 1.15e+16
+    },
+    {
+      "key": "6.present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "6.space",
+      "kind": "value",
+      "value": "kCGColorSpaceExtendedGray"
+    },
+    {
+      "key": "6.classification",
+      "kind": "value",
+      "value": ["finite", "finite"]
+    },
+    {
+      "key": "6.finiteValues",
+      "kind": "value",
+      "value": [6148215082582016.0, 0.45]
+    },
+    {
+      "key": "7.input",
+      "kind": "value",
+      "value": -1.15e+16
+    },
+    {
+      "key": "7.present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "7.space",
+      "kind": "value",
+      "value": "kCGColorSpaceExtendedGray"
+    },
+    {
+      "key": "7.classification",
+      "kind": "value",
+      "value": ["finite", "finite"]
+    },
+    {
+      "key": "7.finiteValues",
+      "kind": "value",
+      "value": [-6148215082582016.0, 0.45]
+    },
+    {
+      "key": "8.input",
+      "kind": "value",
+      "value": 1.195e+16
+    },
+    {
+      "key": "8.present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "8.space",
+      "kind": "value",
+      "value": "kCGColorSpaceExtendedGray"
+    },
+    {
+      "key": "8.classification",
+      "kind": "value",
+      "value": ["finite", "finite"]
+    },
+    {
+      "key": "8.finiteValues",
+      "kind": "value",
+      "value": [6388785864507392.0, 0.45]
+    },
+    {
+      "key": "9.input",
+      "kind": "value",
+      "value": -1.195e+16
+    },
+    {
+      "key": "9.present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "9.space",
+      "kind": "value",
+      "value": "kCGColorSpaceExtendedGray"
+    },
+    {
+      "key": "9.classification",
+      "kind": "value",
+      "value": ["finite", "finite"]
+    },
+    {
+      "key": "9.finiteValues",
+      "kind": "value",
+      "value": [-6388785864507392.0, 0.45]
+    },
+    {
+      "key": "10.input",
+      "kind": "value",
+      "value": 1.25e+16
+    },
+    {
+      "key": "10.present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "10.space",
+      "kind": "value",
+      "value": "kCGColorSpaceExtendedGray"
+    },
+    {
+      "key": "10.classification",
+      "kind": "value",
+      "value": ["finite", "finite"]
+    },
+    {
+      "key": "10.finiteValues",
+      "kind": "value",
+      "value": [6400808014839808.0, 0.45]
+    },
+    {
+      "key": "11.input",
+      "kind": "value",
+      "value": -1.25e+16
+    },
+    {
+      "key": "11.present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "11.space",
+      "kind": "value",
+      "value": "kCGColorSpaceExtendedGray"
+    },
+    {
+      "key": "11.classification",
+      "kind": "value",
+      "value": ["finite", "finite"]
+    },
+    {
+      "key": "11.finiteValues",
+      "kind": "value",
+      "value": [-6400808014839808.0, 0.45]
+    },
+    {
+      "key": "12.input",
+      "kind": "value",
+      "value": 3e+16
+    },
+    {
+      "key": "12.present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "12.space",
+      "kind": "value",
+      "value": "kCGColorSpaceExtendedGray"
+    },
+    {
+      "key": "12.classification",
+      "kind": "value",
+      "value": ["finite", "finite"]
+    },
+    {
+      "key": "12.finiteValues",
+      "kind": "value",
+      "value": [6400808014839808.0, 0.45]
+    },
+    {
+      "key": "13.input",
+      "kind": "value",
+      "value": -3e+16
+    },
+    {
+      "key": "13.present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "13.space",
+      "kind": "value",
+      "value": "kCGColorSpaceExtendedGray"
+    },
+    {
+      "key": "13.classification",
+      "kind": "value",
+      "value": ["finite", "finite"]
+    },
+    {
+      "key": "13.finiteValues",
+      "kind": "value",
+      "value": [-6400808014839808.0, 0.45]
+    },
+    {
+      "key": "14.input",
+      "kind": "value",
+      "value": 1e+20
+    },
+    {
+      "key": "14.present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "14.space",
+      "kind": "value",
+      "value": "kCGColorSpaceExtendedGray"
+    },
+    {
+      "key": "14.classification",
+      "kind": "value",
+      "value": ["finite", "finite"]
+    },
+    {
+      "key": "14.finiteValues",
+      "kind": "value",
+      "value": [6400808014839808.0, 0.45]
+    },
+    {
+      "key": "15.input",
+      "kind": "value",
+      "value": -1e+20
+    },
+    {
+      "key": "15.present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "15.space",
+      "kind": "value",
+      "value": "kCGColorSpaceExtendedGray"
+    },
+    {
+      "key": "15.classification",
+      "kind": "value",
+      "value": ["finite", "finite"]
+    },
+    {
+      "key": "15.finiteValues",
+      "kind": "value",
+      "value": [-6400808014839808.0, 0.45]
+    },
+    {
+      "key": "16.input",
+      "kind": "value",
+      "value": 2e+38
+    },
+    {
+      "key": "16.present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "16.space",
+      "kind": "value",
+      "value": "kCGColorSpaceExtendedGray"
+    },
+    {
+      "key": "16.classification",
+      "kind": "value",
+      "value": ["finite", "finite"]
+    },
+    {
+      "key": "16.finiteValues",
+      "kind": "value",
+      "value": [6400808014839808.0, 0.45]
+    },
+    {
+      "key": "17.input",
+      "kind": "value",
+      "value": -2e+38
+    },
+    {
+      "key": "17.present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "17.space",
+      "kind": "value",
+      "value": "kCGColorSpaceExtendedGray"
+    },
+    {
+      "key": "17.classification",
+      "kind": "value",
+      "value": ["finite", "finite"]
+    },
+    {
+      "key": "17.finiteValues",
+      "kind": "value",
+      "value": [-6400808014839808.0, 0.45]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f402333ebfae501f4bcab95ece3a84218bfca5ce711f62610b53e5c697a69b84"
+}
