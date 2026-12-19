@@ -5,8 +5,9 @@ Spec memo for the image content of a `CALayer` and how `render(in:)` draws it (P
 a baseline area: nothing under `Sources/`). Documentation statements are own-words summaries of the
 cited pages.
 
-State of this memo (2026-12-19): written before any probe of the area ran. It holds no oracle answer.
-Every placement given under "Working model" is a hypothesis for choosing inputs.
+State of this memo (2026-12-19): the 151 public probes have oracle goldens. The observations below
+specify render(in:) on those inputs; the placement model follows the sampled results. Linux baseline
+results are recorded in [known gaps](../../known-gaps/QuartzCore/LayerContents.md).
 
 ## Sources
 
@@ -131,7 +132,8 @@ Rendering
 | P | 2×1 | black, white, both opaque |
 
 Cell colors of A and B, row 0: red, green, blue, yellow; row 1: cyan, magenta, (0.4, 0.4, 0.4),
-(1, 0.4, 0). N and M use these eight around the middle in reading order and (0, 0.4, 0.2) in the middle.
+(1, 0.4, 0). N and M use red, green, blue in row 0, yellow, (0, 0.4, 0.2), cyan in row 1, and
+magenta, (0.4, 0.4, 0.4), (1, 0.4, 0) in row 2.
 All are different, so a sample names its cell.
 
 | Layout | Host | Frame of the layer |
@@ -139,9 +141,9 @@ All are different, so a sample names its cell.
 | Large | 176×112 | (40, 16, 96, 80) |
 | Small | 176×112 | (72, 48, 32, 16) |
 
-## Working model (hypothesis)
+## Working model from the public observations
 
-Let the image be `W × H` pixels, `r` the `contentsRect`, `s` the `contentsScale`, `(bw, bh)` the size
+Let the image be `W × H` pixels, `r` the `contentsRect`, `s` the positive `contentsScale`, `(bw, bh)` the size
 of the bounds. The part used is `r.width * W` by `r.height * H` pixels; its natural size in points is
 `(w, h) = (r.width * W / s, r.height * H / s)`. The rectangle it fills, relative to the bounds' origin:
 
@@ -159,115 +161,201 @@ For image A in layout Large, with `s = 1` and the whole image:
 | `resizeAspectFill` | (-32, 0, 160, 80) | 40×40 |
 | `center` | (32, 32, 32, 16) | 8×8 |
 | `left`, `right` | (0, 32, 32, 16), (64, 32, 32, 16) | 8×8 |
-| one vertical edge value | (32, 0, 32, 16) or (32, 64, 32, 16) | 8×8 |
-| corner values | x 0 or 64, y 0 or 64 | 8×8 |
+| `bottom`, `top` | (32, 0, 32, 16), (32, 64, 32, 16) | 8×8 |
+| corner values | x 0 for left, 64 for right; y 0 for bottom, 64 for top | 8×8 |
 
-## Unspecified: confirm with a probe
+In the default downward context, row 0 is at the upper edge of the image. The vertical
+placement is reversed from the ordinary downward-coordinate reading of the names.
+Unknown gravity is normalized to center. Overflow is visible until masksToBounds clips it.
+Use the standardized source rectangle for the tested negative width; a zero extent draws
+nothing. Map the requested rectangle including any out-of-image portion, leaving that portion
+undrawn. Positive scale divides the natural size; zero scale draws nothing in the center
+case, and -1 behaves as 1 there. For resizes without nine-part content, positive scale cancels
+out of the destination geometry. Nine-part content uses the fitted/filled destination rectangle
+and preserves the outer cells' natural point sizes where there is room. Context interpolation
+quality controls sampling in render(in:). See U4–U23 for the evidence and limits of this model.
 
-Values held
-- U1. The raw strings of the twelve gravities and three filters. No rule generates them, so all fifteen must
-  be recorded whole. Also whether `init(rawValue:)` with such a string equals the constant, and keeps an
-  unknown or an empty string.
-- U2. The values read from a new `CALayer`: all the defaults of D1, D5, D10 to D16. The same for the layer of a
-  `UIView` in no window, where the pages let `contentsScale` and `contentsGravity` differ, and for that view's
-  `isOpaque` against its layer's.
-- U3. What each setter keeps. `contents`: the same `CGImage` object, or an equal one; nil after it; a value that
-  is no image (a `String`, a `UIImage`). `contentsGravity`: an unknown raw value. `contentsRect` and
-  `contentsCenter`: outside the unit rectangle, negative size (as given, or standardized), empty.
-  `contentsScale`: 2, 0.5, 0, -1. Whether setting `contents` changes `contentsScale`, `bounds` or `isOpaque`.
+## Oracle answers to U1–U34
 
-Placement, image A in layout Large unless stated
-- U4. The rectangle of each of the twelve gravities. Sample the center of all eight cells, which also fixes
-  orientation, and for the nine fixed ones a point of the layer outside the rectangle. Separately: do `top` and the two
-  `top` corners mean y = 0 or y = 64 of the layer in iOS's downward coordinates? D9 allows both.
-- U5. Is an image that sticks out cut at the bounds without `masksToBounds`? Image B in layout Small, gravities
-  `center`, `topLeft`, `bottomRight`, with `masksToBounds` false and true: with `center` the image
-  would fill (56, 40, 64, 32) of the host, so (64, 48) and (80, 44) are outside the layer and
-  inside the image. And `resizeAspectFill` in Large, where host (20, 36) is outside the layer. Either the cell's
-  color or zeros.
-- U6. Which way up is the image when the context's axis is not turned? Render the layer itself (bounds
-  (0, 0, 96, 80), `resize`) into an untouched context of 96×80, then into one turned as above: row 0 at the top in both, at the
-  bottom in the first, or otherwise. Repeat with gravity `topLeft`.
-- U7. `isGeometryFlipped` true on the layer, on its superlayer, and on both: `contentsAreFlipped()` each time,
-  and the place and orientation of image A with `topLeft` and with `resize`.
-- U8. An unknown gravity when drawn: like `resize`, like `center`, or nothing.
-- U9. Bounds with origin (10, 6): does the image move with the bounds, so that the host shows what it does with
-  origin (0, 0)?
+Each cited basename identifies a public golden in
+`conformance/goldens/QuartzCore/LayerContents/`; the matching probe supplies its inputs
+and sample coordinates. The observations apply to the tested renderer and inputs.
 
-Part of the image
-- U10. Does y of `contentsRect` count from row 0? Rectangle (0, 0, 1, 0.5) with `resize`: row 0 alone or row 1
-  alone over the layer.
-- U11. Rectangle (0.25, 0, 0.5, 1): with `resize`, columns 1 and 2, each 48 wide. With `center`, is the
-  natural size that of the part (16×16 at (40, 32)) or of the whole image (32×16 at (32, 32))? With `resizeAspect`, are the
-  proportions those of the part (80×80 at (8, 0)) or of the image (96×48 at (0, 16))?
-- U12. Rectangle (-1, 0, 3, 1) with `resize`. In the layer, at y 20: x 12 is red if the edge is continued
-  or the rectangle is cut to the unit one, green if the image repeats, zeros if nothing is there; x 36 is red if
-  continued, green if cut; x 60 yellow if continued, blue if cut. The same vertically with (0, -1, 1, 3), and
-  with image T, whose first column is transparent in row 0 and opaque in row 1.
-- U13. An empty `contentsRect` when drawn: zero width, zero height, both. Nothing, one line of pixels
-  stretched, or the whole image.
-- U14. A negative width, (1, 0, -1, 1): mirrored, the same as the standardized rectangle, or nothing.
+### Values held
 
-Scale
-- U15. Image B with `contentsScale` 2 and image A with 0.5, at `center` and `topLeft`: natural size
-  divided by the scale (32×16 and 64×32) or unchanged.
-- U16. `contentsScale` 1 and 2 with the three resizing gravities: the same samples or not.
-- U17. `contentsScale` 0 and -1 with `center`: as 1, nothing, or something else.
+- U1. The whole raw strings, in constant order, are `"resize"`, `"resizeAspect"`,
+  `"resizeAspectFill"`, `"center"`, `"left"`, `"right"`, `"top"`, `"bottom"`,
+  `"topLeft"`, `"topRight"`, `"bottomLeft"`, `"bottomRight"` for gravity and
+  `"linear"`, `"nearest"`, `"trilinear"` for filter
+  (`CALayerContentsGravity_raw_values`, `CALayerContentsFilter_raw_values`).
+  All constants round trip equal and distinct (the two `*_roundtrip` goldens).
+  Both raw-value types keep "" and "custom-value" (the two `*_unknown` goldens).
+- U2. `layer_defaults` records nil contents, resize gravity, unit rect and center,
+  scale 1, opaque false, contentsAreFlipped true, isGeometryFlipped false, both
+  filters linear and bias 0. The flipped result contradicts D10. `view_defaults`
+  records the same values except opaque is true for both view and layer.
+- U3. `contents_identity` records object identity, unchanged scale 2, bounds
+  size 90×70 and opaque true, then nil on clearing. A String and UIImage are
+  retained (`contents_storage_string`, `contents_storage_uiimage`).
+  Assigning custom-value gravity reads back center (`contentsGravity_storage_unknown`).
+  Rect and center preserve the supplied components, including negative width,
+  outside coordinates and all zeros (`contentsRect_storage`, `contentsCenter_storage`).
+  Scale preserves 2, 0.5, 0 and -1 (`contentsScale_storage_two`, `contentsScale_storage_half`,
+  `contentsScale_storage_zero`, `contentsScale_storage_negative`).
+  `isOpaque_storage` records both assigned Boolean values unchanged.
 
-Nine parts, image N in layout Large
-- U18. `contentsCenter` (0.25, 0.25, 0.5, 0.5), `resize`, scale 1: are the corners 8×8 points, the middle (8, 8, 80, 64)?
-  In the layer, (14, 14) is the middle cell if so and the corner cell when all is stretched. Sample all nine cells.
-- U19. Image M with the same center and scale 2: corners 8×8 points (divided by the scale) or 16×16. (12, 12) is the
-  middle cell or the corner cell.
-- U20. The same center with each other gravity. For the fixed ones: no effect? For the two that keep the proportions: is the
-  grid laid into the fitted rectangle (80×80), with fixed corners or with scaled ones, or into the whole bounds?
-- U21. Further cases, each with `resize`:
-  - Center (0.5, 0.5, 0, 0): with D14 the corners are nearly 16×16, so (12, 12) is the middle cell; ignored, it
-    is the corner cell.
-  - Center (0.25, 0, 0.5, 1) and (0, 0.25, 1, 0.5): three parts along one axis.
-  - Combined with `contentsRect` (0, 0, 0.5, 0.5) and center (0.5, 0.5, 0.5, 0.5): relative to the part,
-    whose pixels 0..<8 on each axis stay fixed, or to the image.
-  - A layer too small for the corners: image M, scale 1, layout Small, center as U18. Corners shrunk on
-    one axis or both, overlapping, or cut. Sample every 4 points along two rows and two columns, and say
-    in the probe that these points may lie on an edge of a candidate.
-  - Center partly outside, (0.5, 0.5, 1, 1), which D14 leaves undefined.
+### Placement
 
-Sampling
-- U22. Does `render(in:)` follow the filters? Image P with `resize` on a layer of 64×32, at all 64 pixel centers along y 16, for `magnificationFilter` `nearest`, `linear` and `trilinear`. Nearest gives a step at 32; a linear
-  ramp between the pixel centers runs from 16 to 48; smoother filters differ from both. Repeat `nearest` and
-  `linear` with the context's `interpolationQuality` set to `.none` and to `.high`, through a context the
-  probe makes: which of the two settings wins?
-- U23. Minification: an image of 64×64 whose pixel columns alternate black and white, on a layer of 16×16,
-  for the three values of `minificationFilter`: one of the two colors, or a mean.
+- U4. The twelve `gravity_resize`, `gravity_resizeAspect`, `gravity_resizeAspectFill`,
+  `gravity_center`, `gravity_left`, `gravity_right`, `gravity_top`, `gravity_bottom`,
+  `gravity_topLeft`, `gravity_topRight`, `gravity_bottomLeft`, and `gravity_bottomRight`
+  goldens agree with the rectangles above: all eight cells have their expected color,
+  with red at the upper left of the image. Top and its corners put the image at y=64
+  of the layer; bottom and its corners put it at y=0, consistent with D9 and the
+  observed default flip. Fixed-gravity samples outside the image are clear.
+- U5. Contents can extend beyond the layer: `overflow_center_false`,
+  `overflow_topLeft_false`, `overflow_bottomRight_false`, and `aspect_overflow_false`
+  record colored samples outside the bounds. Their respective true variants record
+  clear outside samples and preserve the inside colors.
+- U6. In the untouched context row 1 appears first in the bitmap and topLeft
+  occupies the upper sampled edge; in the turned context row 0 appears first and
+  topLeft occupies the lower edge (`axis_resize_false`, `axis_resize_true`,
+  `axis_topLeft_false`, `axis_topLeft_true`).
+- U7. Flipping geometry on the child alone yields contentsAreFlipped values
+  [true,false] for host and child, unchanged row orientation for resize and topLeft
+  at the upper edge. Flipping the host alone yields [false,false], reversed row
+  orientation and topLeft at the lower edge. Flipping both yields [false,true],
+  reversed row orientation and topLeft at the upper edge. The six
+  `geometry_false_true_resize`, `geometry_false_true_topLeft`,
+  `geometry_true_false_resize`, `geometry_true_false_topLeft`,
+  `geometry_true_true_resize`, `geometry_true_true_topLeft` goldens show these
+  effects, contrary to the content-rendering assertion in D10.
+- U8. `gravity_unknown` has clear samples outside the centered 32×16 rectangle
+  and green and gray inside it, consistent with center. Its storage also reads center (U3).
+- U9. `offset_bounds` shows the normal full image placement in the host despite
+  the nonzero bounds origin.
 
-Composition
-- U24. Image T over no background, over an opaque and over a half-transparent `backgroundColor`: source-over
-  with premultiplied colors, and the background also where the image does not reach (`center`).
-- U25. `opacity` 0.5 on a layer with a background and image A: faded as one group, as solid layers are, or
-  one after the other. Over an opaque white host these differ.
-- U26. Order: background, image, sublayer, border. A sublayer over part of the image, a border of 8
-  points crossing both.
-- U27. `cornerRadius` 24 with image A and `resize`: the image in the corner at (4, 4) without and with
-  `masksToBounds`, and the background there without an image.
-- U28. The color of an image in sRGB, of one in device gray, of one without alpha (`noneSkipLast`) and of one with
-  alpha not premultiplied (`last`), each a flat mid color: converted or the same numbers.
-- U29. Contents that are no `CGImage`: a `String`, a `UIImage`, and a `CGImage` made as an image mask.
-  Drawn as nothing, as an image, or with some color.
-- U30. `contents` set back to nil after an image: only the background is left.
+### Part of the image
 
-`isOpaque`
-- U31. True with image T: the same samples as false (D16), with and without a background.
-- U32. True without contents, with no background and with a half-transparent one: unchanged, or made
-  opaque.
-- U33. A layer subclass whose `draw(in:)` fills only the left half. `render(in:)` with `isOpaque` false and
-  true, before `display()` and after it: is the right half zeros or opaque black, and how often was
-  `draw(in:)` called? Also whether `contents` is nil after `display()`.
-- U34. A layer subclass with `contents` set to image A and `draw(in:)` overridden: which of the two is drawn.
+- U10. `crop_top_half` shows row 0 alone stretched across the destination.
+- U11. `crop_middle_columns` shows columns 1 and 2 filling the width; with center
+  the samples fit a 16×16 rectangle (`crop_middle_columns_center`). Aspect fitting
+  uses the cropped square, 80×80, with clear samples at either side
+  (`crop_middle_columns_aspect`).
+- U12. Outside the image, nothing is drawn: `crop_outside_horizontal` shows clear
+  outer thirds and red/yellow and cyan/orange inside the middle third;
+  `crop_outside_vertical` shows clear outer thirds vertically and both rows inside.
+  `crop_outside_translucent` keeps the transparent first cell transparent and
+  has clear outside samples too. This contradicts D11's edge continuation.
+- U13. All samples are clear in `crop_zero_width`, `crop_zero_height`, and
+  `crop_zero_both`.
+- U14. `crop_negative_width` displays the normal full image with no horizontal
+  mirroring, consistent with standardizing (1,0,-1,1) while keeping the stored components.
+
+### Scale
+
+- U15. `scale_center_two` and `scale_topLeft_two` match the 32×16 point size of
+  image B at scale 2; `scale_center_half` and `scale_topLeft_half` match the
+  64×32 point size of A at scale 0.5.
+- U16. `scale_resize_two`, `scale_resizeAspect_two` and `scale_resizeAspectFill_two`
+  agree with the unscaled geometry for their respective gravities, including clear
+  aspect-fit margins and clipped-by-the-sample-region aspect-fill colors.
+- U17. `scale_center_zero` is entirely clear; `scale_center_negative` matches
+  the natural size at scale 1 for -1.
+
+### Nine parts
+
+- U18. `nine_parts_resize` shows fixed 8×8 point corners and a stretched middle,
+  including middle-cell samples at (12,12) relative to bounds.
+- U19. `nine_parts_scale` records the same sample colors as U18 with the doubled
+  image and scale 2; the corners remain 8×8 points.
+- U20. The nine `nine_parts_center`, `nine_parts_left`, `nine_parts_right`,
+  `nine_parts_top`, `nine_parts_bottom`, `nine_parts_topLeft`,
+  `nine_parts_topRight`, `nine_parts_bottomLeft` and `nine_parts_bottomRight`
+  show the natural-sized square at the gravity's position.
+  `nine_parts_resizeAspect` shows fixed corner widths in the centered 80×80
+  fitted square with clear horizontal margins. `nine_parts_resizeAspectFill`
+  shows only the middle row of the nine-cell grid across the sampled height,
+  with yellow at the left, the middle green throughout the interior and cyan at
+  the right (the upper and lower corner rows lie outside the sampled region).
+- U21. `nine_parts_point` matches `nine_parts_resize` at the recorded points:
+  the center color stretches across the middle, consistent with D14 but these
+  broad color cells cannot distinguish the precise single-pixel width.
+  `nine_parts_horizontal` and `nine_parts_vertical` show three-part scaling
+  along only the designated axis. `nine_parts_crop` shows only the four upper-left
+  source cells with red in the first corner and the middle color across most of
+  the destination, consistent with applying the center to the cropped image.
+  `nine_parts_small` shows only the four corner colors, with the split at the
+  destination midpoint on each axis, consistent with compressing the vertical
+  corners and retaining the horizontal corners. `nine_parts_outside` shows
+  the unstretched 32×32 image at the bounds' origin, with the remaining sampled
+  area clear. D14 leaves this last result undefined; the observation is specific
+  to the tested out-of-unit center.
+
+### Sampling
+
+- U22. All three `magnification_nearest`, `magnification_linear` and
+  `magnification_trilinear` goldens have the same smoothed staircase, with
+  intermediate gray values, rather than the nearest step. Both
+  `interpolation_nearest_none` and `interpolation_linear_none` show 32 black
+  then 32 white pixels; both `interpolation_nearest_high` and
+  `interpolation_linear_high` match the default smoothed staircase. The
+  context's interpolationQuality wins over the layer's magnificationFilter.
+- U23. `minification_nearest`, `minification_linear` and `minification_trilinear`
+  all show the same opaque grays (128/255, 127/255, 127/255). In these cases
+  render(in:) ignores both layer filters; D15 describes filtering in general.
+
+### Composition
+
+- U24. `alpha_none_false`, `alpha_solid_false`, and `alpha_half_false` show
+  source-over composition, including uncovered background. For the half-alpha
+  background the sample with image alpha 0.2 is (0.207843,0.078431,0.4,0.6);
+  the uncovered background is (0.007843,0.098039,0.501961,0.501961).
+- U25. `group_opacity` shows opacity 0.5 applied to the layer as a group over
+  white, e.g. red becomes (1,0.498039,0.498039,1).
+- U26. `composition_order` confirms background below image, child above image,
+  and white border above both: the uncovered child is green, the partially
+  transparent image over blue gives (0.607843,0.078431,0.4,1), the opaque
+  image is cyan, and the two border samples are white.
+- U27. `rounded_false` has red at the corner; `rounded_true` has clear there
+  with the interior preserved. With no image, `rounded_background` has a
+  clear corner and the background color elsewhere.
+- U28. `image_format_srgb` and `image_format_skip` show
+  (96,144,192,255)/255, `image_format_gray` shows (96,96,96,255)/255,
+  and `image_format_straight` shows (48,72,96,128)/255. The straight alpha
+  image is premultiplied and the skipped alpha byte is ignored.
+- U29. `nonimage_string` and `nonimage_uiimage` show only the background.
+  `image_mask` shows (192,203,255,255)/255 at both points for a mask with
+  bytes 64 over opaque blue; a mask is drawn with color. The foreground mask
+  color on a clear context is not established by this golden.
+- U30. `nonimage_nil` shows only the half-transparent background after clearing
+  the image.
+
+### Opaque flag
+
+- U31. `alpha_none_true`, `alpha_solid_true`, `alpha_half_true` exactly
+  match their false counterparts. Assigned images retain alpha as in D16.
+- U32. `empty_opaque_false_clear` and `empty_opaque_true_clear` are clear;
+  `empty_opaque_false_half` and `empty_opaque_true_half` both show
+  the same half-alpha background.
+- U33. `draw_backing_false_false` and `draw_backing_true_false` record clear
+  pixels, nil contents and zero draw calls before and after render(in:).
+  With display() first, `draw_backing_false_true` and `draw_backing_true_true`
+  record non-nil contents, one draw call before render and still one after.
+  The left half is the drawn orange; the undrawn right half is clear when
+  opaque is false and opaque black when true.
+- U34. `draw_assigned_image` records the assigned image's red and magenta
+  samples and zero calls to draw(in:).
 
 ## Not probed
 
 - `contentsRect`, `contentsCenter` and `contentsScale` with NaN or infinity: setting each, reading it back and
   drawing image A with `resize` and `center` would settle them.
+- The exact one-pixel stretch interval for zero or very small contentsCenter dimensions:
+  use an image with a different color in every source pixel around the center and sample
+  the stretched region and seams. The broad cells in U21 do not distinguish the interval.
+- The mask foreground RGBA: repeat U29 with the same mask on clear and opaque black
+  backgrounds and with a different context fill color.
 - What the screen shows as opposed to `render(in:)`. Only a screenshot of a window would tell.
 - `minificationFilterBias` other than 0 with `trilinear`: the image of U23 with biases -1 and 1.
 - These properties under a transform, and layers with a mask or filters: the layouts above with a
