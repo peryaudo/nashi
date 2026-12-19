@@ -292,22 +292,32 @@ The public goldens establish the expected values for these probes.
   eight of sixteen agree for the third. The order of the operations is therefore observable, and a
   candidate must reproduce the bits of all twelve records.
 
-## Cutoff probes awaiting oracle observations
+## Cutoff neighbor observations
 
-- `rotation_axis_cutoff_neighbors` covers the gap between squared lengths 2e-14 and
-  9.999999999999998e-13 with a fixed sweep of coordinate and mixed axes. Bisection of
-  the positive floating-point input encodings locates adjacent lengths on opposite sides of
-  the observed transition. The neighboring length bits, squared length bits and spatial
-  matrix bits distinguish a cutoff on the squared length from one on the largest component.
-- `rotation_sine_cutoff_neighbors` records both signs of the first twenty angles above 1e-7
-  and the angle itself. The recorded sine and cosine entries distinguish suppression of a sine
-  exactly equal to the cutoff from suppression only below it.
-- The holdout also samples both cutoff behaviors using other directions and inputs.
+- `rotation_axis_cutoff_neighbors` records identity up to the squared-length encoding
+  `3d719799812dea0f` and rotation from `3d719799812dea10` for the tested mixed axes.
+  The coordinate axis first rotates at `3d719799812dea11`. The square roots of both
+  rotating encodings round to 1e-6, while the square root of the identity encoding is
+  smaller. The implementation therefore compares the computed length with 1e-6
+  before normalizing. The mixed axes also rule out a cutoff on the largest component.
+- `rotation_sine_cutoff_neighbors` records suppression through angle encoding
+  `3e7ad7f29abcaf54`. At magnitude `3e7ad7f29abcaf55` the sine is returned with magnitude
+  `3e7ad7f29abcaf48` (1e-7 exactly), for either sign. The comparison is strict,
+  consistent with `rotation_snapping_ulp_boundary` for sine and cosine.
+
+The general inverse uses a cofactor expansion with one product of each two-by-two
+minor rounded before the fused difference, followed by the ordered accumulation
+of the three terms. The order depends on the excluded row and column. The determinant
+is the difference of two fused two-product sums along the first row, with the final
+inverse entries multiplied by its reciprocal. This candidate is derived from
+`invert_dense_cancellation` and `invert_singular_rows` (including the decimal singular
+matrix's nonzero rounded determinant).
 
 ## Target verification
 
 `make build` completed with zero errors and warnings. The target conformance judge
-reported 108/109 public probes passing, with `reflected_type` differing in its
+reported 113/114 public probes passing, with `reflected_type` differing in its
 importer-module qualification (see `docs/known-gaps/QuartzCore/CATransform3D.md`).
-That run came before `rotation_axis_ulp_boundary`, `rotation_snapping_ulp_boundary` and
-`invert_dense_cancellation`, whose results on the target are not recorded here.
+This includes `rotation_axis_ulp_boundary`, `rotation_snapping_ulp_boundary`,
+`rotation_axis_cutoff_neighbors`, `rotation_sine_cutoff_neighbors` and all twelve
+records of `invert_dense_cancellation`.

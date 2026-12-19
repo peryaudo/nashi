@@ -86,11 +86,12 @@ public func CATransform3DMakeScale(_ sx: CGFloat, _ sy: CGFloat, _ sz: CGFloat) 
 
 public func CATransform3DMakeRotation(_ angle: CGFloat, _ x: CGFloat, _ y: CGFloat, _ z: CGFloat) -> CATransform3D {
     let squaredLength = x * x + y * y + z * z
-    if squaredLength < CGFloat.ulpOfOne { return CATransform3DIdentity }
-    let reciprocal = 1 / squaredLength.squareRoot()
+    let length = squaredLength.squareRoot()
+    if length < 1e-6 { return CATransform3DIdentity }
+    let reciprocal = 1 / length
     let x = x * reciprocal, y = y * reciprocal, z = z * reciprocal
     var c = CGFloat(cos(Double(angle))), s = CGFloat(sin(Double(angle)))
-    let angularTolerance = CGFloat(Float.ulpOfOne)
+    let angularTolerance = CGFloat(1e-7)
     if abs(s) < angularTolerance {
         s = 0
         c = c.sign == .minus ? -1 : 1
@@ -161,22 +162,26 @@ public func CATransform3DInvert(_ t: CATransform3D) -> CATransform3D {
     }
     let a = t.entries
     func minor(_ row: Int, _ column: Int) -> CGFloat {
-        let rows = (1...3).map { (row + $0) % 4 }
+        let rows = (0..<4).reversed().filter { $0 != row }
         let columns = (0..<4).filter { $0 != column }
-        // Expand along the first remaining column, using cyclic row order
-        // for the two-by-two minors and a fixed order for the fused sum.
         let m = columns.flatMap { j in rows.map { i in a[i * 4 + j] } }
-        let u = (-m[5] * m[7]).addingProduct(m[4], m[8])
-        let v = -((-m[5] * m[6]).addingProduct(m[3], m[8]))
-        let w = (-m[4] * m[6]).addingProduct(m[3], m[7])
-        let cofactors = [u, v, w]
-        let order = [0, 2, 1, 3].filter { $0 != row }.map { ($0 - row + 4) % 4 - 1 }
-        return (m[order[0]] * cofactors[order[0]])
-            .addingProduct(m[order[1]], cofactors[order[1]])
-            .addingProduct(m[order[2]], cofactors[order[2]])
+        // The cofactor expansion has a fixed product and accumulation order.
+        let u = (-m[4] * m[8]).addingProduct(m[5], m[7])
+        let v = column == 3 && (row == 1 || row == 2)
+            ? (-m[5] * m[6]).addingProduct(m[3], m[8])
+            : (m[3] * m[8]).addingProduct(-m[5], m[6])
+        let w = (-m[3] * m[7]).addingProduct(m[4], m[6])
+        if row == 0 {
+            return (m[1] * v).addingProduct(m[2], w).addingProduct(m[0], u)
+        }
+        let sum = (m[0] * u).addingProduct(m[2], w)
+        if row == 3 && column == 0 {
+            return sum + m[1] * v
+        }
+        return sum.addingProduct(m[1], v)
     }
-    let determinant = a[0] * minor(0, 0) - a[1] * minor(0, 1)
-        + a[2] * minor(0, 2) - a[3] * minor(0, 3)
+    let determinant = (a[2] * minor(0, 2)).addingProduct(a[0], minor(0, 0))
+        - (a[3] * minor(0, 3)).addingProduct(a[1], minor(0, 1))
     guard determinant != 0 else { return t }
     let reciprocal = 1 / determinant
     return CATransform3D(entries: (0..<16).map { index in
