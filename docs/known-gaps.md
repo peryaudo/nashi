@@ -908,29 +908,18 @@ Members with a documentation page that the area of solid colors does not declare
 - 2026-12-18 The `Encodable` and `Decodable` conformances the pages of both classes list, and `CVAttachmentValueRepresentable` of `CGColorSpace` (CoreVideo).
 - 2026-12-18 `CFDictionary` is a name without members or conformances; the functions of `CFString` and `CFDictionary` belong to a module `CoreFoundation`, which the target lacks.
 
-The target judge reported 184/215 passing public probes in the solid-color area.
-The 31 remaining failures are:
+Probes that need the types to be imported from C. They stay unchanged and failing; `fix CoreGraphics/CGColorCTypes` takes them up:
 
-- Core Foundation / C-imported reflection: `reflect_CFString`, `reflect_CGColor`,
-  `reflect_CGColorSpace`, `reflect_CGColorRenderingIntent`, `reflect_CGColorSpaceModel`.
-  The target's Swift implementations have Swift reflected names; the oracle
-  records the C-imported names. CFString currently uses a String representation
-  that supports both name casts in the public probes.
-- Named-space object interning: `space_equality_extended_gray`,
-  `space_equality_extended_srgb`, `space_equality_gamma_gray`, `space_equality_srgb`.
-  Value equality and hashing match, but native Swift class initialization cannot
-  return a previously allocated object. A C/Objective-C imported initializer
-  representation is needed.
-- Exact conversion arithmetic: `convert_device_gray_to_extended_srgb`,
-  `convert_device_rgb_to_device_gray`, `convert_device_rgb_to_extended_gray`,
-  `convert_device_rgb_to_extended_srgb`, `convert_device_rgb_to_gamma_gray`,
-  `convert_extended_gray_to_extended_srgb`, `convert_extended_roundtrip`,
-  `convert_extended_srgb_to_device_gray`, `convert_extended_srgb_to_device_rgb`,
-  `convert_extended_srgb_to_extended_gray`, `convert_extended_srgb_to_gamma_gray`,
-  `convert_extended_srgb_to_srgb`, `convert_gamma_gray_to_extended_srgb`,
-  `convert_initializer_generic_rgb`, `convert_intents_extended_srgb`,
-  `convert_intents_srgb`, `convert_rounding_gamma_gray`, `convert_rounding_srgb`,
-  `convert_srgb_to_device_gray`, `convert_srgb_to_extended_gray`,
-  `convert_srgb_to_extended_srgb`, `convert_srgb_to_gamma_gray`.
-  Most differ by a few Float ULPs; the generic RGB profile also requires
-  its transfer function and color matrix. See the memo's "Not probed" section.
+| Probe | The oracle records | The target gives |
+|---|---|---|
+| `reflect_CGColorSpaceModel` | `__C.CGColorSpaceModel` | the name of a Swift type |
+| `reflect_CGColorRenderingIntent` | `__C.CGColorRenderingIntent` | the name of a Swift type |
+| `reflect_CGColor` | `__C.CGColorRef` | the name of a Swift type |
+| `reflect_CGColorSpace` | `__C.CGColorSpaceRef` | the name of a Swift type |
+| `reflect_CFString` | `__C.CFStringRef` | the name of `String`, which `CFString` is an alias of |
+| `space_equality_srgb`, `space_equality_extended_srgb`, `space_equality_gamma_gray`, `space_equality_extended_gray` | `identical` true: two spaces made from one name are one object | `identical` false; equality and hash agree. The initializer of a Swift class cannot return an existing object |
+
+Last bits of converted components. The judge of the target, run before the goldens of `conversion_ramp_*`, `generic_rgb_*` and `gray_luminance_*` existed, gave 184 of 215 public probes. Besides the nine above, 22 `convert_*` probes failed:
+
+- 21 of them convert between the six spaces: `convert_device_gray_to_extended_srgb`, `convert_device_rgb_to_device_gray`, `convert_device_rgb_to_extended_gray`, `convert_device_rgb_to_extended_srgb`, `convert_device_rgb_to_gamma_gray`, `convert_extended_gray_to_extended_srgb`, `convert_extended_roundtrip`, `convert_extended_srgb_to_device_gray`, `convert_extended_srgb_to_device_rgb`, `convert_extended_srgb_to_extended_gray`, `convert_extended_srgb_to_gamma_gray`, `convert_extended_srgb_to_srgb`, `convert_gamma_gray_to_extended_srgb`, `convert_intents_extended_srgb`, `convert_intents_srgb`, `convert_rounding_gamma_gray`, `convert_rounding_srgb`, `convert_srgb_to_device_gray`, `convert_srgb_to_extended_gray`, `convert_srgb_to_extended_srgb`, `convert_srgb_to_gamma_gray`. The results differed mostly by a few `Float` steps, which the probes see because they record the bits as text. The memo ("Last bits") says what is known of the oracle's arithmetic and what was tried; the values agree within the tolerance of PROMPT.md §7.3 when computed by the memo's rules.
+- `convert_initializer_generic_rgb` differed visibly. The memo ("Conversion from the generic spaces") now gives the curve and the matrix, which that run did not have.

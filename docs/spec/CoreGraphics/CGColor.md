@@ -3,8 +3,9 @@
 
 Spec memo for `CGColor` and `CGColorSpace` as far as solid colors need them (PROMPT.md §7.6 step 2).
 Statements in the documented behavior section are own-words summaries of the cited pages.
-What the pages leave open is listed under "Unspecified". See "Oracle status" for compiler
-observations and repairs.
+What the pages left open is listed under "Unspecified", and "Oracle answers" says what the goldens
+gave for each point. The two sections "Conversion" give the rules to implement; what is still open
+is under "Not probed".
 
 ## Sources
 
@@ -56,8 +57,9 @@ How the entries were transcribed:
   cite the protocol's page. The raw type `Int32` is that of the documented `init(rawValue:)` [M], [I].
 - The pages write the name constants as `class let`, which Swift source cannot spell in a class;
   the declarations are `class var` with a getter.
-- The two enumerations are declared without raw values, since no page gives a number: their
-  `rawValue` and `init(rawValue:)` trap until the oracle has answered U4.
+- The pages write the two enumerations as `enum` with a failable `init(rawValue:)`. The oracle's
+  accepts every number (U5), which a Swift enumeration cannot do, so the target declares them as
+  structures until `CoreGraphics/CGColorCTypes` imports them from C. The entries keep the page's form.
 
 Not in this area, each recorded in `docs/known-gaps.md`: the CMYK initializer and device space,
 patterns, headroom, the two conversion option keys, type identifiers, calibrated, Lab, indexed, ICC
@@ -114,17 +116,16 @@ names, in `CoreGraphics`, below Foundation, which exports the module again.
 - `CFString` is toll-free bridged with `NSString` and `CFDictionary` with `NSDictionary` [CFS], [CFD].
   App code therefore writes `space.name as String?` and `"..." as CFString` with Foundation
   imported. The area is only done when both casts work on the target.
-- The committed `CFString` is a plain Swift class, which the compiler bridges to nothing. The
-  representation is the implementer's choice. The one official source describes is the C
-  typedef with `objc_bridge` [CT], [CFB]; a C header of the module `CoreGraphics` is also what
-  `CoreGraphics/GeometryCTypes` plans for the structures. Swift declarations replaced by C ones keep
-  their names, signatures and `api-docs` entries.
+- The committed `CFString` is an alias of `String`, which makes both casts compile and leaves the
+  type without the identity and the reflected name of the C type. The representation the official
+  source describes is the C typedef with `objc_bridge` [CT], [CFB]; `CoreGraphics/CGColorCTypes`
+  decides it. Swift declarations replaced by C ones keep their names, signatures and `api-docs` entries.
 - `CFDictionary` is a name without members. The probes of this area pass nil.
 - [CFD] lists `Equatable` and `Hashable` for `CFDictionary`; they are left out with its members.
 
 ## Unspecified: confirm with a probe
 
-Record each component with its bits, not only its decimal text.
+The goldens have answered U1 to U24, as far as "Oracle answers" says. U25 to U29 are open.
 
 Declarations
 - U1. Whether `CGColor.black`, `white` and `clear` compile for iOS. The Swift pages say macOS only,
@@ -198,21 +199,35 @@ Constants, only if U1 finds them
 - U24. Components, alpha and space name of each; whether two reads give one object; equality with the
   same values from `init(gray:alpha:)` and from the gamma 2.2 initializer.
 
+Conversion, left open by the goldens
+- U25. A color of the generic gray space with a component below 1/32 (0.001, 0.01, 0.03, 0.03125),
+  converted to sRGB. The candidates are a linear start of slope 1/16, as generic RGB has, and the
+  plain power 1.8: for 0.01 they give about 0.00808 and 0.00325.
+- U26. Generic gray and generic RGB converted to the gray spaces and to the other RGB space,
+  with (1, 0, 0), (0.18, 0.4, 0.6) and gray 0.18. The candidate is the matrix or curve below followed
+  by the rule for that destination. Into an extended space it also shows whether the negative
+  channels, which sRGB clips to 0, are kept.
+- U27. A conversion to a generic space, whose only public source is `colorSpace` of a color from
+  `init(gray:alpha:)` or `init(red:green:blue:alpha:)`: the result's space name and components. The
+  candidates are the inverse of the rule below, and another space than the one asked for, as the
+  device destinations give.
+- U28. A NaN component, and an infinite one of an extended color, converted to sRGB, to gamma 2.2
+  gray and to the other extended space: NaN, 0, 1, infinity, or nil.
+- U29. A color converted to its own space object when that space is generic or device and the
+  component is 0.1: the same object or another one, Double or Float.
+
 Not safe to probe: an array shorter than n + 1 given to `init(colorSpace:components:)`. It reads past
 the end of the caller's memory [CSC], so its result means nothing.
 
 ## Oracle status
 
-The first oracle request rejected the public references to `CGColor.black`,
-`CGColor.white` and `CGColor.clear` with `type 'CGColor' has no member` diagnostics.
-This answers U1: those three Swift properties are unavailable on iOS. U24 cannot
-observe them on iOS. The API list retains the macOS-only entries without compile
-probe links. The twelve rejected sources have been repaired in place to record
-explicit black, white and transparent values through the documented component
-initializers, including equality, copy and conversion. The three former constant
-compile probes now observe the corresponding device RGB component values. These
-observations do not establish any behavior of the unavailable properties. The
-repaired sources still need an oracle run.
+The oracle compiler rejected `CGColor.black`, `CGColor.white` and `CGColor.clear` (the type has no
+such member), which answers U1: they are not iOS API in Swift. The API list keeps their entries as
+macOS-only ones without compile probes, and the target declares none of the three. The probes
+`constant_black*`, `constant_white*` and `constant_clear*` build the same values through the component
+initializers; they say nothing about the three properties. U24 has no answer on iOS.
+
+Every public probe of the area has a golden.
 
 ## Probe coverage
 
@@ -246,7 +261,7 @@ and raw-value lookup, conversion between spaces, extended-range round trips,
 rounding, rendering intent and conversion from the generic initializers. The
 compile probes and reflected-name checks are public.
 
-## Oracle answers used by the implementation
+## Oracle answers
 
 - U2–U5: `reflect_CGColor`, `reflect_CGColorSpace` and `reflect_CFString` record
   `__C.CGColorRef`, `__C.CGColorSpaceRef` and `__C.CFStringRef`; the two enum
@@ -274,89 +289,97 @@ compile probes and reflected-name checks are public.
   colors with different components, signed zero and sub-Float differences.
   `equality_nan` records equality with self and its identity-preserving copy.
   Equal colors have equal hashes and collapse in the set in `equality_same_values`.
-- U18–U22: conversion to device RGB or gray returns sRGB or Gamma2_2 respectively
-  (the corresponding same-device conversion probes), contrary to [Conv]'s
-  destination-space description. Conversion to the same named non-device space
-  returns the original object. The gray-to-RGB probes repeat the gray component
-  with Float precision, while device-to-standard spaces of equal model preserve
-  Double precision. Extended-to-bounded conversions clamp and carry Float values;
-  the extended round trip retains the clipped result. RGB-to-gray conversion
-  records Float components consistent with nonlinear luminance, but the exact
-  coefficients and intermediate rounding remain unresolved. Alpha is preserved.
-- U23: `convert_initializer_generic_gray` records 0.236546 in all RGB channels
-  for a generic gray of 0.18. `convert_initializer_generic_rgb` records
-  0.227213, 0.480085 and 0.664917 for (0.18, 0.4, 0.6). These observations
-  distinguish the generic profiles from the named standard spaces but do not
-  uniquely determine their transfer functions and matrix.
+- U18–U22: see "Conversion between the six spaces". U23: see "Conversion from the generic spaces".
+
+## Conversion between the six spaces
+
+Source: the 36 probes `convert_<source>_to_<destination>`, `conversion_ramp_*`, `gray_luminance_*`,
+`convert_rounding_*`, `convert_intents_*`, `convert_extended_roundtrip`, `convert_extended_negative_gray`.
+
+The space of the result
+- A destination of device RGB gives a color of sRGB, and one of device gray a color of gamma 2.2
+  gray, also when the source has that device space itself. This contradicts [Conv].
+- Every other destination gives a color of that space.
+
+Object and precision
+- sRGB, extended sRGB, gamma 2.2 gray and extended gray converted to themselves return the same object.
+- Four groups of pairs keep the components with all the bits of their `Double` in a new object:
+  device RGB to device RGB and to sRGB; sRGB to device RGB; device gray to device gray and to
+  gamma 2.2 gray; gamma 2.2 gray to device gray. sRGB to device RGB and gamma 2.2 gray to device gray
+  therefore give a color equal to the source, but not identical to it.
+- Every other pair gives components that are exact `Float` values, a bounded and an extended
+  space of one model included.
+- Alpha keeps the bits of its `Double` in every pair.
+- The five intents give the same result wherever they were tried.
+
+Values
+- RGB to RGB: each channel keeps its value.
+- Gray to RGB: the gray value in each of the three channels. The gray is not taken through
+  the exponent 2.2: 0.5 gives 0.5, not the sRGB encoding of 0.5 to the power 2.2.
+- Gray to gray: the same value, rounded to the nearest `Float` where the pair is not a
+  `Double` one.
+- RGB to gray: with D the sRGB decoding and E its inverse, both mirrored for negative values,
+
+      gray = E(0.222495 * D(red) + 0.716895 * D(green) + 0.060610 * D(blue))
+
+  E is the sRGB curve here too, though the space is named for gamma 2.2. The three weights are a
+  least-squares fit, (0.2224952, 0.7168952, 0.0606097) with one more digit, and add up to 1 within the error of
+  the fit. Negative and above-one channels of an extended source enter the sum as they are;
+  nothing is clipped before it.
+- A bounded destination clips the result to 0 to 1; an extended one keeps it. Going back from
+  a bounded space keeps the clipped value.
+
+These rules, computed in `Double`, differ from every component of the goldens of `conversion_ramp_*` and
+`gray_luminance_*` by at most 1.2e-7, with no sample left out.
+
+## Conversion from the generic spaces
+
+Source: `generic_rgb_red_ramp`, `generic_rgb_green_ramp`, `generic_rgb_blue_ramp`,
+`generic_rgb_neutral_ramp`, `generic_rgb_mixed_conversion`, `convert_initializer_generic_rgb`,
+`convert_initializer_generic_gray`. The destination was sRGB in all of them.
+
+- The decoding G of a generic RGB channel x is x / 16 below 1/32 and x to the power 1.8 from there
+  on. The two pieces meet at 1/32, where both are 2 to the power -9.
+- The linear sRGB channels are this matrix times the decoded channels; each row adds up to 1, so a
+  neutral color stays neutral:
+
+  | | G(red) | G(green) | G(blue) |
+  |---|---|---|---|
+  | red | 1.0252418 | -0.0265453 | 0.0013036 |
+  | green | 0.0194008 | 0.9480089 | 0.0325903 |
+  | blue | -0.0017621 | -0.0014345 | 1.0031967 |
+
+- Each is clipped to 0 to 1 and encoded with the sRGB curve; the components are exact `Float`
+  values and alpha keeps its `Double`.
+- Generic gray 0.18 gives what the power 1.8 and the sRGB encoding give, in all three channels, within
+  3e-8. One sample does not show the part below 1/32 (U25).
+
+The matrix is a least-squares fit to the unclipped channels of the five generic probes. With it the rule differs
+from every component of these goldens by at most 1.4e-7.
+
+## Last bits
+
+The rules above lie well within the 1e-6 that PROMPT.md §7.3 allows for a number. The probes also
+record the bits of each component as text, which the comparison takes exactly, and there the rules
+are not enough: the oracle's `Float` results carry the error of its own `Float` arithmetic.
+
+What the goldens record of it:
+- A channel's error depends on that channel alone: the ramps of one channel and the neutral ramp give
+  the same bits. Gray to RGB errs in another pattern than RGB to RGB.
+- Extended and bounded destinations have the same errors, apart from the clip.
+- `conversion_ramp_srgb_to_extended_srgb` takes five neighboring `Float` inputs around 0.0031308 to
+  one output, while `conversion_ramp_gamma_gray_to_extended_srgb` keeps the five apart. The latter takes the
+  three inputs from the `Float` nearest 0.04045 upward to one output, 4 to 6 steps below them.
+- The gray input 1 gives 1 + 2^-23 in extended sRGB, and the RGB input 1 gives 1.
+
+Tried against the 45 distinct inputs of each of the two ramps, none of them exact: decoding and
+encoding in `Double` with one rounding between them; in `Float` with the offset and scale as a division,
+a product, or a fused product; a correctly rounded power; a power as the exponential of a rounded
+multiple of a rounded logarithm, to base 2 and to base e; the exponent in `Float` and in `Double`. The
+best missed 12 of 45 for RGB, where returning the input misses 11, and 16 of 45 for gray. No documentation
+page or Apple open source read for this memo gives the arithmetic.
 
 ## Not probed
 
-The exact generic profile curves and RGB matrix require conversion of all
-primaries at several intensities, neutral ramps, and mixtures to and from the
-generic spaces. The RGB-to-gray conversion needs additional mixed colors and
-near-neutral values to distinguish the transfer function, luminance coefficients
-and arithmetic precision. Independent NaN colors and conversion of nonfinite
-components also need observations.
-
-The current candidate RGB-to-gray transform uses the sRGB transfer function and
-luminance coefficients inferred by decoding the three primary outputs in
-`convert_srgb_to_gamma_gray` (U18). The exact intermediate operations are still
-open. The generic-gray candidate uses a gamma 1.8 curve and Float arithmetic,
-consistent with the nonzero observation in U23. The generic RGB candidate
-currently shares that transfer function, pending measurements of its matrix.
-
-The target judge after freezing the two raw-value structs reported 182/215
-public probes passing. The compiler had asserted that the resilient structs
-were nontrivial despite their BitwiseCopyable conformance; `@frozen` resolves
-that compiler assertion. The remaining conversion differences are mostly
-one or a few Float ULPs, with a larger difference for the generic RGB profile.
-The generic gray white endpoint and the sRGB-to-device-RGB precision rule
-were subsequently corrected from that run. Named-space construction still
-needs a representation able to return an existing object from an initializer.
-
-The subsequent target judge reported 184/215 PASS and 31 FAIL. The two
-corrected probes passed. Extended conversions differ from a direct Float cast:
-for example `convert_srgb_to_extended_srgb` gives 0.2 and 0.4 one Float ULP
-above their nearest Float representations. `convert_device_gray_to_extended_srgb`
-gives 1 one Float ULP above 1. The gray-to-RGB and RGB-to-gray rounding ramps
-differ in both directions near the transfer curve breakpoint. More densely
-sampled channel ramps are needed to decide which intermediate arithmetic
-produces those results. The generic RGB candidate is also visibly different
-from the oracle's three channels, so the generic profile matrix remains open.
-
-The five rendering intents give the same results at each tested alpha in
-`convert_intents_srgb`, `convert_intents_extended_srgb`,
-`convert_intents_device_rgb` and `convert_intents_gamma_gray`.
-
-### Additional conversion measurements awaiting oracle
-
-The conversion precision, generic RGB profile and luminance findings prompted
-three groups of public probes. Each probe records the exact hexadecimal Double
-bits of the stored source and returned destination components, including alpha,
-plus the destination's decimal component values. A nil result is recorded as
-nil. The probes use bounded, deterministic sweeps and the default rendering
-intent with nil options.
-
-- `conversion_ramp_*` samples the twelve ordered conversions among sRGB,
-  extended sRGB, gamma 2.2 gray and extended gray. Each sweep covers 33 evenly
-  spaced levels between zero and one, the Float values immediately on either
-  side of 0.0031308, 0.04045 and one (two steps in each direction), and extended
-  inputs below zero and above one where the source admits them. The RGB to RGB
-  pair also varies green, blue and all three channels together. Device RGB and
-  device gray have additional sweeps to both extended spaces.
-- `generic_rgb_*_ramp` varies each primary separately and all three channels
-  together across 33 levels and neighboring Float values at the same three
-  anchors. `generic_rgb_mixed_conversion` samples independent unequal channels
-  and channel permutations. All these conversions originate with the generic
-  RGB convenience initializer and target sRGB.
-- `gray_luminance_*` samples unequal RGB mixtures and permutations, and
-  independently perturbs every channel one Float step above and below neutral
-  at five intensities. Both standard and extended RGB are converted to each
-  gray space. Extended RGB additionally supplies mixtures of negative, positive
-  and above-one channels, as well as all-negative colors.
-
-The holdout exercises the ramp and mixed-color measurements with other inputs,
-including generic RGB mixtures and extended negative-channel gray conversion.
-These additions address the unresolved rounding, profile and luminance questions
-above. Their goldens are pending, so they do not yet establish any candidate
-transfer function, matrix or arithmetic precision.
+U25 to U29 above, with their inputs. The last bits need no further samples of the same kind: the
+present ramps reject every candidate tried.
