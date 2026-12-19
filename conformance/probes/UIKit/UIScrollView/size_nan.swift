@@ -9,6 +9,6 @@ import ProbeKit
 func probe_UIKit_UIScrollView_size_nan(_ r: Recorder) {
     let v = UIScrollView(frame: CGRect(x: 30, y: 40, width: 100, height: 80))
     v.contentSize = CGSize(width: 300, height: 400)
-    v.contentSize = CGSize(width: .nan, height: 10)
+    v.contentSize = CGSize(width: CGFloat.nan, height: 10)
     r.record("bits", [v.contentSize.width, v.contentSize.height].map { String(Double($0).bitPattern) })
 }
