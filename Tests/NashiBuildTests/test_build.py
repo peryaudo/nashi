@@ -98,6 +98,27 @@ if CommandLine.arguments.contains("wait") {
             sessions = Path(scratch) / ".nashi/sessions"
             self.assertEqual((sessions / session / "output.log").read_text(), "MinimalApp\n")
             executable = package / ".build/nashi/debug/MinimalApp.app/MinimalApp"
+
+            local_executable = Path(scratch) / "demo"
+            shutil.copy2(executable, local_executable)
+            local_directory = Path(scratch) / "directory.app"
+            local_directory.mkdir()
+            for name, installed_executable in ((local_executable.name, local_executable),
+                                               (local_directory.name, executable)):
+                with self.subTest(name=name):
+                    data = command("install", name, installed_executable)["path"]
+                    local_session = command("run", name, "--wait")["session"]
+                    self.assertEqual((sessions / local_session / "output.log").read_text(), "MinimalApp\n")
+                    self.assertEqual(command("fs", "path", "--session", local_session)["path"], data)
+
+            project_alias = Path(scratch) / "project"
+            project_alias.symlink_to(package)
+            project_installed_data = command("install", project_alias.name, executable)["path"]
+            project_session = command("run", project_alias.name, "--wait")["session"]
+            project_data = command("fs", "path", "--session", project_session)["path"]
+            self.assertEqual(project_data, command("fs", "path", "--session", session)["path"])
+            self.assertNotEqual(project_data, project_installed_data)
+
             installed = command("install", "legacy.app", executable)["path"]
             legacy_session = command("run", "legacy.app", "--wait")["session"]
             self.assertEqual((sessions / legacy_session / "output.log").read_text(), "MinimalApp\n")
