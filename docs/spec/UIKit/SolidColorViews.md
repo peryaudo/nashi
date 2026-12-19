@@ -6,7 +6,7 @@ and as colors at points away from edges (PROMPT.md §7.6 step 2, a baseline area
 `Sources/`). "Documented behavior" holds own-words summaries of the cited pages. "Unspecified"
 marks what the pages do not say. Only statements that cite a golden are oracle answers.
 
-State of this memo (2026-12-19): the previous 424 public probes have oracle goldens. The Linux baseline
+State of this memo (2026-12-19): all 460 public probes have oracle goldens. The Linux baseline
 reported 0/398 PASS (398 FAIL). The oversized-radius revisions received oracle goldens at
 `245120c6e7` and the subsequent sample-removal revision at `978679b8da`.
 The target conformance run on 2026-12-19 reported 398/398 public probes passing.
@@ -14,7 +14,10 @@ The six nonfinite-radius probes received oracle goldens at `774e41dd67` (U21).
 The subsequent target conformance run reported 404/404 public probes passing.
 The twenty empty-bounds and extreme finite-radius probes received oracle goldens at `333a48d3b8` (U22–U23).
 The target conformance run for these additions reported 424/424 public probes passing.
-The radius-range refinement probes await oracle observation (U24).
+The radius-range refinement probes have oracle goldens (U24). The target run
+reported 441/460 PASS (19 FAIL), with all 398 baseline probes passing. The remaining
+failures involve extreme finite radii and are recorded in
+[known gaps](../../known-gaps/UIKit/SolidColorViews.md).
 
 ## Sources
 
@@ -128,8 +131,10 @@ described there along with the limits of the candidate path model. The renderer 
 quarter-circle cubic arcs with the unclamped radius and the nonzero winding fill rule
 for the positive finite radii and nonempty bounds sampled in U11–U13 and U18. The sampled
 nonfinite behavior is in U21. The same contour can enclose area when a bounds axis is
-zero (U22). The finite single-precision range is a candidate for the drawable radius
-range based on U23. The exact transition and large negative finite cases are pending U24.
+zero (U22). U24 rules out the finite single-precision range as a sufficient
+criterion for drawing a positive radius and observes rectangular coverage for
+the tested large negative finite radii. The target retains the U23 model for
+extreme radii, outside this item's required range.
 
 - A point p of a view's bounds lies in its superview at `center + T(p - a)`, with `T` the transform
   and `a = bounds.origin + anchorPoint * bounds.size`. Apply this once per level up to the root.
@@ -171,6 +176,7 @@ follow the answers.
 | U21 | All six `radius_nonfinite_*` goldens preserve the assigned NaN or signed infinity in the getter and tree. The three background-only probes record white at all five points. The `nan_clip` and `positive_infinity_clip` probes record blue at all four points within the overflowing child, including the point outside the parent. `negative_infinity_clip` records blue at the three interior points and white outside. Both clip flags remain true in each case. Positive infinity is an exception to the positive-radius rule in D13–D14. The rendering model omits the background for a nonfinite radius, uses a rectangular clip for negative infinity, and adds no clip for NaN or positive infinity. |
 | U22 | All twelve `radius_empty_*` goldens preserve the tested radius. With radius zero, all seven sample points are white for each of the three collapsed bounds shapes, both with and without a clipping child. With radius 32, the first four sampled points are red in the background probes and blue in the clipped-child probes, and the last three are white. This supports retaining the unclamped contour even when a bounds axis is zero. |
 | U23 | The eight `radius_extreme_*` goldens preserve the assigned finite radius. At 1000 and 1e6 all eight background samples are red, and the clip samples are blue at the first seven points and red at the last point. At 1e39 and `CGFloat.greatestFiniteMagnitude`, all background samples are white, and clipping gives blue at the first seven points and white at the last point, consistent with the positive-infinity behavior in U21. The model classifies the radius using a single-precision conversion while retaining the original radius for finite contour geometry. The observed values do not locate the transition precisely. |
+| U24 | `radius_range_1e8_background` and `radius_range_1e8_clip` retain the filled-background pattern of U23. The paired `radius_range_*` goldens for 1e12, 1e16, 1e17, 1e18, 1e25, 1e37, `float_max`, `float_midpoint_below`, `float_midpoint` and `float_midpoint_above` all have white background samples and seven blue followed by one white clip sample. The background is absent at tested positive radii well within finite Float range. All seven `radius_range_negative_*` pairs record three red followed by five white background samples, and three blue followed by five white clip samples, including `negative_greatest_finite`. The sampled positive transition lies between 1e8 and 1e12, and the tested negative finite radii give rectangular coverage even beyond Float range. |
 
 | Id | Question | What tells the answers apart |
 |---|---|---|
@@ -197,7 +203,7 @@ follow the answers.
 | U21 | How do NaN and both signed infinities in `cornerRadius` affect background rendering and child clipping (D13–D14)? | For each input, `radius_nonfinite_*_background` and `radius_nonfinite_*_clip` independently record the stored radius, tree and sampled coverage, or expose process termination. The center, near-corner and side-interior points distinguish rectangular, rounded and absent coverage. The exterior point is inside the overflowing child, and the distant point is a root-color control. |
 | U22 | Does a positive radius on empty bounds paint any background or admit any child content? | Paired `radius_empty_*_background` and `radius_empty_*_clip` probes use bounds of 60×0, 0×60 and 0×0 with radii 0 and 32. Exterior points on both sides of each collapsed axis distinguish an empty fill or clip from lobes of the unclamped path. The covering child extends 24 points beyond each side. |
 | U23 | Does the finite-radius behavior in U11 and U13 continue up to the greatest finite radius, or does it change before the positive-infinity behavior in U21? | Separate `radius_extreme_*_background` and `radius_extreme_*_clip` probes assign 1000, 1e6, 1e39 and `CGFloat.greatestFiniteMagnitude`, recording the stored value and samples well inside and outside 40×40 bounds. The radius above the finite single-precision range helps distinguish a change due to numeric range. |
-| U24 (pending) | Where does the finite-radius rendering transition occur, and does it apply symmetrically to negative finite radii? | The paired `radius_range_*_background` and `radius_range_*_clip` probes reuse the U23 geometry and sample points at intermediate magnitudes, the greatest finite `Float`, the overflow rounding midpoint and its adjacent `CGFloat` values, and large negative counterparts. The getter, interior and exterior coverage distinguish a stored finite radius with a drawable path, an omitted background with rectangular clipping, and an omitted background with no clip. |
+| U24 | Where does the finite-radius rendering transition occur, and does it apply symmetrically to negative finite radii? | The paired `radius_range_*_background` and `radius_range_*_clip` probes reuse the U23 geometry and sample points at intermediate magnitudes, the greatest finite `Float`, the overflow rounding midpoint and its adjacent `CGFloat` values, and large negative counterparts. The getter, interior and exterior coverage distinguish a stored finite radius with a drawable path, an omitted background with rectangular clipping, and an omitted background with no clip. |
 
 **Large radii.** Points are in the view's own coordinates. The original candidate answers were
 limiting the radius to half the shorter side, cutting each corner independently by its own circle,
@@ -302,7 +308,7 @@ empty background, rectangular clipping, and a clip that admits the entire overfl
 All twenty probes returned and recorded binary coverage at every sampled point, as
 summarized in U22–U23.
 
-### Radius-range refinement (pending U24)
+### Radius-range refinement (U24)
 
 The U23 observations bracket the positive transition between 1e6 and 1e39. To test the
 single-precision conversion model against earlier loss of coordinate precision or another
@@ -318,7 +324,9 @@ magnitude for the negative cases.
 The canvas, child dimensions and sample positions remain fixed as in U23. These probes
 can distinguish an empty background or path from ordinary rectangular coverage for
 negative radii, and compare clipping with the background's coverage independently. The
-transition and the behavior at the intermediate magnitudes remain questions for the oracle.
+public goldens establish the sampled behavior in U24 above. The exact positive
+transition and general behavior outside ordinary view geometry remain unspecified
+and outside the target requirement for this item.
 
 ## How every probe records
 
@@ -349,7 +357,7 @@ for U6, a rotated clipping view with a nonzero bounds origin for U16, and 66 pai
 large-radius grid probes for U11 and U13, six nonfinite-radius probes for U21, twelve
 empty-bounds probes for U22, eight extreme finite-radius probes for U23 and 36 range
 refinement probes for U24.
-The previous 424 have oracle goldens. The latest oversized-radius grids have binary
+All 460 have oracle goldens. The latest oversized-radius grids have binary
 coverage at all retained points. Sample points are fixed pixel centers chosen to distinguish
 the interiors of regions separated by the rectangular, rounded, and transformed outlines,
 including possible untransformed placements. The clearance limits of oversized exterior contours
@@ -487,10 +495,9 @@ all-around clip, set clipping before adding the child and compare with the later
 ## Not probed
 
 - The exact transition between the finite contour and omitted background for enormous radii.
-  U23 distinguishes radii of 1e6 and 1e39. Additional paired background and clipped-child
-  samples at intermediate magnitudes (1e12, 1e20, 1e30), at
-  `CGFloat(Float.greatestFiniteMagnitude)`, and nearby values below and above its
-  single-precision overflow boundary would test the model, as would large negative finite radii.
+  U24 brackets it between 1e8 and 1e12 for the sampled geometry. This is outside
+  the required radius range of this item, which calls for no further probes of
+  extreme or nonfinite radii or geometry.
 - A transform with NaN or infinity. A probe assigning each to a child of an opaque
   root would settle it; the calls may end the process.
 - Nonfinite layer opacity is covered by [LayerRender](../QuartzCore/LayerRender.md) U3. UIView alpha
