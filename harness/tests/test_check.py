@@ -124,6 +124,21 @@ class CheckOwners(unittest.TestCase):
         paths = ["Sources/UIKit/UIView.swift", "conformance/probes/Combine/Operators/public.swift"]
         self.assertEqual(modules(paths, {"UIKit", "Combine"}), ["Combine", "UIKit"])
 
+    def test_a_probe_or_golden_selects_its_own_module_alone(self):
+        modules = CHECK["affected_modules"]
+        available = {"Combine", "CoreGraphics", "Foundation", "ImageIO", "QuartzCore", "UIKit"}
+        for module in sorted(available):
+            for path in (f"conformance/probes/{module}/Demo/a.swift", f"conformance/goldens/{module}/Demo/a.json",
+                         f"conformance/goldens/_holdout/{module}/Demo/a.json", f"conformance/regressions/{module}/a.json",
+                         "/".join(["conformance", "holdout", module, "Demo", "a.swift"])):
+                with self.subTest(path=path):
+                    self.assertEqual(modules([path], available), [module])
+        # The code of a module still selects its clients, whatever is recorded beside it.
+        self.assertEqual(modules(["conformance/probes/CoreGraphics/Demo/a.swift", "Sources/CoreGraphics/Geometry.swift"], available),
+                         ["CoreGraphics", "Foundation", "ImageIO", "QuartzCore", "UIKit"])
+        self.assertEqual(modules(["conformance/probes/Combine/Demo/a.swift", "Sources/Foundation/Date.swift"], available),
+                         ["Combine", "Foundation", "ImageIO", "UIKit"])
+
     def test_mode_check_requires_its_diagnostic(self):
         command = "tools/some-new-check"
         self.assertIsNone(check_owner(command))

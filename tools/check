@@ -102,7 +102,9 @@ def apply_quarantine(results, entries):
 
 
 def affected_modules(changed, with_probes):
-    modules = {m.group(1) for m in map(MODULE.match, changed) if m}
+    # A probe or golden belongs to its module alone (PROMPT.md §4.2); code also affects its clients.
+    recorded = {m.group(1) for m in map(MODULE.match, changed) if m and not m.group(0).startswith("Sources/")}
+    modules = {m.group(1) for m in map(MODULE.match, changed) if m and m.group(0).startswith("Sources/")}
     # Foundation exports CoreGraphics, so its clients can use graphics declarations
     # without importing CoreGraphics themselves.
     if "CoreGraphics" in modules or any(path.startswith("ThirdParty/swift-corelibs-foundation/Sources/CoreGraphics/") for path in changed):
@@ -111,7 +113,7 @@ def affected_modules(changed, with_probes):
         modules.add("ImageIO")
     if modules & {"Foundation", "ImageIO", "QuartzCore"}:
         modules.add("UIKit")
-    return sorted(modules & with_probes)
+    return sorted((modules | recorded) & with_probes)
 
 
 def tool_tests(changed, full):
