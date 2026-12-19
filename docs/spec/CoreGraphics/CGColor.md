@@ -412,8 +412,32 @@ page or Apple open source read for this memo gives the arithmetic.
 
 ## Not probed
 
-The last bits need no further samples of the same kind: the present ramps reject every candidate tried.
-The arithmetic used for finite values beyond the Float linear range and for nonfinite generic RGB
-channels remains unprobed. Convert extended RGB with a channel above the Float linear range,
-and generic RGB with a NaN channel, to extended sRGB and extended gray, recording the component
-classifications and finite numerical values.
+The existing ramps reject every complete decode/encode candidate tried. The additional probes
+below seek separate public observations of those transformations.
+
+## Further oracle questions
+
+- U30. Can the conversions be separated using the candidate name strings
+  `kCGColorSpaceExtendedLinearSRGB` and `kCGColorSpaceExtendedLinearGray` with the documented
+  `CGColorSpace.init(name:)` [SN]? The public probes record whether each lookup succeeds and,
+  when it does, record the intermediate component values and bit patterns. The transfer-curve
+  samples span the earlier ramps, both sides of 0.0031308, 0.03125 and 0.04045, and 1; the generic
+  RGB samples exercise individual primaries, neutral colors and mixed channels. Conversions
+  between the candidate linear spaces test the luminance operation without the encoded inputs.
+  The staged RGB and gray conversions also record the bits from a conversion through linear RGB
+  and the bits of the direct conversion of the very same input.
+  Comparisons with the existing direct conversions can distinguish errors due to decoding,
+  matrix multiplication and encoding if the oracle exposes the same intermediate transform.
+  The candidate spaces are outside the original six-space scope; these are name-lookup inputs
+  to the existing public API, and acceptance and behavior await oracle observation. A separate
+  conversion need not use the same arithmetic as the intermediate stage of a direct conversion.
+- U31. The probes `convert_large_extended_gray_to_extended_srgb` and
+  `convert_large_extended_srgb_to_extended_gray` sample finite positive and negative components
+  from 1e8 through 1e40, with closer spacing around 1.13e16 and 1.2e16. These distinguish
+  continued growth, clipping to a finite plateau and nonfinite results as decoded values
+  approach the Float finite range. Each records component classification and finite numerical
+  values, with nil distinguished from a converted color.
+
+Additional holdout coverage uses different inputs for intermediate decoding, encoding, luminance
+and finite saturation. The intermediate and large-component probes await their oracle goldens.
+Nonfinite generic RGB channels remain unprobed.
