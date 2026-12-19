@@ -494,6 +494,10 @@ order inside each callback. The pseudonyms below are the probe's view labels.
   on grandchild then child, and the child's didSuper. Both window getters
   already return nil during teardown, even during the will callbacks. The
   child is detached and retains its grandchild after the window dies.
+  The implementation checks each child's current layer parent before beginning
+  its teardown callbacks. Neither release probe observes the case where the
+  first child's will-move or did-move callback reparents a later child to
+  another parent while the original parent is being released.
 
 ### Appearance
 

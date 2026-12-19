@@ -51,6 +51,7 @@ open class UIView: UIResponder, @preconcurrency NSCoding {
     }
     isolated deinit {
         for child in layerSubviews {
+            guard child.layer.superlayer === layer else { continue }
             child.releasingSuperview = Unmanaged.passUnretained(self)
             willRemoveSubview(child)
             child.willMove(toSuperview: nil)
