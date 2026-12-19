@@ -12,6 +12,11 @@
       "value": true
     },
     {
+      "key": "sameDelegate",
+      "kind": "value",
+      "value": true
+    },
+    {
       "key": "objectiveCClass",
       "kind": "value",
       "value": "UIApplication"
@@ -19,5 +24,5 @@
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "acd0acd0c6e4274ea55b74590d82cb4f517d0b79b0fb2ff13844ce20f3118afc"
+  "source_sha256": "c0d96689fa82506e979289d7158dbe720907c8056605a3acc5582c7ee87561f4"
 }
