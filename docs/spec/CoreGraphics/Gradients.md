@@ -183,8 +183,8 @@ Numbers given here are arithmetic on the inputs that tell candidate answers apar
 
 ### Linear geometry
 
-- U19. The first and last pixel inside each end when the axis is horizontal, vertical and
-  diagonal, with `[]`, with each option and with both. Diagonal: two points on one perpendicular, far
+- U19. What is painted on both sides of each end, sampled just over the 1.5 pixels away, when the axis
+  is horizontal, vertical and diagonal, with `[]`, with each option and with both. Diagonal: two points on one perpendicular, far
   apart, to confirm D9.
 - U20. Start equal to end, with `[]`, each option alone and both. Candidates: nothing is painted; or all is painted
   in the color of location 0 or of location 1.
