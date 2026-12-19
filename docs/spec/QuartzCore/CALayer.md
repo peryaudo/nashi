@@ -70,7 +70,7 @@ the four conversions of points and rectangles. The full inventory is in `api-doc
 - `render(in:)` takes a `CGContext` and returns `Void`, as documented at
   https://developer.apple.com/documentation/quartzcore/calayer/render(in:).
   The oracle's `compile_CALayer_render_in` records `compiled: true` for that signature.
-  The target declaration traps pending `QuartzCore/LayerRender`.
+  The solid-color rendering subset is specified in [LayerRender](LayerRender.md).
 
 ## Documented behavior
 

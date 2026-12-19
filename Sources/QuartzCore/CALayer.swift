@@ -386,6 +386,42 @@ open class CALayer: NSObject, NSSecureCoding {
     }
 
     open func render(in ctx: CGContext) {
-        nashiUnimplemented("CALayer.render(in:)")
+        ctx.saveGState()
+        defer { ctx.restoreGState() }
+        ctx.translateBy(x: -bounds.origin.x, y: -bounds.origin.y)
+        renderSubtree(in: ctx)
+    }
+
+    // SolidColorViews U1–U5: opacity fades the composed subtree.
+    private func renderSubtree(in ctx: CGContext) {
+        guard !isHidden, opacity > 0 else { return }
+        guard cornerRadius <= 0, borderWidth <= 0, CATransform3DIsIdentity(sublayerTransform) else {
+            nashiUnimplemented("CALayer.render(in:)")
+        }
+        ctx.saveGState()
+        defer { ctx.restoreGState() }
+        if masksToBounds { ctx.clip(to: bounds) }
+        let translucent = opacity < 1
+        if translucent {
+            ctx.setAlpha(CGFloat(opacity))
+            ctx.beginTransparencyLayer(auxiliaryInfo: nil)
+        }
+        if let backgroundColor {
+            ctx.setFillColor(backgroundColor)
+            ctx.fill(bounds)
+        }
+        for child in children {
+            guard !child.isHidden, child.opacity > 0 else { continue }
+            guard CATransform3DIsAffine(child.transform) else {
+                nashiUnimplemented("CALayer.render(in:)")
+            }
+            ctx.saveGState()
+            ctx.translateBy(x: child.position.x, y: child.position.y)
+            ctx.concatenate(child.affineTransform())
+            ctx.translateBy(x: -child.anchor.x, y: -child.anchor.y)
+            child.renderSubtree(in: ctx)
+            ctx.restoreGState()
+        }
+        if translucent { ctx.endTransparencyLayer() }
     }
 }

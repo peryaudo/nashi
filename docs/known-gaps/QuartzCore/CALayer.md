@@ -56,7 +56,8 @@ Both await transaction lifetime behavior, including release at flush or commit.
 - `class_names` — the Objective-C name matches, but Swift reflects `QuartzCore.CALayer`
   on the target and `CALayer` on the oracle.
 
-The rendering declaration is present and traps pending `fix QuartzCore/LayerRender`.
+The rendering declaration supports the rectangular solid-color subset described in
+[LayerRender](../../spec/QuartzCore/LayerRender.md).
 Before the CALayer target build setup, on 2026-12-19, the focused check
 `make conform FILTER=QuartzCore/CALayer/compile_CALayer_render_in` reported
 0/1 PASS (1 FAIL), with `no such module 'CoreGraphics'` at the probe's import.
@@ -72,7 +73,7 @@ observe the declaration only.
   remove animations, `action(forKey:)`, `actions`, `defaultAction(forKey:)`, `convertTime(_:from:)`,
   `convertTime(_:to:)`, the conformance to `CAMediaTiming`.
 - Contents, display and layout: `delegate`, `contents` and the properties named after it, the display and layout
-  methods, `needsDisplayOnBoundsChange`, `drawsAsynchronously`, `draw(in:)`, `render(in:)`, `preferredFrameSize()`.
+  methods, `needsDisplayOnBoundsChange`, `drawsAsynchronously`, `draw(in:)`, `preferredFrameSize()`.
 - Appearance: `mask`, `maskedCorners`, `cornerCurve`, `cornerCurveExpansionFactor(_:)`, `isDoubleSided`,
   `isGeometryFlipped`, `contentsAreFlipped()`, `isOpaque`, the shadow properties, the filters, rasterization, edge
   antialiasing, `allowsGroupOpacity`, `style`, dynamic range and tone mapping.

@@ -231,6 +231,68 @@ final class UIKitImportTests: XCTestCase {
         XCTAssertTrue(try execute([compiled.program.path]).silentSuccess)
     }
 
+    func testLayerRenderComposesTransformedClippedSubtreeAsGroup() throws {
+        let build = try ModuleBuild.made()
+        let source = """
+            import UIKit
+            let ctx = CGContext(data: nil, width: 32, height: 32, bitsPerComponent: 8,
+                                bytesPerRow: 128, space: CGColorSpaceCreateDeviceRGB(),
+                                bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue)!
+            let root = CALayer()
+            root.bounds = CGRect(x: 0, y: 0, width: 32, height: 32)
+            root.backgroundColor = CGColor(srgbRed: 1, green: 1, blue: 1, alpha: 1)
+            let parent = CALayer()
+            parent.bounds = CGRect(x: 4, y: 6, width: 8, height: 8)
+            parent.anchorPoint = .zero
+            parent.position = CGPoint(x: 8, y: 8)
+            parent.setAffineTransform(CGAffineTransform(scaleX: 2, y: 1))
+            parent.backgroundColor = CGColor(srgbRed: 1, green: 0, blue: 0, alpha: 1)
+            parent.opacity = 0.5
+            parent.masksToBounds = true
+            root.addSublayer(parent)
+            let child = CALayer()
+            child.frame = CGRect(x: 8, y: 6, width: 8, height: 8)
+            child.backgroundColor = CGColor(srgbRed: 0, green: 0, blue: 1, alpha: 1)
+            parent.addSublayer(child)
+            let hidden = CALayer()
+            hidden.frame = root.bounds
+            hidden.backgroundColor = CGColor(srgbRed: 0, green: 1, blue: 0, alpha: 1)
+            hidden.isHidden = true
+            root.addSublayer(hidden)
+            ctx.translateBy(x: 0, y: 32)
+            ctx.scaleBy(x: 1, y: -1)
+            let before = ctx.ctm
+            root.render(in: ctx)
+            precondition(ctx.ctm == before)
+            let bytes = ctx.data!.assumingMemoryBound(to: UInt8.self)
+            func expect(_ x: Int, _ y: Int, _ rgba: [Int]) {
+                for channel in 0..<4 {
+                    precondition(abs(Int(bytes[y * ctx.bytesPerRow + x * 4 + channel]) - rgba[channel]) <= 2)
+                }
+            }
+            expect(10, 10, [255, 127, 127, 255])
+            expect(20, 10, [127, 127, 255, 255])
+            expect(26, 10, [255, 255, 255, 255])
+            expect(10, 20, [255, 255, 255, 255])
+            for opacity in [Float(-0.5), -.infinity, .nan] {
+                ctx.clear(root.bounds)
+                root.opacity = opacity
+                root.render(in: ctx)
+                expect(10, 10, [0, 0, 0, 0])
+            }
+            for opacity in [Float(1.5), .infinity] {
+                ctx.clear(root.bounds)
+                root.opacity = opacity
+                root.render(in: ctx)
+                expect(20, 10, [127, 127, 255, 255])
+            }
+            """
+        let compiled = try build.compile(source, name: "layer-render", with: build.flags)
+        XCTAssertTrue(compiled.ended.silentSuccess, compiled.ended.everything)
+        let ran = try execute([compiled.program.path])
+        XCTAssertTrue(ran.silentSuccess, ran.everything)
+    }
+
     /// The flags the tool states are those of the modules below it with its own search paths added.
     func testFlagsExtendThoseOfTheModulesBelow() throws {
         let build = try ModuleBuild.made()

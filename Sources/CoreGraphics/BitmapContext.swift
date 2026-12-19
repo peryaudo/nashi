@@ -6,6 +6,17 @@ internal import CNashiPixman
 import Glibc
 
 public final class CGContext: Hashable {
+    private struct RectClip {
+        let inverse: CGAffineTransform?
+        let rects: [CGRect]
+
+        func contains(_ point: CGPoint) -> Bool {
+            guard let inverse else { return false }
+            let local = point.applying(inverse)
+            return rects.contains { !$0.isEmpty && ($0.isInfinite || $0.contains(local)) }
+        }
+    }
+
     private struct State {
         var transform = CGAffineTransform.identity
         var red: CGFloat = 0
@@ -14,10 +25,17 @@ public final class CGContext: Hashable {
         var colorAlpha: CGFloat = 1
         var alpha: CGFloat = 1
         var blend = CGBlendMode.normal
+        var clips: [RectClip] = []
+    }
+
+    private struct TransparencyLayer {
+        let storage: UnsafeMutableRawPointer
+        let state: State
     }
 
     private var state = State()
     private var stack: [State] = []
+    private var layers: [TransparencyLayer] = []
     private let storage: UnsafeMutableRawPointer
     private let ownsStorage: Bool
     public let width: Int
@@ -66,7 +84,20 @@ public final class CGContext: Hashable {
         alphaInfo = alpha
     }
 
-    deinit { if ownsStorage { free(storage) } }
+    deinit {
+        for layer in layers { free(layer.storage) }
+        if ownsStorage { free(storage) }
+    }
+
+    private var drawingStorage: UnsafeMutableRawPointer { layers.last?.storage ?? storage }
+    private var drawingStride: Int { layers.isEmpty ? bytesPerRow : width * 4 }
+    private var drawingPixelBytes: Int { layers.isEmpty ? bitsPerPixel / 8 : 4 }
+    private var drawingAlphaInfo: CGImageAlphaInfo { layers.isEmpty ? alphaInfo : .premultipliedLast }
+    private var drawingLittleEndian: Bool { layers.isEmpty && bitmapInfo.rawValue & ~UInt32(31) == 8192 }
+
+    private func isInsideClip(_ point: CGPoint) -> Bool {
+        state.clips.allSatisfy { $0.contains(point) }
+    }
 
     public static func == (lhs: CGContext, rhs: CGContext) -> Bool { lhs === rhs }
     public func hash(into hasher: inout Hasher) { hasher.combine(ObjectIdentifier(self)) }
@@ -130,12 +161,12 @@ public final class CGContext: Hashable {
         let rects = rects.filter { !$0.isEmpty }
         guard !rects.isEmpty else { return }
         guard let w = Int32(exactly: width), let h = Int32(exactly: height),
-              let stride = Int32(exactly: bytesPerRow) else {
+              let stride = Int32(exactly: drawingStride) else {
             nashiUnimplemented(clear ? "CGContext.clear(_:)" : "CGContext.fill(_:)")
         }
-        let monochrome = bitsPerPixel != 32
-        let first = alphaInfo.rawValue == 2 || alphaInfo.rawValue == 6
-        let littleEndian = bitmapInfo.rawValue & ~UInt32(31) == 8192
+        let monochrome = drawingPixelBytes != 4
+        let first = drawingAlphaInfo.rawValue == 2 || drawingAlphaInfo.rawValue == 6
+        let littleEndian = drawingLittleEndian
         let format: pixman_format_code_t
         if littleEndian {
             format = first ? PIXMAN_a8r8g8b8 : PIXMAN_r8g8b8a8
@@ -147,7 +178,7 @@ public final class CGContext: Hashable {
         var color = pixman_color_t(red: channel(state.red), green: channel(state.green),
                                   blue: channel(state.blue), alpha: channel(1))
         let destination = monochrome ? nil
-            : pixman_image_create_bits(format, w, h, storage.assumingMemoryBound(to: UInt32.self), stride)
+            : pixman_image_create_bits(format, w, h, drawingStorage.assumingMemoryBound(to: UInt32.self), stride)
         let source = monochrome ? nil : pixman_image_create_solid_fill(&color)
         defer {
             if let destination { pixman_image_unref(destination) }
@@ -157,8 +188,8 @@ public final class CGContext: Hashable {
             nashiUnimplemented(clear ? "CGContext.clear(_:)" : "CGContext.fill(_:)")
         }
         let operation = clear || state.blend == .copy ? PIXMAN_OP_SRC : PIXMAN_OP_OVER
-        let pixelBytes = bitsPerPixel / 8
-        let alphaOnly = alphaInfo.rawValue == 7
+        let pixelBytes = drawingPixelBytes
+        let alphaOnly = drawingAlphaInfo.rawValue == 7
         let sourceGray = UInt8(color.red >> 8)
         let sourceAlpha = UInt8(color.alpha >> 8)
         let complement = operation == PIXMAN_OP_SRC ? 0 : 255 - Int(sourceAlpha)
@@ -167,11 +198,13 @@ public final class CGContext: Hashable {
             UInt8(clamping: Int(source) + Int(destination) * complement / 255)
         }
         for row in 0..<height {
-            let bitmapRow = storage.advanced(by: row * bytesPerRow).assumingMemoryBound(to: UInt8.self)
+            let bitmapRow = drawingStorage.advanced(by: row * drawingStride).assumingMemoryBound(to: UInt8.self)
             var start: Int?
             for x in 0...width {
-                let point = CGPoint(x: CGFloat(x) + 0.5, y: CGFloat(height - row) - 0.5).applying(inverse)
-                let covered = x < width && rects.contains { $0.isInfinite || $0.contains(point) }
+                let devicePoint = CGPoint(x: CGFloat(x) + 0.5, y: CGFloat(height - row) - 0.5)
+                let point = devicePoint.applying(inverse)
+                let covered = x < width && isInsideClip(devicePoint)
+                    && rects.contains { $0.isInfinite || $0.contains(point) }
                 if covered {
                     if start == nil { start = x }
                 } else if let first = start {
@@ -190,7 +223,7 @@ public final class CGContext: Hashable {
                             let offset = column * pixelBytes
                             let component = alphaOnly ? sourceAlpha : sourceGray
                             bitmapRow[offset] = grayBlend(component, bitmapRow[offset])
-                            if bitsPerPixel == 16 {
+                            if pixelBytes == 2 {
                                 bitmapRow[offset + 1] = grayBlend(sourceAlpha, bitmapRow[offset + 1])
                             }
                         }
@@ -207,8 +240,58 @@ public final class CGContext: Hashable {
     public func scaleBy(x sx: CGFloat, y sy: CGFloat) { concatenate(CGAffineTransform(scaleX: sx, y: sy)) }
     public func rotate(by angle: CGFloat) { concatenate(CGAffineTransform(rotationAngle: angle)) }
     public func concatenate(_ transform: CGAffineTransform) { state.transform = transform.concatenating(state.transform) }
-    public func clip(to rect: CGRect) { nashiUnimplemented("CGContext.clip(to:)") }
-    public func clip(to rects: [CGRect]) { nashiUnimplemented("CGContext.clip(to:)") }
+    public func clip(to rect: CGRect) { clip(to: [rect]) }
+    public func clip(to rects: [CGRect]) {
+        guard !rects.isEmpty else { return }
+        let determinant = ctm.a * ctm.d - ctm.b * ctm.c
+        let inverse = determinant.isFinite && determinant != 0 && ctm.tx.isFinite && ctm.ty.isFinite
+            ? ctm.inverted() : nil
+        state.clips.append(RectClip(inverse: inverse, rects: rects))
+    }
+
+    public func beginTransparencyLayer(auxiliaryInfo: CFDictionary?) {
+        let (pixels, overflow) = width.multipliedReportingOverflow(by: height)
+        guard !overflow, pixels <= Int.max / 4, let buffer = calloc(pixels, 4) else {
+            nashiUnimplemented("CGContext.beginTransparencyLayer(auxiliaryInfo:)")
+        }
+        layers.append(TransparencyLayer(storage: buffer, state: state))
+        state.alpha = 1
+        state.blend = .normal
+    }
+
+    public func endTransparencyLayer() {
+        guard let layer = layers.popLast() else { return }
+        defer { free(layer.storage) }
+        state = layer.state
+        let source = layer.storage.assumingMemoryBound(to: UInt8.self)
+        let destination = drawingStorage.assumingMemoryBound(to: UInt8.self)
+        let pixelBytes = drawingPixelBytes
+        let first = drawingAlphaInfo.rawValue == 2 || drawingAlphaInfo.rawValue == 6
+        let order = first ? [3, 0, 1, 2] : [0, 1, 2, 3]
+        let channels: [Int]
+        if pixelBytes == 4 {
+            channels = drawingLittleEndian ? Array(order.reversed()) : order
+        } else if drawingAlphaInfo.rawValue == 7 {
+            channels = [3]
+        } else {
+            channels = pixelBytes == 2 ? [0, 3] : [0]
+        }
+        for row in 0..<height {
+            for x in 0..<width {
+                let point = CGPoint(x: CGFloat(x) + 0.5, y: CGFloat(height - row) - 0.5)
+                guard isInsideClip(point) else { continue }
+                let offset = (row * width + x) * 4
+                let target = row * drawingStride + x * pixelBytes
+                let alpha = Int((CGFloat(source[offset + 3]) * state.alpha).rounded())
+                let complement = state.blend == .copy ? 0 : 255 - alpha
+                for (index, channel) in channels.enumerated() {
+                    let value = Int((CGFloat(source[offset + channel]) * state.alpha).rounded())
+                    let behind = (Int(destination[target + index]) * complement + 127) / 255
+                    destination[target + index] = UInt8(clamping: value + behind)
+                }
+            }
+        }
+    }
     public func clip(using rule: CGPathFillRule = .winding) { nashiUnimplemented("CGContext.clip(using:)") }
     public func resetClip() { nashiUnimplemented("CGContext.resetClip()") }
     public func beginPath() { nashiUnimplemented("CGContext.beginPath()") }
