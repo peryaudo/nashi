@@ -340,3 +340,17 @@ would settle them.
 
 No answer of this area is a table over a domain that must be recorded whole; the raw values of U1 are
 complete with the three cases and the three unnamed numbers.
+
+## Probe coverage before oracle
+
+The compile probes exercise the declarations and conformances in the API inventory. Public
+behavior probes cover U1–U2 and U4–U59, including isolated inputs for the potentially invalid
+initializers and color-space combinations. U3 needs compiler rejection measurements for capturing
+closures. The compile probes currently verify capture-free closures against both callback types.
+No compiler rejection has been observed yet.
+
+The holdout samples the public behaviors of cell geometry and clipping, unequal and overlapping
+steps, integral and fractional tiling, matrix and CTM mappings, phase and graphics-state restore,
+colored alpha and stencil color, blend modes, setting and replacing colors, rectangle and path
+painting, clipping, strokes, and pattern color objects, with different colors and sample locations.
+The oracle has yet to validate the probes and produce their goldens.

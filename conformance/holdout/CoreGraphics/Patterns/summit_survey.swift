@@ -1,0 +1,38 @@
+// SPDX-License-Identifier: Apache-2.0
+import CoreGraphics
+import CoreFoundation
+import Foundation
+import ProbeKit
+
+func probe_CoreGraphics_Patterns_summit_survey(_ r: Recorder) {
+    var callbacks = CGPatternCallbacks(version: 0, drawPattern: { _, c in
+        c.setFillColor(red: 0.8, green: 0.4, blue: 0.2, alpha: 1)
+        c.fill(CGRect(x: 0, y: 0, width: 4, height: 16))
+        c.setFillColor(red: 0.3, green: 0.8, blue: 0.1, alpha: 1)
+        c.fill(CGRect(x: 12, y: 0, width: 4, height: 16))
+    }, releaseInfo: nil)
+    let candidate = CGPattern(info: nil, bounds: CGRect(x: 0, y: 0, width: 16, height: 16), matrix: .identity, xStep: 12, yStep: 16, tiling: .constantSpacing, isColored: true, callbacks: &callbacks)
+    r.record("created", candidate != nil)
+    guard let pattern = candidate else { return }
+    let space = CGColorSpace(patternBaseSpace: nil)!
+    var components: [CGFloat] = [1]
+    let width = 64
+    let height = 64
+    var bytes = [UInt8](repeating: 0, count: width * height * 4)
+    bytes.withUnsafeMutableBytes { buffer in
+        let context = CGContext(data: buffer.baseAddress, width: width, height: height,
+                                bitsPerComponent: 8, bytesPerRow: width * 4,
+                                space: CGColorSpaceCreateDeviceRGB(),
+                                bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue)!
+        context.setFillColorSpace(space)
+        context.setFillPattern(pattern, colorComponents: components)
+        context.fill(CGRect(x: -128, y: -128, width: 256, height: 256))
+        let points: [(Int, Int)] = [(14, 8), (26, 8), (8, 8)]
+        let samples = points.map { x, y in
+            let offset = ((height - 1 - y) * width + x) * 4
+            return (0..<4).map { Double(buffer[offset + $0]) / 255 }
+        }
+        r.record("samples", samples, as: .sample)
+        withExtendedLifetime(pattern) {}
+    }
+}
