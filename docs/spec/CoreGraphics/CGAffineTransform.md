@@ -408,11 +408,11 @@ are computed independently for the other axis. This also accounts for
 `rectangle_nan_source` and `rectangle_nan_transform`, whose first transformed
 corner has NaN coordinates on the affected axes.
 
-## Not probed
+## U15 single NaN corner awaiting oracle observation
 
-- `CGRect.applying(_:)` when exactly one transformed corner is NaN on
-  an axis: apply (1, 1, -1, 1, 0, 0) to (0, 0, infinity, infinity).
-  The first x is zero, the next two x coordinates are opposite infinities,
-  and the last is NaN. Record raw origin and size and classification to
-  distinguish retaining the first corner from selectively retaining the
-  infinite bounds.
+- `rectangle_single_nan_corner` applies (1, 1, -1, 1, 0, 0) to
+  (0, 0, infinity, infinity). The corner x coordinates are zero, positive
+  infinity, negative infinity and NaN. The probe records raw origin and
+  size and null, infinite and empty classification to distinguish retaining
+  the first corner from selectively retaining the infinite bounds when
+  exactly one transformed corner is NaN on that axis.
