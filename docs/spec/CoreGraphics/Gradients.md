@@ -239,25 +239,57 @@ quantization and rounding observable beyond that threshold (U15, U17, U21).
   parameter, and the two sampled linear rows also differ by at most one byte.
   (`quantization_linear_*`, `quantization_radial_*`)
   The strips support quantizing the interpolation parameter before computing
-  the color. For interior t, replace it by (ceil(N*t) - 0.5)/N, the midpoint
-  of the cell ending at or immediately above t. The tested strip lengths and
-  corresponding N are:
+  the color. For interior t away from a cell boundary, replace it by
+  (ceil(N*t) - 0.5)/N, the midpoint of the cell ending at or immediately
+  above t. The fractional-boundary behavior below qualifies this formula.
+  The tested strip lengths and corresponding N are:
 
-  | Length | 8 | 16 | 24 | 32 | 48 | 64 | 128 | 1024 |
-  |---|---:|---:|---:|---:|---:|---:|---:|---:|
-  | N | 14 | 30 | 30 | 46 | 62 | 78 | 142 | 255 |
+  | Length | 8 | 16 | 24 | 32 | 48 | 64 | 128 | 239 | 240 | 255 | 256 | 257 | 1024 |
+  |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+  | N | 14 | 30 | 30 | 46 | 62 | 78 | 142 | 254 | 254 | 270 | 270 | 270 | 1038 |
 
-  For lengths up to 128, N = 16*(floor(length/16) + 1) - 2 fits every
-  sampled strip component in both geometries within one byte. At length
-  1024, N = 255 fits within approximately half a byte; N = 254 and 256 each
-  have deviations exceeding one byte. The supported model therefore has a
-  maximum N of 255, although the transition to this cap is not yet recorded.
-  The added strips at 239, 240, 255, 256 and 257 compare identical interior
-  pixel-center parameters in both geometries and await oracle observation.
+  The rule N = 16*(floor((length + 1)/16) + 1) - 2 fits the recorded strips.
+  The added lengths show that the step occurs by length 239 and again by
+  length 255. At 239, N = 254 fits within 0.92 byte in both geometries
+  while N = 238 deviates by up to 1.54 bytes. At lengths 256 and 257,
+  N = 270 fits within 0.92 byte and N = 255 deviates by up to 1.5 bytes.
+  The length-1024 samples fit N = 1038 within about one byte (maximum
+  deviation 1.034 bytes on the second linear row). Although N = 255 also
+  approximates the raw length-255 and length-1024 samples within half a byte,
+  it fails their common spatial rounding pattern described below. The
+  observations support the uncapped rule through length 1024. The precise
+  transition between whole lengths, such as between 238 and 239, remains
+  unobserved.
   (`quantization_linear_*`, `quantization_radial_*`)
   The 56-point bounded headroom ramp has uneven successive increments,
   for example red bytes 46, 48, 52, 57, 60, and fits within one byte per
   channel using N = 62. (`headroom_curve_default_bounded`)
+
+  The byte values also have periodic spatial rounding. For example, the
+  length-1024 linear strip gives gray bytes 31, 32, 31, 32 at columns
+  135 through 138, despite increasing geometric t. For each recorded strip
+  row, if v is the midpoint gray value, the model
+  byte = floor(255*v + d[x mod 16]) reproduces the recorded bytes using
+  fixed offsets d for all the tested lengths. To check this, a recorded
+  byte b constrains d to [b - 255*v, b + 1 - 255*v). Intersecting these
+  intervals separately for each column residue and row gives nonempty
+  intersections for all 2539 samples of the main linear row and radial
+  row, and for 2538 of the 2539 samples of the second linear row. For
+  example, at residue 0 the intersections are approximately
+  [0.3309, 0.3484), [0.6389, 0.6546) and [0.7711, 0.7934) for the main
+  linear, second linear and radial rows respectively. The radial intervals
+  also admit the same offsets as the main linear row, with radial column
+  x using the linear residue (x - 4) mod 16. Using N = 255 for lengths
+  255 or 1024 makes the common
+  intervals inconsistent.
+  The sole exception to the interval fit is column 999 on the second
+  length-1024 linear row, where N*t is 1001.0009765625. Its byte 245 is
+  inconsistent with the upper midpoint (246.033 before spatial rounding)
+  but agrees with selecting the lower cell, as the fractional-boundary
+  probes below suggest. These intervals identify a recurring rounding
+  pattern in the measured rows; the offsets and their dependence on
+  arbitrary rows and gradient geometry remain undetermined.
+  (`quantization_linear_*`, `quantization_radial_*`)
 
   The length used for N is consistent with device-space geometry. The
   diagonal linear ramp of user-space length about 45.3 becomes about 71.6
@@ -293,16 +325,27 @@ quantization and rounding observable beyond that threshold (U15, U17, U21).
   (49, 49) have N*t about 68.000765 and likewise use the lower cell.
   (`quantization_spatial_radial_48`, `quantization_spatial_radial_64`,
   `quantization_spatial_radial_128`, `quantization_spatial_diagonal_128`)
-  The precise parameter rounding near a cell boundary, the start of the cap,
-  and the one-byte spatial rounding variations remain open. The added fractional
-  probes use the candidate grids from the recorded 24-, 48-, 64- and 128-point
-  ramps. They position the start or center so N*t equals an integer plus offsets
-  from -0.01 through 0 to +0.01. Each offset is sampled at four adjacent pixel
-  positions, shifting the entire gradient by integer translations to preserve t.
-  Horizontal, vertical and both diagonal directions are compared in both
-  geometries. Each RGBA component is the stored byte divided by 255, so the
-  oracle observations retain the byte values. No sample is near a painted end.
-  (`quantization_fractional_*`, oracle observations pending)
+  The fractional probes position the start or center so N*t equals an
+  integer plus a small offset, sampling four adjacent positions with
+  integer translations of the gradient to preserve t. In both geometries
+  and all four directions (horizontal, vertical and both diagonals), all
+  recorded offsets from -0.01 through +0.001 select the lower cell, and
+  +0.01 selects the upper cell. At +0.002, lengths 24, 48 and 128 select
+  the upper cell while length 64 still selects the lower cell. The recorded
+  gray bytes, across positions and orientations, distinguish these choices:
+
+  | Length | Lower cell bytes | Upper cell bytes |
+  |---|---|---|
+  | 24 | 123–124 | 131–132 |
+  | 48 | 92–93 | 96–97 |
+  | 64 | 198 | 201–202 |
+  | 128 | 121–122 | 123 |
+
+  Thus the lower-cell convention includes a small positive range of
+  geometric N*t above an integer and is consistent across the tested
+  directions and positions. The exact threshold within the measured
+  brackets, and its dependence on length and cell index, remain open.
+  (`quantization_fractional_*`)
 - U16. Device RGB and sRGB both interpolate the encoded components. Black-to-white
   samples at t = 11.5/32 are approximately 0.357 in both spaces.
   (`black_white_device`, `black_white_srgb`)
@@ -426,6 +469,15 @@ rule, with the larger allowed t winning when two circles cover a point.
 
 Each needs further oracle observation; the inputs named would settle it.
 
+- U15. The exact grid transition for fractional device-space lengths:
+  black-to-white linear and radial strips at lengths between 238 and 239
+  and between 254 and 255, with all interior samples recorded.
+- U15. The precise boundary threshold and its dependence on length and
+  cell index: repeat the fractional-cell probes with finer offsets between
+  +0.001 and +0.01 at several cells of each ramp.
+- U15. The spatial rounding phase and row dependence: record complete
+  interior strips on at least 16 consecutive bitmap rows, at identical
+  parameters under integer translations of both linear and radial geometry.
 - Pattern and indexed color spaces (D1: refused, but whether as `nil` is not told): their initializers
   have no entry yet. One call of each older initializer with each such space would settle it.
 - A color array that holds something other than a `CGColor`, and a locations or component array shorter than
