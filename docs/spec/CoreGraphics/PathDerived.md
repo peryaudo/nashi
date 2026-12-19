@@ -327,3 +327,12 @@ stands for its input only.
   cost is not bounded by anything documented.
 - Whether SwiftUI's `Path` operations give the same results: that belongs to SwiftUI.
 - Use from several threads.
+
+## Holdout coverage
+
+Alternate inputs sample transformed copies, the stroke caps and joins, degenerate
+and curved stroke outlines, transform order, dash phases and patterns, closing
+and curved dashes, normalization of open and self-crossing paths and nested
+rectangles, Boolean operations on overlapping, separate, contained, touching and
+curved regions, clipping lines and closed and curved paths, component separation,
+flattening and the intersection predicate. Each behavior has a public counterpart.
