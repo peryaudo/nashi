@@ -1403,7 +1403,7 @@ Each requests one element and advances to 2000 with no further sends.
 
 The ordered logs record the scheduler's calls, arguments and execution
 times, as well as downstream deliveries. In all six cases the request schedules
-immediate delivery of the retained element, with no minimum-tolerance query.
+immediate delivery of the retained element without reading the scheduler’s minimum tolerance.
 The additional `throttle_exhausted_inside_first_request_after_arrival_interval`
 probe requests at 1070, after both the preceding emission's interval and
 50 ticks from the retained element's arrival. It also schedules immediate delivery
