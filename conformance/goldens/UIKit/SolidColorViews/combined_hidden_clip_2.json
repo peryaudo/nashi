@@ -36,11 +36,29 @@
                 },
                 "rootFrame": [18.0, 37.0, 48.0, 30.0],
                 "tintColor": [0.0, 0.0, 0.0, 1.0]
+              },
+              {
+                "alpha": 1.0,
+                "backgroundColor": [0.0, 1.0, 0.0, 1.0],
+                "bounds": [0.0, 0.0, 26.0, 30.0],
+                "children": [],
+                "class": "UIView",
+                "frame": [10.0, -12.0, 26.0, 30.0],
+                "isHidden": true,
+                "layer": {
+                  "bounds": [0.0, 0.0, 26.0, 30.0],
+                  "cornerRadius": 0.0,
+                  "opacity": 1.0,
+                  "position": [23.0, 3.0],
+                  "transform": [1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0]
+                },
+                "rootFrame": [40.0, 13.0, 26.0, 30.0],
+                "tintColor": [0.0, 0.0, 0.0, 1.0]
               }
             ],
             "class": "UIView",
             "frame": [30.0, 25.0, 60.0, 48.0],
-            "isHidden": true,
+            "isHidden": false,
             "layer": {
               "bounds": [0.0, 0.0, 60.0, 48.0],
               "cornerRadius": 0.0,
@@ -71,13 +89,14 @@
       "kind": "sample",
       "value": [
         [1.0, 1.0, 1.0, 1.0],
+        [0.0, 0.0, 1.0, 1.0],
+        [1.0, 0.0, 0.0, 1.0],
         [1.0, 1.0, 1.0, 1.0],
-        [1.0, 1.0, 1.0, 1.0],
-        [1.0, 1.0, 1.0, 1.0]
+        [1.0, 0.0, 0.0, 1.0]
       ]
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "57e60e9dc4c000ce95d2d92ca21561e6ec5bd7f4add5af67b3895907010a3be2"
+  "source_sha256": "d5e85dad05158ddd0a922605ce3921eafd66b7216777bafbed2831b1c29eef42"
 }

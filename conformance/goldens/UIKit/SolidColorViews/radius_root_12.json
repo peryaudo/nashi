@@ -27,11 +27,15 @@
       "key": "rgba",
       "kind": "sample",
       "value": [
-        [1.0, 1.0, 1.0, 1.0]
+        [1.0, 1.0, 1.0, 1.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0]
       ]
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "2564b2c392e9b94571aabaff3f0c242b2df6c5ccfd6440306dae4abade33b56a"
+  "source_sha256": "a69bafac4458ed3e42eac6596b2515dbab6878f5d845f994bc0ff69b6451d77d"
 }

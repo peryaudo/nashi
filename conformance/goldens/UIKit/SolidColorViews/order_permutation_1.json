@@ -11,7 +11,7 @@
         "children": [
           {
             "alpha": 1.0,
-            "backgroundColor": [1.0, 0.0, 0.0, 1.0],
+            "backgroundColor": [1.0, 0.0, 1.0, 1.0],
             "bounds": [0.0, 0.0, 58.0, 55.0],
             "children": [],
             "class": "UIView",
@@ -82,7 +82,7 @@
       "key": "rgba",
       "kind": "sample",
       "value": [
-        [1.0, 0.0, 0.0, 1.0],
+        [1.0, 0.0, 1.0, 1.0],
         [0.0, 0.0, 1.0, 1.0],
         [0.0, 0.0, 1.0, 1.0],
         [0.0, 0.0, 1.0, 1.0],
@@ -94,5 +94,5 @@
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "81b62c48374cfd17c6ac03c22510c84e6d176517bbc223c559e4ee61641e841a"
+  "source_sha256": "56bca37fa2a6bfd334ef896c35dc80323959cee888afb79e1e7d3756dfc9874f"
 }
