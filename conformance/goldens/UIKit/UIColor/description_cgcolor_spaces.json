@@ -1,0 +1,168 @@
+{
+  "probe": "UIKit/UIColor/description_cgcolor_spaces",
+  "records": [
+    {
+      "key": "deviceRGB.description.containsAddress",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "deviceRGB.description",
+      "kind": "value",
+      "value": "kCGColorSpaceModelRGB 0.2 0.4 0.6 0.7"
+    },
+    {
+      "key": "deviceRGB.debug.containsAddress",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "deviceRGB.debug",
+      "kind": "value",
+      "value": "kCGColorSpaceModelRGB 0.2 0.4 0.6 0.7"
+    },
+    {
+      "key": "sRGB.description.containsAddress",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "sRGB.description",
+      "kind": "value",
+      "value": "kCGColorSpaceModelRGB 0.2 0.4 0.6 0.7"
+    },
+    {
+      "key": "sRGB.debug.containsAddress",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "sRGB.debug",
+      "kind": "value",
+      "value": "kCGColorSpaceModelRGB 0.2 0.4 0.6 0.7"
+    },
+    {
+      "key": "extendedSRGB.description.containsAddress",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "extendedSRGB.description",
+      "kind": "value",
+      "value": "UIExtendedSRGBColorSpace 0.2 0.4 0.6 0.7"
+    },
+    {
+      "key": "extendedSRGB.debug.containsAddress",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "extendedSRGB.debug",
+      "kind": "value",
+      "value": "UIExtendedSRGBColorSpace 0.2 0.4 0.6 0.7"
+    },
+    {
+      "key": "genericRGB.description.containsAddress",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "genericRGB.description",
+      "kind": "value",
+      "value": "kCGColorSpaceModelRGB 0.2 0.4 0.6 0.7"
+    },
+    {
+      "key": "genericRGB.debug.containsAddress",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "genericRGB.debug",
+      "kind": "value",
+      "value": "kCGColorSpaceModelRGB 0.2 0.4 0.6 0.7"
+    },
+    {
+      "key": "deviceGray.description.containsAddress",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "deviceGray.description",
+      "kind": "value",
+      "value": "kCGColorSpaceModelMonochrome 0.18 0.7"
+    },
+    {
+      "key": "deviceGray.debug.containsAddress",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "deviceGray.debug",
+      "kind": "value",
+      "value": "kCGColorSpaceModelMonochrome 0.18 0.7"
+    },
+    {
+      "key": "extendedGray.description.containsAddress",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "extendedGray.description",
+      "kind": "value",
+      "value": "UIExtendedGrayColorSpace 0.18 0.7"
+    },
+    {
+      "key": "extendedGray.debug.containsAddress",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "extendedGray.debug",
+      "kind": "value",
+      "value": "UIExtendedGrayColorSpace 0.18 0.7"
+    },
+    {
+      "key": "gammaGray.description.containsAddress",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "gammaGray.description",
+      "kind": "value",
+      "value": "kCGColorSpaceModelMonochrome 0.18 0.7"
+    },
+    {
+      "key": "gammaGray.debug.containsAddress",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "gammaGray.debug",
+      "kind": "value",
+      "value": "kCGColorSpaceModelMonochrome 0.18 0.7"
+    },
+    {
+      "key": "genericGray.description.containsAddress",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "genericGray.description",
+      "kind": "value",
+      "value": "kCGColorSpaceModelMonochrome 0.18 0.7"
+    },
+    {
+      "key": "genericGray.debug.containsAddress",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "genericGray.debug",
+      "kind": "value",
+      "value": "kCGColorSpaceModelMonochrome 0.18 0.7"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "647da42bb62866043ab5ccb4c9cb5ec189526634637686b0ccd3378971043f0a"
+}

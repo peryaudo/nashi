@@ -1,0 +1,168 @@
+{
+  "probe": "UIKit/UIColor/hsb_hue_multiplication_boundary",
+  "records": [
+    {
+      "key": "0.hueBits",
+      "kind": "value",
+      "value": "7fc5555555555554"
+    },
+    {
+      "key": "0.productFinite",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "0.space",
+      "kind": "value",
+      "value": "kCGColorSpaceExtendedSRGB"
+    },
+    {
+      "key": "0.bits",
+      "kind": "value",
+      "value": ["3fe999999999999a", "3fd47ae147ae147c", "3fd47ae147ae147c", "3fe6666666666666"]
+    },
+    {
+      "key": "1.hueBits",
+      "kind": "value",
+      "value": "7fc5555555555555"
+    },
+    {
+      "key": "1.productFinite",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "1.space",
+      "kind": "value",
+      "value": "kCGColorSpaceExtendedSRGB"
+    },
+    {
+      "key": "1.bits",
+      "kind": "value",
+      "value": ["3fe999999999999a", "3fd47ae147ae147c", "3fd47ae147ae147c", "3fe6666666666666"]
+    },
+    {
+      "key": "2.hueBits",
+      "kind": "value",
+      "value": "7fc5555555555556"
+    },
+    {
+      "key": "2.productFinite",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "2.space",
+      "kind": "value",
+      "value": "kCGColorSpaceExtendedSRGB"
+    },
+    {
+      "key": "2.bits",
+      "kind": "value",
+      "value": ["3fe999999999999a", "3fd47ae147ae147c", "3fd47ae147ae147c", "3fe6666666666666"]
+    },
+    {
+      "key": "3.hueBits",
+      "kind": "value",
+      "value": "7fefffffffffffff"
+    },
+    {
+      "key": "3.productFinite",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "3.space",
+      "kind": "value",
+      "value": "kCGColorSpaceExtendedSRGB"
+    },
+    {
+      "key": "3.bits",
+      "kind": "value",
+      "value": ["3fe999999999999a", "3fd47ae147ae147c", "3fd47ae147ae147c", "3fe6666666666666"]
+    },
+    {
+      "key": "4.hueBits",
+      "kind": "value",
+      "value": "ffc5555555555554"
+    },
+    {
+      "key": "4.productFinite",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "4.space",
+      "kind": "value",
+      "value": "kCGColorSpaceExtendedSRGB"
+    },
+    {
+      "key": "4.bits",
+      "kind": "value",
+      "value": ["3fe999999999999a", "3fd47ae147ae147c", "3fd47ae147ae147c", "3fe6666666666666"]
+    },
+    {
+      "key": "5.hueBits",
+      "kind": "value",
+      "value": "ffc5555555555555"
+    },
+    {
+      "key": "5.productFinite",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "5.space",
+      "kind": "value",
+      "value": "kCGColorSpaceExtendedSRGB"
+    },
+    {
+      "key": "5.bits",
+      "kind": "value",
+      "value": ["3fe999999999999a", "3fd47ae147ae147c", "3fd47ae147ae147c", "3fe6666666666666"]
+    },
+    {
+      "key": "6.hueBits",
+      "kind": "value",
+      "value": "ffc5555555555556"
+    },
+    {
+      "key": "6.productFinite",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "6.space",
+      "kind": "value",
+      "value": "kCGColorSpaceExtendedSRGB"
+    },
+    {
+      "key": "6.bits",
+      "kind": "value",
+      "value": ["3fe999999999999a", "3fd47ae147ae147c", "3fd47ae147ae147c", "3fe6666666666666"]
+    },
+    {
+      "key": "7.hueBits",
+      "kind": "value",
+      "value": "ffefffffffffffff"
+    },
+    {
+      "key": "7.productFinite",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "7.space",
+      "kind": "value",
+      "value": "kCGColorSpaceExtendedSRGB"
+    },
+    {
+      "key": "7.bits",
+      "kind": "value",
+      "value": ["3fe999999999999a", "3fd47ae147ae147c", "3fd47ae147ae147c", "3fe6666666666666"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "53de6d5bf45246c9e5463368145ae5edf157feb91ec22217e4ff3e4d94b3d17a"
+}
