@@ -11,9 +11,9 @@ class, structure, enumeration or protocol carries `"membersTranscribed": false`.
 `Progress` members used by this area’s behavior probes are the limited exception. The
 `Morphology` and `Progress` families, including the sampled members, now have their own
 API inventory areas, `Foundation/Morphology` and `Foundation/Progress`. Their public
-TypeIndex probes keep their original paths. The full inventories remain untranscribed,
-so their type entries retain `membersTranscribed: false` until their own areas transcribe
-the complete members.
+TypeIndex probes keep their original paths. The Morphology inventory remains untranscribed,
+so its type entries retain `membersTranscribed: false`. Foundation/Progress supplies the
+Progress declarations and its complete API inventory.
 
 Its claim about Apple is that each name below is declared, with the kind, declaration,
 availability and deprecation that the name's reference page gives (a compile probe per name tests
@@ -714,24 +714,11 @@ guard for the runtime. A runtime availability guard alone cannot resolve a decla
 from the SDK. A source that conditionally excludes the type reference on the pinned compiler
 would provide no compile observation of the declaration.
 
-To close the compile coverage gap, a supporting released SDK and oracle runtime must first
-be pinned. Add independent compile probes using `ProgressManager.self` and
-`ProgressReporter.self` as `AnyObject.Type` and `Subprogress.self` as `Any.Type`, following
-the existing `UndoManager` and `SortOrder` metatype probe forms. Each must record `compiled`
-only after the actual metatype reference has compiled. Retain the four existing Progress
-behavior probes and their observations. Associate the three inventory entries with the new
-compile probes once their oracle builds succeed. With the current pin, adding the proposed
-references would repeat the original build failures, so this review leaves the probes and
-inventory references as they stand.
-
-`tools/api-docs-check --check` therefore reports three missing compile-probe references.
-Its current-entry predicate in `tools/api-coverage` accepts every nondeprecated entry with a
-non-null iOS availability, including 27.0. The documented availability and null references
-remain accurate. Pointing the entries at the older `Progress` behavior sources would claim
-compile coverage that their goldens do not establish. The landing requires either an oracle SDK
-that can build the actual declarations or a planner-owned decision on future-SDK inventory
-coverage in the check; a repair of TypeIndex's probe sources cannot establish these declarations
-with the pinned SDK.
+`tools/api-docs-check --check` passes and lists these three entries as later than the
+oracle (iOS 27.0 > 26.2). The documented availability and null compile-probe references
+remain accurate. The three names need no compile probes or target declarations for the
+current oracle. The four existing Progress behavior probes retain their observations and
+the declarations and API inventory of Progress belong to Foundation/Progress.
 
 For the three obsolete names, the original public compile sources in commit `7cac2a1999`
 tried `NSArchiver.self` and `NSUnarchiver.self`

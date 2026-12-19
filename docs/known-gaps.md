@@ -880,10 +880,7 @@ Left open under PROMPT.md §4.4 (a process item is queued only when a judge is w
   belong to `Foundation/Progress`, as recorded in the TypeIndex memo.
 - `ProgressManager`, `ProgressReporter` and `Subprogress` require iOS 27, above the oracle SDK.
   Their similarly named TypeIndex probes exercise the older `Progress` class and do not establish
-  declarations for the new types. They retain null compile-probe references until an oracle
-  with the required SDK can compile those names. `tools/api-docs-check --check` still reports
-  these three missing compile-probe references. Its current-entry predicate includes documented
-  introductions after the pinned iOS 26.2 runtime and Xcode 26.3 SDK. A landing remains blocked
-  until the real compile uses can be observed with a supporting released SDK or the planner
-  resolves the lint's treatment of future-SDK declarations. The TypeIndex memo records the
-  original failed compile uses and the documented declaration forms.
+  declarations for the new types. They retain null compile-probe references and require no
+  target declarations for the current oracle. `tools/api-docs-check --check` passes and lists
+  the three entries as later than the oracle (iOS 27.0 > 26.2). The TypeIndex memo records
+  the original failed compile uses and the documented declaration forms.
