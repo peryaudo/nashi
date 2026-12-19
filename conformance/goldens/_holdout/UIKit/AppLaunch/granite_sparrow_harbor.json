@@ -1,0 +1,65 @@
+{
+  "probe": "UIKit/AppLaunch/granite_sparrow_harbor",
+  "records": [
+    {
+      "key": "beforeTransfer",
+      "kind": "value",
+      "value": [true, false, false]
+    },
+    {
+      "key": "afterTransferEvents",
+      "kind": "value",
+      "value": ["first.resign.enter", "nested.enter", "second.resign.enter", "second.resign.exit", "third.become.enter", "third.become.exit", "nested.exit", "first.resign.exit", "second.become.enter", "second.become.exit"]
+    },
+    {
+      "key": "afterTransferStates",
+      "kind": "value",
+      "value": [
+        [false, true, false],
+        [false, true, false],
+        [false, false, true],
+        [false, false, true],
+        [false, false, true],
+        [false, false, true],
+        [false, false, true],
+        [false, false, true],
+        [false, false, true],
+        [false, false, true]
+      ]
+    },
+    {
+      "key": "afterTransferKeys",
+      "kind": "value",
+      "value": [false, false, true]
+    },
+    {
+      "key": "settledEvents",
+      "kind": "value",
+      "value": ["first.resign.enter", "nested.enter", "second.resign.enter", "second.resign.exit", "third.become.enter", "third.become.exit", "nested.exit", "first.resign.exit", "second.become.enter", "second.become.exit"]
+    },
+    {
+      "key": "settledStates",
+      "kind": "value",
+      "value": [
+        [false, true, false],
+        [false, true, false],
+        [false, false, true],
+        [false, false, true],
+        [false, false, true],
+        [false, false, true],
+        [false, false, true],
+        [false, false, true],
+        [false, false, true],
+        [false, false, true]
+      ]
+    },
+    {
+      "key": "settledKeys",
+      "kind": "value",
+      "value": [false, false, true]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0d7ec8d4bb9855fd5ccd57e713df5071ef4de4879c2e47666130bbfd6bd68bb8"
+}

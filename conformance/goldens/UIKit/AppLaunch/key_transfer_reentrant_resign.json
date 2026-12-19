@@ -1,0 +1,65 @@
+{
+  "probe": "UIKit/AppLaunch/key_transfer_reentrant_resign",
+  "records": [
+    {
+      "key": "beforeTransfer",
+      "kind": "value",
+      "value": [true, false, false]
+    },
+    {
+      "key": "afterTransferEvents",
+      "kind": "value",
+      "value": ["first.resign.enter", "nested.enter", "second.resign.enter", "second.resign.exit", "third.become.enter", "third.become.exit", "nested.exit", "first.resign.exit", "second.become.enter", "second.become.exit"]
+    },
+    {
+      "key": "afterTransferStates",
+      "kind": "value",
+      "value": [
+        [false, true, false],
+        [false, true, false],
+        [false, false, true],
+        [false, false, true],
+        [false, false, true],
+        [false, false, true],
+        [false, false, true],
+        [false, false, true],
+        [false, false, true],
+        [false, false, true]
+      ]
+    },
+    {
+      "key": "afterTransferKeys",
+      "kind": "value",
+      "value": [false, false, true]
+    },
+    {
+      "key": "settledEvents",
+      "kind": "value",
+      "value": ["first.resign.enter", "nested.enter", "second.resign.enter", "second.resign.exit", "third.become.enter", "third.become.exit", "nested.exit", "first.resign.exit", "second.become.enter", "second.become.exit"]
+    },
+    {
+      "key": "settledStates",
+      "kind": "value",
+      "value": [
+        [false, true, false],
+        [false, true, false],
+        [false, false, true],
+        [false, false, true],
+        [false, false, true],
+        [false, false, true],
+        [false, false, true],
+        [false, false, true],
+        [false, false, true],
+        [false, false, true]
+      ]
+    },
+    {
+      "key": "settledKeys",
+      "kind": "value",
+      "value": [false, false, true]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "46b2afe0d8231e82c6848d1af9448f86f6fdf321e0ad8c2d7be7cf16326995de"
+}

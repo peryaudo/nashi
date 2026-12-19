@@ -1,1 +1,2 @@
 Foundation/UserDefaults/persistent_replacement_variant oracle: 3 runs did not agree
+UIKit/AppLaunch/amber_meadow_echo oracle: 3 runs did not agree
