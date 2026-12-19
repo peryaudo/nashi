@@ -504,3 +504,11 @@ Unspecified: confirm with a probe. Each point names the inputs that would settle
 - **Shadows and layers.** Whether a shadow set before the layer falls from the group as one object
   and is off inside it, as [begin] says: two overlapping fills in a layer, against the same without
   one. This belongs to `CoreGraphics/Shadows`.
+
+- **Fractional coverage with destructive modes.** The arithmetic core interpolates
+  the full composite and the original destination by coverage, after applying
+  global alpha to the source. The normal edge samples in EdgeCoverage and the
+  full-coverage samples here do not distinguish this from other treatments of
+  coverage in destructive modes. Fill a rectangle spanning x = 0.5 to 2.5
+  over a translucent destination with clear, copy, sourceIn and destinationIn,
+  at global alpha 0.5 and 1, and record edge and interior bytes.

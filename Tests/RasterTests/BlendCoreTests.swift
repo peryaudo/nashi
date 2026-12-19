@@ -1,0 +1,112 @@
+// SPDX-License-Identifier: Apache-2.0
+
+import XCTest
+
+final class BlendCoreTests: XCTestCase {
+    private func assertPixel(_ actual: BlendPixel, _ expected: BlendPixel,
+                             _ label: String, file: StaticString = #filePath, line: UInt = #line) {
+        for channel in 0..<4 {
+            XCTAssertEqual(actual[channel], expected[channel], accuracy: 1e-12,
+                           "\(label), channel \(channel)", file: file, line: line)
+        }
+    }
+
+    func testEveryMode() {
+        let source = BlendPixel(0.6, 0.2, 0.2, 1)
+        let destination = BlendPixel(0.2, 0.4, 0.4, 1)
+        // Hand calculations: for translucent operands each alpha is 1/2.
+        // Artistic modes have base RGB (0.2, 0.15, 0.15), overlap 1/4,
+        // and output alpha 3/4. Hue uses luminance 0.34 and span 0.2:
+        // (0.48, 0.28, 0.28). Saturation uses span 0.4 and luminance 0.34:
+        // (0.06, 0.46, 0.46). Dodge and burn clip after adding the base.
+        let cases: [(BlendOperation, BlendPixel, BlendPixel)] = [
+            (.normal,       .init(0.6, 0.2, 0.2, 1), .init(0.35, 0.2, 0.2, 0.75)),
+            (.multiply,     .init(0.12, 0.08, 0.08, 1), .init(0.23, 0.17, 0.17, 0.75)),
+            (.screen,       .init(0.68, 0.52, 0.52, 1), .init(0.37, 0.28, 0.28, 0.75)),
+            (.overlay,      .init(0.24, 0.16, 0.16, 1), .init(0.26, 0.19, 0.19, 0.75)),
+            (.darken,       .init(0.2, 0.2, 0.2, 1), .init(0.25, 0.2, 0.2, 0.75)),
+            (.lighten,      .init(0.6, 0.4, 0.4, 1), .init(0.35, 0.25, 0.25, 0.75)),
+            (.colorDodge,   .init(0.5, 0.5, 0.5, 1), .init(0.325, 0.275, 0.275, 0.75)),
+            (.colorBurn,    .init(0, 0, 0, 1), .init(7.0/60, 0, 0, 0.75)),
+            (.softLight,    .init(0.232, 0.256, 0.256, 1), .init(0.258, 0.214, 0.214, 0.75)),
+            (.hardLight,    .init(0.36, 0.16, 0.16, 1), .init(0.29, 0.19, 0.19, 0.75)),
+            (.difference,   .init(0.4, 0.2, 0.2, 1), .init(0.3, 0.2, 0.2, 0.75)),
+            (.exclusion,    .init(0.56, 0.44, 0.44, 1), .init(0.34, 0.26, 0.26, 0.75)),
+            (.hue,          .init(0.48, 0.28, 0.28, 1), .init(0.32, 0.22, 0.22, 0.75)),
+            (.saturation,   .init(0.06, 0.46, 0.46, 1), .init(0.215, 0.265, 0.265, 0.75)),
+            (.color,        .init(0.62, 0.22, 0.22, 1), .init(0.355, 0.205, 0.205, 0.75)),
+            (.luminosity,   .init(0.18, 0.38, 0.38, 1), .init(0.245, 0.245, 0.245, 0.75)),
+            (.clear,        .zero, .zero),
+            (.copy,         source, .init(0.3, 0.1, 0.1, 0.5)),
+            (.sourceIn,     source, .init(0.15, 0.05, 0.05, 0.25)),
+            (.sourceOut,    .zero, .init(0.15, 0.05, 0.05, 0.25)),
+            (.sourceAtop,   source, .init(0.2, 0.15, 0.15, 0.5)),
+            (.destinationOver, destination, .init(0.25, 0.25, 0.25, 0.75)),
+            (.destinationIn, destination, .init(0.05, 0.1, 0.1, 0.25)),
+            (.destinationOut, .zero, .init(0.05, 0.1, 0.1, 0.25)),
+            (.destinationAtop, destination, .init(0.2, 0.15, 0.15, 0.5)),
+            (.xor,          .zero, .init(0.2, 0.15, 0.15, 0.5)),
+            (.plusDarker,   .init(0, 0, 0, 1), .init(0.4, 0.3, 0.3, 1)),
+            (.plusLighter,  .init(0.8, 0.6, 0.6, 1), .init(0.4, 0.3, 0.3, 1)),
+        ]
+        XCTAssertEqual(cases.map { $0.0 }, BlendOperation.allCases)
+        for (mode, opaque, translucent) in cases {
+            assertPixel(mode.composite(source: source, destination: destination), opaque, "\(mode) opaque")
+            assertPixel(mode.composite(source: source * 0.5, destination: destination * 0.5),
+                        translucent, "\(mode) translucent")
+            assertPixel(mode.composite(source: source, destination: destination * 0.5, globalAlpha: 0.5),
+                        translucent, "\(mode) global alpha")
+            assertPixel(mode.composite(source: source, destination: destination, coverage: 0),
+                        destination, "\(mode) zero coverage")
+        }
+    }
+
+    func testArtisticLimitsAndPlusModes() {
+        let red = BlendPixel(1, 0, 0, 1)
+        let cyan = BlendPixel(0, 1, 1, 1)
+        assertPixel(BlendOperation.colorDodge.composite(source: red, destination: cyan),
+                    cyan, "zero destination and unit source")
+        assertPixel(BlendOperation.colorBurn.composite(source: red, destination: cyan),
+                    cyan, "unit destination and zero source")
+        assertPixel(BlendOperation.color.composite(source: red, destination: cyan),
+                    .init(1, 4.0/7, 4.0/7, 1), "luminance-preserving highlight clipping")
+        assertPixel(BlendOperation.color.composite(source: cyan, destination: red),
+                    .init(0, 3.0/7, 3.0/7, 1), "luminance-preserving shadow clipping")
+        let source = BlendPixel(0.6, 0.3, 0, 0.75)
+        let destination = BlendPixel(0.5, 0.2, 0, 0.5)
+        assertPixel(BlendOperation.plusDarker.composite(source: source, destination: destination),
+                    .init(0.85, 0.25, 0, 1), "plusDarker saturated alpha")
+        assertPixel(BlendOperation.plusLighter.composite(source: source, destination: destination),
+                    .init(1, 0.5, 0, 1), "plusLighter saturated alpha")
+        for mode in BlendOperation.allCases.prefix(16) {
+            assertPixel(mode.composite(source: .zero, destination: destination), destination, "\(mode) transparent source")
+            assertPixel(mode.composite(source: source, destination: .zero), source, "\(mode) transparent destination")
+        }
+        XCTAssertEqual(BlendOperation(blendModeRawValue: -1), .normal)
+        XCTAssertEqual(BlendOperation(blendModeRawValue: 28), .normal)
+        XCTAssertEqual(BlendOperation(blendModeRawValue: 15), .luminosity)
+    }
+
+    func testCoverageAndAlphaLimits() {
+        let source = BlendPixel(0.5, 0, 0, 0.5)
+        let destination = BlendPixel(0, 0.5, 0, 0.5)
+        assertPixel(BlendOperation.copy.composite(source: source, destination: destination,
+                                                 coverage: 0.5, globalAlpha: 0.5),
+                    .init(0.125, 0.25, 0, 0.375), "copy")
+        assertPixel(BlendOperation.clear.composite(source: source, destination: destination,
+                                                  coverage: 0.5, globalAlpha: 0),
+                    .init(0, 0.25, 0, 0.25), "clear")
+        for value in [-Double.infinity, -1, Double.nan] {
+            assertPixel(BlendOperation.copy.composite(source: source, destination: destination, coverage: value),
+                        destination, "coverage \(value)")
+            assertPixel(BlendOperation.copy.composite(source: source, destination: destination, globalAlpha: value),
+                        .zero, "alpha \(value)")
+        }
+        for value in [Double.infinity, 2] {
+            assertPixel(BlendOperation.copy.composite(source: source, destination: destination, coverage: value),
+                        source, "coverage \(value)")
+            assertPixel(BlendOperation.copy.composite(source: source, destination: destination, globalAlpha: value),
+                        source, "alpha \(value)")
+        }
+    }
+}
