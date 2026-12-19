@@ -4,9 +4,8 @@ import Foundation
 import ProbeKit
 
 func probe_CoreGraphics_Patterns_compile_capturing_release_callback(_ r: Recorder) {
-    var calls = 0
-    let _: CGPatternReleaseInfoCallback = { _ in
-        calls += 1
+    let _: CGPatternReleaseInfoCallback = { info in
+        info?.assumingMemoryBound(to: Int.self).pointee += 1
     }
     r.record("compiles", true)
 }

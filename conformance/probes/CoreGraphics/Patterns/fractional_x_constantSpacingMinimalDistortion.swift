@@ -26,10 +26,10 @@ func probe_CoreGraphics_Patterns_fractional_x_constantSpacingMinimalDistortion(_
         context.setFillPattern(pattern, colorComponents: components)
         context.fill(CGRect(x: 0, y: 0, width: width, height: height))
         let points: [(Int, Int)] = (0...20).flatMap { n -> [(Int, Int)] in
-            let a = 11 * n + 2
-            let b = 11 * n + 8
+            let a = 10 * n + 2
+            let b = 10 * n + 7
             return [(a, 12), (b, 12)]
-        } + [(106, 12), (112, 12)]
+        } + [(102, 12), (107, 12)]
         let samples = points.map { x, y in
             let offset = ((height - 1 - y) * width + x) * 4
             return (0..<4).map { Double(buffer[offset + $0]) / 255 }

@@ -64,7 +64,8 @@ type aliases, five methods of `CGContext` (`setFillPattern`, `setStrokePattern`,
 
 **Names.** Both callback pages write plain Swift function types, and the structure's fields are optional
 of them. The archived guide shows C function pointers. Probes pass closures that capture nothing, and reach
-their data through `info`. U3 has separate compile probes that try capturing closures (see below).
+their data through `info`. The U3 oracle compiler diagnostics establish that both aliases
+are C-convention function pointers, as now recorded in the API inventory.
 Components and callbacks are passed as pointers (`&callbacks`, an array).
 
 **Compile probes.** Each entry names its probe in `compileProbe`; the conformances of a type share the
@@ -206,12 +207,14 @@ are zero. These results describe the observed inputs.
   `fractional_matrix_constantSpacing`, `fractional_matrix_constantSpacingMinimalDistortion`.
   These observations include sample positions that turn out to be near a mark edge; they do
   not establish a general spacing or distortion rule for the constant-spacing modes.
-  The six separate `coverage_fractional_*` public probes measure the full sequence of 240
-  alpha coverages, in increasing base-space x or y, for the same direct step and scaled-matrix
-  geometries and both constant-spacing modes. Each pixel records the premultiplied bitmap's
-  alpha byte divided by 255. This measures the widths and positions of marks and gaps, including
-  partial coverage, without assuming a period or treating their edges as interior RGBA samples.
-  The oracle has yet to run these probes.
+  The six `coverage_fractional_*` public goldens resolve the repeat: each complete 240-pixel
+  alpha sequence consists of 24 identical ten-pixel periods. On direct x and y steps, the period
+  is [1, 1, 1, 1, 206/255, 0, 0, 0, 0, 0]; with matrix scale (1.3, 1) it is
+  [1, 1, 1, 1, 1, 0, 0, 0, 0, 0]. Both constant-spacing modes have identical coverage for
+  each geometry. The revised interior point probes therefore record centers at 10n + 2.5 and
+  10n + 7.5 (n = 0…20), with additional centers 102.5 and 107.5 to distinguish the ten-pixel
+  and ideal 10.4-pixel lattices. These point probes need refreshed goldens; the complete coverage
+  goldens remain the oracle evidence for the spacing.
 - U17. All three modes paint the same standard quarters at integral geometry
   (`whole_noDistortion`, `whole_constantSpacingMinimalDistortion`, `whole_constantSpacing`).
 
@@ -395,13 +398,15 @@ complete with the three cases and the three unnamed numbers.
 
 ## Probe coverage
 
-The compile probes exercise the declarations and conformances in the API inventory. U3 now has
-`compile_capturing_draw_callback` and `compile_capturing_release_callback`, each assigning a closure
-that mutates its own captured local variable to the corresponding callback type. The oracle must
-record each compiler outcome separately. A successful build records `compiles = true`; a rejected
-assignment will require preserving the compiler diagnostic in this memo, since the probe runner
-cannot produce a runtime golden for a rejected build. Public behavior goldens cover U1–U2 and
-U4–U59, including isolated inputs for the potentially invalid initializers and color-space combinations.
+The compile probes exercise the declarations and conformances in the API inventory. For U3 the
+oracle rejected both `compile_capturing_draw_callback` (draw callback) and
+`compile_capturing_release_callback` (release callback) when each closure mutated a captured
+local variable. Both compiler diagnostics were: "a C function pointer cannot be formed from a
+closure that captures context". The aliases in `api-docs/CoreGraphics.json` now state the C calling
+convention. The two probes have been repaired in place to access the same kind of mutable integer
+through the supplied `info` pointer in a capture-free closure. A fresh build must confirm the
+repaired probes. Public behavior goldens cover U1–U2 and U4–U59, including isolated inputs for the
+potentially invalid initializers and color-space combinations.
 
 The holdout samples the public behaviors of cell geometry and clipping, unequal and overlapping
 steps, integral and fractional tiling, matrix and CTM mappings, phase and graphics-state restore,

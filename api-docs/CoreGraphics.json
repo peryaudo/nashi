@@ -13293,26 +13293,6 @@
       "compileProbe": "CoreGraphics/Patterns/compile_CGPatternCallbacks_releaseInfo"
     },
     {
-      "name": "CGPatternDrawPatternCallback",
-      "kind": "typealias",
-      "declaration": "typealias CGPatternDrawPatternCallback = (UnsafeMutableRawPointer?, CGContext) -> Void",
-      "availability": {},
-      "deprecated": false,
-      "url": "https://developer.apple.com/documentation/coregraphics/cgpatterndrawpatterncallback",
-      "area": "CoreGraphics/Patterns",
-      "compileProbe": "CoreGraphics/Patterns/compile_type_CGPatternDrawPatternCallback"
-    },
-    {
-      "name": "CGPatternReleaseInfoCallback",
-      "kind": "typealias",
-      "declaration": "typealias CGPatternReleaseInfoCallback = (UnsafeMutableRawPointer?) -> Void",
-      "availability": {},
-      "deprecated": false,
-      "url": "https://developer.apple.com/documentation/coregraphics/cgpatternreleaseinfocallback",
-      "area": "CoreGraphics/Patterns",
-      "compileProbe": "CoreGraphics/Patterns/compile_type_CGPatternReleaseInfoCallback"
-    },
-    {
       "name": "CGColorSpace.init(patternBaseSpace:)",
       "kind": "init",
       "declaration": "init?(patternBaseSpace baseSpace: CGColorSpace?)",
@@ -13362,6 +13342,26 @@
       "url": "https://developer.apple.com/documentation/coregraphics/cgcolor/pattern",
       "area": "CoreGraphics/Patterns",
       "compileProbe": "CoreGraphics/Patterns/compile_CGColor_pattern"
+    },
+    {
+      "name": "CGPatternDrawPatternCallback",
+      "kind": "typealias",
+      "declaration": "typealias CGPatternDrawPatternCallback = @convention(c) (UnsafeMutableRawPointer?, CGContext) -> Void",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgpatterndrawpatterncallback",
+      "area": "CoreGraphics/Patterns",
+      "compileProbe": "CoreGraphics/Patterns/compile_type_CGPatternDrawPatternCallback"
+    },
+    {
+      "name": "CGPatternReleaseInfoCallback",
+      "kind": "typealias",
+      "declaration": "typealias CGPatternReleaseInfoCallback = @convention(c) (UnsafeMutableRawPointer?) -> Void",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgpatternreleaseinfocallback",
+      "area": "CoreGraphics/Patterns",
+      "compileProbe": "CoreGraphics/Patterns/compile_type_CGPatternReleaseInfoCallback"
     }
   ]
 }
