@@ -1,0 +1,17 @@
+{
+  "probe": "CoreGraphics/Gradients/repeated_start_tie",
+  "records": [
+    {
+      "key": "samples",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 1.0, 0.0, 1.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6bfde1a959aa494f0db7dd4e6ece78d3da9b5e0bef55f81bd272a3cf18822d07"
+}

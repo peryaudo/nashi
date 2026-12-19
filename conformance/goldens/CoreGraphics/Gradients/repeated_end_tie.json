@@ -1,0 +1,17 @@
+{
+  "probe": "CoreGraphics/Gradients/repeated_end_tie",
+  "records": [
+    {
+      "key": "samples",
+      "kind": "sample",
+      "value": [
+        [0.0, 1.0, 0.0, 1.0],
+        [0.0, 1.0, 0.0, 1.0],
+        [0.0, 1.0, 0.0, 1.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f6bb9c0fcef7a835d73cd16903258c9a727b02ac707642ed598c9d66ef9e1092"
+}

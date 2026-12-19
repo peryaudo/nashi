@@ -1,0 +1,17 @@
+{
+  "probe": "CoreGraphics/Gradients/repeated_interior_tie",
+  "records": [
+    {
+      "key": "samples",
+      "kind": "sample",
+      "value": [
+        [1.0, 0.0, 0.0, 1.0],
+        [1.0, 0.0, 0.0, 1.0],
+        [0.0, 0.0, 1.0, 1.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fbf5d22f96704be7bd082c940cd6d675543327a9087ac09ff7bea314b20a4cf2"
+}
