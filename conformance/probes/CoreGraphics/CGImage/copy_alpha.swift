@@ -6,6 +6,7 @@ import ProbeKit
 func probe_CoreGraphics_CGImage_copy_alpha(_ r: Recorder) {
     let provider = CGDataProvider(data: Data((0..<10).map { UInt8($0 + 1) }) as CFData)!
     let source = CGImage(width: 3, height: 2, bitsPerComponent: 8, bitsPerPixel: 8, bytesPerRow: 5, space: CGColorSpaceCreateDeviceGray(), bitmapInfo: CGBitmapInfo(rawValue: CGImageAlphaInfo.alphaOnly.rawValue), provider: provider, decode: nil, shouldInterpolate: false, intent: .defaultIntent)
+    r.record("sourceExists", source != nil)
     let image = source?.copy(colorSpace: CGColorSpaceCreateDeviceGray())
     r.record("exists", image != nil)
     guard let image else { return }

@@ -34,5 +34,7 @@ func probe_CoreGraphics_CGImage_provider_memory_0_true(_ r: Recorder) {
         r.record("earlier", earlier)
     }
     r.record("afterPool", state.calls)
+    r.record("afterPoolSize", state.calls > 0 ? state.size : nil)
+    r.record("afterPoolPointerMatches", state.calls > 0 ? state.same : nil)
     withExtendedLifetime(state) {}
 }

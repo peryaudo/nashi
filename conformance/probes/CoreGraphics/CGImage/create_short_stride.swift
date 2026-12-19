@@ -4,7 +4,7 @@ import Foundation
 import ProbeKit
 
 func probe_CoreGraphics_CGImage_create_short_stride(_ r: Recorder) {
-    let provider = CGDataProvider(data: Data((0..<22).map { UInt8($0 + 1) }) as CFData)!
+    let provider = CGDataProvider(data: Data((0..<32).map { UInt8($0 + 1) }) as CFData)!
     let image = CGImage(width: 3, height: 2, bitsPerComponent: 8, bitsPerPixel: 32, bytesPerRow: 11, space: CGColorSpaceCreateDeviceRGB(), bitmapInfo: CGBitmapInfo(rawValue: CGImageAlphaInfo.premultipliedLast.rawValue), provider: provider, decode: nil, shouldInterpolate: false, intent: .defaultIntent)
     r.record("exists", image != nil)
     guard let image else { return }

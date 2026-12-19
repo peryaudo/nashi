@@ -248,6 +248,11 @@ Copies and crops
 - U17. `copy(colorSpace:)` from device RGB to sRGB and from device gray to gamma 2.2 gray: bytes
   unchanged or converted, and the space returned. To a space with another number of components and on a
   mask: nil, as documented. On an `alphaOnly` image: nil or not.
+  The first oracle run recorded no source image in `format_alpha_gray` or `copy_alpha`.
+  The latter now records source existence explicitly. `copy_alpha_snapshot` attempts the same
+  question with a bitmap context and records its existence and the snapshot's alpha mode.
+  If neither route produces an alpha-only source, this part of U17 cannot be reached by those
+  constructors; a nil copy in that situation gives no answer about copying an alpha-only image.
 - U18. Crop rectangles: fractional (0.5, 0.5, 1, 1 gives 2 by 2 if rounded outward); partly outside on
   each side; touching the image from outside; wholly outside; zero width; zero size inside a pixel
   (0.5, 0.5, 0, 0); negative width and height inside the image; `.null`; `.infinite`; `.zero`; an
