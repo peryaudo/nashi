@@ -57,7 +57,8 @@ enum GradientGeometry {
         let dx = end.x - start.x, dy = end.y - start.y
         let px = point.x - start.x, py = point.y - start.y
         guard [dx, dy, px, py].allSatisfy(\.isFinite) else { return nil }
-        let scale = max(abs(dx), abs(dy))
+        // Power-of-two scaling preserves exact start and end projections.
+        let scale = max(abs(dx), abs(dy)).binade
         // U20: coincident points split the plane vertically into extensions.
         if scale == 0 { return px < 0 ? -1 : (px > 0 ? 2 : 0) }
         let x = dx / scale, y = dy / scale
