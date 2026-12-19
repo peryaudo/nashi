@@ -16,6 +16,13 @@ The contract calls for the flat arrays `[1.25, -2.5]`, `[3.5, 4.25]` and
 `[-1, 2, 3, 4]` for the point, size and rectangle, respectively. Each contained
 value has the same flat representation inside its enclosing collection, a
 populated optional records its contents, and nil records JSON null. In
-particular, the rectangle must have four scalar elements. The oracle golden
-from this baseline is needed to verify that the simulator host fulfills the
-contract.
+particular, the rectangle must have four scalar elements.
+
+## Oracle answer
+
+The `geometry_values` golden, recorded after the oracle host began force-loading
+the ProbeKit static archive, confirms all 21 records. Each bare geometry value,
+populated optional, array element and dictionary value has the corresponding flat
+array above. The three typed nil optionals record JSON null, including when they
+appear beside populated optionals in arrays and dictionaries. The oracle's
+values agree with the README contract for these inputs.
