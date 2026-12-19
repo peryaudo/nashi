@@ -558,6 +558,7 @@ open class UIWindow: UIView {
     private var presentationContainer: UIView?
     private var contentContainer: UIView?
     private var appearancePending = false
+    private var presentationGeneration = 0
 
     public convenience init() { self.init(frame: UIScreen.main.bounds) }
 
@@ -601,6 +602,7 @@ open class UIWindow: UIView {
         let previous = Self.keyWindow
         Self.keyWindow = self
         previous?.resignKey()
+        guard isKeyWindow else { return }
         becomeKey()
     }
     open func becomeKey() {}
@@ -608,29 +610,35 @@ open class UIWindow: UIView {
 
     // Q12: the hierarchy contains two intermediate containers.
     private func presentRoot() {
-        guard let controller, presentedController !== controller else { return }
+        guard let controller, presentedController !== controller || appearancePending else { return }
         presentedController = controller
-        guard let view = controller.view, presentedController === controller else { return }
-        guard !isHidden else {
-            presentedController = nil
-            return
-        }
+        appearancePending = true
+        presentationGeneration += 1
+        let generation = presentationGeneration
+        guard let view = controller.view, isPresenting(controller, generation) else { return }
         let outer = presentationContainer ?? WindowPresentationView(frame: bounds)
         let inner = contentContainer ?? WindowPresentationView(frame: outer.bounds)
         presentationContainer = outer
         contentContainer = inner
         outer.removeFromSuperview()
+        guard isPresenting(controller, generation) else { return }
         if inner.superview == nil { outer.addSubview(inner) }
         inner.addSubview(view)
+        guard isPresenting(controller, generation) else {
+            if self.controller?.viewIfLoaded !== view, view.superview === inner {
+                view.removeFromSuperview()
+            }
+            return
+        }
         resizeRoot()
-        appearancePending = true
+        guard isPresenting(controller, generation) else { return }
         controller.viewWillAppear(false)
-        guard isPresenting(controller) else { return }
+        guard isPresenting(controller, generation) else { return }
         addSubview(outer)
         RunLoop.main.perform { [weak self, weak controller] in
             MainActor.assumeIsolated {
-                guard let self, let controller, self.presentedController === controller else { return }
-                self.finishAppearance()
+                guard let self, let controller else { return }
+                self.finishAppearance(controller, generation)
             }
         }
     }
@@ -639,21 +647,21 @@ open class UIWindow: UIView {
         contentContainer?.frame = presentationContainer?.bounds ?? bounds
         presentedController?.viewIfLoaded?.frame = contentContainer?.bounds ?? bounds
     }
-    private func isPresenting(_ controller: UIViewController) -> Bool {
-        presentedController === controller && !isHidden
+    private func isPresenting(_ controller: UIViewController, _ generation: Int) -> Bool {
+        presentedController === controller && presentationGeneration == generation && !isHidden
     }
 
-    private func finishAppearance() {
-        guard appearancePending, let controller = presentedController, isPresenting(controller) else { return }
-        appearancePending = false
+    private func finishAppearance(_ controller: UIViewController, _ generation: Int) {
+        guard appearancePending, isPresenting(controller, generation) else { return }
         controller.viewIsAppearing(false)
-        guard isPresenting(controller) else { return }
+        guard isPresenting(controller, generation) else { return }
         controller.viewWillLayoutSubviews()
-        guard isPresenting(controller) else { return }
+        guard isPresenting(controller, generation) else { return }
         super.layoutIfNeeded()
-        guard isPresenting(controller) else { return }
+        guard isPresenting(controller, generation) else { return }
         controller.viewDidLayoutSubviews()
-        guard isPresenting(controller) else { return }
+        guard isPresenting(controller, generation) else { return }
+        appearancePending = false
         controller.viewDidAppear(false)
     }
     open override func layoutSubviews() {

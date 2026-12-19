@@ -780,14 +780,52 @@ final class UIKitAppLaunchTests: XCTestCase {
         let source = """
             import UIKit
 
+            final class MovingView: UIView {
+                var onWillMove: (() -> Void)?
+                var onDidMove: (() -> Void)?
+                override func willMove(toSuperview newSuperview: UIView?) {
+                    if newSuperview != nil {
+                        let action = onWillMove
+                        onWillMove = nil
+                        action?()
+                    }
+                }
+                override func didMoveToSuperview() {
+                    if superview != nil {
+                        let action = onDidMove
+                        onDidMove = nil
+                        action?()
+                    }
+                }
+            }
+
+            final class KeyWindow: UIWindow {
+                var onResign: (() -> Void)?
+                var events: [String] = []
+                override func resignKey() {
+                    events.append("resign")
+                    let action = onResign
+                    onResign = nil
+                    action?()
+                }
+                override func becomeKey() {
+                    precondition(isKeyWindow)
+                    events.append("become")
+                }
+            }
+
             final class Controller: UIViewController {
                 var hook: ((String) -> Void)?
+                var movingView: MovingView?
                 var events: [String] = []
                 func observe(_ name: String) {
                     events.append(name)
                     hook?(name)
                 }
-                override func loadView() { super.loadView(); observe("load") }
+                override func loadView() {
+                    if let movingView { view = movingView } else { super.loadView() }
+                    observe("load")
+                }
                 override func viewDidLoad() { observe("didLoad") }
                 override func viewWillAppear(_ animated: Bool) { observe("willAppear") }
                 override func viewIsAppearing(_ animated: Bool) { observe("isAppearing") }
@@ -830,6 +868,93 @@ final class UIKitAppLaunchTests: XCTestCase {
                 precondition(window.isHidden)
                 precondition(controller.events == Array(events.prefix(4)))
                 controller.hook = nil
+                window.isHidden = false
+                RunLoop.main.run(until: Date(timeIntervalSinceNow: 0.1))
+                precondition(controller.view.window === window)
+                precondition(controller.events == Array(events.prefix(4)) + Array(events.dropFirst(2)))
+                window.isHidden = true
+                window.rootViewController = nil
+
+                // An interrupted first showing must finish after a subsequent showing.
+                for hideDuringWillAppear in [true, false] {
+                    let window = UIWindow(frame: UIScreen.main.bounds)
+                    let controller = Controller()
+                    if hideDuringWillAppear {
+                        controller.hook = { name in
+                            if name == "willAppear" { window.isHidden = true }
+                        }
+                    }
+                    window.rootViewController = controller
+                    window.makeKeyAndVisible()
+                    if !hideDuringWillAppear { window.isHidden = true }
+                    RunLoop.main.run(until: Date(timeIntervalSinceNow: 0.1))
+                    precondition(window.isHidden)
+                    precondition(controller.events == Array(events.prefix(3)))
+                    controller.hook = nil
+                    window.isHidden = false
+                    RunLoop.main.run(until: Date(timeIntervalSinceNow: 0.1))
+                    precondition(controller.view.window === window)
+                    precondition(controller.view.frame == window.bounds)
+                    precondition(controller.events == Array(events.prefix(3)) + Array(events.dropFirst(2)))
+                    window.isHidden = true
+                    window.rootViewController = nil
+                }
+
+                for duringWillMove in [true, false] {
+                    let window = UIWindow(frame: UIScreen.main.bounds)
+                    let old = Controller()
+                    let replacement = Controller()
+                    let view = MovingView(frame: .zero)
+                    old.movingView = view
+                    let replace = { window.rootViewController = replacement }
+                    if duringWillMove { view.onWillMove = replace } else { view.onDidMove = replace }
+                    window.rootViewController = old
+                    window.makeKeyAndVisible()
+                    RunLoop.main.run(until: Date(timeIntervalSinceNow: 0.1))
+                    precondition(old.events == Array(events.prefix(2)))
+                    precondition(view.superview == nil)
+                    precondition(window.rootViewController === replacement)
+                    precondition(replacement.view.window === window)
+                    precondition(replacement.events == events)
+                    window.isHidden = true
+                    window.rootViewController = nil
+                }
+
+                for hide in [true, false] {
+                    let window = UIWindow(frame: UIScreen.main.bounds)
+                    let controller = Controller()
+                    let view = MovingView(frame: .zero)
+                    controller.movingView = view
+                    view.onDidMove = {
+                        if hide { window.isHidden = true } else { window.rootViewController = nil }
+                    }
+                    window.rootViewController = controller
+                    window.makeKeyAndVisible()
+                    RunLoop.main.run(until: Date(timeIntervalSinceNow: 0.1))
+                    precondition(controller.events == Array(events.prefix(2)))
+                    if hide {
+                        precondition(window.isHidden)
+                        window.isHidden = false
+                        RunLoop.main.run(until: Date(timeIntervalSinceNow: 0.1))
+                        precondition(controller.events == events)
+                        precondition(view.window === window)
+                    } else {
+                        precondition(window.rootViewController == nil && view.superview == nil)
+                    }
+                    window.isHidden = true
+                    window.rootViewController = nil
+                }
+
+                let first = KeyWindow()
+                let second = KeyWindow()
+                let third = KeyWindow()
+                first.makeKey()
+                first.onResign = { third.makeKey() }
+                second.makeKey()
+                precondition(!first.isKeyWindow && !second.isKeyWindow && third.isKeyWindow)
+                precondition(first.events == ["become", "resign"])
+                precondition(second.events == ["resign"])
+                precondition(third.events == ["become"])
                 print("reentrancy verified")
             }
             MainActor.assumeIsolated { verify() }

@@ -303,9 +303,15 @@ The following answers are from the public goldens in `conformance/goldens/UIKit/
 - A delegate or principal class name that does not exist: the same app with such a name; it may end the process.
 - Rotation, other devices, a second screen, and assigning `screen`.
 - A window hidden and shown again after its root appeared, or hidden before the deferred appearance
-  callbacks. Record the appearance log and hierarchy after each visibility transition.
+  callbacks, including hiding from `viewWillAppear(_:)` or `viewIsAppearing(_:)`. Record the appearance log
+  and hierarchy after each visibility transition. The target restarts an interrupted first appearance on the next
+  showing, retaining the already loaded view. Whether the oracle resumes or restarts the callbacks is unverified.
 - Replacing the controller from inside its own load or appearance callback, and changing a loaded
   root's view while it is installed. Record the final hierarchy and callback order.
+- Replacing or clearing `rootViewController` or hiding the window from the root view's `willMove(toSuperview:)`
+  or `didMoveToSuperview()`. Record both controllers' appearance logs and the final hierarchy.
+- Making another window key from `resignKey()`. Record each window's key callbacks and `isKeyWindow` inside
+  and after the callbacks.
 - `init(coder:)` and `encode(with:)` of a view controller: archiving a plain controller and reading it back.
 
 ## Probe coverage
