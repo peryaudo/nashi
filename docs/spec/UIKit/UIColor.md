@@ -328,10 +328,24 @@ public probes passing. All three compile probes pass. The twelve failures
 remain those named in `docs/known-gaps.md`, with representative exact
 oracle and target bits from the current judge diagnostics recorded there.
 
-## Additional unprobed cases
+## Additional probes awaiting oracle observations
 
-- Hue beyond the finite multiplication range, and combinations of nonfinite
-  hue, saturation and brightness. Record space and component bit patterns.
+- U6. `hsb_hue_multiplication_boundary` samples finite hues of both signs
+  adjacent to the overflow boundary for multiplication by six, and the largest
+  finite magnitude. It records whether the product is finite, the resulting
+  color space and component bits, to distinguish sector-zero behavior from
+  other overflow handling. `hsb_nonfinite_combinations` crosses finite controls,
+  NaN and both infinities for hue, saturation and brightness, recording space
+  and component bits to settle their combined propagation.
+- U13. `getHue_nonfinite` records success and exact output bits of `getHue`
+  and `getRed` for NaN and both infinities in each RGB component and in native
+  white. The observations will distinguish the treatment of nonfinite extrema
+  and chroma from rejection with unchanged output arguments.
+- U26. `description_cgcolor_spaces` records both descriptions for the eight
+  spaces of U7, including device and generic RGB and the non-extended gray
+  spaces. It will establish whether the labels follow the RGB/monochrome
+  models or individual space names, and whether the native formatting applies
+  to their components. Strings containing addresses are recorded only as such.
 
 ## Ended the process
 
