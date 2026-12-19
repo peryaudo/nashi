@@ -65,22 +65,6 @@ in `api-docs/CoreGraphics.json` only those of `CGPathFillRule` have this area.
 - Pixels on the antialiased edge of a shape belong to `CoreGraphics/EdgeCoverage`.
 - `Copyable`, `Escapable` and `SendableMetatype`, which some pages list, have no entries.
 
-### Member inventory completion (ADR-0186)
-
-The owning area for `CGBitmapInfo`, `CGBlendMode`, `CGContext`, `CGImageAlphaInfo`,
-`CGMutablePath` and `CGPath` is `CoreGraphics/BitmapContext`. All six type entries still
-have `membersTranscribed: false`. Every existing entry of these types, their members and
-conformances names a compile probe whose source and oracle golden are present. The current
-inventory is a subset of the documented interfaces, as described in Scope above.
-
-ADR-0186 assigns the complete documented member inventory to the owning area, and PROMPT.md
-§7.6 steps 2–4 assign transcription and declarations to the spec author and compile probes to
-the probe author. Completion requires the full documented inventory and declarations for the
-six types, including members outside the rectangle-fill goal, followed by compile probes and
-oracle answers for the newly transcribed entries. The six flags remain false until this work is
-complete. This is a declaration-inventory prerequisite for the owning area's landing under
-ADR-0186, rather than a remaining rectangle behavior observation.
-
 **The initializer to call.** The documentation shows two. [old] takes the bitmap information as a
 `UInt32` and a non-optional color space, and is deprecated from iOS 27.3. [new] takes a
 `CGBitmapInfo` and an optional color space; its page states iOS 2.0. The pinned Xcode 26.3
@@ -359,9 +343,8 @@ Each is "Unspecified: confirm with a probe"; the inputs named would settle it.
 - Creation with component widths other than the recorded 5- and 8-bit requests, floating-point
   components, and additional destination color-space models. Vary the width and component
   representation independently, recording success and the resulting pixel format and bytes.
-- Caller-memory stride acceptance in combinations beyond the tested premultiplied-last default
-  order, and other memory alignments. Vary the stride and pointer alignment separately for each
-  accepted pixel layout, recording creation and pointer equality.
+- Other caller-memory pointer alignments. Vary the pointer alignment independently of the
+  stride, recording creation and pointer equality.
 - The effect of raw bitmap information bits outside the tested alpha cases and byte-order options.
   Request other raw flags separately, recording success and the resulting format if accepted.
 - Color objects in color spaces outside the tested generic, device, sRGB, and extended RGB/gray
@@ -517,6 +500,33 @@ for the 8-bit requests in the tested domains:
 - `create_caller_strides` returns nil for zero stride in both spaces, and accepts
   all three tested nonzero strides with pointer identity and the recorded
   padding sentinel bytes preserved.
+
+### Stride acceptance awaiting oracle answers
+
+The following public probes extend the creation coverage to every accepted 8-bit
+DeviceRGB and DeviceGray alpha/order combination observed by the order-format
+probes above. They use width 20 and height 4 and independently request both
+nil data and a 32-byte-aligned caller buffer large enough for the largest
+stride and the automatic allocation. Each records creation, the returned
+stride on success, and pointer equality on success with caller memory.
+
+- `create_rgb_stride_default`, `create_rgb_stride_little`, and
+  `create_rgb_stride_big` cross alpha raw values 1, 2, 5 and 6 with orders
+  0, 8192 and 16384 respectively. Each requests strides 0, 76, 79, 80,
+  81, 82, 83, 84 and 112. At 32 bits per pixel and width 20, the minimum
+  is 80. The stride 82 distinguishes requiring a multiple of four from
+  requiring only an even stride.
+- `create_gray_stride_matrix` requests strides 0, 38, 39, 40, 41, 42 and
+  72 for the two 16-bit layouts (alpha 1 and 5), and strides 0, 19, 20,
+  21, 22 and 52 for the two 8-bit layouts (alpha 0 and 7).
+- `create_srgb_stride_matrix` repeats the RGB stride inputs for the
+  observed sRGB premultiplied-last default-order layout.
+
+The short strides include both aligned and unaligned requests where
+applicable. The exact-minimum and padded strides provide comparison inputs.
+The zero-stride requests distinguish automatic computation from rejection
+with and without caller storage. These probes await their first oracle
+answers; the broader acceptance rule has yet to be established.
 
 The supported bitmap spaces are DeviceRGB, sRGB and DeviceGray. Other component
 widths and raw order/alpha inputs outside the observed domain trap pending
