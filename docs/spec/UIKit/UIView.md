@@ -374,75 +374,72 @@ Layer-backed behavior, confirmed and qualified by the observations below:
   all corresponding view and layer fields agree. Frame assignment retains bounds
   origin (12,-8), bounds assignment retains center (75,70), center assignment
   retains bounds, and transform assignment retains center and bounds.
-- V7. `{frame,bounds,center,transform}_layer_setter`: setting the corresponding
-  layer properties produces the same records as the V6 view setters.
-- V8. `{frame,bounds,center}_precision`: bounds and center preserve the Double
-  bits of 0.1 and 1/3; the frame's calculated origin has slightly different
-  Double bits (4591870180066957824 and 4599676419421066592). No pixel rounding.
-- V9. `center_anchor_{zero,offset}`: center is position even with an off-center
-  anchor. This qualifies [center]'s midpoint description. Setting center to
-  (40,90) moves the frame origin to (40,90) with anchor zero and (17.5,45) with
-  anchor (0.25,0.75). Setting frame (17,29,65,85) gives respective centers
-  (17,29) and (33.25,92.75).
-- V10. `frame_read_{scale,translation,reflection,quarter,diagonal,sixth}`:
-  frame equals the layer's enclosing transformed rectangle for all six transforms,
-  including rotations where the documentation leaves frame undefined.
-- V11. `frame_write_{scale,translation,reflection,quarter,diagonal,sixth}`:
-  frame, bounds and position agree with the independently set bare CALayer.
-  Under the 45- and 30-degree rotation cases, the resulting frame is larger in
-  one or both dimensions than the assigned rectangle.
+- V7. `frame_layer_setter`, `bounds_layer_setter`, `center_layer_setter`, `transform_layer_setter`:
+  setting the corresponding layer properties produces the same records as the V6 view setters.
+- V8. `frame_precision`, `bounds_precision`, `center_precision`: bounds and center preserve the
+  Double bits of 0.1 and 1/3; the frame's calculated origin has slightly different Double bits
+  (4591870180066957824 and 4599676419421066592). No pixel rounding.
+- V9. `center_anchor_zero`, `center_anchor_offset`: center is position even with an off-center
+  anchor. This qualifies [center]'s midpoint description. Setting center to (40,90) moves the frame
+  origin to (40,90) with anchor zero and (17.5,45) with anchor (0.25,0.75). Setting frame
+  (17,29,65,85) gives respective centers (17,29) and (33.25,92.75).
+- V10. `frame_read_scale`, `frame_read_translation`, `frame_read_reflection`, `frame_read_quarter`,
+  `frame_read_diagonal`, `frame_read_sixth`: frame equals the layer's enclosing transformed
+  rectangle for all six transforms, including rotations where the documentation leaves frame
+  undefined.
+- V11. `frame_write_scale`, `frame_write_translation`, `frame_write_reflection`,
+  `frame_write_quarter`, `frame_write_diagonal`, `frame_write_sixth`: frame, bounds and position
+  agree with the independently set bare CALayer. Under the 45- and 30-degree rotation cases, the
+  resulting frame is larger in one or both dimensions than the assigned rectangle.
 - V12. `bounds_negative`: assigning (100,80,-40,-60) gives bounds
   (60,20,40,60) and unchanged center. `frame_negative`: assigning negative
   dimensions standardizes the frame to (60,20,40,60), while bounds origin
   remains (12,-8).
-- V13. `transform_read_{depth,perspective,rotation}`: each non-affine 3D
-  transform tested reads as the identity affine transform.
-- V14. `transform_reset_{depth,perspective,rotation}`: setting affine scale
-  (2,3) replaces the entire matrix with its affine 4-by-4 representation.
+- V13. `transform_read_depth`, `transform_read_perspective`, `transform_read_rotation`: each
+  non-affine 3D transform tested reads as the identity affine transform.
+- V14. `transform_reset_depth`, `transform_reset_perspective`, `transform_reset_rotation`: setting
+  affine scale (2,3) replaces the entire matrix with its affine 4-by-4 representation.
 - V15. `bounds_child_resize`: child frame (9,17,30,20) and center (24,27)
   remain after the parent's bounds change.
 
 ### Tree and lifetime
 
-- V16. `add_order`, `insert_at_{zero,middle,count}`,
-  `insert_above_{0,1,3}`, `insert_below_{0,1,3}`: append, indexed insertion
-  and relative insertion place the new view in the advertised order, with an
+- V16. `add_order`, `insert_at_zero`, `insert_at_middle`, `insert_at_count`, `insert_above_0`,
+  `insert_above_1`, `insert_above_3`, `insert_below_0`, `insert_below_1`, `insert_below_3`: append,
+  indexed insertion and relative insertion place the new view in the advertised order, with an
   identical layer order.
 - V17. `add_repeat`: adding the first of four again moves it to the end.
 - V18. `insert_existing_higher`, `insert_existing_lower`: the index refers
   to the resulting order after removing the existing view. From 1,2,3,4
   the respective results are 2,3,1,4 and 1,4,2,3.
-- V19. `insert_existing_above_{0,3}`, `insert_existing_below_{0,3}`:
-  the moved view lands immediately on the requested side of the sibling
+- V19. `insert_existing_above_0`, `insert_existing_above_3`, `insert_existing_below_0`,
+  `insert_existing_below_3`: the moved view lands immediately on the requested side of the sibling
   in either direction.
-- V20. `front_{0,1,3}`, `back_{0,1,3}`: move to the last or first
+- V20. `front_0`, `front_1`, `front_3`, `back_0`, `back_1`, `back_3`: move to the last or first
   position, respectively, with unchanged order if already there.
-- V21. `exchange_{0_3,1_2,3_0,2_2}`: swaps either order of indices;
-  exchanging a position with itself preserves order.
-- V22. `reparent_{add,at,above,below}`: old view array empty, old
+- V21. `exchange_0_3`, `exchange_1_2`, `exchange_3_0`, `exchange_2_2`: swaps either order of
+  indices; exchanging a position with itself preserves order.
+- V22. `reparent_add`, `reparent_at`, `reparent_above`, `reparent_below`: old view array empty, old
   sublayers nil, new superview identity true, both new orders agree.
 - V23. `remove_subtree` and `callbacks_remove_detached`: removing twice
   leaves the root detached, descendants still attached to it, and the
   old parent without the removed view or layer. Removing a detached
   view produces no callbacks.
-- V24. `mixed_sublayers_{add,at,at_2,at_4,above,below,front,back}` and
-  `mixed_sublayers_exchange_{0_1,0_2}`: with initial layers
-  1,bare,2,3,4, add appends 5, indexed insertion at 1 puts 5 before bare,
-  above 2 puts 5 immediately after 2. Front moves 1 after 4, and back
-  moves 4 before 1. View order omits bare. `insertSubview(_:at:)` indexes
-  the complete sublayer array, including bare layers, differing from
-  the documented index range of 0 through the number of subviews [insAt].
-  With the same initial order, `mixed_sublayers_at_2` gives layers
-  1,bare,5,2,3,4 and views 1,5,2,3,4. `mixed_sublayers_at_4` gives layers
-  1,bare,2,3,5,4 and views 1,2,3,5,4.
-  Both indices of `exchangeSubview(at:withSubviewAt:)` also count the
-  complete sublayer array, and the exchange can move a bare layer.
-  `mixed_sublayers_exchange_0_2` gives layers 2,bare,1,3,4 and views
-  2,1,3,4. `mixed_sublayers_exchange_0_1` gives layers bare,1,2,3,4
-  and unchanged views 1,2,3,4.
-  `insertSubview(_:belowSubview:)` places the inserted layer immediately
-  before the sibling's layer: `mixed_sublayers_below` inserts view 5 below
-  view 2, yielding layers 1,bare,5,2,3,4 and views 1,5,2,3,4.
+- V24. `mixed_sublayers_add`, `mixed_sublayers_at`, `mixed_sublayers_at_2`, `mixed_sublayers_at_4`,
+  `mixed_sublayers_above`, `mixed_sublayers_below`, `mixed_sublayers_front`, `mixed_sublayers_back`
+  and `mixed_sublayers_exchange_0_1`, `mixed_sublayers_exchange_0_2`: with initial layers
+  1,bare,2,3,4, add appends 5, indexed insertion at 1 puts 5 before bare, above 2 puts 5 immediately
+  after 2. Front moves 1 after 4, and back moves 4 before 1. View order omits bare.
+  `insertSubview(_:at:)` indexes the complete sublayer array, including bare layers, differing from
+  the documented index range of 0 through the number of subviews [insAt]. With the same initial
+  order, `mixed_sublayers_at_2` gives layers 1,bare,5,2,3,4 and views 1,5,2,3,4.
+  `mixed_sublayers_at_4` gives layers 1,bare,2,3,5,4 and views 1,2,3,5,4. Both indices of
+  `exchangeSubview(at:withSubviewAt:)` also count the complete sublayer array, and the exchange can
+  move a bare layer. `mixed_sublayers_exchange_0_2` gives layers 2,bare,1,3,4 and views 2,1,3,4.
+  `mixed_sublayers_exchange_0_1` gives layers bare,1,2,3,4 and unchanged views 1,2,3,4.
+  `insertSubview(_:belowSubview:)` places the inserted layer immediately before the sibling's layer:
+  `mixed_sublayers_below` inserts view 5 below view 2, yielding layers 1,bare,5,2,3,4 and views
+  1,5,2,3,4.
 - V25. `layer_tree_detach`: removing layer 2 removes view 2 from the
   parent's subviews, leaving both arrays at 1,3,4, and the detached
   view's superview is nil. `layer_tree_reorder`:
@@ -471,14 +468,12 @@ order inside each callback. The pseudonyms below are the probe's view labels.
 - V32. `callbacks_remove_subtree`: a willRemove, b willSuper(nil), b and c
   willWindow(nil), c and b didWindow, b didSuper. The did callbacks see nil
   window and b has no superview by its didWindow.
-- V33. `callbacks_move_{detached,same_window,other_window}`: old parent's
-  willRemove, child's willSuper(new) while still attached to old parent,
-  child's didSuper on new parent, new parent's didAdd. Between different windows,
-  child's willWindow precedes willRemove and didWindow precedes didSuper.
-  No intermediate willSuper(nil).
-- V34. `callbacks_repeat`, `callbacks_insert`: re-adding and indexed
-  reposition produce only didAdd on the parent. `callbacks_{front,back,exchange}`:
-  no events.
+- V33. `callbacks_move_detached`, `callbacks_move_same_window`, `callbacks_move_other_window`: old
+  parent's willRemove, child's willSuper(new) while still attached to old parent, child's didSuper
+  on new parent, new parent's didAdd. Between different windows, child's willWindow precedes
+  willRemove and didWindow precedes didSuper. No intermediate willSuper(nil).
+- V34. `callbacks_repeat`, `callbacks_insert`: re-adding and indexed reposition produce only didAdd
+  on the parent. `callbacks_front`, `callbacks_back`, `callbacks_exchange`: no events.
 - V35. `callbacks_remove_detached`: empty event list.
 - V36. `callbacks_parent_release`: parent willRemove, child willSuper(nil)
   while parent is still visible, child didSuper with nil parent.
@@ -490,8 +485,9 @@ order inside each callback. The pseudonyms below are the probe's view labels.
   for 1/3, 4599676419600023552 versus 1051372203).
 - V38. `alpha_range`: both view and layer preserve -0.5 and 1.5,
   as well as 0 and 1. No clamp on assignment.
-- V39. `{alpha,isHidden,clipsToBounds}_{layer_view,view_layer}`: paired
-  view and layer values agree in both directions; child retains its own default.
+- V39. `alpha_layer_view`, `alpha_view_layer`, `isHidden_layer_view`, `isHidden_view_layer`,
+  `clipsToBounds_layer_view`, `clipsToBounds_view_layer`: paired view and layer values agree in both
+  directions; child retains its own default.
 - V40. `backgroundColor_storage`: identity false for both tested colors,
   view reads RGBA (0.2,0.4,0.7,0.6) and (0.35,0.35,0.35,0.8). The gray
   layer color has two components (0.35,0.8); clearing succeeds.
@@ -504,22 +500,21 @@ order inside each callback. The pseudonyms below are the probe's view labels.
   green after reparenting, and default blue after removal.
 - V44. `tintColor_equal_override`: explicit red remains red when inherited
   tint becomes blue. The nil reset in V43 restores inheritance.
-- V45. `tint_callbacks_{inherit,own,same,nil,add,remove,window}`: changing
-  the top color notifies a,b,c in preorder unless b overrides, in which
-  case only a is notified. Same-color assignment produces no events.
-  Clearing b's override and adding a subtree to a red parent notify b,c;
-  removal from that red parent produces no events in the detached setup.
-  The window setup also reports a,b,c for the top color change.
-  `tint_callbacks_window_add`: attaching a subtree whose root b has explicit
-  green tint notifies only c, which reads green (0,1,0,1).
-  `tint_callbacks_window_add_inherited`: attaching a subtree inheriting its
-  red parent's tint notifies b then c, both reading red (1,0,0,1).
-  `tint_callbacks_window_clear`: clearing b's explicit green under a red
-  parent notifies b then c, both reading red.
-  `tint_callbacks_window_{remove,remove_inherited,same}`: detaching either
-  subtree or assigning the same red again produces no callbacks.
-- V46. `tint_callbacks_{hidden,transparent}`: all a,b,c still receive
-  callbacks and read the new blue color during them.
+- V45. `tint_callbacks_inherit`, `tint_callbacks_own`, `tint_callbacks_same`, `tint_callbacks_nil`,
+  `tint_callbacks_add`, `tint_callbacks_remove`, `tint_callbacks_window`: changing the top color
+  notifies a,b,c in preorder unless b overrides, in which case only a is notified. Same-color
+  assignment produces no events. Clearing b's override and adding a subtree to a red parent notify
+  b,c; removal from that red parent produces no events in the detached setup. The window setup also
+  reports a,b,c for the top color change. `tint_callbacks_window_add`: attaching a subtree whose
+  root b has explicit green tint notifies only c, which reads green (0,1,0,1).
+  `tint_callbacks_window_add_inherited`: attaching a subtree inheriting its red parent's tint
+  notifies b then c, both reading red (1,0,0,1). `tint_callbacks_window_clear`: clearing b's
+  explicit green under a red parent notifies b then c, both reading red.
+  `tint_callbacks_window_remove`, `tint_callbacks_window_remove_inherited`,
+  `tint_callbacks_window_same`: detaching either subtree or assigning the same red again produces no
+  callbacks.
+- V46. `tint_callbacks_hidden`, `tint_callbacks_transparent`: all a,b,c still receive callbacks and
+  read the new blue color during them.
 
 ### Tag and window
 
@@ -536,17 +531,17 @@ order inside each callback. The pseudonyms below are the probe's view labels.
 
 ### Conversion
 
-- V51. `convert_{point,rect}_{detached,window}`: both directions for the
-  three pairs yield identical coordinates in the attached and detached
-  setups and agree with explicit layer conversions.
-- V52. `convert_{point,rect}_{scaled,rotated,chain}`: all observed transformed
-  values agree with layer conversions, including the enclosing rectangle
-  dimensions after rotation and the chained transforms.
-- V53. `convert_{point,rect}_nil`: detached root and descendant return
-  the input in either direction. Attached window itself also returns the
-  input; descendants use window bounds coordinates. For example the point
-  (17,23) from the attached root gives (57,98) to nil, versus layer
-  conversion's (75,121).
+- V51. `convert_point_detached`, `convert_point_window`, `convert_rect_detached`,
+  `convert_rect_window`: both directions for the three pairs yield identical coordinates in the
+  attached and detached setups and agree with explicit layer conversions.
+- V52. `convert_point_scaled`, `convert_point_rotated`, `convert_point_chain`,
+  `convert_rect_scaled`, `convert_rect_rotated`, `convert_rect_chain`: all observed transformed
+  values agree with layer conversions, including the enclosing rectangle dimensions after rotation
+  and the chained transforms.
+- V53. `convert_point_nil`, `convert_rect_nil`: detached root and descendant return the input in
+  either direction. Attached window itself also returns the input; descendants use window bounds
+  coordinates. For example the point (17,23) from the attached root gives (57,98) to nil, versus
+  layer conversion's (75,121).
 - V54. `convert_cross_trees`: point (12,17) gives (59,77) to the other
   detached tree and (-35,-43) from it. Across the two windows the
   corresponding results are (-23,-30) and (47,64). Both self conversions
@@ -583,56 +578,52 @@ order inside each callback. The pseudonyms below are the probe's view labels.
   `boundary_insert_negative`: index -1 leaves both arrays unchanged and
   the candidate's superview nil. `callbacks_insert_negative` also records
   no callbacks. These calls return normally.
-- V61. `boundary_exchange_{count,high,negative}`: all return normally
-  with both arrays unchanged.
-- V62. `boundary_{above,below}_foreign`: normally return and append;
+- V61. `boundary_exchange_count`, `boundary_exchange_high`, `boundary_exchange_negative`: all return
+  normally with both arrays unchanged.
+- V62. `boundary_above_foreign`, `boundary_below_foreign`: normally return and append;
   `boundary_above_self` normally returns with unchanged arrays.
-- V63. `boundary_{front,back}_foreign`: normally return with unchanged arrays.
+- V63. `boundary_front_foreign`, `boundary_back_foreign`: normally return with unchanged arrays.
 - V64. See "Ended the process" for cycle and self insertion. The goldens
   `boundary_cycle_precondition` and `boundary_cycle_distinct_branch`
   record the initial hierarchy and successful distinct-branch insertion.
-- V65. See "Ended the process" for NaN in frame, bounds and center and
-  either sign of infinity in frame width or height.
-  `{frame,bounds,center}_before_nan`, `{frame,bounds,center}_finite_neighbor`
-  and `{frame,bounds,center}_finite_all_components` record the initial
-  values and valid assignments. All the following returning geometry probes
-  have matching view and layer fields.
-  - `frame_infinity` and `frame_infinity_{x_negative,y_positive,y_negative}`:
-    either sign of infinity in an origin coordinate returns normally,
-    preserving that coordinate and the finite size (40,60). Bounds origin
-    remains (12,-8), bounds size becomes (40,60), and center's corresponding
-    coordinate has the same infinity. An infinite frame size in either sign
-    instead ends the process.
-  - `bounds_infinity` and `bounds_infinity_{x_negative,y_positive,y_negative}`:
-    either sign of infinity in a bounds origin coordinate is preserved, with
-    finite frame (55,40,40,60) and center (75,70).
-    Unlike frame size, bounds accepts infinite width or height.
-    `bounds_infinity_width_positive` gives bounds (10,20,+Infinity,60)
-    and frame (-Infinity,40,+Infinity,60).
-    `bounds_infinity_width_negative` gives bounds
-    (-Infinity,20,+Infinity,60) and the same frame.
-    `bounds_infinity_height_positive` gives bounds (10,20,40,+Infinity)
-    and frame (55,-Infinity,40,+Infinity).
-    `bounds_infinity_height_negative` gives bounds
-    (10,-Infinity,40,+Infinity) and the same frame. Center stays (75,70)
-    in all four size cases. Negative infinite sizes standardize to positive
-    infinity and shift the bounds origin to negative infinity.
-  - `center_infinity` and `center_infinity_{x_negative,y_positive,y_negative}`:
-    either sign of infinity in either center coordinate is preserved in
-    that coordinate of both center and frame origin. Bounds remain
-    (12,-8,90,60).
-  - `transform_infinity`, `transform_infinity_a_negative` and
-    `transform_infinity_{b,c,d,tx,ty}_{positive,negative}`:
-    each of the six affine components independently preserves both signs
-    of infinity in the view getter and layer affine transform. All yield the
-    infinite rectangle sentinel for the frame, with unchanged bounds
-    (12,-8,90,60) and center (75,70). `transform_nan` and
-    `transform_nan_{b,c,d,tx,ty}` similarly preserve NaN in each assigned
-    affine component in the view and layer. All yield the infinite rectangle
-    sentinel for the frame, with bounds (12,-8,90,60) and center (75,70)
-    unchanged. `alpha_nan` and `alpha_infinity` preserve their respective
-    assigned values in the view's alpha. `alpha_infinity_negative` records
-    negative infinity in both the view's alpha and the layer's opacity.
+- V65. See "Ended the process" for NaN in frame, bounds and center and either sign of infinity in
+  frame width or height. `frame_before_nan`, `bounds_before_nan`, `center_before_nan`,
+  `frame_finite_neighbor`, `bounds_finite_neighbor`, `center_finite_neighbor` and
+  `frame_finite_all_components`, `bounds_finite_all_components`, `center_finite_all_components`
+  record the initial values and valid assignments. All the following returning geometry probes have
+  matching view and layer fields.
+  - `frame_infinity` and `frame_infinity_x_negative`, `frame_infinity_y_positive`,
+    `frame_infinity_y_negative`: either sign of infinity in an origin coordinate returns normally,
+    preserving that coordinate and the finite size (40,60). Bounds origin remains (12,-8), bounds
+    size becomes (40,60), and center's corresponding coordinate has the same infinity. An infinite
+    frame size in either sign instead ends the process.
+  - `bounds_infinity` and `bounds_infinity_x_negative`, `bounds_infinity_y_positive`,
+    `bounds_infinity_y_negative`: either sign of infinity in a bounds origin coordinate is
+    preserved, with finite frame (55,40,40,60) and center (75,70). Unlike frame size, bounds accepts
+    infinite width or height. `bounds_infinity_width_positive` gives bounds (10,20,+Infinity,60) and
+    frame (-Infinity,40,+Infinity,60). `bounds_infinity_width_negative` gives bounds
+    (-Infinity,20,+Infinity,60) and the same frame. `bounds_infinity_height_positive` gives bounds
+    (10,20,40,+Infinity) and frame (55,-Infinity,40,+Infinity). `bounds_infinity_height_negative`
+    gives bounds (10,-Infinity,40,+Infinity) and the same frame. Center stays (75,70) in all four
+    size cases. Negative infinite sizes standardize to positive infinity and shift the bounds origin
+    to negative infinity.
+  - `center_infinity` and `center_infinity_x_negative`, `center_infinity_y_positive`,
+    `center_infinity_y_negative`: either sign of infinity in either center coordinate is preserved
+    in that coordinate of both center and frame origin. Bounds remain (12,-8,90,60).
+  - `transform_infinity`, `transform_infinity_a_negative` and `transform_infinity_b_positive`,
+    `transform_infinity_b_negative`, `transform_infinity_c_positive`,
+    `transform_infinity_c_negative`, `transform_infinity_d_positive`,
+    `transform_infinity_d_negative`, `transform_infinity_tx_positive`,
+    `transform_infinity_tx_negative`, `transform_infinity_ty_positive`,
+    `transform_infinity_ty_negative`: each of the six affine components independently preserves both
+    signs of infinity in the view getter and layer affine transform. All yield the infinite
+    rectangle sentinel for the frame, with unchanged bounds (12,-8,90,60) and center (75,70).
+    `transform_nan` and `transform_nan_b`, `transform_nan_c`, `transform_nan_d`, `transform_nan_tx`,
+    `transform_nan_ty` similarly preserve NaN in each assigned affine component in the view and
+    layer. All yield the infinite rectangle sentinel for the frame, with bounds (12,-8,90,60) and
+    center (75,70) unchanged. `alpha_nan` and `alpha_infinity` preserve their respective assigned
+    values in the view's alpha. `alpha_infinity_negative` records negative infinity in both the
+    view's alpha and the layer's opacity.
 - V66. `tint_pattern_boundary`: pattern-color assignment returned normally
   and the getter was non-nil (assigned true), contrary to the exception
   promised by [tint]. Both receiver and descendant effective tint are equal
