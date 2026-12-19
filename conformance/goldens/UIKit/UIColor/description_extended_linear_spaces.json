@@ -1,0 +1,48 @@
+{
+  "probe": "UIKit/UIColor/description_extended_linear_spaces",
+  "records": [
+    {
+      "key": "kCGColorSpaceExtendedLinearSRGB.description.containsAddress",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "kCGColorSpaceExtendedLinearSRGB.description",
+      "kind": "value",
+      "value": "kCGColorSpaceModelRGB -0.25 0.4 1.3 0.7 contentHeadroom=undefined"
+    },
+    {
+      "key": "kCGColorSpaceExtendedLinearSRGB.debug.containsAddress",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "kCGColorSpaceExtendedLinearSRGB.debug",
+      "kind": "value",
+      "value": "kCGColorSpaceModelRGB -0.25 0.4 1.3 0.7 contentHeadroom=undefined"
+    },
+    {
+      "key": "kCGColorSpaceExtendedLinearGray.description.containsAddress",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "kCGColorSpaceExtendedLinearGray.description",
+      "kind": "value",
+      "value": "kCGColorSpaceModelMonochrome 1.3 0.7"
+    },
+    {
+      "key": "kCGColorSpaceExtendedLinearGray.debug.containsAddress",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "kCGColorSpaceExtendedLinearGray.debug",
+      "kind": "value",
+      "value": "kCGColorSpaceModelMonochrome 1.3 0.7"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4f378cd016e0824330a63d4e48d7166fe2287ca27cb651a7eba1d198ce4491c7"
+}
