@@ -305,3 +305,22 @@ periods, boundary ordering, early actions, count grouping and timer phase,
 upstream demand and exhausted demand, completion, failure, and cancellation,
 with different scheduler intervals, values or counts. Oracle observations
 remain pending for both sets.
+
+## Ended the process
+
+The simulator oracle reported a crash for these public calls in request
+`001797643142737-9b476620`:
+
+- Subscribing a downstream that has requested nothing to a
+  `Publishers.CollectByTime<PassthroughSubject<Int, Oops>, ImmediateScheduler>`
+  constructed with `byTime(ImmediateScheduler.shared, 1)` and nil options.
+  No production precondition for subscribing can be derived from this one
+  observation. `immediate_properties` stops before subscription.
+  `empty_action_early` observes an empty action with a manual scheduler.
+- Calling `request(.none)` on the live downstream subscription of either
+  strategy, with no prior demand, at tick 1000, interval 50, options 3, and
+  count 3 for the count strategy. These are observations of zero initial
+  demand requests. The tested live subscriptions require positive demand
+  when a request is made. The existing `subscription_time` and
+  `subscription_count` stop before the request, and `request_twice_time`
+  and `request_twice_count` start with the nearest positive demand.
