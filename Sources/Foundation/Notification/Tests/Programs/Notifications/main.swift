@@ -346,17 +346,11 @@ do {
 // The center loads no weak reference while it holds its lock, since the load may end the
 // object, and its deinit may call the center. At each load of a weak reference to the witness
 // (manual.m), the loading thread waits until a second thread has registered with the same
-// center, which it can do only while no thread holds the lock. The loading thread holds the
-// lock of one of the runtime's side tables, which on x86_64 the end of any object takes: the
-// second thread ends none while it waits.
-let mainThread = pthread_self()
-/// An observer the runtime does not count in its side tables: a Swift object.
-final class Uncounted {}
+// center, which it can do only while no thread holds the lock. The interposer invokes the
+// hook after the runtime has released its side-table lock.
 final class WeakLoads: @unchecked Sendable {
     let center = NotificationCenter()
-    /// The center, for the second thread to call without retaining it.
-    let unretained: Unmanaged<NotificationCenter>
-    let observer = Uncounted()
+    let observer = NSObject()
     let name = Notification.Name("test.helper")
     let selector = #selector(NSObject.isEqual(_:))
     let lock = UnsafeMutablePointer<pthread_mutex_t>.allocate(capacity: 1)
@@ -369,24 +363,16 @@ final class WeakLoads: @unchecked Sendable {
     var stopping = false
     var helper = pthread_t()
     var loads = 0
-    var probing = true
 
     init() {
-        unretained = Unmanaged.passUnretained(center)
         pthread_mutex_init(lock, nil)
         pthread_cond_init(changed, nil)
-        // The second thread ends the object that started it before it is ready.
         helper = start { self.register() }
         pthread_mutex_lock(lock)
         while !ready {
             pthread_cond_wait(changed, lock)
         }
         pthread_mutex_unlock(lock)
-        // Room for the second thread's registrations, which then end no old storage of the center.
-        for _ in 0..<1024 {
-            center.addObserver(observer, selector: selector, name: name, object: nil)
-        }
-        center.removeObserver(observer)
     }
 
     /// The second thread: one registration with the center for each request.
@@ -406,7 +392,7 @@ final class WeakLoads: @unchecked Sendable {
             if done {
                 return
             }
-            unretained._withUnsafeGuaranteedRef { $0.addObserver(observer, selector: selector, name: name, object: nil) }
+            center.addObserver(observer, selector: selector, name: name, object: nil)
             made += 1
             pthread_mutex_lock(lock)
             registered = made
@@ -416,9 +402,6 @@ final class WeakLoads: @unchecked Sendable {
     }
 
     func loaded() {
-        guard probing, pthread_equal(pthread_self(), mainThread) != 0 else {
-            return
-        }
         loads += 1
         pthread_mutex_lock(lock)
         requested += 1
@@ -441,7 +424,6 @@ final class WeakLoads: @unchecked Sendable {
     }
 
     func finish() {
-        probing = false
         center.removeObserver(observer)
         pthread_mutex_lock(lock)
         stopping = true
@@ -453,9 +435,9 @@ final class WeakLoads: @unchecked Sendable {
 nonisolated(unsafe) var weakLoads: WeakLoads?
 do {
     let weak = WeakLoads()
-    let witness = NTWeakLoadWitness()
+    let witness = NSObject()
     weakLoads = weak
-    NTWeakLoadHook = { weakLoads?.loaded() }
+    NTWatchWeakLoads(witness) { weakLoads?.loaded() }
     let watched = Notification.Name("test.watched")
     let receiver = Receiver()
 
@@ -479,7 +461,8 @@ do {
     check(settled.loads > 0 && settled.registered == settled.loads, "a removal by the object loads the sender outside the lock: \(settled)")
 
     weak.center.removeObserver(token)
-    NTWeakLoadHook = nil
+    NTWatchWeakLoads(nil, nil)
+    withExtendedLifetime(witness) {}
     weak.finish()
 }
 

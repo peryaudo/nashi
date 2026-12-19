@@ -1,22 +1,36 @@
 // SPDX-License-Identifier: Apache-2.0
-// The witness of weak loads (Helpers.h). The runtime asks a class that answers
-// retainWeakReference itself whether a weak reference to an instance may be loaded, so the
-// method sees every load; the answer is that of the root class.
+// Observe successful weak loads of the live witness after the runtime releases its side-table
+// lock. The ELF interposer forwards every load to the real runtime function.
 
+#define _GNU_SOURCE
 #import "Helpers.h"
-#import <objc/message.h>
-#import <objc/runtime.h>
+#include <dlfcn.h>
+#include <pthread.h>
+#include <stdlib.h>
 
-void (*NTWeakLoadHook)(void);
+static _Thread_local void (*weakLoadHook)(void);
+static _Thread_local id weakLoadWitness;
 
-@implementation NTWeakLoadWitness
-
-- (BOOL)retainWeakReference {
-    if (NTWeakLoadHook) {
-        NTWeakLoadHook();
-    }
-    struct objc_super root = {self, [NSObject class]};
-    return ((BOOL (*)(struct objc_super *, SEL))objc_msgSendSuper)(&root, sel_registerName("retainWeakReference"));
+void NTWatchWeakLoads(id witness, void (*hook)(void)) {
+    weakLoadWitness = witness;
+    weakLoadHook = hook;
 }
 
-@end
+static id (*loadWeakRetained)(id *);
+static pthread_once_t resolveOnce = PTHREAD_ONCE_INIT;
+
+static void resolveLoad(void) {
+    loadWeakRetained = (id (*)(id *))dlsym(RTLD_NEXT, "objc_loadWeakRetained");
+    if (!loadWeakRetained) {
+        abort();
+    }
+}
+
+id objc_loadWeakRetained(id *location) {
+    pthread_once(&resolveOnce, resolveLoad);
+    id loaded = loadWeakRetained(location);
+    if (loaded && loaded == weakLoadWitness && weakLoadHook) {
+        weakLoadHook();
+    }
+    return loaded;
+}

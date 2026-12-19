@@ -3,8 +3,6 @@
 
 #import <Foundation/Foundation.h>
 
-// An object at each load of a weak reference to which the hook is called (manual.m).
-@interface NTWeakLoadWitness : NSObject
-@end
-
-extern void (*_Nullable NTWeakLoadHook)(void);
+// Watch the live object on the calling thread, without retaining it. The hook runs after
+// the runtime releases its lock (manual.m).
+void NTWatchWeakLoads(id _Nullable witness, void (*_Nullable hook)(void));
