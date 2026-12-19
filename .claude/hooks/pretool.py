@@ -747,7 +747,30 @@ def transcript_path(path, cwd):
     return os.path.join(cwd, os.path.expanduser(path))
 
 
+def brace_alternatives(path, most=64):
+    """What the shell makes of the braces of a path: `{a,b}` is a and b, `{1..3}` is written `*`, and
+    braces without either, like those of an awk program, stay as they are. With more than `most`
+    alternatives every brace is written `*`, which covers them all."""
+    pending, done = [path], set()
+    while pending:
+        if len(pending) + len(done) > most:
+            return {re.sub(r"\{[^{}]*\}", "*", path)}
+        current = pending.pop()
+        brace = re.search(r"\{([^{}]*)\}", current)
+        if brace is None:
+            done.add(current.replace("\0", "{").replace("\1", "}"))
+            continue
+        inside = brace[1]
+        parts = inside.split(",") if "," in inside else ["*"] if ".." in inside else ["\0" + inside + "\1"]
+        pending += [current[:brace.start()] + part + current[brace.end():] for part in parts]
+    return done
+
+
 def check_transcript_path(path, cwd, roots, *, recursive=False, pattern=False):
+    if pattern:
+        # Expanded before the directory is put in front: an alternative may be an absolute path.
+        for alternative in brace_alternatives(path) - {path}:
+            check_transcript_path(alternative, cwd, roots, recursive=recursive, pattern=True)
     path = transcript_path(path, cwd)
     candidates = {os.path.normpath(path), os.path.realpath(path)}
     if pattern:
@@ -755,8 +778,6 @@ def check_transcript_path(path, cwd, roots, *, recursive=False, pattern=False):
         literal = pattern_root(path)
         if literal is not None:
             candidates.add(os.path.realpath(literal) + path[len(literal):])
-        # Match braces without expanding their Cartesian product.
-        candidates.update(re.sub(r"\{[^{}]*\}", "*", p) for p in tuple(candidates))
     for candidate in candidates:
         for root in roots:
             message = WORKER_EXIT_MESSAGE if os.path.basename(root) == "worker-exits" else TRANSCRIPT_MESSAGE

@@ -1089,6 +1089,10 @@ class RunFlowTest(Scratch):
                     for command in (f"cat {path}", 'cat "$NASHI_STATE_DIR"/worker-exits/*.out',
                                     f"rg diagnostic {path.parent}",
                                     "grep -rn --include='*' diagnostic harness/state",
+                                    f"cat {path.parent.parent}/{{docs,worker-exits}}/{path.name}",
+                                    f"awk {{1,{path}}}", f"cat {{docs,{{x,{path}}}}}",
+                                    f"cat {path.parent.parent}/{{a..z}}/{path.name}",
+                                    f"cat {{{','.join('x%d' % n for n in range(80))},{path}}}",
                                     f"grep -rn --include='*.out' diagnostic {path.parent}"):
                         with self.subTest(role=role, hook=hook, command=command):
                             event = dict(cwd=self.root, agent_type=f"nashi-{role}", tool_name="Bash",
@@ -1096,12 +1100,16 @@ class RunFlowTest(Scratch):
                             denied = subprocess.run([sys.executable, os.path.join(self.root, ".claude/hooks", hook)],
                                                     input=json.dumps(event), capture_output=True, text=True, env=env, timeout=10)
                             self.assertEqual(denied.returncode, 2, denied.stderr)
+                            if "{" in command and role == "implementer":
+                                continue  # the rule of the holdout may be the first to refuse a brace
                             self.assertIn("must not access worker exit records", denied.stderr)
                     if role != "reviewer":
                         continue
                     # A filter on file names is no place, whatever it matches.
-                    for option in ("--include=*", "--exclude='*.o'", "--exclude-dir=*"):
-                        command = f"grep -rn {option} diagnostic docs"
+                    # Nor are the braces of an awk program.
+                    for command in ("grep -rn --include=* diagnostic docs", "grep -rn --exclude='*.o' diagnostic docs",
+                                    "grep -rn --exclude-dir=* diagnostic docs", "git log --oneline | awk '{print $1, $2}'",
+                                    "awk '{n++} END{print n, $NF}' docs/x.md", "cat docs/{a,b}.md"):
                         with self.subTest(hook=hook, command=command):
                             event = dict(cwd=self.root, agent_type="nashi-reviewer", tool_name="Bash", tool_input=dict(command=command))
                             allowed = subprocess.run([sys.executable, os.path.join(self.root, ".claude/hooks", hook)],
