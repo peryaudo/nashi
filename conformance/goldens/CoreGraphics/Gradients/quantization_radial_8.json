@@ -1,0 +1,23 @@
+{
+  "probe": "CoreGraphics/Gradients/quantization_radial_8",
+  "records": [
+    {
+      "key": "created",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "samples",
+      "kind": "sample",
+      "value": [
+        [0.321569, 0.321569, 0.321569, 1.0],
+        [0.462745, 0.462745, 0.462745, 1.0],
+        [0.537255, 0.537255, 0.537255, 1.0],
+        [0.678431, 0.678431, 0.678431, 1.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a9cc40b6edbf152919a0cb4717063e0059a3d4f90fd952b7d75a47b8abf924cb"
+}
