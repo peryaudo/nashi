@@ -30,6 +30,88 @@ class BuildTests(unittest.TestCase):
         (package / "Package.swift").write_text(manifest)
         return package
 
+    def test_session_requests(self):
+        with tempfile.TemporaryDirectory(prefix="nashi-requests-") as scratch:
+            scratch = Path(scratch) / ("nested-" + "x" * 100)
+            scratch.mkdir()
+            executable = scratch / "provider"
+            flags = json.loads((REPOSITORY / ".build/nashi-target/flags.json").read_bytes())
+            compiled = subprocess.run(
+                [flags["swiftc"], "-target", flags["triple"], "-swift-version", "6",
+                 *flags["swiftc_flags"], str(HERE / "SessionProvider.swift"),
+                 *flags["link_flags"], "-o", str(executable)],
+                capture_output=True, text=True, timeout=120)
+            self.assertEqual(compiled.returncode, 0, compiled.stderr)
+
+            def command(*args, status=0):
+                result = subprocess.run([REPOSITORY / "nashi", *args], cwd=scratch,
+                                        capture_output=True, text=True, timeout=10)
+                self.assertEqual(result.returncode, status, result.stderr)
+                return result
+
+            command("install", "provider", executable)
+            sessions = scratch / ".nashi/sessions"
+            pids = []
+            try:
+                def launch(*args):
+                    session = command("run", "provider", *args).stdout.strip()
+                    pids.append(int((sessions / session / "pid").read_text()))
+                    return session
+
+                provided = launch()
+                document = '{"root":{"class":"FixedView","frame":[0,0,1,1]}}'
+                self.assertEqual(command("tree").stdout, document + "\n")
+                image = scratch / "capture.png"
+                self.assertEqual(command("screenshot", "-o", image).stdout, str(image) + "\n")
+                verified = subprocess.run([executable, "verify", image], capture_output=True,
+                                          text=True, timeout=10)
+                self.assertEqual(verified.returncode, 0, verified.stderr)
+
+                launch("--arg", "empty")
+                for observation, args in (("tree", []), ("screenshot", ["-o", scratch / "missing.png"])):
+                    result = command(observation, *args, status=1)
+                    self.assertEqual(result.stdout, "")
+                    self.assertEqual(result.stderr, f"nashi: session provides no {observation}\n")
+                self.assertFalse((scratch / "missing.png").exists())
+                self.assertEqual(command("tree", "--session", provided).stdout, document + "\n")
+                command("screenshot", "--session", provided, "-o", image)
+                for mode in ("invalid-scale", "invalid-width", "invalid-height", "overflow", "invalid-buffer"):
+                    session = launch("--arg", mode)
+                    result = command("screenshot", "--session", session, "-o", scratch / "invalid.png", status=1)
+                    self.assertEqual(result.stderr, "nashi: session provided an invalid RGBA image\n")
+                    self.assertFalse((scratch / "invalid.png").exists())
+
+                command("install", "silent", "/bin/sleep")
+                silent = command("run", "silent", "--arg", "30").stdout.strip()
+                pids.append(int((sessions / silent / "pid").read_text()))
+                silent_dir = sessions / silent
+                (silent_dir / ".requests.sock").touch()
+                (silent_dir / "Requests.sock").touch()
+                for observation in ("tree", "screenshot"):
+                    result = command(observation, status=1)
+                    self.assertEqual(result.stderr, f"nashi: session provides no {observation} (no request server)\n")
+                self.assertFalse((scratch / "screenshot.png").exists())
+                endpoint = silent_dir / "requests.sock"
+                for kind in ("file", "directory", "symlink", "fifo"):
+                    with self.subTest(kind=kind):
+                        if kind == "file":
+                            endpoint.touch()
+                        elif kind == "directory":
+                            endpoint.mkdir()
+                        elif kind == "symlink":
+                            endpoint.symlink_to(silent_dir / ".requests.sock")
+                        else:
+                            os.mkfifo(endpoint)
+                        result = command("tree", status=1)
+                        self.assertEqual(result.stderr, f"nashi: {endpoint} must be a socket\n")
+                        if kind == "directory":
+                            endpoint.rmdir()
+                        else:
+                            endpoint.unlink()
+            finally:
+                for pid in pids:
+                    os.kill(pid, signal.SIGTERM)
+
     def test_built_app_sessions(self):
         with tempfile.TemporaryDirectory(prefix="nashi-sessions-") as scratch:
             package = self.make_package(scratch)

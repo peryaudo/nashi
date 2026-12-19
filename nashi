@@ -10,10 +10,12 @@ from pathlib import Path
 import plistlib
 import re
 import shutil
+import socket
 import stat
 import subprocess
 import sys
 import tempfile
+import time
 import uuid
 
 
@@ -318,7 +320,8 @@ def launch(root, args, name):
     child = None
     try:
         (directory / "app").symlink_to(name)
-        env = dict(os.environ, NASHI_DATA_CONTAINER=str(container))
+        env = dict(os.environ, NASHI_DATA_CONTAINER=str(container),
+                   NASHI_SESSION_DIRECTORY=str(directory))
         with (directory / "output.log").open("xb") as log:
             child = subprocess.Popen([executable, *args.arg], env=env, stdin=subprocess.DEVNULL,
                                      stdout=log, stderr=subprocess.STDOUT, start_new_session=True)
@@ -339,6 +342,56 @@ def launch(root, args, name):
     return 0
 
 
+def session_request(directory, request, description):
+    # Wire format: docs/spec/NashiHost/SessionRequests.md.
+    # A directory descriptor keeps the Unix socket address short even in deeply nested projects.
+    fd = os.open(directory, os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW)
+    try:
+        address = f"/proc/self/fd/{fd}/requests.sock"
+        deadline = time.monotonic() + 2
+        with socket.socket(socket.AF_UNIX, socket.SOCK_STREAM) as client:
+            client.settimeout(5)
+            while True:
+                try:
+                    if not stat.S_ISSOCK(os.lstat(address).st_mode):
+                        raise ValueError(f"{directory / 'requests.sock'} must be a socket")
+                    client.connect(address)
+                    break
+                except (FileNotFoundError, ConnectionRefusedError) as error:
+                    if time.monotonic() >= deadline:
+                        raise ValueError(f"session provides no {description} (no request server)") from error
+                    time.sleep(0.02)
+            client.sendall(bytes([request]))
+            with client.makefile("rb") as response:
+                header = response.read(9)
+                if len(header) != 9 or header[0] not in (0, 1):
+                    raise ValueError("invalid session response header")
+                length = int.from_bytes(header[1:], "big")
+                # Read to EOF rather than allocating an advertised, potentially invalid length.
+                payload = response.read()
+                if len(payload) != length:
+                    raise ValueError("incomplete session response")
+                if header[0]:
+                    raise ValueError(payload.decode("utf-8"))
+                return payload
+    finally:
+        os.close(fd)
+
+
+def observe_session(root, args):
+    directory = session_directory(root, args.session)
+    if args.command == "tree":
+        document = session_request(directory, 1, "tree").decode("utf-8")
+        json.loads(document)
+        print(document, end="" if document.endswith("\n") else "\n")
+    else:
+        png = session_request(directory, 2, "screenshot")
+        if not png.startswith(b"\x89PNG\r\n\x1a\n"):
+            raise ValueError("invalid session PNG response")
+        args.output.write_bytes(png)
+        output(args, "path", args.output)
+
+
 def main():
     parser = argparse.ArgumentParser(description="Build, install and launch Nashi apps.")
     commands = parser.add_subparsers(dest="command", required=True)
@@ -352,13 +405,18 @@ def main():
     run.add_argument("path", nargs="?")
     run.add_argument("--arg", action="append", default=[])
     run.add_argument("--wait", action="store_true", help="wait for the app to exit")
+    tree = commands.add_parser("tree", help="print the session snapshot document")
+    screenshot = commands.add_parser("screenshot", help="write the session image as PNG")
+    screenshot.add_argument("-o", "--output", type=Path, default=Path("screenshot.png"))
+    for command in (tree, screenshot):
+        command.add_argument("--session", type=session_id)
     fs = commands.add_parser("fs")
     paths = fs.add_subparsers(dest="operation", required=True)
     path = paths.add_parser("path", help="print an installed app's data directory")
     selection = path.add_mutually_exclusive_group()
     selection.add_argument("--session", type=session_id)
     selection.add_argument("--app", type=app_id)
-    for command in (build, install, run, path):
+    for command in (build, install, run, path, tree, screenshot):
         command.add_argument("--json", action="store_true")
     args = parser.parse_args()
 
@@ -366,6 +424,8 @@ def main():
         root = Path.cwd() / ".nashi"
         if args.command == "build":
             return build_app(args)
+        elif args.command in ("tree", "screenshot"):
+            observe_session(root, args)
         elif args.command == "fs":
             name = args.app or app_for_session(root, args.session)
             _, container = installed_app(private_directory(root), name)

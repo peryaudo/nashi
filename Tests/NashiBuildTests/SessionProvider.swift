@@ -1,0 +1,38 @@
+// SPDX-License-Identifier: Apache-2.0
+
+import NashiHost
+import CNashiPNG
+
+let pixels: [UInt8] = [
+    255, 0, 0, 255, 0, 255, 0, 128,
+    0, 0, 255, 0, 19, 43, 81, 192
+]
+
+if CommandLine.arguments.count == 3 && CommandLine.arguments[1] == "verify" {
+    var reader = png_image()
+    reader.version = UInt32(PNG_IMAGE_VERSION)
+    defer { png_image_free(&reader) }
+    precondition(png_image_begin_read_from_file(&reader, CommandLine.arguments[2]) == 1)
+    precondition(reader.width == 2 && reader.height == 2)
+    reader.format = UInt32(PNG_FORMAT_FLAG_COLOR | PNG_FORMAT_FLAG_ALPHA)
+    var decoded = [UInt8](repeating: 0, count: pixels.count)
+    let result = decoded.withUnsafeMutableBytes {
+        png_image_finish_read(&reader, nil, $0.baseAddress, 0, nil)
+    }
+    precondition(result == 1 && decoded == pixels)
+} else {
+    let empty = CommandLine.arguments.contains("empty")
+    let scale = CommandLine.arguments.contains("invalid-scale") ? 0 :
+        CommandLine.arguments.contains("overflow") ? Int.max : 2
+    let width = CommandLine.arguments.contains("overflow") ? 2 :
+        CommandLine.arguments.contains("invalid-width") ? -1 : 1
+    let height = CommandLine.arguments.contains("invalid-height") ? 0 : 1
+    let buffer = CommandLine.arguments.contains("invalid-buffer") ? [] : pixels
+    let server = try SessionRequestServer(
+        tree: { empty ? nil : #"{"root":{"class":"FixedView","frame":[0,0,1,1]}}"# },
+        screenshot: { empty ? nil : SessionImage(width: width, height: height, scale: scale, rgba: buffer) }
+    )!
+    while true {
+        try server.serveNextRequest(timeoutMilliseconds: -1)
+    }
+}
