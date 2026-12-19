@@ -982,6 +982,11 @@ Members with a documentation page that the area of the view as a hierarchy over 
 
 ## UIKit/UIColor
 
+- `UIKit/UIColor/reflect_UIColor`: Swift reflects the target class as `UIKit.UIColor`, while the imported Objective-C class on iOS reflects as `UIColor`. Waits for matching Objective-C class reflection.
+- `UIKit/UIColor/default_initializer`: two no-argument constructions are identical on the oracle. The target's Swift initializer allocates separate objects; this waits for class-cluster allocation identity.
+- `UIKit/UIColor/cgcolor_getRed`, `cgcolor_getHue`, `cgcolor_getWhite`, `fixed_getWhite`, and `getWhite_rgb`: exact Float transfer-function and matrix-conversion rounding differs from the oracle. Waits for the color-space conversion arithmetic discussed in `docs/spec/CoreGraphics/CGColor.md`, including device RGB conversion rounding.
+
+
 Members and conformances with a documentation page that the area of fixed colors does not declare (`docs/spec/UIKit/UIColor.md`, "Scope"); none has an `api-docs` entry:
 
 - 2026-12-18 `init(displayP3Red:green:blue:alpha:)`, `init(red:green:blue:alpha:exposure:)`, `init(red:green:blue:alpha:linearExposure:)`, `linearExposure`, `applyingContentHeadroom(_:)` and `standardDynamicRange`: they need spaces and headroom that `CoreGraphics` lacks.

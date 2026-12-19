@@ -217,17 +217,38 @@ Compile probes
 
 ## Probe coverage
 
-The public probes cover U1–U32, including the documented fixed-color domain, and
-compile-only references to the adaptable colors and trait-dependent signatures.
-The holdout samples creation precision and extended ranges, nonfinite RGB input,
-HSB conversion, CGColor space preservation and getters, RGB/gray getter conversion,
-alpha replacement and identity, equality/hash relationships, and copying, with
-different inputs from the public probes. The repaired and new probes await a
-fresh oracle run. The initial oracle run confirmed that `UIColor()` compiles and all three
-component getters return false, leaving their output arguments unchanged.
-It also rejected `init(CGColor:)` with a rename diagnostic indicating that the
-spelling was obsoleted in Swift 3. The existing `init(cgColor:)` entry in
-`api-docs/UIKit.json` is the current signature. The repaired compile probe uses it.
+The public oracle goldens answer the following:
+
+- U1–U4. RGB and HSB use extended sRGB; white uses extended gray, contrary to the device-gray wording in [W]. Components and alpha retain Double precision. Components may be extended or nonfinite; alpha clamps infinities and out-of-range finite values, preserves NaN and signed zero (creation, range and nonfinite probes for RGB and white).
+- U5–U6. The six HSB sextants use the usual hexagonal conversion with unrestricted saturation and brightness. Positive hue wraps, while the sampled negative hues yield zero RGB (hsb_sextant_corners, hsb_sextant_interiors, hsb_hue_outside, hsb_range_0 through 3).
+- U7–U9. CGColor initialization preserves space and components. Extended gray and extended sRGB return an equal but distinct Quartz object; the other six spaces retain object identity. Getter alpha preserves out-of-range values (cgcolor_preservation, cgcolor_getRed, cgcolor_getWhite, cgcolor_getHue, cgcolor_outside_alpha and its getter probes).
+- U10–U15. Native gray repeats its component for RGB; RGB converts to gray through a color space conversion at Float precision. Hue is in the positive circle and saturation is zero when maximum RGB is nonpositive or there is no chroma. All optional-output combinations succeed for initialized colors (getRed_gray, getWhite_rgb, getHue_rgb, getHue_achromatic, getHue_extended, hsb_roundtrip and optional-output probes).
+- U16–U17. Native colors clamp replacement alpha and retain identity for unchanged alpha. Non-extended Quartz colors preserve even out-of-range replacement alpha and return a distinct UIColor for unchanged alpha, contrary to the unconditional clamp wording in [A] (withAlpha_rgb, withAlpha_gray, withAlpha_cgcolor and withAlpha_same_*).
+- U18–U19. All fixed colors have the documented components in the extended spaces. darkText is gray zero with alpha one; lightText is gray one with alpha 0.6. Each fixed color is a singleton (fixed_cgcolor, fixed_getRed, fixed_getWhite, fixed_getHue, fixed_identity).
+- U20–U24. Equality requires matching space and Double components, including alpha. Signed zero compares equal, distinct NaNs compare unequal, and self-comparison succeeds. Noncolors compare unequal and equal pairs have equal hashes (equality_* and isEqual_other_types, fixed_equality_gray and fixed_equality_rgb).
+- U25–U26. Copying returns self. Descriptions use a space label and components formatted to six significant digits (copy_identity, description_format).
+- U27. UIColor() compiles; both reads compare identical, and the three getters return false without modifying outputs (default_initializer, default_getRed, default_getWhite, default_getHue).
+- U28. reflect_UIColor records UIColor.
+- U29. The original spelling init(CGColor:) was rejected with a rename diagnostic indicating obsoletion in Swift 3; the repaired compile probe uses init(cgColor:).
+- U30–U32. The sendable capture and subclass override compile and succeed. Compile-only probes cover the declared adaptable and trait-dependent members.
+
+The target judge reports 155/162 public probes passing. The remaining color getter
+failures are the Float rounding of color space conversions, also unresolved in the
+CoreGraphics memo. The no-argument initializer identity and reflected type name
+also differ.
+
+## Additional unprobed cases
+
+- Compare UIColor getters with direct and staged CGColor conversion for device
+  RGB, generic RGB, and extended sRGB, with neighboring Float inputs around
+  0.04045 and primary and mixed colors. Record Double bit patterns and separate
+  linear intermediate components to distinguish the conversion arithmetic.
+- HSB creation with NaN and either infinity in hue, saturation and brightness;
+  also small negative hues between -1/6 and zero and negative integral hues.
+  Record cgColor components and bits.
+- Initialize from extended RGB and extended gray CGColors copied with alpha
+  -0.5, 1.5 and NaN, then record the stored components and replacement-alpha
+  behavior.
 
 ## Ended the process
 

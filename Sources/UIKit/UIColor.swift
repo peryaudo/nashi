@@ -7,76 +7,222 @@ internal import NashiRuntime
 
 @objc(UIColor)
 open class UIColor: NSObject, NSCopying, @unchecked Sendable {
+    private let quartz: CGColor?
+    private let native: Bool
+
+    public override init() {
+        quartz = nil
+        native = false
+        super.init()
+    }
+
+    private static func makeColor(_ space: CFString, _ components: [CGFloat]) -> CGColor {
+        components.withUnsafeBufferPointer {
+            CGColor(colorSpace: CGColorSpace(name: space)!, components: $0.baseAddress!)!
+        }
+    }
+
     public init(red: CGFloat, green: CGFloat, blue: CGFloat, alpha: CGFloat) {
-        nashiUnimplemented("UIColor.init(red:green:blue:alpha:)")
+        quartz = Self.makeColor(CGColorSpace.extendedSRGB, [red, green, blue, alpha])
+        native = true
+        super.init()
     }
 
     public init(white: CGFloat, alpha: CGFloat) {
-        nashiUnimplemented("UIColor.init(white:alpha:)")
+        quartz = Self.makeColor(CGColorSpace.extendedGray, [white, alpha])
+        native = true
+        super.init()
     }
 
     public init(hue: CGFloat, saturation: CGFloat, brightness: CGFloat, alpha: CGFloat) {
-        nashiUnimplemented("UIColor.init(hue:saturation:brightness:alpha:)")
+        let h = (hue * 6).truncatingRemainder(dividingBy: 6)
+        let v = brightness
+        let s = saturation
+        var rgb: [CGFloat] = [0, 0, 0]
+        if h.isFinite && h >= 0 {
+            let sector = Int(h)
+            let f = h - CGFloat(sector)
+            let p = v * (1 - s)
+            let q = v * (1 - s * f)
+            let t = v * (1 - s * (1 - f))
+            switch sector {
+            case 0: rgb = [v, t, p]
+            case 1: rgb = [q, v, p]
+            case 2: rgb = [p, v, t]
+            case 3: rgb = [p, q, v]
+            case 4: rgb = [t, p, v]
+            case 5: rgb = [v, p, q]
+            default: break
+            }
+        }
+        quartz = Self.makeColor(CGColorSpace.extendedSRGB, rgb + [alpha])
+        native = true
+        super.init()
     }
 
     public init(cgColor: CGColor) {
-        nashiUnimplemented("UIColor.init(cgColor:)")
+        let name = cgColor.colorSpace?.name
+        native = name == CGColorSpace.extendedSRGB || name == CGColorSpace.extendedGray
+        quartz = native ? Self.makeColor(name!, cgColor.components!) : cgColor
+        super.init()
     }
 
     public init(dynamicProvider: @escaping (UITraitCollection) -> UIColor) {
         nashiUnimplemented("UIColor.init(dynamicProvider:)")
     }
 
-    open var cgColor: CGColor { nashiUnimplemented("UIColor.cgColor") }
+    open var cgColor: CGColor {
+        guard let quartz else { preconditionFailure("UIColor has no color space") }
+        return quartz
+    }
+
+    private func rgbComponents() -> [CGFloat]? {
+        guard let quartz, let space = quartz.colorSpace, let values = quartz.components else { return nil }
+        switch space.name {
+        case CGColorSpace.extendedSRGB, CGColorSpace.sRGB: return values
+        case CGColorSpace.extendedGray: return [values[0], values[0], values[0], quartz.alpha]
+        case "kCGColorSpaceDeviceRGB": return values.dropLast().map { CGFloat(Float($0)) } + [quartz.alpha]
+        case "kCGColorSpaceDeviceGray", CGColorSpace.genericGrayGamma2_2:
+            let gray = CGFloat(Float(values[0]))
+            return [gray, gray, gray, quartz.alpha]
+        default:
+            return quartz.converted(to: CGColorSpace(name: CGColorSpace.extendedSRGB)!,
+                                    intent: .defaultIntent, options: nil)?.components
+        }
+    }
 
     open func getRed(
         _ red: UnsafeMutablePointer<CGFloat>?, green: UnsafeMutablePointer<CGFloat>?,
         blue: UnsafeMutablePointer<CGFloat>?, alpha: UnsafeMutablePointer<CGFloat>?
     ) -> Bool {
-        nashiUnimplemented("UIColor.getRed(_:green:blue:alpha:)")
+        guard let values = rgbComponents() else { return false }
+        red?.pointee = values[0]
+        green?.pointee = values[1]
+        blue?.pointee = values[2]
+        alpha?.pointee = values[3]
+        return true
     }
 
     open func getWhite(_ white: UnsafeMutablePointer<CGFloat>?, alpha: UnsafeMutablePointer<CGFloat>?) -> Bool {
-        nashiUnimplemented("UIColor.getWhite(_:alpha:)")
+        guard let quartz, let space = quartz.colorSpace, let values = quartz.components else { return false }
+        let gray: CGFloat
+        switch space.name {
+        case CGColorSpace.extendedGray, CGColorSpace.genericGrayGamma2_2: gray = values[0]
+        case "kCGColorSpaceDeviceGray": gray = CGFloat(Float(values[0]))
+        default:
+            guard let converted = quartz.converted(to: CGColorSpace(name: CGColorSpace.extendedGray)!,
+                                                   intent: .defaultIntent, options: nil),
+                  let components = converted.components else { return false }
+            gray = components[0]
+        }
+        white?.pointee = gray
+        alpha?.pointee = quartz.alpha
+        return true
     }
 
     open func getHue(
         _ hue: UnsafeMutablePointer<CGFloat>?, saturation: UnsafeMutablePointer<CGFloat>?,
         brightness: UnsafeMutablePointer<CGFloat>?, alpha: UnsafeMutablePointer<CGFloat>?
     ) -> Bool {
-        nashiUnimplemented("UIColor.getHue(_:saturation:brightness:alpha:)")
+        guard let values = rgbComponents() else { return false }
+        let r = values[0], g = values[1], b = values[2]
+        let high = max(r, g, b), low = min(r, g, b)
+        let delta = high - low
+        var h: CGFloat = 0
+        var s: CGFloat = 0
+        if high > 0 && delta != 0 {
+            s = delta / high
+            let redDistance = (high - r) / delta
+            let greenDistance = (high - g) / delta
+            let blueDistance = (high - b) / delta
+            if high == r { h = blueDistance - greenDistance }
+            else if high == g { h = 2 + redDistance - blueDistance }
+            else { h = 4 + greenDistance - redDistance }
+            if h < 0 { h += 6 }
+            h /= 6
+        }
+        hue?.pointee = h
+        saturation?.pointee = s
+        brightness?.pointee = high
+        alpha?.pointee = values[3]
+        return true
     }
 
     open func withAlphaComponent(_ alpha: CGFloat) -> UIColor {
-        nashiUnimplemented("UIColor.withAlphaComponent(_:)")
+        let color = cgColor
+        if native {
+            let value = alpha < 0 ? 0 : (alpha > 1 ? 1 : alpha)
+            if value == color.alpha { return self }
+            return UIColor(cgColor: color.copy(alpha: value)!)
+        }
+        return UIColor(cgColor: color.copy(alpha: alpha)!)
     }
 
     @objc(copyWithZone:)
     open func copy(with zone: NSZone? = nil) -> Any {
-        nashiUnimplemented("UIColor.copy(with:)")
+        return self
     }
 
     open override func isEqual(_ object: Any?) -> Bool {
-        nashiUnimplemented("UIColor.isEqual(_:)")
+        guard let other = object as? UIColor else { return false }
+        if self === other { return true }
+        guard let quartz, let theirs = other.quartz else { return false }
+        return quartz.colorSpace == theirs.colorSpace && quartz.components == theirs.components
     }
 
-    open override var hash: Int { nashiUnimplemented("UIColor.hash") }
+    open override var hash: Int {
+        guard let quartz else { return super.hash }
+        var hasher = Hasher()
+        hasher.combine(quartz.colorSpace)
+        hasher.combine(quartz.components)
+        return hasher.finalize()
+    }
 
-    open class var clear: UIColor { nashiUnimplemented("UIColor.clear") }
-    open class var black: UIColor { nashiUnimplemented("UIColor.black") }
-    open class var blue: UIColor { nashiUnimplemented("UIColor.blue") }
-    open class var brown: UIColor { nashiUnimplemented("UIColor.brown") }
-    open class var cyan: UIColor { nashiUnimplemented("UIColor.cyan") }
-    open class var darkGray: UIColor { nashiUnimplemented("UIColor.darkGray") }
-    open class var gray: UIColor { nashiUnimplemented("UIColor.gray") }
-    open class var green: UIColor { nashiUnimplemented("UIColor.green") }
-    open class var lightGray: UIColor { nashiUnimplemented("UIColor.lightGray") }
-    open class var magenta: UIColor { nashiUnimplemented("UIColor.magenta") }
-    open class var orange: UIColor { nashiUnimplemented("UIColor.orange") }
-    open class var purple: UIColor { nashiUnimplemented("UIColor.purple") }
-    open class var red: UIColor { nashiUnimplemented("UIColor.red") }
-    open class var white: UIColor { nashiUnimplemented("UIColor.white") }
-    open class var yellow: UIColor { nashiUnimplemented("UIColor.yellow") }
-    open class var darkText: UIColor { nashiUnimplemented("UIColor.darkText") }
-    open class var lightText: UIColor { nashiUnimplemented("UIColor.lightText") }
+    open override var description: String {
+        guard let quartz, let space = quartz.colorSpace, let values = quartz.components else { return super.description }
+        let label: String
+        switch space.name {
+        case CGColorSpace.extendedSRGB: label = "UIExtendedSRGBColorSpace"
+        case CGColorSpace.extendedGray: label = "UIExtendedGrayColorSpace"
+        default: label = space.model == .rgb ? "kCGColorSpaceModelRGB" : "kCGColorSpaceModelMonochrome"
+        }
+        return ([label] + values.map { String(format: "%g", Double($0)) }).joined(separator: " ")
+    }
+
+    open override var debugDescription: String { description }
+
+    private static let fixedclear = UIColor(white: 0, alpha: 0)
+    open class var clear: UIColor { fixedclear }
+    private static let fixedblack = UIColor(white: 0, alpha: 1)
+    open class var black: UIColor { fixedblack }
+    private static let fixedblue = UIColor(red: 0, green: 0, blue: 1, alpha: 1)
+    open class var blue: UIColor { fixedblue }
+    private static let fixedbrown = UIColor(red: 0.6, green: 0.4, blue: 0.2, alpha: 1)
+    open class var brown: UIColor { fixedbrown }
+    private static let fixedcyan = UIColor(red: 0, green: 1, blue: 1, alpha: 1)
+    open class var cyan: UIColor { fixedcyan }
+    private static let fixeddarkGray = UIColor(white: 1 / 3, alpha: 1)
+    open class var darkGray: UIColor { fixeddarkGray }
+    private static let fixedgray = UIColor(white: 0.5, alpha: 1)
+    open class var gray: UIColor { fixedgray }
+    private static let fixedgreen = UIColor(red: 0, green: 1, blue: 0, alpha: 1)
+    open class var green: UIColor { fixedgreen }
+    private static let fixedlightGray = UIColor(white: 2 / 3, alpha: 1)
+    open class var lightGray: UIColor { fixedlightGray }
+    private static let fixedmagenta = UIColor(red: 1, green: 0, blue: 1, alpha: 1)
+    open class var magenta: UIColor { fixedmagenta }
+    private static let fixedorange = UIColor(red: 1, green: 0.5, blue: 0, alpha: 1)
+    open class var orange: UIColor { fixedorange }
+    private static let fixedpurple = UIColor(red: 0.5, green: 0, blue: 0.5, alpha: 1)
+    open class var purple: UIColor { fixedpurple }
+    private static let fixedred = UIColor(red: 1, green: 0, blue: 0, alpha: 1)
+    open class var red: UIColor { fixedred }
+    private static let fixedwhite = UIColor(white: 1, alpha: 1)
+    open class var white: UIColor { fixedwhite }
+    private static let fixedyellow = UIColor(red: 1, green: 1, blue: 0, alpha: 1)
+    open class var yellow: UIColor { fixedyellow }
+    private static let fixeddarkText = UIColor(white: 0, alpha: 1)
+    open class var darkText: UIColor { fixeddarkText }
+    private static let fixedlightText = UIColor(white: 1, alpha: 0.6)
+    open class var lightText: UIColor { fixedlightText }
 }
