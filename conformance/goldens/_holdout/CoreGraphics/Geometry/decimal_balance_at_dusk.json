@@ -1,0 +1,13 @@
+{
+  "probe": "CoreGraphics/Geometry/decimal_balance_at_dusk",
+  "records": [
+    {
+      "key": "midpointBits",
+      "kind": "value",
+      "value": ["3fe4cccccccccccd", "3feccccccccccccc"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7fc540c4e5a7d3689543ecbb35a9698da6b74ea9d31d9d13c10b79853033f265"
+}

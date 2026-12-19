@@ -1,0 +1,13 @@
+{
+  "probe": "CoreGraphics/Geometry/rect_center_rounding",
+  "records": [
+    {
+      "key": "midpointBits",
+      "kind": "value",
+      "value": ["3fd3333333333334", "3fdccccccccccccd"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0b64a053e643e25849f22ca17c75e58f053c8f1cf4173a669f92e09163a66bf1"
+}

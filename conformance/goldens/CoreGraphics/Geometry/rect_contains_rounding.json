@@ -1,0 +1,13 @@
+{
+  "probe": "CoreGraphics/Geometry/rect_contains_rounding",
+  "records": [
+    {
+      "key": "result",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "793524dc4e7e0b19073cdf7e287a9cc93b8c02040f7b8c17fb3cbb8a4c20df2b"
+}
