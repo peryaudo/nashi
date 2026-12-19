@@ -1038,8 +1038,8 @@ def paths_written(words, start, cwd, deleting_counts, harness_rule=False):
         if sub in {"checkout", "restore", "rm", "mv", "update-index"} and (deleting_counts or sub != "rm"):
             out += [a for a in rest if not a.startswith("-")]
     for i, a in enumerate(args[:-1]):
-        if a == "-o" and prog == "find":
-            continue  # find's "or", not an output file
+        if a == "-o" and prog in {"find", "grep", "egrep", "fgrep", "rg", "ag"}:
+            continue  # find's "or" and grep's "only the match", not an output file
         if a in {"-o", "-O", "--output", "--out", "--output-document"}:
             out.append(args[i + 1])
     out += [a.split("=", 1)[1] for a in args if re.match(r"^--(output|out|output-document)=.", a)]
