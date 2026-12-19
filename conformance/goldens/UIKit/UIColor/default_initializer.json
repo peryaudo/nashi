@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIColor/default_initializer",
+  "records": [
+    {
+      "key": "identical",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e4051d9cd354a1bff360669c745119e828733a2c7b3d67a2436234219792123f"
+}

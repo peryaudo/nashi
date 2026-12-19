@@ -1,0 +1,23 @@
+{
+  "probe": "UIKit/UIColor/default_nearest_initialized_color",
+  "records": [
+    {
+      "key": "space",
+      "kind": "value",
+      "value": "kCGColorSpaceExtendedGray"
+    },
+    {
+      "key": "components",
+      "kind": "value",
+      "value": [0.0, 0.0]
+    },
+    {
+      "key": "alpha",
+      "kind": "value",
+      "value": 0.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cd25065eb8f64fd1d84c10d633f60b19ddd7bbe5c49c5184f1d11e52e1c85be7"
+}

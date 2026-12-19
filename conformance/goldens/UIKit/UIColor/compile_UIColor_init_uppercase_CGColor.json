@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIColor/compile_UIColor_init_uppercase_CGColor",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2ad034dabc78244ef80daeea26f6a3d73bb94c0dbdb2cd824a0f4587fa5d71f0"
+}
