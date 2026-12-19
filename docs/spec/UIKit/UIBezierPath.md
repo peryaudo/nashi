@@ -215,7 +215,9 @@ Elements of the initializers
   each quarter-circle cubic. Radii 35, 40, 49, 50, 51 and 80 give identical elements
   (`rounded_square_35`, `rounded_square_40`, `rounded_square_49`, `rounded_square_50`,
   `rounded_square_51`, `rounded_square_80`). This reaches the full round before half
-  the side. The precise transition is unmeasured. For the 200-by-60 oblong,
+  the side. The precise transition is unmeasured. New probes record full element sequences at
+  radii 31, 32, 32.5, 33 and 34 on the 100-square, and the same radius-to-side ratios
+  on 50- and 200-point squares. Their oracle results are pending. For the 200-by-60 oblong,
   `rounded_oblong_15` has offset 22.929975 on each axis, `rounded_oblong_25` and
   `rounded_oblong_30` have collapsed vertical side segments and changed corner controls,
   and `rounded_oblong_90` starts at (100,0) with a quarter circle from (170,0) to
@@ -395,11 +397,6 @@ The sample rows confirm the intended top-down orientation and channel order.
 ## Not probed
 
 Each is "Unspecified: confirm with a probe"; the inputs named would settle it.
-
-- Rounded corners: the transition between the three nondegenerate corner cubics
-  and the full round lies between radius 30 and 35 on a 100-by-100 square.
-  Record the full element sequences at radii 31, 32, 32.5, 33, 34 and at
-  proportionally scaled sizes to determine the transition and intermediate curves.
 
 - `NaN` and infinite coordinates, radii, angles, widths and transforms; very large angles.
 - `setLineDash` with a negative length, all lengths 0, a negative count, or a nil pattern with a count above 0.
