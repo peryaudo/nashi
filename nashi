@@ -236,7 +236,10 @@ class XcodeProject:
 
     def package_product(self, reference):
         product = self.object(reference, "XCSwiftPackageProductDependency")
-        return {"product": product["productName"], **self.package(product["package"])}
+        dependency = {"product": product["productName"]}
+        if "package" in product:
+            dependency.update(self.package(product["package"]))
+        return dependency
 
     def synchronized_files(self, directory, sources, resources, empty_catalogs):
         source_suffixes = (".swift", ".m", ".mm", ".c", ".cc", ".cpp")
@@ -267,27 +270,63 @@ class XcodeProject:
             else:
                 raise ValueError(f"unsupported filesystem entry {path}")
 
+    def phase_files(self, reference, *, resources):
+        file = self.object(reference)
+        if file["isa"] == "PBXVariantGroup" and resources:
+            children = distinct_references(file["children"])
+            if not children:
+                raise ValueError(f"empty PBXVariantGroup {reference}")
+            paths = []
+            for child in children:
+                self.object(child, "PBXFileReference")
+                paths.extend(self.phase_files(child, resources=True))
+            return paths
+        if file["isa"] != "PBXFileReference":
+            raise ValueError(f"unsupported build phase file object {file['isa']} ({reference})")
+        path = self.path_for(reference)
+        file_type = file.get("explicitFileType", file.get("lastKnownFileType", ""))
+        if resources and (file_type.startswith(("folder", "wrapper."))
+                          or path.suffix in (".xcassets", ".bundle", ".lproj")):
+            directory_entry(path)
+        else:
+            regular_file(path)
+        return [path]
+
+    def file_settings(self, build_file, phase, paths):
+        if "settings" not in build_file:
+            return []
+        settings = build_file["settings"]
+        if not isinstance(settings, dict):
+            raise ValueError("expected a build file settings dictionary")
+        entry = {"phase": phase, "settings": settings}
+        if paths is not None:
+            return [{**entry, "path": os.path.relpath(path, self.root)} for path in paths]
+        # Other phases may reference a product or a file in a build/SDK tree.
+        # Keep the project reference rather than resolving an unimplemented phase.
+        if "productRef" in build_file:
+            return [{**entry, "package_product": self.package_product(build_file["productRef"])}]
+        file = self.object(build_file["fileRef"])
+        path = file["path"] if "path" in file else file["name"]
+        return [{**entry, "path": path, "source_tree": file["sourceTree"]}]
+
     def target(self, reference, name, project_settings):
         target = self.object(reference)
         target_settings = self.configuration(target, name)
         sources, resources, empty_catalogs = [], [], []
+        file_build_settings = []
         phases = {"PBXSourcesBuildPhase": sources, "PBXResourcesBuildPhase": resources}
         for phase_id in distinct_references(target["buildPhases"]):
             phase = self.object(phase_id)
-            destination = phases.get(phase["isa"])
-            if destination is None:
-                continue
-            for file_id in distinct_references(phase["files"]):
+            phase_kind = phase["isa"]
+            destination = phases.get(phase_kind)
+            files = phase["files"] if destination is not None else phase.get("files", [])
+            for file_id in distinct_references(files):
                 build_file = self.object(file_id, "PBXBuildFile")
-                path = self.path_for(build_file["fileRef"])
-                file = self.object(build_file["fileRef"])
-                file_type = file.get("explicitFileType", file.get("lastKnownFileType", ""))
-                if destination is resources and (file_type.startswith(("folder", "wrapper."))
-                                                  or path.suffix in (".xcassets", ".bundle", ".lproj")):
-                    directory_entry(path)
-                else:
-                    regular_file(path)
-                destination.append(path)
+                paths = None
+                if destination is not None:
+                    paths = self.phase_files(build_file["fileRef"], resources=destination is resources)
+                    destination.extend(paths)
+                file_build_settings.extend(self.file_settings(build_file, phase_kind, paths))
         for group_id in distinct_references(target.get("fileSystemSynchronizedGroups", [])):
             group = self.object(group_id, "PBXFileSystemSynchronizedRootGroup")
             if any(group.get(key) for key in ("exceptions", "explicitFileTypes", "explicitFolders")):
@@ -306,6 +345,7 @@ class XcodeProject:
                                      distinct_references(target.get("packageProductDependencies", []))],
             "build_settings": {**project_settings, **target_settings},
             "target_build_settings": target_settings,
+            "file_build_settings": file_build_settings,
         }
 
     def file_list(self, paths):

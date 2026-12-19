@@ -24,8 +24,8 @@ PROJECT = '''// !$*UTF8*$!
             packageProductDependencies = (product,); };
         sources = { isa = PBXSourcesBuildPhase; files = (sourceBuild,); };
         resources = { isa = PBXResourcesBuildPhase; files = (resourceBuild,); };
-        sourceBuild = { isa = PBXBuildFile; fileRef = swift; };
-        resourceBuild = { isa = PBXBuildFile; fileRef = resource; };
+        sourceBuild = { isa = PBXBuildFile; fileRef = swift; settings = { COMPILER_FLAGS = "-D FEATURE"; }; };
+        resourceBuild = { isa = PBXBuildFile; fileRef = resource; settings = { ATTRIBUTES = (OnDemandResource,); }; };
         projectConfigs = { isa = XCConfigurationList; buildConfigurations = (pd, pr); };
         targetConfigs = { isa = XCConfigurationList; buildConfigurations = (td, tr); };
         pd = { isa = XCBuildConfiguration; name = Debug; buildSettings = { SWIFT_VERSION = 5.0; OTHER = debug; }; };
@@ -74,9 +74,69 @@ class XcodeProjectTests(unittest.TestCase):
         self.assertEqual(target["resources"], ["Data.txt"])
         self.assertEqual(target["build_settings"], {"SWIFT_VERSION": "5.0", "OTHER": "target",
                                                    "CUSTOM": ["one", "two words"]})
+        expected_file_settings = [
+            {"path": "Source Files/main.swift", "phase": "PBXSourcesBuildPhase",
+             "settings": {"COMPILER_FLAGS": "-D FEATURE"}},
+            {"path": "Data.txt", "phase": "PBXResourcesBuildPhase",
+             "settings": {"ATTRIBUTES": ["OnDemandResource"]}},
+        ]
+        self.assertEqual(target["file_build_settings"], expected_file_settings)
+        self.assertEqual(release["targets"][0]["file_build_settings"], expected_file_settings)
         self.assertEqual(release["targets"][0]["build_settings"], {"SWIFT_VERSION": "6.0", "OTHER": "release"})
         self.assertEqual(target["package_dependencies"], [{"product": "Library",
                           "repository": "https://example.org/pkg", "requirement": {"kind": "exactVersion", "version": "1.2.3"}}])
+
+    def test_local_package_products_with_and_without_reference(self):
+        project = PROJECT.replace(
+            'isa = XCRemoteSwiftPackageReference; repositoryURL = "https://example.org/pkg";\n'
+            '            requirement = { kind = exactVersion; version = 1.2.3; };',
+            'isa = XCLocalSwiftPackageReference; relativePath = "Packages/Library";')
+        self.file.write_text(project)
+        plan = self.build(self.project)
+        self.assertEqual(plan["package_dependencies"], [{"path": "Packages/Library"}])
+        self.assertEqual(plan["targets"][0]["package_dependencies"],
+                         [{"product": "Library", "path": "Packages/Library"}])
+        self.file.write_text(project.replace("productName = Library; package = package;", "productName = Library;"))
+        plan = self.build(self.project)
+        self.assertEqual(plan["package_dependencies"], [{"path": "Packages/Library"}])
+        self.assertEqual(plan["targets"][0]["package_dependencies"], [{"product": "Library"}])
+
+    def test_localized_variant_group_resources(self):
+        project = PROJECT.replace(
+            'resource = { isa = PBXFileReference; path = Data.txt; sourceTree = SOURCE_ROOT; };',
+            '''resource = { isa = PBXVariantGroup; name = Localizable.strings;
+                children = (en, fr); sourceTree = "<group>"; };
+            en = { isa = PBXFileReference; name = en; path = en.lproj/Localizable.strings; sourceTree = "<group>"; };
+            fr = { isa = PBXFileReference; name = fr; path = fr.lproj/Localizable.strings; sourceTree = "<group>"; };''')
+        self.file.write_text(project)
+        localized = ["en.lproj/Localizable.strings", "fr.lproj/Localizable.strings"]
+        for name in localized:
+            path = self.root / name
+            path.parent.mkdir()
+            path.touch()
+        target = self.build(self.project)["targets"][0]
+        self.assertEqual(target["resources"], localized)
+        self.assertEqual(target["file_build_settings"][1:], [
+            {"path": name, "phase": "PBXResourcesBuildPhase", "settings": {"ATTRIBUTES": ["OnDemandResource"]}}
+            for name in localized])
+        (self.root / localized[0]).unlink()
+        self.assertIn(localized[0], self.build(self.project, status=1))
+
+    def test_framework_phase_settings_keep_unresolved_references(self):
+        project = PROJECT.replace("buildPhases = (sources, resources);", "buildPhases = (sources, resources, frameworks);")
+        project = project.replace("        sourceBuild = {", """        frameworks = { isa = PBXFrameworksBuildPhase; files = (sdkBuild, productBuild); };
+        sdk = { isa = PBXFileReference; path = System/Library/Frameworks/Example.framework; sourceTree = SDKROOT; };
+        sdkBuild = { isa = PBXBuildFile; fileRef = sdk; settings = { ATTRIBUTES = (Weak,); }; };
+        productBuild = { isa = PBXBuildFile; productRef = product; settings = { ATTRIBUTES = (Weak,); }; };
+        sourceBuild = {""")
+        self.file.write_text(project)
+        target = self.build(self.project)["targets"][0]
+        self.assertEqual(target["file_build_settings"][2:], [
+            {"phase": "PBXFrameworksBuildPhase", "path": "System/Library/Frameworks/Example.framework",
+             "source_tree": "SDKROOT", "settings": {"ATTRIBUTES": ["Weak"]}},
+            {"phase": "PBXFrameworksBuildPhase", "package_product": target["package_dependencies"][0],
+             "settings": {"ATTRIBUTES": ["Weak"]}},
+        ])
 
     def test_invalid_project_data(self):
         for contents in ("{", PROJECT.replace("fileRef = swift;", "fileRef = missing;"),

@@ -13,11 +13,17 @@ Plan fields:
   their requirements.
 - `targets` lists each project target, including its name, product type, source
   and resource paths relative to `source_root`, target dependencies by name,
-  and package products with their package references.
+  and package products with their package references when present. A product
+  without a package reference is listed by product name alone.
 - For each target, `target_build_settings` preserves all inline settings and
   `build_settings` overlays them on the project settings by key. Values retain
   their original plist structure, including conditional keys, variable references
   and `$(inherited)`. The plan performs no compiler-setting evaluation.
+- `file_build_settings` preserves explicit build-file settings, including
+  `COMPILER_FLAGS` and `ATTRIBUTES`, alongside the build phase and file path.
+  For localized variant groups, the settings are listed for each localized
+  resource path. For phases outside source and resource processing, a file
+  retains its raw path and source-tree name, or its package product reference.
 - `empty_asset_catalogs` identifies synchronized asset catalogs containing only
   root metadata, which have no assets to compile.
 
@@ -29,7 +35,8 @@ synthetic fixture and the pinned project `apps/clean-architecture-swiftui/src`
 asset catalog. Its target and project settings are separate inline dictionaries.
 
 The supported graph includes ordinary groups, explicit source and resource build
-phases, and synchronized groups without membership or type overrides. Paths in
+phases (including localized `PBXVariantGroup` resources expanded into their
+individual child paths), and synchronized groups without membership or type overrides. Paths in
 explicit phases must exist, with exact case; hidden entries may be explicitly
 referenced. Synchronized traversal ignores hidden entries, treats directories
 such as asset catalogs as resource units, and uses file suffixes to identify
