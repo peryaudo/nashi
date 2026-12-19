@@ -1,0 +1,25 @@
+// SPDX-License-Identifier: Apache-2.0
+import CoreGraphics
+import ProbeKit
+
+func probe_CoreGraphics_Shadows_m9_fractional_blur_1_75(_ r: Recorder) {
+    let width = 160
+    let height = 64
+    var bytes = [UInt8](repeating: 0, count: width * height * 4)
+    bytes.withUnsafeMutableBytes { buffer in
+        do {
+            let c = CGContext(data: buffer.baseAddress, width: width, height: height,
+                              bitsPerComponent: 8, bytesPerRow: width * 4,
+                              space: CGColorSpaceCreateDeviceRGB(),
+                              bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue)!
+            c.setFillColor(red: 1, green: 0.4, blue: 0, alpha: 1)
+            c.setShadow(offset: CGSize(width: 72, height: 0), blur: 1.75, color: CGColor(colorSpace: CGColorSpaceCreateDeviceRGB(), components: [0, 0, 0, 1])!)
+            c.fill(CGRect(x: 8, y: 8, width: 48, height: 48))
+        }
+        let row = (56...159).map { x in
+            Double(buffer[((height - 1 - 32) * width + x) * 4 + 3]) / 255
+        }
+        r.record("row", row, as: .sample)
+        r.record("outside", (0..<4).map { Double(buffer[$0]) / 255 }, as: .sample)
+    }
+}

@@ -380,7 +380,7 @@ them without replacing any measured point.
 
 Both public compile goldens record `compiles: true` for the overloads named in Scope.
 Public drawing probes record the questions U1–U28
-and the measures M1–M8. Records use lower-left coordinates, with measure rows in increasing y
+and the measures M1–M13. Records use lower-left coordinates, with measure rows in increasing y
 and their entries in increasing x. The image source is explicitly cleared before it is painted.
 
 The holdout for this area samples the default and explicit shadow colors, offset direction and
@@ -388,31 +388,42 @@ transforms, the time at which an offset's space is fixed, object and global alph
 shadows, blend modes, clipping, state restoration and replacement, color spaces, arrays of
 rectangles, holes, strokes, combined fill and stroke, image masks and translucency, clearing,
 transparency layers, and blurred edges, impulses, corners and images. These behaviors have
-public counterparts with different inputs. Full sources are in the protected
+public counterparts with different inputs. Additional holdout coverage includes fractional blur,
+alpha multiplication, fractional displacement, stroke and rectangle grids, invalid replacement
+calls and large blur profiles. Full sources are in the protected
 `conformance/holdout/` tree.
+
+## Additional measurements awaiting oracle
+
+- U12: the Apart layout with gray values 0, 0.5 and 0.75, each at alpha 0.6, supplements
+  the existing gray 0.25 measurement.
+- U20–U23 / M9: M1's complete row for blur 0.25, 0.5, 0.75, 1.25, 1.5, 1.75, 2.5,
+  3.5, 4.5, 5.5 and 8.5. A matched scaled and unscaled pair at blur 2.5 tests the
+  transformation independently of integer blur values.
+- U20–U23 / M10: M2's full 33×33 shadow grid for an opaque impulse at blur 0.5, 2.5
+  and 4.5. At blur 2.5, further impulses vary object, shadow and global alpha independently
+  and together. Two adjacent pixels drawn as one image use opaque and half-alpha pixels,
+  plus an all-opaque control, with independently varied shadow and global alpha. The
+  grids test separability, rounding and the order of multiplication and filtering.
+- U24 / M11: in a 96×96 bitmap, a 24×24 rectangle at (8,8) or (64,64) is displaced
+  by (+28.25,+28.25), (+28.5,+28.5), (+28.75,+28.75) or their negative counterparts.
+  Both blur 0 and 4 are measured at every offset. The horizontal row y=48 and vertical
+  column x=48 record every coordinate 24 through 71, separating the two axes' edge rounding.
+- U25 / M12: M7's butt-capped horizontal stroke and a filled rectangle (8,30,32,4)
+  have the same geometric bounds. Both record the complete 112×64 alpha grid at each
+  of blur 0, 1.5, 4 and 8, so the whole drawing and shadow can be compared.
+- U27: establish a black shadow at (24,16), then call the colored method with a distinct
+  color and offset (16,24). In separate probes substitute NaN, positive infinity or negative
+  infinity for blur, x or y. Record every premultiplied RGBA pixel of the 64×64 bitmap
+  after filling the Apart rectangle, which distinguishes retention, removal and displacement.
+- U28 / M13: a 256×384 opaque rectangle at (32,64) in a 1024×512 bitmap, offset (400,0).
+  Measure blur 48, 64, 72, 80, 96, 100, 112, 128, 160, 192, 256, 500 and 1000. Record
+  alpha at every x from 288 to 1023 on row y=256 and every y in column x=560. The larger
+  rectangle keeps a stronger signal when the previous small rectangle quantizes to zero.
 
 ## Not probed
 
 Each is "Unspecified: confirm with a probe"; the inputs named would settle it.
-
-- U12: shadow gray conversion at gray values 0, 0.5 and 0.75 in the Apart layout.
-- U20–U21: the exact blur kernel, including fractional blur values and rounding. Repeat M1 and
-  M2 at 0.5, 2.5 and 4.5, and with several adjacent opaque pixels to distinguish rounding and
-  separability. The existing measures cover only stated samples and integer blur values.
-- U23: the order of filtering and multiplying by object alpha. Repeat M2 with a half-alpha
-  impulse and mixed adjacent opaque and half-alpha pixels, recording the full alpha grid.
-- U24: the rounding of other positive and negative fractional offsets, and of the y offset.
-  Repeat M6 at x offsets 72.25, 72.75, -72.5 (with the object moved to the right), and record
-  vertical as well as horizontal edge profiles for fractional y.
-- U25: equality of stroke and fill filters over the whole bitmap. Compare M7 against a filled
-  rectangle matching the stroked segment, recording both full alpha grids.
-- U27: whether invalid inputs replace a previous shadow and whether there is any shadow elsewhere.
-  Repeat each invalid call after setting K at (-8,30), recording the full bitmap; also test
-  negative infinity for blur and each offset component, as well as NaN and positive infinity
-  in the y component (the offset probes tested x).
-- U28: whether there is a maximum beyond the measured values. Repeat M1 at intermediate large
-  blurs and on a larger opaque rectangle so that a nonzero peak can distinguish a cap from
-  quantization to zero.
 
 - Shadows of text, gradients, shadings and patterns: Apart with each of them clipped to the object's rectangle, and
   whether the clip then hides the shadow.
