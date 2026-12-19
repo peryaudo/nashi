@@ -207,11 +207,6 @@ public class NSSecureUnarchiveFromDataTransformer: ValueTransformer {
     private init(unavailable: Void) { nashiUnimplemented("NSSecureUnarchiveFromDataTransformer.init") }
 }
 
-@objc(NSUbiquitousKeyValueStore)
-public class NSUbiquitousKeyValueStore: NSObject {
-    private init(unavailable: Void) { nashiUnimplemented("NSUbiquitousKeyValueStore.init") }
-}
-
 @objc(NSMetadataQuery)
 public class NSMetadataQuery: NSObject {
     private init(unavailable: Void) { nashiUnimplemented("NSMetadataQuery.init") }
