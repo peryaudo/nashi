@@ -289,12 +289,7 @@ probes that bound it are recorded (R66), and no golden comes of it.
 - `CATransform3D` is not a type ProbeKit records: write its sixteen fields as an array of `Double`, in the
   order m11, m12, ..., m44.
 
-## Not probed
-
-Everything above: the oracle has not run for this area. The inputs that would settle each point are given
-with it.
-
-## Probe coverage before Oracle
+## Probe coverage
 
 The compile probes reference the declared types and members, including the shared
 conformance constraints. Public model-value probes cover U1–U47, with isolated
@@ -305,12 +300,11 @@ record the bit patterns of the stored values.
 The holdout coverage in `conformance/holdout/` samples frame reading and setting,
 geometry precision, tree ordering and mutation, appearance storage and independence,
 and point and rectangle conversion with other inputs. The public probes exercise
-the same behaviors. All results await the oracle.
+the same behaviors. Supplemental probes await the oracle.
 
 ## Ended the process
 
-In oracle request 001797650712010-fb874a13, these calls raised
-`CALayerInvalid` on a model CALayer and terminated the host:
+In oracle request 001797650712010-fb874a13, these calls on a model CALayer terminated the host:
 
 - `layer.addSublayer(layer)`, with a new detached receiver. The inserted
   layer must differ from the receiver. The boundary probe observes the
@@ -328,10 +322,9 @@ crashes in this request were caused by the recorder's handling of native
 geometry and CGFloat values. The repaired probes explicitly record Double
 components of the same values. The compiler also required typed nonfinite
 literals and separately typed matrix arrays. Those repaired sources and the
-new boundary probes still require an oracle answer.
+new boundary probes were subsequently submitted to the oracle.
 
-Oracle request 001797651150908-37ebef9d also observed
-`CALayerInvalidGeometry` for these setters, each on a freshly initialized
+Oracle request 001797651150908-37ebef9d also ended the process for these setters, each on a freshly initialized
 model CALayer with zero bounds and position and identity transform:
 
 - `bounds = CGRect(x: 5, y: 6, width: CGFloat.nan, height: 40)`.
@@ -339,9 +332,35 @@ model CALayer with zero bounds and position and identity transform:
 - `position = CGPoint(x: CGFloat.nan, y: 20)`.
   Position components must contain no NaN.
 - `frame = CGRect(x: CGFloat.nan, y: 20, width: 40, height: 50)`.
-  The derived position must contain no NaN. The exception reported a
-  resulting position of (NaN, 45).
+  The derived position must contain no NaN.
 
 The probes were discarded. New public probes observe the state immediately
 before the setters and make the same assignments with zero in place of NaN.
 The separate infinity probes already have oracle goldens.
+
+## Supplemental observations pending Oracle
+
+U31: The original lifetime goldens report that weak references survive the
+pool drain even after removal or release of the outside reference. This
+establishes survival only, with the pending implicit transaction among the
+possible holders. The new lifetime probes record before and after draining
+an autorelease pool around `CATransaction.flush()` ([API reference](https://developer.apple.com/documentation/quartzcore/catransaction/flush())). The standalone weak
+control checks survival without hierarchy mutations. The attached child's
+survival after a flush tests ownership during attachment. Its survival after
+removal and a second flush tests retention beyond attachment. The separate
+parent observation tests parent survival while only the child is held
+externally. The link records distinguish survival with a parent-child
+relationship from survival after detachment. These observations can bound
+transaction-related retention; a surviving weak reference alone does not
+identify an owner.
+
+U9 and U42: The original depth probes assign m34 to a rotation matrix;
+the w term is then constant across the input plane. New frame and bidirectional
+point and rectangle conversion probes concatenate a y rotation with a separate
+perspective matrix, and separately put perspective on the parent sublayer
+transform. Both vary child zPosition across zero, positive and negative depths.
+Their results will distinguish corner-dependent projection and the effect of
+the parent's perspective on a child's frame and conversions.
+
+U3: The signed-limit probe samples both largest finite Float magnitudes,
+out-of-range finite values and infinities in both directions.

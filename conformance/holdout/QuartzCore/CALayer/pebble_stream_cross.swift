@@ -11,7 +11,7 @@ func probe_QuartzCore_CALayer_pebble_stream_cross(_ r: Recorder) {
     func order(_ p: CALayer) -> [Int]? {
         p.sublayers?.map { child in all.firstIndex(where: { $0 === child }) ?? -1 }
     }
-    parent.sublayers = [a, b, c]
+    parent.sublayers = [a, b, c, d]
     parent.insertSublayer(a, above: c)
     r.record("order", order(parent))
 }

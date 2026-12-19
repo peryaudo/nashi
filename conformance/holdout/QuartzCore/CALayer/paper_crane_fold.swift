@@ -11,7 +11,7 @@ func probe_QuartzCore_CALayer_paper_crane_fold(_ r: Recorder) {
     func order(_ p: CALayer) -> [Int]? {
         p.sublayers?.map { child in all.firstIndex(where: { $0 === child }) ?? -1 }
     }
-    parent.sublayers = [a, b, c]
+    parent.sublayers = [c, a, b]
     parent.insertSublayer(d, above: a)
     r.record("order", order(parent))
 }

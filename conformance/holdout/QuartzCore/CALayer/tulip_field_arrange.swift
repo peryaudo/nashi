@@ -11,7 +11,7 @@ func probe_QuartzCore_CALayer_tulip_field_arrange(_ r: Recorder) {
     func order(_ p: CALayer) -> [Int]? {
         p.sublayers?.map { child in all.firstIndex(where: { $0 === child }) ?? -1 }
     }
-    parent.sublayers = [a, b, c]
+    parent.sublayers = [b, c, a]
     parent.insertSublayer(d, below: c)
     r.record("order", order(parent))
 }
