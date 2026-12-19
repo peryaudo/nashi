@@ -231,3 +231,14 @@ cover the entries with a `compileProbe` in this area. The holdout samples size a
 bounds and coordinate conversion, out-of-range and fractional values, inset effects, immediate
 programmatic movement, and hierarchy snapshots with alternate inputs. The oracle has not run.
 Animated end-state probes bound run-loop driving to less than one second as required by R19.
+
+## Ended the process
+
+The oracle result `001797724439783-8e705982` reports an uncaught geometry exception for both
+assignments to `UIScrollView.contentOffset` with x equal to `CGFloat.infinity` or `CGFloat.nan`
+and y equal to 10. In both cases the detached receiver had frame (30, 40, 100, 80),
+content size (300, 400), zero initial offset, and zero insets. The offset setter requires finite
+coordinates for valid bounds geometry. Both crashed probes were discarded. Public probes record
+the state just before the setter and the offset and bounds for finite coordinates with the same
+other inputs, including a large finite coordinate. The nonfinite content size and inset probes
+remain separate.
