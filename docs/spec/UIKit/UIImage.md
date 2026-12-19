@@ -356,3 +356,17 @@ generates, so the whole domain is recorded, not a selection.
 - Images from asset catalogs, symbols, files, animations and Core Image: see the known gaps.
 - Purging and reloading of image data under memory pressure: no public value shows it.
 - HEIC data: a codec with patent royalties (PROMPT.md §2.3a).
+
+## Probe coverage before oracle
+
+Public probes include compile references for the area's entries, the enum raw-value
+domains, independent PNG and JPEG inputs produced with Pillow, bitmap attributes,
+orientation drawing, renderer and pushed-context drawing, blend modes, tint and
+rendering modes, resizing and alignment, encoding and equality. The protected
+set in `conformance/holdout/` varies inputs for bitmap attributes, size and
+orientation, rendering and tint, cap and alignment insets, drawing and context
+state, PNG and JPEG, renderer format, plain-image attributes and equality.
+
+The oracle must establish the answers. Detailed file metadata from JPEG encoding,
+the full renderer-format color-space matrix, and exact format-specific encoding
+headers remain to be covered.
