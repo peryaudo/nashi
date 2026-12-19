@@ -1,0 +1,48 @@
+{
+  "probe": "CoreGraphics/CGImage/direct_position",
+  "records": [
+    {
+      "key": "exists",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "infoMatches",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "creation",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "first",
+      "kind": "value",
+      "value": [10, 11, 12, 13, 14, 15, 16, 17]
+    },
+    {
+      "key": "firstLog",
+      "kind": "value",
+      "value": ["position", "0", "8"]
+    },
+    {
+      "key": "second",
+      "kind": "value",
+      "value": [10, 11, 12, 13, 14, 15, 16, 17]
+    },
+    {
+      "key": "providerGone",
+      "kind": "value",
+      "value": ["position", "0", "8", "position", "0", "8", "releaseInfo"]
+    },
+    {
+      "key": "afterPool",
+      "kind": "value",
+      "value": ["position", "0", "8", "position", "0", "8", "releaseInfo"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "dda29cedef0abac1fa0e53edfc085acaa1218c8dd948ccac4ebeac439716f3b0"
+}

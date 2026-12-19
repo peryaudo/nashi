@@ -1,0 +1,18 @@
+{
+  "probe": "CoreGraphics/CGImage/provider_mutable_true",
+  "records": [
+    {
+      "key": "before",
+      "kind": "value",
+      "value": [1, 2, 3, 4]
+    },
+    {
+      "key": "after",
+      "kind": "value",
+      "value": [99, 2, 3, 4]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2ad65808a206d72fb9b93a9d5412e1c07f39aa131d6fd14d75362d587343d94c"
+}

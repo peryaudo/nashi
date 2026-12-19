@@ -1,0 +1,13 @@
+{
+  "probe": "CoreGraphics/CGImage/compile_CGImagePixelFormatInfo_conforms_Sendable",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "af56b84a803dea269e1fbbf6a2e7d7ae60146f8250fd0fe4173ba74629f41a9d"
+}

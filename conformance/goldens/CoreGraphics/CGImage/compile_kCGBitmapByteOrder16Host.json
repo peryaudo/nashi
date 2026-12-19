@@ -1,0 +1,13 @@
+{
+  "probe": "CoreGraphics/CGImage/compile_kCGBitmapByteOrder16Host",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "039680cbe85d88f440cc69d04ac1adac3ed0f4a921f26ca3a3d8ede2631d108a"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "CoreGraphics/CGImage/reflected_CGDataProvider",
+  "records": [
+    {
+      "key": "name",
+      "kind": "value",
+      "value": "__C.CGDataProviderRef"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f8d51f0379ce609bbc0d64479c23bbf13105a078ff8424b9810ea45478eee14d"
+}

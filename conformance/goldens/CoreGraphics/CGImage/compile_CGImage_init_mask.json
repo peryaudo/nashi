@@ -1,0 +1,13 @@
+{
+  "probe": "CoreGraphics/CGImage/compile_CGImage_init_mask",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b9657875c2ecd5ba1479a8708d70ce18286b1e1509e57d8877bb3847b6eb1e73"
+}

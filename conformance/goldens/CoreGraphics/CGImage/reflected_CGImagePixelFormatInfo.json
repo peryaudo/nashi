@@ -1,0 +1,13 @@
+{
+  "probe": "CoreGraphics/CGImage/reflected_CGImagePixelFormatInfo",
+  "records": [
+    {
+      "key": "name",
+      "kind": "value",
+      "value": "__C.CGImagePixelFormatInfo"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d7c3968f3bfa585a6d97a1ccdd1640a5bbeed7ebf47726dbf262ca6802103d5b"
+}

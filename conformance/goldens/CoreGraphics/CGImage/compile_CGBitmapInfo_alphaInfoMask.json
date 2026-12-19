@@ -1,0 +1,13 @@
+{
+  "probe": "CoreGraphics/CGImage/compile_CGBitmapInfo_alphaInfoMask",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7116d96409569cbeac0fc4f7bf9d7b34080c4d171493410f5e0efbbf8a20740e"
+}

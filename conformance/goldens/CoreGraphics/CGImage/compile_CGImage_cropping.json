@@ -1,0 +1,13 @@
+{
+  "probe": "CoreGraphics/CGImage/compile_CGImage_cropping",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "83985d97a883e950fb1b7c423fd5b1249bb4acaab43ef0f80539e4279f1c4ae7"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "CoreGraphics/CGImage/compile_CGBitmapInfo_floatComponents",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "589978f35fead3d2d2723e079b7705070796a9c722ec63a4790b420cf52546ab"
+}

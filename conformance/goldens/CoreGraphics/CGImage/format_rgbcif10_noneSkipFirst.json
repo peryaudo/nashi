@@ -1,0 +1,13 @@
+{
+  "probe": "CoreGraphics/CGImage/format_rgbcif10_noneSkipFirst",
+  "records": [
+    {
+      "key": "exists",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4d29d70168c3fb8c017fc0191c2360b7ad93efe4a016f8cdb18e45da89e4363d"
+}

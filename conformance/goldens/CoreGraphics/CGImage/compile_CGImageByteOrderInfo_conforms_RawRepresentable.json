@@ -1,0 +1,13 @@
+{
+  "probe": "CoreGraphics/CGImage/compile_CGImageByteOrderInfo_conforms_RawRepresentable",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cc72428b931bc8314cf26f4155fcb6679895c50337750d262b069202616d9366"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "CoreGraphics/CGImage/compile_CGDataProviderSequentialCallbacks_conforms_Sendable",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bcb4d65f3d7d8b78a0129b787358c55b0eb946dd1a2d1ea0541c9071fb762607"
+}

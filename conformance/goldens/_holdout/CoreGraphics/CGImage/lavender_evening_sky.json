@@ -1,0 +1,13 @@
+{
+  "probe": "CoreGraphics/CGImage/lavender_evening_sky",
+  "records": [
+    {
+      "key": "exists",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "386c20cd8eb45f4b88da24cc6b74201b8479f3c23bffe978648062bedad35ae8"
+}

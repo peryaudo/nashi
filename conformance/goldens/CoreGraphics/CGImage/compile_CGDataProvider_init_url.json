@@ -1,0 +1,13 @@
+{
+  "probe": "CoreGraphics/CGImage/compile_CGDataProvider_init_url",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c1e213d5f54a0e080526ea9c9bc621fec909e02f37cd0b52565acd262c6e05a1"
+}

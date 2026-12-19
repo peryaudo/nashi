@@ -1,0 +1,13 @@
+{
+  "probe": "CoreGraphics/CGImage/compile_CGDataProviderSequentialCallbacks_rewind",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4261b7bc77b37f5ee260434d8dd778e672c50bd71e8204dec3183f5374b0dee6"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "CoreGraphics/CGImage/compile_CGImagePixelFormatInfo_RGB565",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "903dbc5e76d7a384cdbceb57f805c2a274e29ad2afddb069391755a1d8f8171b"
+}

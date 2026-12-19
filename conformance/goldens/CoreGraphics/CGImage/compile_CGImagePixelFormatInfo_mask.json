@@ -1,0 +1,13 @@
+{
+  "probe": "CoreGraphics/CGImage/compile_CGImagePixelFormatInfo_mask",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "344123199fa79fbeb7a30a638ef6afd7486a3efa9d569dd09da3a43da1bba4cc"
+}

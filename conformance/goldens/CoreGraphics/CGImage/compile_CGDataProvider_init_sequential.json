@@ -1,0 +1,13 @@
+{
+  "probe": "CoreGraphics/CGImage/compile_CGDataProvider_init_sequential",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1bc2708740d3b49666ad07b9ba5af22fc1c5cd01a59087a4a08bb78cbea93a13"
+}

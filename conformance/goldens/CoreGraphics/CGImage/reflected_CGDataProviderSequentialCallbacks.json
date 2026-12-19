@@ -1,0 +1,13 @@
+{
+  "probe": "CoreGraphics/CGImage/reflected_CGDataProviderSequentialCallbacks",
+  "records": [
+    {
+      "key": "name",
+      "kind": "value",
+      "value": "__C.CGDataProviderSequentialCallbacks"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9b7e744d0bfa3502f6a31ce6b184a01a0bd3b8ef46bae7fc0879b64f1a07b5db"
+}

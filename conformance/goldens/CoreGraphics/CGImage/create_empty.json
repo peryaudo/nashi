@@ -1,0 +1,13 @@
+{
+  "probe": "CoreGraphics/CGImage/create_empty",
+  "records": [
+    {
+      "key": "provider",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6b00273bbe883a187ab92ac5ec0f2d302f27d98caf7171c833417a971329a565"
+}

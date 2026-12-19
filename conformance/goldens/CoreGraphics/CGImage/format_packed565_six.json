@@ -1,0 +1,13 @@
+{
+  "probe": "CoreGraphics/CGImage/format_packed565_six",
+  "records": [
+    {
+      "key": "exists",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b8147f234e3d282b4fd11455cba0f3d0074cd1fa1537116d57bc4917f7164e06"
+}

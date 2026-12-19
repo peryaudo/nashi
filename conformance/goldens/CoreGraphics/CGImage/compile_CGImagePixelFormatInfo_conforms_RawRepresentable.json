@@ -1,0 +1,13 @@
+{
+  "probe": "CoreGraphics/CGImage/compile_CGImagePixelFormatInfo_conforms_RawRepresentable",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5e234df30e3c163c1ddcdf214d64eadf6f5de863880163051252b84637098078"
+}

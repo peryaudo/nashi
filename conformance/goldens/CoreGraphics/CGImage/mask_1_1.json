@@ -1,0 +1,88 @@
+{
+  "probe": "CoreGraphics/CGImage/mask_1_1",
+  "records": [
+    {
+      "key": "exists",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "size",
+      "kind": "value",
+      "value": [9, 2]
+    },
+    {
+      "key": "layout",
+      "kind": "value",
+      "value": [1, 1, 4]
+    },
+    {
+      "key": "alpha",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "bitmap",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "byteOrder",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "pixelFormat",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "spaceModel",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "spaceName",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "mask",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "interpolate",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "intent",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "type",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 8
+    },
+    {
+      "key": "bytes",
+      "kind": "value",
+      "value": [1, 2, 3, 4, 5, 6, 7, 8]
+    },
+    {
+      "key": "decodeNil",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "765784625de02186e3f6a53294d5772e7dad91ff25519f831860cd1d9f67c7b9"
+}

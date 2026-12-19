@@ -1,0 +1,13 @@
+{
+  "probe": "CoreGraphics/CGImage/compile_CGImagePixelFormatInfo_init_rawValue",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f13228fabad1272d48b5f0dc4752e6f55cf6a22d624ce3978b15cf1f3fe8fc30"
+}

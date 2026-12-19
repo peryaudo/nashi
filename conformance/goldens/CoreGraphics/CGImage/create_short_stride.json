@@ -1,0 +1,13 @@
+{
+  "probe": "CoreGraphics/CGImage/create_short_stride",
+  "records": [
+    {
+      "key": "exists",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "987b47308352a2d5a910d73e5d59b0f879b71701629c902efc3ef0526a3be639"
+}

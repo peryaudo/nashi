@@ -1,0 +1,13 @@
+{
+  "probe": "CoreGraphics/CGImage/mask_16_16",
+  "records": [
+    {
+      "key": "exists",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a4f7f86ace4705cfc749d73a5873198a58024e2b13feee1e96cac53923b61947"
+}

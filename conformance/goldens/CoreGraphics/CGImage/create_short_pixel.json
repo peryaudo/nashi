@@ -1,0 +1,13 @@
+{
+  "probe": "CoreGraphics/CGImage/create_short_pixel",
+  "records": [
+    {
+      "key": "exists",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9c901056be36f0a62847a206fe94aa18226c85fde510965889f06a47236089cc"
+}

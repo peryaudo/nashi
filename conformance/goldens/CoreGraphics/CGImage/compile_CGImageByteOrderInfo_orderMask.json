@@ -1,0 +1,13 @@
+{
+  "probe": "CoreGraphics/CGImage/compile_CGImageByteOrderInfo_orderMask",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "dd7237dc57d74c5f329746e46878f4582e33e70d72b8c1d02fa5755ac338d69a"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "CoreGraphics/CGImage/compile_CGImageAlphaInfo_none",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "122ee72d5d963e83b4d1d10d53f5ede809afe603beb67453ae5f556fb1d31fd4"
+}

@@ -1,0 +1,83 @@
+{
+  "probe": "CoreGraphics/CGImage/format_gray16",
+  "records": [
+    {
+      "key": "exists",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "size",
+      "kind": "value",
+      "value": [3, 2]
+    },
+    {
+      "key": "layout",
+      "kind": "value",
+      "value": [16, 16, 10]
+    },
+    {
+      "key": "alpha",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "bitmap",
+      "kind": "value",
+      "value": 4096
+    },
+    {
+      "key": "byteOrder",
+      "kind": "value",
+      "value": 4096
+    },
+    {
+      "key": "pixelFormat",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "spaceModel",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "spaceName",
+      "kind": "value",
+      "value": "kCGColorSpaceDeviceGray"
+    },
+    {
+      "key": "mask",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "interpolate",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "intent",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "type",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 20
+    },
+    {
+      "key": "bytes",
+      "kind": "value",
+      "value": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4eb2fbb82df5ffb8d94ef11b10f219398b4c5c983028f3cc4919f7fe77e0ddd2"
+}

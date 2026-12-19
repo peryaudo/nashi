@@ -1,0 +1,13 @@
+{
+  "probe": "CoreGraphics/CGImage/copy_mismatch",
+  "records": [
+    {
+      "key": "exists",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3443be3b700b793b9a4cdc7ed2109784369013434e33db65d99106fb1d27f7fc"
+}

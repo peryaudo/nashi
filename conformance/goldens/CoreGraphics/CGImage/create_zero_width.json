@@ -1,0 +1,13 @@
+{
+  "probe": "CoreGraphics/CGImage/create_zero_width",
+  "records": [
+    {
+      "key": "exists",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8a931e55b3218d3aab5a293b08e4966873390223bd32d4ee9dced99b9554c0c6"
+}

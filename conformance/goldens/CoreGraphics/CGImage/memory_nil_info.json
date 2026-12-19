@@ -1,0 +1,23 @@
+{
+  "probe": "CoreGraphics/CGImage/memory_nil_info",
+  "records": [
+    {
+      "key": "exists",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "infoNil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "bytes",
+      "kind": "value",
+      "value": [31, 32, 33, 34]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "152b35bc300145fa56642159bbf6237b1026c4fbf7e8aacea4a6d4f85b01e4a9"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "CoreGraphics/CGImage/provider_mutable_false",
+  "records": [
+    {
+      "key": "after",
+      "kind": "value",
+      "value": [99, 2, 3, 4]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f551978d185747a0a8e232a5884c427564d7a9116b28a1bd8623ae7918a8319c"
+}

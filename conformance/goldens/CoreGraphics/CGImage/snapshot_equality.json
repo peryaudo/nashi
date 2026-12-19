@@ -1,0 +1,23 @@
+{
+  "probe": "CoreGraphics/CGImage/snapshot_equality",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "identical",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "bytes",
+      "kind": "value",
+      "value": [1, 2, 3, 4, 5, 6, 7, 8]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e2bb0438a0f77a06549c6aea772d6558fd7eafbfa845ae5556ad0507e6a16473"
+}

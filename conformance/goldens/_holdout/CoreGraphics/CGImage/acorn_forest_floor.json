@@ -1,0 +1,23 @@
+{
+  "probe": "CoreGraphics/CGImage/acorn_forest_floor",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": [true, false, false, true, true]
+    },
+    {
+      "key": "identical",
+      "kind": "value",
+      "value": [true, false, false, true, true]
+    },
+    {
+      "key": "hashEqual",
+      "kind": "value",
+      "value": [true, false, false, true, true]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "be37a9dddb00805167987f45dbe10a2a971d2d42252332f92d17487b26746ed7"
+}

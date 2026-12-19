@@ -1,0 +1,48 @@
+{
+  "probe": "CoreGraphics/CGImage/provider_memory_0_true",
+  "records": [
+    {
+      "key": "exists",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "infoMatches",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "after",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "beforeRelease",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "release",
+      "kind": "value",
+      "value": [0, -1]
+    },
+    {
+      "key": "pointerMatches",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "earlier",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "afterPool",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d6c846fe314cbdc531f6b682e1e9cb38a8e2ddcbfd1e5ef8e40f5246a17db002"
+}

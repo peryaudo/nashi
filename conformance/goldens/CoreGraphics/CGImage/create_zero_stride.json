@@ -1,0 +1,13 @@
+{
+  "probe": "CoreGraphics/CGImage/create_zero_stride",
+  "records": [
+    {
+      "key": "exists",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "55b097f623d6ab1129e30cc677ad7e8c282fdf7d53bfca68ab739b09477afd51"
+}

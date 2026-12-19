@@ -1,0 +1,13 @@
+{
+  "probe": "CoreGraphics/CGImage/compile_type_CGDataProviderSkipForwardCallback",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0258a9f89fd073402b7f817142e5b5977f7472908399ae5484364f6f94b5de1c"
+}

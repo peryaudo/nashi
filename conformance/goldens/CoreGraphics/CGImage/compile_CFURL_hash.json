@@ -1,0 +1,13 @@
+{
+  "probe": "CoreGraphics/CGImage/compile_CFURL_hash",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4351fb6c65656cfeb62a5328006212355f6a0631b5255a668e9c1602138bc2e6"
+}

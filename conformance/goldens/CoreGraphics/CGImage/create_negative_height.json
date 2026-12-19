@@ -1,0 +1,13 @@
+{
+  "probe": "CoreGraphics/CGImage/create_negative_height",
+  "records": [
+    {
+      "key": "exists",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f4e074508fc7d6287b7abbf50d7a23f6be194fbc85ab27b9151c74b05e259b46"
+}

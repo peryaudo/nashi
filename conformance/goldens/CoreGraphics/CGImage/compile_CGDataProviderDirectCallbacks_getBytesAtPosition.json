@@ -1,0 +1,13 @@
+{
+  "probe": "CoreGraphics/CGImage/compile_CGDataProviderDirectCallbacks_getBytesAtPosition",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c0a327f758d04b50766a990ab7dd5c9429bff3de1487f84cef86a2f2ac3d6289"
+}

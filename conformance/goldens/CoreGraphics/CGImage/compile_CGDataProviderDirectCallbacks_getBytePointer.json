@@ -1,0 +1,13 @@
+{
+  "probe": "CoreGraphics/CGImage/compile_CGDataProviderDirectCallbacks_getBytePointer",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "84bf7076c6dd4e4a9679aa9c67493a825ae27b133850f1ce18655eec590240ff"
+}

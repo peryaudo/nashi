@@ -1,0 +1,13 @@
+{
+  "probe": "CoreGraphics/CGImage/crimson_sunset_cloud",
+  "records": [
+    {
+      "key": "exists",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3c9e25f689ca463d86908984d75117d56f12ddb14ec0de8174f2d8c18eefa6e6"
+}

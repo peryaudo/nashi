@@ -1,0 +1,13 @@
+{
+  "probe": "CoreGraphics/CGImage/compile_CGBitmapInfo_floatInfoMask",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "caafc84538e9169957038c104a4b8db144e49a027e6dd0f868a44a850a675524"
+}

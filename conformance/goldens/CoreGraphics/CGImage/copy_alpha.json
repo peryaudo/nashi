@@ -1,0 +1,13 @@
+{
+  "probe": "CoreGraphics/CGImage/copy_alpha",
+  "records": [
+    {
+      "key": "exists",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "301ef9bb37a4319c8dfcd5f56784d358ec64ce0d95f6e5943a18da5aa6278484"
+}

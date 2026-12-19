@@ -1,0 +1,13 @@
+{
+  "probe": "CoreGraphics/CGImage/create_short_row",
+  "records": [
+    {
+      "key": "exists",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "84c759cefd97055b918d7497b86824f8c42e962624abba672f1a2614571f7c10"
+}

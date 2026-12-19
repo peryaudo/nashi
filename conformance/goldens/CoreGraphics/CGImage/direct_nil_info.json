@@ -1,0 +1,23 @@
+{
+  "probe": "CoreGraphics/CGImage/direct_nil_info",
+  "records": [
+    {
+      "key": "exists",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "infoNil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "bytes",
+      "kind": "value",
+      "value": [9, 10, 11, 12]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5b609e1fd84c11c394ff679ad31b952f22a64c9cf17cea0104e74db740d83607"
+}

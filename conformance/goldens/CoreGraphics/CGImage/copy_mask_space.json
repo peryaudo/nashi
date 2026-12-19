@@ -1,0 +1,13 @@
+{
+  "probe": "CoreGraphics/CGImage/copy_mask_space",
+  "records": [
+    {
+      "key": "exists",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "373241e71cc09662f1bbf1b7f296dd7bc7e8451e5b5366e864fc667b298e8d3c"
+}

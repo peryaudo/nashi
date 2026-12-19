@@ -1,0 +1,23 @@
+{
+  "probe": "CoreGraphics/CGImage/sequential_nil_info",
+  "records": [
+    {
+      "key": "exists",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "infoNil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "bytes",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2dc9a74e7fe2fe1682ba0567fb47bf9769e81b81965181980631b60b735858c9"
+}

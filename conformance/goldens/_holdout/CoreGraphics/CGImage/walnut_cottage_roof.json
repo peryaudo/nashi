@@ -1,0 +1,28 @@
+{
+  "probe": "CoreGraphics/CGImage/walnut_cottage_roof",
+  "records": [
+    {
+      "key": "exists",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "infoNil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "first",
+      "kind": "value",
+      "value": [29]
+    },
+    {
+      "key": "second",
+      "kind": "value",
+      "value": [29]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cb8add9f076446e16e0b40e94868f39b48e57961693cc7ced201053b509beb3f"
+}

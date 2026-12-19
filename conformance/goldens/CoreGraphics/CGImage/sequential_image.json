@@ -1,0 +1,53 @@
+{
+  "probe": "CoreGraphics/CGImage/sequential_image",
+  "records": [
+    {
+      "key": "exists",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "infoMatches",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "creation",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "imageExists",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "imageCreation",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "imageBytes",
+      "kind": "value",
+      "value": [10, 11, 12, 13, 14, 15, 16, 17]
+    },
+    {
+      "key": "providerGone",
+      "kind": "value",
+      "value": ["rewind", "get", "65536", "get", "65528", "rewind"]
+    },
+    {
+      "key": "imageGone",
+      "kind": "value",
+      "value": ["rewind", "get", "65536", "get", "65528", "rewind", "release"]
+    },
+    {
+      "key": "afterPool",
+      "kind": "value",
+      "value": ["rewind", "get", "65536", "get", "65528", "rewind", "release"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4b4bdd400ac845a993ddef14c8a876bd9ff5967a0b143bcc81dfb9d1f0bf88d7"
+}

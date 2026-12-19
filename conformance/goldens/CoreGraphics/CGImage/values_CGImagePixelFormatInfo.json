@@ -1,0 +1,28 @@
+{
+  "probe": "CoreGraphics/CGImage/values_CGImagePixelFormatInfo",
+  "records": [
+    {
+      "key": "raw",
+      "kind": "value",
+      "value": [983040, 0, 65536, 131072, 196608, 262144]
+    },
+    {
+      "key": "debug",
+      "kind": "value",
+      "value": ["init(rawValue: 983040)", "packed", "RGB555", "RGB565", "RGB101010", "RGBCIF10"]
+    },
+    {
+      "key": "all",
+      "kind": "value",
+      "value": [0, 65536, 131072, 196608, 262144]
+    },
+    {
+      "key": "unknown",
+      "kind": "value",
+      "value": 123456
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "90dfcdfccd61bac26e118062dfeacec93a91810e828eba071160ca3563c445a0"
+}

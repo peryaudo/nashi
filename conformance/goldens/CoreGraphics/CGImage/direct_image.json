@@ -1,0 +1,53 @@
+{
+  "probe": "CoreGraphics/CGImage/direct_image",
+  "records": [
+    {
+      "key": "exists",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "infoMatches",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "creation",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "imageExists",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "imageCreation",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "imageBytes",
+      "kind": "value",
+      "value": [10, 11, 12, 13, 14, 15, 16, 17]
+    },
+    {
+      "key": "providerGone",
+      "kind": "value",
+      "value": ["position", "0", "8"]
+    },
+    {
+      "key": "imageGone",
+      "kind": "value",
+      "value": ["position", "0", "8", "releaseInfo"]
+    },
+    {
+      "key": "afterPool",
+      "kind": "value",
+      "value": ["position", "0", "8", "releaseInfo"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "940af8e76a8074d2022cc50e6229cf9a63c4939856ead48c69317408f0a96de4"
+}

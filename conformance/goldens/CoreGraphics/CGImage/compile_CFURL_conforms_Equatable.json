@@ -1,0 +1,13 @@
+{
+  "probe": "CoreGraphics/CGImage/compile_CFURL_conforms_Equatable",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "03e73a189e0d4c868e6fbd3d9cc30a3dfc0c96ead48d6cd6bfa859a604847ca8"
+}

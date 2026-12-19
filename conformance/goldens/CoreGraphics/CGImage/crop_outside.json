@@ -1,0 +1,13 @@
+{
+  "probe": "CoreGraphics/CGImage/crop_outside",
+  "records": [
+    {
+      "key": "exists",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "71f2168836d18a58f0e95e28c7c1b2e1c85436f1fbe1e50c81d83fcf81ae1a20"
+}

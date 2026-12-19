@@ -1,0 +1,13 @@
+{
+  "probe": "CoreGraphics/CGImage/format_alpha_gray",
+  "records": [
+    {
+      "key": "exists",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "afd792c8dd5a6ca437ff44405a0c0e3e797a009dc28d5a23e76b51628af8026c"
+}

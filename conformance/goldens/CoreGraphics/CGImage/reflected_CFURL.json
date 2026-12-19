@@ -1,0 +1,13 @@
+{
+  "probe": "CoreGraphics/CGImage/reflected_CFURL",
+  "records": [
+    {
+      "key": "name",
+      "kind": "value",
+      "value": "__C.CFURLRef"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "918bc6504044201f28ceda28c3aab75fe759f29f917a5be0fdfc501bdef529eb"
+}

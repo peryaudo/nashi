@@ -1,0 +1,48 @@
+{
+  "probe": "CoreGraphics/CGImage/direct_nil_pointer",
+  "records": [
+    {
+      "key": "exists",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "infoMatches",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "creation",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "first",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "firstLog",
+      "kind": "value",
+      "value": ["pointer", "pointer", "pointer"]
+    },
+    {
+      "key": "second",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "providerGone",
+      "kind": "value",
+      "value": ["pointer", "pointer", "pointer", "pointer", "pointer", "pointer", "releaseInfo"]
+    },
+    {
+      "key": "afterPool",
+      "kind": "value",
+      "value": ["pointer", "pointer", "pointer", "pointer", "pointer", "pointer", "releaseInfo"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "79b0ebfddcc15bbc8dfad69c5b1be469a7dbfd6e9afd2ca3b23ddacfdee17bb7"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "CoreGraphics/CGImage/compile_CFData_conforms_Equatable",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "eccb42910a3c8f30455c0c2e8cd0c5d2f1142401733f8f6a94c1534643f071f9"
+}

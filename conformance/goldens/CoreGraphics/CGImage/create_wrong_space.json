@@ -1,0 +1,13 @@
+{
+  "probe": "CoreGraphics/CGImage/create_wrong_space",
+  "records": [
+    {
+      "key": "exists",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "41028d0018603589c4e4eacc06354f91f1f385083ee46701fb652c8a226db9e9"
+}

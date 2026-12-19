@@ -1,0 +1,23 @@
+{
+  "probe": "CoreGraphics/CGImage/provider_equality",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": [true, false, true, true]
+    },
+    {
+      "key": "identical",
+      "kind": "value",
+      "value": [false, true, true]
+    },
+    {
+      "key": "hashEqual",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2adcfc3fc43e0adc7a4e621c24fdf8c46b171a65ba39af9bbd6904d857b2e192"
+}

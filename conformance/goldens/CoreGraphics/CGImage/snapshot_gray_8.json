@@ -1,0 +1,83 @@
+{
+  "probe": "CoreGraphics/CGImage/snapshot_gray_8",
+  "records": [
+    {
+      "key": "context",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "exists",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "size",
+      "kind": "value",
+      "value": [3, 2]
+    },
+    {
+      "key": "layout",
+      "kind": "value",
+      "value": [8, 8, 8]
+    },
+    {
+      "key": "contextStride",
+      "kind": "value",
+      "value": 8
+    },
+    {
+      "key": "alpha",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "bitmap",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "space",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "mask",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "interpolate",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "intent",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "decodeNil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "type",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 16
+    },
+    {
+      "key": "bytes",
+      "kind": "value",
+      "value": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ad43bb9b3c876ba39d9cab89eaa6efef93a46bc3c9951ed3137ca39a5bdaae9d"
+}

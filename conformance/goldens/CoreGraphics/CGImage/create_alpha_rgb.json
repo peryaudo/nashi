@@ -1,0 +1,13 @@
+{
+  "probe": "CoreGraphics/CGImage/create_alpha_rgb",
+  "records": [
+    {
+      "key": "exists",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "65efff64cb0892cf1570555188ea06d02da71f8cec7d50b9b069624d10b705b2"
+}

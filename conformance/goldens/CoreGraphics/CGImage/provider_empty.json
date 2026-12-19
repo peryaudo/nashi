@@ -1,0 +1,28 @@
+{
+  "probe": "CoreGraphics/CGImage/provider_empty",
+  "records": [
+    {
+      "key": "exists",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "infoNil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "first",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "second",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d88b86273870ac103b905443cfdcef2b78c55a7101df2b4ac0934fdee73e5527"
+}

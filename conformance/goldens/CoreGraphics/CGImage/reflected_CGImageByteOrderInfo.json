@@ -1,0 +1,13 @@
+{
+  "probe": "CoreGraphics/CGImage/reflected_CGImageByteOrderInfo",
+  "records": [
+    {
+      "key": "name",
+      "kind": "value",
+      "value": "__C.CGImageByteOrderInfo"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6b28defd6c565454cfd1dab3c4dbcbf525918cfad28e4dace604d333e586d748"
+}

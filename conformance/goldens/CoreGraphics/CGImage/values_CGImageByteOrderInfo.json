@@ -1,0 +1,28 @@
+{
+  "probe": "CoreGraphics/CGImage/values_CGImageByteOrderInfo",
+  "records": [
+    {
+      "key": "raw",
+      "kind": "value",
+      "value": [28672, 0, 4096, 8192, 12288, 16384]
+    },
+    {
+      "key": "debug",
+      "kind": "value",
+      "value": ["init(rawValue: 28672)", "orderDefault", "order16Little", "order32Little", "order16Big", "order32Big"]
+    },
+    {
+      "key": "all",
+      "kind": "value",
+      "value": [0, 4096, 8192, 12288, 16384]
+    },
+    {
+      "key": "unknown",
+      "kind": "value",
+      "value": 123456
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "16d6f3ca0b39f0a97c72cd192fed24254406f3910a1886ec36cbc82327d3ba8e"
+}

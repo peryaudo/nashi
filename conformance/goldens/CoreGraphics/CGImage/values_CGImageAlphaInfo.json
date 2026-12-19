@@ -1,0 +1,28 @@
+{
+  "probe": "CoreGraphics/CGImage/values_CGImageAlphaInfo",
+  "records": [
+    {
+      "key": "raw",
+      "kind": "value",
+      "value": [0, 1, 2, 3, 4, 5, 6, 7]
+    },
+    {
+      "key": "debug",
+      "kind": "value",
+      "value": ["none", "premultipliedLast", "premultipliedFirst", "last", "first", "noneSkipLast", "noneSkipFirst", "alphaOnly"]
+    },
+    {
+      "key": "all",
+      "kind": "value",
+      "value": [0, 1, 2, 3, 4, 5, 6, 7]
+    },
+    {
+      "key": "unknown",
+      "kind": "value",
+      "value": 123456
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "55cdcc04aaee2be180a289e6c95dc9b87f4e823c84b12d596589ade9637b2a3a"
+}

@@ -1,0 +1,28 @@
+{
+  "probe": "CoreGraphics/CGImage/moonlit_pine_grove",
+  "records": [
+    {
+      "key": "exists",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "infoNil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "first",
+      "kind": "value",
+      "value": [7, 23, 61, 92, 103]
+    },
+    {
+      "key": "second",
+      "kind": "value",
+      "value": [7, 23, 61, 92, 103]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "eb56b7f696d13fef00df8868fc3c5ebf62c5755254c9b9a936f29dd5ff21bf47"
+}

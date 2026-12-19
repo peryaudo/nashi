@@ -1,0 +1,13 @@
+{
+  "probe": "CoreGraphics/CGImage/compile_CGImage_bitsPerPixel",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "71a9a2c25918a82f2a9f05b30e15796b141f7ba8d3fe82a7fa50901c9e69b9ce"
+}

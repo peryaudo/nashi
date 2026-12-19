@@ -1,0 +1,23 @@
+{
+  "probe": "CoreGraphics/CGImage/callback_defaults",
+  "records": [
+    {
+      "key": "versions",
+      "kind": "value",
+      "value": [0, 0]
+    },
+    {
+      "key": "sequentialNil",
+      "kind": "value",
+      "value": [true, true, true, true]
+    },
+    {
+      "key": "directNil",
+      "kind": "value",
+      "value": [true, true, true, true]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "206bfbe7dbf15e36c630acb206ec9be7908729c6cc50d3cec24a096d7bbf0285"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "CoreGraphics/CGImage/create_zero_component",
+  "records": [
+    {
+      "key": "exists",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fcc54eb8e4b5021102e20ff67236485fd3394f374d8b80f0d9a69970741f8b6f"
+}

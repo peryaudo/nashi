@@ -1,0 +1,48 @@
+{
+  "probe": "CoreGraphics/CGImage/direct_negative",
+  "records": [
+    {
+      "key": "exists",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "infoMatches",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "creation",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "first",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "firstLog",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "second",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "providerGone",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "afterPool",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5c02e034e05dff955fe49d0a1597552fd9853bd7429d95c9dc7c207d6934618e"
+}

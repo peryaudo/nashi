@@ -1,0 +1,13 @@
+{
+  "probe": "CoreGraphics/CGImage/create_five_component",
+  "records": [
+    {
+      "key": "exists",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "45c774d7d3f4214a21461d9604de05531db27c87d47baf69a3268d7550f3a700"
+}

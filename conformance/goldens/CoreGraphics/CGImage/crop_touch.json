@@ -1,0 +1,13 @@
+{
+  "probe": "CoreGraphics/CGImage/crop_touch",
+  "records": [
+    {
+      "key": "exists",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "496098c6c9825aac721589ba53d6bc1efe7318cf256461722be8667a6c0a3033"
+}

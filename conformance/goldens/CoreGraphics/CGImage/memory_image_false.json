@@ -1,0 +1,33 @@
+{
+  "probe": "CoreGraphics/CGImage/memory_image_false",
+  "records": [
+    {
+      "key": "withImage",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "afterMutation",
+      "kind": "value",
+      "value": [91, 2, 3, 4, 5, 6, 7, 8]
+    },
+    {
+      "key": "afterImage",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "earlier",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "afterEarlier",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "58d9824f9c9a0ca000143357db3dd6f6d19cb07feef5e09c7835cba4ddca5616"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "CoreGraphics/CGImage/snapshot_caller_unread",
+  "records": [
+    {
+      "key": "after",
+      "kind": "value",
+      "value": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "948e250cc9649632f4ccfca42013a769a04be74066ba818a3824ec7dd0487fa0"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "CoreGraphics/CGImage/granite_mountain_peak",
+  "records": [
+    {
+      "key": "exists",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "be1b179d5706524105c1cf8179f3d552937adff96af1bb79820058803f5bfb0d"
+}

@@ -1,0 +1,23 @@
+{
+  "probe": "CoreGraphics/CGImage/honeybee_flower_field",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": [true, false, true, true]
+    },
+    {
+      "key": "identical",
+      "kind": "value",
+      "value": [false, true, true]
+    },
+    {
+      "key": "hashEqual",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "495539849f1a3f570dc6e2474722e83e5a884ce4df58cb4539eba0df098a85a7"
+}

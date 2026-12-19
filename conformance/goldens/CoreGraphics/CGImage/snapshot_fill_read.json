@@ -1,0 +1,18 @@
+{
+  "probe": "CoreGraphics/CGImage/snapshot_fill_read",
+  "records": [
+    {
+      "key": "before",
+      "kind": "value",
+      "value": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32]
+    },
+    {
+      "key": "after",
+      "kind": "value",
+      "value": [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4ed9a2d0045239a5d5045a0b82b96589dfda08cf7d0f78f1ae6c490910781c7e"
+}

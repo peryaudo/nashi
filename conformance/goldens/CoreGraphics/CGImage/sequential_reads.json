@@ -1,0 +1,48 @@
+{
+  "probe": "CoreGraphics/CGImage/sequential_reads",
+  "records": [
+    {
+      "key": "exists",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "infoMatches",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "creation",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "first",
+      "kind": "value",
+      "value": [10, 11, 12, 13, 14, 15, 16, 17]
+    },
+    {
+      "key": "firstLog",
+      "kind": "value",
+      "value": ["rewind", "get", "65536", "get", "65528", "rewind"]
+    },
+    {
+      "key": "second",
+      "kind": "value",
+      "value": [10, 11, 12, 13, 14, 15, 16, 17]
+    },
+    {
+      "key": "providerGone",
+      "kind": "value",
+      "value": ["rewind", "get", "65536", "get", "65528", "rewind", "rewind", "get", "65536", "get", "65528", "rewind", "release"]
+    },
+    {
+      "key": "afterPool",
+      "kind": "value",
+      "value": ["rewind", "get", "65536", "get", "65528", "rewind", "rewind", "get", "65536", "get", "65528", "rewind", "release"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "582ed6b0a9dc23365f754160f30e2e8df4e39eb335b4361074d545802ac17d39"
+}

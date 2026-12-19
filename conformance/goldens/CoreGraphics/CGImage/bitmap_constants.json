@@ -1,0 +1,18 @@
+{
+  "probe": "CoreGraphics/CGImage/bitmap_constants",
+  "records": [
+    {
+      "key": "raw",
+      "kind": "value",
+      "value": [31, 3840, 28672, 256, 0, 4096, 8192, 12288, 16384, 4096, 8192]
+    },
+    {
+      "key": "debug",
+      "kind": "value",
+      "value": ["CGBitmapInfo(alpha: .init(rawValue: 31), component: .integer, byteOrder: .orderDefault, pixelFormat: .packed)", "CGBitmapInfo(alpha: .none, component: .init(rawValue: 3840), byteOrder: .orderDefault, pixelFormat: .packed)", "CGBitmapInfo(alpha: .none, component: .integer, byteOrder: .init(rawValue: 28672), pixelFormat: .packed)", "CGBitmapInfo(alpha: .none, component: .float, byteOrder: .orderDefault, pixelFormat: .packed)", "CGBitmapInfo(alpha: .none, component: .integer, byteOrder: .orderDefault, pixelFormat: .packed)", "CGBitmapInfo(alpha: .none, component: .integer, byteOrder: .order16Little, pixelFormat: .packed)", "CGBitmapInfo(alpha: .none, component: .integer, byteOrder: .order32Little, pixelFormat: .packed)", "CGBitmapInfo(alpha: .none, component: .integer, byteOrder: .order16Big, pixelFormat: .packed)", "CGBitmapInfo(alpha: .none, component: .integer, byteOrder: .order32Big, pixelFormat: .packed)", "CGBitmapInfo(alpha: .none, component: .integer, byteOrder: .order16Little, pixelFormat: .packed)", "CGBitmapInfo(alpha: .none, component: .integer, byteOrder: .order32Little, pixelFormat: .packed)"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7d7e24b1eba376a43772c61024b43c13fdb9e55cbf2c4869321915186d15baa5"
+}

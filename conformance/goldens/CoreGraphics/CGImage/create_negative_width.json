@@ -1,0 +1,13 @@
+{
+  "probe": "CoreGraphics/CGImage/create_negative_width",
+  "records": [
+    {
+      "key": "exists",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "15634d4aa02b8c4c9daf8a686d5e941397fb958b65479f9937f01419e942a0e0"
+}

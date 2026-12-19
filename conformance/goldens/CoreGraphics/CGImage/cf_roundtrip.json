@@ -1,0 +1,28 @@
+{
+  "probe": "CoreGraphics/CGImage/cf_roundtrip",
+  "records": [
+    {
+      "key": "bytes",
+      "kind": "value",
+      "value": [2, 7, 19]
+    },
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "hashEqual",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "url",
+      "kind": "value",
+      "value": "https://example.invalid/a"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5671a94f8fb12cdd4ffb478b689a192e6a9ae1af47f2953d3920199040c80c02"
+}

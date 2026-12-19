@@ -1,0 +1,83 @@
+{
+  "probe": "CoreGraphics/CGImage/tulip_morning_dew",
+  "records": [
+    {
+      "key": "exists",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "size",
+      "kind": "value",
+      "value": [2, 2]
+    },
+    {
+      "key": "layout",
+      "kind": "value",
+      "value": [8, 32, 24]
+    },
+    {
+      "key": "alpha",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "bitmap",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "byteOrder",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "pixelFormat",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "spaceModel",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "spaceName",
+      "kind": "value",
+      "value": "kCGColorSpaceDeviceRGB"
+    },
+    {
+      "key": "mask",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "interpolate",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "intent",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "type",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 32
+    },
+    {
+      "key": "bytes",
+      "kind": "value",
+      "value": [29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59, 60]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b7fe1d2599d664770c906ab7b572dc1a0a58662452abd322cdad9b55e5e7d137"
+}

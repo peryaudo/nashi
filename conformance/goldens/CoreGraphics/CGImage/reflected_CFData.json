@@ -1,0 +1,13 @@
+{
+  "probe": "CoreGraphics/CGImage/reflected_CFData",
+  "records": [
+    {
+      "key": "name",
+      "kind": "value",
+      "value": "__C.CFDataRef"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c7d9da263c0872f4a417f985d7cd86b63ec9e64bb0dbb45236e9df7ac3592d35"
+}

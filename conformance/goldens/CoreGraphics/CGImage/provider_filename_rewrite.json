@@ -1,0 +1,23 @@
+{
+  "probe": "CoreGraphics/CGImage/provider_filename_rewrite",
+  "records": [
+    {
+      "key": "exists",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "infoNil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "bytes",
+      "kind": "value",
+      "value": [5, 13, 27]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8add053dda244704a88c1a6206b6a52ecef3a065f037f142e8a44bb0f3b8fdc0"
+}

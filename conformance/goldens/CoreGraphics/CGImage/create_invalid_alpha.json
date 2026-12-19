@@ -1,0 +1,13 @@
+{
+  "probe": "CoreGraphics/CGImage/create_invalid_alpha",
+  "records": [
+    {
+      "key": "exists",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4041bcb1e8dea42398089a333097cbef0a768e4ad2ec57fc11901fd823b89269"
+}

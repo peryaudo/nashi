@@ -1,0 +1,13 @@
+{
+  "probe": "CoreGraphics/CGImage/woven_thread_pattern",
+  "records": [
+    {
+      "key": "exists",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d435d36d566fff8041d25e3f30942c459ed7e0cafab6bef53ade21d49a5fa6c7"
+}

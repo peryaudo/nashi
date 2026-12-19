@@ -1,0 +1,13 @@
+{
+  "probe": "CoreGraphics/CGImage/crop_zero",
+  "records": [
+    {
+      "key": "exists",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b6427bdb02ddcdf10177d647a32f1250ef36ac7f5b8eb594228a21b8ac41d5a9"
+}
