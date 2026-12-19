@@ -254,8 +254,139 @@ assignment. Compile probes cover the entries indexed to this area. The host's ap
 and its launch options are not sampled in the running probe process.
 
 The holdout samples the public behaviors of window construction, hidden root installation, root
-replacement, showing and hierarchy, view resizing, first access, resetting and assigning the
+replacement, showing and hierarchy, first appearance callbacks, view resizing, first access, resetting and assigning the
 controller view, and string keys, with other inputs.
 
 Q4, Q5 (delegate creation and callback identity), Q8 and Q9 require a standalone launch. The
 app-tree experiment is pending and its results must be recorded separately from the probe goldens.
+
+A one-file source for the app-tree experiment follows. Each marker's x coordinate is its event
+number, its y coordinate is its position in the log, its width is one plus the application state
+raw value, and its height is one plus the event-specific flags. A bounded log keeps the experiment
+small even if UIKit performs repeated layout passes. The markers are plain views.
+
+```swift
+// SPDX-License-Identifier: Apache-2.0
+import UIKit
+
+@MainActor
+final class LaunchLog {
+    static let shared = LaunchLog()
+    private var frames: [CGRect] = []
+    weak var container: UIView?
+
+    func append(_ event: Int, flags: Int = 0) {
+        guard frames.count < 32 else { return }
+        let frame = CGRect(x: CGFloat(event), y: CGFloat(frames.count * 2),
+                           width: CGFloat(UIApplication.shared.applicationState.rawValue + 1),
+                           height: CGFloat(flags + 1))
+        frames.append(frame)
+        container?.addSubview(UIView(frame: frame))
+    }
+
+    func install(in container: UIView) {
+        self.container = container
+        for frame in frames {
+            container.addSubview(UIView(frame: frame))
+        }
+    }
+}
+
+final class LaunchController: UIViewController {
+    override func loadView() {
+        LaunchLog.shared.append(4)
+        view = UIView(frame: .zero)
+        let markers = UIView(frame: CGRect(x: 10, y: 20, width: 100, height: 100))
+        view.addSubview(markers)
+        LaunchLog.shared.install(in: markers)
+    }
+
+    override func viewDidLoad() {
+        super.viewDidLoad()
+        LaunchLog.shared.append(5)
+    }
+
+    override func viewWillAppear(_ animated: Bool) {
+        super.viewWillAppear(animated)
+        LaunchLog.shared.append(6, flags: animated ? 1 : 0)
+    }
+
+    override func viewIsAppearing(_ animated: Bool) {
+        super.viewIsAppearing(animated)
+        LaunchLog.shared.append(7, flags: animated ? 1 : 0)
+    }
+
+    override func viewWillLayoutSubviews() {
+        super.viewWillLayoutSubviews()
+        LaunchLog.shared.append(8)
+    }
+
+    override func viewDidLayoutSubviews() {
+        super.viewDidLayoutSubviews()
+        LaunchLog.shared.append(9)
+    }
+
+    override func viewDidAppear(_ animated: Bool) {
+        super.viewDidAppear(animated)
+        LaunchLog.shared.append(10, flags: animated ? 1 : 0)
+    }
+}
+
+@main
+final class LaunchDelegate: UIResponder, UIApplicationDelegate {
+    var window: UIWindow?
+
+    override init() {
+        super.init()
+        LaunchLog.shared.append(1, flags: UIApplication.shared.delegate == nil ? 0 : 1)
+        NotificationCenter.default.addObserver(
+            self, selector: #selector(finished(_:)),
+            name: UIApplication.didFinishLaunchingNotification, object: nil)
+        NotificationCenter.default.addObserver(
+            self, selector: #selector(active(_:)),
+            name: UIApplication.didBecomeActiveNotification, object: nil)
+    }
+
+    private func flags(_ app: UIApplication, _ options: [UIApplication.LaunchOptionsKey: Any]?) -> Int {
+        let optionStatus = options == nil ? 0 : (options!.isEmpty ? 1 : 2)
+        return optionStatus + (app === UIApplication.shared ? 4 : 0)
+    }
+
+    func application(_ app: UIApplication, willFinishLaunchingWithOptions options: [UIApplication.LaunchOptionsKey: Any]?) -> Bool {
+        LaunchLog.shared.append(2, flags: flags(app, options))
+        return true
+    }
+
+    func application(_ app: UIApplication, didFinishLaunchingWithOptions options: [UIApplication.LaunchOptionsKey: Any]?) -> Bool {
+        LaunchLog.shared.append(3, flags: flags(app, options))
+        let controller = LaunchController()
+        let window = UIWindow(frame: UIScreen.main.bounds)
+        self.window = window
+        window.rootViewController = controller
+        window.makeKeyAndVisible()
+        let flags = (window.isHidden ? 1 : 0) + (window.isKeyWindow ? 2 : 0)
+            + (controller.isViewLoaded ? 4 : 0)
+            + (controller.viewIfLoaded?.window === window ? 8 : 0)
+        LaunchLog.shared.append(11, flags: flags)
+        return true
+    }
+
+    @objc private func finished(_ note: Notification) {
+        let flags = (note.userInfo == nil ? 0 : 1)
+            + ((note.object as? UIApplication) === UIApplication.shared ? 2 : 0)
+        LaunchLog.shared.append(12, flags: flags)
+    }
+
+    func applicationDidBecomeActive(_ application: UIApplication) {
+        LaunchLog.shared.append(13, flags: application === UIApplication.shared ? 1 : 0)
+    }
+
+    @objc private func active(_ note: Notification) {
+        LaunchLog.shared.append(14)
+    }
+}
+```
+
+Since the app-tree capture starts once the first key window exists, any events absent at capture
+remain open. A direct-entry version uses the same delegate without the attribute and passes
+`NSStringFromClass(LaunchDelegate.self)` to `UIApplicationMain`.
