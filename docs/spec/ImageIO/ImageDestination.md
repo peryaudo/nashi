@@ -225,17 +225,28 @@ the complete dictionaries, layouts and samples.
 
 - U20. Every `{png,jpeg}_{property,option}_orientation_0` through
   `_9` and the corresponding `_dpi` records omit orientation; the
-  conflict records do likewise. With DPI the TIFF dictionary contains
-  resolution only. The `*_tiff_orientation_without_dpi` records instead
-  return orientation 6 both at top level and in TIFF, even without DPI.
-  The stored size and quadrant order are unchanged by the tested top-level
-  orientation options. This qualifies the documented orientation option.
+  conflict records do likewise. Their untyped literals combine orientation
+  and quality 1.0, allowing Swift to infer floating-point values. With DPI
+  the TIFF dictionary contains resolution only. The
+  `*_tiff_orientation_without_dpi` records return orientation 6 both at top
+  level and in TIFF, even without DPI. The input read-back of
+  `png_to_png_resolution_remove` also records both orientation tags for a
+  top-level integer orientation, with resolution and PNG text metadata.
+  These observations leave the behavior of integer orientation options open.
+  The follow-up matrix explicitly uses `[String: Any]` with `Int` for each
+  orientation value 0 through 9, both keys and their conflict. Additional
+  cases vary the presence of DPI and PNG text metadata or use an explicit
+  `Double` orientation while retaining the same other values.
 - U21. Both `*_dpi_72_72`, `_144_144`, `_300_150` preserve both DPI
   values and write TIFF ResolutionUnit 2. `*_dpi_144_None` omits DPI
   and TIFF. The PNG 300/150 record gives 11811/5906 pixels per meter.
 - U22. `png_text_ascii` and `png_text_unicode` retain Author, Copyright,
   Description, Software and Title (Example or Café 東京), and TIFF
-  Copyright. Comment, creation time and modification time are absent. `png_physical` gives Gamma 0.5, chromaticities as in the
+  Copyright. Comment, creation time and modification time are absent from
+  the PNG dictionary. The equal input strings leave the origins of derived
+  Exif, IPTC and TIFF text values uncertain. `png_text_distinct_values` asks
+  each text property with different content, including distinct creation and
+  modification times. `png_physical` gives Gamma 0.5, chromaticities as in the
   default, InterlaceType 1 (also header byte 1), Calibrated RGB Colorspace,
   no sRGBIntent and no pixels-per-meter keys. Provider colors remain
   the originals but drawn colors change (first pixel 215,37,78,255).
@@ -264,7 +275,13 @@ the complete dictionaries, layouts and samples.
   `jpeg_set_quality_conflict_{before,after}` records agree: destination-only
   quality 0.5 matches the default encoding, while conflicting image quality
   1.0 matches the image-only quality 1.0 encoding. The tested destination
-  properties do not propagate these options, qualifying [set].
+  properties do not propagate these options in those observations. The
+  `png_set_twice_animation_*` records show the loop count of the second
+  PNG dictionary (or zero when it has only a delay). This establishes behavior
+  within that top-level key. To distinguish whole-dictionary replacement from
+  top-level merging, the new animation probes set loop count 3, then nil,
+  an empty dictionary or a dictionary with only DPI keys. The before/after
+  variants set the same loop count on either side of adding three images.
 
 ### Options
 
