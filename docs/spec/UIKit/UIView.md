@@ -684,3 +684,12 @@ arrays, retaining the same coordinates and comparison kind.
   values of `layoutFittingCompressedSize`, `layoutFittingExpandedSize`,
   `noIntrinsicMetric`, `requiresConstraintBasedLayout`, `areAnimationsEnabled`,
   and `inheritedAnimationDuration` in a detached default view's context.
+- The callback observers record the old and new hierarchy. They do not mutate
+  it during a callback. Record callback ordering and both parents' view and
+  layer lists when a guarded `willMove(toSuperview:)` override reparents the
+  receiver to a third view, and when `didAddSubview(_:)` removes or reorders
+  the newly added view.
+- The later compile probes for the view's own `anchorPoint` and `transform3D`
+  record only their declarations. Assign a noncentral anchor and a non-affine
+  transform through the view, then through the layer, recording both getters,
+  frame, bounds and center after each assignment.

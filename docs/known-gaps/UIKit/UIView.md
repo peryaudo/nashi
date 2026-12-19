@@ -83,11 +83,12 @@ declaration only.
 ## Target structural snapshots
 
 The hierarchy, layout pass and layer-backed model are present on the target.
-The first full `make conform FILTER=UIKit/UIView` implementation run reported
-353/566 PASS (165 FAIL, 48 TRAP). None of `snapshot_clips`, `snapshot_order`,
+`make conform FILTER=UIKit/UIView` reported **405/566 PASS (113 FAIL, 48 TRAP)**.
+The seven structural snapshots `snapshot_clips`, `snapshot_order`,
 `snapshot_transform`, `snapshot_subclass`, `snapshot_visibility`, `snapshot_nested`
-or `snapshot_tint` appeared among its failures or traps. Subsequent focused
-runs of `init_subclass` and `callbacks_parent_release` each reported 1/1 PASS.
+and `snapshot_tint` passed. Focused runs of `init_subclass` and
+`callbacks_parent_release` each reported 1/1 PASS. All remaining failures and
+traps are listed below.
 
 ## Target dependencies
 
@@ -162,14 +163,14 @@ UIKit and QuartzCore declarations. The probes are retained in the area.
   `compile_UIView_conforms_UITraitChangeObservable`, `compile_UIView_conforms_UITraitEnvironment`,
   `compile_UIView_conforms_UIUserActivityRestoring`.
 
-The initial area judge also reported `class_names` as a reflection difference.
+The area judge also reported `class_names` as a reflection difference.
 Swift reflects `UIKit.UIView`, `UIKit.UIWindow` and `UIKit.UIResponder` on the
 target; the golden records `UIView`, `UIWindow` and `UIResponder`. The Objective-C
 class names and the superclass check agree.
 
 ## Compile probes that evaluate values outside the model memo
 
-The initial full area judge reported the following 48 traps. The declarations
+The area judge reported the following 48 traps. The declarations
 are present, but the compile probes evaluate these properties. Their goldens
 record only successful compilation. The actual raw values or property values
 are needed to implement the getters under the requirements of the memo.
@@ -198,3 +199,7 @@ are needed to implement the getters under the requirements of the memo.
 - `compile_UIView_areAnimationsEnabled`, `compile_UIView_inheritedAnimationDuration`,
   `compile_UIView_layoutFittingCompressedSize`, `compile_UIView_layoutFittingExpandedSize`,
   `compile_UIView_noIntrinsicMetric`, `compile_UIView_requiresConstraintBasedLayout`.
+
+The affected QuartzCore area was also judged after the hierarchy change.
+`make conform FILTER=QuartzCore/CALayer` reported 364/393 PASS (29 FAIL), with
+exactly the previously documented failures in [CALayer](../QuartzCore/CALayer.md).
