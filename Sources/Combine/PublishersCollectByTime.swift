@@ -46,7 +46,6 @@ private final class TimeCollectSubscriber<Element, Downstream: Subscriber, Conte
         var timer: (any Cancellable)?
         var demand = Subscribers.Demand.none
         var buffer: [Element] = []
-        var cancelled = false
     }
 
     private let downstream: Downstream
@@ -103,6 +102,9 @@ private final class TimeCollectSubscriber<Element, Downstream: Subscriber, Conte
         let upstream = state.lock.withLock { () -> (any Subscription)? in
             guard case .subscribed(let subscription) = state.status else { return nil }
             precondition(demand > 0, "CollectByTime requires positive demand")
+            if let count, demand != .unlimited {
+                precondition(count >= 0, "CollectByTime requires a nonnegative count for finite demand")
+            }
             state.demand += demand
             return subscription
         }
@@ -121,7 +123,7 @@ private final class TimeCollectSubscriber<Element, Downstream: Subscriber, Conte
             return (.none, takeGroup())
         }
         if let group = result.1 {
-            scheduler.schedule(options: options) { [self] in deliver(group) }
+            scheduler.schedule(options: options) { [self] in deliverFullGroup(group) }
         }
         return result.0
     }
@@ -139,15 +141,23 @@ private final class TimeCollectSubscriber<Element, Downstream: Subscriber, Conte
             guard case .subscribed = state.status, state.demand > 0, !state.buffer.isEmpty else { return nil }
             return takeGroup()
         }
-        if let group { deliver(group) }
-    }
-
-    private func deliver(_ group: [Element]) {
-        guard state.lock.withLock({ !state.cancelled }) else { return }
+        guard let group else { return }
         let more = downstream.receive(group)
         state.lock.withLock {
             if case .subscribed = state.status { state.demand += more }
         }
+    }
+
+    private func deliverFullGroup(_ group: [Element]) {
+        // Scheduled full groups survive termination. Returned demand replenishes upstream
+        // element requests, without increasing the available group demand.
+        let more = downstream.receive(group)
+        guard more > 0, let count else { return }
+        let upstream = state.lock.withLock { () -> (any Subscription)? in
+            guard case .subscribed(let subscription) = state.status else { return nil }
+            return subscription
+        }
+        upstream?.request(more * count)
     }
 
     func receive(completion: Subscribers.Completion<Failure>) {
@@ -163,7 +173,7 @@ private final class TimeCollectSubscriber<Element, Downstream: Subscriber, Conte
         guard let (timer, group) = end else { return }
         timer?.cancel()
         if case .finished = completion, !group.isEmpty {
-            scheduler.schedule(options: options) { [self] in deliver(group) }
+            scheduler.schedule(options: options) { [downstream] in _ = downstream.receive(group) }
         }
         scheduler.schedule(options: options) { [downstream] in downstream.receive(completion: completion) }
     }
@@ -172,7 +182,6 @@ private final class TimeCollectSubscriber<Element, Downstream: Subscriber, Conte
         let end = state.lock.withLock { () -> (any Subscription, (any Cancellable)?)? in
             guard case .subscribed(let subscription) = state.status else { return nil }
             state.status = .terminal
-            state.cancelled = true
             state.buffer = []
             let timer = state.timer
             state.timer = nil

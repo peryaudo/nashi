@@ -296,7 +296,9 @@ The following names refer to the public goldens in this area.
   `exhausted_demand_count`, `excess_elements`, `returned_demand_time`, `returned_demand_count`,
   and `returned_demand_full` show that a buffer persists across ticks without demand, and that
   returned demand from timed groups increases group demand without another upstream request.
-  Count groups reserve demand when scheduled. These time-only requests refine the documented count-times-demand rule.
+  Count groups reserve demand when scheduled. Positive demand returned by a full group
+  requests more upstream elements but leaves group demand unchanged (`returned_demand_delivered_full`).
+  These time-only requests refine the documented count-times-demand rule.
 - E1–E8: `finish_buffered_time`, `finish_buffered_count`, `finish_empty_time`, `finish_empty_count`,
   `finish_after_group_time`, `finish_after_group_count`, `finish_without_demand_time`,
   `finish_without_demand_count`, `failure_buffered_time`, `failure_buffered_count`,
@@ -304,12 +306,15 @@ The following names refer to the public goldens in this area.
   `timer_after_failure_count`, `element_after_finish_time`, `element_after_finish_count`,
   `second_completion_time`, `second_completion_count`, and the synchronous Just, Empty and
   Sequence probes show that completion cancels the timer and schedules a nonempty final group
-  even without demand, then schedules completion separately. Failure schedules only the error.
+  even without demand, then schedules completion separately. Failure discards the remaining
+  buffer and schedules the error. An already scheduled count group survives failure
+  (`failure_pending_full_group`), refining the documented failure behavior.
   No upstream cancel is logged on completion; subsequent elements, completions, and old timer
   actions have no effect.
 - X1–X7: the buffered, twice, inside timed/full/final group, and after-finish cancellation probes,
   the timer-after-cancel, element/finish/failure-after-cancel and request-after-cancel probes
-  show cancellation cancels upstream then timer once; subsequent events are ignored. Cancellation
+  show cancellation cancels upstream then timer once; subsequent upstream events and timer actions
+  are ignored. Already scheduled count groups still arrive (`cancel_pending_full_group`). Cancellation
   after upstream completion has no effect on already scheduled final delivery.
 - I1–I6: the two-subscription and shared-strategy probes show independent timers and buffers.
   `duplicate_subscription_time` and `duplicate_subscription_count` show the duplicate subscription
