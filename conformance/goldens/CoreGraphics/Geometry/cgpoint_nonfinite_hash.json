@@ -1,0 +1,33 @@
+{
+  "probe": "CoreGraphics/Geometry/cgpoint_nonfinite_hash",
+  "records": [
+    {
+      "key": "componentHash_0",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "componentHash_1",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "componentHash_2",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "componentHash_3",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "componentHash_4",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "dccb704073f5bc11097f280ac545b147e4e61efedff9bbf16b4d312ce6804c00"
+}

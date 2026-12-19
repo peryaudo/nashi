@@ -1,0 +1,33 @@
+{
+  "probe": "CoreGraphics/Geometry/cgsize_nonfinite_hash",
+  "records": [
+    {
+      "key": "componentHash_0",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "componentHash_1",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "componentHash_2",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "componentHash_3",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "componentHash_4",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "80df3ae14fa54fdd5ae961ff9f6bba8bbbc2f467edf0b2ca2f60c79f443312ea"
+}

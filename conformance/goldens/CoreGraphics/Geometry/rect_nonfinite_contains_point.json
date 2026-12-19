@@ -1,0 +1,48 @@
+{
+  "probe": "CoreGraphics/Geometry/rect_nonfinite_contains_point",
+  "records": [
+    {
+      "key": "answers_0",
+      "kind": "value",
+      "value": [false, false, false, false, false, false, false, false]
+    },
+    {
+      "key": "answers_1",
+      "kind": "value",
+      "value": [false, false, false, false, false, false, false, false]
+    },
+    {
+      "key": "answers_2",
+      "kind": "value",
+      "value": [false, false, false, false, false, false, false, false]
+    },
+    {
+      "key": "answers_3",
+      "kind": "value",
+      "value": [false, false, false, false, false, false, false, false]
+    },
+    {
+      "key": "answers_4",
+      "kind": "value",
+      "value": [true, false, false, false, false, false, false, false]
+    },
+    {
+      "key": "answers_5",
+      "kind": "value",
+      "value": [false, false, false, false, false, false, false, false]
+    },
+    {
+      "key": "answers_6",
+      "kind": "value",
+      "value": [true, false, false, false, false, false, false, false]
+    },
+    {
+      "key": "answers_7",
+      "kind": "value",
+      "value": [false, false, false, false, false, false, false, false]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ab936e0e3bfcecd76ceda3f81baa3e4bed40f15102e52615116dfc0941d33ac1"
+}

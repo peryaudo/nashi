@@ -1,0 +1,128 @@
+{
+  "probe": "CoreGraphics/Geometry/cgpoint_nonfinite_equality",
+  "records": [
+    {
+      "key": "equal_0",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "equalTo_0",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "reverseEqualTo_0",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "equal_1",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "equalTo_1",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "reverseEqualTo_1",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "equal_2",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "equalTo_2",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "reverseEqualTo_2",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "equal_3",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "equalTo_3",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "reverseEqualTo_3",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "equal_4",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "equalTo_4",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "reverseEqualTo_4",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "equal_5",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "equalTo_5",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "reverseEqualTo_5",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "equal_6",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "equalTo_6",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "reverseEqualTo_6",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "equal_7",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "equalTo_7",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "reverseEqualTo_7",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "66f9111580430eb4a845048be409c3b4a9e8a92cd7e65ec4cd1aee1273617f56"
+}

@@ -1,0 +1,48 @@
+{
+  "probe": "CoreGraphics/Geometry/rect_nonfinite_classification",
+  "records": [
+    {
+      "key": "classification_0",
+      "kind": "value",
+      "value": [false, false, false]
+    },
+    {
+      "key": "classification_1",
+      "kind": "value",
+      "value": [false, false, false]
+    },
+    {
+      "key": "classification_2",
+      "kind": "value",
+      "value": [false, false, false]
+    },
+    {
+      "key": "classification_3",
+      "kind": "value",
+      "value": [false, false, false]
+    },
+    {
+      "key": "classification_4",
+      "kind": "value",
+      "value": [false, false, false]
+    },
+    {
+      "key": "classification_5",
+      "kind": "value",
+      "value": [false, false, false]
+    },
+    {
+      "key": "classification_6",
+      "kind": "value",
+      "value": [false, false, false]
+    },
+    {
+      "key": "classification_7",
+      "kind": "value",
+      "value": [false, false, false]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3f49095d9fb46e4ae68359c8f78aea692d1039730f40c7760b3a26d13713677e"
+}

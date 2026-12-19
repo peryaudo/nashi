@@ -1,0 +1,248 @@
+{
+  "probe": "CoreGraphics/Geometry/rect_divide_infinite_distances",
+  "records": [
+    {
+      "key": "slice_0_0_0",
+      "kind": "value",
+      "value": ["4000000000000000", "4008000000000000", "0", "4018000000000000"]
+    },
+    {
+      "key": "remainder_0_0_0",
+      "kind": "value",
+      "value": ["4000000000000000", "4008000000000000", "4020000000000000", "4018000000000000"]
+    },
+    {
+      "key": "slice_0_0_1",
+      "kind": "value",
+      "value": ["4000000000000000", "4008000000000000", "4020000000000000", "4018000000000000"]
+    },
+    {
+      "key": "remainder_0_0_1",
+      "kind": "value",
+      "value": ["4024000000000000", "4008000000000000", "0", "4018000000000000"]
+    },
+    {
+      "key": "slice_0_1_0",
+      "kind": "value",
+      "value": ["4000000000000000", "4008000000000000", "4020000000000000", "0"]
+    },
+    {
+      "key": "remainder_0_1_0",
+      "kind": "value",
+      "value": ["4000000000000000", "4008000000000000", "4020000000000000", "4018000000000000"]
+    },
+    {
+      "key": "slice_0_1_1",
+      "kind": "value",
+      "value": ["4000000000000000", "4008000000000000", "4020000000000000", "4018000000000000"]
+    },
+    {
+      "key": "remainder_0_1_1",
+      "kind": "value",
+      "value": ["4000000000000000", "4022000000000000", "4020000000000000", "0"]
+    },
+    {
+      "key": "slice_0_2_0",
+      "kind": "value",
+      "value": ["4024000000000000", "4008000000000000", "0", "4018000000000000"]
+    },
+    {
+      "key": "remainder_0_2_0",
+      "kind": "value",
+      "value": ["4000000000000000", "4008000000000000", "4020000000000000", "4018000000000000"]
+    },
+    {
+      "key": "slice_0_2_1",
+      "kind": "value",
+      "value": ["4000000000000000", "4008000000000000", "4020000000000000", "4018000000000000"]
+    },
+    {
+      "key": "remainder_0_2_1",
+      "kind": "value",
+      "value": ["4000000000000000", "4008000000000000", "0", "4018000000000000"]
+    },
+    {
+      "key": "slice_0_3_0",
+      "kind": "value",
+      "value": ["4000000000000000", "4022000000000000", "4020000000000000", "0"]
+    },
+    {
+      "key": "remainder_0_3_0",
+      "kind": "value",
+      "value": ["4000000000000000", "4008000000000000", "4020000000000000", "4018000000000000"]
+    },
+    {
+      "key": "slice_0_3_1",
+      "kind": "value",
+      "value": ["4000000000000000", "4008000000000000", "4020000000000000", "4018000000000000"]
+    },
+    {
+      "key": "remainder_0_3_1",
+      "kind": "value",
+      "value": ["4000000000000000", "4008000000000000", "4020000000000000", "0"]
+    },
+    {
+      "key": "slice_1_0_0",
+      "kind": "value",
+      "value": ["ffdfffffffffffff", "ffdfffffffffffff", "0", "7fefffffffffffff"]
+    },
+    {
+      "key": "remainder_1_0_0",
+      "kind": "value",
+      "value": ["ffdfffffffffffff", "ffdfffffffffffff", "7fefffffffffffff", "7fefffffffffffff"]
+    },
+    {
+      "key": "slice_1_0_1",
+      "kind": "value",
+      "value": ["ffdfffffffffffff", "ffdfffffffffffff", "7fefffffffffffff", "7fefffffffffffff"]
+    },
+    {
+      "key": "remainder_1_0_1",
+      "kind": "value",
+      "value": ["7fdfffffffffffff", "ffdfffffffffffff", "0", "7fefffffffffffff"]
+    },
+    {
+      "key": "slice_1_1_0",
+      "kind": "value",
+      "value": ["ffdfffffffffffff", "ffdfffffffffffff", "7fefffffffffffff", "0"]
+    },
+    {
+      "key": "remainder_1_1_0",
+      "kind": "value",
+      "value": ["ffdfffffffffffff", "ffdfffffffffffff", "7fefffffffffffff", "7fefffffffffffff"]
+    },
+    {
+      "key": "slice_1_1_1",
+      "kind": "value",
+      "value": ["ffdfffffffffffff", "ffdfffffffffffff", "7fefffffffffffff", "7fefffffffffffff"]
+    },
+    {
+      "key": "remainder_1_1_1",
+      "kind": "value",
+      "value": ["ffdfffffffffffff", "7fdfffffffffffff", "7fefffffffffffff", "0"]
+    },
+    {
+      "key": "slice_1_2_0",
+      "kind": "value",
+      "value": ["7fdfffffffffffff", "ffdfffffffffffff", "0", "7fefffffffffffff"]
+    },
+    {
+      "key": "remainder_1_2_0",
+      "kind": "value",
+      "value": ["ffdfffffffffffff", "ffdfffffffffffff", "7fefffffffffffff", "7fefffffffffffff"]
+    },
+    {
+      "key": "slice_1_2_1",
+      "kind": "value",
+      "value": ["ffdfffffffffffff", "ffdfffffffffffff", "7fefffffffffffff", "7fefffffffffffff"]
+    },
+    {
+      "key": "remainder_1_2_1",
+      "kind": "value",
+      "value": ["ffdfffffffffffff", "ffdfffffffffffff", "0", "7fefffffffffffff"]
+    },
+    {
+      "key": "slice_1_3_0",
+      "kind": "value",
+      "value": ["ffdfffffffffffff", "7fdfffffffffffff", "7fefffffffffffff", "0"]
+    },
+    {
+      "key": "remainder_1_3_0",
+      "kind": "value",
+      "value": ["ffdfffffffffffff", "ffdfffffffffffff", "7fefffffffffffff", "7fefffffffffffff"]
+    },
+    {
+      "key": "slice_1_3_1",
+      "kind": "value",
+      "value": ["ffdfffffffffffff", "ffdfffffffffffff", "7fefffffffffffff", "7fefffffffffffff"]
+    },
+    {
+      "key": "remainder_1_3_1",
+      "kind": "value",
+      "value": ["ffdfffffffffffff", "ffdfffffffffffff", "7fefffffffffffff", "0"]
+    },
+    {
+      "key": "slice_2_0_0",
+      "kind": "value",
+      "value": ["4000000000000000", "4008000000000000", "0", "4018000000000000"]
+    },
+    {
+      "key": "remainder_2_0_0",
+      "kind": "value",
+      "value": ["4000000000000000", "4008000000000000", "7ff8000000000000", "4018000000000000"]
+    },
+    {
+      "key": "slice_2_0_1",
+      "kind": "value",
+      "value": ["4000000000000000", "4008000000000000", "7ff0000000000000", "4018000000000000"]
+    },
+    {
+      "key": "remainder_2_0_1",
+      "kind": "value",
+      "value": ["7ff0000000000000", "4008000000000000", "7ff8000000000000", "4018000000000000"]
+    },
+    {
+      "key": "slice_2_1_0",
+      "kind": "value",
+      "value": ["4000000000000000", "4008000000000000", "7ff8000000000000", "0"]
+    },
+    {
+      "key": "remainder_2_1_0",
+      "kind": "value",
+      "value": ["4000000000000000", "4008000000000000", "7ff8000000000000", "4018000000000000"]
+    },
+    {
+      "key": "slice_2_1_1",
+      "kind": "value",
+      "value": ["4000000000000000", "4008000000000000", "7ff8000000000000", "4018000000000000"]
+    },
+    {
+      "key": "remainder_2_1_1",
+      "kind": "value",
+      "value": ["4000000000000000", "4022000000000000", "7ff8000000000000", "0"]
+    },
+    {
+      "key": "slice_2_2_0",
+      "kind": "value",
+      "value": ["7ff8000000000000", "4008000000000000", "0", "4018000000000000"]
+    },
+    {
+      "key": "remainder_2_2_0",
+      "kind": "value",
+      "value": ["4000000000000000", "4008000000000000", "7ff8000000000000", "4018000000000000"]
+    },
+    {
+      "key": "slice_2_2_1",
+      "kind": "value",
+      "value": ["7ff8000000000000", "4008000000000000", "7ff0000000000000", "4018000000000000"]
+    },
+    {
+      "key": "remainder_2_2_1",
+      "kind": "value",
+      "value": ["4000000000000000", "4008000000000000", "7ff8000000000000", "4018000000000000"]
+    },
+    {
+      "key": "slice_2_3_0",
+      "kind": "value",
+      "value": ["4000000000000000", "4022000000000000", "7ff8000000000000", "0"]
+    },
+    {
+      "key": "remainder_2_3_0",
+      "kind": "value",
+      "value": ["4000000000000000", "4008000000000000", "7ff8000000000000", "4018000000000000"]
+    },
+    {
+      "key": "slice_2_3_1",
+      "kind": "value",
+      "value": ["4000000000000000", "4008000000000000", "7ff8000000000000", "4018000000000000"]
+    },
+    {
+      "key": "remainder_2_3_1",
+      "kind": "value",
+      "value": ["4000000000000000", "4008000000000000", "7ff8000000000000", "0"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1560833849cde23352d7a262c97902ee7bb1c26225496e395484f39abfda8fa3"
+}

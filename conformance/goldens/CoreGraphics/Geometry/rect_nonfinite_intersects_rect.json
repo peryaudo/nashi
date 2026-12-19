@@ -1,0 +1,128 @@
+{
+  "probe": "CoreGraphics/Geometry/rect_nonfinite_intersects_rect",
+  "records": [
+    {
+      "key": "left_0",
+      "kind": "value",
+      "value": [false, false, false, false]
+    },
+    {
+      "key": "right_0",
+      "kind": "value",
+      "value": [false, false, false, false]
+    },
+    {
+      "key": "self_0",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "left_1",
+      "kind": "value",
+      "value": [false, false, false, false]
+    },
+    {
+      "key": "right_1",
+      "kind": "value",
+      "value": [false, false, false, false]
+    },
+    {
+      "key": "self_1",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "left_2",
+      "kind": "value",
+      "value": [true, false, false, true]
+    },
+    {
+      "key": "right_2",
+      "kind": "value",
+      "value": [true, false, false, true]
+    },
+    {
+      "key": "self_2",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "left_3",
+      "kind": "value",
+      "value": [true, false, false, true]
+    },
+    {
+      "key": "right_3",
+      "kind": "value",
+      "value": [true, false, false, true]
+    },
+    {
+      "key": "self_3",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "left_4",
+      "kind": "value",
+      "value": [true, false, false, true]
+    },
+    {
+      "key": "right_4",
+      "kind": "value",
+      "value": [true, false, false, true]
+    },
+    {
+      "key": "self_4",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "left_5",
+      "kind": "value",
+      "value": [true, false, false, true]
+    },
+    {
+      "key": "right_5",
+      "kind": "value",
+      "value": [true, false, false, true]
+    },
+    {
+      "key": "self_5",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "left_6",
+      "kind": "value",
+      "value": [true, false, false, true]
+    },
+    {
+      "key": "right_6",
+      "kind": "value",
+      "value": [true, false, false, true]
+    },
+    {
+      "key": "self_6",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "left_7",
+      "kind": "value",
+      "value": [true, false, false, true]
+    },
+    {
+      "key": "right_7",
+      "kind": "value",
+      "value": [true, false, false, true]
+    },
+    {
+      "key": "self_7",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "82c50a46ac2950433f45f87ea616dd678c35e854ecb35ad8463f788238d605de"
+}
