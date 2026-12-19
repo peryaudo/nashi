@@ -323,3 +323,18 @@ Raster comparison aid (tools/raster-trial, ADR-0252):
   Zlib license (blend2d/LICENSE.md in the release archive).
   AsmJit 1.13.0, Copyright (c) 2008-2024 The AsmJit Authors,
   Zlib license (blend2d/3rdparty/asmjit/LICENSE.md in that archive).
+
+System image codecs for ImageIO (ADR-0256):
+  libjpeg-turbo 2.1.5 (libjpeg), copyright Thomas G. Lane, Guido
+  Vollbeding, D. R. Commander and contributors. IJG license, Zlib
+  license (SIMD), and BSD-3-Clause; see
+  /usr/share/doc/libjpeg-turbo8-dev/copyright and
+  https://github.com/libjpeg-turbo/libjpeg-turbo/blob/2.1.5/LICENSE.md.
+  This software is based in part on the work of the Independent JPEG Group.
+  libwebp and libwebpdemux 1.3.2, copyright Google Inc. and contributors,
+  BSD-3-Clause with the upstream royalty-free patent grant, see
+  /usr/share/doc/libwebp-dev/copyright and
+  https://chromium.googlesource.com/webm/libwebp/.
+  giflib 5.2.2 (libgif), copyright Eric S. Raymond, Gershon Elber and
+  contributors, MIT; openbsd-reallocarray.c copyright Otto Moerbeek,
+  ISC. See /usr/share/doc/libgif-dev/copyright.

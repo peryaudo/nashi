@@ -22,6 +22,11 @@ for tool in genrb pkgdata; do
   command -v "$tool" >/dev/null || miss "$tool (icu-devtools, for Foundation locale data)"
 done
 pkg-config --exists libpng zlib || miss "libpng and zlib (install libpng-dev and zlib1g-dev)"
+pkg-config --exists libjpeg libwebp libwebpdemux || miss "JPEG and WebP codecs (install libjpeg-dev and libwebp-dev)"
+# Some systems provide giflib's header and library without a pkg-config file.
+if ! pkg-config --exists libgif; then
+  printf '#include <gif_lib.h>\nint main(void) { int error; return DGifOpenFileName("", &error) != 0; }\n' | cc -x c - -o /dev/null -lgif || miss "giflib (install libgif-dev)"
+fi
 pkg-config --exists freetype2 pixman-1 || miss "FreeType and pixman (install libfreetype-dev and libpixman-1-dev)"
 command -v codex >/dev/null || miss "codex (harness/agent-run runs the implementer with it; `codex login` once)"
 if [ -f "$HOME/.nashi.env" ]; then

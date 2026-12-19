@@ -176,6 +176,12 @@ class FrameworkTestCase: XCTestCase {
 // MARK: - The build
 
 final class FrameworkBuildTests: FrameworkTestCase {
+    func testImageCodecsDecodeFixturesAndEncodeJPEG() throws {
+        let frameworks = try frameworks()
+        let executable = frameworks.built.appendingPathComponent("obj/image-codecs-test")
+        try expectChecks(4, of: executable)
+    }
+
     func testBuildHoldsTheModulesTheirLibrariesAndTheFlags() throws {
         let frameworks = try frameworks()
         let built = frameworks.built

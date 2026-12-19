@@ -839,6 +839,22 @@ def build(out, swiftc, timeout, third_party, official, foundation_sources, earli
                      for flag in pkg_config_flags("--cflags", package, timeout)]
     raster_libraries = [flag for package in raster_packages
                         for flag in pkg_config_flags("--libs", package, timeout)]
+    codec_packages = ["libjpeg", "libwebpdemux", "libwebp"]
+    # Some distributions ship gif_lib.h and libgif but no pkg-config file.
+    try:
+        gif = subprocess.run(["pkg-config", "--exists", "libgif"], timeout=timeout)
+    except (OSError, subprocess.TimeoutExpired) as error:
+        raise Failed("pkg-config --exists libgif: %s" % error)
+    if gif.returncode == 0:
+        codec_packages.append("libgif")
+    elif gif.returncode != 1:
+        raise Failed("pkg-config --exists libgif exited with status %d" % gif.returncode)
+    codec_cflags = [flag for package in codec_packages
+                    for flag in pkg_config_flags("--cflags", package, timeout)]
+    codec_libraries = [flag for package in codec_packages
+                       for flag in pkg_config_flags("--libs", package, timeout)]
+    if gif.returncode == 1:
+        codec_libraries.append("-lgif")
     empty(out)
     include, lib, objects = (os.path.join(out, name) for name in ("include", "lib", "obj"))
     os.makedirs(lib)
@@ -938,7 +954,17 @@ def build(out, swiftc, timeout, third_party, official, foundation_sources, earli
                                              "-package-name", "SwiftFoundation", *ffi_libraries]), threads, list(steps)))
     image_directory = os.path.join(SOURCES, "ImageIO")
     image_sources = [os.path.join(image_directory, name) for name in tree_files(image_directory, ".swift")]
-    steps.append(Step(lambda: swift_library("ImageIO", "ImageIO", image_sources, []), threads, steps[-1:]))
+    codec_flags = ["-I", os.path.join(image_directory, "Codecs")]
+    codec_flags += [argument for flag in codec_cflags for argument in ("-Xcc", flag)]
+    codec_flags += ["-Xlinker", "--no-as-needed", *codec_libraries, "-Xlinker", "--as-needed"]
+    steps.append(Step(lambda: swift_library("ImageIO", "ImageIO", image_sources, codec_flags), threads, steps[-1:]))
+    codec_test = os.path.join(HERE, "Tests", "Programs", "ImageCodecs", "main.c")
+    steps.append(Step(lambda: run([clang, "-target", triple, "-Wall", "-Werror",
+                                  "-I", os.path.join(image_directory, "Codecs"), *codec_cflags,
+                                  codec_test, *codec_libraries, "-Wl,--no-as-needed",
+                                  "-L", os.path.join(objects, "objc4", "lib"), "-lobjc",
+                                  "-Wl,-rpath,$ORIGIN/objc4/lib", "-o", os.path.join(objects, "image-codecs-test")],
+                                 timeout), 1))
     at_once(steps, threads)
 
     os.makedirs(os.path.join(out, "toolchain"))

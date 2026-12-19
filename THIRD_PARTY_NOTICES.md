@@ -49,6 +49,13 @@ inside it, where they show as a diff against the release placed there unmodified
 | libpsl | 0.21.5 | MIT | vendored | https://github.com/rockdaboot/libpsl/releases/tag/0.21.5 | The C public-suffix lookup for Foundation (ADR-0180); its compiled-in Public Suffix List is snapshot `2026-12-13_18-26-49_UTC` from https://publicsuffix.org/list/public_suffix_list.dat (MPL-2.0). Source pins and regeneration instructions are in `ThirdParty/libpsl/README.md` |
 | libpng | system (tested with 1.6.43) | libpng-2.0 | system | https://www.libpng.org/pub/png/libpng.html | PNG encoding and decoding for NashiHost, discovered through pkg-config (ADR-0251) |
 | zlib | system (tested with 1.3) | Zlib | system | https://zlib.net/ | Compression for libpng, discovered through pkg-config (ADR-0251) |
+| libjpeg | system (tested with libjpeg-turbo 2.1.5) | IJG | system | https://github.com/libjpeg-turbo/libjpeg-turbo; /usr/share/doc/libjpeg-turbo8-dev/copyright | ImageIO JPEG codec, IJG-derived code and header `jpeglib.h` (ADR-0256) |
+| libjpeg-turbo (SIMD) | system (2.1.5) | Zlib | system | Same as libjpeg | SIMD code in libjpeg (ADR-0256) |
+| libjpeg-turbo (BSD portions) | system (2.1.5) | BSD-3-Clause | system | Same as libjpeg | libjpeg-turbo BSD terms (ADR-0256); the NTP-licensed rdppm.c, wrgif.c, rdgif.c and rdcolmap.c are command-line utility sources absent from the library, and the Expat files are documentation and test data |
+| libwebp | system (tested with 1.3.2) | BSD-3-Clause | system | https://chromium.googlesource.com/webm/libwebp/; /usr/share/doc/libwebp-dev/copyright | ImageIO WebP decoding, header `webp/decode.h`, with upstream royalty-free patent grant (ADR-0256) |
+| libwebpdemux | system (tested with 1.3.2) | BSD-3-Clause | system | Same as libwebp | ImageIO WebP container demultiplexing, header `webp/demux.h` (ADR-0256) |
+| libgif | system (tested with giflib 5.2.2) | MIT | system | https://giflib.sourceforge.net/; /usr/share/doc/libgif-dev/copyright | ImageIO GIF decoding, header `gif_lib.h` (ADR-0256) |
+| giflib (openbsd-reallocarray.c) | system (5.2.2) | ISC | system | Same as libgif | Allocation helper in giflib (ADR-0256) |
 | GJS | system (tested with 1.80.2) | MIT OR LGPL-2.0-or-later | test-only | https://download.gnome.org/sources/gjs/ | Executes the profiler browser page in its tests (ADR-0127) |
 | freetype2 | system (tested with FreeType 2.13.2, pkg-config 26.1.20) | FTL | system | https://freetype.org/; /usr/share/doc/libfreetype-dev/copyright | CoreGraphics outline coverage, ADR-0253 |
 | pixman-1 | system (tested with 0.42.2) | MIT | system | https://www.pixman.org/; /usr/share/doc/libpixman-1-dev/copyright | CoreGraphics compositing, ADR-0253 |
