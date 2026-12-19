@@ -182,7 +182,8 @@ open class UIColor: NSObject, NSCopying, @unchecked Sendable {
         guard let other = object as? UIColor else { return false }
         if self === other { return true }
         guard let quartz, let theirs = other.quartz else { return false }
-        return quartz.colorSpace == theirs.colorSpace && quartz.components == theirs.components
+        return componentAlpha == other.componentAlpha && quartz.colorSpace == theirs.colorSpace &&
+            quartz.components == theirs.components
     }
 
     open override var hash: Int {
@@ -190,6 +191,7 @@ open class UIColor: NSObject, NSCopying, @unchecked Sendable {
         var hasher = Hasher()
         hasher.combine(quartz.colorSpace)
         hasher.combine(quartz.components)
+        hasher.combine(componentAlpha)
         return hasher.finalize()
     }
 

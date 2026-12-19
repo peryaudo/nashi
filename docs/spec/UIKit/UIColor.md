@@ -280,18 +280,21 @@ thirteen failures consist of eleven color-space conversion probes (five
 original and six new), the no-argument initializer identity and the
 reflected name.
 
-## Additional oracle questions
+## Equality with clamped Quartz alpha
 
-- The new `cgcolor_extended_*_clamped_alpha_equality` probes compare both
-  extended spaces with pairs of distinct negative alphas and pairs above one,
-  including comparisons with the corresponding endpoint, equal original-alpha
-  controls and a pair across the two endpoints. They record each getter's
-  success and alpha, Quartz equality, UIColor equality, hash agreement and Set
-  cardinality. The `cgcolor_extended_*_clamped_alpha_identity` probes replace
-  each original alpha with itself, its clamped endpoint and another original
-  alpha sharing that endpoint. They distinguish identity and equality based
-  on the original getter alpha from identity and equality based on the Quartz
-  representation. The four probes await oracle answers.
+The `cgcolor_extended_*_clamped_alpha_equality` probes establish that
+UIColor equality and hash use the original component alpha even when the
+Quartz colors have equal clamped alpha. Distinct negative original alphas
+and distinct alphas greater than one compare unequal, including comparisons
+with the corresponding endpoint. The equal-original-alpha controls compare
+equal and have equal hashes. The `cgcolor_extended_*_clamped_alpha_identity`
+probes show that replacing such a color's alpha with its original value,
+another value clamped to the same endpoint, or the endpoint itself creates
+a distinct and unequal UIColor with the clamped getter alpha and an equal
+CGColor. The original alpha is compared to the clamped replacement alpha
+when deciding whether to return self. The target judge reports 176/189
+public probes passing, including all four of these new probes. The thirteen
+previously recorded failures remain unchanged.
 
 ## Additional unprobed cases
 - Hue beyond the finite multiplication range, and combinations of nonfinite
