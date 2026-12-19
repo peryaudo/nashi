@@ -750,3 +750,24 @@ After the item scope was bounded to solid colors, a fresh public judge run again
 228/327 PASS (99 FAIL). All 99 failing probe names occur in the known-gaps list: nine
 C-import differences and 90 conversion arithmetic differences. None of the area's probes
 is listed in `conformance/PASSING.txt` at this point.
+
+## Direct generic RGB to extended linear gray
+
+- U39. The direct linear-gray intermediate in the UIColor conversion probes
+  can differ from the intermediate produced via extended linear sRGB
+  (`docs/spec/UIKit/UIColor.md`, additional oracle answers). To isolate that
+  difference at the CGColor entry point, the three
+  `generic_rgb_to_linear_gray_primary_*` probes independently vary each
+  generic RGB channel while the other two are zero. They sample the full
+  0 to 1 range, a dense low-intensity ramp below 1/32, and Float neighbors
+  of 1/512, 1/32, 0.04045 and 1. The three
+  `generic_rgb_to_linear_gray_low_mixed_*` probes vary the same individual
+  channels over exact binary fractions below 1/32 against four symmetric
+  and asymmetric low-intensity backgrounds. The existing generic RGB
+  ramps suggest a linear segment below 1/32. If that segment holds for the
+  direct conversion, the isolated terms constrain its matrix coefficients,
+  and the mixed terms can distinguish separate multiplication and addition
+  from fused accumulation. Both probe groups request the extended linear
+  gray space accepted in U30 and record exact source and result component
+  bit patterns, numerical results and nil conversion. They await oracle
+  answers.

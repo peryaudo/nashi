@@ -296,6 +296,13 @@ when deciding whether to return self. The target judge reports 176/189
 public probes passing, including all four of these new probes. The thirteen
 previously recorded failures remain unchanged.
 
+## Further conversion probes
+
+The direct generic RGB to extended linear gray matrix and its accumulation
+rounding are investigated at the CGColor conversion entry point in
+`docs/spec/CoreGraphics/CGColor.md` U39. The new independent primary ramps
+and mixed low-intensity probes await oracle answers.
+
 ## Additional unprobed cases
 - Hue beyond the finite multiplication range, and combinations of nonfinite
   hue, saturation and brightness. Record space and component bit patterns.
