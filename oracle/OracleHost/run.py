@@ -641,6 +641,45 @@ def build_host(root, pin, python, build_dir, stage, output, host, probes):
     return status, text, table_path
 
 
+def without_range_text(body):
+    """Remove Swift crash-trace excerpts, which can include quotes and span source lines."""
+    ranges = re.compile(r'\[[^\]\r\n]*?:(\d{1,20}):\d+ - line:(\d{1,20}):\d+\] RangeText="')
+    quoted = re.compile(r'"(?:[^"\\]|\\[\s\S])*"(?=[ \t)\]]*(?:\r?\n|$))')
+    pieces = []
+    copied = 0
+    for match in ranges.finditer(body):
+        if match.start() < copied:
+            continue
+        excerpt = quoted.match(body, match.end() - 1)
+        closing = None
+        if excerpt is not None:
+            closing = excerpt.end() - 1
+        else:
+            # Raw source can contain unescaped quotes. Its displayed range locates
+            # the final source line without treating a literal quote as the delimiter.
+            span = int(match.group(2)) - int(match.group(1))
+            end = match.end()
+            if not 0 <= span <= len(body):
+                continue
+            for _ in range(span):
+                newline = body.find("\n", end)
+                if newline == -1:
+                    break
+                end = newline + 1
+            else:
+                newline = body.find("\n", end)
+                last = len(body) if newline == -1 else newline
+                line = body[end:last].rstrip(" \t\r)]")
+                if line.endswith('"'):
+                    closing = end + len(line) - 1
+        if closing is None:
+            continue
+        pieces.append(body[copied:match.end()] + "<source>")
+        copied = closing
+    pieces.append(body[copied:])
+    return "".join(pieces)
+
+
 def unplaced_message(probe, message):
     """Remove transient compiler artifacts while keeping names of missing symbols and files."""
     # Individual builds have numbered output directories. The stage itself is already
@@ -661,13 +700,15 @@ def unplaced_message(probe, message):
     message = re.sub(r"(?<![\w])0x[0-9a-fA-F]+\b", "<address>", message)
     message = re.sub(r"(?m)^([^\n]*<address>[^\n]*?) \+ \d+\b", r"\1 + <offset>", message)
     message = re.sub(r"(\.(?:swift|cpp|cc|c|hpp|h|mm|m)):\d+(?::\d+)?\b", r"\1:<position>", message)
-    message = re.sub(r"\b(line|column) \d+\b", r"\1 <position>", message)
+    message = re.sub(r"\b(line|column)([ :])\d+(?::\d+)?\b", r"\1\2<position>", message)
     return message
 
 
 def build_message(probe, body, unplaced=False):
     """Compare compiler diagnostic text, without source excerpts, locations or probe names."""
     messages = []
+    if unplaced:
+        body = without_range_text(body)
     lines = body.splitlines()
     caret = re.compile(r"^\s*(?:\|\s*)?[~^][~^\s]*$")
     for index, line in enumerate(lines):
@@ -682,7 +723,9 @@ def build_message(probe, body, unplaced=False):
     message = "\n".join(messages) or body
     if unplaced:
         message = unplaced_message(probe, message)
-    for name in ("probe_" + probe.id.replace("/", "_"), probe.id + ".swift",
+    function = "probe_" + probe.id.replace("/", "_")
+    message = re.sub(r"(?<!\d)" + str(len(function)) + re.escape(function), "<probe>", message)
+    for name in (function, probe.id + ".swift",
                  probe.id, probe.id.split("/")[-1] + ".swift"):
         message = message.replace(name, "<probe>")
     return message or None

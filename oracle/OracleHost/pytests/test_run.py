@@ -519,13 +519,15 @@ class ProbesThatFail(OracleRunCase):
         self.assertEqual(self.launches(), [])
 
     def test_repeated_unplaced_diagnostics_ignore_transient_build_details(self):
-        ids = [self.probe("Foundation/Data/p%02d" % n) for n in range(32)]
+        ids = [self.probe("Foundation/Data/p%02d%s" % (n, "_" * (n % 5))) for n in range(32)]
         diagnostics = {}
         for n, identifier in enumerate(ids):
             temporary = ("/private/var/folders/aa/session%02d/T/TemporaryDirectory.random%02d" % (n, n)
                          if n % 2 else "/tmp/session%02d" % n)
             name = identifier.rsplit("/", 1)[-1] + (".swift" if n % 2 else "")
             obj = "%s/%s-%06x.o" % (temporary, name, n)
+            function = "probe_" + identifier.replace("/", "_")
+            excerpt = 'let source%d = "text%d"\n' % (n, n) + "  moreSource\n" * (n % 3) + "  return source%d" % n
             diagnostics[identifier] = (
                 "Undefined symbols for architecture arm64:\n"
                 "  \"_missingSymbol\", referenced from:\n"
@@ -535,14 +537,20 @@ class ProbesThatFail(OracleRunCase):
                 "While compiling @SOURCE@:%d:%d\n"
                 "    let value%d = missingSymbol\n"
                 "%s^\n"
+                'While lowering ([@SOURCE@:%d:%d - line:%d:%d] RangeText="%s")\n'
+                'While emitting SIL function "@$s10OracleHost%d%syyF"\n'
                 "0 swift-frontend 0x%x helper + %d\n"
                 "error: link command failed with exit code 1"
-                % (obj, temporary, n, n, n + 2, n + 3, n, " " * (n + 1), 0x1000 + n, n + 4))
+                % (obj, temporary, n, n, n + 2, n + 3, n, " " * (n + 1),
+                   n + 2, n + 3, n + 3 + n % 3, n + 4, excerpt,
+                   len(function), function, 0x1000 + n, n + 4))
         self.machine["compiler_dies_on"] = diagnostics
         self.assertEqual(self.run_oracle(*ids), 4, self.stderr)
         self.assertIs(self.report["repeated_failure"], True)
         self.assertIn("20 consecutive probes failed to build with the same message:", self.report["error"])
         self.assertIn('"_missingSymbol"', self.report["error"])
+        self.assertIn('line:<position>] RangeText="<source>"', self.report["error"])
+        self.assertIn('While emitting SIL function "@$s10OracleHost<probe>yyF"', self.report["error"])
         self.assertEqual(self.statuses(), {i: "build_error" if n < 20 else "error" for n, i in enumerate(ids)})
         self.assertLess(len(self.probes_built()), 32)
         self.assertEqual(self.launches(), [])
@@ -550,8 +558,9 @@ class ProbesThatFail(OracleRunCase):
     def test_different_unplaced_diagnostics_with_the_same_final_error_do_not_stop(self):
         ids = [self.probe("Foundation/Data/p%02d" % n) for n in range(23)]
         self.machine["compiler_dies_on"] = {
-            i: "ld: Undefined symbols for architecture arm64: _missing%02d\n"
-               "error: link command failed with exit code 1" % n for n, i in enumerate(ids[:21])
+            i: 'While lowering [@SOURCE@:3:10 - line:4:1] RangeText="let value%d = 1\nreturn value%d"\n'
+               "ld: Undefined symbols for architecture arm64: _missing%02d\n"
+               "error: link command failed with exit code 1" % (n, n, n) for n, i in enumerate(ids[:21])
         }
         # A later joint build with its own failure checks the streak again, including
         # the already decided unplaced diagnostics.
