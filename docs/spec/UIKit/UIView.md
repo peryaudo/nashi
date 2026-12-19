@@ -510,8 +510,11 @@ order inside each callback. The pseudonyms below are the probe's view labels.
   layer color has two components (0.35,0.8); clearing succeeds.
 - V41. `backgroundColor_layer`: layer red becomes view red (1,0,0,1);
   layer nil clears view background.
-- V42. `tintColor_default`: both detached and attached values are
+- V42. `tintColor_default`: both detached and attached view values are
   (0,0.533333,1,1) in the observed interface style.
+  `tintColor_window_nil` records the window's own tint nil status and RGBA
+  extraction separately, on creation, after assigning red, and after assigning
+  nil to clear it. Its oracle answer is pending.
 - V43. `tintColor_inheritance`: a descendant inherits window red, then
   middle-view blue, then window red after clearing the middle override,
   green after reparenting, and default blue after removal.
@@ -538,8 +541,8 @@ order inside each callback. The pseudonyms below are the probe's view labels.
   retain the default blue. The detached and nested window destinations return
   that blue themselves. The direct UIWindow probe records only whether
   getRed succeeds, so it does not distinguish nil from a non-nil color lacking
-  an RGBA representation. The model uses nil for the unconfigured window's
-  own tint and the observed blue fallback for descendants.
+  an RGBA representation. The separate V42 window nil-status probe will
+  distinguish these cases; its oracle answer is pending.
 - V46. `tint_callbacks_hidden`, `tint_callbacks_transparent`: all a,b,c still receive callbacks and
   read the new blue color during them.
 
@@ -736,13 +739,15 @@ arrays, retaining the same coordinates and comparison kind.
   read subviews list retains the moved child despite its empty layer list.
   `did_add_remove` records the nested removal and final detachment, and
   `did_add_reorder` records reordering before the outer callback completes,
-  with the final view and layer orders agreeing. The implementation resolves
-  append and relative insertion positions from the destination layer list after
-  will-move callbacks, so changes to siblings during those callbacks are
-  reflected in the requested order. The probes above do not record an append
-  whose will callback adds another child to the destination, or a relative
-  insertion whose will callback removes an earlier sibling. Those are useful
-  direct observations of the position-resolution rule.
+  with the final view and layer orders agreeing.
+  `will_move_add_sibling` adds a sibling to the destination during the incoming
+  view's will-move callback, distinguishing append position resolution before
+  and after that callback. `will_move_remove_earlier_sibling` removes an earlier
+  sibling during the incoming view's will-move callback for insertion below a
+  reference sibling, distinguishing reference position resolution before and
+  after the removal. Both record the final view and layer ordering and
+  membership. Their oracle answers are pending. The holdout also samples
+  nested addition during the will-move callback with a changed set of siblings.
 - `view_anchor_layer_roundtrip` and `view_transform3d_layer_roundtrip`
   confirm that assignments through either property representation agree in
   both getters and in frame, bounds and center. The tested noncentral anchors
