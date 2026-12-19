@@ -22,7 +22,7 @@ golden, and the line format of `quarantine.txt` in `tools/comparator/README.md`.
 
 ## One queue
 
-There is one queue, `oracle/queue/` of the root worktree, and one daemon, `harness/oracle-daemon`
+For ordinary requests there is one queue, `oracle/queue/` of the root worktree, and one daemon, `harness/oracle-daemon`
 of the root worktree, whichever worktree asks. `harness/oracle-request` of any other worktree
 (an item worktree, `.worktrees/<slug>`) writes its job there and names its own worktree in it.
 The daemon holds `harness/state/oracle.lock`, which holds its process id.
@@ -63,11 +63,15 @@ single-file Swift UIKit application, with either a top-level or `@main` entry po
 must be a nonempty regular UTF-8 file of at most 16 MiB. The job has `kind: "app-tree"`,
 `probes: []`, `worktree` and `source` (the source text read when queued), alongside the usual `id`.
 The daemon sends the source, ProbeKit, the API class lists, pinned environment and app-tree runner
-to the Mac. The runner builds and signs the app with the same simulator target and environment
+to the Mac. It starts `oracle/OracleHost/run.py --app-tree --root tree --work work/app-tree`
+so that the existing process check also recognizes app-tree runs. The runner builds and signs the app with the same simulator target and environment
 checks as the probe host. A linked capture constructor schedules a main-thread capture of the first
 key window once it exists. The app must create a key window within 30 seconds of launch. The
 capture uses ProbeKit's snapshot node writer, laying out the existing window without resizing it.
-The runner returns the snapshot and terminates the app. No golden or cache entry is written.
+The app uses bundle identifier `dev.nashi.OracleAppTree`, distinct from the probe host. The runner
+uninstalls any earlier installation before starting, then uninstalls its app after capture or failure,
+so the app starts with a fresh data container and cannot leave state in the probe host's container.
+No golden or cache entry is written.
 
 The daemon and Mac runner share this result format (version 1). A success has `result: 1`,
 `ok: true`, `exit: 0`, `schema: 1`, `source_sha256`, `oracle_env_sha256`, and `tree`, the root
@@ -78,10 +82,21 @@ timeouts and service failures follow the existing statuses 5 and 6; timed-out ap
 are removed from the queue like ping and env jobs.
 
 `python3 harness/tests/test_oracle_app_tree.py` checks the request and daemon contract locally.
-With the shared daemon updated and the pinned simulator available, the flow can run
-`python3 harness/tests/test_oracle_app_tree.py --live` to build the minimal app fixture with a
-window and view, and assert the returned tree's class, color and geometry. As in probe snapshots,
-the class list controls which class names are recorded, including the window's class.
+When the app-tree runner, request, capture sources, pinned environment, ProbeKit sources or minimal
+app fixture change, `make check` also runs `python3 harness/tests/test_oracle_app_tree.py --live`.
+It builds the minimal app fixture with a window and view and asserts the returned tree's class,
+color and geometry. As in probe snapshots, the class list controls which class names are recorded,
+including the window's class.
+
+The live judge uses `oracle-request --kind app-tree --checkout-daemon --app-source <file>`.
+This verification mode passes the same app-tree job object to the checkout's daemon on standard
+input, before it has been installed on main. The daemon takes the normal root `oracle.lock`
+exclusively, waits for any running shared daemon to release it, handles just that app-tree job and
+returns its result on standard output. This single-job verification mode has no queue entry and
+never handles other jobs; ordinary requests use the root queue. The request waits up to its
+`--timeout` for the lock and result, and reports 6 if that deadline or the continuous Mac outage
+limit expires. The live judge gives the daemon time to finish its existing idle interval, and records
+the source and pinned environment digests on success. A failed or unavailable oracle fails the judge.
 
 ### Probe runs
 

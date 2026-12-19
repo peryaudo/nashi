@@ -62,6 +62,10 @@ TOOL_PATHS = re.compile(r"(tools/|harness/|\.claude/|Makefile|conformance/ProbeK
 UNIT_PATHS = re.compile(r"(Sources/|Tests/|nashi$|ThirdParty/|toolchain/|conformance/ProbeKit/|oracle/OracleHost/|tools/api-usage/"
                         r"|tools/swift-decls/|tools/build$|tools/check$|harness/env\.sh$|Package\.(swift|resolved)$)")
 SIMILARITY_TEST = "python3 harness/tests/test_thirdparty_similarity.py"
+APP_TREE_LIVE = "python3 harness/tests/test_oracle_app_tree.py --live"
+APP_TREE_PATHS = re.compile(r"(?:harness/oracle-(?:daemon|request)$|harness/tests/test_oracle_app_tree\.py$|"
+                            r"oracle/ORACLE_ENV\.json$|oracle/OracleHost/(?:app_tree\.py$|run\.py$|Sources/AppTree/)|"
+                            r"conformance/ProbeKit/Sources/|Tests/NashiBuildTests/MinimalApp/)")
 TOOL_TESTS = ["python3 -B tools/api-usage/Tests/test_coverage.py", "python3 -B harness/tests/test_api_docs_check.py",
               "tools/gen-registry --self-test", "tools/clone-apps --self-test", "conformance/ProbeKit/check-suites --self-test",
               "python3 harness/tests/test_api_docs_merge.py", "python3 harness/tests/test_lines_merge.py", "python3 harness/tests/test_appends_merge.py", "python3 harness/tests/test_adr_number.py", "python3 harness/tests/test_adr_purpose.py", "python3 harness/tests/test_long_run.py", "python3 harness/tests/test_next_work.py", "python3 harness/tests/test_oracle_goldens.py", "python3 harness/tests/test_oracle_app_tree.py", "python3 harness/tests/test_findings_holdout.py", "python3 harness/tests/test_holdout_names_check.py", "python3 harness/tests/test_r2_exists.py", "python3 harness/tests/test_quarantined_probe_repair.py", SIMILARITY_TEST, "python3 harness/tests/test_dispatch.py", "python3 harness/tests/test_profiler.py",
@@ -109,11 +113,12 @@ def affected_modules(changed, with_probes):
 
 
 def tool_tests(changed, full):
+    live = [APP_TREE_LIVE] if any(APP_TREE_PATHS.match(path) for path in changed) else []
     if full or any(TOOL_PATHS.match(path) for path in changed):
-        return TOOL_TESTS
+        return TOOL_TESTS + live
     if any(path.startswith(("Sources/", "ThirdParty/")) for path in changed):
-        return [SIMILARITY_TEST]
-    return []
+        return [SIMILARITY_TEST] + live
+    return live
 
 
 def fuzz_checks(root, changed, full):
@@ -251,6 +256,8 @@ def main():
             print("$ %s\n%s\nmake check: FAILED (status %d): %s" % (command, body, status, command), flush=True)
     for command, status, said in results:
         if status == 0 and command == "tools/api-docs-check --check" and said:
+            print(said.rstrip("\n"))
+        elif status == 0 and command == APP_TREE_LIVE:
             print(said.rstrip("\n"))
         elif status == 0 and command.startswith(("tools/conform --changed", "tools/conform --smoke")):
             print(said.rstrip("\n")[-3000:])

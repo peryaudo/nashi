@@ -25,6 +25,7 @@ unit of work as the code. The result document, the place of a golden, and the li
 |---|---|
 | `oracle/run.sh` | finds the `python3` that comes with Xcode and starts `run.py` |
 | `run.py` | the run: environment check, build, device, three runs, goldens, quarantine |
+| `app_tree.py`, `Sources/AppTree/` | app-tree runner and linked capture helper, invoked through `run.py --app-tree` (contract in `oracle/README.md`, "App tree") |
 | `Sources/Core/` | the host without UIKit: plan, journal, watchdog, running a probe; the target `OracleHostCore` of `Package.swift`, tested on Linux by `Tests/` |
 | `Sources/App/` | the UIKit entry point and snapshot self-test, compiled only for the simulator |
 | `Tests/` | XCTest cases for `Sources/Core` (`HostPlanTests`, `HostRunTests`), run by `make test` |

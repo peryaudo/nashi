@@ -71,6 +71,18 @@ class CheckOwners(unittest.TestCase):
         self.assertEqual(select(["docs/README.md"], False).count(command), 0)
         self.assertEqual(select([], True).count(command), 1)
 
+    def test_app_tree_changes_run_the_live_oracle_judge(self):
+        command = CHECK["APP_TREE_LIVE"]
+        select = CHECK["tool_tests"]
+        for path in ("harness/oracle-daemon", "harness/oracle-request", "oracle/OracleHost/app_tree.py",
+                     "oracle/OracleHost/Sources/AppTree/Capture.swift", "conformance/ProbeKit/Sources/UIKitSnapshot.swift",
+                     "Tests/NashiBuildTests/MinimalApp/Sources/MinimalApp/main.swift"):
+            with self.subTest(path=path):
+                self.assertEqual(select([path], False).count(command), 1)
+        self.assertNotIn(command, select(["Sources/Foundation/demo.swift"], False))
+        self.assertEqual(check_owner(command), "implementer")
+        validate({command: []}, CHECK)
+
     def test_coregraphics_change_checks_foundation_clients(self):
         modules = CHECK["affected_modules"]
         available = {"Combine", "CoreGraphics", "Foundation", "QuartzCore", "UIKit"}

@@ -1022,7 +1022,7 @@ def job_app_tree(job):
                 status, _, err = remote_raw(REMOTE_SEND, timeout=900, stdin=archive)
             if status != 0:
                 raise Refused(EXIT_FAILED, "sending the app tree inputs failed: %s" % err)
-            status, out, err = remote_raw("echo $$ > run.pid && exec python3 tree/oracle/OracleHost/app_tree.py --root tree --work work/app-tree",
+            status, out, err = remote_raw("echo $$ > run.pid && exec python3 tree/oracle/OracleHost/run.py --app-tree --root tree --work work/app-tree",
                                           timeout=1800, timeout_fails=True)
             report = run.strict_json(out, "the app-tree report")
             if (not isinstance(report, dict) or type(report.get("result")) is not int or report["result"] != 1
@@ -1119,7 +1119,64 @@ def supervised_forget(worktree, identifier):
         raise Refused(2, "the discard no longer satisfies the conformance checks") from None
 
 
+def checkout_app_tree_check(unreachable_limit):
+    """Run the checkout's app-tree handler under the root's oracle lock.
+
+    The landing judge uses this when the root service has yet to receive the new handler.
+    The root service may finish its work first; no two daemons contact the Mac at once.
+    """
+    global STATE, UNREACHABLE
+    if not math.isfinite(unreachable_limit) or unreachable_limit <= 0:
+        raise ValueError("the unreachable limit must be positive and finite")
+    common = subprocess.run(["git", "-C", ROOT, "rev-parse", "--path-format=absolute", "--git-common-dir"],
+                            capture_output=True, text=True, check=True, timeout=60).stdout.strip()
+    if not os.path.isabs(common):
+        raise ValueError("git did not give the absolute common directory")
+    STATE = os.path.join(os.path.dirname(common), "harness", "state")
+    UNREACHABLE = os.path.join(STATE, "oracle-unreachable-since")
+    os.makedirs(STATE, exist_ok=True)
+    run = run_module()
+    job = run.strict_json(sys.stdin.buffer.read(6 * run.MAX_FILE + 4096), "the checkout app-tree job")
+    if (not isinstance(job, dict) or job.get("kind") != "app-tree" or not isinstance(job.get("id"), str)
+            or not re.fullmatch(r"[A-Za-z0-9_-]+", job["id"])):
+        raise ValueError("invalid checkout app-tree job")
+    with open(os.path.join(STATE, "oracle.lock"), "a+") as lock:
+        fcntl.flock(lock, fcntl.LOCK_EX)
+        lock.truncate(0)
+        lock.write("%d\n" % os.getpid())
+        lock.flush()
+        away_since = None
+        while True:
+            try:
+                result = job_app_tree(job)
+                reached()
+                break
+            except Busy:
+                away_since = None
+                time.sleep(retry_seconds())
+            except Unreachable as error:
+                if away_since is None:
+                    away_since = time.monotonic()
+                if not os.path.exists(UNREACHABLE):
+                    with open(UNREACHABLE, "w") as stream:
+                        stream.write("%d %s\n" % (time.time(), error))
+                remaining = unreachable_limit - (time.monotonic() - away_since)
+                if remaining <= 0:
+                    result = {"result": 1, "ok": False, "exit": 6, "error": "the Mac is unreachable: %s" % error}
+                    break
+                time.sleep(min(retry_seconds(), remaining))
+    result.update(id=job["id"], kind="app-tree")
+    print(json.dumps(result))
+    return result["exit"]
+
+
 def main():
+    if len(sys.argv) == 3 and sys.argv[1] == "--app-tree-check":
+        try:
+            return checkout_app_tree_check(float(sys.argv[2]))
+        except Exception as error:
+            print("oracle-daemon: app-tree check failed: %s" % error, file=sys.stderr)
+            return EXIT_FAILED
     if len(sys.argv) == 4 and sys.argv[1] == "--discard-cache":
         try:
             print(json.dumps({"forgotten": supervised_forget(sys.argv[2], sys.argv[3])}))

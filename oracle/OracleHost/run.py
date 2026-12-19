@@ -721,7 +721,7 @@ def build(root, scratch, pin, python, probes, log):
     return None
 
 
-def bundle(root, pin, app, classes):
+def bundle(root, pin, app, classes, bundle_id=BUNDLE_ID):
     """Completes the bundle around the executable: Info.plist, the test fonts, the class names."""
     fonts = []
     for face in ("regular", "bold"):
@@ -737,7 +737,7 @@ def bundle(root, pin, app, classes):
         f.write("".join(name + "\n" for name in classes))
     with open(os.path.join(app, "Info.plist"), "wb") as f:
         plistlib.dump({
-            "CFBundleIdentifier": BUNDLE_ID,
+            "CFBundleIdentifier": bundle_id,
             "CFBundleExecutable": APP_NAME,
             "CFBundleName": APP_NAME,
             "CFBundlePackageType": "APPL",
@@ -764,9 +764,8 @@ def simctl(arguments, what, timeout=600):
     return out
 
 
-def prepare_device(pin, app):
-    """Creates the dedicated device if there is none, boots it, installs the app. Returns the
-    device's identifier and the app's data container."""
+def prepare_simulator(pin):
+    """Creates the dedicated device if necessary and boots it."""
     differences = []
     devices = simctl_list("devices", differences)
     if devices is None:
@@ -783,6 +782,12 @@ def prepare_device(pin, app):
         if not re.match(r"[A-Za-z0-9-]+\Z", udid):
             raise Stop(EXIT_FAILED, "creating the dedicated device gave no identifier: %r" % udid[:200])
     simctl(["bootstatus", udid, "-b"], "booting the dedicated device", timeout=900)
+    return udid
+
+
+def prepare_device(pin, app):
+    """Installs the probe host on the dedicated device and returns its data container."""
+    udid = prepare_simulator(pin)
     tool(["xcrun", "simctl", "terminate", udid, BUNDLE_ID], timeout=60)
     simctl(["install", udid, app], "installing the app")
     container = simctl(["get_app_container", udid, BUNDLE_ID, "data"], "finding the app's data container").strip()
@@ -1700,4 +1705,8 @@ def main(argv):
 
 
 if __name__ == "__main__":
+    if sys.argv[1:2] == ["--app-tree"]:
+        # Use the same process entry point so older daemons recognize a surviving Mac run.
+        import app_tree
+        sys.exit(app_tree.main(sys.argv[2:]))
     sys.exit(main(sys.argv[1:]))
