@@ -16,7 +16,7 @@ func probe_UIKit_UIView_moonlit_lagoon_shore(_ r: Recorder) {
     }
     let v = UIView()
     v.layer.backgroundColor = UIColor.blue.cgColor
-    r.record("set", components(v.backgroundColor))
+    r.record("set", components(v.backgroundColor)?.map { Double($0) })
     v.layer.backgroundColor = nil
     r.record("clear", v.backgroundColor == nil)
 }

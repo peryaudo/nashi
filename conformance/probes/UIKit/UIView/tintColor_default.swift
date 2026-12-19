@@ -14,8 +14,8 @@ func probe_UIKit_UIView_tintColor_default(_ r: Recorder) {
         return [r,g,b,a]
     }
     let v = UIView()
-    r.record("detached", components(v.tintColor))
+    r.record("detached", components(v.tintColor)?.map { Double($0) })
     let w = UIWindow(frame: CGRect(x: 10,y: 20,width: 200,height: 300))
     w.addSubview(v)
-    r.record("attached", components(v.tintColor))
+    r.record("attached", components(v.tintColor)?.map { Double($0) })
 }

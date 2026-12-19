@@ -13,5 +13,5 @@ func probe_UIKit_UIView_transform_reset_rotation(_ r: Recorder) {
 
     v.transform = CGAffineTransform(scaleX: 2, y: 3)
     let t = v.layer.transform
-    r.record("matrix",[t.m11,t.m12,t.m13,t.m14,t.m21,t.m22,t.m23,t.m24,t.m31,t.m32,t.m33,t.m34,t.m41,t.m42,t.m43,t.m44])
+    r.record("matrix",[t.m11,t.m12,t.m13,t.m14,t.m21,t.m22,t.m23,t.m24,t.m31,t.m32,t.m33,t.m34,t.m41,t.m42,t.m43,t.m44].map { Double($0) })
 }

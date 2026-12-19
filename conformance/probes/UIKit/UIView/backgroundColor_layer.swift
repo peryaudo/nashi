@@ -15,7 +15,7 @@ func probe_UIKit_UIView_backgroundColor_layer(_ r: Recorder) {
     }
     let v = UIView()
     v.layer.backgroundColor = UIColor.red.cgColor
-    r.record("set", components(v.backgroundColor))
+    r.record("set", components(v.backgroundColor)?.map { Double($0) })
     v.layer.backgroundColor = nil
     r.record("clear", v.backgroundColor == nil)
 }

@@ -19,6 +19,6 @@ func probe_UIKit_UIView_quiet_rainy_afternoon(_ r: Recorder) {
     a.addSubview(b); a.addSubview(c)
     b.tintColor = .green
     a.tintColor = .blue
-    r.record("explicit", components(b.tintColor))
-    r.record("inherited", components(c.tintColor))
+    r.record("explicit", components(b.tintColor)?.map { Double($0) })
+    r.record("inherited", components(c.tintColor)?.map { Double($0) })
 }

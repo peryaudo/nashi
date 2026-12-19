@@ -13,5 +13,5 @@ func probe_UIKit_UIView_evening_swallow_flight(_ r: Recorder) {
     v.layer.transform = CATransform3DMakeRotation(.pi/5, 0, 1, 0)
 
     let t = v.transform
-    r.record("affine", [t.a,t.b,t.c,t.d,t.tx,t.ty])
+    r.record("affine", [t.a,t.b,t.c,t.d,t.tx,t.ty].map { Double($0) })
 }

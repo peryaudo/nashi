@@ -9,6 +9,6 @@ import ProbeKit
 func probe_UIKit_UIView_alpha_layer_view(_ r: Recorder) {
     let v = UIView()
     v.layer.opacity = 0.35
-    r.record("view", v.alpha)
+    r.record("view", Double(v.alpha))
     r.record("layer", v.layer.opacity)
 }

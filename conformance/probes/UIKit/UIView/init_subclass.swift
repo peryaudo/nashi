@@ -22,9 +22,12 @@ private final class InitializerWatcherInitsubclass: UIView {
 
 @MainActor
 func probe_UIKit_UIView_init_subclass(_ r: Recorder) {
+    func rectValues(_ value: CGRect) -> [Double] {
+        [Double(value.origin.x), Double(value.origin.y), Double(value.size.width), Double(value.size.height)]
+    }
     let v = InitializerWatcherInitsubclass()
-    r.record("argument",v.argument)
-    r.record("frame",v.frame)
+    r.record("argument",rectValues(v.argument))
+    r.record("frame",rectValues(v.frame))
     r.record("layerClassReads",InitializerWatcherInitsubclass.reads)
     InitializerWatcherInitsubclass.reads = 0
 }

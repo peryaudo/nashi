@@ -8,6 +8,9 @@ import ProbeKit
 // Public sibling: convert_cross_trees
 @MainActor
 func probe_UIKit_UIView_golden_wheat_harvest(_ r: Recorder) {
+    func pointValues(_ value: CGPoint) -> [Double] {
+        [Double(value.x), Double(value.y)]
+    }
     let w = UIWindow(frame: CGRect(x: 30,y: 40,width: 300,height: 400))
     w.bounds.origin = CGPoint(x: 12,y: 17)
     let root = UIView(frame: CGRect(x: 50,y: 60,width: 150,height: 180))
@@ -20,8 +23,8 @@ func probe_UIKit_UIView_golden_wheat_harvest(_ r: Recorder) {
     let other = UIWindow(frame: CGRect(x: 140,y: 180,width: 300,height: 400))
     let v = UIView(frame: CGRect(x: 21,y: 31,width: 50,height: 60))
     let p = CGPoint(x: 12,y: 17)
-    r.record("detached",a.convert(p,to:v))
+    r.record("detached",pointValues(a.convert(p,to:v)))
     w.addSubview(root); other.addSubview(v)
-    r.record("windows",a.convert(p,to:v))
-    r.record("self",a.convert(p,to:a))
+    r.record("windows",pointValues(a.convert(p,to:v)))
+    r.record("self",pointValues(a.convert(p,to:a)))
 }

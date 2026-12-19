@@ -12,5 +12,5 @@ func probe_UIKit_UIView_transform_read_depth(_ r: Recorder) {
     v.layer.transform = CATransform3DMakeTranslation(0, 0, 50)
 
     let t = v.transform
-    r.record("affine", [t.a,t.b,t.c,t.d,t.tx,t.ty])
+    r.record("affine", [t.a,t.b,t.c,t.d,t.tx,t.ty].map { Double($0) })
 }

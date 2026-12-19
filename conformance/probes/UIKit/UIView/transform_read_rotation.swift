@@ -12,5 +12,5 @@ func probe_UIKit_UIView_transform_read_rotation(_ r: Recorder) {
     v.layer.transform = CATransform3DMakeRotation(.pi/3, 0, 1, 0)
 
     let t = v.transform
-    r.record("affine", [t.a,t.b,t.c,t.d,t.tx,t.ty])
+    r.record("affine", [t.a,t.b,t.c,t.d,t.tx,t.ty].map { Double($0) })
 }

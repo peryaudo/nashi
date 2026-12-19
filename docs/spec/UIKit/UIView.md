@@ -350,3 +350,25 @@ probe restores its read counter before returning.
 The oracle has not run. The public and holdout probes still need simulator compilation and
 observation, including the boundary calls that may end the process. [tf3] was read only to fix
 the scope.
+
+## Ended the process
+
+In the first simulator run (2026-12-18), the following public calls ended the
+process with an uncaught exception. They were discarded by the conformance tool.
+
+- V64: addSubview(_:) on a UIView with four immediate children, passing the
+  receiver itself, produced an invalid-argument exception. Passing the root
+  to its immediate child's addSubview(_:) produced a cycle exception.
+  The precondition is that the added view must be neither the receiver nor
+  its ancestor. The cycle precondition and distinct-branch probes observe the
+  initial hierarchy and a valid neighboring insertion.
+- V65: assigning frame or bounds to (NaN, 20, 40, 60), or center to
+  (NaN, 20), on a UIView originally made with frame (30, 40, 90, 60) and bounds
+  origin (12, -8), produced invalid-geometry exceptions. The precondition is
+  that the origin or center coordinates must not contain NaN. Each property's
+  before-NaN and finite-neighbor probes observe the state immediately before the
+  rejected call and the same assignment with a finite x coordinate.
+
+The first run also exposed recorder conversion failures for Core Graphics
+values. Those probes now explicitly record the components as Swift Double
+arrays, retaining the same coordinates and comparison kind.

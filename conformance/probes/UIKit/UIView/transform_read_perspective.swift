@@ -14,5 +14,5 @@ func probe_UIKit_UIView_transform_read_perspective(_ r: Recorder) {
     p.m34 = -0.02
     v.layer.transform = p
     let t = v.transform
-    r.record("affine", [t.a,t.b,t.c,t.d,t.tx,t.ty])
+    r.record("affine", [t.a,t.b,t.c,t.d,t.tx,t.ty].map { Double($0) })
 }

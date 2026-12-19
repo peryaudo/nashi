@@ -10,5 +10,5 @@ func probe_UIKit_UIView_alpha_infinity(_ r: Recorder) {
     let v = UIView(frame: CGRect(x: 30, y: 40, width: 90, height: 60))
     v.bounds.origin = CGPoint(x: 12, y: -8)
     v.alpha = CGFloat.infinity
-    r.record("alpha",v.alpha)
+    r.record("alpha",Double(v.alpha))
 }

@@ -11,7 +11,7 @@ func probe_UIKit_UIView_alpha_view_layer(_ r: Recorder) {
     let child = UIView()
     v.addSubview(child)
     v.alpha = 0.35
-    r.record("view", v.alpha)
+    r.record("view", Double(v.alpha))
     r.record("layer", v.layer.opacity)
-    r.record("child", child.alpha)
+    r.record("child", Double(child.alpha))
 }

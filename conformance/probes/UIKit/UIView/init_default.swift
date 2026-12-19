@@ -7,19 +7,25 @@ import ProbeKit
 
 @MainActor
 func probe_UIKit_UIView_init_default(_ r: Recorder) {
+    func rectValues(_ value: CGRect) -> [Double] {
+        [Double(value.origin.x), Double(value.origin.y), Double(value.size.width), Double(value.size.height)]
+    }
+    func pointValues(_ value: CGPoint) -> [Double] {
+        [Double(value.x), Double(value.y)]
+    }
     let v = UIView()
-    r.record("frame", v.frame)
-    r.record("bounds", v.bounds)
-    r.record("center", v.center)
-    r.record("position", v.layer.position)
-    r.record("layerFrame", v.layer.frame)
-    r.record("layerBounds", v.layer.bounds)
-    r.record("anchor", v.layer.anchorPoint)
+    r.record("frame", rectValues(v.frame))
+    r.record("bounds", rectValues(v.bounds))
+    r.record("center", pointValues(v.center))
+    r.record("position", pointValues(v.layer.position))
+    r.record("layerFrame", rectValues(v.layer.frame))
+    r.record("layerBounds", rectValues(v.layer.bounds))
+    r.record("anchor", pointValues(v.layer.anchorPoint))
     let t = v.transform
-    r.record("transform", [t.a,t.b,t.c,t.d,t.tx,t.ty])
+    r.record("transform", [t.a,t.b,t.c,t.d,t.tx,t.ty].map { Double($0) })
     let l = v.layer.affineTransform()
-    r.record("layerTransform", [l.a,l.b,l.c,l.d,l.tx,l.ty])
-    r.record("alpha", v.alpha)
+    r.record("layerTransform", [l.a,l.b,l.c,l.d,l.tx,l.ty].map { Double($0) })
+    r.record("alpha", Double(v.alpha))
     r.record("opacity", v.layer.opacity)
     r.record("hidden", v.isHidden)
     r.record("clips", v.clipsToBounds)

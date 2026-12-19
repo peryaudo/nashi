@@ -18,6 +18,6 @@ func probe_UIKit_UIView_tintColor_equal_override(_ r: Recorder) {
     a.addSubview(b); a.addSubview(c)
     b.tintColor = .red
     a.tintColor = .blue
-    r.record("explicit", components(b.tintColor))
-    r.record("inherited", components(c.tintColor))
+    r.record("explicit", components(b.tintColor)?.map { Double($0) })
+    r.record("inherited", components(c.tintColor)?.map { Double($0) })
 }

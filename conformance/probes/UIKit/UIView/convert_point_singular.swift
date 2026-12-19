@@ -7,6 +7,9 @@ import ProbeKit
 
 @MainActor
 func probe_UIKit_UIView_convert_point_singular(_ r: Recorder) {
+    func pointValues(_ value: CGPoint) -> [Double] {
+        [Double(value.x), Double(value.y)]
+    }
     let w = UIWindow(frame: CGRect(x: 30,y: 40,width: 300,height: 400))
     w.bounds.origin = CGPoint(x: 12,y: 17)
     let root = UIView(frame: CGRect(x: 50,y: 60,width: 150,height: 180))
@@ -19,5 +22,5 @@ func probe_UIKit_UIView_convert_point_singular(_ r: Recorder) {
     b.transform = CGAffineTransform(scaleX: 0,y: 0)
     let p = a.convert(CGPoint(x: 17,y: 23),to:b)
     r.record("finite", [p.x.isFinite,p.y.isFinite])
-    r.record("point",p)
+    r.record("point",pointValues(p))
 }

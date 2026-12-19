@@ -17,15 +17,15 @@ func probe_UIKit_UIView_tintColor_inheritance(_ r: Recorder) {
     let a = UIView(), b = UIView(), c = UIView()
     w.tintColor = .red
     w.addSubview(a); a.addSubview(b); b.addSubview(c)
-    r.record("inherited", components(c.tintColor))
+    r.record("inherited", components(c.tintColor)?.map { Double($0) })
     b.tintColor = .blue
-    r.record("override", components(c.tintColor))
+    r.record("override", components(c.tintColor)?.map { Double($0) })
     b.tintColor = nil
-    r.record("reset", components(c.tintColor))
+    r.record("reset", components(c.tintColor)?.map { Double($0) })
     let other = UIView()
     other.tintColor = .green
     other.addSubview(c)
-    r.record("moved", components(c.tintColor))
+    r.record("moved", components(c.tintColor)?.map { Double($0) })
     c.removeFromSuperview()
-    r.record("detached", components(c.tintColor))
+    r.record("detached", components(c.tintColor)?.map { Double($0) })
 }

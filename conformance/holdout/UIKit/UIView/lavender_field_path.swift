@@ -8,6 +8,9 @@ import ProbeKit
 // Public sibling: convert_rect_rotated
 @MainActor
 func probe_UIKit_UIView_lavender_field_path(_ r: Recorder) {
+    func rectValues(_ value: CGRect) -> [Double] {
+        [Double(value.origin.x), Double(value.origin.y), Double(value.size.width), Double(value.size.height)]
+    }
     let w = UIWindow(frame: CGRect(x: 30,y: 40,width: 300,height: 400))
     w.bounds.origin = CGPoint(x: 12,y: 17)
     let root = UIView(frame: CGRect(x: 50,y: 60,width: 150,height: 180))
@@ -22,9 +25,9 @@ func probe_UIKit_UIView_lavender_field_path(_ r: Recorder) {
     let input = CGRect(x: 27,y: 39,width: 31,height: 19)
     let pairs = [(a,b),(a,root),(c,root)]
     for (i,p) in pairs.enumerated() {
-        r.record("to"+String(i),p.0.convert(input,to:p.1))
-        r.record("from"+String(i),p.0.convert(input,from:p.1))
-        r.record("layerTo"+String(i),p.0.layer.convert(input,to:p.1.layer))
-        r.record("layerFrom"+String(i),p.0.layer.convert(input,from:p.1.layer))
+        r.record("to"+String(i),rectValues(p.0.convert(input,to:p.1)))
+        r.record("from"+String(i),rectValues(p.0.convert(input,from:p.1)))
+        r.record("layerTo"+String(i),rectValues(p.0.layer.convert(input,to:p.1.layer)))
+        r.record("layerFrom"+String(i),rectValues(p.0.layer.convert(input,from:p.1.layer)))
     }
 }

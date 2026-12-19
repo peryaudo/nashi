@@ -12,7 +12,7 @@ func probe_UIKit_UIView_ivory_cloud_bank(_ r: Recorder) {
     let child = UIView()
     v.addSubview(child)
     v.alpha = 0.65
-    r.record("view", v.alpha)
+    r.record("view", Double(v.alpha))
     r.record("layer", v.layer.opacity)
-    r.record("child", child.alpha)
+    r.record("child", Double(child.alpha))
 }
