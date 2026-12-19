@@ -1,0 +1,38 @@
+{
+  "probe": "Foundation/Calendar/date_byAdding_value_months_across_century",
+  "records": [
+    {
+      "key": "minus_72_year",
+      "kind": "value",
+      "value": 2098
+    },
+    {
+      "key": "minus_72_month",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "minus_72_day",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "minus_24_year",
+      "kind": "value",
+      "value": 2102
+    },
+    {
+      "key": "minus_24_month",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "minus_24_day",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cb72f503bef957ae65acedf777f5cc4b20a819c0c475346c7227883ef422e40b"
+}
