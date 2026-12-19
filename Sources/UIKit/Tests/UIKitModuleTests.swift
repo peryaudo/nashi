@@ -7,7 +7,8 @@
 //
 // What is held: `canImport(UIKit)` is true and `import UIKit` resolves exactly when the module is
 // on the search path, acceptance test 4 of toolchain/acceptance passes with it and fails without
-// it, each public declaration has an API inventory entry, and the tool refuses what it cannot build from.
+// it, each public declaration has an API inventory entry, the UIColor area declares all its
+// documented symbols, and the tool refuses what it cannot build from.
 
 import Foundation
 import XCTest
@@ -43,6 +44,7 @@ struct SymbolGraph: Decodable {
         }
 
         var location: Location?
+        var pathComponents: [String]
 
         struct Names: Decodable {
             var title: String
@@ -282,16 +284,30 @@ final class UIKitPublicSymbolTests: XCTestCase {
         XCTAssertEqual(try undocumentedSymbols(in: build.module, sources: repository.appendingPathComponent("Sources/UIKit")), [])
     }
 
+    func testTheModuleDeclaresExactlyTheDocumentedUIColorSymbols() throws {
+        let build = try ModuleBuild.made()
+        let docs = try apiDocs()
+        let expected = docs.symbols.filter { $0.area == "UIKit/UIColor" && $0.kind != "conformance" }
+            .map(\.name).sorted()
+        XCTAssertFalse(expected.isEmpty)
+        XCTAssertEqual(Set(expected).count, expected.count)
+        let declared = try declaredSymbols(in: build.module, sources: repository.appendingPathComponent("Sources/UIKit"))
+        let otherAreas = Set(docs.symbols.filter { $0.area != "UIKit/UIColor" }.map(\.name))
+        XCTAssertEqual(declared.filter { !otherAreas.contains($0) }, expected)
+    }
+
     private struct APIDocs: Decodable {
         struct Entry: Decodable {
             var name: String
+            var kind: String
+            var area: String
         }
 
         var module: String
         var symbols: [Entry]
     }
 
-    private func undocumentedSymbols(in output: URL, sources: URL) throws -> [String] {
+    private func apiDocs() throws -> APIDocs {
         let inventory = repository.appendingPathComponent("api-docs/UIKit.json")
         guard try inventory.resourceValues(forKeys: [.isRegularFileKey]).isRegularFile == true else {
             throw TestFailure(description: "\(inventory.path) is not a regular file")
@@ -300,7 +316,11 @@ final class UIKitPublicSymbolTests: XCTestCase {
         guard docs.module == "UIKit" else {
             throw TestFailure(description: "\(inventory.path) describes \(docs.module), expected UIKit")
         }
-        let documented = Set(docs.symbols.map(\.name))
+        return docs
+    }
+
+    private func undocumentedSymbols(in output: URL, sources: URL) throws -> [String] {
+        let documented = Set(try apiDocs().symbols.map(\.name))
         return try declaredSymbols(in: output, sources: sources).filter { !documented.contains($0) }
     }
 
