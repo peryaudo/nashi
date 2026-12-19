@@ -8,7 +8,13 @@ internal import NashiRuntime
 
 @MainActor
 @objc(UIResponder)
-open class UIResponder: NSObject {}
+open class UIResponder: NSObject {
+    open var next: UIResponder? { nashiUnimplemented("UIResponder.next") }
+    open func touchesBegan(_ touches: Set<UITouch>, with event: UIEvent?) { nashiUnimplemented("UIResponder.touchesBegan(_:with:)") }
+    open func touchesMoved(_ touches: Set<UITouch>, with event: UIEvent?) { nashiUnimplemented("UIResponder.touchesMoved(_:with:)") }
+    open func touchesEnded(_ touches: Set<UITouch>, with event: UIEvent?) { nashiUnimplemented("UIResponder.touchesEnded(_:with:)") }
+    open func touchesCancelled(_ touches: Set<UITouch>, with event: UIEvent?) { nashiUnimplemented("UIResponder.touchesCancelled(_:with:)") }
+}
 
 @MainActor
 @objc(UIView)
@@ -301,6 +307,15 @@ open class UIView: UIResponder, @preconcurrency NSCoding {
         get { nashiUnimplemented("UIView.isExclusiveTouch") }
         set { nashiUnimplemented("UIView.isExclusiveTouch") }
     }
+    open func hitTest(_ point: CGPoint, with event: UIEvent?) -> UIView? { nashiUnimplemented("UIView.hitTest(_:with:)") }
+    open func point(inside point: CGPoint, with event: UIEvent?) -> Bool { nashiUnimplemented("UIView.point(inside:with:)") }
+    open var gestureRecognizers: [UIGestureRecognizer]? {
+        get { nashiUnimplemented("UIView.gestureRecognizers") }
+        set { nashiUnimplemented("UIView.gestureRecognizers") }
+    }
+    open func addGestureRecognizer(_ gestureRecognizer: UIGestureRecognizer) { nashiUnimplemented("UIView.addGestureRecognizer(_:)") }
+    open func removeGestureRecognizer(_ gestureRecognizer: UIGestureRecognizer) { nashiUnimplemented("UIView.removeGestureRecognizer(_:)") }
+    open func gestureRecognizerShouldBegin(_ gestureRecognizer: UIGestureRecognizer) -> Bool { nashiUnimplemented("UIView.gestureRecognizerShouldBegin(_:)") }
     open func updateTraitsIfNeeded() { nashiUnimplemented("UIView.updateTraitsIfNeeded()") }
     open var preservesSuperviewLayoutMargins: Bool {
         get { nashiUnimplemented("UIView.preservesSuperviewLayoutMargins") }
@@ -593,6 +608,7 @@ open class UIWindow: UIView {
             }
         }
     }
+    open func sendEvent(_ event: UIEvent) { nashiUnimplemented("UIWindow.sendEvent(_:)") }
     open func makeKeyAndVisible() {
         makeKey()
         isHidden = false

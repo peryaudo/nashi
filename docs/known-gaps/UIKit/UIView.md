@@ -21,8 +21,8 @@ declaration only.
 - Geometry: `anchorPoint`, `transform3D`, `contentScaleFactor`, `contentMode`, `autoresizesSubviews`,
   `autoresizingMask`, `sizeThatFits(_:)`, `sizeToFit()`. The default controller view's initial
   mask can be read (AppLaunch Q14); the public setter and general autoresizing remain unimplemented.
-- Events: the interaction and touch settings, `hitTest(_:with:)`, `point(inside:with:)`, gesture recognizers,
-  interactions, `endEditing(_:)`, focus, motion effects.
+- Events: `isMultipleTouchEnabled`, `isExclusiveTouch` (hit-testing, `isUserInteractionEnabled` and the gesture recognizer members
+  are specified in `docs/spec/UIKit/TouchEvents.md`), interactions, `endEditing(_:)`, focus, motion effects.
 - Layout: margins, the safe area, constraints, anchors, layout guides, `LayoutRegion`, `ReservedRegion`, the
   layout and constraint passes, the fitting sizes, layout direction, the keyboard layout guide.
 - Updates: trait overrides and updates, the property update pass, `Invalidating` and `Invalidations`.
@@ -52,7 +52,7 @@ declaration only.
   with the corresponding `*_raw_values` probes recording the getters as well as construction.
   The `NSCoding.encode(with:)` requirement is also included for `UIView`, whose conformance is
   checked by `compile_UIView_conforms_NSCoding`.
-- `UIResponder` and `UIWindow` have class entries only, in the areas `UIKit/UIResponder` and `UIKit/UIWindow`, with
+- `UIResponder` and `UIWindow` have entries made by other areas, in the areas `UIKit/UIResponder` and `UIKit/UIWindow`, with
   `membersTranscribed` false. Their compile probes stay in this area.
 
 ## How availability was recorded
@@ -181,11 +181,11 @@ UIKit and QuartzCore declarations. The probes are retained in the area.
   `compile_UIView_directionalEdgeInsets_for`, `compile_UIView_directionalLayoutMargins`,
   `compile_UIView_edgeInsets_for`, `compile_UIView_largeContentImageInsets`, `compile_UIView_layoutMargins`,
   `compile_UIView_resizableSnapshotView_from_afterScreenUpdates_withCapInsets`, `compile_UIView_safeAreaInsets`.
-- `UIGestureRecognizer`: `compile_UIView_addGestureRecognizer`, `compile_UIView_removeGestureRecognizer`,
-  `compile_UIView_gestureRecognizerShouldBegin`, `compile_UIView_gestureRecognizers`.
+- `UIGestureRecognizer` and `UIEvent` are declared by `UIKit/TouchEvents`, whose landing has to run
+  `compile_UIView_addGestureRecognizer`, `compile_UIView_removeGestureRecognizer`, `compile_UIView_gestureRecognizerShouldBegin`,
+  `compile_UIView_gestureRecognizers`, `compile_UIView_hitTest_with` and `compile_UIView_point_inside_with` again.
 - `UIInteraction`: `compile_UIView_addInteraction`, `compile_UIView_removeInteraction`, `compile_UIView_interactions`.
 - `UIMotionEffect`: `compile_UIView_addMotionEffect`, `compile_UIView_removeMotionEffect`, `compile_UIView_motionEffects`.
-- `UIEvent`: `compile_UIView_hitTest_with`, `compile_UIView_point_inside_with`.
 - `UICornerConfiguration`, `UIRectCorner`: `compile_UIView_cornerConfiguration`, `compile_UIView_effectiveRadius_corner`.
 - `UISemanticContentAttribute` and `UIUserInterfaceLayoutDirection`: `compile_UIView_semanticContentAttribute`,
   `compile_UIView_effectiveUserInterfaceLayoutDirection`, `compile_UIView_userInterfaceLayoutDirection_for`,

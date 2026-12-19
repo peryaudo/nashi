@@ -59,6 +59,8 @@ open class UIApplication: UIResponder {
 
     open class var shared: UIApplication { instance }
     open unowned(unsafe) var delegate: (any UIApplicationDelegate)?
+    open func sendEvent(_ event: UIEvent) { nashiUnimplemented("UIApplication.sendEvent(_:)") }
+    open func sendAction(_ action: Selector, to target: Any?, from sender: Any?, for event: UIEvent?) -> Bool { nashiUnimplemented("UIApplication.sendAction(_:to:from:for:)") }
     open var applicationState: UIApplication.State { state }
 
     nonisolated open class var didFinishLaunchingNotification: NSNotification.Name {

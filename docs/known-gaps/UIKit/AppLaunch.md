@@ -18,8 +18,8 @@ The area needs a few members of types that are larger than it. These types have 
 | `UIWindow` | the two frame initializers, `rootViewController`, `screen`, the key window members, `makeKeyAndVisible()`, inherited `isHidden` and `layoutSubviews()` | `init(windowScene:)`, `windowScene`, `windowLevel` with `Level`, coordinate conversion, `sendEvent(_:)`, the notifications and message types, layout guides, the conformances |
 | `UIViewController` | the three initializers, `view`, `viewIfLoaded`, `isViewLoaded`, `loadView()`, `loadViewIfNeeded()`, `viewDidLoad()`, the appearing and layout callbacks, `NSCoding` | everything else, first `viewWillDisappear(_:)`, `viewDidDisappear(_:)`, containment, presentation, `nibName`, `nibBundle`, `title`, the safe area |
 
-`UIResponder` stays without members, so the responder chain from the view over its controller to the window and the application
-cannot be observed yet.
+The members of `UIResponder` for touches and the responder chain, `sendEvent(_:)` of the application and the window, and
+`sendAction(_:to:from:for:)` are specified by `UIKit/TouchEvents`.
 
 ## Without a documentation page
 

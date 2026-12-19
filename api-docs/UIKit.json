@@ -13240,6 +13240,2142 @@
       "url": "https://developer.apple.com/documentation/uikit/uicolor/init(named:)",
       "area": "UIKit/UIColor",
       "compileProbe": "UIKit/UIColor/compile_UIColor_init_named"
+    },
+    {
+      "name": "UIResponder.next",
+      "kind": "property",
+      "declaration": "var next: UIResponder? { get }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiresponder/next",
+      "area": "UIKit/UIResponder",
+      "compileProbe": "UIKit/TouchEvents/compile_UIResponder_next"
+    },
+    {
+      "name": "UIResponder.touchesBegan(_:with:)",
+      "kind": "method",
+      "declaration": "func touchesBegan(_ touches: Set<UITouch>, with event: UIEvent?)",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiresponder/touchesbegan(_:with:)",
+      "area": "UIKit/UIResponder",
+      "compileProbe": "UIKit/TouchEvents/compile_UIResponder_touchesBegan_with"
+    },
+    {
+      "name": "UIResponder.touchesMoved(_:with:)",
+      "kind": "method",
+      "declaration": "func touchesMoved(_ touches: Set<UITouch>, with event: UIEvent?)",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiresponder/touchesmoved(_:with:)",
+      "area": "UIKit/UIResponder",
+      "compileProbe": "UIKit/TouchEvents/compile_UIResponder_touchesMoved_with"
+    },
+    {
+      "name": "UIResponder.touchesEnded(_:with:)",
+      "kind": "method",
+      "declaration": "func touchesEnded(_ touches: Set<UITouch>, with event: UIEvent?)",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiresponder/touchesended(_:with:)",
+      "area": "UIKit/UIResponder",
+      "compileProbe": "UIKit/TouchEvents/compile_UIResponder_touchesEnded_with"
+    },
+    {
+      "name": "UIResponder.touchesCancelled(_:with:)",
+      "kind": "method",
+      "declaration": "func touchesCancelled(_ touches: Set<UITouch>, with event: UIEvent?)",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiresponder/touchescancelled(_:with:)",
+      "area": "UIKit/UIResponder",
+      "compileProbe": "UIKit/TouchEvents/compile_UIResponder_touchesCancelled_with"
+    },
+    {
+      "name": "UITouch",
+      "kind": "class",
+      "declaration": "@MainActor class UITouch",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uitouch",
+      "area": "UIKit/UITouch",
+      "compileProbe": "UIKit/TouchEvents/compile_type_UITouch",
+      "membersTranscribed": false
+    },
+    {
+      "name": "UITouch.location(in:)",
+      "kind": "method",
+      "declaration": "func location(in view: UIView?) -> CGPoint",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uitouch/location(in:)-8rd36",
+      "area": "UIKit/UITouch",
+      "compileProbe": "UIKit/TouchEvents/compile_UITouch_location_in"
+    },
+    {
+      "name": "UITouch.previousLocation(in:)",
+      "kind": "method",
+      "declaration": "func previousLocation(in view: UIView?) -> CGPoint",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uitouch/previouslocation(in:)-22sws",
+      "area": "UIKit/UITouch",
+      "compileProbe": "UIKit/TouchEvents/compile_UITouch_previousLocation_in"
+    },
+    {
+      "name": "UITouch.view",
+      "kind": "property",
+      "declaration": "var view: UIView? { get }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uitouch/view",
+      "area": "UIKit/UITouch",
+      "compileProbe": "UIKit/TouchEvents/compile_UITouch_view"
+    },
+    {
+      "name": "UITouch.window",
+      "kind": "property",
+      "declaration": "var window: UIWindow? { get }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uitouch/window",
+      "area": "UIKit/UITouch",
+      "compileProbe": "UIKit/TouchEvents/compile_UITouch_window"
+    },
+    {
+      "name": "UITouch.tapCount",
+      "kind": "property",
+      "declaration": "var tapCount: Int { get }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uitouch/tapcount",
+      "area": "UIKit/UITouch",
+      "compileProbe": "UIKit/TouchEvents/compile_UITouch_tapCount"
+    },
+    {
+      "name": "UITouch.timestamp",
+      "kind": "property",
+      "declaration": "var timestamp: TimeInterval { get }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uitouch/timestamp",
+      "area": "UIKit/UITouch",
+      "compileProbe": "UIKit/TouchEvents/compile_UITouch_timestamp"
+    },
+    {
+      "name": "UITouch.type",
+      "kind": "property",
+      "declaration": "var type: UITouch.TouchType { get }",
+      "availability": {
+        "iOS": "9.0",
+        "iPadOS": "9.0",
+        "macCatalyst": "13.1",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uitouch/type",
+      "area": "UIKit/UITouch",
+      "compileProbe": "UIKit/TouchEvents/compile_UITouch_type"
+    },
+    {
+      "name": "UITouch.gestureRecognizers",
+      "kind": "property",
+      "declaration": "var gestureRecognizers: [UIGestureRecognizer]? { get }",
+      "availability": {
+        "iOS": "3.2",
+        "iPadOS": "3.2",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uitouch/gesturerecognizers",
+      "area": "UIKit/UITouch",
+      "compileProbe": "UIKit/TouchEvents/compile_UITouch_gestureRecognizers"
+    },
+    {
+      "name": "UITouch.phase",
+      "kind": "property",
+      "declaration": "var phase: UITouch.Phase { get }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uitouch/phase-swift.property",
+      "area": "UIKit/UITouch",
+      "compileProbe": "UIKit/TouchEvents/compile_UITouch_phase"
+    },
+    {
+      "name": "UITouch.Phase",
+      "kind": "enum",
+      "declaration": "enum Phase",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uitouch/phase-swift.enum",
+      "area": "UIKit/UITouch",
+      "compileProbe": "UIKit/TouchEvents/compile_type_UITouch_Phase",
+      "membersTranscribed": true
+    },
+    {
+      "name": "UITouch.Phase:BitwiseCopyable",
+      "kind": "conformance",
+      "declaration": "extension UITouch.Phase : BitwiseCopyable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uitouch/phase-swift.enum",
+      "area": "UIKit/UITouch",
+      "compileProbe": "UIKit/TouchEvents/compile_conformances_UITouch_Phase"
+    },
+    {
+      "name": "UITouch.Phase:Equatable",
+      "kind": "conformance",
+      "declaration": "extension UITouch.Phase : Equatable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uitouch/phase-swift.enum",
+      "area": "UIKit/UITouch",
+      "compileProbe": "UIKit/TouchEvents/compile_conformances_UITouch_Phase"
+    },
+    {
+      "name": "UITouch.Phase:Hashable",
+      "kind": "conformance",
+      "declaration": "extension UITouch.Phase : Hashable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uitouch/phase-swift.enum",
+      "area": "UIKit/UITouch",
+      "compileProbe": "UIKit/TouchEvents/compile_conformances_UITouch_Phase"
+    },
+    {
+      "name": "UITouch.Phase:RawRepresentable",
+      "kind": "conformance",
+      "declaration": "extension UITouch.Phase : RawRepresentable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uitouch/phase-swift.enum",
+      "area": "UIKit/UITouch",
+      "compileProbe": "UIKit/TouchEvents/compile_conformances_UITouch_Phase"
+    },
+    {
+      "name": "UITouch.Phase:Sendable",
+      "kind": "conformance",
+      "declaration": "extension UITouch.Phase : Sendable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uitouch/phase-swift.enum",
+      "area": "UIKit/UITouch",
+      "compileProbe": "UIKit/TouchEvents/compile_conformances_UITouch_Phase"
+    },
+    {
+      "name": "UITouch.Phase:SendableMetatype",
+      "kind": "conformance",
+      "declaration": "extension UITouch.Phase : SendableMetatype",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uitouch/phase-swift.enum",
+      "area": "UIKit/UITouch",
+      "compileProbe": "UIKit/TouchEvents/compile_conformances_UITouch_Phase"
+    },
+    {
+      "name": "UITouch.Phase.began",
+      "kind": "case",
+      "declaration": "case began",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uitouch/phase-swift.enum/began",
+      "area": "UIKit/UITouch",
+      "compileProbe": "UIKit/TouchEvents/compile_UITouch_Phase_began"
+    },
+    {
+      "name": "UITouch.Phase.moved",
+      "kind": "case",
+      "declaration": "case moved",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uitouch/phase-swift.enum/moved",
+      "area": "UIKit/UITouch",
+      "compileProbe": "UIKit/TouchEvents/compile_UITouch_Phase_moved"
+    },
+    {
+      "name": "UITouch.Phase.stationary",
+      "kind": "case",
+      "declaration": "case stationary",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uitouch/phase-swift.enum/stationary",
+      "area": "UIKit/UITouch",
+      "compileProbe": "UIKit/TouchEvents/compile_UITouch_Phase_stationary"
+    },
+    {
+      "name": "UITouch.Phase.ended",
+      "kind": "case",
+      "declaration": "case ended",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uitouch/phase-swift.enum/ended",
+      "area": "UIKit/UITouch",
+      "compileProbe": "UIKit/TouchEvents/compile_UITouch_Phase_ended"
+    },
+    {
+      "name": "UITouch.Phase.cancelled",
+      "kind": "case",
+      "declaration": "case cancelled",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uitouch/phase-swift.enum/cancelled",
+      "area": "UIKit/UITouch",
+      "compileProbe": "UIKit/TouchEvents/compile_UITouch_Phase_cancelled"
+    },
+    {
+      "name": "UITouch.Phase.regionEntered",
+      "kind": "case",
+      "declaration": "case regionEntered",
+      "availability": {
+        "iOS": "13.4",
+        "iPadOS": "13.4",
+        "macCatalyst": "13.4",
+        "tvOS": "13.4",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uitouch/phase-swift.enum/regionentered",
+      "area": "UIKit/UITouch",
+      "compileProbe": "UIKit/TouchEvents/compile_UITouch_Phase_regionEntered"
+    },
+    {
+      "name": "UITouch.Phase.regionMoved",
+      "kind": "case",
+      "declaration": "case regionMoved",
+      "availability": {
+        "iOS": "13.4",
+        "iPadOS": "13.4",
+        "macCatalyst": "13.4",
+        "tvOS": "13.4",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uitouch/phase-swift.enum/regionmoved",
+      "area": "UIKit/UITouch",
+      "compileProbe": "UIKit/TouchEvents/compile_UITouch_Phase_regionMoved"
+    },
+    {
+      "name": "UITouch.Phase.regionExited",
+      "kind": "case",
+      "declaration": "case regionExited",
+      "availability": {
+        "iOS": "13.4",
+        "iPadOS": "13.4",
+        "macCatalyst": "13.4",
+        "tvOS": "13.4",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uitouch/phase-swift.enum/regionexited",
+      "area": "UIKit/UITouch",
+      "compileProbe": "UIKit/TouchEvents/compile_UITouch_Phase_regionExited"
+    },
+    {
+      "name": "UITouch.Phase.init(rawValue:)",
+      "kind": "init",
+      "declaration": "init?(rawValue: Int)",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uitouch/phase-swift.enum/init(rawvalue:)",
+      "area": "UIKit/UITouch",
+      "compileProbe": "UIKit/TouchEvents/compile_UITouch_Phase_init_rawValue"
+    },
+    {
+      "name": "UITouch.Phase.rawValue",
+      "kind": "property",
+      "declaration": "var rawValue: Int { get }",
+      "requirementOf": "RawRepresentable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/rawrepresentable/rawvalue-swift.property",
+      "area": "UIKit/UITouch",
+      "compileProbe": "UIKit/TouchEvents/compile_UITouch_Phase_rawValue"
+    },
+    {
+      "name": "UITouch.TouchType",
+      "kind": "enum",
+      "declaration": "enum TouchType",
+      "availability": {
+        "iOS": "9.0",
+        "iPadOS": "9.0",
+        "macCatalyst": "13.1",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uitouch/touchtype",
+      "area": "UIKit/UITouch",
+      "compileProbe": "UIKit/TouchEvents/compile_type_UITouch_TouchType",
+      "membersTranscribed": true
+    },
+    {
+      "name": "UITouch.TouchType:BitwiseCopyable",
+      "kind": "conformance",
+      "declaration": "extension UITouch.TouchType : BitwiseCopyable",
+      "availability": {
+        "iOS": "9.0",
+        "iPadOS": "9.0",
+        "macCatalyst": "13.1",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uitouch/touchtype",
+      "area": "UIKit/UITouch",
+      "compileProbe": "UIKit/TouchEvents/compile_conformances_UITouch_TouchType"
+    },
+    {
+      "name": "UITouch.TouchType:Equatable",
+      "kind": "conformance",
+      "declaration": "extension UITouch.TouchType : Equatable",
+      "availability": {
+        "iOS": "9.0",
+        "iPadOS": "9.0",
+        "macCatalyst": "13.1",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uitouch/touchtype",
+      "area": "UIKit/UITouch",
+      "compileProbe": "UIKit/TouchEvents/compile_conformances_UITouch_TouchType"
+    },
+    {
+      "name": "UITouch.TouchType:Hashable",
+      "kind": "conformance",
+      "declaration": "extension UITouch.TouchType : Hashable",
+      "availability": {
+        "iOS": "9.0",
+        "iPadOS": "9.0",
+        "macCatalyst": "13.1",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uitouch/touchtype",
+      "area": "UIKit/UITouch",
+      "compileProbe": "UIKit/TouchEvents/compile_conformances_UITouch_TouchType"
+    },
+    {
+      "name": "UITouch.TouchType:RawRepresentable",
+      "kind": "conformance",
+      "declaration": "extension UITouch.TouchType : RawRepresentable",
+      "availability": {
+        "iOS": "9.0",
+        "iPadOS": "9.0",
+        "macCatalyst": "13.1",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uitouch/touchtype",
+      "area": "UIKit/UITouch",
+      "compileProbe": "UIKit/TouchEvents/compile_conformances_UITouch_TouchType"
+    },
+    {
+      "name": "UITouch.TouchType:Sendable",
+      "kind": "conformance",
+      "declaration": "extension UITouch.TouchType : Sendable",
+      "availability": {
+        "iOS": "9.0",
+        "iPadOS": "9.0",
+        "macCatalyst": "13.1",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uitouch/touchtype",
+      "area": "UIKit/UITouch",
+      "compileProbe": "UIKit/TouchEvents/compile_conformances_UITouch_TouchType"
+    },
+    {
+      "name": "UITouch.TouchType:SendableMetatype",
+      "kind": "conformance",
+      "declaration": "extension UITouch.TouchType : SendableMetatype",
+      "availability": {
+        "iOS": "9.0",
+        "iPadOS": "9.0",
+        "macCatalyst": "13.1",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uitouch/touchtype",
+      "area": "UIKit/UITouch",
+      "compileProbe": "UIKit/TouchEvents/compile_conformances_UITouch_TouchType"
+    },
+    {
+      "name": "UITouch.TouchType.direct",
+      "kind": "case",
+      "declaration": "case direct",
+      "availability": {
+        "iOS": "9.0",
+        "iPadOS": "9.0",
+        "macCatalyst": "13.1",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uitouch/touchtype/direct",
+      "area": "UIKit/UITouch",
+      "compileProbe": "UIKit/TouchEvents/compile_UITouch_TouchType_direct"
+    },
+    {
+      "name": "UITouch.TouchType.indirect",
+      "kind": "case",
+      "declaration": "case indirect",
+      "availability": {
+        "iOS": "9.0",
+        "iPadOS": "9.0",
+        "macCatalyst": "13.1",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uitouch/touchtype/indirect",
+      "area": "UIKit/UITouch",
+      "compileProbe": "UIKit/TouchEvents/compile_UITouch_TouchType_indirect"
+    },
+    {
+      "name": "UITouch.TouchType.pencil",
+      "kind": "case",
+      "declaration": "case pencil",
+      "availability": {
+        "iOS": "9.1",
+        "iPadOS": "9.1",
+        "macCatalyst": "13.1",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uitouch/touchtype/pencil",
+      "area": "UIKit/UITouch",
+      "compileProbe": "UIKit/TouchEvents/compile_UITouch_TouchType_pencil"
+    },
+    {
+      "name": "UITouch.TouchType.indirectPointer",
+      "kind": "case",
+      "declaration": "case indirectPointer",
+      "availability": {
+        "iOS": "13.4",
+        "iPadOS": "13.4",
+        "macCatalyst": "13.4",
+        "tvOS": "13.4",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uitouch/touchtype/indirectpointer",
+      "area": "UIKit/UITouch",
+      "compileProbe": "UIKit/TouchEvents/compile_UITouch_TouchType_indirectPointer"
+    },
+    {
+      "name": "UITouch.TouchType.init(rawValue:)",
+      "kind": "init",
+      "declaration": "init?(rawValue: Int)",
+      "availability": {
+        "iOS": "9.0",
+        "iPadOS": "9.0",
+        "macCatalyst": "13.1",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uitouch/touchtype/init(rawvalue:)",
+      "area": "UIKit/UITouch",
+      "compileProbe": "UIKit/TouchEvents/compile_UITouch_TouchType_init_rawValue"
+    },
+    {
+      "name": "UITouch.TouchType.rawValue",
+      "kind": "property",
+      "declaration": "var rawValue: Int { get }",
+      "requirementOf": "RawRepresentable",
+      "availability": {
+        "iOS": "9.0",
+        "iPadOS": "9.0",
+        "macCatalyst": "13.1",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/rawrepresentable/rawvalue-swift.property",
+      "area": "UIKit/UITouch",
+      "compileProbe": "UIKit/TouchEvents/compile_UITouch_TouchType_rawValue"
+    },
+    {
+      "name": "UITouch.TouchType.stylus",
+      "kind": "property",
+      "declaration": "static var stylus: UITouch.TouchType { get }",
+      "availability": {
+        "iOS": "9.1",
+        "iPadOS": "9.1",
+        "macCatalyst": "13.1",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": true,
+      "url": "https://developer.apple.com/documentation/uikit/uitouch/touchtype/stylus",
+      "area": "UIKit/UITouch",
+      "compileProbe": "UIKit/TouchEvents/compile_UITouch_TouchType_stylus"
+    },
+    {
+      "name": "UIEvent",
+      "kind": "class",
+      "declaration": "@MainActor class UIEvent",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uievent",
+      "area": "UIKit/UIEvent",
+      "compileProbe": "UIKit/TouchEvents/compile_type_UIEvent",
+      "membersTranscribed": false
+    },
+    {
+      "name": "UIEvent.allTouches",
+      "kind": "property",
+      "declaration": "var allTouches: Set<UITouch>? { get }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uievent/alltouches",
+      "area": "UIKit/UIEvent",
+      "compileProbe": "UIKit/TouchEvents/compile_UIEvent_allTouches"
+    },
+    {
+      "name": "UIEvent.timestamp",
+      "kind": "property",
+      "declaration": "var timestamp: TimeInterval { get }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uievent/timestamp",
+      "area": "UIKit/UIEvent",
+      "compileProbe": "UIKit/TouchEvents/compile_UIEvent_timestamp"
+    },
+    {
+      "name": "UIEvent.type",
+      "kind": "property",
+      "declaration": "var type: UIEvent.EventType { get }",
+      "availability": {
+        "iOS": "3.0",
+        "iPadOS": "3.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uievent/type",
+      "area": "UIKit/UIEvent",
+      "compileProbe": "UIKit/TouchEvents/compile_UIEvent_type"
+    },
+    {
+      "name": "UIEvent.subtype",
+      "kind": "property",
+      "declaration": "var subtype: UIEvent.EventSubtype { get }",
+      "availability": {
+        "iOS": "3.0",
+        "iPadOS": "3.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uievent/subtype",
+      "area": "UIKit/UIEvent",
+      "compileProbe": "UIKit/TouchEvents/compile_UIEvent_subtype"
+    },
+    {
+      "name": "UIEvent.touches(for:)",
+      "kind": "method",
+      "declaration": "func touches(for view: UIView) -> Set<UITouch>?",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uievent/touches(for:)-9neb4",
+      "area": "UIKit/UIEvent",
+      "compileProbe": "UIKit/TouchEvents/compile_UIEvent_touches_for_view"
+    },
+    {
+      "name": "UIEvent.touches(for:)",
+      "kind": "method",
+      "declaration": "func touches(for window: UIWindow) -> Set<UITouch>?",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uievent/touches(for:)-767rm",
+      "area": "UIKit/UIEvent",
+      "compileProbe": "UIKit/TouchEvents/compile_UIEvent_touches_for_window"
+    },
+    {
+      "name": "UIEvent.touches(for:)",
+      "kind": "method",
+      "declaration": "func touches(for gesture: UIGestureRecognizer) -> Set<UITouch>?",
+      "availability": {
+        "iOS": "3.2",
+        "iPadOS": "3.2",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uievent/touches(for:)-6krou",
+      "area": "UIKit/UIEvent",
+      "compileProbe": "UIKit/TouchEvents/compile_UIEvent_touches_for_gesture"
+    },
+    {
+      "name": "UIEvent.EventType",
+      "kind": "enum",
+      "declaration": "enum EventType",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uievent/eventtype",
+      "area": "UIKit/UIEvent",
+      "compileProbe": "UIKit/TouchEvents/compile_type_UIEvent_EventType",
+      "membersTranscribed": true
+    },
+    {
+      "name": "UIEvent.EventType:BitwiseCopyable",
+      "kind": "conformance",
+      "declaration": "extension UIEvent.EventType : BitwiseCopyable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uievent/eventtype",
+      "area": "UIKit/UIEvent",
+      "compileProbe": "UIKit/TouchEvents/compile_conformances_UIEvent_EventType"
+    },
+    {
+      "name": "UIEvent.EventType:Equatable",
+      "kind": "conformance",
+      "declaration": "extension UIEvent.EventType : Equatable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uievent/eventtype",
+      "area": "UIKit/UIEvent",
+      "compileProbe": "UIKit/TouchEvents/compile_conformances_UIEvent_EventType"
+    },
+    {
+      "name": "UIEvent.EventType:Hashable",
+      "kind": "conformance",
+      "declaration": "extension UIEvent.EventType : Hashable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uievent/eventtype",
+      "area": "UIKit/UIEvent",
+      "compileProbe": "UIKit/TouchEvents/compile_conformances_UIEvent_EventType"
+    },
+    {
+      "name": "UIEvent.EventType:RawRepresentable",
+      "kind": "conformance",
+      "declaration": "extension UIEvent.EventType : RawRepresentable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uievent/eventtype",
+      "area": "UIKit/UIEvent",
+      "compileProbe": "UIKit/TouchEvents/compile_conformances_UIEvent_EventType"
+    },
+    {
+      "name": "UIEvent.EventType:Sendable",
+      "kind": "conformance",
+      "declaration": "extension UIEvent.EventType : Sendable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uievent/eventtype",
+      "area": "UIKit/UIEvent",
+      "compileProbe": "UIKit/TouchEvents/compile_conformances_UIEvent_EventType"
+    },
+    {
+      "name": "UIEvent.EventType:SendableMetatype",
+      "kind": "conformance",
+      "declaration": "extension UIEvent.EventType : SendableMetatype",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uievent/eventtype",
+      "area": "UIKit/UIEvent",
+      "compileProbe": "UIKit/TouchEvents/compile_conformances_UIEvent_EventType"
+    },
+    {
+      "name": "UIEvent.EventType.touches",
+      "kind": "case",
+      "declaration": "case touches",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uievent/eventtype/touches",
+      "area": "UIKit/UIEvent",
+      "compileProbe": "UIKit/TouchEvents/compile_UIEvent_EventType_touches"
+    },
+    {
+      "name": "UIEvent.EventType.motion",
+      "kind": "case",
+      "declaration": "case motion",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uievent/eventtype/motion",
+      "area": "UIKit/UIEvent",
+      "compileProbe": "UIKit/TouchEvents/compile_UIEvent_EventType_motion"
+    },
+    {
+      "name": "UIEvent.EventType.remoteControl",
+      "kind": "case",
+      "declaration": "case remoteControl",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uievent/eventtype/remotecontrol",
+      "area": "UIKit/UIEvent",
+      "compileProbe": "UIKit/TouchEvents/compile_UIEvent_EventType_remoteControl"
+    },
+    {
+      "name": "UIEvent.EventType.presses",
+      "kind": "case",
+      "declaration": "case presses",
+      "availability": {
+        "iOS": "9.0",
+        "iPadOS": "9.0",
+        "macCatalyst": "13.1",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uievent/eventtype/presses",
+      "area": "UIKit/UIEvent",
+      "compileProbe": "UIKit/TouchEvents/compile_UIEvent_EventType_presses"
+    },
+    {
+      "name": "UIEvent.EventType.scroll",
+      "kind": "case",
+      "declaration": "case scroll",
+      "availability": {
+        "iOS": "13.4",
+        "iPadOS": "13.4",
+        "macCatalyst": "13.4",
+        "tvOS": "13.4",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uievent/eventtype/scroll",
+      "area": "UIKit/UIEvent",
+      "compileProbe": "UIKit/TouchEvents/compile_UIEvent_EventType_scroll"
+    },
+    {
+      "name": "UIEvent.EventType.hover",
+      "kind": "case",
+      "declaration": "case hover",
+      "availability": {
+        "iOS": "13.4",
+        "iPadOS": "13.4",
+        "macCatalyst": "13.4",
+        "tvOS": "13.4",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uievent/eventtype/hover",
+      "area": "UIKit/UIEvent",
+      "compileProbe": "UIKit/TouchEvents/compile_UIEvent_EventType_hover"
+    },
+    {
+      "name": "UIEvent.EventType.transform",
+      "kind": "case",
+      "declaration": "case transform",
+      "availability": {
+        "iOS": "13.4",
+        "iPadOS": "13.4",
+        "macCatalyst": "13.4",
+        "tvOS": "13.4",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uievent/eventtype/transform",
+      "area": "UIKit/UIEvent",
+      "compileProbe": "UIKit/TouchEvents/compile_UIEvent_EventType_transform"
+    },
+    {
+      "name": "UIEvent.EventType.init(rawValue:)",
+      "kind": "init",
+      "declaration": "init?(rawValue: Int)",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uievent/eventtype/init(rawvalue:)",
+      "area": "UIKit/UIEvent",
+      "compileProbe": "UIKit/TouchEvents/compile_UIEvent_EventType_init_rawValue"
+    },
+    {
+      "name": "UIEvent.EventType.rawValue",
+      "kind": "property",
+      "declaration": "var rawValue: Int { get }",
+      "requirementOf": "RawRepresentable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/rawrepresentable/rawvalue-swift.property",
+      "area": "UIKit/UIEvent",
+      "compileProbe": "UIKit/TouchEvents/compile_UIEvent_EventType_rawValue"
+    },
+    {
+      "name": "UIEvent.EventSubtype",
+      "kind": "enum",
+      "declaration": "enum EventSubtype",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uievent/eventsubtype",
+      "area": "UIKit/UIEvent",
+      "compileProbe": "UIKit/TouchEvents/compile_type_UIEvent_EventSubtype",
+      "membersTranscribed": true
+    },
+    {
+      "name": "UIEvent.EventSubtype:BitwiseCopyable",
+      "kind": "conformance",
+      "declaration": "extension UIEvent.EventSubtype : BitwiseCopyable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uievent/eventsubtype",
+      "area": "UIKit/UIEvent",
+      "compileProbe": "UIKit/TouchEvents/compile_conformances_UIEvent_EventSubtype"
+    },
+    {
+      "name": "UIEvent.EventSubtype:Equatable",
+      "kind": "conformance",
+      "declaration": "extension UIEvent.EventSubtype : Equatable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uievent/eventsubtype",
+      "area": "UIKit/UIEvent",
+      "compileProbe": "UIKit/TouchEvents/compile_conformances_UIEvent_EventSubtype"
+    },
+    {
+      "name": "UIEvent.EventSubtype:Hashable",
+      "kind": "conformance",
+      "declaration": "extension UIEvent.EventSubtype : Hashable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uievent/eventsubtype",
+      "area": "UIKit/UIEvent",
+      "compileProbe": "UIKit/TouchEvents/compile_conformances_UIEvent_EventSubtype"
+    },
+    {
+      "name": "UIEvent.EventSubtype:RawRepresentable",
+      "kind": "conformance",
+      "declaration": "extension UIEvent.EventSubtype : RawRepresentable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uievent/eventsubtype",
+      "area": "UIKit/UIEvent",
+      "compileProbe": "UIKit/TouchEvents/compile_conformances_UIEvent_EventSubtype"
+    },
+    {
+      "name": "UIEvent.EventSubtype:Sendable",
+      "kind": "conformance",
+      "declaration": "extension UIEvent.EventSubtype : Sendable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uievent/eventsubtype",
+      "area": "UIKit/UIEvent",
+      "compileProbe": "UIKit/TouchEvents/compile_conformances_UIEvent_EventSubtype"
+    },
+    {
+      "name": "UIEvent.EventSubtype:SendableMetatype",
+      "kind": "conformance",
+      "declaration": "extension UIEvent.EventSubtype : SendableMetatype",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uievent/eventsubtype",
+      "area": "UIKit/UIEvent",
+      "compileProbe": "UIKit/TouchEvents/compile_conformances_UIEvent_EventSubtype"
+    },
+    {
+      "name": "UIEvent.EventSubtype.none",
+      "kind": "case",
+      "declaration": "case none",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uievent/eventsubtype/none",
+      "area": "UIKit/UIEvent",
+      "compileProbe": "UIKit/TouchEvents/compile_UIEvent_EventSubtype_none"
+    },
+    {
+      "name": "UIEvent.EventSubtype.motionShake",
+      "kind": "case",
+      "declaration": "case motionShake",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uievent/eventsubtype/motionshake",
+      "area": "UIKit/UIEvent",
+      "compileProbe": "UIKit/TouchEvents/compile_UIEvent_EventSubtype_motionShake"
+    },
+    {
+      "name": "UIEvent.EventSubtype.remoteControlPlay",
+      "kind": "case",
+      "declaration": "case remoteControlPlay",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uievent/eventsubtype/remotecontrolplay",
+      "area": "UIKit/UIEvent",
+      "compileProbe": "UIKit/TouchEvents/compile_UIEvent_EventSubtype_remoteControlPlay"
+    },
+    {
+      "name": "UIEvent.EventSubtype.remoteControlPause",
+      "kind": "case",
+      "declaration": "case remoteControlPause",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uievent/eventsubtype/remotecontrolpause",
+      "area": "UIKit/UIEvent",
+      "compileProbe": "UIKit/TouchEvents/compile_UIEvent_EventSubtype_remoteControlPause"
+    },
+    {
+      "name": "UIEvent.EventSubtype.remoteControlStop",
+      "kind": "case",
+      "declaration": "case remoteControlStop",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uievent/eventsubtype/remotecontrolstop",
+      "area": "UIKit/UIEvent",
+      "compileProbe": "UIKit/TouchEvents/compile_UIEvent_EventSubtype_remoteControlStop"
+    },
+    {
+      "name": "UIEvent.EventSubtype.remoteControlTogglePlayPause",
+      "kind": "case",
+      "declaration": "case remoteControlTogglePlayPause",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uievent/eventsubtype/remotecontroltoggleplaypause",
+      "area": "UIKit/UIEvent",
+      "compileProbe": "UIKit/TouchEvents/compile_UIEvent_EventSubtype_remoteControlTogglePlayPause"
+    },
+    {
+      "name": "UIEvent.EventSubtype.remoteControlNextTrack",
+      "kind": "case",
+      "declaration": "case remoteControlNextTrack",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uievent/eventsubtype/remotecontrolnexttrack",
+      "area": "UIKit/UIEvent",
+      "compileProbe": "UIKit/TouchEvents/compile_UIEvent_EventSubtype_remoteControlNextTrack"
+    },
+    {
+      "name": "UIEvent.EventSubtype.remoteControlPreviousTrack",
+      "kind": "case",
+      "declaration": "case remoteControlPreviousTrack",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uievent/eventsubtype/remotecontrolprevioustrack",
+      "area": "UIKit/UIEvent",
+      "compileProbe": "UIKit/TouchEvents/compile_UIEvent_EventSubtype_remoteControlPreviousTrack"
+    },
+    {
+      "name": "UIEvent.EventSubtype.remoteControlBeginSeekingBackward",
+      "kind": "case",
+      "declaration": "case remoteControlBeginSeekingBackward",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uievent/eventsubtype/remotecontrolbeginseekingbackward",
+      "area": "UIKit/UIEvent",
+      "compileProbe": "UIKit/TouchEvents/compile_UIEvent_EventSubtype_remoteControlBeginSeekingBackward"
+    },
+    {
+      "name": "UIEvent.EventSubtype.remoteControlEndSeekingBackward",
+      "kind": "case",
+      "declaration": "case remoteControlEndSeekingBackward",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uievent/eventsubtype/remotecontrolendseekingbackward",
+      "area": "UIKit/UIEvent",
+      "compileProbe": "UIKit/TouchEvents/compile_UIEvent_EventSubtype_remoteControlEndSeekingBackward"
+    },
+    {
+      "name": "UIEvent.EventSubtype.remoteControlBeginSeekingForward",
+      "kind": "case",
+      "declaration": "case remoteControlBeginSeekingForward",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uievent/eventsubtype/remotecontrolbeginseekingforward",
+      "area": "UIKit/UIEvent",
+      "compileProbe": "UIKit/TouchEvents/compile_UIEvent_EventSubtype_remoteControlBeginSeekingForward"
+    },
+    {
+      "name": "UIEvent.EventSubtype.remoteControlEndSeekingForward",
+      "kind": "case",
+      "declaration": "case remoteControlEndSeekingForward",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uievent/eventsubtype/remotecontrolendseekingforward",
+      "area": "UIKit/UIEvent",
+      "compileProbe": "UIKit/TouchEvents/compile_UIEvent_EventSubtype_remoteControlEndSeekingForward"
+    },
+    {
+      "name": "UIEvent.EventSubtype.init(rawValue:)",
+      "kind": "init",
+      "declaration": "init?(rawValue: Int)",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uievent/eventsubtype/init(rawvalue:)",
+      "area": "UIKit/UIEvent",
+      "compileProbe": "UIKit/TouchEvents/compile_UIEvent_EventSubtype_init_rawValue"
+    },
+    {
+      "name": "UIEvent.EventSubtype.rawValue",
+      "kind": "property",
+      "declaration": "var rawValue: Int { get }",
+      "requirementOf": "RawRepresentable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/rawrepresentable/rawvalue-swift.property",
+      "area": "UIKit/UIEvent",
+      "compileProbe": "UIKit/TouchEvents/compile_UIEvent_EventSubtype_rawValue"
+    },
+    {
+      "name": "UIEvent.ButtonMask",
+      "kind": "struct",
+      "declaration": "struct ButtonMask",
+      "availability": {
+        "iOS": "13.4",
+        "iPadOS": "13.4",
+        "macCatalyst": "13.4",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uievent/buttonmask-swift.struct",
+      "area": "UIKit/UIEvent",
+      "compileProbe": "UIKit/TouchEvents/compile_type_UIEvent_ButtonMask",
+      "membersTranscribed": true
+    },
+    {
+      "name": "UIEvent.ButtonMask:BitwiseCopyable",
+      "kind": "conformance",
+      "declaration": "extension UIEvent.ButtonMask : BitwiseCopyable",
+      "availability": {
+        "iOS": "13.4",
+        "iPadOS": "13.4",
+        "macCatalyst": "13.4",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uievent/buttonmask-swift.struct",
+      "area": "UIKit/UIEvent",
+      "compileProbe": "UIKit/TouchEvents/compile_conformances_UIEvent_ButtonMask"
+    },
+    {
+      "name": "UIEvent.ButtonMask:Equatable",
+      "kind": "conformance",
+      "declaration": "extension UIEvent.ButtonMask : Equatable",
+      "availability": {
+        "iOS": "13.4",
+        "iPadOS": "13.4",
+        "macCatalyst": "13.4",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uievent/buttonmask-swift.struct",
+      "area": "UIKit/UIEvent",
+      "compileProbe": "UIKit/TouchEvents/compile_conformances_UIEvent_ButtonMask"
+    },
+    {
+      "name": "UIEvent.ButtonMask:ExpressibleByArrayLiteral",
+      "kind": "conformance",
+      "declaration": "extension UIEvent.ButtonMask : ExpressibleByArrayLiteral",
+      "availability": {
+        "iOS": "13.4",
+        "iPadOS": "13.4",
+        "macCatalyst": "13.4",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uievent/buttonmask-swift.struct",
+      "area": "UIKit/UIEvent",
+      "compileProbe": "UIKit/TouchEvents/compile_conformances_UIEvent_ButtonMask"
+    },
+    {
+      "name": "UIEvent.ButtonMask:OptionSet",
+      "kind": "conformance",
+      "declaration": "extension UIEvent.ButtonMask : OptionSet",
+      "availability": {
+        "iOS": "13.4",
+        "iPadOS": "13.4",
+        "macCatalyst": "13.4",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uievent/buttonmask-swift.struct",
+      "area": "UIKit/UIEvent",
+      "compileProbe": "UIKit/TouchEvents/compile_conformances_UIEvent_ButtonMask"
+    },
+    {
+      "name": "UIEvent.ButtonMask:RawRepresentable",
+      "kind": "conformance",
+      "declaration": "extension UIEvent.ButtonMask : RawRepresentable",
+      "availability": {
+        "iOS": "13.4",
+        "iPadOS": "13.4",
+        "macCatalyst": "13.4",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uievent/buttonmask-swift.struct",
+      "area": "UIKit/UIEvent",
+      "compileProbe": "UIKit/TouchEvents/compile_conformances_UIEvent_ButtonMask"
+    },
+    {
+      "name": "UIEvent.ButtonMask:Sendable",
+      "kind": "conformance",
+      "declaration": "extension UIEvent.ButtonMask : Sendable",
+      "availability": {
+        "iOS": "13.4",
+        "iPadOS": "13.4",
+        "macCatalyst": "13.4",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uievent/buttonmask-swift.struct",
+      "area": "UIKit/UIEvent",
+      "compileProbe": "UIKit/TouchEvents/compile_conformances_UIEvent_ButtonMask"
+    },
+    {
+      "name": "UIEvent.ButtonMask:SendableMetatype",
+      "kind": "conformance",
+      "declaration": "extension UIEvent.ButtonMask : SendableMetatype",
+      "availability": {
+        "iOS": "13.4",
+        "iPadOS": "13.4",
+        "macCatalyst": "13.4",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uievent/buttonmask-swift.struct",
+      "area": "UIKit/UIEvent",
+      "compileProbe": "UIKit/TouchEvents/compile_conformances_UIEvent_ButtonMask"
+    },
+    {
+      "name": "UIEvent.ButtonMask:SetAlgebra",
+      "kind": "conformance",
+      "declaration": "extension UIEvent.ButtonMask : SetAlgebra",
+      "availability": {
+        "iOS": "13.4",
+        "iPadOS": "13.4",
+        "macCatalyst": "13.4",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uievent/buttonmask-swift.struct",
+      "area": "UIKit/UIEvent",
+      "compileProbe": "UIKit/TouchEvents/compile_conformances_UIEvent_ButtonMask"
+    },
+    {
+      "name": "UIEvent.ButtonMask.init(rawValue:)",
+      "kind": "init",
+      "declaration": "init(rawValue: Int)",
+      "availability": {
+        "iOS": "13.4",
+        "iPadOS": "13.4",
+        "macCatalyst": "13.4",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uievent/buttonmask-swift.struct/init(rawvalue:)",
+      "area": "UIKit/UIEvent",
+      "compileProbe": "UIKit/TouchEvents/compile_UIEvent_ButtonMask_init_rawValue"
+    },
+    {
+      "name": "UIEvent.ButtonMask.rawValue",
+      "kind": "property",
+      "declaration": "var rawValue: Int { get }",
+      "requirementOf": "RawRepresentable",
+      "availability": {
+        "iOS": "13.4",
+        "iPadOS": "13.4",
+        "macCatalyst": "13.4",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/rawrepresentable/rawvalue-swift.property",
+      "area": "UIKit/UIEvent",
+      "compileProbe": "UIKit/TouchEvents/compile_UIEvent_ButtonMask_rawValue"
+    },
+    {
+      "name": "UIEvent.ButtonMask.button(_:)",
+      "kind": "method",
+      "declaration": "static func button(_ buttonNumber: Int) -> UIEvent.ButtonMask",
+      "availability": {
+        "iOS": "13.4",
+        "iPadOS": "13.4",
+        "macCatalyst": "13.4",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uievent/buttonmask-swift.struct/button(_:)",
+      "area": "UIKit/UIEvent",
+      "compileProbe": "UIKit/TouchEvents/compile_UIEvent_ButtonMask_button"
+    },
+    {
+      "name": "UIEvent.ButtonMask.primary",
+      "kind": "property",
+      "declaration": "static var primary: UIEvent.ButtonMask { get }",
+      "availability": {
+        "iOS": "13.4",
+        "iPadOS": "13.4",
+        "macCatalyst": "13.4",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uievent/buttonmask-swift.struct/primary",
+      "area": "UIKit/UIEvent",
+      "compileProbe": "UIKit/TouchEvents/compile_UIEvent_ButtonMask_primary"
+    },
+    {
+      "name": "UIEvent.ButtonMask.secondary",
+      "kind": "property",
+      "declaration": "static var secondary: UIEvent.ButtonMask { get }",
+      "availability": {
+        "iOS": "13.4",
+        "iPadOS": "13.4",
+        "macCatalyst": "13.4",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uievent/buttonmask-swift.struct/secondary",
+      "area": "UIKit/UIEvent",
+      "compileProbe": "UIKit/TouchEvents/compile_UIEvent_ButtonMask_secondary"
+    },
+    {
+      "name": "UIGestureRecognizer",
+      "kind": "class",
+      "declaration": "@MainActor class UIGestureRecognizer",
+      "availability": {
+        "iOS": "3.2",
+        "iPadOS": "3.2",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uigesturerecognizer",
+      "area": "UIKit/UIGestureRecognizer",
+      "compileProbe": "UIKit/TouchEvents/compile_type_UIGestureRecognizer",
+      "membersTranscribed": false
+    },
+    {
+      "name": "UIGestureRecognizer.init(target:action:)",
+      "kind": "init",
+      "declaration": "init(target: Any?, action: Selector?)",
+      "availability": {
+        "iOS": "3.2",
+        "iPadOS": "3.2",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uigesturerecognizer/init(target:action:)",
+      "area": "UIKit/UIGestureRecognizer",
+      "compileProbe": "UIKit/TouchEvents/compile_UIGestureRecognizer_init_target_action"
+    },
+    {
+      "name": "UIGestureRecognizer.init(coder:)",
+      "kind": "init",
+      "declaration": "convenience init?(coder: NSCoder)",
+      "availability": {
+        "iOS": "3.2",
+        "iPadOS": "3.2",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uigesturerecognizer/init(coder:)",
+      "area": "UIKit/UIGestureRecognizer",
+      "compileProbe": "UIKit/TouchEvents/compile_UIGestureRecognizer_init_coder"
+    },
+    {
+      "name": "UIGestureRecognizer.init()",
+      "kind": "init",
+      "declaration": "convenience init()",
+      "availability": {
+        "iOS": "3.2",
+        "iPadOS": "3.2",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uigesturerecognizer/init()",
+      "area": "UIKit/UIGestureRecognizer",
+      "compileProbe": "UIKit/TouchEvents/compile_UIGestureRecognizer_init"
+    },
+    {
+      "name": "UIGestureRecognizer.delegate",
+      "kind": "property",
+      "declaration": "weak var delegate: (any UIGestureRecognizerDelegate)? { get set }",
+      "availability": {
+        "iOS": "3.2",
+        "iPadOS": "3.2",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uigesturerecognizer/delegate",
+      "area": "UIKit/UIGestureRecognizer",
+      "compileProbe": "UIKit/TouchEvents/compile_UIGestureRecognizer_delegate"
+    },
+    {
+      "name": "UIGestureRecognizer.numberOfTouches",
+      "kind": "property",
+      "declaration": "var numberOfTouches: Int { get }",
+      "availability": {
+        "iOS": "3.2",
+        "iPadOS": "3.2",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uigesturerecognizer/numberoftouches",
+      "area": "UIKit/UIGestureRecognizer",
+      "compileProbe": "UIKit/TouchEvents/compile_UIGestureRecognizer_numberOfTouches"
+    },
+    {
+      "name": "UIGestureRecognizer.view",
+      "kind": "property",
+      "declaration": "var view: UIView? { get }",
+      "availability": {
+        "iOS": "3.2",
+        "iPadOS": "3.2",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uigesturerecognizer/view",
+      "area": "UIKit/UIGestureRecognizer",
+      "compileProbe": "UIKit/TouchEvents/compile_UIGestureRecognizer_view"
+    },
+    {
+      "name": "UIGestureRecognizer.isEnabled",
+      "kind": "property",
+      "declaration": "var isEnabled: Bool { get set }",
+      "availability": {
+        "iOS": "3.2",
+        "iPadOS": "3.2",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uigesturerecognizer/isenabled",
+      "area": "UIKit/UIGestureRecognizer",
+      "compileProbe": "UIKit/TouchEvents/compile_UIGestureRecognizer_isEnabled"
+    },
+    {
+      "name": "UIGestureRecognizer.cancelsTouchesInView",
+      "kind": "property",
+      "declaration": "var cancelsTouchesInView: Bool { get set }",
+      "availability": {
+        "iOS": "3.2",
+        "iPadOS": "3.2",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uigesturerecognizer/cancelstouchesinview",
+      "area": "UIKit/UIGestureRecognizer",
+      "compileProbe": "UIKit/TouchEvents/compile_UIGestureRecognizer_cancelsTouchesInView"
+    },
+    {
+      "name": "UIGestureRecognizer.delaysTouchesBegan",
+      "kind": "property",
+      "declaration": "var delaysTouchesBegan: Bool { get set }",
+      "availability": {
+        "iOS": "3.2",
+        "iPadOS": "3.2",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uigesturerecognizer/delaystouchesbegan",
+      "area": "UIKit/UIGestureRecognizer",
+      "compileProbe": "UIKit/TouchEvents/compile_UIGestureRecognizer_delaysTouchesBegan"
+    },
+    {
+      "name": "UIGestureRecognizer.delaysTouchesEnded",
+      "kind": "property",
+      "declaration": "var delaysTouchesEnded: Bool { get set }",
+      "availability": {
+        "iOS": "3.2",
+        "iPadOS": "3.2",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uigesturerecognizer/delaystouchesended",
+      "area": "UIKit/UIGestureRecognizer",
+      "compileProbe": "UIKit/TouchEvents/compile_UIGestureRecognizer_delaysTouchesEnded"
+    },
+    {
+      "name": "UIGestureRecognizer.name",
+      "kind": "property",
+      "declaration": "var name: String? { get set }",
+      "availability": {
+        "iOS": "11.0",
+        "iPadOS": "11.0",
+        "macCatalyst": "13.1",
+        "tvOS": "11.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uigesturerecognizer/name",
+      "area": "UIKit/UIGestureRecognizer",
+      "compileProbe": "UIKit/TouchEvents/compile_UIGestureRecognizer_name"
+    },
+    {
+      "name": "UIGestureRecognizer.state",
+      "kind": "property",
+      "declaration": "var state: UIGestureRecognizer.State { get set }",
+      "availability": {
+        "iOS": "3.2",
+        "iPadOS": "3.2",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uigesturerecognizer/state-swift.property",
+      "area": "UIKit/UIGestureRecognizer",
+      "compileProbe": "UIKit/TouchEvents/compile_UIGestureRecognizer_state"
+    },
+    {
+      "name": "UIGestureRecognizer.addTarget(_:action:)",
+      "kind": "method",
+      "declaration": "func addTarget(_ target: Any, action: Selector)",
+      "availability": {
+        "iOS": "3.2",
+        "iPadOS": "3.2",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uigesturerecognizer/addtarget(_:action:)",
+      "area": "UIKit/UIGestureRecognizer",
+      "compileProbe": "UIKit/TouchEvents/compile_UIGestureRecognizer_addTarget_action"
+    },
+    {
+      "name": "UIGestureRecognizer.removeTarget(_:action:)",
+      "kind": "method",
+      "declaration": "func removeTarget(_ target: Any?, action: Selector?)",
+      "availability": {
+        "iOS": "3.2",
+        "iPadOS": "3.2",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uigesturerecognizer/removetarget(_:action:)",
+      "area": "UIKit/UIGestureRecognizer",
+      "compileProbe": "UIKit/TouchEvents/compile_UIGestureRecognizer_removeTarget_action"
+    },
+    {
+      "name": "UIGestureRecognizer.location(in:)",
+      "kind": "method",
+      "declaration": "func location(in view: UIView?) -> CGPoint",
+      "availability": {
+        "iOS": "3.2",
+        "iPadOS": "3.2",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uigesturerecognizer/location(in:)",
+      "area": "UIKit/UIGestureRecognizer",
+      "compileProbe": "UIKit/TouchEvents/compile_UIGestureRecognizer_location_in"
+    },
+    {
+      "name": "UIGestureRecognizer.location(ofTouch:in:)",
+      "kind": "method",
+      "declaration": "func location(ofTouch touchIndex: Int, in view: UIView?) -> CGPoint",
+      "availability": {
+        "iOS": "3.2",
+        "iPadOS": "3.2",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uigesturerecognizer/location(oftouch:in:)",
+      "area": "UIKit/UIGestureRecognizer",
+      "compileProbe": "UIKit/TouchEvents/compile_UIGestureRecognizer_location_ofTouch_in"
+    },
+    {
+      "name": "UIGestureRecognizer.require(toFail:)",
+      "kind": "method",
+      "declaration": "func require(toFail otherGestureRecognizer: UIGestureRecognizer)",
+      "availability": {
+        "iOS": "3.2",
+        "iPadOS": "3.2",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uigesturerecognizer/require(tofail:)",
+      "area": "UIKit/UIGestureRecognizer",
+      "compileProbe": "UIKit/TouchEvents/compile_UIGestureRecognizer_require_toFail"
+    },
+    {
+      "name": "UIGestureRecognizer.State",
+      "kind": "enum",
+      "declaration": "enum State",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uigesturerecognizer/state-swift.enum",
+      "area": "UIKit/UIGestureRecognizer",
+      "compileProbe": "UIKit/TouchEvents/compile_type_UIGestureRecognizer_State",
+      "membersTranscribed": true
+    },
+    {
+      "name": "UIGestureRecognizer.State:BitwiseCopyable",
+      "kind": "conformance",
+      "declaration": "extension UIGestureRecognizer.State : BitwiseCopyable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uigesturerecognizer/state-swift.enum",
+      "area": "UIKit/UIGestureRecognizer",
+      "compileProbe": "UIKit/TouchEvents/compile_conformances_UIGestureRecognizer_State"
+    },
+    {
+      "name": "UIGestureRecognizer.State:Equatable",
+      "kind": "conformance",
+      "declaration": "extension UIGestureRecognizer.State : Equatable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uigesturerecognizer/state-swift.enum",
+      "area": "UIKit/UIGestureRecognizer",
+      "compileProbe": "UIKit/TouchEvents/compile_conformances_UIGestureRecognizer_State"
+    },
+    {
+      "name": "UIGestureRecognizer.State:Hashable",
+      "kind": "conformance",
+      "declaration": "extension UIGestureRecognizer.State : Hashable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uigesturerecognizer/state-swift.enum",
+      "area": "UIKit/UIGestureRecognizer",
+      "compileProbe": "UIKit/TouchEvents/compile_conformances_UIGestureRecognizer_State"
+    },
+    {
+      "name": "UIGestureRecognizer.State:RawRepresentable",
+      "kind": "conformance",
+      "declaration": "extension UIGestureRecognizer.State : RawRepresentable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uigesturerecognizer/state-swift.enum",
+      "area": "UIKit/UIGestureRecognizer",
+      "compileProbe": "UIKit/TouchEvents/compile_conformances_UIGestureRecognizer_State"
+    },
+    {
+      "name": "UIGestureRecognizer.State:Sendable",
+      "kind": "conformance",
+      "declaration": "extension UIGestureRecognizer.State : Sendable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uigesturerecognizer/state-swift.enum",
+      "area": "UIKit/UIGestureRecognizer",
+      "compileProbe": "UIKit/TouchEvents/compile_conformances_UIGestureRecognizer_State"
+    },
+    {
+      "name": "UIGestureRecognizer.State:SendableMetatype",
+      "kind": "conformance",
+      "declaration": "extension UIGestureRecognizer.State : SendableMetatype",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uigesturerecognizer/state-swift.enum",
+      "area": "UIKit/UIGestureRecognizer",
+      "compileProbe": "UIKit/TouchEvents/compile_conformances_UIGestureRecognizer_State"
+    },
+    {
+      "name": "UIGestureRecognizer.State.possible",
+      "kind": "case",
+      "declaration": "case possible",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uigesturerecognizer/state-swift.enum/possible",
+      "area": "UIKit/UIGestureRecognizer",
+      "compileProbe": "UIKit/TouchEvents/compile_UIGestureRecognizer_State_possible"
+    },
+    {
+      "name": "UIGestureRecognizer.State.began",
+      "kind": "case",
+      "declaration": "case began",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uigesturerecognizer/state-swift.enum/began",
+      "area": "UIKit/UIGestureRecognizer",
+      "compileProbe": "UIKit/TouchEvents/compile_UIGestureRecognizer_State_began"
+    },
+    {
+      "name": "UIGestureRecognizer.State.changed",
+      "kind": "case",
+      "declaration": "case changed",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uigesturerecognizer/state-swift.enum/changed",
+      "area": "UIKit/UIGestureRecognizer",
+      "compileProbe": "UIKit/TouchEvents/compile_UIGestureRecognizer_State_changed"
+    },
+    {
+      "name": "UIGestureRecognizer.State.ended",
+      "kind": "case",
+      "declaration": "case ended",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uigesturerecognizer/state-swift.enum/ended",
+      "area": "UIKit/UIGestureRecognizer",
+      "compileProbe": "UIKit/TouchEvents/compile_UIGestureRecognizer_State_ended"
+    },
+    {
+      "name": "UIGestureRecognizer.State.cancelled",
+      "kind": "case",
+      "declaration": "case cancelled",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uigesturerecognizer/state-swift.enum/cancelled",
+      "area": "UIKit/UIGestureRecognizer",
+      "compileProbe": "UIKit/TouchEvents/compile_UIGestureRecognizer_State_cancelled"
+    },
+    {
+      "name": "UIGestureRecognizer.State.failed",
+      "kind": "case",
+      "declaration": "case failed",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uigesturerecognizer/state-swift.enum/failed",
+      "area": "UIKit/UIGestureRecognizer",
+      "compileProbe": "UIKit/TouchEvents/compile_UIGestureRecognizer_State_failed"
+    },
+    {
+      "name": "UIGestureRecognizer.State.init(rawValue:)",
+      "kind": "init",
+      "declaration": "init?(rawValue: Int)",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uigesturerecognizer/state-swift.enum/init(rawvalue:)",
+      "area": "UIKit/UIGestureRecognizer",
+      "compileProbe": "UIKit/TouchEvents/compile_UIGestureRecognizer_State_init_rawValue"
+    },
+    {
+      "name": "UIGestureRecognizer.State.rawValue",
+      "kind": "property",
+      "declaration": "var rawValue: Int { get }",
+      "requirementOf": "RawRepresentable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/rawrepresentable/rawvalue-swift.property",
+      "area": "UIKit/UIGestureRecognizer",
+      "compileProbe": "UIKit/TouchEvents/compile_UIGestureRecognizer_State_rawValue"
+    },
+    {
+      "name": "UIGestureRecognizer.State.recognized",
+      "kind": "property",
+      "declaration": "static var recognized: UIGestureRecognizer.State { get }",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uigesturerecognizer/state-swift.enum/recognized",
+      "area": "UIKit/UIGestureRecognizer",
+      "compileProbe": "UIKit/TouchEvents/compile_UIGestureRecognizer_State_recognized"
+    },
+    {
+      "name": "UIGestureRecognizerDelegate",
+      "kind": "protocol",
+      "declaration": "@MainActor protocol UIGestureRecognizerDelegate : NSObjectProtocol",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uigesturerecognizerdelegate",
+      "area": "UIKit/UIGestureRecognizerDelegate",
+      "compileProbe": "UIKit/TouchEvents/compile_type_UIGestureRecognizerDelegate",
+      "membersTranscribed": false
+    },
+    {
+      "name": "UIGestureRecognizerDelegate.gestureRecognizerShouldBegin(_:)",
+      "kind": "method",
+      "declaration": "optional func gestureRecognizerShouldBegin(_ gestureRecognizer: UIGestureRecognizer) -> Bool",
+      "availability": {
+        "iOS": "3.2",
+        "iPadOS": "3.2",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uigesturerecognizerdelegate/gesturerecognizershouldbegin(_:)",
+      "area": "UIKit/UIGestureRecognizerDelegate",
+      "compileProbe": "UIKit/TouchEvents/compile_UIGestureRecognizerDelegate_gestureRecognizerShouldBegin"
+    },
+    {
+      "name": "UIGestureRecognizerDelegate.gestureRecognizer(_:shouldReceive:)",
+      "kind": "method",
+      "declaration": "optional func gestureRecognizer(_ gestureRecognizer: UIGestureRecognizer, shouldReceive touch: UITouch) -> Bool",
+      "availability": {
+        "iOS": "3.2",
+        "iPadOS": "3.2",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uigesturerecognizerdelegate/gesturerecognizer(_:shouldreceive:)-16fuh",
+      "area": "UIKit/UIGestureRecognizerDelegate",
+      "compileProbe": "UIKit/TouchEvents/compile_UIGestureRecognizerDelegate_shouldReceive_touch"
+    },
+    {
+      "name": "UIGestureRecognizerDelegate.gestureRecognizer(_:shouldReceive:)",
+      "kind": "method",
+      "declaration": "optional func gestureRecognizer(_ gestureRecognizer: UIGestureRecognizer, shouldReceive event: UIEvent) -> Bool",
+      "availability": {
+        "iOS": "13.4",
+        "iPadOS": "13.4",
+        "macCatalyst": "13.4",
+        "tvOS": "13.4",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uigesturerecognizerdelegate/gesturerecognizer(_:shouldreceive:)-evxd",
+      "area": "UIKit/UIGestureRecognizerDelegate",
+      "compileProbe": "UIKit/TouchEvents/compile_UIGestureRecognizerDelegate_shouldReceive_event"
+    },
+    {
+      "name": "UIGestureRecognizerDelegate.gestureRecognizer(_:shouldRecognizeSimultaneouslyWith:)",
+      "kind": "method",
+      "declaration": "optional func gestureRecognizer(_ gestureRecognizer: UIGestureRecognizer, shouldRecognizeSimultaneouslyWith otherGestureRecognizer: UIGestureRecognizer) -> Bool",
+      "availability": {
+        "iOS": "3.2",
+        "iPadOS": "3.2",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uigesturerecognizerdelegate/gesturerecognizer(_:shouldrecognizesimultaneouslywith:)",
+      "area": "UIKit/UIGestureRecognizerDelegate",
+      "compileProbe": "UIKit/TouchEvents/compile_UIGestureRecognizerDelegate_gestureRecognizer_shouldRecognizeSimultaneouslyWith"
+    },
+    {
+      "name": "UIGestureRecognizerDelegate.gestureRecognizer(_:shouldRequireFailureOf:)",
+      "kind": "method",
+      "declaration": "optional func gestureRecognizer(_ gestureRecognizer: UIGestureRecognizer, shouldRequireFailureOf otherGestureRecognizer: UIGestureRecognizer) -> Bool",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uigesturerecognizerdelegate/gesturerecognizer(_:shouldrequirefailureof:)",
+      "area": "UIKit/UIGestureRecognizerDelegate",
+      "compileProbe": "UIKit/TouchEvents/compile_UIGestureRecognizerDelegate_gestureRecognizer_shouldRequireFailureOf"
+    },
+    {
+      "name": "UIGestureRecognizerDelegate.gestureRecognizer(_:shouldBeRequiredToFailBy:)",
+      "kind": "method",
+      "declaration": "optional func gestureRecognizer(_ gestureRecognizer: UIGestureRecognizer, shouldBeRequiredToFailBy otherGestureRecognizer: UIGestureRecognizer) -> Bool",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uigesturerecognizerdelegate/gesturerecognizer(_:shouldberequiredtofailby:)",
+      "area": "UIKit/UIGestureRecognizerDelegate",
+      "compileProbe": "UIKit/TouchEvents/compile_UIGestureRecognizerDelegate_gestureRecognizer_shouldBeRequiredToFailBy"
+    },
+    {
+      "name": "UITapGestureRecognizer",
+      "kind": "class",
+      "declaration": "@MainActor class UITapGestureRecognizer",
+      "availability": {
+        "iOS": "3.2",
+        "iPadOS": "3.2",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uitapgesturerecognizer",
+      "area": "UIKit/TouchEvents",
+      "compileProbe": "UIKit/TouchEvents/compile_type_UITapGestureRecognizer",
+      "membersTranscribed": true
+    },
+    {
+      "name": "UITapGestureRecognizer:CVarArg",
+      "kind": "conformance",
+      "declaration": "extension UITapGestureRecognizer : CVarArg",
+      "availability": {
+        "iOS": "3.2",
+        "iPadOS": "3.2",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uitapgesturerecognizer",
+      "area": "UIKit/TouchEvents",
+      "compileProbe": "UIKit/TouchEvents/compile_conformances_UITapGestureRecognizer"
+    },
+    {
+      "name": "UITapGestureRecognizer:CustomDebugStringConvertible",
+      "kind": "conformance",
+      "declaration": "extension UITapGestureRecognizer : CustomDebugStringConvertible",
+      "availability": {
+        "iOS": "3.2",
+        "iPadOS": "3.2",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uitapgesturerecognizer",
+      "area": "UIKit/TouchEvents",
+      "compileProbe": "UIKit/TouchEvents/compile_conformances_UITapGestureRecognizer"
+    },
+    {
+      "name": "UITapGestureRecognizer:CustomStringConvertible",
+      "kind": "conformance",
+      "declaration": "extension UITapGestureRecognizer : CustomStringConvertible",
+      "availability": {
+        "iOS": "3.2",
+        "iPadOS": "3.2",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uitapgesturerecognizer",
+      "area": "UIKit/TouchEvents",
+      "compileProbe": "UIKit/TouchEvents/compile_conformances_UITapGestureRecognizer"
+    },
+    {
+      "name": "UITapGestureRecognizer:Equatable",
+      "kind": "conformance",
+      "declaration": "extension UITapGestureRecognizer : Equatable",
+      "availability": {
+        "iOS": "3.2",
+        "iPadOS": "3.2",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uitapgesturerecognizer",
+      "area": "UIKit/TouchEvents",
+      "compileProbe": "UIKit/TouchEvents/compile_conformances_UITapGestureRecognizer"
+    },
+    {
+      "name": "UITapGestureRecognizer:Hashable",
+      "kind": "conformance",
+      "declaration": "extension UITapGestureRecognizer : Hashable",
+      "availability": {
+        "iOS": "3.2",
+        "iPadOS": "3.2",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uitapgesturerecognizer",
+      "area": "UIKit/TouchEvents",
+      "compileProbe": "UIKit/TouchEvents/compile_conformances_UITapGestureRecognizer"
+    },
+    {
+      "name": "UITapGestureRecognizer:NSObjectProtocol",
+      "kind": "conformance",
+      "declaration": "extension UITapGestureRecognizer : NSObjectProtocol",
+      "availability": {
+        "iOS": "3.2",
+        "iPadOS": "3.2",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uitapgesturerecognizer",
+      "area": "UIKit/TouchEvents",
+      "compileProbe": "UIKit/TouchEvents/compile_conformances_UITapGestureRecognizer"
+    },
+    {
+      "name": "UITapGestureRecognizer:Sendable",
+      "kind": "conformance",
+      "declaration": "extension UITapGestureRecognizer : Sendable",
+      "availability": {
+        "iOS": "3.2",
+        "iPadOS": "3.2",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uitapgesturerecognizer",
+      "area": "UIKit/TouchEvents",
+      "compileProbe": "UIKit/TouchEvents/compile_conformances_UITapGestureRecognizer"
+    },
+    {
+      "name": "UITapGestureRecognizer:SendableMetatype",
+      "kind": "conformance",
+      "declaration": "extension UITapGestureRecognizer : SendableMetatype",
+      "availability": {
+        "iOS": "3.2",
+        "iPadOS": "3.2",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uitapgesturerecognizer",
+      "area": "UIKit/TouchEvents",
+      "compileProbe": "UIKit/TouchEvents/compile_conformances_UITapGestureRecognizer"
+    },
+    {
+      "name": "UITapGestureRecognizer.numberOfTapsRequired",
+      "kind": "property",
+      "declaration": "var numberOfTapsRequired: Int { get set }",
+      "availability": {
+        "iOS": "3.2",
+        "iPadOS": "3.2",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uitapgesturerecognizer/numberoftapsrequired",
+      "area": "UIKit/TouchEvents",
+      "compileProbe": "UIKit/TouchEvents/compile_UITapGestureRecognizer_numberOfTapsRequired"
+    },
+    {
+      "name": "UITapGestureRecognizer.numberOfTouchesRequired",
+      "kind": "property",
+      "declaration": "var numberOfTouchesRequired: Int { get set }",
+      "availability": {
+        "iOS": "3.2",
+        "iPadOS": "3.2",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uitapgesturerecognizer/numberoftouchesrequired",
+      "area": "UIKit/TouchEvents",
+      "compileProbe": "UIKit/TouchEvents/compile_UITapGestureRecognizer_numberOfTouchesRequired"
+    },
+    {
+      "name": "UITapGestureRecognizer.buttonMaskRequired",
+      "kind": "property",
+      "declaration": "var buttonMaskRequired: UIEvent.ButtonMask { get set }",
+      "availability": {
+        "iOS": "13.4",
+        "iPadOS": "13.4",
+        "macCatalyst": "13.4",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uitapgesturerecognizer/buttonmaskrequired",
+      "area": "UIKit/TouchEvents",
+      "compileProbe": "UIKit/TouchEvents/compile_UITapGestureRecognizer_buttonMaskRequired"
+    },
+    {
+      "name": "UIApplication.sendEvent(_:)",
+      "kind": "method",
+      "declaration": "func sendEvent(_ event: UIEvent)",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiapplication/sendevent(_:)",
+      "area": "UIKit/UIApplication",
+      "compileProbe": "UIKit/TouchEvents/compile_UIApplication_sendEvent"
+    },
+    {
+      "name": "UIApplication.sendAction(_:to:from:for:)",
+      "kind": "method",
+      "declaration": "func sendAction(_ action: Selector, to target: Any?, from sender: Any?, for event: UIEvent?) -> Bool",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiapplication/sendaction(_:to:from:for:)",
+      "area": "UIKit/UIApplication",
+      "compileProbe": "UIKit/TouchEvents/compile_UIApplication_sendAction_to_from_for"
+    },
+    {
+      "name": "UIWindow.sendEvent(_:)",
+      "kind": "method",
+      "declaration": "func sendEvent(_ event: UIEvent)",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiwindow/sendevent(_:)",
+      "area": "UIKit/UIWindow",
+      "compileProbe": "UIKit/TouchEvents/compile_UIWindow_sendEvent"
     }
   ]
 }
