@@ -144,7 +144,9 @@ of the refusal; otherwise the report is on standard output only and nothing is t
 During building, twenty consecutive probes in id order with the same compiler diagnostic
 text stop the run with status 4. The comparison omits locations, source excerpts and the
 probe's own file, id and generated function names from placed diagnostics. For an unplaced
-failure the remaining compiler output is significant too. Individual builds are submitted in
+failure the remaining compiler output is significant too, after removing source locations and
+excerpts, temporary object names and directory paths, individual build directory numbers, and
+stack addresses and offsets. Individual builds are submitted in
 batches of at most eight so later batches need not be built after the limit. During each
 execution run, twenty consecutive crashes with the same `Fatal error: ProbeKit:` message
 in the crashed probe's own console likewise stop the run with status 4. A different failure

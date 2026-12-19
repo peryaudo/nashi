@@ -87,7 +87,7 @@ def compile_swift(machine, args):
                 if identifier in machine.get("table_errors", {}):
                     errors.append("%s:%d:80: error: %s" % (table[0], row[0], machine["table_errors"][identifier]))
                 if identifier in machine.get("compiler_dies_on", {}):  # an error the probe causes that has no place in it
-                    errors.append(machine["compiler_dies_on"][identifier])
+                    errors.append(machine["compiler_dies_on"][identifier].replace("@OUTPUT@", output).replace("@SOURCE@", path))
                 if len(errors) > first:
                     failing.append(errors[first:])
                 if identifier in machine.get("warnings", {}):

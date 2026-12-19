@@ -518,6 +518,35 @@ class ProbesThatFail(OracleRunCase):
         self.assertLess(len(self.probes_built()), 32)
         self.assertEqual(self.launches(), [])
 
+    def test_repeated_unplaced_diagnostics_ignore_transient_build_details(self):
+        ids = [self.probe("Foundation/Data/p%02d" % n) for n in range(32)]
+        diagnostics = {}
+        for n, identifier in enumerate(ids):
+            temporary = ("/private/var/folders/aa/session%02d/T/TemporaryDirectory.random%02d" % (n, n)
+                         if n % 2 else "/tmp/session%02d" % n)
+            name = identifier.rsplit("/", 1)[-1] + (".swift" if n % 2 else "")
+            obj = "%s/%s-%06x.o" % (temporary, name, n)
+            diagnostics[identifier] = (
+                "Undefined symbols for architecture arm64:\n"
+                "  \"_missingSymbol\", referenced from:\n"
+                "      helper() in %s\n"
+                "Program arguments: swift-frontend @SOURCE@ -o @OUTPUT@ -output-file-map %s/map-%06x.json "
+                "-module-cache-path /tmp/TemporaryDirectory.cache%02d\n"
+                "While compiling @SOURCE@:%d:%d\n"
+                "    let value%d = missingSymbol\n"
+                "%s^\n"
+                "0 swift-frontend 0x%x helper + %d\n"
+                "error: link command failed with exit code 1"
+                % (obj, temporary, n, n, n + 2, n + 3, n, " " * (n + 1), 0x1000 + n, n + 4))
+        self.machine["compiler_dies_on"] = diagnostics
+        self.assertEqual(self.run_oracle(*ids), 4, self.stderr)
+        self.assertIs(self.report["repeated_failure"], True)
+        self.assertIn("20 consecutive probes failed to build with the same message:", self.report["error"])
+        self.assertIn('"_missingSymbol"', self.report["error"])
+        self.assertEqual(self.statuses(), {i: "build_error" if n < 20 else "error" for n, i in enumerate(ids)})
+        self.assertLess(len(self.probes_built()), 32)
+        self.assertEqual(self.launches(), [])
+
     def test_different_unplaced_diagnostics_with_the_same_final_error_do_not_stop(self):
         ids = [self.probe("Foundation/Data/p%02d" % n) for n in range(23)]
         self.machine["compiler_dies_on"] = {

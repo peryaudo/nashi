@@ -641,18 +641,47 @@ def build_host(root, pin, python, build_dir, stage, output, host, probes):
     return status, text, table_path
 
 
+def unplaced_message(probe, message):
+    """Remove transient compiler artifacts while keeping names of missing symbols and files."""
+    # Individual builds have numbered output directories. The stage itself is already
+    # mapped back by build_alone; command lines can also name the output directory.
+    message = re.sub(r"(?<=/alone/)\d+(?=/)", "<build>", message)
+    message = re.sub(r"(?:/private)?/var/folders/[^/\s]+/[^/\s]+/T/", "<tmp>/", message)
+    message = re.sub(r"(?:/private)?/tmp/(?=TemporaryDirectory\.)", "<tmp>/", message)
+    message = re.sub(r"(?<=/)TemporaryDirectory\.[A-Za-z0-9_-]+(?=/)", "<temporary>", message)
+    message = re.sub(r"(?<=<tmp>/)TemporaryDirectory\.[A-Za-z0-9_-]+(?=[\s\"'():,]|$)", "<temporary>", message)
+    # Generated artifacts in temporary directories can have arbitrary parent directories.
+    artifacts = r"(?:o|json|autolink|resp|filelist|dia|swiftmodule|swiftdoc|swiftdeps)"
+    message = re.sub(r"(?:<tmp>|(?:/private)?/tmp)(?:/[^/\s\"'():,]+)*/(?=[^/\s\"'():,]+\." + artifacts + r"\b)",
+                     "<tmp>/", message)
+    names = "|".join(re.escape(name) for name in (probe.id.rsplit("/", 1)[-1], "probe_" + probe.id.replace("/", "_")))
+    message = re.sub(r"(?<![\w])(?:" + names + r")(?:\.swift)?(?:-[A-Za-z0-9_-]+)?\.o\b",
+                     "<probe>.o", message)
+    message = re.sub(r"(?<=<tmp>/)([A-Za-z0-9_.-]+)-[0-9a-fA-F]{6,}(?=\." + artifacts + r"\b)", r"\1-<suffix>", message)
+    message = re.sub(r"(?<![\w])0x[0-9a-fA-F]+\b", "<address>", message)
+    message = re.sub(r"(?m)^([^\n]*<address>[^\n]*?) \+ \d+\b", r"\1 + <offset>", message)
+    message = re.sub(r"(\.(?:swift|cpp|cc|c|hpp|h|mm|m)):\d+(?::\d+)?\b", r"\1:<position>", message)
+    message = re.sub(r"\b(line|column) \d+\b", r"\1 <position>", message)
+    return message
+
+
 def build_message(probe, body, unplaced=False):
     """Compare compiler diagnostic text, without source excerpts, locations or probe names."""
     messages = []
-    for line in body.splitlines():
+    lines = body.splitlines()
+    caret = re.compile(r"^\s*(?:\|\s*)?[~^][~^\s]*$")
+    for index, line in enumerate(lines):
         header = DIAGNOSTIC.match(line)
         if header:
             messages.append(header.group("kind") + ": " + line[header.end():])
         elif UNPLACED_ERROR.match(line):
             messages.append(UNPLACED_ERROR.sub("error: ", line, count=1))
-        elif unplaced:
+        elif unplaced and not (caret.match(line) or re.match(r"^\s*\d+\s*\|", line)
+                               or (index + 1 < len(lines) and caret.match(lines[index + 1]))):
             messages.append(line)
     message = "\n".join(messages) or body
+    if unplaced:
+        message = unplaced_message(probe, message)
     for name in ("probe_" + probe.id.replace("/", "_"), probe.id + ".swift",
                  probe.id, probe.id.split("/")[-1] + ".swift"):
         message = message.replace(name, "<probe>")

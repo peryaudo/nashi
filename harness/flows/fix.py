@@ -194,30 +194,62 @@ class Item(ItemStart):
         if check["exit"] != 0:
             self.stuck(f"tools/conform --goldens failed (exit {check['exit']}):\n{check['tail']}")
 
+    def repair_head(self):
+        head = self.run(self.wt, "git rev-parse --verify HEAD", True)
+        commit = head and head.get("output")
+        if not head or head.get("exit") != 0 or not isinstance(commit, str) or not re.fullmatch(
+                r"[0-9a-f]{40}|[0-9a-f]{64}", commit):
+            self.defect("git rev-parse could not identify the commit before repair")
+        return commit
+
+    def same_repair_trees(self, area, before, after):
+        diff = self.run(self.wt, f"git diff --quiet --no-ext-diff {before} {after} -- "
+                        f"conformance/probes/{area} conformance/holdout/{area}")
+        if not diff or diff.get("exit") not in (0, 1):
+            self.defect("git diff could not compare the committed probe trees")
+        return diff["exit"] == 0
+
     def request_area(self, area, oracle):
         """Return probe errors and exit 2 tree refusals to the author and retry.
 
-        A repeated probe error stops with its latest diagnostic. For exit 2, stop
-        after two consecutive repairs leave both committed probe trees unchanged.
+        A repeated probe error stops with its latest diagnostic. For exit 2
+        and repetition stops, stop after two consecutive repairs leave both
+        committed probe trees unchanged (for repetition stops, per failing id).
         """
         previous, warned = None, False
         seen_errors = set()
+        repetition_commit, previous_repetition = None, {}
         while True:
             if oracle is None:
                 oracle = self.run(self.wt, f"harness/oracle-request --area {area}", True)
             if oracle and oracle.get("exit") == 4:
-                errors = self.steps.oracle_refusals(self.wt, oracle)
+                repetition_stop, errors = self.steps.oracle_refusals(self.wt, oracle)
                 if not errors:
                     return oracle
-                repeated = errors.keys() & seen_errors
-                if repeated:
-                    self.stuck("The oracle refused a probe again:\n" + "\n".join(
-                        dict.fromkeys(errors[key] for key in sorted(repeated))))
-                seen_errors.update(errors)
+                warning = ""
+                if repetition_stop:
+                    commit = self.repair_head()
+                    if repetition_commit is None or not self.same_repair_trees(area, repetition_commit, commit):
+                        previous_repetition = {}
+                    repeated = errors.keys() & previous_repetition.keys()
+                    if any(previous_repetition[key] for key in repeated):
+                        self.stuck(f"oracle refused {area} again, committed probe trees unchanged:\n"
+                                   + "\n".join(dict.fromkeys(errors[key] for key in sorted(repeated))))
+                    previous_repetition = {key: key in repeated for key in errors}
+                    repetition_commit = commit
+                    warning = PROBE_REPEAT + "\n" if repeated else ""
+                else:
+                    repetition_commit, previous_repetition = None, {}
+                    repeated = errors.keys() & seen_errors
+                    if repeated:
+                        self.stuck("The oracle refused a probe again:\n" + "\n".join(
+                            dict.fromkeys(errors[key] for key in sorted(repeated))))
+                    seen_errors.update(errors)
                 self.author(
                     f"The oracle refused {area}. Repair the probe failures below. If the repeated-failure limit stopped "
                     "the run, read its full result, repair build errors in place, and repair or discard crashed probes "
                     "under the usual oracle repair rules. The undecided probes still need to run. Otherwise repair probes marked error:\n"
+                    + warning
                     + "\n".join(dict.fromkeys(errors.values()))
                     + f"\nCommit the repairs. The flow will request {area} again.",
                     oracle_repair=True, shared_answer=True)
@@ -227,19 +259,13 @@ class Item(ItemStart):
             path = oracle and oracle.get("exit") == 2 and oracle_path(oracle)
             if not path:
                 return oracle
-            head = self.run(self.wt, "git rev-parse --verify HEAD", True)
-            commit = head and head.get("output")
-            if not head or head.get("exit") != 0 or not isinstance(commit, str) or not re.fullmatch(
-                    r"[0-9a-f]{40}|[0-9a-f]{64}", commit):
-                self.defect("git rev-parse could not identify the commit before repair")
+            repetition_commit, previous_repetition = None, {}
+            commit = self.repair_head()
             if previous:
-                diff = self.run(self.wt, f"git diff --quiet --no-ext-diff {previous} {commit} -- "
-                                f"conformance/probes/{area} conformance/holdout/{area}")
-                if not diff or diff.get("exit") not in (0, 1):
-                    self.defect("git diff could not compare the committed probe trees")
-                if warned and diff["exit"] == 0:
+                unchanged = self.same_repair_trees(area, previous, commit)
+                if warned and unchanged:
                     self.stuck(f"oracle refused {area} again, committed probe trees unchanged")
-                warned = diff["exit"] == 0
+                warned = unchanged
             previous = commit
             self.author(
                 f"The oracle refused {area}. Read the full result from the repository root:\n{path}\n{PROBE_REPEAT if warned else ''}\n"

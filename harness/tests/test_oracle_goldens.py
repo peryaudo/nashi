@@ -406,7 +406,8 @@ class MissingGoldensTest(unittest.TestCase):
                     next_failures.insert(0, dict(undecided, status=failure, detail="repeated failure"))
                     result, steps, prompts = self.run_item(kind, [False], publicOnly=not held, exits=[4, 4, 0],
                         repeatedStops={1: message, 2: message}, probeErrors=[[*probes, undecided], next_failures, []])
-                    self.assertEqual(steps, [self.author, ORACLE + self.area] * 2 + [self.author] + self.request + self.finish)
+                    self.assertEqual(steps, [self.author, ORACLE + self.area, HEAD, self.author,
+                                             ORACLE + self.area, HEAD, DIFF, self.author] + self.request + self.finish)
                     self.assertEqual(result["status"], "landed")
                     self.assertIn("The undecided probes still need to run", prompts[1])
                     self.assertIn("oracle/results/" + ("conformance/holdout/" if held else "") + "job-1.json", prompts[1])
@@ -415,6 +416,42 @@ class MissingGoldensTest(unittest.TestCase):
                     else:
                         self.assertIn(message, prompts[1])
                     self.assertNotIn(undecided["id"], prompts[1])
+
+    def test_repetition_stop_allows_same_ids_after_committed_probe_repair(self):
+        build = "20 consecutive probes failed to build with the same message:\nerror: repeated failure"
+        crash = "20 consecutive probes ended the host with the same message:\nProbeKit: new failure"
+        for kind in ("area", "fix"):
+            for held in (False, True):
+                with self.subTest(kind=kind, held=held):
+                    probes = [dict(id=self.area + "/failure%02d" % n, holdout=held, status="build_error",
+                                   detail="repeated failure") for n in range(20)]
+                    crashes = [dict(probe, status="crash", detail="new failure") for probe in probes]
+                    result, steps, prompts = self.run_item(kind, [False], publicOnly=not held, exits=[4, 4, 0],
+                        repeatedStops={1: build, 2: crash}, probeErrors=[probes, crashes, []],
+                        repairs=["holdout" if held else "probes"] * 2)
+                    self.assertEqual(steps, [self.author, ORACLE + self.area, HEAD, self.author,
+                                             ORACLE + self.area, HEAD, DIFF, self.author] + self.request + self.finish)
+                    self.assertEqual(result["status"], "landed")
+                    self.assertNotIn(self.warning, prompts[2])
+                    if not held:
+                        self.assertIn(crash, prompts[2])
+
+    def test_repetition_stop_warns_then_stops_after_two_unchanged_repairs(self):
+        message = "20 consecutive probes failed to build with the same message:\nerror: repeated failure"
+        for kind in ("area", "fix"):
+            for held in (False, True):
+                with self.subTest(kind=kind, held=held):
+                    probes = [dict(id=self.area + "/failure%02d" % n, holdout=held, status="build_error",
+                                   detail="repeated failure") for n in range(20)]
+                    result, steps, prompts = self.run_item(kind, [], publicOnly=not held, exits=[4, 4, 4],
+                        repeatedStops={1: message, 2: message, 3: message}, probeErrors=[probes] * 3)
+                    self.assertEqual(steps, [self.author, ORACLE + self.area, HEAD, self.author,
+                                             ORACLE + self.area, HEAD, DIFF, self.author,
+                                             ORACLE + self.area, HEAD, DIFF])
+                    self.assertEqual(result["status"], "stuck")
+                    self.assertIn("committed probe trees unchanged", result["reason"])
+                    self.assertNotIn(self.warning, prompts[1])
+                    self.assertIn(self.warning, prompts[2])
 
     def test_stopped_sealed_result_with_null_printed_error_remains_a_run_failure(self):
         path = "oracle/results/conformance/holdout/job-1.json"

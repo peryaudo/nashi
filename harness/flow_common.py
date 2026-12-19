@@ -173,23 +173,24 @@ def oracle_path(ran):
 
 
 def oracle_probe_errors(ran, load_sealed, names_holdout):
-    """Result v1 (oracle/README.md). Keep sealed identities only as comparison keys.
+    """Result v1 (oracle/README.md). Return the repetition flag and repair diagnostics.
 
+    Keep sealed identities only as comparison keys.
     A stopped run's error takes precedence over undecided probes. A repetition
     stop instead sends the decided build errors and crashes back for repair.
     """
     try:
         reply = parse_json(ran.get("output") or ran.get("json") or ran.get("tail"))
     except (TypeError, ValueError):
-        return {}
+        return False, {}
     if not isinstance(reply, dict) or "probes" not in reply:
-        return {}
+        return False, {}
     repeated = reply.get("repeated_failure") is True
     if "repeated_failure" in reply and (not repeated or ran["exit"] != 4 or not isinstance(reply.get("error"), str)
                                        or not reply["error"]):
         raise ValueError("invalid oracle repeated-failure stop")
     if reply.get("error") is not None and not repeated:
-        return {}
+        return False, {}
     path = oracle_path(ran)
     if not path:
         raise ValueError("missing oracle result path")
@@ -207,7 +208,7 @@ def oracle_probe_errors(ran, load_sealed, names_holdout):
         if repeated and (not isinstance(reply.get("error"), str) or not reply["error"]):
             raise ValueError("invalid sealed repeated-failure stop")
         if reply.get("error") is not None and not repeated:
-            return {}
+            return False, {}
     probes = reply.get("probes")
     if not isinstance(probes, list):
         raise ValueError("invalid oracle probe list")
@@ -235,7 +236,7 @@ def oracle_probe_errors(ran, load_sealed, names_holdout):
         else:
             detail = f"{identifier}: {probe['detail']}"
             errors[identifier] = (f"{identifier}: see {path}" if names_holdout(detail) else detail)
-    return errors
+    return repeated, errors
 
 
 def quote(path):

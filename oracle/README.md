@@ -232,6 +232,9 @@ and the additional field `"repeated_failure": true`. Its `error` gives the count
 matching diagnostic. The repair flow sends the decided crashes and build errors to the
 probe author, then requests the area again. The undecided probes have status `error`
 and are left for that next request. Other stopped runs have no such field.
+As for missing goldens, the flow warns when a failing id recurs with unchanged committed
+area probe trees and stops when it persists across two consecutive repairs
+(harness/repair-sources.md).
 
 A job that names at least one holdout probe has its result, in the form above, in
 `oracle/results/conformance/holdout/<id>.json`, a place the hooks keep implementers from reading

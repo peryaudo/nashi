@@ -29,6 +29,13 @@ and must change the probe, discard it where allowed, or explain why
 neither is possible. The flow stops when a key persists across two
 consecutive repairs. There is no limit on repair rounds (ADR-0122).
 
+For a repeated-failure oracle stop (oracle/README.md, "Result"), the flow
+already has the failing probe identities from the result. It compares the
+same two committed area trees with Git between requests and tracks repeated
+identities only while both trees are unchanged. The warning and stop rules
+are the same as for missing goldens. An identity that fails again after a
+committed tree change starts a new repair history.
+
 An invalid invocation, an unreadable tree, no missing probes or a missing
 regular source file in HEAD gives a diagnostic on stderr, no stdout and a
 nonzero exit. The flow also rejects empty or malformed output, repeated
