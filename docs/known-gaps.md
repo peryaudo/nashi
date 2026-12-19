@@ -855,7 +855,7 @@ failures above and the 90 probes named below, which are of these kinds:
 ## CoreGraphics/Geometry
 
 - 2026-12-18 `dictionaryRepresentation` and `init(dictionaryRepresentation:)` of `CGPoint`, `CGSize` and `CGRect` are not declared and have no `api-docs` entry: their type is `CFDictionary`, which no module of Nashi declares (`docs/spec/CoreGraphics/Geometry.md`, "Scope").
-- 2026-12-18 `applying(_:)` of `CGPoint`, `CGSize` and `CGRect` is not declared and has no `api-docs` entry: it takes a `CGAffineTransform`, which belongs to the area of the transforms.
+- 2026-12-18 `applying(_:)` of `CGPoint`, `CGSize` and `CGRect` is not declared and has no `api-docs` entry: it takes a `CGAffineTransform`, which belongs to the area of the transforms. Settled 2026-12-18: the area `CoreGraphics/CGAffineTransform` declares the three members and holds their entries.
 - 2026-12-18 The C-style geometry functions and constants (`CGRectMake`, `CGRectUnion`, `CGRectZero` and the like) are not declared, though they have documentation pages; the structures' members cover what they do.
 - 2026-12-18 The three documented `formattedDescription` properties are absent in the oracle SDK, including when CoreFoundation is imported. They await an SDK with these declarations.
 - Settled 2026-12-18: the 32 representation failures recorded before
@@ -906,3 +906,8 @@ Members with a documentation page that the area of the layer as a model does not
   probes stay unskipped and are owed by `fix UIKit/SolidColorViewsOnTarget`
   after UIKit view and color support, `QuartzCore/LayerRender`, and
   `harness/probekit-view-samples`. See the [memo](spec/UIKit/SolidColorViews.md).
+
+## CoreGraphics/CGAffineTransform
+
+- 2026-12-18 The C-style functions and the constant of the transform (`CGAffineTransformMake`, `CGAffineTransformConcat`, `CGPointApplyAffineTransform`, `CGAffineTransformIdentity` and the like) are not declared, though they have documentation pages; the members of the structures cover what they do (`docs/spec/CoreGraphics/CGAffineTransform.md`, "Scope").
+- 2026-12-18 `CGPoint.applying(_:)` for a `ProjectionTransform` is not declared and has no `api-docs` entry: the type is SwiftUI's.

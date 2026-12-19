@@ -61,8 +61,8 @@ Not in this area:
 
 - `dictionaryRepresentation` and `init(dictionaryRepresentation:)` of the point, the size and the
   rectangle [P], [S], [R]: their type is `CFDictionary`, which no module of Nashi declares.
-- `applying(_:)`: it takes a `CGAffineTransform` (or SwiftUI's `ProjectionTransform`), which is the
-  area of the transforms.
+- `applying(_:)`: the form that takes a `CGAffineTransform` is in the area
+  `CoreGraphics/CGAffineTransform`; the one that takes a `ProjectionTransform` is SwiftUI's.
 - `customPlaygroundQuickLook`: deprecated.
 - `CGSize.init(_: CVImageSize)`, the `Animatable` and `CVAttachmentValueRepresentable`
   conformances, `CGRect.inset(by: UIEdgeInsets)`: CoreVideo's, SwiftUI's and UIKit's areas.

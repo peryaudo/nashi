@@ -5888,6 +5888,489 @@
       "url": "https://developer.apple.com/documentation/swift/rawrepresentable",
       "area": "CoreGraphics/Geometry",
       "compileProbe": "CoreGraphics/Geometry/compile_CGRectEdge_rawValue"
+    },
+    {
+      "name": "CGAffineTransform",
+      "kind": "struct",
+      "declaration": "struct CGAffineTransform",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/corefoundation/cgaffinetransform",
+      "area": "CoreGraphics/CGAffineTransform",
+      "compileProbe": "CoreGraphics/CGAffineTransform/compile_type_CGAffineTransform"
+    },
+    {
+      "name": "CGAffineTransform:BitwiseCopyable",
+      "kind": "conformance",
+      "declaration": "extension CGAffineTransform : BitwiseCopyable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/corefoundation/cgaffinetransform",
+      "area": "CoreGraphics/CGAffineTransform",
+      "compileProbe": "CoreGraphics/CGAffineTransform/compile_CGAffineTransform_conforms_BitwiseCopyable"
+    },
+    {
+      "name": "CGAffineTransform:Decodable",
+      "kind": "conformance",
+      "declaration": "extension CGAffineTransform : Decodable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/corefoundation/cgaffinetransform",
+      "area": "CoreGraphics/CGAffineTransform",
+      "compileProbe": "CoreGraphics/CGAffineTransform/compile_CGAffineTransform_conforms_Decodable"
+    },
+    {
+      "name": "CGAffineTransform:Encodable",
+      "kind": "conformance",
+      "declaration": "extension CGAffineTransform : Encodable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/corefoundation/cgaffinetransform",
+      "area": "CoreGraphics/CGAffineTransform",
+      "compileProbe": "CoreGraphics/CGAffineTransform/compile_CGAffineTransform_conforms_Encodable"
+    },
+    {
+      "name": "CGAffineTransform:Equatable",
+      "kind": "conformance",
+      "declaration": "extension CGAffineTransform : Equatable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/corefoundation/cgaffinetransform",
+      "area": "CoreGraphics/CGAffineTransform",
+      "compileProbe": "CoreGraphics/CGAffineTransform/compile_CGAffineTransform_conforms_Equatable"
+    },
+    {
+      "name": "CGAffineTransform:Hashable",
+      "kind": "conformance",
+      "declaration": "extension CGAffineTransform : Hashable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/corefoundation/cgaffinetransform",
+      "area": "CoreGraphics/CGAffineTransform",
+      "compileProbe": "CoreGraphics/CGAffineTransform/compile_CGAffineTransform_conforms_Hashable"
+    },
+    {
+      "name": "CGAffineTransform:Sendable",
+      "kind": "conformance",
+      "declaration": "extension CGAffineTransform : Sendable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/corefoundation/cgaffinetransform",
+      "area": "CoreGraphics/CGAffineTransform",
+      "compileProbe": "CoreGraphics/CGAffineTransform/compile_CGAffineTransform_conforms_Sendable"
+    },
+    {
+      "name": "CGAffineTransform.init()",
+      "kind": "init",
+      "declaration": "init()",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/corefoundation/cgaffinetransform/init()",
+      "area": "CoreGraphics/CGAffineTransform",
+      "compileProbe": "CoreGraphics/CGAffineTransform/compile_CGAffineTransform_init"
+    },
+    {
+      "name": "CGAffineTransform.init(a:b:c:d:tx:ty:)",
+      "kind": "init",
+      "declaration": "init(a: CGFloat, b: CGFloat, c: CGFloat, d: CGFloat, tx: CGFloat, ty: CGFloat)",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/corefoundation/cgaffinetransform/init(a:b:c:d:tx:ty:)",
+      "area": "CoreGraphics/CGAffineTransform",
+      "compileProbe": "CoreGraphics/CGAffineTransform/compile_CGAffineTransform_init_a_b_c_d_tx_ty"
+    },
+    {
+      "name": "CGAffineTransform.init(_:_:_:_:_:_:)",
+      "kind": "init",
+      "declaration": "init(_ a: CGFloat, _ b: CGFloat, _ c: CGFloat, _ d: CGFloat, _ tx: CGFloat, _ ty: CGFloat)",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/corefoundation/cgaffinetransform/init(_:_:_:_:_:_:)",
+      "area": "CoreGraphics/CGAffineTransform",
+      "compileProbe": "CoreGraphics/CGAffineTransform/compile_CGAffineTransform_init_unlabeled"
+    },
+    {
+      "name": "CGAffineTransform.init(rotationAngle:)",
+      "kind": "init",
+      "declaration": "init(rotationAngle angle: CGFloat)",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/corefoundation/cgaffinetransform/init(rotationangle:)",
+      "area": "CoreGraphics/CGAffineTransform",
+      "compileProbe": "CoreGraphics/CGAffineTransform/compile_CGAffineTransform_init_rotationAngle"
+    },
+    {
+      "name": "CGAffineTransform.init(scaleX:y:)",
+      "kind": "init",
+      "declaration": "init(scaleX sx: CGFloat, y sy: CGFloat)",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/corefoundation/cgaffinetransform/init(scalex:y:)",
+      "area": "CoreGraphics/CGAffineTransform",
+      "compileProbe": "CoreGraphics/CGAffineTransform/compile_CGAffineTransform_init_scaleX_y"
+    },
+    {
+      "name": "CGAffineTransform.init(translationX:y:)",
+      "kind": "init",
+      "declaration": "init(translationX tx: CGFloat, y ty: CGFloat)",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/corefoundation/cgaffinetransform/init(translationx:y:)",
+      "area": "CoreGraphics/CGAffineTransform",
+      "compileProbe": "CoreGraphics/CGAffineTransform/compile_CGAffineTransform_init_translationX_y"
+    },
+    {
+      "name": "CGAffineTransform.init(_:)",
+      "kind": "init",
+      "declaration": "init(_ components: CGAffineTransformComponents)",
+      "availability": {
+        "iOS": "16.0",
+        "iPadOS": "16.0",
+        "macCatalyst": "16.0",
+        "macOS": "13.0",
+        "tvOS": "16.0",
+        "watchOS": "9.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/corefoundation/cgaffinetransform/init(_:)",
+      "area": "CoreGraphics/CGAffineTransform",
+      "compileProbe": "CoreGraphics/CGAffineTransform/compile_CGAffineTransform_init_components"
+    },
+    {
+      "name": "CGAffineTransform.a",
+      "kind": "property",
+      "declaration": "var a: CGFloat",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/corefoundation/cgaffinetransform/a",
+      "area": "CoreGraphics/CGAffineTransform",
+      "compileProbe": "CoreGraphics/CGAffineTransform/compile_CGAffineTransform_a"
+    },
+    {
+      "name": "CGAffineTransform.b",
+      "kind": "property",
+      "declaration": "var b: CGFloat",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/corefoundation/cgaffinetransform/b",
+      "area": "CoreGraphics/CGAffineTransform",
+      "compileProbe": "CoreGraphics/CGAffineTransform/compile_CGAffineTransform_b"
+    },
+    {
+      "name": "CGAffineTransform.c",
+      "kind": "property",
+      "declaration": "var c: CGFloat",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/corefoundation/cgaffinetransform/c",
+      "area": "CoreGraphics/CGAffineTransform",
+      "compileProbe": "CoreGraphics/CGAffineTransform/compile_CGAffineTransform_c"
+    },
+    {
+      "name": "CGAffineTransform.d",
+      "kind": "property",
+      "declaration": "var d: CGFloat",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/corefoundation/cgaffinetransform/d",
+      "area": "CoreGraphics/CGAffineTransform",
+      "compileProbe": "CoreGraphics/CGAffineTransform/compile_CGAffineTransform_d"
+    },
+    {
+      "name": "CGAffineTransform.tx",
+      "kind": "property",
+      "declaration": "var tx: CGFloat",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/corefoundation/cgaffinetransform/tx",
+      "area": "CoreGraphics/CGAffineTransform",
+      "compileProbe": "CoreGraphics/CGAffineTransform/compile_CGAffineTransform_tx"
+    },
+    {
+      "name": "CGAffineTransform.ty",
+      "kind": "property",
+      "declaration": "var ty: CGFloat",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/corefoundation/cgaffinetransform/ty",
+      "area": "CoreGraphics/CGAffineTransform",
+      "compileProbe": "CoreGraphics/CGAffineTransform/compile_CGAffineTransform_ty"
+    },
+    {
+      "name": "CGAffineTransform.isIdentity",
+      "kind": "property",
+      "declaration": "var isIdentity: Bool { get }",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/corefoundation/cgaffinetransform/isidentity",
+      "area": "CoreGraphics/CGAffineTransform",
+      "compileProbe": "CoreGraphics/CGAffineTransform/compile_CGAffineTransform_isIdentity"
+    },
+    {
+      "name": "CGAffineTransform.identity",
+      "kind": "property",
+      "declaration": "static var identity: CGAffineTransform { get }",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "7.0",
+        "macOS": "10.9",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/corefoundation/cgaffinetransform/identity",
+      "area": "CoreGraphics/CGAffineTransform",
+      "compileProbe": "CoreGraphics/CGAffineTransform/compile_CGAffineTransform_identity"
+    },
+    {
+      "name": "CGAffineTransform.concatenating(_:)",
+      "kind": "method",
+      "declaration": "func concatenating(_ t2: CGAffineTransform) -> CGAffineTransform",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/corefoundation/cgaffinetransform/concatenating(_:)",
+      "area": "CoreGraphics/CGAffineTransform",
+      "compileProbe": "CoreGraphics/CGAffineTransform/compile_CGAffineTransform_concatenating"
+    },
+    {
+      "name": "CGAffineTransform.inverted()",
+      "kind": "method",
+      "declaration": "func inverted() -> CGAffineTransform",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/corefoundation/cgaffinetransform/inverted()",
+      "area": "CoreGraphics/CGAffineTransform",
+      "compileProbe": "CoreGraphics/CGAffineTransform/compile_CGAffineTransform_inverted"
+    },
+    {
+      "name": "CGAffineTransform.rotated(by:)",
+      "kind": "method",
+      "declaration": "func rotated(by angle: CGFloat) -> CGAffineTransform",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/corefoundation/cgaffinetransform/rotated(by:)",
+      "area": "CoreGraphics/CGAffineTransform",
+      "compileProbe": "CoreGraphics/CGAffineTransform/compile_CGAffineTransform_rotated_by"
+    },
+    {
+      "name": "CGAffineTransform.scaledBy(x:y:)",
+      "kind": "method",
+      "declaration": "func scaledBy(x sx: CGFloat, y sy: CGFloat) -> CGAffineTransform",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/corefoundation/cgaffinetransform/scaledby(x:y:)",
+      "area": "CoreGraphics/CGAffineTransform",
+      "compileProbe": "CoreGraphics/CGAffineTransform/compile_CGAffineTransform_scaledBy_x_y"
+    },
+    {
+      "name": "CGAffineTransform.translatedBy(x:y:)",
+      "kind": "method",
+      "declaration": "func translatedBy(x tx: CGFloat, y ty: CGFloat) -> CGAffineTransform",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/corefoundation/cgaffinetransform/translatedby(x:y:)",
+      "area": "CoreGraphics/CGAffineTransform",
+      "compileProbe": "CoreGraphics/CGAffineTransform/compile_CGAffineTransform_translatedBy_x_y"
+    },
+    {
+      "name": "CGAffineTransform.decomposed()",
+      "kind": "method",
+      "declaration": "func decomposed() -> CGAffineTransformComponents",
+      "availability": {
+        "iOS": "16.0",
+        "iPadOS": "16.0",
+        "macCatalyst": "16.0",
+        "macOS": "13.0",
+        "tvOS": "16.0",
+        "watchOS": "9.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/corefoundation/cgaffinetransform/decomposed()",
+      "area": "CoreGraphics/CGAffineTransform",
+      "compileProbe": "CoreGraphics/CGAffineTransform/compile_CGAffineTransform_decomposed"
+    },
+    {
+      "name": "CGAffineTransform.==(_:_:)",
+      "kind": "operator",
+      "declaration": "static func == (lhs: CGAffineTransform, rhs: CGAffineTransform) -> Bool",
+      "requirementOf": "Equatable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/equatable",
+      "area": "CoreGraphics/CGAffineTransform",
+      "compileProbe": "CoreGraphics/CGAffineTransform/compile_CGAffineTransform_operator_equal"
+    },
+    {
+      "name": "CGAffineTransform.hash(into:)",
+      "kind": "method",
+      "declaration": "func hash(into hasher: inout Hasher)",
+      "requirementOf": "Hashable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/hashable",
+      "area": "CoreGraphics/CGAffineTransform",
+      "compileProbe": "CoreGraphics/CGAffineTransform/compile_CGAffineTransform_hash_into"
+    },
+    {
+      "name": "CGAffineTransform.init(from:)",
+      "kind": "init",
+      "declaration": "init(from decoder: any Decoder) throws",
+      "requirementOf": "Decodable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/decodable",
+      "area": "CoreGraphics/CGAffineTransform",
+      "compileProbe": "CoreGraphics/CGAffineTransform/compile_CGAffineTransform_init_from"
+    },
+    {
+      "name": "CGAffineTransform.encode(to:)",
+      "kind": "method",
+      "declaration": "func encode(to encoder: any Encoder) throws",
+      "requirementOf": "Encodable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/encodable",
+      "area": "CoreGraphics/CGAffineTransform",
+      "compileProbe": "CoreGraphics/CGAffineTransform/compile_CGAffineTransform_encode_to"
+    },
+    {
+      "name": "CGAffineTransformComponents",
+      "kind": "struct",
+      "declaration": "struct CGAffineTransformComponents",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/corefoundation/cgaffinetransformcomponents",
+      "area": "CoreGraphics/CGAffineTransform",
+      "compileProbe": "CoreGraphics/CGAffineTransform/compile_type_CGAffineTransformComponents"
+    },
+    {
+      "name": "CGAffineTransformComponents:BitwiseCopyable",
+      "kind": "conformance",
+      "declaration": "extension CGAffineTransformComponents : BitwiseCopyable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/corefoundation/cgaffinetransformcomponents",
+      "area": "CoreGraphics/CGAffineTransform",
+      "compileProbe": "CoreGraphics/CGAffineTransform/compile_CGAffineTransformComponents_conforms_BitwiseCopyable"
+    },
+    {
+      "name": "CGAffineTransformComponents:Sendable",
+      "kind": "conformance",
+      "declaration": "extension CGAffineTransformComponents : Sendable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/corefoundation/cgaffinetransformcomponents",
+      "area": "CoreGraphics/CGAffineTransform",
+      "compileProbe": "CoreGraphics/CGAffineTransform/compile_CGAffineTransformComponents_conforms_Sendable"
+    },
+    {
+      "name": "CGAffineTransformComponents.init()",
+      "kind": "init",
+      "declaration": "init()",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/corefoundation/cgaffinetransformcomponents/init()",
+      "area": "CoreGraphics/CGAffineTransform",
+      "compileProbe": "CoreGraphics/CGAffineTransform/compile_CGAffineTransformComponents_init"
+    },
+    {
+      "name": "CGAffineTransformComponents.init(scale:horizontalShear:rotation:translation:)",
+      "kind": "init",
+      "declaration": "init(scale: CGSize = .init(width: 1, height: 1), horizontalShear: CGFloat = 0, rotation: CGFloat = 0, translation: CGVector = .zero)",
+      "availability": {
+        "iOS": "16.0",
+        "iPadOS": "16.0",
+        "macCatalyst": "16.0",
+        "macOS": "13.0",
+        "tvOS": "16.0",
+        "watchOS": "9.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/corefoundation/cgaffinetransformcomponents/init(scale:horizontalshear:rotation:translation:)-4uvq2",
+      "area": "CoreGraphics/CGAffineTransform",
+      "compileProbe": "CoreGraphics/CGAffineTransform/compile_CGAffineTransformComponents_init_defaults"
+    },
+    {
+      "name": "CGAffineTransformComponents.init(scale:horizontalShear:rotation:translation:)",
+      "kind": "init",
+      "declaration": "init(scale: CGSize, horizontalShear: CGFloat, rotation: CGFloat, translation: CGVector)",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/corefoundation/cgaffinetransformcomponents/init(scale:horizontalshear:rotation:translation:)-xpnj",
+      "area": "CoreGraphics/CGAffineTransform",
+      "compileProbe": "CoreGraphics/CGAffineTransform/compile_CGAffineTransformComponents_init_memberwise"
+    },
+    {
+      "name": "CGAffineTransformComponents.scale",
+      "kind": "property",
+      "declaration": "var scale: CGSize",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/corefoundation/cgaffinetransformcomponents/scale",
+      "area": "CoreGraphics/CGAffineTransform",
+      "compileProbe": "CoreGraphics/CGAffineTransform/compile_CGAffineTransformComponents_scale"
+    },
+    {
+      "name": "CGAffineTransformComponents.horizontalShear",
+      "kind": "property",
+      "declaration": "var horizontalShear: CGFloat",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/corefoundation/cgaffinetransformcomponents/horizontalshear",
+      "area": "CoreGraphics/CGAffineTransform",
+      "compileProbe": "CoreGraphics/CGAffineTransform/compile_CGAffineTransformComponents_horizontalShear"
+    },
+    {
+      "name": "CGAffineTransformComponents.rotation",
+      "kind": "property",
+      "declaration": "var rotation: CGFloat",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/corefoundation/cgaffinetransformcomponents/rotation",
+      "area": "CoreGraphics/CGAffineTransform",
+      "compileProbe": "CoreGraphics/CGAffineTransform/compile_CGAffineTransformComponents_rotation"
+    },
+    {
+      "name": "CGAffineTransformComponents.translation",
+      "kind": "property",
+      "declaration": "var translation: CGVector",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/corefoundation/cgaffinetransformcomponents/translation",
+      "area": "CoreGraphics/CGAffineTransform",
+      "compileProbe": "CoreGraphics/CGAffineTransform/compile_CGAffineTransformComponents_translation"
+    },
+    {
+      "name": "CGPoint.applying(_:)",
+      "kind": "method",
+      "declaration": "func applying(_ t: CGAffineTransform) -> CGPoint",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/corefoundation/cgpoint/applying(_:)-2afxw",
+      "area": "CoreGraphics/CGAffineTransform",
+      "compileProbe": "CoreGraphics/CGAffineTransform/compile_CGPoint_applying"
+    },
+    {
+      "name": "CGSize.applying(_:)",
+      "kind": "method",
+      "declaration": "func applying(_ t: CGAffineTransform) -> CGSize",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/corefoundation/cgsize/applying(_:)",
+      "area": "CoreGraphics/CGAffineTransform",
+      "compileProbe": "CoreGraphics/CGAffineTransform/compile_CGSize_applying"
+    },
+    {
+      "name": "CGRect.applying(_:)",
+      "kind": "method",
+      "declaration": "func applying(_ t: CGAffineTransform) -> CGRect",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/corefoundation/cgrect/applying(_:)",
+      "area": "CoreGraphics/CGAffineTransform",
+      "compileProbe": "CoreGraphics/CGAffineTransform/compile_CGRect_applying"
     }
   ]
 }

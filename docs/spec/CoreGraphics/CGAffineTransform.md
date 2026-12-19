@@ -1,0 +1,210 @@
+<!-- SPDX-License-Identifier: Apache-2.0 -->
+# CoreGraphics/CGAffineTransform
+
+Spec memo for `CGAffineTransform`, `CGAffineTransformComponents` and `applying(_:)` of `CGPoint`,
+`CGSize` and `CGRect`. Statements are own-words summaries of the cited page or source. The oracle
+has not run for this area: no statement below is an oracle answer.
+
+## Sources
+
+Read 2026-12-18, one page at a time. `CF` is https://developer.apple.com/documentation/corefoundation
+and `CGD` is https://developer.apple.com/documentation/coregraphics.
+
+| Tag | Page |
+|---|---|
+| [T] | CF/cgaffinetransform and its member pages |
+| [C] | CF/cgaffinetransformcomponents and its member pages |
+| [App] | CF/cgpoint/applying(_:)-2afxw, CF/cgsize/applying(_:), CF/cgrect/applying(_:) |
+| [Ov] | CGD/cgaffinetransform |
+| [Mk] | CGD/cgaffinetransformmake(_:_:_:_:_:_:) |
+| [MkR], [MkS], [MkT] | CGD/cgaffinetransformmakerotation(_:), cgaffinetransformmakescale(_:_:), cgaffinetransformmaketranslation(_:_:) |
+| [Rot], [Sca], [Tra] | CGD/cgaffinetransformrotate(_:_:), cgaffinetransformscale(_:_:_:), cgaffinetransformtranslate(_:_:_:) |
+| [Con], [Inv] | CGD/cgaffinetransformconcat(_:_:), cgaffinetransforminvert(_:) |
+| [IsI], [Eq] | CGD/cgaffinetransformisidentity(_:), cgaffinetransformequaltotransform(_:_:) |
+| [Pt], [Sz], [Re] | CGD/cgpointapplyaffinetransform(_:_:), cgsizeapplyaffinetransform(_:_:), cgrectapplyaffinetransform(_:_:) |
+| [Q] | Quartz 2D Programming Guide, "Transforms", https://developer.apple.com/library/archive/documentation/GraphicsImaging/Conceptual/drawingwithquartz2d/dq_affine/dq_affine.html |
+| [OV] | Apple's Swift overlay, https://github.com/swiftlang/swift/blob/swift-5.2-RELEASE/stdlib/public/Darwin/CoreGraphics/CoreGraphics.swift |
+
+The pages under [T], [C] and [App] carry a declaration and no description. The meaning of each
+member is therefore taken from the page of the C function it corresponds to. The decomposition has
+no C page there, so nothing read describes it. [OV] is an old release of the code Apple shipped;
+it predicts an answer and does not prove what the simulator does.
+
+## Scope
+
+In this area: the 45 `api-docs/CoreGraphics.json` entries of `CoreGraphics/CGAffineTransform`, all
+declared in `Sources/CoreGraphics/AffineTransform.swift`.
+
+How the entries were transcribed:
+
+- The pages write `Double` for the six stored components, for `init(a:b:c:d:tx:ty:)`, and for
+  `horizontalShear` and `rotation`, while the other members take `CGFloat`. The geometry types had
+  the same mixture, and their compile probes settled on `CGFloat` (`Geometry.md`, U1). The entries
+  give `CGFloat` here too; U1 decides it.
+- [C] lists two initializers with the labels `scale`, `horizontalShear`, `rotation`, `translation`.
+  The one dated iOS 16.0 takes `CGFloat` and has a default for every argument. The undated one
+  takes `Double` and has none. With `CGFloat` in both they differ only in the defaults, so one
+  Swift declaration serves both entries (U2).
+- Pages that name their platforms without a version have an empty `availability`.
+- Requirements without a member page (`==`, `hash(into:)`, `init(from:)`, `encode(to:)`) carry
+  `requirementOf` and cite the protocol's page.
+- [C] lists only `BitwiseCopyable` and `Sendable` for the components type: it is not `Equatable`,
+  so probes compare its fields.
+
+Not in this area:
+
+- The C-style functions and the constant (`CGAffineTransformMake`, `CGAffineTransformIdentity`,
+  `CGPointApplyAffineTransform`, ...). Their pages show Swift declarations; the members above cover
+  what they do, as decided for the geometry types. `docs/known-gaps.md` names them.
+- `CGPoint.applying(_: ProjectionTransform)`: SwiftUI's.
+- Conversions to and from `CATransform3D`: `QuartzCore/CATransform3D`.
+- The transform members of `CGContext` and `CGPath`: `CoreGraphics/BitmapContext`.
+
+## Documented behavior
+
+The matrix
+- A transform is a 3 by 3 matrix whose rows are `(a, b, 0)`, `(c, d, 0)` and `(tx, ty, 1)`; only the
+  first two columns are stored [Mk].
+- A point is a row vector multiplied from the left, which follows from that layout and from the
+  order of [Con]: `x' = a*x + c*y + tx`, `y' = b*x + d*y + ty` [Mk], [Q], [Pt].
+
+Making transforms
+- `identity` changes no coordinate [Q]; [OV] builds it as `(1, 0, 0, 1, 0, 0)`.
+- Translation is `(1, 0, 0, 1, tx, ty)` [MkT]; scaling is `(sx, 0, 0, sy, 0, 0)` [MkS].
+- Rotation takes radians [MkR]. In the matrix convention above it is
+  `(cos r, sin r, -sin r, cos r, 0, 0)`, which [Q] calls counterclockwise for axes with `y` up.
+  [MkR] describes the visible direction differently for iOS and macOS; that concerns the
+  orientation of the axes a drawing uses. U6 asks for the signs.
+
+Combining
+- `t1.concatenating(t2)` is the product `t1 * t2`, and the order matters [Con]. A point goes through
+  `t1` first. The product is
+  `a = a1*a2 + b1*c2`, `b = a1*b2 + b1*d2`, `c = c1*a2 + d1*c2`, `d = c1*b2 + d1*d2`,
+  `tx = tx1*a2 + ty1*c2 + tx2`, `ty = tx1*b2 + ty1*d2 + ty2`.
+- `translatedBy`, `scaledBy` and `rotated` add the operation to an existing transform
+  [Tra], [Sca], [Rot]. The pages do not say on which side of the product it goes (U8).
+- `inverted()` gives the transform that takes the results back to the original coordinates. A
+  transform that cannot be inverted is returned unchanged [Inv]. With `D = a*d - b*c` the inverse
+  is `a' = d/D`, `b' = -b/D`, `c' = -c/D`, `d' = a/D`, `tx' = (c*ty - d*tx)/D`,
+  `ty' = (b*tx - a*ty)/D`.
+
+Tests
+- `isIdentity` tells whether the transform is the identity [IsI]; `==` whether two transforms are
+  equal [Eq]. [OV] implements `==` with the C function of [Eq]. Neither page mentions a tolerance.
+
+Applying
+- Point: the two equations above [Pt].
+- Size: a new width and height [Sz]. The page does not say what becomes of the translation (U12).
+- Rectangle: the smallest rectangle that contains the four transformed corners. With only scaling
+  and translation it is exactly the transformed rectangle [Re].
+
+Components
+- `init(_:)` builds a transform from a scale, a horizontal shear, a rotation and a translation;
+  `decomposed()` gives such components [T], [C]. The defaults are scale `(1, 1)` and zero for the
+  rest [C]. Order, signs and the treatment of mirrored or singular transforms are not described.
+
+Coding
+- [OV]: an unkeyed container with six `CGFloat` values in the order `a`, `b`, `c`, `d`, `tx`, `ty`.
+
+## Unspecified: confirm with a probe
+
+Record the numbers of every result. Record the bits as well, under a key of their own, only where
+the item asks for them, so that a difference of rounding does not hide the value.
+
+Declarations
+- U1. `CGFloat` or `Double`: bind `\CGAffineTransform.a` to
+  `WritableKeyPath<CGAffineTransform, CGFloat>`, the same for the other five, for
+  `horizontalShear` and for `rotation`; bind `init(a:b:c:d:tx:ty:)` to its function type.
+- U2. The two initializers of the components: a call without arguments, one with each single
+  argument, and the whole initializer bound to `(CGSize, CGFloat, CGFloat, CGVector)`. Whether the
+  bound form compiles, or is ambiguous, tells whether both exist with one type.
+- U3. Size, stride and alignment of both types, and the stored order seen by the mirror labels.
+  In separate probes: `String(reflecting:)` of each type. The geometry types record the module
+  `__C` there. A target type declared in Swift prints `CoreGraphics`, so no other probe should
+  contain a qualified name (the mirror probes compare metatypes instead).
+
+Making
+- U4. `init()` of a transform: all six components zero, or the identity. `init()` of the components:
+  scale `(0, 0)`, or `(1, 1)` as in the other initializer's defaults.
+- U5. The sign of zero in the zero components of scaling, translation and rotation by `0.0` and
+  `-0.0` (the component `c` of a rotation by zero is `0.0` or `-0.0`): record bits.
+- U6. Rotation by `.pi/6`, `.pi/4`, `.pi/2`, `.pi`, `2 * .pi`, their negatives, 1, 1e-10 and 1e6:
+  signs of `b` and `c`, and whether `cos(.pi/2)` stays about 6.1e-17 or becomes zero. Bits for
+  `.pi/2` and `.pi`. Rotation by an infinity and by NaN.
+
+Combining
+- U7. `concatenating` of two transforms with twelve different components, in both orders; with
+  `identity` on each side; of three transforms, associated both ways.
+- U8. The side of the added operation: `t.translatedBy(x:y:)` against
+  `CGAffineTransform(translationX:y:).concatenating(t)` and against `t.concatenating(...)`, with `t`
+  a rotation and a nonuniform scale with translation; the same for `scaledBy` and `rotated`.
+- U9. Whether a sum of products is rounded once or twice. With `e = 1 + 2^-27` and
+  `f = 1 + 2^-26`, `e*e - f*1` is 0 when each product is rounded, and 2^-54 when `e*e` enters the
+  sum exactly (a fused operation). Give both products each role, once with `e*e` first and once
+  second, in the components `a`, `b`, `c`, `d`, `tx`, `ty` of `concatenating`, in `translatedBy`, and
+  in `applying` for a point and a size. Record bits.
+
+Inverting
+- U10. What cannot be inverted: `D` zero by a zero scale, by proportional rows, and by underflow
+  (scale 1e-200 on both axes); `D` infinite by overflow (scale 1e200 on both axes); `D` subnormal;
+  a NaN or infinite component; a NaN only in `tx`. For each: the source comes back unchanged, or
+  which components the result has.
+- U11. The arithmetic of the inverse, with bits. Scale (5, 7): `a'` is 0.2 when `d/D` is divided
+  and 0.19999999999999998 when `d` is multiplied by `1/D`. For `tx'`, scale (3, 11) with
+  translation (5, 0) gives -1.6666666666666667 for `(d*tx)/D`, -1.6666666666666665 for
+  `tx*(d/D)` and -1.666666666666667 for `tx*(d*(1/D))`. Add a general transform with six nonzero
+  components, the rounding of `D` itself by the inputs of U9, and the sign of zero in the results
+  for a pure scale and a pure translation.
+
+Applying
+- U12. A size under a pure translation (unchanged, or moved), under a rotation by `.pi` and a
+  negative scale (negative sides kept, or made positive).
+- U13. A rectangle under translation, positive scale, negative scale on one and on both axes,
+  rotation by `.pi/4` and `.pi/2`, and a shear. Whether the result is standardized; whether a
+  negative-size source is standardized first; whether `identity` returns a negative-size source as
+  it was.
+- U14. `CGRect.null` and `CGRect.infinite` under `identity`, translation, scale, rotation and a
+  zero scale: returned as they are, or computed. An empty rectangle (zero width, and zero both)
+  under translation and rotation: it keeps its place, or becomes null or zero.
+- U15. How the extent of a transformed rectangle is computed: `x` 0.1, width 0.2 under scale 3
+  and translation 0.7, with bits, against the difference of the transformed edges and against the
+  scaled width. A rectangle with a NaN coordinate, and a transform with a NaN component.
+- U16. Points: zero, negative, 1e308 scaled by 10, infinite and NaN coordinates (an infinite `x`
+  with `c` and `b` zero tells whether `0 * inf` enters the sum as NaN).
+
+Tests, hashing and text
+- U17. `isIdentity` with `b` of `-0.0`, with `a` one step above 1, with a NaN component, of the result
+  of a rotation by `2 * .pi`, and of `t.concatenating(t.inverted())` for a scale by 3.
+- U18. `==` for `0.0` against `-0.0`, for one component apart by one step (each of the six in turn),
+  and for a NaN component against itself. Whether transforms that are equal hash alike: record
+  only comparisons, never a hash.
+- U19. `String(describing:)` and interpolation of a transform and of the components (the pages list
+  no description conformance, so the default form of a structure is expected), and the mirror's
+  labels, display style and child metatypes.
+
+Coding
+- U20. JSON text of a transform; the calls a probe's own encoder and decoder see; decoding an array
+  of five, of seven, a keyed object, and `null`: the value, or the error case and coding path.
+
+Components
+- U21. The order of composition. Build transforms from components with two nontrivial fields at a
+  time (scale and shear, scale and rotation, shear and rotation, each with translation), and then
+  all four. Use scale (2, 3), shear 0.5, rotation `.pi/6`, translation (10, 20). Each pair tells
+  which of its two products was taken, and whether the shear fills `c` or `b`, and
+  whether the translation is stored as given or passed through the rest.
+- U22. `decomposed()` of `identity`, of a pure translation, of each single operation, of the results
+  of U21 (does it give the same fields back), and of rotations by `.pi`, `-.pi` and 4 radians (the
+  range of the angle).
+- U23. `decomposed()` of mirrored transforms: scale (-1, 1), (1, -1), (-1, -1), and a mirror with a
+  rotation. Which field takes the sign.
+- U24. `decomposed()` of singular transforms: all zero, scale (0, 2), scale (2, 0), proportional
+  rows; and of a NaN component. Which fields are zero, NaN or infinite, and whether the transform
+  built from them equals the source.
+
+## For the implementer
+
+- The types are Swift declarations of the module, like the geometry types when they landed. The
+  oracle probably reports their qualified names under `__C`; U3 decides. If it does, the probes
+  that record those names stay unchanged and failing and are named in `docs/known-gaps.md`, as
+  ADR-0248 decided for the geometry types.
+- The stored components cannot trap; every other declaration does until it is implemented.
