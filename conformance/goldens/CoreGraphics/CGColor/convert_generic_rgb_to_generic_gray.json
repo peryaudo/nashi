@@ -1,0 +1,248 @@
+{
+  "probe": "CoreGraphics/CGColor/convert_generic_rgb_to_generic_gray",
+  "records": [
+    {
+      "key": "0.present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "0.space",
+      "kind": "value",
+      "value": "kCGColorSpaceGenericGray"
+    },
+    {
+      "key": "0.destinationEqual",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "0.components",
+      "kind": "value",
+      "value": [0.0, 0.7]
+    },
+    {
+      "key": "0.componentBits",
+      "kind": "value",
+      "value": ["0", "3fe6666666666666"]
+    },
+    {
+      "key": "0.alpha",
+      "kind": "value",
+      "value": 0.7
+    },
+    {
+      "key": "1.present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "1.space",
+      "kind": "value",
+      "value": "kCGColorSpaceGenericGray"
+    },
+    {
+      "key": "1.destinationEqual",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "1.components",
+      "kind": "value",
+      "value": [0.454557, 0.7]
+    },
+    {
+      "key": "1.componentBits",
+      "kind": "value",
+      "value": ["3fdd1775e0000000", "3fe6666666666666"]
+    },
+    {
+      "key": "1.alpha",
+      "kind": "value",
+      "value": 0.7
+    },
+    {
+      "key": "2.present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "2.space",
+      "kind": "value",
+      "value": "kCGColorSpaceGenericGray"
+    },
+    {
+      "key": "2.destinationEqual",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "2.components",
+      "kind": "value",
+      "value": [0.802931, 0.7]
+    },
+    {
+      "key": "2.componentBits",
+      "kind": "value",
+      "value": ["3fe9b19d40000000", "3fe6666666666666"]
+    },
+    {
+      "key": "2.alpha",
+      "kind": "value",
+      "value": 0.7
+    },
+    {
+      "key": "3.present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "3.space",
+      "kind": "value",
+      "value": "kCGColorSpaceGenericGray"
+    },
+    {
+      "key": "3.destinationEqual",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "3.components",
+      "kind": "value",
+      "value": [0.253331, 0.7]
+    },
+    {
+      "key": "3.componentBits",
+      "kind": "value",
+      "value": ["3fd0369160000000", "3fe6666666666666"]
+    },
+    {
+      "key": "3.alpha",
+      "kind": "value",
+      "value": 0.7
+    },
+    {
+      "key": "4.present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "4.space",
+      "kind": "value",
+      "value": "kCGColorSpaceGenericGray"
+    },
+    {
+      "key": "4.destinationEqual",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "4.components",
+      "kind": "value",
+      "value": [0.01, 0.7]
+    },
+    {
+      "key": "4.componentBits",
+      "kind": "value",
+      "value": ["3f847ae140000000", "3fe6666666666666"]
+    },
+    {
+      "key": "4.alpha",
+      "kind": "value",
+      "value": 0.7
+    },
+    {
+      "key": "5.present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "5.space",
+      "kind": "value",
+      "value": "kCGColorSpaceGenericGray"
+    },
+    {
+      "key": "5.destinationEqual",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "5.components",
+      "kind": "value",
+      "value": [0.1, 0.7]
+    },
+    {
+      "key": "5.componentBits",
+      "kind": "value",
+      "value": ["3fb99999c0000000", "3fe6666666666666"]
+    },
+    {
+      "key": "5.alpha",
+      "kind": "value",
+      "value": 0.7
+    },
+    {
+      "key": "6.present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "6.space",
+      "kind": "value",
+      "value": "kCGColorSpaceGenericGray"
+    },
+    {
+      "key": "6.destinationEqual",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "6.components",
+      "kind": "value",
+      "value": [0.37873, 0.7]
+    },
+    {
+      "key": "6.componentBits",
+      "kind": "value",
+      "value": ["3fd83d1bc0000000", "3fe6666666666666"]
+    },
+    {
+      "key": "6.alpha",
+      "kind": "value",
+      "value": 0.7
+    },
+    {
+      "key": "7.present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "7.space",
+      "kind": "value",
+      "value": "kCGColorSpaceGenericGray"
+    },
+    {
+      "key": "7.destinationEqual",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "7.components",
+      "kind": "value",
+      "value": [1.0, 0.7]
+    },
+    {
+      "key": "7.componentBits",
+      "kind": "value",
+      "value": ["3ff0000000000000", "3fe6666666666666"]
+    },
+    {
+      "key": "7.alpha",
+      "kind": "value",
+      "value": 0.7
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "18e93c6edf09e328a31147fb907019744709213a4fb49033fd1c444df6bb7601"
+}

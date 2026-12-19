@@ -1,0 +1,48 @@
+{
+  "probe": "CoreGraphics/CGColor/equality_distinct_nan_component",
+  "records": [
+    {
+      "key": "identical",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "firstNaN",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "secondNaN",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "sameBits",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "reverse",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "hashEqual",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "setCount",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9cde88cd0f13616a38cde214cf56ee0d28131be18fa900ffd99e135007fb7096"
+}

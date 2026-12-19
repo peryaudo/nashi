@@ -1,0 +1,33 @@
+{
+  "probe": "CoreGraphics/CGColor/space_generic_gray_name_lookup",
+  "records": [
+    {
+      "key": "originalName",
+      "kind": "value",
+      "value": "kCGColorSpaceGenericGray"
+    },
+    {
+      "key": "accepted",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "name",
+      "kind": "value",
+      "value": "kCGColorSpaceGenericGray"
+    },
+    {
+      "key": "model",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a8e348de63694466adf5d1c2ff27b8c844284b745eec9f46226ebe3320539205"
+}

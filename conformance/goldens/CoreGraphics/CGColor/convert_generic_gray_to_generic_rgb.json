@@ -1,0 +1,218 @@
+{
+  "probe": "CoreGraphics/CGColor/convert_generic_gray_to_generic_rgb",
+  "records": [
+    {
+      "key": "0.present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "0.space",
+      "kind": "value",
+      "value": "kCGColorSpaceGenericRGB"
+    },
+    {
+      "key": "0.destinationEqual",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "0.components",
+      "kind": "value",
+      "value": [0.0, 0.0, 0.0, 0.7]
+    },
+    {
+      "key": "0.componentBits",
+      "kind": "value",
+      "value": ["0", "0", "0", "3fe6666666666666"]
+    },
+    {
+      "key": "0.alpha",
+      "kind": "value",
+      "value": 0.7
+    },
+    {
+      "key": "1.present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "1.space",
+      "kind": "value",
+      "value": "kCGColorSpaceGenericRGB"
+    },
+    {
+      "key": "1.destinationEqual",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "1.components",
+      "kind": "value",
+      "value": [0.01, 0.01, 0.01, 0.7]
+    },
+    {
+      "key": "1.componentBits",
+      "kind": "value",
+      "value": ["3f847ae180000000", "3f847ae180000000", "3f847ae180000000", "3fe6666666666666"]
+    },
+    {
+      "key": "1.alpha",
+      "kind": "value",
+      "value": 0.7
+    },
+    {
+      "key": "2.present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "2.space",
+      "kind": "value",
+      "value": "kCGColorSpaceGenericRGB"
+    },
+    {
+      "key": "2.destinationEqual",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "2.components",
+      "kind": "value",
+      "value": [0.03125, 0.03125, 0.03125, 0.7]
+    },
+    {
+      "key": "2.componentBits",
+      "kind": "value",
+      "value": ["3fa0000000000000", "3fa0000000000000", "3fa0000000000000", "3fe6666666666666"]
+    },
+    {
+      "key": "2.alpha",
+      "kind": "value",
+      "value": 0.7
+    },
+    {
+      "key": "3.present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "3.space",
+      "kind": "value",
+      "value": "kCGColorSpaceGenericRGB"
+    },
+    {
+      "key": "3.destinationEqual",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "3.components",
+      "kind": "value",
+      "value": [0.1, 0.1, 0.1, 0.7]
+    },
+    {
+      "key": "3.componentBits",
+      "kind": "value",
+      "value": ["3fb99999c0000000", "3fb99999c0000000", "3fb99999c0000000", "3fe6666666666666"]
+    },
+    {
+      "key": "3.alpha",
+      "kind": "value",
+      "value": 0.7
+    },
+    {
+      "key": "4.present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "4.space",
+      "kind": "value",
+      "value": "kCGColorSpaceGenericRGB"
+    },
+    {
+      "key": "4.destinationEqual",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "4.components",
+      "kind": "value",
+      "value": [0.18, 0.18, 0.18, 0.7]
+    },
+    {
+      "key": "4.componentBits",
+      "kind": "value",
+      "value": ["3fc70a3d80000000", "3fc70a3d80000000", "3fc70a3d80000000", "3fe6666666666666"]
+    },
+    {
+      "key": "4.alpha",
+      "kind": "value",
+      "value": 0.7
+    },
+    {
+      "key": "5.present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "5.space",
+      "kind": "value",
+      "value": "kCGColorSpaceGenericRGB"
+    },
+    {
+      "key": "5.destinationEqual",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "5.components",
+      "kind": "value",
+      "value": [0.5, 0.5, 0.5, 0.7]
+    },
+    {
+      "key": "5.componentBits",
+      "kind": "value",
+      "value": ["3fe0000000000000", "3fe0000000000000", "3fe0000000000000", "3fe6666666666666"]
+    },
+    {
+      "key": "5.alpha",
+      "kind": "value",
+      "value": 0.7
+    },
+    {
+      "key": "6.present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "6.space",
+      "kind": "value",
+      "value": "kCGColorSpaceGenericRGB"
+    },
+    {
+      "key": "6.destinationEqual",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "6.components",
+      "kind": "value",
+      "value": [1.0, 1.0, 1.0, 0.7]
+    },
+    {
+      "key": "6.componentBits",
+      "kind": "value",
+      "value": ["3ff0000000000000", "3ff0000000000000", "3ff0000000000000", "3fe6666666666666"]
+    },
+    {
+      "key": "6.alpha",
+      "kind": "value",
+      "value": 0.7
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3db44ae31b7464bc7f9cac56468c750a75688e9c74b268eee79e862bec770c32"
+}

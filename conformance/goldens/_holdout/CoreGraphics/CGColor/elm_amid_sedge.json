@@ -1,0 +1,98 @@
+{
+  "probe": "CoreGraphics/CGColor/elm_amid_sedge",
+  "records": [
+    {
+      "key": "0.present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "0.space",
+      "kind": "value",
+      "value": "kCGColorSpaceGenericGray"
+    },
+    {
+      "key": "0.destinationEqual",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "0.components",
+      "kind": "value",
+      "value": [0.257129, 0.38]
+    },
+    {
+      "key": "0.componentBits",
+      "kind": "value",
+      "value": ["3fd074cba0000000", "3fd851eb851eb852"]
+    },
+    {
+      "key": "0.alpha",
+      "kind": "value",
+      "value": 0.38
+    },
+    {
+      "key": "1.present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "1.space",
+      "kind": "value",
+      "value": "kCGColorSpaceGenericGray"
+    },
+    {
+      "key": "1.destinationEqual",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "1.components",
+      "kind": "value",
+      "value": [0.25, 0.38]
+    },
+    {
+      "key": "1.componentBits",
+      "kind": "value",
+      "value": ["3fd0000000000000", "3fd851eb851eb852"]
+    },
+    {
+      "key": "1.alpha",
+      "kind": "value",
+      "value": 0.38
+    },
+    {
+      "key": "2.present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "2.space",
+      "kind": "value",
+      "value": "kCGColorSpaceGenericGray"
+    },
+    {
+      "key": "2.destinationEqual",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "2.components",
+      "kind": "value",
+      "value": [0.404233, 0.38]
+    },
+    {
+      "key": "2.componentBits",
+      "kind": "value",
+      "value": ["3fd9def5a0000000", "3fd851eb851eb852"]
+    },
+    {
+      "key": "2.alpha",
+      "kind": "value",
+      "value": 0.38
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1faba6a07d5d42b651090f3c73705ebddbf2905eeac449eae31c8f9c81b77e6c"
+}
