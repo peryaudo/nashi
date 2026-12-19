@@ -2,17 +2,6 @@
   "module": "UIKit",
   "symbols": [
     {
-      "name": "UIView",
-      "kind": "class",
-      "declaration": "class UIView",
-      "availability": {},
-      "deprecated": false,
-      "url": "https://developer.apple.com/documentation/uikit/uiview",
-      "area": "UIKit/UIView",
-      "membersTranscribed": false,
-      "compileProbe": null
-    },
-    {
       "name": "UIBezierPath",
       "kind": "class",
       "declaration": "class UIBezierPath",
@@ -915,6 +904,560 @@
       "url": "https://developer.apple.com/documentation/uikit/uirectcorner/allcorners",
       "area": "UIKit/UIBezierPath",
       "compileProbe": "UIKit/UIBezierPath/compile_UIRectCorner_allCorners"
+    },
+    {
+      "name": "UIView",
+      "kind": "class",
+      "declaration": "@MainActor class UIView",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiview",
+      "area": "UIKit/UIView",
+      "compileProbe": "UIKit/UIView/compile_type_UIView",
+      "membersTranscribed": false
+    },
+    {
+      "name": "UIResponder",
+      "kind": "class",
+      "declaration": "@MainActor class UIResponder",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiresponder",
+      "area": "UIKit/UIView",
+      "compileProbe": "UIKit/UIView/compile_type_UIResponder",
+      "membersTranscribed": false
+    },
+    {
+      "name": "UIWindow",
+      "kind": "class",
+      "declaration": "@MainActor class UIWindow",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiwindow",
+      "area": "UIKit/UIView",
+      "compileProbe": "UIKit/UIView/compile_type_UIWindow",
+      "membersTranscribed": false
+    },
+    {
+      "name": "UIView:CVarArg",
+      "kind": "conformance",
+      "declaration": "extension UIView : CVarArg",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiview",
+      "area": "UIKit/UIView",
+      "compileProbe": "UIKit/UIView/compile_conformances_UIView"
+    },
+    {
+      "name": "UIView:CustomDebugStringConvertible",
+      "kind": "conformance",
+      "declaration": "extension UIView : CustomDebugStringConvertible",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiview",
+      "area": "UIKit/UIView",
+      "compileProbe": "UIKit/UIView/compile_conformances_UIView"
+    },
+    {
+      "name": "UIView:CustomStringConvertible",
+      "kind": "conformance",
+      "declaration": "extension UIView : CustomStringConvertible",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiview",
+      "area": "UIKit/UIView",
+      "compileProbe": "UIKit/UIView/compile_conformances_UIView"
+    },
+    {
+      "name": "UIView:Equatable",
+      "kind": "conformance",
+      "declaration": "extension UIView : Equatable",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiview",
+      "area": "UIKit/UIView",
+      "compileProbe": "UIKit/UIView/compile_conformances_UIView"
+    },
+    {
+      "name": "UIView:Hashable",
+      "kind": "conformance",
+      "declaration": "extension UIView : Hashable",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiview",
+      "area": "UIKit/UIView",
+      "compileProbe": "UIKit/UIView/compile_conformances_UIView"
+    },
+    {
+      "name": "UIView:NSObjectProtocol",
+      "kind": "conformance",
+      "declaration": "extension UIView : NSObjectProtocol",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiview",
+      "area": "UIKit/UIView",
+      "compileProbe": "UIKit/UIView/compile_conformances_UIView"
+    },
+    {
+      "name": "UIView.init(frame:)",
+      "kind": "init",
+      "declaration": "init(frame: CGRect)",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiview/init(frame:)",
+      "area": "UIKit/UIView",
+      "compileProbe": "UIKit/UIView/compile_UIView_init_frame"
+    },
+    {
+      "name": "UIView.init()",
+      "kind": "init",
+      "declaration": "convenience init()",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiview/init()",
+      "area": "UIKit/UIView",
+      "compileProbe": "UIKit/UIView/compile_UIView_init"
+    },
+    {
+      "name": "UIView.layerClass",
+      "kind": "property",
+      "declaration": "class var layerClass: AnyClass { get }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiview/layerclass",
+      "area": "UIKit/UIView",
+      "compileProbe": "UIKit/UIView/compile_UIView_layerClass"
+    },
+    {
+      "name": "UIView.layer",
+      "kind": "property",
+      "declaration": "var layer: CALayer { get }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiview/layer",
+      "area": "UIKit/UIView",
+      "compileProbe": "UIKit/UIView/compile_UIView_layer"
+    },
+    {
+      "name": "UIView.backgroundColor",
+      "kind": "property",
+      "declaration": "@NSCopying var backgroundColor: UIColor? { get set }",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiview/backgroundcolor",
+      "area": "UIKit/UIView",
+      "compileProbe": "UIKit/UIView/compile_UIView_backgroundColor"
+    },
+    {
+      "name": "UIView.isHidden",
+      "kind": "property",
+      "declaration": "var isHidden: Bool { get set }",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiview/ishidden",
+      "area": "UIKit/UIView",
+      "compileProbe": "UIKit/UIView/compile_UIView_isHidden"
+    },
+    {
+      "name": "UIView.alpha",
+      "kind": "property",
+      "declaration": "var alpha: CGFloat { get set }",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiview/alpha",
+      "area": "UIKit/UIView",
+      "compileProbe": "UIKit/UIView/compile_UIView_alpha"
+    },
+    {
+      "name": "UIView.tintColor",
+      "kind": "property",
+      "declaration": "var tintColor: UIColor! { get set }",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiview/tintcolor",
+      "area": "UIKit/UIView",
+      "compileProbe": "UIKit/UIView/compile_UIView_tintColor"
+    },
+    {
+      "name": "UIView.tintColorDidChange()",
+      "kind": "method",
+      "declaration": "func tintColorDidChange()",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiview/tintcolordidchange()",
+      "area": "UIKit/UIView",
+      "compileProbe": "UIKit/UIView/compile_UIView_tintColorDidChange"
+    },
+    {
+      "name": "UIView.clipsToBounds",
+      "kind": "property",
+      "declaration": "var clipsToBounds: Bool { get set }",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiview/clipstobounds",
+      "area": "UIKit/UIView",
+      "compileProbe": "UIKit/UIView/compile_UIView_clipsToBounds"
+    },
+    {
+      "name": "UIView.frame",
+      "kind": "property",
+      "declaration": "var frame: CGRect { get set }",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiview/frame",
+      "area": "UIKit/UIView",
+      "compileProbe": "UIKit/UIView/compile_UIView_frame"
+    },
+    {
+      "name": "UIView.bounds",
+      "kind": "property",
+      "declaration": "var bounds: CGRect { get set }",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiview/bounds",
+      "area": "UIKit/UIView",
+      "compileProbe": "UIKit/UIView/compile_UIView_bounds"
+    },
+    {
+      "name": "UIView.center",
+      "kind": "property",
+      "declaration": "var center: CGPoint { get set }",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiview/center",
+      "area": "UIKit/UIView",
+      "compileProbe": "UIKit/UIView/compile_UIView_center"
+    },
+    {
+      "name": "UIView.transform",
+      "kind": "property",
+      "declaration": "var transform: CGAffineTransform { get set }",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiview/transform",
+      "area": "UIKit/UIView",
+      "compileProbe": "UIKit/UIView/compile_UIView_transform"
+    },
+    {
+      "name": "UIView.superview",
+      "kind": "property",
+      "declaration": "var superview: UIView? { get }",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiview/superview",
+      "area": "UIKit/UIView",
+      "compileProbe": "UIKit/UIView/compile_UIView_superview"
+    },
+    {
+      "name": "UIView.subviews",
+      "kind": "property",
+      "declaration": "var subviews: [UIView] { get }",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiview/subviews",
+      "area": "UIKit/UIView",
+      "compileProbe": "UIKit/UIView/compile_UIView_subviews"
+    },
+    {
+      "name": "UIView.window",
+      "kind": "property",
+      "declaration": "var window: UIWindow? { get }",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiview/window",
+      "area": "UIKit/UIView",
+      "compileProbe": "UIKit/UIView/compile_UIView_window"
+    },
+    {
+      "name": "UIView.addSubview(_:)",
+      "kind": "method",
+      "declaration": "func addSubview(_ view: UIView)",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiview/addsubview(_:)",
+      "area": "UIKit/UIView",
+      "compileProbe": "UIKit/UIView/compile_UIView_addSubview"
+    },
+    {
+      "name": "UIView.bringSubviewToFront(_:)",
+      "kind": "method",
+      "declaration": "func bringSubviewToFront(_ view: UIView)",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiview/bringsubviewtofront(_:)",
+      "area": "UIKit/UIView",
+      "compileProbe": "UIKit/UIView/compile_UIView_bringSubviewToFront"
+    },
+    {
+      "name": "UIView.sendSubviewToBack(_:)",
+      "kind": "method",
+      "declaration": "func sendSubviewToBack(_ view: UIView)",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiview/sendsubviewtoback(_:)",
+      "area": "UIKit/UIView",
+      "compileProbe": "UIKit/UIView/compile_UIView_sendSubviewToBack"
+    },
+    {
+      "name": "UIView.removeFromSuperview()",
+      "kind": "method",
+      "declaration": "func removeFromSuperview()",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiview/removefromsuperview()",
+      "area": "UIKit/UIView",
+      "compileProbe": "UIKit/UIView/compile_UIView_removeFromSuperview"
+    },
+    {
+      "name": "UIView.insertSubview(_:at:)",
+      "kind": "method",
+      "declaration": "func insertSubview(_ view: UIView, at index: Int)",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiview/insertsubview(_:at:)",
+      "area": "UIKit/UIView",
+      "compileProbe": "UIKit/UIView/compile_UIView_insertSubview_at"
+    },
+    {
+      "name": "UIView.insertSubview(_:aboveSubview:)",
+      "kind": "method",
+      "declaration": "func insertSubview(_ view: UIView, aboveSubview siblingSubview: UIView)",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiview/insertsubview(_:abovesubview:)",
+      "area": "UIKit/UIView",
+      "compileProbe": "UIKit/UIView/compile_UIView_insertSubview_aboveSubview"
+    },
+    {
+      "name": "UIView.insertSubview(_:belowSubview:)",
+      "kind": "method",
+      "declaration": "func insertSubview(_ view: UIView, belowSubview siblingSubview: UIView)",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiview/insertsubview(_:belowsubview:)",
+      "area": "UIKit/UIView",
+      "compileProbe": "UIKit/UIView/compile_UIView_insertSubview_belowSubview"
+    },
+    {
+      "name": "UIView.exchangeSubview(at:withSubviewAt:)",
+      "kind": "method",
+      "declaration": "func exchangeSubview(at index1: Int, withSubviewAt index2: Int)",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiview/exchangesubview(at:withsubviewat:)",
+      "area": "UIKit/UIView",
+      "compileProbe": "UIKit/UIView/compile_UIView_exchangeSubview"
+    },
+    {
+      "name": "UIView.isDescendant(of:)",
+      "kind": "method",
+      "declaration": "func isDescendant(of view: UIView) -> Bool",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiview/isdescendant(of:)",
+      "area": "UIKit/UIView",
+      "compileProbe": "UIKit/UIView/compile_UIView_isDescendant"
+    },
+    {
+      "name": "UIView.didAddSubview(_:)",
+      "kind": "method",
+      "declaration": "func didAddSubview(_ subview: UIView)",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiview/didaddsubview(_:)",
+      "area": "UIKit/UIView",
+      "compileProbe": "UIKit/UIView/compile_UIView_didAddSubview"
+    },
+    {
+      "name": "UIView.willRemoveSubview(_:)",
+      "kind": "method",
+      "declaration": "func willRemoveSubview(_ subview: UIView)",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiview/willremovesubview(_:)",
+      "area": "UIKit/UIView",
+      "compileProbe": "UIKit/UIView/compile_UIView_willRemoveSubview"
+    },
+    {
+      "name": "UIView.willMove(toSuperview:)",
+      "kind": "method",
+      "declaration": "func willMove(toSuperview newSuperview: UIView?)",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiview/willmove(tosuperview:)",
+      "area": "UIKit/UIView",
+      "compileProbe": "UIKit/UIView/compile_UIView_willMove_toSuperview"
+    },
+    {
+      "name": "UIView.didMoveToSuperview()",
+      "kind": "method",
+      "declaration": "func didMoveToSuperview()",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiview/didmovetosuperview()",
+      "area": "UIKit/UIView",
+      "compileProbe": "UIKit/UIView/compile_UIView_didMoveToSuperview"
+    },
+    {
+      "name": "UIView.willMove(toWindow:)",
+      "kind": "method",
+      "declaration": "func willMove(toWindow newWindow: UIWindow?)",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiview/willmove(towindow:)",
+      "area": "UIKit/UIView",
+      "compileProbe": "UIKit/UIView/compile_UIView_willMove_toWindow"
+    },
+    {
+      "name": "UIView.didMoveToWindow()",
+      "kind": "method",
+      "declaration": "func didMoveToWindow()",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiview/didmovetowindow()",
+      "area": "UIKit/UIView",
+      "compileProbe": "UIKit/UIView/compile_UIView_didMoveToWindow"
+    },
+    {
+      "name": "UIView.tag",
+      "kind": "property",
+      "declaration": "var tag: Int { get set }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiview/tag",
+      "area": "UIKit/UIView",
+      "compileProbe": "UIKit/UIView/compile_UIView_tag"
+    },
+    {
+      "name": "UIView.viewWithTag(_:)",
+      "kind": "method",
+      "declaration": "func viewWithTag(_ tag: Int) -> UIView?",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiview/viewwithtag(_:)",
+      "area": "UIKit/UIView",
+      "compileProbe": "UIKit/UIView/compile_UIView_viewWithTag"
+    },
+    {
+      "name": "UIView.convert(_:to:)",
+      "kind": "method",
+      "declaration": "func convert(_ point: CGPoint, to view: UIView?) -> CGPoint",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiview/convert(_:to:)-1xizt",
+      "area": "UIKit/UIView",
+      "compileProbe": "UIKit/UIView/compile_UIView_convert_point_to"
+    },
+    {
+      "name": "UIView.convert(_:from:)",
+      "kind": "method",
+      "declaration": "func convert(_ point: CGPoint, from view: UIView?) -> CGPoint",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiview/convert(_:from:)-8neo1",
+      "area": "UIKit/UIView",
+      "compileProbe": "UIKit/UIView/compile_UIView_convert_point_from"
+    },
+    {
+      "name": "UIView.convert(_:to:)",
+      "kind": "method",
+      "declaration": "func convert(_ rect: CGRect, to view: UIView?) -> CGRect",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiview/convert(_:to:)-2kf3d",
+      "area": "UIKit/UIView",
+      "compileProbe": "UIKit/UIView/compile_UIView_convert_rect_to"
+    },
+    {
+      "name": "UIView.convert(_:from:)",
+      "kind": "method",
+      "declaration": "func convert(_ rect: CGRect, from view: UIView?) -> CGRect",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiview/convert(_:from:)-7irzk",
+      "area": "UIKit/UIView",
+      "compileProbe": "UIKit/UIView/compile_UIView_convert_rect_from"
     }
   ]
 }
