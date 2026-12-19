@@ -243,10 +243,10 @@ public final class CGColorSpace: @unchecked Sendable, Hashable {
         }
     }
 
-    public class var sRGB: CFString { "kCGColorSpaceSRGB" }
-    public class var extendedSRGB: CFString { "kCGColorSpaceExtendedSRGB" }
-    public class var genericGrayGamma2_2: CFString { "kCGColorSpaceGenericGrayGamma2_2" }
-    public class var extendedGray: CFString { "kCGColorSpaceExtendedGray" }
+    public static let sRGB: CFString = "kCGColorSpaceSRGB"
+    public static let extendedSRGB: CFString = "kCGColorSpaceExtendedSRGB"
+    public static let genericGrayGamma2_2: CFString = "kCGColorSpaceGenericGrayGamma2_2"
+    public static let extendedGray: CFString = "kCGColorSpaceExtendedGray"
     public var name: CFString? { identifier }
     public var numberOfComponents: Int { model == .rgb ? 3 : 1 }
 
