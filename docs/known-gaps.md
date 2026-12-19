@@ -919,8 +919,8 @@ Probes that need the types to be imported from C. They stay unchanged and failin
 | `reflect_CFString` | `__C.CFStringRef` | `Swift.String` |
 | `space_equality_srgb`, `space_equality_extended_srgb`, `space_equality_gamma_gray`, `space_equality_extended_gray` | `identical` true: two spaces made from one name are one object | `identical` false; equality and hash agree. The initializer of a Swift class cannot return an existing object |
 
-The public judge after the generic matrix and inverse curve implementation reported 214/285 PASS
-(71 FAIL). Besides the nine C-import failures above, these conversion probes remain failing:
+The public judge after the linear-space observations reported 218/304 PASS
+(86 FAIL). Besides the nine C-import failures above, these conversion probes remain failing:
 
 - `conversion_ramp_device_gray_to_extended_gray`, `conversion_ramp_device_gray_to_extended_srgb`,
   `conversion_ramp_device_rgb_to_extended_gray`, `conversion_ramp_device_rgb_to_extended_srgb`,
@@ -949,12 +949,19 @@ The public judge after the generic matrix and inverse curve implementation repor
   `convert_extended_srgb_to_device_rgb`, `convert_extended_srgb_to_extended_gray`,
   `convert_extended_srgb_to_gamma_gray`, `convert_extended_srgb_to_srgb`,
   `convert_gamma_gray_to_extended_srgb`, `convert_initializer_generic_gray`,
-  `convert_initializer_generic_rgb`, `convert_intents_extended_srgb`, `convert_intents_srgb`,
+  `convert_initializer_generic_rgb`, `convert_intents_extended_srgb`,
   `convert_rounding_gamma_gray`, `convert_rounding_srgb`, `convert_srgb_to_device_gray`,
   `convert_srgb_to_extended_gray`, `convert_srgb_to_extended_srgb`,
   `convert_srgb_to_gamma_gray`. Exact component bits differ. The generic RGB conversion now
   gives numerical components [0.227213, 0.480085, 0.664917, 0.7], as the oracle records.
-- `convert_nonfinite_extended_gray_to_extended_srgb` gives magnitudes 1.1972519837827072e16
-  for infinite inputs, where the oracle gives 1.1348349420568576e16.
-  `convert_nonfinite_extended_srgb_to_extended_gray` gives 6400823047225344 where the oracle
-  gives 6400808014839808. The saturation and encoding arithmetic are unresolved.
+- `extended_rgb_to_linear_gray`, `gamma_gray_to_linear_rgb`, `generic_gray_to_linear`,
+  `generic_rgb_to_linear_blue`, `generic_rgb_to_linear_green`, `generic_rgb_to_linear_mixed`,
+  `generic_rgb_to_linear_neutral`, `generic_rgb_to_linear_red`, `linear_gray_decode`,
+  `linear_gray_encode`, `linear_gray_staged_conversion`, `linear_rgb_decode_extended`,
+  `linear_rgb_encode`, `linear_rgb_staged_conversion`, `linear_srgb_decode` differ in component
+  bits. The two candidate space lookups work, and `linear_gray_to_rgb` and `linear_rgb_luminance`
+  pass with the measured coefficients and Float accumulation.
+- `convert_large_extended_gray_to_extended_srgb`, `convert_large_extended_srgb_to_extended_gray`
+  and `convert_nonfinite_extended_srgb_to_extended_gray` still disagree on finite magnitudes.
+  The gray power saturation before scaling now passes `convert_nonfinite_extended_gray_to_extended_srgb`.
+  The saturation and encoding arithmetic remain unresolved.

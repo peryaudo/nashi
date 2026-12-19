@@ -428,9 +428,9 @@ below seek separate public observations of those transformations.
   and the bits of the direct conversion of the very same input.
   Comparisons with the existing direct conversions can distinguish errors due to decoding,
   matrix multiplication and encoding if the oracle exposes the same intermediate transform.
-  The candidate spaces are outside the original six-space scope; these are name-lookup inputs
-  to the existing public API, and acceptance and behavior await oracle observation. A separate
-  conversion need not use the same arithmetic as the intermediate stage of a direct conversion.
+  The candidate spaces are outside the original six-space scope. The oracle accepted both
+  strings through the existing name initializer. A separate conversion need not use the same
+  arithmetic as the intermediate stage of a direct conversion.
 - U31. The probes `convert_large_extended_gray_to_extended_srgb` and
   `convert_large_extended_srgb_to_extended_gray` sample finite positive and negative components
   from 1e8 through 1e40, with closer spacing around 1.13e16 and 1.2e16. These distinguish
@@ -438,6 +438,43 @@ below seek separate public observations of those transformations.
   approach the Float finite range. Each records component classification and finite numerical
   values, with nil distinguished from a converted color.
 
-Additional holdout coverage uses different inputs for intermediate decoding, encoding, luminance
-and finite saturation. The intermediate and large-component probes await their oracle goldens.
+## Further oracle answers
+
+U30: The two string names give extended linear RGB and gray spaces. `linear_srgb_decode`,
+`linear_rgb_decode_extended`, `linear_gray_decode`, `linear_rgb_encode` and `linear_gray_encode`
+record the corresponding mirrored sRGB decoding and encoding, with Float components. The
+unit input encoded from either linear space produces 1.0000001192092896. The generic primary
+probes `generic_rgb_to_linear_red`, `generic_rgb_to_linear_green` and `generic_rgb_to_linear_blue`
+record the matrix columns directly for unit inputs:
+
+| | red | green | blue |
+|---|---|---|---|
+| red | 1.025241732597351 | -0.026545243337750435 | 0.0013035525334998965 |
+| green | 0.019400764256715775 | 0.9480088353157043 | 0.032590351998806 |
+| blue | -0.0017621302977204323 | -0.001434493693523109 | 1.0031965970993042 |
+
+`linear_rgb_luminance` records three unit-primary weights
+(0.2224951982498169, 0.7168950438499451, 0.06060975790023804), summing to 1.
+For its sixteen inputs, Float rounding of the green product followed by fused accumulation of
+red and blue matches all sixteen recorded values in an independent arithmetic calculation.
+The Float components of the direct RGB conversion in `linear_rgb_staged_conversion` differ
+from those of the separate conversions. In particular, the input channels 0.25 and 0.625
+return their original bits in the direct conversion at sample zero, but each returns a lower
+Float from the staged conversion. `linear_gray_staged_conversion` records the same direct
+and staged results for the sampled gray inputs, including 1.0000001192092896 at unit input.
+These observations constrain the matrix and explain why the separate RGB transfer curves
+cannot alone determine the direct arithmetic. Candidate computations of the separate curves
+using correctly rounded powers, Float offset and scale, fused offset and scale, and rounded
+logarithms and exponentials still disagree with their recorded bits.
+
+U31: `convert_large_extended_gray_to_extended_srgb` records continued growth through 1.13e16
+and a finite plateau of magnitude 1.1348349420568576e16 starting at sampled 1.14e16. The
+plateau agrees with the nonfinite conversion and is close to Float.greatestFiniteMagnitude
+raised to 1/2.4. The implementation models this by saturating the gray power before its scale
+factor, and RGB power after scaling its input. The public judge confirms the nonfinite gray-to-RGB
+case now passes, while both large-component sweeps and the nonfinite RGB-to-gray case still fail. `convert_large_extended_srgb_to_extended_gray`
+records finite values throughout the sampled range. The exact encoder and saturation
+arithmetic remain unresolved. The judge reported 218/304 PASS, including both `linear_gray_to_rgb`
+and `linear_rgb_luminance`.
+
 Nonfinite generic RGB channels remain unprobed.

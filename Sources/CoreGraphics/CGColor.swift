@@ -52,10 +52,19 @@ public final class CGColor: @unchecked Sendable, Hashable {
         return CGColor(space: space, values: Array(values.dropLast()) + [alpha], clamp: false)
     }
 
-    private static func linear(_ value: Double) -> Double {
+    private static func linear(_ value: Double, gray: Bool) -> Double {
         let magnitude = abs(value)
-        let result = magnitude <= 0.04045 ? magnitude / 12.92 : pow((magnitude + 0.055) / 1.055, 2.4)
-        return copysign(result > Double(Float.greatestFiniteMagnitude) ? Double(Float.greatestFiniteMagnitude) : result, value)
+        let maximum = Double(Float.greatestFiniteMagnitude)
+        if magnitude <= 0.04045 { return value / 12.92 }
+        let result: Double
+        if gray {
+            let power = pow(magnitude + 0.055, 2.4)
+            result = (power > maximum ? maximum : power) / pow(1.055, 2.4)
+        } else {
+            let power = pow((magnitude + 0.055) / 1.055, 2.4)
+            result = power > maximum ? maximum : power
+        }
+        return copysign(result, value)
     }
 
     private static func encoded(_ value: Double) -> Double {
@@ -72,12 +81,12 @@ public final class CGColor: @unchecked Sendable, Hashable {
         value < 1 / 512 ? value * 16 : pow(value, 1 / 1.8)
     }
 
-    // Matrices fitted to the generic RGB conversion observations in the spec memo.
+    // Linear RGB primary observations in the spec memo give the matrix columns.
     private static func fromGenericRGB(_ rgb: [Double]) -> [Double] {
         let (r, g, b) = (rgb[0], rgb[1], rgb[2])
-        return [1.0252418 * r - 0.0265453 * g + 0.0013036 * b,
-                0.0194008 * r + 0.9480089 * g + 0.0325903 * b,
-                -0.0017621 * r - 0.0014345 * g + 1.0031967 * b]
+        return [1.025241732597351 * r - 0.026545243337750435 * g + 0.0013035525334998965 * b,
+                0.019400764256715775 * r + 0.9480088353157043 * g + 0.032590351998806 * b,
+                -0.0017621302977204323 * r - 0.001434493693523109 * g + 1.0031965970993042 * b]
     }
 
     private static func toGenericRGB(_ rgb: [Double]) -> [Double] {
@@ -111,18 +120,29 @@ public final class CGColor: @unchecked Sendable, Hashable {
             return CGColor(space: destination, values: values, clamp: false)
         }
 
-        var channels = input.map(sourceGeneric ? Self.genericLinear : Self.linear)
+        var channels: [Double]
+        if space.linear {
+            channels = input.map { Double(Float($0)) }
+        } else if sourceGeneric {
+            channels = input.map(Self.genericLinear)
+        } else {
+            channels = input.map { Self.linear($0, gray: sourceGray) }
+        }
         if sourceGray && !destinationGray {
             channels = Array(repeating: channels[0], count: 3)
         } else if space == CGColorSpace.genericRGB {
             channels = Self.fromGenericRGB(channels)
         }
         if !sourceGray && destinationGray {
-            channels = [0.222495217 * channels[0] + 0.716895125 * channels[1] + 0.060609758 * channels[2]]
+            let r = Float(channels[0])
+            let g = Float(channels[1])
+            let b = Float(channels[2])
+            let redGreen = (0.7168950438499451 * g).addingProduct(0.2224951982498169, r)
+            channels = [Double(redGreen.addingProduct(0.06060975790023804, b))]
         } else if destination == CGColorSpace.genericRGB && !sourceGray {
             channels = Self.toGenericRGB(channels)
         }
-        let encoded = channels.map(destinationGeneric ? Self.genericEncoded : Self.encoded)
+        let encoded = destination.linear ? channels : channels.map(destinationGeneric ? Self.genericEncoded : Self.encoded)
         var components = encoded.map { CGFloat(Float($0)) }
         if !destination.extended { components = components.map(Self.clamp) }
         return CGColor(space: destination, values: components + [alpha], clamp: false)
@@ -142,12 +162,14 @@ public final class CGColor: @unchecked Sendable, Hashable {
 public final class CGColorSpace: @unchecked Sendable, Hashable {
     private let identifier: String
     fileprivate let extended: Bool
+    fileprivate let linear: Bool
     public let model: CGColorSpaceModel
 
-    private init(identifier: String, model: CGColorSpaceModel, extended: Bool = false) {
+    private init(identifier: String, model: CGColorSpaceModel, extended: Bool = false, linear: Bool = false) {
         self.identifier = identifier
         self.model = model
         self.extended = extended
+        self.linear = linear
     }
 
     fileprivate static let deviceRGB = CGColorSpace(identifier: "kCGColorSpaceDeviceRGB", model: .rgb)
@@ -159,6 +181,10 @@ public final class CGColorSpace: @unchecked Sendable, Hashable {
         switch name {
         case Self.sRGB, Self.deviceRGB.identifier, Self.genericRGB.identifier:
             self.init(identifier: name, model: .rgb)
+        case "kCGColorSpaceExtendedLinearSRGB":
+            self.init(identifier: name, model: .rgb, extended: true, linear: true)
+        case "kCGColorSpaceExtendedLinearGray":
+            self.init(identifier: name, model: .monochrome, extended: true, linear: true)
         case Self.extendedSRGB:
             self.init(identifier: name, model: .rgb, extended: true)
         case Self.genericGrayGamma2_2, Self.deviceGray.identifier, Self.genericGray.identifier:
