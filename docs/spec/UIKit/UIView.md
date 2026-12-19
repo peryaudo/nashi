@@ -330,7 +330,7 @@ tree ordering, callbacks, appearance, conversions and snapshots.
 
 Additional public probes `viewWithTag_zero_tree` (V47) and `window_leaf_removal`
 (V50) distinguish zero-tag lookup through a populated tree and direct leaf removal
-from a window hierarchy. Their oracle answers are pending.
+from a window hierarchy. Both have recorded oracle answers below.
 
 The lifetime probes drain an autorelease pool before reading a weak reference. The tint default
 probe observes the host's standing interface style without changing it. The subclass initializer
@@ -523,6 +523,9 @@ order inside each callback. The pseudonyms below are the probe's view labels.
 
 - V47. `viewWithTag_search`: receiver and deep matches succeed, missing and
   ancestor-only searches return nil, and zero matches the receiver.
+  `viewWithTag_zero_tree` finds the receiver, then the child, then the
+  grandchild as each shallower view gets a nonzero tag. It returns nil
+  when no view in the tree has tag zero.
 - V48. `viewWithTag_duplicates`: depth-first match and first sibling
   match both succeed.
 - V49. `tag_range`: -9, -9223372036854775808, 9223372036854775807 and 0
@@ -530,7 +533,8 @@ order inside each callback. The pseudonyms below are the probe's view labels.
 - V50. `window_tree`: a newly constructed window has a nil window property
   before any children are added. It is hidden and has no superview. Children
   one and two levels down report the window and both clear it on subtree
-  removal.
+  removal. `window_leaf_removal` shows that removing only the leaf clears
+  its window while its parent still reports the window.
 
 ### Conversion
 
