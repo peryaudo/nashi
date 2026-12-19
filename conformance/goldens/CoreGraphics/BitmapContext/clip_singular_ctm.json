@@ -1,0 +1,137 @@
+{
+  "probe": "CoreGraphics/BitmapContext/clip_singular_ctm",
+  "records": [
+    {
+      "key": "path_before_null",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "path_before_bounds",
+      "kind": "value",
+      "value": [0.0, 0.0, 64.0, 64.0]
+    },
+    {
+      "key": "path_empty_before_clip",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "path_empty_after_clip",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "path_after_null",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "path_after_bounds",
+      "kind": "value",
+      "value": [0.0, 16.0, 0.0, 32.0]
+    },
+    {
+      "key": "path_finite_fill_pixels",
+      "kind": "value",
+      "value": [
+        [0, 0, 0, 0],
+        [0, 0, 0, 0],
+        [0, 0, 0, 0]
+      ]
+    },
+    {
+      "key": "path_infinite_fill_pixels",
+      "kind": "value",
+      "value": [
+        [0, 0, 0, 0],
+        [0, 0, 0, 0],
+        [0, 0, 0, 0]
+      ]
+    },
+    {
+      "key": "path_restored_null",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "path_restored_bounds",
+      "kind": "value",
+      "value": [0.0, 0.0, 64.0, 64.0]
+    },
+    {
+      "key": "path_restored_fill_pixels",
+      "kind": "value",
+      "value": [
+        [255, 64, 0, 255],
+        [255, 64, 0, 255],
+        [255, 64, 0, 255]
+      ]
+    },
+    {
+      "key": "rectangle_before_null",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "rectangle_before_bounds",
+      "kind": "value",
+      "value": [0.0, 0.0, 64.0, 64.0]
+    },
+    {
+      "key": "rectangle_empty_after_clip",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "rectangle_after_null",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "rectangle_after_bounds",
+      "kind": "value",
+      "value": [0.0, 16.0, 0.0, 32.0]
+    },
+    {
+      "key": "rectangle_finite_fill_pixels",
+      "kind": "value",
+      "value": [
+        [0, 0, 0, 0],
+        [0, 0, 0, 0],
+        [0, 0, 0, 0]
+      ]
+    },
+    {
+      "key": "rectangle_infinite_fill_pixels",
+      "kind": "value",
+      "value": [
+        [0, 0, 0, 0],
+        [0, 0, 0, 0],
+        [0, 0, 0, 0]
+      ]
+    },
+    {
+      "key": "rectangle_restored_null",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "rectangle_restored_bounds",
+      "kind": "value",
+      "value": [0.0, 0.0, 64.0, 64.0]
+    },
+    {
+      "key": "rectangle_restored_fill_pixels",
+      "kind": "value",
+      "value": [
+        [255, 64, 0, 255],
+        [255, 64, 0, 255],
+        [255, 64, 0, 255]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d70060ecc2639128b00f58dfa71f42ff0eaf6aa08bea6930f9e62259ee0580e8"
+}

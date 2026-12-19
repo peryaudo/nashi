@@ -1,0 +1,33 @@
+{
+  "probe": "CoreGraphics/BitmapContext/path_construction_singular_ctm",
+  "records": [
+    {
+      "key": "rectangle",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "ellipse",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "addedPath",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "move",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "line",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8b25ac2378a7f5646aebcd125085abedf196cf0e58f25abbda14c7cbd6b47ec9"
+}
