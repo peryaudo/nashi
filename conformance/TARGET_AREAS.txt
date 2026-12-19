@@ -92,3 +92,4 @@ Foundation/TypeIndex
 CoreGraphics/CGColor
 CoreGraphics/Geometry
 CoreGraphics/CGAffineTransform
+QuartzCore/CATransform3D

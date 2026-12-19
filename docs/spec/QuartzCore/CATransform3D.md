@@ -3,7 +3,7 @@
 
 Spec memo for `CATransform3D`, the identity constant and the thirteen functions that make, combine,
 test and convert transforms. Statements are own-words summaries of the cited pages; what is derived
-from them is marked as derived. The oracle has not yet been asked for this area.
+from them is marked as derived. The oracle observations are recorded below.
 
 ## Sources
 
@@ -38,8 +38,7 @@ In this area: the 35 `api-docs/QuartzCore.json` entries of `QuartzCore/CATransfo
 - The C-style functions are the only way the pages offer to make and combine these transforms: the
   structure has no such members. They are therefore declared, unlike those of `CGAffineTransform`.
 - `CATransform3DIdentity` has the kind `property` in the entries, as the global constants of
-  `Foundation` have. The page declares it with `let`; the trapping declaration is a computed
-  variable, because a constant cannot have a trapping body. Either way it cannot be assigned.
+  `Foundation` have. The page declares it with `let`, which is also the implemented declaration.
 - [T] lists `BitwiseCopyable` and `Sendable`, besides the implicit `Copyable` and `Escapable`. The type is
   not listed as `Equatable`, `Hashable` or `Codable`: probes compare its fields.
 - The module re-exports `CoreGraphics`, because its signatures use `CGFloat` and
@@ -196,11 +195,73 @@ rounding, inversion and singularity, the three predicates, and affine conversion
 The holdout samples memberwise initialization and field mutation, translation,
 scaling and rotation (including signed zero, nonfinite inputs and unusual axes),
 composition and inversion, predicates, and both affine conversions with different inputs.
-The oracle has yet to establish the expected values for these probes.
+The public goldens establish the expected values for these probes.
 
 ## For the implementer
 
 - The target's type is a Swift structure of the module. If U2 shows `__C`, a probe that records the
   qualified name cannot pass with it; `CoreGraphics/CGAffineTransform` has the same case.
-- The bodies trap until the area is implemented. The values the goldens record win over every formula
-  marked as derived here.
+- The public observations below establish the numerical behavior for the implementation.
+
+## Oracle observations
+
+- U1: the compile goldens accept the declared signatures and conformances.
+- U2: `memory_layout`, `mirror_fields` and `described_value` record size and stride 128, alignment 8 and the sixteen
+  stored properties in declaration order. `reflected_type` records `__C.CATransform3D`.
+- U3: `default_initializer` records sixteen positive zeros.
+- U4: `make_translation_special` and `make_scale_special` record direct storage of the arguments,
+  including negative zero and nonfinite values, with the remaining entries from the identity.
+- U5: `rotation_vector_length` records identity for zero, underflowing and subnormal squared lengths,
+  and cosine on each diagonal spatial entry for an overflowing squared length. `rotation_nonfinite`
+  records NaNs for an infinite or NaN vector component, with unaffected finite diagonal entries
+  for the infinite component. A nonfinite angle on a zero vector produces the identity.
+- U6–U7: `rotation_axis_signs`, `rotation_negative_angle` and `rotation_affine_bits` confirm the
+  signs of the derived rotation matrix. `rotation_rounding` records exact zero or unit sine/cosine
+  at quarter turns and an identity for the small mixed-axis angle. The mixed-axis rotation at
+  angle one records all nine spatial entries in bits.
+- U8–U9: `concat_order`, `concat_association` and `concat_identity` confirm the multiplication order
+  and show that identity multiplication can propagate infinity into NaNs. `concat_fused_products`
+  and `concat_sum_order` establish an ordinary first product followed by three fused additions in
+  ascending term order.
+- U10–U13: `translate_side`, `scale_side`, `rotate_side` confirm left composition.
+  `scale_signed_zero` and `scale_nonfinite` show independent scaling of the first three rows;
+  `translate_signed_zero` and `translate_nonfinite` show that translation changes only row four.
+  `translate_fused_products` and `translate_sum_order` establish a sum starting with the original
+  fourth row, followed by fused additions of the three spatial rows. `rotate_side` records the
+  same bits as left concatenation. `rotate_vector_length` returns the original matrix for zero
+  and underflowing vectors, and a cosine-scaled spatial part for an overflowing vector.
+- U14–U16: `invert_determinant_range` records the original matrix for an underflowing determinant,
+  infinite diagonal and NaN off-diagonal entries for a subnormal determinant, and nonfinite results
+  for overflowing determinants. Small normal determinants are inverted. `invert_singular_rows`
+  returns the exact singular matrices unchanged but returns large entries for the decimal matrix.
+  `invert_nonfinite` records NaN propagation. `invert_affine_path` agrees with the CoreGraphics
+  inverse for the affine input, and has signed zeros and perspective terms for the non-affine input.
+  `invert_scale`, `invert_rotation`, `invert_perspective` and `invert_dense` give inverse bits.
+- U17–U19: `identity_each_field`, `equal_each_field`, `affine_each_field` and `affine_each_step`
+  confirm exact comparisons. `identity_special`, `equal_special` and `affine_special` show that
+  negative zero compares equal to zero and NaN fails comparisons of constrained entries. NaN in
+  an unconstrained affine entry does not affect the affine test.
+- U20–U21: `make_affine_distinct`, `make_affine_special`, `get_affine_roundtrip` and
+  `get_affine_nonaffine_fields` confirm direct copying of the six entries, including when the
+  input is non-affine and has a nonunit homogeneous coordinate.
+
+## Not probed
+
+- The exact normalization cutoff between subnormal and normal squared axis lengths, using
+  vectors around the square root of the least normal value and other lengths between that and one.
+- The exact small-angle cutoff, using angles around the point where cosine rounds to one, and
+  near quarter and half turns with one-ULP perturbations. Record all matrix bits with coordinate
+  and mixed axes.
+- The arithmetic order of general inverses is not uniquely identified by the recorded matrices.
+  Record inverses of dense matrices with widely differing magnitudes and cancellation in multiple
+  distinct cofactors, with the bits of all entries.
+- Whether concatenating two affine matrices with nonfinite free entries evaluates the fixed zero
+  products as well. Record bits of the 16 entries with infinity in `m11` and `m41` of each operand.
+- Whether rotating a nonfinite matrix by zero (both zero and unit vectors) preserves the source
+  bits or evaluates the identity multiplication. Record the full matrix bits.
+
+## Target verification
+
+`make build` completed with zero errors and warnings. The target conformance judge
+reported 103/104 public probes passing, with `reflected_type` differing in its
+importer-module qualification (see `docs/known-gaps/QuartzCore/CATransform3D.md`).

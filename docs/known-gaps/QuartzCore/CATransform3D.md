@@ -15,3 +15,7 @@ None of the following is declared or has an `api-docs` entry (`docs/spec/QuartzC
 - 2026-12-18 (spec) The key paths into a transform (`transform.rotation.z` and the like), described in
   https://developer.apple.com/library/archive/documentation/Cocoa/Conceptual/CoreAnimation_guide/Key-ValueCodingExtensions/Key-ValueCodingExtensions.html.
   They are part of the layer's key-value coding, already listed under `QuartzCore/CALayer` in `docs/known-gaps.md`.
+
+- `reflected_type` records `__C.CATransform3D` on the oracle. The target implements a Swift
+  structure declared in QuartzCore, so Swift's qualified reflection name is `QuartzCore.CATransform3D`.
+  This waits for a decision on qualified importer-module names, as in CoreGraphics/CGAffineTransform.
