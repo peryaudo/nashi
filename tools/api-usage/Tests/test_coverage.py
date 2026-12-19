@@ -75,6 +75,47 @@ class UsageCoverage(unittest.TestCase):
         self.assertEqual(result.stdout, "")
         return result.stderr
 
+    def test_first_app_report_reads_production_and_dependency_sources(self):
+        self.docs(symbol("Value", "struct"), symbol("Value.init()", "init"),
+                  symbol("Value.missing", "property", compileProbe=None),
+                  symbol("OtherValue", "struct", compileProbe=None))
+        self.put("Sources/Kit/Value.swift", "public struct OtherValue {}\n")
+        self.put("app/Package.swift", """// swift-tools-version: 6.1
+import PackageDescription
+let package = Package(name: "Fixture", dependencies: [
+    .package(url: "https://example.com/Dependency", from: "1.0.0")
+], targets: [
+    .target(name: "Fixture", dependencies: [.product(name: "Dependency", package: "Dependency")], exclude: ["Excluded.swift"]),
+    .testTarget(name: "FixtureTests", dependencies: ["Fixture"])
+])
+""")
+        self.put("app/Sources/Fixture/App.swift", "import Kit\nlet v = Value()\nlet x = Value.missing\n")
+        self.put("app/Sources/Fixture/Excluded.swift", "import Kit\nlet x = Excluded()\n")
+        self.put("app/Tests/FixtureTests/Tests.swift", "import Kit\nlet x = Excluded()\n")
+        self.put("packages/Dependency/Package.swift", """// swift-tools-version: 6.1
+import PackageDescription
+let package = Package(name: "Dependency", products: [.library(name: "Dependency", targets: ["Dependency"])],
+    targets: [.target(name: "Dependency")])
+""")
+        self.put("packages/Dependency/Sources/Dependency/Dependency.swift", "import Kit\nlet v: OtherValue\n")
+        output = self.put("docs/first-app.md", "old report\n")
+        command = [TOOL.with_name("first-app"), "--root", self.root,
+                   "--app", self.root / "app", "--packages", self.root / "packages"]
+        result = run(command)
+        self.assertEqual(result.returncode, 0, result.stderr)
+        report = output.read_text()
+        self.assertIn("| Kit | 4 | 5 | 3 | 2 |\n", report)
+        self.assertIn("| OtherValue | types | 1 | yes | no entry | OtherValue |\n", report)
+        self.assertIn("| Value.init() | members | 1 | yes | yes | Value.init() |\n", report)
+        self.assertIn("| Value.missing | members | 1 | no | no entry | Value.missing |\n", report)
+        self.assertNotIn("Excluded", report)
+        self.assertNotIn("old report", report)
+        self.put("packages/Dependency/Sources/Dependency/Dependency.swift", "let = {\n")
+        result = run(command)
+        self.assertEqual(result.returncode, 3, result.stderr)
+        self.assertIn("untallied sources", result.stderr)
+        self.assertEqual(output.read_text(), report)
+
     def test_markdown_report_all_modules_prefix_shares_and_causes(self):
         self.docs(symbol("Value", "struct"), symbol("Value.stub", "property", compileProbe=None),
                   symbol("Value.tail", "property", compileProbe=None))

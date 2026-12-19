@@ -167,3 +167,38 @@ records the measured commit's coverage and is refreshed by the next nightly or
 scoped confirmation. A report generation failure is diagnosed on standard error and
 leaves the earlier report in place (or absent on the first run). The probe record,
 regression backlog entry and clean-run tag are installed as usual.
+
+## First app inventory
+
+    tools/api-usage/first-app
+    tools/api-usage/first-app --app <package-directory> --packages <dependency-checkouts> --root <tree>
+
+Writes `docs/first-app.md` atomically. The default app is
+`apps/clean-architecture-swiftui/src`; its production package targets and the products
+of their direct package dependencies are selected from `swift package dump-package`.
+`swift package describe --type json` supplies the selected source files.
+The dependency checkout directory defaults to `apps/clean-architecture-swiftui/packages`,
+with one subdirectory per dependency name. Run against the desired pinned checkouts;
+the tool records their current Git revisions, and does not fetch or resolve packages.
+Test targets are outside this report. The executable `swift-decls` must already be built.
+
+The internal `run --source-tallies <source-directory> [<relative-source>...]` command writes the version 1
+JSON above, one `apps` entry per Swift file named by its relative path. It resolves
+app-owned type names across that target, includes macro and free function spellings,
+and fails if there are no Swift files or if sources cannot be tallied. It retains
+per-file imports for module attribution.
+
+The report lists all syntactically tallied references. It matches documented names,
+including argument labels using the cumulative coverage rules above, and matches
+receiver-less members by their suffix among imported inventories. Where the name has
+no inventory match, a single candidate module from imports is shown when possible.
+Ambiguous names appear under each possible module with their documented candidate names when available. This is
+an inventory for follow-up, since SwiftSyntax cannot determine the runtime receiver,
+resolve overloads, or discover the exports of frameworks whose inventory is absent.
+Local members and standard-library references can occur among unresolved rows.
+`swift-decls` supplies public source declaration names, including inactive branches.
+A passing public compile probe from `conformance/PASSING.txt` is target evidence,
+including TypeIndex compile probes. `some` means only some candidate entries qualify;
+`no entry` means there is no compile probe specified. Missing inventories are expected
+for modules still awaiting their first inventory items. The counts are reference rows,
+not distinct overloads, and ambiguous rows may appear under multiple modules.

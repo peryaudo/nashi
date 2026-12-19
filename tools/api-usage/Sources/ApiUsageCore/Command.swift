@@ -81,6 +81,25 @@ public enum Command {
 
     /// Runs the tool; `arguments` excludes the program name. Returns the exit status.
     public static func run(_ arguments: [String], output: (String) -> Void, diagnostics: (String) -> Void) -> Int32 {
+        if arguments.count >= 2 && arguments[0] == "--source-tallies" {
+            do {
+                var files: [AppTally] = []
+                let paths = Array(arguments.dropFirst(2))
+                let selected = Set(paths)
+                guard selected.count == paths.count else { throw Failure("source path is repeated") }
+                let tally = try Scan.app(named: "source", commit: "", source: arguments[1],
+                                         selectedPaths: paths.isEmpty ? nil : selected) { files = $0 }
+                guard tally.untallied.isEmpty, tally.symlinks == 0, tally.objcSources == 0,
+                      tally.swiftFiles > 0 else {
+                    throw Failure("\(arguments[1]) has no Swift files or has untallied sources: \(tally.untallied)")
+                }
+                output(String(decoding: try Report(apps: files).json(), as: UTF8.self))
+                return ok
+            } catch {
+                diagnostics("api-usage: \(error)\n")
+                return cannot
+            }
+        }
         if arguments == ["--alias-targets"] {
             do {
                 output(try AliasTargets.read())

@@ -26,12 +26,13 @@ struct FileFacts {
     var ifCanImportUIKit = 0
 
     /// Nil when the source does not parse cleanly.
-    static func collect(source: String) -> FileFacts? {
+    static func collect(source: String, extendedReferences: Bool = false) -> FileFacts? {
         let tree = Parser.parse(source: source)
         if tree.hasError {
             return nil
         }
         let collector = Collector(viewMode: .sourceAccurate)
+        collector.extendedReferences = extendedReferences
         collector.walk(tree)
         return collector.facts
     }
@@ -184,6 +185,7 @@ private final class ConditionScan: SyntaxVisitor {
 
 private final class Collector: SyntaxVisitor {
     var facts = FileFacts()
+    var extendedReferences = false
     private var enclosingTypes: [[String]] = []
     private var context: [String] = []
     /// Names that stand for no framework type where they are in scope: generic parameters, and
@@ -409,6 +411,8 @@ private final class Collector: SyntaxVisitor {
     override func visit(_ node: MacroExpansionExprSyntax) -> SyntaxVisitorContinueKind {
         if node.macroName.text == "selector" {
             facts.selectors += 1
+        } else if extendedReferences {
+            record(type: "#" + node.macroName.text)
         }
         return .visitChildren
     }
@@ -446,6 +450,8 @@ private final class Collector: SyntaxVisitor {
             if let call = call(of: node) {
                 record(member: name + ".init" + labels(call))
             }
+        } else if extendedReferences, let name = identifier(node.baseName), let call = call(of: node) {
+            record(member: name + labels(call))
         }
         return .visitChildren
     }

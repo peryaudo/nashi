@@ -67,10 +67,10 @@ def render(root, tally):
     return "\n".join(lines) + "\n"
 
 
-def write(root, report):
+def write(root, report, output=OUTPUT):
     # Validate the destination using the same file rules as the inputs.
-    coverage.read(root, OUTPUT, "/".join(OUTPUT))
-    destination = Path(root).joinpath(*OUTPUT)
+    coverage.read(root, output, "/".join(output))
+    destination = Path(root).joinpath(*output)
     temporary = None
     try:
         with tempfile.NamedTemporaryFile(mode="w", encoding="utf-8", dir=destination.parent,

@@ -1,0 +1,249 @@
+#!/usr/bin/env python3
+# SPDX-License-Identifier: Apache-2.0
+"""Inventory references in one app's production package target and its package dependencies."""
+import argparse
+from collections import Counter, defaultdict
+from pathlib import Path
+import runpy
+import subprocess
+import sys
+
+HERE = Path(__file__).resolve().parent
+ROOT = HERE.parents[1]
+usage = runpy.run_path(str(HERE / "coverage"))
+coverage = usage["coverage"]
+report = runpy.run_path(str(HERE / "report"))
+
+
+def command(arguments):
+    result = subprocess.run(arguments, cwd=ROOT, capture_output=True, text=True)
+    if result.returncode:
+        raise coverage.Unusable(f"{arguments[0]} exited {result.returncode}: {result.stderr.strip()}")
+    return coverage.parsed(result.stdout.encode(), str(arguments[0]))
+
+
+def manifest(path):
+    if not path.is_dir() or path.is_symlink():
+        raise coverage.Unusable(f"{path} is not a real package directory")
+    if coverage.read(path, ("Package.swift",), str(path / "Package.swift")) is None:
+        raise coverage.Unusable(f"{path}/Package.swift is missing")
+    return command(["bash", "-c", '. harness/env.sh && swift package --package-path "$1" dump-package',
+                    "dump-package", str(path)])
+
+
+def target_sources(package, target):
+    path = target["path"]
+    parts = Path(path).parts
+    if not parts or Path(path).is_absolute() or ".." in parts:
+        raise coverage.Unusable(f"invalid target path {path}")
+    directory = package
+    for part in parts:
+        directory = directory / part
+        if directory.is_symlink() or not directory.is_dir():
+            raise coverage.Unusable(f"{directory} is not a real source directory")
+    return directory
+
+
+def package_sources(package):
+    description = command(["bash", "-c", '. harness/env.sh && swift package --package-path "$1" describe --type json',
+                           "describe", str(package)])
+    targets = description["targets"]
+    indexed = {target["name"]: target for target in targets}
+    if len(indexed) != len(targets):
+        raise coverage.Unusable(f"{package} has duplicate target names")
+    return indexed
+
+
+def scan(package, target, described):
+    source = target_sources(package, described[target["name"]])
+    selection = described[target["name"]]["sources"]
+    if not selection or any(not isinstance(path, str) or Path(path).is_absolute() or ".." in Path(path).parts
+                            for path in selection):
+        raise coverage.Unusable(f"invalid source selection for {source}")
+    data = command([HERE / "run", "--source-tallies", str(source), *selection])
+    if data["version"] != 1 or not data["apps"]:
+        raise coverage.Unusable(f"invalid source tally for {source}")
+    return data["apps"]
+
+
+def revision(path):
+    if not (path / ".git").exists():
+        return " (local source directory)"
+    result = subprocess.run(["git", "-C", path, "rev-parse", "HEAD"], capture_output=True, text=True)
+    if result.returncode:
+        raise coverage.Unusable(f"cannot read revision of {path}: {result.stderr.strip()}")
+    return f" (`{result.stdout.strip()}`)"
+
+
+def inputs(app, packages):
+    app_manifest = manifest(app)
+    targets = [target for target in app_manifest["targets"] if target["type"] == "regular"]
+    if not targets:
+        raise coverage.Unusable("app manifest has no production target")
+    product_dependencies = {tuple(dep["product"][:2]) for target in targets
+                            for dep in target["dependencies"] if "product" in dep}
+    described = package_sources(app)
+    files = [file for target in targets for file in scan(app, target, described)]
+    descriptions = [app_manifest["name"] + revision(app)]
+    external = set()
+    for product, package in sorted(product_dependencies):
+        if not package or Path(package).name != package or package in {".", ".."}:
+            raise coverage.Unusable(f"invalid package name {package!r}")
+        if not packages.is_dir() or packages.is_symlink():
+            raise coverage.Unusable(f"{packages} is not a real dependency directory")
+        checkout = packages / package
+        dependency = manifest(checkout)
+        matches = [item for item in dependency["products"] if item["name"] == product]
+        if len(matches) != 1:
+            raise coverage.Unusable(f"{checkout} does not expose product {product}")
+        names = set(matches[0]["targets"])
+        selected = [target for target in dependency["targets"] if target["name"] in names]
+        if {target["name"] for target in selected} != names:
+            raise coverage.Unusable(f"{checkout} has missing product targets")
+        external.update(names | {product, package})
+        described = package_sources(checkout)
+        files.extend(file for target in selected for file in scan(checkout, target, described))
+        descriptions.append(f"{package}/{product}" + revision(checkout))
+    external.update(target["name"] for target in targets)
+    return files, external, descriptions
+
+
+def declared(root, module):
+    files = coverage.source_files(root, ("Sources", module))
+    paths = [Path(root).joinpath(*parts) for parts in files if parts[-1].endswith(".swift")]
+    if not paths:
+        return set()
+    data = command([ROOT / ".build/debug/swift-decls", *paths])
+    if data["format"] != 3 or [item["path"] for item in data["files"]] != list(map(str, paths)):
+        raise coverage.Unusable(f"invalid declaration report for {module}")
+    return {entry["name"] for file in data["files"] for entry in file["declarations"]}
+
+
+def contains_labels(documented, written):
+    remaining = iter(documented)
+    return all(label in remaining for label in written)
+
+
+def render(root, files, external, descriptions):
+    imported = set().union(*(set(file["imports"]) for file in files)) - external
+    modules = imported | {p.stem for p in (root / "api-docs").iterdir() if p.suffix == ".json"}
+    indices = {}
+    declarations = {}
+    missing_inventory = set()
+    suffixes = defaultdict(lambda: defaultdict(list))
+    for module in sorted(modules):
+        data = coverage.read(root, ("api-docs", module + ".json"), f"api-docs/{module}.json")
+        symbols = coverage.parse_symbols(data, module, module) if data is not None else []
+        if not symbols:
+            missing_inventory.add(module)
+        indices[module] = usage["index_symbols"](symbols)
+        declarations[module] = declared(root, module)
+        for symbol in symbols:
+            stem, labels = usage["call_parts"](symbol["name"])
+            if "." in stem:
+                suffixes[module][stem.rpartition(".")[2]].append((labels, symbol))
+    why, verdicts = coverage.load_verdicts(root, None)
+    public = set(coverage.public_probes(root))
+    counts = Counter()
+    scopes = defaultdict(set)
+    common = {}
+    for file in files:
+        for kind in ("types", "members"):
+            for name, count in file[kind].items():
+                counts[name, kind] += count
+                imports = set(file["imports"]) - external
+                scopes[name, kind].update(imports)
+                common[name, kind] = common.get((name, kind), imports) & imports
+    rows = defaultdict(list)
+    for (name, kind), count in sorted(counts.items()):
+        candidates = []
+        owners = set()
+        root_name = name.partition(".")[0]
+        scope = scopes[name, kind]
+        for module, (types, entries, functions, methods) in indices.items():
+            qualified = name.removeprefix(module + ".").removeprefix("#")
+            if root_name == module or root_name in types or root_name in declarations[module]:
+                owners.add(module)
+            matches = entries.get(qualified, []) or usage["match_member_call"](qualified, functions, methods)
+            if name.startswith(".") and module in scope:
+                stem, labels = usage["call_parts"](name[1:])
+                suffix_matches = suffixes[module].get(stem, ())
+                matches = [entry for documented, entry in suffix_matches if labels == documented]
+                if not matches and labels is not None:
+                    matches = [entry for documented, entry in suffix_matches
+                               if documented is not None and contains_labels(documented, labels)]
+            if matches or qualified in declarations[module]:
+                candidates.append((module, qualified, matches))
+        preferred = [item for item in candidates if item[0] in scope or root_name == item[0]]
+        candidates = preferred or candidates
+        if not candidates:
+            possible = owners or (common[name, kind] if not name.startswith(".") else set()) or scope
+            for group in sorted(possible or {"Unresolved"}):
+                status = "no" if len(possible) == 1 and not name.startswith(".") else "unknown"
+                detail = ", ".join(sorted(possible))
+                if len(possible) != 1 or name.startswith("."):
+                    detail += " (unresolved receiver or module)"
+                rows[group].append((name, kind, count, status, "no entry", detail))
+            continue
+        # An incomplete inventory cannot rule out a receiver-less reference in another import.
+        if name.startswith("."):
+            for module in sorted((scope & missing_inventory) - {item[0] for item in candidates}):
+                rows[module].append((name, kind, count, "unknown", "no entry", "unresolved receiver"))
+        for module, qualified, matches in candidates:
+            names = {entry["name"] for entry in matches} or {qualified}
+            probes = {entry.get("compileProbe") for entry in matches} or {None}
+            passed = {probe for probe in probes if probe in public and why(probe) is None}
+            checked = "yes" if passed == probes else "some" if passed else "no" if probes - {None} else "no entry"
+            found = {symbol for symbol in names if symbol in declarations[module]}
+            status = "yes" if found == names or checked == "yes" else "some" if found or passed else "no"
+            detail = ", ".join(sorted(names))
+            if len(candidates) > 1 or name.startswith("."):
+                detail += " (unresolved receiver or module)"
+            rows[module].append((name, kind, count, status, checked, detail))
+    lines = ["# First app framework references", "", "Generated by `tools/api-usage/first-app`.",
+             "", "| Module | Reference rows | References | Declared (yes) | Compile probe passes (yes) |",
+             "|---|---:|---:|---:|---:|"]
+    for module in imported:
+        rows.setdefault(module, [])
+    for module, group in sorted(rows.items()):
+        lines.append(f"| {module} | {len(group)} | {sum(row[2] for row in group)} | "
+                     f"{sum(row[3] == 'yes' for row in group)} | {sum(row[4] == 'yes' for row in group)} |")
+    lines.extend(["", "Sources: " + ", ".join(descriptions) + f" ({len(files)} Swift files).",
+                  f"Compile verdicts: `{verdicts}`.", "",
+                  "Names are syntactic references. Inventory matches and public source declarations establish",
+                  "candidate ownership. All `#if` branches are included. A declaration is counted when",
+                  "the public Swift source declares the name or all matching compile probes pass.",
+                  "For ambiguous matches the status describes the candidates, whose identity is unverified.",
+                  "Receiver-less members and names absent from the inventories may have unresolved ownership.",
+                  "Ambiguous rows appear under each possible module. Counts may overlap.",
+                  "See `tools/api-usage/README.md` for limitations."])
+    cell = report["cell"]
+    for module, group in sorted(rows.items()):
+        lines.extend(["", f"## {module}", "", "| Reference | Kind | Count | Declared | Compile probe passes | Candidates |",
+                      "|---|---|---:|---|---|---|"])
+        for row in group:
+            lines.append("| " + " | ".join(cell(str(value)) for value in row) + " |")
+    return "\n".join(lines) + "\n"
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__, allow_abbrev=False)
+    parser.add_argument("--root", type=Path, default=ROOT)
+    parser.add_argument("--app", type=Path)
+    parser.add_argument("--packages", type=Path)
+    args = parser.parse_args()
+    root = args.root.resolve()
+    app = (args.app or root / "apps/clean-architecture-swiftui/src").absolute()
+    packages = (args.packages or app.parent / "packages").absolute()
+    try:
+        files, external, descriptions = inputs(app, packages)
+        markdown = render(root, files, external, descriptions)
+        report["write"](root, markdown, ("docs", "first-app.md"))
+    except (coverage.Unusable, coverage.judge.ConformError, OSError, KeyError, TypeError, ValueError) as error:
+        print(f"first-app: {error}", file=sys.stderr)
+        return 3
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

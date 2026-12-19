@@ -165,7 +165,7 @@ public enum Scan {
     }
 
     /// The tally of the source tree at `source`, which must be a directory and not a link to one.
-    public static func app(named name: String, commit: String, source: String) throws -> AppTally {
+    public static func app(named name: String, commit: String, source: String, selectedPaths: Set<String>? = nil, perFile: (([AppTally]) -> Void)? = nil) throws -> AppTally {
         guard let kind = try? entryKind(source) else {
             throw Failure("the app \(name) has no source directory \(source) that can be examined")
         }
@@ -174,6 +174,7 @@ public enum Scan {
         }
         var tally = AppTally(name: name, commit: commit)
         var files: [FileFacts] = []
+        var paths: [String] = []
         var pending = [""]
         while let relative = pending.popLast() {
             let directory = relative.isEmpty ? source : source + "/" + relative
@@ -188,6 +189,7 @@ public enum Scan {
                 case .other:
                     throw Failure("\(path) is not a regular file, a directory, or a symbolic link")
                 case .regular(let size):
+                    if let selectedPaths, !selectedPaths.contains(shown) { continue }
                     switch (entry as NSString).pathExtension.lowercased() {
                     case "m", "mm":
                         tally.objcSources += 1
@@ -204,28 +206,39 @@ public enum Scan {
                             tally.untallied.append(.init(path: shown, reason: "not UTF-8"))
                             continue
                         }
-                        guard let facts = FileFacts.collect(source: text) else {
+                        guard let facts = FileFacts.collect(source: text, extendedReferences: perFile != nil) else {
                             tally.untallied.append(.init(path: shown, reason: "syntax errors"))
                             continue
                         }
                         tally.swiftFiles += 1
                         files.append(facts)
+                        paths.append(shown)
                     default:
                         continue
                     }
                 }
             }
         }
+        if let selectedPaths, selectedPaths != Set(paths).union(tally.untallied.map(\.path)) {
+            throw Failure("selected sources are missing or are not Swift files in \(source)")
+        }
         tally.untallied.sort { $0.path < $1.path }
         resolve(files, into: &tally)
+        if let perFile {
+            perFile(zip(paths, files).map { path, facts in
+                var row = AppTally(name: path, commit: commit)
+                resolve([facts], into: &row, scope: files)
+                return row
+            })
+        }
         return tally
     }
 
     /// Sums the files of one app, leaving out references to the types the app itself declares.
-    static func resolve(_ files: [FileFacts], into tally: inout AppTally) {
+    static func resolve(_ files: [FileFacts], into tally: inout AppTally, scope: [FileFacts]? = nil) {
         var topLevel: Set<String> = []
         var nested: [String: Set<String>] = [:]
-        for file in files {
+        for file in scope ?? files {
             topLevel.formUnion(file.topLevelTypes)
             nested.merge(file.nestedTypes) { $0.union($1) }
         }
