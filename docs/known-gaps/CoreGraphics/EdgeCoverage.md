@@ -4,7 +4,8 @@
 `make conform FILTER=CoreGraphics/EdgeCoverage` judged the Nashi target at 36/56 PASS
 (20 FAIL). All antialiasing controls and straight-edge probes pass. The remaining
 public probes are the curved-edge gaps allowed by EdgeCoverageOnTarget. The same
-failures and maxima were observed after the review change to straight-edge rasterization. The table
+failures and maxima were observed after the review changes to straight-edge rasterization
+and bounded span accumulation. The table
 reports the largest absolute difference in any recorded RGBA byte (divide by 255
 for normalized samples), computed from the public result and golden for each probe.
 

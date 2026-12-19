@@ -63,9 +63,14 @@ The axis-aligned rectangle rule recognizes the four geometric corners, including
 outline is implicitly closed or includes redundant collinear vertices. The FreeType outline
 rasterizer selected in ADR-0253 handles other contours, including slanted edges and curves.
 On straight-edged outlines it renders at 16 times device resolution (1/1024 device pixel
-coordinate steps) and averages coverage back to device pixels, using raster tiles of at most
-2048 by 2048 samples. This gives substantially finer coordinates than the 1/255 byte coverage
-scale of U6, regardless of vertex count or contour closure. The existing dense-contour
+coordinate steps) and averages coverage back to device pixels, using clipped raster tiles of at
+most 2048 by 2048 samples. Tile traversal is restricted to the outline's pixel bounds within
+the bitmap. FreeType's span callback adds partial sums for the ends of each span and range
+increments for its interior, without allocating a supersampled bitmap. A prefix sum per device
+row produces the averaged coverage. Accumulation therefore costs one update per span and one
+pass over the bounded device pixels, including when a span covers an entire row. This gives
+substantially finer coordinates than the 1/255 byte coverage scale of U6, regardless of vertex
+count or contour closure. The existing dense-contour
 fallback, needed beyond FreeType's outline capacity, uses the same coordinate precision.
 All six rotated-rectangle probes differ by at most one byte from their goldens in the revised
 target run. Curved edges retain native FreeType coordinates.

@@ -240,6 +240,78 @@ extension PathCore {
         return bitmap
     }
 
+    // Accumulate FreeType's constant-coverage spans directly at device
+    // resolution. A span contributes partial sums at its two ends and a
+    // range increment for the complete device pixels between them.
+    private struct SpanCoverage {
+        let width: Int
+        let height: Int
+        let scale: Int
+        var partial: [Int]
+        var difference: [Int]
+
+        init(width: Int, height: Int, scale: Int) {
+            self.width = width
+            self.height = height
+            self.scale = scale
+            partial = [Int](repeating: 0, count: width * height)
+            difference = [Int](repeating: 0, count: (width + 1) * height)
+        }
+
+        mutating func add(y: Int, spans: UnsafeBufferPointer<FT_Span>) {
+            let row = height - 1 - y / scale
+            let offset = row * width
+            let differenceOffset = row * (width + 1)
+            for span in spans {
+                let start = Int(span.x), end = start + Int(span.len)
+                guard start < end else { continue }
+                let first = start / scale, last = (end - 1) / scale
+                let coverage = Int(span.coverage)
+                if first == last {
+                    partial[offset + first] += coverage * (end - start)
+                } else {
+                    partial[offset + first] += coverage * ((first + 1) * scale - start)
+                    partial[offset + last] += coverage * (end - last * scale)
+                    difference[differenceOffset + first + 1] += coverage * scale
+                    difference[differenceOffset + last] -= coverage * scale
+                }
+            }
+        }
+
+        func bitmap() -> [UInt8] {
+            var result = [UInt8](repeating: 0, count: width * height)
+            let samples = scale * scale
+            for row in 0..<height {
+                var full = 0
+                for column in 0..<width {
+                    full += difference[row * (width + 1) + column]
+                    let offset = row * width + column
+                    result[offset] = UInt8((partial[offset] + full + samples / 2) / samples)
+                }
+            }
+            return result
+        }
+    }
+
+    private static func supersampledCoverage(library: FT_Library, outline: inout FT_Outline,
+                                             width: Int, height: Int, scale: Int) -> [UInt8] {
+        var coverage = SpanCoverage(width: width, height: height, scale: scale)
+        let error = withUnsafeMutablePointer(to: &coverage) { accumulator in
+            var params = FT_Raster_Params()
+            params.flags = FT_RASTER_FLAG_AA | FT_RASTER_FLAG_DIRECT | FT_RASTER_FLAG_CLIP
+            params.clip_box = FT_BBox(xMin: 0, yMin: 0, xMax: width * scale, yMax: height * scale)
+            params.user = UnsafeMutableRawPointer(accumulator)
+            params.gray_spans = { y, count, spans, user in
+                guard let spans, let user else { return }
+                let accumulator = user.assumingMemoryBound(to: SpanCoverage.self)
+                accumulator.pointee.add(y: Int(y), spans: UnsafeBufferPointer(start: spans, count: Int(count)))
+            }
+            return FT_Outline_Render(library, &outline, &params)
+        }
+        guard error == 0 else { nashiUnimplemented("CGContext path rasterization") }
+        return coverage.bitmap()
+    }
+
     func coverage(width: Int, height: Int, rule: CGPathFillRule, quantization: ScanQuantization? = nil) -> [UInt8] {
         var result = [UInt8](repeating: 0, count: width * height)
         guard !elements.isEmpty else { return result }
@@ -257,9 +329,22 @@ extension PathCore {
         let scale = quantization == nil && original.tags.allSatisfy({ $0 == 1 }) ? 16 : 1
         let units = 64 * scale
         let tileSize = scale == 1 ? 16_384 : 2_048 / scale
-        for bottom in stride(from: 0, to: height, by: tileSize) {
-            for left in stride(from: 0, to: width, by: tileSize) {
-                let w = min(tileSize, width - left), h = min(tileSize, height - bottom)
+        var leftmost = 0, rightmost = width, bottommost = 0, topmost = height
+        if scale > 1 {
+            // Clamp extrema before converting to Int, even for paths with
+            // coordinates much larger than the viewport.
+            let minX = original.points.map(\.x).min()!
+            let maxX = original.points.map(\.x).max()!
+            let minY = original.points.map(\.y).min()!
+            let maxY = original.points.map(\.y).max()!
+            leftmost = Int(max(0, min(CGFloat(width), minX.rounded(.down))))
+            rightmost = Int(max(0, min(CGFloat(width), maxX.rounded(.up))))
+            bottommost = Int(max(0, min(CGFloat(height), minY.rounded(.down))))
+            topmost = Int(max(0, min(CGFloat(height), maxY.rounded(.up))))
+        }
+        for bottom in stride(from: bottommost, to: topmost, by: tileSize) {
+            for left in stride(from: leftmost, to: rightmost, by: tileSize) {
+                let w = min(tileSize, rightmost - left), h = min(tileSize, topmost - bottom)
                 // Each coordinate and the total extent must fit the rasterizer's
                 // signed range, even for paths originating far from this tile.
                 let safeRadius = CGFloat(0x1000000 / (2 * units) - 1)
@@ -279,42 +364,25 @@ extension PathCore {
                         FT_Vector(x: Int(((point.x - CGFloat(left)) * CGFloat(units)).rounded()),
                                   y: Int(((point.y - CGFloat(bottom)) * CGFloat(units)).rounded()))
                     }
-                    let rasterWidth = w * scale, rasterHeight = h * scale
-                    var raster = [UInt8](repeating: 0, count: rasterWidth * rasterHeight)
-                    let error = vectors.withUnsafeMutableBufferPointer { vertices in
+                    tile = vectors.withUnsafeMutableBufferPointer { vertices in
                         tags.withUnsafeMutableBufferPointer { curveTags in
                             contours.withUnsafeMutableBufferPointer { ends in
-                                raster.withUnsafeMutableBufferPointer { bytes in
-                                    var outline = FT_Outline(n_contours: contourCount, n_points: count,
-                                        points: vertices.baseAddress, tags: curveTags.baseAddress,
-                                        contours: ends.baseAddress, flags: rule == .evenOdd ? 2 : 0)
-                                    var bitmap = FT_Bitmap(rows: UInt32(rasterHeight), width: UInt32(rasterWidth), pitch: Int32(rasterWidth),
+                                var outline = FT_Outline(n_contours: contourCount, n_points: count,
+                                    points: vertices.baseAddress, tags: curveTags.baseAddress,
+                                    contours: ends.baseAddress, flags: rule == .evenOdd ? 2 : 0)
+                                if scale > 1 {
+                                    return Self.supersampledCoverage(library: library, outline: &outline,
+                                                                     width: w, height: h, scale: scale)
+                                }
+                                var raster = [UInt8](repeating: 0, count: w * h)
+                                let error = raster.withUnsafeMutableBufferPointer { bytes in
+                                    var bitmap = FT_Bitmap(rows: UInt32(h), width: UInt32(w), pitch: Int32(w),
                                         buffer: bytes.baseAddress, num_grays: 256, pixel_mode: 2,
                                         palette_mode: 0, palette: nil)
                                     return FT_Outline_Get_Bitmap(library, &outline, &bitmap)
                                 }
-                            }
-                        }
-                    }
-                    guard error == 0 else { nashiUnimplemented("CGContext path rasterization") }
-                    if scale == 1 {
-                        tile = raster
-                    } else {
-                        tile = [UInt8](repeating: 0, count: w * h)
-                        let sampleCount = scale * scale
-                        for row in 0..<h {
-                            var sums = [Int](repeating: 0, count: w)
-                            for subrow in 0..<scale {
-                                let offset = (row * scale + subrow) * rasterWidth
-                                for column in 0..<w {
-                                    let start = offset + column * scale
-                                    for index in start..<(start + scale) {
-                                        sums[column] += Int(raster[index])
-                                    }
-                                }
-                            }
-                            for column in 0..<w {
-                                tile[row * w + column] = UInt8((sums[column] + sampleCount / 2) / sampleCount)
+                                guard error == 0 else { nashiUnimplemented("CGContext path rasterization") }
+                                return raster
                             }
                         }
                     }
