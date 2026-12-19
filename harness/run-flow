@@ -421,6 +421,19 @@ class Driver:
             payload = self.common.compact([task, fresh_task]) if fresh_task is not None else task
             code, out, err = self.session(argv, payload, env)
             refusal = None
+            if code:
+                records = self.run_dir / "worker-exits"
+                try:
+                    records.mkdir(exist_ok=True)
+                    if records.is_symlink():
+                        raise OSError("worker-exits must be a directory, not a symlink")
+                    with tempfile.NamedTemporaryFile(dir=records, prefix=f"{role}-", suffix=".out",
+                                                     delete=False) as record:
+                        record.write(out)
+                        record.write(err)
+                except OSError as error:
+                    raise HarnessDefect(f"could not record the {role}'s exit {code}: {error}") from error
+                reason = f"worker exited with status {code}; output in {record.name}"
             if code == os.EX_DATAERR:
                 # agent-step.md v1: this refusal contains only metadata, even
                 # when the task contains protected findings.
@@ -432,11 +445,6 @@ class Driver:
             elif code == os.EX_TEMPFAIL:
                 outcome = "waited on a limit"
             elif code:
-                why = "" if owned is not None or sealed or private_task else err.decode(errors="replace").strip().split("\n")[-1]
-                if why and fresh_task is not None and self.names_holdout(f".worktrees/{self.slug}", why):
-                    why = "the worker diagnostic named a holdout probe"
-                why = why[-300:]
-                reason = f"exit {code}" + (f": {why}" if why else "")
                 outcome = "no answer: " + reason
             else:
                 answer, reason, answer_mode = read_answer(out, validate, self.common.parse_json,

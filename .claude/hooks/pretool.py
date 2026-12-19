@@ -705,13 +705,35 @@ def redirection(word):
 
 
 TRANSCRIPT_MESSAGE = "this role must not access session transcripts (ADR-0195)."
-TRANSCRIPT_PATH_VARS = re.compile(r"\$(?:\{(HOME|CODEX_HOME|CLAUDE_CONFIG_DIR)\}|(HOME|CODEX_HOME|CLAUDE_CONFIG_DIR)\b)")
+WORKER_EXIT_MESSAGE = "workers must not access worker exit records."
+TRANSCRIPT_PATH_VARS = re.compile(r"\$(?:\{(HOME|CODEX_HOME|CLAUDE_CONFIG_DIR|NASHI_RUN_DIR|NASHI_STATE_DIR)\}|(HOME|CODEX_HOME|CLAUDE_CONFIG_DIR|NASHI_RUN_DIR|NASHI_STATE_DIR)\b)")
 TRANSCRIPT_GREP_TOOLS = {"rg", "ag", "grep", "egrep", "fgrep"}
 
 
 def transcripts_restricted(role):
     # The runner's role still applies when Claude omits agent_type.
     return not (may_read_transcripts(role) and may_read_transcripts(os.environ.get("NASHI_ROLE", "")))
+
+
+def restricted_record_roots(role):
+    roots = transcript_roots() if transcripts_restricted(role) else []
+    readers = PRIVILEGED_ROLES | {PLANNER}
+    if role not in readers or os.environ.get("NASHI_ROLE", "") not in readers:
+        # Retired runs carry their exit records to history unchanged.
+        for state in {os.path.join(ROOT, "harness", "state"), os.environ.get("NASHI_STATE_DIR")} - {None, ""}:
+            for collection in ("runs", "history"):
+                directory = os.path.join(state, collection)
+                try:
+                    runs = os.listdir(directory)
+                except FileNotFoundError:
+                    continue
+                for run in runs:
+                    record_dir = os.path.join(directory, run, "worker-exits")
+                    if os.path.lexists(record_dir):
+                        roots.append(record_dir)
+        if run := os.environ.get("NASHI_RUN_DIR"):
+            roots.append(os.path.join(run, "worker-exits"))
+    return sorted({os.path.abspath(root) for root in roots} | {os.path.realpath(root) for root in roots})
 
 
 def transcript_path(path, cwd):
@@ -733,15 +755,16 @@ def check_transcript_path(path, cwd, roots, *, recursive=False, pattern=False):
         candidates.update(re.sub(r"\{[^{}]*\}", "*", p) for p in tuple(candidates))
     for candidate in candidates:
         for root in roots:
+            message = WORKER_EXIT_MESSAGE if os.path.basename(root) == "worker-exits" else TRANSCRIPT_MESSAGE
             if (candidate == root or candidate.startswith(root + "/")
                     or recursive and root.startswith(candidate.rstrip("/") + "/")):
-                deny(TRANSCRIPT_MESSAGE)
+                deny(message)
             if pattern and SHELL_PATTERN.search(candidate):
                 prefixes = [candidate[:i] for i, char in enumerate(candidate) if char == "/" and i]
                 ancestors = [root[:i] for i, char in enumerate(root) if char == "/" and i]
                 if (any(fnmatch.fnmatchcase(root, p) for p in [*prefixes, candidate])
                         or any(fnmatch.fnmatchcase(p, candidate) for p in ancestors)):
-                    deny(TRANSCRIPT_MESSAGE)
+                    deny(message)
 
 
 def check_transcript_commands(commands, cwd, roots):
@@ -1126,8 +1149,8 @@ def check_bash(event, role):
                  f"a context must not wait past its prompt cache. {guidance} (PROMPT.md §4).")
     cwd = event.get("cwd") or ROOT
     commands = simple_commands(strip_heredocs(raw))
-    if transcripts_restricted(role):
-        check_transcript_commands(commands, cwd, transcript_roots())
+    if roots := restricted_record_roots(role):
+        check_transcript_commands(commands, cwd, roots)
     if "NASHI_REBASE_PATHS" in os.environ:
         check_rebase_bash(raw, os.path.abspath(cwd))
         return
@@ -1280,8 +1303,8 @@ def check_bash(event, role):
 
 def check_write(event, role, path):
     base = event.get("cwd") or ROOT
-    if path and transcripts_restricted(role):
-        check_transcript_path(path, base, transcript_roots())
+    if path and (roots := restricted_record_roots(role)):
+        check_transcript_path(path, base, roots)
     r = rel(path, base)
     if role not in PRIVILEGED_ROLES and role != PLANNER and is_backlog(path, base):
         deny(BACKLOG_MESSAGE)
@@ -1324,8 +1347,8 @@ def check_write(event, role, path):
 
 def check_read(event, role, path, recursive):
     base = event.get("cwd") or ROOT
-    if transcripts_restricted(role):
-        check_transcript_path(path or ".", base, transcript_roots(), recursive=recursive)
+    if roots := restricted_record_roots(role):
+        check_transcript_path(path or ".", base, roots, recursive=recursive)
     if "NASHI_REBASE_PATHS" in os.environ:
         if recursive:
             deny("during a rebase resolution, read assigned files directly")
@@ -1494,6 +1517,9 @@ def check_tool(event, role):
         check_bash(event, role)
     elif tool == "Monitor" and transcripts_restricted(role):
         deny("Monitor is unavailable to roles with restricted transcript access (ADR-0195).")
+    elif tool == "Monitor":
+        check_transcript_commands(simple_commands(strip_heredocs(inp.get("command") or "")),
+                                  event.get("cwd") or ROOT, restricted_record_roots(role))
     elif tool in {"Write", "Edit", "MultiEdit"}:
         check_write(event, role, inp.get("file_path") or "")
     elif tool == "NotebookEdit":
@@ -1505,11 +1531,11 @@ def check_tool(event, role):
     elif tool in {"Grep", "Glob"}:
         path = inp.get("path") or ""
         pattern = (inp.get("glob") or "") + " " + ((inp.get("pattern") or "") if tool == "Glob" else "")
-        if transcripts_restricted(role):
+        if roots := restricted_record_roots(role):
             base = os.path.join(event.get("cwd") or ROOT, path)
             for glob in (inp.get("glob"), inp.get("pattern") if tool == "Glob" else None):
                 if glob:
-                    check_transcript_path(glob, base, transcript_roots(), pattern=True)
+                    check_transcript_path(glob, base, roots, pattern=True)
         check_read(event, role, path, True)
         if is_implementer(role) and re.search(r"holdout|(^|[/\s{,])\.\.(/|$)|\boracle/queue\b", pattern, re.I):
             deny("implementers must not read conformance/holdout/ or its goldens (PROMPT.md §7.4).")

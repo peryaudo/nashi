@@ -91,6 +91,10 @@ if "oversized" in how:
     print(f"agent-run: {role} item {os.environ['NASHI_ITEM']} task length {how['oversized']} bytes exceeds limit 65536 bytes", file=sys.stderr)
     sys.exit(os.EX_DATAERR)
 if how.get("fail"):
+    if "stdout" in how:
+        sys.stdout.write(how["stdout"])
+    if "stderr" in how:
+        sys.stderr.write(how["stderr"])
     sys.stderr.write("stand-in: %s fails\n" % role)
     sys.exit(how["fail"])
 item = (re.findall(r"^ITEM: (\S+)$", task, re.M) or [os.environ.get("NASHI_ITEM", "")])[-1]
@@ -700,6 +704,22 @@ class ClaudemdCheckTest(ScratchDirectory):
 
 
 class RunFlowTest(Scratch):
+    def exit_reasons(self, role, *exits):
+        run_dir = Path(self.root, "harness/state/runs/Foundation_Demo")
+        log = (run_dir / "log").read_text()
+        reasons = re.findall(rf"agent {role} end \d+s no answer: (worker exited with status .*?)\n", log)
+        self.assertEqual(len(reasons), len(exits))
+        paths = set()
+        for reason, code in zip(reasons, exits):
+            prefix = f"worker exited with status {code}; output in "
+            self.assertTrue(reason.startswith(prefix), reason)
+            path = Path(reason.removeprefix(prefix))
+            self.assertEqual(path.parent, run_dir / "worker-exits")
+            self.assertNotIn(path, paths)
+            paths.add(path)
+            self.assertTrue(path.is_file(), path)
+        return reasons
+
     def assert_work_probe_goal(self, flow):
         probe = f"{ITEM}/p"
         goal = f"Leave {probe} failing and document it in `docs/known-gaps.md`."
@@ -1037,14 +1057,65 @@ class RunFlowTest(Scratch):
                 prior = len(self.calls())
                 self.scenario({role: {"turns": [{"fail": 3}, {"fail": 9}]}})
                 result = self.flow("fix", ARGS)
-                first = f"exit 3: stand-in: {role} fails"
-                second = f"exit 9: stand-in: {role} fails"
+                first, second = self.exit_reasons(role, 3, 9)
                 self.assertEqual((result["status"], result["reason"]),
                                  ("stuck", f"the {role} gave no answer twice (first: {first}, second: {second})"))
                 calls = self.calls()[prior:]
                 self.assertEqual([c["role"] for c in calls], (["implementer"] if role == "reviewer" else []) + [role, role])
                 self.assert_retry(*calls[-2:], first)
                 self.assertEqual(git(self.root, "log", "--oneline", "main").count("\n"), 1)
+                subprocess.run([os.path.join(self.root, "harness/item"), "abandon", ITEM], cwd=self.root, check=True)
+
+    def test_worker_exit_preserves_all_output_in_a_private_run_record(self):
+        diagnostic = "diagnostic first line\n" + "x" * 512 + "\ndiagnostic last line\n"
+        self.scenario({"implementer": {"turns": [
+            {"fail": 1, "stdout": "stdout\n", "stderr": diagnostic},
+            {"fail": 1, "stdout": "stdout\n", "stderr": diagnostic + "retry\n"},
+        ]}})
+        result = self.flow("fix", ARGS)
+        first, second = self.exit_reasons("implementer", 1, 1)
+        self.assertEqual((result["status"], result["reason"]),
+                         ("stuck", f"the implementer gave no answer twice (first: {first}, second: {second})"))
+        self.assert_retry(*self.calls(), first)
+        for reason, output in ((first, diagnostic), (second, diagnostic + "retry\n")):
+            path = Path(reason.split("; output in ", 1)[1])
+            self.assertEqual(path.read_bytes(), ("stdout\n" + output + "stand-in: implementer fails\n").encode())
+        run_dir = path.parent.parent
+        self.assertNotIn("diagnostic", (run_dir / "log").read_text())
+        archived = run_dir.parent.parent / "history" / "Foundation_Demo.1"
+        shutil.copytree(run_dir, archived)
+        archived_path = archived / path.relative_to(run_dir)
+        for role in ("implementer", "probe-author", "spec-author", "reviewer"):
+            env = dict(scratch_env(), NASHI_ROLE=role, NASHI_RUN_DIR=str(run_dir), CLAUDE_PROJECT_DIR=self.root)
+            for hook in ("pretool.py", "codex.py"):
+                for command in (f"cat {path}", 'cat "$NASHI_RUN_DIR"/worker-exits/*.out',
+                                f"rg diagnostic {run_dir}", f"cat {archived_path}"):
+                    with self.subTest(role=role, hook=hook, command=command):
+                        event = dict(cwd=self.root, agent_type=f"nashi-{role}", tool_name="Bash",
+                                     tool_input=dict(command=command))
+                        denied = subprocess.run([sys.executable, os.path.join(self.root, ".claude/hooks", hook)],
+                                                input=json.dumps(event), capture_output=True, text=True, env=env, timeout=10)
+                        self.assertEqual(denied.returncode, 2, denied.stderr)
+                        self.assertIn("must not access worker exit records", denied.stderr)
+
+    def test_worker_exit_record_rejects_non_directory_entries(self):
+        run_dir = Path(self.root, "harness/state/runs/Foundation_Demo")
+        run_dir.mkdir(parents=True)
+        records = run_dir / "worker-exits"
+        target = run_dir / "other"
+        target.mkdir()
+        self.scenario({"implementer": {"fail": 1}})
+        for kind, create in (("file", lambda: records.write_text("old")),
+                             ("fifo", lambda: os.mkfifo(records)),
+                             ("symlink", lambda: records.symlink_to(target, target_is_directory=True))):
+            with self.subTest(kind=kind):
+                create()
+                result = self.flow("fix", ARGS)
+                self.assertEqual(result["status"], "stuck", result)
+                self.assertTrue(result["reason"].startswith("could not record the implementer's exit 1:"), result)
+                self.assertNotIn("stand-in:", result["reason"])
+                self.assertEqual(list(target.iterdir()), [])
+                records.unlink()
                 subprocess.run([os.path.join(self.root, "harness/item"), "abandon", ITEM], cwd=self.root, check=True)
 
     def test_each_step_even_of_the_same_role_gets_its_own_retry(self):
@@ -1054,9 +1125,10 @@ class RunFlowTest(Scratch):
         self.assertEqual(result["status"], "landed", result)
         calls = self.calls()
         self.assertEqual([c["role"] for c in calls], ["implementer", "implementer", "probe-author", "implementer", "implementer", "reviewer", "reviewer"])
-        self.assert_retry(*calls[:2], "exit 1: stand-in: implementer fails")
+        first, second = self.exit_reasons("implementer", 1, 4)
+        self.assert_retry(*calls[:2], first)
         self.assertEqual(json.loads(calls[2]["task"].splitlines()[1]), ["repair needed"])
-        self.assert_retry(*calls[3:5], "exit 4: stand-in: implementer fails")
+        self.assert_retry(*calls[3:5], second)
         self.assert_retry(*calls[5:], "findings[0].file must be a string")
 
     def test_oversized_task_ends_the_step_without_retry(self):
@@ -1070,13 +1142,13 @@ class RunFlowTest(Scratch):
         self.scenario({"implementer": {"turns": [{"probeFindings": ["repair needed"]},
                                                   {"fail": 1}, {"fail": 1}]}})
         result = self.flow("fix", ARGS)
-        failure = "exit 1: stand-in: implementer fails"
+        first, second = self.exit_reasons("implementer", 1, 1)
         self.assertEqual((result["status"], result["reason"]),
-                         ("stuck", f"the implementer gave no answer twice (first: {failure}, second: {failure})"))
+                         ("stuck", f"the implementer gave no answer twice (first: {first}, second: {second})"))
         calls = self.calls()
         self.assertEqual([c["role"] for c in calls], ["implementer", "probe-author", "implementer", "implementer"])
         self.assertEqual(json.loads(calls[1]["task"].splitlines()[1]), ["repair needed"])
-        self.assert_retry(*calls[2:], failure)
+        self.assert_retry(*calls[2:], first)
         self.assertEqual(git(self.root, "rev-list", "--count", "main").strip(), "1")
 
     def test_probe_findings_reach_the_author_before_implementation_review_and_landing(self):
@@ -1160,12 +1232,13 @@ class RunFlowTest(Scratch):
             "probe-author": {"turns": [{"summary": "Oracle cannot measure it"}, {"fail": 3}, {"fail": 9}]},
         })
         result = self.flow("fix", ARGS)
+        first, second = self.exit_reasons("probe-author", 3, 9)
         self.assertEqual((result["status"], result["reason"]),
                          ("stuck", "answered probe finding raised again: Missing coverage\n"
                           "The new golden omits the result.\n"
                           "Probe author's answer:\nOracle cannot measure it\n\n"
                           "the probe-author gave no answer twice "
-                          "(first: exit 3: stand-in: probe-author fails, second: exit 9: stand-in: probe-author fails)"))
+                          f"(first: {first}, second: {second})"))
         self.assertEqual(result["forPlanner"], {"status": "stuck", "reason": result["reason"]})
 
     def test_area_retries_present_author_number_and_stops_on_valid_earlier_number(self):
@@ -1396,7 +1469,8 @@ Path(sys.argv[sys.argv.index("-o") + 1]).write_text('{{"summary":"rebase paused"
                          ("stuck", "the implementer changed paths it may not change: " + probe))
         self.assertEqual([c["role"] for c in self.calls()], ["implementer"])
         log = Path(self.root, "harness/state/runs/Foundation_Demo/log").read_text()
-        self.assertRegex(log, r"agent implementer end \d+s no answer: exit 9\n")
+        reason, = self.exit_reasons("implementer", 9)
+        self.assertIn(" no answer: " + reason + "\n", log)
 
     def test_invalid_then_duplicate_author_areas_stop_before_the_oracle(self):
         self.scenario({"implementer": {"probeFindings": ["missing case"]},
@@ -1461,6 +1535,11 @@ else:
                          + "\nThe previous session gave no valid answer (missing or invalid summary)." + suffix)
         log = (root / "harness/state/runs/Foundation_Demo/log").read_text()
         self.assertEqual(log.count(" waited on a limit\n"), 2)
+        records = root / "harness/state/runs/Foundation_Demo/worker-exits"
+        self.assertCountEqual([path.read_bytes() for path in records.iterdir()], [
+            b"agent-run: implementer waits on a limit (try 1): None (api status None): usage limit\n",
+            b"agent-run: implementer waits on a limit (try 1): None (api status None): overloaded\n",
+        ])
 
     def test_empty_text_and_malformed_json_share_the_spec_authors_retry(self):
         self.scenario({"spec-author": {"turns": [{"output": '"  "'}, {"output": "bad"}]}})
