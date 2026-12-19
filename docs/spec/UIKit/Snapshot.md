@@ -25,10 +25,11 @@ The oracle golden `UIKit/Snapshot/nested_views.json` records:
   are `[50, 40]`, `[39, 28]`, and `[15, 15]`, respectively. All three layer
   transforms are the 16-component identity and each layer's bounds match its view.
 
-The target's UIKit source set does not yet supply the snapshot API. This probe
-awaits UIKit and the target snapshot support described in ProbeKit's README.
-`make conform FILTER=UIKit/Snapshot` reports 0/1 PASS (1 FAIL), with a build
-error at the UIKit import because that module is unavailable on the target.
+The target's UIKit source set does not yet supply these APIs. The structural
+probe awaits UIKit and the target snapshot support described in ProbeKit's README.
+The sample probes also await the target bitmap rendering and sampling support.
+`make conform FILTER=UIKit/Snapshot` reports 0/3 PASS (3 FAIL), all build errors
+at the UIKit import because that module is unavailable on the target.
 
 ## View samples
 
@@ -48,5 +49,14 @@ background color and a bounds origin of (11, 13). An opaque green subview provid
 marker. The samples distinguish premultiplied from straight color components and test whether
 sample coordinates account for the bounds origin and vertical orientation.
 
-Both sample probes await their simulator goldens. Their observed RGBA values, including the
-stored alpha and coordinate behavior, remain to be established by those oracle results.
+The oracle goldens for both sample probes contain a single `sample` record named `rgba`,
+with five RGBA arrays in the requested order and no screenshots:
+
+- `sample_translucent_child`: samples (36, 12) and (44, 16) in the resized root are
+  `[0.498039, 0, 0.501961, 1]`. The other three samples at (36, 35), (8, 12), and
+  (57, 40) are `[1, 0, 0, 1]`. The blending and the asymmetric positions show the
+  translucent child at its expected top-left coordinates after resizing the root.
+- `sample_offset_bounds`: the first sample at (30, 12) is `[0, 1, 0, 1]` and the
+  remaining four are `[0.4, 0.2, 0.101961, 0.501961]`. The opaque child at (36, 20)
+  in the root's bounds coordinate system is sampled relative to the bounds origin
+  (11, 13). The background components are premultiplied by alpha.
