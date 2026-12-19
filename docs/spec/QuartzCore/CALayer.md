@@ -3,8 +3,8 @@
 
 Spec memo for `CALayer` as a model without animation (PROMPT.md §7.6 step 2, a baseline area: nothing
 under `Sources/`). Statements under "Documented behavior" are own-words summaries of the cited pages.
-"Candidate rules" is Nashi's own derivation from them, to be checked. No golden exists yet, so
-nothing here is an oracle answer.
+The public goldens supply the oracle observations below. Rules inferred from those
+observations are identified as such.
 
 ## Sources
 
@@ -64,8 +64,7 @@ seven appearance properties, and the four conversions of points and rectangles.
   `CoreGraphics/CGColor`. Probes use them without this area listing them.
 - What a property looks like when drawn (the rounded corner, the border, the clip, the order
   by `zPosition`) is for `QuartzCore/LayerRender`. Here only the values held are observed.
-- Compile probes: each entry names its probe in `compileProbe`; the names are those the probe author
-  is to write. The six conformances share `compile_conformances_CALayer`.
+- Compile probes: each entry names its probe in `compileProbe`; the corresponding public compile probes have goldens. The six conformances share `compile_conformances_CALayer`.
 - The class is open to subclassing [initL] and inherits from `NSObject` [L]. The page writes it
   `class CALayer`, and the entry keeps that form.
 
@@ -145,140 +144,260 @@ Conversion
 - With nil for the other layer, `from:` subtracts the origin of the receiver's frame and `to:` adds it.
   The pages say nothing of transforms, of a bounds origin, or of a superlayer in that case.
 
-## Candidate rules
+## Oracle answers
 
-Derived by Nashi; each is an open point below. Products are written in the order in which the maps act on a
-point, the first one leftmost. Where `CATransform3D` holds the terms is for `QuartzCore/CATransform3D`.
+Probe names below are relative to `conformance/goldens/QuartzCore/CALayer/`.
+Families named with a common prefix refer to the public point and rectangle probes
+in both directions. Numbers in parentheses are the original questions.
 
-- The anchor in layer coordinates is `a = bounds.origin + anchorPoint * bounds.size` by component, with
-  z = `anchorPointZ`.
-- A point of the layer goes to its superlayer by `translate(-a) * transform * translate(position, zPosition)`.
-- `frame` is the smallest upright rectangle around the four corners of `bounds` after that map.
-- With an identity transform, `frame.origin = position - anchorPoint * bounds.size` and
-  `frame.size = bounds.size`; `bounds.origin` cancels out.
-- Setting `frame` keeps `bounds.origin`, `anchorPoint` and `transform`, sets `bounds.size` to the size that
-  the linear part maps to the given one, and then `position` so that the getter gives the rectangle back.
-- The superlayer's `sublayerTransform`, about the superlayer's own anchor, enters the conversion between
-  layers but not `frame`.
-- Converting goes up from one layer to the common ancestor and down by inverses to the other; a rectangle
-  becomes the upright rectangle around its four converted corners.
+### Declarations and geometry storage
 
-## Unspecified: confirm with a probe
+- U1. Both reflected and Objective-C names are `CALayer` (`class_names`).
+- U2. The individual `*_default` goldens confirm the table, with frame (0, 0, 0, 0)
+  and nil superlayer. `borderColor_default_components` gives sRGB
+  (`kCGColorSpaceSRGB`), four components (0, 0, 0, 1), and equality between new layers.
+- U3. The precision probes for bounds, position, anchorPoint, anchorPointZ,
+  zPosition, cornerRadius and borderWidth preserve Double bits at 0.1 and 1/3.
+  `zPosition_range`, `zPosition_infinity` and `zPosition_signed_limits`
+  establish signed saturation at 3.4028234663852886e38 for sampled out-of-range
+  finite values and infinities, consistent with the documented finite range.
+- U4. `bounds_negative`: (10, 20, -30, -40) becomes (-20, -20, 30, 40)
+  with frame (-15, -20, 30, 40).
+- U5. `bounds_position_unchanged`, `anchorPoint_position_unchanged`,
+  `transform_position_unchanged` preserve position (100, 200);
+  `position_bounds_unchanged` preserves bounds (5, 7, 20, 50).
+- U6. `anchorPoint_outside` preserves (-1, 2).
 
-`.geometry` values compare within one pixel (PROMPT.md §7.3), so inputs must keep the answers named here
-at least 1 point apart. Precision questions record with the default kind.
+### Frame reading
 
-Declarations
-- U1. The name `String(reflecting: CALayer.self)` gives, and `NSStringFromClass`.
-- U2. Every default of the table on a new layer; for `borderColor` also the color space's name, the
-  number of components, each component, and whether two new layers give equal colors. `frame` of a new layer.
+For the sampled affine transforms, the derived rule agrees with the goldens:
+the anchor in layer coordinates is bounds.origin + anchorPoint * bounds.size,
+with z = anchorPointZ. Subtract this anchor, apply transform, and translate
+by position. The frame is the upright bounding rectangle of the transformed
+bounds corners. The bounds origin cancels for frame geometry.
 
-Geometry held
-- U3. Whether `bounds`, `position`, `anchorPoint`, `zPosition`, `anchorPointZ`, `cornerRadius` and
-  `borderWidth` return the `Double` given or the nearest `Float`: set 0.1 and 1.0/3.0 and record the
-  bits. `zPosition` with 1e39, which is beyond the documented range: kept, infinite, or clamped.
-- U4. `bounds` set with a negative width and height, such as (10, 20, -30, -40): kept, standardized to
-  (-20, -20, 30, 40), or with sizes made 0 or positive in place. Then `frame`.
-- U5. Whether setting `bounds`, `anchorPoint` or `transform` leaves `position` as it was, and setting
-  `position` leaves `bounds`.
-- U6. `anchorPoint` outside 0 to 1, such as (-1, 2): kept or clamped.
+- U7. `frame_anchor_origin` gives identical frames for both bounds origins with
+  each of the four anchors, including (-1, 2).
+- U8. `frame_read_scale`, `frame_read_negative_scale`, `frame_read_translation`,
+  `frame_read_rotation90`, `frame_read_rotation180`, `frame_read_rotation45`,
+  `frame_read_rotation30`, `frame_read_scale_rotate`, `frame_read_rotate_scale`
+  agree with transformed corner extents for both anchors. The last two
+  distinguish composition order (148.564065 by 97.320508 versus
+  178.564065 by 37.320508).
+- U9. `frame_read_depth` gives (100, 70, 40, 40) for the y rotation with
+  anchorPointZ zero, even with m34 set and zPosition 50. With anchorPointZ 20,
+  the nonperspective frame is (82.679492, 70, 40, 40), and the perspective
+  frame is (86.072265, 71.818182, 36.363636, 36.363636).
+  `frame_projective_rotation` concatenates rotation and perspective, giving
+  (115.982569, 29.537247, 42.324456, 67.283671) at all three tested z positions
+  (0, 50, -40), consistent with corner-dependent homogeneous division before
+  adding position. zPosition affects depth but has no effect on these frames.
+- U10. `frame_parent_geometry` gives (80, 70, 80, 40) after changing each
+  of the parent's sublayerTransform, transform and bounds origin.
+  `frame_parent_perspective` likewise gives (105, 35, 100, 60) at every depth.
+- U11. `frame_read_zero_x` gives a zero-width frame, height 80;
+  `frame_read_zero_both` gives (120, 90, 0, 0) for either anchor.
 
-Frame read
-- U7. `frame` for anchors (0, 0), (1, 1), (0.25, 0.75) and (-1, 2), with a bounds origin of 0 and of
-  (15, -25). The candidate says the bounds origin has no effect.
-- U8. `frame` with a scale (2, 0.5), a negative scale, a translation, rotations by 90, 180, 45 and 30
-  degrees, and a scale followed by a rotation and the reverse, each with the default anchor and
-  with (0.25, 0.75) on bounds of unequal sides. The candidates are the upright rectangle around the
-  corners, and the untransformed rectangle.
-- U9. `frame` with a rotation about the y axis; the same with a perspective term (`m34 = -1.0/200`) in
-  `transform`; and both with `zPosition` 50 and with `anchorPointZ` 20. The candidates: the
-  division by w is done or not, and the z terms enter it or not.
-- U10. `frame` of a sublayer while the superlayer has a `sublayerTransform` (scale 2), a `transform`, or a
-  bounds origin other than 0. The candidate says none of the three has an effect.
-- U11. `frame` with a scale of 0 in one axis and in both.
+### Frame setting
 
-Frame set
-- U12. `bounds`, `position` and the `frame` read back after setting `frame` with the anchors of U7, with
-  a bounds origin set before: kept, or reset to 0.
-- U13. The same with a scale (2, 0.5), a negative scale, a translation, and a rotation by 90 degrees:
-  whether `bounds.size` is the given size or the one mapped back through the transform.
-- U14. The same with a rotation by 45 and by 30 degrees, which [frame] rules out. Read back what the
-  three properties hold. If the runs agree the result is recorded; it is not a promise of the page.
-- U15. `frame` set with a negative size, such as (100, 100, -40, -60): standardized first or not.
-- U16. `frame` set while the transform scales one axis by 0, so that no size maps to the given one.
-  Record finite or not finite apart from the values, with the default kind.
-- U17. Setting `frame` before and after a change of `anchorPoint`, and before and after adding the layer
-  to a superlayer: the order of the statements matters only for the anchor, by the candidate.
+The identity and nonsingular affine axis-aligned cases preserve bounds.origin
+and compensate position for anchor and transform. The proposed general rule
+that every requested frame reads back unchanged fails for arbitrary rotations
+and singular transforms. The rotation samples are consistent with applying
+the inverse linear transform to the requested size vector and taking the
+absolute component magnitudes, then positioning the center of the transformed
+bounds at the requested center (the rotation samples use the center anchor).
 
-Affine transform
-- U18. `transform` after `setAffineTransform(_:)` with six different values, all sixteen fields, and
-  `affineTransform()` read back.
-- U19. `affineTransform()` for a transform with z terms (a rotation about the y axis, a translation in z, a
-  perspective term): the six matching fields, or another answer. The conversion function promises nothing
-  here [T3A]; record it only as an observation.
+- U12. `frame_set_anchor` preserves origin (15, -25), sets size (120, 70)
+  and positions the anchor so each reads back (100, 130, 120, 70).
+- U13. `frame_set_scale` and `frame_set_negative_scale` set size (60, 140),
+  `frame_set_rotation90` sets (70, 120), and `frame_set_translation` sets
+  (120, 70) and position (130, 185). All read back the requested rectangle.
+- U14. Despite the documentation's restriction on setting rotated frames,
+  `frame_set_rotation30` records size (138.923048, 0.621778), frame
+  (99.689111, 130, 120.621778, 70); `frame_set_rotation45` records size
+  (134.350288, 35.355339), frame (100, 105, 120, 120). Both positions are
+  (160, 165) and all recorded components are finite.
+- U15. `frame_set_negative` standardizes the requested rectangle to
+  (60, 40, 40, 60), retains bounds origin and sets position (80, 70).
+- U16. `frame_set_zero_x` with scale (0, 2) stores finite size (0, 140),
+  position (160, 165), and reads back (160, 25, 0, 280). This is consistent
+  with using the original linear matrix when inversion fails.
+- U17. `frame_set_order`: changing the anchor after setting the frame
+  yields (120, 130, 40, 60); changing it beforehand yields (100, 100, 40, 60).
+  Adding the layer before or after setting the frame yields the latter rectangle.
 
-Tree
-- U20. `sublayers` after the last sublayer is removed: nil or an empty array. The same after setting
-  `[]` and after setting nil, and what `superlayer` of the former sublayers then is.
-- U21. The order after adding three layers; after inserting at 0, in the middle and at the count;
-  after inserting below and above the first, middle and last.
-- U22. `insertSublayer(_:at:)` with an index above the count, such as 10 with two sublayers, and
-  `UInt32.max`: appended, or the process ends.
-- U23. `insertSublayer(_:below:)` and `(_:above:)` with nil for the sibling: at the back, at the front,
-  ignored, or the process ends. The two may differ.
-- U24. Adding a layer that is already a sublayer of the receiver: moved to the end, left, or held twice.
-  The same for inserting it at a lower and at a higher index, where the index may count before or
-  after the removal: from A, B, C, D insert A at 2 gives B, A, C, D or B, C, A, D.
-- U25. Inserting a layer below or above itself, and below or above a sibling when it is already in the
-  list, on either side of that sibling.
-- U26. Adding, inserting and replacing with a layer that has another superlayer: it leaves the old list
-  or is held by both. Record both lists and `superlayer`.
-- U27. `replaceSublayer(_:with:)`: the new layer's index, the old layer's `superlayer`; with a new layer
-  that is already a sublayer before or after the old one; with the same layer for both.
-- U28. `replaceSublayer(_:with:)` with an old layer that is not a sublayer, which [replace] leaves undefined:
-  nothing happens, the new layer is added, or the process ends.
-- U29. Setting `sublayers` to an array that shares layers with the old one, to a reordered one, and to
-  one that names a layer twice; and, against [subs], to one with a layer of another superlayer.
-- U30. `removeFromSuperlayer()` on a layer with no superlayer, and twice in a row.
-- U31. Whether the superlayer keeps its sublayers alive and a sublayer does not keep its superlayer:
-  release the only outside reference and read a weak one. Let the autorelease pool drain first.
-- U32. Whether the same objects come back from `sublayers` and `superlayer` (`===`), for a
-  subclass too, and whether an array read before a change stays as it was.
+### Affine transforms
 
-Appearance held
-- U33. `opacity` set to -0.5, 1.5, and 0.1: the getter clamps or keeps. The same for `cornerRadius` and
-  `borderWidth` set to -3, and `cornerRadius` larger than half the bounds.
-- U34. Whether the color returned is the object given (`===`), with the space and components of an sRGB
-  color, a gray one and one with alpha, and `borderColor` after setting nil: nil or black.
-- U35. Setting `isHidden`, `masksToBounds` and `opacity` on a superlayer leaves those of its sublayers.
+- U18. `setAffineTransform_matrix` gives the matrix rows (2,3,0,0),
+  (4,5,0,0), (0,0,1,0), (6,7,0,1) and reads back (2,3,4,5,6,7).
+- U19. `affineTransform_depth` returns affine identity in all three
+  sampled non-affine cases (y rotation, z translation, perspective).
+  `sublayerTransform_storage` stores translation (12,24,36) separately
+  from the layer's own identity transform.
 
-Conversion
-- U36. The example of [convP] and [convR] without a common superlayer and with one.
-- U37. Point and rectangle between siblings, parent and child, grandparent and grandchild in both
-  directions, with positions, anchors and bounds origins other than the defaults.
-- U38. The same through a scale, a rotation by 90 and by 30 degrees, and a chain of two transforms.
-  For a rectangle under 30 degrees the candidate is the upright rectangle around the corners.
-- U39. Through a `sublayerTransform` of the parent, with the parent's anchor at (0.5, 0.5) and at (0, 0): its
-  effect tells the point about which it acts (the anchor, the bounds origin, or the zero point).
-- U40. With nil, on a layer without a superlayer, on a child, and on a grandchild: whether nil means the
-  superlayer's coordinates, the root's coordinates, or the space around the root. Repeat with a scale
-  of the layer and with a bounds origin other than 0, where the pages' rule and the full map differ.
-- U41. From a layer to itself, and to a layer in an unrelated tree whose root has another `position`.
-- U42. Through a rotation about the y axis, a perspective term, `zPosition` and `anchorPointZ`. The
-  candidates: z is taken as 0 at each step, or carried along; the way down meets the plane of the
-  layer, or only applies the inverse matrix.
-- U43. Into a layer with a scale of 0, which has no inverse. Record finite or not finite first.
-- U44. A rectangle with a negative size, an empty one, `CGRect.null` and `CGRect.infinite` through an
-  identity map and through a translation. The last two are recorded with the default kind.
+### Tree
 
-Each as a probe of its own, since the process may end. If it does, only that fact, the precondition and the
-probes that bound it are recorded (R66), and no golden comes of it.
-- U45. A sibling that is not a sublayer of the receiver, given to `(_:below:)` and `(_:above:)`
-  ([insRel] promises an exception).
-- U46. A layer added to itself, and an ancestor added to its descendant.
-- U47. NaN and infinity in `position`, `bounds`, `anchorPoint`, `zPosition`, `transform` and `frame`, one
-  property and one value for each probe.
-- U22, U23 and U28 belong here too.
+Orders below use the letters A, B, C, D for probe indices 0, 1, 2, 3.
+
+- U20. `removeFromSuperlayer_last`, `sublayers_set_empty` and
+  `sublayers_set_nil` return nil and detach the old children.
+- U21. `addSublayer_order` appends; `insertSublayer_at_0`,
+  `insertSublayer_at_1`, `insertSublayer_at_3` insert at the specified
+  indices. `insertSublayer_above_a/b/c` and
+  `insertSublayer_below_a/b/c` place D immediately after or before the sibling.
+- U22. `insertSublayer_at_10` and `insertSublayer_at_4294967295`
+  append D to A, B, C and set its parent. Neither terminates the process.
+- U23. `insertSublayer_below_nil` prepends D; `insertSublayer_above_nil`
+  appends it.
+- U24. `addSublayer_repeat` moves A to the end (B,C,A).
+  `insertSublayer_existing_0` moves C to the front (C,A,B,D);
+  `insertSublayer_existing_2` moves A to yield B,A,C,D,
+  consistent with counting the insertion index before removal.
+- U25. `insertSublayer_above_existing_a/b/c` give B,C,A; A,B,C;
+  A,C,B respectively. `insertSublayer_below_existing_a/b/c` give
+  B,A,C; A,B,C; C,A,B. Inserting relative to itself preserves order.
+- U26. `reparent_add`, `reparent_insert`, `reparent_replace`
+  give A,B,C,D; A,D,B,C; A,D,C respectively, empty the old parent
+  and report the new parent link.
+- U27. `replaceSublayer_new` yields A,D,C with B detached.
+  `replaceSublayer_earlier` replaces C with A to give B,A;
+  `replaceSublayer_later` replaces A with C to give C,B.
+  Both detach the old child. `replaceSublayer_same` leaves A,B,C
+  and the parent link intact.
+- U28. The missing-old-child call terminated the process (see Ended the
+  process); `replaceSublayer_missing_boundary` confirms a valid replacement
+  and detachment.
+- U29. `sublayers_set_shared` gives B,D and detaches A,C;
+  `sublayers_set_reordered` gives C,A,B; `sublayers_set_duplicate`
+  keeps A,A,B, with both A and B linked. `reparent_setter` gives D and
+  empties its former parent, despite the documented setter restriction.
+- U30. `removeFromSuperlayer_twice` leaves A,C and B detached.
+  `removeFromSuperlayer_subtree` also preserves the removed layer's child link.
+- U31. `sublayers_lifetime` and `superlayer_lifetime` observe survival
+  after the initial autorelease pool drain. `sublayers_lifetime_flushed`
+  observes an attached child alive and linked after CATransaction.flush(),
+  and still alive after removal and a second flush with the parent empty.
+  Its standalone weak control is dead before and after flush.
+  `superlayer_lifetime_flushed` observes the parent alive and linked before
+  flush but dead and unlinked afterwards. These results support parent ownership
+  of attached children and no lasting child ownership of the parent. Survival
+  after detachment does not identify the remaining holder.
+- U32. `sublayers_identity_snapshot` confirms identity of the child,
+  subclass and parent, and a saved array of count 1 when the current count is 2.
+
+### Appearance
+
+- U33. `opacity_range` keeps -0.5 and 1.5 in the model getter despite
+  the documentation's clamping statement, and records 0.1 for the third
+  assignment. `cornerRadius_range` and `borderWidth_range` keep -3,
+  100 and 0.1. Rendering of out-of-range values is outside this area.
+- U34. `backgroundColor_storage` and `borderColor_storage` preserve
+  object identity and the sRGB and generic gray spaces and components,
+  including sRGB alpha 0.5. Both store nil when assigned nil.
+- U35. `isHidden_parent_child`, `masksToBounds_parent_child` and
+  `opacity_parent_child` leave the child at its default; the independent
+  toggle probes also preserve a child's true setting when the parent is
+  switched off. The color, border width and corner radius parent-child
+  goldens likewise preserve child defaults.
+
+### Conversion
+
+The affine observations support composing the layer-to-parent maps and
+inverting the destination map, then bounding the four mapped corners for
+rectangles. The parent sublayerTransform acts about the parent's own anchor
+and cancels between siblings sharing that map. For nil and unrelated roots,
+the observations support a common space outside the root, including the
+root's own map. Depth and singular cases require further qualifications.
+
+- U36. `convert_documented_attached_*` and `convert_documented_detached_*`
+  both reproduce (-220, -140) and (-220, -140, 400, 400) in the scaled
+  destination and (185, 145) and (185, 145, 100, 100) in the reverse direction.
+  The detached case contradicts the documented common-ancestor requirement.
+- U37. `convert_hierarchy_*` records both directions for siblings,
+  child/parent and grandchild/grandparent. For the first pair, point
+  to/from = (65,-35)/(-45,65), and rect sizes remain (35,20).
+- U38. `convert_scaled_*`, `convert_rotation2_*`, `convert_rotation6_*`
+  produce scaled and rotated points and upright corner extents, including
+  indirect transforms; e.g. rotation6 rect-to gives
+  (88.169873,-28.791651,40.310889,34.820508) on the first pair and
+  (72.5,-26.291651,90.621778,86.961524) on the second.
+- U39. `convert_parent_map_center_*` and `convert_parent_map_zero_*`
+  distinguish the anchor pivot: child-to-root point is (-95,-185)
+  at center anchor, (155,115) at zero anchor. The sibling result is
+  (65,-35) in both. Their rectangle sizes likewise scale only when crossing
+  the parent map.
+- U40. `convert_nil_point_to` gives (45,90), (115,162.5), (155,182.5)
+  for root, child, grandchild; `convert_nil_point_from` gives (-25,-60),
+  (-42.5,-280), (-62.5,-320). The corresponding rectangle goldens retain
+  root size (35,20), scale to (70,10) on the outward child/grandchild maps
+  and (17.5,40) on inward maps. This includes the root's bounds origin and
+  child transform and contradicts a general frame-origin-only rule.
+- U41. `convert_self_unrelated_*` preserves input for self and translates
+  across unrelated roots: to (240,70), from (-220,-40), for point (10,15).
+  Rectangle size remains (35,20).
+- U42. `convert_depth_*` records different projected scales in the two
+  directions (rect-to width 15.909091 and rect-from width 77).
+  `convert_projective_rotation_*` shows corner-dependent projective
+  conversion, unchanged at depths 0, 50, -40, e.g. child-to-parent point
+  (119.051864,63.577795) and reverse (-72.668673,-18.409775).
+  `convert_parent_perspective_*` instead varies with child depth:
+  the first child-to-parent point is (110,65), (93.333333,46.666667),
+  (118.333333,74.166667), and corresponding reverse points are
+  (-70,-55), (-35,-26.25), (-98,-78). These results establish depth effects
+  in the parent map; they do not alone determine all multi-level 3D
+  composition and inverse rules.
+- U43. `convert_singular_*` returns finite points (70,-100) and (90,170)
+  and rectangles of size (0,40) in both sampled directions, despite the
+  destination's noninvertible scale. A general inverse-only rule is
+  insufficient. In the point-to probe, B to A returns the point obtained
+  by A's forward map followed by B's inverse map; A to B returns the
+  point obtained by B's forward map followed by A's forward map.
+  This suggests a failed-inversion fallback but does not establish where
+  inversion is attempted in the composition.
+- U44. `convert_rect_negative` standardizes to (-20,-20,30,40) under
+  identity and translates to (20,10,30,40). `convert_rect_empty` keeps
+  zero size and translates origin (10,20) to (50,50). `convert_rect_null`
+  and `convert_rect_infinite` preserve the sentinel components under
+  both identity and translation.
+
+### Boundary and nonfinite inputs
+
+- U45. Both `insertSublayer_above_unrelated` and
+  `insertSublayer_below_unrelated` append D (A,B,C,D), contradicting
+  the documented exception for an unrelated sibling.
+- U46. Self insertion and cycle creation terminated the process (see Ended
+  the process). `addSublayer_self_boundary` records initially nil parent
+  and children and successful insertion of a distinct child.
+  `addSublayer_cycle_boundary` confirms the three acyclic links.
+- U47. `position_infinity`, `bounds_infinity`, `frame_infinity`
+  preserve the sampled positive infinity components. The sampled NaN
+  assignments terminated the process; `position_nan_boundary`,
+  `bounds_nan_boundary`, `frame_nan_boundary` record the initial zero
+  values and successful homologous assignments with zero instead.
+  `anchorPoint_nan` and `anchorPoint_infinity` preserve the respective
+  value in x. `transform_nan` and `transform_infinity` preserve the
+  sampled matrix component. `zPosition_nan` stores NaN, while
+  `zPosition_infinity` and `zPosition_signed_limits` saturate as in U3.
+
+## Not probed
+
+- U13–U14: the transformed frame setter probes use the center anchor.
+  Set frame (100,130,120,70) with anchorPoint (0.25,0.75) and a 30-degree
+  rotation or combined scale and translation; record bounds, position
+  and frame to distinguish the positioning rules.
+- U29: after assigning duplicate children, removing the repeated child
+  has no golden. Record the remaining order and the removed child's
+  superlayer.
+- U42: distinguish full 3D composition from flattening at intermediate
+  planes using two successive tilted layers with nonzero zPosition and
+  perspective on the root. Record point and rectangle in both directions.
+- U43: test singular destination maps with shear or translation combined
+  with a zero scale, to distinguish inversion fallback on the composed
+  map from fallback on an individual layer map.
+- U31: the eventual lifetime of the removed child beyond the two sampled
+  flushes remains open. Record the weak child after additional transaction
+  commits and pool drains.
 
 ## Notes for the probes
 
@@ -297,10 +416,8 @@ calls for invalid tree operations and nonfinite inputs. The singular conversion
 and frame cases record finiteness separately from the geometry. Precision probes
 record the bit patterns of the stored values.
 
-The holdout coverage in `conformance/holdout/` samples frame reading and setting,
-geometry precision, tree ordering and mutation, appearance storage and independence,
-and point and rectangle conversion with other inputs. The public probes exercise
-the same behaviors. Supplemental probes await the oracle.
+The public goldens include the supplemental lifetime, projective conversion,
+frame and signed-limit probes. The public probe results are recorded above.
 
 ## Ended the process
 
@@ -322,7 +439,7 @@ crashes in this request were caused by the recorder's handling of native
 geometry and CGFloat values. The repaired probes explicitly record Double
 components of the same values. The compiler also required typed nonfinite
 literals and separately typed matrix arrays. Those repaired sources and the
-new boundary probes were subsequently submitted to the oracle.
+new boundary probes have goldens, cited in U28 and U46.
 
 Oracle request 001797651150908-37ebef9d also ended the process for these setters, each on a freshly initialized
 model CALayer with zero bounds and position and identity transform:
@@ -334,33 +451,6 @@ model CALayer with zero bounds and position and identity transform:
 - `frame = CGRect(x: CGFloat.nan, y: 20, width: 40, height: 50)`.
   The derived position must contain no NaN.
 
-The probes were discarded. New public probes observe the state immediately
-before the setters and make the same assignments with zero in place of NaN.
-The separate infinity probes already have oracle goldens.
-
-## Supplemental observations pending Oracle
-
-U31: The original lifetime goldens report that weak references survive the
-pool drain even after removal or release of the outside reference. This
-establishes survival only, with the pending implicit transaction among the
-possible holders. The new lifetime probes record before and after draining
-an autorelease pool around `CATransaction.flush()` ([API reference](https://developer.apple.com/documentation/quartzcore/catransaction/flush())). The standalone weak
-control checks survival without hierarchy mutations. The attached child's
-survival after a flush tests ownership during attachment. Its survival after
-removal and a second flush tests retention beyond attachment. The separate
-parent observation tests parent survival while only the child is held
-externally. The link records distinguish survival with a parent-child
-relationship from survival after detachment. These observations can bound
-transaction-related retention; a surviving weak reference alone does not
-identify an owner.
-
-U9 and U42: The original depth probes assign m34 to a rotation matrix;
-the w term is then constant across the input plane. New frame and bidirectional
-point and rectangle conversion probes concatenate a y rotation with a separate
-perspective matrix, and separately put perspective on the parent sublayer
-transform. Both vary child zPosition across zero, positive and negative depths.
-Their results will distinguish corner-dependent projection and the effect of
-the parent's perspective on a child's frame and conversions.
-
-U3: The signed-limit probe samples both largest finite Float magnitudes,
-out-of-range finite values and infinities in both directions.
+The probes were discarded. The boundary goldens cited in U47 observe the state
+immediately before the setters and make the same assignments with zero in place
+of NaN.

@@ -951,3 +951,13 @@ Members with a documentation page that the area of the layer as a model does not
 
 - 2026-12-18 (spec) `CALayer`, every member its page (https://developer.apple.com/documentation/quartzcore/calayer) lists beyond the entries of this area: animations and actions, `presentation()` and `model()`, the delegate, contents and display, layout, `mask`, `maskedCorners`, `cornerCurve`, shadows, filters, rasterization and edge antialiasing, `isDoubleSided`, `isGeometryFlipped`, `contentsScale`, `name`, `style`, hit testing, scrolling, time conversion, `defaultValue(forKey:)`, dynamic range, `init(layer:)` and `init(coder:)`. `render(in:)` gets its entry from `fix QuartzCore/RenderDeclaration`.
 - 2026-12-18 (spec) The conformances of `CALayer` to `CAMediaTiming` (a protocol of the animation areas), `NSCoding` and `NSSecureCoding`, and the key-value coding extensions of Core Animation (https://developer.apple.com/library/archive/documentation/Cocoa/Conceptual/CoreAnimation_guide/Key-ValueCodingExtensions/Key-ValueCodingExtensions.html).
+
+- 2026-12-18 (baseline): `make conform FILTER=QuartzCore/CALayer` reported
+  `public 0/232 PASS (232 FAIL)`, with zero TRAP. All 232 public probes in
+  `QuartzCore/CALayer` fail on Linux because the module QuartzCore is absent.
+  This covers every compile probe and every behavior probe of the area,
+  including the tree and nonfinite boundary probes and the supplemental
+  lifetime, depth and signed-limit probes listed in the
+  [memo](spec/QuartzCore/CALayer.md#oracle-answers).
+  They stay unskipped and are owed by `fix QuartzCore/CALayerOnTarget` after
+  the declarations and CATransform3D implementation.
