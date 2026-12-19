@@ -101,13 +101,15 @@ where Downstream: Subscriber, Context: Scheduler {
         }
         guard active else { return .none }
         let now = scheduler.now
+        var displaced: Input?
         let plan = lock.withLock { () -> Plan? in
             guard case .subscribed = status else { return nil }
-            if let deadline = waitingDeadline, now >= deadline {
-                held = nil
+            let expired = waitingDeadline.map { now >= $0 } ?? false
+            if expired {
                 waitingDeadline = nil
             }
-            if held == nil || latest {
+            if held == nil || latest || expired {
+                displaced = held
                 held = input
                 if !latest && demand == 0 && !emissionScheduled {
                     let previousDeadline = lastEmission?.advanced(by: interval)
@@ -120,6 +122,7 @@ where Downstream: Subscriber, Context: Scheduler {
         if let plan {
             scheduleEmission(plan)
         }
+        withExtendedLifetime(displaced) {}
         return .none
     }
 
