@@ -154,7 +154,7 @@ open class CALayer: NSObject, NSSecureCoding {
         return map
     }
     private static func project(_ p: CGPoint, _ t: CATransform3D) -> CGPoint {
-        let w = p.x * t.m14 + p.y * t.m24 + t.m44
+        let w = max(p.x * t.m14 + p.y * t.m24 + t.m44, 0)
         return CGPoint(x: (p.x * t.m11 + p.y * t.m21 + t.m41) / w,
                        y: (p.x * t.m12 + p.y * t.m22 + t.m42) / w)
     }
@@ -163,13 +163,26 @@ open class CALayer: NSObject, NSSecureCoding {
         let c = t.m12 - p.y * t.m14, d = t.m22 - p.y * t.m24
         let x = p.x * t.m44 - t.m41, y = p.y * t.m44 - t.m42
         let determinant = a * d - b * c
-        guard determinant != 0 else { return project(p, t) }
-        return CGPoint(x: (x * d - b * y) / determinant, y: (a * y - x * c) / determinant)
+        let nx = x * d - b * y, ny = a * y - x * c
+        let homogeneousDeterminant = t.m11 * (t.m22 * t.m44 - t.m24 * t.m42)
+            - t.m21 * (t.m12 * t.m44 - t.m14 * t.m42)
+            + t.m41 * (t.m12 * t.m24 - t.m14 * t.m22)
+        if homogeneousDeterminant == 0 {
+            if CATransform3DIsAffine(t) { return project(p, t) }
+            if t.m14 == 0 && t.m24 == 0 && t.m44 == 0 {
+                return CGPoint(x: CGFloat.nan, y: CGFloat.nan)
+            }
+            return CGPoint(x: nx / determinant, y: ny / determinant)
+        }
+        let w = max(determinant / homogeneousDeterminant, 0)
+        return CGPoint(x: (nx / homogeneousDeterminant) / w,
+                       y: (ny / homogeneousDeterminant) / w)
     }
     private static func mapRect(_ rect: CGRect, _ map: (CGPoint) -> CGPoint) -> CGRect {
         if rect.isNull || rect.isInfinite { return rect }
         let corners = [CGPoint(x: rect.minX, y: rect.minY), CGPoint(x: rect.maxX, y: rect.minY),
                        CGPoint(x: rect.minX, y: rect.maxY), CGPoint(x: rect.maxX, y: rect.maxY)].map(map)
+        if corners.contains(where: { !$0.x.isFinite || !$0.y.isFinite }) { return .infinite }
         let xs = corners.map { $0.x }, ys = corners.map { $0.y }
         return CGRect(x: xs.min()!, y: ys.min()!, width: xs.max()! - xs.min()!, height: ys.max()! - ys.min()!)
     }

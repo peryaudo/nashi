@@ -446,7 +446,7 @@ record the bit patterns of the stored values.
 The public goldens include the supplemental lifetime, projective conversion,
 frame and signed-limit probes. The public probe results are recorded above.
 
-### Additional projective boundary observations pending oracle answers
+### Additional projective boundary observations
 
 - U9/U10: `frame_eye_depth` reads the child frame with parent sublayer
   perspective m34 = -1/200 at zPosition 199, 200, 201 and 250. The depths
@@ -456,6 +456,11 @@ frame and signed-limit probes. The public probe results are recorded above.
   of pi/3 concatenated with perspective m34 = -1/200. Bounds widths 199,
   200 and 400 test corners before, at and across the direct matrix's pole,
   as well as corners on opposite sides of the tilted layer's pole.
+  `frame_eye_depth` records (0, 0, 400, 80) at every depth. In
+  `frame_projective_cross`, width 199 with the direct matrix gives
+  (0, 0, 39800, 16000). Widths 200 and 400 give CGRect.infinite's
+  finite sentinel components. The tilted matrix gives finite ordinary
+  rectangles at widths 199 and 200 and the infinite sentinel at 400.
 - U42: `convert_eye_depth_*` uses the same depths, converting points and
   rectangles between parent and child in both directions with both
   overloads. `convert_projective_cross_*` uses the direct and tilted
@@ -465,17 +470,49 @@ frame and signed-limit probes. The public probe results are recorded above.
   These observations distinguish ordinary homogeneous division from
   clipping or a finite fallback, and distinguish corner-wise projection
   from special handling of rectangles that straddle the eye plane.
+  `convert_eye_depth_point_to` records (4000, 3000) outward and
+  (0.1, 0.075) inward at depth 199 for (20, 15). At depth 200 the
+  outward point has positive infinity in both components and the inward
+  point has two NaNs. Depths 201 and 250 yield positive infinity in both
+  directions for this point. The zero point gives NaNs at all three
+  depths. `convert_eye_depth_rect_to` records the infinite rectangle
+  sentinel in both directions at depths 200 and beyond.
+  In `convert_projective_cross_point_to`, the direct matrix gives
+  (39800, 3000) for (199, 15), positive infinities for (200, 15)
+  and points beyond the pole, and negative/positive infinity for the
+  sampled inverse points at and beyond its pole. These results support
+  dividing by the homogeneous divisor clamped to zero from below.
+  `convert_projective_cross_rect_to` records the infinite rectangle
+  sentinel when the sampled rectangles reach or cross the eye plane.
 - U43: `convert_edge_on_*` uses x and y rotations at pi/2 and pi/2 plus
   or minus 0.000001 radians. The projected linear determinant is very
   small at pi/2. Both point and rectangle conversions run in both
   directions with both overloads, distinguishing inversion of an almost
   singular map from a fallback to the forward map.
+  `convert_edge_on_point_to` records very large but finite inverse
+  coordinates on either side of pi/2 (about ±65 million in y for the
+  x rotation), while the exact edge-on inverse produces NaN and signed
+  infinity or two NaNs. `convert_edge_on_rect_to` records the infinite
+  rectangle sentinel for the inverse at pi/2 and finite rectangles on
+  either side. This distinguishes a singular projection of an invertible
+  spatial rotation from the singular affine map in U43.
 
 Each new geometry record includes the classification of every component
 (finite, NaN, positive infinity or negative infinity) and the numeric
 components with a zero placeholder for each nonfinite component. The
-public oracle goldens are needed to establish the answers for these
-additional cases.
+public oracle goldens record the classifications and values described above.
+
+## Not probed
+
+- Conversion into a singular non-affine spatial transform (for example,
+  a zero x scale combined with perspective) needs point and rectangle
+  probes in both directions to determine whether the affine forward-map
+  fallback also applies to that case.
+- Temporary retention of a detached child or a parent before the implicit
+  transaction commits awaits the transaction area. The existing lifetime
+  probes observe survival but do not identify the owner or the ordering of
+  implicit commit relative to run-loop activity. Probe the weak references
+  before and after a run-loop turn without an explicit flush or commit.
 
 ## Ended the process
 
