@@ -2,8 +2,8 @@
 # ImageIO/ImageDestination
 
 Spec memo for `CGImageDestination` writing PNG and JPEG (PROMPT.md §7.6 step 2, a baseline area:
-nothing under `Sources/`). Documentation summaries are in our own words. The oracle has not run for
-this area. What is cited from `ImageIO/ImageSource` is in the goldens of that area.
+nothing under `Sources/`). Documentation summaries are in our own words. The public oracle goldens are committed.
+Observations below cite their probe names. What is cited from `ImageIO/ImageSource` is in the goldens of that area.
 
 ## Sources
 
@@ -127,119 +127,211 @@ Option keys
 - Calls that may end the process (U12, U14, U15) stand alone in a probe each. Of a process that ended
   record only that, and the precondition.
 
-## Unspecified: confirm with a probe
+## Oracle observations
 
-Names and values
-- U1. The string each of the eight keys holds, and the number each of the six filter constants has.
-  No rule generates them, so the domain must be recorded whole, one entry per constant.
-- U2. The array of supported types: recorded whole, in order and sorted, because no rule generates
-  it; separately whether it has `public.png` and `public.jpeg`, whether an identifier occurs twice,
-  whether two calls agree, and which of its members the source's list lacks.
-- U3. What `String(reflecting:)` gives for the types `CGImageDestination` and `CFMutableData`.
-- U4. Whether two destinations on the same data are equal, and whether one is equal to itself with
-  the same hash. Whether `CFGetTypeID` of a destination equals `CGImageDestinationGetTypeID()` and
-  differs from `CGImageSourceGetTypeID()`.
+Probe names refer to public goldens in `conformance/goldens/ImageIO/ImageDestination/`.
+Families of names refer to the individual records for each input. The records retain
+the complete dictionaries, layouts and samples.
 
-Creation
-- U5. Nil or a destination for each type: PNG, JPEG, an unknown string, the empty string, `png`,
-  `PUBLIC.PNG`, `public.image`, and `org.webmproject.webp`, which the source reads.
-- U6. Nil or a destination for each count: 0, 1, 2, -1, for PNG and for JPEG. Where count 0 gives a
-  destination, what finalizing it with no image and with one image gives.
-- U7. Options that mean nothing: an empty dictionary, an unknown key. Same read-back as nil or not.
-- U8. Data that is not empty at creation: whether the old bytes are kept before the image, replaced,
-  or make creation fail; and whether they change at creation, at adding, or only at finalizing. Record
-  the length as zero, unchanged or other at each step.
-- U9. A URL: a file that does not exist, one that does (replaced or not, by the old first bytes), a
-  directory that does not exist, and a URL that is not a file URL. For each: nil or not, what
-  finalizing returns, and whether a file exists after creation, after adding and after finalizing.
+### Names and values
 
-Adding and finalizing
-- U10. One image, PNG and JPEG, with nil properties: what finalizing returns, type, count, both
-  statuses, dictionaries and pixels. This settles which properties are written without being asked
-  for: resolution, orientation, color profile, Exif dimensions, interlacing.
-- U11. Finalizing with no image added, and with one added where two were declared: true or false,
-  length zero or not, and what can be read back.
-- U12. Adding two images where one was declared: what finalizing returns, the count, and which of the
-  two colors image 0 has.
-- U13. Two and three images, declared and added, of equal size: for PNG whether all can be read back
-  in order, and with which frame dictionaries when no delay was given. For JPEG whether finalizing
-  succeeds and which image is in the file. For PNG also a second image smaller, and one larger, than
-  the first: result, sizes and pixels.
-- U14. Finalizing twice: the second result, and whether the data is the same after it.
-- U15. Adding an image, and setting properties, after finalizing: whether the data changes, and what a
-  further finalizing returns.
-- U16. From a source: index -1 and the count. What finalizing then returns and whether the output is
-  readable.
-- U17. From a source of the same and of the other format (the four pairs of PNG and JPEG): dictionaries
-  and pixels. From JPEG to JPEG without options, whether the pixels are equal to the source's own
-  decoded pixels, recorded as one Boolean, which tells copying from encoding again. The same with a
-  quality of 0.1.
-- U18. Inheritance from a source with a TIFF or Exif orientation of 6, a resolution and a PNG title:
-  each inherited with nil properties, changed by a dictionary with another value, removed by
-  `kCFNull` (write it as `NSNull()`). Whether changing one key of a nested dictionary keeps its other
-  keys.
-- U19. Whether the destination takes the pixels when the image is added or at finalizing: an image
-  added, its bitmap context then drawn over, then finalized. Record the color read back.
+- U1. All eight CFString keys have the spelling of their declared identifier, as
+  recorded in the corresponding `value_kCGImageDestination*` and
+  `value_kCGImagePropertyPNGCompressionFilter` records.
+  The `value_IMAGEIO_PNG_*` records give NO_FILTERS 0, FILTER_NONE 8,
+  FILTER_SUB 16, FILTER_UP 32, FILTER_AVG 64 and FILTER_PAETH 128.
+- U2. `supported_types` records the following complete ordered list:
+  public.jpeg, public.png, com.compuserve.gif, public.tiff, public.jpeg-2000,
+  com.apple.atx, org.khronos.ktx, org.khronos.ktx2, org.khronos.astc,
+  com.microsoft.dds, public.heic, public.heics, public.avif, com.microsoft.ico,
+  com.microsoft.bmp, com.apple.icns, com.adobe.photoshop-image, com.adobe.pdf,
+  com.truevision.tga-image, com.ilm.openexr-image, public.pbm, public.pvr.
+  The list is unique, repeat calls agree, and com.adobe.pdf alone is write-only.
+- U3. `reflected_names` gives __C.CGImageDestinationRef and __C.CFMutableDataRef.
+- U4. `identity` gives self equality and equal self hashes; separate
+  destinations on the same data compare unequal. The destination type ID
+  matches CFGetTypeID and differs from the source type ID.
 
-Properties
-- U20. Orientation, 1 to 8, by `kCGImagePropertyOrientation` and by `kCGImageDestinationOrientation`,
-  in PNG and JPEG: which is read back, at top level and in the TIFF dictionary; the pixel size and the
-  quadrant order, which tell a written tag from turned pixels. Values 0 and 9. Both keys at once with
-  different values.
-- U21. `kCGImagePropertyDPIWidth` and `...Height`: 72, 144 and 300 by 150 in both formats, the numbers
-  read back, and the format dictionaries with them. One of the two alone.
-- U22. The PNG dictionary: title, description, author, copyright, software, comment, creation and
-  modification time with ASCII and with other text; gamma, chromaticities, sRGB intent; interlace
-  type 1; pixels per meter. Which are read back, with what value and type. Interlacing also by the
-  header byte of the file.
-- U23. The JFIF dictionary in a JPEG: density, unit, progressive. Whether progressive gives a
-  progressive frame marker.
-- U24. The TIFF and Exif keys that have entries, in JPEG and PNG: read back or not. Exif dimensions
-  that contradict the image: kept or corrected.
-- U25. Facts a property cannot change: pixel width, height, depth, color model, alpha given with wrong
-  values. Whether the result is that of nil properties.
-- U26. Values of a wrong type (a string for the resolution, a number for the PNG dictionary) and
-  unknown keys: what finalizing returns and which dictionary is read back.
-- U27. Animation: loop count 0, 1 and 3 in the PNG dictionary set on the destination, delays of 0.02,
-  0.1 and 0.5 with the frames. Loop count, both delays and frame info read back. The loop count given
-  with a frame, and the delay given on the destination only. The unclamped key in place of the other.
-- U28. Setting properties before and after adding images. The same key with different values on the
-  destination and on the image: which wins, for orientation and for quality. Two calls with different
-  keys: joined or replaced. Nil after a dictionary. Whether the dictionary reaches the second image.
+### Creation
 
-Options
-- U29. Quality of JPEG: 0, 0.5, 1, none, -1 and 2. Record flat colors with `.sample`, and whether the
-  data for 0 is shorter than for 0.5 and that shorter than for 1, on an image with a gradient or
-  noise. Whether none gives the same data as any of the given numbers, and whether -1 and 2 give the
-  same as 0, 1 or none. Quality with PNG: pixels unchanged or not.
-- U30. JPEG of an image with alpha: opaque, half and fully transparent quadrants, without a background
-  (documented as white), with a background of unequal red, green and blue, with one that has an alpha
-  component, with a gray one. Samples tell blending from dropping the alpha. The background key with
-  PNG: alpha kept or not.
-- U31. Maximum pixel size of 24, 7, 1, 48, 100, 0 and -1 on 48 by 32, and 24 on 32 by 48: size read
-  back, with the rounding of the short side, and flat colors. Whether the size rule is that of the
-  thumbnail in `ImageIO/ImageSource` (`thumbnail_limit_*`).
-- U32. Embedded thumbnail in a JPEG of 640 by 480: whether the written file has a second JPEG inside
-  its Exif data (by the parser), and that size. False and absent. The key with PNG.
-- U33. Color for sharing with a Display P3 image and with an sRGB image, true and false, PNG and JPEG:
-  the profile name read back and the samples drawn into sRGB.
-- U34. Date and time: an Exif string, an ISO 8601 string with and without a zone, and other text, in
-  JPEG and PNG: which keys appear and with what value.
-- U35. PNG filter: each of the six constants, two of them joined, 0 and absent, in the PNG dictionary
-  and at top level. The set of filter types of the rows, which the parser gets after inflating the
-  pixel data. If inflating in the probe is not practical, record the pixels and whether the data
-  differs from that written without the key. Pixels are unchanged in each case.
+- U5. The `create_type_*` records return a destination for public.png and
+  public.jpeg. Unknown, empty, extension, uppercase, abstract and WebP
+  identifiers all return nil.
+- U6. `create_png_count_*` succeeds at 0, 1, 2 and -1; JPEG succeeds at
+  0, 1 and -1 but fails at 2. Both `*_zero_no_image` finalize false with
+  empty data and both `*_zero_one_image` finalize true with one image.
+- U7. The `{png,jpeg}_option_{empty,unknown}` records give successful
+  creation and the ordinary single-image read-back.
+- U8. Both `*_nonempty` records show zero length immediately at creation
+  and after adding, then successful finalization with a readable image.
+- U9. `{png,jpeg}_url_new` creates the file only on finalize; the existing
+  file stays present and its old prefix is gone by finalize (`*_url_existing`).
+  Missing parent returns nil; non-file URL creates and finalizes true,
+  but the file-existence checks remain false (`*_url_missing_parent`,
+  `*_url_nonfile`).
 
-Layouts
-- U36. Each layout as PNG and as JPEG: RGB without alpha, `premultipliedLast`, `premultipliedFirst`
-  with 32-bit little order, straight `last`, `noneSkipLast`, gray 8, gray with alpha, 16-bit RGB,
-  Display P3, CMYK, and an image mask. Record what finalizing returns, depth, color model, alpha and
-  profile read back, and pixels. Half-transparent pixels in PNG are recorded as bytes: the premultiplied
-  input is stored straight, and the rounding there and back is what the record must settle.
-- U37. JPEG of flat colors at quality 1, read back within 2/255 of the input or not: black, white, the
-  three primaries and the quadrant colors. Sizes that are no multiple of 8 or 16: 1 by 1, 17 by 9.
+### Adding and finalizing
+
+- U10. `png_default` and `jpeg_default` finalize true with nonempty data,
+  type public.png or public.jpeg, count 1 and both statuses 0.
+  FileSize matches the data length; the remaining container dictionary is
+  empty. Both frames have RGB, Depth 8, 48 × 32, ProfileName sRGB IEC61966-2.1,
+  Exif ColorSpace 1 and dimensions 48 × 32, and layout [8,32,5].
+  PNG has Gamma 0.45455, InterlaceType 0, sRGBIntent 0 and the eight
+  chromaticities in the golden. JPEG has JFIFVersion [1,0,1], DensityUnit 0
+  and densities 72/72. Neither reports top-level DPI or orientation.
+  PNG provider and drawn samples are exactly (210,35,70,255), (40,180,90,255),
+  (25,80,220,255), (230,170,35,255). JPEG's drawn samples correspond to
+  (210,35,70,255), (40,180,91,255), (25,81,220,255), (230,171,35,255)
+  in byte units, within 2/255 of the input.
+- U11. Both `*_no_image` finalize false with empty data. `png_missing`
+  finalizes true and reads one image despite declaring two; `jpeg_missing`
+  fails creation.
+- U12. Both `*_excess` finalize false with empty data and zero source images.
+- U13. `png_sequence_2` and `png_sequence_3` return the frames in order.
+  The two-frame container has canvas 48 × 32, LoopCount 0 and delay 0.1
+  in each FrameInfo entry. Frames have HasAlpha true and both delay keys
+  0.1; the second frame's sampled colors are the first frame's rotated
+  quadrant sequence. `png_sequence_second_24` and `_64` finalize true
+  but read only one 48 × 32 image. `jpeg_sequence_2` and `_3` fail creation.
+- U14. Both `*_finalize_twice` return false on the second call and the
+  data changes. The `*_finalize_twice_readback` records show empty data
+  afterward, a shorter length, no preserved prefix and source status -4.
+- U15. Both `*_after_final_{add,set}_readback` show unchanged data after
+  the intervening call, followed by false on another finalize and empty
+  data with source status -4.
+- U16. The `png_to_{png,jpeg}_{minus,past}` records finalize false with
+  zero source images for the invalid indices; both calls return.
+- U17. All four `{png,jpeg}_to_{png,jpeg}_nil` records finalize true.
+  sameProviderPixels is true for PNG-to-PNG, JPEG-to-PNG and JPEG-to-JPEG,
+  false for PNG-to-JPEG. `jpeg_to_jpeg_quality` gives false at quality 0.1.
+  Equality of decoded samples alone cannot establish byte-for-byte copying.
+- U18. The `*_to_*_{nil,override,remove}` records retain inherited orientation
+  6 and resolution 144/72 with nil, change orientation to 3 on override,
+  and retain orientation 6 for the tested null removal. The PNG outputs
+  retain title Original and author Author. The `*_to_*_resolution_*`
+  and `*_to_*_nested_*` follow-ups retain both input and output dictionaries.
+  Top-level DPI override to 300/150 changes PNG output DPI and pixels per
+  meter, whereas JPEG-to-JPEG changes JFIF density and retains TIFF DPI
+  144/72. Nested resolution override on JPEG-to-JPEG changes TIFF DPI to
+  300/150 while retaining JFIF 144/72; nested removal drops TIFF resolution
+  numbers and top-level DPI but retains its other keys. PNG-to-JPEG and
+  outputs to PNG retain inherited TIFF resolution for those nested changes.
+  These observed null cases qualify [from]'s stated removal behavior.
+- U19. Both `*_context_mutation` give the read-back color of the image made
+  before the context was changed, PNG (51,179,77,255), JPEG approximately (51,179,78,255).
+
+### Properties
+
+- U20. Every `{png,jpeg}_{property,option}_orientation_0` through
+  `_9` and the corresponding `_dpi` records omit orientation; the
+  conflict records do likewise. With DPI the TIFF dictionary contains
+  resolution only. The `*_tiff_orientation_without_dpi` records instead
+  return orientation 6 both at top level and in TIFF, even without DPI.
+  The stored size and quadrant order are unchanged by the tested top-level
+  orientation options. This qualifies the documented orientation option.
+- U21. Both `*_dpi_72_72`, `_144_144`, `_300_150` preserve both DPI
+  values and write TIFF ResolutionUnit 2. `*_dpi_144_None` omits DPI
+  and TIFF. The PNG 300/150 record gives 11811/5906 pixels per meter.
+- U22. `png_text_ascii` and `png_text_unicode` retain Author, Copyright,
+  Description, Software and Title (Example or Café 東京), and TIFF
+  Copyright. Comment, creation time and modification time are absent. `png_physical` gives Gamma 0.5, chromaticities as in the
+  default, InterlaceType 1 (also header byte 1), Calibrated RGB Colorspace,
+  no sRGBIntent and no pixels-per-meter keys. Provider colors remain
+  the originals but drawn colors change (first pixel 215,37,78,255).
+- U23. `jpeg_jfif_false` and `jpeg_jfif_true` both give JFIF density
+  72/72 and unit 0 despite the supplied 150/300 and unit 1; true adds IsProgressive and frame marker 194, false
+  gives marker 192.
+- U24. Both `*_tiff_exif` records report TIFF orientation 6, resolution
+  144/72 and unit 2; Exif dimensions are the actual 48 × 32.
+  JPEG JFIF density remains 72/72. Consult the complete dictionaries
+  for the tested metadata.
+- U25. Both `*_wrong_dimensions` return the actual RGB 48 × 32 image.
+- U26. Both `*_wrong_properties` finalize false in the combined
+  wrong-type and unknown-key case.
+- U27. `png_animation_loop_{0,1,3}`, `png_animation_frame_loop`,
+  `png_animation_destination_delay` and `png_animation_unclamped`
+  give container LoopCount 0, 1 and 3 for the respective destination values,
+  0 for a frame-only loop count and 3 for the destination-delay and
+  unclamped variants. Delays of 0.02, 0.1 and 0.5 read as 0.05, 0.1
+  and 0.5 with the original unclamped times, including for the unclamped
+  key. A destination-only delay yields 0.1 for all three frames.
+- U28. In both `*_set_before_dpi` and `*_set_after_dpi`, the output
+  DPI is 300/150 (the image's value). `*_set_nil_dpi` and
+  `*_set_twice_dpi` omit DPI. Neither frame in
+  `png_sequence_destination_dpi` reports DPI or orientation despite
+  the destination dictionary. The gradient JPEG
+  `jpeg_set_quality_conflict_{before,after}` records agree: destination-only
+  quality 0.5 matches the default encoding, while conflicting image quality
+  1.0 matches the image-only quality 1.0 encoding. The tested destination
+  properties do not propagate these options, qualifying [set].
+
+### Options
+
+- U29. `jpeg_quality_comparison` records increasing sizes for 0, 0.5, 1.
+  The default matches none of these, -1 matches 0, and 2 matches 0.5
+  for the tested gradient. The `jpeg_quality_*` records give the sampled
+  colors at each quality; `png_quality_*` preserve the ordinary pixels.
+- U30. `jpeg_alpha_default` and `jpeg_alpha_alpha` give white for
+  fully transparent pixels and approximately (148,217,171) for the
+  half-transparent green. `jpeg_alpha_rgb` gives approximately
+  (61,169,213) for transparent and (50,175,153) for half-transparent;
+  the gray case gives (121,121,121) and (80,152,105). The four
+  `png_alpha_*` cases retain alpha, with half-transparent drawn
+  (20,90,45,128) and transparent (0,0,0,0).
+- U31. Both `*_max_*` series give 24 × 16, 7 × 4, 1 × 1, 48 × 32
+  and 100 × 66 for positive limits 24, 7, 1, 48, 100 respectively;
+  0 and -1 preserve 48 × 32. The portrait case gives 16 × 24.
+  Thus this differs from the thumbnail limit rule in ImageSource:
+  the tested positive limit can enlarge and the short side can round down.
+- U32. `jpeg_thumbnail_true` identifies an embedded JPEG size 160 × 120
+  for a 640 × 480 image. False and absent record nil embeddedSize.
+  The two `png_thumbnail_*` records give the ordinary 640 × 480 read-back.
+- U33. Both `*_sharing_p3_false` preserve Display P3, whereas
+  `*_sharing_p3_true` give sRGB IEC61966-2.1. Both sRGB cases preserve
+  that profile; the samples in these records show the drawn colors.
+- U34. All eight `{png,jpeg}_date_*` records give the ordinary
+  dictionaries without date fields for the Exif, ISO-local, ISO-zoned
+  and invalid strings. This differs from [date]'s described metadata effect.
+- U35. All `png_filter_*_top` records match default encoded data.
+  Nested none, sub, up, avg and Paeth differ from default; nested
+  sub|up and zero (including NO_FILTERS) match default. The pixels
+  remain the same. These records compare encoded data equality,
+  without identifying individual row filters.
+
+### Layouts and flat colors
+
+- U36. The `{png,jpeg}_layout_*` records all finalize successfully and
+  include the per-layout depth, color model, profile and drawn samples;
+  PNG also records provider bytes. PNG CMYK becomes sRGB, JPEG CMYK
+  retains Generic CMYK Profile. Gray PNG has no profile name, while
+  JPEG gray and both masks report Generic Gray Gamma 2.2 Profile.
+  P3 retains Display P3 in both formats. PNG RGB16 retains 16 bits per
+  component and 48 bits per pixel; JPEG RGB16 gives 8 bits and 32 bits per
+  pixel. PNG premultiplied first and last give [8,32,1] and second-quadrant
+  provider/drawn bytes [90,30,55,128]; gray-alpha gives [8,16,3], provider
+  [143,128] and drawn [72,72,72,128]. The `png_alpha_*` records
+  give exact premultiplied samples for the transparent regions.
+- U37. `jpeg_flat_{black,white,red,green,blue}` give respectively
+  (0,0,0), (255,255,255), (254,0,0), (0,255,1), (0,0,254) in byte
+  units, with opaque alpha. The quadrant sample records are
+  `jpeg_quality_1_0` and `jpeg_default`. The `{png,jpeg}_size_1_1`
+  and `_17_9` records finalize true with the requested size and
+  record the flat samples. The JPEG comparison uses 2/255 tolerance.
 
 ## Not probed
+
+- U19: context.makeImage supplies a snapshot, so the read-back cannot
+  distinguish taking the pixels at add from taking them at finalize.
+  A mutable data provider changed between the calls would distinguish them.
+- U26: the combined wrong-properties probe does not isolate the failing key.
+  Test the string DPIWidth, numeric PNG dictionary and unknown property separately.
+- U28: the tested destination DPI and quality do not propagate, so the
+  consecutive setter records cannot distinguish whether destination dictionaries
+  merge or replace. Two calls with distinct observable PNG animation properties
+  would help distinguish the cases.
+- U36: a straight-last RGBA image (including half-transparent samples)
+  through both formats has no separate layout record.
 
 - Encoded size and bytes, time and memory. No page states them, and they change with the compressor.
 - Other formats of the supported list, HEIC among them: one image each with its read-back.
@@ -248,37 +340,11 @@ Layouts
 - Output that cannot be written for lack of space or rights: a destination on a read-only place in
   the sandbox.
 
-## Holdout coverage
+## Probe coverage
 
 The holdout covers ordinary PNG and JPEG read-back, sequences and missing frames, empty
 options and initially nonempty data, orientation (including conflicting keys), resolution,
 maximum size, date, sharing color space, contradictory dimensions, destination properties,
 quality, alpha background, small images, TIFF/Exif, context mutation, PNG animation, filters
 and text, JPEG JFIF, and adding from a source. It uses different quadrant colors and image
-sizes from the public observations where applicable. The oracle has yet to confirm these
-observations.
-
-## Follow-up observations to distinguish property handling
-
-The first oracle observations for `*_property_orientation_*` and
-`*_option_orientation_*` give the same read-back as nil properties. In contrast,
-`png_to_png_nil`, `jpeg_tiff_exif` and `png_tiff_exif` report an orientation of 6
-alongside resolution. The public orientation matrix with both DPI keys, and the
-TIFF-only orientation probes without resolution, distinguish these conditions (U20).
-
-For U28, the initial setter probes likewise have no distinguishing metadata in
-read-back. The follow-up probes use both DPI keys and orientation, including
-conflicting values, consecutive setter calls, clearing with nil, and propagation
-to two PNG frames. The gradient JPEG probes compare data equality against separate
-quality-only encodings to distinguish the conflicting options without recording
-encoded bytes or lengths.
-
-For U14 and U15, the first oracle results of both `*_finalize_twice` probes report
-false for the second finalization and for data equality. The follow-up probes
-record the relation of lengths, prefix preservation, and the complete read-back
-after the second finalize, with and without an intervening add or setter call.
-
-For U18, source-to-destination probes now record the input dictionary as well as
-the resulting dictionary. They vary inherited resolution through top-level and
-nested TIFF keys, including removal with null, and remove a single nested key
-while leaving its neighbours unspecified. Both PNG and JPEG sources are covered.
+sizes from the public observations where applicable. The public observations above are from the committed oracle goldens.
