@@ -208,3 +208,16 @@ Components
   that record those names stay unchanged and failing and are named in `docs/known-gaps.md`, as
   ADR-0248 decided for the geometry types.
 - The stored components cannot trap; every other declaration does until it is implemented.
+
+## Probe coverage
+
+The public compile probes bind the declarations and protocol conformances in the area inventory.
+The value probes record matrix components, operation order, singular and non-finite cases,
+rounding-sensitive arithmetic, geometry application, equality, hash consistency, layout,
+reflection, and coding shape and container calls. Component composition and decomposition are
+sampled independently, including mirrors and singular transforms. The public reflected-name
+probes keep type qualification separate from other reflection observations.
+
+The holdout set samples the same initializer, mutation, composition, inverse, application,
+equality, components, reflection and coding behaviors with other values. The oracle has yet to
+verify either set.
