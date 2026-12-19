@@ -5,7 +5,7 @@ Spec memo for compositing in a bitmap `CGContext`: the blend modes, the global a
 transparency layers (PROMPT.md §7.6 step 2, a baseline area: nothing under `Sources/`).
 Documentation statements are own-words summaries of the cited pages.
 
-State of this memo (2026-12-18): oracle goldens exist for all 253 public probes. The observations below cite the public golden names in `conformance/goldens/CoreGraphics/BlendModes/` unless another area is named.
+State of this memo (2026-12-18): oracle goldens exist for all 292 public probes. The observations below cite the public golden names in `conformance/goldens/CoreGraphics/BlendModes/` unless another area is named.
 
 ## Sources
 
@@ -166,11 +166,16 @@ mode's name as its prefix. The opaque and alpha-grid probes use two RGB pairs V 
 
 `raw_values`, `raw_domain` and `raw_round_trip` record the values and successful round trips.
 `raw_invalid` records successful initialization with raw values -1, 28 and 1000, preserving each
-input. Drawing with these values has no observation yet.
+input. `invalid_mode_negative`, `invalid_mode_next` and `invalid_mode_large`
+each record successful construction and return from drawing, with center bytes
+(72,143,112,204) and outside bytes (102,13,51,128). The sampled unknown modes
+draw as normal.
 
-**U2–U3.** Across both pairs and all five alpha combinations, the 15 artistic modes agree with
-`R = S (1 - Da) + D (1 - Sa) + Sa Da f(d,s)` and `Ra = Sa + Da - Sa Da`.
-A transparent backdrop gives the plain premultiplied source. For example,
+**U2–U3.** The artistic modes use `Ra = Sa + Da - Sa Da`. A candidate for
+the modes other than colorDodge and colorBurn is
+`R = S (1 - Da) + D (1 - Sa) + Sa Da f(d,s)`, using the premultiplied
+byte inputs. The numerical checks below quantify its agreement with the grids,
+group alpha and ramps. A transparent backdrop gives the plain premultiplied source. For example,
 `multiply_alpha_grid` records center bytes (78,148,139,204) for V at (0.5,0.6)
 and (145,107,122,153) at (0,0.6). The alpha of normal and the compositing modes
 agrees with applying their documented color formula to the alpha channels, as shown by
@@ -195,8 +200,8 @@ For overlay, exchange source and destination in hardLight.
 | overlay | 2 d s for d <= 0.5, otherwise 1 - 2(1-d)(1-s) |
 | darken | min(d,s), by component |
 | lighten | max(d,s), by component |
-| colorDodge | min(1,d/(1-s)), with black destination giving 0 |
-| colorBurn | max(0,1-(1-d)/s), with white destination giving 1 |
+| colorDodge | d/(1-s) followed by whole-composite clipping (see below) |
+| colorBurn | 1-(1-d)/s followed by whole-composite clipping (see below) |
 | softLight | d + (2s-1)d(1-d) |
 | hardLight | 2 d s for s <= 0.5, otherwise 1 - 2(1-d)(1-s) |
 | difference | abs(d-s) |
@@ -207,6 +212,33 @@ In particular `softLight_opaque` gives V (24,239,211,255) and W
 piecewise-root candidates. `darken_opaque` gives V (13,179,179,255);
 `lighten_opaque` gives (242,230,204,255), separating per-component extrema
 from choosing a whole color.
+
+For colorDodge and colorBurn the individual blend term can exceed its nominal
+0...1 range at translucent inputs. The following candidates use the premultiplied
+byte inputs expressed in 0...1. Write `B = S (1 - Da) + D (1 - Sa)`.
+For nonzero source and destination alpha:
+
+- colorDodge: `R = clamp(B + D Sa² / (Sa - S), 0, Ra)`.
+  The added term is zero if D is zero; otherwise a zero denominator
+  saturates the result to Ra.
+- colorBurn: `R = clamp(B + Sa Da - (Da - D) Sa² / S, 0, Ra)`.
+  When S is zero, a fully saturated destination component D = Da gives
+  the term Sa Da; other destination components yield zero final color.
+
+For zero source or destination alpha the artistic modes give the other
+input on the sampled ramps. The colorDodge candidate reproduces V at
+(Da,Sa) = (0.5,1) as (238,255,255,255) in `colorDodge_alpha_grid`
+and `colorDodge_group`, and (143,204,204,204) at (0.5,0.6).
+The group center is (75,166,166,166) for outer alpha 0.5 with translucent
+content in `colorDodge_group_alpha`. Per-term clipping would instead
+produce materially different colors. In `colorDodge_byte_ramp`, an
+opaque backdrop (64,1,254,255) with source bytes (0,1,1,1) gives
+(64,255,255,255). For the complementary alpha ramp with component
+254/255 and destination alpha 254/255, `colorBurn_byte_ramp` has
+destination (253,64,1,254), source (0,1,1,1) and result (0,64,1,254);
+clipping the burn term separately would leave red near 252.
+These whole-result candidates match the sampled grids and ramps as
+quantified below.
 
 The nonseparable outputs support luminance weights (0.3, 0.59, 0.11)
 and saturation measured as max minus min. A candidate consistent with
@@ -222,8 +254,71 @@ luminance; color sets source luminance to destination luminance; luminosity
 sets destination luminance to source luminance. Here setting luminance means
 adjusting the supplied color's luminance to the specified value.
 For V, the four goldens in that order give RGB bytes (255,108,166),
-(117,180,165), (200,137,162), (90,255,216). Exact weights and rounding
-beyond the sampled colors remain unspecified.
+(117,180,165), (200,137,162), (90,255,216).
+
+The 60 samples per `m_luminance_bytes` golden also distinguish weights
+(0.3,0.59,0.11) from (0.2126,0.7152,0.0722) and equal weights. For
+opaque red over destination (127,128,129), hue gives (129,127,127),
+saturation (40,148,255), color (255,73,73), luminosity (76,77,78).
+For opaque blue over yellow, they give (224,224,255), (255,255,0),
+(224,224,255), and (31,31,0), respectively. These constrain the
+luminance-preserving gamut adjustment. Hue and saturation at translucent
+near-neutral inputs expose a further quantization step: for hue with
+opaque source (127,128,129) over half-alpha red, the result
+(91,92,192,255) differs by up to 33 bytes from the unrounded
+separable-alpha candidate. For saturation with half-alpha red over
+opaque destination (127,128,129), the observed result (119,120,192,255)
+differs by up to 35 bytes. Both are explained by quantizing the overlap
+components first, so nearly equal components can become equal before
+measuring the span.
+
+A numerical candidate for the four nonseparable modes in these luminance
+probes is to round `D Sa`, `S Da` and `Da Sa` to bytes, divide
+the two overlap colors by the rounded overlap alpha, apply the
+luminance and saturation adjustment above, then multiply by that overlap
+alpha and add `B`. For opaque cases the overlap is the original
+input. Using the recorded destination and source components rounded
+at their input alpha, this candidate differs by at most 2, 2, 1 and 1
+bytes for hue, saturation, color and luminosity respectively across
+their 60 samples. With the simpler unrounded overlap calculation
+the respective maxima are 51, 43, 1 and 1 bytes. The exact integer
+arithmetic and tie rounding beyond these samples remain unspecified.
+
+### Byte-ramp comparisons
+
+For every mode, `m_byte_ramp` records 240 triples of samples, with
+component inputs 0, 1, 17, 63, 127, 128, 129, 191, 254 and 255 divided
+by 255. Each component has eight complementary-alpha cases, eight
+cases varying the source alpha over an opaque destination, and eight
+varying destination alpha with opaque source. Alphas are
+0, 1, 63, 127, 128, 191, 254 and 255 divided by 255.
+The copy goldens supply the actual premultiplied source bytes and
+the outside samples of the normal goldens supply the actual destination
+bytes, including input quantization. For example `copy_byte_ramp`
+at component 1/255 and source alpha 1/255 over the opaque backdrop
+records (0,1,1,1) at center. Using those input bytes rather than the
+unquantized RGB values, evaluating the equations above and rounding
+the final channels to nearest byte gives the following maximum absolute
+channel errors against the center samples of every corresponding golden
+(including alpha). For this table the nonseparable modes use the
+unrounded overlap formula, and dodge and burn use whole-result clipping.
+
+| Modes | alpha_grid | group_alpha | byte_ramp |
+|---|---:|---:|---:|
+| normal, multiply, screen, overlay, darken, lighten, difference, exclusion | 0 | 0 | 0 |
+| colorDodge, colorBurn | 0 | 0 | 1 |
+| softLight, hardLight | 0 | 0 | 1 |
+| hue, color | 1 | 1 | 1 |
+| saturation | 1 | 1 | 2 |
+| luminosity | 2 | 1 | 2 |
+| clear, copy, sourceIn, sourceOut, sourceAtop, destinationOver, destinationIn, destinationOut, destinationAtop, xor | 0 | 0 | 0 |
+| plusDarker, plusLighter | 0 | 0 | 0 |
+
+These comparisons support byte-quantized inputs and nearest-byte output
+for the sampled compositing formulas. The residual errors leave the exact
+arithmetic and tie rule unspecified. The separately clipped dodge and burn
+terms fail the same comparison by as much as 253 and 252 bytes on the
+ramps, respectively.
 
 **U5–U6.** The limits probes include black, mid-gray, white, saturated
 and mixed colors. `colorDodge_limits` gives black for black destination
@@ -252,6 +347,9 @@ alpha-grid goldens.
 0.6 with opaque color and color alpha 0.6 with global alpha 1. For copy, the
 center is (145,107,122,153) in both cases and clear gives zero in both cases.
 This supports multiplying source alpha before composition.
+`normal_nan_alpha` leaves the translucent backdrop (102,13,51,128)
+unchanged, and `copy_nan_alpha` gives (0,0,0,0) at center with the
+same outside backdrop. NaN global alpha behaves as zero in these modes.
 
 **U12.** In the noneSkipLast format, the center's stored RGBA-sized bytes are
 as follows, even though the fourth byte has no declared alpha semantics.
@@ -337,8 +435,13 @@ the inner restore returns to translation 3 and end returns to translation 1;
 the three bands give (119,140,131,255), (214,67,71,255), (61,148,204,255).
 In `save_inside_layer`, end restores translation 3 despite begin at 1;
 the bands give (128,126,127,255), (167,58,128,255), (97,169,137,255).
-Further draws/restores after these sequences would be needed to determine
-the remaining stack contents.
+In `restore_inside_layer_further_restore` a further restore stays at
+translation 1; the three bands after the additional fill are
+(119,140,131,255), (63,156,198,255), (61,148,204,255).
+In `save_inside_layer_further_restore` a further restore returns from
+translation 3 to 1; the bands are (128,126,127,255), (198,93,77,255),
+(97,169,137,255). The second sequence retains the pre-begin saved
+state after the end; the first has already consumed it.
 
 ## How the probes record
 
@@ -358,23 +461,6 @@ The holdout repeats each mode with alternate color pairs and source/backdrop alp
 including opaque and transparent backdrops. It repeats selected group composites,
 global-alpha comparisons, layer alpha and mode reset, nesting, bounded layers,
 clipping, isolation and group reach with alternate drawing inputs.
-
-## Follow-up probes awaiting oracle answers
-
-- For each of the constructible raw values -1, 28 and 1000 observed in
-  `raw_invalid`, draw over a translucent backdrop in a separate probe and record
-  return and pixels. These cases may terminate the process.
-- For `setAlpha(.nan)`, make an opaque source fill over a translucent backdrop,
-  in separate probes under `normal` and `copy`.
-- Continue each U20 unmatched save or restore sequence with a further restore,
-  recording its CTM and the pixels before and after a fill with the remaining state.
-- For every mode, record exact bytes for a bounded component ramp spanning 0, 1,
-  17, 63, 127, 128, 129, 191, 254 and 255 (as fractions of 255). Vary both
-  alphas on complementary ramps, and vary each independently with the other
-  held opaque. For the four nonseparable modes, also vary near-neutral colors
-  by individual channel and use saturated pairs with differing luminance that
-  require gamut adjustment under candidate formulas, at opaque and translucent
-  alphas. These observations refine rounding, luminance weights and bound adjustment.
 
 ## Not probed
 

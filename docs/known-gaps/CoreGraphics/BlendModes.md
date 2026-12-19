@@ -2,7 +2,7 @@
 # CoreGraphics/BlendModes baseline gaps
 
 2026-12-18: `make conform FILTER=CoreGraphics/BlendModes` reported
-`public 0/253 PASS (253 FAIL)`, with no TRAP. All public probes of this
+`public 0/292 PASS (292 FAIL)`, with no TRAP. All public probes of this
 area fail on the Linux baseline because the toolchain lacks CoreGraphics.
 They remain unskipped and are owed by the later BlendModes implementation
 on the target, after bitmap context declarations, fills and paths.
@@ -20,7 +20,7 @@ The failing set is every public probe in
   sourceOut, destinationIn, destinationAtop (12).
 - `clear_no_alpha`, `copy_no_alpha`, `sourceOut_no_alpha`,
   `destinationOver_no_alpha`, `xor_no_alpha` (5).
-- The remaining 37 probes:
+- The 37 original individual behavior probes:
   `raw_values`, `raw_domain`, `raw_round_trip`, `raw_invalid`,
   `inner_mode_reset`, `group_end_inner_mode`, `outer_group_alpha`,
   `inner_and_outer_alpha`, `isolated_multiply`, `isolated_destinationOver`,
@@ -33,3 +33,9 @@ The failing set is every public probe in
   `layer_rect_translated`, `layer_rect_zero_width`, `nested_alpha`,
   `nested_multiply`, `end_without_begin`, `begin_without_end`,
   `restore_inside_layer`, `save_inside_layer`.
+- All 28 `*_byte_ramp` probes, one for each mode in the spec memo.
+- `hue_luminance_bytes`, `saturation_luminance_bytes`,
+  `color_luminance_bytes`, `luminosity_luminance_bytes` (4).
+- `invalid_mode_negative`, `invalid_mode_next`, `invalid_mode_large`,
+  `normal_nan_alpha`, `copy_nan_alpha`,
+  `restore_inside_layer_further_restore`, `save_inside_layer_further_restore` (7).
