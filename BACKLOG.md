@@ -16,7 +16,6 @@ line is gone. A completed milestone is one line under "Completed milestones". Ot
 
 ## M5 One vertical slice (started behind M4, ADR-0251)
 
-- [ ] fix NashiHost/Screenshot after=NashiHost/RunAndTree,QuartzCore/LayerRender -- `nashi screenshot -o <file.png>` renders the key window of the session through its layer tree at the device's scale and writes it as PNG, and a unit test starts the minimal app with views of known solid colors and finds the file not pure white and each color at the position its view's frame says.
 - [ ] fuzz Foundation/fuzz-trial-serialization -- `fuzz/Foundation/run --seeds 100000 104999` reports zero diffs with the serialization, formatter and value-type operations in the generator.
 
 ## M6 First app first: trials and oracle (ADR-0261)
