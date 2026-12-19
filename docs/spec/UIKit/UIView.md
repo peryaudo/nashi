@@ -600,8 +600,8 @@ process with an uncaught exception. They were discarded by the conformance tool.
   initial hierarchy and a valid neighboring insertion.
 - V65: assigning frame or bounds to (NaN, 20, 40, 60), or center to
   (NaN, 20), on a UIView originally made with frame (30, 40, 90, 60) and bounds
-  origin (12, -8), produced invalid-geometry exceptions. The second run independently assigned NaN to y, width and height of frame and
-  bounds, and to y of center, from the same initial state. The remaining
+  origin (12, -8), produced invalid-geometry exceptions. The second run
+  independently assigned NaN to y, width and height of frame and bounds, and to y of center, from the same initial state. The remaining
   rectangle components were (10, 20, 40, 60) and point components (10, 20).
   Each assignment ended the process with an invalid-geometry exception.
   The precondition is that no component of frame, bounds or center may be NaN.
@@ -609,6 +609,15 @@ process with an uncaught exception. They were discarded by the conformance tool.
   rejected calls. The finite-neighbor and finite-all-components probes replace
   the NaN component in the respective first and second run inputs with a finite
   coordinate or size.
+- V65: the subsequent oracle run assigned a frame with origin (10, 20), width
+  40 and height 60, replacing width or height independently with positive or
+  negative infinity on a UIView with the same initial frame and bounds origin
+  as above. Each call ended the process with an invalid-geometry exception.
+  The general precondition observed for frame size is that neither size
+  component may be infinite. The before-NaN probe has the identical state
+  preceding the call, and the finite-all-components probe replaces the
+  infinite dimension with the corresponding finite dimension. Both have
+  goldens. The negative-frame probe also observes finite negative dimensions.
 
 The first run also exposed recorder conversion failures for Core Graphics
 values. Those probes now explicitly record the components as Swift Double
@@ -633,6 +642,27 @@ superview.
 - V59 includes both clipping flags alongside the clipping snapshot.
 - V65 now tests each sign of infinity independently in each rectangle, point,
   and affine-transform component. The original positive-infinity probes
-  record the first component. The remaining cases await oracle observations.
+  record the first component. The oracle returned goldens for the remaining
+  components except the four frame-size infinities documented above.
 - V66 compares the assigned pattern tint to the receiver's effective tint
   and the child's effective tint.
+
+The subsequent oracle run answered the additional observations:
+
+- V25: removing the subview layer removed the subview from both lists and left
+  its superview nil (layer_tree_detach).
+- V29 and V50: a child is a descendant of its window, while a newly constructed
+  window's own window property is nil (descendant_window, window_tree).
+- V45: attachment of a subtree whose root has explicit green tint notified only
+  its descendant with green. With inherited tint, attachment notified the root
+  and descendant, in that order, with red. Clearing explicit green under a red
+  parent notified the root and descendant in that order with red. Detaching either
+  subtree and assigning the same red again had empty logs (tint_callbacks_window
+  variants).
+- V54: the rectangle conversions between detached trees and across windows
+  agreed with the layer conversions for the recorded inputs. Both self
+  conversions returned the original rectangle (convert_rect_cross_trees).
+- V59: both clipping flags were true in the clipping snapshot (snapshot_clips).
+- V66: the assigned pattern was equal to both the receiver's and the child's
+  effective tint, contrary to the exception described by the documented source
+  (tint_pattern_boundary).
