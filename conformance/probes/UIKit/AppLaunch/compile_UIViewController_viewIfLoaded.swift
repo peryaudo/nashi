@@ -1,0 +1,11 @@
+// SPDX-License-Identifier: Apache-2.0
+import Foundation
+import UIKit
+import CoreGraphics
+import ProbeKit
+
+@MainActor
+func probe_UIKit_AppLaunch_compile_UIViewController_viewIfLoaded(_ r: Recorder) {
+    let _: (UIViewController) -> UIView? = { $0.viewIfLoaded }
+    r.record("compiled", true)
+}

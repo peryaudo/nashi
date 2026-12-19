@@ -242,3 +242,20 @@ View controller, in no window
 - A delegate or principal class name that does not exist: the same app with such a name; it may end the process.
 - Rotation, other devices, a second screen, and assigning `screen`.
 - `init(coder:)` and `encode(with:)` of a view controller: archiving a plain controller and reading it back.
+
+## Probe coverage
+
+The public probes cover screen metrics and identity, application identity, state raw values and
+invalid integers, launch option keys and notification names, window construction, hidden root
+installation, first showing and repeated showing, controller view sizing and hierarchy, key
+transfers, replacement and removal of the root, the lazy-load state transitions, manual assignment,
+clearing, direct loading, reentrant loading with one nested access, and returning from load without
+assignment. Compile probes cover the entries indexed to this area. The host's application state
+and its launch options are not sampled in the running probe process.
+
+The holdout samples the public behaviors of window construction, hidden root installation, root
+replacement, showing and hierarchy, view resizing, first access, resetting and assigning the
+controller view, and string keys, with other inputs.
+
+Q4, Q5 (delegate creation and callback identity), Q8 and Q9 require a standalone launch. The
+app-tree experiment is pending and its results must be recorded separately from the probe goldens.
