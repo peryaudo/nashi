@@ -293,3 +293,16 @@ probes that bound it are recorded (R66), and no golden comes of it.
 
 Everything above: the oracle has not run for this area. The inputs that would settle each point are given
 with it.
+
+## Probe coverage before Oracle
+
+The compile probes reference the declared types and members, including the shared
+conformance constraints. Public model-value probes cover U1–U47, with isolated
+calls for invalid tree operations and nonfinite inputs. The singular conversion
+and frame cases record finiteness separately from the geometry. Precision probes
+record the bit patterns of the stored values.
+
+The holdout coverage in `conformance/holdout/` samples frame reading and setting,
+geometry precision, tree ordering and mutation, appearance storage and independence,
+and point and rectangle conversion with other inputs. The public probes exercise
+the same behaviors. All results await the oracle.

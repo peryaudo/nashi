@@ -1,0 +1,11 @@
+// SPDX-License-Identifier: Apache-2.0
+import Foundation
+import CoreGraphics
+import QuartzCore
+import ProbeKit
+
+func probe_QuartzCore_CALayer_position_nan(_ r: Recorder) {
+    let layer = CALayer()
+    layer.position = CGPoint(x: .nan, y: 20)
+    r.record("stored", layer.position)
+}

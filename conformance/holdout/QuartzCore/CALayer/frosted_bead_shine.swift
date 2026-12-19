@@ -1,0 +1,19 @@
+// SPDX-License-Identifier: Apache-2.0
+import Foundation
+import CoreGraphics
+import QuartzCore
+import ProbeKit
+
+func probe_QuartzCore_CALayer_frosted_bead_shine(_ r: Recorder) {
+    let layer = CALayer()
+    let colors = [CGColor(srgbRed: 0.2, green: 0.4, blue: 0.6, alpha: 1), CGColor(gray: 0.6, alpha: 1), CGColor(srgbRed: 0.7, green: 0.2, blue: 0.4, alpha: 0.5)]
+    for (index, color) in colors.enumerated() {
+        layer.borderColor = color
+        let stored = layer.borderColor
+        r.record("same-"+String(index), stored === color)
+        r.record("space-"+String(index), stored?.colorSpace?.name as String?)
+        r.record("components-"+String(index), stored?.components)
+    }
+    layer.borderColor = nil
+    r.record("nil", layer.borderColor == nil)
+}

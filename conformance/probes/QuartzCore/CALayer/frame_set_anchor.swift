@@ -1,0 +1,18 @@
+// SPDX-License-Identifier: Apache-2.0
+import Foundation
+import CoreGraphics
+import QuartzCore
+import ProbeKit
+
+func probe_QuartzCore_CALayer_frame_set_anchor(_ r: Recorder) {
+    let layer = CALayer()
+    layer.bounds = CGRect(x: 15, y: -25, width: 80, height: 40)
+    layer.position = CGPoint(x: 120, y: 90)
+    for (index, anchor) in [CGPoint(x: 0, y: 0), CGPoint(x: 1, y: 1), CGPoint(x: 0.25, y: 0.75), CGPoint(x: -1, y: 2)].enumerated() {
+        layer.anchorPoint = anchor
+        layer.frame = CGRect(x: 100, y: 130, width: 120, height: 70)
+        r.record("bounds-"+String(index), layer.bounds)
+        r.record("position-"+String(index), layer.position)
+        r.record("frame-"+String(index), layer.frame)
+    }
+}
