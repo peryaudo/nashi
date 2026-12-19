@@ -610,7 +610,7 @@ open class UIWindow: UIView {
 
     // Q12: the hierarchy contains two intermediate containers.
     private func presentRoot() {
-        guard let controller, presentedController !== controller || appearancePending else { return }
+        guard let controller, presentedController !== controller else { return }
         presentedController = controller
         appearancePending = true
         presentationGeneration += 1
@@ -648,7 +648,8 @@ open class UIWindow: UIView {
         presentedController?.viewIfLoaded?.frame = contentContainer?.bounds ?? bounds
     }
     private func isPresenting(_ controller: UIViewController, _ generation: Int) -> Bool {
-        presentedController === controller && presentationGeneration == generation && !isHidden
+        // Q16: hiding the window does not interrupt its first appearance.
+        presentedController === controller && presentationGeneration == generation
     }
 
     private func finishAppearance(_ controller: UIViewController, _ generation: Int) {

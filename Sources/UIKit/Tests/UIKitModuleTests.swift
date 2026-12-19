@@ -866,16 +866,17 @@ final class UIKitAppLaunchTests: XCTestCase {
                 window.makeKeyAndVisible()
                 RunLoop.main.run(until: Date(timeIntervalSinceNow: 0.1))
                 precondition(window.isHidden)
-                precondition(controller.events == Array(events.prefix(4)))
+                precondition(controller.events == events)
+                precondition(controller.view.window === window)
                 controller.hook = nil
                 window.isHidden = false
                 RunLoop.main.run(until: Date(timeIntervalSinceNow: 0.1))
                 precondition(controller.view.window === window)
-                precondition(controller.events == Array(events.prefix(4)) + Array(events.dropFirst(2)))
+                precondition(controller.events == events)
                 window.isHidden = true
                 window.rootViewController = nil
 
-                // An interrupted first showing must finish after a subsequent showing.
+                // The first appearance finishes while hidden and is not repeated.
                 for hideDuringWillAppear in [true, false] {
                     let window = UIWindow(frame: UIScreen.main.bounds)
                     let controller = Controller()
@@ -889,13 +890,14 @@ final class UIKitAppLaunchTests: XCTestCase {
                     if !hideDuringWillAppear { window.isHidden = true }
                     RunLoop.main.run(until: Date(timeIntervalSinceNow: 0.1))
                     precondition(window.isHidden)
-                    precondition(controller.events == Array(events.prefix(3)))
+                    precondition(controller.events == events)
+                    precondition(controller.view.window === window)
                     controller.hook = nil
                     window.isHidden = false
                     RunLoop.main.run(until: Date(timeIntervalSinceNow: 0.1))
                     precondition(controller.view.window === window)
                     precondition(controller.view.frame == window.bounds)
-                    precondition(controller.events == Array(events.prefix(3)) + Array(events.dropFirst(2)))
+                    precondition(controller.events == events)
                     window.isHidden = true
                     window.rootViewController = nil
                 }
@@ -931,14 +933,16 @@ final class UIKitAppLaunchTests: XCTestCase {
                     window.rootViewController = controller
                     window.makeKeyAndVisible()
                     RunLoop.main.run(until: Date(timeIntervalSinceNow: 0.1))
-                    precondition(controller.events == Array(events.prefix(2)))
                     if hide {
                         precondition(window.isHidden)
+                        precondition(controller.events == events)
+                        precondition(view.window === window)
                         window.isHidden = false
                         RunLoop.main.run(until: Date(timeIntervalSinceNow: 0.1))
                         precondition(controller.events == events)
                         precondition(view.window === window)
                     } else {
+                        precondition(controller.events == Array(events.prefix(2)))
                         precondition(window.rootViewController == nil && view.superview == nil)
                     }
                     window.isHidden = true

@@ -62,29 +62,28 @@ A window, its key state or its root controller changed from inside its own callb
 stay unchanged and may fail; `fix UIKit/AppLaunchReentrantPresentation` in the backlog takes them, and no further
 probe is added here. The memo gives the full order under Q16, Q17 and Q19.
 
-| Probe | The oracle records |
-|---|---|
-| `appearance_hide_in_will` | Every first-appearance callback once, finished while hidden; the window ends hidden and key; a second showing adds no callback |
-| `appearance_hide_in_is_appearing` | The same callbacks; the window ends hidden and not key |
-| `root_move_will_replace`, `root_move_did_replace` | Both controllers finish appearing and both views stay attached, in two window children; the replacement is the root |
-| `root_move_will_clear`, `root_move_did_clear` | The root is nil, but the original finishes appearing and its view stays attached; two window children |
-| `root_move_will_hide`, `root_move_did_hide` | The original finishes appearing and stays attached; the window ends hidden and key |
-| `key_transfer_reentrant_resign` | The third window ends key; the second still gets `becomeKey()` last, while not key |
+| Probe | The oracle records | Target result |
+|---|---|---|
+| `appearance_hide_in_will` | Every first-appearance callback once, finished while hidden; the window ends hidden and key; a second showing adds no callback | Fails: the window is not key on return or after the interrupted appearance settles. |
+| `appearance_hide_in_is_appearing` | The same callbacks; the window ends hidden and not key | Passes. |
+| `root_move_will_replace` | Both controllers finish appearing and both views stay attached, in two window children; the replacement is the root | Fails: original detaches instead of receiving willAppear, is neither attached nor parented on return, and the settled log has 13 rather than 17 events. |
+| `root_move_did_replace` | Same as will-replace | Fails: the original receives didDetach before the replacement loads, and the returned log ends with mutation.end instead of original.willAppear. |
+| `root_move_will_clear` | The root is nil, but the original finishes appearing and its view stays attached; two window children | Fails: the original receives willDetach instead of willAppear, is neither attached nor parented on return, and the settled log has 6 rather than 10 events. |
+| `root_move_did_clear` | Same as will-clear | Fails: didDetach arrives before mutation.end, the original is neither attached nor parented on return, and the settled log has 6 rather than 10 events. |
+| `root_move_will_hide`, `root_move_did_hide` | The original finishes appearing and stays attached; the window ends hidden and key | Both fail: the window is not key on return or after settling. |
+| `key_transfer_reentrant_resign` | The third window ends key; the second still gets `becomeKey()` last, while not key | Fails: the returned and settled logs each contain 8 rather than 10 events and state observations. The outer transfer omits the second's become callback. |
 
-What the target gives for each is not recorded yet: these probes have not been run on the target since their
-goldens were made. Until a conformance run gives it, none of them is reported as matching or as failing.
-
-`appearance_hide_after_show` is not such a case. It hides the window after `makeKeyAndVisible()` has returned, so the target
-has to match it.
+`appearance_hide_after_show` hides the window after `makeKeyAndVisible()` has returned. It passes with the first
+appearance completing while hidden and no repeated callbacks on the second showing.
 
 ## Public probe gaps
 
 - `application_reflected_class` records UIApplication on the oracle, while Nashi's Swift class
   reflects as UIKit.UIApplication (its Objective-C name is UIApplication).
 
-The repaired public geometry, scale and delegate probes, both additional hidden-root probes and the three inherited-member
-compile probes pass on the target. The last AppLaunch conformance run reported 99 of 100 passing, with only the
-reflected-class gap above. It was made before the ten probes of interrupted presentation and nested key transfer were added.
+The repaired public geometry, scale and delegate probes, both additional hidden-root probes, the three inherited-member
+compile probes and `root_full_screen_frame` pass on the target. The AppLaunch conformance run after the appearance
+correction reported 102 of 111 passing, with the eight callback gaps that fail in the table and the reflected-class gap above.
 
 The public application identity probe installs a delegate locally and restores the prior value.
 This checks the delegate property in both probe hosts, not the installation of a delegate by an entry point.

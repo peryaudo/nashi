@@ -267,6 +267,7 @@ The following answers are from the public goldens in `conformance/goldens/UIKit/
   view, then the root view, attached in both cases. Only the first window is key.
 - Q13–Q14: `root_default_frame`, `root_custom_frame`, `root_zero_frame` show the root's initial frame
   is preserved until showing, then fills the window and follows its resized dimensions.
+  `root_full_screen_frame` records both the window bounds and the attached root frame as (0, 0, 402, 874).
   `default_view_properties` gives the screen frame, flexible width and height (18), and nil background.
 - Q15–Q16: `appearance_key`, `appearance_visible`, `appearance_repeat_key`,
   `appearance_visible_then_key` show synchronous load, didLoad, willAppear, followed at a run-loop
