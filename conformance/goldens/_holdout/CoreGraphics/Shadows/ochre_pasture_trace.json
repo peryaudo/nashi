@@ -1,0 +1,23 @@
+{
+  "probe": "CoreGraphics/Shadows/ochre_pasture_trace",
+  "records": [
+    {
+      "key": "18,18",
+      "kind": "sample",
+      "value": [1.0, 0.4, 0.0, 1.0]
+    },
+    {
+      "key": "42,34",
+      "kind": "sample",
+      "value": [0.2, 0.4, 0.133333, 1.0]
+    },
+    {
+      "key": "6,50",
+      "kind": "sample",
+      "value": [0.301961, 0.6, 0.2, 1.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e4c2eac49a50c839a9f705e764e8dacaeeef29da8498af111f43983165ca83d2"
+}

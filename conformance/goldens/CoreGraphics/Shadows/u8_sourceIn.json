@@ -1,0 +1,28 @@
+{
+  "probe": "CoreGraphics/Shadows/u8_sourceIn",
+  "records": [
+    {
+      "key": "22,22",
+      "kind": "sample",
+      "value": [0.501961, 0.2, 0.0, 0.501961]
+    },
+    {
+      "key": "34,34",
+      "kind": "sample",
+      "value": [0.152941, 0.058824, 0.0, 0.152941]
+    },
+    {
+      "key": "46,46",
+      "kind": "sample",
+      "value": [0.0, 0.058824, 0.301961, 0.301961]
+    },
+    {
+      "key": "6,58",
+      "kind": "sample",
+      "value": [0.8, 0.6, 0.2, 1.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "866828153d63cc3f6e604d2b6834834c464d7590c2a5117ce7f42450a7c3cbf2"
+}

@@ -1,0 +1,38 @@
+{
+  "probe": "CoreGraphics/Shadows/u2_left_down",
+  "records": [
+    {
+      "key": "32,32",
+      "kind": "sample",
+      "value": [1.0, 0.4, 0.0, 1.0]
+    },
+    {
+      "key": "56,48",
+      "kind": "sample",
+      "value": [0.0, 0.0, 0.0, 0.0]
+    },
+    {
+      "key": "8,48",
+      "kind": "sample",
+      "value": [0.0, 0.0, 0.0, 0.0]
+    },
+    {
+      "key": "56,16",
+      "kind": "sample",
+      "value": [0.0, 0.0, 0.0, 0.0]
+    },
+    {
+      "key": "8,16",
+      "kind": "sample",
+      "value": [0.0, 0.121569, 0.6, 0.6]
+    },
+    {
+      "key": "6,60",
+      "kind": "sample",
+      "value": [0.0, 0.0, 0.0, 0.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "aa396c2345e71f867ebd61220041003f5592853a64570560de69a59dbcc5705c"
+}

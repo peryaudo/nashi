@@ -1,0 +1,28 @@
+{
+  "probe": "CoreGraphics/Shadows/u4_colored_before_scale",
+  "records": [
+    {
+      "key": "14,14",
+      "kind": "sample",
+      "value": [1.0, 0.4, 0.0, 1.0]
+    },
+    {
+      "key": "22,28",
+      "kind": "sample",
+      "value": [0.0, 0.121569, 0.6, 0.6]
+    },
+    {
+      "key": "40,46",
+      "kind": "sample",
+      "value": [0.0, 0.0, 0.0, 0.0]
+    },
+    {
+      "key": "6,58",
+      "kind": "sample",
+      "value": [0.0, 0.0, 0.0, 0.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "438816ecf67842e80dd16b4c3248ec9c59ce1e36fe4ffd46f93d590e87073712"
+}

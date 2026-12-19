@@ -1,0 +1,23 @@
+{
+  "probe": "CoreGraphics/Shadows/u3_plain_translated",
+  "records": [
+    {
+      "key": "20,16",
+      "kind": "sample",
+      "value": [1.0, 0.4, 0.0, 1.0]
+    },
+    {
+      "key": "44,36",
+      "kind": "sample",
+      "value": [0.0, 0.0, 0.0, 0.333333]
+    },
+    {
+      "key": "6,50",
+      "kind": "sample",
+      "value": [0.0, 0.0, 0.0, 0.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ac0d64de97355ea2f4fbca684a65f175f53da0d302d6b52f6fc595ceb3800c2c"
+}

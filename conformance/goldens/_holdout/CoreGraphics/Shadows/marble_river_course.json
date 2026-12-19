@@ -1,0 +1,23 @@
+{
+  "probe": "CoreGraphics/Shadows/marble_river_course",
+  "records": [
+    {
+      "key": "18,12",
+      "kind": "sample",
+      "value": [1.0, 0.4, 0.0, 1.0]
+    },
+    {
+      "key": "42,32",
+      "kind": "sample",
+      "value": [0.0, 0.121569, 0.6, 0.6]
+    },
+    {
+      "key": "6,58",
+      "kind": "sample",
+      "value": [0.0, 0.0, 0.0, 0.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0308c03126538cee470eb79b1b3c2b7a10e34bddff36bd4d7530a44d9e86fcf0"
+}

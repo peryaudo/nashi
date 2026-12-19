@@ -1,0 +1,28 @@
+{
+  "probe": "CoreGraphics/Shadows/u8_destinationOver",
+  "records": [
+    {
+      "key": "22,22",
+      "kind": "sample",
+      "value": [0.8, 0.6, 0.2, 1.0]
+    },
+    {
+      "key": "34,34",
+      "kind": "sample",
+      "value": [0.8, 0.6, 0.2, 1.0]
+    },
+    {
+      "key": "46,46",
+      "kind": "sample",
+      "value": [0.8, 0.6, 0.2, 1.0]
+    },
+    {
+      "key": "6,58",
+      "kind": "sample",
+      "value": [0.8, 0.6, 0.2, 1.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3cd71cfcd58fa5c76e1ffaa0c562a4d6b908ce5cda1dc33d1c6b576ed2e47634"
+}

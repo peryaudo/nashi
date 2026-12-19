@@ -1,0 +1,28 @@
+{
+  "probe": "CoreGraphics/Shadows/aspen_avenue_trace",
+  "records": [
+    {
+      "key": "14,14",
+      "kind": "sample",
+      "value": [1.0, 0.4, 0.0, 1.0]
+    },
+    {
+      "key": "34,14",
+      "kind": "sample",
+      "value": [1.0, 0.4, 0.0, 1.0]
+    },
+    {
+      "key": "54,14",
+      "kind": "sample",
+      "value": [0.0, 0.301961, 0.6, 0.6]
+    },
+    {
+      "key": "6,58",
+      "kind": "sample",
+      "value": [0.0, 0.0, 0.0, 0.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5c0a67c9498d0f6a617090bee7cf9e88ebade641b948b526ce78842afbf220af"
+}

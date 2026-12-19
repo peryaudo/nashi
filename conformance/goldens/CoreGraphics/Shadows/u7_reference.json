@@ -1,0 +1,18 @@
+{
+  "probe": "CoreGraphics/Shadows/u7_reference",
+  "records": [
+    {
+      "key": "28,28",
+      "kind": "sample",
+      "value": [0.501961, 0.2, 0.0, 0.501961]
+    },
+    {
+      "key": "6,58",
+      "kind": "sample",
+      "value": [0.0, 0.0, 0.0, 0.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8578bd2247a0671d3dbed7fd8a1bea0c810cc637a8668b14c65e8db58a04077e"
+}

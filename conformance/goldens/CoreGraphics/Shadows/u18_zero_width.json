@@ -1,0 +1,23 @@
+{
+  "probe": "CoreGraphics/Shadows/u18_zero_width",
+  "records": [
+    {
+      "key": "18,18",
+      "kind": "sample",
+      "value": [0.0, 0.0, 0.0, 0.0]
+    },
+    {
+      "key": "42,34",
+      "kind": "sample",
+      "value": [0.0, 0.0, 0.0, 0.0]
+    },
+    {
+      "key": "6,50",
+      "kind": "sample",
+      "value": [0.0, 0.0, 0.0, 0.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f66c51394ff3790c1f4981e2bdff0918012466fd47728f823ae8ab4d37706880"
+}

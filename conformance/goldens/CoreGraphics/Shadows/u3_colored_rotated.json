@@ -1,0 +1,28 @@
+{
+  "probe": "CoreGraphics/Shadows/u3_colored_rotated",
+  "records": [
+    {
+      "key": "30,18",
+      "kind": "sample",
+      "value": [1.0, 0.4, 0.0, 1.0]
+    },
+    {
+      "key": "48,22",
+      "kind": "sample",
+      "value": [0.0, 0.121569, 0.6, 0.6]
+    },
+    {
+      "key": "26,36",
+      "kind": "sample",
+      "value": [0.0, 0.0, 0.0, 0.0]
+    },
+    {
+      "key": "6,58",
+      "kind": "sample",
+      "value": [0.0, 0.0, 0.0, 0.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4538192dbcf110d9d2815725ae46140079af3e07a0690298a96b9b4f9a8e9a25"
+}

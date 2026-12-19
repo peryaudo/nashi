@@ -1,0 +1,23 @@
+{
+  "probe": "CoreGraphics/Shadows/juniper_crossroads_echo",
+  "records": [
+    {
+      "key": "40,40",
+      "kind": "sample",
+      "value": [0.0, 0.082353, 0.419608, 0.419608]
+    },
+    {
+      "key": "34,40",
+      "kind": "sample",
+      "value": [0.0, 0.082353, 0.419608, 0.419608]
+    },
+    {
+      "key": "6,58",
+      "kind": "sample",
+      "value": [0.0, 0.0, 0.0, 0.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "01bca3aec691c4934539ea88085235d195cd0233ec04b8e6ac71604385d9e35a"
+}

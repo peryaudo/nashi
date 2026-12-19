@@ -1,0 +1,28 @@
+{
+  "probe": "CoreGraphics/Shadows/u5_object_opaque_global_opaque",
+  "records": [
+    {
+      "key": "22,22",
+      "kind": "sample",
+      "value": [1.0, 0.4, 0.0, 1.0]
+    },
+    {
+      "key": "34,34",
+      "kind": "sample",
+      "value": [1.0, 0.4, 0.0, 1.0]
+    },
+    {
+      "key": "46,46",
+      "kind": "sample",
+      "value": [0.0, 0.121569, 0.6, 0.6]
+    },
+    {
+      "key": "6,58",
+      "kind": "sample",
+      "value": [0.0, 0.0, 0.0, 0.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0d531eebcd8ba0d3f56846f99fe935d5eb4ea6c2b2d5e7571011b0efa5588563"
+}

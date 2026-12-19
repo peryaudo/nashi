@@ -1,0 +1,23 @@
+{
+  "probe": "CoreGraphics/Shadows/amber_meadow_record",
+  "records": [
+    {
+      "key": "18,18",
+      "kind": "sample",
+      "value": [1.0, 0.701961, 0.0, 1.0]
+    },
+    {
+      "key": "42,34",
+      "kind": "sample",
+      "value": [0.0, 0.0, 0.0, 0.333333]
+    },
+    {
+      "key": "6,50",
+      "kind": "sample",
+      "value": [0.0, 0.0, 0.0, 0.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "88e979134e62462e8a9fb59083ead38adc5264740ab25eb47925e9c4e09eb53b"
+}

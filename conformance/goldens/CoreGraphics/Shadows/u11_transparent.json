@@ -1,0 +1,28 @@
+{
+  "probe": "CoreGraphics/Shadows/u11_transparent",
+  "records": [
+    {
+      "key": "18,18",
+      "kind": "sample",
+      "value": [1.0, 0.4, 0.0, 1.0]
+    },
+    {
+      "key": "42,34",
+      "kind": "sample",
+      "value": [0.0, 0.0, 0.0, 0.0]
+    },
+    {
+      "key": "6,50",
+      "kind": "sample",
+      "value": [0.0, 0.0, 0.0, 0.0]
+    },
+    {
+      "key": "10,48",
+      "kind": "sample",
+      "value": [0.0, 0.0, 0.0, 0.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e615848dd6cf8de3c8d255faff59202474136f81c95a6fb766f1ff9b4f4f5c54"
+}

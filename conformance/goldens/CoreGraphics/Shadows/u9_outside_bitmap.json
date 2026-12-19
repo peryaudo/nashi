@@ -1,0 +1,18 @@
+{
+  "probe": "CoreGraphics/Shadows/u9_outside_bitmap",
+  "records": [
+    {
+      "key": "26,18",
+      "kind": "sample",
+      "value": [0.0, 0.121569, 0.6, 0.6]
+    },
+    {
+      "key": "6,50",
+      "kind": "sample",
+      "value": [0.0, 0.0, 0.0, 0.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1d61852d858fa8afce6acf5564375de2f5c63904a633ff07c7932ab3ee08b905"
+}

@@ -1,0 +1,28 @@
+{
+  "probe": "CoreGraphics/Shadows/u14_hole",
+  "records": [
+    {
+      "key": "26,26",
+      "kind": "sample",
+      "value": [0.0, 0.121569, 0.6, 0.6]
+    },
+    {
+      "key": "47,26",
+      "kind": "sample",
+      "value": [0.0, 0.0, 0.0, 0.0]
+    },
+    {
+      "key": "56,26",
+      "kind": "sample",
+      "value": [0.0, 0.121569, 0.6, 0.6]
+    },
+    {
+      "key": "6,58",
+      "kind": "sample",
+      "value": [0.0, 0.0, 0.0, 0.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d200f91ffff5ecf2628e2da74b7e6353fa238328fb29f865e466d34c8013ebb8"
+}

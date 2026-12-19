@@ -1,0 +1,23 @@
+{
+  "probe": "CoreGraphics/Shadows/u17_global",
+  "records": [
+    {
+      "key": "24,24",
+      "kind": "sample",
+      "value": [0.501961, 0.2, 0.0, 0.501961]
+    },
+    {
+      "key": "48,40",
+      "kind": "sample",
+      "value": [0.0, 0.058824, 0.301961, 0.301961]
+    },
+    {
+      "key": "6,58",
+      "kind": "sample",
+      "value": [0.0, 0.0, 0.0, 0.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1ad7d4b961234fb8d8faed44b42b9ba861e1b63c6ff95076286ff6bb0c516520"
+}

@@ -1,0 +1,23 @@
+{
+  "probe": "CoreGraphics/Shadows/basalt_plateau_course",
+  "records": [
+    {
+      "key": "18,18",
+      "kind": "sample",
+      "value": [0.0, 0.0, 0.0, 0.0]
+    },
+    {
+      "key": "42,34",
+      "kind": "sample",
+      "value": [0.0, 0.0, 0.0, 0.0]
+    },
+    {
+      "key": "6,50",
+      "kind": "sample",
+      "value": [0.301961, 0.6, 0.2, 1.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "efe44bf7b8be5fd7976029880454cc50c3155cb25344bafb6783a772cb718cc6"
+}

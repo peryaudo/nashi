@@ -1,0 +1,23 @@
+{
+  "probe": "CoreGraphics/Shadows/u27_nan_offset",
+  "records": [
+    {
+      "key": "18,18",
+      "kind": "sample",
+      "value": [1.0, 0.4, 0.0, 1.0]
+    },
+    {
+      "key": "42,34",
+      "kind": "sample",
+      "value": [0.0, 0.0, 0.0, 0.0]
+    },
+    {
+      "key": "6,50",
+      "kind": "sample",
+      "value": [0.0, 0.0, 0.0, 0.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c941d74af64673ad647e03e3529dc48f0e0956bfa6ad2a09731681db20f8188f"
+}

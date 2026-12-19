@@ -1,0 +1,28 @@
+{
+  "probe": "CoreGraphics/Shadows/u13_array_forward",
+  "records": [
+    {
+      "key": "14,14",
+      "kind": "sample",
+      "value": [1.0, 0.4, 0.0, 1.0]
+    },
+    {
+      "key": "34,14",
+      "kind": "sample",
+      "value": [1.0, 0.4, 0.0, 1.0]
+    },
+    {
+      "key": "54,14",
+      "kind": "sample",
+      "value": [0.0, 0.121569, 0.6, 0.6]
+    },
+    {
+      "key": "6,58",
+      "kind": "sample",
+      "value": [0.0, 0.0, 0.0, 0.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3df9e355f1f6308f00cdcf7045ee64b2cd0313e0e68220a83cc26f5ec8c7355d"
+}

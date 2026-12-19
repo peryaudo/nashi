@@ -1,0 +1,23 @@
+{
+  "probe": "CoreGraphics/Shadows/u18_clear",
+  "records": [
+    {
+      "key": "18,18",
+      "kind": "sample",
+      "value": [0.0, 0.0, 0.0, 0.0]
+    },
+    {
+      "key": "42,34",
+      "kind": "sample",
+      "value": [0.0, 0.0, 0.0, 0.0]
+    },
+    {
+      "key": "6,50",
+      "kind": "sample",
+      "value": [0.8, 0.6, 0.2, 1.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e86757544c9dfc2ae665a6e1973c1d6bd0cd189bb87e28bec22b4fc597dd1276"
+}

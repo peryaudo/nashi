@@ -1,0 +1,23 @@
+{
+  "probe": "CoreGraphics/Shadows/u27_infinite_offset",
+  "records": [
+    {
+      "key": "18,18",
+      "kind": "sample",
+      "value": [1.0, 0.4, 0.0, 1.0]
+    },
+    {
+      "key": "42,34",
+      "kind": "sample",
+      "value": [0.0, 0.0, 0.0, 0.0]
+    },
+    {
+      "key": "6,50",
+      "kind": "sample",
+      "value": [0.0, 0.0, 0.0, 0.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "aa040ddc594e0827f15ffdffbab0d67b019fbc4416d4091325cbb0c0fe07e7c8"
+}

@@ -1,0 +1,33 @@
+{
+  "probe": "CoreGraphics/Shadows/u17_half_mask",
+  "records": [
+    {
+      "key": "20,24",
+      "kind": "sample",
+      "value": [1.0, 0.4, 0.0, 1.0]
+    },
+    {
+      "key": "28,24",
+      "kind": "sample",
+      "value": [0.0, 0.0, 0.0, 0.0]
+    },
+    {
+      "key": "20,48",
+      "kind": "sample",
+      "value": [0.0, 0.121569, 0.6, 0.6]
+    },
+    {
+      "key": "28,48",
+      "kind": "sample",
+      "value": [0.0, 0.0, 0.0, 0.0]
+    },
+    {
+      "key": "6,58",
+      "kind": "sample",
+      "value": [0.0, 0.0, 0.0, 0.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b562bcd307d524aa0c2b0ad491445d5fd89e2e1ffc26f805af4c3cb9fb5c5c45"
+}

@@ -1,0 +1,28 @@
+{
+  "probe": "CoreGraphics/Shadows/quartz_cavern_track",
+  "records": [
+    {
+      "key": "26,26",
+      "kind": "sample",
+      "value": [0.0, 0.301961, 0.6, 0.6]
+    },
+    {
+      "key": "47,26",
+      "kind": "sample",
+      "value": [0.0, 0.0, 0.0, 0.0]
+    },
+    {
+      "key": "56,26",
+      "kind": "sample",
+      "value": [0.0, 0.301961, 0.6, 0.6]
+    },
+    {
+      "key": "6,58",
+      "kind": "sample",
+      "value": [0.0, 0.0, 0.0, 0.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3162c6944198752f395df2f10b35f4b7bdb1db96d7d8f9b1d4446554ae32a719"
+}

@@ -1,0 +1,28 @@
+{
+  "probe": "CoreGraphics/Shadows/u5_object_half_global_half",
+  "records": [
+    {
+      "key": "22,22",
+      "kind": "sample",
+      "value": [0.25098, 0.101961, 0.0, 0.25098]
+    },
+    {
+      "key": "34,34",
+      "kind": "sample",
+      "value": [0.25098, 0.12549, 0.109804, 0.360784]
+    },
+    {
+      "key": "46,46",
+      "kind": "sample",
+      "value": [0.0, 0.031373, 0.14902, 0.14902]
+    },
+    {
+      "key": "6,58",
+      "kind": "sample",
+      "value": [0.0, 0.0, 0.0, 0.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6439a9305cac2955a2613e50c10901fb7fa46d225f89d42f21cad50f5511a198"
+}

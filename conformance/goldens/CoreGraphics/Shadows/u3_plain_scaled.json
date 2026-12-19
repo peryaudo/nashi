@@ -1,0 +1,28 @@
+{
+  "probe": "CoreGraphics/Shadows/u3_plain_scaled",
+  "records": [
+    {
+      "key": "14,14",
+      "kind": "sample",
+      "value": [1.0, 0.4, 0.0, 1.0]
+    },
+    {
+      "key": "22,28",
+      "kind": "sample",
+      "value": [0.0, 0.0, 0.0, 0.333333]
+    },
+    {
+      "key": "40,46",
+      "kind": "sample",
+      "value": [0.0, 0.0, 0.0, 0.0]
+    },
+    {
+      "key": "6,58",
+      "kind": "sample",
+      "value": [0.0, 0.0, 0.0, 0.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1ac1a50b5cc3b06fdfb315cced475e8d674da200fcf70ba56a5be1276d5f8416"
+}

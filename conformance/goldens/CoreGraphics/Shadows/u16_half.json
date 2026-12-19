@@ -1,0 +1,23 @@
+{
+  "probe": "CoreGraphics/Shadows/u16_half",
+  "records": [
+    {
+      "key": "24,24",
+      "kind": "sample",
+      "value": [0.34902, 0.215686, 0.407843, 0.756863]
+    },
+    {
+      "key": "46,24",
+      "kind": "sample",
+      "value": [0.0, 0.098039, 0.513725, 0.513725]
+    },
+    {
+      "key": "6,58",
+      "kind": "sample",
+      "value": [0.0, 0.0, 0.0, 0.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7299eb7df24e0c24f49a0f1642a4f16a87d3beb0047872dd5a0d2cc8f28ef6b6"
+}

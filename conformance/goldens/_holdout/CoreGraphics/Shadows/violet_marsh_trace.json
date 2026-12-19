@@ -1,0 +1,28 @@
+{
+  "probe": "CoreGraphics/Shadows/violet_marsh_trace",
+  "records": [
+    {
+      "key": "22,22",
+      "kind": "sample",
+      "value": [0.701961, 0.278431, 0.0, 0.701961]
+    },
+    {
+      "key": "34,34",
+      "kind": "sample",
+      "value": [0.701961, 0.278431, 0.0, 0.701961]
+    },
+    {
+      "key": "46,46",
+      "kind": "sample",
+      "value": [0.0, 0.082353, 0.419608, 0.419608]
+    },
+    {
+      "key": "6,58",
+      "kind": "sample",
+      "value": [0.8, 0.6, 0.2, 1.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f5ea38f39f1ae8864db831c5c8778000b5a94734068dc7a45ee11ebb51548e15"
+}

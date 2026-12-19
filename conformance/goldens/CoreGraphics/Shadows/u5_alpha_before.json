@@ -1,0 +1,28 @@
+{
+  "probe": "CoreGraphics/Shadows/u5_alpha_before",
+  "records": [
+    {
+      "key": "22,22",
+      "kind": "sample",
+      "value": [0.25098, 0.101961, 0.0, 0.25098]
+    },
+    {
+      "key": "34,34",
+      "kind": "sample",
+      "value": [0.25098, 0.12549, 0.109804, 0.360784]
+    },
+    {
+      "key": "46,46",
+      "kind": "sample",
+      "value": [0.0, 0.031373, 0.14902, 0.14902]
+    },
+    {
+      "key": "6,58",
+      "kind": "sample",
+      "value": [0.0, 0.0, 0.0, 0.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b6fb1c5ec221227ea1a2cebb3754d41db83cfee5d3a1a1573c687f04121dfd3b"
+}

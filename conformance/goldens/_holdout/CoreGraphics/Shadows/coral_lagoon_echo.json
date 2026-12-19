@@ -1,0 +1,18 @@
+{
+  "probe": "CoreGraphics/Shadows/coral_lagoon_echo",
+  "records": [
+    {
+      "key": "28,28",
+      "kind": "sample",
+      "value": [0.701961, 0.301961, 0.12549, 0.827451]
+    },
+    {
+      "key": "6,58",
+      "kind": "sample",
+      "value": [0.0, 0.0, 0.0, 0.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "351c57b6692c234187d944181c10df7b2d6a6d2b0668d04292f2142824ca1157"
+}

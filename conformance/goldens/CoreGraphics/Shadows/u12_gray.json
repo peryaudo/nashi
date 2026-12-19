@@ -1,0 +1,23 @@
+{
+  "probe": "CoreGraphics/Shadows/u12_gray",
+  "records": [
+    {
+      "key": "18,18",
+      "kind": "sample",
+      "value": [1.0, 0.4, 0.0, 1.0]
+    },
+    {
+      "key": "42,34",
+      "kind": "sample",
+      "value": [0.192157, 0.192157, 0.192157, 0.6]
+    },
+    {
+      "key": "6,50",
+      "kind": "sample",
+      "value": [0.0, 0.0, 0.0, 0.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f813430009d791e4fe2724372a4437e7347e25db57f84b6d30901235b5cb2079"
+}

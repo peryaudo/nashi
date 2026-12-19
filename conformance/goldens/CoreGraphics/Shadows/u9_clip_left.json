@@ -1,0 +1,23 @@
+{
+  "probe": "CoreGraphics/Shadows/u9_clip_left",
+  "records": [
+    {
+      "key": "18,18",
+      "kind": "sample",
+      "value": [1.0, 0.4, 0.0, 1.0]
+    },
+    {
+      "key": "42,34",
+      "kind": "sample",
+      "value": [0.0, 0.0, 0.0, 0.0]
+    },
+    {
+      "key": "6,50",
+      "kind": "sample",
+      "value": [0.0, 0.0, 0.0, 0.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "97b04dbe614ffc19805257c4e03a6faca6bffa7d1e3673111d355a3cddb8ee8f"
+}

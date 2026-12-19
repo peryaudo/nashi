@@ -1,0 +1,28 @@
+{
+  "probe": "CoreGraphics/Shadows/birch_delta_journey",
+  "records": [
+    {
+      "key": "14,14",
+      "kind": "sample",
+      "value": [1.0, 0.4, 0.0, 1.0]
+    },
+    {
+      "key": "22,28",
+      "kind": "sample",
+      "value": [0.0, 0.239216, 0.6, 0.6]
+    },
+    {
+      "key": "40,46",
+      "kind": "sample",
+      "value": [0.0, 0.0, 0.0, 0.0]
+    },
+    {
+      "key": "6,58",
+      "kind": "sample",
+      "value": [0.0, 0.0, 0.0, 0.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fa56bc35e7a1686460d64136ef374ec3d0f1a32da3a89d10121ffe63f28f9cc5"
+}

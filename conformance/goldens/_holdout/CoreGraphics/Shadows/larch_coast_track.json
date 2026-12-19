@@ -1,0 +1,28 @@
+{
+  "probe": "CoreGraphics/Shadows/larch_coast_track",
+  "records": [
+    {
+      "key": "20,20",
+      "kind": "sample",
+      "value": [0.701961, 0.278431, 0.0, 0.701961]
+    },
+    {
+      "key": "28,28",
+      "kind": "sample",
+      "value": [0.701961, 0.305882, 0.12549, 0.827451]
+    },
+    {
+      "key": "36,36",
+      "kind": "sample",
+      "value": [0.0, 0.086275, 0.419608, 0.419608]
+    },
+    {
+      "key": "6,58",
+      "kind": "sample",
+      "value": [0.0, 0.0, 0.0, 0.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fe3819f0acd19c144693d8d52e76c9f3133d0c713aaeaadd5f676e94b28dfb3b"
+}

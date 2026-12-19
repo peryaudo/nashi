@@ -1,0 +1,28 @@
+{
+  "probe": "CoreGraphics/Shadows/willow_compass_course",
+  "records": [
+    {
+      "key": "30,18",
+      "kind": "sample",
+      "value": [1.0, 0.701961, 0.0, 1.0]
+    },
+    {
+      "key": "48,22",
+      "kind": "sample",
+      "value": [0.0, 0.0, 0.0, 0.333333]
+    },
+    {
+      "key": "26,36",
+      "kind": "sample",
+      "value": [0.0, 0.0, 0.0, 0.0]
+    },
+    {
+      "key": "6,58",
+      "kind": "sample",
+      "value": [0.0, 0.0, 0.0, 0.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2592d633f99f46ed9de578ca9f9fba8b9e3c634c0f29498d5d58f80a968b1820"
+}

@@ -1,0 +1,23 @@
+{
+  "probe": "CoreGraphics/Shadows/u27_nan_blur",
+  "records": [
+    {
+      "key": "18,18",
+      "kind": "sample",
+      "value": [1.0, 0.4, 0.0, 1.0]
+    },
+    {
+      "key": "42,34",
+      "kind": "sample",
+      "value": [0.0, 0.0, 0.0, 0.0]
+    },
+    {
+      "key": "6,50",
+      "kind": "sample",
+      "value": [0.0, 0.0, 0.0, 0.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8ea2fa6392590b31b1b4960149596a09d8cbb9d0c46b2c9384f1c3a4cec1fe1d"
+}

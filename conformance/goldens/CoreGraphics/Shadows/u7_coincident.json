@@ -1,0 +1,18 @@
+{
+  "probe": "CoreGraphics/Shadows/u7_coincident",
+  "records": [
+    {
+      "key": "28,28",
+      "kind": "sample",
+      "value": [0.501961, 0.227451, 0.14902, 0.65098]
+    },
+    {
+      "key": "6,58",
+      "kind": "sample",
+      "value": [0.0, 0.0, 0.0, 0.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4f2f1c32ef830014defa1b45a9ae9b12229d88f99e9250e9cff09de2f81f81aa"
+}

@@ -1,0 +1,38 @@
+{
+  "probe": "CoreGraphics/Shadows/u19_restored",
+  "records": [
+    {
+      "key": "14,14",
+      "kind": "sample",
+      "value": [1.0, 0.4, 0.0, 1.0]
+    },
+    {
+      "key": "34,23",
+      "kind": "sample",
+      "value": [1.0, 0.4, 0.0, 1.0]
+    },
+    {
+      "key": "46,24",
+      "kind": "sample",
+      "value": [0.0, 0.121569, 0.6, 0.6]
+    },
+    {
+      "key": "6,58",
+      "kind": "sample",
+      "value": [0.0, 0.0, 0.0, 0.0]
+    },
+    {
+      "key": "14,50",
+      "kind": "sample",
+      "value": [1.0, 0.4, 0.0, 1.0]
+    },
+    {
+      "key": "26,50",
+      "kind": "sample",
+      "value": [0.0, 0.121569, 0.6, 0.6]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "005f82d95152c0df83f64a32297ef00db8cd185520ce42c85da7f098eeac6d68"
+}

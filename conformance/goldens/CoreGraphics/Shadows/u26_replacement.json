@@ -1,0 +1,28 @@
+{
+  "probe": "CoreGraphics/Shadows/u26_replacement",
+  "records": [
+    {
+      "key": "18,18",
+      "kind": "sample",
+      "value": [1.0, 0.4, 0.0, 1.0]
+    },
+    {
+      "key": "42,34",
+      "kind": "sample",
+      "value": [0.0, 0.0, 0.0, 0.0]
+    },
+    {
+      "key": "6,50",
+      "kind": "sample",
+      "value": [0.0, 0.121569, 0.6, 0.6]
+    },
+    {
+      "key": "10,48",
+      "kind": "sample",
+      "value": [0.0, 0.121569, 0.6, 0.6]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "76d562e0e71a11902b42dde451b1fc84c1137b3158ecaaa327d99095058c6fb9"
+}

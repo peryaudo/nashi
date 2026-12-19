@@ -1,0 +1,23 @@
+{
+  "probe": "CoreGraphics/Shadows/u15_crossing",
+  "records": [
+    {
+      "key": "40,40",
+      "kind": "sample",
+      "value": [0.0, 0.058824, 0.301961, 0.301961]
+    },
+    {
+      "key": "34,40",
+      "kind": "sample",
+      "value": [0.0, 0.058824, 0.301961, 0.301961]
+    },
+    {
+      "key": "6,58",
+      "kind": "sample",
+      "value": [0.0, 0.0, 0.0, 0.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f33d154e2c2432215636804d08a2344bb941c0b5b42f1d6ea58d3bc407075fcb"
+}

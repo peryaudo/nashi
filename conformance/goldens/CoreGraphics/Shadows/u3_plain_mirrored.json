@@ -1,0 +1,28 @@
+{
+  "probe": "CoreGraphics/Shadows/u3_plain_mirrored",
+  "records": [
+    {
+      "key": "14,34",
+      "kind": "sample",
+      "value": [1.0, 0.4, 0.0, 1.0]
+    },
+    {
+      "key": "34,50",
+      "kind": "sample",
+      "value": [0.0, 0.0, 0.0, 0.333333]
+    },
+    {
+      "key": "34,18",
+      "kind": "sample",
+      "value": [0.0, 0.0, 0.0, 0.0]
+    },
+    {
+      "key": "6,58",
+      "kind": "sample",
+      "value": [0.0, 0.0, 0.0, 0.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5173a9b3f69355135027796ae6430da75953bc4f9127cc39a1302710794200e8"
+}

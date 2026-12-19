@@ -1,0 +1,28 @@
+{
+  "probe": "CoreGraphics/Shadows/u15_rect",
+  "records": [
+    {
+      "key": "16,10",
+      "kind": "sample",
+      "value": [1.0, 0.4, 0.0, 1.0]
+    },
+    {
+      "key": "40,30",
+      "kind": "sample",
+      "value": [0.0, 0.121569, 0.6, 0.6]
+    },
+    {
+      "key": "46,42",
+      "kind": "sample",
+      "value": [0.0, 0.0, 0.0, 0.0]
+    },
+    {
+      "key": "6,58",
+      "kind": "sample",
+      "value": [0.0, 0.0, 0.0, 0.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "52c9ed8efe44c4929233580ff61ecd9b27a675414ce57f480dd88e32654a8559"
+}
