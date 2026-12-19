@@ -1,0 +1,18 @@
+{
+  "probe": "UIKit/UIImageView/animation_change_repeat",
+  "records": [
+    {
+      "key": "before",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "after",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "78483a18f944fe9953bd1b95c97d6dde97fc368c5ae206ed038a8eccba8e114a"
+}

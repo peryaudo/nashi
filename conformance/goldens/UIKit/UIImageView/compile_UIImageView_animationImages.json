@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIImageView/compile_UIImageView_animationImages",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "258ed514460c813ca11fc6f2eb6008e8789b435f38e1030ceff29b0ef48966c9"
+}

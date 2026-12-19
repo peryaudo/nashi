@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIImageView/compile_UIImageView_init_image",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4b032b9b6ce78a2d480d7c1e2e6b50fd0018602d43e3bcd0e23142555c3b7360"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIImageView/compile_UIImageView_animationRepeatCount",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1d0c72f598b9dc4d8bc44f7374e723cbb2177c026aff476056712f9023beecee"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIImageView/compile_UIImageView_preferredSymbolConfiguration",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4eca73f1f196ec92bbaa5e5688a78bee5be8fd4abc5e59043d9226c98e94e28e"
+}

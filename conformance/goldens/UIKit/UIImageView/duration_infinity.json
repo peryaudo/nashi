@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIImageView/duration_infinity",
+  "records": [
+    {
+      "key": "duration",
+      "kind": "value",
+      "value": "+Infinity"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4d3dc4d8b37f432d2279c908ab40f5b6e7ddcd9794c2e92a210ac8aa6a40ec08"
+}

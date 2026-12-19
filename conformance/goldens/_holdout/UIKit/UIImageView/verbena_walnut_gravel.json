@@ -1,0 +1,28 @@
+{
+  "probe": "UIKit/UIImageView/verbena_walnut_gravel",
+  "records": [
+    {
+      "key": "state_0",
+      "kind": "value",
+      "value": [false, true, true, false]
+    },
+    {
+      "key": "state_1",
+      "kind": "value",
+      "value": [false, true, true, false]
+    },
+    {
+      "key": "state_2",
+      "kind": "value",
+      "value": [false, true, true, false]
+    },
+    {
+      "key": "state_3",
+      "kind": "value",
+      "value": [false, false, false, false]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "df0af1637e73f7fb21b570da4d993c63b5d2542f43dadc4c4324c754400ce417"
+}

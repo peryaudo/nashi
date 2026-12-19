@@ -1,0 +1,23 @@
+{
+  "probe": "UIKit/UIImageView/repeat_values",
+  "records": [
+    {
+      "key": "repeat_3",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "repeat_0",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "repeat_-1",
+      "kind": "value",
+      "value": -1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0a870c169a1ec1fe1e9e3c4c3325bece6103297d1c860131c1b6ad73b6ded753"
+}

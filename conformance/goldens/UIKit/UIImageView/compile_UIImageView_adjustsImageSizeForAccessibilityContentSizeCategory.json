@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIImageView/compile_UIImageView_adjustsImageSizeForAccessibilityContentSizeCategory",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f655244ac15b0ddd14fdbf347377de2d553652d734e684043c5b31d75f28855f"
+}

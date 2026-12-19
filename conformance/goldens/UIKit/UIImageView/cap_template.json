@@ -1,0 +1,41 @@
+{
+  "probe": "UIKit/UIImageView/cap_template",
+  "records": [
+    {
+      "key": "pixels",
+      "kind": "sample",
+      "value": [
+        [1.0, 0.0, 1.0, 1.0],
+        [1.0, 0.0, 1.0, 1.0],
+        [1.0, 0.0, 1.0, 1.0],
+        [1.0, 0.0, 1.0, 1.0],
+        [1.0, 0.0, 1.0, 1.0],
+        [1.0, 0.0, 1.0, 1.0],
+        [1.0, 0.0, 1.0, 1.0],
+        [1.0, 0.0, 1.0, 1.0],
+        [0.0, 0.0, 0.0, 0.0]
+      ]
+    },
+    {
+      "key": "layer",
+      "kind": "value",
+      "value": {
+        "center": [0.25, 0.25, 0.5, 0.5],
+        "gravity": "resize",
+        "kind": "CGImage",
+        "masks": false,
+        "opaque": false,
+        "pixels": [32, 32],
+        "rect": [0.0, 0.0, 1.0, 1.0],
+        "redraw": false,
+        "same": true,
+        "scale": 1.0,
+        "sublayers": 0,
+        "subviews": 0
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e4076dcf077263cb0fdbd69c7c0f7602034144cad169dd1fed0e842f656d637f"
+}

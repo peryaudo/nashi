@@ -1,0 +1,23 @@
+{
+  "probe": "UIKit/UIImageView/values_highlightedAnimationImages",
+  "records": [
+    {
+      "key": "identity",
+      "kind": "value",
+      "value": [true, true, true]
+    },
+    {
+      "key": "empty",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "nil",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a42835272202607c1316dfbeb5f9a0f779e0b08d8090408d8d15dddb2e3b5855"
+}

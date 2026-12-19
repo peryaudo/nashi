@@ -1,0 +1,38 @@
+{
+  "probe": "UIKit/UIImageView/resize_to_fit",
+  "records": [
+    {
+      "key": "before_0",
+      "kind": "value",
+      "value": [12.0, 18.0, 60.0, 70.0]
+    },
+    {
+      "key": "after_0",
+      "kind": "value",
+      "value": [12.0, 18.0, 32.0, 16.0]
+    },
+    {
+      "key": "before_1",
+      "kind": "value",
+      "value": [12.0, 18.0, 60.0, 70.0]
+    },
+    {
+      "key": "after_1",
+      "kind": "value",
+      "value": [12.0, 18.0, 24.0, 40.0]
+    },
+    {
+      "key": "before_2",
+      "kind": "value",
+      "value": [12.0, 18.0, 60.0, 70.0]
+    },
+    {
+      "key": "after_2",
+      "kind": "value",
+      "value": [12.0, 18.0, 0.0, 0.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cfdaa8de8ceab858b799993b6b0543469085de0902f579c0d2b1f26813882f30"
+}

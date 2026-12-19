@@ -1,0 +1,18 @@
+{
+  "probe": "UIKit/UIImageView/constraints_resize",
+  "records": [
+    {
+      "key": "initial",
+      "kind": "value",
+      "value": [0.0, 0.0, 32.0, 16.0]
+    },
+    {
+      "key": "changed",
+      "kind": "value",
+      "value": [0.0, 0.0, 32.0, 16.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0f7f39d1cd27bf05f159297c87d2f714e4cbe908d1c707a22942dae6ada6ac9f"
+}

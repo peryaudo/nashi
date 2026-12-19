@@ -1,0 +1,18 @@
+{
+  "probe": "UIKit/UIImageView/animation_change_duration",
+  "records": [
+    {
+      "key": "before",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "after",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9a17232c129df28de0520e4632a6d6aed80d10302e76cd4ec56affd08afe04de"
+}

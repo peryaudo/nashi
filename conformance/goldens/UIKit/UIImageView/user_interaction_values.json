@@ -1,0 +1,28 @@
+{
+  "probe": "UIKit/UIImageView/user_interaction_values",
+  "records": [
+    {
+      "key": "initial",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "highlighted",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "clearedImage",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "disabled",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ef123f86ab755a5781d2564934208a72a776de45d6c3c9411b1a2eadd39023bb"
+}

@@ -1,0 +1,36 @@
+{
+  "probe": "UIKit/UIImageView/orientation_upMirrored",
+  "records": [
+    {
+      "key": "layer",
+      "kind": "value",
+      "value": {
+        "center": [0.0, 0.0, 1.0, 1.0],
+        "gravity": "resize",
+        "kind": "CGImage",
+        "masks": false,
+        "opaque": false,
+        "pixels": [32, 16],
+        "rect": [0.0, 0.0, 1.0, 1.0],
+        "redraw": false,
+        "same": true,
+        "scale": 1.0,
+        "sublayers": 0,
+        "subviews": 0
+      }
+    },
+    {
+      "key": "pixels",
+      "kind": "sample",
+      "value": [
+        [1.0, 1.0, 0.0, 1.0],
+        [1.0, 0.0, 0.0, 1.0],
+        [1.0, 0.4, 0.0, 1.0],
+        [0.0, 1.0, 1.0, 1.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5b931da900629eb69aaf83d6e8851167304efa0f7c5d4211ea189df16ac3ab72"
+}

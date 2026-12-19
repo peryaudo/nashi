@@ -1,0 +1,28 @@
+{
+  "probe": "UIKit/UIImageView/animation_sizes",
+  "records": [
+    {
+      "key": "idle_0",
+      "kind": "value",
+      "value": [32.0, 16.0, 32.0, 16.0, 0.0, 0.0]
+    },
+    {
+      "key": "running_0",
+      "kind": "value",
+      "value": [32.0, 16.0, 32.0, 16.0, 0.0, 0.0]
+    },
+    {
+      "key": "idle_1",
+      "kind": "value",
+      "value": [32.0, 16.0, 32.0, 16.0, 24.0, 40.0]
+    },
+    {
+      "key": "running_1",
+      "kind": "value",
+      "value": [32.0, 16.0, 32.0, 16.0, 24.0, 40.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c5ee26b0543dd3617810fead9c9cbf1d0e0d5ba08ed70f66e923af8b6272e18a"
+}

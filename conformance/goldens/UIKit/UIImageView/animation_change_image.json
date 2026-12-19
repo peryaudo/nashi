@@ -1,0 +1,18 @@
+{
+  "probe": "UIKit/UIImageView/animation_change_image",
+  "records": [
+    {
+      "key": "before",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "after",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e5340e9e9b5ba9a8f28859a607bfd753bb45c1b416b39aeb6db85c24e0388be0"
+}

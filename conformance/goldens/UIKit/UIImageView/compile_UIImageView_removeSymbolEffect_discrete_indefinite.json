@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIImageView/compile_UIImageView_removeSymbolEffect_discrete_indefinite",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "45951af70ea116c5d90b9aca9b94f5ded4d448984c922ef8a81af7515f7b6dad"
+}

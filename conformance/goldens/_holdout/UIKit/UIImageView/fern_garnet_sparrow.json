@@ -1,0 +1,68 @@
+{
+  "probe": "UIKit/UIImageView/fern_garnet_sparrow",
+  "records": [
+    {
+      "key": "size_0_false",
+      "kind": "value",
+      "value": [32.0, 16.0, 32.0, 16.0, 32.0, 16.0]
+    },
+    {
+      "key": "fitted_0_false",
+      "kind": "value",
+      "value": [32.0, 16.0, 32.0, 16.0, 32.0, 16.0]
+    },
+    {
+      "key": "size_0_true",
+      "kind": "value",
+      "value": [32.0, 16.0, 32.0, 16.0, 32.0, 16.0]
+    },
+    {
+      "key": "fitted_0_true",
+      "kind": "value",
+      "value": [32.0, 16.0, 32.0, 16.0, 32.0, 16.0]
+    },
+    {
+      "key": "size_1_false",
+      "kind": "value",
+      "value": [12.0, 20.0, 12.0, 20.0, 12.0, 20.0]
+    },
+    {
+      "key": "fitted_1_false",
+      "kind": "value",
+      "value": [12.0, 20.0, 12.0, 20.0, 12.0, 20.0]
+    },
+    {
+      "key": "size_1_true",
+      "kind": "value",
+      "value": [12.0, 20.0, 12.0, 20.0, 12.0, 20.0]
+    },
+    {
+      "key": "fitted_1_true",
+      "kind": "value",
+      "value": [12.0, 20.0, 12.0, 20.0, 12.0, 20.0]
+    },
+    {
+      "key": "size_2_false",
+      "kind": "value",
+      "value": [32.0, 16.0, 32.0, 16.0, 32.0, 16.0]
+    },
+    {
+      "key": "fitted_2_false",
+      "kind": "value",
+      "value": [32.0, 16.0, 32.0, 16.0, 32.0, 16.0]
+    },
+    {
+      "key": "size_2_true",
+      "kind": "value",
+      "value": [32.0, 16.0, 32.0, 16.0, 32.0, 16.0]
+    },
+    {
+      "key": "fitted_2_true",
+      "kind": "value",
+      "value": [32.0, 16.0, 32.0, 16.0, 32.0, 16.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "727cf84f0fc43af430e37b7e18f008ad0896e46d0ef6ffbf870a12e35c3b257f"
+}

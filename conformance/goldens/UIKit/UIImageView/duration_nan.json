@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIImageView/duration_nan",
+  "records": [
+    {
+      "key": "duration",
+      "kind": "value",
+      "value": "NaN"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "af1f3c0c1818d45edec1b94d53ff45709465023f6117f1443b3116aaae335199"
+}

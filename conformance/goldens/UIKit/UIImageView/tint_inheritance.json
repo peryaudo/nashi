@@ -1,0 +1,28 @@
+{
+  "probe": "UIKit/UIImageView/tint_inheritance",
+  "records": [
+    {
+      "key": "fresh",
+      "kind": "value",
+      "value": [0.0, 0.533333, 1.0, 1.0]
+    },
+    {
+      "key": "inherited",
+      "kind": "value",
+      "value": [0.0, 1.0, 0.0, 1.0]
+    },
+    {
+      "key": "own",
+      "kind": "value",
+      "value": [1.0, 0.0, 0.0, 1.0]
+    },
+    {
+      "key": "reset",
+      "kind": "value",
+      "value": [0.0, 1.0, 0.0, 1.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "020516cb7865ea559ee962e7b02818da94d4d1eaf55dce69f324101508ccaaf2"
+}

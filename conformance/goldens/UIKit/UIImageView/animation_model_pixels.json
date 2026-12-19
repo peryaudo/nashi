@@ -1,0 +1,107 @@
+{
+  "probe": "UIKit/UIImageView/animation_model_pixels",
+  "records": [
+    {
+      "key": "before",
+      "kind": "value",
+      "value": {
+        "center": [0.0, 0.0, 1.0, 1.0],
+        "gravity": "resize",
+        "kind": "CGImage",
+        "masks": false,
+        "opaque": false,
+        "pixels": [32, 16],
+        "rect": [0.0, 0.0, 1.0, 1.0],
+        "redraw": false,
+        "same": true,
+        "scale": 1.0,
+        "sublayers": 0,
+        "subviews": 0
+      }
+    },
+    {
+      "key": "beforePixels",
+      "kind": "sample",
+      "value": [
+        [1.0, 0.0, 0.0, 1.0],
+        [0.0, 1.0, 0.0, 1.0],
+        [0.0, 0.0, 1.0, 1.0],
+        [1.0, 1.0, 0.0, 1.0],
+        [0.0, 1.0, 1.0, 1.0],
+        [1.0, 0.0, 1.0, 1.0],
+        [0.4, 0.4, 0.4, 1.0],
+        [1.0, 0.4, 0.0, 1.0],
+        [0.0, 0.0, 0.0, 0.0]
+      ]
+    },
+    {
+      "key": "running",
+      "kind": "value",
+      "value": {
+        "center": [0.0, 0.0, 1.0, 1.0],
+        "gravity": "resize",
+        "kind": "CGImage",
+        "masks": false,
+        "opaque": false,
+        "pixels": [32, 16],
+        "rect": [0.0, 0.0, 1.0, 1.0],
+        "redraw": false,
+        "same": false,
+        "scale": 1.0,
+        "sublayers": 0,
+        "subviews": 0
+      }
+    },
+    {
+      "key": "runningPixels",
+      "kind": "sample",
+      "value": [
+        [1.0, 0.0, 0.0, 1.0],
+        [0.0, 1.0, 0.0, 1.0],
+        [0.0, 0.0, 1.0, 1.0],
+        [1.0, 1.0, 0.0, 1.0],
+        [0.0, 1.0, 1.0, 1.0],
+        [1.0, 0.0, 1.0, 1.0],
+        [0.4, 0.4, 0.4, 1.0],
+        [1.0, 0.4, 0.0, 1.0],
+        [0.0, 0.0, 0.0, 0.0]
+      ]
+    },
+    {
+      "key": "stopped",
+      "kind": "value",
+      "value": {
+        "center": [0.0, 0.0, 1.0, 1.0],
+        "gravity": "resize",
+        "kind": "CGImage",
+        "masks": false,
+        "opaque": false,
+        "pixels": [32, 16],
+        "rect": [0.0, 0.0, 1.0, 1.0],
+        "redraw": false,
+        "same": true,
+        "scale": 1.0,
+        "sublayers": 0,
+        "subviews": 0
+      }
+    },
+    {
+      "key": "stoppedPixels",
+      "kind": "sample",
+      "value": [
+        [1.0, 0.0, 0.0, 1.0],
+        [0.0, 1.0, 0.0, 1.0],
+        [0.0, 0.0, 1.0, 1.0],
+        [1.0, 1.0, 0.0, 1.0],
+        [0.0, 1.0, 1.0, 1.0],
+        [1.0, 0.0, 1.0, 1.0],
+        [0.4, 0.4, 0.4, 1.0],
+        [1.0, 0.4, 0.0, 1.0],
+        [0.0, 0.0, 0.0, 0.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b09c78ab1953335e9c6a8b479aceed490b033072ecd7c3de9335adb24800c69a"
+}

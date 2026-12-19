@@ -1,0 +1,28 @@
+{
+  "probe": "UIKit/UIImageView/highlighted_animation",
+  "records": [
+    {
+      "key": "running_false",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "stopped_false",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "running_true",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "stopped_true",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "53459a2b397584272fe064cfbce8ccea6a861adbf723f35b825e0eb0582e9580"
+}

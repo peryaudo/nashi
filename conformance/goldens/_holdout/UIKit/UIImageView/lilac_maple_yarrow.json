@@ -1,0 +1,36 @@
+{
+  "probe": "UIKit/UIImageView/lilac_maple_yarrow",
+  "records": [
+    {
+      "key": "layer",
+      "kind": "value",
+      "value": {
+        "center": [0.0, 0.0, 1.0, 1.0],
+        "gravity": "resize",
+        "kind": "CGImage",
+        "masks": false,
+        "opaque": false,
+        "pixels": [64, 32],
+        "rect": [0.0, 0.0, 1.0, 1.0],
+        "redraw": false,
+        "same": true,
+        "scale": 2.0,
+        "sublayers": 0,
+        "subviews": 0
+      }
+    },
+    {
+      "key": "pixels",
+      "kind": "sample",
+      "value": [
+        [1.0, 0.0, 0.0, 1.0],
+        [0.0, 1.0, 1.0, 1.0],
+        [1.0, 1.0, 0.0, 1.0],
+        [1.0, 0.4, 0.0, 1.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "aad00b2f4c9f31aa77aab981f9f4712e1538b35acecdc8114230affe98554404"
+}

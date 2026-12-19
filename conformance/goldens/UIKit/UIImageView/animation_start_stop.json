@@ -1,0 +1,28 @@
+{
+  "probe": "UIKit/UIImageView/animation_start_stop",
+  "records": [
+    {
+      "key": "state_0",
+      "kind": "value",
+      "value": [false, true, true, false]
+    },
+    {
+      "key": "state_1",
+      "kind": "value",
+      "value": [false, true, true, false]
+    },
+    {
+      "key": "state_2",
+      "kind": "value",
+      "value": [false, true, true, false]
+    },
+    {
+      "key": "state_3",
+      "kind": "value",
+      "value": [false, false, false, false]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a8445c2244b9126ea844dcd73e35eb5a2ed379a2f36673b0e1de20bfd15d604b"
+}

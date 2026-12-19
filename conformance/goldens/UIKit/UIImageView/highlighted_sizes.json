@@ -1,0 +1,68 @@
+{
+  "probe": "UIKit/UIImageView/highlighted_sizes",
+  "records": [
+    {
+      "key": "size_0_false",
+      "kind": "value",
+      "value": [32.0, 16.0, 32.0, 16.0, 32.0, 16.0]
+    },
+    {
+      "key": "fitted_0_false",
+      "kind": "value",
+      "value": [32.0, 16.0, 32.0, 16.0, 32.0, 16.0]
+    },
+    {
+      "key": "size_0_true",
+      "kind": "value",
+      "value": [32.0, 16.0, 32.0, 16.0, 32.0, 16.0]
+    },
+    {
+      "key": "fitted_0_true",
+      "kind": "value",
+      "value": [32.0, 16.0, 32.0, 16.0, 32.0, 16.0]
+    },
+    {
+      "key": "size_1_false",
+      "kind": "value",
+      "value": [24.0, 40.0, 24.0, 40.0, 24.0, 40.0]
+    },
+    {
+      "key": "fitted_1_false",
+      "kind": "value",
+      "value": [24.0, 40.0, 24.0, 40.0, 24.0, 40.0]
+    },
+    {
+      "key": "size_1_true",
+      "kind": "value",
+      "value": [24.0, 40.0, 24.0, 40.0, 24.0, 40.0]
+    },
+    {
+      "key": "fitted_1_true",
+      "kind": "value",
+      "value": [24.0, 40.0, 24.0, 40.0, 24.0, 40.0]
+    },
+    {
+      "key": "size_2_false",
+      "kind": "value",
+      "value": [32.0, 16.0, 32.0, 16.0, 32.0, 16.0]
+    },
+    {
+      "key": "fitted_2_false",
+      "kind": "value",
+      "value": [32.0, 16.0, 32.0, 16.0, 32.0, 16.0]
+    },
+    {
+      "key": "size_2_true",
+      "kind": "value",
+      "value": [32.0, 16.0, 32.0, 16.0, 32.0, 16.0]
+    },
+    {
+      "key": "fitted_2_true",
+      "kind": "value",
+      "value": [32.0, 16.0, 32.0, 16.0, 32.0, 16.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3367bcd63baad4251e2c67daf9f0d6be8e1477ba795e307df0bb379f4d482300"
+}

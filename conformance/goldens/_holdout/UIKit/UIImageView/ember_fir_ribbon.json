@@ -1,0 +1,38 @@
+{
+  "probe": "UIKit/UIImageView/ember_fir_ribbon",
+  "records": [
+    {
+      "key": "before_0",
+      "kind": "value",
+      "value": [24.0, 9.0, 43.0, 31.0]
+    },
+    {
+      "key": "after_0",
+      "kind": "value",
+      "value": [24.0, 9.0, 32.0, 16.0]
+    },
+    {
+      "key": "before_1",
+      "kind": "value",
+      "value": [24.0, 9.0, 43.0, 31.0]
+    },
+    {
+      "key": "after_1",
+      "kind": "value",
+      "value": [24.0, 9.0, 24.0, 40.0]
+    },
+    {
+      "key": "before_2",
+      "kind": "value",
+      "value": [24.0, 9.0, 43.0, 31.0]
+    },
+    {
+      "key": "after_2",
+      "kind": "value",
+      "value": [24.0, 9.0, 0.0, 0.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "899bdadf51d1576a7aa0940368e2729802acc08cbb1a4a55454f51765ba11454"
+}

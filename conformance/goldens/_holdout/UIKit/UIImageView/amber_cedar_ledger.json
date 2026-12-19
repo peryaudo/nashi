@@ -1,0 +1,116 @@
+{
+  "probe": "UIKit/UIImageView/amber_cedar_ledger",
+  "records": [
+    {
+      "key": "case_0",
+      "kind": "value",
+      "value": {
+        "bounds": [0.0, 0.0, 27.0, 43.0],
+        "frame": [3.0, 4.0, 27.0, 43.0],
+        "highlighted": false,
+        "highlightedImage": true,
+        "image": true,
+        "interaction": false
+      }
+    },
+    {
+      "key": "case_1",
+      "kind": "value",
+      "value": {
+        "bounds": [0.0, 0.0, 0.0, 0.0],
+        "frame": [0.0, 0.0, 0.0, 0.0],
+        "highlighted": false,
+        "highlightedImage": true,
+        "image": true,
+        "interaction": false
+      }
+    },
+    {
+      "key": "case_2",
+      "kind": "value",
+      "value": {
+        "bounds": [0.0, 0.0, 32.0, 16.0],
+        "frame": [0.0, 0.0, 32.0, 16.0],
+        "highlighted": false,
+        "highlightedImage": true,
+        "image": true,
+        "interaction": false
+      }
+    },
+    {
+      "key": "case_3",
+      "kind": "value",
+      "value": {
+        "bounds": [0.0, 0.0, 16.0, 8.0],
+        "frame": [0.0, 0.0, 16.0, 8.0],
+        "highlighted": false,
+        "highlightedImage": true,
+        "image": true,
+        "interaction": false
+      }
+    },
+    {
+      "key": "case_4",
+      "kind": "value",
+      "value": {
+        "bounds": [0.0, 0.0, 0.0, 0.0],
+        "frame": [0.0, 0.0, 0.0, 0.0],
+        "highlighted": false,
+        "highlightedImage": true,
+        "image": true,
+        "interaction": false
+      }
+    },
+    {
+      "key": "case_5",
+      "kind": "value",
+      "value": {
+        "bounds": [0.0, 0.0, 32.0, 16.0],
+        "frame": [0.0, 0.0, 32.0, 16.0],
+        "highlighted": false,
+        "highlightedImage": true,
+        "image": true,
+        "interaction": false
+      }
+    },
+    {
+      "key": "case_6",
+      "kind": "value",
+      "value": {
+        "bounds": [0.0, 0.0, 24.0, 40.0],
+        "frame": [0.0, 0.0, 24.0, 40.0],
+        "highlighted": false,
+        "highlightedImage": true,
+        "image": true,
+        "interaction": false
+      }
+    },
+    {
+      "key": "case_7",
+      "kind": "value",
+      "value": {
+        "bounds": [0.0, 0.0, 24.0, 40.0],
+        "frame": [0.0, 0.0, 24.0, 40.0],
+        "highlighted": false,
+        "highlightedImage": true,
+        "image": true,
+        "interaction": false
+      }
+    },
+    {
+      "key": "case_8",
+      "kind": "value",
+      "value": {
+        "bounds": [0.0, 0.0, 32.0, 16.0],
+        "frame": [0.0, 0.0, 32.0, 16.0],
+        "highlighted": false,
+        "highlightedImage": true,
+        "image": true,
+        "interaction": false
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4c23d4e9a82dac08e015886d57a73e562a467694a8ede6204bff1c20c8991ee0"
+}

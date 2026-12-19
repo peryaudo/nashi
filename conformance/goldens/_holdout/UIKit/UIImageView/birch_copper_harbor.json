@@ -1,0 +1,23 @@
+{
+  "probe": "UIKit/UIImageView/birch_copper_harbor",
+  "records": [
+    {
+      "key": "assigned",
+      "kind": "value",
+      "value": [true, true]
+    },
+    {
+      "key": "replaced",
+      "kind": "value",
+      "value": [true, true]
+    },
+    {
+      "key": "cleared",
+      "kind": "value",
+      "value": [true, true]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "440fd7d2203f550104ca4e51de6fbcf937475a22bd4977dccab489ad94fe805d"
+}

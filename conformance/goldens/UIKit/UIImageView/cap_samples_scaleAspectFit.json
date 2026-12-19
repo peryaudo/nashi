@@ -1,0 +1,74 @@
+{
+  "probe": "UIKit/UIImageView/cap_samples_scaleAspectFit",
+  "records": [
+    {
+      "key": "layer_1",
+      "kind": "value",
+      "value": {
+        "center": [0.265625, 0.265625, 0.46875, 0.46875],
+        "gravity": "resizeAspect",
+        "kind": "CGImage",
+        "masks": false,
+        "opaque": false,
+        "pixels": [32, 32],
+        "rect": [0.0, 0.0, 1.0, 1.0],
+        "redraw": false,
+        "same": true,
+        "scale": 1.0,
+        "sublayers": 0,
+        "subviews": 0
+      }
+    },
+    {
+      "key": "pixels_1",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.0, 0.0, 0.0],
+        [0.121569, 0.866667, 0.184314, 1.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.25098, 0.760784, 0.266667, 1.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.380392, 0.654902, 0.34902, 1.0],
+        [0.0, 0.0, 0.0, 0.0]
+      ]
+    },
+    {
+      "key": "layer_0",
+      "kind": "value",
+      "value": {
+        "center": [0.25, 0.25, 0.5, 0.5],
+        "gravity": "resizeAspect",
+        "kind": "CGImage",
+        "masks": false,
+        "opaque": false,
+        "pixels": [32, 32],
+        "rect": [0.0, 0.0, 1.0, 1.0],
+        "redraw": false,
+        "same": true,
+        "scale": 1.0,
+        "sublayers": 0,
+        "subviews": 0
+      }
+    },
+    {
+      "key": "pixels_0",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.0, 0.0, 0.0],
+        [0.121569, 0.866667, 0.184314, 1.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.25098, 0.760784, 0.266667, 1.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.380392, 0.654902, 0.34902, 1.0],
+        [0.0, 0.0, 0.0, 0.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a251dd4fcc86c37a3b3dc78bb037178fdcb1696904cc7e2e58e9820049d8824e"
+}

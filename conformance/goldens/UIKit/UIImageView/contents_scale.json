@@ -1,0 +1,116 @@
+{
+  "probe": "UIKit/UIImageView/contents_scale",
+  "records": [
+    {
+      "key": "A_before",
+      "kind": "value",
+      "value": {
+        "center": [0.0, 0.0, 1.0, 1.0],
+        "gravity": "resize",
+        "kind": "nil",
+        "masks": false,
+        "opaque": false,
+        "pixels": [],
+        "rect": [0.0, 0.0, 1.0, 1.0],
+        "redraw": false,
+        "same": false,
+        "scale": 1.0,
+        "sublayers": 0,
+        "subviews": 0
+      }
+    },
+    {
+      "key": "A_after",
+      "kind": "value",
+      "value": {
+        "center": [0.0, 0.0, 1.0, 1.0],
+        "gravity": "resize",
+        "kind": "nil",
+        "masks": false,
+        "opaque": false,
+        "pixels": [],
+        "rect": [0.0, 0.0, 1.0, 1.0],
+        "redraw": false,
+        "same": false,
+        "scale": 2.0,
+        "sublayers": 0,
+        "subviews": 0
+      }
+    },
+    {
+      "key": "A_reset",
+      "kind": "value",
+      "value": {
+        "center": [0.0, 0.0, 1.0, 1.0],
+        "gravity": "resize",
+        "kind": "nil",
+        "masks": false,
+        "opaque": false,
+        "pixels": [],
+        "rect": [0.0, 0.0, 1.0, 1.0],
+        "redraw": false,
+        "same": false,
+        "scale": 2.0,
+        "sublayers": 0,
+        "subviews": 0
+      }
+    },
+    {
+      "key": "B_before",
+      "kind": "value",
+      "value": {
+        "center": [0.0, 0.0, 1.0, 1.0],
+        "gravity": "resize",
+        "kind": "nil",
+        "masks": false,
+        "opaque": false,
+        "pixels": [],
+        "rect": [0.0, 0.0, 1.0, 1.0],
+        "redraw": false,
+        "same": false,
+        "scale": 1.0,
+        "sublayers": 0,
+        "subviews": 0
+      }
+    },
+    {
+      "key": "B_after",
+      "kind": "value",
+      "value": {
+        "center": [0.0, 0.0, 1.0, 1.0],
+        "gravity": "resize",
+        "kind": "nil",
+        "masks": false,
+        "opaque": false,
+        "pixels": [],
+        "rect": [0.0, 0.0, 1.0, 1.0],
+        "redraw": false,
+        "same": false,
+        "scale": 2.0,
+        "sublayers": 0,
+        "subviews": 0
+      }
+    },
+    {
+      "key": "B_reset",
+      "kind": "value",
+      "value": {
+        "center": [0.0, 0.0, 1.0, 1.0],
+        "gravity": "resize",
+        "kind": "nil",
+        "masks": false,
+        "opaque": false,
+        "pixels": [],
+        "rect": [0.0, 0.0, 1.0, 1.0],
+        "redraw": false,
+        "same": false,
+        "scale": 2.0,
+        "sublayers": 0,
+        "subviews": 0
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "dd01a706d5ee1d6b201c21dfdc2ee54500c1b9e271e08ac404f540e24595d970"
+}

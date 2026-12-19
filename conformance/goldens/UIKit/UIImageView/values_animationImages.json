@@ -1,0 +1,23 @@
+{
+  "probe": "UIKit/UIImageView/values_animationImages",
+  "records": [
+    {
+      "key": "identity",
+      "kind": "value",
+      "value": [true, true, true]
+    },
+    {
+      "key": "empty",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "nil",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b900560312a51dd05d83d8152a94c0170aee60cfe37ebbf5c0021e132fbada2f"
+}

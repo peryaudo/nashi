@@ -1,0 +1,23 @@
+{
+  "probe": "UIKit/UIImageView/manual_gravity",
+  "records": [
+    {
+      "key": "mode",
+      "kind": "value",
+      "value": 12
+    },
+    {
+      "key": "gravity",
+      "kind": "value",
+      "value": "topRight"
+    },
+    {
+      "key": "afterImage",
+      "kind": "value",
+      "value": "topRight"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "00ae43d48b147785bcc48ab5c7a88ff273959e87195e986035478d17c8373b81"
+}

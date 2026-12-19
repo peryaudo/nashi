@@ -1,0 +1,78 @@
+{
+  "probe": "UIKit/UIImageView/mode_sizes",
+  "records": [
+    {
+      "key": "size_0",
+      "kind": "value",
+      "value": [32.0, 16.0, 32.0, 16.0, 32.0, 16.0]
+    },
+    {
+      "key": "size_1",
+      "kind": "value",
+      "value": [32.0, 16.0, 32.0, 16.0, 32.0, 16.0]
+    },
+    {
+      "key": "size_2",
+      "kind": "value",
+      "value": [32.0, 16.0, 32.0, 16.0, 32.0, 16.0]
+    },
+    {
+      "key": "size_3",
+      "kind": "value",
+      "value": [32.0, 16.0, 32.0, 16.0, 32.0, 16.0]
+    },
+    {
+      "key": "size_4",
+      "kind": "value",
+      "value": [32.0, 16.0, 32.0, 16.0, 32.0, 16.0]
+    },
+    {
+      "key": "size_5",
+      "kind": "value",
+      "value": [32.0, 16.0, 32.0, 16.0, 32.0, 16.0]
+    },
+    {
+      "key": "size_6",
+      "kind": "value",
+      "value": [32.0, 16.0, 32.0, 16.0, 32.0, 16.0]
+    },
+    {
+      "key": "size_7",
+      "kind": "value",
+      "value": [32.0, 16.0, 32.0, 16.0, 32.0, 16.0]
+    },
+    {
+      "key": "size_8",
+      "kind": "value",
+      "value": [32.0, 16.0, 32.0, 16.0, 32.0, 16.0]
+    },
+    {
+      "key": "size_9",
+      "kind": "value",
+      "value": [32.0, 16.0, 32.0, 16.0, 32.0, 16.0]
+    },
+    {
+      "key": "size_10",
+      "kind": "value",
+      "value": [32.0, 16.0, 32.0, 16.0, 32.0, 16.0]
+    },
+    {
+      "key": "size_11",
+      "kind": "value",
+      "value": [32.0, 16.0, 32.0, 16.0, 32.0, 16.0]
+    },
+    {
+      "key": "size_12",
+      "kind": "value",
+      "value": [32.0, 16.0, 32.0, 16.0, 32.0, 16.0]
+    },
+    {
+      "key": "configured",
+      "kind": "value",
+      "value": [32.0, 16.0, 32.0, 16.0, 32.0, 16.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2efea06d3b728201268ed9bea18de0f5e52f0380b335fe8803d557fc04d77da0"
+}

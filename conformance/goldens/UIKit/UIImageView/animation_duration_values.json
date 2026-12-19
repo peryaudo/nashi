@@ -1,0 +1,38 @@
+{
+  "probe": "UIKit/UIImageView/animation_duration_values",
+  "records": [
+    {
+      "key": "before_2.5",
+      "kind": "value",
+      "value": 2.5
+    },
+    {
+      "key": "after_2.5",
+      "kind": "value",
+      "value": 2.5
+    },
+    {
+      "key": "before_0.0",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "after_0.0",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "before_-1.0",
+      "kind": "value",
+      "value": -1.0
+    },
+    {
+      "key": "after_-1.0",
+      "kind": "value",
+      "value": -1.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ff06a42d2c41a0bc4a34f8e53905fb4aed690a73f1aea2afb42e3e1255851e0a"
+}

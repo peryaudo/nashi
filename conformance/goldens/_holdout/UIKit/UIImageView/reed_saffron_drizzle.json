@@ -1,0 +1,23 @@
+{
+  "probe": "UIKit/UIImageView/reed_saffron_drizzle",
+  "records": [
+    {
+      "key": "identity",
+      "kind": "value",
+      "value": [true, true, true]
+    },
+    {
+      "key": "empty",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "nil",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6d04cbf1b27407b3dbdf296cc58d3ea27c8b1e92865a0281cde7fd5ca6e37034"
+}

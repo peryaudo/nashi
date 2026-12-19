@@ -1,0 +1,28 @@
+{
+  "probe": "UIKit/UIImageView/opaque_state",
+  "records": [
+    {
+      "key": "initial",
+      "kind": "value",
+      "value": [true, true]
+    },
+    {
+      "key": "state_0",
+      "kind": "value",
+      "value": [false, false]
+    },
+    {
+      "key": "state_1",
+      "kind": "value",
+      "value": [false, false]
+    },
+    {
+      "key": "state_2",
+      "kind": "value",
+      "value": [true, true]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cc25b0eeba62bbdaf28484ae34a16c071c1532f9b08e94dad2abba8ceab20c2c"
+}

@@ -1,0 +1,38 @@
+{
+  "probe": "UIKit/UIImageView/shown_window_animation",
+  "records": [
+    {
+      "key": "initial",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "started",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "turn",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "removed",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "removedTurn",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "stopped",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7d2e77a806f5c28e0111f3197aa6e3d4c642e4dc66259888932b9cfc72e7ccc7"
+}

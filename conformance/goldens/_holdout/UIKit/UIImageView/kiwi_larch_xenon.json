@@ -1,0 +1,23 @@
+{
+  "probe": "UIKit/UIImageView/kiwi_larch_xenon",
+  "records": [
+    {
+      "key": "mode",
+      "kind": "value",
+      "value": 9
+    },
+    {
+      "key": "gravity",
+      "kind": "value",
+      "value": "bottomLeft"
+    },
+    {
+      "key": "afterImage",
+      "kind": "value",
+      "value": "bottomLeft"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6dce99229384125c58bc566376384da5665358ca4308d7bf6d377322dd03c6d2"
+}

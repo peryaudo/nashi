@@ -1,0 +1,18 @@
+{
+  "probe": "UIKit/UIImageView/contents_identity_changes",
+  "records": [
+    {
+      "key": "present",
+      "kind": "value",
+      "value": [true, true, true]
+    },
+    {
+      "key": "same",
+      "kind": "value",
+      "value": [true, true]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4669392058d55cd67ae200b0b65271a4886c8683e3f982ee8c21fdca87b0304e"
+}

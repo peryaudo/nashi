@@ -1,0 +1,81 @@
+{
+  "probe": "UIKit/UIImageView/defaults",
+  "records": [
+    {
+      "key": "mode",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "opaque",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "clipping",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "scale",
+      "kind": "value",
+      "value": 1.0
+    },
+    {
+      "key": "backgroundNil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "clears",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "priorities",
+      "kind": "value",
+      "value": [250.0, 250.0, 750.0, 750.0]
+    },
+    {
+      "key": "animationArraysNil",
+      "kind": "value",
+      "value": [true, true]
+    },
+    {
+      "key": "duration",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "repeat",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "animating",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "layer",
+      "kind": "value",
+      "value": {
+        "center": [0.0, 0.0, 1.0, 1.0],
+        "gravity": "resize",
+        "kind": "nil",
+        "masks": false,
+        "opaque": true,
+        "pixels": [],
+        "rect": [0.0, 0.0, 1.0, 1.0],
+        "redraw": false,
+        "same": false,
+        "scale": 1.0,
+        "sublayers": 0,
+        "subviews": 0
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bca9689056b276c6f8c6d9f6f562ded6bf586269813a4269c9ffb158facfdaa0"
+}

@@ -1,0 +1,38 @@
+{
+  "probe": "UIKit/UIImageView/sage_tamarind_eagle",
+  "records": [
+    {
+      "key": "before_3.75",
+      "kind": "value",
+      "value": 3.75
+    },
+    {
+      "key": "after_3.75",
+      "kind": "value",
+      "value": 3.75
+    },
+    {
+      "key": "before_0.0",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "after_0.0",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "before_-2.0",
+      "kind": "value",
+      "value": -2.0
+    },
+    {
+      "key": "after_-2.0",
+      "kind": "value",
+      "value": -2.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e6888a841afa1df677ca2e0b693399a764ba1c1a1375ef3e419e9d75826930b4"
+}

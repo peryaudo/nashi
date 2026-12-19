@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIImageView/compile_UIImageView_preferredImageDynamicRange",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ea5054bd5bb2e549ae20102d9771f6ff537cee0422a0544f61bfbd9f50d8ebe6"
+}

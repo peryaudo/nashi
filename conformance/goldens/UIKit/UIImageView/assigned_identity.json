@@ -1,0 +1,23 @@
+{
+  "probe": "UIKit/UIImageView/assigned_identity",
+  "records": [
+    {
+      "key": "assigned",
+      "kind": "value",
+      "value": [true, true]
+    },
+    {
+      "key": "replaced",
+      "kind": "value",
+      "value": [true, true]
+    },
+    {
+      "key": "cleared",
+      "kind": "value",
+      "value": [true, true]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c4d6ee39aaa07744e7cd85d305704a9637c2a1509a7e9c8d55b7f881ca70b252"
+}

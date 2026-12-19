@@ -1,0 +1,48 @@
+{
+  "probe": "UIKit/UIImageView/coral_dune_paper",
+  "records": [
+    {
+      "key": "size_0",
+      "kind": "value",
+      "value": [-1.0, -1.0]
+    },
+    {
+      "key": "size_1",
+      "kind": "value",
+      "value": [32.0, 16.0]
+    },
+    {
+      "key": "size_2",
+      "kind": "value",
+      "value": [32.0, 16.0]
+    },
+    {
+      "key": "size_3",
+      "kind": "value",
+      "value": [2.333333, 1.666667]
+    },
+    {
+      "key": "size_4",
+      "kind": "value",
+      "value": [-1.0, -1.0]
+    },
+    {
+      "key": "size_5",
+      "kind": "value",
+      "value": [16.0, 32.0]
+    },
+    {
+      "key": "size_6",
+      "kind": "value",
+      "value": [28.0, 8.0]
+    },
+    {
+      "key": "size_7",
+      "kind": "value",
+      "value": [-1.0, -1.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ab52d587ae0f55b2d36e828d7b2a233a1e207d25a1f4266dcaf67715d3cf429c"
+}

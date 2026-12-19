@@ -1,0 +1,18 @@
+{
+  "probe": "UIKit/UIImageView/draw_override",
+  "records": [
+    {
+      "key": "before",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "after",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4502579245d7040e9d231dcfce5a53e4dee518a8141cb8049f078a9bfe455b7a"
+}

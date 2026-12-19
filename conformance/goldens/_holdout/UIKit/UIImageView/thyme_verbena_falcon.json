@@ -1,0 +1,23 @@
+{
+  "probe": "UIKit/UIImageView/thyme_verbena_falcon",
+  "records": [
+    {
+      "key": "repeat_5",
+      "kind": "value",
+      "value": 5
+    },
+    {
+      "key": "repeat_0",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "repeat_-2",
+      "kind": "value",
+      "value": -2
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d8d73d525a90c4cfb37af9c76c9c85394a96b93ff549681b7f26a2f3ec42df3c"
+}

@@ -1,0 +1,108 @@
+{
+  "probe": "UIKit/UIImageView/animated_image_values",
+  "records": [
+    {
+      "key": "state_1.0_0",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "identity_1.0_0",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "count_1.0_0",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "duration_1.0_0",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "size_1.0_0",
+      "kind": "value",
+      "value": [32.0, 16.0, 32.0, 16.0, 32.0, 16.0]
+    },
+    {
+      "key": "state_1.0_1",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "identity_1.0_1",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "count_1.0_1",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "duration_1.0_1",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "size_1.0_1",
+      "kind": "value",
+      "value": [32.0, 16.0, 32.0, 16.0, 0.0, 0.0]
+    },
+    {
+      "key": "state_0.0_0",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "identity_0.0_0",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "count_0.0_0",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "duration_0.0_0",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "size_0.0_0",
+      "kind": "value",
+      "value": [32.0, 16.0, 32.0, 16.0, 32.0, 16.0]
+    },
+    {
+      "key": "state_0.0_1",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "identity_0.0_1",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "count_0.0_1",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "duration_0.0_1",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "size_0.0_1",
+      "kind": "value",
+      "value": [32.0, 16.0, 32.0, 16.0, 0.0, 0.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "03de9b6a1a69c378b7ab80030a4e6cc7548e3523ad2c84ee2c0e5252284f90da"
+}

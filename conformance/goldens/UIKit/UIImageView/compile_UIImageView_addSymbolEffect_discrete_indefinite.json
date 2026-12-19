@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIImageView/compile_UIImageView_addSymbolEffect_discrete_indefinite",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4df0682355587e2eda2ee1a9c57f53f5ff3818eeb4a7e5c777a4f810aaaba27b"
+}

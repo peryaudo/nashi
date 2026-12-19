@@ -1,0 +1,68 @@
+{
+  "probe": "UIKit/UIImageView/snapshot_child",
+  "records": [
+    {
+      "key": "tree",
+      "kind": "snapshot",
+      "value": {
+        "alpha": 1.0,
+        "backgroundColor": [0.0, 0.0, 0.0, 0.0],
+        "bounds": [0.0, 0.0, 176.0, 112.0],
+        "children": [
+          {
+            "alpha": 1.0,
+            "backgroundColor": null,
+            "bounds": [0.0, 0.0, 96.0, 80.0],
+            "children": [
+              {
+                "alpha": 1.0,
+                "backgroundColor": null,
+                "bounds": [0.0, 0.0, 12.0, 14.0],
+                "children": [],
+                "class": "UIView",
+                "frame": [4.0, 6.0, 12.0, 14.0],
+                "isHidden": false,
+                "layer": {
+                  "bounds": [0.0, 0.0, 12.0, 14.0],
+                  "cornerRadius": 0.0,
+                  "opacity": 1.0,
+                  "position": [10.0, 13.0],
+                  "transform": [1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0]
+                },
+                "rootFrame": [44.0, 22.0, 12.0, 14.0],
+                "tintColor": [0.0, 0.533333, 1.0, 1.0]
+              }
+            ],
+            "class": "UIImageView",
+            "frame": [40.0, 16.0, 96.0, 80.0],
+            "isHidden": false,
+            "layer": {
+              "bounds": [0.0, 0.0, 96.0, 80.0],
+              "cornerRadius": 0.0,
+              "opacity": 1.0,
+              "position": [88.0, 56.0],
+              "transform": [1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0]
+            },
+            "rootFrame": [40.0, 16.0, 96.0, 80.0],
+            "tintColor": [0.0, 0.533333, 1.0, 1.0]
+          }
+        ],
+        "class": "UIView",
+        "frame": [0.0, 0.0, 176.0, 112.0],
+        "isHidden": false,
+        "layer": {
+          "bounds": [0.0, 0.0, 176.0, 112.0],
+          "cornerRadius": 0.0,
+          "opacity": 1.0,
+          "position": [88.0, 56.0],
+          "transform": [1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0]
+        },
+        "rootFrame": [0.0, 0.0, 176.0, 112.0],
+        "tintColor": [0.0, 0.533333, 1.0, 1.0]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "613483eb9f7a6800fd1493356222e4f1250f164e7a1ea4526c779d860fe2451b"
+}
