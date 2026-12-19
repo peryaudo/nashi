@@ -988,7 +988,6 @@ Members and conformances with a documentation page that the area of fixed colors
 - 2026-12-18 `init(named:)`, `init(named:in:compatibleWith:)`, `init(named:inBundle:compatibleWithTraitCollection:)` and `init(resource:)` (asset catalogs); `init(patternImage:)` (`UIImage` and patterns); `init(ciColor:)`, `init(CIColor:)` and `ciColor` (Core Image); `init(_:)` from SwiftUI's `Color`.
 - 2026-12-18 `set()`, `setFill()` and `setStroke()` (the current drawing context), `accessibilityName`, `prominence`, `withProminence(_:)` and `UIColor.Prominence`.
 - 2026-12-18 `init(coder:)` with the conformances `NSCoding` and `NSSecureCoding`, and the conformances `NSItemProviderReading` and `NSItemProviderWriting`.
-- 2026-12-18 `init(CGColor:)`: two pages carry this spelling beside `init(cgColor:)` and say nothing of it. Whether it compiles is U29 of the memo.
 
 Other gaps:
 

@@ -3,7 +3,8 @@
 
 Spec memo for `UIColor` as far as fixed colors need it (PROMPT.md §7.6 step 2). "Documented behavior"
 holds own-words summaries of the cited pages. What the pages leave open is under "Unspecified".
-The oracle has not run for this area: nothing here is an oracle answer about `UIColor`.
+Oracle observations from the first run are recorded under "Probe coverage" and
+"Ended the process".
 
 ## Sources
 
@@ -221,6 +222,19 @@ compile-only references to the adaptable colors and trait-dependent signatures.
 The holdout samples creation precision and extended ranges, nonfinite RGB input,
 HSB conversion, CGColor space preservation and getters, RGB/gray getter conversion,
 alpha replacement and identity, equality/hash relationships, and copying, with
-different inputs from the public probes. The oracle has not yet verified these
-probes. The uppercase initializer spelling, default initialization and subclass
-override require compiler confirmation.
+different inputs from the public probes. The repaired and new probes await a
+fresh oracle run. The initial oracle run confirmed that `UIColor()` compiles and all three
+component getters return false, leaving their output arguments unchanged.
+It also rejected `init(CGColor:)` with a rename diagnostic indicating that the
+spelling was obsoleted in Swift 3. The existing `init(cgColor:)` entry in
+`api-docs/UIKit.json` is the current signature. The repaired compile probe uses it.
+
+## Ended the process
+
+- Oracle request `001797650861441-b34cfb2c`: reading `cgColor` on a `UIColor`
+  created with `UIColor()` (no arguments and no color components supplied)
+  terminates the process with an invalid-argument exception. Accessing `cgColor`
+  requires a color with a defined color space. The repaired default-initializer
+  probe stops after construction and compares object identity. The three
+  default getter probes record conversion failure, and a nearby explicitly
+  initialized zero-white, zero-alpha color probes Quartz access.

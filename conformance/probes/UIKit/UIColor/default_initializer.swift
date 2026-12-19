@@ -6,7 +6,6 @@ import ProbeKit
 
 func probe_UIKit_UIColor_default_initializer(_ r: Recorder) {
     let color = UIColor()
-    let quartz = color.cgColor
-    r.record("space", quartz.colorSpace?.name as String?)
-    r.record("components", quartz.components?.map { Double($0) })
+    let second = UIColor()
+    r.record("identical", color === second)
 }
