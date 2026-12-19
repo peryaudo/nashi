@@ -1,0 +1,72 @@
+{
+  "probe": "CoreGraphics/CGPath/quadratic_nan_control",
+  "records": [
+    {
+      "key": "contains",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "elements",
+      "kind": "value",
+      "value": [
+        {
+          "points": [
+            [1.0, 2.0]
+          ],
+          "type": "moveToPoint"
+        },
+        {
+          "points": [
+            ["NaN", "NaN"],
+            [4.0, 5.0]
+          ],
+          "type": "addQuadCurveToPoint"
+        }
+      ]
+    },
+    {
+      "key": "empty",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "current",
+      "kind": "value",
+      "value": [4.0, 5.0]
+    },
+    {
+      "key": "controlBox",
+      "kind": "value",
+      "value": [1.0, 2.0, 3.0, 3.0]
+    },
+    {
+      "key": "controlBoxNull",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "controlBoxInfinite",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "pathBox",
+      "kind": "value",
+      "value": [1.0, 2.0, 3.0, 3.0]
+    },
+    {
+      "key": "pathBoxNull",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "pathBoxInfinite",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cece38b91c06dae7a93fc9d392f326fe16661161a7e56ad19c4efc49041ce895"
+}

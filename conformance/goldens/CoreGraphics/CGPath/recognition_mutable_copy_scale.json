@@ -1,0 +1,33 @@
+{
+  "probe": "CoreGraphics/CGPath/recognition_mutable_copy_scale",
+  "records": [
+    {
+      "key": "exists",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "recognized",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "output",
+      "kind": "value",
+      "value": [20.0, 60.0, 60.0, 120.0]
+    },
+    {
+      "key": "nilPointer",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "equalPlainRectangle",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b47ca3cd923f3c4954eb9c02a03114cc96fcd2749b503d57e25df8418011b9a2"
+}

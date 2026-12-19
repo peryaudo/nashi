@@ -1,0 +1,33 @@
+{
+  "probe": "CoreGraphics/CGPath/recognition_mutable_copy_identity_transform",
+  "records": [
+    {
+      "key": "exists",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "recognized",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "output",
+      "kind": "value",
+      "value": [10.0, 20.0, 30.0, 40.0]
+    },
+    {
+      "key": "nilPointer",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "equalPlainRectangle",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "edd92f57c8b87fea8043dc3d791d4c3a533b480375655f421c6708923aeb83bb"
+}

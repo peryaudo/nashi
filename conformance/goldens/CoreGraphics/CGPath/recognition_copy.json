@@ -1,0 +1,33 @@
+{
+  "probe": "CoreGraphics/CGPath/recognition_copy",
+  "records": [
+    {
+      "key": "exists",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "recognized",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "output",
+      "kind": "value",
+      "value": [10.0, 20.0, 30.0, 40.0]
+    },
+    {
+      "key": "nilPointer",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "equalPlainRectangle",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "80d96305b25117cada9855a58b10087753e6f3dfd220b362587174b452c8db24"
+}

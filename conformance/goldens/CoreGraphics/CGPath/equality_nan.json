@@ -2,9 +2,49 @@
   "probe": "CoreGraphics/CGPath/equality_nan",
   "records": [
     {
+      "key": "aElements",
+      "kind": "value",
+      "value": [
+        {
+          "points": [
+            [1.0, 2.0]
+          ],
+          "type": 0
+        },
+        {
+          "points": [
+            ["NaN", "NaN"],
+            [3.0, 4.0],
+            [4.0, 5.0]
+          ],
+          "type": 3
+        }
+      ]
+    },
+    {
+      "key": "bElements",
+      "kind": "value",
+      "value": [
+        {
+          "points": [
+            [1.0, 2.0]
+          ],
+          "type": 0
+        },
+        {
+          "points": [
+            ["NaN", "NaN"],
+            [3.0, 4.0],
+            [4.0, 5.0]
+          ],
+          "type": 3
+        }
+      ]
+    },
+    {
       "key": "equal",
       "kind": "value",
-      "value": true
+      "value": false
     },
     {
       "key": "hashAgrees",
@@ -19,5 +59,5 @@
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "99ed8ddd77ebe687bbe41c43b7918d9613903bf7007618f68fa1112fd470fabc"
+  "source_sha256": "ca7a7f070eafe8321ae84204f4685226933d326c57312d160f2c1668d432ff5f"
 }

@@ -1,0 +1,28 @@
+{
+  "probe": "CoreGraphics/CGPath/recognition_initializer_translation",
+  "records": [
+    {
+      "key": "recognized",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "output",
+      "kind": "value",
+      "value": [17.0, 17.0, 30.0, 40.0]
+    },
+    {
+      "key": "nilPointer",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "equalPlainRectangle",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "da501660ba3fcbc5d8c3601332bf696f4d8b1e1cc849babcbbc2fc4ab1cb6bf8"
+}

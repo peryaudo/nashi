@@ -1,0 +1,28 @@
+{
+  "probe": "CoreGraphics/CGPath/recognition_initializer_scale",
+  "records": [
+    {
+      "key": "recognized",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "output",
+      "kind": "value",
+      "value": [20.0, 60.0, 60.0, 120.0]
+    },
+    {
+      "key": "nilPointer",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "equalPlainRectangle",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4b86d8b8e5bc0815abbea48bba430b3185d52050f50c438bc4b41387f728a121"
+}

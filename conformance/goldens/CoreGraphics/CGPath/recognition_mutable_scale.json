@@ -1,0 +1,28 @@
+{
+  "probe": "CoreGraphics/CGPath/recognition_mutable_scale",
+  "records": [
+    {
+      "key": "recognized",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "output",
+      "kind": "value",
+      "value": [20.0, 60.0, 60.0, 120.0]
+    },
+    {
+      "key": "nilPointer",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "equalPlainRectangle",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b60745ce6811ca00b02f7b212fcf2c42c51acbaafdba5774d625fe1d5f44a792"
+}

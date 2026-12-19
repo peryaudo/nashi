@@ -1,0 +1,28 @@
+{
+  "probe": "CoreGraphics/CGPath/recognition_append_rectangle",
+  "records": [
+    {
+      "key": "recognized",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "output",
+      "kind": "value",
+      "value": [10.0, 20.0, 30.0, 40.0]
+    },
+    {
+      "key": "nilPointer",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "equalPlainRectangle",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fa0c74f9c968292f5df23404b0fc67a9ffcd43f0586a8c63a686945a2e243d78"
+}

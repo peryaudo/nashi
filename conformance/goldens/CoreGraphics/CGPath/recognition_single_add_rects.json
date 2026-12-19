@@ -1,0 +1,28 @@
+{
+  "probe": "CoreGraphics/CGPath/recognition_single_add_rects",
+  "records": [
+    {
+      "key": "recognized",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "output",
+      "kind": "value",
+      "value": [10.0, 20.0, 30.0, 40.0]
+    },
+    {
+      "key": "nilPointer",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "equalPlainRectangle",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "76425c989bf7c47ed8d588cdb43891e744b83b6f96cdcac0546854256e0344c5"
+}
