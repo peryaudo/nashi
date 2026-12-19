@@ -6,7 +6,8 @@ and as colors at points away from edges (PROMPT.md §7.6 step 2, a baseline area
 `Sources/`). "Documented behavior" holds own-words summaries of the cited pages. "Unspecified"
 marks what the pages do not say. Only statements that cite a golden are oracle answers.
 
-State of this memo (2026-12-18): the first public golden set exists. The repairs and expanded large-radius grid probes await a fresh oracle run.
+State of this memo (2026-12-18): all 398 public probes have oracle goldens, including the repaired
+samples and expanded large-radius grid. The Linux baseline reports 0/398 PASS (398 FAIL).
 
 ## Sources
 
@@ -114,18 +115,46 @@ From the goldens under `conformance/goldens/UIKit/Snapshot/`:
 
 ## Working model
 
-A prediction to choose sample points and to tell the open answers apart. It is inferred from the
-pages above and is not an oracle answer; the goldens decide.
+The following model explains the ordinary interior samples, with the oracle evidence and limits
+given under "Oracle answers" below. Large radii require the extended path described there.
 
 - A point p of a view's bounds lies in its superview at `center + T(p - a)`, with `T` the transform
   and `a = bounds.origin + anchorPoint * bounds.size`. Apply this once per level up to the root.
 - `T(x, y) = (A x + C y + tx, B x + D y + ty)` for the matrix fields a, b, c, d, written here in
   capitals. With y downward a positive rotation angle then turns clockwise on the screen.
-- Painting a view: its background over its (rounded) bounds, then its subviews from index 0, cut
-  by the bounds when it clips. The result is faded by `alpha` and laid over what is behind.
+- Painting a view: omit hidden subtrees, paint its background over its (rounded) bounds, then its
+  subviews from index 0, cut by the bounds path when it clips. Fade the resulting group by the
+  clamped rendering opacity and lay it over what is behind, including when rendering the root.
 - Laying premultiplied color S over B gives `S + (1 - S.alpha) * B`, for all four components.
 
-## Unspecified: confirm with probes
+## Oracle answers
+
+Each probe name below refers to its public JSON golden in
+`conformance/goldens/UIKit/SolidColorViews/`. The original questions and discriminating inputs
+follow the answers.
+
+| Id | Observed answer and evidence |
+|---|---|
+| U1 | Group opacity. `alpha_group_3` gives blue over white at parent alpha 0.5 as `[0.498039, 0.498039, 1, 1]`; `alpha_group_5` gives the same green in the overlap as in the green-only region (a colorless group with two opaque children). `alpha_group_4` also fades the portion of the child outside the parent. |
+| U2 | Root opacity counts. `alpha_root_1` records `[0, 0, 0.501961, 0.501961]` inside the blue child and `[0.501961, 0, 0, 0.501961]` in the red background. |
+| U3 | Root hiding counts. `hidden_case_5` records all four samples as `[0, 0, 0, 0]`; the descendants remain individually nonhidden in the tree. |
+| U4 | `alpha_out_of_range_0` and `alpha_out_of_range_1` store -0.5 and 1.5 respectively in both view alpha and layer opacity. This contradicts the documented opacity clamp in D8 for these assignments. Rendering omits the negative-alpha red child and paints the above-one child fully opaque. |
+| U5 | `alpha_nested_4` records `[0.74902, 0.498039, 0.74902, 1]` for the blue child of alpha 0.5 inside the red parent of alpha 0.5 over white. `translucent_view_alpha_0` records `[1, 0.74902, 0.74902, 1]` for red with color alpha and view alpha both 0.5. Both show the quarter weight with group compositing. |
+| U6 | For the opaque mid-component color tested, the snapshot and sample both record `[0.2, 0.4, 0.6, 1]` (`color_mid_components`). |
+| U7 | `nesting_colorless_1_0` and `nesting_colorless_1_1` have identical samples, with null versus `[0, 0, 0, 0]` for the colorless node in the snapshot. |
+| U8 | `order_addSubview_0` moves the red first sibling to the last child slot after blue and green, with red in their overlap. |
+| U9 | Positive 90 degrees rotates clockwise in screen coordinates (`transform_rotation_4`, blue marker root frame `[57, 28, 12, 16]`). In the chained transform methods, the last operation acts on a point first. `transform_composition_0` and `_2` record translation `(12, 9)` and `(18, 6.75)` respectively for translation then scale and scale then translation. `_1` and `_4` record `(12, 9)` and `(5.892305, 13.794229)` for the rotation pair. `_3` and `_5` distinguish the scale/rotation matrices, and `_6` and `_7` distinguish the triple matrices. |
+| U10 | `transform_scale_8`, `_9`, `_10` leave all sampled pixels white, with parent frames `[57, 30, 0, 32]`, `[35, 46, 44, 0]`, `[57, 46, 0, 0]` respectively. Descendant root frames collapse along the same axes. |
+| U11 | Unclamped radii are stored and have a nonmonotonic effect on the background. See "Large radii" below and the 33 `large_radius_*_background` goldens. |
+| U12 | `radius_background_15` stores -12 and paints the four sampled interior corners red, consistent with a rectangular background. |
+| U13 | The negative radius permits all sampled interior corners of the blue child and clips the exterior controls (`clip_rounded_5`). The 33 paired `large_radius_*_clip` goldens have the same coverage as their background counterparts, including the exterior samples. |
+| U14 | The two properties read alike. `clip_direction_0` and `clip_control_3` record `[true, true]` with clipping; `clip_mutation_0` and `_1` record `[false, false]` after undoing the setting, with blue outside the bounds. |
+| U15 | `clip_colorless_0` and `_1` record identical white outside and blue inside, with both clip properties true, for nil and clear backgrounds respectively. |
+| U16 | `clip_offset_rotated` records three blue interior samples and six white exterior samples with bounds origin `(10, 7)` and rotation 30 degrees; the clip follows the transformed bounds. The `clip_bounds_origin_0` through `_2` cases test offset bounds without rotation. |
+| U17 | `clip_intersection_0` records green in the common interior and red or white elsewhere; `_1` records only red and white when the two clips are disjoint. |
+| U18 | `radius_root_12` records opaque white at the center and zero RGBA at each sampled corner. |
+| U19 | The source-over model reproduces the 4, 5, 6 and 8 overlap samples within 2/255 per component. `translucent_stack_4`, `_5`, `_6`, `_8` give RGB `(0.623529, 0.309804, 0.184314)`, `(0.309804, 0.152941, 0.592157)`, `(0.152941, 0.576471, 0.294118)`, `(0.286275, 0.141176, 0.572549)` with alpha 1. |
+| U20 | The transformed frame matches the axis-aligned bounding rectangle in the observed examples, including `transform_rotation_4` (`[41, 24, 32, 44]`), `transform_composition_0` (`[36, 43, 66, 24]`) and the singular transforms in U10. D11 still leaves the general transformed-frame contract undefined. |
 
 | Id | Question | What tells the answers apart |
 |---|---|---|
@@ -150,8 +179,9 @@ pages above and is not an oracle answer; the goldens decide.
 | U19 | Does a stack of many translucent layers stay within the tolerance of the exact product? | 4 to 8 full overlaps, compared with the working model. |
 | U20 | Which frame does the snapshot hold for a transformed view (D11 leaves it undefined)? | Compare with the bounding rectangle rule of the [CALayer memo](../QuartzCore/CALayer.md#frame-reading). |
 
-**Large radii.** Points are in the view's own coordinates. The answers: the radius is limited to half the
-shorter side; it is used as given, each corner cut by its own circle; or it is ignored.
+**Large radii.** Points are in the view's own coordinates. The original candidate answers were
+limiting the radius to half the shorter side, cutting each corner independently by its own circle,
+or ignoring the radius.
 
 | View | Radii | (1.5, 1.5) | second point |
 |---|---|---|---|
@@ -163,13 +193,36 @@ The first oracle goldens already rule out the three simple answers as a complete
 For 60×36 at radius 60, `radius_background_11` recorded the corner points (1.5, 1.5)
 and (3.5, 3.5) as filled but (12.5, 3.5) as empty. At 40×40, radius 100
 (`radius_background_14`) recorded every sampled interior point as filled, whereas radius 30
-(`radius_background_13`) recorded the corner and (10.5, 4.5) as empty. The new public
+(`radius_background_13`) recorded the corner and (10.5, 4.5) as empty. The expanded public
 probes pair background and clipping on square (40×40), wide (60×36), and tall (36×60)
 views, at radii 21, 24, 30, 36, 40, 48, 60, 80, 100, 120 and 160. They record a sparse
-interior grid with points near the candidate circular contours omitted. Determine the new
-contours from the oracle answers before stating a rule, and check sample clearance against
-any additional contours those answers reveal. The grid is sampled at five-point intervals,
-with separate center and exterior controls.
+interior grid at five-point intervals, with separate center and exterior controls.
+
+A nonzero-winding rounded rectangle with an unclamped positive radius explains every fully
+transparent or fully covered sample in all 33 background grids. For bounds of width w and height h
+and radius r, walk clockwise from `(r, 0)` to `(w-r, 0)`, then around the quarter-circle centered at
+`(w-r, r)`, connecting successive quarter-circles at `(w-r, h-r)`, `(r, h-r)` and `(r, r)` by straight
+segments, and close. The segments may reverse direction and the contour may intersect itself when
+the radius exceeds half a side. Fill where the winding number is nonzero. This model was checked
+against the recorded binary coverage by subdividing each circular arc into 100 segments and
+counting signed crossings at the sample centers. The identically positioned clip samples agree
+with the background coverage, including partial coverages. At square radius 120 and wide/tall
+radius 160 the near-exterior control is covered as well as the interior grid, so a rectangular
+intersection of this path with the bounds would disagree with those goldens.
+
+The grid also detects an issue with sample clearance: for example `large_radius_square_36_background`
+has eight partially covered samples with green and blue 0.196078, including canvas point `(43.5, 22.5)`
+(local `(17.5, 2.5)`), and the corresponding clip has the same coverage. Such samples measure an
+edge rather than the intended interior. The circular path model explains the sampled interiors.
+The grid points need choosing against the visible self-intersecting contour (including outside
+the bounds) to preserve the interior-only goal.
+
+### Not probed
+
+- The exact arc approximation and antialiasing for oversized radii remain unspecified by the
+  interior samples. Edge coverage belongs to CoreGraphics/EdgeCoverage. A finer scan across the
+  visible self-intersecting boundary of a 40×40 view with radius 36 would distinguish circular
+  arcs from approximations by recording the pixel coverage on each side of the predicted contour.
 
 ## How every probe records
 
@@ -198,7 +251,7 @@ with separate center and exterior controls.
 398 public probe sources: the 330 listed below, plus an opaque mid-component color
 for U6, a rotated clipping view with a nonzero bounds origin for U16, and 66 paired
 large-radius grid probes for U11 and U13. The counts
-are source counts; oracle build and runtime results for the revised probes are pending. Sample points are fixed
+are source counts and all 398 have oracle goldens. Sample points are fixed
 pixel centers chosen from the interiors of regions separated by the rectangular, rounded,
 and transformed outlines, including possible untransformed placements.
 

@@ -935,3 +935,14 @@ Members with a documentation page that the area of the layer as a model does not
   owed by `harness/probekit-view-samples` and subsequent rendering work.
   The public judge for `harness/probekit-view-samples-oracle` reports 0/3 PASS
   (3 FAIL), all build errors (`no such module 'UIKit'`).
+
+## UIKit/SolidColorViews
+
+- 2026-12-18 (baseline): `make conform FILTER=UIKit/SolidColorViews` reported
+  `public 0/398 PASS (398 FAIL)`, with zero TRAP. Every public probe in this
+  area fails to build on Linux (`no such module 'UIKit'`). This includes all
+  nesting, ordering, opacity, hiding, translucent color, transform, radius,
+  clipping and combined cases, including the 66 large-radius grids. The
+  probes stay unskipped and are owed by `fix UIKit/SolidColorViewsOnTarget`
+  after UIKit view and color support, `QuartzCore/LayerRender`, and
+  `harness/probekit-view-samples`. See the [memo](spec/UIKit/SolidColorViews.md).
