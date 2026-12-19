@@ -728,7 +728,8 @@ def restricted_record_roots(role):
                 directory = os.path.join(state, collection)
                 try:
                     runs = os.listdir(directory)
-                except FileNotFoundError:
+                except (FileNotFoundError, NotADirectoryError):
+                    # No exit records can exist below a missing directory or a file.
                     continue
                 for run in runs:
                     record_dir = os.path.join(directory, run, "worker-exits")
