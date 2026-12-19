@@ -1,0 +1,33 @@
+{
+  "probe": "UIKit/UIColor/hsb_brightness_negative_infinity",
+  "records": [
+    {
+      "key": "value.space",
+      "kind": "value",
+      "value": "kCGColorSpaceExtendedSRGB"
+    },
+    {
+      "key": "value.components",
+      "kind": "value",
+      "value": ["-Infinity", "-Infinity", "-Infinity", 0.7]
+    },
+    {
+      "key": "value.bits",
+      "kind": "value",
+      "value": ["fff0000000000000", "fff0000000000000", "fff0000000000000", "3fe6666666666666"]
+    },
+    {
+      "key": "value.alpha",
+      "kind": "value",
+      "value": 0.7
+    },
+    {
+      "key": "value.alphaBits",
+      "kind": "value",
+      "value": "3fe6666666666666"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7df1da1c6027660f62a5115866deb920911e2c903f292f0c663b0214b5b69dc2"
+}

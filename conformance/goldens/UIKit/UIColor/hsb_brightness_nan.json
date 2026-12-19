@@ -1,0 +1,33 @@
+{
+  "probe": "UIKit/UIColor/hsb_brightness_nan",
+  "records": [
+    {
+      "key": "value.space",
+      "kind": "value",
+      "value": "kCGColorSpaceExtendedSRGB"
+    },
+    {
+      "key": "value.components",
+      "kind": "value",
+      "value": ["NaN", "NaN", "NaN", 0.7]
+    },
+    {
+      "key": "value.bits",
+      "kind": "value",
+      "value": ["7ff8000000000000", "7ff8000000000000", "7ff8000000000000", "3fe6666666666666"]
+    },
+    {
+      "key": "value.alpha",
+      "kind": "value",
+      "value": 0.7
+    },
+    {
+      "key": "value.alphaBits",
+      "kind": "value",
+      "value": "3fe6666666666666"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2369008ce82ccc23f1669fe5c9108728362b9cf7a6825f4ea57aa1d0056ac207"
+}

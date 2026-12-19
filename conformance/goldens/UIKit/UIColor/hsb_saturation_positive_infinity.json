@@ -1,0 +1,33 @@
+{
+  "probe": "UIKit/UIColor/hsb_saturation_positive_infinity",
+  "records": [
+    {
+      "key": "value.space",
+      "kind": "value",
+      "value": "kCGColorSpaceExtendedSRGB"
+    },
+    {
+      "key": "value.components",
+      "kind": "value",
+      "value": ["-Infinity", 0.8, "-Infinity", 0.7]
+    },
+    {
+      "key": "value.bits",
+      "kind": "value",
+      "value": ["fff0000000000000", "3fe999999999999a", "fff0000000000000", "3fe6666666666666"]
+    },
+    {
+      "key": "value.alpha",
+      "kind": "value",
+      "value": 0.7
+    },
+    {
+      "key": "value.alphaBits",
+      "kind": "value",
+      "value": "3fe6666666666666"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "be76a29d5ad2a32ef1cf6a6e7890fa46b7a496703e3f32e070fae597b556efbe"
+}

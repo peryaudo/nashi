@@ -1,0 +1,1743 @@
+{
+  "probe": "UIKit/UIColor/conversion_extended_srgb_getWhite",
+  "records": [
+    {
+      "key": "linearRGBSpace",
+      "kind": "value",
+      "value": "kCGColorSpaceExtendedLinearSRGB"
+    },
+    {
+      "key": "linearGraySpace",
+      "kind": "value",
+      "value": "kCGColorSpaceExtendedLinearGray"
+    },
+    {
+      "key": "0.inputBits",
+      "kind": "value",
+      "value": ["3ff0000000000000", "0", "0", "3fd7ae147ae147ae"]
+    },
+    {
+      "key": "0.storedBits",
+      "kind": "value",
+      "value": ["3ff0000000000000", "0", "0", "3fd7ae147ae147ae"]
+    },
+    {
+      "key": "0.directBits",
+      "kind": "value",
+      "value": ["3fe049fac0000000", "3fd7ae147ae147ae"]
+    },
+    {
+      "key": "0.linearRGBBits",
+      "kind": "value",
+      "value": ["3ff0000000000000", "0", "0", "3fd7ae147ae147ae"]
+    },
+    {
+      "key": "0.linearRGBValues",
+      "kind": "value",
+      "value": [1.0, 0.0, 0.0, 0.37]
+    },
+    {
+      "key": "0.stagedBits",
+      "kind": "value",
+      "value": ["3fe049fac0000000", "3fd7ae147ae147ae"]
+    },
+    {
+      "key": "0.directLinearGrayBits",
+      "kind": "value",
+      "value": ["3fcc7ab900000000", "3fd7ae147ae147ae"]
+    },
+    {
+      "key": "0.directLinearGrayValues",
+      "kind": "value",
+      "value": [0.222495, 0.37]
+    },
+    {
+      "key": "0.stagedLinearGrayBits",
+      "kind": "value",
+      "value": ["3fcc7ab900000000", "3fd7ae147ae147ae"]
+    },
+    {
+      "key": "0.stagedLinearGrayValues",
+      "kind": "value",
+      "value": [0.222495, 0.37]
+    },
+    {
+      "key": "0.viaDirectGrayBits",
+      "kind": "value",
+      "value": ["3fe049fac0000000", "3fd7ae147ae147ae"]
+    },
+    {
+      "key": "0.viaBothBits",
+      "kind": "value",
+      "value": ["3fe049fac0000000", "3fd7ae147ae147ae"]
+    },
+    {
+      "key": "0.success",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "0.getterValues",
+      "kind": "value",
+      "value": [0.509031, 0.37]
+    },
+    {
+      "key": "0.getterBits",
+      "kind": "value",
+      "value": ["3fe049fac0000000", "3fd7ae147ae147ae"]
+    },
+    {
+      "key": "1.inputBits",
+      "kind": "value",
+      "value": ["0", "3ff0000000000000", "0", "3fd7ae147ae147ae"]
+    },
+    {
+      "key": "1.storedBits",
+      "kind": "value",
+      "value": ["0", "3ff0000000000000", "0", "3fd7ae147ae147ae"]
+    },
+    {
+      "key": "1.directBits",
+      "kind": "value",
+      "value": ["3feba0dd60000000", "3fd7ae147ae147ae"]
+    },
+    {
+      "key": "1.linearRGBBits",
+      "kind": "value",
+      "value": ["0", "3ff0000000000000", "0", "3fd7ae147ae147ae"]
+    },
+    {
+      "key": "1.linearRGBValues",
+      "kind": "value",
+      "value": [0.0, 1.0, 0.0, 0.37]
+    },
+    {
+      "key": "1.stagedBits",
+      "kind": "value",
+      "value": ["3feba0dd60000000", "3fd7ae147ae147ae"]
+    },
+    {
+      "key": "1.directLinearGrayBits",
+      "kind": "value",
+      "value": ["3fe6f0cde0000000", "3fd7ae147ae147ae"]
+    },
+    {
+      "key": "1.directLinearGrayValues",
+      "kind": "value",
+      "value": [0.716895, 0.37]
+    },
+    {
+      "key": "1.stagedLinearGrayBits",
+      "kind": "value",
+      "value": ["3fe6f0cde0000000", "3fd7ae147ae147ae"]
+    },
+    {
+      "key": "1.stagedLinearGrayValues",
+      "kind": "value",
+      "value": [0.716895, 0.37]
+    },
+    {
+      "key": "1.viaDirectGrayBits",
+      "kind": "value",
+      "value": ["3feba0dd60000000", "3fd7ae147ae147ae"]
+    },
+    {
+      "key": "1.viaBothBits",
+      "kind": "value",
+      "value": ["3feba0dd60000000", "3fd7ae147ae147ae"]
+    },
+    {
+      "key": "1.success",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "1.getterValues",
+      "kind": "value",
+      "value": [0.863387, 0.37]
+    },
+    {
+      "key": "1.getterBits",
+      "kind": "value",
+      "value": ["3feba0dd60000000", "3fd7ae147ae147ae"]
+    },
+    {
+      "key": "2.inputBits",
+      "kind": "value",
+      "value": ["0", "0", "3ff0000000000000", "3fd7ae147ae147ae"]
+    },
+    {
+      "key": "2.storedBits",
+      "kind": "value",
+      "value": ["0", "0", "3ff0000000000000", "3fd7ae147ae147ae"]
+    },
+    {
+      "key": "2.directBits",
+      "kind": "value",
+      "value": ["3fd17a20a0000000", "3fd7ae147ae147ae"]
+    },
+    {
+      "key": "2.linearRGBBits",
+      "kind": "value",
+      "value": ["0", "0", "3ff0000000000000", "3fd7ae147ae147ae"]
+    },
+    {
+      "key": "2.linearRGBValues",
+      "kind": "value",
+      "value": [0.0, 0.0, 1.0, 0.37]
+    },
+    {
+      "key": "2.stagedBits",
+      "kind": "value",
+      "value": ["3fd17a20a0000000", "3fd7ae147ae147ae"]
+    },
+    {
+      "key": "2.directLinearGrayBits",
+      "kind": "value",
+      "value": ["3faf083e00000000", "3fd7ae147ae147ae"]
+    },
+    {
+      "key": "2.directLinearGrayValues",
+      "kind": "value",
+      "value": [0.06061, 0.37]
+    },
+    {
+      "key": "2.stagedLinearGrayBits",
+      "kind": "value",
+      "value": ["3faf083e00000000", "3fd7ae147ae147ae"]
+    },
+    {
+      "key": "2.stagedLinearGrayValues",
+      "kind": "value",
+      "value": [0.06061, 0.37]
+    },
+    {
+      "key": "2.viaDirectGrayBits",
+      "kind": "value",
+      "value": ["3fd17a20a0000000", "3fd7ae147ae147ae"]
+    },
+    {
+      "key": "2.viaBothBits",
+      "kind": "value",
+      "value": ["3fd17a20a0000000", "3fd7ae147ae147ae"]
+    },
+    {
+      "key": "2.success",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "2.getterValues",
+      "kind": "value",
+      "value": [0.273079, 0.37]
+    },
+    {
+      "key": "2.getterBits",
+      "kind": "value",
+      "value": ["3fd17a20a0000000", "3fd7ae147ae147ae"]
+    },
+    {
+      "key": "3.inputBits",
+      "kind": "value",
+      "value": ["3fc999999999999a", "3fd999999999999a", "3fe3333333333333", "3fd7ae147ae147ae"]
+    },
+    {
+      "key": "3.storedBits",
+      "kind": "value",
+      "value": ["3fc999999999999a", "3fd999999999999a", "3fe3333333333333", "3fd7ae147ae147ae"]
+    },
+    {
+      "key": "3.directBits",
+      "kind": "value",
+      "value": ["3fd8935a40000000", "3fd7ae147ae147ae"]
+    },
+    {
+      "key": "3.linearRGBBits",
+      "kind": "value",
+      "value": ["3fa0f31b40000000", "3fc101d420000000", "3fd4631200000000", "3fd7ae147ae147ae"]
+    },
+    {
+      "key": "3.linearRGBValues",
+      "kind": "value",
+      "value": [0.033105, 0.132868, 0.318547, 0.37]
+    },
+    {
+      "key": "3.stagedBits",
+      "kind": "value",
+      "value": ["3fd8935a40000000", "3fd7ae147ae147ae"]
+    },
+    {
+      "key": "3.directLinearGrayBits",
+      "kind": "value",
+      "value": ["3fbf367f60000000", "3fd7ae147ae147ae"]
+    },
+    {
+      "key": "3.directLinearGrayValues",
+      "kind": "value",
+      "value": [0.121925, 0.37]
+    },
+    {
+      "key": "3.stagedLinearGrayBits",
+      "kind": "value",
+      "value": ["3fbf367f60000000", "3fd7ae147ae147ae"]
+    },
+    {
+      "key": "3.stagedLinearGrayValues",
+      "kind": "value",
+      "value": [0.121925, 0.37]
+    },
+    {
+      "key": "3.viaDirectGrayBits",
+      "kind": "value",
+      "value": ["3fd8935a40000000", "3fd7ae147ae147ae"]
+    },
+    {
+      "key": "3.viaBothBits",
+      "kind": "value",
+      "value": ["3fd8935a40000000", "3fd7ae147ae147ae"]
+    },
+    {
+      "key": "3.success",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "3.getterValues",
+      "kind": "value",
+      "value": [0.383994, 0.37]
+    },
+    {
+      "key": "3.getterBits",
+      "kind": "value",
+      "value": ["3fd8935a40000000", "3fd7ae147ae147ae"]
+    },
+    {
+      "key": "4.inputBits",
+      "kind": "value",
+      "value": ["3fb999999999999a", "3fd3333333333333", "3feccccccccccccd", "3fd7ae147ae147ae"]
+    },
+    {
+      "key": "4.storedBits",
+      "kind": "value",
+      "value": ["3fb999999999999a", "3fd3333333333333", "3feccccccccccccd", "3fd7ae147ae147ae"]
+    },
+    {
+      "key": "4.directBits",
+      "kind": "value",
+      "value": ["3fd69c8480000000", "3fd7ae147ae147ae"]
+    },
+    {
+      "key": "4.linearRGBBits",
+      "kind": "value",
+      "value": ["3f8486d880000000", "3fb2bfc9c0000000", "3fe9327b20000000", "3fd7ae147ae147ae"]
+    },
+    {
+      "key": "4.linearRGBValues",
+      "kind": "value",
+      "value": [0.010023, 0.073239, 0.787412, 0.37]
+    },
+    {
+      "key": "4.stagedBits",
+      "kind": "value",
+      "value": ["3fd69c8480000000", "3fd7ae147ae147ae"]
+    },
+    {
+      "key": "4.directLinearGrayBits",
+      "kind": "value",
+      "value": ["3fba3ac9c0000000", "3fd7ae147ae147ae"]
+    },
+    {
+      "key": "4.directLinearGrayValues",
+      "kind": "value",
+      "value": [0.10246, 0.37]
+    },
+    {
+      "key": "4.stagedLinearGrayBits",
+      "kind": "value",
+      "value": ["3fba3ac9c0000000", "3fd7ae147ae147ae"]
+    },
+    {
+      "key": "4.stagedLinearGrayValues",
+      "kind": "value",
+      "value": [0.10246, 0.37]
+    },
+    {
+      "key": "4.viaDirectGrayBits",
+      "kind": "value",
+      "value": ["3fd69c8480000000", "3fd7ae147ae147ae"]
+    },
+    {
+      "key": "4.viaBothBits",
+      "kind": "value",
+      "value": ["3fd69c8480000000", "3fd7ae147ae147ae"]
+    },
+    {
+      "key": "4.success",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "4.getterValues",
+      "kind": "value",
+      "value": [0.353303, 0.37]
+    },
+    {
+      "key": "4.getterBits",
+      "kind": "value",
+      "value": ["3fd69c8480000000", "3fd7ae147ae147ae"]
+    },
+    {
+      "key": "5.inputBits",
+      "kind": "value",
+      "value": ["3feccccccccccccd", "3fb999999999999a", "3fd3333333333333", "3fd7ae147ae147ae"]
+    },
+    {
+      "key": "5.storedBits",
+      "kind": "value",
+      "value": ["3feccccccccccccd", "3fb999999999999a", "3fd3333333333333", "3fd7ae147ae147ae"]
+    },
+    {
+      "key": "5.directBits",
+      "kind": "value",
+      "value": ["3fde0af700000000", "3fd7ae147ae147ae"]
+    },
+    {
+      "key": "5.linearRGBBits",
+      "kind": "value",
+      "value": ["3fe9327b20000000", "3f8486d880000000", "3fb2bfc9c0000000", "3fd7ae147ae147ae"]
+    },
+    {
+      "key": "5.linearRGBValues",
+      "kind": "value",
+      "value": [0.787412, 0.010023, 0.073239, 0.37]
+    },
+    {
+      "key": "5.stagedBits",
+      "kind": "value",
+      "value": ["3fde0af700000000", "3fd7ae147ae147ae"]
+    },
+    {
+      "key": "5.directLinearGrayBits",
+      "kind": "value",
+      "value": ["3fc7e9b5a0000000", "3fd7ae147ae147ae"]
+    },
+    {
+      "key": "5.directLinearGrayValues",
+      "kind": "value",
+      "value": [0.18682, 0.37]
+    },
+    {
+      "key": "5.stagedLinearGrayBits",
+      "kind": "value",
+      "value": ["3fc7e9b5a0000000", "3fd7ae147ae147ae"]
+    },
+    {
+      "key": "5.stagedLinearGrayValues",
+      "kind": "value",
+      "value": [0.18682, 0.37]
+    },
+    {
+      "key": "5.viaDirectGrayBits",
+      "kind": "value",
+      "value": ["3fde0af700000000", "3fd7ae147ae147ae"]
+    },
+    {
+      "key": "5.viaBothBits",
+      "kind": "value",
+      "value": ["3fde0af700000000", "3fd7ae147ae147ae"]
+    },
+    {
+      "key": "5.success",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "5.getterValues",
+      "kind": "value",
+      "value": [0.469419, 0.37]
+    },
+    {
+      "key": "5.getterBits",
+      "kind": "value",
+      "value": ["3fde0af700000000", "3fd7ae147ae147ae"]
+    },
+    {
+      "key": "6.inputBits",
+      "kind": "value",
+      "value": ["3fd3333333333333", "3feccccccccccccd", "3fb999999999999a", "3fd7ae147ae147ae"]
+    },
+    {
+      "key": "6.storedBits",
+      "kind": "value",
+      "value": ["3fd3333333333333", "3feccccccccccccd", "3fb999999999999a", "3fd7ae147ae147ae"]
+    },
+    {
+      "key": "6.directBits",
+      "kind": "value",
+      "value": ["3fe92bfb40000000", "3fd7ae147ae147ae"]
+    },
+    {
+      "key": "6.linearRGBBits",
+      "kind": "value",
+      "value": ["3fb2bfc9c0000000", "3fe9327b20000000", "3f8486d880000000", "3fd7ae147ae147ae"]
+    },
+    {
+      "key": "6.linearRGBValues",
+      "kind": "value",
+      "value": [0.073239, 0.787412, 0.010023, 0.37]
+    },
+    {
+      "key": "6.stagedBits",
+      "kind": "value",
+      "value": ["3fe92bfb40000000", "3fd7ae147ae147ae"]
+    },
+    {
+      "key": "6.directLinearGrayBits",
+      "kind": "value",
+      "value": ["3fe29ac920000000", "3fd7ae147ae147ae"]
+    },
+    {
+      "key": "6.directLinearGrayValues",
+      "kind": "value",
+      "value": [0.581395, 0.37]
+    },
+    {
+      "key": "6.stagedLinearGrayBits",
+      "kind": "value",
+      "value": ["3fe29ac920000000", "3fd7ae147ae147ae"]
+    },
+    {
+      "key": "6.stagedLinearGrayValues",
+      "kind": "value",
+      "value": [0.581395, 0.37]
+    },
+    {
+      "key": "6.viaDirectGrayBits",
+      "kind": "value",
+      "value": ["3fe92bfb40000000", "3fd7ae147ae147ae"]
+    },
+    {
+      "key": "6.viaBothBits",
+      "kind": "value",
+      "value": ["3fe92bfb40000000", "3fd7ae147ae147ae"]
+    },
+    {
+      "key": "6.success",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "6.getterValues",
+      "kind": "value",
+      "value": [0.786619, 0.37]
+    },
+    {
+      "key": "6.getterBits",
+      "kind": "value",
+      "value": ["3fe92bfb40000000", "3fd7ae147ae147ae"]
+    },
+    {
+      "key": "7.inputBits",
+      "kind": "value",
+      "value": ["3fe0000000000000", "3fe0000000000000", "3fe0000000000000", "3fd7ae147ae147ae"]
+    },
+    {
+      "key": "7.storedBits",
+      "kind": "value",
+      "value": ["3fe0000000000000", "3fe0000000000000", "3fe0000000000000", "3fd7ae147ae147ae"]
+    },
+    {
+      "key": "7.directBits",
+      "kind": "value",
+      "value": ["3fe0000000000000", "3fd7ae147ae147ae"]
+    },
+    {
+      "key": "7.linearRGBBits",
+      "kind": "value",
+      "value": ["3fcb65b340000000", "3fcb65b340000000", "3fcb65b340000000", "3fd7ae147ae147ae"]
+    },
+    {
+      "key": "7.linearRGBValues",
+      "kind": "value",
+      "value": [0.214041, 0.214041, 0.214041, 0.37]
+    },
+    {
+      "key": "7.stagedBits",
+      "kind": "value",
+      "value": ["3fe0000000000000", "3fd7ae147ae147ae"]
+    },
+    {
+      "key": "7.directLinearGrayBits",
+      "kind": "value",
+      "value": ["3fcb65b340000000", "3fd7ae147ae147ae"]
+    },
+    {
+      "key": "7.directLinearGrayValues",
+      "kind": "value",
+      "value": [0.214041, 0.37]
+    },
+    {
+      "key": "7.stagedLinearGrayBits",
+      "kind": "value",
+      "value": ["3fcb65b340000000", "3fd7ae147ae147ae"]
+    },
+    {
+      "key": "7.stagedLinearGrayValues",
+      "kind": "value",
+      "value": [0.214041, 0.37]
+    },
+    {
+      "key": "7.viaDirectGrayBits",
+      "kind": "value",
+      "value": ["3fe0000000000000", "3fd7ae147ae147ae"]
+    },
+    {
+      "key": "7.viaBothBits",
+      "kind": "value",
+      "value": ["3fe0000000000000", "3fd7ae147ae147ae"]
+    },
+    {
+      "key": "7.success",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "7.getterValues",
+      "kind": "value",
+      "value": [0.5, 0.37]
+    },
+    {
+      "key": "7.getterBits",
+      "kind": "value",
+      "value": ["3fe0000000000000", "3fd7ae147ae147ae"]
+    },
+    {
+      "key": "8.inputBits",
+      "kind": "value",
+      "value": ["3fc70a3d70a3d70a", "3fc70a3d70a3d70a", "3fc70a3d70a3d70a", "3fd7ae147ae147ae"]
+    },
+    {
+      "key": "8.storedBits",
+      "kind": "value",
+      "value": ["3fc70a3d70a3d70a", "3fc70a3d70a3d70a", "3fc70a3d70a3d70a", "3fd7ae147ae147ae"]
+    },
+    {
+      "key": "8.directBits",
+      "kind": "value",
+      "value": ["3fc70a3d80000000", "3fd7ae147ae147ae"]
+    },
+    {
+      "key": "8.linearRGBBits",
+      "kind": "value",
+      "value": ["3f9bdd6780000000", "3f9bdd6780000000", "3f9bdd6780000000", "3fd7ae147ae147ae"]
+    },
+    {
+      "key": "8.linearRGBValues",
+      "kind": "value",
+      "value": [0.027212, 0.027212, 0.027212, 0.37]
+    },
+    {
+      "key": "8.stagedBits",
+      "kind": "value",
+      "value": ["3fc70a3d80000000", "3fd7ae147ae147ae"]
+    },
+    {
+      "key": "8.directLinearGrayBits",
+      "kind": "value",
+      "value": ["3f9bdd67a0000000", "3fd7ae147ae147ae"]
+    },
+    {
+      "key": "8.directLinearGrayValues",
+      "kind": "value",
+      "value": [0.027212, 0.37]
+    },
+    {
+      "key": "8.stagedLinearGrayBits",
+      "kind": "value",
+      "value": ["3f9bdd67a0000000", "3fd7ae147ae147ae"]
+    },
+    {
+      "key": "8.stagedLinearGrayValues",
+      "kind": "value",
+      "value": [0.027212, 0.37]
+    },
+    {
+      "key": "8.viaDirectGrayBits",
+      "kind": "value",
+      "value": ["3fc70a3d80000000", "3fd7ae147ae147ae"]
+    },
+    {
+      "key": "8.viaBothBits",
+      "kind": "value",
+      "value": ["3fc70a3d80000000", "3fd7ae147ae147ae"]
+    },
+    {
+      "key": "8.success",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "8.getterValues",
+      "kind": "value",
+      "value": [0.18, 0.37]
+    },
+    {
+      "key": "8.getterBits",
+      "kind": "value",
+      "value": ["3fc70a3d80000000", "3fd7ae147ae147ae"]
+    },
+    {
+      "key": "9.inputBits",
+      "kind": "value",
+      "value": ["3fc0000000000000", "3fe0000000000000", "3fec000000000000", "3fd7ae147ae147ae"]
+    },
+    {
+      "key": "9.storedBits",
+      "kind": "value",
+      "value": ["3fc0000000000000", "3fe0000000000000", "3fec000000000000", "3fd7ae147ae147ae"]
+    },
+    {
+      "key": "9.directBits",
+      "kind": "value",
+      "value": ["3fdf1c9b00000000", "3fd7ae147ae147ae"]
+    },
+    {
+      "key": "9.linearRGBBits",
+      "kind": "value",
+      "value": ["3f8d637700000000", "3fcb65b340000000", "3fe7a49da0000000", "3fd7ae147ae147ae"]
+    },
+    {
+      "key": "9.linearRGBValues",
+      "kind": "value",
+      "value": [0.01435, 0.214041, 0.738845, 0.37]
+    },
+    {
+      "key": "9.stagedBits",
+      "kind": "value",
+      "value": ["3fdf1c9b00000000", "3fd7ae147ae147ae"]
+    },
+    {
+      "key": "9.directLinearGrayBits",
+      "kind": "value",
+      "value": ["3fc9c81920000000", "3fd7ae147ae147ae"]
+    },
+    {
+      "key": "9.directLinearGrayValues",
+      "kind": "value",
+      "value": [0.201419, 0.37]
+    },
+    {
+      "key": "9.stagedLinearGrayBits",
+      "kind": "value",
+      "value": ["3fc9c81920000000", "3fd7ae147ae147ae"]
+    },
+    {
+      "key": "9.stagedLinearGrayValues",
+      "kind": "value",
+      "value": [0.201419, 0.37]
+    },
+    {
+      "key": "9.viaDirectGrayBits",
+      "kind": "value",
+      "value": ["3fdf1c9b00000000", "3fd7ae147ae147ae"]
+    },
+    {
+      "key": "9.viaBothBits",
+      "kind": "value",
+      "value": ["3fdf1c9b00000000", "3fd7ae147ae147ae"]
+    },
+    {
+      "key": "9.success",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "9.getterValues",
+      "kind": "value",
+      "value": [0.486121, 0.37]
+    },
+    {
+      "key": "9.getterBits",
+      "kind": "value",
+      "value": ["3fdf1c9b00000000", "3fd7ae147ae147ae"]
+    },
+    {
+      "key": "10.inputBits",
+      "kind": "value",
+      "value": ["3f847ae147ae147b", "3f9eb851eb851eb8", "3fa999999999999a", "3fd7ae147ae147ae"]
+    },
+    {
+      "key": "10.storedBits",
+      "kind": "value",
+      "value": ["3f847ae147ae147b", "3f9eb851eb851eb8", "3fa999999999999a", "3fd7ae147ae147ae"]
+    },
+    {
+      "key": "10.directBits",
+      "kind": "value",
+      "value": ["3f9b751dc0000000", "3fd7ae147ae147ae"]
+    },
+    {
+      "key": "10.linearRGBBits",
+      "kind": "value",
+      "value": ["3f495cbb00000000", "3f63058c40000000", "3f701f2180000000", "3fd7ae147ae147ae"]
+    },
+    {
+      "key": "10.linearRGBValues",
+      "kind": "value",
+      "value": [0.000774, 0.002322, 0.003936, 0.37]
+    },
+    {
+      "key": "10.stagedBits",
+      "kind": "value",
+      "value": ["3f9b751dc0000000", "3fd7ae147ae147ae"]
+    },
+    {
+      "key": "10.directLinearGrayBits",
+      "kind": "value",
+      "value": ["3f610064e0000000", "3fd7ae147ae147ae"]
+    },
+    {
+      "key": "10.directLinearGrayValues",
+      "kind": "value",
+      "value": [0.002075, 0.37]
+    },
+    {
+      "key": "10.stagedLinearGrayBits",
+      "kind": "value",
+      "value": ["3f610064e0000000", "3fd7ae147ae147ae"]
+    },
+    {
+      "key": "10.stagedLinearGrayValues",
+      "kind": "value",
+      "value": [0.002075, 0.37]
+    },
+    {
+      "key": "10.viaDirectGrayBits",
+      "kind": "value",
+      "value": ["3f9b751dc0000000", "3fd7ae147ae147ae"]
+    },
+    {
+      "key": "10.viaBothBits",
+      "kind": "value",
+      "value": ["3f9b751dc0000000", "3fd7ae147ae147ae"]
+    },
+    {
+      "key": "10.success",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "10.getterValues",
+      "kind": "value",
+      "value": [0.026814, 0.37]
+    },
+    {
+      "key": "10.getterBits",
+      "kind": "value",
+      "value": ["3f9b751dc0000000", "3fd7ae147ae147ae"]
+    },
+    {
+      "key": "11.inputBits",
+      "kind": "value",
+      "value": ["3fa4b5dc80000000", "3fd0000000000000", "3fe4000000000000", "3fd7ae147ae147ae"]
+    },
+    {
+      "key": "11.storedBits",
+      "kind": "value",
+      "value": ["3fa4b5dc80000000", "3fd0000000000000", "3fe4000000000000", "3fd7ae147ae147ae"]
+    },
+    {
+      "key": "11.directBits",
+      "kind": "value",
+      "value": ["3fd1238660000000", "3fd7ae147ae147ae"]
+    },
+    {
+      "key": "11.linearRGBBits",
+      "kind": "value",
+      "value": ["3f69a5c5c0000000", "3faa0c6dc0000000", "3fd64dfd80000000", "3fd7ae147ae147ae"]
+    },
+    {
+      "key": "11.linearRGBValues",
+      "kind": "value",
+      "value": [0.003131, 0.050876, 0.34851, 0.37]
+    },
+    {
+      "key": "11.stagedBits",
+      "kind": "value",
+      "value": ["3fd1238660000000", "3fd7ae147ae147ae"]
+    },
+    {
+      "key": "11.directLinearGrayBits",
+      "kind": "value",
+      "value": ["3fadd88400000000", "3fd7ae147ae147ae"]
+    },
+    {
+      "key": "11.directLinearGrayValues",
+      "kind": "value",
+      "value": [0.058293, 0.37]
+    },
+    {
+      "key": "11.stagedLinearGrayBits",
+      "kind": "value",
+      "value": ["3fadd88400000000", "3fd7ae147ae147ae"]
+    },
+    {
+      "key": "11.stagedLinearGrayValues",
+      "kind": "value",
+      "value": [0.058293, 0.37]
+    },
+    {
+      "key": "11.viaDirectGrayBits",
+      "kind": "value",
+      "value": ["3fd1238660000000", "3fd7ae147ae147ae"]
+    },
+    {
+      "key": "11.viaBothBits",
+      "kind": "value",
+      "value": ["3fd1238660000000", "3fd7ae147ae147ae"]
+    },
+    {
+      "key": "11.success",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "11.getterValues",
+      "kind": "value",
+      "value": [0.267793, 0.37]
+    },
+    {
+      "key": "11.getterBits",
+      "kind": "value",
+      "value": ["3fd1238660000000", "3fd7ae147ae147ae"]
+    },
+    {
+      "key": "12.inputBits",
+      "kind": "value",
+      "value": ["3fa4b5dc80000000", "3fa4b5dc80000000", "3fa4b5dc80000000", "3fd7ae147ae147ae"]
+    },
+    {
+      "key": "12.storedBits",
+      "kind": "value",
+      "value": ["3fa4b5dc80000000", "3fa4b5dc80000000", "3fa4b5dc80000000", "3fd7ae147ae147ae"]
+    },
+    {
+      "key": "12.directBits",
+      "kind": "value",
+      "value": ["3fa4b5dc80000000", "3fd7ae147ae147ae"]
+    },
+    {
+      "key": "12.linearRGBBits",
+      "kind": "value",
+      "value": ["3f69a5c5c0000000", "3f69a5c5c0000000", "3f69a5c5c0000000", "3fd7ae147ae147ae"]
+    },
+    {
+      "key": "12.linearRGBValues",
+      "kind": "value",
+      "value": [0.003131, 0.003131, 0.003131, 0.37]
+    },
+    {
+      "key": "12.stagedBits",
+      "kind": "value",
+      "value": ["3fa4b5dc80000000", "3fd7ae147ae147ae"]
+    },
+    {
+      "key": "12.directLinearGrayBits",
+      "kind": "value",
+      "value": ["3f69a5c5c0000000", "3fd7ae147ae147ae"]
+    },
+    {
+      "key": "12.directLinearGrayValues",
+      "kind": "value",
+      "value": [0.003131, 0.37]
+    },
+    {
+      "key": "12.stagedLinearGrayBits",
+      "kind": "value",
+      "value": ["3f69a5c5c0000000", "3fd7ae147ae147ae"]
+    },
+    {
+      "key": "12.stagedLinearGrayValues",
+      "kind": "value",
+      "value": [0.003131, 0.37]
+    },
+    {
+      "key": "12.viaDirectGrayBits",
+      "kind": "value",
+      "value": ["3fa4b5dc80000000", "3fd7ae147ae147ae"]
+    },
+    {
+      "key": "12.viaBothBits",
+      "kind": "value",
+      "value": ["3fa4b5dc80000000", "3fd7ae147ae147ae"]
+    },
+    {
+      "key": "12.success",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "12.getterValues",
+      "kind": "value",
+      "value": [0.04045, 0.37]
+    },
+    {
+      "key": "12.getterBits",
+      "kind": "value",
+      "value": ["3fa4b5dc80000000", "3fd7ae147ae147ae"]
+    },
+    {
+      "key": "13.inputBits",
+      "kind": "value",
+      "value": ["3fa4b5dca0000000", "3fd0000000000000", "3fe4000000000000", "3fd7ae147ae147ae"]
+    },
+    {
+      "key": "13.storedBits",
+      "kind": "value",
+      "value": ["3fa4b5dca0000000", "3fd0000000000000", "3fe4000000000000", "3fd7ae147ae147ae"]
+    },
+    {
+      "key": "13.directBits",
+      "kind": "value",
+      "value": ["3fd1238660000000", "3fd7ae147ae147ae"]
+    },
+    {
+      "key": "13.linearRGBBits",
+      "kind": "value",
+      "value": ["3f69a5c5e0000000", "3faa0c6dc0000000", "3fd64dfd80000000", "3fd7ae147ae147ae"]
+    },
+    {
+      "key": "13.linearRGBValues",
+      "kind": "value",
+      "value": [0.003131, 0.050876, 0.34851, 0.37]
+    },
+    {
+      "key": "13.stagedBits",
+      "kind": "value",
+      "value": ["3fd1238660000000", "3fd7ae147ae147ae"]
+    },
+    {
+      "key": "13.directLinearGrayBits",
+      "kind": "value",
+      "value": ["3fadd88400000000", "3fd7ae147ae147ae"]
+    },
+    {
+      "key": "13.directLinearGrayValues",
+      "kind": "value",
+      "value": [0.058293, 0.37]
+    },
+    {
+      "key": "13.stagedLinearGrayBits",
+      "kind": "value",
+      "value": ["3fadd88400000000", "3fd7ae147ae147ae"]
+    },
+    {
+      "key": "13.stagedLinearGrayValues",
+      "kind": "value",
+      "value": [0.058293, 0.37]
+    },
+    {
+      "key": "13.viaDirectGrayBits",
+      "kind": "value",
+      "value": ["3fd1238660000000", "3fd7ae147ae147ae"]
+    },
+    {
+      "key": "13.viaBothBits",
+      "kind": "value",
+      "value": ["3fd1238660000000", "3fd7ae147ae147ae"]
+    },
+    {
+      "key": "13.success",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "13.getterValues",
+      "kind": "value",
+      "value": [0.267793, 0.37]
+    },
+    {
+      "key": "13.getterBits",
+      "kind": "value",
+      "value": ["3fd1238660000000", "3fd7ae147ae147ae"]
+    },
+    {
+      "key": "14.inputBits",
+      "kind": "value",
+      "value": ["3fa4b5dca0000000", "3fa4b5dca0000000", "3fa4b5dca0000000", "3fd7ae147ae147ae"]
+    },
+    {
+      "key": "14.storedBits",
+      "kind": "value",
+      "value": ["3fa4b5dca0000000", "3fa4b5dca0000000", "3fa4b5dca0000000", "3fd7ae147ae147ae"]
+    },
+    {
+      "key": "14.directBits",
+      "kind": "value",
+      "value": ["3fa4b5dca0000000", "3fd7ae147ae147ae"]
+    },
+    {
+      "key": "14.linearRGBBits",
+      "kind": "value",
+      "value": ["3f69a5c5e0000000", "3f69a5c5e0000000", "3f69a5c5e0000000", "3fd7ae147ae147ae"]
+    },
+    {
+      "key": "14.linearRGBValues",
+      "kind": "value",
+      "value": [0.003131, 0.003131, 0.003131, 0.37]
+    },
+    {
+      "key": "14.stagedBits",
+      "kind": "value",
+      "value": ["3fa4b5dca0000000", "3fd7ae147ae147ae"]
+    },
+    {
+      "key": "14.directLinearGrayBits",
+      "kind": "value",
+      "value": ["3f69a5c5e0000000", "3fd7ae147ae147ae"]
+    },
+    {
+      "key": "14.directLinearGrayValues",
+      "kind": "value",
+      "value": [0.003131, 0.37]
+    },
+    {
+      "key": "14.stagedLinearGrayBits",
+      "kind": "value",
+      "value": ["3f69a5c5e0000000", "3fd7ae147ae147ae"]
+    },
+    {
+      "key": "14.stagedLinearGrayValues",
+      "kind": "value",
+      "value": [0.003131, 0.37]
+    },
+    {
+      "key": "14.viaDirectGrayBits",
+      "kind": "value",
+      "value": ["3fa4b5dca0000000", "3fd7ae147ae147ae"]
+    },
+    {
+      "key": "14.viaBothBits",
+      "kind": "value",
+      "value": ["3fa4b5dca0000000", "3fd7ae147ae147ae"]
+    },
+    {
+      "key": "14.success",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "14.getterValues",
+      "kind": "value",
+      "value": [0.04045, 0.37]
+    },
+    {
+      "key": "14.getterBits",
+      "kind": "value",
+      "value": ["3fa4b5dca0000000", "3fd7ae147ae147ae"]
+    },
+    {
+      "key": "15.inputBits",
+      "kind": "value",
+      "value": ["3fa4b5dcc0000000", "3fd0000000000000", "3fe4000000000000", "3fd7ae147ae147ae"]
+    },
+    {
+      "key": "15.storedBits",
+      "kind": "value",
+      "value": ["3fa4b5dcc0000000", "3fd0000000000000", "3fe4000000000000", "3fd7ae147ae147ae"]
+    },
+    {
+      "key": "15.directBits",
+      "kind": "value",
+      "value": ["3fd1238660000000", "3fd7ae147ae147ae"]
+    },
+    {
+      "key": "15.linearRGBBits",
+      "kind": "value",
+      "value": ["3f69a5c6c0000000", "3faa0c6dc0000000", "3fd64dfd80000000", "3fd7ae147ae147ae"]
+    },
+    {
+      "key": "15.linearRGBValues",
+      "kind": "value",
+      "value": [0.003131, 0.050876, 0.34851, 0.37]
+    },
+    {
+      "key": "15.stagedBits",
+      "kind": "value",
+      "value": ["3fd1238660000000", "3fd7ae147ae147ae"]
+    },
+    {
+      "key": "15.directLinearGrayBits",
+      "kind": "value",
+      "value": ["3fadd88400000000", "3fd7ae147ae147ae"]
+    },
+    {
+      "key": "15.directLinearGrayValues",
+      "kind": "value",
+      "value": [0.058293, 0.37]
+    },
+    {
+      "key": "15.stagedLinearGrayBits",
+      "kind": "value",
+      "value": ["3fadd88400000000", "3fd7ae147ae147ae"]
+    },
+    {
+      "key": "15.stagedLinearGrayValues",
+      "kind": "value",
+      "value": [0.058293, 0.37]
+    },
+    {
+      "key": "15.viaDirectGrayBits",
+      "kind": "value",
+      "value": ["3fd1238660000000", "3fd7ae147ae147ae"]
+    },
+    {
+      "key": "15.viaBothBits",
+      "kind": "value",
+      "value": ["3fd1238660000000", "3fd7ae147ae147ae"]
+    },
+    {
+      "key": "15.success",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "15.getterValues",
+      "kind": "value",
+      "value": [0.267793, 0.37]
+    },
+    {
+      "key": "15.getterBits",
+      "kind": "value",
+      "value": ["3fd1238660000000", "3fd7ae147ae147ae"]
+    },
+    {
+      "key": "16.inputBits",
+      "kind": "value",
+      "value": ["3fa4b5dcc0000000", "3fa4b5dcc0000000", "3fa4b5dcc0000000", "3fd7ae147ae147ae"]
+    },
+    {
+      "key": "16.storedBits",
+      "kind": "value",
+      "value": ["3fa4b5dcc0000000", "3fa4b5dcc0000000", "3fa4b5dcc0000000", "3fd7ae147ae147ae"]
+    },
+    {
+      "key": "16.directBits",
+      "kind": "value",
+      "value": ["3fa4b5dc40000000", "3fd7ae147ae147ae"]
+    },
+    {
+      "key": "16.linearRGBBits",
+      "kind": "value",
+      "value": ["3f69a5c6c0000000", "3f69a5c6c0000000", "3f69a5c6c0000000", "3fd7ae147ae147ae"]
+    },
+    {
+      "key": "16.linearRGBValues",
+      "kind": "value",
+      "value": [0.003131, 0.003131, 0.003131, 0.37]
+    },
+    {
+      "key": "16.stagedBits",
+      "kind": "value",
+      "value": ["3fa4b5dc40000000", "3fd7ae147ae147ae"]
+    },
+    {
+      "key": "16.directLinearGrayBits",
+      "kind": "value",
+      "value": ["3f69a5c6c0000000", "3fd7ae147ae147ae"]
+    },
+    {
+      "key": "16.directLinearGrayValues",
+      "kind": "value",
+      "value": [0.003131, 0.37]
+    },
+    {
+      "key": "16.stagedLinearGrayBits",
+      "kind": "value",
+      "value": ["3f69a5c6c0000000", "3fd7ae147ae147ae"]
+    },
+    {
+      "key": "16.stagedLinearGrayValues",
+      "kind": "value",
+      "value": [0.003131, 0.37]
+    },
+    {
+      "key": "16.viaDirectGrayBits",
+      "kind": "value",
+      "value": ["3fa4b5dc40000000", "3fd7ae147ae147ae"]
+    },
+    {
+      "key": "16.viaBothBits",
+      "kind": "value",
+      "value": ["3fa4b5dc40000000", "3fd7ae147ae147ae"]
+    },
+    {
+      "key": "16.success",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "16.getterValues",
+      "kind": "value",
+      "value": [0.04045, 0.37]
+    },
+    {
+      "key": "16.getterBits",
+      "kind": "value",
+      "value": ["3fa4b5dc40000000", "3fd7ae147ae147ae"]
+    },
+    {
+      "key": "17.inputBits",
+      "kind": "value",
+      "value": ["3fa4b5dce0000000", "3fd0000000000000", "3fe4000000000000", "3fd7ae147ae147ae"]
+    },
+    {
+      "key": "17.storedBits",
+      "kind": "value",
+      "value": ["3fa4b5dce0000000", "3fd0000000000000", "3fe4000000000000", "3fd7ae147ae147ae"]
+    },
+    {
+      "key": "17.directBits",
+      "kind": "value",
+      "value": ["3fd1238660000000", "3fd7ae147ae147ae"]
+    },
+    {
+      "key": "17.linearRGBBits",
+      "kind": "value",
+      "value": ["3f69a5c6c0000000", "3faa0c6dc0000000", "3fd64dfd80000000", "3fd7ae147ae147ae"]
+    },
+    {
+      "key": "17.linearRGBValues",
+      "kind": "value",
+      "value": [0.003131, 0.050876, 0.34851, 0.37]
+    },
+    {
+      "key": "17.stagedBits",
+      "kind": "value",
+      "value": ["3fd1238660000000", "3fd7ae147ae147ae"]
+    },
+    {
+      "key": "17.directLinearGrayBits",
+      "kind": "value",
+      "value": ["3fadd88400000000", "3fd7ae147ae147ae"]
+    },
+    {
+      "key": "17.directLinearGrayValues",
+      "kind": "value",
+      "value": [0.058293, 0.37]
+    },
+    {
+      "key": "17.stagedLinearGrayBits",
+      "kind": "value",
+      "value": ["3fadd88400000000", "3fd7ae147ae147ae"]
+    },
+    {
+      "key": "17.stagedLinearGrayValues",
+      "kind": "value",
+      "value": [0.058293, 0.37]
+    },
+    {
+      "key": "17.viaDirectGrayBits",
+      "kind": "value",
+      "value": ["3fd1238660000000", "3fd7ae147ae147ae"]
+    },
+    {
+      "key": "17.viaBothBits",
+      "kind": "value",
+      "value": ["3fd1238660000000", "3fd7ae147ae147ae"]
+    },
+    {
+      "key": "17.success",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "17.getterValues",
+      "kind": "value",
+      "value": [0.267793, 0.37]
+    },
+    {
+      "key": "17.getterBits",
+      "kind": "value",
+      "value": ["3fd1238660000000", "3fd7ae147ae147ae"]
+    },
+    {
+      "key": "18.inputBits",
+      "kind": "value",
+      "value": ["3fa4b5dce0000000", "3fa4b5dce0000000", "3fa4b5dce0000000", "3fd7ae147ae147ae"]
+    },
+    {
+      "key": "18.storedBits",
+      "kind": "value",
+      "value": ["3fa4b5dce0000000", "3fa4b5dce0000000", "3fa4b5dce0000000", "3fd7ae147ae147ae"]
+    },
+    {
+      "key": "18.directBits",
+      "kind": "value",
+      "value": ["3fa4b5dc40000000", "3fd7ae147ae147ae"]
+    },
+    {
+      "key": "18.linearRGBBits",
+      "kind": "value",
+      "value": ["3f69a5c6c0000000", "3f69a5c6c0000000", "3f69a5c6c0000000", "3fd7ae147ae147ae"]
+    },
+    {
+      "key": "18.linearRGBValues",
+      "kind": "value",
+      "value": [0.003131, 0.003131, 0.003131, 0.37]
+    },
+    {
+      "key": "18.stagedBits",
+      "kind": "value",
+      "value": ["3fa4b5dc40000000", "3fd7ae147ae147ae"]
+    },
+    {
+      "key": "18.directLinearGrayBits",
+      "kind": "value",
+      "value": ["3f69a5c6c0000000", "3fd7ae147ae147ae"]
+    },
+    {
+      "key": "18.directLinearGrayValues",
+      "kind": "value",
+      "value": [0.003131, 0.37]
+    },
+    {
+      "key": "18.stagedLinearGrayBits",
+      "kind": "value",
+      "value": ["3f69a5c6c0000000", "3fd7ae147ae147ae"]
+    },
+    {
+      "key": "18.stagedLinearGrayValues",
+      "kind": "value",
+      "value": [0.003131, 0.37]
+    },
+    {
+      "key": "18.viaDirectGrayBits",
+      "kind": "value",
+      "value": ["3fa4b5dc40000000", "3fd7ae147ae147ae"]
+    },
+    {
+      "key": "18.viaBothBits",
+      "kind": "value",
+      "value": ["3fa4b5dc40000000", "3fd7ae147ae147ae"]
+    },
+    {
+      "key": "18.success",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "18.getterValues",
+      "kind": "value",
+      "value": [0.04045, 0.37]
+    },
+    {
+      "key": "18.getterBits",
+      "kind": "value",
+      "value": ["3fa4b5dc40000000", "3fd7ae147ae147ae"]
+    },
+    {
+      "key": "19.inputBits",
+      "kind": "value",
+      "value": ["3fa4b5dd00000000", "3fd0000000000000", "3fe4000000000000", "3fd7ae147ae147ae"]
+    },
+    {
+      "key": "19.storedBits",
+      "kind": "value",
+      "value": ["3fa4b5dd00000000", "3fd0000000000000", "3fe4000000000000", "3fd7ae147ae147ae"]
+    },
+    {
+      "key": "19.directBits",
+      "kind": "value",
+      "value": ["3fd1238660000000", "3fd7ae147ae147ae"]
+    },
+    {
+      "key": "19.linearRGBBits",
+      "kind": "value",
+      "value": ["3f69a5c6c0000000", "3faa0c6dc0000000", "3fd64dfd80000000", "3fd7ae147ae147ae"]
+    },
+    {
+      "key": "19.linearRGBValues",
+      "kind": "value",
+      "value": [0.003131, 0.050876, 0.34851, 0.37]
+    },
+    {
+      "key": "19.stagedBits",
+      "kind": "value",
+      "value": ["3fd1238660000000", "3fd7ae147ae147ae"]
+    },
+    {
+      "key": "19.directLinearGrayBits",
+      "kind": "value",
+      "value": ["3fadd88400000000", "3fd7ae147ae147ae"]
+    },
+    {
+      "key": "19.directLinearGrayValues",
+      "kind": "value",
+      "value": [0.058293, 0.37]
+    },
+    {
+      "key": "19.stagedLinearGrayBits",
+      "kind": "value",
+      "value": ["3fadd88400000000", "3fd7ae147ae147ae"]
+    },
+    {
+      "key": "19.stagedLinearGrayValues",
+      "kind": "value",
+      "value": [0.058293, 0.37]
+    },
+    {
+      "key": "19.viaDirectGrayBits",
+      "kind": "value",
+      "value": ["3fd1238660000000", "3fd7ae147ae147ae"]
+    },
+    {
+      "key": "19.viaBothBits",
+      "kind": "value",
+      "value": ["3fd1238660000000", "3fd7ae147ae147ae"]
+    },
+    {
+      "key": "19.success",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "19.getterValues",
+      "kind": "value",
+      "value": [0.267793, 0.37]
+    },
+    {
+      "key": "19.getterBits",
+      "kind": "value",
+      "value": ["3fd1238660000000", "3fd7ae147ae147ae"]
+    },
+    {
+      "key": "20.inputBits",
+      "kind": "value",
+      "value": ["3fa4b5dd00000000", "3fa4b5dd00000000", "3fa4b5dd00000000", "3fd7ae147ae147ae"]
+    },
+    {
+      "key": "20.storedBits",
+      "kind": "value",
+      "value": ["3fa4b5dd00000000", "3fa4b5dd00000000", "3fa4b5dd00000000", "3fd7ae147ae147ae"]
+    },
+    {
+      "key": "20.directBits",
+      "kind": "value",
+      "value": ["3fa4b5dc40000000", "3fd7ae147ae147ae"]
+    },
+    {
+      "key": "20.linearRGBBits",
+      "kind": "value",
+      "value": ["3f69a5c6c0000000", "3f69a5c6c0000000", "3f69a5c6c0000000", "3fd7ae147ae147ae"]
+    },
+    {
+      "key": "20.linearRGBValues",
+      "kind": "value",
+      "value": [0.003131, 0.003131, 0.003131, 0.37]
+    },
+    {
+      "key": "20.stagedBits",
+      "kind": "value",
+      "value": ["3fa4b5dc40000000", "3fd7ae147ae147ae"]
+    },
+    {
+      "key": "20.directLinearGrayBits",
+      "kind": "value",
+      "value": ["3f69a5c6c0000000", "3fd7ae147ae147ae"]
+    },
+    {
+      "key": "20.directLinearGrayValues",
+      "kind": "value",
+      "value": [0.003131, 0.37]
+    },
+    {
+      "key": "20.stagedLinearGrayBits",
+      "kind": "value",
+      "value": ["3f69a5c6c0000000", "3fd7ae147ae147ae"]
+    },
+    {
+      "key": "20.stagedLinearGrayValues",
+      "kind": "value",
+      "value": [0.003131, 0.37]
+    },
+    {
+      "key": "20.viaDirectGrayBits",
+      "kind": "value",
+      "value": ["3fa4b5dc40000000", "3fd7ae147ae147ae"]
+    },
+    {
+      "key": "20.viaBothBits",
+      "kind": "value",
+      "value": ["3fa4b5dc40000000", "3fd7ae147ae147ae"]
+    },
+    {
+      "key": "20.success",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "20.getterValues",
+      "kind": "value",
+      "value": [0.04045, 0.37]
+    },
+    {
+      "key": "20.getterBits",
+      "kind": "value",
+      "value": ["3fa4b5dc40000000", "3fd7ae147ae147ae"]
+    },
+    {
+      "key": "21.inputBits",
+      "kind": "value",
+      "value": ["bfc999999999999a", "3fe0000000000000", "3ff4cccccccccccd", "3fd7ae147ae147ae"]
+    },
+    {
+      "key": "21.storedBits",
+      "kind": "value",
+      "value": ["bfc999999999999a", "3fe0000000000000", "3ff4cccccccccccd", "3fd7ae147ae147ae"]
+    },
+    {
+      "key": "21.directBits",
+      "kind": "value",
+      "value": ["3fe164c1c0000000", "3fd7ae147ae147ae"]
+    },
+    {
+      "key": "21.linearRGBBits",
+      "kind": "value",
+      "value": ["bfa0f31b40000000", "3fcb65b340000000", "3ffd2c11c0000000", "3fd7ae147ae147ae"]
+    },
+    {
+      "key": "21.linearRGBValues",
+      "kind": "value",
+      "value": [-0.033105, 0.214041, 1.823259, 0.37]
+    },
+    {
+      "key": "21.stagedBits",
+      "kind": "value",
+      "value": ["3fe164c1c0000000", "3fd7ae147ae147ae"]
+    },
+    {
+      "key": "21.directLinearGrayBits",
+      "kind": "value",
+      "value": ["3fd06bea80000000", "3fd7ae147ae147ae"]
+    },
+    {
+      "key": "21.directLinearGrayValues",
+      "kind": "value",
+      "value": [0.256587, 0.37]
+    },
+    {
+      "key": "21.stagedLinearGrayBits",
+      "kind": "value",
+      "value": ["3fd06bea80000000", "3fd7ae147ae147ae"]
+    },
+    {
+      "key": "21.stagedLinearGrayValues",
+      "kind": "value",
+      "value": [0.256587, 0.37]
+    },
+    {
+      "key": "21.viaDirectGrayBits",
+      "kind": "value",
+      "value": ["3fe164c1c0000000", "3fd7ae147ae147ae"]
+    },
+    {
+      "key": "21.viaBothBits",
+      "kind": "value",
+      "value": ["3fe164c1c0000000", "3fd7ae147ae147ae"]
+    },
+    {
+      "key": "21.success",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "21.getterValues",
+      "kind": "value",
+      "value": [0.543549, 0.37]
+    },
+    {
+      "key": "21.getterBits",
+      "kind": "value",
+      "value": ["3fe164c1c0000000", "3fd7ae147ae147ae"]
+    },
+    {
+      "key": "22.inputBits",
+      "kind": "value",
+      "value": ["3ff8000000000000", "3fe0000000000000", "3fc999999999999a", "3fd7ae147ae147ae"]
+    },
+    {
+      "key": "22.storedBits",
+      "kind": "value",
+      "value": ["3ff8000000000000", "3fe0000000000000", "3fc999999999999a", "3fd7ae147ae147ae"]
+    },
+    {
+      "key": "22.directBits",
+      "kind": "value",
+      "value": ["3febae3be0000000", "3fd7ae147ae147ae"]
+    },
+    {
+      "key": "22.linearRGBBits",
+      "kind": "value",
+      "value": ["40044c17e0000000", "3fcb65b340000000", "3fa0f31b40000000", "3fd7ae147ae147ae"]
+    },
+    {
+      "key": "22.linearRGBValues",
+      "kind": "value",
+      "value": [2.537155, 0.214041, 0.033105, 0.37]
+    },
+    {
+      "key": "22.stagedBits",
+      "kind": "value",
+      "value": ["3febae3be0000000", "3fd7ae147ae147ae"]
+    },
+    {
+      "key": "22.directLinearGrayBits",
+      "kind": "value",
+      "value": ["3fe709e1c0000000", "3fd7ae147ae147ae"]
+    },
+    {
+      "key": "22.directLinearGrayValues",
+      "kind": "value",
+      "value": [0.719956, 0.37]
+    },
+    {
+      "key": "22.stagedLinearGrayBits",
+      "kind": "value",
+      "value": ["3fe709e1c0000000", "3fd7ae147ae147ae"]
+    },
+    {
+      "key": "22.stagedLinearGrayValues",
+      "kind": "value",
+      "value": [0.719956, 0.37]
+    },
+    {
+      "key": "22.viaDirectGrayBits",
+      "kind": "value",
+      "value": ["3febae3be0000000", "3fd7ae147ae147ae"]
+    },
+    {
+      "key": "22.viaBothBits",
+      "kind": "value",
+      "value": ["3febae3be0000000", "3fd7ae147ae147ae"]
+    },
+    {
+      "key": "22.success",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "22.getterValues",
+      "kind": "value",
+      "value": [0.865019, 0.37]
+    },
+    {
+      "key": "22.getterBits",
+      "kind": "value",
+      "value": ["3febae3be0000000", "3fd7ae147ae147ae"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "afa02708ba14622d4729be9767f9aeb9ccaba7da0ed07cbcdcb7ad59dc145d46"
+}

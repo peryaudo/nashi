@@ -1,0 +1,33 @@
+{
+  "probe": "UIKit/UIColor/hsb_saturation_nan",
+  "records": [
+    {
+      "key": "value.space",
+      "kind": "value",
+      "value": "kCGColorSpaceExtendedSRGB"
+    },
+    {
+      "key": "value.components",
+      "kind": "value",
+      "value": ["NaN", 0.8, "NaN", 0.7]
+    },
+    {
+      "key": "value.bits",
+      "kind": "value",
+      "value": ["7ff8000000000000", "3fe999999999999a", "7ff8000000000000", "3fe6666666666666"]
+    },
+    {
+      "key": "value.alpha",
+      "kind": "value",
+      "value": 0.7
+    },
+    {
+      "key": "value.alphaBits",
+      "kind": "value",
+      "value": "3fe6666666666666"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d90fda047ea3af2c6eb8896bb9e4d9d34ce345a28f7c78d59e6583c02889fcf3"
+}

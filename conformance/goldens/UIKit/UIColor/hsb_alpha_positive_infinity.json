@@ -1,0 +1,33 @@
+{
+  "probe": "UIKit/UIColor/hsb_alpha_positive_infinity",
+  "records": [
+    {
+      "key": "value.space",
+      "kind": "value",
+      "value": "kCGColorSpaceExtendedSRGB"
+    },
+    {
+      "key": "value.components",
+      "kind": "value",
+      "value": [0.32, 0.8, 0.368, 1.0]
+    },
+    {
+      "key": "value.bits",
+      "kind": "value",
+      "value": ["3fd47ae147ae147c", "3fe999999999999a", "3fd78d4fdf3b6458", "3ff0000000000000"]
+    },
+    {
+      "key": "value.alpha",
+      "kind": "value",
+      "value": 1.0
+    },
+    {
+      "key": "value.alphaBits",
+      "kind": "value",
+      "value": "3ff0000000000000"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a933fd9ac83f28515a3797a6899ca8bdb1ab487d0e65590aa486804babc0490a"
+}
