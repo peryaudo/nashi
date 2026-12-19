@@ -43,9 +43,19 @@ func probe_QuartzCore_CATransform3D_invert_dense_cancellation(_ r: Recorder) {
     for (index, entries) in matrices.enumerated() {
         r.record("inverse_\(index)", bits(CATransform3DInvert(matrix(entries))))
         // Move the same cancellation to different cofactors and determinant terms.
-        let transposed = (0..<16).map { entries[($0 % 4) * 4 + $0 / 4] }
+        var transposed: [CGFloat] = []
+        var permuted: [CGFloat] = []
+        for row in 0..<4 {
+            let sourceRow = (row + 1) % 4
+            for column in 0..<4 {
+                let sourceColumn = (column + 2) % 4
+                let transposedIndex = column * 4 + row
+                let permutedIndex = sourceRow * 4 + sourceColumn
+                transposed.append(entries[transposedIndex])
+                permuted.append(entries[permutedIndex])
+            }
+        }
         r.record("transposed_\(index)", bits(CATransform3DInvert(matrix(transposed))))
-        let permuted = (0..<16).map { entries[(($0 / 4 + 1) % 4) * 4 + (($0 % 4 + 2) % 4)] }
         r.record("permuted_\(index)", bits(CATransform3DInvert(matrix(permuted))))
     }
 }
