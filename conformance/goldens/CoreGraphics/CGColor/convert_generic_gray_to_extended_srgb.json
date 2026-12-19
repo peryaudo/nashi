@@ -1,0 +1,88 @@
+{
+  "probe": "CoreGraphics/CGColor/convert_generic_gray_to_extended_srgb",
+  "records": [
+    {
+      "key": "0.present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "0.space",
+      "kind": "value",
+      "value": "kCGColorSpaceExtendedSRGB"
+    },
+    {
+      "key": "0.components",
+      "kind": "value",
+      "value": [0.008075, 0.008075, 0.008075, 0.7]
+    },
+    {
+      "key": "0.alpha",
+      "kind": "value",
+      "value": 0.7
+    },
+    {
+      "key": "1.present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "1.space",
+      "kind": "value",
+      "value": "kCGColorSpaceExtendedSRGB"
+    },
+    {
+      "key": "1.components",
+      "kind": "value",
+      "value": [0.236546, 0.236546, 0.236546, 0.7]
+    },
+    {
+      "key": "1.alpha",
+      "kind": "value",
+      "value": 0.7
+    },
+    {
+      "key": "2.present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "2.space",
+      "kind": "value",
+      "value": "kCGColorSpaceExtendedSRGB"
+    },
+    {
+      "key": "2.components",
+      "kind": "value",
+      "value": [0.572307, 0.572307, 0.572307, 0.7]
+    },
+    {
+      "key": "2.alpha",
+      "kind": "value",
+      "value": 0.7
+    },
+    {
+      "key": "3.present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "3.space",
+      "kind": "value",
+      "value": "kCGColorSpaceExtendedSRGB"
+    },
+    {
+      "key": "3.components",
+      "kind": "value",
+      "value": [1.0, 1.0, 1.0, 0.7]
+    },
+    {
+      "key": "3.alpha",
+      "kind": "value",
+      "value": 0.7
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "49e8a401772e92d86324c010ba4dad41239e2c9184b0a591ad3f2cd6472fdc26"
+}

@@ -1,0 +1,108 @@
+{
+  "probe": "CoreGraphics/CGColor/generic_gray_low_conversion",
+  "records": [
+    {
+      "key": "0.present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "0.space",
+      "kind": "value",
+      "value": "kCGColorSpaceSRGB"
+    },
+    {
+      "key": "0.components",
+      "kind": "value",
+      "value": [0.000808, 0.000808, 0.000808, 0.7]
+    },
+    {
+      "key": "0.alpha",
+      "kind": "value",
+      "value": 0.7
+    },
+    {
+      "key": "1.present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "1.space",
+      "kind": "value",
+      "value": "kCGColorSpaceSRGB"
+    },
+    {
+      "key": "1.components",
+      "kind": "value",
+      "value": [0.008075, 0.008075, 0.008075, 0.7]
+    },
+    {
+      "key": "1.alpha",
+      "kind": "value",
+      "value": 0.7
+    },
+    {
+      "key": "2.present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "2.space",
+      "kind": "value",
+      "value": "kCGColorSpaceSRGB"
+    },
+    {
+      "key": "2.components",
+      "kind": "value",
+      "value": [0.024225, 0.024225, 0.024225, 0.7]
+    },
+    {
+      "key": "2.alpha",
+      "kind": "value",
+      "value": 0.7
+    },
+    {
+      "key": "3.present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "3.space",
+      "kind": "value",
+      "value": "kCGColorSpaceSRGB"
+    },
+    {
+      "key": "3.components",
+      "kind": "value",
+      "value": [0.025234, 0.025234, 0.025234, 0.7]
+    },
+    {
+      "key": "3.alpha",
+      "kind": "value",
+      "value": 0.7
+    },
+    {
+      "key": "4.present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "4.space",
+      "kind": "value",
+      "value": "kCGColorSpaceSRGB"
+    },
+    {
+      "key": "4.components",
+      "kind": "value",
+      "value": [0.039352, 0.039352, 0.039352, 0.7]
+    },
+    {
+      "key": "4.alpha",
+      "kind": "value",
+      "value": 0.7
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6531557f2841918eb1af0a74069e4a3db11bec25a237d5ca05e798a4cbfaa1d3"
+}

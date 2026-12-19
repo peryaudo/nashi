@@ -1,0 +1,88 @@
+{
+  "probe": "CoreGraphics/CGColor/convert_extended_gray_to_generic_gray",
+  "records": [
+    {
+      "key": "0.present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "0.space",
+      "kind": "value",
+      "value": "kCGColorSpaceGenericGray"
+    },
+    {
+      "key": "0.components",
+      "kind": "value",
+      "value": [0.012384, 0.61]
+    },
+    {
+      "key": "0.alpha",
+      "kind": "value",
+      "value": 0.61
+    },
+    {
+      "key": "1.present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "1.space",
+      "kind": "value",
+      "value": "kCGColorSpaceGenericGray"
+    },
+    {
+      "key": "1.components",
+      "kind": "value",
+      "value": [0.135027, 0.61]
+    },
+    {
+      "key": "1.alpha",
+      "kind": "value",
+      "value": 0.61
+    },
+    {
+      "key": "2.present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "2.space",
+      "kind": "value",
+      "value": "kCGColorSpaceGenericGray"
+    },
+    {
+      "key": "2.components",
+      "kind": "value",
+      "value": [0.424672, 0.61]
+    },
+    {
+      "key": "2.alpha",
+      "kind": "value",
+      "value": 0.61
+    },
+    {
+      "key": "3.present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "3.space",
+      "kind": "value",
+      "value": "kCGColorSpaceGenericGray"
+    },
+    {
+      "key": "3.components",
+      "kind": "value",
+      "value": [1.0, 0.61]
+    },
+    {
+      "key": "3.alpha",
+      "kind": "value",
+      "value": 0.61
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "832d295f5a738340bbf4c4a95c6ab0235ccebee4ec1eea6db8ac262ac04ebea9"
+}

@@ -1,0 +1,43 @@
+{
+  "probe": "CoreGraphics/CGColor/convert_own_generic_rgb",
+  "records": [
+    {
+      "key": "present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "identical",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "space",
+      "kind": "value",
+      "value": "kCGColorSpaceGenericRGB"
+    },
+    {
+      "key": "components",
+      "kind": "value",
+      "value": [0.1, 0.1, 0.1, 0.37]
+    },
+    {
+      "key": "unchanged",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "floatPrecision",
+      "kind": "value",
+      "value": [false, false, false]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fcee9583586839b337999c80e0b69ce9b827491870aae642962c70fdc3139fb7"
+}

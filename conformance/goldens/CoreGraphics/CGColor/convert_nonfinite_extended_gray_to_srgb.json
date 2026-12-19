@@ -1,0 +1,68 @@
+{
+  "probe": "CoreGraphics/CGColor/convert_nonfinite_extended_gray_to_srgb",
+  "records": [
+    {
+      "key": "0.present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "0.space",
+      "kind": "value",
+      "value": "kCGColorSpaceSRGB"
+    },
+    {
+      "key": "0.components",
+      "kind": "value",
+      "value": ["nan", "nan", "nan", "finite"]
+    },
+    {
+      "key": "0.finiteValues",
+      "kind": "value",
+      "value": [null, null, null, 0.7]
+    },
+    {
+      "key": "1.present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "1.space",
+      "kind": "value",
+      "value": "kCGColorSpaceSRGB"
+    },
+    {
+      "key": "1.components",
+      "kind": "value",
+      "value": ["finite", "finite", "finite", "finite"]
+    },
+    {
+      "key": "1.finiteValues",
+      "kind": "value",
+      "value": [1.0, 1.0, 1.0, 0.7]
+    },
+    {
+      "key": "2.present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "2.space",
+      "kind": "value",
+      "value": "kCGColorSpaceSRGB"
+    },
+    {
+      "key": "2.components",
+      "kind": "value",
+      "value": ["finite", "finite", "finite", "finite"]
+    },
+    {
+      "key": "2.finiteValues",
+      "kind": "value",
+      "value": [0.0, 0.0, 0.0, 0.7]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "65eb2c138d367f43923c3bad6fc38a4377d9a4e2408cd70b04fa6a37202cc605"
+}

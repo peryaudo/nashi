@@ -1,0 +1,88 @@
+{
+  "probe": "CoreGraphics/CGColor/dawn_under_cedar",
+  "records": [
+    {
+      "key": "0.present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "0.space",
+      "kind": "value",
+      "value": "kCGColorSpaceSRGB"
+    },
+    {
+      "key": "0.components",
+      "kind": "value",
+      "value": [0.001615, 0.001615, 0.001615, 0.43]
+    },
+    {
+      "key": "0.alpha",
+      "kind": "value",
+      "value": 0.43
+    },
+    {
+      "key": "1.present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "1.space",
+      "kind": "value",
+      "value": "kCGColorSpaceSRGB"
+    },
+    {
+      "key": "1.components",
+      "kind": "value",
+      "value": [0.012113, 0.012113, 0.012113, 0.43]
+    },
+    {
+      "key": "1.alpha",
+      "kind": "value",
+      "value": 0.43
+    },
+    {
+      "key": "2.present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "2.space",
+      "kind": "value",
+      "value": "kCGColorSpaceSRGB"
+    },
+    {
+      "key": "2.components",
+      "kind": "value",
+      "value": [0.020188, 0.020188, 0.020188, 0.43]
+    },
+    {
+      "key": "2.alpha",
+      "kind": "value",
+      "value": 0.43
+    },
+    {
+      "key": "3.present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "3.space",
+      "kind": "value",
+      "value": "kCGColorSpaceSRGB"
+    },
+    {
+      "key": "3.components",
+      "kind": "value",
+      "value": [0.026335, 0.026335, 0.026335, 0.43]
+    },
+    {
+      "key": "3.alpha",
+      "kind": "value",
+      "value": 0.43
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d388ed107644915a335e59789c2b69bdd9f97a3956072e3a4a1fac38ab3e1702"
+}

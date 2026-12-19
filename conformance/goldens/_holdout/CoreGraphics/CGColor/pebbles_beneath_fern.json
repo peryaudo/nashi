@@ -1,0 +1,48 @@
+{
+  "probe": "CoreGraphics/CGColor/pebbles_beneath_fern",
+  "records": [
+    {
+      "key": "0.present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "0.space",
+      "kind": "value",
+      "value": "kCGColorSpaceExtendedSRGB"
+    },
+    {
+      "key": "0.components",
+      "kind": "value",
+      "value": [-0.067559, 0.898626, 0.043196, 0.7]
+    },
+    {
+      "key": "0.alpha",
+      "kind": "value",
+      "value": 0.7
+    },
+    {
+      "key": "1.present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "1.space",
+      "kind": "value",
+      "value": "kCGColorSpaceExtendedSRGB"
+    },
+    {
+      "key": "1.components",
+      "kind": "value",
+      "value": [0.377812, 0.218185, 0.838484, 0.7]
+    },
+    {
+      "key": "1.alpha",
+      "kind": "value",
+      "value": 0.7
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "dc87beed80112dd15877e8a01b3f1fb9c4b36cc85b004a2be08e270b149904bc"
+}

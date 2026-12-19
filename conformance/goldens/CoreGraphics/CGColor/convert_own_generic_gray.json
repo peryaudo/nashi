@@ -1,0 +1,43 @@
+{
+  "probe": "CoreGraphics/CGColor/convert_own_generic_gray",
+  "records": [
+    {
+      "key": "present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "identical",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "space",
+      "kind": "value",
+      "value": "kCGColorSpaceGenericGray"
+    },
+    {
+      "key": "components",
+      "kind": "value",
+      "value": [0.1, 0.37]
+    },
+    {
+      "key": "unchanged",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "floatPrecision",
+      "kind": "value",
+      "value": [false]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "25630cd7ff60fd96c747545d5a0c88183067813881f5a004241afae6283eab58"
+}

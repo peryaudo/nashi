@@ -1,0 +1,48 @@
+{
+  "probe": "CoreGraphics/CGColor/willow_beside_brook",
+  "records": [
+    {
+      "key": "0.present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "0.space",
+      "kind": "value",
+      "value": "kCGColorSpaceGenericGray"
+    },
+    {
+      "key": "0.components",
+      "kind": "value",
+      "value": [0.515463, 0.32]
+    },
+    {
+      "key": "0.alpha",
+      "kind": "value",
+      "value": 0.32
+    },
+    {
+      "key": "1.present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "1.space",
+      "kind": "value",
+      "value": "kCGColorSpaceGenericGray"
+    },
+    {
+      "key": "1.components",
+      "kind": "value",
+      "value": [0.455552, 0.32]
+    },
+    {
+      "key": "1.alpha",
+      "kind": "value",
+      "value": 0.32
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "af7ffa8059dd04d7287bbe584bd105f7bf12fa116209698132b218fdb449fa75"
+}

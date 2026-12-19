@@ -1,0 +1,68 @@
+{
+  "probe": "CoreGraphics/CGColor/mist_above_meadow",
+  "records": [
+    {
+      "key": "0.present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "0.space",
+      "kind": "value",
+      "value": "kCGColorSpaceGenericGrayGamma2_2"
+    },
+    {
+      "key": "0.components",
+      "kind": "value",
+      "value": [0.020188, 0.42]
+    },
+    {
+      "key": "0.alpha",
+      "kind": "value",
+      "value": 0.42
+    },
+    {
+      "key": "1.present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "1.space",
+      "kind": "value",
+      "value": "kCGColorSpaceGenericGrayGamma2_2"
+    },
+    {
+      "key": "1.components",
+      "kind": "value",
+      "value": [0.4455, 0.42]
+    },
+    {
+      "key": "1.alpha",
+      "kind": "value",
+      "value": 0.42
+    },
+    {
+      "key": "2.present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "2.space",
+      "kind": "value",
+      "value": "kCGColorSpaceGenericGrayGamma2_2"
+    },
+    {
+      "key": "2.components",
+      "kind": "value",
+      "value": [0.870682, 0.42]
+    },
+    {
+      "key": "2.alpha",
+      "kind": "value",
+      "value": 0.42
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f33612205209e225c156aab90aa619467dbcb975bea51cdfd0f8399e8f4aa86b"
+}

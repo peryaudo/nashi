@@ -1,0 +1,43 @@
+{
+  "probe": "CoreGraphics/CGColor/convert_own_device_gray",
+  "records": [
+    {
+      "key": "present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "identical",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "space",
+      "kind": "value",
+      "value": "kCGColorSpaceGenericGrayGamma2_2"
+    },
+    {
+      "key": "components",
+      "kind": "value",
+      "value": [0.1, 0.37]
+    },
+    {
+      "key": "unchanged",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "floatPrecision",
+      "kind": "value",
+      "value": [false]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3695533dec591ab0a1f955286b7c4f54519a455d4c8a78b0e6851ac11a8bdf92"
+}

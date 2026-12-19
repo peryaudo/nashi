@@ -1,0 +1,43 @@
+{
+  "probe": "CoreGraphics/CGColor/acorn_near_stone",
+  "records": [
+    {
+      "key": "present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "identical",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "space",
+      "kind": "value",
+      "value": "kCGColorSpaceGenericRGB"
+    },
+    {
+      "key": "components",
+      "kind": "value",
+      "value": [0.23, 0.39, 0.67, 0.52]
+    },
+    {
+      "key": "unchanged",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "floatPrecision",
+      "kind": "value",
+      "value": [false, false, false]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "92ec10023def99e3e6db12727082fe7fa3f74b61275b5e971171ab05d6749bea"
+}

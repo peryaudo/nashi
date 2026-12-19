@@ -1,0 +1,43 @@
+{
+  "probe": "CoreGraphics/CGColor/convert_own_device_rgb",
+  "records": [
+    {
+      "key": "present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "identical",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "space",
+      "kind": "value",
+      "value": "kCGColorSpaceSRGB"
+    },
+    {
+      "key": "components",
+      "kind": "value",
+      "value": [0.1, 0.1, 0.1, 0.37]
+    },
+    {
+      "key": "unchanged",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "floatPrecision",
+      "kind": "value",
+      "value": [false, false, false]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "08b54cb4660dbb6f82aba4fa669edb678f11f536a6d75f4d86d5dc58c60cd8a0"
+}
