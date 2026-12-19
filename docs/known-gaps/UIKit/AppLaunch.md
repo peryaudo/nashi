@@ -15,8 +15,8 @@ The area needs a few members of types that are larger than it. These types have 
 | `UIApplication.LaunchOptionsKey` | the type, `init(rawValue:)`, `rawValue`, the conformances | the deprecated keys |
 | `UIApplicationDelegate` | the two launch methods, `applicationDidBecomeActive(_:)`, `window`, `main()` | every other method |
 | `UIScreen` | `main`, `bounds`, `scale`, `nativeBounds`, `nativeScale` | coordinate spaces, brightness, modes, overscan, EDR, latency, capture, notifications, `screens`, the conformances |
-| `UIWindow` | the two frame initializers, `rootViewController`, `screen`, the key window members, `makeKeyAndVisible()` | `init(windowScene:)`, `windowScene`, `windowLevel` with `Level`, coordinate conversion, `sendEvent(_:)`, the notifications and message types, layout guides, the conformances |
-| `UIViewController` | the two initializers, `view`, `viewIfLoaded`, `isViewLoaded`, `loadView()`, `loadViewIfNeeded()`, `viewDidLoad()`, the appearing and layout callbacks, `NSCoding` | everything else, first `viewWillDisappear(_:)`, `viewDidDisappear(_:)`, containment, presentation, `nibName`, `nibBundle`, `title`, the safe area |
+| `UIWindow` | the two frame initializers, `rootViewController`, `screen`, the key window members, `makeKeyAndVisible()`, inherited `isHidden` and `layoutSubviews()` | `init(windowScene:)`, `windowScene`, `windowLevel` with `Level`, coordinate conversion, `sendEvent(_:)`, the notifications and message types, layout guides, the conformances |
+| `UIViewController` | the three initializers, `view`, `viewIfLoaded`, `isViewLoaded`, `loadView()`, `loadViewIfNeeded()`, `viewDidLoad()`, the appearing and layout callbacks, `NSCoding` | everything else, first `viewWillDisappear(_:)`, `viewDidDisappear(_:)`, containment, presentation, `nibName`, `nibBundle`, `title`, the safe area |
 
 `UIResponder` stays without members, so the responder chain from the view over its controller to the window and the application
 cannot be observed yet.
@@ -24,7 +24,7 @@ cannot be observed yet.
 ## Without a documentation page
 
 - `UIViewController.init()`: https://developer.apple.com/documentation/uikit/uiviewcontroller/init() answers 404. It is declared as
-  the override of `NSObject.init()`, which has an entry, and has none of its own.
+  the override of `NSObject.init()`. Its inventory entry cites the superclass's documented initializer and its compile probe checks `UIViewController()`.
 
 ## Not part of the area
 

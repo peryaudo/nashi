@@ -10749,6 +10749,26 @@
       "compileProbe": "UIKit/AppLaunch/compile_UIWindow_init_frame"
     },
     {
+      "name": "UIWindow.isHidden",
+      "kind": "property",
+      "declaration": "var isHidden: Bool { get set }",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiview/ishidden",
+      "area": "UIKit/UIWindow",
+      "compileProbe": "UIKit/AppLaunch/compile_UIWindow_isHidden"
+    },
+    {
+      "name": "UIWindow.layoutSubviews()",
+      "kind": "method",
+      "declaration": "func layoutSubviews()",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiview/layoutsubviews()",
+      "area": "UIKit/UIWindow",
+      "compileProbe": "UIKit/AppLaunch/compile_UIWindow_layoutSubviews"
+    },
+    {
       "name": "UIWindow.rootViewController",
       "kind": "property",
       "declaration": "var rootViewController: UIViewController? { get set }",
@@ -10898,6 +10918,21 @@
       "url": "https://developer.apple.com/documentation/uikit/uiviewcontroller",
       "area": "UIKit/UIViewController",
       "compileProbe": "UIKit/AppLaunch/compile_conformances_UIViewController"
+    },
+    {
+      "name": "UIViewController.init()",
+      "kind": "init",
+      "declaration": "convenience init()",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/objectivec/nsobject-swift.class/init()",
+      "area": "UIKit/UIViewController",
+      "compileProbe": "UIKit/AppLaunch/compile_UIViewController_init"
     },
     {
       "name": "UIViewController.init(nibName:bundle:)",

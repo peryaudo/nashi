@@ -32,6 +32,9 @@ Read 2026-12-19, one page at a time, in their JSON form under
 | [TN] | https://developer.apple.com/documentation/technotes/tn3187-migrating-to-the-uikit-scene-based-life-cycle |
 | [Scr] | U/uiscreen, with /main, /bounds, /scale, /nativebounds, /nativescale |
 | [Win] | U/uiwindow, with /init(), /init(frame:), /screen |
+| [hidden] | U/uiview/ishidden |
+| [subviewLayout] | U/uiview/layoutsubviews() |
+| [objectInit] | https://developer.apple.com/documentation/objectivec/nsobject-swift.class/init() |
 | [root] | U/uiwindow/rootviewcontroller |
 | [key] | U/uiwindow/makekeyandvisible(), /makekey(), /becomekey(), /resignkey(), /iskeywindow, /canbecomekey |
 | [VC] | U/uiviewcontroller |
@@ -67,9 +70,13 @@ Read 2026-12-19, one page at a time, in their JSON form under
 - `LaunchOptionsKey` wraps a string. The key has to bridge to `NSString` for the dictionary to appear in an
   Objective-C method; that conformance is a requirement of the language (`_ObjectiveCBridgeable`), not an
   entry of its own.
-- `UIViewController()` has no page (404). It is `NSObject`'s `init()`; the class overrides it as a convenience
-  initializer, since `init(nibName:bundle:)` is the designated one [nib].
+- `UIViewController()` has no page (404). It is `NSObject`'s `init()` [objectInit]; the class overrides it as a convenience
+  initializer, since `init(nibName:bundle:)` is the designated one [nib]. The inventory entry uses the inherited documentation
+  URL. The `controller_initializers` oracle observation confirms the zero-argument call and its designated initializer path.
 - `UIWindow.init()` and `init(frame:)` have pages of their own [Win] and are inherited from `UIView`.
+- `UIWindow.isHidden` and `UIWindow.layoutSubviews()` use the inherited `UIView` signatures [hidden], [subviewLayout].
+  Inventory entries under `UIKit/UIWindow` cite those superclass pages and have receiver-specific compile probes in AppLaunch.
+  The visibility and root sizing probes cover their effects during window presentation and layout.
 - `UIApplication.delegate` is `unowned(unsafe)` on its page: the property keeps no reference.
 
 ## Documented behavior
