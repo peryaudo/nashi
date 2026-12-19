@@ -979,3 +979,18 @@ Members with a documentation page that the area of the view as a hierarchy over 
   They remain unskipped and are owed by
   `UIKit/UIViewOnTarget`. See the [memo](spec/UIKit/UIView.md#oracle-answers)
   for the oracle observations.
+
+## UIKit/UIColor
+
+Members and conformances with a documentation page that the area of fixed colors does not declare (`docs/spec/UIKit/UIColor.md`, "Scope"); none has an `api-docs` entry:
+
+- 2026-12-18 `init(displayP3Red:green:blue:alpha:)`, `init(red:green:blue:alpha:exposure:)`, `init(red:green:blue:alpha:linearExposure:)`, `linearExposure`, `applyingContentHeadroom(_:)` and `standardDynamicRange`: they need spaces and headroom that `CoreGraphics` lacks.
+- 2026-12-18 `init(named:)`, `init(named:in:compatibleWith:)`, `init(named:inBundle:compatibleWithTraitCollection:)` and `init(resource:)` (asset catalogs); `init(patternImage:)` (`UIImage` and patterns); `init(ciColor:)`, `init(CIColor:)` and `ciColor` (Core Image); `init(_:)` from SwiftUI's `Color`.
+- 2026-12-18 `set()`, `setFill()` and `setStroke()` (the current drawing context), `accessibilityName`, `prominence`, `withProminence(_:)` and `UIColor.Prominence`.
+- 2026-12-18 `init(coder:)` with the conformances `NSCoding` and `NSSecureCoding`, and the conformances `NSItemProviderReading` and `NSItemProviderWriting`.
+- 2026-12-18 `init(CGColor:)`: two pages carry this spelling beside `init(cgColor:)` and say nothing of it. Whether it compiles is U29 of the memo.
+
+Other gaps:
+
+- 2026-12-18 Color literals: no documentation page was found under `UIColor`. Apple's official overlay (swift-5.0-RELEASE, `stdlib/public/SDK/UIKit/UIKit.swift`) shows the conformance to `_ExpressibleByColorLiteral`, whose initializer passes its `Float` values to `init(red:green:blue:alpha:)`, and the alias `_ColorLiteralType`. Not declared yet.
+- 2026-12-18 `init(dynamicProvider:)`, `resolvedColor(with:)` and the adaptable colors are declared and trap. `UITraitCollection` is a name without members.

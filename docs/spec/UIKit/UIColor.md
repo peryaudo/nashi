@@ -1,0 +1,215 @@
+<!-- SPDX-License-Identifier: Apache-2.0 -->
+# UIKit/UIColor
+
+Spec memo for `UIColor` as far as fixed colors need it (PROMPT.md §7.6 step 2). "Documented behavior"
+holds own-words summaries of the cited pages. What the pages leave open is under "Unspecified".
+The oracle has not run for this area: nothing here is an oracle answer about `UIColor`.
+
+## Sources
+
+Read 2026-12-18, one page at a time. `UC` is https://developer.apple.com/documentation/uikit/uicolor
+
+| Tag | Page |
+|---|---|
+| [C] | UC |
+| [RGB] | UC/init(red:green:blue:alpha:) |
+| [W] | UC/init(white:alpha:) |
+| [HSB] | UC/init(hue:saturation:brightness:alpha:) |
+| [CG] | UC/init(cgcolor:)-27r9g |
+| [CGo] | UC/init(cgcolor:)-58l83 and UC/init(cgcolor:)-9d9vs |
+| [Get] | UC/cgcolor |
+| [GR] | UC/getred(_:green:blue:alpha:) |
+| [GW] | UC/getwhite(_:alpha:) |
+| [GH] | UC/gethue(_:saturation:brightness:alpha:) |
+| [A] | UC/withalphacomponent(_:) |
+| [Fixed] | UC/black, blue, brown, clear, cyan, darkgray, gray, green, lightgray, magenta, orange, purple, red, white, yellow |
+| [Text] | UC/darktext, UC/lighttext |
+| [Dyn] | UC/init(dynamicprovider:), UC/resolvedcolor(with:) |
+| [Std] | https://developer.apple.com/documentation/uikit/standard-colors and the page of each adaptable color it lists |
+| [UI] | https://developer.apple.com/documentation/uikit/ui-element-colors and the page of each color it lists |
+| [Make] | https://developer.apple.com/documentation/uikit/color-creation |
+| [Space] | https://developer.apple.com/documentation/uikit/determining-color-values-with-color-spaces |
+| [T] | https://developer.apple.com/documentation/uikit/uitraitcollection |
+| [Eq] | https://developer.apple.com/documentation/objectivec/nsobjectprotocol/isequal(_:) and `hash` beside it |
+| [OV] | https://github.com/swiftlang/swift/blob/swift-5.0-RELEASE/stdlib/public/SDK/UIKit/UIKit.swift (Apple's official OSS, an old release) |
+
+The [Eq] pages and the page of `NSCopying.copy(with:)` are cited as the pages of the requirements;
+they were not read again for this area.
+
+## Scope
+
+The 80 entries of `api-docs/UIKit.json`, declared in two files:
+
+- `Sources/UIKit/UIColor.swift`, which this area implements: the class, the four initializers
+  [RGB], [W], [HSB], [CG], `cgColor`, the three getters, `withAlphaComponent(_:)`, `isEqual(_:)`,
+  `hash`, `copy(with:)`, the fifteen colors of [Fixed], and `darkText` and `lightText`, which are
+  system colors by name and do not adapt [Text]. `init(dynamicProvider:)` is declared there too,
+  because an extension cannot hold a designated initializer, and keeps its trap.
+- `Sources/UIKit/UIColor+Dynamic.swift`, whose members keep their trap until the area of dynamic and
+  system colors: `resolvedColor(with:)`, the eighteen adaptable colors of [Std], and the twenty colors of [UI]
+  but the two of [Text]. `UITraitCollection` is there as a name without members
+  (`"membersTranscribed": false`), because two signatures need it.
+
+How the entries were transcribed:
+
+- A platform a page names without a version is `null`. The pages of [Text] give no version at all, so
+  their `availability` is empty, which `tools/api-coverage` counts as current.
+- `isEqual(_:)`, `hash` and `copy(with:)` have no page under `UIColor`; they carry `requirementOf`,
+  cite the protocol's page, and have the availability of the class.
+- The conformances are those [C] lists, without `Copyable` and `Escapable`, which every class has, and
+  without those named below.
+
+Not in this area, each recorded in `docs/known-gaps.md`: archiving, item providers, Display P3, the
+exposure and headroom members, prominence, named and resource colors, pattern images,
+`CIColor`, SwiftUI's `Color`, `accessibilityName`, the three drawing methods, and color literals.
+
+## Documented behavior
+
+The type
+- A color is a class instance derived from `NSObject`; [C] lists it as `Sendable`, and asks that what a
+  subclass adds be safe on any thread. Subclassing is meant for further color spaces or models [C].
+- It usually stores its value as a `CGColor` with a space [Space].
+
+Spaces and ranges. What the pages say for apps linked for iOS 9 and earlier does not apply to Nashi.
+- Since iOS 10 the spaces are extended sRGB and extended gray, and components are kept outside
+  0 to 1 [Space].
+- [RGB] and [HSB] make a color in extended sRGB and never clamp the color components. Alpha is clamped
+  to 0 to 1.
+- [W] does not clamp the white component and clamps alpha. Its page says the color is
+  in the device gray space, while [Space] says extended gray (U1).
+- [CG] keeps the space of the given `CGColor`.
+
+Getters
+- [GR] gives red, green, blue and alpha, [GW] white and alpha, [GH] hue, saturation, brightness and
+  alpha. Every pointer is optional.
+- They convert when the color's space is compatible and return true; otherwise they return false and
+  leave the arguments as they were. No page says which spaces are compatible.
+- Values may lie outside 0 to 1, which means outside the sRGB gamut. Alpha is in 0 to 1.
+- `cgColor` is the Quartz color of the object. It does not follow a later change of appearance [Get].
+
+Alpha
+- [A] gives a color of the same space and components with another alpha, clamped to 0 to 1.
+
+Fixed colors, all with alpha 1 but `clear` [Fixed]
+
+| Color | Documented value | Color | Documented value |
+|---|---|---|---|
+| `black` | gray 0, called a color in sRGB | `red` | 1, 0, 0 |
+| `darkGray` | gray 1/3 | `green` | 0, 1, 0 |
+| `gray` | gray 0.5 | `blue` | 0, 0, 1 |
+| `lightGray` | gray 2/3 | `cyan` | 0, 1, 1 |
+| `white` | gray 1 | `magenta` | 1, 0, 1 |
+| `clear` | gray 0, alpha 0 | `yellow` | 1, 1, 0 |
+| `brown` | 0.6, 0.4, 0.2 | `orange` | 1, 0.5, 0 |
+| | | `purple` | 0.5, 0, 0.5 |
+
+- `darkText` is for a light background and `lightText` for a dark one; neither adapts. No page gives
+  their values [Text].
+
+Dynamic colors, outside this area
+- `init(dynamicProvider:)` takes a closure that makes the color for a trait collection.
+  `resolvedColor(with:)` gives the color for the given traits, which is no longer dynamic [Dyn].
+- The adaptable colors follow the trait environment [Std], [UI]. `tintColor` resolves at run time to
+  the tint of the app or of the hierarchy [UI].
+
+Equality
+- No page under `UIColor` says when two colors are equal. [C] lists `Equatable` and `Hashable`, which
+  come from `NSObject`; equal objects must have equal hashes [Eq].
+
+## What other areas already give
+
+`docs/spec/CoreGraphics/CGColor.md` holds the goldens of `CGColor`: it keeps `Double` components, its
+equality compares space and components, the copy with another alpha does not clamp, and its conversion
+between spaces follows recorded rules. They are facts about `CGColor`, and only candidates here. That
+[A] promises a clamp where the `CGColor` copy has none is one place where `UIColor` cannot be assumed
+to pass a call on.
+
+## Unspecified: confirm with a probe
+
+Components are recorded with their bits as well as their values, since `Double` and `Float` precision
+must be told apart. The space is `cgColor.colorSpace?.name`.
+
+Creation
+- U1. The space name, component count and components of `cgColor` for [RGB], [W] and [HSB]. For [W] the
+  candidates are device gray, extended gray and gamma 2.2 gray.
+- U2. Precision: 0.1, 1.0/3.0 and 0.7 through each initializer, read from `cgColor` and from
+  the getter. The candidates are the `Double` given, or the nearest `Float`.
+- U3. Out of range: -0.5 and 1.5 as each color component and as alpha, through [RGB], [W], [HSB]. The
+  space of a color with components outside 0 to 1 against that of one inside.
+- U4. NaN, both infinities and -0.0 as a component and as alpha, through [RGB] and [W].
+- U5. HSB to RGB: the six corners (hue 0, 1/6, 2/6, 3/6, 4/6, 5/6 at full saturation and brightness), one
+  hue inside each sextant with saturation 0.6 and brightness 0.8, saturation 0, and brightness 0. The candidate is
+  the usual hexagonal model; the bits show its order of operations.
+- U6. HSB with hue 1, 1.25 and -0.25: wrapped around the circle, clamped, or carried on linearly.
+  Saturation and brightness at -0.5 and 1.5, which [HSB] says are not clamped: the RGB components that result.
+
+`init(cgColor:)`
+- U7. With a `CGColor` of each of the six spaces of the `CGColor` area and of the two generic spaces:
+  whether `cgColor` returns the same object, an equal one, or one of another space.
+- U8. The result and the values of the three getters for each color of U7, with components
+  that tell conversions apart: (0.2, 0.4, 0.6) for RGB and 0.18 for gray.
+- U9. A `CGColor` whose alpha lies outside 0 to 1, which `copy(alpha:)` can make: `cgColor`, and the
+  alpha of each getter, clamped or not.
+
+Getters
+- U10. `getRed` of a gray color: false, or true with the white value repeated or converted between curves.
+- U11. `getWhite` of an RGB color, for the primaries, (0.5, 0.5, 0.5) and (0.2, 0.4, 0.6): false with the
+  arguments unchanged, or true, and then by which weights and on linear or encoded values.
+- U12. `getHue` of the primaries, the secondaries, (0.2, 0.4, 0.6), (0.6, 0.4, 0.2) and (0.8, 0.2, 0.5).
+  Without chroma, for black, white and a gray, in RGB and from [W]: which hue and saturation are given.
+  With red the largest and blue above green: whether hue is in 0 to 1 or negative.
+- U13. `getHue` of components outside 0 to 1, such as (1.5, 0.5, 0.2), (-0.5, 0.2, 0.4) and (-0.2, -0.4, -0.6).
+- U14. HSB in and out: whether (0.35, 0.6, 0.8) comes back with the same bits, and what hue 1
+  and saturation 0 with hue 0.3 come back as.
+- U15. nil for every pointer, and for all but one: the Bool result, and whether the one is written.
+
+Alpha
+- U16. `withAlphaComponent(_:)` with 0, 0.5, 1, -0.5, 1.5 and NaN on an RGB, a gray and a
+  `cgColor`-made color: the space, the components, and the alpha, whose clamp [A] promises.
+- U17. The same with the alpha the color already has: the same object or another one; equal or not.
+
+Fixed colors
+- U18. The space, components and alpha of `cgColor`, and the result of the three getters, for all
+  fifteen colors of [Fixed] and the two of [Text]. No rule generates them, so the domain is recorded
+  whole. It shows whether the grays are in a gray or an RGB space (the page of `black` says sRGB), and whether 1/3 and
+  2/3 are the fractions or decimals cut short.
+- U19. Whether two reads of one fixed color give the same object.
+
+Equality and hash
+- U20. Each fixed color against a color made from its documented components, by [RGB] and by [W]. White
+  as gray against (1, 1, 1); red by [RGB] against red by [HSB].
+- U21. Pairs that differ only in alpha; two fully clear colors of different components; 0.0 against -0.0;
+  two values that differ only below `Float` precision; a NaN component against itself and against a
+  second color made alike.
+- U22. A color by [RGB] against `init(cgColor:)` of its own `cgColor`, and against one of equal
+  components in device RGB, sRGB and extended sRGB.
+- U23. `isEqual(_:)` with nil, a string, and the color's `cgColor`.
+- U24. Whether the equal pairs of U20 to U22 have equal `hash` and `hashValue` and collapse in a `Set`. Hash
+  values themselves are not recorded.
+
+Object
+- U25. `copy()` and `copy(with:)`: the same object or another one, equal or not.
+- U26. `description` and `debugDescription` of an RGB, a gray and a `cgColor`-made color, and of
+  (0.1, 1.0/3.0, 1.5), which shows the number format. Where a text holds an address, the probe records only that it does.
+- U27. `UIColor()`: whether it compiles, and if it does, what `cgColor` and the getters give.
+  The target declares no such initializer until the oracle answers.
+- U28. `String(reflecting: UIColor.self)`. The class of an instance is not probed: it
+  may be a private class.
+- U29. Whether `init(CGColor:)`, spelled as on the two pages of [CGo], compiles. Those pages carry a
+  declaration and no text, beside the documented `init(cgColor:)`. It is not declared here.
+- U30. Whether `UIColor` compiles in a `@Sendable` closure under strict concurrency.
+- U31. A subclass that overrides `withAlphaComponent(_:)` and calls `super`: whether it compiles, and what
+  the call gives.
+
+Compile probes
+- U32. Every entry of `api-docs/UIKit.json` has a compile probe, among them the members that keep their trap:
+  a compile probe names a member and never calls it. `darkText` and `lightText` are the ones whose
+  pages state no iOS version.
+
+## Not probed
+
+- The values of adaptable colors, `resolvedColor(with:)` of a fixed and of a dynamic color, and equality
+  of dynamic colors. The inputs are trait collections of each interface style, level and contrast; they
+  belong to the area of dynamic and system colors.
+- A pattern `CGColor`, which is the likely case of a space the getters refuse. The target declares no
+  patterns. If every color of U8 converts, the false result and the untouched arguments stay unobserved.

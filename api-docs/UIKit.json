@@ -1458,6 +1458,1305 @@
       "url": "https://developer.apple.com/documentation/uikit/uiview/convert(_:from:)-7irzk",
       "area": "UIKit/UIView",
       "compileProbe": "UIKit/UIView/compile_UIView_convert_rect_from"
+    },
+    {
+      "name": "UIColor",
+      "kind": "class",
+      "declaration": "class UIColor",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "tvOS": null,
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uicolor",
+      "area": "UIKit/UIColor",
+      "compileProbe": "UIKit/UIColor/compile_type_UIColor"
+    },
+    {
+      "name": "UIColor:CVarArg",
+      "kind": "conformance",
+      "declaration": "extension UIColor : CVarArg",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "tvOS": null,
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uicolor",
+      "area": "UIKit/UIColor",
+      "compileProbe": "UIKit/UIColor/compile_UIColor_conforms_CVarArg"
+    },
+    {
+      "name": "UIColor:CustomDebugStringConvertible",
+      "kind": "conformance",
+      "declaration": "extension UIColor : CustomDebugStringConvertible",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "tvOS": null,
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uicolor",
+      "area": "UIKit/UIColor",
+      "compileProbe": "UIKit/UIColor/compile_UIColor_conforms_CustomDebugStringConvertible"
+    },
+    {
+      "name": "UIColor:CustomStringConvertible",
+      "kind": "conformance",
+      "declaration": "extension UIColor : CustomStringConvertible",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "tvOS": null,
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uicolor",
+      "area": "UIKit/UIColor",
+      "compileProbe": "UIKit/UIColor/compile_UIColor_conforms_CustomStringConvertible"
+    },
+    {
+      "name": "UIColor:Equatable",
+      "kind": "conformance",
+      "declaration": "extension UIColor : Equatable",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "tvOS": null,
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uicolor",
+      "area": "UIKit/UIColor",
+      "compileProbe": "UIKit/UIColor/compile_UIColor_conforms_Equatable"
+    },
+    {
+      "name": "UIColor:Hashable",
+      "kind": "conformance",
+      "declaration": "extension UIColor : Hashable",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "tvOS": null,
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uicolor",
+      "area": "UIKit/UIColor",
+      "compileProbe": "UIKit/UIColor/compile_UIColor_conforms_Hashable"
+    },
+    {
+      "name": "UIColor:NSCopying",
+      "kind": "conformance",
+      "declaration": "extension UIColor : NSCopying",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "tvOS": null,
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uicolor",
+      "area": "UIKit/UIColor",
+      "compileProbe": "UIKit/UIColor/compile_UIColor_conforms_NSCopying"
+    },
+    {
+      "name": "UIColor:NSObjectProtocol",
+      "kind": "conformance",
+      "declaration": "extension UIColor : NSObjectProtocol",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "tvOS": null,
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uicolor",
+      "area": "UIKit/UIColor",
+      "compileProbe": "UIKit/UIColor/compile_UIColor_conforms_NSObjectProtocol"
+    },
+    {
+      "name": "UIColor:Sendable",
+      "kind": "conformance",
+      "declaration": "extension UIColor : Sendable",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "tvOS": null,
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uicolor",
+      "area": "UIKit/UIColor",
+      "compileProbe": "UIKit/UIColor/compile_UIColor_conforms_Sendable"
+    },
+    {
+      "name": "UIColor:SendableMetatype",
+      "kind": "conformance",
+      "declaration": "extension UIColor : SendableMetatype",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "tvOS": null,
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uicolor",
+      "area": "UIKit/UIColor",
+      "compileProbe": "UIKit/UIColor/compile_UIColor_conforms_SendableMetatype"
+    },
+    {
+      "name": "UIColor.init(red:green:blue:alpha:)",
+      "kind": "init",
+      "declaration": "init(red: CGFloat, green: CGFloat, blue: CGFloat, alpha: CGFloat)",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "tvOS": null,
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uicolor/init(red:green:blue:alpha:)",
+      "area": "UIKit/UIColor",
+      "compileProbe": "UIKit/UIColor/compile_UIColor_init_red_green_blue_alpha"
+    },
+    {
+      "name": "UIColor.init(white:alpha:)",
+      "kind": "init",
+      "declaration": "init(white: CGFloat, alpha: CGFloat)",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "tvOS": null,
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uicolor/init(white:alpha:)",
+      "area": "UIKit/UIColor",
+      "compileProbe": "UIKit/UIColor/compile_UIColor_init_white_alpha"
+    },
+    {
+      "name": "UIColor.init(hue:saturation:brightness:alpha:)",
+      "kind": "init",
+      "declaration": "init(hue: CGFloat, saturation: CGFloat, brightness: CGFloat, alpha: CGFloat)",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "tvOS": null,
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uicolor/init(hue:saturation:brightness:alpha:)",
+      "area": "UIKit/UIColor",
+      "compileProbe": "UIKit/UIColor/compile_UIColor_init_hue_saturation_brightness_alpha"
+    },
+    {
+      "name": "UIColor.init(cgColor:)",
+      "kind": "init",
+      "declaration": "init(cgColor: CGColor)",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "tvOS": null,
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uicolor/init(cgcolor:)-27r9g",
+      "area": "UIKit/UIColor",
+      "compileProbe": "UIKit/UIColor/compile_UIColor_init_cgColor"
+    },
+    {
+      "name": "UIColor.init(dynamicProvider:)",
+      "kind": "init",
+      "declaration": "init(dynamicProvider: @escaping (UITraitCollection) -> UIColor)",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.1",
+        "tvOS": "13.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uicolor/init(dynamicprovider:)",
+      "area": "UIKit/UIColor",
+      "compileProbe": "UIKit/UIColor/compile_UIColor_init_dynamicProvider"
+    },
+    {
+      "name": "UIColor.cgColor",
+      "kind": "property",
+      "declaration": "var cgColor: CGColor { get }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "tvOS": null,
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uicolor/cgcolor",
+      "area": "UIKit/UIColor",
+      "compileProbe": "UIKit/UIColor/compile_UIColor_cgColor"
+    },
+    {
+      "name": "UIColor.getRed(_:green:blue:alpha:)",
+      "kind": "method",
+      "declaration": "func getRed(_ red: UnsafeMutablePointer<CGFloat>?, green: UnsafeMutablePointer<CGFloat>?, blue: UnsafeMutablePointer<CGFloat>?, alpha: UnsafeMutablePointer<CGFloat>?) -> Bool",
+      "availability": {
+        "iOS": "5.0",
+        "iPadOS": "5.0",
+        "macCatalyst": "13.1",
+        "tvOS": null,
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uicolor/getred(_:green:blue:alpha:)",
+      "area": "UIKit/UIColor",
+      "compileProbe": "UIKit/UIColor/compile_UIColor_getRed"
+    },
+    {
+      "name": "UIColor.getWhite(_:alpha:)",
+      "kind": "method",
+      "declaration": "func getWhite(_ white: UnsafeMutablePointer<CGFloat>?, alpha: UnsafeMutablePointer<CGFloat>?) -> Bool",
+      "availability": {
+        "iOS": "5.0",
+        "iPadOS": "5.0",
+        "macCatalyst": "13.1",
+        "tvOS": null,
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uicolor/getwhite(_:alpha:)",
+      "area": "UIKit/UIColor",
+      "compileProbe": "UIKit/UIColor/compile_UIColor_getWhite"
+    },
+    {
+      "name": "UIColor.getHue(_:saturation:brightness:alpha:)",
+      "kind": "method",
+      "declaration": "func getHue(_ hue: UnsafeMutablePointer<CGFloat>?, saturation: UnsafeMutablePointer<CGFloat>?, brightness: UnsafeMutablePointer<CGFloat>?, alpha: UnsafeMutablePointer<CGFloat>?) -> Bool",
+      "availability": {
+        "iOS": "5.0",
+        "iPadOS": "5.0",
+        "macCatalyst": "13.1",
+        "tvOS": null,
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uicolor/gethue(_:saturation:brightness:alpha:)",
+      "area": "UIKit/UIColor",
+      "compileProbe": "UIKit/UIColor/compile_UIColor_getHue"
+    },
+    {
+      "name": "UIColor.withAlphaComponent(_:)",
+      "kind": "method",
+      "declaration": "func withAlphaComponent(_ alpha: CGFloat) -> UIColor",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "tvOS": null,
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uicolor/withalphacomponent(_:)",
+      "area": "UIKit/UIColor",
+      "compileProbe": "UIKit/UIColor/compile_UIColor_withAlphaComponent"
+    },
+    {
+      "name": "UIColor.resolvedColor(with:)",
+      "kind": "method",
+      "declaration": "func resolvedColor(with traitCollection: UITraitCollection) -> UIColor",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.1",
+        "tvOS": "13.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uicolor/resolvedcolor(with:)",
+      "area": "UIKit/UIColor",
+      "compileProbe": "UIKit/UIColor/compile_UIColor_resolvedColor"
+    },
+    {
+      "name": "UIColor.isEqual(_:)",
+      "kind": "method",
+      "declaration": "func isEqual(_ object: Any?) -> Bool",
+      "requirementOf": "NSObjectProtocol",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "tvOS": null,
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/objectivec/nsobjectprotocol/isequal(_:)",
+      "area": "UIKit/UIColor",
+      "compileProbe": "UIKit/UIColor/compile_UIColor_isEqual"
+    },
+    {
+      "name": "UIColor.hash",
+      "kind": "property",
+      "declaration": "var hash: Int { get }",
+      "requirementOf": "NSObjectProtocol",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "tvOS": null,
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/objectivec/nsobjectprotocol/hash",
+      "area": "UIKit/UIColor",
+      "compileProbe": "UIKit/UIColor/compile_UIColor_hash"
+    },
+    {
+      "name": "UIColor.copy(with:)",
+      "kind": "method",
+      "declaration": "func copy(with zone: NSZone? = nil) -> Any",
+      "requirementOf": "NSCopying",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "tvOS": null,
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nscopying/copy(with:)",
+      "area": "UIKit/UIColor",
+      "compileProbe": "UIKit/UIColor/compile_UIColor_copy_with"
+    },
+    {
+      "name": "UIColor.clear",
+      "kind": "property",
+      "declaration": "class var clear: UIColor { get }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "tvOS": null,
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uicolor/clear",
+      "area": "UIKit/UIColor",
+      "compileProbe": "UIKit/UIColor/compile_UIColor_clear"
+    },
+    {
+      "name": "UIColor.black",
+      "kind": "property",
+      "declaration": "class var black: UIColor { get }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "tvOS": null,
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uicolor/black",
+      "area": "UIKit/UIColor",
+      "compileProbe": "UIKit/UIColor/compile_UIColor_black"
+    },
+    {
+      "name": "UIColor.blue",
+      "kind": "property",
+      "declaration": "class var blue: UIColor { get }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "tvOS": null,
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uicolor/blue",
+      "area": "UIKit/UIColor",
+      "compileProbe": "UIKit/UIColor/compile_UIColor_blue"
+    },
+    {
+      "name": "UIColor.brown",
+      "kind": "property",
+      "declaration": "class var brown: UIColor { get }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "tvOS": null,
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uicolor/brown",
+      "area": "UIKit/UIColor",
+      "compileProbe": "UIKit/UIColor/compile_UIColor_brown"
+    },
+    {
+      "name": "UIColor.cyan",
+      "kind": "property",
+      "declaration": "class var cyan: UIColor { get }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "tvOS": null,
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uicolor/cyan",
+      "area": "UIKit/UIColor",
+      "compileProbe": "UIKit/UIColor/compile_UIColor_cyan"
+    },
+    {
+      "name": "UIColor.darkGray",
+      "kind": "property",
+      "declaration": "class var darkGray: UIColor { get }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "tvOS": null,
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uicolor/darkgray",
+      "area": "UIKit/UIColor",
+      "compileProbe": "UIKit/UIColor/compile_UIColor_darkGray"
+    },
+    {
+      "name": "UIColor.gray",
+      "kind": "property",
+      "declaration": "class var gray: UIColor { get }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "tvOS": null,
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uicolor/gray",
+      "area": "UIKit/UIColor",
+      "compileProbe": "UIKit/UIColor/compile_UIColor_gray"
+    },
+    {
+      "name": "UIColor.green",
+      "kind": "property",
+      "declaration": "class var green: UIColor { get }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "tvOS": null,
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uicolor/green",
+      "area": "UIKit/UIColor",
+      "compileProbe": "UIKit/UIColor/compile_UIColor_green"
+    },
+    {
+      "name": "UIColor.lightGray",
+      "kind": "property",
+      "declaration": "class var lightGray: UIColor { get }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "tvOS": null,
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uicolor/lightgray",
+      "area": "UIKit/UIColor",
+      "compileProbe": "UIKit/UIColor/compile_UIColor_lightGray"
+    },
+    {
+      "name": "UIColor.magenta",
+      "kind": "property",
+      "declaration": "class var magenta: UIColor { get }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "tvOS": null,
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uicolor/magenta",
+      "area": "UIKit/UIColor",
+      "compileProbe": "UIKit/UIColor/compile_UIColor_magenta"
+    },
+    {
+      "name": "UIColor.orange",
+      "kind": "property",
+      "declaration": "class var orange: UIColor { get }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "tvOS": null,
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uicolor/orange",
+      "area": "UIKit/UIColor",
+      "compileProbe": "UIKit/UIColor/compile_UIColor_orange"
+    },
+    {
+      "name": "UIColor.purple",
+      "kind": "property",
+      "declaration": "class var purple: UIColor { get }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "tvOS": null,
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uicolor/purple",
+      "area": "UIKit/UIColor",
+      "compileProbe": "UIKit/UIColor/compile_UIColor_purple"
+    },
+    {
+      "name": "UIColor.red",
+      "kind": "property",
+      "declaration": "class var red: UIColor { get }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "tvOS": null,
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uicolor/red",
+      "area": "UIKit/UIColor",
+      "compileProbe": "UIKit/UIColor/compile_UIColor_red"
+    },
+    {
+      "name": "UIColor.white",
+      "kind": "property",
+      "declaration": "class var white: UIColor { get }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "tvOS": null,
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uicolor/white",
+      "area": "UIKit/UIColor",
+      "compileProbe": "UIKit/UIColor/compile_UIColor_white"
+    },
+    {
+      "name": "UIColor.yellow",
+      "kind": "property",
+      "declaration": "class var yellow: UIColor { get }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "tvOS": null,
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uicolor/yellow",
+      "area": "UIKit/UIColor",
+      "compileProbe": "UIKit/UIColor/compile_UIColor_yellow"
+    },
+    {
+      "name": "UIColor.darkText",
+      "kind": "property",
+      "declaration": "class var darkText: UIColor { get }",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uicolor/darktext",
+      "area": "UIKit/UIColor",
+      "compileProbe": "UIKit/UIColor/compile_UIColor_darkText"
+    },
+    {
+      "name": "UIColor.lightText",
+      "kind": "property",
+      "declaration": "class var lightText: UIColor { get }",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uicolor/lighttext",
+      "area": "UIKit/UIColor",
+      "compileProbe": "UIKit/UIColor/compile_UIColor_lightText"
+    },
+    {
+      "name": "UIColor.systemBlue",
+      "kind": "property",
+      "declaration": "class var systemBlue: UIColor { get }",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uicolor/systemblue",
+      "area": "UIKit/UIColor",
+      "compileProbe": "UIKit/UIColor/compile_UIColor_systemBlue"
+    },
+    {
+      "name": "UIColor.systemBrown",
+      "kind": "property",
+      "declaration": "class var systemBrown: UIColor { get }",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.1",
+        "tvOS": "13.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uicolor/systembrown",
+      "area": "UIKit/UIColor",
+      "compileProbe": "UIKit/UIColor/compile_UIColor_systemBrown"
+    },
+    {
+      "name": "UIColor.systemCyan",
+      "kind": "property",
+      "declaration": "class var systemCyan: UIColor { get }",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uicolor/systemcyan",
+      "area": "UIKit/UIColor",
+      "compileProbe": "UIKit/UIColor/compile_UIColor_systemCyan"
+    },
+    {
+      "name": "UIColor.systemGreen",
+      "kind": "property",
+      "declaration": "class var systemGreen: UIColor { get }",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uicolor/systemgreen",
+      "area": "UIKit/UIColor",
+      "compileProbe": "UIKit/UIColor/compile_UIColor_systemGreen"
+    },
+    {
+      "name": "UIColor.systemIndigo",
+      "kind": "property",
+      "declaration": "class var systemIndigo: UIColor { get }",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.1",
+        "tvOS": "13.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uicolor/systemindigo",
+      "area": "UIKit/UIColor",
+      "compileProbe": "UIKit/UIColor/compile_UIColor_systemIndigo"
+    },
+    {
+      "name": "UIColor.systemMint",
+      "kind": "property",
+      "declaration": "class var systemMint: UIColor { get }",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uicolor/systemmint",
+      "area": "UIKit/UIColor",
+      "compileProbe": "UIKit/UIColor/compile_UIColor_systemMint"
+    },
+    {
+      "name": "UIColor.systemOrange",
+      "kind": "property",
+      "declaration": "class var systemOrange: UIColor { get }",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uicolor/systemorange",
+      "area": "UIKit/UIColor",
+      "compileProbe": "UIKit/UIColor/compile_UIColor_systemOrange"
+    },
+    {
+      "name": "UIColor.systemPink",
+      "kind": "property",
+      "declaration": "class var systemPink: UIColor { get }",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uicolor/systempink",
+      "area": "UIKit/UIColor",
+      "compileProbe": "UIKit/UIColor/compile_UIColor_systemPink"
+    },
+    {
+      "name": "UIColor.systemPurple",
+      "kind": "property",
+      "declaration": "class var systemPurple: UIColor { get }",
+      "availability": {
+        "iOS": "9.0",
+        "iPadOS": "9.0",
+        "macCatalyst": "13.1",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uicolor/systempurple",
+      "area": "UIKit/UIColor",
+      "compileProbe": "UIKit/UIColor/compile_UIColor_systemPurple"
+    },
+    {
+      "name": "UIColor.systemRed",
+      "kind": "property",
+      "declaration": "class var systemRed: UIColor { get }",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uicolor/systemred",
+      "area": "UIKit/UIColor",
+      "compileProbe": "UIKit/UIColor/compile_UIColor_systemRed"
+    },
+    {
+      "name": "UIColor.systemTeal",
+      "kind": "property",
+      "declaration": "class var systemTeal: UIColor { get }",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uicolor/systemteal",
+      "area": "UIKit/UIColor",
+      "compileProbe": "UIKit/UIColor/compile_UIColor_systemTeal"
+    },
+    {
+      "name": "UIColor.systemYellow",
+      "kind": "property",
+      "declaration": "class var systemYellow: UIColor { get }",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uicolor/systemyellow",
+      "area": "UIKit/UIColor",
+      "compileProbe": "UIKit/UIColor/compile_UIColor_systemYellow"
+    },
+    {
+      "name": "UIColor.systemGray",
+      "kind": "property",
+      "declaration": "class var systemGray: UIColor { get }",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uicolor/systemgray",
+      "area": "UIKit/UIColor",
+      "compileProbe": "UIKit/UIColor/compile_UIColor_systemGray"
+    },
+    {
+      "name": "UIColor.systemGray2",
+      "kind": "property",
+      "declaration": "class var systemGray2: UIColor { get }",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uicolor/systemgray2",
+      "area": "UIKit/UIColor",
+      "compileProbe": "UIKit/UIColor/compile_UIColor_systemGray2"
+    },
+    {
+      "name": "UIColor.systemGray3",
+      "kind": "property",
+      "declaration": "class var systemGray3: UIColor { get }",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uicolor/systemgray3",
+      "area": "UIKit/UIColor",
+      "compileProbe": "UIKit/UIColor/compile_UIColor_systemGray3"
+    },
+    {
+      "name": "UIColor.systemGray4",
+      "kind": "property",
+      "declaration": "class var systemGray4: UIColor { get }",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uicolor/systemgray4",
+      "area": "UIKit/UIColor",
+      "compileProbe": "UIKit/UIColor/compile_UIColor_systemGray4"
+    },
+    {
+      "name": "UIColor.systemGray5",
+      "kind": "property",
+      "declaration": "class var systemGray5: UIColor { get }",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uicolor/systemgray5",
+      "area": "UIKit/UIColor",
+      "compileProbe": "UIKit/UIColor/compile_UIColor_systemGray5"
+    },
+    {
+      "name": "UIColor.systemGray6",
+      "kind": "property",
+      "declaration": "class var systemGray6: UIColor { get }",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uicolor/systemgray6",
+      "area": "UIKit/UIColor",
+      "compileProbe": "UIKit/UIColor/compile_UIColor_systemGray6"
+    },
+    {
+      "name": "UIColor.label",
+      "kind": "property",
+      "declaration": "class var label: UIColor { get }",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.1",
+        "tvOS": "13.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uicolor/label",
+      "area": "UIKit/UIColor",
+      "compileProbe": "UIKit/UIColor/compile_UIColor_label"
+    },
+    {
+      "name": "UIColor.secondaryLabel",
+      "kind": "property",
+      "declaration": "class var secondaryLabel: UIColor { get }",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.1",
+        "tvOS": "13.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uicolor/secondarylabel",
+      "area": "UIKit/UIColor",
+      "compileProbe": "UIKit/UIColor/compile_UIColor_secondaryLabel"
+    },
+    {
+      "name": "UIColor.tertiaryLabel",
+      "kind": "property",
+      "declaration": "class var tertiaryLabel: UIColor { get }",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.1",
+        "tvOS": "13.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uicolor/tertiarylabel",
+      "area": "UIKit/UIColor",
+      "compileProbe": "UIKit/UIColor/compile_UIColor_tertiaryLabel"
+    },
+    {
+      "name": "UIColor.quaternaryLabel",
+      "kind": "property",
+      "declaration": "class var quaternaryLabel: UIColor { get }",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.1",
+        "tvOS": "13.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uicolor/quaternarylabel",
+      "area": "UIKit/UIColor",
+      "compileProbe": "UIKit/UIColor/compile_UIColor_quaternaryLabel"
+    },
+    {
+      "name": "UIColor.systemFill",
+      "kind": "property",
+      "declaration": "class var systemFill: UIColor { get }",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uicolor/systemfill",
+      "area": "UIKit/UIColor",
+      "compileProbe": "UIKit/UIColor/compile_UIColor_systemFill"
+    },
+    {
+      "name": "UIColor.secondarySystemFill",
+      "kind": "property",
+      "declaration": "class var secondarySystemFill: UIColor { get }",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uicolor/secondarysystemfill",
+      "area": "UIKit/UIColor",
+      "compileProbe": "UIKit/UIColor/compile_UIColor_secondarySystemFill"
+    },
+    {
+      "name": "UIColor.tertiarySystemFill",
+      "kind": "property",
+      "declaration": "class var tertiarySystemFill: UIColor { get }",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uicolor/tertiarysystemfill",
+      "area": "UIKit/UIColor",
+      "compileProbe": "UIKit/UIColor/compile_UIColor_tertiarySystemFill"
+    },
+    {
+      "name": "UIColor.quaternarySystemFill",
+      "kind": "property",
+      "declaration": "class var quaternarySystemFill: UIColor { get }",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uicolor/quaternarysystemfill",
+      "area": "UIKit/UIColor",
+      "compileProbe": "UIKit/UIColor/compile_UIColor_quaternarySystemFill"
+    },
+    {
+      "name": "UIColor.placeholderText",
+      "kind": "property",
+      "declaration": "class var placeholderText: UIColor { get }",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.1",
+        "tvOS": "13.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uicolor/placeholdertext",
+      "area": "UIKit/UIColor",
+      "compileProbe": "UIKit/UIColor/compile_UIColor_placeholderText"
+    },
+    {
+      "name": "UIColor.tintColor",
+      "kind": "property",
+      "declaration": "class var tintColor: UIColor { get }",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uicolor/tintcolor",
+      "area": "UIKit/UIColor",
+      "compileProbe": "UIKit/UIColor/compile_UIColor_tintColor"
+    },
+    {
+      "name": "UIColor.systemBackground",
+      "kind": "property",
+      "declaration": "class var systemBackground: UIColor { get }",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uicolor/systembackground",
+      "area": "UIKit/UIColor",
+      "compileProbe": "UIKit/UIColor/compile_UIColor_systemBackground"
+    },
+    {
+      "name": "UIColor.secondarySystemBackground",
+      "kind": "property",
+      "declaration": "class var secondarySystemBackground: UIColor { get }",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uicolor/secondarysystembackground",
+      "area": "UIKit/UIColor",
+      "compileProbe": "UIKit/UIColor/compile_UIColor_secondarySystemBackground"
+    },
+    {
+      "name": "UIColor.tertiarySystemBackground",
+      "kind": "property",
+      "declaration": "class var tertiarySystemBackground: UIColor { get }",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uicolor/tertiarysystembackground",
+      "area": "UIKit/UIColor",
+      "compileProbe": "UIKit/UIColor/compile_UIColor_tertiarySystemBackground"
+    },
+    {
+      "name": "UIColor.systemGroupedBackground",
+      "kind": "property",
+      "declaration": "class var systemGroupedBackground: UIColor { get }",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uicolor/systemgroupedbackground",
+      "area": "UIKit/UIColor",
+      "compileProbe": "UIKit/UIColor/compile_UIColor_systemGroupedBackground"
+    },
+    {
+      "name": "UIColor.secondarySystemGroupedBackground",
+      "kind": "property",
+      "declaration": "class var secondarySystemGroupedBackground: UIColor { get }",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uicolor/secondarysystemgroupedbackground",
+      "area": "UIKit/UIColor",
+      "compileProbe": "UIKit/UIColor/compile_UIColor_secondarySystemGroupedBackground"
+    },
+    {
+      "name": "UIColor.tertiarySystemGroupedBackground",
+      "kind": "property",
+      "declaration": "class var tertiarySystemGroupedBackground: UIColor { get }",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uicolor/tertiarysystemgroupedbackground",
+      "area": "UIKit/UIColor",
+      "compileProbe": "UIKit/UIColor/compile_UIColor_tertiarySystemGroupedBackground"
+    },
+    {
+      "name": "UIColor.separator",
+      "kind": "property",
+      "declaration": "class var separator: UIColor { get }",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.1",
+        "tvOS": "13.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uicolor/separator",
+      "area": "UIKit/UIColor",
+      "compileProbe": "UIKit/UIColor/compile_UIColor_separator"
+    },
+    {
+      "name": "UIColor.opaqueSeparator",
+      "kind": "property",
+      "declaration": "class var opaqueSeparator: UIColor { get }",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.1",
+        "tvOS": "13.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uicolor/opaqueseparator",
+      "area": "UIKit/UIColor",
+      "compileProbe": "UIKit/UIColor/compile_UIColor_opaqueSeparator"
+    },
+    {
+      "name": "UIColor.link",
+      "kind": "property",
+      "declaration": "class var link: UIColor { get }",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.1",
+        "tvOS": "13.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uicolor/link",
+      "area": "UIKit/UIColor",
+      "compileProbe": "UIKit/UIColor/compile_UIColor_link"
+    },
+    {
+      "name": "UIColor.groupTableViewBackground",
+      "kind": "property",
+      "declaration": "class var groupTableViewBackground: UIColor { get }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "tvOS": "13.0"
+      },
+      "deprecated": true,
+      "deprecatedAt": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.1",
+        "tvOS": "13.0"
+      },
+      "url": "https://developer.apple.com/documentation/uikit/uicolor/grouptableviewbackground",
+      "area": "UIKit/UIColor",
+      "compileProbe": "UIKit/UIColor/compile_UIColor_groupTableViewBackground"
+    },
+    {
+      "name": "UITraitCollection",
+      "kind": "class",
+      "declaration": "class UITraitCollection",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "13.1",
+        "tvOS": null,
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uitraitcollection",
+      "area": "UIKit/UIColor",
+      "membersTranscribed": false,
+      "compileProbe": "UIKit/UIColor/compile_type_UITraitCollection"
     }
   ]
 }
