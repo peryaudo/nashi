@@ -8,11 +8,23 @@ internal import NashiRuntime
 @MainActor
 @objc(UIViewController)
 open class UIViewController: UIResponder, @preconcurrency NSCoding {
-    private let nibName: String?
+    private let configuredNibName: String?
+    private let configuredNibBundle: Bundle?
     private var loadedView: UIView?
+    private weak var container: UIViewController?
+    private var contained: [UIViewController] = []
+    private weak var presenter: UIViewController?
+    private var presented: UIViewController?
+    private var presenting = false
+    private var dismissing = false
+    private var appearance: (appearing: Bool, animated: Bool)?
+    private var appearanceDepth = 0
+    internal private(set) var appeared = false
+    private var awaitingMove = false
 
     public init(nibName nibNameOrNil: String?, bundle nibBundleOrNil: Bundle?) {
-        nibName = nibNameOrNil
+        configuredNibName = nibNameOrNil
+        configuredNibBundle = nibBundleOrNil
         super.init()
     }
     public required init?(coder: NSCoder) { nashiUnimplemented("UIViewController.init(coder:)") }
@@ -54,30 +66,41 @@ open class UIViewController: UIResponder, @preconcurrency NSCoding {
     open func viewDidLayoutSubviews() { /* D30: default callback does nothing. */ }
 
     // Declarations of docs/spec/UIKit/UIViewController.md.
-    open var nibName: String? { nashiUnimplemented("UIViewController.nibName") }
-    open var nibBundle: Bundle? { nashiUnimplemented("UIViewController.nibBundle") }
-    open var title: String? {
-        get { nashiUnimplemented("UIViewController.title") }
-        set { nashiUnimplemented("UIViewController.title") }
-    }
+    open var nibName: String? { configuredNibName }
+    open var nibBundle: Bundle? { configuredNibBundle }
+    open var title: String?
     open var preferredContentSize: CGSize {
         get { nashiUnimplemented("UIViewController.preferredContentSize") }
         set { nashiUnimplemented("UIViewController.preferredContentSize") }
     }
-    open func viewWillDisappear(_ animated: Bool) { nashiUnimplemented("UIViewController.viewWillDisappear(_:)") }
-    open func viewDidDisappear(_ animated: Bool) { nashiUnimplemented("UIViewController.viewDidDisappear(_:)") }
-    open var isBeingDismissed: Bool { nashiUnimplemented("UIViewController.isBeingDismissed") }
-    open var isBeingPresented: Bool { nashiUnimplemented("UIViewController.isBeingPresented") }
-    open var isMovingFromParent: Bool { nashiUnimplemented("UIViewController.isMovingFromParent") }
-    open var isMovingToParent: Bool { nashiUnimplemented("UIViewController.isMovingToParent") }
+    open func viewWillDisappear(_ animated: Bool) {}
+    open func viewDidDisappear(_ animated: Bool) {}
+    open var isBeingDismissed: Bool { dismissing }
+    open var isBeingPresented: Bool { presenting }
+    internal var movingOut = false
+    internal var movingIn = false
+    open var isMovingFromParent: Bool { movingOut }
+    open var isMovingToParent: Bool { movingIn }
     open func updateProperties() { nashiUnimplemented("UIViewController.updateProperties()") }
     open func updatePropertiesIfNeeded() { nashiUnimplemented("UIViewController.updatePropertiesIfNeeded()") }
     open func setNeedsUpdateProperties() { nashiUnimplemented("UIViewController.setNeedsUpdateProperties()") }
-    open var additionalSafeAreaInsets: UIEdgeInsets {
-        get { nashiUnimplemented("UIViewController.additionalSafeAreaInsets") }
-        set { nashiUnimplemented("UIViewController.additionalSafeAreaInsets") }
+    open var additionalSafeAreaInsets: UIEdgeInsets = .zero {
+        didSet {
+            guard oldValue != additionalSafeAreaInsets, let loadedView, loadedView.window != nil else { return }
+            loadedView.refreshSafeArea()
+            if appeared {
+                RunLoop.main.perform { [weak self] in
+                    MainActor.assumeIsolated {
+                        guard let self, self.viewIfLoaded?.window != nil else { return }
+                        self.viewWillLayoutSubviews()
+                        self.viewIfLoaded?.layoutIfNeeded()
+                        self.viewDidLayoutSubviews()
+                    }
+                }
+            }
+        }
     }
-    open func viewSafeAreaInsetsDidChange() { nashiUnimplemented("UIViewController.viewSafeAreaInsetsDidChange()") }
+    open func viewSafeAreaInsetsDidChange() {}
     open var viewRespectsSystemMinimumLayoutMargins: Bool {
         get { nashiUnimplemented("UIViewController.viewRespectsSystemMinimumLayoutMargins") }
         set { nashiUnimplemented("UIViewController.viewRespectsSystemMinimumLayoutMargins") }
@@ -97,20 +120,116 @@ open class UIViewController: UIResponder, @preconcurrency NSCoding {
     open func canPerformUnwindSegueAction(_ action: Selector, from fromViewController: UIViewController, sender: Any?) -> Bool { nashiUnimplemented("UIViewController.canPerformUnwindSegueAction(_:from:sender:)") }
     open func show(_ vc: UIViewController, sender: Any?) { nashiUnimplemented("UIViewController.show(_:sender:)") }
     open func showDetailViewController(_ vc: UIViewController, sender: Any?) { nashiUnimplemented("UIViewController.showDetailViewController(_:sender:)") }
-    open func present(_ viewControllerToPresent: UIViewController, animated flag: Bool, completion: (() -> Void)? = nil) { nashiUnimplemented("UIViewController.present(_:animated:completion:)") }
-    open func dismiss(animated flag: Bool, completion: (() -> Void)? = nil) { nashiUnimplemented("UIViewController.dismiss(animated:completion:)") }
+    private weak var presentationWindow: UIWindow?
+    private var modalContainer: UIView?
+    private weak var previousSuperview: UIView?
+
+    open func present(_ viewControllerToPresent: UIViewController, animated flag: Bool, completion: (() -> Void)? = nil) {
+        let target = viewControllerToPresent
+        precondition(self !== target && target.parent == nil, "Invalid presentation hierarchy")
+        if let parent {
+            parent.present(target, animated: flag, completion: completion)
+            return
+        }
+        guard presented == nil, target.presenter == nil else { return }
+        loadViewIfNeeded()
+        guard let window = viewIfLoaded?.window else { return }
+        let style = target.modalPresentationStyle
+        let isSheet = style == .formSheet || style == .pageSheet
+        guard isSheet || style == .fullScreen || style == .overFullScreen else {
+            nashiUnimplemented("UIViewController.present(_:animated:completion:)")
+        }
+        if !isSheet { target.loadViewIfNeeded() }
+        presented = target
+        target.presenter = self
+        target.presentationWindow = window
+        target.presenting = true
+        target.loadViewIfNeeded()
+        RunLoop.main.perform { [weak self, weak target] in
+            MainActor.assumeIsolated {
+                guard let self, let target, self.presented === target else { return }
+                let full = target.modalPresentationStyle == .fullScreen
+                if full { self.forwardWillDisappear(flag) }
+                target.forwardWillAppear(flag)
+                var frame = window.bounds
+                if isSheet {
+                    frame.origin.y += window.safeAreaInsets.top
+                    frame.size.height -= window.safeAreaInsets.top
+                }
+                let wrapper = WindowPresentationView(frame: frame)
+                target.modalContainer = wrapper
+                target.view.frame = wrapper.bounds
+                if !isSheet {
+                    target.view.setSafeArea(UIEdgeInsets(top: window.safeAreaInsets.top, left: 0, bottom: 0, right: 0))
+                }
+                wrapper.addSubview(target.view)
+                window.addSubview(wrapper)
+                wrapper.refreshSafeArea()
+                target.forwardLayoutAppearance(flag)
+                if full {
+                    self.previousSuperview = self.view.superview
+                    self.view.removeFromSuperview()
+                }
+                target.forwardDidAppear(flag)
+                if full { self.forwardDidDisappear(flag) }
+                target.presenting = false
+                completion?()
+            }
+        }
+    }
+    open func dismiss(animated flag: Bool, completion: (() -> Void)? = nil) {
+        guard let target = presented ?? (presenter == nil ? nil : self),
+              let source = target.presenter else { return }
+        guard !target.dismissing else { return }
+        target.dismissing = true
+        RunLoop.main.perform { [weak target, weak source] in
+            MainActor.assumeIsolated {
+                guard let target, let source else { return }
+                let full = target.modalPresentationStyle == .fullScreen
+                var descendants: [UIViewController] = []
+                var next = target.presented
+                while let controller = next {
+                    descendants.append(controller)
+                    next = controller.presented
+                }
+                for controller in descendants.reversed() {
+                    controller.dismissing = true
+                    controller.forwardWillDisappear(flag)
+                }
+                target.forwardWillDisappear(flag)
+                if full {
+                    source.forwardWillAppear(flag)
+                    source.previousSuperview?.addSubview(source.view)
+                    source.forwardIsAppearing(flag)
+                }
+                target.modalContainer?.removeFromSuperview()
+                target.view.removeFromSuperview()
+                target.modalContainer = nil
+                for controller in descendants.reversed() {
+                    controller.modalContainer?.removeFromSuperview()
+                    controller.view.removeFromSuperview()
+                    controller.modalContainer = nil
+                    controller.presenter?.presented = nil
+                    controller.presenter = nil
+                    controller.forwardDidDisappear(flag)
+                    controller.dismissing = false
+                }
+                source.presented = nil
+                target.presenter = nil
+                if full { source.forwardDidAppear(flag) }
+                target.forwardDidDisappear(flag)
+                target.dismissing = false
+                completion?()
+            }
+        }
+    }
+    private var presentationStyle: UIModalPresentationStyle = .automatic
     open var modalPresentationStyle: UIModalPresentationStyle {
-        get { nashiUnimplemented("UIViewController.modalPresentationStyle") }
-        set { nashiUnimplemented("UIViewController.modalPresentationStyle") }
+        get { presentationStyle == .automatic ? .formSheet : presentationStyle }
+        set { presentationStyle = newValue }
     }
-    open var isModalInPresentation: Bool {
-        get { nashiUnimplemented("UIViewController.isModalInPresentation") }
-        set { nashiUnimplemented("UIViewController.isModalInPresentation") }
-    }
-    open var definesPresentationContext: Bool {
-        get { nashiUnimplemented("UIViewController.definesPresentationContext") }
-        set { nashiUnimplemented("UIViewController.definesPresentationContext") }
-    }
+    open var isModalInPresentation = false
+    open var definesPresentationContext = false
     open var providesPresentationContextTransitionStyle: Bool {
         get { nashiUnimplemented("UIViewController.providesPresentationContextTransitionStyle") }
         set { nashiUnimplemented("UIViewController.providesPresentationContextTransitionStyle") }
@@ -123,19 +242,126 @@ open class UIViewController: UIResponder, @preconcurrency NSCoding {
         set { nashiUnimplemented("UIViewController.restoresFocusAfterTransition") }
     }
     open func updateTraitsIfNeeded() { nashiUnimplemented("UIViewController.updateTraitsIfNeeded()") }
-    open var children: [UIViewController] { nashiUnimplemented("UIViewController.children") }
-    open func addChild(_ childController: UIViewController) { nashiUnimplemented("UIViewController.addChild(_:)") }
-    open func removeFromParent() { nashiUnimplemented("UIViewController.removeFromParent()") }
+    open var children: [UIViewController] { contained }
+    open func addChild(_ childController: UIViewController) {
+        var ancestor: UIViewController? = self
+        while let current = ancestor {
+            precondition(current !== childController, "Containment must be acyclic")
+            ancestor = current.parent
+        }
+        if childController.parent != nil {
+            childController.willMove(toParent: nil)
+            childController.removeFromParent()
+        }
+        contained.append(childController)
+        childController.container = self
+        childController.awaitingMove = true
+        childController.willMove(toParent: self)
+    }
+    open func removeFromParent() {
+        guard let container else { return }
+        container.contained.removeAll { $0 === self }
+        self.container = nil
+        didMove(toParent: nil)
+    }
     open func transition(from fromViewController: UIViewController, to toViewController: UIViewController, duration: TimeInterval, options: UIView.AnimationOptions = [], animations: (() -> Void)?, completion: ((Bool) -> Void)? = nil) { nashiUnimplemented("UIViewController.transition(from:to:duration:options:animations:completion:)") }
-    open var shouldAutomaticallyForwardAppearanceMethods: Bool { nashiUnimplemented("UIViewController.shouldAutomaticallyForwardAppearanceMethods") }
-    open func beginAppearanceTransition(_ isAppearing: Bool, animated: Bool) { nashiUnimplemented("UIViewController.beginAppearanceTransition(_:animated:)") }
-    open func endAppearanceTransition() { nashiUnimplemented("UIViewController.endAppearanceTransition()") }
-    open class var hierarchyInconsistencyException: NSExceptionName { nashiUnimplemented("UIViewController.hierarchyInconsistencyException") }
-    open func willMove(toParent parent: UIViewController?) { nashiUnimplemented("UIViewController.willMove(toParent:)") }
-    open func didMove(toParent parent: UIViewController?) { nashiUnimplemented("UIViewController.didMove(toParent:)") }
-    open var presentingViewController: UIViewController? { nashiUnimplemented("UIViewController.presentingViewController") }
-    open var presentedViewController: UIViewController? { nashiUnimplemented("UIViewController.presentedViewController") }
-    open var parent: UIViewController? { nashiUnimplemented("UIViewController.parent") }
+    open var shouldAutomaticallyForwardAppearanceMethods: Bool { true }
+    internal var appearanceChildren: [UIViewController] {
+        guard shouldAutomaticallyForwardAppearanceMethods, let view = viewIfLoaded else { return [] }
+        return children.filter { $0.viewIfLoaded?.isDescendant(of: view) == true }
+    }
+    internal func forwardWillAppear(_ animated: Bool) {
+        viewWillAppear(animated)
+        for child in appearanceChildren { child.forwardWillAppear(animated) }
+    }
+    internal func forwardIsAppearing(_ animated: Bool) {
+        for child in appearanceChildren { child.forwardIsAppearing(animated) }
+        viewIsAppearing(animated)
+    }
+    internal func forwardWillDisappear(_ animated: Bool) {
+        appeared = false
+        viewWillDisappear(animated)
+        for child in appearanceChildren { child.forwardWillDisappear(animated) }
+    }
+    internal func forwardDidDisappear(_ animated: Bool) {
+        viewDidDisappear(animated)
+        for child in appearanceChildren { child.forwardDidDisappear(animated) }
+    }
+    internal func forwardLayoutAppearance(_ animated: Bool) {
+        viewIsAppearing(animated)
+        viewWillLayoutSubviews()
+        viewIfLoaded?.layoutIfNeeded()
+        viewDidLayoutSubviews()
+        for child in appearanceChildren { child.forwardLayoutAppearance(animated) }
+    }
+    internal func forwardDidAppear(_ animated: Bool) {
+        appeared = true
+        viewDidAppear(animated)
+        for child in appearanceChildren { child.forwardDidAppear(animated) }
+    }
+    internal func childViewWillAttach(to destination: UIView) {
+        guard let parent, parent.appeared, parent.shouldAutomaticallyForwardAppearanceMethods,
+              let parentView = parent.viewIfLoaded, destination.isDescendant(of: parentView) else { return }
+        movingIn = awaitingMove
+        forwardWillAppear(false)
+        movingIn = false
+        RunLoop.main.perform { [weak self, weak parent] in
+            MainActor.assumeIsolated {
+                guard let self, let parent, self.parent === parent, self.viewIfLoaded?.window != nil else { return }
+                parent.viewWillLayoutSubviews()
+                parent.viewDidLayoutSubviews()
+                self.movingIn = self.awaitingMove
+                self.viewIsAppearing(false)
+                self.movingIn = false
+                self.viewWillLayoutSubviews()
+                self.viewIfLoaded?.layoutIfNeeded()
+                self.viewDidLayoutSubviews()
+                self.movingIn = self.awaitingMove
+                self.forwardDidAppear(false)
+                self.movingIn = false
+                if !self.awaitingMove { self.didMove(toParent: parent) }
+            }
+        }
+    }
+    internal func childViewWillDetach() {
+        guard parent != nil, appeared else { return }
+        appeared = false
+        movingOut = true
+        viewWillDisappear(false)
+        movingOut = false
+    }
+    open func beginAppearanceTransition(_ isAppearing: Bool, animated: Bool) {
+        if appearance?.appearing == isAppearing {
+            appearanceDepth += 1
+            return
+        }
+        if let previous = appearance, previous.appearing {
+            viewIsAppearing(previous.animated)
+        }
+        appearance = (isAppearing, animated)
+        appearanceDepth = 1
+        loadViewIfNeeded()
+        if isAppearing { viewWillAppear(animated) }
+        else { viewWillDisappear(animated) }
+    }
+    open func endAppearanceTransition() {
+        guard let transition = appearance else { return }
+        appearanceDepth -= 1
+        guard appearanceDepth == 0 else { return }
+        appearance = nil
+        if transition.appearing {
+            viewIsAppearing(transition.animated)
+            viewDidAppear(transition.animated)
+        } else {
+            viewDidDisappear(transition.animated)
+        }
+    }
+    open class var hierarchyInconsistencyException: NSExceptionName { NSExceptionName(rawValue: "UIViewControllerHierarchyInconsistency") }
+    open func willMove(toParent parent: UIViewController?) {}
+    open func didMove(toParent parent: UIViewController?) { awaitingMove = false }
+    open var presentingViewController: UIViewController? { presenter ?? container?.presentingViewController }
+    open var presentedViewController: UIViewController? { presented ?? container?.presentedViewController }
+    open var parent: UIViewController? { container }
     open var hidesBottomBarWhenPushed: Bool {
         get { nashiUnimplemented("UIViewController.hidesBottomBarWhenPushed") }
         set { nashiUnimplemented("UIViewController.hidesBottomBarWhenPushed") }

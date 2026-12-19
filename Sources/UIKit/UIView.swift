@@ -37,6 +37,7 @@ open class UIView: UIResponder, @preconcurrency NSCoding {
     private weak var attachedWindow: UIWindow?
     private var hasAttachedWindow = false
     private var establishedSafeAreaInsets: UIEdgeInsets = .zero
+    private var geometricSafeAreaInsets: UIEdgeInsets = .zero
     private struct ScrollInsetGeometry: Equatable {
         var scroll: ObjectIdentifier
         var rect: CGRect
@@ -105,6 +106,7 @@ open class UIView: UIResponder, @preconcurrency NSCoding {
             let sizeChanged = previousSize != layer.bounds.size
             retainSafeAreaInsets(viewportSizeChanged: sizeChanged)
             if sizeChanged { setNeedsLayout() }
+            for child in layerSubviews { child.refreshRetainedSafeAreaInsets() }
         }
     }
     open var bounds: CGRect {
@@ -228,7 +230,7 @@ open class UIView: UIResponder, @preconcurrency NSCoding {
             consumed: scroll.safeAreaContentInset, indicatorTop: scroll.indicatorTopPadding)
         // Growing the content alone does not invalidate an established descendant
         // exclusion region when the viewport and its adjustment remain the same.
-        guard geometry != establishedScrollInsetGeometry else { return false }
+        guard geometry != establishedScrollInsetGeometry else { return applyControllerSafeAreaInsets() }
         let inset = geometry.adjusted
         let viewport = geometry.viewport
         let content = scroll.contentSize
@@ -273,13 +275,12 @@ open class UIView: UIResponder, @preconcurrency NSCoding {
     }
     internal func establishInsets(for rect: CGRect, in region: CGRect, excluded: UIEdgeInsets,
                                   indicatorTopExclusion: CGFloat, indicatorBottomExclusion: CGFloat) -> Bool {
-        let previous = establishedSafeAreaInsets
-        establishedSafeAreaInsets = UIEdgeInsets(
+        geometricSafeAreaInsets = UIEdgeInsets(
             top: min(excluded.top, max(0, region.minY + excluded.top - rect.minY)),
             left: min(excluded.left, max(0, region.minX + excluded.left - rect.minX)),
             bottom: min(excluded.bottom, max(0, rect.maxY - region.maxY + excluded.bottom)),
             right: min(excluded.right, max(0, rect.maxX - region.maxX + excluded.right)))
-        return establishedSafeAreaInsets != previous
+        return applyControllerSafeAreaInsets()
     }
     internal func screenGeometryDidChange(viewportSizeChanged: Bool) {}
     fileprivate func refreshRetainedSafeAreaInsets() {
@@ -301,6 +302,7 @@ open class UIView: UIResponder, @preconcurrency NSCoding {
         let windowChanged = view.window !== newWindow
         let previousTint = view.tintColor
         if moved {
+            if windowChanged, newWindow != nil { view.owningController?.childViewWillAttach(to: self) }
             if windowChanged { view.willChangeWindow(newWindow) }
             oldParent?.willRemoveSubview(view)
             view.willMove(toSuperview: self)
@@ -317,6 +319,7 @@ open class UIView: UIResponder, @preconcurrency NSCoding {
             view.refreshRetainedSafeAreaInsets()
             if windowChanged { view.didChangeWindow() }
             view.didMoveToSuperview()
+            view.refreshSafeArea()
         }
         setNeedsLayout()
         didAddSubview(view)
@@ -367,6 +370,7 @@ open class UIView: UIResponder, @preconcurrency NSCoding {
     open func removeFromSuperview() {
         guard let parent = superview else { return }
         let hadWindow = window != nil
+        if hadWindow { owningController?.childViewWillDetach() }
         parent.willRemoveSubview(self)
         willMove(toSuperview: nil)
         if hadWindow { willChangeWindow(nil) }
@@ -470,7 +474,49 @@ open class UIView: UIResponder, @preconcurrency NSCoding {
     }
     open func layoutMarginsDidChange() { nashiUnimplemented("UIView.layoutMarginsDidChange()") }
     open var safeAreaInsets: UIEdgeInsets { establishedSafeAreaInsets }
-    open func safeAreaInsetsDidChange() { nashiUnimplemented("UIView.safeAreaInsetsDidChange()") }
+    open func safeAreaInsetsDidChange() {}
+    internal func setSafeArea(_ insets: UIEdgeInsets) {
+        guard insets != establishedSafeAreaInsets else { return }
+        establishedSafeAreaInsets = insets
+        safeAreaInsetsDidChange()
+        owningController?.viewSafeAreaInsetsDidChange()
+    }
+    private func applyControllerSafeAreaInsets() -> Bool {
+        let previous = establishedSafeAreaInsets
+        var insets = geometricSafeAreaInsets
+        if enclosingScrollView == nil, let parent = superview,
+           parent.safeAreaInsets != parent.geometricSafeAreaInsets {
+            let safe = parent.safeAreaInsets
+            let base = parent.geometricSafeAreaInsets
+            let rect = convert(bounds, to: parent)
+            func projected(_ inset: CGFloat, distance: CGFloat, length: CGFloat) -> CGFloat {
+                max(0, min(inset, length, inset - distance))
+            }
+            let top = rect.minY - parent.bounds.minY
+            let left = rect.minX - parent.bounds.minX
+            let bottom = parent.bounds.maxY - rect.maxY
+            let right = parent.bounds.maxX - rect.maxX
+            insets.top += projected(safe.top, distance: top, length: bounds.height)
+                - projected(base.top, distance: top, length: bounds.height)
+            insets.left += projected(safe.left, distance: left, length: bounds.width)
+                - projected(base.left, distance: left, length: bounds.width)
+            insets.bottom += projected(safe.bottom, distance: bottom, length: bounds.height)
+                - projected(base.bottom, distance: bottom, length: bounds.height)
+            insets.right += projected(safe.right, distance: right, length: bounds.width)
+                - projected(base.right, distance: right, length: bounds.width)
+        }
+        if let extra = owningController?.additionalSafeAreaInsets {
+            insets.top += extra.top
+            insets.left += extra.left
+            insets.bottom += extra.bottom
+            insets.right += extra.right
+        }
+        setSafeArea(insets)
+        return establishedSafeAreaInsets != previous
+    }
+    internal func refreshSafeArea() {
+        refreshRetainedSafeAreaInsets()
+    }
     open var insetsLayoutMarginsFromSafeArea: Bool {
         get { nashiUnimplemented("UIView.insetsLayoutMarginsFromSafeArea") }
         set { nashiUnimplemented("UIView.insetsLayoutMarginsFromSafeArea") }
@@ -740,6 +786,7 @@ open class UIWindow: UIView {
     private var appearancePending = false
     fileprivate var hasEstablishedSafeArea = false
     private var presentationGeneration = 0
+    private var disappearingRoot: UIViewController?
 
     public convenience init() { self.init(frame: UIScreen.main.bounds) }
     @objc(initWithWindowScene:)
@@ -772,11 +819,17 @@ open class UIWindow: UIView {
         set {
             guard controller !== newValue else { return }
             let previous = presentedController
+            previous?.viewWillDisappear(false)
             presentedController = nil
             appearancePending = false
             controller = newValue
             previous?.viewIfLoaded?.removeFromSuperview()
-            if !isHidden { presentRoot() }
+            if !isHidden, newValue != nil {
+                disappearingRoot = previous
+                presentRoot()
+            } else {
+                previous?.viewDidDisappear(false)
+            }
         }
     }
     open var screen: UIScreen = .main
@@ -928,8 +981,9 @@ open class UIWindow: UIView {
         }
         resizeRoot()
         guard isPresenting(controller, generation) else { return }
-        controller.viewWillAppear(false)
+        controller.forwardWillAppear(false)
         guard isPresenting(controller, generation) else { return }
+        refreshSafeArea()
         addSubview(outer)
         RunLoop.main.perform { [weak self, weak controller] in
             MainActor.assumeIsolated {
@@ -950,6 +1004,7 @@ open class UIWindow: UIView {
 
     private func finishAppearance(_ controller: UIViewController, _ generation: Int) {
         guard appearancePending, isPresenting(controller, generation) else { return }
+        refreshSafeArea()
         controller.viewIsAppearing(false)
         guard isPresenting(controller, generation) else { return }
         controller.viewWillLayoutSubviews()
@@ -957,9 +1012,13 @@ open class UIWindow: UIView {
         super.layoutIfNeeded()
         guard isPresenting(controller, generation) else { return }
         controller.viewDidLayoutSubviews()
+        for child in controller.appearanceChildren { child.forwardLayoutAppearance(false) }
         guard isPresenting(controller, generation) else { return }
         appearancePending = false
-        controller.viewDidAppear(false)
+        let previous = disappearingRoot
+        disappearingRoot = nil
+        previous?.viewDidDisappear(false)
+        controller.forwardDidAppear(false)
     }
     open override func layoutSubviews() {
         super.layoutSubviews()
@@ -968,7 +1027,7 @@ open class UIWindow: UIView {
 }
 
 @MainActor
-private final class WindowPresentationView: UIView {}
+internal final class WindowPresentationView: UIView {}
 
 @MainActor
 private final class WindowResponder: UIResponder {

@@ -20,7 +20,7 @@ An entry named here has no specified behavior: it is inventory.
 - The presentation styles `currentContext`, `overCurrentContext`, `popover` and `custom`, and the search for a presentation context.
 - `presentationController`, `activePresentationController`, `sheetPresentationController`, `popoverPresentationController` and the
   adaptive delegate.
-- The frame of a sheet and the private views around it may stay a gap (S1 of the memo).
+- The private views around a sheet are a gap (S1 of the memo, `sheet_structure`).
 - `viewWillTransition(to:with:)` and `willTransition(to:with:)`, which the class has from `UIContentContainer`, and the requirements of
   `UITraitEnvironment` and `UITraitChangeObservable`. They belong to those protocols and have no entries.
 - `traitOverrides`, `updateTraitsIfNeeded()`, `overrideUserInterfaceStyle`, `setOverrideTraitCollection(_:forChild:)`,

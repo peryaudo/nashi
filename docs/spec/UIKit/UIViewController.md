@@ -7,8 +7,31 @@ appearance in a window, the root view's size in the window and replacement of th
 `docs/spec/UIKit/AppLaunch.md` (D16–D30, Q10–Q26) and are not asked again here.
 What the area leaves out is in `docs/known-gaps/UIKit/UIViewController.md`.
 
-No probe of this area has run on the oracle. "Documented behavior" is an own-words summary of the cited pages;
-everything under "Unspecified" is open.
+"Documented behavior" is an own-words summary of the cited pages. Oracle
+observations below refer to the public probes of this area.
+
+## Recorded answers
+
+- C1/C2: `add_child_order` records the parent and child list already updated
+  at willMove. The views remain unloaded. `duplicate_child` and
+  `reparent_child` record willMove(nil), didMove(nil), then willMove(new parent).
+  `remove_without_will` records only didMove(nil) on removal.
+- P1/P2: `style_raw_domain` records raw values -2 through 7 in declaration
+  order and successful round trips at -3 and 8. `style_assignment` records
+  formSheet (2) as the initial value and the readback of automatic.
+- P3: `stored_controller_properties` records title and nib name nil,
+  both flags false, and successful flag and title assignment.
+- P4/P6/P9: `present_fullScreen`, `present_overFullScreen` and
+  `dismiss_fullScreen_a` record the return before appearance callbacks,
+  reference changes before completion, and disappearance of the underlying
+  controller only for fullScreen.
+- I1/I3/I4: `root_safe_area` records 62 top and 34 bottom after attachment.
+  `hidden_safe_area` retains those insets when hidden.
+  `unattached_safe_area` records zero even with additional insets.
+  `additional_negative` records signed addition without clamping.
+- E3: `edge_codable` records an unkeyed top, left, bottom, right array
+  and a round-trip equality. Short or empty arrays produce valueNotFound,
+  while an object produces typeMismatch.
 
 ## Sources
 
@@ -308,6 +331,14 @@ The presenting controller A is the root of a visible key window of the screen's 
 - Probe names of the inventory entries are in `api-docs/UIKit.json` as `compileProbe`.
 
 ## Not probed
+
+- The root controller's top inset can differ from its window's inset
+  (`window_below_top` records 62 and 0 respectively).
+  Vary the window's x origin and width independently of its y origin
+  and height to establish the root controller rule.
+- Additional safe-area insets containing NaN or infinity, and insets
+  larger than the root view's dimensions. Record the resulting values
+  or whether the setter ends the process.
 
 - Rotation and other devices. Inputs that would settle them: the probes of P12 and I1 on them.
 - Interactive dismissal of a sheet by a drag, and `isModalInPresentation` during one.

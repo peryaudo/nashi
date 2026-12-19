@@ -127,6 +127,7 @@ Foundation/Predicate
 UIKit/TouchEvents
 Foundation/FirstAppInventory
 Combine/FirstAppInventory
+UIKit/UIViewController
 
 CoreText/LineMeasure
 Dispatch/FirstAppInventory
