@@ -1,0 +1,13 @@
+{
+  "probe": "SwiftData/FirstAppInventory/compile_ownership_type_Schema_Version",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "540107b4043a0d61a5ac5b70a8db8e52d4aff4bd780894349d78ac1d21d8890b"
+}

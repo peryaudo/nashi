@@ -1,0 +1,13 @@
+{
+  "probe": "SwiftData/FirstAppInventory/compile_ownership_macro_ModelActor",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "01aa6e2d074ecdad491beeec66e7ce7a58bc9163bab5ae865ff2ac3a105e8dca"
+}
