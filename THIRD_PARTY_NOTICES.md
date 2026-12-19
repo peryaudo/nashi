@@ -50,6 +50,10 @@ inside it, where they show as a diff against the release placed there unmodified
 | libpng | system (tested with 1.6.43) | libpng-2.0 | system | https://www.libpng.org/pub/png/libpng.html | PNG encoding and decoding for NashiHost, discovered through pkg-config (ADR-0251) |
 | zlib | system (tested with 1.3) | Zlib | system | https://zlib.net/ | Compression for libpng, discovered through pkg-config (ADR-0251) |
 | GJS | system (tested with 1.80.2) | MIT OR LGPL-2.0-or-later | test-only | https://download.gnome.org/sources/gjs/ | Executes the profiler browser page in its tests (ADR-0127) |
+| FreeType | 2.13.2 (pkg-config 26.1.20) | FTL | test-only | system pkg-config freetype2; /usr/share/doc/libfreetype-dev/copyright | Raster trial, ADR-0252 |
+| pixman | 0.42.2 | MIT | test-only | system pkg-config pixman-1; /usr/share/doc/libpixman-1-dev/copyright | Raster trial compositing, ADR-0252 |
+| Blend2D | 0.11.4 | Zlib | test-only | https://blend2d.com/download/blend2d-0.11.4.zip | Raster trial JIT and no-JIT builds, ADR-0252 |
+| AsmJit | 1.13.0 (bundled in Blend2D 0.11.4) | Zlib | test-only | Blend2D release archive, blend2d/3rdparty/asmjit/LICENSE.md | Blend2D JIT trial, ADR-0252 |
 | BIZ-UDGothic | 1.05 | OFL-1.1 | test-only | Ubuntu package fonts-morisawa-bizud-gothic 1.05-2 (upstream https://github.com/googlefonts/morisawa-biz-ud-gothic) | Test fonts (Regular/Bold) in `conformance/fonts/` |
 
 ## Linked libraries
