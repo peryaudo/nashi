@@ -201,10 +201,18 @@ extension CGRect {
             CGPoint(x: minX, y: maxY).applying(t),
             CGPoint(x: maxX, y: maxY).applying(t)
         ]
-        let xs = corners.map { $0.x }
-        let ys = corners.map { $0.y }
-        let x = xs.contains(where: { $0.isNaN }) ? CGFloat.nan : xs.min()!
-        let y = ys.contains(where: { $0.isNaN }) ? CGFloat.nan : ys.min()!
-        return CGRect(x: x, y: y, width: xs.max()! - x, height: ys.max()! - y)
+        let xBounds = Self.transformedBounds(corners.map { $0.x })
+        let yBounds = Self.transformedBounds(corners.map { $0.y })
+        return CGRect(x: xBounds.lower, y: yBounds.lower,
+                      width: xBounds.upper - xBounds.lower,
+                      height: yBounds.upper - yBounds.lower)
+    }
+
+    private static func transformedBounds(_ coordinates: [CGFloat]) -> (lower: CGFloat, upper: CGFloat) {
+        let start = coordinates[0]
+        if coordinates.contains(where: { $0.isNaN }) {
+            return (start, start)
+        }
+        return (coordinates.min()!, coordinates.max()!)
     }
 }

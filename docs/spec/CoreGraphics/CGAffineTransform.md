@@ -225,7 +225,7 @@ Components
   oracle probably reports their qualified names under `__C`; U3 decides. If it does, the probes
   that record those names stay unchanged and failing and are named in `docs/known-gaps.md`, as
   ADR-0248 decided for the geometry types.
-- All declarations are implemented on the target. The target judge printed 291/293 public probes passing, with the two reflected-name probes failing for the importer-module difference.
+- All declarations are implemented on the target. The target judge printed 296/298 public probes passing, with the two reflected-name probes failing for the importer-module difference.
 
 ## Probe coverage
 
@@ -391,23 +391,28 @@ computes shear before flipping the scale signs and shifting the rotation.
   These observations agree with direct row multiplication for scaledBy,
   preserving the translation and avoiding cross-row zero products.
 
-## U15 partial NaN corner bounds awaiting public oracle observations
+## U15 partial NaN corner bounds
 
 - `rectangle_infinite_width_identity` and `rectangle_infinite_width_translation`
-  apply identity and translation to (0, 0, infinity, 10). In the corner
-  equations the left corners have finite y coordinates while the right
-  corners contain the product zero times infinity. Skipping those NaNs
-  would retain finite y bounds; propagating any NaN would make both the
-  y origin and height NaN.
-- `rectangle_infinite_height_identity` exchanges the axes, checking the
-  corresponding x bounds when only some x coordinates are NaN.
-- `rectangle_nan_width_identity` uses a NaN width and finite height, to
-  distinguish the bounds rule when the nonfinite extent is already NaN.
-- `rectangle_infinite_scale_at_origin` uses a finite rectangle at the origin
-  and scale (infinity, 2). The left corners multiply zero by infinity, while
-  the right corners multiply a positive x by infinity. This also checks
-  whether the unaffected y axis retains its finite bounds.
+  retain the transformed minimum corner and infinite width, with height zero.
+  The y origin is zero and -7 respectively. The rectangles are empty.
+- `rectangle_infinite_height_identity` gives (0, 0, 0, infinity), which
+  is empty.
+- `rectangle_nan_width_identity` gives (0, 0, 0, 0), which is empty.
+- `rectangle_infinite_scale_at_origin` gives (NaN, 0, NaN, 20), and is
+  not empty.
 
-Each probe records the raw origin and size as well as null, infinite and
-empty classification. Public oracle results must establish the NaN bounds
-rule for mixed finite and nonfinite corners.
+The results support retaining the first transformed corner as the bound on
+an affected axis with NaN corner coordinates. Normal finite corner bounds
+are computed independently for the other axis. This also accounts for
+`rectangle_nan_source` and `rectangle_nan_transform`, whose first transformed
+corner has NaN coordinates on the affected axes.
+
+## Not probed
+
+- `CGRect.applying(_:)` when exactly one transformed corner is NaN on
+  an axis: apply (1, 1, -1, 1, 0, 0) to (0, 0, infinity, infinity).
+  The first x is zero, the next two x coordinates are opposite infinities,
+  and the last is NaN. Record raw origin and size and classification to
+  distinguish retaining the first corner from selectively retaining the
+  infinite bounds.
