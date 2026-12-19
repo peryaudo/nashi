@@ -7,7 +7,10 @@ without consulting the queue, processes or load itself.
 - `dispatcher` has a positive integer `pid` or null when stopped, and a
   boolean `paused` independent of the pid. While running it also has a
   `cgroup` string giving the loop's path from `/proc/<pid>/cgroup` (unified
-  hierarchy, then the systemd or memory controller on v1).
+  hierarchy, then the systemd or memory controller on v1). The loop publishes
+  its PID when it acquires the dispatcher lock, before startup checkout
+  cleanup. The `dispatcher-started` event follows cleanup, before item adoption
+  and the first tick.
 - `load` is the object from `tools/load`. It reports `cpu_busy` as a
   percentage, `mem_available_gib` in GiB, the integer count `items` and
   the boolean decision `room`. An empty object means load was unavailable.

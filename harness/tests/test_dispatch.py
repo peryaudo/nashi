@@ -8610,9 +8610,19 @@ os.environ["TEST_SCOPE"] = "dispatcher"
 cmd = sys.argv[sys.argv.index("--") + 1:]
 os.execv(cmd[0], cmd)
 """, 0o755)
-        write(Path(self.root, "harness/run-flow"), """#!/bin/sh
-echo "$PPID $TEST_SCOPE" > .git/item-scope
-echo '{"item":"Foundation/Demo","status":"landed"}' > "$NASHI_RUN_DIR/result.json"
+        write(Path(self.root, "harness/run-flow"), """#!/usr/bin/env python3
+import fcntl, json, os
+from pathlib import Path
+run = Path(os.environ["NASHI_RUN_DIR"])
+with (run / "meta.lock").open("a") as lock:
+    fcntl.flock(lock, fcntl.LOCK_SH)
+    meta = json.loads((run / "meta.json").read_text())
+parent = os.getppid()
+supervisor_parent = int(Path(f"/proc/{parent}/stat").read_text().rsplit(")", 1)[1].split()[1])
+Path(".git/item-scope").write_text(json.dumps({"flow": os.getpid(), "parent": parent,
+    "supervisor_parent": supervisor_parent, "scope": os.environ["TEST_SCOPE"],
+    "registered_flow": meta["pid"], "registered_supervisor": meta["supervisor"]}))
+(run / "result.json").write_text(json.dumps({"item": "Foundation/Demo", "status": "landed"}))
 """, 0o755)
         git(self.root, "commit", "-q", "-m", "record the flow's parent and scope", "--", "harness/run-flow")
         pid, note = self.launch(str(self.bin) + os.pathsep + os.environ["PATH"])
@@ -8627,7 +8637,58 @@ echo '{"item":"Foundation/Demo","status":"landed"}' > "$NASHI_RUN_DIR/result.jso
                   shutil.which("python3"), os.path.join(self.root, "tools/dispatch"), "run"]])
         ended = self.wait_for(lambda e: e["event"] == "item-ended", seconds=10)
         self.assertEqual((ended["item"], ended["status"]), (ITEM, "landed"))
-        self.assertEqual(Path(self.root, ".git/item-scope").read_text(), f"{pid} dispatcher\n")
+        record = json.loads(Path(self.root, ".git/item-scope").read_text())
+        started, = [row for row in self.events() if row["event"] == "item-started"]
+        self.assertEqual(record["flow"], started["pid"])
+        self.assertEqual(record["registered_flow"], started["pid"])
+        self.assertEqual(record["parent"], record["registered_supervisor"])
+        self.assertNotEqual(record["parent"], pid)
+        self.assertEqual(record["supervisor_parent"], pid)
+        self.assertEqual(record["scope"], "dispatcher")
+
+    def test_slow_origin_cleanup_does_not_time_out_the_scope_launch(self):
+        write(self.runner, """#!/usr/bin/env python3
+import os, sys
+with open(".git/scope", "a") as f:
+    print(os.getpid(), file=f)
+cmd = sys.argv[sys.argv.index("--") + 1:]
+os.execv(cmd[0], cmd)
+""", 0o755)
+        self.assertEqual(self.dispatch("pause").returncode, 0)
+        parent = Path(self.root, ".worktrees")
+        parent.mkdir()
+        env = dict(scratch_env(), PATH=str(self.bin) + os.pathsep + os.environ["PATH"],
+                   NASHI_DISPATCH_TICK_S="0.2")
+        self.addCleanup(self.stop_detached)
+        with (parent / ".origin.lock").open("a") as lock:
+            fcntl.flock(lock, fcntl.LOCK_EX)
+            start = time.monotonic()
+            ran = subprocess.run(["tools/dispatch", "start"], cwd=self.root, env=env,
+                                 capture_output=True, text=True, timeout=15)
+            self.assertEqual((ran.returncode, ran.stderr), (0, ""))
+            pid = json.loads(Path(self.root, "harness/state/dispatch/pid").read_text())
+            self.assertEqual(ran.stdout, f"dispatch: started (pid {pid})\n")
+            # Keep cleanup blocked beyond launch_loop's five-second deadline.
+            time.sleep(max(0, start + 5.5 - time.monotonic()))
+            self.assertEqual(Path(self.root, ".git/scope").read_text().splitlines(), [str(pid)])
+            self.assertEqual(os.getsid(pid), pid)
+            self.assertFalse(any(event["event"] in ("dispatcher-started", "item-started")
+                                 for event in self.events()))
+        started = self.wait_for(lambda e: e["event"] == "dispatcher-started", seconds=5)
+        self.assertEqual(started["pid"], pid)
+
+    def test_failed_startup_cleanup_removes_the_published_pid(self):
+        parent = Path(self.root, ".worktrees")
+        parent.mkdir()
+        start = int(Path(f"/proc/{os.getpid()}/stat").read_text().rsplit(")", 1)[1].split()[19])
+        (parent / f".origin-{os.getpid()}-{start + 1}-invalid").touch()
+        ran = subprocess.run(["tools/dispatch", "run"], cwd=self.root, env=scratch_env(),
+                             capture_output=True, text=True, timeout=10)
+        self.assertNotEqual(ran.returncode, 0)
+        self.assertIn("invalid origin directory", ran.stderr)
+        self.assertFalse(Path(self.root, "harness/state/dispatch/pid").exists())
+        self.assertFalse(any(event["event"] in ("dispatcher-started", "item-started")
+                             for event in self.events()))
 
     def test_no_systemd_run_starts_directly_with_a_note(self):
         for name in ("python3", "git"):

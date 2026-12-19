@@ -1626,29 +1626,34 @@ def run_loop():
         signal.signal(sig, lambda *_: stopping.append(1))
     if inherited:
         signal.pthread_sigmask(signal.SIG_UNBLOCK, STOP_SIGNALS)
-    loop = Loop()
     if not inherited:
-        cleanup_origins(ROOT)
+        # A launch is established once we own the loop lock and handle stop signals.
+        # Checkout cleanup can outlast launch_loop's startup deadline.
         write_json(path("pid"), os.getpid())
-        event("dispatcher-started", pid=os.getpid())
-        loop.adopt()
-    while not stopping:
-        try:
-            reap_children()
-            loop.tick()
-        except Exception as error:  # the loop outlives a failed tick; the next one reads everything anew
-            loop.once("tick:" + type(error).__name__, "tick-failed", error="%s: %s" % (type(error).__name__, error))
-        waited = 0.0
-        while not stopping and waited < TICK_S:
-            time.sleep(0.2)
-            waited += 0.2
-        if not stopping:
-            seen = replace_if_changed(loop, lock, current, seen, stopping)
-    event("dispatcher-stopped", pid=os.getpid())
     try:
-        os.remove(path("pid"))
-    except OSError:
-        pass
+        loop = Loop()
+        if not inherited:
+            cleanup_origins(ROOT)
+            event("dispatcher-started", pid=os.getpid())
+            loop.adopt()
+        while not stopping:
+            try:
+                reap_children()
+                loop.tick()
+            except Exception as error:  # the loop outlives a failed tick; the next one reads everything anew
+                loop.once("tick:" + type(error).__name__, "tick-failed", error="%s: %s" % (type(error).__name__, error))
+            waited = 0.0
+            while not stopping and waited < TICK_S:
+                time.sleep(0.2)
+                waited += 0.2
+            if not stopping:
+                seen = replace_if_changed(loop, lock, current, seen, stopping)
+        event("dispatcher-stopped", pid=os.getpid())
+    finally:
+        try:
+            os.remove(path("pid"))
+        except OSError:
+            pass
     return 0
 
 
