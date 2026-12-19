@@ -266,7 +266,9 @@ dictionaries, layouts and sample values.
   48 × 32 and have per-frame delay dictionaries.
 - U20. `properties_gif_sequence_10` and `properties_gif_sequence_20`
   distinguish the short-delay replacement (0.01 becomes 0.1, 0.02 stays
-  0.02); the WebP sequence probes likewise replace 0.01 by 0.1 and preserve 0.02. APNG replaces
+  0.02); the WebP sequence probes likewise replace 0.01 by 0.1 and preserve 0.02.
+  The exact WebP cutoff awaits observations for each integer millisecond
+  from 11 through 19 (`properties_webp_sequence_11` through `_19`). APNG replaces
   0, 0.01, 0.02 and 0.049 by 0.05 (`properties_png_sequence_0`,
   `_10`, `_20`, `_49`), preserving the unclamped time. Thus the
   documented GIF/WebP minimum of 0.1 is a replacement for short delays,
