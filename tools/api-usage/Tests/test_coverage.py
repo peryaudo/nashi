@@ -99,6 +99,7 @@ let package = Package(name: "Fixture", dependencies: [
         self.put("app/Sources/Fixture/App.swift", """import Kit
 let v = Value()
 let x = Value.missing
+let absent = Value.notInventoried
 let reexported: Reexported
 let unknown: Uncatalogued
 let never: Never
@@ -126,6 +127,16 @@ extension Value {
 }
 """)
         self.put("app/Sources/Fixture/Functions.swift", "func appFunction(label: Int) {}\n")
+        self.put("app/Sources/Fixture/NewKit.swift", """import NewKit
+let explicit: NewKit.Missing
+let planned: PlannedType
+let member = PlannedType.missingMember
+let transformed = planned.newModifier()
+""")
+        ownership = {"version": 1, "groups": [{
+            "module": "NewKit", "basis": "planned", "source": "fixture planning list",
+            "roots": ["PlannedType"], "members": ["newModifier"]}]}
+        ownership_path = self.put("docs/first-app-ownership.json", json.dumps(ownership))
         self.put("app/Sources/Fixture/Excluded.swift", "import Kit\nlet x = Excluded()\n")
         self.put("app/Tests/FixtureTests/Tests.swift", "import Kit\nlet x = Excluded()\n")
         self.put("packages/Dependency/Package.swift", """// swift-tools-version: 6.1
@@ -140,8 +151,14 @@ let package = Package(name: "Dependency", products: [.library(name: "Dependency"
         result = run(command)
         self.assertEqual(result.returncode, 0, result.stderr)
         report = output.read_text()
-        self.assertIn("| Kit | 4 | 8 | 3 | 2 |\n", report)
-        self.assertIn("| Other | 1 | 1 | 0 | 0 |\n", report)
+        self.assertIn("| Kit | 5 | 10 | 3 | 2 | 0 |\n", report)
+        self.assertIn("| NewKit | 4 | 5 | 0 | 0 | 3 |\n", report)
+        self.assertIn("| NewKit.Missing | types | 1 | no | no entry | Missing (explicit module qualifier) |\n", report)
+        self.assertIn("| Value.notInventoried | members | 1 | no | no entry | Value.notInventoried (receiver type inventory or declaration) |\n", report)
+        self.assertIn("| PlannedType | types | 2 | no | no entry | PlannedType (planned ownership: fixture planning list) |\n", report)
+        self.assertIn("| PlannedType.missingMember | members | 1 | no | no entry | PlannedType.missingMember (planned ownership: fixture planning list) |\n", report)
+        self.assertIn("| .newModifier() | members | 1 | no | no entry | .newModifier() (planned ownership: fixture planning list) |\n", report)
+        self.assertIn("| Other | 1 | 1 | 0 | 0 | 0 |\n", report)
         self.assertIn("| Reexported | types | 1 | no | no entry | Reexported |\n", report)
         unresolved = report.split("## Unresolved\n", 1)[1]
         self.assertIn("| Uncatalogued | types | 1 | unknown | unknown | imports: Kit |\n", unresolved)
@@ -157,6 +174,19 @@ let package = Package(name: "Dependency", products: [.library(name: "Dependency"
         self.assertIn("| Value.missing | members | 1 | no | no entry | Value.missing |\n", report)
         self.assertNotIn("Excluded", report)
         self.assertNotIn("old report", report)
+        ownership_path.unlink()
+        result = run(command)
+        self.assertEqual(result.returncode, 3, result.stderr)
+        self.assertIn("docs/first-app-ownership.json is missing", result.stderr)
+        self.assertEqual(output.read_text(), report)
+        ownership["groups"][0]["roots"].append("PlannedType")
+        self.put("docs/first-app-ownership.json", json.dumps(ownership))
+        result = run(command)
+        self.assertEqual(result.returncode, 3, result.stderr)
+        self.assertIn("duplicate ownership name NewKit.PlannedType", result.stderr)
+        self.assertEqual(output.read_text(), report)
+        ownership["groups"][0]["roots"].pop()
+        self.put("docs/first-app-ownership.json", json.dumps(ownership))
         self.put("packages/Dependency/Sources/Dependency/Dependency.swift", "let = {\n")
         result = run(command)
         self.assertEqual(result.returncode, 3, result.stderr)

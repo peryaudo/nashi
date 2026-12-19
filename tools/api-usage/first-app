@@ -124,9 +124,45 @@ def contains_labels(documented, written):
     return all(label in remaining for label in written)
 
 
-def render(root, files, external, descriptions):
+def load_ownership(root):
+    """Pre-inventory ownership notes, including explicitly provisional planner scope."""
+    path = ("docs", "first-app-ownership.json")
+    data = coverage.read(root, path, "/".join(path))
+    if data is None:
+        raise coverage.Unusable(f"{'/'.join(path)} is missing")
+    document = coverage.parsed(data, "/".join(path))
+    if (type(document) is not dict or set(document) != {"version", "groups"}
+            or type(document["version"]) is not int or document["version"] != 1
+            or type(document["groups"]) is not list):
+        raise coverage.Unusable("invalid first-app ownership format (expected version 1)")
+    roots = defaultdict(dict)
+    members = defaultdict(dict)
+    for group in document["groups"]:
+        if (type(group) is not dict or set(group) != {"module", "basis", "source", "roots", "members"}
+                or not isinstance(group["module"], str) or not group["module"].isidentifier()
+                or group["basis"] not in ("documented", "planned")
+                or not isinstance(group["source"], str) or not group["source"].strip()):
+            raise coverage.Unusable("invalid first-app ownership group")
+        module = group["module"]
+        evidence = f"{group['basis']} ownership: {group['source']}"
+        for key, index in (("roots", roots), ("members", members)):
+            if type(group[key]) is not list:
+                raise coverage.Unusable(f"invalid ownership {key} for {module}")
+            for name in group[key]:
+                if not isinstance(name, str) or not name.isidentifier():
+                    raise coverage.Unusable(f"invalid ownership name in {module}")
+                if module in index[name]:
+                    raise coverage.Unusable(f"duplicate ownership name {module}.{name}")
+                index[name][module] = evidence
+    return roots, members
+
+
+def render(root, files, external, descriptions, ownership):
     imported = set().union(*(set(file["imports"]) for file in files)) - external
-    modules = imported | {p.stem for p in (root / "api-docs").iterdir() if p.suffix == ".json"}
+    root_hints, member_hints = ownership
+    noted_modules = {module for index in (root_hints, member_hints)
+                     for group in index.values() for module in group}
+    modules = imported | noted_modules | {p.stem for p in (root / "api-docs").iterdir() if p.suffix == ".json"}
     indices = {}
     declarations = {}
     suffixes = defaultdict(lambda: defaultdict(list))
@@ -154,6 +190,7 @@ def render(root, files, external, descriptions):
                 imports = set(file["imports"]) - external
                 scopes[name, kind].update(imports)
     rows = defaultdict(list)
+    planned_counts = Counter()
     for (name, kind), count in sorted(counts.items()):
         stem, labels = usage["call_parts"](name)
         own_stems = [stem] if "." in stem else [stem, "." + stem]
@@ -165,13 +202,16 @@ def render(root, files, external, descriptions):
             or (labels is not None and declared_labels is not None and contains_labels(declared_labels, labels))
             for spelling in own_stems for declared_labels in own.get(spelling, ()))
         candidates = []
-        owners = set()
-        root_name = name.partition(".")[0]
+        root_name = stem.removeprefix("#").partition(".")[0]
+        if kind == "types" and name in modules:
+            continue  # the collector also visits a module qualifier as a bare name
         scope = scopes[name, kind]
+        explicit_module = root_name if root_name in modules and "." in stem else None
+        owners = dict(root_hints.get(root_name, {}))
         for module, (types, entries, functions, methods) in indices.items():
             qualified = name.removeprefix(module + ".").removeprefix("#")
-            if root_name == module or root_name in types or root_name in declarations[module]:
-                owners.add(module)
+            if root_name in types or root_name in declarations[module]:
+                owners[module] = "receiver type inventory or declaration"
             matches = entries.get(qualified, []) or usage["match_member_call"](qualified, functions, methods)
             if name.startswith(".") and module in scope:
                 member_stem, member_labels = usage["call_parts"](name[1:])
@@ -184,12 +224,23 @@ def render(root, files, external, descriptions):
                 candidates.append((module, qualified, matches))
         # An explicit module qualifier can disambiguate. Ordinary imports cannot,
         # since another module may re-export an equally named declaration.
-        explicitly_qualified = [item for item in candidates if root_name == item[0]]
-        candidates = explicitly_qualified or candidates
+        if explicit_module:
+            candidates = [item for item in candidates if item[0] == explicit_module]
+            owners = {explicit_module: "explicit module qualifier"}
         if app_match and not stem.startswith(".") and not candidates:
             # The app declares this bare function or qualified member spelling.
             continue
-        if not candidates or len(candidates) > 1 or name.startswith(".") or app_match:
+        fallback = None
+        if not candidates and not app_match:
+            if name.startswith("."):
+                # A planned member spelling is an inventory lead, never an inferred receiver type.
+                owners = {module: evidence for module, evidence in member_hints.get(stem[1:], {}).items()
+                          if module in scope}
+            if len(owners) == 1:
+                module, fallback = next(iter(owners.items()))
+                qualified = name.removeprefix(module + ".").removeprefix("#")
+                candidates = [(module, qualified, [])]
+        if not candidates or len(candidates) > 1 or (name.startswith(".") and fallback is None) or app_match:
             # Imports constrain where a reference might be visible, but cannot establish its owner.
             # Receiver-less members likewise cannot be attributed from their spelling alone.
             evidence = []
@@ -213,23 +264,28 @@ def render(root, files, external, descriptions):
             found = {symbol for symbol in names if symbol in declarations[module]}
             status = "yes" if found == names or checked == "yes" else "some" if found or passed else "no"
             detail = ", ".join(sorted(names))
+            if fallback:
+                detail += f" ({fallback})"
+                if fallback.startswith("planned ownership:"):
+                    planned_counts[module] += 1
             rows[module].append((name, kind, count, status, checked, detail))
     lines = ["# First app framework references", "", "Generated by `tools/api-usage/first-app`.",
-             "", "| Module | Reference rows | References | Declared (yes) | Compile probe passes (yes) |",
-             "|---|---:|---:|---:|---:|"]
+             "", "| Module | Reference rows | References | Declared (yes) | Compile probe passes (yes) | Planned ownership rows |",
+             "|---|---:|---:|---:|---:|---:|"]
     for module in imported:
         rows.setdefault(module, [])
     for module, group in sorted(rows.items()):
         lines.append(f"| {module} | {len(group)} | {sum(row[2] for row in group)} | "
-                     f"{sum(row[3] == 'yes' for row in group)} | {sum(row[4] == 'yes' for row in group)} |")
+                     f"{sum(row[3] == 'yes' for row in group)} | {sum(row[4] == 'yes' for row in group)} | {planned_counts[module]} |")
     lines.extend(["", "Sources: " + ", ".join(descriptions) + f" ({len(files)} Swift files).",
                   f"Compile verdicts: `{verdicts}`.", "",
                   "Names are syntactic references. Inventory matches and public source declarations establish",
                   "candidate ownership. All `#if` branches are included. A declaration is counted when",
                   "the public Swift source declares the name or all matching compile probes pass.",
-                  "App-declared functions and qualified members are excluded. Receiver-less references",
-                  "and names without unique ownership evidence are listed once under Unresolved, with",
-                  "possible inventory matches and imports for review. They do not count toward any module.",
+                  "App-declared functions and qualified members are excluded. Missing inventory rows use",
+                  "explicit module qualifiers, receiver type ownership, or `docs/first-app-ownership.json`.",
+                  "Planned ownership is provisional project scope awaiting official documentation review.",
+                  "Rows with genuinely ambiguous ownership are listed once under Unresolved, outside module counts.",
                   "See `tools/api-usage/README.md` for limitations."])
     cell = report["cell"]
     for module, group in sorted(rows.items()):
@@ -250,8 +306,9 @@ def main():
     app = (args.app or root / "apps/clean-architecture-swiftui/src").absolute()
     packages = (args.packages or app.parent / "packages").absolute()
     try:
+        ownership = load_ownership(root)
         files, external, descriptions = inputs(app, packages)
-        markdown = render(root, files, external, descriptions)
+        markdown = render(root, files, external, descriptions, ownership)
         report["write"](root, markdown, ("docs", "first-app.md"))
     except (coverage.Unusable, coverage.judge.ConformError, OSError, KeyError, TypeError, ValueError) as error:
         print(f"first-app: {error}", file=sys.stderr)

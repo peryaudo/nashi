@@ -193,10 +193,19 @@ The report lists references after excluding syntactically identified app declara
 including qualified extension members and bare calls through lexical parameters or locals.
 It matches documented names, including argument labels using the cumulative coverage rules
 above. Receiver-less members are matched by suffix only to suggest candidates. A shared
-import does not establish ownership, since modules can re-export names. References without
-unique inventory or source declaration evidence appear once under Unresolved, with candidate
-inventory names, imports, and matching app member spellings where available. Unresolved
-references are excluded from framework counts. SwiftSyntax cannot determine receiver types,
+import does not establish ownership, since modules can re-export names. A missing inventory
+entry can still be attributed using an explicit module qualifier, an inventoried receiver type,
+or an ownership note in `docs/first-app-ownership.json`. The latter is version 1, an object
+with `version` and `groups`. Each group has `module`, `basis` (`documented` or `planned`),
+`source` (citation), `roots` (unqualified type or function names) and `members` (receiver-less
+member stems). Documented notes cite existing official-documentation summaries. Planned notes
+cite the project scope and are provisional leads for the subsequent official-documentation
+inventory work. The report marks their provenance explicitly and tallies planned ownership
+rows separately in the module summary. `no` only describes the absence of a target declaration. Missing member entries of known receivers inherit the
+receiver's ownership for planning; extensions may need further review. References without
+unique ownership evidence appear once under Unresolved, with candidate inventory names,
+imports, and matching app member spellings where available. Unresolved references are
+excluded from framework counts. SwiftSyntax cannot determine receiver types,
 resolve overloads, or discover the exports of frameworks whose inventory is absent. Some
 local members and standard-library references can occur among unresolved rows.
 `swift-decls` supplies public source declaration names, including inactive branches.

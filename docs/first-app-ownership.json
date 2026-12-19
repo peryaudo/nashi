@@ -1,0 +1,124 @@
+{
+  "version": 1,
+  "groups": [
+    {
+      "module": "UIKit",
+      "basis": "documented",
+      "source": "docs/spec/UIKit/UIGraphicsImageRenderer.md, Scope",
+      "roots": ["UIImage"],
+      "members": []
+    },
+    {
+      "module": "UIKit",
+      "basis": "planned",
+      "source": "BACKLOG.md, UIKit/SceneLifecycle",
+      "roots": ["UISceneConfiguration", "UIWindowSceneDelegate"],
+      "members": []
+    },
+    {
+      "module": "UIKit",
+      "basis": "planned",
+      "source": "First-app attribution review, UIKit scene and feedback references",
+      "roots": ["UIScene", "UIImageWriteToSavedPhotosAlbum", "UIImpactFeedbackGenerator", "UINotificationFeedbackGenerator"],
+      "members": []
+    },
+    {
+      "module": "SwiftUI",
+      "basis": "planned",
+      "source": "BACKLOG.md, SwiftUI/ViewCore",
+      "roots": ["View", "ViewModifier", "ViewBuilder", "EmptyView", "Group", "ForEach", "EnvironmentValues", "EnvironmentKey", "State", "Binding", "Environment", "UIHostingController", "GeometryReader", "PreferenceKey"],
+      "members": ["environment"]
+    },
+    {
+      "module": "SwiftUI",
+      "basis": "planned",
+      "source": "BACKLOG.md, SwiftUI/Layout",
+      "roots": ["VStack", "HStack", "Spacer", "Rectangle"],
+      "members": ["padding", "frame", "background", "hidden", "aspectRatio", "ignoresSafeArea"]
+    },
+    {
+      "module": "SwiftUI",
+      "basis": "planned",
+      "source": "BACKLOG.md, SwiftUI/Text",
+      "roots": ["Text", "LocalizedStringKey"],
+      "members": ["bold", "multilineTextAlignment"]
+    },
+    {
+      "module": "SwiftUI",
+      "basis": "planned",
+      "source": "BACKLOG.md, SwiftUI/Updates",
+      "roots": ["EnvironmentalModifier"],
+      "members": ["onAppear", "onChange", "onReceive", "equatable", "modifier"]
+    },
+    {
+      "module": "SwiftUI",
+      "basis": "planned",
+      "source": "BACKLOG.md, SwiftUI/Controls",
+      "roots": ["Button", "ProgressView", "Image"],
+      "members": ["resizable", "onTapGesture", "blur"]
+    },
+    {
+      "module": "SwiftUI",
+      "basis": "planned",
+      "source": "BACKLOG.md, SwiftUI/List",
+      "roots": ["List", "Section"],
+      "members": ["refreshable"]
+    },
+    {
+      "module": "SwiftUI",
+      "basis": "planned",
+      "source": "BACKLOG.md, SwiftUI/NavigationStack",
+      "roots": ["NavigationStack", "NavigationPath", "NavigationLink", "ToolbarItem"],
+      "members": ["navigationDestination", "navigationTitle", "navigationBarTitle", "toolbar"]
+    },
+    {
+      "module": "SwiftUI",
+      "basis": "planned",
+      "source": "BACKLOG.md, SwiftUI/Searchable and SwiftUI/Sheet",
+      "roots": [],
+      "members": ["searchable", "sheet"]
+    },
+    {
+      "module": "SwiftUI",
+      "basis": "planned",
+      "source": "BACKLOG.md, SwiftUI/AppScene; PROMPT.md, §8 L5; DECISIONS.md, ADR-0261",
+      "roots": ["App", "Scene", "WindowGroup", "UIApplicationDelegateAdaptor"],
+      "members": []
+    },
+    {
+      "module": "SwiftUI",
+      "basis": "planned",
+      "source": "PROMPT.md, §8 L5",
+      "roots": ["Color"],
+      "members": []
+    },
+    {
+      "module": "SwiftData",
+      "basis": "planned",
+      "source": "BACKLOG.md, SwiftData/Macros",
+      "roots": ["Model", "Attribute", "Relationship", "Transient", "ModelActor"],
+      "members": []
+    },
+    {
+      "module": "SwiftData",
+      "basis": "planned",
+      "source": "BACKLOG.md, SwiftData/Store",
+      "roots": ["Schema", "ModelConfiguration", "ModelContainer", "ModelContext", "FetchDescriptor"],
+      "members": ["mainContext", "transaction"]
+    },
+    {
+      "module": "SwiftData",
+      "basis": "planned",
+      "source": "BACKLOG.md, SwiftData/Query",
+      "roots": ["Query"],
+      "members": []
+    },
+    {
+      "module": "UserNotifications",
+      "basis": "planned",
+      "source": "BACKLOG.md, UserNotifications/Center",
+      "roots": ["UNUserNotificationCenter"],
+      "members": ["requestAuthorization", "getNotificationSettings"]
+    }
+  ]
+}
