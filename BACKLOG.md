@@ -5,18 +5,20 @@ Input of `tools/next-work`. One item per line, in priority order:
 Only live work is here: a finished item's line is deleted, and an `after=` id is satisfied once its
 line is gone. A completed milestone is one line under "Completed milestones". Other lines are ignored.
 
-## Completed milestones: M0, M1, M2, M3
+## Completed milestones: M0, M1, M2, M3, M4
 
 - M0 Bootstrap: complete 2026-11-23, ADR-0010
 - M1 Judges and oracle infrastructure: complete 2026-11-25, ADR-0023
 - M2 Toolchain and ObjC runtime: complete 2026-11-28, ADR-0037
 - M3 Combine: complete 2026-12-07, ADR-0066
+- M4 The ObjC-layer Foundation: complete 2026-12-19, ADR-0263
 
 
 ## M5 One vertical slice (started behind M4, ADR-0251)
 
 - [ ] fix NashiHost/RunAndTree after=NashiHost/Sessions,UIKit/AppLaunch,harness/oracle-app-tree,NashiHost/SessionRequests -- `nashi run` starts the built minimal app headless as a session and returns its id, and `nashi tree` prints the view hierarchy of that session in the snapshot schema, equal by the rules of PROMPT.md §7.3 to the tree the oracle has recorded for the same app: the app is the source `app_source()` of `harness/tests/test_oracle_app_tree.py` returns (SHA-256 `fcf1ee2d35441a93fe73d78deeeecb73c4ca7600e11ae4287cd6ccb91364753f`), the recording is the tree of `oracle/results/001797679586372-f1a257b6.json` in the root checkout, copied unchanged into the item's test fixtures together with its request id, source hash and oracle environment hash as an oracle record nobody edits by hand, and no new oracle request is made; the two `<private>` nodes between the window and the root view are compared as §7.3 gives for such nodes, so the target need not produce them, and the public nodes beneath them are compared by their frame in the window's coordinate system.
 - [ ] fix NashiHost/Screenshot after=NashiHost/RunAndTree,QuartzCore/LayerRender -- `nashi screenshot -o <file.png>` renders the key window of the session through its layer tree at the device's scale and writes it as PNG, and a unit test starts the minimal app with views of known solid colors and finds the file not pure white and each color at the position its view's frame says.
+- [ ] fuzz Foundation/fuzz-trial-serialization -- `fuzz/Foundation/run --seeds 100000 104999` reports zero diffs with the serialization, formatter and value-type operations in the generator.
 
 ## M6 First app first: trials and oracle (ADR-0261)
 
@@ -37,6 +39,8 @@ line is gone. A completed milestone is one line under "Completed milestones". Ot
 
 ## M11 First app first: declarations (ADR-0261)
 
+- [ ] fix Combine/CoreOnTarget -- The areas `Combine/Protocols`, `Combine/Subjects`, `Combine/Sink`, `Combine/Published`, `Combine/Future`, `Combine/Sequence` and `Combine/Combining` are listed in `conformance/TARGET_AREAS.txt` and their public probes pass on the target as they pass today against the build of the official toolchain; a probe that cannot pass yet is named with its cause in its area's file under `docs/known-gaps/`, and probes of non-finite or degenerate input may stay failing with their goldens, named in the area's file under `docs/known-gaps/`, and no further probe is added for such input.
+- [ ] fix Combine/OperatorsOnTarget after=Combine/CoreOnTarget -- Every area of `Combine` that `conformance/TARGET_AREAS.txt` does not yet list is listed and its public probes pass on the target as they pass today against the build of the official toolchain; a probe that cannot pass yet is named with its cause in its area's file under `docs/known-gaps/`, and probes of non-finite or degenerate input may stay failing with their goldens, named in the area's file under `docs/known-gaps/`, and no further probe is added for such input.
 - [ ] baseline SwiftUI/FirstAppInventory after=harness/first-app-symbols,harness/first-app-modules -- The `api-docs` entries exist for every symbol of `SwiftUI` that `docs/first-app.md` lists for the first app and its package dependency, each under the area that owns its type, transcribed from its documentation page with a compile probe and its golden, the compile probes being this item's own probes; behavior is not probed here.
 - [ ] fix SwiftUI/FirstAppDeclarations after=SwiftUI/FirstAppInventory,harness/swiftui-shape-trial -- Every symbol of `SwiftUI` that `docs/first-app.md` lists is declared on the target as its `api-docs` entry gives it, each body trapping through `nashiUnimplemented` until its area implements it, so that the report shows the module's symbols all declared and the sources of the first app that import only what is declared type-check.
 - [ ] baseline SwiftData/FirstAppInventory after=harness/first-app-symbols,harness/first-app-modules -- The `api-docs` entries exist for every symbol of `SwiftData` that `docs/first-app.md` lists for the first app and its package dependency, each under the area that owns its type, transcribed from its documentation page with a compile probe and its golden, the compile probes being this item's own probes; behavior is not probed here.
