@@ -3,13 +3,13 @@
 
 ## Linux baseline
 
-`make conform FILTER=CoreGraphics/CGImage` reported `public 0/292 PASS (292 FAIL)`
+`make conform FILTER=CoreGraphics/CGImage` reported `public 0/293 PASS (293 FAIL)`
 with zero TRAP. The probes fail at build time because the target build lacks the
-CoreGraphics module. All 292 listed below (129 compile and 163 behavior probes) remain
+CoreGraphics module. All 293 listed below (129 compile and 164 behavior probes) remain
 unskipped and are owed by the later CGImage implementation area, after CoreGraphics
 and its prerequisite types are available.
 
-+- `bitmap_constants`, `callback_defaults`, `cf_roundtrip`, `compile_CFData_conforms_Equatable`
+- `bitmap_constants`, `callback_defaults`, `cf_roundtrip`, `compile_CFData_conforms_Equatable`
 - `compile_CFData_conforms_Hashable`, `compile_CFData_equal`, `compile_CFData_hash`, `compile_CFData_hashValue`
 - `compile_CFURL_conforms_Equatable`, `compile_CFURL_conforms_Hashable`, `compile_CFURL_equal`, `compile_CFURL_hash`
 - `compile_CFURL_hashValue`, `compile_CGBitmapInfo_alphaInfoMask`, `compile_CGBitmapInfo_byteOrder16Big`, `compile_CGBitmapInfo_byteOrder16Little`
@@ -72,6 +72,7 @@ and its prerequisite types are available.
 - `provider_bytes`, `provider_empty`, `provider_equality`, `provider_filename_absent`
 - `provider_filename_file`, `provider_filename_folder`, `provider_filename_remove`, `provider_filename_rewrite`
 - `provider_memory_0_false`, `provider_memory_0_true`, `provider_memory_8_false`, `provider_memory_8_true`
+- `provider_memory_8_unread`
 - `provider_mutable_false`, `provider_mutable_true`, `provider_single`, `provider_url_absent`
 - `provider_url_file`, `provider_url_folder`, `provider_url_remove`, `provider_url_rewrite`
 - `reflected_CFData`, `reflected_CFURL`, `reflected_CGDataProvider`, `reflected_CGDataProviderDirectCallbacks`

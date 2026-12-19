@@ -415,12 +415,11 @@ Copies and crops
 - U17. `copy_srgb` and `copy_gray` change the name to kCGColorSpaceSRGB and
   kCGColorSpaceGenericGrayGamma2_2 respectively, preserving the samples and layout.
   `copy_mismatch` and `copy_mask_space` give nil. `copy_alpha` has no source;
-  `copy_alpha_snapshot` has a source with alpha raw value 0 despite requesting alphaOnly
-  on the context, and returns nil for the color-space copy. Neither establishes a copy of
-  a source whose alphaInfo is alphaOnly. The nil copy of the snapshot also differs from
-  the successful copy of a gray image with alphaInfo.none in `copy_gray`. The expanded
-  `copy_alpha_snapshot` records the source's mask status, color space and other properties
-  before calling copy, to distinguish these cases. Its new source records await the oracle.
+  `copy_alpha_snapshot` produces a mask with alphaInfo.none and no color space from the
+  alphaOnly gray context (see U19). Its color-space copy returns nil, as documented for
+  masks and observed in `copy_mask_space`. The ordinary gray image in `copy_gray` has a
+  color space and copies successfully. Neither alphaOnly construction attempt produces an
+  image whose actual alphaInfo is alphaOnly (see "Not probed").
 - U18. For the 5-by-4 RGBA source, `crop_fractional` gives 2-by-2 starting at byte 1;
   `crop_left` 2-by-2 starting at 25; `crop_right` 1-by-2 starting at 41;
   `crop_top` 3-by-1 starting at 5; `crop_bottom` 3-by-1 starting at 77;
@@ -437,9 +436,10 @@ Snapshots
   padding. Automatic stride is 32 for each; explicit stride is 16 for RGB and 8 for gray.
   Alpha and bitmap flags are respectively 1/1, 2/8194, 5/5 and 0/0. All are non-masks,
   shouldInterpolate true, default intent, nil decode and nil utType.
-  The earlier `copy_alpha_snapshot` golden establishes that an alphaOnly gray context
-  produces a snapshot with alphaInfo.none. Its remaining source properties await the oracle
-  in the expanded probe.
+  `copy_alpha_snapshot` records the alphaOnly gray context's 3-by-2 snapshot as a mask
+  with no color space, alphaInfo.none, bitmap flags, byte order and pixel format all 0,
+  decode [1, 0], shouldInterpolate true, default intent and nil utType. Its layout is
+  [8,8,5], and all ten source bytes (1 through 10) are preserved.
 - U20. `snapshot_fill_read`, `snapshot_fill_unread`, `snapshot_memory_read`,
   `snapshot_memory_unread`, `snapshot_caller_read` and `snapshot_caller_unread` keep the
   original 32 bytes after the change, regardless of whether the image bytes were read earlier.
@@ -453,9 +453,11 @@ Data providers
 - U23. Both `provider_memory_8_true` and `provider_memory_8_false` read provider.data
   before dropping the provider and record no release before the pool drains, then one release
   with size 8 and matching data pointer (the callback receives the info needed to access its
-  state). The zero-size variants never call release. `provider_memory_8_unread` drops the
-  provider without a data read and records callback arguments and count before and after
-  draining its pool; its result awaits the oracle. `memory_image_false`
+  state). The zero-size variants never call release. `provider_memory_8_unread` records
+  zero releases before dropping the provider, then one immediately after dropping it,
+  with size 8 and matching data pointer, and still one after the pool drains. Thus the
+  deferral until pool drain in the tested cases occurs only after a read of provider.data.
+  `memory_image_false`
   and `memory_image_true` record no release while the image exists, one after the image goes,
   and still one after the earlier Data is gone. In the true variant that earlier Data retains
   the original bytes.
