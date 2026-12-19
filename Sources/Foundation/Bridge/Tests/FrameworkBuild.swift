@@ -116,8 +116,8 @@ final class FrameworkBuild: @unchecked Sendable {
 // Compilers can take an hour, but a built test program should finish within minutes.
 let hungProgramSeconds = 180
 
-func executeProgram(_ command: [String], seconds: Int = hungProgramSeconds) throws -> Ended {
-    try execute(command, seconds: seconds)
+func executeProgram(_ command: [String], in directory: URL? = nil, seconds: Int = hungProgramSeconds) throws -> Ended {
+    try execute(command, in: directory, seconds: seconds)
 }
 
 extension XCTestCase {

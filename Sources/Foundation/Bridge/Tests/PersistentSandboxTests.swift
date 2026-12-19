@@ -19,7 +19,7 @@ final class PersistentSandboxTests: XCTestCase {
 
         func command(_ arguments: [String]) throws -> Ended {
             let launcher = repository.appendingPathComponent("nashi")
-            return try execute(["/usr/bin/env", "-u", "NASHI_OUTPUT",
+            return try executeProgram(["/usr/bin/env", "-u", "NASHI_OUTPUT",
                                 "NASHI_DATA_CONTAINER=/unused", launcher.path] + arguments,
                                in: workspace)
         }

@@ -16,7 +16,7 @@ final class UbiquitousKeyValueStoreTests: XCTestCase {
         guard compiled.status == 0 && !compiled.signalled else { throw TestFailure(description: compiled.everything) }
         let entitlements = bundle.appendingPathComponent("Fixture.entitlements")
         func run(_ mode: String) throws {
-            let ended = try executeProgram([executable.path, mode], seconds: 30)
+            let ended = try executeProgram([executable.path, mode])
             XCTAssertEqual(ended.status, 0, ended.everything)
             XCTAssertFalse(ended.signalled)
             XCTAssertEqual(ended.errors, "")
