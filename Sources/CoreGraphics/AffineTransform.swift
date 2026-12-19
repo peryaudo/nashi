@@ -80,7 +80,7 @@ public struct CGAffineTransform: Sendable, BitwiseCopyable {
         let ic = -c * reciprocal, id = a * reciprocal
         return CGAffineTransform(ia, ib, ic, id,
                                  (-tx * ia).addingProduct(-ty, ic),
-                                 (-tx * ib).addingProduct(-ty, id))
+                                 (-ty * id).addingProduct(-tx, ib))
     }
 
     public func rotated(by angle: CGFloat) -> CGAffineTransform {

@@ -216,7 +216,7 @@ Components
   oracle probably reports their qualified names under `__C`; U3 decides. If it does, the probes
   that record those names stay unchanged and failing and are named in `docs/known-gaps.md`, as
   ADR-0248 decided for the geometry types.
-- All declarations are implemented on the target. The target judge printed 269/271 public probes passing, with the two reflected-name probes failing for the importer-module difference.
+- All declarations are implemented on the target. The target judge printed 270/272 public probes passing, with the two reflected-name probes failing for the importer-module difference.
 
 ## Probe coverage
 
@@ -253,11 +253,11 @@ equality, components, reflection and coding behaviors with other values. The pub
   records of 9–11 indicate reciprocal multiplication for the linear part, and
   `inverse_rounding_0/1` show a fused first product in the determinant. The
   `tx'` bits in `inverse_0` and `inverse_10` follow the inverse linear
-  coefficients with a fused second product. The existing public `ty'` bits
-  are consistent with both fused-product orders and with separate rounding.
-  `inverse_translation_y_rounding` asks whether `ty'` uses a fused first
-  product, a fused second product, or separate rounding, using the actual
-  inverse linear coefficients. Its public oracle observation is pending.
+  coefficients with a fused second product. The bits in
+  `inverse_translation_y_rounding` select a fused first product for `ty' = -tx * b' - ty * d'`: the recorded result matches
+  the second candidate (round the product with d', then fuse the product
+  with b'), distinguishing it from either separate rounding or fusing
+  the d' product.
 - U12: `size_application_0/1/2/3/4` apply the linear part and preserve signed
   dimensions. U13: `rectangle_application_0–7` and `rectangle_negative_0–3`
   give standardized transformed bounds even for identity.
