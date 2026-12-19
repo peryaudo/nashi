@@ -649,7 +649,12 @@ Copies
 Equality
 - U54. Equal: the same construction twice; `CGPath(rect:transform:)` against `addRect` against the same
   elements by hand; a mutable against an immutable path; two empty ones; and `hashValue` agreeing
-  for each equal pair.
+  for each equal pair. Compare separately built hand-drawn rectangles, lines, quadratics and
+  cubics with finite coordinates. Use the hand-drawn rectangle and quadratic constructions of
+  U55 and the finite counterpart of the NaN cubic in U56 as controls. Compare two ellipse or
+  rounded rectangle initializers, two mutable builders, and an initializer against its mutable
+  builder. Compare `copy()` and `mutableCopy()` of a hand-drawn rectangle and an ellipse with
+  their originals. Record hash agreement for every equal pair.
 - U55. Different: start corner, direction, closed or not, one extra final move, line against straight curve.
 - U56. Tolerance: one coordinate apart by one step, by 1e-12, 1e-9, 1e-6 and 1e-3; `0.0` against `-0.0`;
   NaN against NaN in two paths, and in one path compared with itself. Use a cubic with a NaN
