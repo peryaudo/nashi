@@ -1,0 +1,13 @@
+{
+  "probe": "CoreGraphics/BlendModes/restored_clip",
+  "records": [
+    {
+      "key": "clip",
+      "kind": "value",
+      "value": [0.0, 0.0, 16.0, 24.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "997abc3554dca092e259c9f9c6317a8cacec2b35e4f67f50eb93aae03e2e674e"
+}

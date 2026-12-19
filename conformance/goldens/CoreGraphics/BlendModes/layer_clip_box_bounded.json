@@ -1,0 +1,13 @@
+{
+  "probe": "CoreGraphics/BlendModes/layer_clip_box_bounded",
+  "records": [
+    {
+      "key": "clip",
+      "kind": "value",
+      "value": [8.0, 0.0, 8.0, 24.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a5eb86561751465c5cc20cd2924033fe28d4dbb74e439ecea0dd7fa194c1ddde"
+}
