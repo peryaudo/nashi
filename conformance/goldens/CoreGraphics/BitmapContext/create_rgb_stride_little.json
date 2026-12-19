@@ -1,0 +1,568 @@
+{
+  "probe": "CoreGraphics/BitmapContext/create_rgb_stride_little",
+  "records": [
+    {
+      "key": "1.0.false.created",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "1.0.false.stride",
+      "kind": "value",
+      "value": 96
+    },
+    {
+      "key": "1.0.true.created",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "1.76.false.created",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "1.76.true.created",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "1.79.false.created",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "1.79.true.created",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "1.80.false.created",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "1.80.false.stride",
+      "kind": "value",
+      "value": 80
+    },
+    {
+      "key": "1.80.true.created",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "1.80.true.stride",
+      "kind": "value",
+      "value": 80
+    },
+    {
+      "key": "1.80.true.samePointer",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "1.81.false.created",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "1.81.true.created",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "1.82.false.created",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "1.82.true.created",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "1.83.false.created",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "1.83.true.created",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "1.84.false.created",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "1.84.false.stride",
+      "kind": "value",
+      "value": 84
+    },
+    {
+      "key": "1.84.true.created",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "1.84.true.stride",
+      "kind": "value",
+      "value": 84
+    },
+    {
+      "key": "1.84.true.samePointer",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "1.112.false.created",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "1.112.false.stride",
+      "kind": "value",
+      "value": 112
+    },
+    {
+      "key": "1.112.true.created",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "1.112.true.stride",
+      "kind": "value",
+      "value": 112
+    },
+    {
+      "key": "1.112.true.samePointer",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "2.0.false.created",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "2.0.false.stride",
+      "kind": "value",
+      "value": 96
+    },
+    {
+      "key": "2.0.true.created",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "2.76.false.created",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "2.76.true.created",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "2.79.false.created",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "2.79.true.created",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "2.80.false.created",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "2.80.false.stride",
+      "kind": "value",
+      "value": 80
+    },
+    {
+      "key": "2.80.true.created",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "2.80.true.stride",
+      "kind": "value",
+      "value": 80
+    },
+    {
+      "key": "2.80.true.samePointer",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "2.81.false.created",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "2.81.true.created",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "2.82.false.created",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "2.82.true.created",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "2.83.false.created",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "2.83.true.created",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "2.84.false.created",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "2.84.false.stride",
+      "kind": "value",
+      "value": 84
+    },
+    {
+      "key": "2.84.true.created",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "2.84.true.stride",
+      "kind": "value",
+      "value": 84
+    },
+    {
+      "key": "2.84.true.samePointer",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "2.112.false.created",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "2.112.false.stride",
+      "kind": "value",
+      "value": 112
+    },
+    {
+      "key": "2.112.true.created",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "2.112.true.stride",
+      "kind": "value",
+      "value": 112
+    },
+    {
+      "key": "2.112.true.samePointer",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "5.0.false.created",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "5.0.false.stride",
+      "kind": "value",
+      "value": 96
+    },
+    {
+      "key": "5.0.true.created",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "5.76.false.created",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "5.76.true.created",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "5.79.false.created",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "5.79.true.created",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "5.80.false.created",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "5.80.false.stride",
+      "kind": "value",
+      "value": 80
+    },
+    {
+      "key": "5.80.true.created",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "5.80.true.stride",
+      "kind": "value",
+      "value": 80
+    },
+    {
+      "key": "5.80.true.samePointer",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "5.81.false.created",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "5.81.true.created",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "5.82.false.created",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "5.82.true.created",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "5.83.false.created",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "5.83.true.created",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "5.84.false.created",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "5.84.false.stride",
+      "kind": "value",
+      "value": 84
+    },
+    {
+      "key": "5.84.true.created",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "5.84.true.stride",
+      "kind": "value",
+      "value": 84
+    },
+    {
+      "key": "5.84.true.samePointer",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "5.112.false.created",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "5.112.false.stride",
+      "kind": "value",
+      "value": 112
+    },
+    {
+      "key": "5.112.true.created",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "5.112.true.stride",
+      "kind": "value",
+      "value": 112
+    },
+    {
+      "key": "5.112.true.samePointer",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "6.0.false.created",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "6.0.false.stride",
+      "kind": "value",
+      "value": 96
+    },
+    {
+      "key": "6.0.true.created",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "6.76.false.created",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "6.76.true.created",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "6.79.false.created",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "6.79.true.created",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "6.80.false.created",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "6.80.false.stride",
+      "kind": "value",
+      "value": 80
+    },
+    {
+      "key": "6.80.true.created",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "6.80.true.stride",
+      "kind": "value",
+      "value": 80
+    },
+    {
+      "key": "6.80.true.samePointer",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "6.81.false.created",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "6.81.true.created",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "6.82.false.created",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "6.82.true.created",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "6.83.false.created",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "6.83.true.created",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "6.84.false.created",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "6.84.false.stride",
+      "kind": "value",
+      "value": 84
+    },
+    {
+      "key": "6.84.true.created",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "6.84.true.stride",
+      "kind": "value",
+      "value": 84
+    },
+    {
+      "key": "6.84.true.samePointer",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "6.112.false.created",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "6.112.false.stride",
+      "kind": "value",
+      "value": 112
+    },
+    {
+      "key": "6.112.true.created",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "6.112.true.stride",
+      "kind": "value",
+      "value": 112
+    },
+    {
+      "key": "6.112.true.samePointer",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "13b39df1a1c9efe2b93834029b97a2794f4cb4bf2ed85468314c702bd490c78d"
+}

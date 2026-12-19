@@ -1,0 +1,148 @@
+{
+  "probe": "CoreGraphics/BitmapContext/create_srgb_stride_matrix",
+  "records": [
+    {
+      "key": "0.false.created",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "0.false.stride",
+      "kind": "value",
+      "value": 96
+    },
+    {
+      "key": "0.true.created",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "76.false.created",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "76.true.created",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "79.false.created",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "79.true.created",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "80.false.created",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "80.false.stride",
+      "kind": "value",
+      "value": 80
+    },
+    {
+      "key": "80.true.created",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "80.true.stride",
+      "kind": "value",
+      "value": 80
+    },
+    {
+      "key": "80.true.samePointer",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "81.false.created",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "81.true.created",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "82.false.created",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "82.true.created",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "83.false.created",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "83.true.created",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "84.false.created",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "84.false.stride",
+      "kind": "value",
+      "value": 84
+    },
+    {
+      "key": "84.true.created",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "84.true.stride",
+      "kind": "value",
+      "value": 84
+    },
+    {
+      "key": "84.true.samePointer",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "112.false.created",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "112.false.stride",
+      "kind": "value",
+      "value": 112
+    },
+    {
+      "key": "112.true.created",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "112.true.stride",
+      "kind": "value",
+      "value": 112
+    },
+    {
+      "key": "112.true.samePointer",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fa38b355d2b7b5a8730d519335c22025c144b7cd2ae23bd3466a921f036b2849"
+}
