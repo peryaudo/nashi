@@ -102,7 +102,10 @@ Each batch is generated and run on Linux by `tools/conform --fuzz <Module> --see
 path, and compared. If the document the Linux host writes or the result file made of it exceeds
 16 MiB, the range of seeds is halved and each half is run on both sides in order, recursively if needed. A single seed whose Linux result
 still exceeds the limit fails the run (status 4) with the seed named in the diagnostic. The
-findings of the parts are kept together under the original batch. It prints a summary:
+findings of the parts are kept together under the original batch, and later batches begin with
+ranges smaller than the one that was too large. Batches overlap: while the simulator has some, the
+next ones run on Linux, one at a time. They are recorded in the order of their seeds, so the result
+is that of one batch after another. It prints a summary:
 
 ```json
 {"module": "Combine", "seeds": [0, 9999], "cases": 10000, "same": 9998, "diffs": 1,

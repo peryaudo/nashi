@@ -19,6 +19,7 @@ import shutil
 import subprocess
 import sys
 import tempfile
+import threading
 import unittest
 import unittest.mock
 
@@ -582,6 +583,65 @@ class FuzzRun(SidesCase):
         for arguments in (["init", "-q"], ["add", "-A"], ["-c", "user.name=t", "-c", "user.email=t@example.invalid", "-c", "core.hooksPath=/dev/null",
                                                         "commit", "-q", "-m", "base"]):
             subprocess.run(["git", "-C", self.root] + arguments, check=True, env=environment, stdout=subprocess.DEVNULL)
+
+    def test_batches_overlap_and_leave_what_one_after_another_leaves(self):
+        test, third, running = self, threading.Event(), threading.Lock()
+
+        class Overlapping(fuzzlib.Sides):
+            def linux(self, name, cases=None, seeds=None):
+                test.assertTrue(running.acquire(blocking=False), "two Linux runs of one worktree at once")
+                try:
+                    if seeds[0] == 4:
+                        third.set()
+                    return super().linux(name, cases, seeds)
+                finally:
+                    running.release()
+
+            def simulator(self, cases):
+                # The first batch is answered only when the third has reached the Linux side.
+                test.assertTrue(third.wait(60), "no batch begins while the simulator has another")
+                return super().simulator(cases)
+
+        self.git_tree()
+        left = []
+        for kind, at_once in ((fuzzlib.Sides, 1), (Overlapping, fuzzlib.BATCHES_AT_ONCE)):
+            work = os.path.join(self.root, "work-%d" % at_once)
+            sides = kind(self.root, "Model", work, conform=self.sides.conform, oracle=self.sides.oracle)
+            said = []
+            with unittest.mock.patch.object(fuzzlib, "BATCHES_AT_ONCE", at_once):
+                summary = fuzzlib.run_seeds(sides, 0, 15, 2, "tree", said.append)
+            files = {}
+            for directory, _, names in os.walk(work):
+                for name in names:
+                    if not name.startswith("linux-"):
+                        with open(os.path.join(directory, name)) as f:
+                            files[os.path.relpath(os.path.join(directory, name), work)] = f.read()
+            summary["diff_files"] = [os.path.basename(path) for path in summary["diff_files"]]
+            left.append((summary, said, files))
+        self.assertGreater(left[0][0]["diffs"], 0)
+        self.assertEqual(left[0], left[1])
+
+    def test_a_failed_batch_fails_the_run_and_keeps_the_batches_before_it(self):
+        class Failing(fuzzlib.Sides):
+            def simulator(self, cases):
+                if cases[0]["id"] == "s4":
+                    raise fuzzlib.Failed("the third batch")
+                return super().simulator(cases)
+
+        sides = Failing(self.root, "Model", self.work, conform=self.sides.conform, oracle=self.sides.oracle)
+        with self.assertRaisesRegex(fuzzlib.Failed, "the third batch"):
+            fuzzlib.run_seeds(sides, 0, 15, 2, "tree", lambda line: None)
+        self.assertEqual(sorted(name for name in os.listdir(self.work) if name.startswith("batch-")), ["batch-0-2.json", "batch-2-2.json"])
+
+    def test_a_count_that_was_too_large_is_not_run_again_by_a_later_batch(self):
+        self.mode("conform", "large-result")
+        with unittest.mock.patch.object(fuzzlib, "BATCHES_AT_ONCE", 1):
+            summary = fuzzlib.run_seeds(self.sides, 0, 1999, 1000, "tree", lambda line: None)
+        self.assertEqual(summary["cases"], 2000)
+        self.assertEqual([call[-2:] for call in self.lines("conform")],
+                         [["0", "1000"], ["0", "500"], ["500", "500"], ["1000", "500"], ["1500", "500"]])
+        ids = ["s%d" % seed for seed in range(2000)]
+        self.assertEqual([call["ids"] for call in self.lines("oracle")], [ids[n:n + 500] for n in range(0, 2000, 500)])
 
     def test_the_run_command_exits_by_what_it_found(self):
         self.git_tree()

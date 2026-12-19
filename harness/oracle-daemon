@@ -2,7 +2,7 @@
 # SPDX-License-Identifier: Apache-2.0
 """Oracle daemon (PROMPT.md §4.5, §7.2, §7.8): the only process that talks to the Mac.
 
-Processes the job files in <root>/oracle/queue/*.json in name order and writes
+Processes the job files in <root>/oracle/queue/*.json in the order of job_order and writes
 <root>/oracle/results/<id>.json. Started on demand by harness/oracle-request;
 exits after 30 idle minutes (NASHI_ORACLE_IDLE_SECONDS, for tests), also with jobs queued when the
 Mac was out of reach or busy for that long: a request that still waits starts it again. While the Mac is unreachable, jobs stay queued and
@@ -1360,6 +1360,25 @@ def checkout_app_tree_check(unreachable_limit):
     return result["exit"]
 
 
+# How long a job waits before no fuzz batch that came later goes ahead of it.
+PATIENCE_SECONDS = 900
+
+
+def job_order(path):
+    """A fuzz batch is short and its run waits for it, so it goes ahead of the jobs of areas, which
+    can hold the simulator for minutes, unless such a job has waited for PATIENCE_SECONDS. Jobs of
+    one rank keep the order in which they came. A name or job that cannot be read is rejected first."""
+    name = os.path.basename(path)
+    try:
+        with open(path) as f:
+            probes = json.load(f)["probes"]
+        came = int(name.split("-")[0]) / 1000
+        fuzz = len(probes) == 1 and probes[0].startswith("fuzz/")
+    except (OSError, ValueError, KeyError, TypeError, AttributeError):
+        return 0, name
+    return 0 if fuzz or time.time() - came >= PATIENCE_SECONDS else 1, name
+
+
 def main():
     if len(sys.argv) == 3 and sys.argv[1] == "--app-tree-check":
         try:
@@ -1420,7 +1439,7 @@ def serve(lock, retry, idle_limit):
     while True:
         if handoff_requested() or source_changed():
             return 0
-        jobs = sorted(glob.glob(os.path.join(QUEUE, "*.json")))
+        jobs = sorted(glob.glob(os.path.join(QUEUE, "*.json")), key=job_order)
         if not jobs:
             if time.monotonic() - idle_since > idle_limit:
                 return 0

@@ -216,6 +216,30 @@ class AppTreeTests(unittest.TestCase):
                     self.assertTrue((queue / "second.json").is_file())
                     self.assertFalse((results / "second.json").exists())
 
+    def test_a_fuzz_batch_goes_ahead_of_area_jobs_that_have_not_waited_long(self):
+        with tempfile.TemporaryDirectory() as directory:
+            now = 2_000_000_000
+
+            def job(age, name, probes):
+                path = Path(directory) / ("%015d-%s.json" % ((now - age) * 1000, name))
+                path.write_text(json.dumps({"id": name, "kind": "run", "probes": probes}))
+
+            area = ["conformance/probes/M/A/a.swift", "conformance/probes/M/A/b.swift"]
+            job(self.daemon.PATIENCE_SECONDS + 1, "long", area)
+            job(300, "area", area)
+            job(200, "one", area[:1])
+            job(100, "fuzz-a", ["fuzz/M/batches/1.json"])
+            job(50, "fuzz-b", ["fuzz/N/batches/2.json"])
+            with patch.object(self.daemon.time, "time", return_value=now):
+                ordered = sorted(map(str, Path(directory).iterdir()), key=self.daemon.job_order)
+                self.assertEqual([Path(path).stem.split("-", 1)[1] for path in ordered], ["long", "fuzz-a", "fuzz-b", "area", "one"])
+                # What cannot be read stands in nobody's way: it comes first and is rejected.
+                (Path(directory) / "broken.json").write_text("{")
+                (Path(directory) / "list.json").write_text("[]")
+                ordered = sorted(map(str, Path(directory).iterdir()), key=self.daemon.job_order)
+                names = [Path(path).stem.split("-", 1)[-1] for path in ordered]
+                self.assertEqual((set(names[:5]), names[5:]), ({"long", "fuzz-a", "fuzz-b", "broken", "list"}, ["area", "one"]))
+
     def test_changed_daemon_source_is_detected(self):
         with tempfile.TemporaryDirectory() as directory:
             source = Path(directory) / "daemon"

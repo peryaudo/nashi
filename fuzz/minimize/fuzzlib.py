@@ -8,6 +8,8 @@ The Linux side is run by `tools/conform --fuzz` and the simulator's by `harness/
 nothing here builds, and nothing here reaches the Mac (PROMPT.md §4.5).
 """
 import argparse
+import collections
+import concurrent.futures
 import decimal
 import hashlib
 import json
@@ -17,6 +19,7 @@ import stat
 import subprocess
 import sys
 import tempfile
+import threading
 
 sys.dont_write_bytecode = True
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -39,6 +42,8 @@ MAX_FILE = 16 * 1024 * 1024
 MAX_SEED = 2 ** 62
 MAX_ROUNDS = 64
 ORACLE_TIMEOUT = 7200
+# Batches of a fuzz run under way at once: one on Linux, the others waiting for the simulator.
+BATCHES_AT_ONCE = 4
 EXIT_SAME, EXIT_DIFFS, EXIT_UNUSABLE, EXIT_FAILED, EXIT_UNREACHABLE = 0, 1, 2, 4, 6
 # What a case can be on one side: recorded, or the status with which it ended the host.
 OK = "ok"
@@ -237,6 +242,11 @@ class Sides:
         self.oracle = oracle or [os.path.join(root, "harness", "oracle-request")]
         self.interpreter = None
         self.environment = None
+        self.lock = threading.Lock()
+        # The runs of one worktree build in one place, so one is made at a time.
+        self.linux_lock = threading.Lock()
+        # The smallest count of seeds whose Linux result was too large in a finished batch.
+        self.too_large = None
 
     def linux(self, name, cases=None, seeds=None):
         """`tools/conform --fuzz`: the batch (generated when seeds are given) and its outcomes."""
@@ -308,9 +318,10 @@ class Sides:
         status, detail = fuzz.get("status"), fuzz.get("detail")
         if not isinstance(detail, str) or not isinstance(result.get("oracle_env_sha256"), str):
             raise Failed("the oracle's result for the batch is not one oracle/README.md describes")
-        if self.environment not in (None, result["oracle_env_sha256"]):
-            raise Failed("the oracle's environment changed between two batches of one run")
-        self.environment = result["oracle_env_sha256"]
+        with self.lock:
+            if self.environment not in (None, result["oracle_env_sha256"]):
+                raise Failed("the oracle's environment changed between two batches of one run")
+            self.environment = result["oracle_env_sha256"]
         if status == "golden":
             return self.settled(cases, fuzz)
         if status == "build_error":
@@ -357,20 +368,38 @@ class Sides:
         return outcomes
 
     def both(self, name, cases=None, seeds=None):
-        """The findings of one batch, halving seed ranges whose Linux result is too large."""
-        try:
-            batch, linux = self.linux(name, cases, seeds)
-        except LinuxResultTooLarge as error:
-            if seeds is None:
-                raise
-            start, count = seeds
-            if count == 1:
-                raise Failed("seed %d (s%d): %s" % (start, start, error)) from error
-            half = count // 2
-            return (self.both("%d-%d" % (start, half), seeds=(start, half))
-                    + self.both("%d-%d" % (start + half, count - half), seeds=(start + half, count - half)))
-        mac = self.simulator(batch["cases"])
-        return judge(batch["cases"], linux, mac)
+        """The findings of one batch, halving seed ranges whose Linux result is too large. A range
+        as large as one that was too large in an earlier batch is halved without being run."""
+        found, refused = [], []
+        for part, linux in self.linux_parts(name, cases, seeds, self.too_large, refused):
+            found += judge(part, linux, self.simulator(part))
+        if refused:
+            with self.lock:
+                self.too_large = min(refused + ([] if self.too_large is None else [self.too_large]))
+        return found
+
+    def linux_parts(self, name, cases, seeds, too_large, refused):
+        """The cases and Linux outcomes of each part of a batch, in order."""
+        error = None
+        if seeds is None or seeds[1] == 1 or too_large is None or seeds[1] < too_large:
+            try:
+                with self.linux_lock:
+                    batch, linux = self.linux(name, cases, seeds)
+            except LinuxResultTooLarge as large:
+                if seeds is None:
+                    raise
+                error = large
+            else:
+                yield batch["cases"], linux
+                return
+        start, count = seeds
+        if count == 1:
+            raise Failed("seed %d (s%d): %s" % (start, start, error)) from error
+        if error is not None:
+            refused.append(count)
+        half = count // 2
+        for first, size in ((start, half), (start + half, count - half)):
+            yield from self.linux_parts("%d-%d" % (first, size), None, (first, size), too_large, refused)
 
 
 def check_outcome(outcome, statuses, what):
@@ -427,7 +456,8 @@ def run_seeds(sides, first, last, size, signature, say, *, recheck_diffs=False):
     os.makedirs(os.path.join(work, "diffs"), exist_ok=True)
     summary = {"module": sides.module, "seeds": [first, last], "cases": 0, "same": 0, "diffs": 0, "diff_files": [],
                "simulator_crashes": [], "unstable": [], "oracle_reachable": True}
-    for start in range(first, last + 1, size):
+    def begin(start):
+        """What finishing the batch takes: its record of an earlier run, or its findings to come."""
         count = min(size, last + 1 - start)
         name = "%d-%d" % (start, count)
         kept_path = os.path.join(work, "batch-%s.json" % name)
@@ -452,7 +482,12 @@ def run_seeds(sides, first, last, size, signature, say, *, recheck_diffs=False):
                 stale = os.path.join(work, "diffs", "s%d.json" % number)
                 if os.path.lexists(stale):
                     os.remove(stale)
-            findings = sides.both(name, seeds=(start, count))
+            return start, count, name, kept_path, None, pool.submit(sides.both, name, seeds=(start, count))
+        return start, count, name, kept_path, kept, None
+
+    def finish_batch(start, count, name, kept_path, kept, judged):
+        if judged is not None:
+            findings = judged.result()
             if [finding["id"] for finding in findings] != ["s%d" % seed for seed in range(start, start + count)]:
                 raise Failed("the generator did not give the cases s%d to s%d" % (start, start + count - 1))
             kept = {"signature": signature, "interpreter_sha256": sides.interpreter, "oracle_env_sha256": sides.environment,
@@ -481,6 +516,20 @@ def run_seeds(sides, first, last, size, signature, say, *, recheck_diffs=False):
                     {"id": finding["id"], "status": finding["mac"]["status"], "case": finding["case"], "detail": finding["mac"]["detail"][-600:]})
         for key in ("interpreter_sha256", "oracle_env_sha256"):
             summary[key] = kept.get(key)
+
+    # Batches overlap, and are finished in the order of their seeds: the records, the diff files,
+    # and the summary are those of one batch after another.
+    pool = concurrent.futures.ThreadPoolExecutor(max_workers=BATCHES_AT_ONCE)
+    waiting = collections.deque()
+    try:
+        for start in range(first, last + 1, size):
+            waiting.append(begin(start))
+            while len(waiting) >= BATCHES_AT_ONCE:
+                finish_batch(*waiting.popleft())
+        while waiting:
+            finish_batch(*waiting.popleft())
+    finally:
+        pool.shutdown(wait=True, cancel_futures=True)
     return summary
 
 
