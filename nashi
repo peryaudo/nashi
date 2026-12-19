@@ -3,6 +3,7 @@
 
 import argparse
 import fcntl
+import hashlib
 import json
 import os
 from pathlib import Path
@@ -104,7 +105,7 @@ def swift_language_mode(manifest):
     raise ValueError(f"unsupported Swift tools version: {manifest['toolsVersion']['_version']}")
 
 
-def build_app(args):
+def build_app(args, *, quiet=False):
     package = args.path.resolve(strict=True)
     regular_file(package / "Package.swift")
     # SwiftPM evaluates the manifest and chooses the target's source files.
@@ -199,6 +200,8 @@ def build_app(args):
         publish_bundle(staged, bundle)
 
     paths = {"executable": str(bundle / name), "bundle": str(bundle)}
+    if quiet:
+        return 0
     if args.json or os.environ.get("NASHI_OUTPUT") == "json":
         print(json.dumps(paths))
     else:
@@ -207,7 +210,7 @@ def build_app(args):
     return 0
 
 
-def app_for_session(root, session):
+def session_directory(root, session):
     try:
         sessions = private_directory(private_directory(root) / "sessions")
         session = session or session_id(str((sessions / "latest").readlink()))
@@ -215,23 +218,81 @@ def app_for_session(root, session):
     except FileNotFoundError as error:
         target = f"session {session}" if session else "latest session"
         raise SessionNotFound(f"{target} does not exist in {root.parent}") from error
-    return app_id(str((directory / "app").readlink()))
+    return directory
 
 
-def launch(root, args):
-    executable, container = installed_app(root, args.app)
+def app_for_session(root, session):
+    return app_id(str((session_directory(root, session) / "app").readlink()))
+
+
+def built_executable(package):
+    for configuration in ("debug", "release"):
+        directory = package / ".build" / "nashi" / configuration
+        if not os.path.lexists(directory):
+            continue
+        if not stat.S_ISDIR(directory.lstat().st_mode):
+            raise ValueError(f"{directory} must be a directory")
+        bundles = sorted(path for path in directory.iterdir() if path.name.endswith(".app"))
+        if not bundles:
+            continue
+        if len(bundles) != 1:
+            raise ValueError(f"expected one built app in {directory}")
+        bundle = bundles[0]
+        if not stat.S_ISDIR(bundle.lstat().st_mode):
+            raise ValueError(f"{bundle} must be a directory")
+        executable = regular_file(bundle / bundle.stem)
+        if not os.access(executable, os.X_OK):
+            raise ValueError(f"{executable} must be executable")
+        return executable
+    return None
+
+
+def run_app(root, args):
+    # Preserve launching explicitly installed apps by their existing IDs.
+    if args.path is not None and not os.path.lexists(args.path):
+        if re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9._-]{0,127}", args.path):
+            if os.path.lexists(root / "apps" / args.path):
+                return launch(root, args, args.path)
+    package = Path(args.path or ".").resolve(strict=True)
+    regular_file(package / "Package.swift")
+    executable = built_executable(package)
+    if executable is None:
+        build = argparse.Namespace(path=package, configuration="debug", json=args.json)
+        status = build_app(build, quiet=True)
+        if status:
+            return status
+        executable = built_executable(package)
+        if executable is None:
+            raise ValueError(f"no built executable in {package}")
+    name = "build-" + hashlib.sha256(os.fsencode(executable)).hexdigest()
+    installed_app(root, name, installing=executable)
+    return launch(root, args, name)
+
+
+def launch(root, args, name):
+    executable, container = installed_app(root, name)
     sessions = private_directory(root / "sessions", create=True)
     session = uuid.uuid4().hex
     directory = sessions / session
     directory.mkdir(mode=0o700)
-    (directory / "app").symlink_to(args.app)
-    env = dict(os.environ, NASHI_DATA_CONTAINER=str(container))
-    with (directory / "output.log").open("xb") as log:
-        child = subprocess.Popen([executable, *args.arg], env=env, stdin=subprocess.DEVNULL,
-                                 stdout=log, stderr=subprocess.STDOUT, start_new_session=True)
     latest = sessions / (session + ".latest")
-    latest.symlink_to(session)
-    latest.replace(sessions / "latest")
+    child = None
+    try:
+        (directory / "app").symlink_to(name)
+        env = dict(os.environ, NASHI_DATA_CONTAINER=str(container))
+        with (directory / "output.log").open("xb") as log:
+            child = subprocess.Popen([executable, *args.arg], env=env, stdin=subprocess.DEVNULL,
+                                     stdout=log, stderr=subprocess.STDOUT, start_new_session=True)
+        (directory / "pid").write_text(f"{child.pid}\n")
+        latest.symlink_to(session)
+        latest.replace(sessions / "latest")
+    except OSError:
+        if child is not None:
+            child.kill()
+            child.wait()
+        latest.unlink(missing_ok=True)
+        shutil.rmtree(directory)
+        raise
     output(args, "session", session)
     if args.wait and child.wait() != 0:
         print(f"nashi: app exited with status {child.returncode}. See {directory / 'output.log'}.", file=sys.stderr)
@@ -248,8 +309,8 @@ def main():
     install = commands.add_parser("install", help="register a prebuilt executable under an app ID")
     install.add_argument("app", type=app_id)
     install.add_argument("executable", type=Path)
-    run = commands.add_parser("run", help="launch an installed app")
-    run.add_argument("app", type=app_id)
+    run = commands.add_parser("run", help="launch a built or installed app")
+    run.add_argument("path", nargs="?")
     run.add_argument("--arg", action="append", default=[])
     run.add_argument("--wait", action="store_true", help="wait for the app to exit")
     fs = commands.add_parser("fs")
@@ -277,7 +338,7 @@ def main():
             _, container = installed_app(private_directory(root, create=True), args.app, installing=executable)
             output(args, "path", container)
         else:
-            return launch(private_directory(root), args)
+            return run_app(private_directory(root, create=True), args)
     except (OSError, ValueError, argparse.ArgumentTypeError) as error:
         code = 5 if isinstance(error, SessionNotFound) else 1
         if args.json or os.environ.get("NASHI_OUTPUT") == "json":

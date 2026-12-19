@@ -3,8 +3,10 @@ import json
 import os
 from pathlib import Path
 import shutil
+import signal
 import subprocess
 import tempfile
+import time
 import unittest
 
 
@@ -27,6 +29,138 @@ class BuildTests(unittest.TestCase):
         shutil.copytree(HERE / "MinimalApp", package)
         (package / "Package.swift").write_text(manifest)
         return package
+
+    def test_built_app_sessions(self):
+        with tempfile.TemporaryDirectory(prefix="nashi-sessions-") as scratch:
+            package = self.make_package(scratch)
+            second = self.make_package(package)
+            source = package / "Sources/MinimalApp/main.swift"
+            source.write_text('''import UIKit
+import Glibc
+print("Headless session")
+fflush(nil)
+if CommandLine.arguments.contains("wait") {
+    sleep(30)
+}
+''')
+            launcher = REPOSITORY / "nashi"
+
+            def command(*arguments):
+                result = subprocess.run([launcher, *arguments, "--json"], cwd=package,
+                                        capture_output=True, text=True,
+                                        timeout=120 if arguments[0] == "build" else 10)
+                self.assertEqual(result.returncode, 0, result.stderr)
+                return json.loads(result.stdout)
+
+            command("build")
+            command("build", second, "--configuration", "release")
+            first_session = command("run", "--arg", "wait")["session"]
+            sessions = package / ".nashi/sessions"
+            first_directory = sessions / first_session
+            pid = int((first_directory / "pid").read_text())
+            try:
+                os.kill(pid, 0)
+                log = first_directory / "output.log"
+                deadline = time.monotonic() + 5
+                while not log.read_text() and time.monotonic() < deadline:
+                    time.sleep(0.01)
+                self.assertEqual(log.read_text(), "Headless session\n")
+                first_data = command("fs", "path")["path"]
+                self.assertTrue(Path(first_data).is_dir())
+                second_session = command("run", second, "--wait")["session"]
+                self.assertNotEqual(first_session, second_session)
+                self.assertEqual((sessions / second_session / "output.log").read_text(), "MinimalApp\n")
+                second_data = command("fs", "path", "--session", second_session)["path"]
+                self.assertNotEqual(first_data, second_data)
+                self.assertEqual(command("fs", "path")["path"], second_data)
+                self.assertEqual(command("fs", "path", "--session", first_session)["path"], first_data)
+                self.assertEqual((sessions / "latest").readlink(), Path(second_session))
+                self.assertFalse((second / ".nashi").exists())
+            finally:
+                os.kill(pid, signal.SIGTERM)
+
+    def test_run_builds_missing_app_and_keeps_installed_app_launch(self):
+        with tempfile.TemporaryDirectory(prefix="nashi-sessions-") as scratch:
+            package = self.make_package(scratch)
+            launcher = REPOSITORY / "nashi"
+
+            def command(*arguments):
+                result = subprocess.run([launcher, *arguments, "--json"], cwd=scratch,
+                                        capture_output=True, text=True, timeout=120)
+                self.assertEqual(result.returncode, 0, result.stderr)
+                return json.loads(result.stdout)
+
+            products = package / ".build/nashi/debug"
+            products.mkdir(parents=True)
+            (products / "MinimalApp.APP").mkdir()
+            (products / ".hidden").touch()
+            session = command("run", package, "--wait")["session"]
+            sessions = Path(scratch) / ".nashi/sessions"
+            self.assertEqual((sessions / session / "output.log").read_text(), "MinimalApp\n")
+            executable = package / ".build/nashi/debug/MinimalApp.app/MinimalApp"
+            installed = command("install", "legacy.app", executable)["path"]
+            legacy_session = command("run", "legacy.app", "--wait")["session"]
+            self.assertEqual((sessions / legacy_session / "output.log").read_text(), "MinimalApp\n")
+            self.assertEqual(command("fs", "path")["path"], installed)
+            self.assertNotEqual(command("fs", "path", "--session", session)["path"], installed)
+            missing = subprocess.run([launcher, "fs", "path", "--session", "0" * 32, "--json"],
+                                     cwd=scratch, capture_output=True, text=True, timeout=10)
+            self.assertEqual(missing.returncode, 5, missing.stderr)
+            self.assertEqual(missing.stdout, "")
+            self.assertEqual(json.loads(missing.stderr)["error"]["code"], 5)
+
+            bad_executable = Path(scratch) / "bad-executable"
+            bad_executable.write_text("invalid executable format\n")
+            bad_executable.chmod(0o700)
+            command("install", "broken.app", bad_executable)
+            before = set(sessions.iterdir())
+            failed = subprocess.run([launcher, "run", "broken.app", "--json"], cwd=scratch,
+                                    capture_output=True, text=True, timeout=10)
+            self.assertEqual(failed.returncode, 1, failed.stderr)
+            self.assertEqual(failed.stdout, "")
+            self.assertEqual(set(sessions.iterdir()), before)
+            self.assertEqual((sessions / "latest").readlink(), Path(legacy_session))
+
+    def test_run_rejects_malformed_build_products(self):
+        with tempfile.TemporaryDirectory(prefix="nashi-sessions-") as scratch:
+            package = self.make_package(scratch)
+            products = package / ".build/nashi/debug"
+            products.parent.mkdir(parents=True)
+            bundle = products / "MinimalApp.app"
+            command = [REPOSITORY / "nashi", "run", package]
+
+            def rejected(path, message):
+                result = subprocess.run(command, cwd=scratch, capture_output=True, text=True, timeout=10)
+                self.assertEqual(result.returncode, 1, result.stderr)
+                self.assertEqual(result.stdout, "")
+                self.assertEqual(result.stderr, f"nashi: {path} {message}\n")
+
+            for path in (products, bundle):
+                for kind in ("file", "symlink", "fifo"):
+                    with self.subTest(path=path.name, kind=kind):
+                        if kind == "file":
+                            path.touch()
+                        elif kind == "symlink":
+                            path.symlink_to(package)
+                        else:
+                            os.mkfifo(path)
+                        rejected(path, "must be a directory")
+                        path.unlink()
+                path.mkdir()
+            executable = bundle / "MinimalApp"
+            for kind in ("directory", "symlink", "fifo"):
+                with self.subTest(kind=kind):
+                    if kind == "directory":
+                        executable.mkdir()
+                    elif kind == "symlink":
+                        executable.symlink_to(package / "Package.swift")
+                    else:
+                        os.mkfifo(executable)
+                    rejected(executable, "must be a regular file")
+                    if kind == "directory":
+                        executable.rmdir()
+                    else:
+                        executable.unlink()
 
     def test_build_and_compiler_diagnostics(self):
         with tempfile.TemporaryDirectory(prefix="nashi-app-") as scratch:
