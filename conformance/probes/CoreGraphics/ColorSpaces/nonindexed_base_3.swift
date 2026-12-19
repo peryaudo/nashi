@@ -18,6 +18,8 @@ func probe_CoreGraphics_ColorSpaces_nonindexed_base_3(_ r: Recorder) {
             r.record(key, nil)
             continue
         }
-        r.record(key, space.baseColorSpace?.name as String?)
+        let base = space.baseColorSpace
+        r.record(key + ".present", base != nil)
+        r.record(key, base?.name as String?)
     }
 }

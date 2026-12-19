@@ -7,6 +7,7 @@ func probe_CoreGraphics_ColorSpaces_hollow_elm_lantern(_ r: Recorder) {
     guard let source = CGColorSpace(name: CGColorSpace.itur_2020) else { r.record("available", false); return }
     let result: CGColorSpace? = CGColorSpaceCopyBaseColorSpace(source)
     r.record("accepted", result != nil)
+    guard result != nil else { return }
     r.record("name", result?.name as String?)
     r.record("model", result?.model.rawValue)
     r.record("equal", result == source)

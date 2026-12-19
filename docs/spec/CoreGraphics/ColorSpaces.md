@@ -244,7 +244,7 @@ Indexed spaces
 - X3. Bases that may be refused or replaced: `extendedSRGB`, `extendedLinearSRGB`, `itur_2100_PQ`,
   `displayP3`, a space from ICC data, and another indexed space.
 - X4. `baseColorSpace` and `colorTable` of spaces that are not indexed (sRGB, gray, CMYK, Lab, extended
-  sRGB, device RGB): nil, or for the base another space.
+  sRGB, device RGB): nil, or for the base another space. Record base presence separately from its name.
 - X5. The table array changed after creation: whether `colorTable` keeps the old bytes.
 - X6. `isWideGamutRGB`, `supportsOutput`, `isHDR()`, the four functions of [test] and `copyICCData()` of an
   indexed space over sRGB and over Display P3: those of the base, or false and nil.
@@ -255,6 +255,11 @@ Indexed spaces
   its components (clamped, rounded or kept), and its conversion to sRGB: nil, or the table's color
   as byte / 255, which also shows how a fractional index is taken. The same for index 1 over
   Lab, for the scaling of a byte to the range of a component other than 0 to 1.
+  Test three lightness levels at neutral chroma and two small independent chroma
+  steps. Compare indexed conversion to a direct Lab color made with candidate
+  components L = byte * 100 / 255, a and b = byte - 128, in both sRGB and
+  extended sRGB. These are hypotheses to distinguish in the oracle, not established
+  scaling rules.
 
 Equality
 - E1. Every pair among all spaces: which are equal. Recorded as the list of equal pairs with

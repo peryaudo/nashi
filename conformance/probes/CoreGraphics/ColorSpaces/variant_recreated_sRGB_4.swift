@@ -11,6 +11,7 @@ func probe_CoreGraphics_ColorSpaces_variant_recreated_sRGB_4(_ r: Recorder) {
     guard let space = CGColorSpace(iccData: profile as CFData) else { r.record("available", false); return }
     let variant: CGColorSpace? = CGColorSpaceCopyBaseColorSpace(space)
     r.record("accepted", variant != nil)
+    guard variant != nil else { return }
     r.record("name", variant?.name as String?)
     r.record("model", variant?.model.rawValue)
     r.record("count", variant?.numberOfComponents)
