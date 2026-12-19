@@ -335,3 +335,11 @@ Equality
   nothing documents either, and the answer could depend on memory.
 - Use from several threads.
 - A path reached through `as? CGMutablePath`: the cast between such types is decided by the compiler.
+
+## Holdout coverage
+
+The alternate inputs exercise moves and consecutive moves, lines and curves,
+closing and continuing, the rectangle, ellipse and rounded rectangle builders,
+angle and tangent arcs, transformed additions and appending, rectangle
+recognition, bounds, containment, mutable copies and equality. Each observation
+has a counterpart in the public set. The oracle has not run these probes yet.
