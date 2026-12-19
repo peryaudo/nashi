@@ -53,6 +53,17 @@ available after a retry for another failure. A second match ends the item
 stuck. The runner captures raw harness output and the Codex final answer
 in memory. The harnesses manage their own session transcripts (ADR-0195).
 
+For flow invocations, `NASHI_WORKER_OUTPUT_FD` names an inherited, seekable
+memory file descriptor. The runner appends each harness process's raw stdout
+and stderr bytes, in that order, before decoding or interpreting either stream.
+It does not pass the descriptor or its environment variable to the harness.
+On a nonzero runner exit the flow retains those bytes and the runner's own
+output in a uniquely named file in `harness/state/worker-exits/` (or the
+configured state directory). The run references its absolute path. This
+directory stays in place when the dispatcher retires the run to history.
+Worker hooks protect the directory and the flow discards the memory capture
+on a successful runner exit.
+
 Exit 0 supplies an answer. Exit 1 reports no answer and exit 2 reports
 bad arguments. Exit 143 reports a stopped session. Exit 75 means every session in the configured batch hit
 a usage limit or service overload and the runner has already waited.

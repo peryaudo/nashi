@@ -719,8 +719,11 @@ def restricted_record_roots(role):
     roots = transcript_roots() if transcripts_restricted(role) else []
     readers = PRIVILEGED_ROLES | {PLANNER}
     if role not in readers or os.environ.get("NASHI_ROLE", "") not in readers:
-        # Retired runs carry their exit records to history unchanged.
+        # Protect both stable exit records and any earlier run-local records.
         for state in {os.path.join(ROOT, "harness", "state"), os.environ.get("NASHI_STATE_DIR")} - {None, ""}:
+            records = os.path.join(state, "worker-exits")
+            if os.path.lexists(records):
+                roots.append(records)
             for collection in ("runs", "history"):
                 directory = os.path.join(state, collection)
                 try:

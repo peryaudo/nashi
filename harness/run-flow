@@ -106,7 +106,8 @@ class Driver:
         self.previous_failure = ""
         self.old_checkpoint = None
         self.start_repaired = False
-        self.state_dir = Path(os.environ.get("NASHI_STATE_DIR") or ROOT / "harness/state")
+        self.state_dir = Path(os.environ.get("NASHI_STATE_DIR") or ROOT / "harness/state").absolute()
+        self.env["NASHI_STATE_DIR"] = str(self.state_dir)
         self.review_exchange = []
         self.round_counts = dict.fromkeys(ROUND_LIMITS, 0)
         self.round_limits = {}
@@ -422,12 +423,13 @@ class Driver:
             code, out, err = self.session(argv, payload, env)
             refusal = None
             if code:
-                records = self.run_dir / "worker-exits"
+                # The dispatcher retires the run directory. Keep references valid after the move.
+                records = self.state_dir / "worker-exits"
                 try:
-                    records.mkdir(exist_ok=True)
+                    records.mkdir(parents=True, exist_ok=True)
                     if records.is_symlink():
                         raise OSError("worker-exits must be a directory, not a symlink")
-                    with tempfile.NamedTemporaryFile(dir=records, prefix=f"{role}-", suffix=".out",
+                    with tempfile.NamedTemporaryFile(dir=records, prefix=f"{self.slug}-{role}-", suffix=".out",
                                                      delete=False) as record:
                         record.write(out)
                         record.write(err)
@@ -443,6 +445,7 @@ class Driver:
                     reason = f"agent-run: invalid task length refusal for {role} item {self.item}"
                 outcome = "no answer: " + reason
             elif code == os.EX_TEMPFAIL:
+                self.log(f"agent {role} {reason}")
                 outcome = "waited on a limit"
             elif code:
                 outcome = "no answer: " + reason
@@ -534,16 +537,23 @@ class Driver:
                 fresh_task = retry(fresh_task)
 
     def session(self, argv, task, env):
-        try:
-            child = subprocess.Popen(argv, cwd=ROOT, env=env, stdin=subprocess.PIPE,
-                                     stdout=subprocess.PIPE, stderr=subprocess.PIPE)
-        except OSError as error:
-            raise HarnessDefect(f"could not start {argv[1]}: {error}") from error
-        self.sessions.add(child)
-        try:
-            out, err = child.communicate(task.encode("utf-8", "backslashreplace"))
-        finally:
-            self.sessions.discard(child)
+        # harness/agent-step.md: unvalidated harness output stays in memory until a failed exit.
+        with os.fdopen(os.memfd_create("nashi-worker-output"), "w+b") as raw:
+            fd = raw.fileno()
+            try:
+                child = subprocess.Popen(argv, cwd=ROOT, env=dict(env, NASHI_WORKER_OUTPUT_FD=str(fd)),
+                                         stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.PIPE,
+                                         pass_fds=(fd,))
+            except OSError as error:
+                raise HarnessDefect(f"could not start {argv[1]}: {error}") from error
+            self.sessions.add(child)
+            try:
+                out, err = child.communicate(task.encode("utf-8", "backslashreplace"))
+            finally:
+                self.sessions.discard(child)
+            if child.returncode:
+                raw.seek(0)
+                err = raw.read() + err
         return child.returncode, out, err
 
     def shell(self, name, directory, command, phase, *, capture=False):

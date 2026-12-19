@@ -714,7 +714,7 @@ class RunFlowTest(Scratch):
             prefix = f"worker exited with status {code}; output in "
             self.assertTrue(reason.startswith(prefix), reason)
             path = Path(reason.removeprefix(prefix))
-            self.assertEqual(path.parent, run_dir / "worker-exits")
+            self.assertEqual(path.parent, run_dir.parent.parent / "worker-exits")
             self.assertNotIn(path, paths)
             paths.add(path)
             self.assertTrue(path.is_file(), path)
@@ -1080,28 +1080,65 @@ class RunFlowTest(Scratch):
         for reason, output in ((first, diagnostic), (second, diagnostic + "retry\n")):
             path = Path(reason.split("; output in ", 1)[1])
             self.assertEqual(path.read_bytes(), ("stdout\n" + output + "stand-in: implementer fails\n").encode())
-        run_dir = path.parent.parent
+        run_dir = Path(self.root, "harness/state/runs/Foundation_Demo")
         self.assertNotIn("diagnostic", (run_dir / "log").read_text())
-        archived = run_dir.parent.parent / "history" / "Foundation_Demo.1"
-        shutil.copytree(run_dir, archived)
-        archived_path = archived / path.relative_to(run_dir)
-        for role in ("implementer", "probe-author", "spec-author", "reviewer"):
-            env = dict(scratch_env(), NASHI_ROLE=role, NASHI_RUN_DIR=str(run_dir), CLAUDE_PROJECT_DIR=self.root)
-            for hook in ("pretool.py", "codex.py"):
-                for command in (f"cat {path}", 'cat "$NASHI_RUN_DIR"/worker-exits/*.out',
-                                f"rg diagnostic {run_dir}", f"cat {archived_path}"):
-                    with self.subTest(role=role, hook=hook, command=command):
-                        event = dict(cwd=self.root, agent_type=f"nashi-{role}", tool_name="Bash",
-                                     tool_input=dict(command=command))
-                        denied = subprocess.run([sys.executable, os.path.join(self.root, ".claude/hooks", hook)],
-                                                input=json.dumps(event), capture_output=True, text=True, env=env, timeout=10)
-                        self.assertEqual(denied.returncode, 2, denied.stderr)
-                        self.assertIn("must not access worker exit records", denied.stderr)
+        def assert_records_are_private():
+            for role in ("implementer", "probe-author", "spec-author", "reviewer"):
+                env = dict(scratch_env(), NASHI_ROLE=role, NASHI_STATE_DIR=str(run_dir.parent.parent), CLAUDE_PROJECT_DIR=self.root)
+                for hook in ("pretool.py", "codex.py"):
+                    for command in (f"cat {path}", 'cat "$NASHI_STATE_DIR"/worker-exits/*.out',
+                                    f"rg diagnostic {path.parent}"):
+                        with self.subTest(role=role, hook=hook, command=command):
+                            event = dict(cwd=self.root, agent_type=f"nashi-{role}", tool_name="Bash",
+                                         tool_input=dict(command=command))
+                            denied = subprocess.run([sys.executable, os.path.join(self.root, ".claude/hooks", hook)],
+                                                    input=json.dumps(event), capture_output=True, text=True, env=env, timeout=10)
+                            self.assertEqual(denied.returncode, 2, denied.stderr)
+                            self.assertIn("must not access worker exit records", denied.stderr)
+
+        assert_records_are_private()
+        dispatcher = self.load_script("tools/dispatch")
+        dispatcher.retire({"dir": str(run_dir)})
+        self.assertFalse(run_dir.exists())
+        archived, = Path(dispatcher.HISTORY).iterdir()
+        self.assertEqual(json.loads((archived / "result.json").read_text())["reason"], result["reason"])
+        for reason, output in ((first, diagnostic), (second, diagnostic + "retry\n")):
+            record = Path(reason.split("; output in ", 1)[1])
+            self.assertEqual(record.read_bytes(), ("stdout\n" + output + "stand-in: implementer fails\n").encode())
+        assert_records_are_private()
+
+    def test_real_runner_exit_preserves_raw_harness_streams(self):
+        root = Path(self.root)
+        shutil.copy2(Path(HARNESS, "agent-run"), root / "harness/agent-run")
+        write(root / "CLAUDE.md", "rules\n")
+        write(root / ".claude/agents/nashi-implementer.md", "---\nmodel: demo\nharness: codex\n---\nWork.\n")
+        stdout = b"stdout first line\n" + b"a" * 512 + b"\nstdout last line\xff\n"
+        stderr = b"stderr first line\n" + b"b" * 512 + b"\nstderr last line\n"
+        write(root / "codex", f"""#!/usr/bin/env python3
+import os, sys
+assert "NASHI_WORKER_OUTPUT_FD" not in os.environ
+sys.stdin.read()
+sys.stdout.buffer.write({stdout!r})
+sys.stderr.buffer.write({stderr!r})
+sys.exit(1)
+""", 0o755)
+        with patch.dict(os.environ, PATH=self.root + os.pathsep + os.environ["PATH"]):
+            result = self.flow("fix", ARGS)
+        first, second = self.exit_reasons("implementer", 1, 1)
+        self.assertEqual((result["status"], result["reason"]),
+                         ("stuck", f"the implementer gave no answer twice (first: {first}, second: {second})"))
+        summary = b"agent-run: implementer gave no answer: exit 1: " + stderr.strip()[-400:] + b"\n"
+        for reason in (first, second):
+            record = Path(reason.split("; output in ", 1)[1])
+            self.assertEqual(record.read_bytes(), stdout + stderr + summary)
+        log = (root / "harness/state/runs/Foundation_Demo/log").read_text()
+        self.assertNotIn("stderr last line", log)
+        self.assertNotIn("stdout first line", log)
 
     def test_worker_exit_record_rejects_non_directory_entries(self):
         run_dir = Path(self.root, "harness/state/runs/Foundation_Demo")
         run_dir.mkdir(parents=True)
-        records = run_dir / "worker-exits"
+        records = run_dir.parent.parent / "worker-exits"
         target = run_dir / "other"
         target.mkdir()
         self.scenario({"implementer": {"fail": 1}})
@@ -1535,11 +1572,15 @@ else:
                          + "\nThe previous session gave no valid answer (missing or invalid summary)." + suffix)
         log = (root / "harness/state/runs/Foundation_Demo/log").read_text()
         self.assertEqual(log.count(" waited on a limit\n"), 2)
-        records = root / "harness/state/runs/Foundation_Demo/worker-exits"
+        records = root / "harness/state/worker-exits"
         self.assertCountEqual([path.read_bytes() for path in records.iterdir()], [
+            b'{"is_error": true, "result": "usage limit"}\n'
             b"agent-run: implementer waits on a limit (try 1): None (api status None): usage limit\n",
+            b'{"is_error": true, "result": "overloaded"}\n'
             b"agent-run: implementer waits on a limit (try 1): None (api status None): overloaded\n",
         ])
+        self.assertCountEqual(re.findall(r"agent implementer worker exited with status 75; output in (.*)\n", log),
+                              [str(path) for path in records.iterdir()])
 
     def test_empty_text_and_malformed_json_share_the_spec_authors_retry(self):
         self.scenario({"spec-author": {"turns": [{"output": '"  "'}, {"output": "bad"}]}})

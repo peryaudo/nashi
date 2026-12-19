@@ -271,6 +271,7 @@ def child_env(role):
     """The environment of the session: nothing of a Claude Code session this script may run under."""
     env = {k: v for k, v in os.environ.items() if not (k == "CLAUDECODE" or k.startswith("CLAUDE_CODE_") or k in ("CLAUDE_PID", "CLAUDE_EFFORT"))}
     env.pop(SOCKET_ENV, None)
+    env.pop("NASHI_WORKER_OUTPUT_FD", None)
     env["NASHI_ROLE"] = role
     env["NASHI_AGENT_SESSION"] = "1"
     return env
@@ -597,6 +598,12 @@ def run_session(command, task, role, cleanup, deadline, listener=None, *, scratc
                 results, waited = reap_session(cleanup, deadline, lambda: stopped, diagnostics)
                 if waited is not None:
                     cleanup.setdefault("descendant_waits", []).append(waited)
+            # harness/agent-step.md: preserve the original stream bytes for the flow's exit record.
+            if capture_fd := os.environ.get("NASHI_WORKER_OUTPUT_FD"):
+                with os.fdopen(os.dup(int(capture_fd)), "wb") as capture:
+                    for stream in (stdout, stderr):
+                        stream.buffer.seek(0)
+                        shutil.copyfileobj(stream.buffer, capture)
             if stopped:
                 raise SessionStopped
             stdout.seek(0)
