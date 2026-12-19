@@ -1,0 +1,33 @@
+{
+  "probe": "QuartzCore/LayerContents/contents_identity",
+  "records": [
+    {
+      "key": "same",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "scale",
+      "kind": "value",
+      "value": 2.0
+    },
+    {
+      "key": "size",
+      "kind": "value",
+      "value": [90.0, 70.0]
+    },
+    {
+      "key": "opaque",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "nil",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "51b242bf0e7cb8edccebbbcc5265ab8574a7c9259a7ce5873a194f332cbed2e8"
+}

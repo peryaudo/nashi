@@ -1,0 +1,33 @@
+{
+  "probe": "QuartzCore/LayerContents/marble_pebble_shore",
+  "records": [
+    {
+      "key": "same",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "scale",
+      "kind": "value",
+      "value": 3.0
+    },
+    {
+      "key": "size",
+      "kind": "value",
+      "value": [80.0, 60.0]
+    },
+    {
+      "key": "opaque",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "nil",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "923b9ee8cf7d9d8ce6141fe9e45d9d1af6951223b56cf91f2f26b7875e5eb475"
+}
