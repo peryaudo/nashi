@@ -36,8 +36,8 @@ simulator does.
 
 ## Scope
 
-In this area: the 128 `api-docs/CoreGraphics.json` entries of `CoreGraphics/Geometry`, declared in
-`Sources/CoreGraphics/Geometry.swift`.
+In this area: the 128 `api-docs/CoreGraphics.json` entries of `CoreGraphics/Geometry`. All but the
+three `formattedDescription` entries (U23) are declared in `Sources/CoreGraphics/Geometry.swift`.
 
 How the entries were transcribed:
 
@@ -423,3 +423,19 @@ bit-encoding probe sources.
   sentinel, whose unchanged components for earlier small distances result from rounding.
 - Holdout coverage includes alternate outside-bound union inputs and large-distance
   inset and offset inputs on the y axis.
+
+## Not probed
+
+No golden records the following, and this memo states no answer for them. All are non-finite
+operands, for which this area adds no probe (ADR-0248 as amended). The inputs named here would settle
+each point for `CoreGraphics/GeometryNonFinite`.
+
+- U19. Unspecified: confirm with a probe. `divided` at a distance of positive or negative infinity:
+  whether it is limited to the extent and to zero like a finite distance, from each edge of an
+  ordinary rectangle, of `infinite` and of one with a NaN width.
+- U9, U11, U13 to U19. Unspecified: confirm with a probe. The derived values and operations of a
+  rectangle whose origin has a negative-infinite or NaN coordinate. `rect_classification_2`,
+  `rect_classification_3` and `rect_classification_8` record only its three classifications.
+- U9, U13 to U16. Unspecified: confirm with a probe. The derived values and operations of a
+  rectangle with a finite origin and an infinite width or height, positive or negative: whether the
+  standardized origin, the center and the far edge become infinite or NaN.
