@@ -149,16 +149,20 @@ extensions of that class. A compiler experiment with a protocol extension follow
 Foundation's `SharedInstanceInitializable` pattern accepts an initializer that assigns
 `self` to an existing object. An internal protocol cannot expose a public initializer;
 constraining an extension of the classes' existing public `Hashable` conformance to the
-imported class works. Both color reference types therefore use C declarations, Swift
-extensions and private immutable Swift backing objects. `CGColorSpace.init(name:)`
-selects the shared object for each supported name, consistent with the four named-space
-identity probes in U6–U11. The `CFString` alias remains until the reference type and its
-NSString bridge can be implemented below Foundation. The public judge reports
-236/327 PASS (91 FAIL) before the additional identity and instance-reflection probes.
-With the six new goldens, the judge reports 240/333 PASS (93 FAIL), including both
-declared color-class reflection probes and all eight named-space identity probes.
-The remaining failures are `reflect_CFString`, the two instance-reflection probes
-and the 90 conversion arithmetic probes listed in `docs/known-gaps.md`.
+imported class worked in the public judge. However, the landing API inventory check
+rejects all six initializers as undocumented `Hashable.init` members. A C factory
+with a C string imports an `UnsafePointer<CChar>` parameter. A C factory with a
+forward-declared NSString imports as a String initializer with Foundation imported,
+but without Foundation the compiler reports no accessible initializer. CGColorSpace
+must retain its existing `CFString` name initializer in CoreGraphics itself, and
+CGColor's component initializer must take that same CGColorSpace type. Both retain
+their Swift class declarations until CFString and its bridge are available below
+Foundation or the API inventory check can recognize the constrained initializers.
+The named-space initializer uses the private shared-instance protocol pattern to
+preserve the identity observations, independent of the class import. The build and
+`tools/lint-integrity` succeed. The public judge reports 240/335 PASS (95 FAIL),
+including both enum reflection probes and all ten named-space identity probes. The
+five reflection and 90 conversion failures are listed in `docs/known-gaps.md`.
 
 ## Unspecified: confirm with a probe
 
@@ -465,9 +469,10 @@ page or Apple open source read for this memo gives the arithmetic.
 - U2: `reflect_CGColor_instance` and `reflect_CGColorSpace_instance` both record
   `__NSCFType` for `String(reflecting: type(of: instance))`, directly and through
   `Any`. The previously recorded declared metatypes reflect as `__C.CGColorRef`
-  and `__C.CGColorSpaceRef`. On the target the declared metatypes now match, but
-  instance reflection reports the Swift backing classes `ColorStorage` and
-  `ColorSpaceStorage` in CoreGraphics, with a private context in each name.
+  and `__C.CGColorSpaceRef`. In the class-import trial the declared metatypes matched,
+  but instance reflection reported the Swift backing classes `ColorStorage` and
+  `ColorSpaceStorage` in CoreGraphics. After the API inventory rejection described
+  above, the target reflects the Swift color and color-space classes themselves.
   A local compiler experiment with an NSObject subclass and an explicit Objective-C
   name shows that `type(of:)` reflects its Swift class name, directly and through
   `Any`, while `NSStringFromClass` returns the Objective-C name. The two instance
@@ -481,7 +486,7 @@ corresponding device name on two separate lookups. Each golden records identity
 between the lookups and identity with the space returned by its device creation
 function. This confirms that the device factories and named lookup use the same
 shared objects, as the implementation already does. Both new probes pass; the public
-judge reports 242/335 PASS (93 FAIL), with the remaining failures unchanged.
+judge of the class-import trial reported 242/335 PASS (93 FAIL).
 
 ## Not probed
 

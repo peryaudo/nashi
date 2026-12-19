@@ -768,24 +768,35 @@ Members with a documentation page that the area of solid colors does not declare
 - 2026-12-18 `CGColor.black`, `white` and `clear` are macOS-only in Swift: the oracle compiler finds no such members on iOS. Their `api-docs` entries stay without an iOS version and the target declares none; probes of the same values use the component initializers.
 - 2026-12-18 `CFDictionary` is a name without members or conformances; the functions of `CFString` and `CFDictionary` belong to a module `CoreFoundation`, which the target lacks.
 
-The color types and enumerations now use C declarations and Swift extensions
-(`CoreGraphics/CGColorCTypes`). The compiler rejects direct Swift initializers in
-extensions of CF classes but accepts the initializer in an extension constrained
-to the imported class on its existing `Hashable` conformance, assigning `self`
-as in Foundation's `SharedInstanceInitializable`. Named spaces use one immutable
-object per supported name. The public target judge reports 242/335 PASS
-(93 FAIL), including both declared color-class reflection probes and all ten
-named-space identity probes. The reference and dynamic reflected-name gaps remain:
+The color enumerations use C declarations and Swift extensions
+(`CoreGraphics/CGColorCTypes`). Named spaces use one immutable object per supported
+name, returned by the Swift convenience initializer through a private protocol
+initializer that assigns `self`, as in Foundation's `SharedInstanceInitializable`.
+The reference classes remain Swift classes. The compiler imports an `objc_bridge(id)`
+pointer typedef with the expected reflected metatype name, but rejects initializers
+in extensions of CF classes. Constrained public `Hashable` extension initializers
+worked in the compiler and public judge; the pre-landing API inventory check rejects
+all six as public `Hashable.init` members absent from `api-docs/CoreGraphics.json`.
+An internal protocol cannot expose the public initializer. A C factory taking a
+C string imports an `UnsafePointer<CChar>` parameter, and a factory taking a
+forward-declared NSString only imports as a Swift String initializer when Foundation
+is imported. The CoreGraphics API must work independently of the Foundation overlay.
+The import therefore awaits a lower-layer CFString representation and bridge or
+support for the constrained initializer declaration in the API inventory check.
+The public target judge reports 240/335 PASS (95 FAIL), including all ten named-space
+identity probes and both enum reflection probes. `tools/lint-integrity` exits successfully.
 
 | Probe | The oracle records | The target gives and why |
 |---|---|---|
+| `reflect_CGColor` | `__C.CGColorRef` | `CoreGraphics.CGColor`; its component initializer needs the CGColorSpace reference type, whose string initializer cannot yet be imported with its public signature. The constrained initializer fails the API inventory check. |
+| `reflect_CGColorSpace` | `__C.CGColorSpaceRef` | `CoreGraphics.CGColorSpace`; the current CFString alias cannot be a C factory parameter, and the public constrained initializer fails the API inventory check. |
 | `reflect_CFString` | `__C.CFStringRef` | `Swift.String`; the alias preserves the existing casts until the CFString reference and NSString bridge exist below Foundation. |
-| `reflect_CGColor_instance` | `__NSCFType` directly and through `Any` | `CoreGraphics.(unknown context at …).ColorStorage` in both records. The C importer gives `__C.CGColorRef` for the declared metatype, while the Swift runtime reflects the backing class of the object. It awaits the CoreFoundation object representation. |
-| `reflect_CGColorSpace_instance` | `__NSCFType` directly and through `Any` | `CoreGraphics.(unknown context at …).ColorSpaceStorage` in both records, for the same reason. Its declared metatype reflects as `__C.CGColorSpaceRef`. It awaits the CoreFoundation object representation. |
+| `reflect_CGColor_instance` | `__NSCFType` directly and through `Any` | `CoreGraphics.CGColor` in both records. It awaits the CoreFoundation object representation. |
+| `reflect_CGColorSpace_instance` | `__NSCFType` directly and through `Any` | `CoreGraphics.CGColorSpace` in both records. It awaits the CoreFoundation object representation. |
 
 A compiler experiment with an NSObject subclass and an explicit Objective-C name
 reflected its Swift class name, even through `Any`, although `NSStringFromClass`
-returned its Objective-C name. These two instance probes stay failing under the
+returned its Objective-C name. The instance probes stay failing under the
 reflected-name exception.
 
 Probes of `converted(to:intent:options:)` whose components the target does not reproduce exactly.
@@ -795,8 +806,10 @@ mixed-matrix and linear-decoding correction reported 228/327 PASS (99 FAIL). Aft
 enum import the judge reported 230/327 PASS (97 FAIL). After the class import and
 shared-name initializer the judge reported 236/327 PASS (91 FAIL). With the six
 additional identity and instance-reflection probes it reported 240/333 PASS (93 FAIL).
-With the two device factory identity probes it reports 242/335 PASS (93 FAIL):
-the three reflection probes above and the 90 conversion probes, which are of these kinds:
+With the two device factory identity probes the class-import implementation reported
+242/335 PASS (93 FAIL). Restoring the Swift reference classes for the API inventory
+check gives 240/335 PASS (95 FAIL): the five reflection probes above and the 90
+conversion probes, which are of these kinds:
 
 | Kind | The oracle records | The target gives | Arithmetic tried |
 |---|---|---|---|

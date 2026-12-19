@@ -3,20 +3,9 @@
 // Solid colors and their color spaces (docs/spec/CoreGraphics/CGColor.md).
 import Glibc
 
-private final class ColorStorage {
-    let space: CGColorSpace
-    let values: [CGFloat]
-
-    init(space: CGColorSpace, values: [CGFloat]) {
-        self.space = space
-        self.values = values
-    }
-}
-
-extension CGColor: @unchecked Sendable, Hashable {
-    private var storage: ColorStorage { unsafeBitCast(self, to: ColorStorage.self) }
-    private var space: CGColorSpace { storage.space }
-    private var values: [CGFloat] { storage.values }
+public final class CGColor: @unchecked Sendable, Hashable {
+    private let space: CGColorSpace
+    private let values: [CGFloat]
 
     private static func clamp(_ value: CGFloat) -> CGFloat {
         if value < 0 { return 0 }
@@ -24,11 +13,31 @@ extension CGColor: @unchecked Sendable, Hashable {
         return value
     }
 
-    fileprivate static func make(space: CGColorSpace, values: [CGFloat], clamp: Bool = true) -> CGColor {
-        let components = clamp ? values.enumerated().map { index, value in
+    private init(space: CGColorSpace, values: [CGFloat], clamp: Bool = true) {
+        self.space = space
+        self.values = clamp ? values.enumerated().map { index, value in
             space.extended && index < space.numberOfComponents ? value : Self.clamp(value)
         } : values
-        return unsafeBitCast(ColorStorage(space: space, values: components), to: CGColor.self)
+    }
+
+    public convenience init?(colorSpace space: CGColorSpace, components: UnsafePointer<CGFloat>) {
+        self.init(space: space, values: Array(UnsafeBufferPointer(start: components, count: space.numberOfComponents + 1)))
+    }
+
+    public convenience init(gray: CGFloat, alpha: CGFloat) {
+        self.init(space: CGColorSpace.genericGray, values: [gray, alpha])
+    }
+
+    public convenience init(genericGrayGamma2_2Gray gray: CGFloat, alpha: CGFloat) {
+        self.init(space: CGColorSpace(name: CGColorSpace.genericGrayGamma2_2)!, values: [gray, alpha])
+    }
+
+    public convenience init(red: CGFloat, green: CGFloat, blue: CGFloat, alpha: CGFloat) {
+        self.init(space: CGColorSpace.genericRGB, values: [red, green, blue, alpha])
+    }
+
+    public convenience init(srgbRed red: CGFloat, green: CGFloat, blue: CGFloat, alpha: CGFloat) {
+        self.init(space: CGColorSpace(name: CGColorSpace.sRGB)!, values: [red, green, blue, alpha])
     }
 
     public var alpha: CGFloat { values[values.count - 1] }
@@ -40,7 +49,7 @@ extension CGColor: @unchecked Sendable, Hashable {
 
     public func copy(alpha: CGFloat) -> CGColor? {
         if alpha == self.alpha { return self }
-        return CGColor.make(space: space, values: Array(values.dropLast()) + [alpha], clamp: false)
+        return CGColor(space: space, values: Array(values.dropLast()) + [alpha], clamp: false)
     }
 
     private static func linear(_ value: Double, gray: Bool) -> Double {
@@ -147,13 +156,13 @@ extension CGColor: @unchecked Sendable, Hashable {
         // The device and corresponding bounded named space share their components.
         if sourceGray == destinationGray && !sourceGeneric && !destinationGeneric &&
             !space.extended && !destination.extended {
-            return CGColor.make(space: destination, values: values, clamp: false)
+            return CGColor(space: destination, values: values, clamp: false)
         }
 
         if sourceGray && sourceGeneric && !destinationGeneric && !destination.linear {
             let value = CGFloat(Self.convertedGenericGray(input[0]))
             let components = Array(repeating: value, count: destination.numberOfComponents)
-            return CGColor.make(space: destination, values: components + [alpha], clamp: false)
+            return CGColor(space: destination, values: components + [alpha], clamp: false)
         }
 
         var channels: [Double]
@@ -183,7 +192,7 @@ extension CGColor: @unchecked Sendable, Hashable {
         let encoded = destination.linear ? channels : channels.map(destinationGeneric ? Self.genericEncoded : Self.encoded)
         var components = encoded.map { CGFloat(Float($0)) }
         if !destination.extended { components = components.map(Self.clamp) }
-        return CGColor.make(space: destination, values: components + [alpha], clamp: false)
+        return CGColor(space: destination, values: components + [alpha], clamp: false)
     }
 
     public static func == (lhs: CGColor, rhs: CGColor) -> Bool {
@@ -197,71 +206,49 @@ extension CGColor: @unchecked Sendable, Hashable {
     }
 }
 
-// A protocol extension can assign self for an imported reference type, as in
-// Foundation's SharedInstanceInitializable. Hashable is an existing public conformance.
-extension Hashable where Self == CGColor {
-    public init?(colorSpace space: CGColorSpace, components: UnsafePointer<CGFloat>) {
-        self = CGColor.make(space: space, values: Array(UnsafeBufferPointer(start: components, count: space.numberOfComponents + 1)))
-    }
+// As in Foundation's NSNumber, a convenience initializer can return a shared instance.
+private protocol SharedInstanceInitializable {}
 
-    public init(gray: CGFloat, alpha: CGFloat) {
-        self = CGColor.make(space: CGColorSpace.genericGray, values: [gray, alpha])
-    }
-
-    public init(genericGrayGamma2_2Gray gray: CGFloat, alpha: CGFloat) {
-        self = CGColor.make(space: CGColorSpace(name: CGColorSpace.genericGrayGamma2_2)!, values: [gray, alpha])
-    }
-
-    public init(red: CGFloat, green: CGFloat, blue: CGFloat, alpha: CGFloat) {
-        self = CGColor.make(space: CGColorSpace.genericRGB, values: [red, green, blue, alpha])
-    }
-
-    public init(srgbRed red: CGFloat, green: CGFloat, blue: CGFloat, alpha: CGFloat) {
-        self = CGColor.make(space: CGColorSpace(name: CGColorSpace.sRGB)!, values: [red, green, blue, alpha])
+extension SharedInstanceInitializable {
+    fileprivate init(shared instance: Self) {
+        self = instance
     }
 }
 
-private final class ColorSpaceStorage {
-    let identifier: String
-    let extended: Bool
-    let linear: Bool
-    let model: CGColorSpaceModel
+public final class CGColorSpace: @unchecked Sendable, Hashable, SharedInstanceInitializable {
+    private let identifier: String
+    fileprivate let extended: Bool
+    fileprivate let linear: Bool
+    public let model: CGColorSpaceModel
 
-    init(identifier: String, model: CGColorSpaceModel, extended: Bool, linear: Bool) {
+    private init(identifier: String, model: CGColorSpaceModel, extended: Bool = false, linear: Bool = false) {
         self.identifier = identifier
-        self.model = model
         self.extended = extended
         self.linear = linear
-    }
-}
-
-extension CGColorSpace: @unchecked Sendable, Hashable {
-    private var storage: ColorSpaceStorage { unsafeBitCast(self, to: ColorSpaceStorage.self) }
-    private var identifier: String { storage.identifier }
-    fileprivate var extended: Bool { storage.extended }
-    fileprivate var linear: Bool { storage.linear }
-    public var model: CGColorSpaceModel { storage.model }
-
-    private static func make(identifier: String, model: CGColorSpaceModel, extended: Bool = false, linear: Bool = false) -> CGColorSpace {
-        unsafeBitCast(ColorSpaceStorage(identifier: identifier, model: model, extended: extended, linear: linear), to: CGColorSpace.self)
+        self.model = model
     }
 
-    fileprivate static let deviceRGB = make(identifier: "kCGColorSpaceDeviceRGB", model: .rgb)
-    fileprivate static let deviceGray = make(identifier: "kCGColorSpaceDeviceGray", model: .monochrome)
-    fileprivate static let genericRGB = make(identifier: "kCGColorSpaceGenericRGB", model: .rgb)
-    fileprivate static let genericGray = make(identifier: "kCGColorSpaceGenericGray", model: .monochrome)
+    fileprivate static let deviceRGB = CGColorSpace(identifier: "kCGColorSpaceDeviceRGB", model: .rgb)
+    fileprivate static let deviceGray = CGColorSpace(identifier: "kCGColorSpaceDeviceGray", model: .monochrome)
+    fileprivate static let genericRGB = CGColorSpace(identifier: "kCGColorSpaceGenericRGB", model: .rgb)
+    fileprivate static let genericGray = CGColorSpace(identifier: "kCGColorSpaceGenericGray", model: .monochrome)
 
     // U6–U11 and the additional space identity probes establish repeated-lookup identity.
-    fileprivate static let namedSpaces: [CFString: CGColorSpace] = {
+    private static let namedSpaces: [CFString: CGColorSpace] = {
         let spaces = [deviceRGB, deviceGray, genericRGB, genericGray,
-                      make(identifier: sRGB, model: .rgb),
-                      make(identifier: extendedSRGB, model: .rgb, extended: true),
-                      make(identifier: genericGrayGamma2_2, model: .monochrome),
-                      make(identifier: extendedGray, model: .monochrome, extended: true),
-                      make(identifier: "kCGColorSpaceExtendedLinearSRGB", model: .rgb, extended: true, linear: true),
-                      make(identifier: "kCGColorSpaceExtendedLinearGray", model: .monochrome, extended: true, linear: true)]
+                      CGColorSpace(identifier: sRGB, model: .rgb),
+                      CGColorSpace(identifier: extendedSRGB, model: .rgb, extended: true),
+                      CGColorSpace(identifier: genericGrayGamma2_2, model: .monochrome),
+                      CGColorSpace(identifier: extendedGray, model: .monochrome, extended: true),
+                      CGColorSpace(identifier: "kCGColorSpaceExtendedLinearSRGB", model: .rgb, extended: true, linear: true),
+                      CGColorSpace(identifier: "kCGColorSpaceExtendedLinearGray", model: .monochrome, extended: true, linear: true)]
         return Dictionary(uniqueKeysWithValues: spaces.map { ($0.identifier, $0) })
     }()
+
+    public convenience init?(name: CFString) {
+        guard let space = Self.namedSpaces[name] else { return nil }
+        self.init(shared: space)
+    }
 
     public static let sRGB: CFString = "kCGColorSpaceSRGB"
     public static let extendedSRGB: CFString = "kCGColorSpaceExtendedSRGB"
@@ -275,13 +262,6 @@ extension CGColorSpace: @unchecked Sendable, Hashable {
     }
 
     public func hash(into hasher: inout Hasher) { hasher.combine(identifier) }
-}
-
-extension Hashable where Self == CGColorSpace {
-    public init?(name: CFString) {
-        guard let space = CGColorSpace.namedSpaces[name] else { return nil }
-        self = space
-    }
 }
 
 public func CGColorSpaceCreateDeviceRGB() -> CGColorSpace { CGColorSpace.deviceRGB }
