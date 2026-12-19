@@ -21,6 +21,14 @@ func probe_CoreGraphics_Shadows_u18_zero_width(_ r: Recorder) {
         r.record("18,18", (0..<4).map { Double(buffer[p18_18 + $0]) / 255 }, as: .sample)
         let p42_34 = ((63 - 34) * width + 42) * 4
         r.record("42,34", (0..<4).map { Double(buffer[p42_34 + $0]) / 255 }, as: .sample)
+        let p11_18 = ((63 - 18) * width + 11) * 4
+        r.record("11,18", (0..<4).map { Double(buffer[p11_18 + $0]) / 255 }, as: .sample)
+        let p12_18 = ((63 - 18) * width + 12) * 4
+        r.record("12,18", (0..<4).map { Double(buffer[p12_18 + $0]) / 255 }, as: .sample)
+        let p35_34 = ((63 - 34) * width + 35) * 4
+        r.record("35,34", (0..<4).map { Double(buffer[p35_34 + $0]) / 255 }, as: .sample)
+        let p36_34 = ((63 - 34) * width + 36) * 4
+        r.record("36,34", (0..<4).map { Double(buffer[p36_34 + $0]) / 255 }, as: .sample)
         let p6_50 = ((63 - 50) * width + 6) * 4
         r.record("6,50", (0..<4).map { Double(buffer[p6_50 + $0]) / 255 }, as: .sample)
     }

@@ -76,7 +76,8 @@ the clip, nor of blur values outside the stated range.
   memory is the top one (`BitmapContext` U1), so the pixel whose lower-left corner is `(x, y)` in
   the untransformed space is at row `63 - y`, column `x`. Samples below are named by that `(x, y)`.
 - Zero-blur samples keep at least 1.5 points from every edge of the object, of its shadow, of
-  the clip and of every place where a candidate answer would put the shadow.
+  the clip and of every place where a candidate answer would put the shadow. U18 additionally
+  samples directly beside the degenerate rectangle and its candidate shadow to detect thin marks.
 - Every zero-blur drawing probe also samples a pixel away from the object and candidate shadows.
   Measures also record the top-left pixel, which may itself receive shadow at very large blurs.
 - Colors: **O** opaque `(1, 0.4, 0, 1)`; **H** `(1, 0.4, 0, 0.5)`; **K**, the shadow color unless
@@ -84,7 +85,8 @@ the clip, nor of blur values outside the stated range.
   opaque `(0.8, 0.6, 0.2, 1)`, painted over the whole bitmap before a shadow is set.
 - Two layouts serve most questions. Rectangles are `(x, y, width, height)`.
   - **Apart**: object (12, 12, 12, 12), offset (24, 16), shadow (36, 28, 12, 12). Samples: object
-    (18, 18), shadow (42, 34), neither (6, 50).
+    (18, 18), shadow (42, 34), neither (6, 50). When (-8, 30) is another candidate offset,
+    sample (10, 48) within that candidate and (56, 6) outside both candidates.
   - **Overlap**: object (16, 16, 24, 24), offset (12, 12), shadow (28, 28, 24, 24). Samples: object
     alone (22, 22), both (34, 34), shadow alone (46, 46), neither (6, 58).
 
@@ -178,7 +180,8 @@ Each is "Unspecified: confirm with a probe". All use blur 0.
   - opaque under `setAlpha(0.5)`, and with the plain method's black.
 - **U18. Clearing and empty shapes.** `clear(_:)` over G in Apart: whether it casts. `fill(_:)` of a
   rectangle of width 0 and `fillPath()` of an empty path: whether anything appears at the place of
-  the shadow.
+  the shadow. For width 0, also sample (11, 18), (12, 18), (35, 34) and (36, 34), on both sides
+  of the object and candidate shadow lines.
 - **U19. Layers.** Two overlapping O rectangles, (8, 8, 20, 20) and (18, 18, 20, 20), with offset
   (12, 0) and K. The second is filled before the first. Without a layer the shadow of the first, x 20
   to 40, y 8 to 28, then falls on the second, sampled at (34, 23); in a layer that sample is O by D9. Further: whether the shadow is off

@@ -23,8 +23,8 @@ func probe_CoreGraphics_Shadows_u11_nil_then_plain(_ r: Recorder) {
         r.record("18,18", (0..<4).map { Double(buffer[p18_18 + $0]) / 255 }, as: .sample)
         let p42_34 = ((63 - 34) * width + 42) * 4
         r.record("42,34", (0..<4).map { Double(buffer[p42_34 + $0]) / 255 }, as: .sample)
-        let p6_50 = ((63 - 50) * width + 6) * 4
-        r.record("6,50", (0..<4).map { Double(buffer[p6_50 + $0]) / 255 }, as: .sample)
+        let p56_6 = ((63 - 6) * width + 56) * 4
+        r.record("56,6", (0..<4).map { Double(buffer[p56_6 + $0]) / 255 }, as: .sample)
         let p10_48 = ((63 - 48) * width + 10) * 4
         r.record("10,48", (0..<4).map { Double(buffer[p10_48 + $0]) / 255 }, as: .sample)
     }
