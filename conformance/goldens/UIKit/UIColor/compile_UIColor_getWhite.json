@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIColor/compile_UIColor_getWhite",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "aedc7dd9b0e6c863cc2359d9026ad4200f5978bc1fa7255daf81c6916b07d981"
+}

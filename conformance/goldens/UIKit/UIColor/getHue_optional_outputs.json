@@ -1,0 +1,98 @@
+{
+  "probe": "UIKit/UIColor/getHue_optional_outputs",
+  "records": [
+    {
+      "key": "0.success.0",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "0.success.1",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "0.value.0",
+      "kind": "value",
+      "value": 0.583333
+    },
+    {
+      "key": "0.success.2",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "0.value.1",
+      "kind": "value",
+      "value": 0.666667
+    },
+    {
+      "key": "0.success.3",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "0.value.2",
+      "kind": "value",
+      "value": 0.6
+    },
+    {
+      "key": "0.success.4",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "0.value.3",
+      "kind": "value",
+      "value": 0.7
+    },
+    {
+      "key": "1.success.0",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "1.success.1",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "1.value.0",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "1.success.2",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "1.value.1",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "1.success.3",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "1.value.2",
+      "kind": "value",
+      "value": 0.3
+    },
+    {
+      "key": "1.success.4",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "1.value.3",
+      "kind": "value",
+      "value": 0.8
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ffabdc3696d6c6a33faa60eac56a7eb4312c152d84238e5bdd8e78b5b29ab40f"
+}

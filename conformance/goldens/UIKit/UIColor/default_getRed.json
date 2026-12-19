@@ -1,0 +1,23 @@
+{
+  "probe": "UIKit/UIColor/default_getRed",
+  "records": [
+    {
+      "key": "default.success",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "default.values",
+      "kind": "value",
+      "value": [11.0, 12.0, 13.0, 14.0]
+    },
+    {
+      "key": "default.bits",
+      "kind": "value",
+      "value": ["4026000000000000", "4028000000000000", "402a000000000000", "402c000000000000"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "83050d174f4b1c25fa5cb6d4500cd03527703dd2487be0701a2572638223d9b3"
+}

@@ -1,0 +1,58 @@
+{
+  "probe": "UIKit/UIColor/sail_beyond_harbor",
+  "records": [
+    {
+      "key": "0.space",
+      "kind": "value",
+      "value": "kCGColorSpaceExtendedSRGB"
+    },
+    {
+      "key": "0.count",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "0.components",
+      "kind": "value",
+      "value": [0.0, 0.0, 0.0, 1.0]
+    },
+    {
+      "key": "0.bits",
+      "kind": "value",
+      "value": ["0", "0", "0", "3ff0000000000000"]
+    },
+    {
+      "key": "0.alpha",
+      "kind": "value",
+      "value": 1.0
+    },
+    {
+      "key": "1.space",
+      "kind": "value",
+      "value": "kCGColorSpaceExtendedSRGB"
+    },
+    {
+      "key": "1.count",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "1.components",
+      "kind": "value",
+      "value": [0.27, 0.9, 0.522, 1.0]
+    },
+    {
+      "key": "1.bits",
+      "kind": "value",
+      "value": ["3fd147ae147ae149", "3feccccccccccccd", "3fe0b4395810624b", "3ff0000000000000"]
+    },
+    {
+      "key": "1.alpha",
+      "kind": "value",
+      "value": 1.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a9fbdde51d45011ef0caad91e454b3a3726ee3c164ef48f18b9a5c7ff718ee64"
+}

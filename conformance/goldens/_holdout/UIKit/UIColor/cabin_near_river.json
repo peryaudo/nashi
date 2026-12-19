@@ -1,0 +1,38 @@
+{
+  "probe": "UIKit/UIColor/cabin_near_river",
+  "records": [
+    {
+      "key": "0.success",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "0.values",
+      "kind": "value",
+      "value": [0.888889, 0.666667, 0.9, 0.4]
+    },
+    {
+      "key": "0.bits",
+      "kind": "value",
+      "value": ["3fec71c71c71c71c", "3fe5555555555556", "3feccccccccccccd", "3fd999999999999a"]
+    },
+    {
+      "key": "1.success",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "1.values",
+      "kind": "value",
+      "value": [0.413793, 0.828571, 0.7, 0.6]
+    },
+    {
+      "key": "1.bits",
+      "kind": "value",
+      "value": ["3fda7b9611a7b961", "3fea83a83a83a83a", "3fe6666666666666", "3fe3333333333333"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f288b78e3934ddad512e38626767f2fbbca7da1fed6bcd9ac1f93d4c89dd74da"
+}

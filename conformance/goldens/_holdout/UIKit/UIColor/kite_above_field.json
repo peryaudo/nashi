@@ -1,0 +1,33 @@
+{
+  "probe": "UIKit/UIColor/kite_above_field",
+  "records": [
+    {
+      "key": "value.space",
+      "kind": "value",
+      "value": "kCGColorSpaceExtendedSRGB"
+    },
+    {
+      "key": "value.count",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "value.components",
+      "kind": "value",
+      "value": [0.383646, 0.43, 0.0989, 0.82]
+    },
+    {
+      "key": "value.bits",
+      "kind": "value",
+      "value": ["3fd88da7f3cf7014", "3fdb851eb851eb85", "3fb95182a9930be0", "3fea3d70a3d70a3d"]
+    },
+    {
+      "key": "value.alpha",
+      "kind": "value",
+      "value": 0.82
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "edfc1a24f911a22c2a8f0d6995b0d345f7fa5e0b76610eff50f89b862199f985"
+}

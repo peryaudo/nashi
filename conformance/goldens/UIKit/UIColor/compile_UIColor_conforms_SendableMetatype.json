@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIColor/compile_UIColor_conforms_SendableMetatype",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3f976703d2cbd1442bc3002d897ae9e4b0c29a0eccee2a6eebb0c33ef3d2d498"
+}

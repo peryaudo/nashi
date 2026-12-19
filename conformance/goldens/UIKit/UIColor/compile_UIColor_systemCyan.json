@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIColor/compile_UIColor_systemCyan",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7678105db1ea55f70eb854a155bc6e04a54230d5e308ddae71d4c68dbc2bc8d6"
+}

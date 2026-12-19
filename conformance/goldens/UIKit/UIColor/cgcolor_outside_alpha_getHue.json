@@ -1,0 +1,38 @@
+{
+  "probe": "UIKit/UIColor/cgcolor_outside_alpha_getHue",
+  "records": [
+    {
+      "key": "0.success",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "0.values",
+      "kind": "value",
+      "value": [0.583333, 0.666667, 0.6, -0.5]
+    },
+    {
+      "key": "0.bits",
+      "kind": "value",
+      "value": ["3fe2aaaaaaaaaaab", "3fe5555555555555", "3fe3333333333333", "bfe0000000000000"]
+    },
+    {
+      "key": "1.success",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "1.values",
+      "kind": "value",
+      "value": [0.583333, 0.666667, 0.6, 1.5]
+    },
+    {
+      "key": "1.bits",
+      "kind": "value",
+      "value": ["3fe2aaaaaaaaaaab", "3fe5555555555555", "3fe3333333333333", "3ff8000000000000"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c563b6323068fd67db3e587940faab8232c9737a42b4a98b4fa9b7d71a43871d"
+}

@@ -1,0 +1,128 @@
+{
+  "probe": "UIKit/UIColor/cgcolor_getRed",
+  "records": [
+    {
+      "key": "0.success",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "0.values",
+      "kind": "value",
+      "value": [0.2, 0.4, 0.6, 0.7]
+    },
+    {
+      "key": "0.bits",
+      "kind": "value",
+      "value": ["3fc99999c0000000", "3fd99999c0000000", "3fe3333340000000", "3fe6666666666666"]
+    },
+    {
+      "key": "1.success",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "1.values",
+      "kind": "value",
+      "value": [0.2, 0.4, 0.6, 0.7]
+    },
+    {
+      "key": "1.bits",
+      "kind": "value",
+      "value": ["3fc999999999999a", "3fd999999999999a", "3fe3333333333333", "3fe6666666666666"]
+    },
+    {
+      "key": "2.success",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "2.values",
+      "kind": "value",
+      "value": [0.2, 0.4, 0.6, 0.7]
+    },
+    {
+      "key": "2.bits",
+      "kind": "value",
+      "value": ["3fc999999999999a", "3fd999999999999a", "3fe3333333333333", "3fe6666666666666"]
+    },
+    {
+      "key": "3.success",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "3.values",
+      "kind": "value",
+      "value": [0.252791, 0.480295, 0.664904, 0.7]
+    },
+    {
+      "key": "3.bits",
+      "kind": "value",
+      "value": ["3fd02db9e0000000", "3fdebd26c0000000", "3fe546e500000000", "3fe6666666666666"]
+    },
+    {
+      "key": "4.success",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "4.values",
+      "kind": "value",
+      "value": [0.18, 0.18, 0.18, 0.7]
+    },
+    {
+      "key": "4.bits",
+      "kind": "value",
+      "value": ["3fc70a3d80000000", "3fc70a3d80000000", "3fc70a3d80000000", "3fe6666666666666"]
+    },
+    {
+      "key": "5.success",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "5.values",
+      "kind": "value",
+      "value": [0.18, 0.18, 0.18, 0.7]
+    },
+    {
+      "key": "5.bits",
+      "kind": "value",
+      "value": ["3fc70a3d70a3d70a", "3fc70a3d70a3d70a", "3fc70a3d70a3d70a", "3fe6666666666666"]
+    },
+    {
+      "key": "6.success",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "6.values",
+      "kind": "value",
+      "value": [0.18, 0.18, 0.18, 0.7]
+    },
+    {
+      "key": "6.bits",
+      "kind": "value",
+      "value": ["3fc70a3d80000000", "3fc70a3d80000000", "3fc70a3d80000000", "3fe6666666666666"]
+    },
+    {
+      "key": "7.success",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "7.values",
+      "kind": "value",
+      "value": [0.236546, 0.236546, 0.236546, 0.7]
+    },
+    {
+      "key": "7.bits",
+      "kind": "value",
+      "value": ["3fce472280000000", "3fce472280000000", "3fce472280000000", "3fe6666666666666"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "26337a6d5830e6e14fadd02fa1c59127fa94e6e1c4522c946c8ac5ac40c6c963"
+}

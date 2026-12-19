@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIColor/compile_type_UIColor",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "855a7c363408aed551ef0c8a2739db86a5ca5fb7db7a4ccbd4a5ec6d18eb1a4b"
+}

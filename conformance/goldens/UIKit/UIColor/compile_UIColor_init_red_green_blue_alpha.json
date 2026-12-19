@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIColor/compile_UIColor_init_red_green_blue_alpha",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2e236721d6a023a9a99217199abe2cf0858be435d5c94fdb26ea83e62a3c3b8b"
+}

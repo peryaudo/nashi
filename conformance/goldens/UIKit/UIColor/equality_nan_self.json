@@ -1,0 +1,18 @@
+{
+  "probe": "UIKit/UIColor/equality_nan_self",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "isEqual",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ddbfbe246aae8f8bfb8c70f06fe68704daeda447639be9810ee27325e44dda13"
+}

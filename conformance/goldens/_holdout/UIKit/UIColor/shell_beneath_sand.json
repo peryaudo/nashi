@@ -1,0 +1,23 @@
+{
+  "probe": "UIKit/UIColor/shell_beneath_sand",
+  "records": [
+    {
+      "key": "value.success",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "value.values",
+      "kind": "value",
+      "value": [0.47, 0.81]
+    },
+    {
+      "key": "value.bits",
+      "kind": "value",
+      "value": ["3fde147ae147ae14", "3fe9eb851eb851ec"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6afbe2602f7d5d421e691ba9a2ae8e6907adfab0ab12c057f7c6a66a7dcbb707"
+}

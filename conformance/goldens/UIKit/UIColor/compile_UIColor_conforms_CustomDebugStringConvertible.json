@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIColor/compile_UIColor_conforms_CustomDebugStringConvertible",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bc14f0603b3b1083063fdfbf2ee976c2fb0717e69b7ec5e9131377c54090b046"
+}

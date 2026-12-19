@@ -1,0 +1,38 @@
+{
+  "probe": "UIKit/UIColor/cgcolor_outside_alpha_getWhite",
+  "records": [
+    {
+      "key": "0.success",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "0.values",
+      "kind": "value",
+      "value": [0.383994, -0.5]
+    },
+    {
+      "key": "0.bits",
+      "kind": "value",
+      "value": ["3fd8935a40000000", "bfe0000000000000"]
+    },
+    {
+      "key": "1.success",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "1.values",
+      "kind": "value",
+      "value": [0.383994, 1.5]
+    },
+    {
+      "key": "1.bits",
+      "kind": "value",
+      "value": ["3fd8935a40000000", "3ff8000000000000"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "97d95737a69f97f6a0f1c114c61e2674f439ee7ca655219acfc9fb9eba75857c"
+}

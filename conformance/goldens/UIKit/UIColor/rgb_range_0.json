@@ -1,0 +1,83 @@
+{
+  "probe": "UIKit/UIColor/rgb_range_0",
+  "records": [
+    {
+      "key": "0.space",
+      "kind": "value",
+      "value": "kCGColorSpaceExtendedSRGB"
+    },
+    {
+      "key": "0.count",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "0.components",
+      "kind": "value",
+      "value": [0.2, 0.4, 0.6, 0.8]
+    },
+    {
+      "key": "0.bits",
+      "kind": "value",
+      "value": ["3fc999999999999a", "3fd999999999999a", "3fe3333333333333", "3fe999999999999a"]
+    },
+    {
+      "key": "0.alpha",
+      "kind": "value",
+      "value": 0.8
+    },
+    {
+      "key": "1.space",
+      "kind": "value",
+      "value": "kCGColorSpaceExtendedSRGB"
+    },
+    {
+      "key": "1.count",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "1.components",
+      "kind": "value",
+      "value": [-0.5, 0.4, 0.6, 0.8]
+    },
+    {
+      "key": "1.bits",
+      "kind": "value",
+      "value": ["bfe0000000000000", "3fd999999999999a", "3fe3333333333333", "3fe999999999999a"]
+    },
+    {
+      "key": "1.alpha",
+      "kind": "value",
+      "value": 0.8
+    },
+    {
+      "key": "2.space",
+      "kind": "value",
+      "value": "kCGColorSpaceExtendedSRGB"
+    },
+    {
+      "key": "2.count",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "2.components",
+      "kind": "value",
+      "value": [1.5, 0.4, 0.6, 0.8]
+    },
+    {
+      "key": "2.bits",
+      "kind": "value",
+      "value": ["3ff8000000000000", "3fd999999999999a", "3fe3333333333333", "3fe999999999999a"]
+    },
+    {
+      "key": "2.alpha",
+      "kind": "value",
+      "value": 0.8
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f74965f34025956cd2ce5ddf3f1b440d6e5c5a93675e518a0c0a52442f161acc"
+}

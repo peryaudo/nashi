@@ -1,0 +1,33 @@
+{
+  "probe": "UIKit/UIColor/rgb_creation_precision",
+  "records": [
+    {
+      "key": "value.space",
+      "kind": "value",
+      "value": "kCGColorSpaceExtendedSRGB"
+    },
+    {
+      "key": "value.count",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "value.components",
+      "kind": "value",
+      "value": [0.1, 0.333333, 0.7, 0.333333]
+    },
+    {
+      "key": "value.bits",
+      "kind": "value",
+      "value": ["3fb999999999999a", "3fd5555555555555", "3fe6666666666666", "3fd5555555555555"]
+    },
+    {
+      "key": "value.alpha",
+      "kind": "value",
+      "value": 0.333333
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f8b4f41cf1597281504d8b565e9119472f5d9cdfa71cf18c584c9825ee477ce2"
+}

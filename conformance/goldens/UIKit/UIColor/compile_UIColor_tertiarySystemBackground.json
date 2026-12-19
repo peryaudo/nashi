@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIColor/compile_UIColor_tertiarySystemBackground",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "59df88f15f2a72174622a81c0adcaadfe758ebcc2b2c1c47f663f93da4accf3a"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIColor/sendable_capture",
+  "records": [
+    {
+      "key": "identical",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3a7913c92e865f7a5102896aa0fe68e05477199ad1b295d8fd8dac8364f42dd1"
+}

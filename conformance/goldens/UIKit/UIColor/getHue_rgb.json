@@ -1,0 +1,158 @@
+{
+  "probe": "UIKit/UIColor/getHue_rgb",
+  "records": [
+    {
+      "key": "0.success",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "0.values",
+      "kind": "value",
+      "value": [0.0, 1.0, 1.0, 0.7]
+    },
+    {
+      "key": "0.bits",
+      "kind": "value",
+      "value": ["0", "3ff0000000000000", "3ff0000000000000", "3fe6666666666666"]
+    },
+    {
+      "key": "1.success",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "1.values",
+      "kind": "value",
+      "value": [0.333333, 1.0, 1.0, 0.7]
+    },
+    {
+      "key": "1.bits",
+      "kind": "value",
+      "value": ["3fd5555555555555", "3ff0000000000000", "3ff0000000000000", "3fe6666666666666"]
+    },
+    {
+      "key": "2.success",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "2.values",
+      "kind": "value",
+      "value": [0.666667, 1.0, 1.0, 0.7]
+    },
+    {
+      "key": "2.bits",
+      "kind": "value",
+      "value": ["3fe5555555555555", "3ff0000000000000", "3ff0000000000000", "3fe6666666666666"]
+    },
+    {
+      "key": "3.success",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "3.values",
+      "kind": "value",
+      "value": [0.5, 1.0, 1.0, 0.7]
+    },
+    {
+      "key": "3.bits",
+      "kind": "value",
+      "value": ["3fe0000000000000", "3ff0000000000000", "3ff0000000000000", "3fe6666666666666"]
+    },
+    {
+      "key": "4.success",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "4.values",
+      "kind": "value",
+      "value": [0.833333, 1.0, 1.0, 0.7]
+    },
+    {
+      "key": "4.bits",
+      "kind": "value",
+      "value": ["3feaaaaaaaaaaaab", "3ff0000000000000", "3ff0000000000000", "3fe6666666666666"]
+    },
+    {
+      "key": "5.success",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "5.values",
+      "kind": "value",
+      "value": [0.166667, 1.0, 1.0, 0.7]
+    },
+    {
+      "key": "5.bits",
+      "kind": "value",
+      "value": ["3fc5555555555555", "3ff0000000000000", "3ff0000000000000", "3fe6666666666666"]
+    },
+    {
+      "key": "6.success",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "6.values",
+      "kind": "value",
+      "value": [0.0, 0.0, 0.5, 0.7]
+    },
+    {
+      "key": "6.bits",
+      "kind": "value",
+      "value": ["0", "0", "3fe0000000000000", "3fe6666666666666"]
+    },
+    {
+      "key": "7.success",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "7.values",
+      "kind": "value",
+      "value": [0.583333, 0.666667, 0.6, 0.7]
+    },
+    {
+      "key": "7.bits",
+      "kind": "value",
+      "value": ["3fe2aaaaaaaaaaab", "3fe5555555555555", "3fe3333333333333", "3fe6666666666666"]
+    },
+    {
+      "key": "8.success",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "8.values",
+      "kind": "value",
+      "value": [0.083333, 0.666667, 0.6, 0.7]
+    },
+    {
+      "key": "8.bits",
+      "kind": "value",
+      "value": ["3fb5555555555555", "3fe5555555555555", "3fe3333333333333", "3fe6666666666666"]
+    },
+    {
+      "key": "9.success",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "9.values",
+      "kind": "value",
+      "value": [0.916667, 0.75, 0.8, 0.7]
+    },
+    {
+      "key": "9.bits",
+      "kind": "value",
+      "value": ["3fed555555555555", "3fe8000000000001", "3fe999999999999a", "3fe6666666666666"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a7746395934ecd55429576e6abf1b374e32878c0588cd5344fce26084695e066"
+}

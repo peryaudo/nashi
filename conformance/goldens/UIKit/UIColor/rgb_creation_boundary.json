@@ -1,0 +1,33 @@
+{
+  "probe": "UIKit/UIColor/rgb_creation_boundary",
+  "records": [
+    {
+      "key": "value.space",
+      "kind": "value",
+      "value": "kCGColorSpaceExtendedSRGB"
+    },
+    {
+      "key": "value.count",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "value.components",
+      "kind": "value",
+      "value": [0.0, 1.0, 0.0, 0.0]
+    },
+    {
+      "key": "value.bits",
+      "kind": "value",
+      "value": ["0", "3ff0000000000000", "0", "0"]
+    },
+    {
+      "key": "value.alpha",
+      "kind": "value",
+      "value": 0.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "28852b5dfa01151f3f90d3468f3e7654b30f1db917491fbe75417af9a66537b3"
+}

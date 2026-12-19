@@ -1,0 +1,53 @@
+{
+  "probe": "UIKit/UIColor/getHue_extended",
+  "records": [
+    {
+      "key": "0.success",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "0.values",
+      "kind": "value",
+      "value": [0.038462, 0.866667, 1.5, 0.7]
+    },
+    {
+      "key": "0.bits",
+      "kind": "value",
+      "value": ["3fa3b13b13b13b15", "3febbbbbbbbbbbbc", "3ff8000000000000", "3fe6666666666666"]
+    },
+    {
+      "key": "1.success",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "1.values",
+      "kind": "value",
+      "value": [0.537037, 2.25, 0.4, 0.7]
+    },
+    {
+      "key": "1.bits",
+      "kind": "value",
+      "value": ["3fe12f684bda12f7", "4002000000000000", "3fd999999999999a", "3fe6666666666666"]
+    },
+    {
+      "key": "2.success",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "2.values",
+      "kind": "value",
+      "value": [0.0, 0.0, -0.2, 0.7]
+    },
+    {
+      "key": "2.bits",
+      "kind": "value",
+      "value": ["0", "0", "bfc999999999999a", "3fe6666666666666"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bf7804012f40b3f96e0b156c0edcf46a17875abd777fd7d36c0d5740132f15b1"
+}

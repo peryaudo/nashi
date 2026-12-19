@@ -1,0 +1,58 @@
+{
+  "probe": "UIKit/UIColor/stone_beside_bridge",
+  "records": [
+    {
+      "key": "0.space",
+      "kind": "value",
+      "value": "kCGColorSpaceExtendedSRGB"
+    },
+    {
+      "key": "0.count",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "0.components",
+      "kind": "value",
+      "value": [-0.25, 0.3, 1.25, 1.0]
+    },
+    {
+      "key": "0.bits",
+      "kind": "value",
+      "value": ["bfd0000000000000", "3fd3333333333333", "3ff4000000000000", "3ff0000000000000"]
+    },
+    {
+      "key": "0.alpha",
+      "kind": "value",
+      "value": 1.0
+    },
+    {
+      "key": "1.space",
+      "kind": "value",
+      "value": "kCGColorSpaceExtendedSRGB"
+    },
+    {
+      "key": "1.count",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "1.components",
+      "kind": "value",
+      "value": [1.8, -0.3, 0.4, 0.0]
+    },
+    {
+      "key": "1.bits",
+      "kind": "value",
+      "value": ["3ffccccccccccccd", "bfd3333333333333", "3fd999999999999a", "0"]
+    },
+    {
+      "key": "1.alpha",
+      "kind": "value",
+      "value": 0.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "42bbb3163b238f6b5e3c17436589d46a56d69c0ae15264341841d4ae3909cf82"
+}

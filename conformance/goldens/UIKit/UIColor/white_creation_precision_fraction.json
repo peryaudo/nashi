@@ -1,0 +1,33 @@
+{
+  "probe": "UIKit/UIColor/white_creation_precision_fraction",
+  "records": [
+    {
+      "key": "value.space",
+      "kind": "value",
+      "value": "kCGColorSpaceExtendedGray"
+    },
+    {
+      "key": "value.count",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "value.components",
+      "kind": "value",
+      "value": [0.333333, 0.7]
+    },
+    {
+      "key": "value.bits",
+      "kind": "value",
+      "value": ["3fd5555555555555", "3fe6666666666666"]
+    },
+    {
+      "key": "value.alpha",
+      "kind": "value",
+      "value": 0.7
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d099aa6429349f0b49c1a8a0606dc185e772db4145c911808e0078f93cb96885"
+}

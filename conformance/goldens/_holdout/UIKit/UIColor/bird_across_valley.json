@@ -1,0 +1,23 @@
+{
+  "probe": "UIKit/UIColor/bird_across_valley",
+  "records": [
+    {
+      "key": "value.success",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "value.values",
+      "kind": "value",
+      "value": [0.19, 0.77, 0.43, 0.82]
+    },
+    {
+      "key": "value.bits",
+      "kind": "value",
+      "value": ["3fc851eb851eb853", "3fe8a3d70a3d70a4", "3fdb851eb851eb85", "3fea3d70a3d70a3d"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "517e56dd4bf33c8aef910168ed08cb4412d9cc64f4e4ef186b65d2ee796a4674"
+}

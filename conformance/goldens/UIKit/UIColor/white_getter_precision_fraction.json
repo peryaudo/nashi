@@ -1,0 +1,23 @@
+{
+  "probe": "UIKit/UIColor/white_getter_precision_fraction",
+  "records": [
+    {
+      "key": "value.success",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "value.values",
+      "kind": "value",
+      "value": [0.333333, 0.7]
+    },
+    {
+      "key": "value.bits",
+      "kind": "value",
+      "value": ["3fd5555555555555", "3fe6666666666666"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d9b039f38f70febc0545a6ef69791cf57a1e51652fe1763e352a42b05a856c2d"
+}

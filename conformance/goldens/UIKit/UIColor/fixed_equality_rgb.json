@@ -1,0 +1,398 @@
+{
+  "probe": "UIKit/UIColor/fixed_equality_rgb",
+  "records": [
+    {
+      "key": "0.equal",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "0.isEqual",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "0.reverse",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "0.setCount",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "1.equal",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "1.isEqual",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "1.reverse",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "1.setCount",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "2.equal",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "2.isEqual",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "2.reverse",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "2.setCount",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "3.equal",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "3.isEqual",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "3.reverse",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "3.setCount",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "4.equal",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "4.isEqual",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "4.reverse",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "4.setCount",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "5.equal",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "5.isEqual",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "5.reverse",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "5.setCount",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "6.equal",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "6.isEqual",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "6.reverse",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "6.hashEqual",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "6.hashValueEqual",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "6.setCount",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "7.equal",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "7.isEqual",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "7.reverse",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "7.hashEqual",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "7.hashValueEqual",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "7.setCount",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "8.equal",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "8.isEqual",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "8.reverse",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "8.hashEqual",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "8.hashValueEqual",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "8.setCount",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "9.equal",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "9.isEqual",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "9.reverse",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "9.hashEqual",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "9.hashValueEqual",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "9.setCount",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "10.equal",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "10.isEqual",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "10.reverse",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "10.hashEqual",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "10.hashValueEqual",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "10.setCount",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "11.equal",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "11.isEqual",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "11.reverse",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "11.hashEqual",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "11.hashValueEqual",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "11.setCount",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "12.equal",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "12.isEqual",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "12.reverse",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "12.hashEqual",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "12.hashValueEqual",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "12.setCount",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "13.equal",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "13.isEqual",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "13.reverse",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "13.hashEqual",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "13.hashValueEqual",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "13.setCount",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "14.equal",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "14.isEqual",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "14.reverse",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "14.hashEqual",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "14.hashValueEqual",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "14.setCount",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8974d2716bb9ea2b24a2c71d58b61b3d8d47ec6e3f0769dd92c9b80181d5b72c"
+}

@@ -1,0 +1,23 @@
+{
+  "probe": "UIKit/UIColor/orchard_after_rain",
+  "records": [
+    {
+      "key": "value.success",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "value.values",
+      "kind": "value",
+      "value": [0.17, 0.32, 0.89, 0.42]
+    },
+    {
+      "key": "value.bits",
+      "kind": "value",
+      "value": ["3fc5c28f5c28f5c3", "3fd47ae147ae147b", "3fec7ae147ae147b", "3fdae147ae147ae1"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f5e2e9e6973cc5d79194de1becd0527c22d18375f0646da554566c45b6b5124f"
+}

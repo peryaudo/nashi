@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIColor/compile_UIColor_systemGray3",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d20ccd23b7dc544aa813863acddd3d0c66a5e4c3f0b597750d016ed9c83b7ee0"
+}

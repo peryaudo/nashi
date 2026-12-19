@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIColor/compile_UIColor_quaternaryLabel",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1012542a7fd81fbbb6b09cd0764ee14a5d7fbbee7af10dd88db9661ff181aa1a"
+}

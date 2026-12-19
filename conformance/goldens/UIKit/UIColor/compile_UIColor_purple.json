@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIColor/compile_UIColor_purple",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e7c9e5a1c094662d8bf5a3e288e2db4560f85dae6b7cfe0aa9c51e6c5d7ba083"
+}

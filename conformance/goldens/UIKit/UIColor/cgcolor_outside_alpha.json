@@ -1,0 +1,58 @@
+{
+  "probe": "UIKit/UIColor/cgcolor_outside_alpha",
+  "records": [
+    {
+      "key": "0.space",
+      "kind": "value",
+      "value": "kCGColorSpaceSRGB"
+    },
+    {
+      "key": "0.count",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "0.components",
+      "kind": "value",
+      "value": [0.2, 0.4, 0.6, -0.5]
+    },
+    {
+      "key": "0.bits",
+      "kind": "value",
+      "value": ["3fc999999999999a", "3fd999999999999a", "3fe3333333333333", "bfe0000000000000"]
+    },
+    {
+      "key": "0.alpha",
+      "kind": "value",
+      "value": -0.5
+    },
+    {
+      "key": "1.space",
+      "kind": "value",
+      "value": "kCGColorSpaceSRGB"
+    },
+    {
+      "key": "1.count",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "1.components",
+      "kind": "value",
+      "value": [0.2, 0.4, 0.6, 1.5]
+    },
+    {
+      "key": "1.bits",
+      "kind": "value",
+      "value": ["3fc999999999999a", "3fd999999999999a", "3fe3333333333333", "3ff8000000000000"]
+    },
+    {
+      "key": "1.alpha",
+      "kind": "value",
+      "value": 1.5
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "18cc4c56c15f687f5d853f51cc4861880f12041f7954611e3b11ae81bb85f653"
+}

@@ -1,0 +1,23 @@
+{
+  "probe": "UIKit/UIColor/isEqual_other_types",
+  "records": [
+    {
+      "key": "nil",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "string",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "cgColor",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "68eeb422f1b8c696ca084ea921ec1943fd392343fd519f0f499e28473e500fbc"
+}

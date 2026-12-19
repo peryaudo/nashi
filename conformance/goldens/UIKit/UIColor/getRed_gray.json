@@ -1,0 +1,98 @@
+{
+  "probe": "UIKit/UIColor/getRed_gray",
+  "records": [
+    {
+      "key": "0.success",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "0.values",
+      "kind": "value",
+      "value": [0.0, 0.0, 0.0, 0.7]
+    },
+    {
+      "key": "0.bits",
+      "kind": "value",
+      "value": ["0", "0", "0", "3fe6666666666666"]
+    },
+    {
+      "key": "1.success",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "1.values",
+      "kind": "value",
+      "value": [0.18, 0.18, 0.18, 0.7]
+    },
+    {
+      "key": "1.bits",
+      "kind": "value",
+      "value": ["3fc70a3d70a3d70a", "3fc70a3d70a3d70a", "3fc70a3d70a3d70a", "3fe6666666666666"]
+    },
+    {
+      "key": "2.success",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "2.values",
+      "kind": "value",
+      "value": [0.5, 0.5, 0.5, 0.7]
+    },
+    {
+      "key": "2.bits",
+      "kind": "value",
+      "value": ["3fe0000000000000", "3fe0000000000000", "3fe0000000000000", "3fe6666666666666"]
+    },
+    {
+      "key": "3.success",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "3.values",
+      "kind": "value",
+      "value": [1.0, 1.0, 1.0, 0.7]
+    },
+    {
+      "key": "3.bits",
+      "kind": "value",
+      "value": ["3ff0000000000000", "3ff0000000000000", "3ff0000000000000", "3fe6666666666666"]
+    },
+    {
+      "key": "4.success",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "4.values",
+      "kind": "value",
+      "value": [-0.5, -0.5, -0.5, 0.7]
+    },
+    {
+      "key": "4.bits",
+      "kind": "value",
+      "value": ["bfe0000000000000", "bfe0000000000000", "bfe0000000000000", "3fe6666666666666"]
+    },
+    {
+      "key": "5.success",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "5.values",
+      "kind": "value",
+      "value": [1.5, 1.5, 1.5, 0.7]
+    },
+    {
+      "key": "5.bits",
+      "kind": "value",
+      "value": ["3ff8000000000000", "3ff8000000000000", "3ff8000000000000", "3fe6666666666666"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1867d2798d63793855a53793c2754dffcee7326a8ca0d1ac7db83437e9953dbb"
+}

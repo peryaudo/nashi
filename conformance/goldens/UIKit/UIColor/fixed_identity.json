@@ -1,0 +1,93 @@
+{
+  "probe": "UIKit/UIColor/fixed_identity",
+  "records": [
+    {
+      "key": "black",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "darkGray",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "gray",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "lightGray",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "white",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "clear",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "red",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "green",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "blue",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "cyan",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "magenta",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "yellow",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "brown",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "orange",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "purple",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "darkText",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "lightText",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7193a79ca395af7fd165185139dfb6f8d64538e0f26a19c769537e9a81a26a0c"
+}

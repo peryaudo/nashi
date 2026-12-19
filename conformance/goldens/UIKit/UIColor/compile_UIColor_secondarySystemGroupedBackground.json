@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIColor/compile_UIColor_secondarySystemGroupedBackground",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b9a9f888838e370f05c9648c38bfa54c473192ef1851843efb0292e7d18fed99"
+}

@@ -1,0 +1,58 @@
+{
+  "probe": "UIKit/UIColor/getWhite_optional_outputs",
+  "records": [
+    {
+      "key": "0.success.0",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "0.success.1",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "0.value.0",
+      "kind": "value",
+      "value": 0.383994
+    },
+    {
+      "key": "0.success.2",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "0.value.1",
+      "kind": "value",
+      "value": 0.7
+    },
+    {
+      "key": "1.success.0",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "1.success.1",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "1.value.0",
+      "kind": "value",
+      "value": 0.3
+    },
+    {
+      "key": "1.success.2",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "1.value.1",
+      "kind": "value",
+      "value": 0.8
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e823de78daab649eb118f9e47754e38bc9fe01a0ad803ec6f2953ed988067d9c"
+}

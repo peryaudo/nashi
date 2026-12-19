@@ -1,0 +1,48 @@
+{
+  "probe": "UIKit/UIColor/equality_nan",
+  "records": [
+    {
+      "key": "0.equal",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "0.isEqual",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "0.reverse",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "0.setCount",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "1.equal",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "1.isEqual",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "1.reverse",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "1.setCount",
+      "kind": "value",
+      "value": 2
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f9a4cfbd925073e95df7f04bdb46298a79387ed804c69fcbd0070582997bb1b6"
+}

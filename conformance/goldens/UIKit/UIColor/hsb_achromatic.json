@@ -1,0 +1,58 @@
+{
+  "probe": "UIKit/UIColor/hsb_achromatic",
+  "records": [
+    {
+      "key": "0.space",
+      "kind": "value",
+      "value": "kCGColorSpaceExtendedSRGB"
+    },
+    {
+      "key": "0.count",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "0.components",
+      "kind": "value",
+      "value": [0.8, 0.8, 0.8, 1.0]
+    },
+    {
+      "key": "0.bits",
+      "kind": "value",
+      "value": ["3fe999999999999a", "3fe999999999999a", "3fe999999999999a", "3ff0000000000000"]
+    },
+    {
+      "key": "0.alpha",
+      "kind": "value",
+      "value": 1.0
+    },
+    {
+      "key": "1.space",
+      "kind": "value",
+      "value": "kCGColorSpaceExtendedSRGB"
+    },
+    {
+      "key": "1.count",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "1.components",
+      "kind": "value",
+      "value": [0.0, 0.0, 0.0, 1.0]
+    },
+    {
+      "key": "1.bits",
+      "kind": "value",
+      "value": ["0", "0", "0", "3ff0000000000000"]
+    },
+    {
+      "key": "1.alpha",
+      "kind": "value",
+      "value": 1.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "37f2054f9d17ed5383e07b412f63752291132b30d4e3747f14f6fcf6cec8ed39"
+}

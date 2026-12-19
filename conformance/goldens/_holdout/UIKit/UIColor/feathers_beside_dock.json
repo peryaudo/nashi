@@ -1,0 +1,68 @@
+{
+  "probe": "UIKit/UIColor/feathers_beside_dock",
+  "records": [
+    {
+      "key": "0.copyIdentical",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "0.copyEqual",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "0.zonedIdentical",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "0.zonedEqual",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "1.copyIdentical",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "1.copyEqual",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "1.zonedIdentical",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "1.zonedEqual",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "2.copyIdentical",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "2.copyEqual",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "2.zonedIdentical",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "2.zonedEqual",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ad0b15c770b6e96f2e983f500e613902ffa52af4314c1f892950eb75831275a9"
+}

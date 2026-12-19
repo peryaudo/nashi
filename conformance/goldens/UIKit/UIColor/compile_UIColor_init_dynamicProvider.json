@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIColor/compile_UIColor_init_dynamicProvider",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "de37f1e2ebadf71776a7f2af3ad96be5651d3e287646b63d8a9c47c9c44cdca8"
+}

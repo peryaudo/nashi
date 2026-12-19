@@ -1,0 +1,58 @@
+{
+  "probe": "UIKit/UIColor/acorn_under_branch",
+  "records": [
+    {
+      "key": "0.space",
+      "kind": "value",
+      "value": "kCGColorSpaceExtendedGray"
+    },
+    {
+      "key": "0.count",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "0.components",
+      "kind": "value",
+      "value": [-0.4, 1.0]
+    },
+    {
+      "key": "0.bits",
+      "kind": "value",
+      "value": ["bfd999999999999a", "3ff0000000000000"]
+    },
+    {
+      "key": "0.alpha",
+      "kind": "value",
+      "value": 1.0
+    },
+    {
+      "key": "1.space",
+      "kind": "value",
+      "value": "kCGColorSpaceExtendedGray"
+    },
+    {
+      "key": "1.count",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "1.components",
+      "kind": "value",
+      "value": [1.7, 0.0]
+    },
+    {
+      "key": "1.bits",
+      "kind": "value",
+      "value": ["3ffb333333333333", "0"]
+    },
+    {
+      "key": "1.alpha",
+      "kind": "value",
+      "value": 0.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "be2781a8e67e0dca635db4f52ca48811959b5fa3809b62223a58002cbab2f2ab"
+}

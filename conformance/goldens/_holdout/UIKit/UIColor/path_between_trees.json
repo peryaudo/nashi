@@ -1,0 +1,38 @@
+{
+  "probe": "UIKit/UIColor/path_between_trees",
+  "records": [
+    {
+      "key": "0.success",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "0.values",
+      "kind": "value",
+      "value": [0.27, 0.27, 0.27, 0.36]
+    },
+    {
+      "key": "0.bits",
+      "kind": "value",
+      "value": ["3fd147ae147ae148", "3fd147ae147ae148", "3fd147ae147ae148", "3fd70a3d70a3d70a"]
+    },
+    {
+      "key": "1.success",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "1.values",
+      "kind": "value",
+      "value": [1.2, 1.2, 1.2, 0.9]
+    },
+    {
+      "key": "1.bits",
+      "kind": "value",
+      "value": ["3ff3333333333333", "3ff3333333333333", "3ff3333333333333", "3feccccccccccccd"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "de64d31dd3687a4f52da128cfe63a1d9b88da29db79484737d7e08674b3858a1"
+}

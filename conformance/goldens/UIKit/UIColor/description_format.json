@@ -1,0 +1,68 @@
+{
+  "probe": "UIKit/UIColor/description_format",
+  "records": [
+    {
+      "key": "0.description.containsAddress",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "0.description",
+      "kind": "value",
+      "value": "UIExtendedSRGBColorSpace 0.1 0.333333 1.5 0.7"
+    },
+    {
+      "key": "0.debug.containsAddress",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "0.debug",
+      "kind": "value",
+      "value": "UIExtendedSRGBColorSpace 0.1 0.333333 1.5 0.7"
+    },
+    {
+      "key": "1.description.containsAddress",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "1.description",
+      "kind": "value",
+      "value": "UIExtendedGrayColorSpace 0.3 0.8"
+    },
+    {
+      "key": "1.debug.containsAddress",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "1.debug",
+      "kind": "value",
+      "value": "UIExtendedGrayColorSpace 0.3 0.8"
+    },
+    {
+      "key": "2.description.containsAddress",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "2.description",
+      "kind": "value",
+      "value": "kCGColorSpaceModelRGB 0.2 0.4 0.6 0.7"
+    },
+    {
+      "key": "2.debug.containsAddress",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "2.debug",
+      "kind": "value",
+      "value": "kCGColorSpaceModelRGB 0.2 0.4 0.6 0.7"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c107ad2231aeeacaba299998d8fc9fba130cae94c2c2cebb62e88ba03ed86c2f"
+}

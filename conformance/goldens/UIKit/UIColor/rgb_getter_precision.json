@@ -1,0 +1,23 @@
+{
+  "probe": "UIKit/UIColor/rgb_getter_precision",
+  "records": [
+    {
+      "key": "value.success",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "value.values",
+      "kind": "value",
+      "value": [0.1, 0.333333, 0.7, 0.333333]
+    },
+    {
+      "key": "value.bits",
+      "kind": "value",
+      "value": ["3fb999999999999a", "3fd5555555555555", "3fe6666666666666", "3fd5555555555555"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "94fc39ecbd7b200e506d96e1c0a337d573d705652576e3494ac3fa9901436089"
+}

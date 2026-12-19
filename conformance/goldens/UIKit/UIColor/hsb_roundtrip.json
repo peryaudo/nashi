@@ -1,0 +1,53 @@
+{
+  "probe": "UIKit/UIColor/hsb_roundtrip",
+  "records": [
+    {
+      "key": "0.success",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "0.values",
+      "kind": "value",
+      "value": [0.35, 0.6, 0.8, 0.7]
+    },
+    {
+      "key": "0.bits",
+      "kind": "value",
+      "value": ["3fd6666666666665", "3fe3333333333333", "3fe999999999999a", "3fe6666666666666"]
+    },
+    {
+      "key": "1.success",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "1.values",
+      "kind": "value",
+      "value": [0.0, 0.6, 0.8, 0.7]
+    },
+    {
+      "key": "1.bits",
+      "kind": "value",
+      "value": ["0", "3fe3333333333333", "3fe999999999999a", "3fe6666666666666"]
+    },
+    {
+      "key": "2.success",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "2.values",
+      "kind": "value",
+      "value": [0.0, 0.0, 0.8, 0.7]
+    },
+    {
+      "key": "2.bits",
+      "kind": "value",
+      "value": ["0", "0", "3fe999999999999a", "3fe6666666666666"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e08d5f538cf633929c7825bd93eb8ece85a6ba8c73a488896bdb0c2634d484eb"
+}

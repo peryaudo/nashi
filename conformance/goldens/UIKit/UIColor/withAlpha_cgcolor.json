@@ -1,0 +1,158 @@
+{
+  "probe": "UIKit/UIColor/withAlpha_cgcolor",
+  "records": [
+    {
+      "key": "0.space",
+      "kind": "value",
+      "value": "kCGColorSpaceSRGB"
+    },
+    {
+      "key": "0.count",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "0.components",
+      "kind": "value",
+      "value": [0.2, 0.4, 0.6, 0.0]
+    },
+    {
+      "key": "0.bits",
+      "kind": "value",
+      "value": ["3fc999999999999a", "3fd999999999999a", "3fe3333333333333", "0"]
+    },
+    {
+      "key": "0.alpha",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "1.space",
+      "kind": "value",
+      "value": "kCGColorSpaceSRGB"
+    },
+    {
+      "key": "1.count",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "1.components",
+      "kind": "value",
+      "value": [0.2, 0.4, 0.6, 0.5]
+    },
+    {
+      "key": "1.bits",
+      "kind": "value",
+      "value": ["3fc999999999999a", "3fd999999999999a", "3fe3333333333333", "3fe0000000000000"]
+    },
+    {
+      "key": "1.alpha",
+      "kind": "value",
+      "value": 0.5
+    },
+    {
+      "key": "2.space",
+      "kind": "value",
+      "value": "kCGColorSpaceSRGB"
+    },
+    {
+      "key": "2.count",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "2.components",
+      "kind": "value",
+      "value": [0.2, 0.4, 0.6, 1.0]
+    },
+    {
+      "key": "2.bits",
+      "kind": "value",
+      "value": ["3fc999999999999a", "3fd999999999999a", "3fe3333333333333", "3ff0000000000000"]
+    },
+    {
+      "key": "2.alpha",
+      "kind": "value",
+      "value": 1.0
+    },
+    {
+      "key": "3.space",
+      "kind": "value",
+      "value": "kCGColorSpaceSRGB"
+    },
+    {
+      "key": "3.count",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "3.components",
+      "kind": "value",
+      "value": [0.2, 0.4, 0.6, -0.5]
+    },
+    {
+      "key": "3.bits",
+      "kind": "value",
+      "value": ["3fc999999999999a", "3fd999999999999a", "3fe3333333333333", "bfe0000000000000"]
+    },
+    {
+      "key": "3.alpha",
+      "kind": "value",
+      "value": -0.5
+    },
+    {
+      "key": "4.space",
+      "kind": "value",
+      "value": "kCGColorSpaceSRGB"
+    },
+    {
+      "key": "4.count",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "4.components",
+      "kind": "value",
+      "value": [0.2, 0.4, 0.6, 1.5]
+    },
+    {
+      "key": "4.bits",
+      "kind": "value",
+      "value": ["3fc999999999999a", "3fd999999999999a", "3fe3333333333333", "3ff8000000000000"]
+    },
+    {
+      "key": "4.alpha",
+      "kind": "value",
+      "value": 1.5
+    },
+    {
+      "key": "5.space",
+      "kind": "value",
+      "value": "kCGColorSpaceSRGB"
+    },
+    {
+      "key": "5.count",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "5.components",
+      "kind": "value",
+      "value": [0.2, 0.4, 0.6, "NaN"]
+    },
+    {
+      "key": "5.bits",
+      "kind": "value",
+      "value": ["3fc999999999999a", "3fd999999999999a", "3fe3333333333333", "7ff8000000000000"]
+    },
+    {
+      "key": "5.alpha",
+      "kind": "value",
+      "value": "NaN"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fc6c83758e53e7f36dd5baf6bcdb9ddf87370d0a849ab017f7d859ec88c9854b"
+}

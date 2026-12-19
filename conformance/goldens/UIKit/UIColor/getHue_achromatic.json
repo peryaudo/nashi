@@ -1,0 +1,98 @@
+{
+  "probe": "UIKit/UIColor/getHue_achromatic",
+  "records": [
+    {
+      "key": "0.success",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "0.values",
+      "kind": "value",
+      "value": [0.0, 0.0, 0.0, 0.7]
+    },
+    {
+      "key": "0.bits",
+      "kind": "value",
+      "value": ["0", "0", "0", "3fe6666666666666"]
+    },
+    {
+      "key": "1.success",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "1.values",
+      "kind": "value",
+      "value": [0.0, 0.0, 0.5, 0.7]
+    },
+    {
+      "key": "1.bits",
+      "kind": "value",
+      "value": ["0", "0", "3fe0000000000000", "3fe6666666666666"]
+    },
+    {
+      "key": "2.success",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "2.values",
+      "kind": "value",
+      "value": [0.0, 0.0, 1.0, 0.7]
+    },
+    {
+      "key": "2.bits",
+      "kind": "value",
+      "value": ["0", "0", "3ff0000000000000", "3fe6666666666666"]
+    },
+    {
+      "key": "3.success",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "3.values",
+      "kind": "value",
+      "value": [0.0, 0.0, 0.0, 0.7]
+    },
+    {
+      "key": "3.bits",
+      "kind": "value",
+      "value": ["0", "0", "0", "3fe6666666666666"]
+    },
+    {
+      "key": "4.success",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "4.values",
+      "kind": "value",
+      "value": [0.0, 0.0, 0.5, 0.7]
+    },
+    {
+      "key": "4.bits",
+      "kind": "value",
+      "value": ["0", "0", "3fe0000000000000", "3fe6666666666666"]
+    },
+    {
+      "key": "5.success",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "5.values",
+      "kind": "value",
+      "value": [0.0, 0.0, 1.0, 0.7]
+    },
+    {
+      "key": "5.bits",
+      "kind": "value",
+      "value": ["0", "0", "3ff0000000000000", "3fe6666666666666"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "08cd99ce96c765f3d4b26ea4010149617ddfa7de8ce9eae3d40ce268d7128c62"
+}

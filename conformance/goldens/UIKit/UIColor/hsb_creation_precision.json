@@ -1,0 +1,33 @@
+{
+  "probe": "UIKit/UIColor/hsb_creation_precision",
+  "records": [
+    {
+      "key": "value.space",
+      "kind": "value",
+      "value": "kCGColorSpaceExtendedSRGB"
+    },
+    {
+      "key": "value.count",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "value.components",
+      "kind": "value",
+      "value": [0.7, 0.606667, 0.466667, 0.333333]
+    },
+    {
+      "key": "value.bits",
+      "kind": "value",
+      "value": ["3fe6666666666666", "3fe369d0369d036a", "3fddddddddddddde", "3fd5555555555555"]
+    },
+    {
+      "key": "value.alpha",
+      "kind": "value",
+      "value": 0.333333
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "91901ad2a04fc9256b79491b9f666b4fd074d3f117d52566f11060fd51045be7"
+}

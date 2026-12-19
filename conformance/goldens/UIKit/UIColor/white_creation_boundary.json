@@ -1,0 +1,33 @@
+{
+  "probe": "UIKit/UIColor/white_creation_boundary",
+  "records": [
+    {
+      "key": "value.space",
+      "kind": "value",
+      "value": "kCGColorSpaceExtendedGray"
+    },
+    {
+      "key": "value.count",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "value.components",
+      "kind": "value",
+      "value": [1.0, 0.0]
+    },
+    {
+      "key": "value.bits",
+      "kind": "value",
+      "value": ["3ff0000000000000", "0"]
+    },
+    {
+      "key": "value.alpha",
+      "kind": "value",
+      "value": 0.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2346bc2ee40769cffe018e02d19cca8052fc100b73d93b9628fe1d66d6a06a90"
+}

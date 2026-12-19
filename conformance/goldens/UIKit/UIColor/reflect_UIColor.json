@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIColor/reflect_UIColor",
+  "records": [
+    {
+      "key": "type",
+      "kind": "value",
+      "value": "UIColor"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5084f5741ae7d95c9c3a588b132f0a6748bd2a2010e4ef3b8ba767f853cf286f"
+}

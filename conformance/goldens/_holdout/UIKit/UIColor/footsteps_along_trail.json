@@ -1,0 +1,108 @@
+{
+  "probe": "UIKit/UIColor/footsteps_along_trail",
+  "records": [
+    {
+      "key": "0.space",
+      "kind": "value",
+      "value": "kCGColorSpaceExtendedSRGB"
+    },
+    {
+      "key": "0.count",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "0.components",
+      "kind": "value",
+      "value": ["NaN", 0.33, 0.76, 0.52]
+    },
+    {
+      "key": "0.bits",
+      "kind": "value",
+      "value": ["7ff8000000000000", "3fd51eb851eb851f", "3fe851eb851eb852", "3fe0a3d70a3d70a4"]
+    },
+    {
+      "key": "0.alpha",
+      "kind": "value",
+      "value": 0.52
+    },
+    {
+      "key": "1.space",
+      "kind": "value",
+      "value": "kCGColorSpaceExtendedSRGB"
+    },
+    {
+      "key": "1.count",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "1.components",
+      "kind": "value",
+      "value": ["+Infinity", 0.33, 0.76, 0.52]
+    },
+    {
+      "key": "1.bits",
+      "kind": "value",
+      "value": ["7ff0000000000000", "3fd51eb851eb851f", "3fe851eb851eb852", "3fe0a3d70a3d70a4"]
+    },
+    {
+      "key": "1.alpha",
+      "kind": "value",
+      "value": 0.52
+    },
+    {
+      "key": "2.space",
+      "kind": "value",
+      "value": "kCGColorSpaceExtendedSRGB"
+    },
+    {
+      "key": "2.count",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "2.components",
+      "kind": "value",
+      "value": ["-Infinity", 0.33, 0.76, 0.52]
+    },
+    {
+      "key": "2.bits",
+      "kind": "value",
+      "value": ["fff0000000000000", "3fd51eb851eb851f", "3fe851eb851eb852", "3fe0a3d70a3d70a4"]
+    },
+    {
+      "key": "2.alpha",
+      "kind": "value",
+      "value": 0.52
+    },
+    {
+      "key": "3.space",
+      "kind": "value",
+      "value": "kCGColorSpaceExtendedSRGB"
+    },
+    {
+      "key": "3.count",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "3.components",
+      "kind": "value",
+      "value": [0.0, 0.33, 0.76, 0.52]
+    },
+    {
+      "key": "3.bits",
+      "kind": "value",
+      "value": ["8000000000000000", "3fd51eb851eb851f", "3fe851eb851eb852", "3fe0a3d70a3d70a4"]
+    },
+    {
+      "key": "3.alpha",
+      "kind": "value",
+      "value": 0.52
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "01d133a17069d4537aded517e725af18a5278218584acc6db9857a0d1babdfb8"
+}

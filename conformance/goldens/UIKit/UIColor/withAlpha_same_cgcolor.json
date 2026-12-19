@@ -1,0 +1,18 @@
+{
+  "probe": "UIKit/UIColor/withAlpha_same_cgcolor",
+  "records": [
+    {
+      "key": "identical",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "abe24f229e7ec47fc1401201526a35d9dd5ed9e7917c95673fa1b0cc7a0c05a8"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIColor/subclass_alpha_override",
+  "records": [
+    {
+      "key": "components",
+      "kind": "value",
+      "value": [0.2, 0.4, 0.6, 0.3]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a92f2f253287351142d9c03ff31d3ac3c69a21043ddd6296799e69de204f64b7"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIColor/compile_UIColor_init_hue_saturation_brightness_alpha",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8dc54d28509b681cc4390529b02b2dd31cb7119d77dfb81a2367bef4c33d4af6"
+}

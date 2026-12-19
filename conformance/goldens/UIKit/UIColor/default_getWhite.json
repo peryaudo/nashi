@@ -1,0 +1,23 @@
+{
+  "probe": "UIKit/UIColor/default_getWhite",
+  "records": [
+    {
+      "key": "default.success",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "default.values",
+      "kind": "value",
+      "value": [11.0, 12.0]
+    },
+    {
+      "key": "default.bits",
+      "kind": "value",
+      "value": ["4026000000000000", "4028000000000000"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2c10764d269318b4d0f93643687a93ef2260b452aab6453ddf306d2d297ef83e"
+}

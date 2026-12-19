@@ -1,0 +1,108 @@
+{
+  "probe": "UIKit/UIColor/rgb_nonfinite_0",
+  "records": [
+    {
+      "key": "0.space",
+      "kind": "value",
+      "value": "kCGColorSpaceExtendedSRGB"
+    },
+    {
+      "key": "0.count",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "0.components",
+      "kind": "value",
+      "value": ["NaN", 0.4, 0.6, 0.8]
+    },
+    {
+      "key": "0.bits",
+      "kind": "value",
+      "value": ["7ff8000000000000", "3fd999999999999a", "3fe3333333333333", "3fe999999999999a"]
+    },
+    {
+      "key": "0.alpha",
+      "kind": "value",
+      "value": 0.8
+    },
+    {
+      "key": "1.space",
+      "kind": "value",
+      "value": "kCGColorSpaceExtendedSRGB"
+    },
+    {
+      "key": "1.count",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "1.components",
+      "kind": "value",
+      "value": ["+Infinity", 0.4, 0.6, 0.8]
+    },
+    {
+      "key": "1.bits",
+      "kind": "value",
+      "value": ["7ff0000000000000", "3fd999999999999a", "3fe3333333333333", "3fe999999999999a"]
+    },
+    {
+      "key": "1.alpha",
+      "kind": "value",
+      "value": 0.8
+    },
+    {
+      "key": "2.space",
+      "kind": "value",
+      "value": "kCGColorSpaceExtendedSRGB"
+    },
+    {
+      "key": "2.count",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "2.components",
+      "kind": "value",
+      "value": ["-Infinity", 0.4, 0.6, 0.8]
+    },
+    {
+      "key": "2.bits",
+      "kind": "value",
+      "value": ["fff0000000000000", "3fd999999999999a", "3fe3333333333333", "3fe999999999999a"]
+    },
+    {
+      "key": "2.alpha",
+      "kind": "value",
+      "value": 0.8
+    },
+    {
+      "key": "3.space",
+      "kind": "value",
+      "value": "kCGColorSpaceExtendedSRGB"
+    },
+    {
+      "key": "3.count",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "3.components",
+      "kind": "value",
+      "value": [0.0, 0.4, 0.6, 0.8]
+    },
+    {
+      "key": "3.bits",
+      "kind": "value",
+      "value": ["8000000000000000", "3fd999999999999a", "3fe3333333333333", "3fe999999999999a"]
+    },
+    {
+      "key": "3.alpha",
+      "kind": "value",
+      "value": 0.8
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9bad5a8f451767075e0754ad2b74ec5805afb1c129acaffc392ff1e438197a51"
+}

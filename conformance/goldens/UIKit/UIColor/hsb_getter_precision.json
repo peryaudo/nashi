@@ -1,0 +1,23 @@
+{
+  "probe": "UIKit/UIColor/hsb_getter_precision",
+  "records": [
+    {
+      "key": "value.success",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "value.values",
+      "kind": "value",
+      "value": [0.1, 0.333333, 0.7, 0.333333]
+    },
+    {
+      "key": "value.bits",
+      "kind": "value",
+      "value": ["3fb999999999999c", "3fd5555555555554", "3fe6666666666666", "3fd5555555555555"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3a3359e78b9d739b03065cb95732d9e78c977b2b24427fe3521183108f69e304"
+}

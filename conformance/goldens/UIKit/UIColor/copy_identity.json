@@ -1,0 +1,68 @@
+{
+  "probe": "UIKit/UIColor/copy_identity",
+  "records": [
+    {
+      "key": "0.copyIdentical",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "0.copyEqual",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "0.zonedIdentical",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "0.zonedEqual",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "1.copyIdentical",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "1.copyEqual",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "1.zonedIdentical",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "1.zonedEqual",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "2.copyIdentical",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "2.copyEqual",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "2.zonedIdentical",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "2.zonedEqual",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a948e7da1ec450aec9b142fc454333027d331013580d91729614859eca56f1f7"
+}

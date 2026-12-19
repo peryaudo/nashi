@@ -1,0 +1,48 @@
+{
+  "probe": "UIKit/UIColor/tracks_across_snow",
+  "records": [
+    {
+      "key": "0.equal",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "0.isEqual",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "0.reverse",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "0.setCount",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "1.equal",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "1.isEqual",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "1.reverse",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "1.setCount",
+      "kind": "value",
+      "value": 2
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f0b0d00c299f9fae49334eb30458afc9848353fedc47253a729728a243678d16"
+}

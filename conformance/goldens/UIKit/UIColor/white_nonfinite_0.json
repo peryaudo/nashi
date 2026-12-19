@@ -1,0 +1,108 @@
+{
+  "probe": "UIKit/UIColor/white_nonfinite_0",
+  "records": [
+    {
+      "key": "0.space",
+      "kind": "value",
+      "value": "kCGColorSpaceExtendedGray"
+    },
+    {
+      "key": "0.count",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "0.components",
+      "kind": "value",
+      "value": ["NaN", 0.8]
+    },
+    {
+      "key": "0.bits",
+      "kind": "value",
+      "value": ["7ff8000000000000", "3fe999999999999a"]
+    },
+    {
+      "key": "0.alpha",
+      "kind": "value",
+      "value": 0.8
+    },
+    {
+      "key": "1.space",
+      "kind": "value",
+      "value": "kCGColorSpaceExtendedGray"
+    },
+    {
+      "key": "1.count",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "1.components",
+      "kind": "value",
+      "value": ["+Infinity", 0.8]
+    },
+    {
+      "key": "1.bits",
+      "kind": "value",
+      "value": ["7ff0000000000000", "3fe999999999999a"]
+    },
+    {
+      "key": "1.alpha",
+      "kind": "value",
+      "value": 0.8
+    },
+    {
+      "key": "2.space",
+      "kind": "value",
+      "value": "kCGColorSpaceExtendedGray"
+    },
+    {
+      "key": "2.count",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "2.components",
+      "kind": "value",
+      "value": ["-Infinity", 0.8]
+    },
+    {
+      "key": "2.bits",
+      "kind": "value",
+      "value": ["fff0000000000000", "3fe999999999999a"]
+    },
+    {
+      "key": "2.alpha",
+      "kind": "value",
+      "value": 0.8
+    },
+    {
+      "key": "3.space",
+      "kind": "value",
+      "value": "kCGColorSpaceExtendedGray"
+    },
+    {
+      "key": "3.count",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "3.components",
+      "kind": "value",
+      "value": [0.0, 0.8]
+    },
+    {
+      "key": "3.bits",
+      "kind": "value",
+      "value": ["8000000000000000", "3fe999999999999a"]
+    },
+    {
+      "key": "3.alpha",
+      "kind": "value",
+      "value": 0.8
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "55589a38e446dfb4202cdba2dc5c7c698e451914fbb6f46d086055f1fa74275c"
+}

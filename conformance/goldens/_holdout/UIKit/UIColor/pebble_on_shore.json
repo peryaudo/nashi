@@ -1,0 +1,33 @@
+{
+  "probe": "UIKit/UIColor/pebble_on_shore",
+  "records": [
+    {
+      "key": "value.space",
+      "kind": "value",
+      "value": "kCGColorSpaceExtendedGray"
+    },
+    {
+      "key": "value.count",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "value.components",
+      "kind": "value",
+      "value": [0.47, 0.81]
+    },
+    {
+      "key": "value.bits",
+      "kind": "value",
+      "value": ["3fde147ae147ae14", "3fe9eb851eb851ec"]
+    },
+    {
+      "key": "value.alpha",
+      "kind": "value",
+      "value": 0.81
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "89330781cffabc03e9764bd2487ba165c294b9478893bd768f53788c40cb5baa"
+}

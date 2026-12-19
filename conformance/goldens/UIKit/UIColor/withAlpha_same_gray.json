@@ -1,0 +1,18 @@
+{
+  "probe": "UIKit/UIColor/withAlpha_same_gray",
+  "records": [
+    {
+      "key": "identical",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "90dcc230b69727364c684d7389bc433abeedfe275f5d6338977a882994c1685e"
+}

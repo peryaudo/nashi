@@ -1,0 +1,38 @@
+{
+  "probe": "UIKit/UIColor/garden_by_fence",
+  "records": [
+    {
+      "key": "0.success",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "0.values",
+      "kind": "value",
+      "value": [0.470168, 0.5]
+    },
+    {
+      "key": "0.bits",
+      "kind": "value",
+      "value": ["3fde173cc0000000", "3fe0000000000000"]
+    },
+    {
+      "key": "1.success",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "1.values",
+      "kind": "value",
+      "value": [0.3, 0.6]
+    },
+    {
+      "key": "1.bits",
+      "kind": "value",
+      "value": ["3fd3333340000000", "3fe3333333333333"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1208e8a2fd8e52dab34f43c3b5db348e6e97be97595a1f76608f08d48a9388a6"
+}
