@@ -413,7 +413,7 @@ open class CALayer: NSObject, NSSecureCoding {
     // SolidColorViews U1–U5: opacity fades the composed subtree.
     private func renderSubtree(in ctx: CGContext) {
         guard !isHidden, opacity > 0 else { return }
-        guard cornerRadius.isFinite, borderWidth <= 0, CATransform3DIsIdentity(sublayerTransform) else {
+        guard borderWidth <= 0, CATransform3DIsIdentity(sublayerTransform) else {
             nashiUnimplemented("CALayer.render(in:)")
         }
         ctx.saveGState()
@@ -424,12 +424,13 @@ open class CALayer: NSObject, NSSecureCoding {
             ctx.setAlpha(CGFloat(opacity))
             ctx.beginTransparencyLayer(auxiliaryInfo: nil)
         }
-        if let backgroundColor {
+        // U21: nonfinite radii omit the background. Negative infinity still clips to the rectangle.
+        if cornerRadius.isFinite, let backgroundColor {
             ctx.setFillColor(backgroundColor)
             if cornerRadius > 0 { ctx.fillLayerBounds(bounds, radius: cornerRadius) }
             else { ctx.fill(bounds) }
         }
-        if masksToBounds && cornerRadius > 0 {
+        if masksToBounds && cornerRadius.isFinite && cornerRadius > 0 {
             ctx.clipLayerBounds(bounds, radius: cornerRadius)
         }
         for child in children {

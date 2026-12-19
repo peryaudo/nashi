@@ -6,11 +6,12 @@ and as colors at points away from edges (PROMPT.md §7.6 step 2, a baseline area
 `Sources/`). "Documented behavior" holds own-words summaries of the cited pages. "Unspecified"
 marks what the pages do not say. Only statements that cite a golden are oracle answers.
 
-State of this memo (2026-12-19): the previous 398 public probes have oracle goldens. The Linux baseline
+State of this memo (2026-12-19): all 404 public probes have oracle goldens. The Linux baseline
 reported 0/398 PASS (398 FAIL). The oversized-radius revisions received oracle goldens at
 `245120c6e7` and the subsequent sample-removal revision at `978679b8da`.
 The target conformance run on 2026-12-19 reported 398/398 public probes passing.
-The new nonfinite-radius probes await oracle observation (U21).
+The six nonfinite-radius probes received oracle goldens at `774e41dd67` (U21).
+The subsequent target conformance run reported 404/404 public probes passing.
 
 ## Sources
 
@@ -161,6 +162,7 @@ follow the answers.
 | U18 | `radius_root_12` records opaque white at the center and zero RGBA at each sampled corner. |
 | U19 | The source-over model reproduces the 4, 5, 6 and 8 overlap samples within 2/255 per component. `translucent_stack_4`, `_5`, `_6`, `_8` give RGB `(0.623529, 0.309804, 0.184314)`, `(0.309804, 0.152941, 0.592157)`, `(0.152941, 0.576471, 0.294118)`, `(0.286275, 0.141176, 0.572549)` with alpha 1. |
 | U20 | The transformed frame matches the axis-aligned bounding rectangle in the observed examples, including `transform_rotation_4` (`[41, 24, 32, 44]`), `transform_composition_0` (`[36, 43, 66, 24]`) and the singular transforms in U10. D11 still leaves the general transformed-frame contract undefined. |
+| U21 | All six `radius_nonfinite_*` goldens preserve the assigned NaN or signed infinity in the getter and tree. The three background-only probes record white at all five points. The `nan_clip` and `positive_infinity_clip` probes record blue at all four points within the overflowing child, including the point outside the parent. `negative_infinity_clip` records blue at the three interior points and white outside. Both clip flags remain true in each case. Positive infinity is an exception to the positive-radius rule in D13–D14. The rendering model omits the background for a nonfinite radius, uses a rectangular clip for negative infinity, and adds no clip for NaN or positive infinity. |
 
 | Id | Question | What tells the answers apart |
 |---|---|---|
@@ -184,7 +186,7 @@ follow the answers.
 | U18 | Does the root's own corner radius leave the bitmap's corner empty? | Cut corner `[0, 0, 0, 0]` or the root's color. |
 | U19 | Does a stack of many translucent layers stay within the tolerance of the exact product? | 4 to 8 full overlaps, compared with the working model. |
 | U20 | Which frame does the snapshot hold for a transformed view (D11 leaves it undefined)? | Compare with the bounding rectangle rule of the [CALayer memo](../QuartzCore/CALayer.md#frame-reading). |
-| U21 (pending) | How do NaN and both signed infinities in `cornerRadius` affect background rendering and child clipping (D13–D14)? | For each input, `radius_nonfinite_*_background` and `radius_nonfinite_*_clip` independently record the stored radius, tree and sampled coverage, or expose process termination. The center, near-corner and side-interior points distinguish rectangular, rounded and absent coverage. The exterior point is inside the overflowing child, and the distant point is a root-color control. |
+| U21 | How do NaN and both signed infinities in `cornerRadius` affect background rendering and child clipping (D13–D14)? | For each input, `radius_nonfinite_*_background` and `radius_nonfinite_*_clip` independently record the stored radius, tree and sampled coverage, or expose process termination. The center, near-corner and side-interior points distinguish rectangular, rounded and absent coverage. The exterior point is inside the overflowing child, and the distant point is a root-color control. |
 
 **Large radii.** Points are in the view's own coordinates. The original candidate answers were
 limiting the radius to half the shorter side, cutting each corner independently by its own circle,
@@ -298,7 +300,7 @@ colors. The true exterior contour and the distance to it from those positions re
 404 public probe sources: the 330 listed below, plus an opaque mid-component color
 for U6, a rotated clipping view with a nonzero bounds origin for U16, and 66 paired
 large-radius grid probes for U11 and U13, and six nonfinite-radius probes for U21.
-The original 398 have oracle goldens. The latest oversized-radius grids have binary
+All 404 have oracle goldens. The latest oversized-radius grids have binary
 coverage at all retained points. Sample points are fixed pixel centers chosen to distinguish
 the interiors of regions separated by the rectangular, rounded, and transformed outlines,
 including possible untransformed placements. The clearance limits of oversized exterior contours
@@ -434,10 +436,8 @@ all-around clip, set clipping before adding the child and compare with the later
 ## Not probed
 
 - A transform with NaN or infinity. A probe assigning each to a child of an opaque
-  root would settle it; the calls may end the process. Nonfinite radius rendering is now U21.
-  The [CALayer memo](../QuartzCore/CALayer.md) records model getters preserving all three nonfinite
-  radius inputs. How they render remains pending oracle observation.
-  Nonfinite layer opacity is covered by [LayerRender](../QuartzCore/LayerRender.md) U3; UIView alpha
+  root would settle it; the calls may end the process.
+- Nonfinite layer opacity is covered by [LayerRender](../QuartzCore/LayerRender.md) U3. UIView alpha
   assignments with nonfinite values have no separate observation here.
 - `isOpaque` set by hand with a translucent color (D17): the same tree with both values.
 - `layer.allowsGroupOpacity` set to false: the first tree of U1 with both values.
