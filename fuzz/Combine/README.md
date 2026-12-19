@@ -240,7 +240,10 @@ Repeating work runs at each interval until cancelled. No work runs during schedu
 including timeout's initial timer (Timing.md, "Ended the process", X19). Advance zero drains
 work due now; no implicit drain occurs at the end of a case. The interpreter bounds interval
 and advance inputs to 1...1000 and 0...1000 respectively, to keep repeated work bounded.
-The self-check holds every timing operator, both throttle choices and both timeout outcomes.
+The self-check holds every timing operator, both throttle choices and both timeout outcomes,
+including cancellation of a pending timeout and measurement at each separate deadline during
+a single advance. The expectations follow `timeout_silence_finished`, `timeout_cancel` and
+`delay_then_measure` in the Timing area's oracle records.
 
 ## Exclusion rules
 
@@ -523,7 +526,7 @@ the generator make each seed of `FUZZ_RUNS` again and requires that a case a rul
 longer what the seed gives, and that a case which ran to its end and which no rule keeps out
 still is. It has the interpreter
 run the generated cases and a set of fixed cases whose logs are written out, and requires those
-logs; and it requires the interpreter to refuse each of the seven things it does not know.
+logs; and it requires the interpreter to refuse unknown operations and out-of-range clock inputs.
 
 ## Not here yet
 
