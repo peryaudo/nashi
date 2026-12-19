@@ -12,7 +12,6 @@ line is gone. A completed milestone is one line under "Completed milestones". Ot
 - M2 Toolchain and ObjC runtime: complete 2026-11-28, ADR-0037
 - M3 Combine: complete 2026-12-07, ADR-0066
 
-- [ ] fix Foundation/SortDescriptorInitOrderProbes -- Every current documented entry of `SortDescriptor.init(_:order:)` in `api-docs/Foundation.json` names a public compile probe of `Foundation/SortDescriptor` that compiles a call of that overload, each with its golden from the oracle and passing on the target (an overload the target does not declare is declared and implemented as its documentation page says), so that `tools/api-usage/coverage Foundation` no longer reports the row `SortDescriptor.init(_:order:)` with the cause that `api-docs` names no compile probe.
 
 ## M5 One vertical slice (started behind M4, ADR-0251)
 
