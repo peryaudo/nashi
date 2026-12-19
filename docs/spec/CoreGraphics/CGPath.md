@@ -3,8 +3,8 @@
 
 Spec memo for `CGPath` and `CGMutablePath` as values, apart from drawing (PROMPT.md §7.6, a baseline
 area: nothing under `Sources/`). "Documented behavior" is an own-words summary of the cited pages.
-"Candidate rules" is Nashi's own derivation, to be checked. This area has no golden yet; the only
-oracle answers here are those cited from `BitmapContext.md`.
+"Candidate rules" is Nashi's own derivation, to be checked. "Recorded by the oracle" holds what the
+goldens of this area say; the rest of the area's probes await the oracle.
 
 ## Sources
 
@@ -147,14 +147,108 @@ From `BitmapContext.md`, observed through pixels:
 
 They do not show start points, element counts or coordinates; the units below ask for these.
 
+## Recorded by the oracle
+
+From the goldens in `conformance/goldens/CoreGraphics/CGPath/`, named in parentheses. A sentence that
+begins "Reading:" is Nashi's inference from them, not a recording.
+
+Elements and callbacks
+- The raw values are 0 to 4 in the order move, line, quadratic, cubic, close. `init(rawValue:)` gives a
+  value, not nil, for -1, 5 and `Int32.max` too, and keeps the number (`element_raw_values`).
+- `apply(info:function:)` calls once per element; what the function writes through `info` arrives, and a
+  nil `info` arrives as nil (`callback_info`).
+
+One move, and precision
+- A path with one move is not empty, has that point as `currentPoint`, and both boxes are the
+  zero-size rectangle at the point, not null (`single_move`).
+- Coordinates are kept as doubles: 0.1, `1 + 2^-40` and 1e300 return with the same bits. A line to
+  y = -0.0 is stored as +0.0 (`stored_precision`). Reading: the identity transform is computed, not
+  skipped, since adding a zero translation turns -0.0 into +0.0.
+- The sum of U38 gives 2^-54 in x, for `move` and for `mutableCopy(using:)`: the first product is not
+  rounded (`transform_rounding_move`, `transform_rounding_copy`). The probes use the point (e, 1) and
+  `c = -f`, which is the same sum as the one U38 states.
+
+Rounded rectangles (both constructions gave the same elements except for `.null`)
+- Start at the middle of the right side, then counterclockwise in y-up coordinates: a line up to the
+  corner, a cubic, and so on for four lines and four cubics, the last cubic ending at the bottom of the
+  right side; then a close, which supplies the rest of that side. `currentPoint` afterwards is the start
+  (`rounded_initializer_normal`, `rounded_mutable_normal`).
+- The first corner's handles are 0.5522847498 of the radius, cut at ten decimals: for radii (20, 10) a
+  control y has the bits of 55.522847498000004, where the exact constant would give 55.5228474983.
+  Later corners carry rounding noise in the last bits, up to about 1e-15 off a side, and the golden holds
+  those bits.
+- Each radius is limited on its own to half its side. At exactly half, the lines of length zero
+  are kept (`rounded_*_half_width`, `rounded_*_half_both`, `rounded_*_excess_width`,
+  `rounded_*_excess_both`).
+- If both radii are zero, if only the width radius is zero, or if the width radius is negative, the
+  result is a plain rectangle: a move to the minimum corner, three lines counterclockwise, a close.
+  `isRect` is true for it (`rounded_*_zero_both`, `rounded_*_zero_width`, `rounded_*_negative`). A
+  rectangle of width zero with radii (5, 5) gives the same five elements, collapsed, and is still
+  recognized (`rounded_*_empty`).
+- `.null` gives those five elements too and `isRect` is true. With the initializer and no transform all
+  points are (+inf, +inf) and both boxes are null; with `addRoundedRect` and its default transform all
+  points are NaN, and the boxes have a NaN origin and size zero and are not null
+  (`rounded_initializer_null`, `rounded_mutable_null`). This is the identity being computed again.
+- A transform is applied to the points of the plain shape: scale (-2, 3) starts at the image of the
+  right side's middle (`rounded_initializer_transformed`); a rotation by `.pi/6` likewise
+  (`rounded_transformed`), where `boundingBox` is wider than `boundingBoxOfPath`.
+
+`isRect`
+- On false the rectangle behind the pointer is left as it was. A nil pointer is accepted and gives the
+  same answer (all `rounded_*` goldens that ask).
+
+Arcs by tangents, from (0, 0) unless said otherwise
+- The right-angle corner of U30 gives a line to (40, 0) and one cubic to (50, 10), with the handle
+  constant 0.5522847498 again (control x 45.522847498) (`tangent_right_angle`). The right turn is its mirror
+  image (`tangent_right_turn`).
+- A turn of 135 degrees gives a quarter first, then a cubic for the remaining 45 (`tangent_acute`); a turn
+  of 45 degrees gives one cubic (`tangent_obtuse`). The 45-degree handle agrees with the candidate formula
+  to the six decimals recorded.
+- The line is always added, even with length zero, when the current point is the arc's start
+  (`tangent_already_tangent`), against [tan]. With radius 80 it runs backwards to (-30, 0)
+  (`tangent_large_radius`).
+- Three points on a line, going on or turning back, and `tangent2End` equal to `tangent1End`: only a
+  line to `tangent1End` (`tangent_collinear_forward`, `tangent_collinear_reverse`,
+  `tangent_second_coincident`).
+- `tangent1End` equal to the current point: a line and a cubic, every point of both at the current point
+  (`tangent_first_coincident`). Radius zero: a line to `tangent1End` and a cubic with every point there
+  (`tangent_zero_radius`).
+- Radius -10: the same construction with the sign kept, a line to (60, 0) and a cubic to (50, -10)
+  (`tangent_negative_radius`).
+- On an empty path nothing is added and the process goes on; that path is empty, its `currentPoint` is
+  zero and both boxes are null (`tangent_empty`).
+- The arc is made in the space before the transform, with the current point taken back through the
+  inverse: the line of U34 ends at (140, 0) under the translation and at (80, 0) under scale (2, 1)
+  (`tangent_transform_translation`, `tangent_transform_scale`). With scale (0, 1) and current point (0, 0)
+  the process goes on: a line to (0, 0) and a cubic to (0, 10) (`tangent_transform_singular`).
+
+Equality (hashes agreed in every pair found equal)
+- Equal: two rectangles from the initializer; the initializer against `addRect`; nil against a pointer to
+  the identity; two empty paths (`equality_same_initializer`, `equality_mutable_rectangle`,
+  `identity_pointer`, `equality_empty`).
+- Not equal: the initializer's rectangle against a move, three lines and a close drawn by hand from its
+  minimum corner (`equality_hand_rectangle`). Whether their elements differ is open until
+  `rectangle_initializer_normal` is recorded. If they are the same, equality looks at more than the
+  elements, against [eq].
+- Not equal: another start corner, the other direction, no close, one more final move, a straight
+  curve for a line (`equality_start`, `equality_direction`, `equality_open`, `equality_final_move`,
+  `equality_straight_curve`).
+- There is no tolerance: a coordinate one step, 1e-12, 1e-9, 1e-6 or 1e-3 apart makes the paths differ
+  (`equality_adjacent`, `equality_tiny`, `equality_nano`, `equality_micro`, `equality_milli`).
+- A move to x = 0.0 equals one to x = -0.0 (`equality_signed_zero`). This does not show how unlike zeros
+  compare, since `stored_precision` shows -0.0 being stored as +0.0.
+- A copy equal to its original counts once in a set beside it, and no longer equals it after the original
+  gets another move (`equality_set_mutation`).
+
 ## Candidate rules
 
 To compare the recordings with; none is an oracle answer.
 
 - Arc of sweep `s`, radius `r`: each cubic covers an angle `a` of at most a right angle, with handles of
-  length `(4/3) * tan(a/4) * r` along the tangents. For a quarter this is 0.5522847498307935 `r`. Other
-  constants in common use are 0.5519150244935106 (least radial error) and the rounded 0.552285.
-- Rounded rectangle: one cubic per corner with that constant, one line per side.
+  length `(4/3) * tan(a/4) * r` along the tangents. For a quarter this is 0.5522847498307935 `r`, but
+  tangent arcs and rounded corners were recorded with 0.5522847498; ellipses and arcs by angles may do the
+  same.
+- Arcs by angles are divided as tangent arcs were: quarters from the start, then the rest.
 - Extremes of a curve: where the derivative of a coordinate is zero inside the segment.
 - Containment: open subpaths count as closed, as they do in a fill.
 
@@ -170,6 +264,11 @@ To compare the recordings with; none is an oracle answer.
 - Hash values are never recorded, only whether two agree.
 
 ## Unspecified: confirm with a probe
+
+Answered in "Recorded by the oracle", and kept here for the numbers the probes cite: U2, U9, U20, U21,
+U30 to U34 and U38. Answered in part: U1 (`info`), U4 (one move), U22 (a zero height radius alone and a
+negative height radius were not tried), U37 (nil and identity), U41 (false, nil pointer), U54 to U57.
+Every other unit is open.
 
 Declarations
 - U1. `apply(info:function:)`: is the function type a C function pointer (a literal that captures a local
@@ -342,4 +441,4 @@ The alternate inputs exercise moves and consecutive moves, lines and curves,
 closing and continuing, the rectangle, ellipse and rounded rectangle builders,
 angle and tangent arcs, transformed additions and appending, rectangle
 recognition, bounds, containment, mutable copies and equality. Each observation
-has a counterpart in the public set. The oracle has not run these probes yet.
+has a counterpart in the public set.
