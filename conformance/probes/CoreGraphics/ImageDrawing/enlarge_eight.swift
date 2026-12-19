@@ -33,6 +33,15 @@ func probe_CoreGraphics_ImageDrawing_enlarge_eight(_ r: Recorder) {
     
     let rect = CGRect(x: 8, y: 8, width: 32, height: 24)
     c.draw(grid(1), in: rect)
-    let points: [(Int, Int)] = [(2, 2)] + (0..<3).flatMap { y in (0..<4).flatMap { x in [(9+8*x,9+8*y),(12+8*x,12+8*y),(14+8*x,14+8*y)] } }
+    var points: [(Int, Int)] = [(2, 2)]
+    for y in 0..<3 {
+        for x in 0..<4 {
+            let left = 8 + 8 * x
+            let bottom = 8 + 8 * y
+            points.append((left + 1, bottom + 1))
+            points.append((left + 4, bottom + 4))
+            points.append((left + 6, bottom + 6))
+        }
+    }
     r.record("samples", points.map { sample($0.0, $0.1) }, as: .sample)
 }

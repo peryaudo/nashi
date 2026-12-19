@@ -4,7 +4,6 @@ import Foundation
 import ProbeKit
 
 func probe_CoreGraphics_ImageDrawing_compile_CGInterpolationQuality_conforms_Decodable(_ r: Recorder) {
-    func need<T: Decodable>(_: T.Type) {}
-    need(CGInterpolationQuality.self)
-    r.record("compiles", true)
+    let type: Any.Type = CGInterpolationQuality.self
+    r.record("conforms", type is any Decodable.Type)
 }

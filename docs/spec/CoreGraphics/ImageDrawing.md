@@ -27,12 +27,18 @@ Fetched 2026-12-19, at most one page per second (for the reference pages, their 
 
 ## Scope
 
-The 16 entries of `api-docs/CoreGraphics.json` with `"area": "CoreGraphics/ImageDrawing"` are
-`CGInterpolationQuality` whole (`"membersTranscribed": true`): the type, the eight conformances [IQ]
-lists, its five cases, `init(rawValue:)`, and `rawValue`, which has no page under the type and is the
+The 13 entries of `api-docs/CoreGraphics.json` with `"area": "CoreGraphics/ImageDrawing"` are
+`CGInterpolationQuality` whole (`"membersTranscribed": true`): the type, the five conformances [IQ]
+lists that the oracle compiler accepts, its five cases, `init(rawValue:)`, and `rawValue`, which has no page under the type and is the
 `RawRepresentable` requirement with the type that the initializer takes. `Copyable`, `Escapable` and
 `SendableMetatype` have no entries, as in the other areas. [IQ] and its members give no version for
 any platform, so `availability` is empty.
+
+The 2026-12-19 oracle compiler rejected the documented conformances to
+`CustomDebugStringConvertible`, `Decodable` and `Encodable`. Their API entries have been
+removed, and the original probes now record dynamic conformance checks. The array's
+conditional Codable conformances are also checked by `quality_codable` instead of attempting
+JSON encoding or decoding with the rejected element constraints.
 
 The entries of `CGContext.draw(_:in:byTiling:)` and `CGContext.interpolationQuality` are in
 `CoreGraphics/CGContext` ([CGContext.md](CGContext.md)) with their compile probes. Their behavior is
@@ -110,9 +116,10 @@ The type and the state
   `debugDescription` and of `String(describing:)` of each. No rule generates them: record the
   domain whole. `init(rawValue:)` with -1, 5 and 1000: nil, or a value that returns the number.
   The reflected name of the type: under `CoreGraphics` or `__C`.
-- U2. Whether the conformances to `Encodable`, `Decodable` and `CustomDebugStringConvertible` that
-  [IQ] lists exist in the pinned SDK (one compile probe each, so that one absence does not hide the others).
-  If they do, the JSON text of an array of all five cases and whether it decodes to the same cases.
+- U2. The oracle compiler rejected each of the three conformances listed in [IQ]: `Encodable`,
+  `Decodable` and `CustomDebugStringConvertible`. Individual runtime conformance checks and the
+  conditional array conformance checks await goldens. JSON encoding of an array of cases cannot
+  be compiled under the pinned SDK.
 - U3. `interpolationQuality` of a new bitmap context; what is read after setting each case; what is
   read after setting the raw value 1000, if U1 gives such a value. After save, set `high`, restore
   from `none`: `none` if the value is in the state, as [iq] says. Whether a transparency layer changes it.

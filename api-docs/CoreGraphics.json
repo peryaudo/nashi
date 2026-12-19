@@ -13608,36 +13608,6 @@
       "compileProbe": "CoreGraphics/ImageDrawing/compile_CGInterpolationQuality_conforms_BitwiseCopyable"
     },
     {
-      "name": "CGInterpolationQuality:CustomDebugStringConvertible",
-      "kind": "conformance",
-      "declaration": "extension CGInterpolationQuality : CustomDebugStringConvertible",
-      "availability": {},
-      "deprecated": false,
-      "url": "https://developer.apple.com/documentation/coregraphics/cginterpolationquality",
-      "area": "CoreGraphics/ImageDrawing",
-      "compileProbe": "CoreGraphics/ImageDrawing/compile_CGInterpolationQuality_conforms_CustomDebugStringConvertible"
-    },
-    {
-      "name": "CGInterpolationQuality:Decodable",
-      "kind": "conformance",
-      "declaration": "extension CGInterpolationQuality : Decodable",
-      "availability": {},
-      "deprecated": false,
-      "url": "https://developer.apple.com/documentation/coregraphics/cginterpolationquality",
-      "area": "CoreGraphics/ImageDrawing",
-      "compileProbe": "CoreGraphics/ImageDrawing/compile_CGInterpolationQuality_conforms_Decodable"
-    },
-    {
-      "name": "CGInterpolationQuality:Encodable",
-      "kind": "conformance",
-      "declaration": "extension CGInterpolationQuality : Encodable",
-      "availability": {},
-      "deprecated": false,
-      "url": "https://developer.apple.com/documentation/coregraphics/cginterpolationquality",
-      "area": "CoreGraphics/ImageDrawing",
-      "compileProbe": "CoreGraphics/ImageDrawing/compile_CGInterpolationQuality_conforms_Encodable"
-    },
-    {
       "name": "CGInterpolationQuality:Equatable",
       "kind": "conformance",
       "declaration": "extension CGInterpolationQuality : Equatable",
