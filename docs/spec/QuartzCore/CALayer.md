@@ -511,12 +511,28 @@ a constant changed divisor, and a divisor varying with the input y
 coordinate. Points and rectangles are converted between the singular layer
 and its parent, and between the singular layer and a translated, scaled
 sibling. Both overloads record both directions, with classifications and
-finite numeric components as above. The oracle answers are pending and
-will determine whether the affine forward-map fallback extends to these
-singular non-affine transforms.
+finite numeric components as above. `convert_singular_perspective_point_to`
+records all finite coordinates. For input (20, 15), outward conversion
+to the parent gives (130, 110), (130, 120), and (130, 108.087310) for the
+three matrices respectively. Inward conversion gives (130, 110),
+(130, 110), and (130, 114.641016). The corresponding sibling-to-child
+results are (130, 355), (130, 355), and (130, 397.542648).
+`convert_singular_perspective_rect_to` records zero width in both directions,
+with inward parent-to-child heights 40, 40, and 46.188022 for the first
+rectangle. The tilted fallback's y coefficient is 2/cos(pi/6), consistent
+with using the forward spatial matrix for the inverse conversion and
+intersecting the transformed ray with the destination's plane before
+dividing by its homogeneous coordinate. With the translated matrix this
+intersection cancels the z translation. An invertible spatial transform
+whose projection is singular still follows the edge-on behavior above.
 
 ## Not probed
 
+- A singular spatial matrix whose layer-plane projection remains invertible,
+  such as scale (2, 3, 0), has no conversion golden. The implementation
+  inverts the layer-plane map when it is invertible. Point and rectangle
+  conversions in both directions would distinguish this from a forward-map
+  fallback based on the full spatial matrix's singularity.
 - Temporary retention of a detached child or a parent before the implicit
   transaction commits awaits the transaction area. The existing lifetime
   probes observe survival but do not identify the owner or the ordering of

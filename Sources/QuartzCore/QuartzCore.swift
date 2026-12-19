@@ -160,6 +160,10 @@ public func CATransform3DInvert(_ t: CATransform3D) -> CATransform3D {
     if CATransform3DIsAffine(t) {
         return CATransform3DMakeAffineTransform(CATransform3DGetAffineTransform(t).inverted())
     }
+    return inverseSpatialTransform(t) ?? t
+}
+
+internal func inverseSpatialTransform(_ t: CATransform3D) -> CATransform3D? {
     let a = t.entries
     func minor(_ row: Int, _ column: Int) -> CGFloat {
         let rows = (0..<4).reversed().filter { $0 != row }
@@ -182,7 +186,7 @@ public func CATransform3DInvert(_ t: CATransform3D) -> CATransform3D {
     }
     let determinant = (a[2] * minor(0, 2)).addingProduct(a[0], minor(0, 0))
         - (a[3] * minor(0, 3)).addingProduct(a[1], minor(0, 1))
-    guard determinant != 0 else { return t }
+    guard determinant != 0 else { return nil }
     let reciprocal = 1 / determinant
     return CATransform3D(entries: (0..<16).map { index in
         let i = index / 4, j = index % 4
