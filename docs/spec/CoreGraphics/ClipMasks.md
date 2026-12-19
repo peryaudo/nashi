@@ -6,7 +6,7 @@ images that `CGImage.masking(_:)` and `CGImage.copy(maskingColorComponents:)` re
 step 2, a baseline area: nothing under `Sources/`). Documentation statements are own-words summaries
 of the cited pages.
 
-State of this memo (2026-12-19): written before any probe of the area. No oracle answer for the questions
+State of this memo (2026-12-19): Public and holdout probe sources are prepared. No oracle answer for the questions
 below exists yet; goldens of other areas are cited where they bear on them.
 
 ## Sources
@@ -27,6 +27,7 @@ Fetched 2026-12-19, at most one page per second (for the reference pages, their 
 
 Three members, each entered in `api-docs/CoreGraphics.json` under the area that owns its type (ADR-0186).
 The entries and their compile probes, with goldens, were there before this memo; the area has no entries of its own.
+Area-local compile probes repeat these three signature checks for this baseline run.
 
 | Member | Type | Area of the entry | Compile probe |
 |---|---|---|---|
@@ -290,3 +291,21 @@ Each point names inputs that would settle it.
   flipped CTM (U6) turns a mask over.
 - **Non-finite rectangles** other than `.null` and `.infinite`: not what ordinary content has.
 - CMYK and indexed images with a masking color: `[min, max]` for four components, and for one index.
+
+## Probe coverage
+
+The public probes exercise U1–U52. The color-key range test includes both endpoints
+of each component and single-component misses. A blue sample below zero in U39 is
+outside the representable 8-bit domain. The separate out-of-range and all-outside
+cases cover range rejection and the conjunction of the component tests. Reduction
+probes sample interior destination pixels of a repeating source pattern, since a
+whole-factor reduction maps multiple source cells into a single destination pixel.
+
+The holdout repeats placement and polarity of gray and image masks, decode,
+alpha and compositing, transforms, mask intersection and path clips, state
+restoration and reset, clear and repeated fills, transparency layers, interpolation,
+masked-image sizing, alpha, blending, cropping and clipping, and color-key ranges,
+decode, component units, drawing alpha and blend modes with other inputs.
+
+All probe recordings await the oracle. The existing inventory declarations
+and their compile goldens remain the source of the public API signatures.
