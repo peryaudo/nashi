@@ -17,6 +17,8 @@ func probe_UIKit_UIView_boundary_insert_negative(_ r: Recorder) {
     let extra = UIView()
     extra.tag = 5
     v.insertSubview(extra, at: -1)
+    r.record("superviewIsReceiver", extra.superview === v)
+    r.record("superviewIsNil", extra.superview == nil)
     r.record("views", v.subviews.map { $0.tag })
     r.record("layers", v.layer.sublayers?.map { layer in
         (children + [extra]).first { $0.layer === layer }?.tag ?? -1

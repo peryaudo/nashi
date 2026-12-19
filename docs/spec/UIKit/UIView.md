@@ -347,8 +347,8 @@ probe restores its read counter before returning.
 
 ## Not yet answered
 
-The oracle has not run. The public and holdout probes still need simulator compilation and
-observation, including the boundary calls that may end the process. [tf3] was read only to fix
+The oracle has run for this area. New and repaired probes still need simulator observations,
+including the additional boundary calls that may end the process. [tf3] was read only to fix
 the scope.
 
 ## Ended the process
@@ -364,11 +364,19 @@ process with an uncaught exception. They were discarded by the conformance tool.
   initial hierarchy and a valid neighboring insertion.
 - V65: assigning frame or bounds to (NaN, 20, 40, 60), or center to
   (NaN, 20), on a UIView originally made with frame (30, 40, 90, 60) and bounds
-  origin (12, -8), produced invalid-geometry exceptions. The precondition is
-  that the origin or center coordinates must not contain NaN. Each property's
-  before-NaN and finite-neighbor probes observe the state immediately before the
-  rejected call and the same assignment with a finite x coordinate.
+  origin (12, -8), produced invalid-geometry exceptions. The observed
+  precondition is that the x component of the assigned rectangle origin or
+  center must not be NaN. The first run tested only x. Independent new probes
+  assign NaN to the y coordinate, width and height of frame and bounds, and
+  the y coordinate of center. Their outcomes remain open until the oracle runs.
+  Each property's before-NaN and finite-neighbor probes observe the state
+  immediately before the rejected x call and the same assignment with a finite
+  x coordinate.
 
 The first run also exposed recorder conversion failures for Core Graphics
 values. Those probes now explicitly record the components as Swift Double
 arrays, retaining the same coordinates and comparison kind.
+
+The negative-index insertion probe records the inserted view's superview along
+with both orderings. A separate callback probe asks whether the rejected index
+invokes the superview-move or did-add callbacks. Both await new oracle observations.
