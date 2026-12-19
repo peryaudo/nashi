@@ -5,8 +5,7 @@ Spec memo for drawing into an image: the image renderer with its format and cont
 classes, and the older functions around the current graphics context (PROMPT.md §7.6 step 2, a
 baseline area: nothing under `Sources/`).
 
-State of this memo (2026-12-18): written from the documentation alone. No probe of the area has run
-on the oracle, so nothing below is an oracle answer unless it cites a golden of another area.
+State of this memo (2026-12-18): documentation and public oracle observations. Probe names below identify JSON goldens in `conformance/goldens/UIKit/UIGraphicsImageRenderer/`.
 
 ## Sources
 
@@ -92,13 +91,13 @@ Renderer
 - D2. `init(size:)` takes points and uses the `default()` format, as `init(bounds:)` of the base
   class does. (The page of `init(size:)` names the method on the context class; the method is the
   format's.) [Iinit] [Rinit]
-- D3. The bounds are in points and are the bounds of every context the renderer makes. [Iinit] [Fb]
+- D3. The bounds are in points. The simulator rounds the backing clip to whole pixels (U9). [Iinit] [Fb]
 - D4. The format given is copied at initialization, so the caller may go on changing its own;
-  `format` gives back a copy. [Rinit] [Rget]
+  [Rget] describes a copy on reading `format`, but the simulator returns the same mutable object on successive reads (U6). [Rinit] [Rget]
 - D5. `allowsImageOutput` says whether the renderer can produce `CGImage`s. [Rget]
 - D6. `image`, `pngData` and `jpegData` run the closure and return a `UIImage`, PNG data or JPEG data
   of what it drew. [Iimg] [Ipng] [Ijpg]
-- D7. The JPEG quality runs from 0 (most compression) to 1 (documented as lossless). JPEG stores no
+- D7. The JPEG quality runs from 0 (most compression) to 1 (documented as lossless, contradicted by U34). JPEG stores no
   transparency; the page recommends it for opaque images only. [Ijpg]
 - D8. During the closure the renderer's context is the current context. [I]
 - D9. `runDrawingActions` calls the first closure and then, if given, the completion closure, with a
@@ -120,8 +119,7 @@ Format
 - D16. `bounds` of a format a renderer made itself are the renderer's bounds. [Fb]
 
 Context
-- D17. `cgContext` is the underlying context; `format` is the format given to the renderer, or the
-  default one made for it. [Ccg] [Cfmt]
+- D17. `cgContext` is the underlying context; `format` has the renderer's format values but is a distinct, unequal object on the simulator (U6). [Ccg] [Cfmt]
 - D18. `fill(_:)` paints a rectangle with the current fill color, `stroke(_:)` paints a rectangular
   path with the current stroke color; the second form of each takes a blend mode. Colors are chosen with
   `setFill()`, `setStroke()` or `set()` of `UIColor`, which change the current context. [Cfill]
@@ -165,146 +163,114 @@ Current context and image contexts
 - Inputs marked **alone** may end the process. Each goes in a probe of its own with no other
   question in it, and what is recorded is only whether the process ended.
 
-## Unspecified
-
-Each point is "Unspecified: confirm with a probe". The inputs named tell the open answers apart.
+## Oracle answers
 
 Format
-- U1. The values of `default()`, `preferred()` and `UIGraphicsImageRendererFormat()` (the initializer
-  inherited from `NSObject`): `scale`, `opaque`, `preferredRange`, `prefersExtendedRange`,
-  `supportsHighDynamicRange`, `bounds`, and whether two calls give the same object.
-- U2. The raw values of the four cases of `Range`, and whether `Range(rawValue:)` is nil for values
-  next to them (-2 to 4) and far from them (100).
-- U3. How `preferredRange` and `prefersExtendedRange` move together: after setting each of the four
-  cases read the Boolean; after setting the Boolean to each value read the case, starting from both
-  `standard` and `extended`.
-- U4. `init(for:)`: every property for `displayScale` 1, 2, 3 and unset, for `displayGamut` sRGB, P3 and
-  unset. Does it follow the traits or the screen? Does an unset scale give 0, 1 or the screen's?
-- U5. `scale` set to 0, -2, 1.5 and 0.5: the value read back, and the pixel size, `size` and `scale` of
-  an image from a 20 by 12 renderer. Zero may be kept, or mean the screen's scale or 1. NaN and
-  infinity, each **alone**.
-- U6. Copies. After the renderer is made, change the original's `scale` and `opaque` and read
-  `renderer.format` and an image. Are two reads of `renderer.format` the same object? Does changing the
-  object a read returned (cast to the image format) change later images? Is `context.format` the same
-  object as `renderer.format`, and equal to it? What are `bounds` of the original, of the
-  renderer's format and of the context's, when the caller supplied the format?
-- U7. `copy()` of a format keeps which properties; is a copy `==` to its original?
+
+- U1. On the pinned screen all three factories produce scale 3, opaque false, range automatic (0), extended true, HDR false and zero bounds. Repeated calls yield distinct objects (`format_defaults`).
+- U2. Unspecified, automatic, extended and standard have raw values -1, 0, 1, 2. All of -2 through 4 and 100 are accepted with the same raw value (`range_raw_values`).
+- U3. The extended Boolean is false for -1 and 2, true for 0 and 1. Setting it false selects standard and true selects extended from either tested starting case (`range_switches`).
+- U4. Traits with scale 1, 2 or 3 retain that scale; unset uses 3. For every scale, unset gamut selects automatic, sRGB standard and P3 extended. Opaque and HDR are false and bounds zero (`trait_formats`).
+- U5. On 40×30 bounds, scale 0 reads back 0 but renders at screen scale 3 (120×90 pixels); 0.5 and 1.5 read back unchanged and render 20×15 and 60×45 pixels, respectively, all with size 40×30. Scale -2 reads back unchanged and returns a zero-size image of scale 1 with no CGImage fields. NaN and infinity read back as such and yield zero size (`scale_0`, `scale_0_5`, `scale_1_5`, `scale_negative_2`, `scale_nan`, `scale_infinity`).
+- U6. Initialization copies the supplied format: changing original scale 2 to 3 and opacity false to true leaves the renderer at scale 2, opaque false. Two renderer.format reads are identical; changing that object to scale 4 changes context.format and the returned image scale to 4. Context.format is distinct and unequal; original bounds remain zero while renderer and context bounds are (0,0,40,30). This contradicts the getter-copy documentation (`format_copy`).
+- U7. Copies retain all recorded format fields, including opacity and nonzero renderer bounds; copies are distinct and unequal to the originals (`format_copy`).
 
 Renderer and geometry
-- U8. Bounds with an origin, (10, 20, 40, 30) and (-10, -5, 40, 30), at scale 2: image size, the CTM and
-  clip bounds at entry, and where a fill at the origin of the bounds and one at (0, 0) land. Is the
-  origin moved to the corner of the image, or drawn relative to zero?
-- U9. Sizes that are not whole pixels: 10.5 by 7.25 at scales 1, 2 and 3, and 10.1 by 10.9 at scale 1.
-  Pixel counts (up, down or nearest), `size` of the image (requested, or pixels over scale), CTM and
-  clip bounds. The translation in the CTM shows whether the flip uses the requested or rounded height.
-- U10. Empty sizes: 0 by 0, 0 by 10, 10 by 0, -10 by 10, each **alone**. Is the closure called,
-  what is `size`, is `cgImage` nil, how many bytes do `pngData` and `jpegData` return?
-- U11. `allowsImageOutput` of an image renderer; the name of `rendererContextClass()`; and for
-  `UIGraphicsImageRenderer.context(with:)` with the format of a 20 by 12 renderer, nil or the size,
-  pixel format and CTM of what it returns (compare U13: is the flip there already, or does `prepare`
-  add it?).
-- U12. How often the closure runs per call (a counter, for all three methods, and with `automatic`,
-  where a system that inspects the content could run it twice).
+
+- U8. Both origin cases yield 80×60 pixels, size 40×30, scale 2 and clip equal to supplied bounds. CTM is (2,0,0,-2,-20,100) for origin (10,20), and (2,0,0,-2,20,50) for (-10,-5). Origin-relative fill reaches the corner; the fill at zero is outside the positive bounds, inside the negative ones (`bounds_positive`, `bounds_negative`).
+- U9. At scales 1, 2, 3, size 10.5×7.25 yields 11×8, 21×15, 32×22 pixels. Size 10.1×10.9 at 1 yields 11×11. Image size and clip size equal pixel dimensions divided by scale, and the CTM flip translation is the rounded pixel height (`fractional_1_10_5`, `fractional_2_10_5`, `fractional_3_10_5`, `fractional_1_10_1`).
+- U10. All four sizes (0,0), (0,10), (10,0), (-10,10) call no closure, return size zero with no CGImage, and return zero bytes for PNG and JPEG (`empty_0_0_*`, `empty_0_10_*`, `empty_10_0_*`, `empty_negative_10_10_*`, each of image, pngData, jpegData).
+- U11. allowsImageOutput true, rendererContextClass is UIGraphicsImageRendererContext. The context factory with the bounded scale-2 format returns 80×60, 8/32 bits, alpha 2, bitmap 8194, sRGB, row 320, identity CTM and clip (0,0,80,60). The drawing transform is absent before preparation (`output_context`).
+- U12. Each of image, pngData and jpegData calls its closure once at both standard and automatic range (`closure_counts`).
 
 State at entry
-- U13. For a 40 by 30 renderer at scales 1, 2 and 3: `ctm`, `userSpaceToDeviceSpaceTransform`,
-  `boundingBoxOfClipPath`, `isPathEmpty`, `interpolationQuality`, and the context's `width`, `height`,
-  `bitsPerComponent`, `bitsPerPixel`, `bytesPerRow`, `alphaInfo`, `bitmapInfo` and color space name. Any
-  of the bitmap properties may be zero if the context is not a plain bitmap context.
-- U14. The same for `UIGraphicsBeginImageContextWithOptions` at scales 1, 2, 3 and 0, to show whether
-  the two kinds of context start alike and whether D25 holds.
-- U15. Colors at entry: fill and stroke a shape without choosing a color. [BitmapContext](../CoreGraphics/BitmapContext.md) U8 shows
-  opaque black for the fill of a plain context (`default_fill`).
-- U16. Untouched pixels with `opaque` true (black, white, or leftover memory) and false, for the
-  renderer and for the older function; the alpha that (b) reads for the opaque ones; and what a
-  translucent fill and `cgContext.clear(_:)` leave in an opaque context.
-- U17. Reuse. In a first image change the CTM, clip, fill color, blend mode and alpha, and paint
-  everything; in a second from the same renderer fill a small rectangle without choosing a color. Do
-  state or pixels leak? Does the first image stay as it was? Repeat with one `saveGState()` left
-  unbalanced, and with one `restoreGState()` too many (**alone**).
-- U18. Nesting: an image made inside the closure of the same renderer, and of another one. Are the two
-  contexts different, are both images right, and which context is current after the inner call?
-- U19. `UIGraphicsGetCurrentContext()` against `cgContext` by identity during the closure; the
-  current context after the call, both when none was current and when one had been pushed.
-- U20. Unbalanced stack calls in the closure: a push without a pop, and a pop without a push (each
-  **alone**). What is current afterwards?
+
+- U13. At scales s=1,2,3, standard context has CTM (s,0,0,-s,0,30s), device transform (s,0,0,s,0,0), clip (0,0,40,30), empty path, interpolation 0, width 40s, height 30s, row 160s, 8/32 bits, alpha 2, bitmap 8194, kCGColorSpaceSRGB (`entry_scale_1`, `entry_scale_2`, `entry_scale_3`).
+- U14. Legacy options use the same geometry and numeric state at these scales and scale 0 selects 3, but space is kCGColorSpaceDeviceRGB. The opaque 28×18 scale-3 case has width 84, height 54, row 352, alpha 6, bitmap 8198 in context and image (`legacy_entry_scale_1`, `legacy_entry_scale_2`, `legacy_entry_scale_3`, `legacy_entry_screen`, `legacy_entry_opaque`).
+- U15. Renderer default fill and stroke produce opaque black (`entry_colors_false`, `entry_colors_true`).
+- U16. Untouched renderer and legacy pixels are transparent black if nonopaque, opaque black otherwise. In opaque contexts half-alpha red becomes premultiplied (0.501961,0,0,1), cleared pixels black with alpha 1 (`entry_colors_false`, `entry_colors_true`, `legacy_colors_false`, `legacy_colors_true`, `opaque_clear`).
+- U17. The subsequent rendering has normal entry state, fresh pixels and black default fill; earlier red image remains red. Extra save or restore does not prevent rendering and the next context still has normal entry state and black fill (`reuse_state`, `unbalanced_saveGState`, `unbalanced_restoreGState`).
+- U18. Same or different renderer nesting gives distinct contexts and restores outer current context, with independent correct red outer and green inner samples (`nesting`).
+- U19. Current context is identical to cgContext during drawing, restored afterwards with or without a previously pushed context; legacy image retrieval also succeeds during rendering (`current_context_identity`).
+- U20. Unbalanced push leaves renderer context current afterwards (extra context no longer current, original not restored); unbalanced pop leaves renderer context noncurrent during closure and original restored afterwards (`renderer_unbalanced_push`, `renderer_unbalanced_pop`).
 
 Fill, stroke, clip
-- U21. The mode of `fill(_:)`. Set the context's blend mode to `copy`, fill a translucent color over an
-  opaque one: is the context's mode, `normal` or `copy` used? The case with the context left at
-  `normal` tells `copy` from the rest. Repeat with `setAlpha(0.5)` to see whether the alpha counts.
-- U22. After `fill(_:blendMode: .multiply)`, does a following `cgContext.fill` still multiply? Ask the
-  same of `stroke(_:blendMode:)` and whether the two change the fill color, clip or alpha.
-- U23. The mode of `stroke(_:)`, with the inputs of U21.
-- U24. Where `stroke(_:)` paints. At scale 16 with the default line width, a border one point wide is
-  16 pixels. For the rectangle (10, 10, 20, 12) sample 0.25 and 0.75 points outside the edge and 0.25,
-  0.75 and 1.25 inside: centered on the edge, wholly inside and wholly outside give different sets.
-- U25. Does `stroke(_:)` follow `setLineWidth(4)`, `setLineDash` and `setLineJoin(.round)`? Sample at
-  widths between the candidates, in a gap, and at an outer corner. With width 4, does any inset
-  grow (half the width) or stay (half a point)? Is the context's line width kept for a later
-  `cgContext.stroke(_:)`, and what does a rectangle smaller than the line give?
-- U26. `fill(_:)` and `stroke(_:)` with a path pending in the context: is the path kept or discarded
-  (`isPathEmpty`)? With a negative width, an empty, a null and an infinite rectangle: what is painted?
-- U27. `clip(to:)` twice, (5, 5, 20, 20) then (15, 15, 20, 20): intersection, or the second alone? The
-  page speaks of setting the clip. Also after `cgContext.clip(to:)`, under a translated and scaled
-  CTM, with an empty, a null and a negative rectangle, inside `saveGState()` and `restoreGState()`,
-  and whether a pending path survives.
+
+- U21. Implicit fill uses copy even with context normal, and honors global alpha (half red replaces blue with premultiplied half red) (`fill_implicit_copy`, `fill_implicit_normal`, `fill_global_alpha`).
+- U22. Explicit multiply produces black on red over blue. Later ordinary CG fill produces red after either explicit operation, demonstrating that multiply does not persist for that fill (`fill_explicit_mode`, `stroke_explicit_mode`).
+- U23. Implicit stroke similarly uses copy and honors global alpha (`stroke_implicit_copy`, `stroke_implicit_normal`, `stroke_global_alpha`).
+- U24. Default one-point stroke is inside the rectangle: both outside samples clear, 0.25 and 0.75 inside red, 1.25 inside clear (`stroke_placement`).
+- U25. Width 4 paints the sweep samples at x=164,172,184,200,216 at scale 16, with samples x=156 and 232 clear, consistent with a four-point inside border. Later CG stroke retains width 4. Dash creates gaps; round join removes a corner sample present with miter; combined settings retain dash and width behavior. All samples of the undersized rectangle are clear (`stroke_line_settings`, `stroke_dash_settings`, `stroke_join_settings`, `stroke_combined_settings`, `stroke_smaller_than_width`).
+- U26. Fill and stroke discard the pending path. Negative rectangles paint sampled standardized regions; empty and null cases paint nothing; infinite fill paints all samples, infinite stroke none (`pending_path`, `fill_rect_empty`, `fill_rect_negative`, `fill_rect_null`, `fill_rect_infinite`, corresponding `stroke_rect_*`).
+- U27. Repeated clips intersect to (15,15,10,10). Transformed clip is (2,2,8,7), restoring state brings back (2,2,30,24). Pending path is discarded. Empty clip clears all samples; negative, null and infinite cases leave the recorded samples painted (`clip_intersection`, `clip_transformed`, `pending_path`, `clip_rect_empty`, `clip_rect_negative`, `clip_rect_null`, `clip_rect_infinite`).
 
 Images
-- U28. `currentImage`: before any drawing, its size, scale, orientation, pixel format and colors; after
-  later drawing, whether the earlier image is unchanged; whether two reads give one object; whether the
-  clip and the CTM at the time affect it; and whether it equals the final image in (a).
-- U29. A context object kept after the closure has ended: `currentImage`, and `cgContext` with a fill
-  and whether that fill reaches the image already returned (each **alone**).
-- U30. The pixel format of the result, reading (a), for **every** combination of `preferredRange`
-  (four cases), `opaque` (two) and content (nothing; opaque black; opaque gray; an sRGB color; the same
-  translucent; an extended sRGB color with red 1.2; a Display P3 red). No rule is documented for the
-  choice, so the table must be recorded whole (R68), for the image and for the context at entry.
-- U31. The color each range keeps for Display P3 (1, 0, 0) and for extended sRGB (1.2, -0.2, 0.5), read
-  by drawing into an 8-bit Display P3 context instead of sRGB: clamped to sRGB or kept.
-- U32. `image` after `cgContext` drew with another mode or layer open: an unclosed
-  `beginTransparencyLayer` at the end of the closure (**alone**).
-- U33. `pngData`: the header's width, height, bit depth, color type and the list of chunk types (a
-  resolution chunk among them?) for each range and for `opaque`; `size` and `scale` of `UIImage(data:)` at
-  renderer scale 2; samples of opaque and translucent fills after decoding; whether two calls are
-  byte-equal, and equal to `image(actions:).pngData()`. Compressed bytes themselves are not recorded.
-- U34. `jpegData`: the frame header's width, height, component count and sampling factors at quality
-  0, 0.5 and 1; what a transparent and a half-transparent region become (over black, white, or
-  premultiplied values as they are); the same for `opaque` true; a flat mid-range color at quality 1,
-  which tests "lossless"; and quality -1 and 2, with NaN **alone**, compared by byte equality to 0 and 1.
+
+- U28. Snapshot identity differs between reads. Initial snapshot transparent, and remains so after drawing; later snapshots and final image show two red and one clear sample, even after clip and CTM change. All four images 80×60, size 40×30, scale 2, orientation 0, sRGB, 8/32 bits, alpha 2, bitmap 8194 (`current_image_snapshot`).
+- U29. Retained context returns a late snapshot, size 40×30, with the same red and clear samples as the returned image. A late fill through retained cgContext leaves both sampled returned-image pixels unchanged (`retained_currentImage`, `retained_cgContext`).
+- U30. The following tables state the full result of the fourteen `range_table_<opaque>_<content index>` goldens. Each cell is context entry / image format; all images are 20×12, size 20×12, scale 1, orientation 0. All contexts have CTM (1,0,0,-1,0,12), clip (0,0,20,12), empty path and interpolation 0.
+
+| Label | Alpha | Bitmap | Bits/component,pixel | Color space | Model | Bytes/row | Width×height | Device transform |
+|---|---:|---:|---|---|---|---|---|---|
+| F1 | 0 | 0 | 0/0 | nil | - | 0 | 0×0 | 1,0,0,-1,0,12 |
+| F2 | 1 | 1 | 8/16 | kCGColorSpaceGenericGrayGamma2_2 | 0 | - | 20×12 | - |
+| F3 | 1 | 4353 | 16/64 | kCGColorSpaceExtendedSRGB | - | 160 | 20×12 | 1,0,0,1,0,0 |
+| F4 | 1 | 4353 | 16/64 | kCGColorSpaceExtendedSRGB | 1 | - | 20×12 | - |
+| F5 | 2 | 8194 | 8/32 | kCGColorSpaceSRGB | - | 96 | 20×12 | 1,0,0,1,0,0 |
+| F6 | 2 | 8194 | 8/32 | kCGColorSpaceSRGB | 1 | - | 20×12 | - |
+| F7 | 1 | 1 | 8/32 | kCGColorSpaceSRGB | 1 | - | 20×12 | - |
+| F8 | 0 | 0 | 8/8 | kCGColorSpaceGenericGrayGamma2_2 | 0 | - | 20×12 | - |
+| F9 | 5 | 4357 | 16/64 | kCGColorSpaceExtendedSRGB | - | 160 | 20×12 | 1,0,0,1,0,0 |
+| F10 | 5 | 4357 | 16/64 | kCGColorSpaceExtendedSRGB | 1 | - | 20×12 | - |
+| F11 | 6 | 8198 | 8/32 | kCGColorSpaceSRGB | - | 96 | 20×12 | 1,0,0,1,0,0 |
+| F12 | 6 | 8198 | 8/32 | kCGColorSpaceSRGB | 1 | - | 20×12 | - |
+| F13 | 5 | 5 | 8/32 | kCGColorSpaceSRGB | 1 | - | 20×12 | - |
+
+| Opaque | Content (index) | Unspecified (-1) | Automatic (0) | Extended (1) | Standard (2) |
+|---|---|---|---|---|---|
+| false | nothing (0) | F1/F2 | F1/F2 | F3/F4 | F5/F6 |
+| false | opaque black (1) | F1/F7 | F1/F7 | F3/F4 | F5/F6 |
+| false | opaque gray (2) | F1/F7 | F1/F7 | F3/F4 | F5/F6 |
+| false | sRGB color (3) | F1/F7 | F1/F7 | F3/F4 | F5/F6 |
+| false | translucent sRGB (4) | F1/F7 | F1/F7 | F3/F4 | F5/F6 |
+| false | extended sRGB (5) | F1/F4 | F1/F4 | F3/F4 | F5/F6 |
+| false | Display P3 red (6) | F1/F4 | F1/F4 | F3/F4 | F5/F6 |
+| true | nothing (0) | F1/F8 | F1/F8 | F9/F10 | F11/F12 |
+| true | opaque black (1) | F1/F13 | F1/F13 | F9/F10 | F11/F12 |
+| true | opaque gray (2) | F1/F13 | F1/F13 | F9/F10 | F11/F12 |
+| true | sRGB color (3) | F1/F13 | F1/F13 | F9/F10 | F11/F12 |
+| true | translucent sRGB (4) | F1/F13 | F1/F13 | F9/F10 | F11/F12 |
+| true | extended sRGB (5) | F1/F10 | F1/F10 | F9/F10 | F11/F12 |
+| true | Display P3 red (6) | F1/F10 | F1/F10 | F9/F10 | F11/F12 |
+
+- U31. In Display P3 samples, automatic, extended and unspecified give (1,0,0,1) and (1,0.145098,0.505882,1); standard gives (0.917647,0.2,0.137255,1) and (0.917647,0.2,0.498039,1) (`wide_color_samples`).
+- U32. Unclosed transparency layer leaves both recorded pixels clear (`unclosed_layer`).
+- U33. PNG output 48×32, decode scale 1 and size 48×32. Color type 6 nonopaque, 2 opaque. Standard, automatic and unspecified depth 8, chunks IHDR,sRGB,eXIf,pHYs,iDOT,IDAT,IDAT,IEND. Extended depth 16, replacing sRGB with iCCP,cICP. All comparisons with repeated PNG and image.pngData are byte-equal. Decoded standard/automatic/unspecified samples are (0.8,0.2,0.101961,1), (0.101961,0.4,0.05098,0.501961), clear, or alpha 1 in the latter two for opaque. Extended nonopaque gives (0.8,0.2,0.098039,1), (0.058824,0.2,0.035294,0.501961), clear; opaque gives (0.8,0.2,0.098039,1), (0.098039,0.4,0.05098,1), opaque black (`png_header`).
+- U34. JPEG frame 96×64 with 8-bit, 3 components; sampling factors 2×2,1×1,1×1 at 0 and 0.5, all 1×1 at 1. Transparent rendering composites over white, opaque rendering over black. At quality 1 the input (0.45,0.25,0.75,1) decodes to (0.45098,0.25098,0.752941,1), demonstrating changed color even there. Half-alpha samples at quality 1 are (0.898039,0.6,0.701961,1) nonopaque and (0.4,0.101961,0.203922,1) opaque. Quality -1 matches 0; 2 and NaN match 1 by byte equality (`jpeg_header`, `jpeg_quality_negative_1`, `jpeg_quality_2`, `jpeg_quality_nan`).
 
 Closures
-- U35. `runDrawingActions` on an image renderer: the order of calls, whether the completion gets the same
-  context object, which context is current in it, whether drawing there is allowed, and whether the
-  defaulted completion works. Which inputs make it throw is not documented: record whether a 0 by 0
-  renderer does (**alone**).
-- U36. A subclass of `UIGraphicsRenderer` that overrides `context(with:)` (an 8-bit bitmap context),
-  `prepare` and `rendererContextClass()`: the sequence of calls over two runs, and whether
-  the second run reuses the first context.
 
-Older functions and the stack
-- U37. `UIGraphicsBeginImageContextWithOptions` with scale 0: the image's `scale` against
-  `UIScreen.main.scale`. Scale -2 and 1.5. Sizes as in U9. Sizes 0 by 0, 0 by 10 and -10 by 10 (each
-  **alone**): is a context pushed, is an image returned, what does ending then do?
-- U38. `UIGraphicsBeginImageContext` against the options form with (false, 1): the (a) and U13 values
-  equal.
-- U39. `UIGraphicsGetImageFromCurrentImageContext()`: nil with no context; with a pushed plain bitmap
-  context (D27 says nil); inside an image renderer's closure; taken twice with drawing between (is
-  the first image unchanged?); and with the CTM and clip changed.
-- U40. `UIGraphicsEndImageContext()`: with no context; with a plain context pushed on top of an image
-  context (D28 says nothing happens: check what is current afterwards); inside a renderer's closure
-  (**alone**). Ending two nested image contexts restores the outer one by identity.
-- U41. `UIGraphicsPopContext()` with an empty stack (**alone**) and on an image context (**alone**).
-- U42. Does a push save the graphics state and the pop restore it? The page of the push mentions saving
-  the previous state. Change the CTM, clip and fill color of the pushed context before the pop and
-  read them after; do the same with the context that was current below, and with one context pushed twice.
-- U43. Is the stack per thread? Push on the main thread, read on another thread, waiting for it; then
-  push there and read on main.
-- U44. `setFill()`, `setStroke()` and `set()` act on the context on top of the stack: with a plain
-  context pushed inside a renderer's closure, which of the two contexts takes the color, and is the
-  renderer's color as before after the pop?
+- U35. Calls draw then completion with same context, current during draw but not during completion. Completion fill returns normally and default completion works; zero-size run throws without drawing (`run_drawing_actions`, `run_empty`).
+- U36. First run sequence class, context, prepare, draw; second class, prepare, draw with same CGContext reused (`renderer_subclass`).
+
+Older functions and stack
+
+- U37. Scale zero uses screen scale 3. Fractional sizes round like U9; scale 1.5 on 20×12 gives 30×18 and scale 1.5. Valid calls push and restore. Invalid negative scale and nonpositive sizes have the exception observations below; positive 0.5 scale on 20×12 gives 10×6, positive fractional widths and sizes give at least one pixel in the tested cases (`legacy_entry_screen`, `legacy_size_*`, `legacy_nearest_positive_scale`, `legacy_nearest_positive_size`, `legacy_nearest_positive_width`, `legacy_invalid_before_call`).
+- U38. Simple and options(false,1) state and image fields identical for 24×16 (`legacy_equivalence`).
+- U39. Nil without current context and with plain pushed CGContext; nonnil inside renderer. Snapshot before later drawing retains red and clear samples while subsequent snapshot is green and clear. Changing clip and CTM leaves snapshots full size and same samples (`legacy_no_context`, `plain_context_stack`, `current_context_identity`, `legacy_nested`, `legacy_changed_transform`).
+- U40. End without context leaves current unchanged; with plain context on top leaves plain current; inside renderer removes current renderer context and restores previous context after return. Nested image contexts restore outer by identity (`legacy_no_context`, `plain_context_stack`, `renderer_legacy_end`, `legacy_nested`, `legacy_unbalanced_end`).
+- U41. Empty pop leaves current unchanged, pop on image context restores previous (`pop_empty`, `legacy_unbalanced_pop`).
+- U42. Push/pop do not restore graphics state. Repeated context retains changed CTM (1,0,0,1,4,3), clip (2,3,14,12), green fill. Distinct lower and upper contexts retain changes made while covered/current respectively, including lower green and upper yellow fill and their changed clips/transforms (`push_graphics_state`, `push_distinct_contexts`).
+- U43. Stack is independent between main and worker threads in the tested sequence (`thread_context_stack`).
+- U44. Outer setFill red and inner set green affect their respective current contexts; outer remains red after inner context ends (`stack_colors`).
 
 ## Not probed
+
+- U5: for NaN and infinity the probes record readback and zero image size alone. Record closure count, image scale and CGImage presence separately for each input.
+- U22: explicit multiply fill/stroke preservation of clip and global alpha, independently of blend mode, needs samples with nondefault clip and alpha. A subsequent CG stroke with distinct stroke color would verify preservation of stroke state.
+- U35: completion fill returned normally; a sample of currentImage taken after completion drawing would establish whether the fill takes effect.
+- U44: setStroke on a plain context pushed inside a renderer closure, with a stroke in each context before and after pop, needs sampled colors. The existing stack_colors uses an inner legacy image context and fill.
+- U15: legacy default stroke and fill before setting a color need samples in a nonopaque context.
 
 - A bitmap too large to allocate: no input has a bounded cost that shows the limit.
 - One renderer used by two threads at the same time: the outcome would not be deterministic.
@@ -321,7 +287,7 @@ stack. The range-selection table includes both opacity settings and each of the 
 categories in U30. The probes in the holdout set repeat public observations with different
 dimensions, colors, scales or drawing coordinates, covering format copying, image and context
 geometry, range selection, drawing and clipping, snapshots, reuse, nesting, encoding and legacy
-context-stack behavior. All observations await an oracle run.
+context-stack behavior. The public observations above cite the committed oracle goldens.
 
 ## Ended the process
 
@@ -333,20 +299,4 @@ could not be allocated. The precondition for bounded valid inputs is positive wi
 with a positive scale or zero for screen scale. The four crashing sources were discarded.
 The probes legacy_invalid_before_call, legacy_nearest_positive_width,
 legacy_nearest_positive_size and legacy_nearest_positive_scale observe the state before
-the failing call and the neighboring valid inputs. The remaining oracle recorder failures
-were repaired by converting geometry and CGFloat explicitly to JSON-compatible numeric arrays
-and Double values.
-
-### Extended observations after review
-
-U25 now has separate width, dash, join and undersized-rectangle observations, with
-a transverse border sweep and corner samples for both join styles. A combined-settings
-probe also records the interaction and the subsequent Core Graphics stroke. U14 has an
-opaque legacy context observation of both context and image formats. U28 reads the
-snapshot again after translating and clipping the context, with samples on both sides
-of the clip inside the painted region. U29 samples the previously returned image before
-and after a late fill, and the late snapshot after drawing. U17 records the next
-context's full entry state and samples after an unbalanced save or restore. U42 records
-fill colors after popping both repeated and distinct contexts, including changes made
-to the covered context. U7 copies an opaque format and a renderer's bounded format.
-These new and revised observations require fresh oracle answers.
+the failing call and the neighboring valid inputs. The remaining recorder failures were repaired before the committed oracle run.
