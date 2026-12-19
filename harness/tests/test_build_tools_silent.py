@@ -22,18 +22,21 @@ class BuildToolsSilentTests(unittest.TestCase):
         self.addCleanup(scratch.cleanup)
         self.tree = Path(scratch.name)
         subprocess.run(["git", "init", "-q"], cwd=self.tree, check=True, timeout=10)
-        for name in ("tools/build", "tools/build-harfbuzz", "harness/checkout_env.py", "harness/target_modules.py", "toolchain/SWIFT_VERSION"):
+        for name in ("tools/build", "harness/checkout_env.py", "harness/target_modules.py", "toolchain/SWIFT_VERSION"):
             destination = self.tree / name
             destination.parent.mkdir(parents=True, exist_ok=True)
             shutil.copyfile(ROOT / name, destination)
         (self.tree / "ThirdParty").mkdir()
-        for module in ("Combine", "ImageIO", "QuartzCore", "CoreText", "SwiftUI", "SwiftData", "UserNotifications", "NashiHost", "nashi"):
+        inventory = runpy.run_path(str(self.tree / "harness/target_modules.py"))
+        self.target_modules = inventory["TARGET_SWIFT_MODULES"] + inventory["TARGET_EXECUTABLES"]
+        for module in ("ImageIO", "QuartzCore", *self.target_modules):
             (self.tree / "Sources" / module).mkdir(parents=True)
         (self.tree / "Sources/NashiHost/Swift").mkdir()
         self.script("fake-swiftc", 'for arg in "$@"; do if [ "${output:-}" = yes ]; then touch "$arg"; exit 0; fi; if [ "$arg" = -o ]; then output=yes; fi; done; exit 1\n')
         self.script("harness/limited", 'printf "limiter notice\\n" >&2\n'
                     'if [ "$1" = swift ]; then exit 0; fi\nexec "$@"\n')
         self.script(FRAMEWORKS, "exit 0\n")
+        self.script("tools/build-harfbuzz", "printf '%s\\n' '{\"swiftc_flags\":[],\"link_flags\":[]}'\n")
         flags = dict(version=1, triple="stand-in", swiftc=str(self.tree / "fake-swiftc"), clang="/bin/true",
                      swiftc_flags=[], clang_flags=[], link_flags=[])
         self.script(UIKIT, 'mkdir -p "$4"\n'
@@ -86,18 +89,13 @@ class BuildToolsSilentTests(unittest.TestCase):
             self.assertIn(library, command)
         self.assertIn(("-I", str(self.tree / "Sources/NashiHost/PNG")), pairs)
 
-    def add_coretext(self, output):
-        (self.tree / "Sources/CoreText").mkdir()
-        with (self.tree / "harness/target_modules.py").open("a") as modules:
-            modules.write('\nTARGET_SWIFT_MODULES = ("Combine", "CoreText", "NashiHost")\n')
-        self.script("tools/build-harfbuzz", output)
-
     def test_text_flags_reach_only_coretext(self):
+        self.assertIn("CoreText", self.target_modules)
         private = dict(swiftc_flags=["-I", "private-harfbuzz", "-Xcc", "-Iprivate-freetype"],
                        link_flags=["-lnashi-harfbuzz", "-lfreetype"])
-        self.add_coretext("printf '%s\\n' " + shlex.quote(json.dumps(private)) + "\n")
+        self.script("tools/build-harfbuzz", "printf '%s\\n' " + shlex.quote(json.dumps(private)) + "\n")
         _, log = self.build(0)
-        for module in ("Combine", "CoreText", "NashiHost", "nashi"):
+        for module in self.target_modules:
             commands = [line.decode().split() for line in log.splitlines()
                         if ("-module-name " + module + " ").encode() in line]
             self.assertEqual(len(commands), 1, module)
@@ -110,7 +108,7 @@ class BuildToolsSilentTests(unittest.TestCase):
                 self.assertNotIn(value, flags[key])
 
     def test_malformed_text_flags_fail_coretext_build(self):
-        self.add_coretext("printf '%s\\n' '{\"swiftc_flags\":[]}'\n")
+        self.script("tools/build-harfbuzz", "printf '%s\\n' '{\"swiftc_flags\":[]}'\n")
         report, log = self.build(3)
         self.assertIn("invalid private compiler flags", report["tail"])
         self.assertNotIn(b"-module-name CoreText", log)
