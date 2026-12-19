@@ -80,10 +80,10 @@ func probe_ImageIO_ImageDestination_png_animation_destination_delay(_ r: Recorde
     let data = NSMutableData()
     guard let destination = CGImageDestinationCreateWithData(data as CFMutableData, "public.png" as CFString, 3, nil) else { r.record("created", false); return }
     r.record("created", true)
-    CGImageDestinationSetProperties(destination, [String(describing: kCGImagePropertyPNGDictionary): [String(describing: kCGImagePropertyAPNGLoopCount): 3, String(describing: kCGImagePropertyAPNGLoopCount): 3] as CFDictionary] as CFDictionary)
-    CGImageDestinationAddImage(destination, image(48,32,0), [String(describing: kCGImagePropertyPNGDictionary): [String(describing: kCGImagePropertyAPNGLoopCount): 3] as CFDictionary] as CFDictionary)
-    CGImageDestinationAddImage(destination, image(48,32,1), [String(describing: kCGImagePropertyPNGDictionary): [String(describing: kCGImagePropertyAPNGLoopCount): 3] as CFDictionary] as CFDictionary)
-    CGImageDestinationAddImage(destination, image(48,32,2), [String(describing: kCGImagePropertyPNGDictionary): [String(describing: kCGImagePropertyAPNGLoopCount): 3] as CFDictionary] as CFDictionary)
+    CGImageDestinationSetProperties(destination, [String(describing: kCGImagePropertyPNGDictionary): [String(describing: kCGImagePropertyAPNGLoopCount): 3, String(describing: kCGImagePropertyAPNGDelayTime): 0.1] as CFDictionary] as CFDictionary)
+    CGImageDestinationAddImage(destination, image(48,32,0), nil)
+    CGImageDestinationAddImage(destination, image(48,32,1), nil)
+    CGImageDestinationAddImage(destination, image(48,32,2), nil)
 
     r.record("finalized", CGImageDestinationFinalize(destination))
     observe(data as Data)
