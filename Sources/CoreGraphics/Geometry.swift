@@ -219,7 +219,7 @@ public struct CGRect: Sendable, BitwiseCopyable {
     }
 
     public var maxX: CGFloat {
-        size.width <= 0 ? origin.x : origin.x + size.width
+        minX + width
     }
 
     public var minY: CGFloat {
@@ -231,7 +231,7 @@ public struct CGRect: Sendable, BitwiseCopyable {
     }
 
     public var maxY: CGFloat {
-        size.height <= 0 ? origin.y : origin.y + size.height
+        minY + height
     }
 
     public var isEmpty: Bool {
@@ -320,17 +320,17 @@ public struct CGRect: Sendable, BitwiseCopyable {
             remainder.origin.x += distance
             remainder.size.width -= distance
         case .maxXEdge:
-            slice.origin.x = maxX - distance
-            slice.size.width = distance
             remainder.size.width -= distance
+            slice.origin.x += remainder.size.width
+            slice.size.width = distance
         case .minYEdge:
             slice.size.height = distance
             remainder.origin.y += distance
             remainder.size.height -= distance
         default:
-            slice.origin.y = maxY - distance
-            slice.size.height = distance
             remainder.size.height -= distance
+            slice.origin.y += remainder.size.height
+            slice.size.height = distance
         }
         return (slice, remainder)
     }

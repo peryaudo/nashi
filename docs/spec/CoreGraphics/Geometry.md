@@ -437,14 +437,17 @@ bit-encoding probe sources.
   with the existing numerical-edge containment test, differing from the documented
   equality with a union computed from those edges.
 
-### Further finite rounding questions awaiting oracle answers
+### Further finite rounding oracle answers
 
 - U19: `rect_divide_rounding` records the slice and remainder component bits for
   all four edges with origin (0.1, 0.1), size (0.7, 0.7) and distance 0.3.
   At the maximum edges, subtracting the distance from the far edge and adding
   the remaining extent to the near edge give different cut coordinates.
-  Subtracting computed edges can also give a different remaining extent from
-  subtracting the distance from the stored extent. Holdout coverage samples
+  The oracle records a maximum-edge cut at 0.5 (bits `3fe0000000000000`)
+  and a remaining extent of bits `3fd9999999999999` for all four edges.
+  This agrees with subtracting the distance from the standardized extent
+  and adding the remainder extent to the minimum edge for a maximum-edge cut.
+  Holdout coverage samples
   division with alternate finite fractional inputs.
 - U9, U15, U16 and U19: the reversed-rounding probes use origin (0.1, 0.1)
   and size (-0.7, -0.7). The original origin and the standardized origin plus
@@ -456,11 +459,19 @@ bit-encoding probe sources.
   ordinary rectangle at (0, 0) with size (0.25, 0.25), preserving the differing
   far edges in the intersection extent. `rect_divide_reversed_rounding` records
   slice and remainder bits from both maximum edges at distance 0.05.
-  Each operation awaits its own oracle answer.
+  The derived probe records maximum coordinates with bits `3fb9999999999998`,
+  agreeing with adding the positive extent to the standardized origin.
+  The union and intersection goldens agree with using these computed far edges,
+  recording extent bits `3ff004189374bc6a` and `3fb9999999999998` respectively
+  on both axes. The division probe records cut coordinate bits `3fa9999999999990`
+  and remaining extent bits `3fe4cccccccccccc`, consistent with adding the
+  remaining extent to the standardized origin.
 - U14: `rect_inset_rounding` records the result component bits for origin
   (0.1, 0.1), size (0.7, 0.7) and inset distances (0.3, 0.3). Subtracting twice
   the inset from the size and subtracting the moved minimum edge from the
-  moved maximum edge give different extents.
+  moved maximum edge give different extents. The oracle records both extent bits
+  as `3fb9999999999998`, agreeing with subtracting twice the inset from the
+  standardized extent.
 
 ## Not probed
 
