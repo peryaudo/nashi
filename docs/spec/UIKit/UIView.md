@@ -430,8 +430,8 @@ Layer-backed behavior, confirmed and qualified by the observations below:
   above 2 puts 5 immediately after 2. Front moves 1 after 4, and back
   moves 4 before 1. View order omits bare.
 - V25. `layer_tree_detach`: removing layer 2 removes view 2 from the
-  parent's subviews and the view no longer reports that parent as its
-  superview. `layer_tree_reorder`:
+  parent's subviews, leaving both arrays at 1,3,4, and the detached
+  view's superview is nil. `layer_tree_reorder`:
   reversing layers reverses views while preserving parent identity.
 - V26. `layer_tree_depth`: zPosition change preserves both orders and parent.
 - V27. `subviews_copy`: previously read array stays at four elements after
@@ -441,6 +441,7 @@ Layer-backed behavior, confirmed and qualified by the observations below:
   while the child survives, and the child's parent is nil.
 - V29. `descendant`: true for self, parent and grandparent; false for the
   inverse descendant query, siblings and an unrelated view.
+  `descendant_window`: an attached child is a descendant of its window.
 
 ### Callbacks
 
@@ -495,6 +496,14 @@ order inside each callback. The pseudonyms below are the probe's view labels.
   Clearing b's override and adding a subtree to a red parent notify b,c;
   removal from that red parent produces no events in the detached setup.
   The window setup also reports a,b,c for the top color change.
+  `tint_callbacks_window_add`: attaching a subtree whose root b has explicit
+  green tint notifies only c, which reads green (0,1,0,1).
+  `tint_callbacks_window_add_inherited`: attaching a subtree inheriting its
+  red parent's tint notifies b then c, both reading red (1,0,0,1).
+  `tint_callbacks_window_clear`: clearing b's explicit green under a red
+  parent notifies b then c, both reading red.
+  `tint_callbacks_window_{remove,remove_inherited,same}`: detaching either
+  subtree or assigning the same red again produces no callbacks.
 - V46. `tint_callbacks_{hidden,transparent}`: all a,b,c still receive
   callbacks and read the new blue color during them.
 
@@ -506,9 +515,10 @@ order inside each callback. The pseudonyms below are the probe's view labels.
   match both succeed.
 - V49. `tag_range`: -9, -9223372036854775808, 9223372036854775807 and 0
   round-trip in the integer records.
-- V50. `window_tree`: a newly constructed window is hidden, does not
-  report itself as its own window, has no superview; children one and two
-  levels down report the window and both clear it on subtree removal.
+- V50. `window_tree`: a newly constructed window has a nil window property
+  before any children are added. It is hidden and has no superview. Children
+  one and two levels down report the window and both clear it on subtree
+  removal.
 
 ### Conversion
 
@@ -525,8 +535,12 @@ order inside each callback. The pseudonyms below are the probe's view labels.
   conversion's (75,121).
 - V54. `convert_cross_trees`: point (12,17) gives (59,77) across detached
   trees and (-23,-30) across the two windows. Conversion to self returns
-  (12,17).
-- V55. The paired layer records in V51–V53 and V57 establish agreement
+  (12,17). `convert_rect_cross_trees`: the rectangle (12,17,23,37)
+  becomes (59,77,23,37) to the other detached tree and (-35,-43,23,37)
+  from it. Across the two windows the corresponding results are
+  (-19,-21,23,37) and (43,55,23,37). Both self conversions return the
+  input rectangle. All four cross-tree results agree with layer conversion.
+- V55. The paired layer records in V51–V54 and V57 establish agreement
   in those explicit conversions and the difference for nil.
 - V56. `convert_point_precision`: the converted thirds have Double bit
   strings 13855840291062633814 and 13853260103776119466, preserving
@@ -546,8 +560,9 @@ order inside each callback. The pseudonyms below are the probe's view labels.
   local hidden/alpha values and unmodified descendants, `snapshot_tint`
   inherited red and explicit blue, `snapshot_subclass` the recorder's
   "<private>" class label, and `snapshot_clips` retains the protruding
-  child's structural frame. These are structural records, not clipping
-  pixel observations.
+  child's structural frame and records both clipsToBounds and layer
+  masksToBounds true. These records describe structure rather than rendered
+  pixels.
 - V60. `boundary_insert_high`: appends at index 10 to four children.
   `boundary_insert_negative`: index -1 leaves both arrays unchanged and
   the candidate's superview nil. `callbacks_insert_negative` also records
@@ -560,36 +575,59 @@ order inside each callback. The pseudonyms below are the probe's view labels.
 - V64. See "Ended the process" for cycle and self insertion. The goldens
   `boundary_cycle_precondition` and `boundary_cycle_distinct_branch`
   record the initial hierarchy and successful distinct-branch insertion.
-- V65. See "Ended the process" for NaN in frame, bounds and center.
+- V65. See "Ended the process" for NaN in frame, bounds and center and
+  either sign of infinity in frame width or height.
   `{frame,bounds,center}_before_nan`, `{frame,bounds,center}_finite_neighbor`
   and `{frame,bounds,center}_finite_all_components` record the initial
-  values and valid assignments. The corresponding `{frame,bounds,center}_infinity`
-  probes return normally and preserve the infinite x component.
-  `transform_nan` and `transform_infinity` retain the nonfinite affine a
-  component in view and layer, and both frames become the infinite rectangle
-  sentinel. `alpha_nan` and `alpha_infinity` preserve the assigned values.
+  values and valid assignments. All the following returning geometry probes
+  have matching view and layer fields.
+  - `frame_infinity` and `frame_infinity_{x_negative,y_positive,y_negative}`:
+    either sign of infinity in an origin coordinate returns normally,
+    preserving that coordinate and the finite size (40,60). Bounds origin
+    remains (12,-8), bounds size becomes (40,60), and center's corresponding
+    coordinate has the same infinity. An infinite frame size in either sign
+    instead ends the process.
+  - `bounds_infinity` and `bounds_infinity_{x_negative,y_positive,y_negative}`:
+    either sign of infinity in a bounds origin coordinate is preserved, with
+    finite frame (55,40,40,60) and center (75,70).
+    Unlike frame size, bounds accepts infinite width or height.
+    `bounds_infinity_width_positive` gives bounds (10,20,+Infinity,60)
+    and frame (-Infinity,40,+Infinity,60).
+    `bounds_infinity_width_negative` gives bounds
+    (-Infinity,20,+Infinity,60) and the same frame.
+    `bounds_infinity_height_positive` gives bounds (10,20,40,+Infinity)
+    and frame (55,-Infinity,40,+Infinity).
+    `bounds_infinity_height_negative` gives bounds
+    (10,-Infinity,40,+Infinity) and the same frame. Center stays (75,70)
+    in all four size cases. Negative infinite sizes standardize to positive
+    infinity and shift the bounds origin to negative infinity.
+  - `center_infinity` and `center_infinity_{x_negative,y_positive,y_negative}`:
+    either sign of infinity in either center coordinate is preserved in
+    that coordinate of both center and frame origin. Bounds remain
+    (12,-8,90,60).
+  - `transform_infinity`, `transform_infinity_a_negative` and
+    `transform_infinity_{b,c,d,tx,ty}_{positive,negative}`:
+    each of the six affine components independently preserves both signs
+    of infinity in the view getter and layer affine transform. All yield the
+    infinite rectangle sentinel for the frame, with unchanged bounds
+    (12,-8,90,60) and center (75,70). `transform_nan` similarly preserves
+    NaN in the affine a component and yields the infinite rectangle sentinel.
+    `alpha_nan` and `alpha_infinity` preserve the respective assigned values.
 - V66. `tint_pattern_boundary`: pattern-color assignment returned normally
   and the getter was non-nil (assigned true), contrary to the exception
-  promised by [tint].
+  promised by [tint]. Both receiver and descendant effective tint are equal
+  to the assigned pattern and to each other.
 
 ## Not probed
 
-- V25: whether the old child's superview is nil after direct layer detachment
-  (the golden only tests identity against the former parent).
-- V29: descendant-of-window for an attached child has no separate record.
-- V45: callback logs for adding and removing a tinted subtree in a window,
-  and clearing tint or setting the same tint again in a window.
-- V50: whether the window's own window is nil; the golden only tests self identity.
-- V54: cross-tree rectangles and the reverse conversion direction were not recorded.
-- V59: snapshot_clips records the protruding geometry but omits the clipping flag.
-- V65: infinity in the other geometry components, negative infinity, and
-  nonfinite affine components other than a were not independently observed.
-- V66: the pattern-color probe records a non-nil getter without the resulting
-  color equality or descendant inheritance.
+- V54: the reverse point conversion across windows and detached trees is
+  not recorded, although both rectangle directions are recorded.
+- V65: NaN in affine b, c, d, tx and ty has no independent observation.
+  Negative infinity in alpha is also unobserved.
 
 ## Ended the process
 
-In the first simulator run (2026-12-18), the following public calls ended the
+In the simulator runs of 2026-12-18, the following public calls ended the
 process with an uncaught exception. They were discarded by the conformance tool.
 
 - V64: addSubview(_:) on a UIView with four immediate children, passing the
@@ -601,7 +639,8 @@ process with an uncaught exception. They were discarded by the conformance tool.
 - V65: assigning frame or bounds to (NaN, 20, 40, 60), or center to
   (NaN, 20), on a UIView originally made with frame (30, 40, 90, 60) and bounds
   origin (12, -8), produced invalid-geometry exceptions. The second run
-  independently assigned NaN to y, width and height of frame and bounds, and to y of center, from the same initial state. The remaining
+  independently assigned NaN to y, width and height of frame and bounds,
+  and to y of center, from the same initial state. The remaining
   rectangle components were (10, 20, 40, 60) and point components (10, 20).
   Each assignment ended the process with an invalid-geometry exception.
   The precondition is that no component of frame, bounds or center may be NaN.
@@ -622,47 +661,3 @@ process with an uncaught exception. They were discarded by the conformance tool.
 The first run also exposed recorder conversion failures for Core Graphics
 values. Those probes now explicitly record the components as Swift Double
 arrays, retaining the same coordinates and comparison kind.
-
-The second oracle run observed that insertSubview at index -1 left the inserted
-view's superview nil and both ordering arrays unchanged. The separate callback
-probe recorded no superview-move or did-add callbacks and likewise found no
-superview.
-
-## Additional probe coverage from review
-
-- V25 records whether the detached subview's superview is nil, as well as its
-  identity relative to the previous parent.
-- V29 adds the window ancestor case. V50 records the nil test on a newly
-  constructed window before inserting any child.
-- V45 records the callback sequence and the RGBA components observed in each
-  callback during attachment and detachment of explicit and inherited-tint
-  subtrees, clearing an explicit tint, and assigning an equal tint in a window.
-- V54 records rectangle conversion to and from another detached tree and
-  another window, alongside layer conversions and the self conversion.
-- V59 includes both clipping flags alongside the clipping snapshot.
-- V65 now tests each sign of infinity independently in each rectangle, point,
-  and affine-transform component. The original positive-infinity probes
-  record the first component. The oracle returned goldens for the remaining
-  components except the four frame-size infinities documented above.
-- V66 compares the assigned pattern tint to the receiver's effective tint
-  and the child's effective tint.
-
-The subsequent oracle run answered the additional observations:
-
-- V25: removing the subview layer removed the subview from both lists and left
-  its superview nil (layer_tree_detach).
-- V29 and V50: a child is a descendant of its window, while a newly constructed
-  window's own window property is nil (descendant_window, window_tree).
-- V45: attachment of a subtree whose root has explicit green tint notified only
-  its descendant with green. With inherited tint, attachment notified the root
-  and descendant, in that order, with red. Clearing explicit green under a red
-  parent notified the root and descendant in that order with red. Detaching either
-  subtree and assigning the same red again had empty logs (tint_callbacks_window
-  variants).
-- V54: the rectangle conversions between detached trees and across windows
-  agreed with the layer conversions for the recorded inputs. Both self
-  conversions returned the original rectangle (convert_rect_cross_trees).
-- V59: both clipping flags were true in the clipping snapshot (snapshot_clips).
-- V66: the assigned pattern was equal to both the receiver's and the child's
-  effective tint, contrary to the exception described by the documented source
-  (tint_pattern_boundary).
