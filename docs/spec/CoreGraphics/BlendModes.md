@@ -347,9 +347,10 @@ about the format; stored premultiplied bytes divided by 255, recorded as `.sampl
 at least 1.5 points from every edge, the edges of the overlap, of the clip and of the layer's
 rectangle included. The background is painted with `normal` on a new, transparent bitmap. Each
 drawing probe also samples a background pixel the source does not cover. The byte-ramp probes
-record the stored components as integer arrays, under exact comparison, to distinguish rounding
-that falls within the ordinary sample tolerance. The nonseparable-mode probes also record exact
-bytes for near-neutral and saturated color pairs.
+record stored components divided by 255 as `.sample`, with the same 2/255 comparison tolerance
+as other drawing probes. The six-decimal golden values retain enough precision to recover each
+original byte for analysis of rounding. The nonseparable-mode probes use the same recording
+method for near-neutral and saturated color pairs.
 
 ## Holdout coverage
 

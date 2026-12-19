@@ -7,11 +7,11 @@ func probe_CoreGraphics_BlendModes_color_luminance_bytes(_ r: Recorder) {
         CGContext(data: nil, width: 24, height: 24, bitsPerComponent: 8, bytesPerRow: 0,
                   space: CGColorSpaceCreateDeviceRGB(), bitmapInfo: format.rawValue)!
     }
-    func samples(_ c: CGContext, _ xs: [Int] = [4, 12, 20]) -> [[Int]] {
+    func samples(_ c: CGContext, _ xs: [Int] = [4, 12, 20]) -> [[Double]] {
         let bytes = c.data!.assumingMemoryBound(to: UInt8.self)
         return xs.map { x in
             let offset = 12 * c.bytesPerRow + x * 4
-            return (0..<4).map { channel in Int(bytes[offset + channel]) }
+            return (0..<4).map { channel in Double(bytes[offset + channel]) / 255 }
         }
     }
     let full = CGRect(x: 0, y: 0, width: 24, height: 24)
@@ -34,7 +34,7 @@ func probe_CoreGraphics_BlendModes_color_luminance_bytes(_ r: Recorder) {
         ([0, 255, 255], [255, 0, 0])
     ]
     let alphas: [(CGFloat, CGFloat)] = [(1, 1), (1, 0.5), (0.5, 1), (0.5, 0.5)]
-    var results: [[[Int]]] = []
+    var results: [[[Double]]] = []
     for (d, s) in pairs {
         for (da, sa) in alphas {
             let c = bitmap()
@@ -46,5 +46,5 @@ func probe_CoreGraphics_BlendModes_color_luminance_bytes(_ r: Recorder) {
             results.append(samples(c))
         }
     }
-    r.record("bytes", results)
+    r.record("bytes", results, as: .sample)
 }

@@ -7,18 +7,18 @@ func probe_CoreGraphics_BlendModes_plusLighter_byte_ramp(_ r: Recorder) {
         CGContext(data: nil, width: 24, height: 24, bitsPerComponent: 8, bytesPerRow: 0,
                   space: CGColorSpaceCreateDeviceRGB(), bitmapInfo: format.rawValue)!
     }
-    func samples(_ c: CGContext, _ xs: [Int] = [4, 12, 20]) -> [[Int]] {
+    func samples(_ c: CGContext, _ xs: [Int] = [4, 12, 20]) -> [[Double]] {
         let bytes = c.data!.assumingMemoryBound(to: UInt8.self)
         return xs.map { x in
             let offset = 12 * c.bytesPerRow + x * 4
-            return (0..<4).map { channel in Int(bytes[offset + channel]) }
+            return (0..<4).map { channel in Double(bytes[offset + channel]) / 255 }
         }
     }
     let full = CGRect(x: 0, y: 0, width: 24, height: 24)
     let center = CGRect(x: 8, y: 0, width: 8, height: 24)
     let components: [CGFloat] = [0, 1, 17, 63, 127, 128, 129, 191, 254, 255]
     let alphas: [CGFloat] = [0, 1, 63, 127, 128, 191, 254, 255]
-    var results: [[[Int]]] = []
+    var results: [[[Double]]] = []
     for component in components {
         for alpha in alphas {
             let c = bitmap()
@@ -53,5 +53,5 @@ func probe_CoreGraphics_BlendModes_plusLighter_byte_ramp(_ r: Recorder) {
             results.append(samples(c))
         }
     }
-    r.record("bytes", results)
+    r.record("bytes", results, as: .sample)
 }
