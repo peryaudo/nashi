@@ -364,19 +364,21 @@ process with an uncaught exception. They were discarded by the conformance tool.
   initial hierarchy and a valid neighboring insertion.
 - V65: assigning frame or bounds to (NaN, 20, 40, 60), or center to
   (NaN, 20), on a UIView originally made with frame (30, 40, 90, 60) and bounds
-  origin (12, -8), produced invalid-geometry exceptions. The observed
-  precondition is that the x component of the assigned rectangle origin or
-  center must not be NaN. The first run tested only x. Independent new probes
-  assign NaN to the y coordinate, width and height of frame and bounds, and
-  the y coordinate of center. Their outcomes remain open until the oracle runs.
-  Each property's before-NaN and finite-neighbor probes observe the state
-  immediately before the rejected x call and the same assignment with a finite
-  x coordinate.
+  origin (12, -8), produced invalid-geometry exceptions. The second run independently assigned NaN to y, width and height of frame and
+  bounds, and to y of center, from the same initial state. The remaining
+  rectangle components were (10, 20, 40, 60) and point components (10, 20).
+  Each assignment ended the process with an invalid-geometry exception.
+  The precondition is that no component of frame, bounds or center may be NaN.
+  Each property's before-NaN probe observes the state immediately before the
+  rejected calls. The finite-neighbor and finite-all-components probes replace
+  the NaN component in the respective first and second run inputs with a finite
+  coordinate or size.
 
 The first run also exposed recorder conversion failures for Core Graphics
 values. Those probes now explicitly record the components as Swift Double
 arrays, retaining the same coordinates and comparison kind.
 
-The negative-index insertion probe records the inserted view's superview along
-with both orderings. A separate callback probe asks whether the rejected index
-invokes the superview-move or did-add callbacks. Both await new oracle observations.
+The second oracle run observed that insertSubview at index -1 left the inserted
+view's superview nil and both ordering arrays unchanged. The separate callback
+probe recorded no superview-move or did-add callbacks and likewise found no
+superview.
