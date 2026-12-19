@@ -293,7 +293,7 @@ Rendering mode and tint
   the supplied tint, even template, multiplying source alpha by tint alpha.
 - U29. `derived_attributes`: tinted scale-2 right image retains the original
   CGImage object, 40×24 pixels, all insets and mode. Left-oriented tint and
-  direct CGImage samples were omitted (see Not probed).
+  direct CGImage samples await the added probe below.
 - U30. `tint_explicit_modes`: explicit mode is reflected in the row, and
   purple is drawn in all three modes with the source alpha.
 - U31. `tint_twice`: opaque blue replaces red; changing rendering mode
@@ -333,7 +333,7 @@ Encoding
   chunks IHDR,sRGB,eXIf,pHYs,iDOT,IDAT,IDAT,IEND; repeated calls equal.
   `encode_format_gray_eight`, `encode_format_gray_sixteen` and
   `encode_format_wide_sixteen` give the formats in U48. Gray and wide-color
-  decoded sample comparisons are open.
+  decoded sample comparisons await the added probes below.
 - U43. `encode_orientation_png`: all orientations encode stored 40×24
   dimensions, decode with the original orientation and scale 1, draw the
   expected quadrant order, repeat encoding byte-identically.
@@ -388,19 +388,17 @@ No public golden for this area records a process ending.
 
 ## Not probed
 
-- U29: for `withTintColor` on a left-oriented scale-2 image with caps and
-  alignment, record attribute row, CGImage identity and direct CGImage samples.
-- U37: the scale-2 red center needs additional cap/scale combinations (for example
-  scale 2 with a three-pixel center and scale 3 with a one-pixel center), sampling
-  both cap interiors and the stretched or tiled region.
-- U38–U39: to locate cap seams in a small destination and settle placement
-  for rotated scaled images, sample additional points between the candidate
-  boundaries, away from interpolated edges.
-- U42: gray and 16-bit wide-color PNG round-trip decoded colors and size.
-- U48: encoding a genuine non-mask CGImage with alphaInfo.alphaOnly; the
-  nil-space CGContext attempt produced a mask.
-- U21/U47: positive and negative infinity as draw alpha and JPEG quality,
-  recording samples and encoding success and equivalence to endpoint values.
+- U48: encoding a genuine non-mask CGImage with alphaInfo.alphaOnly.
+  The direct gray-space CGImage initializer returned nil in the initial
+  UIImage oracle run. The optional nil-space CGContext initializer followed
+  by makeImage() returned a mask in `encode_format_alpha_only`. The
+  gray-space CGContext route also produces a mask, as observed in
+  [CoreGraphics/CGImage](../CoreGraphics/CGImage.md), U17 and U19.
+  The documented Swift CGImage initializer requires a nonoptional color
+  space; the mask initializer specifically creates a mask. These recorded
+  attempts exhaust the known construction routes within this area's scope.
+  No documented construction of a non-mask alpha-only CGImage is known here.
+  The alpha-only encoding result must await such a construction route.
 
 - `withTintColor(_:)` with a dynamic color: when it is resolved (at the call, or at drawing) is open. It
   would take one dynamic color, one image, and drawing under a light and a dark trait collection.
@@ -418,3 +416,26 @@ drawing in renderer and pushed contexts, all 28 blend modes, rendering and
 tint, caps and alignment, encoding, renderer format and equality. The
 observations above incorporate the revised interior sample points and
 alpha-only context attempt. Remaining questions are listed under Not probed.
+
+## Added probes awaiting the oracle
+
+- U29: `tint_backing_left` compares the attribute rows, backing identity,
+  and direct stored CGImage samples before and after tinting a left-oriented
+  scale-2 image with cap and alignment insets.
+- U37: `caps_one_pixel_interiors` repeats the 17-pixel input with interior
+  cap samples and a scale-2 renderer. `caps_narrow_centers` varies scale 2
+  and 3 and center widths of one and three pixels.
+- U38: `caps_undersized_cells` uses separate colors for all nine cells,
+  with destinations smaller than the caps on both axes. The samples
+  distinguish candidate seams away from the color boundaries.
+- U39: `caps_scaled_axes` compares the same stored band boundaries at
+  scales 1 and 2, unrotated and in both quarter turns. It samples between
+  candidate boundaries for caps in points or pixels, on stored or
+  displayed axes, and ordinary whole-image stretch.
+- U42: the three `png_roundtrip_gray_eight`,
+  `png_roundtrip_gray_sixteen` and `png_roundtrip_wide_sixteen` probes
+  use four distinct quadrant colors, compare direct CGImage samples before
+  and after encoding, and record the decoded size and scale.
+- U21/U47: separate positive and negative infinity probes record drawn
+  interior samples and JPEG encoding success, endpoint equality, frame
+  metadata and decoded colors. Each infinite call is isolated.
