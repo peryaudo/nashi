@@ -313,3 +313,17 @@ one or a few Float ULPs, with a larger difference for the generic RGB profile.
 The generic gray white endpoint and the sRGB-to-device-RGB precision rule
 were subsequently corrected from that run. Named-space construction still
 needs a representation able to return an existing object from an initializer.
+
+The subsequent target judge reported 184/215 PASS and 31 FAIL. The two
+corrected probes passed. Extended conversions differ from a direct Float cast:
+for example `convert_srgb_to_extended_srgb` gives 0.2 and 0.4 one Float ULP
+above their nearest Float representations. `convert_device_gray_to_extended_srgb`
+gives 1 one Float ULP above 1. The gray-to-RGB and RGB-to-gray rounding ramps
+differ in both directions near the transfer curve breakpoint. More densely
+sampled channel ramps are needed to decide which intermediate arithmetic
+produces those results. The generic RGB candidate is also visibly different
+from the oracle's three channels, so the generic profile matrix remains open.
+
+The five rendering intents give the same results at each tested alpha in
+`convert_intents_srgb`, `convert_intents_extended_srgb`,
+`convert_intents_device_rgb` and `convert_intents_gamma_gray`.

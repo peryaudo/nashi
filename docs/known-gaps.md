@@ -907,3 +907,30 @@ Members with a documentation page that the area of solid colors does not declare
 - 2026-12-18 `CGColorSpace`: every initializer but `init(name:)`, every name constant but `sRGB`, `extendedSRGB`, `genericGrayGamma2_2` and `extendedGray`, `baseColorSpace`, `colorTable`, `copyICCData()`, `iccData`, `copyPropertyList()`, `supportsOutput`, `isWideGamutRGB`, `isHDR()`, `typeID`; and the function `CGColorSpaceCreateDeviceCMYK()`.
 - 2026-12-18 The `Encodable` and `Decodable` conformances the pages of both classes list, and `CVAttachmentValueRepresentable` of `CGColorSpace` (CoreVideo).
 - 2026-12-18 `CFDictionary` is a name without members or conformances; the functions of `CFString` and `CFDictionary` belong to a module `CoreFoundation`, which the target lacks.
+
+The target judge reported 184/215 passing public probes in the solid-color area.
+The 31 remaining failures are:
+
+- Core Foundation / C-imported reflection: `reflect_CFString`, `reflect_CGColor`,
+  `reflect_CGColorSpace`, `reflect_CGColorRenderingIntent`, `reflect_CGColorSpaceModel`.
+  The target's Swift implementations have Swift reflected names; the oracle
+  records the C-imported names. CFString currently uses a String representation
+  that supports both name casts in the public probes.
+- Named-space object interning: `space_equality_extended_gray`,
+  `space_equality_extended_srgb`, `space_equality_gamma_gray`, `space_equality_srgb`.
+  Value equality and hashing match, but native Swift class initialization cannot
+  return a previously allocated object. A C/Objective-C imported initializer
+  representation is needed.
+- Exact conversion arithmetic: `convert_device_gray_to_extended_srgb`,
+  `convert_device_rgb_to_device_gray`, `convert_device_rgb_to_extended_gray`,
+  `convert_device_rgb_to_extended_srgb`, `convert_device_rgb_to_gamma_gray`,
+  `convert_extended_gray_to_extended_srgb`, `convert_extended_roundtrip`,
+  `convert_extended_srgb_to_device_gray`, `convert_extended_srgb_to_device_rgb`,
+  `convert_extended_srgb_to_extended_gray`, `convert_extended_srgb_to_gamma_gray`,
+  `convert_extended_srgb_to_srgb`, `convert_gamma_gray_to_extended_srgb`,
+  `convert_initializer_generic_rgb`, `convert_intents_extended_srgb`,
+  `convert_intents_srgb`, `convert_rounding_gamma_gray`, `convert_rounding_srgb`,
+  `convert_srgb_to_device_gray`, `convert_srgb_to_extended_gray`,
+  `convert_srgb_to_extended_srgb`, `convert_srgb_to_gamma_gray`.
+  Most differ by a few Float ULPs; the generic RGB profile also requires
+  its transfer function and color matrix. See the memo's "Not probed" section.
