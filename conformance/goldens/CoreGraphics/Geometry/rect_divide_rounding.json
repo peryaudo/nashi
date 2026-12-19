@@ -1,0 +1,48 @@
+{
+  "probe": "CoreGraphics/Geometry/rect_divide_rounding",
+  "records": [
+    {
+      "key": "slice_0",
+      "kind": "value",
+      "value": ["3fb999999999999a", "3fb999999999999a", "3fd3333333333333", "3fe6666666666666"]
+    },
+    {
+      "key": "remainder_0",
+      "kind": "value",
+      "value": ["3fd999999999999a", "3fb999999999999a", "3fd9999999999999", "3fe6666666666666"]
+    },
+    {
+      "key": "slice_1",
+      "kind": "value",
+      "value": ["3fb999999999999a", "3fb999999999999a", "3fe6666666666666", "3fd3333333333333"]
+    },
+    {
+      "key": "remainder_1",
+      "kind": "value",
+      "value": ["3fb999999999999a", "3fd999999999999a", "3fe6666666666666", "3fd9999999999999"]
+    },
+    {
+      "key": "slice_2",
+      "kind": "value",
+      "value": ["3fe0000000000000", "3fb999999999999a", "3fd3333333333333", "3fe6666666666666"]
+    },
+    {
+      "key": "remainder_2",
+      "kind": "value",
+      "value": ["3fb999999999999a", "3fb999999999999a", "3fd9999999999999", "3fe6666666666666"]
+    },
+    {
+      "key": "slice_3",
+      "kind": "value",
+      "value": ["3fb999999999999a", "3fe0000000000000", "3fe6666666666666", "3fd3333333333333"]
+    },
+    {
+      "key": "remainder_3",
+      "kind": "value",
+      "value": ["3fb999999999999a", "3fb999999999999a", "3fe6666666666666", "3fd9999999999999"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "817ef36341de0a85b0bc7ea6bbe586ce24808c20a1ef30701248f54cf5dd47a2"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "CoreGraphics/Geometry/rect_inset_rounding",
+  "records": [
+    {
+      "key": "result",
+      "kind": "value",
+      "value": ["3fd999999999999a", "3fd999999999999a", "3fb9999999999998", "3fb9999999999998"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8004cbffe16bfe938956e6c738b112a51a9bfd593edf9cd522a0bb3584cd7b63"
+}

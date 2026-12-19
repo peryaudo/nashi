@@ -1,0 +1,48 @@
+{
+  "probe": "CoreGraphics/Geometry/copper_ribbons_at_twilight",
+  "records": [
+    {
+      "key": "slice_0",
+      "kind": "value",
+      "value": ["3fc999999999999a", "3fc999999999999a", "3fd3333333333333", "3fe6666666666666"]
+    },
+    {
+      "key": "remainder_0",
+      "kind": "value",
+      "value": ["3fe0000000000000", "3fc999999999999a", "3fd9999999999999", "3fe6666666666666"]
+    },
+    {
+      "key": "slice_1",
+      "kind": "value",
+      "value": ["3fc999999999999a", "3fc999999999999a", "3fe6666666666666", "3fd3333333333333"]
+    },
+    {
+      "key": "remainder_1",
+      "kind": "value",
+      "value": ["3fc999999999999a", "3fe0000000000000", "3fe6666666666666", "3fd9999999999999"]
+    },
+    {
+      "key": "slice_2",
+      "kind": "value",
+      "value": ["3fe3333333333333", "3fc999999999999a", "3fd3333333333333", "3fe6666666666666"]
+    },
+    {
+      "key": "remainder_2",
+      "kind": "value",
+      "value": ["3fc999999999999a", "3fc999999999999a", "3fd9999999999999", "3fe6666666666666"]
+    },
+    {
+      "key": "slice_3",
+      "kind": "value",
+      "value": ["3fc999999999999a", "3fe3333333333333", "3fe6666666666666", "3fd3333333333333"]
+    },
+    {
+      "key": "remainder_3",
+      "kind": "value",
+      "value": ["3fc999999999999a", "3fc999999999999a", "3fe6666666666666", "3fd9999999999999"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0250b464070879b8317795caae58ec7eaf49a546e6b6759295ba78f16ad68a90"
+}

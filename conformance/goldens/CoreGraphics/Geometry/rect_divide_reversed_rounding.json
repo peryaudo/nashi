@@ -1,0 +1,28 @@
+{
+  "probe": "CoreGraphics/Geometry/rect_divide_reversed_rounding",
+  "records": [
+    {
+      "key": "slice_0",
+      "kind": "value",
+      "value": ["3fa9999999999990", "bfe3333333333333", "3fa999999999999a", "3fe6666666666666"]
+    },
+    {
+      "key": "remainder_0",
+      "kind": "value",
+      "value": ["bfe3333333333333", "bfe3333333333333", "3fe4cccccccccccc", "3fe6666666666666"]
+    },
+    {
+      "key": "slice_1",
+      "kind": "value",
+      "value": ["bfe3333333333333", "3fa9999999999990", "3fe6666666666666", "3fa999999999999a"]
+    },
+    {
+      "key": "remainder_1",
+      "kind": "value",
+      "value": ["bfe3333333333333", "bfe3333333333333", "3fe6666666666666", "3fe4cccccccccccc"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "01c6aeec578be8629b4b1b81d7b6c675ffe7af4388380e759cf6ceb1d71b1a11"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "CoreGraphics/Geometry/rect_union_reversed_rounding",
+  "records": [
+    {
+      "key": "result",
+      "kind": "value",
+      "value": ["bfecd4fdf3b645a2", "bfecd4fdf3b645a2", "3ff004189374bc6a", "3ff004189374bc6a"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e1000c689aa5f08d0891218a006579c2e716508632644e6d4bdec5655365629a"
+}

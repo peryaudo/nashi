@@ -1,0 +1,13 @@
+{
+  "probe": "CoreGraphics/Geometry/rect_intersection_reversed_rounding",
+  "records": [
+    {
+      "key": "result",
+      "kind": "value",
+      "value": ["0", "0", "3fb9999999999998", "3fb9999999999998"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d0614c53847d9e493c67a4596f69f24e0db947e649b6eeef1d6b43f1d8656006"
+}

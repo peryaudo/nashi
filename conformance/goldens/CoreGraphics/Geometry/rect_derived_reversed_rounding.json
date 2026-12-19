@@ -1,0 +1,18 @@
+{
+  "probe": "CoreGraphics/Geometry/rect_derived_reversed_rounding",
+  "records": [
+    {
+      "key": "coordinates",
+      "kind": "value",
+      "value": ["bfe3333333333333", "bfd0000000000000", "3fb9999999999998", "bfe3333333333333", "bfd0000000000000", "3fb9999999999998"]
+    },
+    {
+      "key": "standardized",
+      "kind": "value",
+      "value": ["bfe3333333333333", "bfe3333333333333", "3fe6666666666666", "3fe6666666666666"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "416fae9841dc88790acb6977ffc223a1c8923e7bfd58ad10a20df67a1a2d15f9"
+}
