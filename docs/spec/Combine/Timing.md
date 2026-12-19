@@ -1349,3 +1349,30 @@ one ordered event log. No holdout coverage is added by these observations.
   interval (`conformance/regressions/Combine/s18387.json`). H12 still records that an
   initially demandless subscription with `latest: true` can deliver its waiting element
   on request.
+
+### Pending oracle observations for widened timing cases
+
+The public probes below distinguish the remaining demand and failure states
+listed under "Not probed". Their answers await an oracle run.
+
+- `throttle_initial_zero_demand_{true,false}_{inside,outside}`: no initial
+  downstream request. An element arrives at 1000 and two more arrive at
+  either 1010 (within 50 ticks of the first arrival) or 1100 (outside that
+  interval). Five ticks after the last arrivals, the downstream requests one
+  element, and the clock advances past all deadlines without another send.
+  The logs distinguish whether either setting of `latest` retains an
+  element, which element it retains, and whether the request schedules
+  delivery.
+- `throttle_exhausted_zero_demand_{true,false}_{inside,outside}`: the same
+  sequence, except the first element consumes the only requested unit at
+  1000. The logs distinguish arrivals before and after the last emission's
+  interval, whether they schedule or retain an element without demand, and
+  whether a later request alone causes delivery. The manual upstream,
+  scheduler and downstream record ordered requests, scheduling arguments,
+  clock reads and delivered values with virtual times.
+- `delay_failure_then_cancel_pending` and
+  `debounce_failure_then_cancel_pending`: request unlimited demand, send
+  one element at 1000, send failure at 1020 while delivery is pending, and
+  cancel before running any scheduled completion. Advance to 2000. The
+  ordered log distinguishes failure delivery, any pending value delivery,
+  upstream cancellation and scheduler cancellation.
