@@ -7,6 +7,10 @@ Documentation statements are own-words summaries of the cited pages.
 
 State of this memo (2026-12-18): oracle goldens exist for all 292 public probes. The observations below cite the public golden names in `conformance/goldens/CoreGraphics/BlendModes/` unless another area is named.
 
+An additional public probe, `bounded_group_composite`, awaits oracle observation. It
+compares a rectangle-bound layer to an equivalent outer clip, with copy mode and
+global alpha 0.5, sampling painted and unpainted pixels inside and outside the bounds.
+
 ## Sources
 
 Fetched 2026-12-18, one page at a time (for the reference pages, their DocC data). `B` stands for
@@ -462,7 +466,9 @@ method for near-neutral and saturated color pairs.
 ## Holdout coverage
 
 The holdout repeats each mode with alternate color pairs and source/backdrop alphas,
-including opaque and transparent backdrops. It repeats selected group composites,
+including opaque and transparent backdrops. It repeats the group composite with
+non-unit global alpha and both opaque and translucent layer content for every mode.
+It repeats selected other group composites,
 global-alpha comparisons, layer alpha and mode reset, nesting, bounded layers,
 clipping, isolation and group reach with alternate drawing inputs.
 
