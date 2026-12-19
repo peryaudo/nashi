@@ -366,6 +366,24 @@ background. A golden there records what the pinned simulator does. A probe of Q3
 draws its first content over the whole bounds, or says in its key that memory was never painted; one whose
 result differs between two runs is not a fact to match and moves to "Not probed".
 
+## Additional oracle questions
+
+The following probes await an oracle answer.
+
+- Q3: `mode_assign_invalid_minus_1`, `mode_assign_invalid_13` and
+  `mode_assign_invalid_100` assign the constructed unnamed values after a first
+  display. They record the view's readback, layer gravity, bounds-change flag,
+  display mark and next drawing log. Each input is isolated in case assignment
+  ends the process.
+- Q6: `scale_nan`, `scale_positive_infinity` and `scale_negative_infinity`
+  each assign one nonfinite scale to a small (8 by 8 point) view and request one
+  display cycle. They record the scales of the view and layer, the display mark
+  and the drawing log and context if the process survives.
+- Q32: `entry_blend_mode` fills two overlapping rectangles in one drawing call,
+  using an opaque contrasting color followed by a half-alpha color without
+  changing the context's blend mode. The three interior samples distinguish the
+  original fill, the overlap and the second fill over the initially clear area.
+
 ## Not probed
 
 The following inputs remain outside the recorded answers.
@@ -374,13 +392,6 @@ The following inputs remain outside the recorded answers.
   another scale.
 - Very large bounds, for which a layer may not use one bitmap. Input: the log for a view of 5,000 by 5,000 points,
   within a memory limit.
-- NaN and infinity as `contentScaleFactor`. Input: one value for each probe, then one cycle.
-- Assigning a mode constructed with an unnamed raw value (-1, 13, 100) to a view.
-  Record the readback mode, gravity, bounds-change flag and next display log.
-  Q3 establishes construction and raw-value readback only.
-- Q32's default blend mode. Draw a translucent color over a previously painted
-  opaque contrasting color without changing the blend mode and record the overlap
-  sample to distinguish normal blending from copy.
 - An unbalanced `saveGState()` or `restoreGState()` left by `draw(_:)`. Input: each alone, then a second cycle.
 - Wide color and extended range content of the backing store. Input: a fill with a color
   outside sRGB, read from a bitmap that can hold it.
