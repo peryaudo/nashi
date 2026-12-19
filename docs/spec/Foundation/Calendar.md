@@ -384,6 +384,10 @@ Arithmetic
   subtracting 47 months from January 29, 1994. These results are consistent with checking
   the month length two years after the resulting year when carrying a negative month,
   then constructing the date in the actual resulting year.
+  `date_byAdding_value_months_across_century` subtracts 72 and 24 months from February 29,
+  2104 in UTC and records the resulting year, month and day for each. These inputs test
+  whether the proposed two-year offset for checking month length holds around the
+  Gregorian century boundary. The oracle result is pending.
 - Days against hours across a daylight-saving change, and a sum that lands in the gap:
   `date_byAdding_components_day_across_spring_forward`,
   `date_byAdding_components_hours_across_spring_forward`, `date_byAdding_components_day_into_gap`,
@@ -542,10 +546,6 @@ Conformances of `Calendar` (no member pages)
 
 ## Not probed
 
-- Gregorian month addition across a century: subtract 72 and 24 months from February 29,
-  2104 in UTC, and record the resulting date components. The negative-month regression
-  cases distinguish leap from common years, but do not distinguish the choice of year for
-  the clamp across a century boundary.
 - The contents of `current` and `autoupdatingCurrent`, and true answers of `isDateInToday`,
   `isDateInYesterday`, `isDateInTomorrow`: they depend on the user's settings and on the clock
   (PROMPT.md §7.1), and the type has no way to inject either.
