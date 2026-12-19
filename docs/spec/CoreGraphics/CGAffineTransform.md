@@ -181,6 +181,9 @@ Applying
 - U15. How the extent of a transformed rectangle is computed: `x` 0.1, width 0.2 under scale 3
   and translation 0.7, with bits, against the difference of the transformed edges and against the
   scaled width. A rectangle with a NaN coordinate, and a transform with a NaN component.
+  To distinguish propagating any NaN corner on an axis from skipping NaN
+  corners during bounds calculation, use rectangles with infinite or NaN
+  extents and a finite rectangle under a transform with an infinite scale.
 - U16. Points: zero, negative, 1e308 scaled by 10, infinite and NaN coordinates (an infinite `x`
   with `c` and `b` zero tells whether `0 * inf` enters the sum as NaN).
 
@@ -387,3 +390,24 @@ computes shear before flipping the scale signs and shifting the rotation.
   -pi. `scaled_infinite_second_row` gives (4, 6, infinity, 15, 7, -11).
   These observations agree with direct row multiplication for scaledBy,
   preserving the translation and avoiding cross-row zero products.
+
+## U15 partial NaN corner bounds awaiting public oracle observations
+
+- `rectangle_infinite_width_identity` and `rectangle_infinite_width_translation`
+  apply identity and translation to (0, 0, infinity, 10). In the corner
+  equations the left corners have finite y coordinates while the right
+  corners contain the product zero times infinity. Skipping those NaNs
+  would retain finite y bounds; propagating any NaN would make both the
+  y origin and height NaN.
+- `rectangle_infinite_height_identity` exchanges the axes, checking the
+  corresponding x bounds when only some x coordinates are NaN.
+- `rectangle_nan_width_identity` uses a NaN width and finite height, to
+  distinguish the bounds rule when the nonfinite extent is already NaN.
+- `rectangle_infinite_scale_at_origin` uses a finite rectangle at the origin
+  and scale (infinity, 2). The left corners multiply zero by infinity, while
+  the right corners multiply a positive x by infinity. This also checks
+  whether the unaffected y axis retains its finite bounds.
+
+Each probe records the raw origin and size as well as null, infinite and
+empty classification. Public oracle results must establish the NaN bounds
+rule for mixed finite and nonfinite corners.
