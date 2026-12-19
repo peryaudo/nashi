@@ -158,7 +158,9 @@ Inverting
   translation (5, 0) gives -1.6666666666666667 for `(d*tx)/D`, -1.6666666666666665 for
   `tx*(d/D)` and -1.666666666666667 for `tx*(d*(1/D))`. Add a general transform with six nonzero
   components, the rounding of `D` itself by the inputs of U9, and the sign of zero in the results
-  for a pure scale and a pure translation.
+  for a pure scale and a pure translation. For `ty'`, use (2, 3, -3, 7, -9, -11),
+  whose two products distinguish separately rounded, fused-first and fused-second arithmetic.
+  Record the actual inverse bits and the three candidate `ty'` bit patterns.
 
 Applying
 - U12. A size under a pure translation (unchanged, or moved), under a rotation by `.pi` and a
@@ -250,8 +252,12 @@ equality, components, reflection and coding behaviors with other values. The pub
   infinities and NaNs (5). NaNs propagate through the inverse (6–8). The bit
   records of 9–11 indicate reciprocal multiplication for the linear part, and
   `inverse_rounding_0/1` show a fused first product in the determinant. The
-  translation bits in `inverse_0` and `inverse_10` follow the inverse linear
-  coefficients with a fused second product.
+  `tx'` bits in `inverse_0` and `inverse_10` follow the inverse linear
+  coefficients with a fused second product. The existing public `ty'` bits
+  are consistent with both fused-product orders and with separate rounding.
+  `inverse_translation_y_rounding` asks whether `ty'` uses a fused first
+  product, a fused second product, or separate rounding, using the actual
+  inverse linear coefficients. Its public oracle observation is pending.
 - U12: `size_application_0/1/2/3/4` apply the linear part and preserve signed
   dimensions. U13: `rectangle_application_0–7` and `rectangle_negative_0–3`
   give standardized transformed bounds even for identity.
