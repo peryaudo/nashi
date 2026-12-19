@@ -1,0 +1,13 @@
+{
+  "probe": "SwiftUI/FirstAppInventory/compile_ownership_type_View",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e13dd8d80dd7511590f81a5973848b58c00dfcdceb6909d6eb62b131f71b1280"
+}

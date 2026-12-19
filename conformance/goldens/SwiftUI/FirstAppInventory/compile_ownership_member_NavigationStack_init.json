@@ -1,0 +1,13 @@
+{
+  "probe": "SwiftUI/FirstAppInventory/compile_ownership_member_NavigationStack_init",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "69820aa1f9bcc433c0197a2f9d7b71e3b2132ed27f6eeda2dfa996aca90628a4"
+}

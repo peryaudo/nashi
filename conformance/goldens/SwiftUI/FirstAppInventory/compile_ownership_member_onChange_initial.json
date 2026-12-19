@@ -1,0 +1,13 @@
+{
+  "probe": "SwiftUI/FirstAppInventory/compile_ownership_member_onChange_initial",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "666d9c7c7c68ead71fec10fc28bb1c5bbe265d23320aa8b7ce41448b4e3bf832"
+}

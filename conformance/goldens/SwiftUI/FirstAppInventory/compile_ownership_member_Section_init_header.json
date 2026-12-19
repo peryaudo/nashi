@@ -1,0 +1,13 @@
+{
+  "probe": "SwiftUI/FirstAppInventory/compile_ownership_member_Section_init_header",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f0e5ba88cf5bbd3c72268f7b64cdfe3ae585ba13164a67d0fcd9e4d603cf5e7b"
+}
