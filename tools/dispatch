@@ -14,8 +14,8 @@ If compilation fails it reports the edit once and keeps running until the next c
   tools/dispatch resume --planner  lift the planner pause until BACKLOG.md changes
   tools/dispatch pause | resume   start no new item | start items again; running ones are not touched
   tools/dispatch defer <milestone> <YYYY-MM-DDTHH:MM> | defer off
-                                  until that local time start no product item of this or a later
-                                  milestone (an item under harness/ still starts) | end that now
+                                  until that local time start no item that BACKLOG.md lists under
+                                  this or a later milestone | end that now
   tools/dispatch cancel <id>      stop the item's run, park its branch, and hold the item
   tools/dispatch release <id>     let a held item be started again
   tools/dispatch plan <request>   hand the planner the human's request at the next tick
@@ -1356,13 +1356,13 @@ def apply_planner_override(work, control, tip):
 
 
 def deferral(control, now):
-    """The milestone from which product items wait, and until when, or None."""
+    """The milestone from which items wait, and until when, or None."""
     defer = control.get("defer")
     return defer if defer and now < defer["until"] else None
 
 
 def deferred(item, defer):
-    return bool(defer) and item["milestone"] >= defer["milestone"] and not item["id"].startswith("harness/")
+    return bool(defer) and item["milestone"] >= defer["milestone"]
 
 
 def usage_limits():
@@ -1864,7 +1864,7 @@ def status(as_json):
     if d["pid"]:
         print("cgroup: " + d["cgroup"])
     if defer:
-        print("deferred: product items of M%d and later, until %s"
+        print("deferred: items of M%d and later, until %s"
               % (defer["milestone"], time.strftime("%Y-%m-%d %H:%M", time.localtime(defer["until"]))))
     for harness, reason in limits.items():
         print(f"usage limit of {harness}: no item is started until it ends: {reason}")
@@ -1978,7 +1978,7 @@ def main():
             sys.exit("dispatch: that time has passed")
         update_control(lambda c: c.update(defer={"milestone": int(args[1]), "until": until}))
         event("deferred", milestone=int(args[1]), until=until)
-        print("dispatch: no product item of M%s or later starts until %s; running ones go on" % (args[1], args[2]))
+        print("dispatch: no item of M%s or later starts until %s; running ones go on" % (args[1], args[2]))
         return 0
     if verb in ("cancel", "release") and len(args) == 2 and re.match(r"^[A-Za-z0-9_./+-]+$", args[1]):
         if verb == "cancel":

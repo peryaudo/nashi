@@ -15,7 +15,7 @@ without consulting the queue, processes or load itself.
   percentage, `mem_available_gib` in GiB, the integer count `items`,
   the integer count `waiting` of those that wait for the oracle's answer
   about an area and take no place, and the boolean decision `room`. An empty object means load was unavailable.
-- `deferred` is present while `tools/dispatch defer` keeps product items of a
+- `deferred` is present while `tools/dispatch defer` keeps the items of a
   milestone and later from starting: `milestone`, and `until` in epoch
   seconds. They stay in the queue, and nothing is asked of the planner for it.
 - `usage_limits` is present while a service is at its usage limit: an object
