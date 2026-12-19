@@ -460,6 +460,62 @@ class Quarantine(OracleRunCase):
 
 
 class ProbesThatFail(OracleRunCase):
+    def test_repeated_crashes_stop_before_the_next_probe(self):
+        ids = [self.probe("Foundation/Data/p%02d" % n) for n in range(22)]
+        self.machine["probes"] = {i: {"crash_on": [1], "crash_message": "same failure"} for i in ids}
+        self.assertEqual(self.run_oracle(*ids), 4, self.stderr)
+        self.assertEqual(self.report["error"], "20 consecutive probes ended the host with the same message:\nProbeKit: same failure")
+        self.assertEqual(self.statuses(), {i: "crash" if n < 20 else "error" for n, i in enumerate(ids)})
+        self.assertEqual(len(self.launches()), 20)
+        with open(os.path.join(self.state, "counts.json")) as f:
+            self.assertEqual(json.load(f), {i: 1 for i in ids[:20]})
+
+    def test_crash_streak_resets_on_a_different_message_or_completion(self):
+        ids = [self.probe("Foundation/Data/p%02d" % n) for n in range(42)]
+        self.machine["probes"] = {i: {"crash_on": [1], "crash_message": "same failure"} for i in ids}
+        self.machine["probes"][ids[19]]["crash_message"] = "another failure"
+        del self.machine["probes"][ids[39]]
+        self.assertEqual(self.run_oracle(*ids), 1, self.stderr)
+        self.assertIsNone(self.report["error"])
+        self.assertEqual(self.statuses(), {i: "golden" if n == 39 else "crash" for n, i in enumerate(ids)})
+        self.assertEqual(self.written(), [self.golden(ids[39])])
+
+    def test_repeated_build_errors_stop_in_joint_and_individual_builds(self):
+        ids = [self.probe("Foundation/Data/p%02d" % n) for n in range(32)]
+        for individual in (False, True):
+            with self.subTest(individual=individual):
+                self.reset()
+                self.machine["names_one_probe"] = individual
+                self.machine["table_errors"] = {i: "invalid reference to probe_" + i.replace("/", "_") for i in ids}
+                self.assertEqual(self.run_oracle(*ids), 4, self.stderr)
+                self.assertEqual(self.report["error"], "20 consecutive probes failed to build with the same message:\nerror: invalid reference to <probe>")
+                self.assertEqual(self.statuses(), {i: "build_error" if n < 20 else "error" for n, i in enumerate(ids)})
+                self.assertEqual(self.launches(), [])
+                if individual:
+                    self.assertLess(len(self.probes_built()), 32)
+                else:
+                    self.assertEqual(len(self.probes_built()), 1)
+
+    def test_build_streak_resets_on_a_different_message_or_probe_that_builds(self):
+        ids = [self.probe("Foundation/Data/p%02d" % n) for n in range(42)]
+        self.machine["build_errors"] = {i: "same failure" for i in ids}
+        self.machine["build_errors"][ids[19]] = "another failure"
+        del self.machine["build_errors"][ids[39]]
+        self.assertEqual(self.run_oracle(*ids), 1, self.stderr)
+        self.assertIsNone(self.report["error"])
+        self.assertEqual(self.statuses(), {i: "golden" if n == 39 else "build_error" for n, i in enumerate(ids)})
+        self.assertEqual(self.written(), [self.golden(ids[39])])
+
+    def test_repeated_unplaced_diagnostics_stop_individual_builds(self):
+        ids = [self.probe("Foundation/Data/p%02d" % n) for n in range(32)]
+        message = "error: compile command failed due to signal 11"
+        self.machine["compiler_dies_on"] = {i: message for i in ids}
+        self.assertEqual(self.run_oracle(*ids), 4, self.stderr)
+        self.assertEqual(self.report["error"], "20 consecutive probes failed to build with the same message:\n" + message)
+        self.assertEqual(self.statuses(), {i: "build_error" if n < 20 else "error" for n, i in enumerate(ids)})
+        self.assertLess(len(self.probes_built()), 32)
+        self.assertEqual(self.launches(), [])
+
     def test_a_crash_gets_no_golden_and_its_log_and_spares_the_others(self):
         for run in (1, 2, 3):
             with self.subTest(run=run):

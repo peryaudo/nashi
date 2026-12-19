@@ -72,6 +72,7 @@ CASE_MARKER = "NashiFuzz: case "
 CASE_ID = re.compile(r"[A-Za-z0-9_][A-Za-z0-9_.-]{0,79}\Z")
 MAX_ENDED = 100
 MAX_CASE_TIMEOUTS = 5
+REPEATED_FAILURE_LIMIT = 20
 
 
 class Stop(Exception):
@@ -81,6 +82,25 @@ class Stop(Exception):
         Exception.__init__(self, message)
         self.status = status
         self.message = message
+
+
+class FailureStreak:
+    def __init__(self, kind):
+        self.kind = kind
+        self.message = None
+        self.count = 0
+
+    def record(self, message):
+        if message is None:
+            self.count = 0
+        elif message == self.message:
+            self.count += 1
+        else:
+            self.count = 1
+        self.message = message
+        if self.count == REPEATED_FAILURE_LIMIT:
+            raise Stop(EXIT_FAILED, "%d consecutive probes %s with the same message:\n%s"
+                       % (self.count, self.kind, shorten(message)))
 
 
 class Held:
@@ -617,7 +637,52 @@ def build_host(root, pin, python, build_dir, stage, output, host, probes):
     return status, text, table_path
 
 
-def build_alone(root, pin, python, build_dir, stage, host, probes, require_bare, log):
+def build_message(probe, body):
+    """Compare compiler diagnostic text, without source excerpts, locations or probe names."""
+    messages = []
+    for line in body.splitlines():
+        header = DIAGNOSTIC.match(line)
+        if header:
+            messages.append(header.group("kind") + ": " + line[header.end():])
+        elif UNPLACED_ERROR.match(line):
+            messages.append(UNPLACED_ERROR.sub("error: ", line, count=1))
+    message = "\n".join(messages) or body
+    for name in ("probe_" + probe.id.replace("/", "_"), probe.id + ".swift",
+                 probe.id, probe.id.split("/")[-1] + ".swift"):
+        message = message.replace(name, "<probe>")
+    return message or None
+
+
+def settle_unplaced(probes, unplaced, require_bare):
+    require_bare()
+    for probe in probes:
+        if probe.id in unplaced:
+            probe.head = ALONE_UNPLACED
+            probe.settle("build_error", unplaced[probe.id])
+
+
+def settle_build_errors(probes, diagnostics, unplaced=None, require_bare=None):
+    # A gap in the known failures breaks the streak, even if a later build fills that gap.
+    streak = FailureStreak("failed to build")
+    pending = []
+    unplaced = unplaced or {}
+    for probe in probes:
+        if probe.id in diagnostics:
+            probe.settle("build_error", diagnostics[probe.id])
+        if probe.id in unplaced:
+            pending.append(probe)
+            message = build_message(probe, unplaced[probe.id])
+        else:
+            message = build_message(probe, probe.body) if probe.status == "build_error" else None
+        try:
+            streak.record(message)
+        except Stop:
+            if pending:
+                settle_unplaced(pending, unplaced, require_bare)
+            raise
+
+
+def build_alone(root, pin, python, build_dir, stage, host, probes, all_probes, require_bare, log):
     """Builds the host once with each probe by itself, a few at a time, and settles as
     `build_error` each probe that does not build that way. `require_bare` ends the run when the
     host does not build without any probe. The products are not kept, and what the compiler
@@ -641,26 +706,26 @@ def build_alone(root, pin, python, build_dir, stage, host, probes, require_bare,
         finally:
             shutil.rmtree(directory, ignore_errors=True)
 
+    # Unless the repetition limit ends the run, all placed diagnostics are settled before
+    # deciding failures that require a successful bare build.
+    unplaced = {}
     try:
         with concurrent.futures.ThreadPoolExecutor(max_workers=ALONE_JOBS) as pool:
-            results = list(pool.map(one, enumerate(probes)))
+            for start in range(0, len(probes), ALONE_JOBS):
+                batch = probes[start:start + ALONE_JOBS]
+                results = list(pool.map(one, enumerate(batch, start)))
+                placed = {}
+                for probe, (status, output, diagnostics) in zip(batch, results):
+                    log("build of the host with the probe %s alone" % probe.id, output)
+                    if status != 0 and diagnostics is not None:
+                        placed[probe.id] = diagnostics
+                    elif status != 0:
+                        unplaced[probe.id] = output
+                settle_build_errors(all_probes, placed, unplaced, require_bare)
     finally:
         shutil.rmtree(alone, ignore_errors=True)
-    for probe, (status, output, diagnostics) in zip(probes, results):
-        log("build of the host with the probe %s alone" % probe.id, output)
-    # Every probe with diagnostics of its own is settled before anything can end the run.
-    unplaced = []
-    for probe, (status, output, diagnostics) in zip(probes, results):
-        if status != 0 and diagnostics is not None:
-            probe.settle("build_error", diagnostics)
-        elif status != 0:
-            unplaced.append((probe, output))
     if unplaced:
-        require_bare()
-        for probe, output in unplaced:
-            if probe.status is None:
-                probe.head = ALONE_UNPLACED
-                probe.settle("build_error", output)
+        settle_unplaced(probes, unplaced, require_bare)
 
 
 def build(root, scratch, pin, python, probes, log):
@@ -718,12 +783,10 @@ def build(root, scratch, pin, python, probes, log):
         if unplaced:
             require_bare()
         else:
-            for probe in remaining:
-                if probe.id in blamed:
-                    probe.settle("build_error", blamed[probe.id])
+            settle_build_errors(probes, blamed)
             remaining = [probe for probe in remaining if probe.status is None]
         if remaining and not alone_built and (unplaced or failed >= JOINT_BUILDS):
-            build_alone(root, pin, python, build_dir, stage, host, remaining, require_bare, log)
+            build_alone(root, pin, python, build_dir, stage, host, remaining, probes, require_bare, log)
             alone_built = True
             remaining = [probe for probe in remaining if probe.status is None]
     return None
@@ -1006,6 +1069,7 @@ class Runner:
     def run(self, probes, run):
         """Runs every probe once, launching the host again after each probe that ended it."""
         remaining = list(probes)
+        streak = FailureStreak("ended the host")
         while remaining:
             events, console = self.launch(remaining, run)
             self.check_environment(events, console)
@@ -1023,11 +1087,13 @@ class Runner:
                     if probe is None or probe.id != rest:
                         raise Stop(EXIT_FAILED, "the host's journal names %r out of the plan's order" % rest)
                     if word == "missing":
+                        streak.record(None)
                         probe.settle("error", "the host's registration table has no row for this probe")
                         settled += 1
                     else:
                         current = probe
                 elif word in ("done", "timeout") and current is not None and rest == current.id:
+                    streak.record(None)
                     if word == "timeout":
                         log, own = since_start(console, current.id)
                         current.settle("timeout", "the probe ran for more than %g seconds\n%s" % (self.timeout, log), shared=not own)
@@ -1043,6 +1109,8 @@ class Runner:
             if current is not None:
                 log, own = since_start(console, current.id)
                 current.settle("crash", log, shared=not own)
+                messages = re.findall(r"(?m)(?:^|Fatal error: )(ProbeKit: [^\r\n]*)", log) if own else []
+                streak.record(messages[-1] if messages else None)
                 settled += 1
             if settled == 0:
                 raise Stop(EXIT_FAILED, "the host ran none of the probes it was given:\n%s" % shorten(console))

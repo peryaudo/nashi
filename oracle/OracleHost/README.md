@@ -97,7 +97,7 @@ of the refusal; otherwise the report is on standard output only and nothing is t
    the host, in ProbeKit, or with no place in a source at all), or with no error about a probe,
    makes no probe of that build `build_error`, whatever else the compiler said: the host is
    then built once without any probe, and when that build fails the run ends with status 4.
-   Status 4 is for a host that does not build by itself, never for a probe.
+   Status 4 is also used for the repeated-failure limit described below.
    A failed build need not name every probe that does not compile (cycle 43: one of eight a
    build), so the number of builds does not depend on how many the compiler names: after the
    second failed build of the app, or the first that is not all about probes, the host is built
@@ -140,6 +140,16 @@ of the refusal; otherwise the report is on standard output only and nothing is t
 6. A probe whose three documents are the same bytes gets that document as its golden. A probe
    whose documents differ gets no golden and a line in `quarantine.txt`.
 7. Removes the plan and the output of the last launch from the app's data container.
+
+During building, twenty consecutive probes in id order with the same compiler diagnostic
+text stop the run with status 4. The comparison omits locations, source excerpts and the
+probe's own file, id and generated function names. Individual builds are submitted in
+batches of at most eight so later batches need not be built after the limit. During each
+execution run, twenty consecutive crashes with the same `Fatal error: ProbeKit:` message
+in the crashed probe's own console likewise stop the run with status 4. A different failure
+or a probe without that failure breaks the streak. The report's error gives the count
+and matching message, and probes whose outcomes have not been decided are reported as
+`error` with the usual detail for a stopped run. No goldens are written on this stop.
 
 ## Input
 
@@ -208,7 +218,7 @@ comparator reads both lists (`tools/comparator/README.md`, "Where things are").
 | 1 | the run finished, and at least one probe has no golden (`quarantined`, `build_error`, `crash`, `timeout`) |
 | 2 | the request or the tree cannot be used (an option the run does not have, `--root`, `--out`, or `--work` is something other than a directory, a `--work` the run may not clear, a bad id, an unusable `ORACLE_ENV.json` or `api-docs/`); nothing was run |
 | 3 | `ORACLE_ENV.json` and the environment disagree; nothing was written (PROMPT.md §7.2 item 6, then §3) |
-| 4 | the run itself failed (the host does not build, the simulator refused, something is in the way of a file to write, any other failure of the file system or of the program itself), or a probe is `error` |
+| 4 | the run itself failed (the host does not build, the simulator refused, the repeated-failure limit was reached, something is in the way of a file to write, any other failure of the file system or of the program itself), or a probe is `error` |
 
 No other status is a status of the run: a failure nobody foresaw is status 4 with a report whose
 `error` names it, never a status of this table that means something else.
