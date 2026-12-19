@@ -77,7 +77,8 @@ the clip, nor of blur values outside the stated range.
   the untransformed space is at row `63 - y`, column `x`. Samples below are named by that `(x, y)`.
 - Zero-blur samples keep at least 1.5 points from every edge of the object, of its shadow, of
   the clip and of every place where a candidate answer would put the shadow.
-- Every drawing probe also samples a pixel that neither the object nor any candidate shadow covers.
+- Every zero-blur drawing probe also samples a pixel away from the object and candidate shadows.
+  Measures also record the top-left pixel, which may itself receive shadow at very large blurs.
 - Colors: **O** opaque `(1, 0.4, 0, 1)`; **H** `(1, 0.4, 0, 0.5)`; **K**, the shadow color unless
   another is named, `(0, 0.2, 1, 0.6)`; **G**, the ground where there is one,
   opaque `(0.8, 0.6, 0.2, 1)`, painted over the whole bitmap before a shadow is set.
@@ -202,7 +203,7 @@ its upper and lower edges may reach the recorded row too.
 |---|---|---|---|
 | M1 | an edge: object (8, 8, 48, 48) in a 160×64 bitmap, offset (72, 0), so the shadow's left edge is at x = 80 and its right one at 128 | 0, 1, 2, 3, 4, 5, 8, 10, 16 | alpha of row y = 32, all x from 56 to 159 |
 | M2 | an impulse: object one pixel, (8, 32, 1, 1), in a 96×64 bitmap, offset (48, 0) | 2, 4, 8 | alpha of all pixels with x from 40 to 72, y from 16 to 48 |
-| M3 | a corner: object (4, 16, 24, 24) in a 96×64 bitmap, offset (40, 0) | 4, 10 | alpha of all pixels with x from 32 to 95 |
+| M3 | a corner: object (4, 16, 24, 24) in a 96×64 bitmap, offset (40, 0) | 4, 10 | alpha of all pixels with x from 32 to 95 and y from 0 to 63 |
 | M4 | M1 under `scaleBy(x: 2, y: 2)` with the object (4, 4, 24, 24), the same in device pixels; offsets (72, 0) and (36, 0) in two probes, one of which puts the shadow where M1 has it, whichever way U3 is answered | 4, 8 | as M1 |
 | M5 | M1 with the plain method; with K; with object H | 4 | all four bytes, as M1 |
 | M6 | M1 with a fractional offset (72.5, 0.25) | 0, 4 | as M1 |
@@ -235,6 +236,20 @@ Questions, each "Unspecified: confirm with a probe":
   stated place. If a process ends, only that and the precondition are recorded (R66).
 - **U28. A large blur.** M1 with blurs 64, 100, 500 and 1000: whether the blur is limited to a
   maximum, from which on the rows no longer change. Alpha of row y = 32, all x from 56.
+
+## Probe coverage
+
+Public compile probes check both overloads. Public drawing probes record the questions U1–U28
+and the measures M1–M8. Records use lower-left coordinates, with measure rows in increasing y
+and their entries in increasing x. The image source is explicitly cleared before it is painted.
+
+The holdout for this area samples the default and explicit shadow colors, offset direction and
+transforms, the time at which an offset's space is fixed, object and global alpha, coincident
+shadows, blend modes, clipping, state restoration and replacement, color spaces, arrays of
+rectangles, holes, strokes, combined fill and stroke, image masks and translucency, clearing,
+transparency layers, and blurred edges, impulses, corners and images. These behaviors have
+public counterparts with different inputs. Full sources are in the protected
+`conformance/holdout/` tree.
 
 ## Not probed
 
