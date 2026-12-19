@@ -26,4 +26,6 @@ the ProbeKit static archive, confirms all 21 records. Each bare geometry value,
 populated optional, array element and dictionary value has the corresponding flat
 array above. The three typed nil optionals record JSON null, including when they
 appear beside populated optionals in arrays and dictionaries. The oracle's
-values agree with the README contract for these inputs.
+values agree with the README contract for these inputs. The oracle rerun after
+the switch to Foundation recorded the same 21 values. The Linux baseline
+comparison with that golden reported 1/1 PASS.
