@@ -6,12 +6,13 @@ and as colors at points away from edges (PROMPT.md §7.6 step 2, a baseline area
 `Sources/`). "Documented behavior" holds own-words summaries of the cited pages. "Unspecified"
 marks what the pages do not say. Only statements that cite a golden are oracle answers.
 
-State of this memo (2026-12-19): all 404 public probes have oracle goldens. The Linux baseline
+State of this memo (2026-12-19): the previous 404 public probes have oracle goldens. The Linux baseline
 reported 0/398 PASS (398 FAIL). The oversized-radius revisions received oracle goldens at
 `245120c6e7` and the subsequent sample-removal revision at `978679b8da`.
 The target conformance run on 2026-12-19 reported 398/398 public probes passing.
 The six nonfinite-radius probes received oracle goldens at `774e41dd67` (U21).
 The subsequent target conformance run reported 404/404 public probes passing.
+The new empty-bounds and extreme finite-radius probes await oracle observation (U22–U23).
 
 ## Sources
 
@@ -123,7 +124,9 @@ The following model explains the ordinary interior samples, with the oracle evid
 given under "Oracle answers" below. Large radii have additional behavior outside the bounds,
 described there along with the limits of the candidate path model. The renderer uses
 quarter-circle cubic arcs with the unclamped radius and the nonzero winding fill rule
-for positive radii (U11–U13, U18).
+for the positive finite radii and nonempty bounds sampled in U11–U13 and U18. The sampled
+nonfinite behavior is in U21. Empty bounds and substantially larger finite radii are pending
+oracle observations in U22–U23.
 
 - A point p of a view's bounds lies in its superview at `center + T(p - a)`, with `T` the transform
   and `a = bounds.origin + anchorPoint * bounds.size`. Apply this once per level up to the root.
@@ -187,6 +190,8 @@ follow the answers.
 | U19 | Does a stack of many translucent layers stay within the tolerance of the exact product? | 4 to 8 full overlaps, compared with the working model. |
 | U20 | Which frame does the snapshot hold for a transformed view (D11 leaves it undefined)? | Compare with the bounding rectangle rule of the [CALayer memo](../QuartzCore/CALayer.md#frame-reading). |
 | U21 | How do NaN and both signed infinities in `cornerRadius` affect background rendering and child clipping (D13–D14)? | For each input, `radius_nonfinite_*_background` and `radius_nonfinite_*_clip` independently record the stored radius, tree and sampled coverage, or expose process termination. The center, near-corner and side-interior points distinguish rectangular, rounded and absent coverage. The exterior point is inside the overflowing child, and the distant point is a root-color control. |
+| U22 (pending) | Does a positive radius on empty bounds paint any background or admit any child content? | Paired `radius_empty_*_background` and `radius_empty_*_clip` probes use bounds of 60×0, 0×60 and 0×0 with radii 0 and 32. Exterior points on both sides of each collapsed axis distinguish an empty fill or clip from lobes of the unclamped path. The covering child extends 24 points beyond each side. |
+| U23 (pending) | Does the finite-radius behavior in U11 and U13 continue up to the greatest finite radius, or does it change before the positive-infinity behavior in U21? | Separate `radius_extreme_*_background` and `radius_extreme_*_clip` probes assign 1000, 1e6, 1e39 and `CGFloat.greatestFiniteMagnitude`, recording the stored value and samples well inside and outside 40×40 bounds. The radius above the finite single-precision range helps distinguish a change due to numeric range. |
 
 **Large radii.** Points are in the view's own coordinates. The original candidate answers were
 limiting the radius to half the shorter side, cutting each corner independently by its own circle,
@@ -273,6 +278,25 @@ colors. The true exterior contour and the distance to it from those positions re
   the candidate path from the additional exterior coverage observed above. No additional oracle
   request for SolidColorViews is needed for this memo clarification.
 
+### Empty bounds and extreme finite radii (pending U22–U23)
+
+Both sets use a nonempty opaque root and record the radius getter, view tree and rendered RGBA.
+The separate clipping cases record both clip flags and include a blue child extending beyond every
+side of the red view. For empty bounds the radius-zero controls use the identical geometry and
+sample positions as radius 32. The latter places the near-end samples 4.5 points inside the
+candidate lobes along each collapsed axis, with other points far from those lobes. For 0×0 the four
+near-origin samples lie in the four quadrants, each 4.5 points away from both axes. These positions
+test whether empty bounds suppress the drawing or clipping altogether.
+
+For extreme finite radii the view remains 40×40 on a 160×150 canvas. The sampling includes
+the center, two other interior points, points more than 15 points outside the bounds, and a point
+outside the covering child. Only the radius changes. No rendering surface or child size grows
+with the radius. These samples distinguish continuation of the unclamped winding fill from an
+empty background, rectangular clipping, and a clip that admits the entire overflowing child.
+The oracle must establish the actual coverage and whether each operation returns. As for the
+earlier oversized-radius grids, any partial-coverage positions need to be excluded from this
+interior-only suite once observed.
+
 ## How every probe records
 
 1. Make a root `UIView(frame:)` at (0, 0) with its final size, 120×100 unless the case needs
@@ -297,10 +321,11 @@ colors. The true exterior contour and the distance to it from those positions re
 
 ## Probe plan
 
-404 public probe sources: the 330 listed below, plus an opaque mid-component color
+424 public probe sources: the 330 listed below, plus an opaque mid-component color
 for U6, a rotated clipping view with a nonzero bounds origin for U16, and 66 paired
-large-radius grid probes for U11 and U13, and six nonfinite-radius probes for U21.
-All 404 have oracle goldens. The latest oversized-radius grids have binary
+large-radius grid probes for U11 and U13, six nonfinite-radius probes for U21, twelve
+empty-bounds probes for U22 and eight extreme finite-radius probes for U23.
+The previous 404 have oracle goldens. The latest oversized-radius grids have binary
 coverage at all retained points. Sample points are fixed pixel centers chosen to distinguish
 the interiors of regions separated by the rectangular, rounded, and transformed outlines,
 including possible untransformed placements. The clearance limits of oversized exterior contours
@@ -310,7 +335,8 @@ The holdout samples nesting, sibling ordering, alpha and hiding, translucent col
 transforms, corner radii, clipping and the pair/triple interactions from the same public
 case families, using a different canvas, root color and positions. The source set is under
 `conformance/holdout/`. It also samples nonfinite-radius background and clipped-child coverage
-with different geometry and root color. A public probe found impossible is replaced in the same family,
+with different geometry and root color, as well as the empty-bounds and extreme finite-radius
+background and clipping behaviors. A public probe found impossible is replaced in the same family,
 so that the area keeps 300 or more.
 
 ### N. Nesting (30)
