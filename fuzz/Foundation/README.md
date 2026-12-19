@@ -98,8 +98,9 @@ positions as `k0`, `k1`, and so on.
 | `decimalArithmetic` | same | Sum, difference, product and quotient as stringValue and decimalValue descriptions, plus operand representations before and after |
 
 Each key-value experiment starts with its own root and leaf. The leaf starts with
-name `a`, scalar number 5, array `[a,b]` and set `{a,b}`. The root has a computed
-`combined` property depending on its dynamic `first` property. These experiments
+name `a`, array `[a,b]` and set `{a,b}`. The nil-scalar experiment initializes
+its number from the input. The root has a computed `combined` property depending
+on its dynamic `first` and `last` properties, initially `a` and `b`. These experiments
 are appended after the existing operations and can be removed independently.
 
 | Operation | Inputs besides `op` | Result |
@@ -107,11 +108,29 @@ are appended after the existing operations and can be removed independently.
 | `kvcPath` | `text` | Leaf name before and after a key-path assignment |
 | `kvcOperators` | numeric `items`, `text` | Count, sum, average, minimum, maximum and projected object/array/set unions, including distinct unions |
 | `kvcUndefined` | `text` | Undefined-key read and ordered setter/getter hook calls |
-| `kvcNilScalar` | none | Scalar after nil assignment and nil-hook calls |
-| `kvoPath` | `text`, `initial`, `prior` | Leaf change, intermediate replacement, detached-leaf mutation and new-leaf change, then final name |
-| `kvoDependent` | same | Dependent key change and final computed value |
-| `kvoArrayProxy` | same | Append, replace and remove through a key-path mutable array proxy, then final array |
-| `kvoSetProxy` | same | Add and remove through a key-path mutable set proxy, then final set |
+| `kvcNilScalar` | `number` (integer within ±1,000,000) | Scalar before and after nil assignment and nil-hook calls |
+| `kvoPath` | `edits`, `initial`, `prior` | Leaf and intermediate changes, then final name |
+| `kvoDependent` | same | Dependent key changes and final computed value |
+| `kvoArrayProxy` | same | Array proxy edits and final array |
+| `kvoSetProxy` | same | Set proxy edits and final set |
+
+An `edits` array contains 1–8 objects (generated cases use 2–8) executed in
+order. Each object has a `kind` and the fields in this table. An experiment may
+repeat any valid edit and the generator varies both the count and order.
+
+| Operation | Edit kinds | Additional fields |
+|---|---|---|
+| `kvoPath` | `setPath`, `setLeaf`, `replaceLeaf`, `detached` | `text` string; `setPath` uses KVC, `setLeaf` assigns directly, `replaceLeaf` assigns a fresh leaf initialized to `text`, `detached` changes the most recently replaced leaf |
+| `kvoDependent` | `first`, `last` | `text` string assigned to the named dependency |
+| `kvoArrayProxy` | `add` | `text` string appended |
+| `kvoArrayProxy` | `insert`, `replace` | `index` and `text` string |
+| `kvoArrayProxy` | `remove` | `index` |
+| `kvoSetProxy` | `add`, `remove` | `text` string member, possibly already present or absent |
+
+Indexes are signed integers. Insertion accepts 0 through the current array
+count inclusive. Removal and replacement require 0 through count minus one.
+The decoder validates the full sequence against the initial count and each
+preceding edit. `detached` requires a preceding `replaceLeaf`.
 
 Each observing experiment registers one observer with old and new options and
 removes it before the fixture is released. Notifications appear in callback order
@@ -130,8 +149,10 @@ operands (two small even integers in generated cases). No unsupported operator,
 missing right path, extreme decimal operand or nil relationship is generated.
 Proxy mutations use a readable nonnil relationship, valid indexes, and nonempty
 arrays for removal. Every observer implements the callback and is removed exactly
-once. Set changes use a prefixed new string and remove a known member. These
-constraints hold even when a minimizer removes entire experiments.
+once. Set edits use a bounded pool of strings, including existing and absent
+members, so both effective and no-op mutations occur. The array count can reach
+zero, at which point only insertion or append is generated. These constraints
+hold even when a minimizer removes entire experiments.
 
 Mixed collection result values use type-tagged tokens with recursive arrays and
 sorted dictionary entries. Comparator sorting uses the UTF-8 bytes of these
@@ -219,4 +240,6 @@ case format retain their existing expected logs. The self-check additionally req
 this self-check for changes under `fuzz/` and in full checks. The key-value experiments
 have fixed expected operation results and callback sequences, and the generator
 check requires all four initial/prior option combinations for each observing
-experiment and bounds the numeric operator inputs.
+experiment, all edit kinds, varied edit sequence shapes and array indexes,
+both present and absent set members for each kind of edit, scalar boundary
+and zero inputs, and bounded numeric operator inputs.

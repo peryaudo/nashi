@@ -94,9 +94,49 @@ private func foundationFuzzCase(_ seed: Int) -> [[String: Any]] {
                 "operand": random.pick(["0.5", "2", "-4", "8"])])
     ops.append(["op": "kvcOperators", "text": "name:" + random.pick(words),
                 "items": [random.pick([-8, -2, 0, 4]), random.pick([-4, 0, 2, 8])]])
-    ops.append(["op": "kvcNilScalar"])
-    for name in ["kvcPath", "kvcUndefined", "kvoPath", "kvoDependent", "kvoArrayProxy", "kvoSetProxy"] {
-        ops.append(["op": name, "text": random.pick(words),
+    ops.append(["op": "kvcNilScalar", "number": random.pick([-1_000_000, -7, -1, 0, 5, 42, 1_000_000])])
+    for name in ["kvcPath", "kvcUndefined"] {
+        ops.append(["op": name, "text": random.pick(words)])
+    }
+    // Each observation has its own generated sequence. The array count and the
+    // existence of a detached leaf restrict which edits can safely follow.
+    for name in ["kvoPath", "kvoDependent", "kvoArrayProxy", "kvoSetProxy"] {
+        var edits: [[String: Any]] = []
+        var arrayCount = 2
+        var hasDetachedLeaf = false
+        for _ in 0..<random.pick(Array(2...8)) {
+            switch name {
+            case "kvoPath":
+                let available = ["setPath", "setLeaf", "replaceLeaf"] + (hasDetachedLeaf ? ["detached"] : [])
+                let kind = random.pick(available)
+                edits.append(["kind": kind, "text": random.pick(words)])
+                if kind == "replaceLeaf" { hasDetachedLeaf = true }
+            case "kvoDependent":
+                edits.append(["kind": random.pick(["first", "last"]), "text": random.pick(words)])
+            case "kvoArrayProxy":
+                let kinds = ["add", "insert"] + (arrayCount > 0 ? ["replace", "remove"] : [])
+                let kind = random.pick(kinds)
+                switch kind {
+                case "add":
+                    edits.append(["kind": kind, "text": random.pick(words)])
+                    arrayCount += 1
+                case "insert":
+                    edits.append(["kind": kind, "index": random.pick(Array(0...arrayCount)), "text": random.pick(words)])
+                    arrayCount += 1
+                case "replace":
+                    edits.append(["kind": kind, "index": random.pick(Array(0..<arrayCount)), "text": random.pick(words)])
+                default:
+                    edits.append(["kind": kind, "index": random.pick(Array(0..<arrayCount))])
+                    arrayCount -= 1
+                }
+            case "kvoSetProxy":
+                // Repeated members deliberately exercise both real and no-op changes.
+                edits.append(["kind": random.pick(["add", "remove"]), "text": random.pick(["a", "b", "c", "d", "中", "😀"])])
+            default:
+                fatalError("unknown observation experiment")
+            }
+        }
+        ops.append(["op": name, "edits": edits,
                     "initial": random.pick([true, false]), "prior": random.pick([true, false])])
     }
     return ops

@@ -135,10 +135,16 @@ def change(key, kind=1, **fields):
     return dict(fields, observer=0, key=key, kind=kind)
 
 
+def edit(kind, **fields):
+    return dict(fields, kind=kind)
+
+
+ARRAY_EDITS = [edit("add", text="new:z"), edit("replace", index=1, text="new:z"), edit("remove", index=0)]
+
 KEY_VALUE = [
     (op("kvcPath", text="z"), [value(["a", "z"])]),
     (op("kvcUndefined", text="z"), [value({"read": "undefined:missing", "hooks": ["set:missing:z", "get:missing"]})]),
-    (op("kvcNilScalar"), [value({"number": -1, "hooks": ["nil:number"]})]),
+    (op("kvcNilScalar", number=5), [value({"before": 5, "number": -1, "hooks": ["nil:number"]})]),
     (op("kvcOperators", text="x", items=[2, 4]), [value({
         "@count": 2, "@sum.self": 6, "@avg.self": 3, "@min.self": 2, "@max.self": 4,
         "@unionOfObjects.name": ["string:1:a", "string:1:x", "string:1:x", "string:1:b"],
@@ -148,28 +154,39 @@ KEY_VALUE = [
         "@unionOfSets.name": ["string:1:a", "string:1:b", "string:1:x", "string:1:x"],
         "@distinctUnionOfSets.name": ["string:1:a", "string:1:b", "string:1:x"],
     })]),
-    (op("kvoPath", text="z", initial=True, prior=False), [
+    (op("kvoPath", initial=True, prior=False, edits=[
+        edit("setPath", text="new:z"), edit("replaceLeaf", text="a"),
+        edit("detached", text="detached"), edit("setLeaf", text="new:z")]), [
         change("leaf.name", new="a"), change("leaf.name", old="a", new="new:z"),
         change("leaf.name", old="new:z", new="a"), change("leaf.name", old="a", new="new:z"),
         value("new:z"),
     ]),
-    (op("kvoDependent", text="z", initial=True, prior=True), [
+    (op("kvoDependent", initial=True, prior=True, edits=[edit("first", text="new:z"), edit("last", text="c")]), [
         change("combined", new="a:b"), change("combined", prior=True, old="a:b"),
-        change("combined", old="a:b", new="new:z:b"), value("new:z:b"),
+        change("combined", old="a:b", new="new:z:b"),
+        change("combined", prior=True, old="new:z:b"), change("combined", old="new:z:b", new="new:z:c"),
+        value("new:z:c"),
     ]),
-    (op("kvoArrayProxy", text="z", initial=True, prior=False), [
+    (op("kvoArrayProxy", initial=True, prior=False, edits=ARRAY_EDITS), [
         change("items", new=["a", "b"]), change("items", 2, indexes=[2], new=["new:z"]),
         change("items", 4, indexes=[1], old=["b"], new=["new:z"]),
         change("items", 3, indexes=[0], old=["a"]), value(["new:z", "new:z"]),
     ]),
-    (op("kvoArrayProxy", text="z", initial=False, prior=True), [
+    (op("kvoArrayProxy", initial=False, prior=True, edits=ARRAY_EDITS), [
         change("items", 2, indexes=[2], prior=True), change("items", 2, indexes=[2], new=["new:z"]),
         change("items", 4, indexes=[1], prior=True, old=["b"]),
         change("items", 4, indexes=[1], old=["b"], new=["new:z"]),
         change("items", 3, indexes=[0], prior=True, old=["a"]),
         change("items", 3, indexes=[0], old=["a"]), value(["new:z", "new:z"]),
     ]),
-    (op("kvoSetProxy", text="z", initial=True, prior=False), [
+    (op("kvoArrayProxy", initial=False, prior=False, edits=[
+        edit("remove", index=1), edit("remove", index=0), edit("insert", index=0, text="x"),
+        edit("insert", index=0, text="y")]), [
+        change("items", 3, indexes=[1], old=["b"]), change("items", 3, indexes=[0], old=["a"]),
+        change("items", 2, indexes=[0], new=["x"]), change("items", 2, indexes=[0], new=["y"]),
+        value(["y", "x"]),
+    ]),
+    (op("kvoSetProxy", initial=True, prior=False, edits=[edit("add", text="new:z"), edit("remove", text="a")]), [
         change("tags", new=["string:1:a", "string:1:b"]),
         change("tags", 2, new=["string:5:new:z"]), change("tags", 3, old=["string:1:a"]),
         value(["string:1:b", "string:5:new:z"]),
@@ -181,7 +198,17 @@ AFTER_OPS["keyValue"] = [expected for _, expected in KEY_VALUE]
 REFUSED = [
     op("unknown"),
     op("kvcOperators", text="x", items=["bad", 2]),
-    op("kvoPath", text="x", initial=True),
+    op("kvoPath", initial=True, edits=[edit("setPath", text="x")]),
+    op("kvoPath", initial=False, prior=False, edits=[edit("detached", text="x")]),
+    op("kvoDependent", initial=False, prior=False, edits=[]),
+    op("kvoDependent", initial=False, prior=False, edits=[edit("first", text="x")] * 9),
+    op("kvoArrayProxy", initial=False, prior=False, edits=[edit("insert", index=3, text="x")]),
+    op("kvoArrayProxy", initial=False, prior=False, edits=[edit("remove", index=1), edit("remove", index=1)]),
+    op("kvoArrayProxy", initial=False, prior=False, edits=[edit("replace", index=1.5, text="x")]),
+    op("kvoArrayProxy", initial=False, prior=False, edits=[edit("insert", index=True, text="x")]),
+    op("kvoSetProxy", initial=False, prior=False, edits=[edit("insert", index=0, text="x")]),
+    op("kvcNilScalar", number=1_000_001),
+    op("kvcNilScalar", number=True),
     op("kvcPath"),
     op("arrayRange", items=MIXED, offset=-1, length=1),
     op("arrayRange", items=MIXED, offset=0, length=1 << 63),
@@ -262,6 +289,11 @@ def verify(answers):
     compare_options = set()
     seen_boundaries = set()
     observation_options = {name: set() for name in ("kvoPath", "kvoDependent", "kvoArrayProxy", "kvoSetProxy")}
+    edit_kinds = {name: set() for name in observation_options}
+    edit_shapes = {name: set() for name in observation_options}
+    array_indices = {kind: set() for kind in ("insert", "replace", "remove")}
+    set_effects = set()
+    scalar_inputs = set()
     boundary_cases = 0
     for seed, case in enumerate(generated["cases"]):
         identifier, steps = case["id"], case["ops"]
@@ -278,7 +310,26 @@ def verify(answers):
             if {str, int, float, type(None), list, dict} <= kinds:
                 mixed_names.add(step["op"])
             if step["op"] in observation_options:
-                observation_options[step["op"]].add((step["initial"], step["prior"]))
+                name = step["op"]
+                observation_options[name].add((step["initial"], step["prior"]))
+                edits = step["edits"]
+                edit_kinds[name].update(entry["kind"] for entry in edits)
+                edit_shapes[name].add(tuple(entry["kind"] for entry in edits))
+                if name == "kvoArrayProxy":
+                    for entry in edits:
+                        if entry["kind"] in array_indices:
+                            array_indices[entry["kind"]].add(entry["index"])
+                if name == "kvoSetProxy":
+                    members = {"a", "b"}
+                    for entry in edits:
+                        kind, member = entry["kind"], entry["text"]
+                        set_effects.add((kind, member in members))
+                        if kind == "add":
+                            members.add(member)
+                        else:
+                            members.discard(member)
+            if step["op"] == "kvcNilScalar":
+                scalar_inputs.add(step["number"])
             if step["op"] == "kvcOperators":
                 if len(items) != 2 or any(type(item) is not int or item % 2 or abs(item) > 8 for item in items):
                     yield f"{identifier} generated numbers outside the key-value operator domain"
@@ -299,6 +350,24 @@ def verify(answers):
     for name, options in observation_options.items():
         if options != {(False, False), (False, True), (True, False), (True, True)}:
             yield f"{name} generated observation options: {sorted(options)}"
+    expected_edits = {
+        "kvoPath": {"setPath", "setLeaf", "replaceLeaf", "detached"},
+        "kvoDependent": {"first", "last"},
+        "kvoArrayProxy": {"add", "insert", "replace", "remove"},
+        "kvoSetProxy": {"add", "remove"},
+    }
+    for name, expected in expected_edits.items():
+        if edit_kinds[name] != expected:
+            yield f"{name} generated edit kinds: {sorted(edit_kinds[name])}"
+        if len(edit_shapes[name]) < 20 or len({len(shape) for shape in edit_shapes[name]}) < 3:
+            yield f"{name} lacks varied edit counts and ordering"
+    for kind, indexes in array_indices.items():
+        if len(indexes) < 3 or 0 not in indexes:
+            yield f"array {kind} generated indexes: {sorted(indexes)}"
+    if set_effects != {("add", False), ("add", True), ("remove", False), ("remove", True)}:
+        yield f"set edits lack present/absent combinations: {sorted(set_effects)}"
+    if not {-1_000_000, 0, 1_000_000} <= scalar_inputs:
+        yield f"scalar nil inputs lack boundary and zero values: {sorted(scalar_inputs)}"
     if compare_options != {0, 1, 2}:
         yield f"generated string comparison options: {sorted(compare_options)}"
     if boundary_cases * 5 != len(generated["cases"]):

@@ -40,6 +40,16 @@ private struct FoundationFuzzBatch: Decodable {
     let cases: [Case]
 }
 
+private struct KeyValueEdit: Decodable {
+    enum Kind: String, Decodable {
+        case add, insert, replace, remove
+        case setPath, setLeaf, replaceLeaf, detached, first, last
+    }
+    let kind: Kind
+    let index: Int?
+    let text: String?
+}
+
 private struct FoundationFuzzOperation: Decodable {
     enum Name: String, Decodable, CaseIterable {
         case arrayAdd, arrayRemove, arrayFind, arrayGet
@@ -69,9 +79,11 @@ private struct FoundationFuzzOperation: Decodable {
     let length: Int?
     let operand: String?
     let option: Int?
+    let edits: [KeyValueEdit]?
+    let number: Int?
 
     private enum CodingKeys: CodingKey {
-        case op, text, index, id, key, initial, prior, items, offset, length, operand, option
+        case op, text, index, id, key, initial, prior, items, offset, length, operand, option, edits, number
     }
 
     init(from decoder: Decoder) throws {
@@ -82,7 +94,7 @@ private struct FoundationFuzzOperation: Decodable {
             text = try fields.decode(String.self, forKey: .text)
         case .stringRange, .stringReplace, .stringCompare, .stringCase, .stringComponents, .stringEnumerate, .decimalConvert, .decimalCompare, .decimalArithmetic:
             text = try fields.decode(String.self, forKey: .text)
-        case .kvcPath, .kvcOperators, .kvcUndefined, .kvoPath, .kvoDependent, .kvoArrayProxy, .kvoSetProxy:
+        case .kvcPath, .kvcOperators, .kvcUndefined:
             text = try fields.decode(String.self, forKey: .text)
         case .kvcSet:
             text = try fields.decode(String?.self, forKey: .text)
@@ -115,6 +127,59 @@ private struct FoundationFuzzOperation: Decodable {
         } else {
             initial = nil
             prior = nil
+        }
+        if [.kvoPath, .kvoDependent, .kvoArrayProxy, .kvoSetProxy].contains(op) {
+            let decoded = try fields.decode([KeyValueEdit].self, forKey: .edits)
+            guard (1...8).contains(decoded.count) else {
+                FoundationFuzzInput.refuse("key-value edits must contain 1 through 8 entries")
+            }
+            var arrayCount = 2
+            var hasDetachedLeaf = false
+            for edit in decoded {
+                switch (op, edit.kind) {
+                case (.kvoArrayProxy, .add):
+                    guard edit.text != nil, edit.index == nil else { FoundationFuzzInput.refuse("invalid array add") }
+                    arrayCount += 1
+                case (.kvoArrayProxy, .insert):
+                    guard let index = edit.index, (0...arrayCount).contains(index), edit.text != nil else {
+                        FoundationFuzzInput.refuse("invalid array insertion")
+                    }
+                    arrayCount += 1
+                case (.kvoArrayProxy, .replace):
+                    guard let index = edit.index, (0..<arrayCount).contains(index), edit.text != nil else {
+                        FoundationFuzzInput.refuse("invalid array replacement")
+                    }
+                case (.kvoArrayProxy, .remove):
+                    guard let index = edit.index, (0..<arrayCount).contains(index), edit.text == nil else {
+                        FoundationFuzzInput.refuse("invalid array removal")
+                    }
+                    arrayCount -= 1
+                case (.kvoPath, .replaceLeaf):
+                    guard edit.text != nil, edit.index == nil else { FoundationFuzzInput.refuse("invalid leaf replacement") }
+                    hasDetachedLeaf = true
+                case (.kvoPath, .detached):
+                    guard hasDetachedLeaf, edit.text != nil, edit.index == nil else {
+                        FoundationFuzzInput.refuse("detached edit requires a replaced leaf")
+                    }
+                case (.kvoPath, .setPath), (.kvoPath, .setLeaf), (.kvoDependent, .first), (.kvoDependent, .last),
+                     (.kvoSetProxy, .add), (.kvoSetProxy, .remove):
+                    guard edit.text != nil, edit.index == nil else { FoundationFuzzInput.refuse("invalid key-value edit") }
+                default:
+                    FoundationFuzzInput.refuse("edit kind is not valid for this operation")
+                }
+            }
+            edits = decoded
+        } else {
+            edits = nil
+        }
+        if op == .kvcNilScalar {
+            let initialNumber = try fields.decode(Int.self, forKey: .number)
+            guard (-1_000_000...1_000_000).contains(initialNumber) else {
+                FoundationFuzzInput.refuse("initial scalar is outside the bounded domain")
+            }
+            number = initialNumber
+        } else {
+            number = nil
         }
         switch op {
         case .arrayRange, .arrayReplace, .arrayEnumerate, .arraySort, .arrayCopy,
@@ -506,11 +571,12 @@ private final class KeyValueLeaf: NSObject {
 private final class KeyValueRoot: NSObject {
     @objc dynamic var leaf = KeyValueLeaf()
     @objc dynamic var first: String = "a"
-    @objc var combined: String { first + ":b" }
+    @objc dynamic var last: String = "b"
+    @objc var combined: String { first + ":" + last }
 
     override class func keyPathsForValuesAffectingValue(forKey key: String) -> Set<String> {
         var result = super.keyPathsForValuesAffectingValue(forKey: key)
-        if key == "combined" { result.insert("first") }
+        if key == "combined" { result.formUnion(["first", "last"]) }
         return result
     }
 }
@@ -550,8 +616,10 @@ private func interpretKeyValue(_ step: FoundationFuzzOperation, _ log: Foundatio
         let read = recordedKeyValue(leaf.value(forKey: "missing"))
         return ["read": read, "hooks": leaf.hooks]
     case .kvcNilScalar:
+        leaf.number = step.number!
+        let before = recordedKeyValue(leaf.value(forKey: "number"))
         leaf.setValue(nil, forKey: "number")
-        return ["number": recordedKeyValue(leaf.value(forKey: "number")), "hooks": leaf.hooks]
+        return ["before": before, "number": recordedKeyValue(leaf.value(forKey: "number")), "hooks": leaf.hooks]
     case .kvcOperators:
         let numbers = NSArray(array: step.items!.map(\.object))
         var result: [String: Any] = [:]
@@ -590,24 +658,50 @@ private func interpretKeyValue(_ step: FoundationFuzzOperation, _ log: Foundatio
     if step.prior! { options.insert(.prior) }
     target.addObserver(observer, forKeyPath: key, options: options, context: nil)
     defer { target.removeObserver(observer, forKeyPath: key) }
-    let replacement = "new:" + step.text!
     switch step.op {
     case .kvoPath:
-        root.setValue(replacement, forKeyPath: key)
-        root.leaf = KeyValueLeaf()
-        leaf.name = "detached"
-        root.leaf.name = replacement
+        var detached: KeyValueLeaf?
+        for edit in step.edits! {
+            switch edit.kind {
+            case .setPath: root.setValue(edit.text!, forKeyPath: key)
+            case .setLeaf: root.leaf.name = edit.text!
+            case .replaceLeaf:
+                detached = root.leaf
+                let replacement = KeyValueLeaf()
+                replacement.name = edit.text!
+                root.leaf = replacement
+            case .detached: detached!.name = edit.text!
+            default: FoundationFuzzInput.refuse("unexpected path edit")
+            }
+        }
     case .kvoDependent:
-        root.first = replacement
+        for edit in step.edits! {
+            switch edit.kind {
+            case .first: root.first = edit.text!
+            case .last: root.last = edit.text!
+            default: FoundationFuzzInput.refuse("unexpected dependent key edit")
+            }
+        }
     case .kvoArrayProxy:
         let proxy = root.mutableArrayValue(forKeyPath: "leaf.items")
-        proxy.add(replacement)
-        proxy.replaceObject(at: 1, with: replacement)
-        proxy.removeObject(at: 0)
+        for edit in step.edits! {
+            switch edit.kind {
+            case .add: proxy.add(edit.text!)
+            case .insert: proxy.insert(edit.text!, at: edit.index!)
+            case .replace: proxy.replaceObject(at: edit.index!, with: edit.text!)
+            case .remove: proxy.removeObject(at: edit.index!)
+            default: FoundationFuzzInput.refuse("unexpected array edit")
+            }
+        }
     case .kvoSetProxy:
         let proxy = root.mutableSetValue(forKeyPath: "leaf.tags")
-        proxy.add(replacement)
-        proxy.remove("a")
+        for edit in step.edits! {
+            switch edit.kind {
+            case .add: proxy.add(edit.text!)
+            case .remove: proxy.remove(edit.text!)
+            default: FoundationFuzzInput.refuse("unexpected set edit")
+            }
+        }
     default: FoundationFuzzInput.refuse("unexpected observation operation")
     }
     return recordedKeyValue(target.value(forKeyPath: key))
