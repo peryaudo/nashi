@@ -86,9 +86,9 @@ enum GradientGeometry {
         let u = px / scale, v = py / scale
         let radius = r0 / scale, dr = (r1 - r0) / scale
         // |p - (start + t*d)|² = (r0 + t*dr)².
-        let centerDistance = hypot(x, y)
-        let radiusDifference = abs(dr)
-        let a = (centerDistance - radiusDifference) * (centerDistance + radiusDifference)
+        // Keep the squared center distance in the polynomial so an
+        // irrational distance does not round before it is squared.
+        let a = x * x + y * y - dr * dr
         let b = -2 * (u * x + v * y + radius * dr)
         let c = u * u + v * v - radius * radius
         let roots: [Double]

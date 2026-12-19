@@ -78,6 +78,12 @@ check(near(GradientGeometry.radial(at: (8, 0), start: (0, 0), startRadius: 2, en
 check(GradientGeometry.radial(at: (4, 3), start: (0, 0), startRadius: 2, end: (8, 0), endRadius: 2) == nil)
 // Cone: the two roots for this point are 5/6 and 7/2.
 check(near(GradientGeometry.radial(at: (6, 0), start: (0, 0), startRadius: 1, end: (4, 0), endRadius: 3, extensionOptions: .after), 3.5))
+// Each circle of this diagonal cone touches x = -8 at y = 8*t.
+check(near(GradientGeometry.radial(at: (-8, 4), start: (0, 0), startRadius: 8, end: (8, 8), endRadius: 16), 0.5))
+// The smaller cone touches x = -1 at y = t, including its end circle.
+check(near(GradientGeometry.radial(at: (-1, 1), start: (0, 0), startRadius: 1, end: (1, 1), endRadius: 2), 1))
+// The point is one unit from the end center and the largest allowed root is 1.
+check(near(GradientGeometry.radial(at: (8, 8), start: (0, 0), startRadius: 5, end: (7, 8), endRadius: 1, extensionOptions: .before), 1))
 // When the center speed equals the radius speed the quadratic becomes linear.
 check(near(GradientGeometry.radial(at: (3, 0), start: (0, 0), startRadius: 1, end: (2, 0), endRadius: 3), 0.5))
 // Equal center and radius speeds: the remaining equation is b*t + c = 0.

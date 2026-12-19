@@ -64,7 +64,7 @@ final class ValueTypesTests: XCTestCase {
 
     func testGradientCoreArithmetic() throws {
         let source = repository.appendingPathComponent("Sources/CoreGraphics/GradientCore.swift")
-        try expectChecks(69, of: try FrameworkBuild.made().program("GradientCore", in: valueTypePrograms, with: [source]))
+        try expectChecks(72, of: try FrameworkBuild.made().program("GradientCore", in: valueTypePrograms, with: [source]))
     }
 
     func testGeometryValuesPassThroughObjectiveC() throws {
