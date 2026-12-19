@@ -463,6 +463,16 @@ goldens named and give every recorded RGB or HSB bit of them.
   with returning the receiver when the clamped replacement compares equal to its alpha. The
   original color keeps its components and alpha.
 
+## Equality after alpha replacement (awaiting oracle)
+
+The public `equality_after_alpha_replacement` probe and the holdout in this area
+observe whether native extended RGB and gray colors and a fixed named color,
+after alpha replacement, compare equal to independently constructed colors with
+the resulting components and clamped alpha. They record equality in both
+directions, equal-pair hash agreement and Set cardinality with different inputs
+in the two sets (U16, U20–U24). No color-space conversion or instance identity is
+recorded.
+
 ## Ended the process
 
 - Oracle request `001797650861441-b34cfb2c`: reading `cgColor` on a `UIColor`
