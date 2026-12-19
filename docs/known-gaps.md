@@ -917,10 +917,7 @@ conversion probes, which are of these kinds:
 
 ## QuartzCore/CALayer
 
-Members with a documentation page that the area of the layer as a model does not declare (`docs/spec/QuartzCore/CALayer.md`, "Scope"); none has an `api-docs` entry:
-
-- 2026-12-18 (spec) `CALayer`, every member its page (https://developer.apple.com/documentation/quartzcore/calayer) lists beyond the entries of this area: animations and actions, `presentation()` and `model()`, the delegate, contents and display, layout, `mask`, `maskedCorners`, `cornerCurve`, shadows, filters, rasterization and edge antialiasing, `isDoubleSided`, `isGeometryFlipped`, `contentsScale`, `name`, `style`, hit testing, scrolling, time conversion, `defaultValue(forKey:)`, dynamic range, `init(layer:)` and `init(coder:)`. `render(in:)` gets its entry from `fix QuartzCore/RenderDeclaration`.
-- 2026-12-18 (spec) The conformances of `CALayer` to `CAMediaTiming` (a protocol of the animation areas), `NSCoding` and `NSSecureCoding`, and the key-value coding extensions of Core Animation (https://developer.apple.com/library/archive/documentation/Cocoa/Conceptual/CoreAnimation_guide/Key-ValueCodingExtensions/Key-ValueCodingExtensions.html).
+The members whose behavior the memo does not specify, and the members absent on iOS, are in [the area's file](known-gaps/QuartzCore/CALayer.md). The key-value coding extensions of Core Animation are listed there too.
 
 - 2026-12-18 (baseline): `make conform FILTER=QuartzCore/CALayer` reported
   `public 0/249 PASS (249 FAIL)`, with zero TRAP. All 249 public probes in
