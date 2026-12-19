@@ -132,17 +132,13 @@ Resizable images
 - D16. `resizableImage(withCapInsets:)` returns a new image with the insets and leaves the original
   as it was; it also replaces insets set before. [cap]
 - D17. The insets cut the image into at most nine parts. Corners keep their size, edges grow along
-  one axis, the center along both. [I] [capget] For the undersized destination in U38,
-  the simulator keeps the leading caps at full size and reduces the available extent
-  of the trailing caps.
+  one axis, the center along both. [I] [capget] What the simulator does when the
+  destination is smaller than the caps is in U38, as far as the samples tell.
 - D18. `tile` repeats the inner part, `stretch` scales it. [Z] The form without a mode tiles, except
-  that a resizable part one pixel wide or high is stretched. [cap] For the simulator, the
-  source region used in unrotated cap drawing depends on the destination context scale,
-  as shown by U37 and the up-oriented cases of U39. Even a one-pixel center can sample
-  the neighboring band when the scales differ. Zero insets tile the whole image in tile
-  mode; explicit stretch mode stretches
-  it (U36). In an undersized destination the leading caps retain their extent instead
-  of dividing the available size proportionally (U38).
+  that a resizable part one pixel wide or high is stretched. [cap] In the simulator
+  zero insets tile the whole image in tile mode and stretch it in explicit stretch mode (U36).
+  Which stored pixels fill the center also depends on the scale of the destination context:
+  with differing scales even a one-pixel center can show the neighboring band (U37).
 - D19. `resizingMode` is `tile` by default, and `capInsets` is zero for an image not made resizable.
   Such an image is stretched whole when drawn larger, so zero insets mean two different things
   depending on how the image was made. [capget]
@@ -333,21 +329,24 @@ Resizable images
   and blue at the outer cap samples. `caps_narrow_centers` extends this
   observation to a scale-2 renderer, 16-point caps, and source center widths
   of one and three pixels. Images at scale 2 give red/green/green/green/blue;
-  images at scale 3 give red/red/red/red/blue. The center-band selection
-  depends on the ratio of renderer scale to image scale, consistent with
-  using the source image's point dimensions multiplied by the context scale.
+  images at scale 3 give red/red/red/red/blue. `caps_one_pixel_interiors`
+  establishes that, for one image, one set of caps and one destination, the
+  band shown in the center changes with the renderer scale. In these probes
+  the center band is shown wherever the two scales are equal. A source region
+  of the image's size in points times the context scale would fit the samples;
+  it is a candidate, not an established rule (see Not probed).
   Uniform center colors do not distinguish stretching from repetition.
 - U38. `small_cap_rectangle`: all four corner samples retain their original
   colors and the exterior is clear. `caps_undersized_cells` uses a 192×192
   image with 64-point caps drawn into 96×80. Both modes sample stored cells
   (0,0,0,2) on each of the first three sampled rows (y=8,28,52), and
   (6,6,6,8) on the fourth (y=72), where cell numbers are row-major from 0.
-  The leading top and left caps keep their full 64-point extent, and the
-  trailing caps occupy the remaining space (32 points horizontally and
-  16 vertically), excluding proportional compression of the caps. These
-  samples locate each seam between the 56/84 and 52/72 test coordinates;
-  they do not distinguish how pixels within the truncated trailing caps
-  are mapped because each cell is a solid color.
+  The change from the leading to the trailing cap therefore lies between
+  x=56 and 84 and between y=52 and 72, and no sample shows a center cell.
+  This excludes dividing the extent equally between the equal caps (changes
+  at x=48 and y=40). Leading caps kept at their full 64 points would fit; the samples
+  do not fix the place of the change, nor how the trailing caps are mapped,
+  because each cell is a solid color (see Not probed).
 - U39. `caps_transformed`: scale 2, right orientation, raw insets
   (16,24,32,40), size 96×112. Horizontal samples select stored cell 3
   then 0, with the change between x=152 and 231 at y=120. Vertical samples
@@ -366,11 +365,9 @@ Resizable images
   | left, 1 | 1,4,4,7,7 | 5,4,4,4,3 |
   | left, 2 | 0,0,3,3,3,3 | 4,4,4,3,3,3,3 |
 
-  For the unrotated scale-2 image the samples along both axes never reach
-  the last stored band despite using the entire destination rectangle.
-  This is consistent with measuring the source region in points multiplied
-  by context scale, beginning at the stored origin (112×96 pixels of
-  the 224×192 stored image at renderer scale 1). It also fits U37.
+  For the unrotated scale-2 image no sample, up to x=236 and y=256, shows the
+  last stored band. The candidate of U37, here the first 112×96 of the 224×192
+  stored pixels, would fit; these samples alone do not establish it.
 
   For the quarter turns, the adjacent samples of different colors bracket
   the following changes at the indicated destination coordinates. The
@@ -468,17 +465,22 @@ No public golden for this area records a process ending.
 
 ## Not probed
 
-- U39: source region and inset assignment on stored axes for right and left
-  orientations remain open. Draw the same asymmetric band image at image scales
-  1 and 2 into the 256×272 destination with renderer scales 1 and 2,
-  varying one asymmetric inset at a time and sampling more interior points
-  along both axes, including the right-orientation vertical transition
-  between y=160 and 181 at renderer scale 1. Compare band transitions against
-  the unrotated and zero-cap stretch controls.
-- Within-band sampling in an undersized trailing cap (U38) and subpixel rounding of
-  cap boundaries (U39) remain outside the interior band observations. A trailing cap
-  with distinct interior stripes in the same 96×80 destination would distinguish
-  scaling from clipping; fractional cap widths and context scales would locate rounding.
+- `resizableImage(withCapInsets:)`: the probes of U33–U41 stand as they are and this area adds no
+  further one. They do not settle the following; the inputs named are what would.
+  - Placement of the caps in a scaled destination, where image scale and context scale differ: U37
+    and U39 give intervals, not the boundaries, and fractional cap widths were not drawn. It would
+    take image and renderer scales 1 and 2 in all pairs, one asymmetric inset varied at a time,
+    and samples closer to each band change.
+  - Placement of the caps for rotated images: which inset belongs to which stored axis and edge for
+    `right` and `left` (U39), and anything for `down` and the four mirrored orientations. It would
+    take the same band image in every orientation with one nonzero inset at a time.
+  - Placement of the caps in an undersized destination: the exact change between leading and
+    trailing caps, whether the trailing cap is clipped or scaled (U38), and unequal, scaled or
+    rotated caps. It would take caps with stripes of distinct colors in the 96×80 destination.
+  - Choice of the source region at image scale 2: whether it is the size in points times the context
+    scale from the stored origin, for unrotated images (U37, U39), and what it is for quarter turns,
+    where no candidate tried fits the vertical change between y=160 and 181. It would take an
+    image of many narrow numbered bands on both axes, drawn at renderer scales 1, 2 and 3.
 - U48: encoding a genuine non-mask CGImage with alphaInfo.alphaOnly.
   The direct gray-space CGImage initializer returned nil in the initial
   UIImage oracle run. The optional nil-space CGContext initializer followed
