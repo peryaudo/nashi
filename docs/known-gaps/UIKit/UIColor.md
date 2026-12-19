@@ -1,0 +1,14 @@
+# UIColor known gaps
+
+The target judge reports 195/207 public probes passing, with twelve failures.
+
+The oracle and target values for the following unchanged public probes are
+recorded in the [UIColor section of the known-gaps document](../../known-gaps.md#uikituicolor).
+
+- `reflect_UIColor` waits for Objective-C class reflection.
+- `default_initializer` waits for class-cluster allocation identity.
+- `cgcolor_getRed`, `cgcolor_getHue`, `fixed_getWhite`, `getWhite_rgb`,
+  `conversion_device_rgb_getRed`, `conversion_extended_srgb_getRed`,
+  `conversion_generic_rgb_getRed`, `conversion_device_rgb_getWhite`,
+  `conversion_extended_srgb_getWhite`, and `conversion_generic_rgb_getWhite`
+  wait for exact CoreGraphics color-space conversion arithmetic.

@@ -45,12 +45,9 @@ open class UIColor: NSObject, NSCopying, @unchecked Sendable {
     }
 
     public init(hue: CGFloat, saturation: CGFloat, brightness: CGFloat, alpha: CGFloat) {
-        let scaledHue = hue * 6
         let h: CGFloat
-        if hue.isFinite && hue.rounded(.towardZero) == hue {
-            h = 0
-        } else if scaledHue.isFinite {
-            h = scaledHue.truncatingRemainder(dividingBy: 6)
+        if hue.isFinite {
+            h = hue.truncatingRemainder(dividingBy: 1) * 6
         } else {
             h = CGFloat(sign: hue.sign, exponent: 0, significand: .nan)
         }
@@ -148,10 +145,10 @@ open class UIColor: NSObject, NSCopying, @unchecked Sendable {
         // Select the maximum channel first, then compare the two remaining channels.
         let high: CGFloat
         let low: CGFloat
-        if r > g && r > b {
+        if r >= g && r >= b {
             high = r
             low = g > b ? b : g
-        } else if g >= r && g > b {
+        } else if g >= r && g >= b {
             high = g
             low = r > b ? b : r
         } else {
@@ -176,8 +173,8 @@ open class UIColor: NSObject, NSCopying, @unchecked Sendable {
             let greenDistance = distance(g)
             let blueDistance = distance(b)
             if high == r { h = blueDistance - greenDistance }
-            else if high == g { h = 2 + redDistance - blueDistance }
-            else { h = 4 + greenDistance - redDistance }
+            else if high == g { h = 2 + (redDistance - blueDistance) }
+            else { h = 4 + (greenDistance - redDistance) }
             if h < 0 { h += 6 }
             h /= 6
         }

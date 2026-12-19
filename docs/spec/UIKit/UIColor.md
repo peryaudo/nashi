@@ -447,7 +447,9 @@ goldens named and give every recorded RGB or HSB bit of them.
   `hsb_finite_sector_boundaries` (63 colors), `hsb_finite_extended_interactions` (50),
   `hsb_small_negative_hues`, `hsb_hue_outside`, `hsb_hue_multiplication_boundary`.
 - U12, U13. RGB to HSB for finite components. `M` is the largest component, `d` is `M` less the
-  smallest. If `M <= 0` or `d` is 0, hue and saturation are 0. Otherwise saturation is `d / M`, and with
+  smallest. When maximum components compare equal, brightness preserves the first maximum in RGB
+  order, including its signed zero (`getHue_finite_component_orderings`). If `M <= 0` or `d` is 0,
+  hue and saturation are 0. Otherwise saturation is `d / M`, and with
   `r' = (M - r) / d`, and `g'` and `b'` likewise, `k` is `b' - g'` when red equals `M`, else
   `2 + (r' - b')` when green does, else `4 + (g' - r')`. The hue is `k / 6`, or `(k + 6) / 6` when `k`
   is negative. Dividing the difference of two components by `d` directly, or adding 1 after the
@@ -463,15 +465,17 @@ goldens named and give every recorded RGB or HSB bit of them.
   with returning the receiver when the clamped replacement compares equal to its alpha. The
   original color keeps its components and alpha.
 
-## Equality after alpha replacement (awaiting oracle)
+## Equality after alpha replacement
 
-The public `equality_after_alpha_replacement` probe and the holdout in this area
-observe whether native extended RGB and gray colors and a fixed named color,
-after alpha replacement, compare equal to independently constructed colors with
-the resulting components and clamped alpha. They record equality in both
-directions, equal-pair hash agreement and Set cardinality with different inputs
-in the two sets (U16, U20–U24). No color-space conversion or instance identity is
-recorded.
+The public `equality_after_alpha_replacement` probe records three equal pairs
+of native extended RGB, gray and fixed named colors after alpha replacement,
+compared with independently constructed colors with the resulting components
+and clamped alpha. All three pairs compare equal in both directions, agree in
+`hash` and `hashValue`, and have Set cardinality one (U16, U20–U24).
+
+The target judge reports 195/207 public probes passing, including the four
+hue and alpha interaction probes and the equality-after-alpha-replacement probe.
+The twelve documented known gaps remain unchanged.
 
 ## Ended the process
 
