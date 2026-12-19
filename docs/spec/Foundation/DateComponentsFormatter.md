@@ -736,10 +736,14 @@ fields, with the trailing positional fields still padded to two digits.
 - Spell-out counts outside the inventories for the locales with lunar day rules.
   A Bengali formatter spelling zero, 16, 31 and 100 would distinguish ICU's
   behavior outside the recorded counts, including beyond the lunar month.
-- Spell-out fallback for script variants at zero and compound or grouped
-  amounts (for example 0, 21, 1234 hours in `ur_Arab`, `pa_Aran`, `hi_Latn`,
-  `ff_Adlm`, `ms_Arab`, `pa_Arab`, `az_Cyrl` and `bs_Cyrl`), including explicit
-  numbering-system overrides. The inventory only establishes counts 1–3.
+- The spell-out inventories establish script fallback for counts 1–3.
+  Four additional public probes (`spellOut_script_fallback_english_hours`,
+  `spellOut_script_fallback_adlam_hours`, `spellOut_script_fallback_arabic_hours`
+  and `spellOut_script_fallback_cyrillic_hours`) await oracle observations of
+  0, 21 and 1234 hours. They compare all recorded affected script/region
+  variants with base-language or other-script controls and explicit
+  numbering-system overrides. The full strings distinguish words, digit
+  selection and grouping, including the zero amount.
 - Moving archive bytes written on one platform to the other: a probe runs on one side and
   cannot read what the other side produced. U35 instead decodes, on both, an archive written
   by the probe with the keys and value types U30 recorded; its calendar entry is left out.
