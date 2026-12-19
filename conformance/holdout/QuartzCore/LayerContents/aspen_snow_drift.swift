@@ -33,5 +33,5 @@ func probe_QuartzCore_LayerContents_aspen_snow_drift(_ r: Recorder) {
     host.layer.addSublayer(layer)
     layer.contentsGravity = .resize
     layer.contentsRect = CGRect(x: -0.5, y: 0, width: 2, height: 1)
-    r.samples("rgba", host, size: size, points: [CGPoint(x: 52.5, y: 26.5), CGPoint(x: 76.5, y: 26.5), CGPoint(x: 100.5, y: 26.5), CGPoint(x: 124.5, y: 26.5), CGPoint(x: 52.5, y: 46.5), CGPoint(x: 76.5, y: 46.5), CGPoint(x: 100.5, y: 46.5), CGPoint(x: 124.5, y: 46.5), CGPoint(x: 52.5, y: 66.5), CGPoint(x: 76.5, y: 66.5), CGPoint(x: 100.5, y: 66.5), CGPoint(x: 124.5, y: 66.5), CGPoint(x: 52.5, y: 86.5), CGPoint(x: 76.5, y: 86.5), CGPoint(x: 100.5, y: 86.5), CGPoint(x: 124.5, y: 86.5)])
+    r.samples("rgba", host, size: size, points: [CGPoint(x: 52.5, y: 26.5), CGPoint(x: 70.5, y: 26.5), CGPoint(x: 106.5, y: 26.5), CGPoint(x: 124.5, y: 26.5), CGPoint(x: 52.5, y: 46.5), CGPoint(x: 70.5, y: 46.5), CGPoint(x: 106.5, y: 46.5), CGPoint(x: 124.5, y: 46.5), CGPoint(x: 52.5, y: 66.5), CGPoint(x: 70.5, y: 66.5), CGPoint(x: 106.5, y: 66.5), CGPoint(x: 124.5, y: 66.5), CGPoint(x: 52.5, y: 86.5), CGPoint(x: 70.5, y: 86.5), CGPoint(x: 106.5, y: 86.5), CGPoint(x: 124.5, y: 86.5)])
 }
