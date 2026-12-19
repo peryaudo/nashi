@@ -89,7 +89,7 @@ Joins [join] [miter] [Qpath]
   fills the triangular notch between them [Qpath]. (The page of the case `bevel` describes a
   projection of half the width instead; see U12.)
 - D7. With `miter`, when the miter length divided by the line width is greater than the miter limit,
-  the junction becomes a bevel. The pages do not define the miter length; U13 asks for it.
+  the junction becomes a bevel. The pages do not define the miter length; U13 records what it is.
 
 Dashes [dash] [Qpath]
 - D8. `lengths` alternates painted and unpainted lengths along the path in user-space units,
