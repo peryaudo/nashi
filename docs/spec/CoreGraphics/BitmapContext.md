@@ -336,14 +336,6 @@ Each is "Unspecified: confirm with a probe"; the inputs named would settle it.
 - `NaN` and infinite coordinates, sizes or angles.
 - A bitmap too large to allocate.
 - Drawing from more than one thread.
-- `CGBlendMode.RawValue`'s concrete type and whether `init(rawValue:)` preserves an
-  unrecognized value. The grouped conformance probe establishes `RawRepresentable`,
-  which requires both the initializer and the property, and `enum_values` records
-  the raw values of normal and copy. A probe could record the raw type and the
-  result of initializing with the maximum representable value.
-- `CGImageAlphaInfo.allCases`: the separate CaseIterable conformance probe establishes
-  the requirement, but does not record its collection type or the ordered raw values
-  of its elements. A probe reading the collection would settle both.
 
 ## Probe coverage
 
@@ -354,6 +346,11 @@ address the items above (names relative to the public area):
   The row samples are near the first and last rows, at interior positions.
 - U5: the eight `create_*` probes isolate the parameter combinations.
 - U6–U7: `enum_values` and the three `format_*` probes.
+  `blend_raw_type` records the concrete `CGBlendMode.RawValue` type and
+  `blend_maximum` records whether initialization with the maximum raw value succeeds
+  and what raw value it returns. `alpha_case_collection` records the concrete
+  `CGImageAlphaInfo.allCases` collection type and the raw values in iteration order.
+  These three additional observations await oracle results.
 - U8–U12: `default_fill`, `rgb_clamp`, `gray_fill`, `color_spaces`,
   `color_device_to_srgb`, `alpha_replacement`, and `alpha_product`.
 - U13–U15: `negative_rect`, `clear_negative_rect`, `clip_negative_rect`,
