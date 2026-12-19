@@ -1,0 +1,13 @@
+{
+  "probe": "ImageIO/ImageSource/compile_CGImageSourceStatus_statusReadingHeader",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "97ffcbf1438780dbe779e5011c162ef155a17dd33a9e6b17fa436323bb1ab25d"
+}

@@ -1,0 +1,31 @@
+{
+  "probe": "ImageIO/ImageSource/properties_jpeg_cmyk",
+  "records": [
+    {
+      "key": "created",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "container",
+      "kind": "value",
+      "value": {
+        "FileSize": 460
+      }
+    },
+    {
+      "key": "frame_0",
+      "kind": "value",
+      "value": {
+        "ColorModel": "CMYK",
+        "Depth": 8,
+        "PixelHeight": 32,
+        "PixelWidth": 48,
+        "ProfileName": "Generic CMYK Profile"
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cd0f046324a1bf62c0ec50a2fb2fd019ab3da1fdf59e320fc50bd0c9ab0afeb5"
+}

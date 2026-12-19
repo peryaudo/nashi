@@ -1,0 +1,45 @@
+{
+  "probe": "ImageIO/ImageSource/jpeg_header",
+  "records": [
+    {
+      "key": "created",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "type",
+      "kind": "value",
+      "value": "public.mpo-image"
+    },
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "status",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "indexStatus",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "container",
+      "kind": "value",
+      "value": {
+        "FileSize": 20
+      }
+    },
+    {
+      "key": "image",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c62fd1e0f01511953242c3e4c3d2ad9b7f2e70d1cb32705f6029a2dafb31c2f7"
+}

@@ -1,0 +1,48 @@
+{
+  "probe": "ImageIO/ImageSource/subsample_webp_16",
+  "records": [
+    {
+      "key": "created",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "image_layout",
+      "kind": "value",
+      "value": [48, 32, 8, 32, 192, 5, 5]
+    },
+    {
+      "key": "image_space",
+      "kind": "value",
+      "value": "kCGColorSpaceSRGB"
+    },
+    {
+      "key": "image_model",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "image_provider",
+      "kind": "value",
+      "value": [
+        [210, 35, 70, 255],
+        [40, 180, 90, 255],
+        [25, 80, 220, 255],
+        [230, 170, 35, 255]
+      ]
+    },
+    {
+      "key": "image_drawn",
+      "kind": "sample",
+      "value": [
+        [0.823529, 0.137255, 0.27451, 1.0],
+        [0.156863, 0.705882, 0.352941, 1.0],
+        [0.098039, 0.313725, 0.862745, 1.0],
+        [0.901961, 0.666667, 0.137255, 1.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0d87e5b21e7f5b8fd5ee501e556dfd2d0b8224aeb2fbd6a96e5e17c63f6a4d6d"
+}

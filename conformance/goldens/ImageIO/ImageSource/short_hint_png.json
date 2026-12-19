@@ -1,0 +1,33 @@
+{
+  "probe": "ImageIO/ImageSource/short_hint_png",
+  "records": [
+    {
+      "key": "created",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "type",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "status",
+      "kind": "value",
+      "value": -4
+    },
+    {
+      "key": "indexStatus",
+      "kind": "value",
+      "value": -5
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fb3a201d7f46e6d71d266d475e78b68e3885704f577e008dc16295caf0754693"
+}

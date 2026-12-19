@@ -1,0 +1,13 @@
+{
+  "probe": "ImageIO/ImageSource/compile_constant_kCGImagePropertyPNGAuthor",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "70f0627edf2bcb72ea42022b166d3aca2c9f2cbc1c210ed05ac9f33b44e30532"
+}

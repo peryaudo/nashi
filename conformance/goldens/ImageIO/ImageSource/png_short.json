@@ -1,0 +1,88 @@
+{
+  "probe": "ImageIO/ImageSource/png_short",
+  "records": [
+    {
+      "key": "created",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "type",
+      "kind": "value",
+      "value": "public.png"
+    },
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "status",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "indexStatus",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "container",
+      "kind": "value",
+      "value": {
+        "FileSize": 146
+      }
+    },
+    {
+      "key": "frame_0",
+      "kind": "value",
+      "value": {
+        "ColorModel": "RGB",
+        "Depth": 8,
+        "PixelHeight": 32,
+        "PixelWidth": 48,
+        "{PNG}": {
+          "InterlaceType": 0
+        }
+      }
+    },
+    {
+      "key": "image_layout",
+      "kind": "value",
+      "value": [48, 32, 8, 32, 192, 5, 5]
+    },
+    {
+      "key": "image_space",
+      "kind": "value",
+      "value": "kCGColorSpaceSRGB"
+    },
+    {
+      "key": "image_model",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "image_provider",
+      "kind": "value",
+      "value": [
+        [210, 35, 70, 255],
+        [40, 180, 90, 255],
+        [25, 80, 220, 255],
+        [230, 170, 35, 255]
+      ]
+    },
+    {
+      "key": "image_drawn",
+      "kind": "sample",
+      "value": [
+        [0.823529, 0.137255, 0.27451, 1.0],
+        [0.156863, 0.705882, 0.352941, 1.0],
+        [0.098039, 0.313725, 0.862745, 1.0],
+        [0.901961, 0.666667, 0.137255, 1.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "79e9e3136b0b002745d10a90ce9bbdefd11d2782bd791f1de537f22592d6e05f"
+}

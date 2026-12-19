@@ -1,0 +1,13 @@
+{
+  "probe": "ImageIO/ImageSource/compile_constant_kCGImagePropertyImageCount",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "aaa7a6c208f281ca3543743cc0af58e22a3ca65c791c487757d81ebc3f632d6c"
+}

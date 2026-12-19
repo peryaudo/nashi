@@ -1,0 +1,13 @@
+{
+  "probe": "ImageIO/ImageSource/compile_constant_kCGImageSourceThumbnailMaxPixelSize",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ebe8508a0250f28097e8c0c1fec50b263747fb7666951864996f7449e323580f"
+}

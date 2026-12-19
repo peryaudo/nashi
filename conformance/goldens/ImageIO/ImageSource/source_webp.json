@@ -1,0 +1,53 @@
+{
+  "probe": "ImageIO/ImageSource/source_webp",
+  "records": [
+    {
+      "key": "created",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "type",
+      "kind": "value",
+      "value": "org.webmproject.webp"
+    },
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "status",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "indexStatus",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "primary",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "image",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "after",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "indexAfter",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b4806933895a7d18d3da7e0456e5674a27b05023a1c47da79f87f4c8ec21e190"
+}

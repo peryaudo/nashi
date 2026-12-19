@@ -1,0 +1,13 @@
+{
+  "probe": "ImageIO/ImageSource/compile_constant_kCGImagePropertyGIFFrameInfoArray",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "23bf058fef7c222c9061c8db6b51664fa6649c12e7b1d56e18116530e559dd6a"
+}

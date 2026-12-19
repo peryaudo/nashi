@@ -1,0 +1,13 @@
+{
+  "probe": "ImageIO/ImageSource/compile_constant_kCGImagePropertyJFIFIsProgressive",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3584748a393f5dea833cea85165e8c098f0e247dd6cfb4d328997baf5d46d206"
+}

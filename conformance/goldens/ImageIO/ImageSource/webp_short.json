@@ -1,0 +1,51 @@
+{
+  "probe": "ImageIO/ImageSource/webp_short",
+  "records": [
+    {
+      "key": "created",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "type",
+      "kind": "value",
+      "value": "org.webmproject.webp"
+    },
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "status",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "indexStatus",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "container",
+      "kind": "value",
+      "value": {
+        "FileSize": 79,
+        "{WebP}": {
+          "CanvasPixelHeight": 0,
+          "CanvasPixelWidth": 0,
+          "FrameInfo": [],
+          "LoopCount": 0
+        }
+      }
+    },
+    {
+      "key": "image",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "eed8eb27a1d541263024348ba786ba7d382320e526d5ab0fc91ce86b290b5821"
+}

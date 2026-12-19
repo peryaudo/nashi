@@ -1,0 +1,18 @@
+{
+  "probe": "ImageIO/ImageSource/dahlia_iris_grove",
+  "records": [
+    {
+      "key": "before",
+      "kind": "value",
+      "value": -1
+    },
+    {
+      "key": "after",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1653071e2506fcb95cbb0ecdef0317d9bce8a2d7a4bcf6aea00b32f22db2afd5"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "ImageIO/ImageSource/CGImagePropertyOrientation_reflection",
+  "records": [
+    {
+      "key": "type",
+      "kind": "value",
+      "value": "__C.CGImagePropertyOrientation"
+    },
+    {
+      "key": "value",
+      "kind": "value",
+      "value": "__C.CGImagePropertyOrientation(rawValue: 1)"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d9353a0ebf6808f0d709ba526a99a2148c5e1ec379c7b6bd4b2be4c4dc924916"
+}

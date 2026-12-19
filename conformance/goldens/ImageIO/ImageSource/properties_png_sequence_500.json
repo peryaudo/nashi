@@ -1,0 +1,65 @@
+{
+  "probe": "ImageIO/ImageSource/properties_png_sequence_500",
+  "records": [
+    {
+      "key": "created",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "container",
+      "kind": "value",
+      "value": {
+        "FileSize": 321,
+        "{PNG}": {
+          "CanvasPixelHeight": 32,
+          "CanvasPixelWidth": 48,
+          "FrameInfo": [
+            {
+              "DelayTime": 0.5
+            },
+            {
+              "DelayTime": 0.11
+            }
+          ],
+          "LoopCount": 3
+        }
+      }
+    },
+    {
+      "key": "frame_0",
+      "kind": "value",
+      "value": {
+        "ColorModel": "RGB",
+        "Depth": 8,
+        "HasAlpha": true,
+        "PixelHeight": 32,
+        "PixelWidth": 48,
+        "{PNG}": {
+          "DelayTime": 0.5,
+          "InterlaceType": 0,
+          "UnclampedDelayTime": 0.5
+        }
+      }
+    },
+    {
+      "key": "frame_1",
+      "kind": "value",
+      "value": {
+        "ColorModel": "RGB",
+        "Depth": 8,
+        "HasAlpha": true,
+        "PixelHeight": 32,
+        "PixelWidth": 48,
+        "{PNG}": {
+          "DelayTime": 0.11,
+          "InterlaceType": 0,
+          "UnclampedDelayTime": 0.11
+        }
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fd60ffde9761179f9409f113a40de46500e54219772e6bcc399d517d14531ac8"
+}

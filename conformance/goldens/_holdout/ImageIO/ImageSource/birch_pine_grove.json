@@ -1,0 +1,37 @@
+{
+  "probe": "ImageIO/ImageSource/birch_pine_grove",
+  "records": [
+    {
+      "key": "created",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "container",
+      "kind": "value",
+      "value": {
+        "FileSize": 1384
+      }
+    },
+    {
+      "key": "frame_0",
+      "kind": "value",
+      "value": {
+        "ColorModel": "RGB",
+        "Depth": 8,
+        "PixelHeight": 42,
+        "PixelWidth": 56,
+        "ProfileName": "sRGB IEC61966-2.1",
+        "{JFIF}": {
+          "DensityUnit": 0,
+          "JFIFVersion": [1, 0, 1],
+          "XDensity": 1,
+          "YDensity": 1
+        }
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "64d167c9b343b8ad32459ffebe31cfc4421302a7c2bdeb9f4849b262887be67e"
+}

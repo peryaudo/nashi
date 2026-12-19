@@ -1,0 +1,13 @@
+{
+  "probe": "ImageIO/ImageSource/compile_CGImageSourceStatus_statusUnexpectedEOF",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7cd4f9a2241943323d9d94285dc7a5eee900374303ebb137b9c841a31e10b533"
+}

@@ -1,0 +1,37 @@
+{
+  "probe": "ImageIO/ImageSource/properties_png_orientation_5",
+  "records": [
+    {
+      "key": "created",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "container",
+      "kind": "value",
+      "value": {
+        "FileSize": 185
+      }
+    },
+    {
+      "key": "frame_0",
+      "kind": "value",
+      "value": {
+        "ColorModel": "RGB",
+        "Depth": 8,
+        "Orientation": 5,
+        "PixelHeight": 32,
+        "PixelWidth": 48,
+        "{PNG}": {
+          "InterlaceType": 0
+        },
+        "{TIFF}": {
+          "Orientation": 5
+        }
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "26e2840410b00cce61223257a9d4f9c108107495d8abf956953cc7d0582793f3"
+}

@@ -1,0 +1,103 @@
+{
+  "probe": "ImageIO/ImageSource/partial_retained_png",
+  "records": [
+    {
+      "key": "partial_layout",
+      "kind": "value",
+      "value": [48, 32, 8, 32, 192, 3, 3]
+    },
+    {
+      "key": "partial_space",
+      "kind": "value",
+      "value": "kCGColorSpaceSRGB"
+    },
+    {
+      "key": "partial_model",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "partial_drawn",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0]
+      ]
+    },
+    {
+      "key": "retained_layout",
+      "kind": "value",
+      "value": [48, 32, 8, 32, 192, 3, 3]
+    },
+    {
+      "key": "retained_space",
+      "kind": "value",
+      "value": "kCGColorSpaceSRGB"
+    },
+    {
+      "key": "retained_model",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "retained_provider",
+      "kind": "value",
+      "value": [
+        [210, 35, 70, 255],
+        [40, 180, 90, 255],
+        [25, 80, 220, 255],
+        [230, 170, 35, 255]
+      ]
+    },
+    {
+      "key": "retained_drawn",
+      "kind": "sample",
+      "value": [
+        [0.823529, 0.137255, 0.27451, 1.0],
+        [0.156863, 0.705882, 0.352941, 1.0],
+        [0.098039, 0.313725, 0.862745, 1.0],
+        [0.901961, 0.666667, 0.137255, 1.0]
+      ]
+    },
+    {
+      "key": "complete_layout",
+      "kind": "value",
+      "value": [48, 32, 8, 32, 192, 5, 5]
+    },
+    {
+      "key": "complete_space",
+      "kind": "value",
+      "value": "kCGColorSpaceSRGB"
+    },
+    {
+      "key": "complete_model",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "complete_provider",
+      "kind": "value",
+      "value": [
+        [210, 35, 70, 255],
+        [40, 180, 90, 255],
+        [25, 80, 220, 255],
+        [230, 170, 35, 255]
+      ]
+    },
+    {
+      "key": "complete_drawn",
+      "kind": "sample",
+      "value": [
+        [0.823529, 0.137255, 0.27451, 1.0],
+        [0.156863, 0.705882, 0.352941, 1.0],
+        [0.098039, 0.313725, 0.862745, 1.0],
+        [0.901961, 0.666667, 0.137255, 1.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "65b5d1a53c39a6baea8fa3d63b625213bbb75382979626cee18ddddf35183dda"
+}

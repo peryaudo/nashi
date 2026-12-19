@@ -1,0 +1,18 @@
+{
+  "probe": "ImageIO/ImageSource/birch_yarrow_grove",
+  "records": [
+    {
+      "key": "before",
+      "kind": "value",
+      "value": -1
+    },
+    {
+      "key": "after",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cc9821ea812b3f32abd8d8e367d4917012228c9745b2c03364cdd8b892bbedad"
+}

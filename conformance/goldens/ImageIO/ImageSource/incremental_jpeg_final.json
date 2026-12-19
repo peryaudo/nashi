@@ -1,0 +1,18 @@
+{
+  "probe": "ImageIO/ImageSource/incremental_jpeg_final",
+  "records": [
+    {
+      "key": "before",
+      "kind": "value",
+      "value": -1
+    },
+    {
+      "key": "after",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "65be041cce423e204044425dcd21eed310fb2cbba75c9d9644a9fa22b833724e"
+}

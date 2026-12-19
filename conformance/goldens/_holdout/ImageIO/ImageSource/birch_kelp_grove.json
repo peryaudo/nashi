@@ -1,0 +1,37 @@
+{
+  "probe": "ImageIO/ImageSource/birch_kelp_grove",
+  "records": [
+    {
+      "key": "created",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "container",
+      "kind": "value",
+      "value": {
+        "FileSize": 1269
+      }
+    },
+    {
+      "key": "frame_0",
+      "kind": "value",
+      "value": {
+        "ColorModel": "RGB",
+        "Depth": 8,
+        "PixelHeight": 40,
+        "PixelWidth": 52,
+        "ProfileName": "sRGB IEC61966-2.1",
+        "{JFIF}": {
+          "DensityUnit": 0,
+          "JFIFVersion": [1, 0, 1],
+          "XDensity": 1,
+          "YDensity": 1
+        }
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c9ef76821f53755b638ca870e19ce0529640fb5f7e6db2d56fd6cdc94c073677"
+}

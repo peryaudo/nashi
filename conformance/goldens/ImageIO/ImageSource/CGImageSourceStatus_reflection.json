@@ -1,0 +1,18 @@
+{
+  "probe": "ImageIO/ImageSource/CGImageSourceStatus_reflection",
+  "records": [
+    {
+      "key": "type",
+      "kind": "value",
+      "value": "__C.CGImageSourceStatus"
+    },
+    {
+      "key": "value",
+      "kind": "value",
+      "value": "__C.CGImageSourceStatus(rawValue: -5)"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "aa25b4692317a5879111762a2138e8a4270ecc43a0c663c87ceaf4613969f310"
+}

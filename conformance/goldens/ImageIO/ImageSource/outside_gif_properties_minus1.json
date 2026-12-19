@@ -1,0 +1,18 @@
+{
+  "probe": "ImageIO/ImageSource/outside_gif_properties_minus1",
+  "records": [
+    {
+      "key": "created",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "result",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0e46037003c46568b43e2ecf3087d140f12ea828b8251bb5740d2a15e59cc95f"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "ImageIO/ImageSource/outside_webp_thumbnail_minus1",
+  "records": [
+    {
+      "key": "created",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "result",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "514bed6f7db5c6138a870fbfd6ca888a96a481206c0da143ea1e5e247942f0b2"
+}

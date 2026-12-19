@@ -1,0 +1,33 @@
+{
+  "probe": "ImageIO/ImageSource/amber_fern_grove",
+  "records": [
+    {
+      "key": "created",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "container",
+      "kind": "value",
+      "value": {
+        "FileSize": 159
+      }
+    },
+    {
+      "key": "frame_0",
+      "kind": "value",
+      "value": {
+        "ColorModel": "RGB",
+        "Depth": 8,
+        "PixelHeight": 38,
+        "PixelWidth": 54,
+        "{PNG}": {
+          "InterlaceType": 0
+        }
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6d15e12c19f3765b4c53ab52db4a1b6f791c3c3e821b2fd32f7dd6f3162bbaae"
+}

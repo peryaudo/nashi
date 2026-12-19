@@ -1,0 +1,37 @@
+{
+  "probe": "ImageIO/ImageSource/properties_png_itxt_88",
+  "records": [
+    {
+      "key": "created",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "container",
+      "kind": "value",
+      "value": {
+        "FileSize": 176
+      }
+    },
+    {
+      "key": "frame_0",
+      "kind": "value",
+      "value": {
+        "ColorModel": "RGB",
+        "Depth": 8,
+        "PixelHeight": 32,
+        "PixelWidth": 48,
+        "{Exif}": {
+          "UserComment": "café"
+        },
+        "{PNG}": {
+          "Comment": "café",
+          "InterlaceType": 0
+        }
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3d0bedbcc739b39262ab4f3532e3b20fce3b90b4d6cf28860b7c8607ba3f8047"
+}

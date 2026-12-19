@@ -1,0 +1,68 @@
+{
+  "probe": "ImageIO/ImageSource/constant_strings_6",
+  "records": [
+    {
+      "key": "kCGImagePropertyPNGComment",
+      "kind": "value",
+      "value": "Comment"
+    },
+    {
+      "key": "kCGImagePropertyPNGDisclaimer",
+      "kind": "value",
+      "value": "Disclaimer"
+    },
+    {
+      "key": "kCGImagePropertyPNGWarning",
+      "kind": "value",
+      "value": "Warning"
+    },
+    {
+      "key": "kCGImagePropertyPNGAuthor",
+      "kind": "value",
+      "value": "Author"
+    },
+    {
+      "key": "kCGImagePropertyPNGCopyright",
+      "kind": "value",
+      "value": "Copyright"
+    },
+    {
+      "key": "kCGImagePropertyPNGCreationTime",
+      "kind": "value",
+      "value": "Creation Time"
+    },
+    {
+      "key": "kCGImagePropertyPNGModificationTime",
+      "kind": "value",
+      "value": "ModificationTime"
+    },
+    {
+      "key": "kCGImagePropertyPNGSoftware",
+      "kind": "value",
+      "value": "Software"
+    },
+    {
+      "key": "kCGImagePropertyImageIndex",
+      "kind": "value",
+      "value": "ImageIndex"
+    },
+    {
+      "key": "kCGImagePropertyPNGPixelsAspectRatio",
+      "kind": "value",
+      "value": "PixelAspectRatio"
+    },
+    {
+      "key": "kCGImagePropertyPNGTransparency",
+      "kind": "value",
+      "value": "kCGImagePropertyPNGTransparency"
+    },
+    {
+      "key": "kCGImagePropertyTIFFDictionary",
+      "kind": "value",
+      "value": "{TIFF}"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ae8cf4ffcc8c425fa0bc5f90e481477a257d4de379a6baaf7ea203577d2f53e1"
+}

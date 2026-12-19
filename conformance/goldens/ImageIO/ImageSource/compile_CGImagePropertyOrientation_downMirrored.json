@@ -1,0 +1,13 @@
+{
+  "probe": "ImageIO/ImageSource/compile_CGImagePropertyOrientation_downMirrored",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5935c3206244adfc7695c55e65910debff5eea8cf393ff9c74e4141abdfbc5d3"
+}

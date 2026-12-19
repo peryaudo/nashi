@@ -1,0 +1,13 @@
+{
+  "probe": "ImageIO/ImageSource/compile_constant_kCGImageSourceTypeIdentifierHint",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4f9896ffb04de90b20ea0840a31b3c5d50dabd4a2e6a0a51af3cc32fe6b1ceb6"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "ImageIO/ImageSource/incremental_gif_final",
+  "records": [
+    {
+      "key": "before",
+      "kind": "value",
+      "value": -1
+    },
+    {
+      "key": "after",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "509a416df6a3bee2dc3c509a7d12f6bc0bd3f5cb170fb058bcf329db414bee31"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "ImageIO/ImageSource/compile_CGImageSourceCopyProperties",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ab00b4b265152cdf6ea23b18de30b13cda6db31f65dd134a5886aeb300dfa5d5"
+}

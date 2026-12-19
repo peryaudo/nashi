@@ -1,0 +1,33 @@
+{
+  "probe": "ImageIO/ImageSource/cedar_thyme_grove",
+  "records": [
+    {
+      "key": "created",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "type",
+      "kind": "value",
+      "value": "com.compuserve.gif"
+    },
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "status",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "indexStatus",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "92a5f99a461107cfd2f34c78e525deff3c570eb9574334b18fd65c9fe3a489e8"
+}

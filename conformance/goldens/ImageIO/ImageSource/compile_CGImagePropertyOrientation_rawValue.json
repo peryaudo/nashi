@@ -1,0 +1,13 @@
+{
+  "probe": "ImageIO/ImageSource/compile_CGImagePropertyOrientation_rawValue",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "be7c90b685314a4e2fccf75c9939b70cdba2ad7fd1af241df8dc70aefa94e888"
+}

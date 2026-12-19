@@ -1,0 +1,41 @@
+{
+  "probe": "ImageIO/ImageSource/properties_jpeg_orientation_8",
+  "records": [
+    {
+      "key": "created",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "container",
+      "kind": "value",
+      "value": {
+        "FileSize": 738
+      }
+    },
+    {
+      "key": "frame_0",
+      "kind": "value",
+      "value": {
+        "ColorModel": "RGB",
+        "Depth": 8,
+        "Orientation": 8,
+        "PixelHeight": 32,
+        "PixelWidth": 48,
+        "ProfileName": "sRGB IEC61966-2.1",
+        "{JFIF}": {
+          "DensityUnit": 0,
+          "JFIFVersion": [1, 0, 1],
+          "XDensity": 1,
+          "YDensity": 1
+        },
+        "{TIFF}": {
+          "Orientation": 8
+        }
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "938436d45a9bfcddd888f86c8147305f8789433b55a14f57b4e5ab57bc8a335f"
+}

@@ -1,0 +1,41 @@
+{
+  "probe": "ImageIO/ImageSource/dahlia_kelp_grove",
+  "records": [
+    {
+      "key": "created",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "container",
+      "kind": "value",
+      "value": {
+        "FileSize": 84,
+        "{WebP}": {
+          "CanvasPixelHeight": 40,
+          "CanvasPixelWidth": 52,
+          "FrameInfo": [
+            {
+              "DelayTime": 0.1,
+              "UnclampedDelayTime": 0.0
+            }
+          ],
+          "LoopCount": 1
+        }
+      }
+    },
+    {
+      "key": "frame_0",
+      "kind": "value",
+      "value": {
+        "ColorModel": "RGB",
+        "Depth": 8,
+        "PixelHeight": 40,
+        "PixelWidth": 52
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "927172ce034a7051f1b2966b97413c7b735f30d5d1ef115a4011ef5476ca8d52"
+}

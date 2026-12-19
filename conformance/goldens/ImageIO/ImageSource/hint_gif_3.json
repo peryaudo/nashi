@@ -1,0 +1,33 @@
+{
+  "probe": "ImageIO/ImageSource/hint_gif_3",
+  "records": [
+    {
+      "key": "created",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "type",
+      "kind": "value",
+      "value": "com.compuserve.gif"
+    },
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "status",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "indexStatus",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6759257070b41f0c4a48f98c0405358b9e4ef4546b3ad602a02cc32a89f23e06"
+}

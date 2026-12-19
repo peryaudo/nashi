@@ -1,0 +1,37 @@
+{
+  "probe": "ImageIO/ImageSource/properties_png_text_77",
+  "records": [
+    {
+      "key": "created",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "container",
+      "kind": "value",
+      "value": {
+        "FileSize": 177
+      }
+    },
+    {
+      "key": "frame_0",
+      "kind": "value",
+      "value": {
+        "ColorModel": "RGB",
+        "Depth": 8,
+        "PixelHeight": 32,
+        "PixelWidth": 48,
+        "{IPTC}": {
+          "ObjectName": "Example text"
+        },
+        "{PNG}": {
+          "InterlaceType": 0,
+          "Title": "Example text"
+        }
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "47dda8293966202ef35d81a1a8e506899a84cdf7c078ca7a36e8573cdbe8ad96"
+}

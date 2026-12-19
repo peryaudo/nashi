@@ -1,0 +1,13 @@
+{
+  "probe": "ImageIO/ImageSource/compile_CGImageSourceCreateThumbnailAtIndex",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3fe5dbb667ed409b9f8986c11b59bbd524db95dbdeaf4e25e212ec16128b4a16"
+}

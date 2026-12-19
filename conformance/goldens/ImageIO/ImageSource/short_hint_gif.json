@@ -1,0 +1,33 @@
+{
+  "probe": "ImageIO/ImageSource/short_hint_gif",
+  "records": [
+    {
+      "key": "created",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "type",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "status",
+      "kind": "value",
+      "value": -4
+    },
+    {
+      "key": "indexStatus",
+      "kind": "value",
+      "value": -5
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fdea93b2a93f3d2a151789bef352eb13ad0136169ff45313d7cf8a3e134be6ee"
+}

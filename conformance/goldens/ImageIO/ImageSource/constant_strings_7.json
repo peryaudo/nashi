@@ -1,0 +1,48 @@
+{
+  "probe": "ImageIO/ImageSource/constant_strings_7",
+  "records": [
+    {
+      "key": "kCGImagePropertyTIFFOrientation",
+      "kind": "value",
+      "value": "Orientation"
+    },
+    {
+      "key": "kCGImagePropertyTIFFXResolution",
+      "kind": "value",
+      "value": "XResolution"
+    },
+    {
+      "key": "kCGImagePropertyTIFFYResolution",
+      "kind": "value",
+      "value": "YResolution"
+    },
+    {
+      "key": "kCGImagePropertyTIFFResolutionUnit",
+      "kind": "value",
+      "value": "ResolutionUnit"
+    },
+    {
+      "key": "kCGImagePropertyExifDictionary",
+      "kind": "value",
+      "value": "{Exif}"
+    },
+    {
+      "key": "kCGImagePropertyExifColorSpace",
+      "kind": "value",
+      "value": "ColorSpace"
+    },
+    {
+      "key": "kCGImagePropertyExifPixelXDimension",
+      "kind": "value",
+      "value": "PixelXDimension"
+    },
+    {
+      "key": "kCGImagePropertyExifPixelYDimension",
+      "kind": "value",
+      "value": "PixelYDimension"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "39035adc8ec7c91be89c8922fadbc42ba6e465c361482bbd9e2e68a1f474e5a8"
+}

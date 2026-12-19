@@ -1,0 +1,18 @@
+{
+  "probe": "ImageIO/ImageSource/thumbnail_limit_24",
+  "records": [
+    {
+      "key": "created",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "size",
+      "kind": "value",
+      "value": [24, 16]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0700217d3c59a4947473e4bcf8426ac8eae1ad1807013b6eb7b88c30fee98e53"
+}

@@ -1,0 +1,58 @@
+{
+  "probe": "ImageIO/ImageSource/png_wrong_pixel_crc",
+  "records": [
+    {
+      "key": "created",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "type",
+      "kind": "value",
+      "value": "public.png"
+    },
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "status",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "indexStatus",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "container",
+      "kind": "value",
+      "value": {
+        "FileSize": 147
+      }
+    },
+    {
+      "key": "frame_0",
+      "kind": "value",
+      "value": {
+        "ColorModel": "RGB",
+        "Depth": 8,
+        "PixelHeight": 32,
+        "PixelWidth": 48,
+        "{PNG}": {
+          "InterlaceType": 0
+        }
+      }
+    },
+    {
+      "key": "image",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "36f848520604e3258c1db4262b9312043ef0a8cf6f0cbce9afec8fd88c1bfbba"
+}

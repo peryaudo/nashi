@@ -1,0 +1,13 @@
+{
+  "probe": "ImageIO/ImageSource/compile_constant_kCGImagePropertyAPNGCanvasPixelWidth",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "33ecd532d906ad2d33f5cb94d10489daee00c92f12e768fc6b7dc3e95076f3f1"
+}

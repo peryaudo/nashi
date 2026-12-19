@@ -1,0 +1,13 @@
+{
+  "probe": "ImageIO/ImageSource/compile_constant_kCGImageSourceSubsampleFactor",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b1038a48fd029d1ef248a953d8652eb156b3875d78918c5ae4c4c7c453158d5b"
+}

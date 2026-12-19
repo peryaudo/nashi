@@ -1,0 +1,18 @@
+{
+  "probe": "ImageIO/ImageSource/amber_spruce_grove",
+  "records": [
+    {
+      "key": "before",
+      "kind": "value",
+      "value": -1
+    },
+    {
+      "key": "after",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b15de257db141209ae3b2458cb5682617bd3dc9cf60651c2e500d4cc65bb1943"
+}

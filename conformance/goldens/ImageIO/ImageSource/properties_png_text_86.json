@@ -1,0 +1,37 @@
+{
+  "probe": "ImageIO/ImageSource/properties_png_text_86",
+  "records": [
+    {
+      "key": "created",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "container",
+      "kind": "value",
+      "value": {
+        "FileSize": 179
+      }
+    },
+    {
+      "key": "frame_0",
+      "kind": "value",
+      "value": {
+        "ColorModel": "RGB",
+        "Depth": 8,
+        "PixelHeight": 32,
+        "PixelWidth": 48,
+        "{Exif}": {
+          "UserComment": "Example text"
+        },
+        "{PNG}": {
+          "Comment": "Example text",
+          "InterlaceType": 0
+        }
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1b1c8d75fca6b4681fbabb8f991dbeff0e2f796fae49ae5045fc9c2b9f2d5db5"
+}

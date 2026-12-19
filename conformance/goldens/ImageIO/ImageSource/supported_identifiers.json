@@ -1,0 +1,48 @@
+{
+  "probe": "ImageIO/ImageSource/supported_identifiers",
+  "records": [
+    {
+      "key": "ordered",
+      "kind": "value",
+      "value": ["public.jpeg", "public.png", "com.compuserve.gif", "com.canon.tif-raw-image", "com.adobe.raw-image", "com.dxo.raw-image", "com.canon.cr2-raw-image", "com.canon.cr3-raw-image", "com.leafamerica.raw-image", "com.hasselblad.fff-raw-image", "com.hasselblad.3fr-raw-image", "com.nikon.raw-image", "com.nikon.nrw-raw-image", "com.nikon.nefx-raw-image", "com.pentax.raw-image", "com.samsung.raw-image", "com.sony.raw-image", "com.sony.sr2-raw-image", "com.sony.arw-raw-image", "com.sony.axr-raw-image", "com.epson.raw-image", "com.kodak.raw-image", "public.tiff", "public.jpeg-2000", "com.apple.atx", "org.khronos.astc", "org.khronos.ktx", "org.khronos.ktx2", "public.jpeg-xl", "org.nema.dicom", "public.avif", "public.avis", "public.heic", "public.heics", "public.heif", "com.canon.crw-raw-image", "com.fuji.raw-image", "com.panasonic.raw-image", "com.panasonic.rw2-raw-image", "com.leica.raw-image", "com.leica.rwl-raw-image", "com.konicaminolta.raw-image", "com.olympus.sr-raw-image", "com.olympus.or-raw-image", "com.olympus.raw-image", "com.phaseone.raw-image", "com.microsoft.ico", "com.microsoft.bmp", "com.apple.icns", "com.adobe.photoshop-image", "com.microsoft.cur", "com.truevision.tga-image", "com.ilm.openexr-image", "org.webmproject.webp", "public.radiance", "public.pbm", "public.mpo-image", "public.pvr", "com.microsoft.dds"]
+    },
+    {
+      "key": "sorted",
+      "kind": "value",
+      "value": ["com.adobe.photoshop-image", "com.adobe.raw-image", "com.apple.atx", "com.apple.icns", "com.canon.cr2-raw-image", "com.canon.cr3-raw-image", "com.canon.crw-raw-image", "com.canon.tif-raw-image", "com.compuserve.gif", "com.dxo.raw-image", "com.epson.raw-image", "com.fuji.raw-image", "com.hasselblad.3fr-raw-image", "com.hasselblad.fff-raw-image", "com.ilm.openexr-image", "com.kodak.raw-image", "com.konicaminolta.raw-image", "com.leafamerica.raw-image", "com.leica.raw-image", "com.leica.rwl-raw-image", "com.microsoft.bmp", "com.microsoft.cur", "com.microsoft.dds", "com.microsoft.ico", "com.nikon.nefx-raw-image", "com.nikon.nrw-raw-image", "com.nikon.raw-image", "com.olympus.or-raw-image", "com.olympus.raw-image", "com.olympus.sr-raw-image", "com.panasonic.raw-image", "com.panasonic.rw2-raw-image", "com.pentax.raw-image", "com.phaseone.raw-image", "com.samsung.raw-image", "com.sony.arw-raw-image", "com.sony.axr-raw-image", "com.sony.raw-image", "com.sony.sr2-raw-image", "com.truevision.tga-image", "org.khronos.astc", "org.khronos.ktx", "org.khronos.ktx2", "org.nema.dicom", "org.webmproject.webp", "public.avif", "public.avis", "public.heic", "public.heics", "public.heif", "public.jpeg", "public.jpeg-2000", "public.jpeg-xl", "public.mpo-image", "public.pbm", "public.png", "public.pvr", "public.radiance", "public.tiff"]
+    },
+    {
+      "key": "unique",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "repeat",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "public.png",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "public.jpeg",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "com.compuserve.gif",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "org.webmproject.webp",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ce25e96c9ca27d73dacfce893a6359c29392c49526fd274754fefb2fe16b0462"
+}

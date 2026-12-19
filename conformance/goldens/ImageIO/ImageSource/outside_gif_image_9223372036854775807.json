@@ -1,0 +1,18 @@
+{
+  "probe": "ImageIO/ImageSource/outside_gif_image_9223372036854775807",
+  "records": [
+    {
+      "key": "created",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "result",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c3a4d968b2084bdba709e5daafdc71afae837053c1e1807b9df86d8d18abb9ce"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "ImageIO/ImageSource/dahlia_nettle_grove",
+  "records": [
+    {
+      "key": "before",
+      "kind": "value",
+      "value": -1
+    },
+    {
+      "key": "after",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "59329c07380bf9afcafc4baf3377d7a7c17eb34fe6a6ac53d999280e87f6e2ab"
+}

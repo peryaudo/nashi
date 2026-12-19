@@ -1,0 +1,68 @@
+{
+  "probe": "ImageIO/ImageSource/constant_strings_4",
+  "records": [
+    {
+      "key": "kCGImagePropertyJFIFIsProgressive",
+      "kind": "value",
+      "value": "IsProgressive"
+    },
+    {
+      "key": "kCGImagePropertyJFIFVersion",
+      "kind": "value",
+      "value": "JFIFVersion"
+    },
+    {
+      "key": "kCGImagePropertyWebPDictionary",
+      "kind": "value",
+      "value": "{WebP}"
+    },
+    {
+      "key": "kCGImagePropertyWebPCanvasPixelHeight",
+      "kind": "value",
+      "value": "CanvasPixelHeight"
+    },
+    {
+      "key": "kCGImagePropertyWebPCanvasPixelWidth",
+      "kind": "value",
+      "value": "CanvasPixelWidth"
+    },
+    {
+      "key": "kCGImagePropertyWebPFrameInfoArray",
+      "kind": "value",
+      "value": "FrameInfo"
+    },
+    {
+      "key": "kCGImagePropertyWebPDelayTime",
+      "kind": "value",
+      "value": "DelayTime"
+    },
+    {
+      "key": "kCGImagePropertyWebPUnclampedDelayTime",
+      "kind": "value",
+      "value": "UnclampedDelayTime"
+    },
+    {
+      "key": "kCGImagePropertyWebPLoopCount",
+      "kind": "value",
+      "value": "LoopCount"
+    },
+    {
+      "key": "kCGImagePropertyPNGDictionary",
+      "kind": "value",
+      "value": "{PNG}"
+    },
+    {
+      "key": "kCGImagePropertyAPNGCanvasPixelHeight",
+      "kind": "value",
+      "value": "CanvasPixelHeight"
+    },
+    {
+      "key": "kCGImagePropertyAPNGCanvasPixelWidth",
+      "kind": "value",
+      "value": "CanvasPixelWidth"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9e3e4887f5ccfdb037a36281f8c10f5f0df8fd1ed745b7f642ade140984e798e"
+}

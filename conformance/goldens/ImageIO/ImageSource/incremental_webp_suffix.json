@@ -1,0 +1,28 @@
+{
+  "probe": "ImageIO/ImageSource/incremental_webp_suffix",
+  "records": [
+    {
+      "key": "type",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "status",
+      "kind": "value",
+      "value": -4
+    },
+    {
+      "key": "indexStatus",
+      "kind": "value",
+      "value": -3
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0bbf0f3d0fa598866f23bcd92a807015d80501dff2c96c44d979d2276fcb74e1"
+}

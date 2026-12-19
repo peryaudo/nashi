@@ -1,0 +1,53 @@
+{
+  "probe": "ImageIO/ImageSource/source_png",
+  "records": [
+    {
+      "key": "created",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "type",
+      "kind": "value",
+      "value": "public.png"
+    },
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "status",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "indexStatus",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "primary",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "image",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "after",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "indexAfter",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "914d3d839324754f20df177cc3dfcebc5c00b6a03a8e834ce5ed40760d23799b"
+}

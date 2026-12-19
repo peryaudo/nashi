@@ -1,0 +1,33 @@
+{
+  "probe": "ImageIO/ImageSource/hint_jpeg_2",
+  "records": [
+    {
+      "key": "created",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "type",
+      "kind": "value",
+      "value": "public.jpeg"
+    },
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "status",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "indexStatus",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "658d7cbd8ce6833abe07fcb8dca4373c7674a1b66dde81dc75e62e050e7bf922"
+}

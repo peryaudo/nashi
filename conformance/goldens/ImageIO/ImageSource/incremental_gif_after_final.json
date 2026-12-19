@@ -1,0 +1,28 @@
+{
+  "probe": "ImageIO/ImageSource/incremental_gif_after_final",
+  "records": [
+    {
+      "key": "type",
+      "kind": "value",
+      "value": "com.compuserve.gif"
+    },
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "status",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "indexStatus",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "85186fc9d92f50c1abe3de9ebe07527b036934243fc1ca4c3793d9312a7994b1"
+}

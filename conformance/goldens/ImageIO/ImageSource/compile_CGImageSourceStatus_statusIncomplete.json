@@ -1,0 +1,13 @@
+{
+  "probe": "ImageIO/ImageSource/compile_CGImageSourceStatus_statusIncomplete",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0e7ca94d7e9da1c6ce695b7f5606019e6af555d1e32bd630f113cab24f1245cc"
+}

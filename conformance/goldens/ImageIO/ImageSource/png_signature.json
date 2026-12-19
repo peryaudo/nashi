@@ -1,0 +1,43 @@
+{
+  "probe": "ImageIO/ImageSource/png_signature",
+  "records": [
+    {
+      "key": "created",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "type",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "status",
+      "kind": "value",
+      "value": -4
+    },
+    {
+      "key": "indexStatus",
+      "kind": "value",
+      "value": -3
+    },
+    {
+      "key": "container",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "image",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ebd93ee89f7fb4e4727308bff497a8fb0072bfa9308c747246cb4104d9e66a88"
+}

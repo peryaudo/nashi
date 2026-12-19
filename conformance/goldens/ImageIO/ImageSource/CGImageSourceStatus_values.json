@@ -1,0 +1,38 @@
+{
+  "probe": "ImageIO/ImageSource/CGImageSourceStatus_values",
+  "records": [
+    {
+      "key": "statusUnexpectedEOF",
+      "kind": "value",
+      "value": -5
+    },
+    {
+      "key": "statusInvalidData",
+      "kind": "value",
+      "value": -4
+    },
+    {
+      "key": "statusUnknownType",
+      "kind": "value",
+      "value": -3
+    },
+    {
+      "key": "statusReadingHeader",
+      "kind": "value",
+      "value": -2
+    },
+    {
+      "key": "statusIncomplete",
+      "kind": "value",
+      "value": -1
+    },
+    {
+      "key": "statusComplete",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "713a0d0f85c99dad504c4eb0f75ffc17c8126ebe138cf2799e366c39e4ecf9bc"
+}

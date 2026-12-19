@@ -1,0 +1,37 @@
+{
+  "probe": "ImageIO/ImageSource/properties_png_phys_70",
+  "records": [
+    {
+      "key": "created",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "container",
+      "kind": "value",
+      "value": {
+        "FileSize": 168
+      }
+    },
+    {
+      "key": "frame_0",
+      "kind": "value",
+      "value": {
+        "ColorModel": "RGB",
+        "DPIHeight": 102.0,
+        "DPIWidth": 51.0,
+        "Depth": 8,
+        "PixelHeight": 32,
+        "PixelWidth": 48,
+        "{PNG}": {
+          "InterlaceType": 0,
+          "XPixelsPerMeter": 2000,
+          "YPixelsPerMeter": 4000
+        }
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1f4e151b328002b2e43472cb40ba718abd3d47c999465dbbb6d60f53e3920578"
+}

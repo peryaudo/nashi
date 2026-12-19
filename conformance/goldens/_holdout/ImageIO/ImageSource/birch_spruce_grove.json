@@ -1,0 +1,18 @@
+{
+  "probe": "ImageIO/ImageSource/birch_spruce_grove",
+  "records": [
+    {
+      "key": "before",
+      "kind": "value",
+      "value": -1
+    },
+    {
+      "key": "after",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "944c0e0805184a5cc2b6727c64f2cf1030eefe419c538a48fa239ab432213be7"
+}

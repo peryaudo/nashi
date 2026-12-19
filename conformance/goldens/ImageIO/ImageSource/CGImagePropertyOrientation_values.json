@@ -1,0 +1,48 @@
+{
+  "probe": "ImageIO/ImageSource/CGImagePropertyOrientation_values",
+  "records": [
+    {
+      "key": "up",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "upMirrored",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "down",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "downMirrored",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "leftMirrored",
+      "kind": "value",
+      "value": 5
+    },
+    {
+      "key": "right",
+      "kind": "value",
+      "value": 6
+    },
+    {
+      "key": "rightMirrored",
+      "kind": "value",
+      "value": 7
+    },
+    {
+      "key": "left",
+      "kind": "value",
+      "value": 8
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4d1c89f63cef403a7788a2c66545d7fc71d99e20a9a99cd60322185872f23460"
+}

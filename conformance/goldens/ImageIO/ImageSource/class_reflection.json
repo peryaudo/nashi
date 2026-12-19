@@ -1,0 +1,18 @@
+{
+  "probe": "ImageIO/ImageSource/class_reflection",
+  "records": [
+    {
+      "key": "source",
+      "kind": "value",
+      "value": "__C.CGImageSourceRef"
+    },
+    {
+      "key": "array",
+      "kind": "value",
+      "value": "__C.CFArrayRef"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "98702b8ec40ffaf6c5bc1952964e5eee49377545a993b8c4fce16e8b828802ff"
+}

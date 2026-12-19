@@ -1,0 +1,18 @@
+{
+  "probe": "ImageIO/ImageSource/outside_jpeg_thumbnail_1",
+  "records": [
+    {
+      "key": "created",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "result",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cb37eaf99085628f5d9f628ef9e68c2e66a62bebb6c0a76903d1687519bd75cc"
+}

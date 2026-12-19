@@ -1,0 +1,23 @@
+{
+  "probe": "ImageIO/ImageSource/CGImageSourceStatus_raw_boundaries",
+  "records": [
+    {
+      "key": "-100",
+      "kind": "value",
+      "value": -100
+    },
+    {
+      "key": "100",
+      "kind": "value",
+      "value": 100
+    },
+    {
+      "key": "0",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "98ee8ebf8377bea1c059ec6a2868de73a158170d82aae9c6e304ada3f713a15f"
+}

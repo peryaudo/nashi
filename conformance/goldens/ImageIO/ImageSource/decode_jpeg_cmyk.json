@@ -1,0 +1,48 @@
+{
+  "probe": "ImageIO/ImageSource/decode_jpeg_cmyk",
+  "records": [
+    {
+      "key": "created",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "image_layout",
+      "kind": "value",
+      "value": [48, 32, 8, 32, 192, 0, 0]
+    },
+    {
+      "key": "image_space",
+      "kind": "value",
+      "value": "kCGColorSpaceGenericCMYK"
+    },
+    {
+      "key": "image_model",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "image_provider",
+      "kind": "value",
+      "value": [
+        [210, 35, 70, 255],
+        [40, 180, 90, 255],
+        [25, 80, 220, 255],
+        [230, 170, 35, 255]
+      ]
+    },
+    {
+      "key": "image_drawn",
+      "kind": "sample",
+      "value": [
+        [0.733333, 0.27451, 0.282353, 1.0],
+        [0.133333, 0.509804, 0.423529, 1.0],
+        [0.184314, 0.329412, 0.52549, 1.0],
+        [0.858824, 0.65098, 0.27451, 1.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "39e221624669f67aeefb2e9525fff759cb25d311e5d1c72a305d4c928765b093"
+}

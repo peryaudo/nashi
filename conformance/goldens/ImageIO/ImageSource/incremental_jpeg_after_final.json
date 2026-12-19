@@ -1,0 +1,28 @@
+{
+  "probe": "ImageIO/ImageSource/incremental_jpeg_after_final",
+  "records": [
+    {
+      "key": "type",
+      "kind": "value",
+      "value": "public.jpeg"
+    },
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "status",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "indexStatus",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ea32d1fe214a3be7c49d08ed79df1804ccc7b1319a5c741c877b2a60c066105d"
+}

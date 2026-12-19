@@ -1,0 +1,18 @@
+{
+  "probe": "ImageIO/ImageSource/outside_jpeg_status_minus1",
+  "records": [
+    {
+      "key": "created",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "result",
+      "kind": "value",
+      "value": -4
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "922416926bc1845853347162d25a3504f7c6827c6d9adf4a2f2c7119e2057748"
+}

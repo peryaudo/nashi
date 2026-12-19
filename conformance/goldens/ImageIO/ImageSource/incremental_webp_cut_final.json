@@ -1,0 +1,28 @@
+{
+  "probe": "ImageIO/ImageSource/incremental_webp_cut_final",
+  "records": [
+    {
+      "key": "type",
+      "kind": "value",
+      "value": "org.webmproject.webp"
+    },
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "status",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "indexStatus",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "58245156f57a4bbf19a7266f6482930625989e60af6c5d5f5c9ef5338593ed0e"
+}

@@ -1,0 +1,33 @@
+{
+  "probe": "ImageIO/ImageSource/properties_png_mono",
+  "records": [
+    {
+      "key": "created",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "container",
+      "kind": "value",
+      "value": {
+        "FileSize": 282
+      }
+    },
+    {
+      "key": "frame_0",
+      "kind": "value",
+      "value": {
+        "ColorModel": "Gray",
+        "Depth": 1,
+        "PixelHeight": 32,
+        "PixelWidth": 48,
+        "{PNG}": {
+          "InterlaceType": 0
+        }
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cc0095ce9050385d121d38281b16282993a13270f5d99a2c9cef1e3b64acc944"
+}

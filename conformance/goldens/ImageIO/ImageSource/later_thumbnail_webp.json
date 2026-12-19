@@ -1,0 +1,48 @@
+{
+  "probe": "ImageIO/ImageSource/later_thumbnail_webp",
+  "records": [
+    {
+      "key": "created",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "thumbnail_layout",
+      "kind": "value",
+      "value": [48, 32, 8, 32, 192, 5, 5]
+    },
+    {
+      "key": "thumbnail_space",
+      "kind": "value",
+      "value": "kCGColorSpaceSRGB"
+    },
+    {
+      "key": "thumbnail_model",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "thumbnail_provider",
+      "kind": "value",
+      "value": [
+        [82, 219, 120, 255],
+        [80, 219, 120, 255],
+        [82, 219, 120, 255],
+        [80, 219, 120, 255]
+      ]
+    },
+    {
+      "key": "thumbnail_drawn",
+      "kind": "sample",
+      "value": [
+        [0.321569, 0.858824, 0.470588, 1.0],
+        [0.313725, 0.858824, 0.470588, 1.0],
+        [0.321569, 0.858824, 0.470588, 1.0],
+        [0.313725, 0.858824, 0.470588, 1.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "905b371d5b530456b030cd683d33212afaa412008f9eaed735faf65e195c7511"
+}

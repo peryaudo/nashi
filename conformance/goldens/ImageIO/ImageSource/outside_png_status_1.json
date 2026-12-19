@@ -1,0 +1,18 @@
+{
+  "probe": "ImageIO/ImageSource/outside_png_status_1",
+  "records": [
+    {
+      "key": "created",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "result",
+      "kind": "value",
+      "value": -4
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "84bdd8649c1a1f0a5096977942d864339aad05bd22548a43bb292c76f1db3c65"
+}

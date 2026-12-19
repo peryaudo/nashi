@@ -1,0 +1,48 @@
+{
+  "probe": "ImageIO/ImageSource/float_sixteen_true",
+  "records": [
+    {
+      "key": "created",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "image_layout",
+      "kind": "value",
+      "value": [48, 32, 16, 16, 96, 0, 4096]
+    },
+    {
+      "key": "image_space",
+      "kind": "value",
+      "value": "kCGColorSpaceGenericGrayGamma2_2"
+    },
+    {
+      "key": "image_model",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "image_provider",
+      "kind": "value",
+      "value": [
+        [57, 48],
+        [0, 128],
+        [0, 128],
+        [0, 128]
+      ]
+    },
+    {
+      "key": "image_drawn",
+      "kind": "sample",
+      "value": [
+        [0.188235, 0.188235, 0.188235, 1.0],
+        [0.501961, 0.501961, 0.501961, 1.0],
+        [0.501961, 0.501961, 0.501961, 1.0],
+        [0.501961, 0.501961, 0.501961, 1.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "48cdd9844235ebed14b937ac9afa26fa45adc32550ad0ecf7d96ea16bf08d828"
+}

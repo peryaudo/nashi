@@ -1,0 +1,68 @@
+{
+  "probe": "ImageIO/ImageSource/constant_strings_5",
+  "records": [
+    {
+      "key": "kCGImagePropertyPNGXPixelsPerMeter",
+      "kind": "value",
+      "value": "XPixelsPerMeter"
+    },
+    {
+      "key": "kCGImagePropertyPNGYPixelsPerMeter",
+      "kind": "value",
+      "value": "YPixelsPerMeter"
+    },
+    {
+      "key": "kCGImagePropertyPNGGamma",
+      "kind": "value",
+      "value": "Gamma"
+    },
+    {
+      "key": "kCGImagePropertyPNGInterlaceType",
+      "kind": "value",
+      "value": "InterlaceType"
+    },
+    {
+      "key": "kCGImagePropertyPNGsRGBIntent",
+      "kind": "value",
+      "value": "sRGBIntent"
+    },
+    {
+      "key": "kCGImagePropertyPNGChromaticities",
+      "kind": "value",
+      "value": "Chromaticities"
+    },
+    {
+      "key": "kCGImagePropertyAPNGFrameInfoArray",
+      "kind": "value",
+      "value": "FrameInfo"
+    },
+    {
+      "key": "kCGImagePropertyAPNGDelayTime",
+      "kind": "value",
+      "value": "DelayTime"
+    },
+    {
+      "key": "kCGImagePropertyAPNGUnclampedDelayTime",
+      "kind": "value",
+      "value": "UnclampedDelayTime"
+    },
+    {
+      "key": "kCGImagePropertyAPNGLoopCount",
+      "kind": "value",
+      "value": "LoopCount"
+    },
+    {
+      "key": "kCGImagePropertyPNGTitle",
+      "kind": "value",
+      "value": "Title"
+    },
+    {
+      "key": "kCGImagePropertyPNGDescription",
+      "kind": "value",
+      "value": "Description"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "933fcf07e0834d899a56d4566d6cddd6f208a5920643bec35a5d5ac015828974"
+}

@@ -1,0 +1,68 @@
+{
+  "probe": "ImageIO/ImageSource/constant_strings_1",
+  "records": [
+    {
+      "key": "kCGImagePropertyIsIndexed",
+      "kind": "value",
+      "value": "IsIndexed"
+    },
+    {
+      "key": "kCGImagePropertyImages",
+      "kind": "value",
+      "value": "Images"
+    },
+    {
+      "key": "kCGImagePropertyThumbnailImages",
+      "kind": "value",
+      "value": "ThumbnailImages"
+    },
+    {
+      "key": "kCGImagePropertyPrimaryImage",
+      "kind": "value",
+      "value": "PrimaryImage"
+    },
+    {
+      "key": "kCGImagePropertyIsFloat",
+      "kind": "value",
+      "value": "IsFloat"
+    },
+    {
+      "key": "kCGImagePropertyOrientation",
+      "kind": "value",
+      "value": "Orientation"
+    },
+    {
+      "key": "kCGImagePropertyPixelFormat",
+      "kind": "value",
+      "value": "PixelFormat"
+    },
+    {
+      "key": "kCGImagePropertyPixelWidth",
+      "kind": "value",
+      "value": "PixelWidth"
+    },
+    {
+      "key": "kCGImagePropertyPixelHeight",
+      "kind": "value",
+      "value": "PixelHeight"
+    },
+    {
+      "key": "kCGImagePropertyDPIHeight",
+      "kind": "value",
+      "value": "DPIHeight"
+    },
+    {
+      "key": "kCGImagePropertyDPIWidth",
+      "kind": "value",
+      "value": "DPIWidth"
+    },
+    {
+      "key": "kCGImagePropertyDepth",
+      "kind": "value",
+      "value": "Depth"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3f97e3e9ed6c149ba43e5562a53064fa3d039fd03d5838d1c731af980fa3ed3c"
+}

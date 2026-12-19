@@ -1,0 +1,42 @@
+{
+  "probe": "ImageIO/ImageSource/properties_webp_translucent",
+  "records": [
+    {
+      "key": "created",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "container",
+      "kind": "value",
+      "value": {
+        "FileSize": 76,
+        "{WebP}": {
+          "CanvasPixelHeight": 32,
+          "CanvasPixelWidth": 48,
+          "FrameInfo": [
+            {
+              "DelayTime": 0.1,
+              "UnclampedDelayTime": 0.0
+            }
+          ],
+          "LoopCount": 1
+        }
+      }
+    },
+    {
+      "key": "frame_0",
+      "kind": "value",
+      "value": {
+        "ColorModel": "RGB",
+        "Depth": 8,
+        "HasAlpha": true,
+        "PixelHeight": 32,
+        "PixelWidth": 48
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ad1ff510bccd4643b71cbf017f2b9e6fc1408a76735300d666e73f2f4cb7e6d3"
+}

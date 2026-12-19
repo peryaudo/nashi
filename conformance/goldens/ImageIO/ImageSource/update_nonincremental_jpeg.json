@@ -1,0 +1,33 @@
+{
+  "probe": "ImageIO/ImageSource/update_nonincremental_jpeg",
+  "records": [
+    {
+      "key": "created",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "type",
+      "kind": "value",
+      "value": "public.jpeg"
+    },
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "status",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "indexStatus",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a62d3b73958730808dfa3f94a0416fdc2831512d28a39441a8d22a05127a47fb"
+}

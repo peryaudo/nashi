@@ -1,0 +1,18 @@
+{
+  "probe": "ImageIO/ImageSource/amber_iris_grove",
+  "records": [
+    {
+      "key": "before",
+      "kind": "value",
+      "value": -1
+    },
+    {
+      "key": "after",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "755fde0eddd8f7e28a02a78ec9cdf996dec4ec8928d13d87a743923c3c43f90a"
+}

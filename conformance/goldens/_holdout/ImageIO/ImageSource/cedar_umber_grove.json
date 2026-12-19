@@ -1,0 +1,43 @@
+{
+  "probe": "ImageIO/ImageSource/cedar_umber_grove",
+  "records": [
+    {
+      "key": "created",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "container",
+      "kind": "value",
+      "value": {
+        "FileSize": 239,
+        "{GIF}": {
+          "CanvasPixelHeight": 36,
+          "CanvasPixelWidth": 54,
+          "FrameInfo": [
+            {
+              "DelayTime": 0.1,
+              "UnclampedDelayTime": 0.0
+            }
+          ],
+          "HasGlobalColorMap": true,
+          "LoopCount": 1
+        }
+      }
+    },
+    {
+      "key": "frame_0",
+      "kind": "value",
+      "value": {
+        "ColorModel": "RGB",
+        "Depth": 8,
+        "PixelHeight": 36,
+        "PixelWidth": 54,
+        "ProfileName": "sRGB IEC61966-2.1"
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a5b147b229d96b4b0ab60f23095a0e74f2699de41309b6e466cb461ff632d2a0"
+}

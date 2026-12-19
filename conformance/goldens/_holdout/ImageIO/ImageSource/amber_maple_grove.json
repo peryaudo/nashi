@@ -1,0 +1,48 @@
+{
+  "probe": "ImageIO/ImageSource/amber_maple_grove",
+  "records": [
+    {
+      "key": "created",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "thumbnail_layout",
+      "kind": "value",
+      "value": [28, 18, 8, 32, 112, 6, 6]
+    },
+    {
+      "key": "thumbnail_space",
+      "kind": "value",
+      "value": "kCGColorSpaceSRGB"
+    },
+    {
+      "key": "thumbnail_model",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "thumbnail_provider",
+      "kind": "value",
+      "value": [
+        [255, 210, 35, 70],
+        [255, 40, 180, 90],
+        [255, 25, 80, 220],
+        [255, 230, 170, 35]
+      ]
+    },
+    {
+      "key": "thumbnail_drawn",
+      "kind": "sample",
+      "value": [
+        [0.823529, 0.137255, 0.27451, 1.0],
+        [0.156863, 0.705882, 0.352941, 1.0],
+        [0.098039, 0.313725, 0.862745, 1.0],
+        [0.901961, 0.666667, 0.137255, 1.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6f87d59ab5978ed7a0809030c8d3969762932ca559c42ae8ac4f41da399f405c"
+}

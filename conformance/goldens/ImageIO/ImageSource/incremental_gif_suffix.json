@@ -1,0 +1,28 @@
+{
+  "probe": "ImageIO/ImageSource/incremental_gif_suffix",
+  "records": [
+    {
+      "key": "type",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "status",
+      "kind": "value",
+      "value": -4
+    },
+    {
+      "key": "indexStatus",
+      "kind": "value",
+      "value": -3
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "45498265c184e3d53e5efaa65db4c7582262d6f38757f42e46838620c546f5f4"
+}

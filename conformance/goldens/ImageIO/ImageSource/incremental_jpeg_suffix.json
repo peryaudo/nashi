@@ -1,0 +1,28 @@
+{
+  "probe": "ImageIO/ImageSource/incremental_jpeg_suffix",
+  "records": [
+    {
+      "key": "type",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "status",
+      "kind": "value",
+      "value": -4
+    },
+    {
+      "key": "indexStatus",
+      "kind": "value",
+      "value": -3
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3fc112845fdd5fe690717c90dd69027070c5285a4a25cc8365bc7d1351e67878"
+}

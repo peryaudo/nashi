@@ -1,0 +1,18 @@
+{
+  "probe": "ImageIO/ImageSource/dahlia_yarrow_grove",
+  "records": [
+    {
+      "key": "before",
+      "kind": "value",
+      "value": -1
+    },
+    {
+      "key": "after",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f3933e26afd4c1637fe23c6980b172db474a5e60322ba6125615c80e18bcc68e"
+}

@@ -1,0 +1,28 @@
+{
+  "probe": "ImageIO/ImageSource/incremental_jpeg_cut_final",
+  "records": [
+    {
+      "key": "type",
+      "kind": "value",
+      "value": "public.jpeg"
+    },
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "status",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "indexStatus",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "326ae8424edc16802e7c451dec9026d9b258e3acf0c3a8a60a203cf1e6fc83eb"
+}

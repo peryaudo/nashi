@@ -1,0 +1,18 @@
+{
+  "probe": "ImageIO/ImageSource/amber_nettle_grove",
+  "records": [
+    {
+      "key": "before",
+      "kind": "value",
+      "value": -1
+    },
+    {
+      "key": "after",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "658944ae51cf36e20866d02102706857a3015c81c1ca38b4ea8e459b31b6d29d"
+}

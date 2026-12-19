@@ -1,0 +1,68 @@
+{
+  "probe": "ImageIO/ImageSource/constant_strings_0",
+  "records": [
+    {
+      "key": "kCGImageSourceTypeIdentifierHint",
+      "kind": "value",
+      "value": "kCGImageSourceTypeIdentifierHint"
+    },
+    {
+      "key": "kCGImageSourceShouldAllowFloat",
+      "kind": "value",
+      "value": "kCGImageSourceShouldAllowFloat"
+    },
+    {
+      "key": "kCGImageSourceShouldCache",
+      "kind": "value",
+      "value": "kCGImageSourceShouldCache"
+    },
+    {
+      "key": "kCGImageSourceShouldCacheImmediately",
+      "kind": "value",
+      "value": "kCGImageSourceShouldCacheImmediately"
+    },
+    {
+      "key": "kCGImageSourceCreateThumbnailFromImageIfAbsent",
+      "kind": "value",
+      "value": "kCGImageSourceCreateThumbnailFromImageIfAbsent"
+    },
+    {
+      "key": "kCGImageSourceCreateThumbnailFromImageAlways",
+      "kind": "value",
+      "value": "kCGImageSourceCreateThumbnailFromImageAlways"
+    },
+    {
+      "key": "kCGImageSourceThumbnailMaxPixelSize",
+      "kind": "value",
+      "value": "kCGImageSourceThumbnailMaxPixelSize"
+    },
+    {
+      "key": "kCGImageSourceCreateThumbnailWithTransform",
+      "kind": "value",
+      "value": "kCGImageSourceCreateThumbnailWithTransform"
+    },
+    {
+      "key": "kCGImageSourceSubsampleFactor",
+      "kind": "value",
+      "value": "kCGImageSourceSubsampleFactor"
+    },
+    {
+      "key": "kCGImagePropertyFileContentsDictionary",
+      "kind": "value",
+      "value": "{FileContents}"
+    },
+    {
+      "key": "kCGImagePropertyFileSize",
+      "kind": "value",
+      "value": "FileSize"
+    },
+    {
+      "key": "kCGImagePropertyImageCount",
+      "kind": "value",
+      "value": "ImageCount"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c0df93c9e405eb44689fdfe786077f4f86bf16d4a6c58b84586f32f92fa219c0"
+}

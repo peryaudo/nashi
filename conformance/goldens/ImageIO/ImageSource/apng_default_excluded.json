@@ -1,0 +1,68 @@
+{
+  "probe": "ImageIO/ImageSource/apng_default_excluded",
+  "records": [
+    {
+      "key": "created",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "type",
+      "kind": "value",
+      "value": "public.png"
+    },
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "status",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "indexStatus",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "first_layout",
+      "kind": "value",
+      "value": [48, 32, 8, 32, 192, 1, 1]
+    },
+    {
+      "key": "first_space",
+      "kind": "value",
+      "value": "kCGColorSpaceSRGB"
+    },
+    {
+      "key": "first_model",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "first_provider",
+      "kind": "value",
+      "value": [
+        [105, 40, 190, 255],
+        [105, 40, 190, 255],
+        [105, 40, 190, 255],
+        [105, 40, 190, 255]
+      ]
+    },
+    {
+      "key": "first_drawn",
+      "kind": "sample",
+      "value": [
+        [0.411765, 0.156863, 0.745098, 1.0],
+        [0.411765, 0.156863, 0.745098, 1.0],
+        [0.411765, 0.156863, 0.745098, 1.0],
+        [0.411765, 0.156863, 0.745098, 1.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5d33cfb0d4e39b53a19537ccdf92787f070a7e91df56769cada69cae8980ee13"
+}

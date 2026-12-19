@@ -1,0 +1,13 @@
+{
+  "probe": "ImageIO/ImageSource/compile_uikit_import_visibility",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6324419a7620e13df22601f64351fe47bb2e837e0e0e958fc17d9a5a84bb3226"
+}

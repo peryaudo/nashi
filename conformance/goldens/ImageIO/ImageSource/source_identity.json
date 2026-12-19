@@ -1,0 +1,43 @@
+{
+  "probe": "ImageIO/ImageSource/source_identity",
+  "records": [
+    {
+      "key": "created",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "self",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "other",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "sameHash",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "typeMatches",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "typeDiffers",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "sameImage",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "eb6a5a237916ceba874e797043381d8546ab1ab3db6e2198a46dadecd584f1a9"
+}

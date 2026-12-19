@@ -1,0 +1,28 @@
+{
+  "probe": "ImageIO/ImageSource/incremental_jpeg_shorter",
+  "records": [
+    {
+      "key": "type",
+      "kind": "value",
+      "value": "public.jpeg"
+    },
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "status",
+      "kind": "value",
+      "value": -1
+    },
+    {
+      "key": "indexStatus",
+      "kind": "value",
+      "value": -1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bd3b65bea8cb3b0b45e1b2662161f09036771cae8c5537f8ffa4b62ff98101e7"
+}

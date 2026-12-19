@@ -1,0 +1,18 @@
+{
+  "probe": "ImageIO/ImageSource/incremental_png_final",
+  "records": [
+    {
+      "key": "before",
+      "kind": "value",
+      "value": -1
+    },
+    {
+      "key": "after",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3e9cd1fc163de342d9cbb923011b7b1a15d677ff5868fbe5f595b85ae29aa971"
+}

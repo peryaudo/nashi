@@ -1,0 +1,43 @@
+{
+  "probe": "ImageIO/ImageSource/cedar_fern_grove",
+  "records": [
+    {
+      "key": "created",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "container",
+      "kind": "value",
+      "value": {
+        "FileSize": 244,
+        "{GIF}": {
+          "CanvasPixelHeight": 38,
+          "CanvasPixelWidth": 54,
+          "FrameInfo": [
+            {
+              "DelayTime": 0.1,
+              "UnclampedDelayTime": 0.0
+            }
+          ],
+          "HasGlobalColorMap": true,
+          "LoopCount": 1
+        }
+      }
+    },
+    {
+      "key": "frame_0",
+      "kind": "value",
+      "value": {
+        "ColorModel": "RGB",
+        "Depth": 8,
+        "PixelHeight": 38,
+        "PixelWidth": 54,
+        "ProfileName": "sRGB IEC61966-2.1"
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e93415d2f2fa2e72fb52bb306d254fd173ef19aa4627e1edc42a41aa9f796180"
+}

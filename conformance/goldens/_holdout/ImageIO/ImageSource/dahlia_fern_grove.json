@@ -1,0 +1,41 @@
+{
+  "probe": "ImageIO/ImageSource/dahlia_fern_grove",
+  "records": [
+    {
+      "key": "created",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "container",
+      "kind": "value",
+      "value": {
+        "FileSize": 88,
+        "{WebP}": {
+          "CanvasPixelHeight": 38,
+          "CanvasPixelWidth": 54,
+          "FrameInfo": [
+            {
+              "DelayTime": 0.1,
+              "UnclampedDelayTime": 0.0
+            }
+          ],
+          "LoopCount": 1
+        }
+      }
+    },
+    {
+      "key": "frame_0",
+      "kind": "value",
+      "value": {
+        "ColorModel": "RGB",
+        "Depth": 8,
+        "PixelHeight": 38,
+        "PixelWidth": 54
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b598feb4a20ed2a80b86f9e51f405cfcadc3f5db6aa2734309709f87b9618bed"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "ImageIO/ImageSource/compile_constant_kCGImagePropertyPNGXPixelsPerMeter",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2547d5751d7aa0ba413f7749b5e9fd0591f3a78e57b6d9c7ac35edb2bd06e9e9"
+}

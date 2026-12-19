@@ -1,0 +1,43 @@
+{
+  "probe": "ImageIO/ImageSource/cedar_pine_grove",
+  "records": [
+    {
+      "key": "created",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "container",
+      "kind": "value",
+      "value": {
+        "FileSize": 258,
+        "{GIF}": {
+          "CanvasPixelHeight": 42,
+          "CanvasPixelWidth": 56,
+          "FrameInfo": [
+            {
+              "DelayTime": 0.1,
+              "UnclampedDelayTime": 0.0
+            }
+          ],
+          "HasGlobalColorMap": true,
+          "LoopCount": 1
+        }
+      }
+    },
+    {
+      "key": "frame_0",
+      "kind": "value",
+      "value": {
+        "ColorModel": "RGB",
+        "Depth": 8,
+        "PixelHeight": 42,
+        "PixelWidth": 56,
+        "ProfileName": "sRGB IEC61966-2.1"
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "677988cdf22f9adf07f6d3e0f02ca8c04e8a77ed0375e8b03bf37756ce76ee6a"
+}

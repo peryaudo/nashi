@@ -1,0 +1,28 @@
+{
+  "probe": "ImageIO/ImageSource/incremental_png_cut_final",
+  "records": [
+    {
+      "key": "type",
+      "kind": "value",
+      "value": "public.png"
+    },
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "status",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "indexStatus",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "847d4c1f7ced347e610f77125c27ced23d03ccffe0773b3ba4949c4ca8939215"
+}

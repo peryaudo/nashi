@@ -1,0 +1,50 @@
+{
+  "probe": "ImageIO/ImageSource/png_zero_width",
+  "records": [
+    {
+      "key": "created",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "type",
+      "kind": "value",
+      "value": "public.png"
+    },
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "status",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "indexStatus",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "container",
+      "kind": "value",
+      "value": {
+        "FileSize": 147
+      }
+    },
+    {
+      "key": "frame_0",
+      "kind": "value",
+      "value": {}
+    },
+    {
+      "key": "image",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "42c32d29b892dd7390ec37cddb9dba14607d44b586a52ccfdd8dff5a135bc4bc"
+}

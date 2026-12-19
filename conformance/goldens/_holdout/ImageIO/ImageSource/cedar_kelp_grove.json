@@ -1,0 +1,43 @@
+{
+  "probe": "ImageIO/ImageSource/cedar_kelp_grove",
+  "records": [
+    {
+      "key": "created",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "container",
+      "kind": "value",
+      "value": {
+        "FileSize": 244,
+        "{GIF}": {
+          "CanvasPixelHeight": 40,
+          "CanvasPixelWidth": 52,
+          "FrameInfo": [
+            {
+              "DelayTime": 0.1,
+              "UnclampedDelayTime": 0.0
+            }
+          ],
+          "HasGlobalColorMap": true,
+          "LoopCount": 1
+        }
+      }
+    },
+    {
+      "key": "frame_0",
+      "kind": "value",
+      "value": {
+        "ColorModel": "RGB",
+        "Depth": 8,
+        "PixelHeight": 40,
+        "PixelWidth": 52,
+        "ProfileName": "sRGB IEC61966-2.1"
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b7120a6aeac0023360f81fb5ba7aa467cf7700167f565443c68e2e984e8b51cc"
+}

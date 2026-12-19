@@ -1,0 +1,18 @@
+{
+  "probe": "ImageIO/ImageSource/cedar_spruce_grove",
+  "records": [
+    {
+      "key": "before",
+      "kind": "value",
+      "value": -1
+    },
+    {
+      "key": "after",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ff8bc9d203166ee495551ab8a2ee062822c56e66d31a2a3a02ba6d00320e3fec"
+}

@@ -1,0 +1,33 @@
+{
+  "probe": "ImageIO/ImageSource/amber_umber_grove",
+  "records": [
+    {
+      "key": "created",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "container",
+      "kind": "value",
+      "value": {
+        "FileSize": 153
+      }
+    },
+    {
+      "key": "frame_0",
+      "kind": "value",
+      "value": {
+        "ColorModel": "RGB",
+        "Depth": 8,
+        "PixelHeight": 36,
+        "PixelWidth": 54,
+        "{PNG}": {
+          "InterlaceType": 0
+        }
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7365ac19b7ddc9372a9d63633ccf370ebfb6c0bbdd2144332bd7022b909f1520"
+}

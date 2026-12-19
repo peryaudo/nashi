@@ -1,0 +1,13 @@
+{
+  "probe": "ImageIO/ImageSource/compile_typealias_CFTypeID",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b3cdc6f6161869d00f78019ac1027c49ddd2cc76285904d6586498a545c0b314"
+}

@@ -1,0 +1,28 @@
+{
+  "probe": "ImageIO/ImageSource/incremental_webp_shorter",
+  "records": [
+    {
+      "key": "type",
+      "kind": "value",
+      "value": "org.webmproject.webp"
+    },
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "status",
+      "kind": "value",
+      "value": -1
+    },
+    {
+      "key": "indexStatus",
+      "kind": "value",
+      "value": -1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "54bf9f9a584b18e3b68b8be917f25ec738588c71f6f0816dc0773e656fdcb9ae"
+}

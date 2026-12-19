@@ -1,0 +1,13 @@
+{
+  "probe": "ImageIO/ImageSource/compile_constant_kCGImageSourceCreateThumbnailFromImageAlways",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "18ea256dac8b7d41050bcc0d8f138327dccc4190415fb1868cc00ba651193feb"
+}

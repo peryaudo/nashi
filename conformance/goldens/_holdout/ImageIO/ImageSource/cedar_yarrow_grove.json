@@ -1,0 +1,18 @@
+{
+  "probe": "ImageIO/ImageSource/cedar_yarrow_grove",
+  "records": [
+    {
+      "key": "before",
+      "kind": "value",
+      "value": -1
+    },
+    {
+      "key": "after",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f48de367bcd32ba25143dd083426ffe4c564c27b42e9e4f9b516bb2e702a28a2"
+}

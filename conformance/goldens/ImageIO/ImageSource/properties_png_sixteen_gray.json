@@ -1,0 +1,33 @@
+{
+  "probe": "ImageIO/ImageSource/properties_png_sixteen_gray",
+  "records": [
+    {
+      "key": "created",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "container",
+      "kind": "value",
+      "value": {
+        "FileSize": 113
+      }
+    },
+    {
+      "key": "frame_0",
+      "kind": "value",
+      "value": {
+        "ColorModel": "Gray",
+        "Depth": 16,
+        "PixelHeight": 32,
+        "PixelWidth": 48,
+        "{PNG}": {
+          "InterlaceType": 0
+        }
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "670bffe58f03e73c6ad9d02c678aa9013fc4aea88fba81c3b65b4229ca37291c"
+}

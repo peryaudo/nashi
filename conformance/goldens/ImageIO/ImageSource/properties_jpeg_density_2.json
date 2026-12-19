@@ -1,0 +1,39 @@
+{
+  "probe": "ImageIO/ImageSource/properties_jpeg_density_2",
+  "records": [
+    {
+      "key": "created",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "container",
+      "kind": "value",
+      "value": {
+        "FileSize": 714
+      }
+    },
+    {
+      "key": "frame_0",
+      "kind": "value",
+      "value": {
+        "ColorModel": "RGB",
+        "DPIHeight": 609.599976,
+        "DPIWidth": 304.799988,
+        "Depth": 8,
+        "PixelHeight": 32,
+        "PixelWidth": 48,
+        "ProfileName": "sRGB IEC61966-2.1",
+        "{JFIF}": {
+          "DensityUnit": 2,
+          "JFIFVersion": [1, 0, 1],
+          "XDensity": 120,
+          "YDensity": 240
+        }
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e9ac4c29dacfb2a7a24c634e7151a7e8c10451a801c1ee7ff26fa666243f47ce"
+}

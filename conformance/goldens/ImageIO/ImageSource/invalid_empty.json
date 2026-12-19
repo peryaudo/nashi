@@ -1,0 +1,43 @@
+{
+  "probe": "ImageIO/ImageSource/invalid_empty",
+  "records": [
+    {
+      "key": "created",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "type",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "status",
+      "kind": "value",
+      "value": -4
+    },
+    {
+      "key": "indexStatus",
+      "kind": "value",
+      "value": -5
+    },
+    {
+      "key": "container",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "image",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7f5a7243f1846f37c23f5916fbe4c9c85707f2756b3d74804eff539d3759ab74"
+}

@@ -1,0 +1,48 @@
+{
+  "probe": "ImageIO/ImageSource/mutable_data_ownership",
+  "records": [
+    {
+      "key": "created",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "image_layout",
+      "kind": "value",
+      "value": [48, 32, 8, 32, 192, 5, 5]
+    },
+    {
+      "key": "image_space",
+      "kind": "value",
+      "value": "kCGColorSpaceSRGB"
+    },
+    {
+      "key": "image_model",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "image_provider",
+      "kind": "value",
+      "value": [
+        [90, 220, 40, 255],
+        [90, 220, 40, 255],
+        [90, 220, 40, 255],
+        [90, 220, 40, 255]
+      ]
+    },
+    {
+      "key": "image_drawn",
+      "kind": "sample",
+      "value": [
+        [0.352941, 0.862745, 0.156863, 1.0],
+        [0.352941, 0.862745, 0.156863, 1.0],
+        [0.352941, 0.862745, 0.156863, 1.0],
+        [0.352941, 0.862745, 0.156863, 1.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "54c9e1fce5198b460d9224d6b401c31a06d4dd760595737446132e56f87c7bea"
+}

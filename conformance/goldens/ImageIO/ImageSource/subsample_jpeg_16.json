@@ -1,0 +1,48 @@
+{
+  "probe": "ImageIO/ImageSource/subsample_jpeg_16",
+  "records": [
+    {
+      "key": "created",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "image_layout",
+      "kind": "value",
+      "value": [6, 4, 8, 32, 24, 5, 5]
+    },
+    {
+      "key": "image_space",
+      "kind": "value",
+      "value": "kCGColorSpaceSRGB"
+    },
+    {
+      "key": "image_model",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "image_provider",
+      "kind": "value",
+      "value": [
+        [210, 35, 70, 255],
+        [40, 180, 91, 255],
+        [25, 81, 220, 255],
+        [230, 171, 35, 255]
+      ]
+    },
+    {
+      "key": "image_drawn",
+      "kind": "sample",
+      "value": [
+        [0.823529, 0.137255, 0.27451, 1.0],
+        [0.156863, 0.705882, 0.356863, 1.0],
+        [0.098039, 0.317647, 0.862745, 1.0],
+        [0.901961, 0.670588, 0.137255, 1.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9fa2ecb38103ac14131ba7ec08714f5327843757f47acc77ecec6f1bcc37d40c"
+}

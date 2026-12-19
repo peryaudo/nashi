@@ -1,0 +1,18 @@
+{
+  "probe": "ImageIO/ImageSource/cedar_iris_grove",
+  "records": [
+    {
+      "key": "before",
+      "kind": "value",
+      "value": -1
+    },
+    {
+      "key": "after",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3b9967e7cd59b62990e0ea7674a4cbe2230a571f0c9c91f9be29602e1defb6b6"
+}

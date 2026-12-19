@@ -1,0 +1,50 @@
+{
+  "probe": "ImageIO/ImageSource/jpeg_middle",
+  "records": [
+    {
+      "key": "created",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "type",
+      "kind": "value",
+      "value": "public.jpeg"
+    },
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "status",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "indexStatus",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "container",
+      "kind": "value",
+      "value": {
+        "FileSize": 357
+      }
+    },
+    {
+      "key": "frame_0",
+      "kind": "value",
+      "value": {}
+    },
+    {
+      "key": "image",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4a7bc2db0efba2e47a62d8126cec5f25644a3b6b56daa5d0c71ba55c02de4108"
+}

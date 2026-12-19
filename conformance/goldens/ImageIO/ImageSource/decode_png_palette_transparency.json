@@ -1,0 +1,48 @@
+{
+  "probe": "ImageIO/ImageSource/decode_png_palette_transparency",
+  "records": [
+    {
+      "key": "created",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "image_layout",
+      "kind": "value",
+      "value": [48, 32, 8, 32, 192, 1, 1]
+    },
+    {
+      "key": "image_space",
+      "kind": "value",
+      "value": "kCGColorSpaceSRGB"
+    },
+    {
+      "key": "image_model",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "image_provider",
+      "kind": "value",
+      "value": [
+        [204, 51, 102, 255],
+        [51, 204, 102, 255],
+        [51, 102, 255, 255],
+        [255, 204, 0, 255]
+      ]
+    },
+    {
+      "key": "image_drawn",
+      "kind": "sample",
+      "value": [
+        [0.8, 0.2, 0.4, 1.0],
+        [0.2, 0.8, 0.4, 1.0],
+        [0.2, 0.4, 1.0, 1.0],
+        [1.0, 0.8, 0.0, 1.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "451c69abc4269eac19d383fe7351a33ee7d86afe8a5a081e4fd1295173e30cbe"
+}

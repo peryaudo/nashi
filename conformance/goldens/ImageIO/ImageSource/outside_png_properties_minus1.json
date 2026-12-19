@@ -1,0 +1,18 @@
+{
+  "probe": "ImageIO/ImageSource/outside_png_properties_minus1",
+  "records": [
+    {
+      "key": "created",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "result",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5b447c7b149779ab200d3d6a98249050142dd55be964a1361f547f2eec91f2ea"
+}

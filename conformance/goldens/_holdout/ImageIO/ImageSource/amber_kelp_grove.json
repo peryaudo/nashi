@@ -1,0 +1,33 @@
+{
+  "probe": "ImageIO/ImageSource/amber_kelp_grove",
+  "records": [
+    {
+      "key": "created",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "container",
+      "kind": "value",
+      "value": {
+        "FileSize": 157
+      }
+    },
+    {
+      "key": "frame_0",
+      "kind": "value",
+      "value": {
+        "ColorModel": "RGB",
+        "Depth": 8,
+        "PixelHeight": 40,
+        "PixelWidth": 52,
+        "{PNG}": {
+          "InterlaceType": 0
+        }
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8a5feb145d4416ea0af820f6c6d4b55b6f3f3927a8f6045dfaa5af4effb2b0c5"
+}

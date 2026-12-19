@@ -1,0 +1,68 @@
+{
+  "probe": "ImageIO/ImageSource/constant_strings_3",
+  "records": [
+    {
+      "key": "kCGImagePropertyGIFCanvasPixelHeight",
+      "kind": "value",
+      "value": "CanvasPixelHeight"
+    },
+    {
+      "key": "kCGImagePropertyGIFCanvasPixelWidth",
+      "kind": "value",
+      "value": "CanvasPixelWidth"
+    },
+    {
+      "key": "kCGImagePropertyGIFHasGlobalColorMap",
+      "kind": "value",
+      "value": "HasGlobalColorMap"
+    },
+    {
+      "key": "kCGImagePropertyGIFImageColorMap",
+      "kind": "value",
+      "value": "ImageColorMap"
+    },
+    {
+      "key": "kCGImagePropertyGIFFrameInfoArray",
+      "kind": "value",
+      "value": "FrameInfo"
+    },
+    {
+      "key": "kCGImagePropertyGIFDelayTime",
+      "kind": "value",
+      "value": "DelayTime"
+    },
+    {
+      "key": "kCGImagePropertyGIFUnclampedDelayTime",
+      "kind": "value",
+      "value": "UnclampedDelayTime"
+    },
+    {
+      "key": "kCGImagePropertyGIFLoopCount",
+      "kind": "value",
+      "value": "LoopCount"
+    },
+    {
+      "key": "kCGImagePropertyJFIFDictionary",
+      "kind": "value",
+      "value": "{JFIF}"
+    },
+    {
+      "key": "kCGImagePropertyJFIFXDensity",
+      "kind": "value",
+      "value": "XDensity"
+    },
+    {
+      "key": "kCGImagePropertyJFIFYDensity",
+      "kind": "value",
+      "value": "YDensity"
+    },
+    {
+      "key": "kCGImagePropertyJFIFDensityUnit",
+      "kind": "value",
+      "value": "DensityUnit"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "79a4c265532183df8f51be87117afaf05129faf7f1beca23a4d7f8eebdc8bbb7"
+}

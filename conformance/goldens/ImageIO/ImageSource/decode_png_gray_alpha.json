@@ -1,0 +1,48 @@
+{
+  "probe": "ImageIO/ImageSource/decode_png_gray_alpha",
+  "records": [
+    {
+      "key": "created",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "image_layout",
+      "kind": "value",
+      "value": [48, 32, 8, 16, 96, 3, 3]
+    },
+    {
+      "key": "image_space",
+      "kind": "value",
+      "value": "kCGColorSpaceGenericGrayGamma2_2"
+    },
+    {
+      "key": "image_model",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "image_provider",
+      "kind": "value",
+      "value": [
+        [91, 255],
+        [128, 255],
+        [80, 255],
+        [173, 255]
+      ]
+    },
+    {
+      "key": "image_drawn",
+      "kind": "sample",
+      "value": [
+        [0.356863, 0.356863, 0.356863, 1.0],
+        [0.501961, 0.501961, 0.501961, 1.0],
+        [0.313725, 0.313725, 0.313725, 1.0],
+        [0.678431, 0.678431, 0.678431, 1.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "59546bcc077ca86ee59ff3c60a123c63d0aaca5dada16f744056d42c0fab889c"
+}

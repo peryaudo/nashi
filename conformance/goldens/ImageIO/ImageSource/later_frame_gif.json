@@ -1,0 +1,83 @@
+{
+  "probe": "ImageIO/ImageSource/later_frame_gif",
+  "records": [
+    {
+      "key": "created",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "second_layout",
+      "kind": "value",
+      "value": [48, 32, 8, 32, 192, 3, 3]
+    },
+    {
+      "key": "second_space",
+      "kind": "value",
+      "value": "kCGColorSpaceSRGB"
+    },
+    {
+      "key": "second_model",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "second_provider",
+      "kind": "value",
+      "value": [
+        [80, 220, 120, 255],
+        [80, 220, 120, 255],
+        [80, 220, 120, 255],
+        [80, 220, 120, 255]
+      ]
+    },
+    {
+      "key": "second_drawn",
+      "kind": "sample",
+      "value": [
+        [0.313725, 0.862745, 0.470588, 1.0],
+        [0.313725, 0.862745, 0.470588, 1.0],
+        [0.313725, 0.862745, 0.470588, 1.0],
+        [0.313725, 0.862745, 0.470588, 1.0]
+      ]
+    },
+    {
+      "key": "first_layout",
+      "kind": "value",
+      "value": [48, 32, 8, 32, 192, 5, 5]
+    },
+    {
+      "key": "first_space",
+      "kind": "value",
+      "value": "kCGColorSpaceSRGB"
+    },
+    {
+      "key": "first_model",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "first_provider",
+      "kind": "value",
+      "value": [
+        [210, 35, 70, 255],
+        [40, 180, 90, 255],
+        [25, 80, 220, 255],
+        [230, 170, 35, 255]
+      ]
+    },
+    {
+      "key": "first_drawn",
+      "kind": "sample",
+      "value": [
+        [0.823529, 0.137255, 0.27451, 1.0],
+        [0.156863, 0.705882, 0.352941, 1.0],
+        [0.098039, 0.313725, 0.862745, 1.0],
+        [0.901961, 0.666667, 0.137255, 1.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "20faceb579ae53ecfb3687f05243dc50ffaa7cc565194c0485adb08e16e2f79c"
+}

@@ -1,0 +1,68 @@
+{
+  "probe": "ImageIO/ImageSource/constant_strings_2",
+  "records": [
+    {
+      "key": "kCGImagePropertyHasAlpha",
+      "kind": "value",
+      "value": "HasAlpha"
+    },
+    {
+      "key": "kCGImagePropertyNamedColorSpace",
+      "kind": "value",
+      "value": "NamedColorSpace"
+    },
+    {
+      "key": "kCGImagePropertyProfileName",
+      "kind": "value",
+      "value": "ProfileName"
+    },
+    {
+      "key": "kCGImagePropertyColorModel",
+      "kind": "value",
+      "value": "ColorModel"
+    },
+    {
+      "key": "kCGImagePropertyColorModelRGB",
+      "kind": "value",
+      "value": "RGB"
+    },
+    {
+      "key": "kCGImagePropertyColorModelCMYK",
+      "kind": "value",
+      "value": "CMYK"
+    },
+    {
+      "key": "kCGImagePropertyColorModelGray",
+      "kind": "value",
+      "value": "Gray"
+    },
+    {
+      "key": "kCGImagePropertyColorModelLab",
+      "kind": "value",
+      "value": "Lab"
+    },
+    {
+      "key": "kCGImagePropertyHeight",
+      "kind": "value",
+      "value": "Height"
+    },
+    {
+      "key": "kCGImagePropertyWidth",
+      "kind": "value",
+      "value": "Width"
+    },
+    {
+      "key": "kCGImagePropertyBytesPerRow",
+      "kind": "value",
+      "value": "BytesPerRow"
+    },
+    {
+      "key": "kCGImagePropertyGIFDictionary",
+      "kind": "value",
+      "value": "{GIF}"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b0c86aa9b40334ae82abe084811f161b9255b734e34ab7dd419ef38ddfbcf3a0"
+}

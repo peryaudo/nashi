@@ -1,0 +1,38 @@
+{
+  "probe": "ImageIO/ImageSource/incremental_empty",
+  "records": [
+    {
+      "key": "type",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "status",
+      "kind": "value",
+      "value": -4
+    },
+    {
+      "key": "indexStatus",
+      "kind": "value",
+      "value": -5
+    },
+    {
+      "key": "container",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "image",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1485f3c5ea6c8b0e2be865e92e82cd1e0c4753726b08b8c2c93de06109cfdbdc"
+}

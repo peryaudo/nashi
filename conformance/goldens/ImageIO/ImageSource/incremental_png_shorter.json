@@ -1,0 +1,28 @@
+{
+  "probe": "ImageIO/ImageSource/incremental_png_shorter",
+  "records": [
+    {
+      "key": "type",
+      "kind": "value",
+      "value": "public.png"
+    },
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "status",
+      "kind": "value",
+      "value": -1
+    },
+    {
+      "key": "indexStatus",
+      "kind": "value",
+      "value": -1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e8efda49febfff7968f81e5a5c6feab2292754bae650a06ad2e8a62ba28284c3"
+}

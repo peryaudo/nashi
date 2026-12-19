@@ -1,0 +1,13 @@
+{
+  "probe": "ImageIO/ImageSource/compile_conformances_CFArray",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9c34b20cb67ef1591af0d6343ec960fdcc998d3400bad9ad785b46e3e34678ba"
+}
