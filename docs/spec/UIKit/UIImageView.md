@@ -274,3 +274,30 @@ Structure
 - Q39. An image view in a shown window after the turn: does the snapshot or the number of subviews change?
 - Q40. A subclass that overrides `draw(_:)` and counts its calls through display and layout: zero calls, as D14
   suggests? Is `draw(_:)` called once `setNeedsDisplay()` was?
+
+## Probe coverage
+
+The compile probes check the declarations named by the inventory, using typed closures for the
+properties and initializers and constrained functions for the symbol-effect overloads. The
+behavior probes use independent images constructed from the byte patterns above. In H and N,
+cell index `j` has opaque RGB components `(20 + 11*j, 230 - 9*j, 40 + 7*j)` in row-major order.
+F is a 7×5 pixel image at scale 2 for fractional point sizes.
+
+Public coverage includes initialization and identity; intrinsic and proposed sizes, size-to-fit,
+constraint layout, and sizes across highlights and animation; all 13 content modes, layer contents
+and drawn pixels; overflow, direct gravity changes, cap insets, orientation and alignment insets;
+highlight selection and fallback, inherited and explicit tint, transparency; animation arrays,
+duration and repeat count, starting and stopping and intervening property edits; and snapshots
+and the drawing override. The layer observations use immediate, display and run-loop readings
+for image replacement, mode changes and highlights, both detached and shown. The window probes
+restore window visibility. The hierarchy capture additionally observes tint and highlight without
+relying solely on the layer renderer.
+
+The protected coverage uses alternate inputs for initialization and image identity, natural and
+fitting sizes, resizing, highlight-dependent sizes, content scale and mode mapping, rendered
+aspect and unscaled placement, manual gravity, orientation, highlight switching and fallback,
+tint and alpha, animation array identity, duration, repeat and start/stop, and rounded clipping
+in a structural snapshot. Its detailed observations are under `conformance/holdout/`.
+
+Syntax parsing on Linux precedes the oracle. Compiler acceptance of the public APIs, the actual
+measurements, and the goldens remain to be established by the simulator.
