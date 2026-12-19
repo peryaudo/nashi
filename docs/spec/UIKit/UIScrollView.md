@@ -223,6 +223,11 @@ Each as a probe of its own, since the process may end. If it does, only that fac
 - The compile probes are named in `compileProbe`. Those of members whose types the target lacks fail there; the gaps
   file lists them.
 
-## Not probed
+## Probe coverage
 
-All of S1 to S24.
+Public probes exercise S1–S24, including the entire listed enum case domains, standalone nonfinite inputs,
+layout and inset callbacks, window and detached adjustment, and structural snapshots. Compile probes
+cover the entries with a `compileProbe` in this area. The holdout samples size and offset storage,
+bounds and coordinate conversion, out-of-range and fractional values, inset effects, immediate
+programmatic movement, and hierarchy snapshots with alternate inputs. The oracle has not run.
+Animated end-state probes bound run-loop driving to less than one second as required by R19.

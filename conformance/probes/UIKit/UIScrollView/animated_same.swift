@@ -1,0 +1,25 @@
+// SPDX-License-Identifier: Apache-2.0
+import Foundation
+import UIKit
+import CoreGraphics
+import QuartzCore
+import ProbeKit
+
+@MainActor
+func probe_UIKit_UIScrollView_animated_same(_ r: Recorder) {
+    let v = UIScrollView(frame: CGRect(x: 30, y: 40, width: 100, height: 80))
+    v.contentSize = CGSize(width: 300, height: 400)
+    let window = UIWindow(frame: CGRect(x: 0, y: 0, width: 320, height: 640))
+    window.addSubview(v)
+    window.isHidden = false
+    defer { window.isHidden = true }
+    window.layoutIfNeeded()
+    let child = UIView(frame: CGRect(x: 50, y: 70, width: 25, height: 30))
+    v.addSubview(child)
+    v.contentOffset = CGPoint(x: 0, y: 120)
+    v.setContentOffset(CGPoint(x: 0, y: 120), animated: true)
+    ProbeRunLoop.run(until: { v.contentOffset == CGPoint(x: 0, y: 120) }, timeout: 0.75)
+    r.record("offset", v.contentOffset, as: .geometry)
+    r.record("bounds", v.bounds.origin, as: .geometry)
+    r.record("converted", child.convert(child.bounds, to: window), as: .geometry)
+}
