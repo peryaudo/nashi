@@ -53,14 +53,25 @@ public final class CGDataProvider: Hashable {
     private let suppliedInfo: UnsafeMutableRawPointer?
     private let internalInfo: Bool
     internal let length: Int?
+    internal var imageOwners = 0
+    private let deferReleaseOnRead: Bool
     public var info: UnsafeMutableRawPointer? {
         internalInfo ? Unmanaged.passUnretained(self).toOpaque() : suppliedInfo
     }
-    public var data: CFData? { read() }
-    private init(length: Int?, info: UnsafeMutableRawPointer?, internalInfo: Bool, read: @escaping () -> Data?, release: @escaping () -> Void = {}) {
+    public var data: CFData? {
+        let result = read()
+        // Memo U23 and U25: successful standalone pointer reads hold the provider
+        // until the enclosing autorelease pool drains. Images own the source themselves.
+        if result != nil, deferReleaseOnRead, imageOwners == 0 {
+            _ = Unmanaged.passRetained(self).autorelease()
+        }
+        return result
+    }
+    private init(length: Int?, info: UnsafeMutableRawPointer?, internalInfo: Bool, deferReleaseOnRead: Bool = false, read: @escaping () -> Data?, release: @escaping () -> Void = {}) {
         self.length = length
         self.suppliedInfo = info
         self.internalInfo = internalInfo
+        self.deferReleaseOnRead = deferReleaseOnRead
         self.read = read
         self.release = release
     }
@@ -73,7 +84,7 @@ public final class CGDataProvider: Hashable {
     }
     public convenience init?(dataInfo: UnsafeMutableRawPointer?, data: UnsafeRawPointer, size: Int, releaseData: @escaping CGDataProviderReleaseDataCallback) {
         guard size > 0 else { return nil }
-        self.init(length: size, info: dataInfo, internalInfo: true,
+        self.init(length: size, info: dataInfo, internalInfo: true, deferReleaseOnRead: true,
                   read: { Data(bytes: data, count: size) }, release: { releaseData(dataInfo, data, size) })
     }
     public convenience init?(filename: UnsafePointer<CChar>) {
@@ -96,7 +107,7 @@ public final class CGDataProvider: Hashable {
         let cb = callbacks.pointee
         guard size >= 0, cb.version == 0, cb.getBytePointer != nil || cb.getBytesAtPosition != nil else { return nil }
         var pointer: UnsafeRawPointer?
-        self.init(length: Int(size), info: directInfo, internalInfo: false, read: {
+        self.init(length: Int(size), info: directInfo, internalInfo: false, deferReleaseOnRead: cb.getBytePointer != nil, read: {
             if let get = cb.getBytePointer {
                 for _ in 0..<3 where pointer == nil { pointer = get(directInfo) }
                 return pointer.map { Data(bytes: $0, count: Int(size)) }
