@@ -1,5 +1,6 @@
 # SPDX-License-Identifier: Apache-2.0
 """CLI tests for the ADR-0131 usage condition as read by ADR-0142."""
+import hashlib
 import json
 import os
 from pathlib import Path
@@ -100,6 +101,7 @@ let package = Package(name: "Fixture", dependencies: [
 let v = Value()
 let x = Value.missing
 let absent = Value.notInventoried
+let local: Value.LocalNested
 let reexported: Reexported
 let unknown: Uncatalogued
 let never: Never
@@ -130,13 +132,30 @@ extension Value {
         self.put("app/Sources/Fixture/NewKit.swift", """import NewKit
 let explicit: NewKit.Missing
 let planned: PlannedType
+let plannedOnly: PlannedOnly
 let member = PlannedType.missingMember
 let transformed = planned.newModifier()
 """)
         ownership = {"version": 1, "groups": [{
             "module": "NewKit", "basis": "planned", "source": "fixture planning list",
-            "roots": ["PlannedType"], "members": ["newModifier"]}]}
+            "roots": ["PlannedType", "PlannedOnly"], "members": ["newModifier"]}]}
         ownership_path = self.put("docs/first-app-ownership.json", json.dumps(ownership))
+        type_probe = "NewKit/FirstAppInventory/compile_ownership_type_PlannedType"
+        member_probe = "NewKit/FirstAppInventory/compile_ownership_member_newModifier"
+        golden_paths = {}
+        golden_documents = {}
+        for probe in (type_probe, member_probe):
+            source = "// Fixture compile witness " + probe + "\n"
+            self.put("conformance/probes/" + probe + ".swift", source)
+            golden = {"schema": 1, "probe": probe, "source_sha256": hashlib.sha256(source.encode()).hexdigest(),
+                      "records": [{"key": "compiles", "kind": "value", "value": True}], "screenshots": []}
+            golden_documents[probe] = golden
+            golden_paths[probe] = self.put("conformance/goldens/" + probe + ".json", json.dumps(golden))
+        self.put("conformance/PASSING.txt", PROBE + "\n" + type_probe + "\n")
+        compile_map = {"version": 1, "entries": [
+            {"probe": type_probe, "reference": "PlannedType", "symbol": "PlannedType"},
+            {"probe": member_probe, "reference": ".newModifier()", "symbol": "PlannedType.newModifier()"}]}
+        map_path = self.put("docs/first-app-compile-probes.json", json.dumps(compile_map))
         self.put("app/Sources/Fixture/Excluded.swift", "import Kit\nlet x = Excluded()\n")
         self.put("app/Tests/FixtureTests/Tests.swift", "import Kit\nlet x = Excluded()\n")
         self.put("packages/Dependency/Package.swift", """// swift-tools-version: 6.1
@@ -144,20 +163,21 @@ import PackageDescription
 let package = Package(name: "Dependency", products: [.library(name: "Dependency", targets: ["Dependency"])],
     targets: [.target(name: "Dependency")])
 """)
-        self.put("packages/Dependency/Sources/Dependency/Dependency.swift", "import Kit\nlet v: OtherValue\n")
+        self.put("packages/Dependency/Sources/Dependency/Dependency.swift", "import Kit\nlet v: OtherValue\nextension Value { struct LocalNested {} }\n")
         output = self.put("docs/first-app.md", "old report\n")
         command = [TOOL.with_name("first-app"), "--root", self.root,
                    "--app", self.root / "app", "--packages", self.root / "packages"]
         result = run(command)
         self.assertEqual(result.returncode, 0, result.stderr)
         report = output.read_text()
-        self.assertIn("| Kit | 5 | 10 | 3 | 2 | 0 |\n", report)
-        self.assertIn("| NewKit | 4 | 5 | 0 | 0 | 3 |\n", report)
+        self.assertIn("| Kit | 5 | 12 | 3 | 2 | 0 |\n", report)
+        self.assertIn("| NewKit | 5 | 6 | 1 | 1 | 1 |\n", report)
         self.assertIn("| NewKit.Missing | types | 1 | no | no entry | Missing (explicit module qualifier) |\n", report)
         self.assertIn("| Value.notInventoried | members | 1 | no | no entry | Value.notInventoried (receiver type inventory or declaration) |\n", report)
-        self.assertIn("| PlannedType | types | 2 | no | no entry | PlannedType (planned ownership: fixture planning list) |\n", report)
-        self.assertIn("| PlannedType.missingMember | members | 1 | no | no entry | PlannedType.missingMember (planned ownership: fixture planning list) |\n", report)
-        self.assertIn("| .newModifier() | members | 1 | no | no entry | .newModifier() (planned ownership: fixture planning list) |\n", report)
+        self.assertIn(f"| PlannedType | types | 2 | yes | yes | PlannedType (oracle compiles: {type_probe}) |\n", report)
+        self.assertIn(f"| PlannedType.missingMember | members | 1 | no | no entry | PlannedType.missingMember (root oracle compile: {type_probe}) |\n", report)
+        self.assertIn(f"| .newModifier() | members | 1 | no | no | PlannedType.newModifier() (oracle compiles: {member_probe}) (receiver candidate) |\n", report)
+        self.assertIn("| PlannedOnly | types | 1 | no | no entry | PlannedOnly (planned ownership: fixture planning list) |\n", report)
         self.assertIn("| Other | 1 | 1 | 0 | 0 | 0 |\n", report)
         self.assertIn("| Reexported | types | 1 | no | no entry | Reexported |\n", report)
         unresolved = report.split("## Unresolved\n", 1)[1]
@@ -167,13 +187,34 @@ let package = Package(name: "Dependency", products: [.library(name: "Dependency"
         self.assertIn("| .action() | members | 1 | unknown | unknown | app declaration also matches; Kit: Value.action(); imports: Kit |\n", unresolved)
         for app_name in ("appFunction(label:)", "ownMethod()", "callback()", "localCallback()",
                          "typedCallback()", "simpleCallback()", "closure(_:)", "simpleClosure(_:)",
-                         "Value.appExtension()", "Value.appProperty"):
+                         "Value.appExtension()", "Value.appProperty", "Value.LocalNested"):
             self.assertNotIn("| " + app_name + " |", report)
         self.assertIn("| OtherValue | types | 1 | yes | no entry | OtherValue |\n", report)
         self.assertIn("| Value.init() | members | 1 | yes | yes | Value.init() |\n", report)
         self.assertIn("| Value.missing | members | 1 | no | no entry | Value.missing |\n", report)
         self.assertNotIn("Excluded", report)
         self.assertNotIn("old report", report)
+        golden_paths[member_probe].unlink()
+        result = run(command)
+        self.assertEqual(result.returncode, 3, result.stderr)
+        self.assertIn(f"{member_probe}: missing or unusable oracle golden", result.stderr)
+        self.assertEqual(output.read_text(), report)
+        golden_paths[member_probe].write_text(json.dumps(golden_documents[member_probe]))
+        compile_map["entries"].append(compile_map["entries"][0])
+        map_path.write_text(json.dumps(compile_map))
+        result = run(command)
+        self.assertEqual(result.returncode, 3, result.stderr)
+        self.assertIn(f"duplicate first-app compile probe {type_probe}", result.stderr)
+        self.assertEqual(output.read_text(), report)
+        compile_map["entries"].pop()
+        saved_entry = compile_map["entries"].pop()
+        map_path.write_text(json.dumps(compile_map))
+        result = run(command)
+        self.assertEqual(result.returncode, 3, result.stderr)
+        self.assertIn(f"unmapped first-app ownership probes: {member_probe}", result.stderr)
+        self.assertEqual(output.read_text(), report)
+        compile_map["entries"].append(saved_entry)
+        map_path.write_text(json.dumps(compile_map))
         ownership_path.unlink()
         result = run(command)
         self.assertEqual(result.returncode, 3, result.stderr)

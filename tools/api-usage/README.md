@@ -201,7 +201,17 @@ with `version` and `groups`. Each group has `module`, `basis` (`documented` or `
 member stems). Documented notes cite existing official-documentation summaries. Planned notes
 cite the project scope and are provisional leads for the subsequent official-documentation
 inventory work. The report marks their provenance explicitly and tallies planned ownership
-rows separately in the module summary. `no` only describes the absence of a target declaration. Missing member entries of known receivers inherit the
+rows separately in the module summary. `no` only describes the absence of a target declaration.
+`docs/first-app-compile-probes.json` (version 1, `entries` array) maps each public compile
+witness to its `probe` ID, syntactic `reference` spelling and `symbol` spelling on the
+observed receiver. Entries are unique by probe ID, and every public `FirstAppInventory`
+probe whose name starts with `compile_ownership_` needs a mapping. The report validates the current
+public oracle golden and requires a single boolean `compiles = true` record. Missing,
+stale or invalid goldens fail report generation. Type and macro entries supply ownership
+for their exact names; member entries witness only the receiver and call form recorded.
+A bare member with a witness is shown as a receiver candidate, not a resolved overload.
+The Linux passing list independently determines whether the mapped compile probe passes.
+See `docs/spec/first-app-ownership.md` for the oracle observations. Missing member entries of known receivers inherit the
 receiver's ownership for planning; extensions may need further review. References without
 unique ownership evidence appear once under Unresolved, with candidate inventory names,
 imports, and matching app member spellings where available. Unresolved references are

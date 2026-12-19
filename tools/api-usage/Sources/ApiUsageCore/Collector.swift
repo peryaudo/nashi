@@ -221,6 +221,10 @@ private final class Collector: SyntaxVisitor {
         }
         if let parent = enclosingTypes.last(where: { !$0.isEmpty })?.last {
             facts.nestedTypes[parent, default: []].insert(name)
+            if extendedReferences {
+                let owner = enclosingTypes.flatMap { $0 }.joined(separator: ".")
+                facts.declaredMembers.insert(owner + "." + name)
+            }
         } else {
             facts.topLevelTypes.insert(name)
         }
