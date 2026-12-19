@@ -11,6 +11,910 @@
       "area": "UIKit/UIView",
       "membersTranscribed": false,
       "compileProbe": null
+    },
+    {
+      "name": "UIBezierPath",
+      "kind": "class",
+      "declaration": "class UIBezierPath",
+      "availability": {
+        "iOS": "3.2",
+        "iPadOS": "3.2",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uibezierpath",
+      "area": "UIKit/UIBezierPath",
+      "compileProbe": "UIKit/UIBezierPath/compile_type_UIBezierPath"
+    },
+    {
+      "name": "UIBezierPath:CVarArg",
+      "kind": "conformance",
+      "declaration": "extension UIBezierPath : CVarArg",
+      "availability": {
+        "iOS": "3.2",
+        "iPadOS": "3.2",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uibezierpath",
+      "area": "UIKit/UIBezierPath",
+      "compileProbe": "UIKit/UIBezierPath/compile_conformances_UIBezierPath"
+    },
+    {
+      "name": "UIBezierPath:CustomDebugStringConvertible",
+      "kind": "conformance",
+      "declaration": "extension UIBezierPath : CustomDebugStringConvertible",
+      "availability": {
+        "iOS": "3.2",
+        "iPadOS": "3.2",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uibezierpath",
+      "area": "UIKit/UIBezierPath",
+      "compileProbe": "UIKit/UIBezierPath/compile_conformances_UIBezierPath"
+    },
+    {
+      "name": "UIBezierPath:CustomStringConvertible",
+      "kind": "conformance",
+      "declaration": "extension UIBezierPath : CustomStringConvertible",
+      "availability": {
+        "iOS": "3.2",
+        "iPadOS": "3.2",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uibezierpath",
+      "area": "UIKit/UIBezierPath",
+      "compileProbe": "UIKit/UIBezierPath/compile_conformances_UIBezierPath"
+    },
+    {
+      "name": "UIBezierPath:Equatable",
+      "kind": "conformance",
+      "declaration": "extension UIBezierPath : Equatable",
+      "availability": {
+        "iOS": "3.2",
+        "iPadOS": "3.2",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uibezierpath",
+      "area": "UIKit/UIBezierPath",
+      "compileProbe": "UIKit/UIBezierPath/compile_conformances_UIBezierPath"
+    },
+    {
+      "name": "UIBezierPath:Hashable",
+      "kind": "conformance",
+      "declaration": "extension UIBezierPath : Hashable",
+      "availability": {
+        "iOS": "3.2",
+        "iPadOS": "3.2",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uibezierpath",
+      "area": "UIKit/UIBezierPath",
+      "compileProbe": "UIKit/UIBezierPath/compile_conformances_UIBezierPath"
+    },
+    {
+      "name": "UIBezierPath:NSObjectProtocol",
+      "kind": "conformance",
+      "declaration": "extension UIBezierPath : NSObjectProtocol",
+      "availability": {
+        "iOS": "3.2",
+        "iPadOS": "3.2",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uibezierpath",
+      "area": "UIKit/UIBezierPath",
+      "compileProbe": "UIKit/UIBezierPath/compile_conformances_UIBezierPath"
+    },
+    {
+      "name": "UIBezierPath:NSCoding",
+      "kind": "conformance",
+      "declaration": "extension UIBezierPath : NSCoding",
+      "availability": {
+        "iOS": "3.2",
+        "iPadOS": "3.2",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uibezierpath",
+      "area": "UIKit/UIBezierPath",
+      "compileProbe": "UIKit/UIBezierPath/compile_conformances_UIBezierPath_coding"
+    },
+    {
+      "name": "UIBezierPath:NSCopying",
+      "kind": "conformance",
+      "declaration": "extension UIBezierPath : NSCopying",
+      "availability": {
+        "iOS": "3.2",
+        "iPadOS": "3.2",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uibezierpath",
+      "area": "UIKit/UIBezierPath",
+      "compileProbe": "UIKit/UIBezierPath/compile_conformances_UIBezierPath_coding"
+    },
+    {
+      "name": "UIBezierPath:NSSecureCoding",
+      "kind": "conformance",
+      "declaration": "extension UIBezierPath : NSSecureCoding",
+      "availability": {
+        "iOS": "3.2",
+        "iPadOS": "3.2",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uibezierpath",
+      "area": "UIKit/UIBezierPath",
+      "compileProbe": "UIKit/UIBezierPath/compile_conformances_UIBezierPath_coding"
+    },
+    {
+      "name": "UIBezierPath.init(rect:)",
+      "kind": "init",
+      "declaration": "convenience init(rect: CGRect)",
+      "availability": {
+        "iOS": "3.2",
+        "iPadOS": "3.2",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uibezierpath/init(rect:)",
+      "area": "UIKit/UIBezierPath",
+      "compileProbe": "UIKit/UIBezierPath/compile_UIBezierPath_init_rect"
+    },
+    {
+      "name": "UIBezierPath.init(ovalIn:)",
+      "kind": "init",
+      "declaration": "convenience init(ovalIn rect: CGRect)",
+      "availability": {
+        "iOS": "3.2",
+        "iPadOS": "3.2",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uibezierpath/init(ovalin:)",
+      "area": "UIKit/UIBezierPath",
+      "compileProbe": "UIKit/UIBezierPath/compile_UIBezierPath_init_ovalIn"
+    },
+    {
+      "name": "UIBezierPath.init(roundedRect:cornerRadius:)",
+      "kind": "init",
+      "declaration": "convenience init(roundedRect rect: CGRect, cornerRadius: CGFloat)",
+      "availability": {
+        "iOS": "3.2",
+        "iPadOS": "3.2",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uibezierpath/init(roundedrect:cornerradius:)",
+      "area": "UIKit/UIBezierPath",
+      "compileProbe": "UIKit/UIBezierPath/compile_UIBezierPath_init_roundedRect_cornerRadius"
+    },
+    {
+      "name": "UIBezierPath.init(roundedRect:byRoundingCorners:cornerRadii:)",
+      "kind": "init",
+      "declaration": "convenience init(roundedRect rect: CGRect, byRoundingCorners corners: UIRectCorner, cornerRadii: CGSize)",
+      "availability": {
+        "iOS": "3.2",
+        "iPadOS": "3.2",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uibezierpath/init(roundedrect:byroundingcorners:cornerradii:)",
+      "area": "UIKit/UIBezierPath",
+      "compileProbe": "UIKit/UIBezierPath/compile_UIBezierPath_init_roundedRect_byRoundingCorners_cornerRadii"
+    },
+    {
+      "name": "UIBezierPath.init(arcCenter:radius:startAngle:endAngle:clockwise:)",
+      "kind": "init",
+      "declaration": "convenience init(arcCenter center: CGPoint, radius: CGFloat, startAngle: CGFloat, endAngle: CGFloat, clockwise: Bool)",
+      "availability": {
+        "iOS": "3.2",
+        "iPadOS": "3.2",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uibezierpath/init(arccenter:radius:startangle:endangle:clockwise:)",
+      "area": "UIKit/UIBezierPath",
+      "compileProbe": "UIKit/UIBezierPath/compile_UIBezierPath_init_arcCenter_radius_startAngle_endAngle_clockwise"
+    },
+    {
+      "name": "UIBezierPath.init(cgPath:)",
+      "kind": "init",
+      "declaration": "convenience init(cgPath CGPath: CGPath)",
+      "availability": {
+        "iOS": "3.2",
+        "iPadOS": "3.2",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uibezierpath/init(cgpath:)-833n8",
+      "area": "UIKit/UIBezierPath",
+      "compileProbe": "UIKit/UIBezierPath/compile_UIBezierPath_init_cgPath"
+    },
+    {
+      "name": "UIBezierPath.reversing()",
+      "kind": "method",
+      "declaration": "func reversing() -> UIBezierPath",
+      "availability": {
+        "iOS": "6.0",
+        "iPadOS": "6.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uibezierpath/reversing()",
+      "area": "UIKit/UIBezierPath",
+      "compileProbe": "UIKit/UIBezierPath/compile_UIBezierPath_reversing"
+    },
+    {
+      "name": "UIBezierPath.init()",
+      "kind": "init",
+      "declaration": "init()",
+      "availability": {
+        "iOS": "3.2",
+        "iPadOS": "3.2",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uibezierpath/init()",
+      "area": "UIKit/UIBezierPath",
+      "compileProbe": "UIKit/UIBezierPath/compile_UIBezierPath_init"
+    },
+    {
+      "name": "UIBezierPath.init(coder:)",
+      "kind": "init",
+      "declaration": "init?(coder: NSCoder)",
+      "availability": {
+        "iOS": "3.2",
+        "iPadOS": "3.2",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uibezierpath/init(coder:)",
+      "area": "UIKit/UIBezierPath",
+      "compileProbe": "UIKit/UIBezierPath/compile_UIBezierPath_init_coder"
+    },
+    {
+      "name": "UIBezierPath.move(to:)",
+      "kind": "method",
+      "declaration": "func move(to point: CGPoint)",
+      "availability": {
+        "iOS": "3.2",
+        "iPadOS": "3.2",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uibezierpath/move(to:)",
+      "area": "UIKit/UIBezierPath",
+      "compileProbe": "UIKit/UIBezierPath/compile_UIBezierPath_move_to"
+    },
+    {
+      "name": "UIBezierPath.addLine(to:)",
+      "kind": "method",
+      "declaration": "func addLine(to point: CGPoint)",
+      "availability": {
+        "iOS": "3.2",
+        "iPadOS": "3.2",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uibezierpath/addline(to:)",
+      "area": "UIKit/UIBezierPath",
+      "compileProbe": "UIKit/UIBezierPath/compile_UIBezierPath_addLine_to"
+    },
+    {
+      "name": "UIBezierPath.addArc(withCenter:radius:startAngle:endAngle:clockwise:)",
+      "kind": "method",
+      "declaration": "func addArc(withCenter center: CGPoint, radius: CGFloat, startAngle: CGFloat, endAngle: CGFloat, clockwise: Bool)",
+      "availability": {
+        "iOS": "4.0",
+        "iPadOS": "4.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uibezierpath/addarc(withcenter:radius:startangle:endangle:clockwise:)",
+      "area": "UIKit/UIBezierPath",
+      "compileProbe": "UIKit/UIBezierPath/compile_UIBezierPath_addArc_withCenter_radius_startAngle_endAngle_clockwise"
+    },
+    {
+      "name": "UIBezierPath.addCurve(to:controlPoint1:controlPoint2:)",
+      "kind": "method",
+      "declaration": "func addCurve(to endPoint: CGPoint, controlPoint1: CGPoint, controlPoint2: CGPoint)",
+      "availability": {
+        "iOS": "3.2",
+        "iPadOS": "3.2",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uibezierpath/addcurve(to:controlpoint1:controlpoint2:)",
+      "area": "UIKit/UIBezierPath",
+      "compileProbe": "UIKit/UIBezierPath/compile_UIBezierPath_addCurve_to_controlPoint1_controlPoint2"
+    },
+    {
+      "name": "UIBezierPath.addQuadCurve(to:controlPoint:)",
+      "kind": "method",
+      "declaration": "func addQuadCurve(to endPoint: CGPoint, controlPoint: CGPoint)",
+      "availability": {
+        "iOS": "3.2",
+        "iPadOS": "3.2",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uibezierpath/addquadcurve(to:controlpoint:)",
+      "area": "UIKit/UIBezierPath",
+      "compileProbe": "UIKit/UIBezierPath/compile_UIBezierPath_addQuadCurve_to_controlPoint"
+    },
+    {
+      "name": "UIBezierPath.close()",
+      "kind": "method",
+      "declaration": "func close()",
+      "availability": {
+        "iOS": "3.2",
+        "iPadOS": "3.2",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uibezierpath/close()",
+      "area": "UIKit/UIBezierPath",
+      "compileProbe": "UIKit/UIBezierPath/compile_UIBezierPath_close"
+    },
+    {
+      "name": "UIBezierPath.removeAllPoints()",
+      "kind": "method",
+      "declaration": "func removeAllPoints()",
+      "availability": {
+        "iOS": "3.2",
+        "iPadOS": "3.2",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uibezierpath/removeallpoints()",
+      "area": "UIKit/UIBezierPath",
+      "compileProbe": "UIKit/UIBezierPath/compile_UIBezierPath_removeAllPoints"
+    },
+    {
+      "name": "UIBezierPath.append(_:)",
+      "kind": "method",
+      "declaration": "func append(_ bezierPath: UIBezierPath)",
+      "availability": {
+        "iOS": "3.2",
+        "iPadOS": "3.2",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uibezierpath/append(_:)",
+      "area": "UIKit/UIBezierPath",
+      "compileProbe": "UIKit/UIBezierPath/compile_UIBezierPath_append"
+    },
+    {
+      "name": "UIBezierPath.cgPath",
+      "kind": "property",
+      "declaration": "var cgPath: CGPath { get set }",
+      "availability": {
+        "iOS": "3.2",
+        "iPadOS": "3.2",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uibezierpath/cgpath",
+      "area": "UIKit/UIBezierPath",
+      "compileProbe": "UIKit/UIBezierPath/compile_UIBezierPath_cgPath"
+    },
+    {
+      "name": "UIBezierPath.currentPoint",
+      "kind": "property",
+      "declaration": "var currentPoint: CGPoint { get }",
+      "availability": {
+        "iOS": "3.2",
+        "iPadOS": "3.2",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uibezierpath/currentpoint",
+      "area": "UIKit/UIBezierPath",
+      "compileProbe": "UIKit/UIBezierPath/compile_UIBezierPath_currentPoint"
+    },
+    {
+      "name": "UIBezierPath.lineWidth",
+      "kind": "property",
+      "declaration": "var lineWidth: CGFloat { get set }",
+      "availability": {
+        "iOS": "3.2",
+        "iPadOS": "3.2",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uibezierpath/linewidth",
+      "area": "UIKit/UIBezierPath",
+      "compileProbe": "UIKit/UIBezierPath/compile_UIBezierPath_lineWidth"
+    },
+    {
+      "name": "UIBezierPath.lineCapStyle",
+      "kind": "property",
+      "declaration": "var lineCapStyle: CGLineCap { get set }",
+      "availability": {
+        "iOS": "3.2",
+        "iPadOS": "3.2",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uibezierpath/linecapstyle",
+      "area": "UIKit/UIBezierPath",
+      "compileProbe": "UIKit/UIBezierPath/compile_UIBezierPath_lineCapStyle"
+    },
+    {
+      "name": "UIBezierPath.lineJoinStyle",
+      "kind": "property",
+      "declaration": "var lineJoinStyle: CGLineJoin { get set }",
+      "availability": {
+        "iOS": "3.2",
+        "iPadOS": "3.2",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uibezierpath/linejoinstyle",
+      "area": "UIKit/UIBezierPath",
+      "compileProbe": "UIKit/UIBezierPath/compile_UIBezierPath_lineJoinStyle"
+    },
+    {
+      "name": "UIBezierPath.miterLimit",
+      "kind": "property",
+      "declaration": "var miterLimit: CGFloat { get set }",
+      "availability": {
+        "iOS": "3.2",
+        "iPadOS": "3.2",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uibezierpath/miterlimit",
+      "area": "UIKit/UIBezierPath",
+      "compileProbe": "UIKit/UIBezierPath/compile_UIBezierPath_miterLimit"
+    },
+    {
+      "name": "UIBezierPath.flatness",
+      "kind": "property",
+      "declaration": "var flatness: CGFloat { get set }",
+      "availability": {
+        "iOS": "3.2",
+        "iPadOS": "3.2",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uibezierpath/flatness",
+      "area": "UIKit/UIBezierPath",
+      "compileProbe": "UIKit/UIBezierPath/compile_UIBezierPath_flatness"
+    },
+    {
+      "name": "UIBezierPath.usesEvenOddFillRule",
+      "kind": "property",
+      "declaration": "var usesEvenOddFillRule: Bool { get set }",
+      "availability": {
+        "iOS": "3.2",
+        "iPadOS": "3.2",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uibezierpath/usesevenoddfillrule",
+      "area": "UIKit/UIBezierPath",
+      "compileProbe": "UIKit/UIBezierPath/compile_UIBezierPath_usesEvenOddFillRule"
+    },
+    {
+      "name": "UIBezierPath.setLineDash(_:count:phase:)",
+      "kind": "method",
+      "declaration": "func setLineDash(_ pattern: UnsafePointer<CGFloat>?, count: Int, phase: CGFloat)",
+      "availability": {
+        "iOS": "3.2",
+        "iPadOS": "3.2",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uibezierpath/setlinedash(_:count:phase:)",
+      "area": "UIKit/UIBezierPath",
+      "compileProbe": "UIKit/UIBezierPath/compile_UIBezierPath_setLineDash_count_phase"
+    },
+    {
+      "name": "UIBezierPath.getLineDash(_:count:phase:)",
+      "kind": "method",
+      "declaration": "func getLineDash(_ pattern: UnsafeMutablePointer<CGFloat>?, count: UnsafeMutablePointer<Int>?, phase: UnsafeMutablePointer<CGFloat>?)",
+      "availability": {
+        "iOS": "3.2",
+        "iPadOS": "3.2",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uibezierpath/getlinedash(_:count:phase:)",
+      "area": "UIKit/UIBezierPath",
+      "compileProbe": "UIKit/UIBezierPath/compile_UIBezierPath_getLineDash_count_phase"
+    },
+    {
+      "name": "UIBezierPath.fill()",
+      "kind": "method",
+      "declaration": "func fill()",
+      "availability": {
+        "iOS": "3.2",
+        "iPadOS": "3.2",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uibezierpath/fill()",
+      "area": "UIKit/UIBezierPath",
+      "compileProbe": "UIKit/UIBezierPath/compile_UIBezierPath_fill"
+    },
+    {
+      "name": "UIBezierPath.fill(with:alpha:)",
+      "kind": "method",
+      "declaration": "func fill(with blendMode: CGBlendMode, alpha: CGFloat)",
+      "availability": {
+        "iOS": "3.2",
+        "iPadOS": "3.2",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uibezierpath/fill(with:alpha:)",
+      "area": "UIKit/UIBezierPath",
+      "compileProbe": "UIKit/UIBezierPath/compile_UIBezierPath_fill_with_alpha"
+    },
+    {
+      "name": "UIBezierPath.stroke()",
+      "kind": "method",
+      "declaration": "func stroke()",
+      "availability": {
+        "iOS": "3.2",
+        "iPadOS": "3.2",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uibezierpath/stroke()",
+      "area": "UIKit/UIBezierPath",
+      "compileProbe": "UIKit/UIBezierPath/compile_UIBezierPath_stroke"
+    },
+    {
+      "name": "UIBezierPath.stroke(with:alpha:)",
+      "kind": "method",
+      "declaration": "func stroke(with blendMode: CGBlendMode, alpha: CGFloat)",
+      "availability": {
+        "iOS": "3.2",
+        "iPadOS": "3.2",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uibezierpath/stroke(with:alpha:)",
+      "area": "UIKit/UIBezierPath",
+      "compileProbe": "UIKit/UIBezierPath/compile_UIBezierPath_stroke_with_alpha"
+    },
+    {
+      "name": "UIBezierPath.addClip()",
+      "kind": "method",
+      "declaration": "func addClip()",
+      "availability": {
+        "iOS": "3.2",
+        "iPadOS": "3.2",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uibezierpath/addclip()",
+      "area": "UIKit/UIBezierPath",
+      "compileProbe": "UIKit/UIBezierPath/compile_UIBezierPath_addClip"
+    },
+    {
+      "name": "UIBezierPath.contains(_:)",
+      "kind": "method",
+      "declaration": "func contains(_ point: CGPoint) -> Bool",
+      "availability": {
+        "iOS": "3.2",
+        "iPadOS": "3.2",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uibezierpath/contains(_:)",
+      "area": "UIKit/UIBezierPath",
+      "compileProbe": "UIKit/UIBezierPath/compile_UIBezierPath_contains"
+    },
+    {
+      "name": "UIBezierPath.isEmpty",
+      "kind": "property",
+      "declaration": "var isEmpty: Bool { get }",
+      "availability": {
+        "iOS": "3.2",
+        "iPadOS": "3.2",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uibezierpath/isempty",
+      "area": "UIKit/UIBezierPath",
+      "compileProbe": "UIKit/UIBezierPath/compile_UIBezierPath_isEmpty"
+    },
+    {
+      "name": "UIBezierPath.bounds",
+      "kind": "property",
+      "declaration": "var bounds: CGRect { get }",
+      "availability": {
+        "iOS": "3.2",
+        "iPadOS": "3.2",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uibezierpath/bounds",
+      "area": "UIKit/UIBezierPath",
+      "compileProbe": "UIKit/UIBezierPath/compile_UIBezierPath_bounds"
+    },
+    {
+      "name": "UIBezierPath.apply(_:)",
+      "kind": "method",
+      "declaration": "func apply(_ transform: CGAffineTransform)",
+      "availability": {
+        "iOS": "3.2",
+        "iPadOS": "3.2",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uibezierpath/apply(_:)",
+      "area": "UIKit/UIBezierPath",
+      "compileProbe": "UIKit/UIBezierPath/compile_UIBezierPath_apply"
+    },
+    {
+      "name": "UIRectCorner",
+      "kind": "struct",
+      "declaration": "struct UIRectCorner",
+      "availability": {
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uirectcorner",
+      "area": "UIKit/UIBezierPath",
+      "compileProbe": "UIKit/UIBezierPath/compile_type_UIRectCorner"
+    },
+    {
+      "name": "UIRectCorner:BitwiseCopyable",
+      "kind": "conformance",
+      "declaration": "extension UIRectCorner : BitwiseCopyable",
+      "availability": {
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uirectcorner",
+      "area": "UIKit/UIBezierPath",
+      "compileProbe": "UIKit/UIBezierPath/compile_conformances_UIRectCorner"
+    },
+    {
+      "name": "UIRectCorner:Equatable",
+      "kind": "conformance",
+      "declaration": "extension UIRectCorner : Equatable",
+      "availability": {
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uirectcorner",
+      "area": "UIKit/UIBezierPath",
+      "compileProbe": "UIKit/UIBezierPath/compile_conformances_UIRectCorner"
+    },
+    {
+      "name": "UIRectCorner:ExpressibleByArrayLiteral",
+      "kind": "conformance",
+      "declaration": "extension UIRectCorner : ExpressibleByArrayLiteral",
+      "availability": {
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uirectcorner",
+      "area": "UIKit/UIBezierPath",
+      "compileProbe": "UIKit/UIBezierPath/compile_conformances_UIRectCorner"
+    },
+    {
+      "name": "UIRectCorner:OptionSet",
+      "kind": "conformance",
+      "declaration": "extension UIRectCorner : OptionSet",
+      "availability": {
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uirectcorner",
+      "area": "UIKit/UIBezierPath",
+      "compileProbe": "UIKit/UIBezierPath/compile_conformances_UIRectCorner"
+    },
+    {
+      "name": "UIRectCorner:RawRepresentable",
+      "kind": "conformance",
+      "declaration": "extension UIRectCorner : RawRepresentable",
+      "availability": {
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uirectcorner",
+      "area": "UIKit/UIBezierPath",
+      "compileProbe": "UIKit/UIBezierPath/compile_conformances_UIRectCorner"
+    },
+    {
+      "name": "UIRectCorner:Sendable",
+      "kind": "conformance",
+      "declaration": "extension UIRectCorner : Sendable",
+      "availability": {
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uirectcorner",
+      "area": "UIKit/UIBezierPath",
+      "compileProbe": "UIKit/UIBezierPath/compile_conformances_UIRectCorner"
+    },
+    {
+      "name": "UIRectCorner:SetAlgebra",
+      "kind": "conformance",
+      "declaration": "extension UIRectCorner : SetAlgebra",
+      "availability": {
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uirectcorner",
+      "area": "UIKit/UIBezierPath",
+      "compileProbe": "UIKit/UIBezierPath/compile_conformances_UIRectCorner"
+    },
+    {
+      "name": "UIRectCorner.init(rawValue:)",
+      "kind": "init",
+      "declaration": "init(rawValue: UInt)",
+      "availability": {
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uirectcorner/init(rawvalue:)",
+      "area": "UIKit/UIBezierPath",
+      "compileProbe": "UIKit/UIBezierPath/compile_UIRectCorner_init_rawValue"
+    },
+    {
+      "name": "UIRectCorner.topLeft",
+      "kind": "property",
+      "declaration": "static var topLeft: UIRectCorner { get }",
+      "availability": {
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uirectcorner/topleft",
+      "area": "UIKit/UIBezierPath",
+      "compileProbe": "UIKit/UIBezierPath/compile_UIRectCorner_topLeft"
+    },
+    {
+      "name": "UIRectCorner.topRight",
+      "kind": "property",
+      "declaration": "static var topRight: UIRectCorner { get }",
+      "availability": {
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uirectcorner/topright",
+      "area": "UIKit/UIBezierPath",
+      "compileProbe": "UIKit/UIBezierPath/compile_UIRectCorner_topRight"
+    },
+    {
+      "name": "UIRectCorner.bottomLeft",
+      "kind": "property",
+      "declaration": "static var bottomLeft: UIRectCorner { get }",
+      "availability": {
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uirectcorner/bottomleft",
+      "area": "UIKit/UIBezierPath",
+      "compileProbe": "UIKit/UIBezierPath/compile_UIRectCorner_bottomLeft"
+    },
+    {
+      "name": "UIRectCorner.bottomRight",
+      "kind": "property",
+      "declaration": "static var bottomRight: UIRectCorner { get }",
+      "availability": {
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uirectcorner/bottomright",
+      "area": "UIKit/UIBezierPath",
+      "compileProbe": "UIKit/UIBezierPath/compile_UIRectCorner_bottomRight"
+    },
+    {
+      "name": "UIRectCorner.allCorners",
+      "kind": "property",
+      "declaration": "static var allCorners: UIRectCorner { get }",
+      "availability": {
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uirectcorner/allcorners",
+      "area": "UIKit/UIBezierPath",
+      "compileProbe": "UIKit/UIBezierPath/compile_UIRectCorner_allCorners"
     }
   ]
 }
