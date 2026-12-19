@@ -6,13 +6,14 @@ and as colors at points away from edges (PROMPT.md §7.6 step 2, a baseline area
 `Sources/`). "Documented behavior" holds own-words summaries of the cited pages. "Unspecified"
 marks what the pages do not say. Only statements that cite a golden are oracle answers.
 
-State of this memo (2026-12-19): the previous 404 public probes have oracle goldens. The Linux baseline
+State of this memo (2026-12-19): all 424 public probes have oracle goldens. The Linux baseline
 reported 0/398 PASS (398 FAIL). The oversized-radius revisions received oracle goldens at
 `245120c6e7` and the subsequent sample-removal revision at `978679b8da`.
 The target conformance run on 2026-12-19 reported 398/398 public probes passing.
 The six nonfinite-radius probes received oracle goldens at `774e41dd67` (U21).
 The subsequent target conformance run reported 404/404 public probes passing.
-The new empty-bounds and extreme finite-radius probes await oracle observation (U22–U23).
+The twenty empty-bounds and extreme finite-radius probes received oracle goldens at `333a48d3b8` (U22–U23).
+The target conformance run for these additions reported 424/424 public probes passing.
 
 ## Sources
 
@@ -125,8 +126,9 @@ given under "Oracle answers" below. Large radii have additional behavior outside
 described there along with the limits of the candidate path model. The renderer uses
 quarter-circle cubic arcs with the unclamped radius and the nonzero winding fill rule
 for the positive finite radii and nonempty bounds sampled in U11–U13 and U18. The sampled
-nonfinite behavior is in U21. Empty bounds and substantially larger finite radii are pending
-oracle observations in U22–U23.
+nonfinite behavior is in U21. The same contour can enclose area when a bounds axis is
+zero (U22). The renderer uses the finite single-precision range as its model for
+the drawable radius range (U23).
 
 - A point p of a view's bounds lies in its superview at `center + T(p - a)`, with `T` the transform
   and `a = bounds.origin + anchorPoint * bounds.size`. Apply this once per level up to the root.
@@ -166,6 +168,8 @@ follow the answers.
 | U19 | The source-over model reproduces the 4, 5, 6 and 8 overlap samples within 2/255 per component. `translucent_stack_4`, `_5`, `_6`, `_8` give RGB `(0.623529, 0.309804, 0.184314)`, `(0.309804, 0.152941, 0.592157)`, `(0.152941, 0.576471, 0.294118)`, `(0.286275, 0.141176, 0.572549)` with alpha 1. |
 | U20 | The transformed frame matches the axis-aligned bounding rectangle in the observed examples, including `transform_rotation_4` (`[41, 24, 32, 44]`), `transform_composition_0` (`[36, 43, 66, 24]`) and the singular transforms in U10. D11 still leaves the general transformed-frame contract undefined. |
 | U21 | All six `radius_nonfinite_*` goldens preserve the assigned NaN or signed infinity in the getter and tree. The three background-only probes record white at all five points. The `nan_clip` and `positive_infinity_clip` probes record blue at all four points within the overflowing child, including the point outside the parent. `negative_infinity_clip` records blue at the three interior points and white outside. Both clip flags remain true in each case. Positive infinity is an exception to the positive-radius rule in D13–D14. The rendering model omits the background for a nonfinite radius, uses a rectangular clip for negative infinity, and adds no clip for NaN or positive infinity. |
+| U22 | All twelve `radius_empty_*` goldens preserve the tested radius. With radius zero, all seven sample points are white for each of the three collapsed bounds shapes, both with and without a clipping child. With radius 32, the first four sampled points are red in the background probes and blue in the clipped-child probes, and the last three are white. This supports retaining the unclamped contour even when a bounds axis is zero. |
+| U23 | The eight `radius_extreme_*` goldens preserve the assigned finite radius. At 1000 and 1e6 all eight background samples are red, and the clip samples are blue at the first seven points and red at the last point. At 1e39 and `CGFloat.greatestFiniteMagnitude`, all background samples are white, and clipping gives blue at the first seven points and white at the last point, consistent with the positive-infinity behavior in U21. The model classifies the radius using a single-precision conversion while retaining the original radius for finite contour geometry. The observed values do not locate the transition precisely. |
 
 | Id | Question | What tells the answers apart |
 |---|---|---|
@@ -190,8 +194,8 @@ follow the answers.
 | U19 | Does a stack of many translucent layers stay within the tolerance of the exact product? | 4 to 8 full overlaps, compared with the working model. |
 | U20 | Which frame does the snapshot hold for a transformed view (D11 leaves it undefined)? | Compare with the bounding rectangle rule of the [CALayer memo](../QuartzCore/CALayer.md#frame-reading). |
 | U21 | How do NaN and both signed infinities in `cornerRadius` affect background rendering and child clipping (D13–D14)? | For each input, `radius_nonfinite_*_background` and `radius_nonfinite_*_clip` independently record the stored radius, tree and sampled coverage, or expose process termination. The center, near-corner and side-interior points distinguish rectangular, rounded and absent coverage. The exterior point is inside the overflowing child, and the distant point is a root-color control. |
-| U22 (pending) | Does a positive radius on empty bounds paint any background or admit any child content? | Paired `radius_empty_*_background` and `radius_empty_*_clip` probes use bounds of 60×0, 0×60 and 0×0 with radii 0 and 32. Exterior points on both sides of each collapsed axis distinguish an empty fill or clip from lobes of the unclamped path. The covering child extends 24 points beyond each side. |
-| U23 (pending) | Does the finite-radius behavior in U11 and U13 continue up to the greatest finite radius, or does it change before the positive-infinity behavior in U21? | Separate `radius_extreme_*_background` and `radius_extreme_*_clip` probes assign 1000, 1e6, 1e39 and `CGFloat.greatestFiniteMagnitude`, recording the stored value and samples well inside and outside 40×40 bounds. The radius above the finite single-precision range helps distinguish a change due to numeric range. |
+| U22 | Does a positive radius on empty bounds paint any background or admit any child content? | Paired `radius_empty_*_background` and `radius_empty_*_clip` probes use bounds of 60×0, 0×60 and 0×0 with radii 0 and 32. Exterior points on both sides of each collapsed axis distinguish an empty fill or clip from lobes of the unclamped path. The covering child extends 24 points beyond each side. |
+| U23 | Does the finite-radius behavior in U11 and U13 continue up to the greatest finite radius, or does it change before the positive-infinity behavior in U21? | Separate `radius_extreme_*_background` and `radius_extreme_*_clip` probes assign 1000, 1e6, 1e39 and `CGFloat.greatestFiniteMagnitude`, recording the stored value and samples well inside and outside 40×40 bounds. The radius above the finite single-precision range helps distinguish a change due to numeric range. |
 
 **Large radii.** Points are in the view's own coordinates. The original candidate answers were
 limiting the radius to half the shorter side, cutting each corner independently by its own circle,
@@ -278,7 +282,7 @@ colors. The true exterior contour and the distance to it from those positions re
   the candidate path from the additional exterior coverage observed above. No additional oracle
   request for SolidColorViews is needed for this memo clarification.
 
-### Empty bounds and extreme finite radii (pending U22–U23)
+### Empty bounds and extreme finite radii (U22–U23)
 
 Both sets use a nonempty opaque root and record the radius getter, view tree and rendered RGBA.
 The separate clipping cases record both clip flags and include a blue child extending beyond every
@@ -293,9 +297,8 @@ the center, two other interior points, points more than 15 points outside the bo
 outside the covering child. Only the radius changes. No rendering surface or child size grows
 with the radius. These samples distinguish continuation of the unclamped winding fill from an
 empty background, rectangular clipping, and a clip that admits the entire overflowing child.
-The oracle must establish the actual coverage and whether each operation returns. As for the
-earlier oversized-radius grids, any partial-coverage positions need to be excluded from this
-interior-only suite once observed.
+All twenty probes returned and recorded binary coverage at every sampled point, as
+summarized in U22–U23.
 
 ## How every probe records
 
@@ -325,7 +328,7 @@ interior-only suite once observed.
 for U6, a rotated clipping view with a nonzero bounds origin for U16, and 66 paired
 large-radius grid probes for U11 and U13, six nonfinite-radius probes for U21, twelve
 empty-bounds probes for U22 and eight extreme finite-radius probes for U23.
-The previous 404 have oracle goldens. The latest oversized-radius grids have binary
+All 424 have oracle goldens. The latest oversized-radius grids have binary
 coverage at all retained points. Sample points are fixed pixel centers chosen to distinguish
 the interiors of regions separated by the rectangular, rounded, and transformed outlines,
 including possible untransformed placements. The clearance limits of oversized exterior contours
@@ -461,6 +464,11 @@ all-around clip, set clipping before adding the child and compare with the later
 
 ## Not probed
 
+- The exact transition between the finite contour and omitted background for enormous radii.
+  U23 distinguishes radii of 1e6 and 1e39. Additional paired background and clipped-child
+  samples at intermediate magnitudes (1e12, 1e20, 1e30), at
+  `CGFloat(Float.greatestFiniteMagnitude)`, and nearby values below and above its
+  single-precision overflow boundary would test the model, as would large negative finite radii.
 - A transform with NaN or infinity. A probe assigning each to a child of an opaque
   root would settle it; the calls may end the process.
 - Nonfinite layer opacity is covered by [LayerRender](../QuartzCore/LayerRender.md) U3. UIView alpha

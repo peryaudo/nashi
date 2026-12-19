@@ -31,7 +31,9 @@ rounded clips. For finite positive corner radii the background and clip use the
 unclamped nonzero-winding rounded contour described in SolidColorViews U11
 and U13. A finite negative radius uses a rectangle (U12–U13). Nonfinite
 radii omit the background, with rectangular clipping for negative infinity and
-no additional clip for NaN or positive infinity (SolidColorViews U21). The exterior
+no additional clip for NaN or positive infinity (SolidColorViews U21). The same
+contour applies to empty bounds (U22), and positive radii outside the modeled
+finite single-precision range render as positive infinity (U23). The exterior
 antialiasing of oversized radii remains unresolved in that memo. Borders,
 non-affine transforms, nonzero descendant `zPosition`, and image contents
 require their own rendering work.

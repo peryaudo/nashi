@@ -424,13 +424,14 @@ open class CALayer: NSObject, NSSecureCoding {
             ctx.setAlpha(CGFloat(opacity))
             ctx.beginTransparencyLayer(auxiliaryInfo: nil)
         }
-        // U21: nonfinite radii omit the background. Negative infinity still clips to the rectangle.
-        if cornerRadius.isFinite, let backgroundColor {
+        // U21 and U23 distinguish the stored radius from its renderable range.
+        let finiteRenderingRadius = Float(cornerRadius).isFinite
+        if finiteRenderingRadius, let backgroundColor {
             ctx.setFillColor(backgroundColor)
             if cornerRadius > 0 { ctx.fillLayerBounds(bounds, radius: cornerRadius) }
             else { ctx.fill(bounds) }
         }
-        if masksToBounds && cornerRadius.isFinite && cornerRadius > 0 {
+        if masksToBounds && finiteRenderingRadius && cornerRadius > 0 {
             ctx.clipLayerBounds(bounds, radius: cornerRadius)
         }
         for child in children {
