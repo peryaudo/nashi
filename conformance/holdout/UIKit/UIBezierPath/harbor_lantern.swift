@@ -1,0 +1,35 @@
+// SPDX-License-Identifier: Apache-2.0
+import UIKit
+import CoreGraphics
+import Foundation
+import ProbeKit
+
+@MainActor
+func probe_UIKit_UIBezierPath_harbor_lantern(_ r: Recorder) {
+    func elements(_ path: CGPath) -> [[Double]] {
+        var result: [[Double]] = []
+        path.applyWithBlock { pointer in
+            let element = pointer.pointee
+            let count: Int
+            switch element.type {
+            case .moveToPoint, .addLineToPoint: count = 1
+            case .addQuadCurveToPoint: count = 2
+            case .addCurveToPoint: count = 3
+            case .closeSubpath: count = 0
+            @unknown default: fatalError("Unknown path element")
+            }
+            var row = [Double(element.type.rawValue)]
+            for i in 0..<count {
+                row.append(Double(element.points[i].x))
+                row.append(Double(element.points[i].y))
+            }
+            result.append(row)
+        }
+        return result
+    }
+    func state(_ p: UIBezierPath) -> [String: Any] {
+        ["elements": elements(p.cgPath), "empty": p.isEmpty, "point": p.currentPoint, "bounds": p.bounds]
+    }
+    let p = UIBezierPath(arcCenter: CGPoint(x: 65, y: 80), radius: 27, startAngle: -.pi / 3, endAngle: 3 * .pi, clockwise: false)
+    r.record("state", state(p))
+}

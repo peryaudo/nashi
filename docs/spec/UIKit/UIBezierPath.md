@@ -328,3 +328,11 @@ Each is "Unspecified: confirm with a probe"; the inputs named would settle it.
 - `description` and `debugDescription`.
 - The behavior of a subclass that overrides a member.
 - Use from more than one thread.
+
+## Holdout coverage
+
+The holdout samples shape construction, arc sweeps and connections, path building,
+clearing, append, reversal, transforms, copying, bounds and Core Graphics path assignment,
+containment, attribute storage, dash retrieval, and renderer fill, stroke and clipping.
+Each behavior has a public counterpart. The protected sources are under
+`conformance/holdout/`.

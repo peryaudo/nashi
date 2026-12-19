@@ -1,0 +1,30 @@
+// SPDX-License-Identifier: Apache-2.0
+import UIKit
+import CoreGraphics
+import Foundation
+import ProbeKit
+
+@MainActor
+func probe_UIKit_UIBezierPath_append_attributes(_ r: Recorder) {
+    func attributes(_ p: UIBezierPath) -> [String: Any] {
+        var count = 0
+        var phase: CGFloat = 0
+        p.getLineDash(nil, count: &count, phase: &phase)
+        var pattern = [CGFloat](repeating: 0, count: count)
+        if count > 0 { p.getLineDash(&pattern, count: &count, phase: &phase) }
+        return ["width": p.lineWidth, "cap": p.lineCapStyle.rawValue, "join": p.lineJoinStyle.rawValue,
+                "miter": p.miterLimit, "flatness": p.flatness, "exactFlatness": p.flatness == 0.6,
+                "evenOdd": p.usesEvenOddFillRule, "dash": pattern, "phase": phase]
+    }
+    let p = UIBezierPath()
+    p.lineWidth = 7
+    p.lineCapStyle = .round
+    p.lineJoinStyle = .bevel
+    p.miterLimit = 4
+    p.flatness = 0.25
+    p.usesEvenOddFillRule = true
+    p.setLineDash([5, 2, 3], count: 3, phase: 2)
+    let other = UIBezierPath(rect: CGRect(x: 10, y: 20, width: 30, height: 40))
+    p.append(other)
+    r.record("attributes", attributes(p))
+}
