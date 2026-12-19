@@ -62,7 +62,7 @@ and "Not probed" of those memos; the items below that come near such a call say 
   operators and `receive(subscriber:)` of each publisher).
 - Availability: everything from iOS 13 (iPadOS 13, Mac Catalyst 13, macOS 10.15, tvOS 13,
   watchOS 6, visionOS 1). Nothing is deprecated and nothing is marked beta.
-- Out: `collect(_:options:)` by time and `Publishers.TimeGroupingStrategy`; `Timer` publishers;
+- Out of the original baseline: `collect(_:options:)` by time and `Publishers.TimeGroupingStrategy` (see the additional observations below); `Timer` publishers;
   `buffer(size:prefetch:whenFull:)`; the schedulers of Foundation and Dispatch (`RunLoop`,
   `DispatchQueue`, `OperationQueue`). Every example of the five operator pages uses one of those
   schedulers, a `Timer`, or the current date; nothing here depends on them, and the outputs the
@@ -1247,3 +1247,30 @@ What a probe cannot ask, recorded so that the choice is on record as unobserved 
     which is expected to end the process and is not asked for.
   - A second subscription handed to any of the five subscribers is cancelled, as in the other
     operators of Nashi. Settled only by a call the earlier memos record as ending the process.
+
+## Additional virtual-time collection observations
+
+The fuzzer timing item adds public probes for the documented
+[`Publisher.collect(_:options:)`](https://developer.apple.com/documentation/combine/publisher/collect(_:options:))
+overload (also cited in the Reducing memo). Each uses the `.byTime(clock, 3)`
+strategy, a manually advanced scheduler, one subscriber and finite positive
+downstream requests. These are pending oracle questions:
+
+- `collect_by_time_deadline_demand`: send elements at ticks 0 and 2 and at tick 3
+  immediately before running due actions. Send another element immediately after
+  those actions at tick 3. Request one array initially, advance through tick 6,
+  request another and advance through tick 9. The recorded arrays and ordered
+  scheduler, request and delivery events distinguish deadline membership, demand
+  exhaustion and delivery after demand resumes.
+- `collect_by_time_completion_order`: request two arrays, send an element before
+  the first deadline and another at tick 4, then finish at tick 5. The arrays and
+  ordered events distinguish immediate partial-batch delivery, later scheduled
+  delivery, and completion relative to those deliveries.
+- `collect_by_time_cancel_pending`: request one array, send elements before
+  tick 3, cancel at tick 2 and advance through ticks 3 and 6. The arrays and
+  ordered events distinguish cancellation of pending delivery, repeating
+  scheduler work, and upstream subscription cancellation.
+
+The probes record upstream requests and cancellation through `handleEvents`,
+scheduler calls and their arguments, and downstream arrays and completion in
+one ordered event log. No holdout coverage is added by these observations.
