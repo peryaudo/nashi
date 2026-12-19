@@ -1,0 +1,33 @@
+{
+  "probe": "UIKit/DrawRect/scale_nan",
+  "records": [
+    {
+      "key": "scale",
+      "kind": "value",
+      "value": "NaN"
+    },
+    {
+      "key": "layer",
+      "kind": "value",
+      "value": "NaN"
+    },
+    {
+      "key": "marked",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "calls",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "contexts",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e5e625e98b57b86a6b49b3310f28256afb83b3b89524f64892e58bfa4ed1632f"
+}

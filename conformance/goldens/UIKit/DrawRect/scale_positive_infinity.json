@@ -1,0 +1,33 @@
+{
+  "probe": "UIKit/DrawRect/scale_positive_infinity",
+  "records": [
+    {
+      "key": "scale",
+      "kind": "value",
+      "value": "+Infinity"
+    },
+    {
+      "key": "layer",
+      "kind": "value",
+      "value": "+Infinity"
+    },
+    {
+      "key": "marked",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "calls",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "contexts",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c4aec17a9aa4f2c02954cb5ed5e9beabafa8275f31e6c15030df92931056e17d"
+}

@@ -1,0 +1,33 @@
+{
+  "probe": "UIKit/DrawRect/scale_negative_infinity",
+  "records": [
+    {
+      "key": "scale",
+      "kind": "value",
+      "value": "-Infinity"
+    },
+    {
+      "key": "layer",
+      "kind": "value",
+      "value": "-Infinity"
+    },
+    {
+      "key": "marked",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "calls",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "contexts",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "15ccf69e9ba1d2c0899e1c0bb1cee88b3941bffb37e9e7497ef1df974dea1a30"
+}
