@@ -116,7 +116,15 @@ lies at the stage (said on standard error), every probe reaches all of the packa
 The build stops at the first sources it cannot compile, so one failed build names some of the
 probes that do not compile and not all of them, and how many it names depends on how its jobs
 were scheduled; the type-check that follows it names the rest whose errors a type-check finds
-("The type-check after a failed build"). The runner therefore builds again for as long as a failed build leaves out a
+("The type-check after a failed build").
+
+**A module the build lacks.** A frontend ends at the first import it cannot resolve, so one build
+names one probe of a job, and a type-check one of each frontend, however many probes import the
+module. When a build says of a probe `no such module 'X'`, every other staged probe with a line
+`import X` (or `@preconcurrency import X`) and no `#if` is `build_error` with it, with that
+error at its own line: the sources of one build are compiled with the same modules.
+
+The runner therefore builds again for as long as a failed build leaves out a
 probe that was staged, and writes `excluded.json` after every failed build, so a run that is
 stopped keeps what it found. After every failed build it prints one line on standard error with
 the number of builds asked for and the number of probes left out so far, and no name.

@@ -115,6 +115,11 @@ PACKAGE_FILE = "Package.swift"
 PACKAGE_TIMEOUT = 300
 COLOR = re.compile(r"\x1b\[[0-9;]*m")
 DIAGNOSTIC = re.compile(r"(?P<file>[^:\s][^:]*):(?P<line>\d{1,9}):(?P<column>\d{1,9}): (?P<severity>error|warning): (?P<message>.*)\Z")
+# What a frontend says of an import it cannot resolve, after which it reads no other source; and the
+# spelling of an import that every compiler reads alike (README.md, "A module the build lacks").
+NO_MODULE = re.compile(r"no such module '(?P<module>\w+)'\Z")
+PLAIN_IMPORT = re.compile(rb"^(?P<before>(?:@preconcurrency )?import )(?P<module>\w+)[ \t]*$", re.M)
+CONDITION = re.compile(rb"^[ \t]*#if\b", re.M)
 # A failed build names the probes of the compiler's jobs that failed before the build system
 # stopped the others, a few of all that do not compile (README.md, "What a run does"). The line
 # its log puts before the command line of such a job; of that command line, what is the job's
@@ -1587,6 +1592,30 @@ class Runner:
                 blamed.setdefault(owner.id, []).append("%s:%d:%d: error: %s" % (place, item["line"], item["column"], item["message"]))
         return {identifier: "\n".join(lines) for identifier, lines in blamed.items()}, stray
 
+    def blame_importers(self, staged, blamed):
+        """Adds to `blamed` the probes that import, in so many words, a module of which the build
+        said in another probe that there is none. A frontend ends at the first such import, so a
+        build names one probe of a job, however many import the module; the sources of one build
+        are compiled with the same modules, so the others' imports fail as that one's did."""
+        missing = set()
+        for probe in staged:
+            for line in blamed.get(probe.id, "").splitlines():
+                said = NO_MODULE.search(line)
+                if said and probe.id.split("/")[0] != SELF_MODULE:
+                    missing.add(said["module"].encode())
+        added = 0
+        for probe in staged if missing else ():
+            if probe.id in blamed or probe.id.split("/")[0] == SELF_MODULE or CONDITION.search(probe.source):
+                continue
+            lines = ["%s:%d:%d: error: no such module '%s'" % ("/".join(probe.tree_parts()), probe.source.count(b"\n", 0, at.start()) + 1,
+                                                               len(at["before"]) + 1, at["module"].decode())
+                     for at in PLAIN_IMPORT.finditer(probe.source) if at["module"] in missing]
+            if lines:
+                blamed[probe.id] = lines[0]
+                added += 1
+        if added:
+            sys.stderr.write("conform: %d more probes import a module that build %d does not have\n" % (added, self.builds))
+
     def attempt(self, staged, check=False):
         """Stages `staged`, asks for a build, and returns the stage's token, the answer of a
         failed build (None for one that succeeded), the diagnostics by probe, the rest, and
@@ -1596,12 +1625,14 @@ class Runner:
         token, table, rows = self.write_stage(sorted(staged, key=lambda probe: probe.id))
         answer = self.request_build()
         blamed, stray = self.blame(answer, staged, table, rows) if answer is not None else ({}, [])
+        self.blame_importers(staged, blamed)
         checked = None
         if check and blamed:
             began = time.monotonic()
             checked = self.type_check(answer, staged, table, rows)
             more = {identifier: detail for identifier, detail in (checked or {}).items() if identifier not in blamed}
             blamed.update(more)
+            self.blame_importers(staged, blamed)
             with self.budget.lock:
                 self.timing["builds"] += time.monotonic() - began
             if more:

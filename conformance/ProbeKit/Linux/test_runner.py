@@ -6,7 +6,9 @@ is checked by the runner itself in every run (README.md, "Self-check").
 
 Run by `tools/conform --selftest`, and so by `make check`.
 """
+import contextlib
 import fcntl
+import io
 import json
 import os
 import resource
@@ -88,6 +90,10 @@ for path in sorted(files):
     relative = os.path.relpath(path, root)
     function = re.search(r"func (probe_\w+)", text).group(1)
     row = [index for index, line in enumerate(rows) if "run: %s)" % function in line]
+    absent = re.search(r"^(?:@preconcurrency )?import (Absent\w*)$", text, re.M)
+    if absent and "#if" not in text:
+        line = text.count("\n", 0, absent.start()) + 1
+        diagnostics.append({"file": relative, "line": line, "column": absent.start(1) - absent.start() + 1, "severity": "error", "message": "no such module '%s'" % absent.group(1)})
     if "WARNS" in text:
         diagnostics.append({"file": relative, "line": 1, "column": 1, "severity": "warning", "message": "unused"})
     if "UNPLACED" in text:
@@ -794,6 +800,37 @@ class Build(RunnerCase):
     def excluded(self):
         with open(self.tree.path(".build", "conform", "conformance", "holdout", "excluded.json")) as f:
             return sorted(json.load(f)["probes"])
+
+    def test_probes_that_import_a_module_the_build_lacks_are_found_by_one_build(self):
+        def fill(tree):
+            for number in range(40):
+                tree.probe("Mod/Area/lacks%02d" % number, extra="import Absent", held=number % 4 == 3)
+            tree.probe("Mod/Area/asks", extra="#if canImport(Absent)\nimport Absent\n#endif")
+            tree.probe("Mod/Area/mentions", extra="// import Absent")
+            tree.probe("Mod/Area/other", extra="import AbsentToo")
+            tree.probe("Mod/Area/wrong", extra="DOES_NOT_COMPILE")
+            tree.probe("Mod/Area/good")
+            names = ["Mod/Area/%s" % name for name in ["asks", "mentions", "other", "wrong", "good"] + ["lacks%02d" % number for number in range(40)]]
+            return names
+
+        whole = Tree(self)
+        names = fill(whole)
+        whole.run(kinds=("public", "holdout"))
+        fill(self.tree)
+        # One error a build: one build for each module that is missing, one for the other error, and one that succeeds.
+        self.tree.mode("gateway", "first-error")
+        printed = io.StringIO()
+        with contextlib.redirect_stderr(printed):
+            self.tree.run(kinds=("public", "holdout"))
+        self.assertEqual(len(self.tree.gateway_calls()), 4)
+        held = {"Mod/Area/lacks%02d" % number for number in range(3, 40, 4)}
+        for name in names:
+            self.assertEqual(self.tree.document(name, held=name in held), whole.document(name, held=name in held))
+        statuses = {name: self.tree.document(name, held=name in held).get("status") for name in names}
+        self.assertEqual({name for name, status in statuses.items() if status == "build_error"},
+                         set(names) - {"Mod/Area/asks", "Mod/Area/mentions", "Mod/Area/good"})
+        self.assertIn("conform: 39 more probes import a module that build 1 does not have\n", printed.getvalue())
+        self.assertNotIn("lacks", printed.getvalue())
 
     def test_a_build_that_names_one_probe_at_a_time_is_repeated_until_every_one_is_left_out(self):
         """The compiler stops at the first source it cannot compile. On main 29 probes that do not
