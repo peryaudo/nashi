@@ -1,0 +1,13 @@
+{
+  "probe": "QuartzCore/LayerContents/compile_CALayerContentsGravity_resizeAspectFill",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "dbf21c61df229f3eebf566da52d3148e74a96b6a93b05314fc57f9f3131e4e0f"
+}

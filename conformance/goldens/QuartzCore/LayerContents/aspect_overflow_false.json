@@ -1,0 +1,18 @@
+{
+  "probe": "QuartzCore/LayerContents/aspect_overflow_false",
+  "records": [
+    {
+      "key": "rgba",
+      "kind": "sample",
+      "value": [
+        [1.0, 0.0, 0.0, 1.0],
+        [0.0, 1.0, 0.0, 1.0],
+        [0.4, 0.4, 0.4, 1.0],
+        [1.0, 0.4, 0.0, 1.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7b994f187c35abb85c8f20bd395e547b754432a7347cc694d16fb3aab33f47f7"
+}

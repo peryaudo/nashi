@@ -1,0 +1,13 @@
+{
+  "probe": "QuartzCore/LayerContents/contentsScale_storage_negative",
+  "records": [
+    {
+      "key": "stored",
+      "kind": "value",
+      "value": -1.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b3f55e54a1fec220dfa030c540543e53c1c89bb79ec70f45ff91506af1a0a111"
+}

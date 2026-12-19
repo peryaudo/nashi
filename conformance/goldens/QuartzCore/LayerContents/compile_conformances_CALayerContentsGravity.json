@@ -1,0 +1,13 @@
+{
+  "probe": "QuartzCore/LayerContents/compile_conformances_CALayerContentsGravity",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "261821910c91ef1d5192d40a61bba7547a289e90600ea499edb10a93519c79ae"
+}

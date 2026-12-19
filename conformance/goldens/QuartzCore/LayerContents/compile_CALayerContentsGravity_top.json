@@ -1,0 +1,13 @@
+{
+  "probe": "QuartzCore/LayerContents/compile_CALayerContentsGravity_top",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d693ed84ebe29b347084fc01f80d0d63a3f6b8a28dd66bdcd6f7dcb0fe4c1e24"
+}

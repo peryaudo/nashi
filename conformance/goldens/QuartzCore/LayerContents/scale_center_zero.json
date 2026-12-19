@@ -1,0 +1,19 @@
+{
+  "probe": "QuartzCore/LayerContents/scale_center_zero",
+  "records": [
+    {
+      "key": "rgba",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "10885ed8373afee6689c8c3c05e41071ce1eb784c39cc7bfd70c0baa7fdd83e1"
+}

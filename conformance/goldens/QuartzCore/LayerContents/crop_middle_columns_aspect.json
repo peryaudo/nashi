@@ -1,0 +1,20 @@
+{
+  "probe": "QuartzCore/LayerContents/crop_middle_columns_aspect",
+  "records": [
+    {
+      "key": "rgba",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 1.0, 0.0, 1.0],
+        [0.0, 1.0, 0.0, 1.0],
+        [0.0, 0.0, 1.0, 1.0],
+        [0.4, 0.4, 0.4, 1.0],
+        [0.0, 0.0, 0.0, 0.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "90fc7a92a579f338317aeb1fe5e13d43d1fdc55e5b2cca948fcd0fa00a2ea9a2"
+}

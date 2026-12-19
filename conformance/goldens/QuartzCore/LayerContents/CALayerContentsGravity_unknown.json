@@ -1,0 +1,13 @@
+{
+  "probe": "QuartzCore/LayerContents/CALayerContentsGravity_unknown",
+  "records": [
+    {
+      "key": "stored",
+      "kind": "value",
+      "value": ["", "custom-value"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4715964401adb86ddc4c5335c14e8ee9098c48d430caadb61da7db6b8930ee27"
+}

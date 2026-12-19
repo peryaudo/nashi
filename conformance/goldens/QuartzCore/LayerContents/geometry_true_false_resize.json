@@ -1,0 +1,25 @@
+{
+  "probe": "QuartzCore/LayerContents/geometry_true_false_resize",
+  "records": [
+    {
+      "key": "flipped",
+      "kind": "value",
+      "value": [false, false]
+    },
+    {
+      "key": "rgba",
+      "kind": "sample",
+      "value": [
+        [0.0, 1.0, 1.0, 1.0],
+        [0.0, 1.0, 1.0, 1.0],
+        [1.0, 0.0, 0.0, 1.0],
+        [1.0, 0.0, 0.0, 1.0],
+        [1.0, 0.0, 1.0, 1.0],
+        [0.0, 0.0, 1.0, 1.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a4e459bddea13690caefb4fc47f3772f27bd5e89d4bbf706e64b8ce0340bc9d7"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "QuartzCore/LayerContents/rounded_background",
+  "records": [
+    {
+      "key": "rgba",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.0, 0.0, 0.0],
+        [1.0, 0.14902, 0.0, 1.0],
+        [1.0, 0.14902, 0.0, 1.0],
+        [1.0, 0.14902, 0.0, 1.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cfe66d75cabc8167e9951dd66e6687d22c59d2f1502383cadf73f5ac9594f501"
+}

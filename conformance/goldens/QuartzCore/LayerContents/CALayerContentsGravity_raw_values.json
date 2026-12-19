@@ -1,0 +1,13 @@
+{
+  "probe": "QuartzCore/LayerContents/CALayerContentsGravity_raw_values",
+  "records": [
+    {
+      "key": "strings",
+      "kind": "value",
+      "value": ["resize", "resizeAspect", "resizeAspectFill", "center", "left", "right", "top", "bottom", "topLeft", "topRight", "bottomLeft", "bottomRight"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4f3bc0b89415f6065e4555d5ff3acfed7475b2542f0f67259576aa5003b629b1"
+}

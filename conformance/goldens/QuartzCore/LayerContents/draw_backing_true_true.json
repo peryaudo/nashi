@@ -1,0 +1,36 @@
+{
+  "probe": "QuartzCore/LayerContents/draw_backing_true_true",
+  "records": [
+    {
+      "key": "nilBeforeRender",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "callsBeforeRender",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "rgba",
+      "kind": "sample",
+      "value": [
+        [1.0, 0.14902, 0.0, 1.0],
+        [0.0, 0.0, 0.0, 1.0]
+      ]
+    },
+    {
+      "key": "callsAfterRender",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "nilAfterRender",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "71fb73f19aee4adbee37117681b1fced52289b1636fea0bdb5d2f21acd58e679"
+}

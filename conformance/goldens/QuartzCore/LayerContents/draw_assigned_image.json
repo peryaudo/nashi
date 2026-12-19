@@ -1,0 +1,21 @@
+{
+  "probe": "QuartzCore/LayerContents/draw_assigned_image",
+  "records": [
+    {
+      "key": "rgba",
+      "kind": "sample",
+      "value": [
+        [1.0, 0.0, 0.0, 1.0],
+        [1.0, 0.0, 1.0, 1.0]
+      ]
+    },
+    {
+      "key": "calls",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1583fed74222222c3fa242b9483c5c42f0c30b5afbd72de4da4e62a5e8fceac8"
+}

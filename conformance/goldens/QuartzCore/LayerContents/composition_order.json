@@ -1,0 +1,19 @@
+{
+  "probe": "QuartzCore/LayerContents/composition_order",
+  "records": [
+    {
+      "key": "rgba",
+      "kind": "sample",
+      "value": [
+        [1.0, 1.0, 1.0, 1.0],
+        [0.0, 0.976471, 0.0, 1.0],
+        [0.607843, 0.078431, 0.4, 1.0],
+        [0.0, 1.0, 1.0, 1.0],
+        [1.0, 1.0, 1.0, 1.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5d89c7c298a3521edeea65d3748c6de339f8b49938904bf9b0e59e06b3380cd0"
+}

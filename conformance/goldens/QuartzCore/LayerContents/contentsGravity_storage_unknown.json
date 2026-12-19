@@ -1,0 +1,13 @@
+{
+  "probe": "QuartzCore/LayerContents/contentsGravity_storage_unknown",
+  "records": [
+    {
+      "key": "stored",
+      "kind": "value",
+      "value": "center"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "83456d2a261497e96cdec49205779b3e84ff6b4a19be286aaa231e526cc55556"
+}

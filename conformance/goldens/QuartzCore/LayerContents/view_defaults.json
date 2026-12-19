@@ -1,0 +1,58 @@
+{
+  "probe": "QuartzCore/LayerContents/view_defaults",
+  "records": [
+    {
+      "key": "nil",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "gravity",
+      "kind": "value",
+      "value": "resize"
+    },
+    {
+      "key": "rect",
+      "kind": "value",
+      "value": [0.0, 0.0, 1.0, 1.0]
+    },
+    {
+      "key": "center",
+      "kind": "value",
+      "value": [0.0, 0.0, 1.0, 1.0]
+    },
+    {
+      "key": "scale",
+      "kind": "value",
+      "value": 1.0
+    },
+    {
+      "key": "opaque",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "flips",
+      "kind": "value",
+      "value": [true, false]
+    },
+    {
+      "key": "filters",
+      "kind": "value",
+      "value": ["linear", "linear"]
+    },
+    {
+      "key": "bias",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "viewOpaque",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5e00626af57a7781a8700d385418cc77eb5a64c724fa14e1d989daee5cc8444d"
+}

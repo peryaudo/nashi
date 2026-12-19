@@ -1,0 +1,20 @@
+{
+  "probe": "QuartzCore/LayerContents/alpha_solid_false",
+  "records": [
+    {
+      "key": "rgba",
+      "kind": "sample",
+      "value": [
+        [0.015686, 0.2, 1.0, 1.0],
+        [0.211765, 0.160784, 0.8, 1.0],
+        [0.607843, 0.078431, 0.4, 1.0],
+        [1.0, 0.0, 0.0, 1.0],
+        [0.0, 1.0, 1.0, 1.0],
+        [0.015686, 0.2, 1.0, 1.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1f892c402b7149f09ebe62b55a3ae8843e934767cd5b20f79201c0520586d2ea"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "QuartzCore/LayerContents/maple_acorn_basket",
+  "records": [
+    {
+      "key": "rgba",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 1.0, 0.0, 1.0],
+        [0.4, 0.4, 0.4, 1.0],
+        [0.0, 0.0, 0.0, 0.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8fc75d8ac18b35d494175f1744f1893da4e83ee70e8a9fd69dd4edcd2a34e913"
+}

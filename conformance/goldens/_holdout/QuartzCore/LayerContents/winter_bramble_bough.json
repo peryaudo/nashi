@@ -1,0 +1,13 @@
+{
+  "probe": "QuartzCore/LayerContents/winter_bramble_bough",
+  "records": [
+    {
+      "key": "stored",
+      "kind": "value",
+      "value": 3.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ae075cca2f2d7c460cf3f042cf4493b571d5f8794efca728773c78157254a529"
+}

@@ -1,0 +1,22 @@
+{
+  "probe": "QuartzCore/LayerContents/overflow_center_false",
+  "records": [
+    {
+      "key": "rgba",
+      "kind": "sample",
+      "value": [
+        [1.0, 0.0, 0.0, 1.0],
+        [0.0, 1.0, 0.0, 1.0],
+        [0.0, 1.0, 0.0, 1.0],
+        [0.4, 0.4, 0.4, 1.0],
+        [1.0, 0.4, 0.0, 1.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [1.0, 0.0, 0.0, 1.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2ce8aae426b1d84b0fd9fc5b1221d4ee920f12c2b3ceb0070e90daf7a0746202"
+}

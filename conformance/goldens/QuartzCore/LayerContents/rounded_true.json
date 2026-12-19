@@ -1,0 +1,18 @@
+{
+  "probe": "QuartzCore/LayerContents/rounded_true",
+  "records": [
+    {
+      "key": "rgba",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.0, 0.0, 0.0],
+        [1.0, 0.0, 0.0, 1.0],
+        [0.247059, 0.752941, 0.0, 1.0],
+        [0.415686, 0.286275, 0.6, 1.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fa3c18e51bf3387541ea82d85aed7d53cf3673b641f6b9d820f7dbba78f4294d"
+}

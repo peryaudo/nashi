@@ -1,0 +1,13 @@
+{
+  "probe": "QuartzCore/LayerContents/spring_robin_chirp",
+  "records": [
+    {
+      "key": "stored",
+      "kind": "value",
+      "value": ["", "other-filter"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0c72aef6046f08795e700be5f2b9ff4ea89b96dcf9bf2484b23a3797aaa53170"
+}

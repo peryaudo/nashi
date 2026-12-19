@@ -1,0 +1,28 @@
+{
+  "probe": "QuartzCore/LayerContents/copper_pine_cone",
+  "records": [
+    {
+      "key": "stored0",
+      "kind": "value",
+      "value": [0.25, 0.375, 0.5, 0.75]
+    },
+    {
+      "key": "stored1",
+      "kind": "value",
+      "value": [-0.5, 0.5, 2.0, 1.0]
+    },
+    {
+      "key": "stored2",
+      "kind": "value",
+      "value": [1.0, 0.0, -1.0, 1.0]
+    },
+    {
+      "key": "stored3",
+      "kind": "value",
+      "value": [0.0, 0.0, 0.0, 0.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "781cb1e45903b9628006fc8e341cb62d245f0abf56ac148cf92e74d8dc1e0db2"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "QuartzCore/LayerContents/compile_CALayerContentsFilter_nearest",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e326ab76be8d54192a18276598af48337de85e7f763fd53a64aa4294a58ac455"
+}

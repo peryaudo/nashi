@@ -1,0 +1,24 @@
+{
+  "probe": "QuartzCore/LayerContents/gravity_resizeAspectFill",
+  "records": [
+    {
+      "key": "rgba",
+      "kind": "sample",
+      "value": [
+        [1.0, 0.0, 0.0, 1.0],
+        [0.0, 1.0, 0.0, 1.0],
+        [0.0, 0.0, 1.0, 1.0],
+        [1.0, 1.0, 0.0, 1.0],
+        [0.0, 1.0, 1.0, 1.0],
+        [1.0, 0.0, 1.0, 1.0],
+        [0.4, 0.4, 0.4, 1.0],
+        [1.0, 0.4, 0.0, 1.0],
+        [1.0, 0.0, 0.0, 1.0],
+        [1.0, 0.4, 0.0, 1.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b172fb88df9824da89cddafccf73caeaa8c5e91f3d923f9f904d63103d51ee99"
+}

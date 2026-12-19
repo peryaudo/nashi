@@ -1,0 +1,28 @@
+{
+  "probe": "QuartzCore/LayerContents/contentsCenter_storage",
+  "records": [
+    {
+      "key": "stored0",
+      "kind": "value",
+      "value": [0.25, 0.125, 0.5, 0.75]
+    },
+    {
+      "key": "stored1",
+      "kind": "value",
+      "value": [-1.0, 0.5, 3.0, 1.0]
+    },
+    {
+      "key": "stored2",
+      "kind": "value",
+      "value": [1.0, 0.0, -1.0, 1.0]
+    },
+    {
+      "key": "stored3",
+      "kind": "value",
+      "value": [0.0, 0.0, 0.0, 0.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0a61db7e49364c46a86cb2c0cca6f1cf8c568c12ba69b74ec6dc467c3c7b3ead"
+}

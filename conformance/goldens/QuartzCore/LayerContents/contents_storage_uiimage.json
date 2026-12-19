@@ -1,0 +1,13 @@
+{
+  "probe": "QuartzCore/LayerContents/contents_storage_uiimage",
+  "records": [
+    {
+      "key": "stored",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d90da5ef6288ed420ca1f203d5b4725f08ad5425e7f1a8c0a41f742b85f62a5e"
+}

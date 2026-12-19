@@ -1,0 +1,19 @@
+{
+  "probe": "QuartzCore/LayerContents/gravity_unknown",
+  "records": [
+    {
+      "key": "rgba",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 1.0, 0.0, 1.0],
+        [0.4, 0.4, 0.4, 1.0],
+        [0.0, 0.0, 0.0, 0.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "03eb4da29a2e4fcf6f3da0926647504ac87de22c4357f13f4a63b55c96eafb91"
+}

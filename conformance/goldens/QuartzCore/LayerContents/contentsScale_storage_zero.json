@@ -1,0 +1,13 @@
+{
+  "probe": "QuartzCore/LayerContents/contentsScale_storage_zero",
+  "records": [
+    {
+      "key": "stored",
+      "kind": "value",
+      "value": 0.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a5ed3069af44aa6bdbd38268bdaf30b7b84a1da7578381ab67976ec3e1ef6c3a"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "QuartzCore/LayerContents/CALayerContentsGravity_roundtrip",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": [true, true, true, true, true, true, true, true, true, true, true, true]
+    },
+    {
+      "key": "unique",
+      "kind": "value",
+      "value": 12
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d63ee8455ea7f300cd7c4854fc10356f149db745405c167a8b0f8a4ed1bb1975"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "QuartzCore/LayerContents/isOpaque_storage",
+  "records": [
+    {
+      "key": "true",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "false",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9c594e7b4d5b557772a9837a16f4137a1f9e1088fa6d5ee637af81c1908dbfe3"
+}

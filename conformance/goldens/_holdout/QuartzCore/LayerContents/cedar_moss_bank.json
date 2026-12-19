@@ -1,0 +1,19 @@
+{
+  "probe": "QuartzCore/LayerContents/cedar_moss_bank",
+  "records": [
+    {
+      "key": "rgba",
+      "kind": "sample",
+      "value": [
+        [1.0, 1.0, 0.0, 1.0],
+        [0.0, 0.4, 0.2, 1.0],
+        [0.0, 0.4, 0.2, 1.0],
+        [0.0, 1.0, 1.0, 1.0],
+        [0.0, 0.0, 0.0, 0.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2c90a3ce129e6d7fa8c66a88d52bb2ff4ab4ce9b979d760a30a62b8eac4d0756"
+}

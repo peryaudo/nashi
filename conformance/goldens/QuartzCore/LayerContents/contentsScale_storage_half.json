@@ -1,0 +1,13 @@
+{
+  "probe": "QuartzCore/LayerContents/contentsScale_storage_half",
+  "records": [
+    {
+      "key": "stored",
+      "kind": "value",
+      "value": 0.5
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "36e809fd471361a53682d327978c8069b7ebbccb92b5e1d735f23c8de1f48f68"
+}

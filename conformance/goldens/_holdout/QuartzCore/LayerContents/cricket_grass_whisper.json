@@ -1,0 +1,36 @@
+{
+  "probe": "QuartzCore/LayerContents/cricket_grass_whisper",
+  "records": [
+    {
+      "key": "nilBeforeRender",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "callsBeforeRender",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "rgba",
+      "kind": "sample",
+      "value": [
+        [1.0, 0.14902, 0.0, 1.0],
+        [0.0, 0.0, 0.0, 0.0]
+      ]
+    },
+    {
+      "key": "callsAfterRender",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "nilAfterRender",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bc5d2a48b2d9d4259b251109eba002b73a722af10c695f49cc5f9527191ceeb8"
+}

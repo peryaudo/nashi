@@ -1,0 +1,13 @@
+{
+  "probe": "QuartzCore/LayerContents/autumn_elm_leaf",
+  "records": [
+    {
+      "key": "stored",
+      "kind": "value",
+      "value": ["", "other-gravity"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6cb24437c0e396dd65b2783481dd7f7921a25052fec137b19a07f81a42978adc"
+}

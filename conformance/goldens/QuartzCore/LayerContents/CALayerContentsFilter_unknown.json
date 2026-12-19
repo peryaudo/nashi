@@ -1,0 +1,13 @@
+{
+  "probe": "QuartzCore/LayerContents/CALayerContentsFilter_unknown",
+  "records": [
+    {
+      "key": "stored",
+      "kind": "value",
+      "value": ["", "custom-value"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "754eb71c1a94a6279cd3ef07f82a5f71e71c2a694d2b5f1b0274bc6f2344b7f7"
+}

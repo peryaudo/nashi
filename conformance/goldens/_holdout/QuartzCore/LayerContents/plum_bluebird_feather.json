@@ -1,0 +1,28 @@
+{
+  "probe": "QuartzCore/LayerContents/plum_bluebird_feather",
+  "records": [
+    {
+      "key": "stored0",
+      "kind": "value",
+      "value": [0.25, 0.375, 0.5, 0.75]
+    },
+    {
+      "key": "stored1",
+      "kind": "value",
+      "value": [-0.5, 0.5, 2.0, 1.0]
+    },
+    {
+      "key": "stored2",
+      "kind": "value",
+      "value": [1.0, 0.0, -1.0, 1.0]
+    },
+    {
+      "key": "stored3",
+      "kind": "value",
+      "value": [0.0, 0.0, 0.0, 0.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a0beca5593156612fdd951540e62066707300185dd62f9a79b14c4756e667ab3"
+}

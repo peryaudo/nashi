@@ -1,0 +1,16 @@
+{
+  "probe": "QuartzCore/LayerContents/image_format_straight",
+  "records": [
+    {
+      "key": "rgba",
+      "kind": "sample",
+      "value": [
+        [0.188235, 0.282353, 0.376471, 0.501961],
+        [0.188235, 0.282353, 0.376471, 0.501961]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "92a8b96696d3d22f2bc8a29926d127e088ea2b3d8fdda2f0c5bc1b829726db42"
+}

@@ -1,0 +1,25 @@
+{
+  "probe": "QuartzCore/LayerContents/geometry_true_true_topLeft",
+  "records": [
+    {
+      "key": "flipped",
+      "kind": "value",
+      "value": [false, true]
+    },
+    {
+      "key": "rgba",
+      "kind": "sample",
+      "value": [
+        [0.0, 1.0, 1.0, 1.0],
+        [0.0, 1.0, 0.0, 1.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b1c9020815bf7cf7f346baa7088ffc98fc4d5e833eec70d2e52c1147ecfe7334"
+}

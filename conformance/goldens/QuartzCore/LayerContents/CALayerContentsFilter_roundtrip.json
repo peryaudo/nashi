@@ -1,0 +1,18 @@
+{
+  "probe": "QuartzCore/LayerContents/CALayerContentsFilter_roundtrip",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": [true, true, true]
+    },
+    {
+      "key": "unique",
+      "kind": "value",
+      "value": 3
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "06dac01de82afcc983cc0c2c0bd8de7e88240d9a01e32a401f56d8b95d162f60"
+}

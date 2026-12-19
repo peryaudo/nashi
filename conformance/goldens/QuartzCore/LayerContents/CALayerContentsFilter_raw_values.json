@@ -1,0 +1,13 @@
+{
+  "probe": "QuartzCore/LayerContents/CALayerContentsFilter_raw_values",
+  "records": [
+    {
+      "key": "strings",
+      "kind": "value",
+      "value": ["linear", "nearest", "trilinear"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "309d36b3ea92493d54470faba775dacb48f5150169f748a5d31fb6a8867f4728"
+}
