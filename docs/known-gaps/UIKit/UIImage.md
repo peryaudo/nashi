@@ -44,8 +44,8 @@ owns it.
 ## Linux baseline (2026-12-19)
 
 `make conform FILTER=UIKit/UIImage` exited unsuccessfully with
-`public 0/173 PASS (173 FAIL)` and no TRAP results. The reported Linux status is
-`build_error` (`no such module 'UIKit'`). All 173 public probes await the Linux
+`public 0/185 PASS (185 FAIL)` and no TRAP results. The reported Linux status is
+`build_error` (`no such module 'UIKit'`). All 185 public probes await the Linux
 UIKit module and UIImage APIs. The failing probe IDs below are relative to
 `UIKit/UIImage/`.
 
@@ -57,10 +57,14 @@ UIKit module and UIImage APIs. The failing probe IDs below are relative to
 - `cap_insets_values`
 - `caps_draw`
 - `caps_enlarged_draw`
+- `caps_narrow_centers`
 - `caps_native_draw`
 - `caps_one_pixel`
+- `caps_one_pixel_interiors`
 - `caps_partial_tiles`
+- `caps_scaled_axes`
 - `caps_transformed`
+- `caps_undersized_cells`
 - `cg_scale_fraction`
 - `cg_scale_infinite`
 - `cg_scale_nan`
@@ -145,7 +149,9 @@ UIKit module and UIImage APIs. The failing probe IDs below are relative to
 - `derived_attributes`
 - `draw_alpha_nan`
 - `draw_alpha_negative`
+- `draw_alpha_negative_infinity`
 - `draw_alpha_over`
+- `draw_alpha_positive_infinity`
 - `draw_alpha_zero`
 - `draw_at_blends`
 - `draw_at_scales`
@@ -194,6 +200,8 @@ UIKit module and UIImage APIs. The failing probe IDs below are relative to
 - `jpeg_exif_8`
 - `jpeg_exif_9`
 - `jpeg_quality`
+- `jpeg_quality_negative_infinity`
+- `jpeg_quality_positive_infinity`
 - `jpeg_transparency`
 - `orientation_draw_at`
 - `orientation_draw_in_double`
@@ -204,6 +212,9 @@ UIKit module and UIImage APIs. The failing probe IDs below are relative to
 - `plain_renderer`
 - `png_exif`
 - `png_header`
+- `png_roundtrip_gray_eight`
+- `png_roundtrip_gray_sixteen`
+- `png_roundtrip_wide_sixteen`
 - `png_scale_density`
 - `png_template_tint_caps`
 - `renderer_format`
@@ -217,6 +228,7 @@ UIKit module and UIImage APIs. The failing probe IDs below are relative to
 - `size_40_24`
 - `size_7_5`
 - `small_cap_rectangle`
+- `tint_backing_left`
 - `tint_explicit_modes`
 - `tint_original_modes`
 - `tint_twice`

@@ -132,10 +132,16 @@ Resizable images
 - D16. `resizableImage(withCapInsets:)` returns a new image with the insets and leaves the original
   as it was; it also replaces insets set before. [cap]
 - D17. The insets cut the image into at most nine parts. Corners keep their size, edges grow along
-  one axis, the center along both. [I] [capget]
+  one axis, the center along both. [I] [capget] For the undersized destination in U38,
+  the simulator keeps the leading caps at full size and reduces the available extent
+  of the trailing caps.
 - D18. `tile` repeats the inner part, `stretch` scales it. [Z] The form without a mode tiles, except
-  that a resizable part one pixel wide or high is stretched. The explicit tile probe at scale 2
-  instead samples a neighboring color (U37); the cap-placement rule needs further observation. Zero insets tile the whole image in tile mode. [cap] Explicit stretch mode stretches it (U36).
+  that a resizable part one pixel wide or high is stretched. [cap] For the simulator, the
+  source region used in cap drawing depends on the destination context scale, as shown by
+  U37 and U39. Even a one-pixel center can sample the neighboring band when the scales
+  differ. Zero insets tile the whole image in tile mode; explicit stretch mode stretches
+  it (U36). In an undersized destination the leading caps retain their extent instead
+  of dividing the available size proportionally (U38).
 - D19. `resizingMode` is `tile` by default, and `capInsets` is zero for an image not made resizable.
   Such an image is stretched whole when drawn larger, so zero insets mean two different things
   depending on how the image was made. [capget]
@@ -272,7 +278,8 @@ Drawing
   the corresponding rectangle samples in `blend_modes_0_5_true` over opaque
   backdrop, including the unchanged exterior sample.
 - U21. `draw_alpha_negative`, `draw_alpha_zero`, `draw_alpha_nan`:
-  transparent samples. `draw_alpha_over`: full opacity.
+  transparent samples. `draw_alpha_negative_infinity` also yields clear samples.
+  `draw_alpha_over` and `draw_alpha_positive_infinity` yield full opacity.
 - U22. `draw_rect_zero`, `draw_rect_negative`, `draw_rect_null`,
   `draw_rect_infinite`: sampled pixels remain clear.
 - U23. `draw_without_context_at`, `draw_without_context_in`: both return.
@@ -292,8 +299,11 @@ Rendering mode and tint
 - U28. `tint_original_modes`: all three modes retain their mode and draw
   the supplied tint, even template, multiplying source alpha by tint alpha.
 - U29. `derived_attributes`: tinted scale-2 right image retains the original
-  CGImage object, 40×24 pixels, all insets and mode. Left-oriented tint and
-  direct CGImage samples await the added probe below.
+  CGImage object, 40×24 pixels, all insets and mode. `tint_backing_left` confirms
+  this for left orientation, scale 2, size 12×20, template mode, stretch mode,
+  caps (2,3,4,5) and alignment (1,2,3,4). Both identities (input and original
+  backing) are true. Direct CGImage samples before and after tinting are identical,
+  including the half-alpha bottom-right quadrant.
 - U30. `tint_explicit_modes`: explicit mode is reflected in the row, and
   purple is drawn in all three modes with the source alpha.
 - U31. `tint_twice`: opaque blue replaces red; changing rendering mode
@@ -309,19 +319,61 @@ Resizable images
   both modes at 72×56 with caps 8.
 - U35. `caps_partial_tiles`: tile samples repeat the center cells in order,
   starting at the inner part and cutting the last tile; stretch samples
-  span the center colors without repeating.
+  span the four center colors without repeating. The revised golden samples all
+  four stretch cell interiors away from their boundaries.
 - U36. `zero_caps_drawing`: both tile overloads with zero insets repeat
   the full image; explicit stretch and ordinary image samples coincide.
-- U37. `caps_one_pixel`: samples throughout the inner region are green at
-  scale 1 but red at scale 2, despite the nominal one-pixel center being green.
-  Solid interior samples cannot distinguish stretching from repetition.
+- U37. `caps_one_pixel`: for 17×24 stored pixels with red and blue caps
+  and a green one-pixel center, a scale-1 renderer samples green throughout
+  the inner region of the scale-1 image but red for the scale-2 image.
+  `caps_one_pixel_interiors` draws the same scale-2 image, caps 4 points,
+  at 56×48 points in two renderer scales: the scale-1 center samples are
+  red; at scale 2 the three interior center samples are green, with red
+  and blue at the outer cap samples. `caps_narrow_centers` extends this
+  observation to a scale-2 renderer, 16-point caps, and source center widths
+  of one and three pixels. Images at scale 2 give red/green/green/green/blue;
+  images at scale 3 give red/red/red/red/blue. The center-band selection
+  depends on the ratio of renderer scale to image scale, consistent with
+  using the source image's point dimensions multiplied by the context scale.
+  Uniform center colors do not distinguish stretching from repetition.
 - U38. `small_cap_rectangle`: all four corner samples retain their original
-  colors; the exterior is clear. The samples do not locate the seams or distinguish proportional scaling from cutting.
+  colors and the exterior is clear. `caps_undersized_cells` uses a 192×192
+  image with 64-point caps drawn into 96×80. Both modes sample stored cells
+  (0,0,0,2) on each of the first three sampled rows (y=8,28,52), and
+  (6,6,6,8) on the fourth (y=72), where cell numbers are row-major from 0.
+  The leading top and left caps keep their full 64-point extent, and the
+  trailing caps occupy the remaining space (32 points horizontally and
+  16 vertically), excluding proportional compression of the caps. These
+  samples locate each seam between the 56/84 and 52/72 test coordinates;
+  they do not distinguish how pixels within the truncated trailing caps
+  are mapped because each cell is a solid color.
 - U39. `caps_transformed`: scale 2, right orientation, raw insets
   (16,24,32,40), size 96×112. Horizontal samples select stored cell 3
-  then 0, vertical samples cell 3 then 4. These are the recorded band
-  tests. The first horizontal and vertical band transitions predicted by the probe
-  are absent from the samples; the exact cap placement rule remains open.
+  then 0, vertical samples cell 3 then 4. `caps_scaled_axes` uses the
+  same 224×192 bitmap of nine bands at image scales 1 and 2, a scale-1
+  renderer, and up, right and left orientations. Its central-axis samples
+  select these stored cell indices (row-major from 0):
+
+  | Orientation, image scale | Horizontal | Vertical |
+  |---|---|---|
+  | up, 1 | 3,4,4,5 | 1,4,4,4,7 |
+  | up, 2 | 3,3,3,4,4,4 | 1,1,4,4,4,4 |
+  | right, 1 | 7,7,4,4,1 | 3,4,4,5 |
+  | right, 2 | 3,3,3,3,3,3,0,0,0 | 3,3,3,3,3,3,4,4,4,4,4 |
+  | left, 1 | 1,4,4,7,7 | 5,4,4,4,3 |
+  | left, 2 | 0,0,3,3,3,3 | 4,4,4,3,3,3,3 |
+
+  At scale 2 the unrotated axes never reach the last stored band despite
+  using the entire destination rectangle; the quarter turns similarly
+  sample only the first two stored bands on either axis. This supports a
+  source region measured in points multiplied by context scale, beginning
+  at the stored origin and oriented for drawing, rather than using the
+  full stored pixel dimensions regardless of context scale. For instance,
+  112×96 points at renderer scale 1 only reaches the first two bands of
+  the stored 224×192 pixels. This also accounts for the color changes
+  when the renderer and image scales differ in U37. The samples establish
+  band selection for the tested orientations and scales, without resolving
+  subpixel rounding or the precise within-band coordinate mapping.
 - U40. `caps_native_draw`: both point and rectangle forms at native size
   have the same sampled content. `caps_enlarged_draw`: the two rectangle
   overloads have matching samples for each mode, distinct from plain stretch.
@@ -332,8 +384,13 @@ Encoding
 - U42. `png_header`: both RGBA inputs produce 40×24, depth 8, color type 6,
   chunks IHDR,sRGB,eXIf,pHYs,iDOT,IDAT,IDAT,IEND; repeated calls equal.
   `encode_format_gray_eight`, `encode_format_gray_sixteen` and
-  `encode_format_wide_sixteen` give the formats in U48. Gray and wide-color
-  decoded sample comparisons await the added probes below.
+  `encode_format_wide_sixteen` give the formats in U48. The three round trips `png_roundtrip_gray_eight`,
+  `png_roundtrip_gray_sixteen`, and `png_roundtrip_wide_sixteen` all decode
+  a 40×24 CGImage at scale 1, size 40×24, from the scale-2 source of size
+  20×12. Decoded bits per component and pixel are respectively (8,8),
+  (16,16), and (16,64). In each case all four direct CGImage quadrant
+  samples match the source exactly in the 8-bit sRGB sampling context,
+  including the wide-color half-alpha quadrant.
 - U43. `encode_orientation_png`: all orientations encode stored 40×24
   dimensions, decode with the original orientation and scale 1, draw the
   expected quadrant order, repeat encoding byte-identically.
@@ -349,6 +406,10 @@ Encoding
 - U47. `jpeg_quality`: sizes increase 933,1067,1328 bytes for q=0,0.5,1.
   First component sampling byte is 34 at 0 and 0.5, 17 at 1, with both
   other components 17. -1 equals 0 bytewise, 2 and NaN equal 1.
+  `jpeg_quality_negative_infinity` succeeds and matches quality 0 bytewise;
+  `jpeg_quality_positive_infinity` succeeds and matches quality 1. Their
+  frame sampling, JFIF density and decoded quadrant samples match the
+  corresponding endpoint records of `jpeg_quality`.
 - U48. `encode_format_mask`, `encode_format_alpha_only`,
   `encode_format_cmyk`, `encode_format_gray_one`, `encode_format_gray_eight`,
   `encode_format_gray_sixteen`, `encode_format_float_gray`,
@@ -388,6 +449,10 @@ No public golden for this area records a process ending.
 
 ## Not probed
 
+- Within-band sampling in an undersized trailing cap (U38) and subpixel rounding of
+  cap boundaries (U39) remain outside the interior band observations. A trailing cap
+  with distinct interior stripes in the same 96×80 destination would distinguish
+  scaling from clipping; fractional cap widths and context scales would locate rounding.
 - U48: encoding a genuine non-mask CGImage with alphaInfo.alphaOnly.
   The direct gray-space CGImage initializer returned nil in the initial
   UIImage oracle run. The optional nil-space CGContext initializer followed
@@ -410,39 +475,9 @@ No public golden for this area records a process ending.
 
 ## Probe coverage
 
-The 173 public goldens cover the compile references, enum raw-value domains,
+The 185 public goldens cover the compile references, enum raw-value domains,
 CGImage and independent PNG/JPEG inputs, bitmap attributes, orientation,
 drawing in renderer and pushed contexts, all 28 blend modes, rendering and
 tint, caps and alignment, encoding, renderer format and equality. The
 observations above incorporate the revised interior sample points and
 alpha-only context attempt. Remaining questions are listed under Not probed.
-
-## Added probes awaiting the oracle
-
-- U35: `caps_partial_tiles` retains the tile cell centers and now samples
-  separate stretch cell interiors. The earlier stretch sample at (28,28)
-  was blended on both center boundaries.
-- U29: `tint_backing_left` compares the attribute rows, backing identity,
-  and direct stored CGImage samples before and after tinting a left-oriented
-  scale-2 image with cap and alignment insets.
-- U37: `caps_one_pixel_interiors` repeats the 17-pixel input with interior
-  cap samples and a scale-2 renderer. `caps_narrow_centers` varies scale 2
-  and 3 and center widths of one and three pixels. Its caps are now 16
-  points wide, with an exterior cap sample at x=185 in the 192-pixel
-  destination. The earlier 8-point cap probe returned a blended color at
-  x=104 for the scale-3 one-pixel center, so the wider cap and outer
-  sample provide more margin beyond that displaced color transition.
-- U38: `caps_undersized_cells` uses separate colors for all nine cells,
-  with destinations smaller than the caps on both axes. The samples
-  distinguish candidate seams away from the color boundaries.
-- U39: `caps_scaled_axes` compares the same stored band boundaries at
-  scales 1 and 2, unrotated and in both quarter turns. It samples between
-  candidate boundaries for caps in points or pixels, on stored or
-  displayed axes, and ordinary whole-image stretch.
-- U42: the three `png_roundtrip_gray_eight`,
-  `png_roundtrip_gray_sixteen` and `png_roundtrip_wide_sixteen` probes
-  use four distinct quadrant colors, compare direct CGImage samples before
-  and after encoding, and record the decoded size and scale.
-- U21/U47: separate positive and negative infinity probes record drawn
-  interior samples and JPEG encoding success, endpoint equality, frame
-  metadata and decoded colors. Each infinite call is isolated.
