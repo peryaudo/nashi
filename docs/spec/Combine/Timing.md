@@ -1254,10 +1254,6 @@ What a probe cannot ask, recorded so that the choice is on record as unobserved 
     "live" in T8 means before the upstream's completion was received. Settled by `.finished`
     from the manual upstream, then `request(.max(1))` or the stored timer action run by hand,
     before the stored completion action.
-  - `throttle`, with `latest: false`, requesting demand at or after the end of an
-    unscheduled element's interval without a subsequent send: Nashi discards the expired
-    element. The regression `s18387.json` records a subsequent send after the request,
-    so it does not distinguish discarding at request time from replacement before delivery.
   - `debounce`, a request after `cancel()` or the completion: the demand is still counted, and
     nothing can use it. Settled only by a request after the end, which earlier memos record near
     an end of the process.
@@ -1388,11 +1384,11 @@ The new public goldens record these demand and failure states.
   action at 1020 and delivers only the failure at 1020. Neither cancellation after
   upstream failure cancels the upstream subscription or the scheduled completion.
 
-### Pending throttle deadline observations
+### Oracle answers for throttle deadline observations
 
 For the `latest: false` cases above, the request occurs before the retained
-element's interval ends. The following public probes distinguish expiry on
-request at the interval boundary from expiry strictly after the boundary.
+element's interval ends. The following public probes record requests at
+the interval boundary and strictly after the boundary.
 Each requests one element and advances to 2000 with no further sends.
 
 - `throttle_initial_first_request_{at,after}_deadline`: the downstream
@@ -1406,9 +1402,13 @@ Each requests one element and advances to 2000 with no further sends.
   interval, with the new interval ending at 1150. Request at 1150 or 1151.
 
 The ordered logs record the scheduler's calls, arguments and execution
-times, as well as downstream deliveries. The open answer in each case is
-whether the request discards the retained element or schedules its delivery.
+times, as well as downstream deliveries. In all six cases the request schedules
+immediate delivery of the retained element, with no minimum-tolerance query.
 The additional `throttle_exhausted_inside_first_request_after_arrival_interval`
 probe requests at 1070, after both the preceding emission's interval and
-50 ticks from the retained element's arrival, to distinguish those expiry
-anchors.
+50 ticks from the retained element's arrival. It also schedules immediate delivery
+of 2 at 1070. The retained element therefore survives the deadline until delivered
+or superseded by a new arrival. The regression `s18387.json` records delivery of
+the new arrival following the request at the deadline. Nashi keeps the deadline
+until the scheduled action executes, so an arrival in a new interval can replace
+the retained element before that action runs.

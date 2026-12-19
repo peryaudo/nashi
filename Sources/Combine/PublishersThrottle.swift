@@ -40,8 +40,8 @@ extension Publisher {
 ///
 /// The upstream is asked for an unlimited number of elements once the downstream has its
 /// subscription. With `latest` true the newest element is retained until demand permits
-/// delivery. With `latest` false, an unscheduled element is retained for its interval,
-/// then replaced by the first arrival in a new interval. With demand, an emission is
+/// delivery. With `latest` false, an element received without demand is retained
+/// until delivery or the first arrival in a new interval. With demand, an emission is
 /// scheduled immediately or at the end of the current interval. The emission
 /// records `now` as the time of the last emission and delivers the held element. A completion that
 /// arrives while an emission is scheduled follows that emission; otherwise it is scheduled by
@@ -130,14 +130,7 @@ where Downstream: Subscriber, Context: Scheduler {
         }
         guard waiting else { return }
         let now = scheduler.now
-        let plan = lock.withLock { () -> Plan? in
-            if let deadline = waitingDeadline, now >= deadline {
-                held = nil
-                waitingDeadline = nil
-                return nil
-            }
-            return claimEmission(at: now)
-        }
+        let plan = lock.withLock { claimEmission(at: now) }
         if let plan {
             scheduleEmission(plan)
         }
@@ -148,8 +141,7 @@ where Downstream: Subscriber, Context: Scheduler {
         guard held != nil, !emissionScheduled, demand > 0, downstream != nil else { return nil }
         emissionScheduled = true
         if let deadline = waitingDeadline {
-            waitingDeadline = nil
-            return .after(deadline)
+            return now < deadline ? .after(deadline) : .now
         }
         guard let lastEmission else { return .now }
         let due = lastEmission.advanced(by: interval)
@@ -175,6 +167,7 @@ where Downstream: Subscriber, Context: Scheduler {
         let step = lock.withLock { () -> (Downstream, Input?, Subscribers.Completion<Failure>?)? in
             guard emissionScheduled, let target = downstream else { return nil }
             emissionScheduled = false
+            waitingDeadline = nil
             if let now {
                 lastEmission = now
             }
@@ -225,6 +218,7 @@ where Downstream: Subscriber, Context: Scheduler {
                 let target = downstream
                 downstream = nil
                 held = nil
+                waitingDeadline = nil
                 return target
             }
             target?.receive(completion: completion)
@@ -235,6 +229,7 @@ where Downstream: Subscriber, Context: Scheduler {
         let ended = lock.withLock { () -> (any Subscription)? in
             downstream = nil
             held = nil
+            waitingDeadline = nil
             pendingCompletion = nil
             guard case .subscribed(let subscription) = status else { return nil }
             status = .terminal
