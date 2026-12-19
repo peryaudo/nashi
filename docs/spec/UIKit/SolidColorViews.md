@@ -8,7 +8,7 @@ marks what the pages do not say. Only statements that cite a golden are oracle a
 
 State of this memo (2026-12-18): the oracle goldens at commit `931650cfee` cover all 398
 public probes. The Linux baseline reported 0/398 PASS (398 FAIL). The revised oversized-radius
-samples await fresh oracle goldens.
+samples received oracle goldens at `245120c6e7`. A further clearance repair awaits fresh goldens.
 
 ## Sources
 
@@ -224,7 +224,19 @@ winding region and quadrant. For each pair, choose the same coordinates, includi
 near-exterior positions within the covering child and a distant empty canvas control.
 Also exclude points too close to the covering child's edge. The retained interior samples
 from the preceding goldens are fully covered or empty and agree with the nonzero-winding
-model. Verify the new points against the next oracle run.
+model. The subsequent goldens at `245120c6e7` showed partial coverage at additional exterior
+positions despite that geometric clearance. For example, the 40×40 radius-36 background records
+`[1, 0.941176, 0.941176, 1]` at canvas `(26.5, 16.5)`, `(22.5, 20.5)`,
+`(69.5, 20.5)` and `(26.5, 63.5)`. The same issue occurs in the paired square-radius-30 and
+-40, wide/tall-radius-48 and -60 grids and in two earlier large-radius background probes.
+In the wide-radius-60 case at `(89.5, 20.5)` the green and blue channels are 0.623529.
+The quarter-circle model is insufficient to predict clearance from the actual exterior contour.
+Remove the coordinates with partial coverage in either member of each pair and any neighboring
+sample within `1 + sqrt(2)` points of their centers. Preserve the same coordinates within each
+pair and retain only samples whose preceding oracle values are fully covered or empty.
+These are observations of coverage at the retained points; the exterior contour between them
+remains unspecified. The new golden run must verify that all retained points still have binary
+coverage.
 
 ### Not probed
 

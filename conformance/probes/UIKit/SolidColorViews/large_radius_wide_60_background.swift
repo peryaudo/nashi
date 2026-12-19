@@ -85,8 +85,6 @@ func probe_UIKit_SolidColorViews_large_radius_wide_60_background(_ r: Recorder) 
         CGPoint(x: 21.5, y: 15.5),
         CGPoint(x: 33.5, y: 15.5),
         CGPoint(x: 89.5, y: 15.5),
-        CGPoint(x: 21.5, y: 20.5),
-        CGPoint(x: 89.5, y: 20.5),
         CGPoint(x: 21.5, y: 56.5),
         CGPoint(x: 89.5, y: 56.5),
         CGPoint(x: 33.5, y: 59.5),

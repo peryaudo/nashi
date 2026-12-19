@@ -88,8 +88,6 @@ func probe_UIKit_SolidColorViews_radius_background_11(_ r: Recorder) {
         CGPoint(x: 21.5, y: 15.5),
         CGPoint(x: 33.5, y: 15.5),
         CGPoint(x: 89.5, y: 15.5),
-        CGPoint(x: 21.5, y: 20.5),
-        CGPoint(x: 89.5, y: 20.5),
         CGPoint(x: 21.5, y: 56.5),
         CGPoint(x: 89.5, y: 56.5),
         CGPoint(x: 33.5, y: 59.5),

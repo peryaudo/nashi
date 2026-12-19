@@ -77,13 +77,6 @@ func probe_UIKit_SolidColorViews_large_radius_square_30_clip(_ r: Recorder) {
         CGPoint(x: 45.5, y: 40.5),
         CGPoint(x: 31.5, y: 54.5),
         CGPoint(x: 60.5, y: 54.5),
-        CGPoint(x: 25.5, y: 19.5),
-        CGPoint(x: 26.5, y: 19.5),
-        CGPoint(x: 66.5, y: 19.5),
-        CGPoint(x: 25.5, y: 20.5),
-        CGPoint(x: 66.5, y: 20.5),
-        CGPoint(x: 25.5, y: 60.5),
-        CGPoint(x: 26.5, y: 60.5),
         CGPoint(x: 66.5, y: 60.5),
         CGPoint(x: 96.5, y: 76.5),
     ])
