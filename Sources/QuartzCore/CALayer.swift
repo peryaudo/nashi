@@ -2,7 +2,7 @@
 
 // Model geometry and tree behavior: docs/spec/QuartzCore/CALayer.md.
 import Foundation
-import CoreGraphics
+@_spi(NashiLayerRendering) import CoreGraphics
 internal import NashiRuntime
 
 @objc(CALayer)
@@ -413,12 +413,12 @@ open class CALayer: NSObject, NSSecureCoding {
     // SolidColorViews U1–U5: opacity fades the composed subtree.
     private func renderSubtree(in ctx: CGContext) {
         guard !isHidden, opacity > 0 else { return }
-        guard cornerRadius <= 0, borderWidth <= 0, CATransform3DIsIdentity(sublayerTransform) else {
+        guard cornerRadius.isFinite, borderWidth <= 0, CATransform3DIsIdentity(sublayerTransform) else {
             nashiUnimplemented("CALayer.render(in:)")
         }
         ctx.saveGState()
         defer { ctx.restoreGState() }
-        if masksToBounds { ctx.clip(to: bounds) }
+        if masksToBounds && cornerRadius <= 0 { ctx.clip(to: bounds) }
         let translucent = opacity < 1
         if translucent {
             ctx.setAlpha(CGFloat(opacity))
@@ -426,7 +426,11 @@ open class CALayer: NSObject, NSSecureCoding {
         }
         if let backgroundColor {
             ctx.setFillColor(backgroundColor)
-            ctx.fill(bounds)
+            if cornerRadius > 0 { ctx.fillLayerBounds(bounds, radius: cornerRadius) }
+            else { ctx.fill(bounds) }
+        }
+        if masksToBounds && cornerRadius > 0 {
+            ctx.clipLayerBounds(bounds, radius: cornerRadius)
         }
         for child in children {
             guard !child.isHidden, child.opacity > 0 else { continue }

@@ -6,7 +6,7 @@ describes drawing the model layer tree in the receiver's coordinates. The
 [CALayer memo](CALayer.md) specifies the layer-to-parent affine mapping and
 back-to-front child order. The public observations for solid-color drawing are
 in [SolidColorViews](../UIKit/SolidColorViews.md), including its oracle answers
-U1–U10 and U14–U17.
+U1–U18.
 
 ## Rendering model
 
@@ -26,9 +26,13 @@ U1–U10 and U14–U17.
   and ending the group push and pop the context graphics-state stack, including
   intervening saves and restores (BlendModes U20).
 
-This item covers solid backgrounds with affine descendant transforms and
-rectangular clips. Curved bounds, borders, non-affine transforms, nonzero
-descendant `zPosition`, and image contents require their own rendering work.
+Solid backgrounds support affine descendant transforms and rectangular or
+rounded clips. For positive corner radii the background and clip use the
+unclamped nonzero-winding rounded contour described in SolidColorViews U11
+and U13. A negative radius uses a rectangle (U12–U13). The exterior
+antialiasing of oversized radii remains unresolved in that memo. Borders,
+non-affine transforms, nonzero descendant `zPosition`, and image contents
+require their own rendering work.
 Rendering a visible child with nonzero `zPosition` traps until depth ordering
 is implemented, as described in [CALayer](CALayer.md).
 

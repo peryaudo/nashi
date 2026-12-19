@@ -99,3 +99,4 @@ QuartzCore/CALayer
 QuartzCore/LayerRender
 UIKit/UIView
 CoreGraphics/EdgeCoverage
+UIKit/SolidColorViews

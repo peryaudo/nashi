@@ -311,6 +311,21 @@ public final class CGContext: Hashable {
     private static func interpolate(_ a: UInt8, _ b: UInt8, _ amount: UInt8) -> UInt8 {
         UInt8((Int(a) * Int(amount) + Int(b) * (255 - Int(amount)) + 127) / 255)
     }
+    // Layer corners retain their radius even when the contour crosses itself.
+    @_spi(NashiLayerRendering) public func fillLayerBounds(_ rect: CGRect, radius: CGFloat) {
+        beginPath()
+        guard validTransform else { return }
+        let shape = PathCore.roundedRectangle(rect, radiusX: radius, radiusY: radius, clampingRadii: false)
+        draw(shape.applying(ctm), rule: .winding, clear: false)
+    }
+
+    @_spi(NashiLayerRendering) public func clipLayerBounds(_ rect: CGRect, radius: CGFloat) {
+        beginPath()
+        guard finiteTransform else { return }
+        let shape = PathCore.roundedRectangle(rect, radiusX: radius, radiusY: radius, clampingRadii: false).applying(ctm)
+        intersectClip(shape, bounds: shape.finiteContours.controlBounds, rule: .winding)
+    }
+
     public func fillEllipse(in rect: CGRect) {
         beginPath()
         addEllipse(in: rect)

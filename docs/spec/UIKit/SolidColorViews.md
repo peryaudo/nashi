@@ -9,6 +9,7 @@ marks what the pages do not say. Only statements that cite a golden are oracle a
 State of this memo (2026-12-18): all 398 public probes have oracle goldens. The Linux baseline
 reported 0/398 PASS (398 FAIL). The oversized-radius revisions received oracle goldens at
 `245120c6e7` and the subsequent sample-removal revision at `978679b8da`.
+The target conformance run on 2026-12-19 reported 398/398 public probes passing.
 
 ## Sources
 
@@ -118,7 +119,9 @@ From the goldens under `conformance/goldens/UIKit/Snapshot/`:
 
 The following model explains the ordinary interior samples, with the oracle evidence and limits
 given under "Oracle answers" below. Large radii have additional behavior outside the bounds,
-described there along with the limits of the candidate path model.
+described there along with the limits of the candidate path model. The renderer uses
+quarter-circle cubic arcs with the unclamped radius and the nonzero winding fill rule
+for positive radii (U11–U13, U18).
 
 - A point p of a view's bounds lies in its superview at `center + T(p - a)`, with `T` the transform
   and `a = bounds.origin + anchorPoint * bounds.size`. Apply this once per level up to the root.
@@ -427,8 +430,10 @@ all-around clip, set clipping before adding the child and compare with the later
 
 ## Not probed
 
-- `alpha`, `cornerRadius` or a transform with NaN or infinity. A probe assigning each to a child of an opaque
-  root would settle it; the calls may end the process.
+- `cornerRadius` or a transform with NaN or infinity. A probe assigning each to a child of an opaque
+  root would settle it; the calls may end the process. Nonfinite radii remain unsupported in rendering.
+  Nonfinite layer opacity is covered by [LayerRender](../QuartzCore/LayerRender.md) U3; UIView alpha
+  assignments with nonfinite values have no separate observation here.
 - `isOpaque` set by hand with a translucent color (D17): the same tree with both values.
 - `layer.allowsGroupOpacity` set to false: the first tree of U1 with both values.
 - What the screen shows, as opposed to `render(in:)`: ProbeKit samples only the latter.
