@@ -10,7 +10,7 @@ func probe_CoreGraphics_CGImage_decode_different(_ r: Recorder) {
         CGImage(width: 1, height: 1, bitsPerComponent: 8, bitsPerPixel: 32, bytesPerRow: 4, space: CGColorSpaceCreateDeviceRGB(), bitmapInfo: CGBitmapInfo(rawValue: CGImageAlphaInfo.premultipliedLast.rawValue), provider: provider, decode: buffer.baseAddress, shouldInterpolate: false, intent: .defaultIntent)
     }
     r.record("exists", image != nil)
-    r.record("before", image?.decode.map { Array(UnsafeBufferPointer(start: $0, count: 6)) })
+    r.record("before", image?.decode.map { UnsafeBufferPointer(start: $0, count: 6).map { Double($0) } })
     decode[0] = 0.6
-    r.record("after", image?.decode.map { Array(UnsafeBufferPointer(start: $0, count: 6)) })
+    r.record("after", image?.decode.map { UnsafeBufferPointer(start: $0, count: 6).map { Double($0) } })
 }

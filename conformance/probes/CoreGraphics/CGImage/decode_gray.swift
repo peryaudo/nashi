@@ -10,5 +10,5 @@ func probe_CoreGraphics_CGImage_decode_gray(_ r: Recorder) {
         CGImage(width: 2, height: 1, bitsPerComponent: 8, bitsPerPixel: 8, bytesPerRow: 2, space: CGColorSpaceCreateDeviceGray(), bitmapInfo: CGBitmapInfo(rawValue: CGImageAlphaInfo.none.rawValue), provider: provider, decode: buffer.baseAddress, shouldInterpolate: true, intent: .defaultIntent)
     }
     r.record("exists", image != nil)
-    r.record("decode", image?.decode.map { Array(UnsafeBufferPointer(start: $0, count: 2)) })
+    r.record("decode", image?.decode.map { UnsafeBufferPointer(start: $0, count: 2).map { Double($0) } })
 }
