@@ -220,7 +220,7 @@ Compile probes
 The public oracle goldens answer the following:
 
 - U1–U4. RGB and HSB use extended sRGB; white uses extended gray, contrary to the device-gray wording in [W]. Components and alpha retain Double precision. Components may be extended or nonfinite; alpha clamps infinities and out-of-range finite values, preserves NaN and signed zero (creation, range and nonfinite probes for RGB and white).
-- U5–U6. The six HSB sextants use the usual hexagonal conversion with unrestricted saturation and brightness. Positive hue wraps, while the sampled negative hues yield zero RGB (hsb_sextant_corners, hsb_sextant_interiors, hsb_hue_outside, hsb_range_0 through 3).
+- U5–U6. The six HSB sextants use the usual hexagonal conversion with unrestricted saturation and brightness. Positive hue wraps; the initially sampled negative hues yield zero RGB (hsb_sextant_corners, hsb_sextant_interiors, hsb_hue_outside, hsb_range_0 through 3).
 - U7–U9. CGColor initialization preserves space and components. Extended gray and extended sRGB return an equal but distinct Quartz object; the other six spaces retain object identity. Getter alpha preserves out-of-range values (cgcolor_preservation, cgcolor_getRed, cgcolor_getWhite, cgcolor_getHue, cgcolor_outside_alpha and its getter probes).
 - U10–U15. Native gray repeats its component for RGB; RGB converts to gray through a color space conversion at Float precision. Hue is in the positive circle and saturation is zero when maximum RGB is nonpositive or there is no chroma. All optional-output combinations succeed for initialized colors (getRed_gray, getWhite_rgb, getHue_rgb, getHue_achromatic, getHue_extended, hsb_roundtrip and optional-output probes).
 - U16–U17. Native colors clamp replacement alpha and retain identity for unchanged alpha. Non-extended Quartz colors preserve even out-of-range replacement alpha and return a distinct UIColor for unchanged alpha, contrary to the unconditional clamp wording in [A] (withAlpha_rgb, withAlpha_gray, withAlpha_cgcolor and withAlpha_same_*).
@@ -232,34 +232,62 @@ The public oracle goldens answer the following:
 - U29. The original spelling init(CGColor:) was rejected with a rename diagnostic indicating obsoletion in Swift 3; the repaired compile probe uses init(cgColor:).
 - U30–U32. The sendable capture and subclass override compile and succeed. Compile-only probes cover the declared adaptable and trait-dependent members.
 
-The target judge reports 155/162 public probes passing. The remaining color getter
+The first target judge reported 155/162 public probes passing. The remaining color getter
 failures are the Float rounding of color space conversions, also unresolved in the
 CoreGraphics memo. The no-argument initializer identity and reflected type name
 also differ.
 
-## Additional oracle questions
+## Additional oracle observations
 
-These public probes await fresh oracle answers.
+- The six `conversion_*_getRed` and `conversion_*_getWhite` probes confirm
+  that every getter result matches the direct CGColor conversion to extended
+  sRGB or extended gray, including the input alpha and exact component bits.
+  For device RGB to extended sRGB, only 2 of 21 staged conversions match;
+  for extended sRGB to itself, only 3 of 23 staged conversions match.
+  All gray results of device RGB and extended sRGB match the staged route.
+  Generic RGB to extended sRGB matches the staged conversion in all 21
+  cases, but generic RGB to extended gray matches in only 13 of 21.
+  The target therefore uses direct conversion where conversion is needed.
+  The oracle intermediates reveal that the generic RGB direct linear-gray
+  conversion can differ from a conversion via linear sRGB. The exact
+  Float transfer-function and matrix arithmetic remains unresolved.
+  Evaluating the usual sRGB power encoding with Double or Float powers,
+  Float logarithm/exponential, fused multiply-add and reciprocal scaling on
+  the 45 distinct sampled linear-gray inputs and output pairs matched at
+  most 30 of the 45 pairs. These observations do not establish a complete
+  rounding rule.
+- `hsb_small_negative_hues` shows that the hue multiplied by six and
+  reduced modulo six uses a truncating integer sector. Negative fractional
+  sectors between -1 and zero use sector zero with a negative fraction;
+  negative integer sectors give zero RGB. Negative integral hues wrap to
+  red with the usual saturation. The `hsb_hue_*infinity` and
+  `hsb_hue_nan` probes show hue infinity and NaN use sector zero with a
+  signed NaN in the interpolated component. Nonfinite brightness or
+  saturation propagates through the hexagonal arithmetic
+  (`hsb_brightness_*`, `hsb_saturation_*`). Nonfinite alpha clamps
+  infinities and keeps NaN (`hsb_alpha_*`).
+- `cgcolor_extended_rgb_alpha_initialization` and
+  `cgcolor_extended_gray_alpha_initialization` show that native extended
+  colors keep the original alpha for all three UIColor getters, while
+  their newly made CGColor clamps finite values outside 0 to 1 and
+  preserves NaN. The corresponding `cgcolor_extended_*_alpha_replacement`
+  probes confirm clamping and NaN preservation for the returned CGColor,
+  with distinct UIColor identity for all three replacements.
 
-- The six `conversion_*_getRed` and `conversion_*_getWhite` probes compare
-  each getter with direct and staged CGColor conversion for device RGB,
-  generic RGB and extended sRGB. They sample primary, neutral and mixed colors,
-  neighboring Float inputs around 0.04045, and extended components for extended
-  sRGB. They record input and output Double bit patterns, getter success and
-  the numerical and bit values of the intermediate linear RGB components.
-  The white probes also distinguish conversion through linear gray directly
-  and through both linear RGB and linear gray. The linear-space name strings
-  are those accepted by the oracle in `docs/spec/CoreGraphics/CGColor.md` U30.
-- The `hsb_*_nan` and `hsb_*_infinity` probes isolate each nonfinite component,
-  including alpha. `hsb_small_negative_hues` samples hues between -1/6 and zero,
-  both immediate neighbors of -1/6, negative integral hues and signed zero.
-  Each records CGColor components, space and exact bits.
-- The `cgcolor_extended_*_alpha_initialization` probes construct colors from
-  extended RGB and extended gray CGColors copied with alpha -0.5, 1.5 and NaN,
-  recording source and stored bits, identity and the alpha returned by each
-  getter. The corresponding `cgcolor_extended_*_alpha_replacement` probes
-  replace the alpha of an initialized color with the same three inputs. The
-  results distinguish clamping, preservation and NaN treatment in each space.
+After implementing these observations, the target judge reports 172/185 public
+probes passing. All seventeen new HSB and alpha probes pass. The remaining
+thirteen failures consist of eleven color-space conversion probes (five
+original and six new), the no-argument initializer identity and the
+reflected name.
+
+## Additional unprobed cases
+
+- Equality, hash and unchanged-alpha identity for two native extended
+  colors made from CGColors with different out-of-range alpha but the same
+  clamped Quartz alpha. Record each getter, Quartz alpha, equality, hash
+  agreement and identity when replacing with the original or clamped alpha.
+- Hue beyond the finite multiplication range, and combinations of nonfinite
+  hue, saturation and brightness. Record space and component bit patterns.
 
 ## Ended the process
 

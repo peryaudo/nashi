@@ -9,11 +9,19 @@ internal import NashiRuntime
 open class UIColor: NSObject, NSCopying, @unchecked Sendable {
     private let quartz: CGColor?
     private let native: Bool
+    private let componentAlpha: CGFloat
 
     public override init() {
         quartz = nil
         native = false
+        componentAlpha = 0
         super.init()
+    }
+
+    private static func clampedAlpha(_ alpha: CGFloat) -> CGFloat {
+        if alpha < 0 { return 0 }
+        if alpha > 1 { return 1 }
+        return alpha
     }
 
     private static func makeColor(_ space: CFString, _ components: [CGFloat]) -> CGColor {
@@ -25,26 +33,32 @@ open class UIColor: NSObject, NSCopying, @unchecked Sendable {
     public init(red: CGFloat, green: CGFloat, blue: CGFloat, alpha: CGFloat) {
         quartz = Self.makeColor(CGColorSpace.extendedSRGB, [red, green, blue, alpha])
         native = true
+        componentAlpha = Self.clampedAlpha(alpha)
         super.init()
     }
 
     public init(white: CGFloat, alpha: CGFloat) {
         quartz = Self.makeColor(CGColorSpace.extendedGray, [white, alpha])
         native = true
+        componentAlpha = Self.clampedAlpha(alpha)
         super.init()
     }
 
     public init(hue: CGFloat, saturation: CGFloat, brightness: CGFloat, alpha: CGFloat) {
-        let h = (hue * 6).truncatingRemainder(dividingBy: 6)
+        let scaledHue = hue * 6
+        let h = scaledHue.isFinite
+            ? scaledHue.truncatingRemainder(dividingBy: 6)
+            : (hue.isFinite ? hue.truncatingRemainder(dividingBy: 1) * 6
+                            : CGFloat(sign: hue.sign, exponent: 0, significand: .nan))
         let v = brightness
         let s = saturation
         var rgb: [CGFloat] = [0, 0, 0]
-        if h.isFinite && h >= 0 {
-            let sector = Int(h)
+        if h.isNaN || h > -1 {
+            let sector = h.isNaN ? 0 : Int(h)
             let f = h - CGFloat(sector)
             let p = v * (1 - s)
             let q = v * (1 - s * f)
-            let t = v * (1 - s * (1 - f))
+            let t = h.isNaN ? h : v * (1 - s * (1 - f))
             switch sector {
             case 0: rgb = [v, t, p]
             case 1: rgb = [q, v, p]
@@ -57,6 +71,7 @@ open class UIColor: NSObject, NSCopying, @unchecked Sendable {
         }
         quartz = Self.makeColor(CGColorSpace.extendedSRGB, rgb + [alpha])
         native = true
+        componentAlpha = Self.clampedAlpha(alpha)
         super.init()
     }
 
@@ -64,6 +79,7 @@ open class UIColor: NSObject, NSCopying, @unchecked Sendable {
         let name = cgColor.colorSpace?.name
         native = name == CGColorSpace.extendedSRGB || name == CGColorSpace.extendedGray
         quartz = native ? Self.makeColor(name!, cgColor.components!) : cgColor
+        componentAlpha = cgColor.alpha
         super.init()
     }
 
@@ -81,7 +97,6 @@ open class UIColor: NSObject, NSCopying, @unchecked Sendable {
         switch space.name {
         case CGColorSpace.extendedSRGB, CGColorSpace.sRGB: return values
         case CGColorSpace.extendedGray: return [values[0], values[0], values[0], quartz.alpha]
-        case "kCGColorSpaceDeviceRGB": return values.dropLast().map { CGFloat(Float($0)) } + [quartz.alpha]
         case "kCGColorSpaceDeviceGray", CGColorSpace.genericGrayGamma2_2:
             let gray = CGFloat(Float(values[0]))
             return [gray, gray, gray, quartz.alpha]
@@ -99,7 +114,7 @@ open class UIColor: NSObject, NSCopying, @unchecked Sendable {
         red?.pointee = values[0]
         green?.pointee = values[1]
         blue?.pointee = values[2]
-        alpha?.pointee = values[3]
+        alpha?.pointee = componentAlpha
         return true
     }
 
@@ -116,7 +131,7 @@ open class UIColor: NSObject, NSCopying, @unchecked Sendable {
             gray = components[0]
         }
         white?.pointee = gray
-        alpha?.pointee = quartz.alpha
+        alpha?.pointee = componentAlpha
         return true
     }
 
@@ -144,15 +159,15 @@ open class UIColor: NSObject, NSCopying, @unchecked Sendable {
         hue?.pointee = h
         saturation?.pointee = s
         brightness?.pointee = high
-        alpha?.pointee = values[3]
+        alpha?.pointee = componentAlpha
         return true
     }
 
     open func withAlphaComponent(_ alpha: CGFloat) -> UIColor {
         let color = cgColor
         if native {
-            let value = alpha < 0 ? 0 : (alpha > 1 ? 1 : alpha)
-            if value == color.alpha { return self }
+            let value = Self.clampedAlpha(alpha)
+            if value == componentAlpha { return self }
             return UIColor(cgColor: color.copy(alpha: value)!)
         }
         return UIColor(cgColor: color.copy(alpha: alpha)!)
