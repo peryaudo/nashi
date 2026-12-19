@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIScrollView/size_nan",
+  "records": [
+    {
+      "key": "bits",
+      "kind": "value",
+      "value": ["9221120237041090560", "4621819117588971520"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ae64de2d747975dbd877a57d7c6ed6e58fce8893fa15110a7ade9d6f433b8f45"
+}

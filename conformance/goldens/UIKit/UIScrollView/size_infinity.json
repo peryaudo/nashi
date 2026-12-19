@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIScrollView/size_infinity",
+  "records": [
+    {
+      "key": "bits",
+      "kind": "value",
+      "value": ["9218868437227405312", "4621819117588971520"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8f46c429230c30ad077960a0cb71f4f7f1af875ca050796185d896959dc39c0d"
+}
