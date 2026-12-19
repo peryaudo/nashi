@@ -3,9 +3,7 @@
 
 - 2026-12-19 (spec): the types below appear in the declarations of `CGContext`'s members and have no
   entry in `api-docs/CoreGraphics.json` yet. A member that names one cannot be declared on the target
-  before its type is. `CGImage`, `CGShading` and `CGInterpolationQuality` fall within
-  M6's baselines `CoreGraphics/CGImage`, `Shading` and `ImageDrawing`. No line of
-  `BACKLOG.md` names these:
+  before its type is. No line of `BACKLOG.md` names these:
   - `CGLayer` (https://developer.apple.com/documentation/coregraphics/cglayer);
   - `CGFont`, `CGGlyph`, `CGTextDrawingMode`, `CGTextEncoding`, of the text members;
   - `CGPDFPage` and `CGDataConsumer`, of the PDF members;

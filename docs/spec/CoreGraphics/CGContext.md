@@ -39,8 +39,9 @@ Not here:
 
 - `CGPathDrawingMode` (`CoreGraphics/Stroke`), `CGGradientDrawingOptions` (`CoreGraphics/Gradients`),
   `CGPathFillRule` (`CoreGraphics/BitmapContext`) and `CGBlendMode` (`CoreGraphics/BlendModes`), which
-  [C] lists as related types. `CGInterpolationQuality`, `CGTextDrawingMode` and `CGTextEncoding`, also
-  listed there, have no entry yet: `docs/known-gaps/CoreGraphics/CGContext.md`.
+  [C] lists as related types. `CGInterpolationQuality`, also listed there, is
+  in `CoreGraphics/ImageDrawing`. `CGTextDrawingMode` and `CGTextEncoding` have no
+  entry yet: `docs/known-gaps/CoreGraphics/CGContext.md`.
 - The keys of the PDF auxiliary dictionary, a collection of global constants that [C] links to.
 - `Copyable`, `Escapable` and `SendableMetatype`, which [C] and [aux] list as conformances, have no
   entries, as in the other areas. `==` and `hash(into:)` have no page under either type and no entry;

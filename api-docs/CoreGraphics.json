@@ -13585,6 +13585,168 @@
       "url": "https://developer.apple.com/documentation/coregraphics/cgpath/union(_:using:)",
       "area": "CoreGraphics/CGPath",
       "compileProbe": "CoreGraphics/PathDerived/compile_CGPath_union_using"
+    },
+    {
+      "name": "CGInterpolationQuality",
+      "kind": "enum",
+      "declaration": "enum CGInterpolationQuality",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cginterpolationquality",
+      "area": "CoreGraphics/ImageDrawing",
+      "compileProbe": "CoreGraphics/ImageDrawing/compile_type_CGInterpolationQuality",
+      "membersTranscribed": true
+    },
+    {
+      "name": "CGInterpolationQuality:BitwiseCopyable",
+      "kind": "conformance",
+      "declaration": "extension CGInterpolationQuality : BitwiseCopyable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cginterpolationquality",
+      "area": "CoreGraphics/ImageDrawing",
+      "compileProbe": "CoreGraphics/ImageDrawing/compile_CGInterpolationQuality_conforms_BitwiseCopyable"
+    },
+    {
+      "name": "CGInterpolationQuality:CustomDebugStringConvertible",
+      "kind": "conformance",
+      "declaration": "extension CGInterpolationQuality : CustomDebugStringConvertible",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cginterpolationquality",
+      "area": "CoreGraphics/ImageDrawing",
+      "compileProbe": "CoreGraphics/ImageDrawing/compile_CGInterpolationQuality_conforms_CustomDebugStringConvertible"
+    },
+    {
+      "name": "CGInterpolationQuality:Decodable",
+      "kind": "conformance",
+      "declaration": "extension CGInterpolationQuality : Decodable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cginterpolationquality",
+      "area": "CoreGraphics/ImageDrawing",
+      "compileProbe": "CoreGraphics/ImageDrawing/compile_CGInterpolationQuality_conforms_Decodable"
+    },
+    {
+      "name": "CGInterpolationQuality:Encodable",
+      "kind": "conformance",
+      "declaration": "extension CGInterpolationQuality : Encodable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cginterpolationquality",
+      "area": "CoreGraphics/ImageDrawing",
+      "compileProbe": "CoreGraphics/ImageDrawing/compile_CGInterpolationQuality_conforms_Encodable"
+    },
+    {
+      "name": "CGInterpolationQuality:Equatable",
+      "kind": "conformance",
+      "declaration": "extension CGInterpolationQuality : Equatable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cginterpolationquality",
+      "area": "CoreGraphics/ImageDrawing",
+      "compileProbe": "CoreGraphics/ImageDrawing/compile_CGInterpolationQuality_conforms_Equatable"
+    },
+    {
+      "name": "CGInterpolationQuality:Hashable",
+      "kind": "conformance",
+      "declaration": "extension CGInterpolationQuality : Hashable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cginterpolationquality",
+      "area": "CoreGraphics/ImageDrawing",
+      "compileProbe": "CoreGraphics/ImageDrawing/compile_CGInterpolationQuality_conforms_Hashable"
+    },
+    {
+      "name": "CGInterpolationQuality:RawRepresentable",
+      "kind": "conformance",
+      "declaration": "extension CGInterpolationQuality : RawRepresentable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cginterpolationquality",
+      "area": "CoreGraphics/ImageDrawing",
+      "compileProbe": "CoreGraphics/ImageDrawing/compile_CGInterpolationQuality_conforms_RawRepresentable"
+    },
+    {
+      "name": "CGInterpolationQuality:Sendable",
+      "kind": "conformance",
+      "declaration": "extension CGInterpolationQuality : Sendable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cginterpolationquality",
+      "area": "CoreGraphics/ImageDrawing",
+      "compileProbe": "CoreGraphics/ImageDrawing/compile_CGInterpolationQuality_conforms_Sendable"
+    },
+    {
+      "name": "CGInterpolationQuality.default",
+      "kind": "case",
+      "declaration": "case `default`",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cginterpolationquality/default",
+      "area": "CoreGraphics/ImageDrawing",
+      "compileProbe": "CoreGraphics/ImageDrawing/compile_CGInterpolationQuality_default"
+    },
+    {
+      "name": "CGInterpolationQuality.none",
+      "kind": "case",
+      "declaration": "case none",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cginterpolationquality/none",
+      "area": "CoreGraphics/ImageDrawing",
+      "compileProbe": "CoreGraphics/ImageDrawing/compile_CGInterpolationQuality_none"
+    },
+    {
+      "name": "CGInterpolationQuality.low",
+      "kind": "case",
+      "declaration": "case low",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cginterpolationquality/low",
+      "area": "CoreGraphics/ImageDrawing",
+      "compileProbe": "CoreGraphics/ImageDrawing/compile_CGInterpolationQuality_low"
+    },
+    {
+      "name": "CGInterpolationQuality.medium",
+      "kind": "case",
+      "declaration": "case medium",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cginterpolationquality/medium",
+      "area": "CoreGraphics/ImageDrawing",
+      "compileProbe": "CoreGraphics/ImageDrawing/compile_CGInterpolationQuality_medium"
+    },
+    {
+      "name": "CGInterpolationQuality.high",
+      "kind": "case",
+      "declaration": "case high",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cginterpolationquality/high",
+      "area": "CoreGraphics/ImageDrawing",
+      "compileProbe": "CoreGraphics/ImageDrawing/compile_CGInterpolationQuality_high"
+    },
+    {
+      "name": "CGInterpolationQuality.init(rawValue:)",
+      "kind": "init",
+      "declaration": "init?(rawValue: Int32)",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cginterpolationquality/init(rawvalue:)",
+      "area": "CoreGraphics/ImageDrawing",
+      "compileProbe": "CoreGraphics/ImageDrawing/compile_CGInterpolationQuality_init_rawValue"
+    },
+    {
+      "name": "CGInterpolationQuality.rawValue",
+      "kind": "property",
+      "declaration": "var rawValue: Int32 { get }",
+      "requirementOf": "RawRepresentable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/rawrepresentable/rawvalue-swift.property",
+      "area": "CoreGraphics/ImageDrawing",
+      "compileProbe": "CoreGraphics/ImageDrawing/compile_CGInterpolationQuality_rawValue"
     }
   ]
 }

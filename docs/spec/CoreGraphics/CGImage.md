@@ -67,8 +67,9 @@ How the entries were transcribed: a platform without a version on the page is le
 `deprecatedAt`, and is not deprecated for the oracle's SDK. Each entry has a compile probe of its
 own. `Copyable`, `Escapable` and `SendableMetatype` have no entries.
 
-Not in this area: masking (`masking(_:)`, `copy(maskingColorComponents:)`) and what a mask does when
-drawn (`CoreGraphics/ClipMasks`), drawing (`CoreGraphics/ImageDrawing`), and what
+Not in this area: masking (`masking(_:)`, `copy(maskingColorComponents:)`) and what they do when
+drawn (`CoreGraphics/ClipMasks`), drawing, that of an image mask by itself included
+(`CoreGraphics/ImageDrawing`), and what
 `docs/known-gaps/CoreGraphics/CGImage.md` lists.
 
 ## Documented behavior
