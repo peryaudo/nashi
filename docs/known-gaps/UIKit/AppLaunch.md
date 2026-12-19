@@ -56,14 +56,35 @@ The probes run in a host app that has already launched, so none of them sees a l
 unit tests of both entry points check the target against the documentation only. This area asks for no probe or oracle
 request for these points.
 
+## Changes from inside a presentation, key or appearance callback
+
+A window, its key state or its root controller changed from inside its own callbacks may stay a gap of this area. The probes and goldens
+stay unchanged and may fail; `fix UIKit/AppLaunchReentrantPresentation` in the backlog takes them, and no further
+probe is added here. The memo gives the full order under Q16, Q17 and Q19.
+
+| Probe | The oracle records |
+|---|---|
+| `appearance_hide_in_will` | Every first-appearance callback once, finished while hidden; the window ends hidden and key; a second showing adds no callback |
+| `appearance_hide_in_is_appearing` | The same callbacks; the window ends hidden and not key |
+| `root_move_will_replace`, `root_move_did_replace` | Both controllers finish appearing and both views stay attached, in two window children; the replacement is the root |
+| `root_move_will_clear`, `root_move_did_clear` | The root is nil, but the original finishes appearing and its view stays attached; two window children |
+| `root_move_will_hide`, `root_move_did_hide` | The original finishes appearing and stays attached; the window ends hidden and key |
+| `key_transfer_reentrant_resign` | The third window ends key; the second still gets `becomeKey()` last, while not key |
+
+What the target gives for each is not recorded yet: these probes have not been run on the target since their
+goldens were made. Until a conformance run gives it, none of them is reported as matching or as failing.
+
+`appearance_hide_after_show` is not such a case. It hides the window after `makeKeyAndVisible()` has returned, so the target
+has to match it.
+
 ## Public probe gaps
 
 - `application_reflected_class` records UIApplication on the oracle, while Nashi's Swift class
   reflects as UIKit.UIApplication (its Objective-C name is UIApplication).
 
 The repaired public geometry, scale and delegate probes, both additional hidden-root probes and the three inherited-member
-compile probes pass on the target. The latest AppLaunch conformance run reports 99 of 100 passing, with only the
-reflected-class gap above.
+compile probes pass on the target. The last AppLaunch conformance run reported 99 of 100 passing, with only the
+reflected-class gap above. It was made before the ten probes of interrupted presentation and nested key transfer were added.
 
 The public application identity probe installs a delegate locally and restores the prior value.
 This checks the delegate property in both probe hosts, not the installation of a delegate by an entry point.

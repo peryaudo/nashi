@@ -273,13 +273,37 @@ The following answers are from the public goldens in `conformance/goldens/UIKit/
   turn by isAppearing, willLayout, didLayout, didAppear. The frame already fills the window and
   the view has a superview in willAppear but has no window until later. All appearance arguments
   are false. Repeated key requests do not repeat callbacks.
+- Q16, hidden after `makeKeyAndVisible()` has returned: `appearance_hide_after_show` shows the hiding stops nothing.
+  At the next run-loop turn isAppearing, willLayout, didLayout and didAppear come although the window is
+  hidden. The window is then not key, and its root view stays loaded and attached. Showing it again adds no callback,
+  neither before the call returns nor after the run loop has run; the window is key again and the view is the same object.
+  So the first appearance is completed while hidden, not abandoned, and not restarted by the second showing.
+- Q16, hidden from a callback: `appearance_hide_in_will` and `appearance_hide_in_is_appearing` show the same: each
+  callback comes once in the order of an undisturbed showing, and the second showing adds none. In both the view is attached to the
+  hidden window. After hiding in willAppear the window is hidden and key; after hiding in isAppearing it is
+  hidden and not key.
 - Q17–Q18: `root_reassign`, `root_remove`, `root_replace`, `root_replacement_order` show same-root
   assignment preserves the hierarchy, removing or replacing detaches the old root before loading
   the replacement, and the window retains one child even after removal. Contrary to D17,
   `root_removes_hidden_subview` and `root_removes_visible_subview` show existing ordinary subviews remain.
+- Q17, changes during the root view's first attachment: the answers are the same from `willMove(toSuperview:)`
+  (`root_move_will_*`) and from `didMoveToSuperview()` (`root_move_did_*`), apart from the movement callback's own name. In all six
+  the presentation of the original controller goes on: its willAppear comes after the change, and isAppearing,
+  willLayout, didLayout and didAppear follow at the run loop, once each.
+  - `..._replace`: the replacement loads and gets didLoad and willAppear inside the assignment, before the original's
+    willAppear. At the run loop the replacement's isAppearing, willLayout and didLayout come first, then the original's three, then
+    the replacement's didAppear, then the original's. The replacement is the root, but both views stay attached: the window has
+    two children, the original's chain first.
+  - `..._clear`: the root is nil, yet the original's view stays attached and appears. The window again has two
+    children; the second chain ends without a root view.
+  - `..._hide`: the original stays root and attached, with one window child. The window ends hidden and key.
 - Q19: `key_transfer` shows the new key state is installed before resign and become callbacks,
   in that order, and hiding the key window resigns it. `key_hidden_window` confirms hidden windows
   can become key. `key_ineligible_window` confirms ineligible windows can show without becoming key.
+  `key_transfer_reentrant_resign` shows that a nested transfer does not cancel the outer one's callbacks. The second window is
+  already key when the first's `resignKey()` is entered. The nested `makeKey()` on the third then gives
+  the second's resign and the third's become. After the first's resign returns, the second still gets
+  `becomeKey()`, with its `isKeyWindow` false. The third stays key, also after the run loop has run.
 - Q20–Q21: `first_view_read`, `inspect_unloaded_view`, `load_if_needed_twice` confirm lazy loading
   happens once and inspection does not load.
 - Q22–Q24: `assign_unloaded_view` and `direct_load_view` show assignment and direct load do not
@@ -314,7 +338,8 @@ The following answers are from the public goldens in `conformance/goldens/UIKit/
 - A principal class that is also the delegate (D3): a standalone app that names one subclass of `UIApplication` for both.
 - A delegate or principal class name that does not exist: the same app with such a name; it may end the process.
 - Rotation, other devices, a second screen, and assigning `screen`.
-- A window hidden and shown again after its root completed its first appearance.
+- A window hidden and shown again after its root completed its first appearance while visible. Record the appearance
+  log and hierarchy after each transition.
 - Replacing the controller from inside its own load or appearance callback, and changing a loaded
   root's view while it is installed. Record the final hierarchy and callback order.
 - `init(coder:)` and `encode(with:)` of a view controller: archiving a plain controller and reading it back.
@@ -336,7 +361,10 @@ The additional public probes record interrupted first presentation (`appearance_
 `root_move_did_clear`, `root_move_did_hide`), and a nested key-window transfer (`key_transfer_reentrant_resign`).
 The appearance and movement probes record immediate and run-loop-settled state, followed by a structural snapshot
 after the callback logs have been recorded, since taking a snapshot can itself drive layout. The disappearance callbacks
-remain outside the scope of AppLaunch. The oracle answers for these new probes are pending.
+remain outside the scope of AppLaunch. Their oracle answers are under Q16, Q17 and Q19 above. Changes made from inside a
+callback are bounded by the item's goal: the target may differ there, and `docs/known-gaps/UIKit/AppLaunch.md` names those probes.
+`appearance_hide_after_show` changes the window outside any callback, so it is not among them and the target has to match it.
+No further probe is asked for such cases.
 
 The holdout samples the public behaviors of window construction, hidden root installation, root
 replacement, showing and hierarchy, first appearance callbacks, view resizing, first access, resetting and assigning the
