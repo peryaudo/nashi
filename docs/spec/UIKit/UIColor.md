@@ -269,8 +269,9 @@ also differ.
   the 45 distinct sampled linear-gray inputs and output pairs matched at
   most 30 of the 45 pairs. These observations do not establish a complete
   rounding rule.
-- `hsb_small_negative_hues` shows that the hue multiplied by six and
-  reduced modulo six uses a truncating integer sector. Negative fractional
+- `hsb_small_negative_hues` shows a truncating integer sector of the hue
+  scaled to six sectors ("Hue arithmetic" below gives the order of the
+  reduction and the scaling). Negative fractional
   sectors between -1 and zero use sector zero with a negative fraction;
   negative integer sectors give zero RGB. Negative integral hues wrap to
   red with the usual saturation. The `hsb_hue_*infinity` and
@@ -431,31 +432,36 @@ probes pass and the twelve documented known gaps remain unchanged.
 The target judge reports 190/202 public probes passing, including both
 additional probes. The twelve documented known gaps remain unchanged.
 
-## Additional fixed-color coverage awaiting oracle observations
+## Hue arithmetic and alpha replacement of native colors
 
-The landing judge reported overfit for UIKit/UIColor. The public coverage review
-identified these additional cases within the fixed-color scope:
+Four probes with goldens combine inputs that the earlier ones vary one at a time. The rules below are
+in `Double`, rounded after each operation in the order written. They were evaluated against the
+goldens named and give every recorded RGB or HSB bit of them.
 
-- U5–U6. `hsb_finite_sector_boundaries` samples the representable hues adjacent
-  to every sector boundary using several saturation/brightness pairs, including
-  extended saturation. `hsb_finite_extended_interactions` samples multiple
-  rotations and sextant interiors with varied saturation and brightness,
-  including simultaneous extended components and signed zero brightness.
-  Existing public probes vary many of these parameters in isolation. The
-  new probes record the exact stored RGB component bits for their interaction.
-- U12–U13. `getHue_finite_component_orderings` permutes finite native RGB
-  components across all six channel orders. It includes positive and mixed-sign
-  colors, tied extrema other than the primaries, nearly achromatic components,
-  and signed zero and subnormal chroma. Success and exact HSB output bits
-  distinguish channel selection and arithmetic at these boundaries.
-- U16. `withAlpha_native_getter_interaction` records native RGB getter and
-  stored component bits after replacing alpha with signed zeros, finite values,
-  infinities and NaN on RGB, white, HSB and fixed named colors. It also checks
-  the retained original components after the replacements. This observes how
-  each creation route interacts with the alpha clamp and native getter.
-
-These are independent native-color observations. No additional color-space
-conversion arithmetic or instance identity is measured.
+- U5, U6. HSB to RGB. Reduce the hue first and scale it after: `x = fmod(hue, 1) * 6`, sector `i` the
+  integer part of `x` toward zero, `f = x - i`. With `s` and `b` for saturation and brightness:
+  `p = b * (1 - s)`, `q = b * (1 - s * f)`, `t = b * (1 - s * (1 - f))`. Sectors 0 to 5 give
+  (b, t, p), (q, b, p), (p, b, t), (p, q, b), (t, p, b), (b, p, q); a negative sector gives zero RGB.
+  `fmod(hue * 6, 6)` is not the rule: in `hsb_finite_sector_boundaries` it misses the last bits
+  of green for the hue next above 1, in two of the three saturation and brightness pairs. Goldens:
+  `hsb_finite_sector_boundaries` (63 colors), `hsb_finite_extended_interactions` (50),
+  `hsb_small_negative_hues`, `hsb_hue_outside`, `hsb_hue_multiplication_boundary`.
+- U12, U13. RGB to HSB for finite components. `M` is the largest component, `d` is `M` less the
+  smallest. If `M <= 0` or `d` is 0, hue and saturation are 0. Otherwise saturation is `d / M`, and with
+  `r' = (M - r) / d`, and `g'` and `b'` likewise, `k` is `b' - g'` when red equals `M`, else
+  `2 + (r' - b')` when green does, else `4 + (g' - r')`. The hue is `k / 6`, or `(k + 6) / 6` when `k`
+  is negative. Dividing the difference of two components by `d` directly, or adding 1 after the
+  division by 6, misses recorded bits of `getHue_finite_component_orderings`. Goldens:
+  `getHue_finite_component_orderings` (60 colors, with ties, subnormal chroma and signed zeros; every
+  call returns true), `getHue_rgb`, `getHue_extended`, `hsb_roundtrip`. Nonfinite components and chroma
+  that overflows follow the section on extreme components above.
+- U16, U17. `withAlpha_native_getter_interaction`: on RGB, white, HSB and fixed named colors the
+  replacement keeps the stored color components, `getRed` succeeds, and its alpha has the bits of the
+  alpha of `cgColor`. 0.43 is kept, positive infinity becomes 1, NaN stays NaN. Negative infinity
+  becomes positive zero, and -0.0 keeps its sign, unless the original alpha is a zero of either sign:
+  then every replacement that clamps to zero gives the original's zero, with its sign. This agrees
+  with returning the receiver when the clamped replacement compares equal to its alpha. The
+  original color keeps its components and alpha.
 
 ## Ended the process
 
