@@ -62,13 +62,16 @@ declaration only.
 
 ## Unspecified: confirm with a probe
 
-- `UIView:NSTouchBarProvider`: the protocol is AppKit's, and its page names iOS 13.0
-  (https://developer.apple.com/documentation/appkit/nstouchbarprovider). Its compile probe,
-  `compile_UIView_conforms_NSTouchBarProvider`, tells whether a build for iOS can name the protocol: it builds,
-  or the compiler refuses the import or the name. If refused, the entry is wrong for iOS, and its
-  `availability.iOS` becomes null.
-- `UIView:AppEntityAnnotatable`, `appEntityIdentifier` and `appEntityUIElementProvider` are declared by AppIntents, by
-  the module their pages name. Their compile probes tell whether importing UIKit and AppIntents is enough.
+- The iOS oracle compiler rejected `UIView:NSTouchBarProvider` because AppKit could not be imported.
+  It also rejected `UIView:AppEntityAnnotatable`, `appEntityIdentifier` and the provider types
+  `AppEntityUIElementsContext` and `AppEntityUIElement` after importing AppIntents. These four entries
+  retain their documented declarations and other platform availability, but have `availability.iOS: null`
+  and no linked compile probe. Their repaired probes check module availability, the runtime conformance
+  query, or the related `EntityIdentifier` type. They cannot attest the missing declarations. The
+  compiler diagnostics are the evidence for the inventory correction.
+- The oracle compiler required escaping animation closures in the three duration-based `animate`
+  forms, the spring damping form, both keyframe animation forms and `addKeyframe`. Their inventory
+  declarations and compile probes now mark the animation parameter `@escaping`.
 - `animate(_:changes:completion:)` takes an `Animation` of SwiftUI
   (https://developer.apple.com/documentation/uikit/uiview/animate(_:changes:completion:)). Its compile probe
   tells whether importing UIKit and SwiftUI is enough.

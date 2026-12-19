@@ -1,14 +1,16 @@
 // SPDX-License-Identifier: Apache-2.0
-import Foundation
 import UIKit
-import CoreGraphics
-import QuartzCore
-import AppIntents
 import ProbeKit
+#if canImport(AppIntents)
+import AppIntents
+#endif
 
 @MainActor
 func probe_UIKit_UIView_compile_UIView_appEntityUIElementProvider(_ r: Recorder) {
-    let _: (UIView) -> ((UIView, AppEntityUIElementsContext) -> [AppEntityUIElement])? = { $0.appEntityUIElementProvider }
-    let _: (UIView, ((UIView, AppEntityUIElementsContext) -> [AppEntityUIElement])?) -> Void = { $0.appEntityUIElementProvider = $1 }
-    r.record("compiled", true)
+    // The oracle compiler could import AppIntents but could not name the provider types.
+    #if canImport(AppIntents)
+    r.record("canImportAppIntents", true)
+    #else
+    r.record("canImportAppIntents", false)
+    #endif
 }

@@ -2817,7 +2817,7 @@
       "kind": "conformance",
       "declaration": "extension UIView : AppEntityAnnotatable",
       "availability": {
-        "iOS": "18.4",
+        "iOS": null,
         "iPadOS": "18.4",
         "macCatalyst": "18.4",
         "tvOS": "18.4",
@@ -2826,7 +2826,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uiview",
       "area": "UIKit/UIView",
-      "compileProbe": "UIKit/UIView/compile_UIView_conforms_AppEntityAnnotatable"
+      "compileProbe": null
     },
     {
       "name": "UIView:CALayerDelegate",
@@ -2893,14 +2893,14 @@
       "kind": "conformance",
       "declaration": "extension UIView : NSTouchBarProvider",
       "availability": {
-        "iOS": "13.0",
+        "iOS": null,
         "iPadOS": "13.0",
         "macCatalyst": "13.1"
       },
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uiview",
       "area": "UIKit/UIView",
-      "compileProbe": "UIKit/UIView/compile_UIView_conforms_NSTouchBarProvider"
+      "compileProbe": null
     },
     {
       "name": "UIView:Sendable",
@@ -5992,51 +5992,6 @@
       "compileProbe": "UIKit/UIView/compile_UIView_animate_springDuration_bounce_initialSpringVelocity_delay_options_animations_completion"
     },
     {
-      "name": "UIView.animate(withDuration:delay:options:animations:completion:)",
-      "kind": "method",
-      "declaration": "class func animate(withDuration duration: TimeInterval, delay: TimeInterval, options: UIView.AnimationOptions = [], animations: () -> Void, completion: ((Bool) -> Void)? = nil)",
-      "availability": {
-        "iOS": "4.0",
-        "iPadOS": "4.0",
-        "macCatalyst": "13.1",
-        "visionOS": "1.0"
-      },
-      "deprecated": false,
-      "url": "https://developer.apple.com/documentation/uikit/uiview/animate(withduration:delay:options:animations:completion:)",
-      "area": "UIKit/UIView",
-      "compileProbe": "UIKit/UIView/compile_UIView_animate_withDuration_delay_options_animations_completion"
-    },
-    {
-      "name": "UIView.animate(withDuration:animations:completion:)",
-      "kind": "method",
-      "declaration": "class func animate(withDuration duration: TimeInterval, animations: () -> Void, completion: ((Bool) -> Void)? = nil)",
-      "availability": {
-        "iOS": "4.0",
-        "iPadOS": "4.0",
-        "macCatalyst": "13.1",
-        "visionOS": "1.0"
-      },
-      "deprecated": false,
-      "url": "https://developer.apple.com/documentation/uikit/uiview/animate(withduration:animations:completion:)",
-      "area": "UIKit/UIView",
-      "compileProbe": "UIKit/UIView/compile_UIView_animate_withDuration_animations_completion"
-    },
-    {
-      "name": "UIView.animate(withDuration:animations:)",
-      "kind": "method",
-      "declaration": "class func animate(withDuration duration: TimeInterval, animations: () -> Void)",
-      "availability": {
-        "iOS": "4.0",
-        "iPadOS": "4.0",
-        "macCatalyst": "13.1",
-        "visionOS": "1.0"
-      },
-      "deprecated": false,
-      "url": "https://developer.apple.com/documentation/uikit/uiview/animate(withduration:animations:)",
-      "area": "UIKit/UIView",
-      "compileProbe": "UIKit/UIView/compile_UIView_animate_withDuration_animations"
-    },
-    {
       "name": "UIView.transition(with:duration:options:animations:completion:)",
       "kind": "method",
       "declaration": "class func transition(with view: UIView, duration: TimeInterval, options: UIView.AnimationOptions = [], animations: (() -> Void)?, completion: ((Bool) -> Void)? = nil)",
@@ -6067,51 +6022,6 @@
       "compileProbe": "UIKit/UIView/compile_UIView_transition_from_to_duration_options_completion"
     },
     {
-      "name": "UIView.animateKeyframes(withDuration:delay:options:animations:completion:)",
-      "kind": "method",
-      "declaration": "class func animateKeyframes(withDuration duration: TimeInterval, delay: TimeInterval, options: UIView.KeyframeAnimationOptions = [], animations: () -> Void, completion: (@Sendable (Bool) -> Void)? = nil)",
-      "availability": {
-        "iOS": "7.0",
-        "iPadOS": "7.0",
-        "macCatalyst": "13.1",
-        "visionOS": "1.0"
-      },
-      "deprecated": false,
-      "url": "https://developer.apple.com/documentation/uikit/uiview/animatekeyframes(withduration:delay:options:animations:completion:)",
-      "area": "UIKit/UIView",
-      "compileProbe": "UIKit/UIView/compile_UIView_animateKeyframes_withDuration_delay_options_animations_completion"
-    },
-    {
-      "name": "UIView.animateKeyframes(withDuration:delay:options:animations:)",
-      "kind": "method",
-      "declaration": "class func animateKeyframes(withDuration duration: TimeInterval, delay: TimeInterval, options: UIView.KeyframeAnimationOptions = [], animations: () -> Void) async -> Bool",
-      "availability": {
-        "iOS": "7.0",
-        "iPadOS": "7.0",
-        "macCatalyst": "13.1",
-        "visionOS": "1.0"
-      },
-      "deprecated": false,
-      "url": "https://developer.apple.com/documentation/uikit/uiview/animatekeyframes(withduration:delay:options:animations:completion:)",
-      "area": "UIKit/UIView",
-      "compileProbe": "UIKit/UIView/compile_UIView_animateKeyframes_withDuration_delay_options_animations_async"
-    },
-    {
-      "name": "UIView.addKeyframe(withRelativeStartTime:relativeDuration:animations:)",
-      "kind": "method",
-      "declaration": "class func addKeyframe(withRelativeStartTime frameStartTime: Double, relativeDuration frameDuration: Double, animations: () -> Void)",
-      "availability": {
-        "iOS": "7.0",
-        "iPadOS": "7.0",
-        "macCatalyst": "13.1",
-        "visionOS": "1.0"
-      },
-      "deprecated": false,
-      "url": "https://developer.apple.com/documentation/uikit/uiview/addkeyframe(withrelativestarttime:relativeduration:animations:)",
-      "area": "UIKit/UIView",
-      "compileProbe": "UIKit/UIView/compile_UIView_addKeyframe_withRelativeStartTime_relativeDuration_animations"
-    },
-    {
       "name": "UIView.perform(_:on:options:animations:completion:)",
       "kind": "method",
       "declaration": "class func perform(_ animation: UIView.SystemAnimation, on views: [UIView], options: UIView.AnimationOptions = [], animations parallelAnimations: (() -> Void)?, completion: ((Bool) -> Void)? = nil)",
@@ -6125,21 +6035,6 @@
       "url": "https://developer.apple.com/documentation/uikit/uiview/perform(_:on:options:animations:completion:)",
       "area": "UIKit/UIView",
       "compileProbe": "UIKit/UIView/compile_UIView_perform_on_options_animations_completion"
-    },
-    {
-      "name": "UIView.animate(withDuration:delay:usingSpringWithDamping:initialSpringVelocity:options:animations:completion:)",
-      "kind": "method",
-      "declaration": "class func animate(withDuration duration: TimeInterval, delay: TimeInterval, usingSpringWithDamping dampingRatio: CGFloat, initialSpringVelocity velocity: CGFloat, options: UIView.AnimationOptions = [], animations: () -> Void, completion: ((Bool) -> Void)? = nil)",
-      "availability": {
-        "iOS": "7.0",
-        "iPadOS": "7.0",
-        "macCatalyst": "13.1",
-        "visionOS": "1.0"
-      },
-      "deprecated": false,
-      "url": "https://developer.apple.com/documentation/uikit/uiview/animate(withduration:delay:usingspringwithdamping:initialspringvelocity:options:animations:completion:)",
-      "area": "UIKit/UIView",
-      "compileProbe": "UIKit/UIView/compile_UIView_animate_withDuration_delay_usingSpringWithDamping_initialSpringVelocity_options_animations_completion"
     },
     {
       "name": "UIView.performWithoutAnimation(_:)",
@@ -8065,7 +7960,7 @@
       "kind": "property",
       "declaration": "@MainActor @preconcurrency var appEntityUIElementProvider: ((UIView, AppEntityUIElementsContext) -> [AppEntityUIElement])? { get set }",
       "availability": {
-        "iOS": "18.4",
+        "iOS": null,
         "iPadOS": "18.4",
         "macCatalyst": "18.4",
         "tvOS": "18.4",
@@ -8074,7 +7969,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uiview/appentityuielementprovider",
       "area": "UIKit/UIView",
-      "compileProbe": "UIKit/UIView/compile_UIView_appEntityUIElementProvider"
+      "compileProbe": null
     },
     {
       "name": "UIView.setNeedsUpdateProperties()",
@@ -8467,7 +8362,7 @@
       "kind": "property",
       "declaration": "@MainActor @preconcurrency var appEntityIdentifier: EntityIdentifier? { get set }",
       "availability": {
-        "iOS": "18.4",
+        "iOS": null,
         "iPadOS": "18.4",
         "macCatalyst": "18.4",
         "tvOS": "18.4",
@@ -8476,7 +8371,112 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/uikit/uiview/appentityidentifier",
       "area": "UIKit/UIView",
-      "compileProbe": "UIKit/UIView/compile_UIView_appEntityIdentifier"
+      "compileProbe": null
+    },
+    {
+      "name": "UIView.animate(withDuration:delay:options:animations:completion:)",
+      "kind": "method",
+      "declaration": "class func animate(withDuration duration: TimeInterval, delay: TimeInterval, options: UIView.AnimationOptions = [], animations: @escaping () -> Void, completion: ((Bool) -> Void)? = nil)",
+      "availability": {
+        "iOS": "4.0",
+        "iPadOS": "4.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiview/animate(withduration:delay:options:animations:completion:)",
+      "area": "UIKit/UIView",
+      "compileProbe": "UIKit/UIView/compile_UIView_animate_withDuration_delay_options_animations_completion"
+    },
+    {
+      "name": "UIView.animate(withDuration:animations:completion:)",
+      "kind": "method",
+      "declaration": "class func animate(withDuration duration: TimeInterval, animations: @escaping () -> Void, completion: ((Bool) -> Void)? = nil)",
+      "availability": {
+        "iOS": "4.0",
+        "iPadOS": "4.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiview/animate(withduration:animations:completion:)",
+      "area": "UIKit/UIView",
+      "compileProbe": "UIKit/UIView/compile_UIView_animate_withDuration_animations_completion"
+    },
+    {
+      "name": "UIView.animate(withDuration:animations:)",
+      "kind": "method",
+      "declaration": "class func animate(withDuration duration: TimeInterval, animations: @escaping () -> Void)",
+      "availability": {
+        "iOS": "4.0",
+        "iPadOS": "4.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiview/animate(withduration:animations:)",
+      "area": "UIKit/UIView",
+      "compileProbe": "UIKit/UIView/compile_UIView_animate_withDuration_animations"
+    },
+    {
+      "name": "UIView.animateKeyframes(withDuration:delay:options:animations:completion:)",
+      "kind": "method",
+      "declaration": "class func animateKeyframes(withDuration duration: TimeInterval, delay: TimeInterval, options: UIView.KeyframeAnimationOptions = [], animations: @escaping () -> Void, completion: (@Sendable (Bool) -> Void)? = nil)",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiview/animatekeyframes(withduration:delay:options:animations:completion:)",
+      "area": "UIKit/UIView",
+      "compileProbe": "UIKit/UIView/compile_UIView_animateKeyframes_withDuration_delay_options_animations_completion"
+    },
+    {
+      "name": "UIView.animateKeyframes(withDuration:delay:options:animations:)",
+      "kind": "method",
+      "declaration": "class func animateKeyframes(withDuration duration: TimeInterval, delay: TimeInterval, options: UIView.KeyframeAnimationOptions = [], animations: @escaping () -> Void) async -> Bool",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiview/animatekeyframes(withduration:delay:options:animations:completion:)",
+      "area": "UIKit/UIView",
+      "compileProbe": "UIKit/UIView/compile_UIView_animateKeyframes_withDuration_delay_options_animations_async"
+    },
+    {
+      "name": "UIView.addKeyframe(withRelativeStartTime:relativeDuration:animations:)",
+      "kind": "method",
+      "declaration": "class func addKeyframe(withRelativeStartTime frameStartTime: Double, relativeDuration frameDuration: Double, animations: @escaping () -> Void)",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiview/addkeyframe(withrelativestarttime:relativeduration:animations:)",
+      "area": "UIKit/UIView",
+      "compileProbe": "UIKit/UIView/compile_UIView_addKeyframe_withRelativeStartTime_relativeDuration_animations"
+    },
+    {
+      "name": "UIView.animate(withDuration:delay:usingSpringWithDamping:initialSpringVelocity:options:animations:completion:)",
+      "kind": "method",
+      "declaration": "class func animate(withDuration duration: TimeInterval, delay: TimeInterval, usingSpringWithDamping dampingRatio: CGFloat, initialSpringVelocity velocity: CGFloat, options: UIView.AnimationOptions = [], animations: @escaping () -> Void, completion: ((Bool) -> Void)? = nil)",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiview/animate(withduration:delay:usingspringwithdamping:initialspringvelocity:options:animations:completion:)",
+      "area": "UIKit/UIView",
+      "compileProbe": "UIKit/UIView/compile_UIView_animate_withDuration_delay_usingSpringWithDamping_initialSpringVelocity_options_animations_completion"
     }
   ]
 }

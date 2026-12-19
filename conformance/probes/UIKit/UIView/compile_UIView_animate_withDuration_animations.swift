@@ -7,6 +7,6 @@ import ProbeKit
 
 @MainActor
 func probe_UIKit_UIView_compile_UIView_animate_withDuration_animations(_ r: Recorder) {
-    let _: (TimeInterval, () -> Void) -> Void = { UIView.animate(withDuration: $0, animations: $1) }
+    let _: (TimeInterval, @escaping () -> Void) -> Void = { UIView.animate(withDuration: $0, animations: $1) }
     r.record("compiled", true)
 }
