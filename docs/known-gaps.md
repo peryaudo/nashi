@@ -923,7 +923,7 @@ failures above and the 90 probes named below, which are of these kinds:
 - 2026-12-18 The three documented `formattedDescription` properties are absent in the oracle SDK, including when CoreFoundation is imported. They await an SDK with these declarations.
 - Settled 2026-12-18: the 32 representation failures recorded before
   `CoreGraphics/GeometryCTypes` are resolved by importing the four structures and
-  `CGRectEdge` from the C header. The public target judge reports 547/547 PASS,
+  `CGRectEdge` from the C header. The public target judge reports 548/548 PASS,
   including the layout and mirror type names, the enum text and mirrors, unknown raw
   values, and the exhaustive switch. No public geometry probe remains failing.
 

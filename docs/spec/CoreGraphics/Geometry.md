@@ -210,11 +210,11 @@ Equality, hashing, text and coding
   into the Swift overlay. The target imports the C `CGFloat` typedef as the Swift
   `CoreGraphics.CGFloat` in writable key paths and in Objective-C method arguments and results.
   The standalone Objective-C round-trip test records five successful checks.
-  `make conform FILTER=CoreGraphics/Geometry` records 547/547 public probes passing.
+  `make conform FILTER=CoreGraphics/Geometry` records 548/548 public probes passing.
 - The C enum uses open C values and a frozen Swift declaration to support exhaustive switches.
   Its Swift initializer preserves the entire UInt32 representation, including unnamed values.
-  The target's synthesized frozen-enum `RawRepresentable` witness, however, returns nil for an
-  unnamed value when invoked through a generic constraint.
+  The Swift extension explicitly declares the `RawRepresentable` conformance so generic
+  initialization uses the same initializer.
 
 - Non-finite operands (an infinity or NaN in a coordinate, size or distance, and operations beyond
   the numerical bounds of `infinite`) are bounded by ADR-0248 as amended. A probe of them that does
@@ -465,13 +465,14 @@ bit-encoding probe sources.
   as `3fb9999999999998`, agreeing with subtracting twice the inset from the
   standardized extent.
 
-## Pending oracle observation
+## Generic raw-value initializer oracle answer
 
 - U4: `rect_edge_raw_generic` calls `T.init(rawValue:)` through `T: RawRepresentable`,
   with T equal to CGRectEdge and raw values 0, 4 and UInt32.max. It records nil status
   and the resulting raw value when initialization succeeds, to compare the protocol
   requirement's behavior with the direct initializer in `rect_edge_raw_invalid`.
-  The generic result awaits oracle observation.
+  The oracle records all three nil statuses as false and raw values `0`, `4`, and
+  `4294967295`, matching direct initialization.
 
 ## Not probed
 

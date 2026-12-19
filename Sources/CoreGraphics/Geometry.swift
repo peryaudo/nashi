@@ -350,7 +350,7 @@ extension CGRect: Codable {
     }
 }
 
-extension CGRectEdge {
+extension CGRectEdge: RawRepresentable {
     // Preserve unnamed C values even though Swift can exhaustively switch on the enum.
     public init?(rawValue: UInt32) {
         self = unsafeBitCast(rawValue, to: CGRectEdge.self)
