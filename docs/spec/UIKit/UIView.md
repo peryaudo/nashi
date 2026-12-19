@@ -328,6 +328,10 @@ tag lookup, window membership, coordinate conversion, snapshots, and the indepen
 inputs of V60–V66. The holdout samples the same behaviors with changed inputs, including geometry,
 tree ordering, callbacks, appearance, conversions and snapshots.
 
+Additional public probes `viewWithTag_zero_tree` (V47) and `window_leaf_removal`
+(V50) distinguish zero-tag lookup through a populated tree and direct leaf removal
+from a window hierarchy. Their oracle answers are pending.
+
 The lifetime probes drain an autorelease pool before reading a weak reference. The tint default
 probe observes the host's standing interface style without changing it. The subclass initializer
 probe restores its read counter before returning.
