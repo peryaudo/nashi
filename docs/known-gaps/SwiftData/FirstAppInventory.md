@@ -2,7 +2,7 @@
 # Known gaps: SwiftData/FirstAppInventory
 
 The public compile witnesses have successful oracle goldens. The Linux target lacks this
-module in the filtered probe build, so these 19 probes wait for
+module in the filtered probe build, so these 20 probes wait for
 harness/first-app-modules, SwiftData/FirstAppDeclarations and SwiftData/Macros.
 They remain public, with their original goldens, and are not skipped. The report records
 their Linux compile status independently of oracle ownership evidence.
@@ -25,6 +25,7 @@ Probe IDs below are relative to this area.
 - `compile_ownership_type_ModelConfiguration`
 - `compile_ownership_type_ModelContainer`
 - `compile_ownership_type_ModelContext`
+- `compile_ownership_type_PersistentModel`
 - `compile_ownership_type_Query`
 - `compile_ownership_type_Schema`
 - `compile_ownership_type_Schema_Version`

@@ -9,7 +9,7 @@ references, including the explicit receiver spelling used in a member witness.
 
 ## Oracle answers
 
-The 128 public probes under `SwiftUI/FirstAppInventory`, `SwiftData/FirstAppInventory`,
+The 167 public probes under `SwiftUI/FirstAppInventory`, `SwiftData/FirstAppInventory`,
 `UIKit/FirstAppInventory` and `UserNotifications/FirstAppInventory` each have a current
 oracle golden recording `compiles = true`. The mapping file names each probe, and the
 report checks the golden against the source hash before using it.
@@ -19,7 +19,11 @@ report checks the golden against the source hash before using it.
   `SwiftData/FirstAppInventory/compile_ownership_type_ModelContainer`,
   `UIKit/FirstAppInventory/compile_ownership_type_UIScene`, and
   `UserNotifications/FirstAppInventory/compile_ownership_type_UNUserNotificationCenter`
-  compile those public qualified names. The `compile_ownership_macro_*` probes in
+  compile those public qualified names. The follow-up 39 witnesses add the remaining
+  named SwiftUI types and initializers, `SwiftData/FirstAppInventory/compile_ownership_type_PersistentModel`,
+  the `UIBackgroundFetchResult`, `UIOpenURLContext` and `UISceneSession` type witnesses,
+  and the seven additional UserNotifications type and protocol witnesses. Their
+  individual IDs are in the mapping file. The `compile_ownership_macro_*` probes in
   SwiftData compile the given macro applications, and UIKit's
   `compile_ownership_function_UIImageWriteToSavedPhotosAlbum` compiles a reference
   to that function.
@@ -29,7 +33,12 @@ report checks the golden against the source hash before using it.
   `Text.padding(.horizontal)`, the `frame_*` probes compile the indicated argument
   combinations on `Text`, and
   `UserNotifications/FirstAppInventory/compile_ownership_member_notificationSettings`
-  compiles an awaited call on a `UNUserNotificationCenter`.
+  compiles an awaited call on a `UNUserNotificationCenter`. The follow-up
+  `SwiftUI/FirstAppInventory/compile_ownership_member_Path_init_rect` and
+  `SwiftUI/FirstAppInventory/compile_ownership_member_Path_init_cgPath` compile
+  `Path(rect)` and `Path(path)` with a `CGRect` and `CGPath`, respectively. Both
+  witness the written initializer spelling `Path.init(_:)`, without identifying
+  which overload the source expression selects.
 - The observations establish availability of these public references on the oracle.
   They do not establish overload identity, underlying declaring extension, behavior,
   or availability on the Linux target. The public passing list supplies the separate
@@ -48,8 +57,8 @@ nested type such as `EnvironmentValues.Diff` is excluded from the framework inve
 
 ## Target observations
 
-The filtered Linux conform judges reported `0/92 PASS` for SwiftUI, `0/19 PASS`
-for SwiftData, `0/12 PASS` for UIKit, and `0/5 PASS` for UserNotifications. Their
+The filtered Linux conform judges reported `0/120 PASS` for SwiftUI, `0/20 PASS`
+for SwiftData, `0/15 PASS` for UIKit, and `0/12 PASS` for UserNotifications. Their
 build diagnostics reported missing target modules. These are the missing-module
 known gaps for the item. Each probe remains listed in the corresponding
 `docs/known-gaps/<Module>/FirstAppInventory.md`; none was in the public passing list.

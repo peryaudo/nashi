@@ -2,22 +2,27 @@
 # Known gaps: SwiftUI/FirstAppInventory
 
 The public compile witnesses have successful oracle goldens. The Linux target lacks this
-module in the filtered probe build, so these 92 probes wait for
+module in the filtered probe build, so these 120 probes wait for
 harness/first-app-modules and SwiftUI/FirstAppDeclarations.
 They remain public, with their original goldens, and are not skipped. The report records
 their Linux compile status independently of oracle ownership evidence.
 
 Probe IDs below are relative to this area.
 
+- `compile_ownership_member_Animation_linear_duration`
 - `compile_ownership_member_Button_init_action_label`
+- `compile_ownership_member_CircularProgressViewStyle_init`
 - `compile_ownership_member_Color_clear`
 - `compile_ownership_member_Color_init`
+- `compile_ownership_member_ContentSizeCategory_allCases`
+- `compile_ownership_member_Divider_init`
 - `compile_ownership_member_EmptyView_init`
 - `compile_ownership_member_EnvironmentValues_init`
 - `compile_ownership_member_ForEach_init`
 - `compile_ownership_member_ForEach_init_identifiable`
 - `compile_ownership_member_GeometryReader_init_content`
 - `compile_ownership_member_Group_init`
+- `compile_ownership_member_GroupedListStyle_init`
 - `compile_ownership_member_HStack_init`
 - `compile_ownership_member_Image_init_uiImage`
 - `compile_ownership_member_List_init`
@@ -27,16 +32,24 @@ Probe IDs below are relative to this area.
 - `compile_ownership_member_NavigationPath_init`
 - `compile_ownership_member_NavigationStack_init`
 - `compile_ownership_member_NavigationStack_init_path`
+- `compile_ownership_member_Path_init`
+- `compile_ownership_member_Path_init_cgPath`
+- `compile_ownership_member_Path_init_rect`
 - `compile_ownership_member_ProgressView_init`
 - `compile_ownership_member_Rectangle_init`
+- `compile_ownership_member_RoundedRectangle_init_cornerRadius`
 - `compile_ownership_member_Section_init_header`
+- `compile_ownership_member_SegmentedPickerStyle_init`
 - `compile_ownership_member_Spacer_init`
 - `compile_ownership_member_Spacer_init_minLength`
+- `compile_ownership_member_StackNavigationViewStyle_init`
+- `compile_ownership_member_StrokeStyle_init_lineWidth`
 - `compile_ownership_member_Text_init`
 - `compile_ownership_member_ToolbarItem_init`
 - `compile_ownership_member_VStack_init`
 - `compile_ownership_member_VStack_init_alignment`
 - `compile_ownership_member_WindowGroup_init`
+- `compile_ownership_member_ZStack_init`
 - `compile_ownership_member_aspectRatio`
 - `compile_ownership_member_background`
 - `compile_ownership_member_blur`
@@ -66,10 +79,15 @@ Probe IDs below are relative to this area.
 - `compile_ownership_member_searchable`
 - `compile_ownership_member_sheet`
 - `compile_ownership_member_toolbar`
+- `compile_ownership_type_Animation`
 - `compile_ownership_type_App`
 - `compile_ownership_type_Binding`
 - `compile_ownership_type_Button`
+- `compile_ownership_type_CircularProgressViewStyle`
 - `compile_ownership_type_Color`
+- `compile_ownership_type_ColorScheme`
+- `compile_ownership_type_ContentSizeCategory`
+- `compile_ownership_type_Divider`
 - `compile_ownership_type_EmptyView`
 - `compile_ownership_type_Environment`
 - `compile_ownership_type_EnvironmentKey`
@@ -78,20 +96,29 @@ Probe IDs below are relative to this area.
 - `compile_ownership_type_ForEach`
 - `compile_ownership_type_GeometryReader`
 - `compile_ownership_type_Group`
+- `compile_ownership_type_GroupedListStyle`
 - `compile_ownership_type_HStack`
 - `compile_ownership_type_Image`
+- `compile_ownership_type_LayoutDirection`
 - `compile_ownership_type_List`
 - `compile_ownership_type_LocalizedStringKey`
 - `compile_ownership_type_NavigationLink`
 - `compile_ownership_type_NavigationPath`
 - `compile_ownership_type_NavigationStack`
+- `compile_ownership_type_Path`
 - `compile_ownership_type_PreferenceKey`
+- `compile_ownership_type_PreviewProvider`
 - `compile_ownership_type_ProgressView`
 - `compile_ownership_type_Rectangle`
+- `compile_ownership_type_RoundedRectangle`
 - `compile_ownership_type_Scene`
 - `compile_ownership_type_Section`
+- `compile_ownership_type_SegmentedPickerStyle`
+- `compile_ownership_type_Shape`
 - `compile_ownership_type_Spacer`
+- `compile_ownership_type_StackNavigationViewStyle`
 - `compile_ownership_type_State`
+- `compile_ownership_type_StrokeStyle`
 - `compile_ownership_type_Text`
 - `compile_ownership_type_ToolbarItem`
 - `compile_ownership_type_UIApplicationDelegateAdaptor`
@@ -101,3 +128,4 @@ Probe IDs below are relative to this area.
 - `compile_ownership_type_ViewBuilder`
 - `compile_ownership_type_ViewModifier`
 - `compile_ownership_type_WindowGroup`
+- `compile_ownership_type_ZStack`

@@ -135,6 +135,7 @@ let planned: PlannedType
 let plannedOnly: PlannedOnly
 let member = PlannedType.missingMember
 let transformed = planned.newModifier()
+let multiple = PlannedType.multiple()
 """)
         ownership = {"version": 1, "groups": [{
             "module": "NewKit", "basis": "planned", "source": "fixture planning list",
@@ -142,19 +143,23 @@ let transformed = planned.newModifier()
         ownership_path = self.put("docs/first-app-ownership.json", json.dumps(ownership))
         type_probe = "NewKit/FirstAppInventory/compile_ownership_type_PlannedType"
         member_probe = "NewKit/FirstAppInventory/compile_ownership_member_newModifier"
+        multiple_one = "NewKit/FirstAppInventory/compile_ownership_member_multiple_one"
+        multiple_two = "NewKit/FirstAppInventory/compile_ownership_member_multiple_two"
         golden_paths = {}
         golden_documents = {}
-        for probe in (type_probe, member_probe):
+        for probe in (type_probe, member_probe, multiple_one, multiple_two):
             source = "// Fixture compile witness " + probe + "\n"
             self.put("conformance/probes/" + probe + ".swift", source)
             golden = {"schema": 1, "probe": probe, "source_sha256": hashlib.sha256(source.encode()).hexdigest(),
                       "records": [{"key": "compiles", "kind": "value", "value": True}], "screenshots": []}
             golden_documents[probe] = golden
             golden_paths[probe] = self.put("conformance/goldens/" + probe + ".json", json.dumps(golden))
-        self.put("conformance/PASSING.txt", PROBE + "\n" + type_probe + "\n")
+        self.put("conformance/PASSING.txt", "\n".join(sorted((PROBE, type_probe, multiple_one))) + "\n")
         compile_map = {"version": 1, "entries": [
             {"probe": type_probe, "reference": "PlannedType", "symbol": "PlannedType"},
-            {"probe": member_probe, "reference": ".newModifier()", "symbol": "PlannedType.newModifier()"}]}
+            {"probe": member_probe, "reference": ".newModifier()", "symbol": "PlannedType.newModifier()"},
+            {"probe": multiple_one, "reference": "PlannedType.multiple()", "symbol": "PlannedType.multiple()"},
+            {"probe": multiple_two, "reference": "PlannedType.multiple()", "symbol": "PlannedType.multiple()"}]}
         map_path = self.put("docs/first-app-compile-probes.json", json.dumps(compile_map))
         self.put("app/Sources/Fixture/Excluded.swift", "import Kit\nlet x = Excluded()\n")
         self.put("app/Tests/FixtureTests/Tests.swift", "import Kit\nlet x = Excluded()\n")
@@ -171,13 +176,14 @@ let package = Package(name: "Dependency", products: [.library(name: "Dependency"
         self.assertEqual(result.returncode, 0, result.stderr)
         report = output.read_text()
         self.assertIn("| Kit | 5 | 12 | 3 | 2 | 0 |\n", report)
-        self.assertIn("| NewKit | 5 | 6 | 1 | 1 | 1 |\n", report)
+        self.assertIn("| NewKit | 6 | 8 | 1 | 1 | 1 |\n", report)
         self.assertIn("| NewKit.Missing | types | 1 | no | no entry | Missing (explicit module qualifier) |\n", report)
         self.assertIn("| Value.notInventoried | members | 1 | no | no entry | Value.notInventoried (receiver type inventory or declaration) |\n", report)
-        self.assertIn(f"| PlannedType | types | 2 | yes | yes | PlannedType (oracle compiles: {type_probe}) |\n", report)
+        self.assertIn(f"| PlannedType | types | 3 | yes | yes | PlannedType (oracle compiles: {type_probe}) |\n", report)
         self.assertIn(f"| PlannedType.missingMember | members | 1 | no | no entry | PlannedType.missingMember (root oracle compile: {type_probe}) |\n", report)
         self.assertIn(f"| .newModifier() | members | 1 | no | no | PlannedType.newModifier() (oracle compiles: {member_probe}) (receiver candidate) |\n", report)
         self.assertIn("| PlannedOnly | types | 1 | no | no entry | PlannedOnly (planned ownership: fixture planning list) |\n", report)
+        self.assertIn(f"| PlannedType.multiple() | members | 1 | some | some | PlannedType.multiple() (oracle compiles: {multiple_one}, {multiple_two}) |\n", report)
         self.assertIn("| Other | 1 | 1 | 0 | 0 | 0 |\n", report)
         self.assertIn("| Reexported | types | 1 | no | no entry | Reexported |\n", report)
         unresolved = report.split("## Unresolved\n", 1)[1]
@@ -211,7 +217,7 @@ let package = Package(name: "Dependency", products: [.library(name: "Dependency"
         map_path.write_text(json.dumps(compile_map))
         result = run(command)
         self.assertEqual(result.returncode, 3, result.stderr)
-        self.assertIn(f"unmapped first-app ownership probes: {member_probe}", result.stderr)
+        self.assertIn(f"unmapped first-app ownership probes: {multiple_two}", result.stderr)
         self.assertEqual(output.read_text(), report)
         compile_map["entries"].append(saved_entry)
         map_path.write_text(json.dumps(compile_map))
