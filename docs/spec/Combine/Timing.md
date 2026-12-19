@@ -805,9 +805,12 @@ are the counters of `now` and `minimumTolerance`.
   and the options when the subscription arrives, before the downstream gets it, and again on the first
   request, where the new timer is scheduled before the old one is cancelled and the request then
   passes on (`timeout_first_period`, `timeout_subscription_demand`).
+  `timeout_repeated_demand` records that both initial `.max(1)` and initial `.unlimited`
+  restart the timer at 1000 for a deadline of 1050. A subsequent `.max(2)` at 1025 passes
+  upstream without scheduling or cancelling a timer, and completion arrives at 1050 in both cases.
   The oracle regression `conformance/regressions/Combine/s19183.json` records that after initial
   unlimited demand, a further finite request during silence does not postpone completion to the
-  requested time plus the interval. Nashi restarts on the first request only.
+  requested time plus the interval.
 - T4, T5, T15: a timeout cancels the current timer, calls the closure once, cancels the upstream,
   and delivers `.finished` or the closure's failure in the timer's action, demand or not
   (`timeout_silence_finished`, `timeout_silence_closure`, `timeout_no_demand`).
