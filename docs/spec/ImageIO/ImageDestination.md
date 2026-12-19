@@ -236,24 +236,35 @@ the complete dictionaries, layouts and samples.
   level and in TIFF, even without DPI. The input read-back of
   `png_to_png_resolution_remove` also records both orientation tags for a
   top-level integer orientation, with resolution and PNG text metadata.
-  These observations leave the behavior of integer orientation options open.
-  The follow-up matrix explicitly uses `[String: Any]` with `Int` for each
-  orientation value 0 through 9, both keys and their conflict. Additional
-  cases vary the presence of DPI and PNG text metadata or use an explicit
-  `Double` orientation while retaining the same other values.
+  The explicit integer matrix `{png,jpeg}_property_orientation_0_dpi_int`
+  through `_9_dpi_int` reports orientation 1 for 0 and 9, and preserves
+  1 through 8, both at top level and in TIFF. The corresponding
+  `*_option_orientation_*_dpi_int` records omit orientation for all ten
+  inputs. The `*_orientation_conflict_dpi_int` records give 3, the value
+  of the property key, despite the destination option value 6.
+  Both `*_property_orientation_6_int` records preserve 6 without DPI;
+  both `*_option_orientation_6_int` records omit it. In the explicit
+  `*_orientation_6_dpi_double` and `*_dpi_double_png_metadata` records,
+  neither key produces orientation. Adding PNG text metadata to the
+  integer-6 cases retains the same distinction between the property and
+  option keys (`*_orientation_6_dpi_int_png_metadata`). All these records
+  preserve 48 × 32 and the original quadrant order. The simulator thus
+  ignores the tested destination orientation option despite [orient].
 - U21. Both `*_dpi_72_72`, `_144_144`, `_300_150` preserve both DPI
   values and write TIFF ResolutionUnit 2. `*_dpi_144_None` omits DPI
   and TIFF. The PNG 300/150 record gives 11811/5906 pixels per meter.
 - U22. `png_text_ascii` and `png_text_unicode` retain Author, Copyright,
   Description, Software and Title (Example or Café 東京), and TIFF
-  Copyright. Comment, creation time and modification time are absent from
-  the PNG dictionary. Exif UserComment and IPTC Byline, Caption/Abstract,
+  Copyright. Exif UserComment preserves the comment. The PNG dictionary
+  omits Comment, CreationTime and ModificationTime. IPTC Byline, Caption/Abstract,
   CopyrightNotice and ObjectName also contain the same input text (Byline
-  is an array). The equal input strings leave the origins of derived
-  Exif, IPTC and TIFF text values uncertain. `png_text_distinct_values` asks
-  each text property with different content, including distinct creation and
-  modification times. `png_physical` gives Gamma 0.5, chromaticities as in the
-  default, InterlaceType 1 (also header byte 1), Calibrated RGB Colorspace,
+  is an array). `png_text_distinct_values` establishes the mapping:
+  PNG Comment becomes Exif UserComment, Author becomes IPTC Byline,
+  Description becomes IPTC Caption/Abstract, Copyright becomes both
+  IPTC CopyrightNotice and TIFF Copyright, and Title becomes IPTC
+  ObjectName. Software appears in PNG alone. Creation and modification
+  times are absent from the complete read-back. `png_physical` gives Gamma
+  0.5, chromaticities as in the default, InterlaceType 1 (also header byte 1), Calibrated RGB Colorspace,
   no sRGBIntent and no pixels-per-meter keys. Provider colors remain
   the originals but drawn colors change (first pixel 215,37,78,255).
 - U23. `jpeg_jfif_false` and `jpeg_jfif_true` both give JFIF density
@@ -276,7 +287,10 @@ the complete dictionaries, layouts and samples.
   0 for a frame-only loop count and 3 for the destination-delay and
   unclamped variants. Delays of 0.02, 0.1 and 0.5 read as 0.05, 0.1
   and 0.5 with the original unclamped times, including for the unclamped
-  key. A destination-only delay yields 0.1 for all three frames.
+  key. The 0.1 destination-only delay in `png_animation_destination_delay`
+  agrees with the default. `png_set_twice_animation_loop_then_delay`
+  supplies 0.5 on the destination and still returns 0.1 for all frames,
+  establishing that the tested destination delay is ignored.
 - U28. In both `*_set_before_dpi` and `*_set_after_dpi`, the output
   DPI is 300/150 (the image's value). `*_set_nil_dpi` and
   `*_set_twice_dpi` omit DPI. Neither frame in
@@ -285,19 +299,25 @@ the complete dictionaries, layouts and samples.
   `jpeg_set_quality_conflict_{before,after}` records agree: destination-only
   quality 0.5 matches the default encoding, while conflicting image quality
   1.0 matches the image-only quality 1.0 encoding. The tested destination
-  properties do not propagate these options in those observations. The
+  properties do not propagate these options in those observations, qualifying [set]. The
   `png_set_twice_animation_*` records show LoopCount 0 for loop then delay,
   3 for delay then loop, and 1 for loop and delay then loop. All three
   records give frame delays of 0.1 even when the destination supplies 0.5.
-  The loop count follows the second PNG dictionary. To distinguish whole-dictionary replacement from
-  top-level merging, the new animation probes set loop count 3, then nil,
-  an empty dictionary or a dictionary with only DPI keys. The before/after
-  variants set the same loop count on either side of adding three images.
+  The second PNG dictionary replaces the first. The
+  `png_set_animation_loop_then_{nil,empty,different_key}` records also
+  give LoopCount 0 after setting loop count 3, whether the next setter
+  receives nil, an empty dictionary or only DPI keys. This establishes
+  replacement of the destination dictionary for these inputs.
+  `png_set_animation_loop_before_images` gives LoopCount 3, while
+  `png_set_animation_loop_after_images` gives 0 for the same setter value
+  applied after adding all three images. These records give 0.1 for each
+  frame delay.
 
 ### Options
 
 - U29. `jpeg_quality_comparison` records increasing sizes for 0, 0.5, 1.
-  The default matches none of these, -1 matches 0, and 2 matches 1
+  The default matches none of these. The negative and above-one comparisons
+  use candidates 0, 1 and default: -1 matches 0 and 2 matches 1
   for the tested gradient. The `jpeg_quality_*` records give the sampled
   colors at each quality; `png_quality_*` preserve the ordinary pixels.
 - U30. `jpeg_alpha_default` and `jpeg_alpha_alpha` give white for
@@ -340,8 +360,10 @@ the complete dictionaries, layouts and samples.
   provider/drawn bytes [90,30,55,128]; gray-alpha gives [8,16,3], provider
   [143,128] and drawn [72,72,72,128]. The `png_alpha_*` records
   give exact premultiplied samples for the transparent regions. Both
-  `*_layout_straight_last_half_alpha` finalize successfully. The PNG
-  provider and drawn bytes agree at [95,33,54,127], [22,92,46,128],
+  `*_layout_straight_last_half_alpha` finalize successfully and return
+  48 × 32, RGB depth 8 with sRGB IEC61966-2.1. PNG has HasAlpha true
+  and layout [8,32,1], while JPEG omits HasAlpha and has layout [8,32,5].
+  The PNG provider and drawn bytes agree at [95,33,54,127], [22,92,46,128],
   [13,41,111,128], [115,85,17,127]. The JPEG draws opaque samples
   approximately (223,161,182), (150,219,173), (140,168,239),
   (243,212,145), consistent with blending against white.
@@ -381,9 +403,8 @@ formats. For U36 the straight-last probes use odd RGB values with alpha 127 or
 128 throughout the four quadrants. These complement the existing alpha background
 probes, whose PNG and JPEG oracle results already demonstrate straight-alpha input.
 
-The follow-up U28 animation observations show that destination loop count is
-applied, while supplying a destination delay of 0.5 still reads back the
-default delay of 0.1. The new public probes distinguish whole-dictionary
-replacement from top-level merging using loop count with a second dictionary
-that has no PNG key, an empty dictionary or nil, and test setting it after
-adding all images.
+The follow-up U20 and U22 probes distinguish integer and floating-point
+orientation values and identify the origins of derived text metadata.
+The U28 animation probes distinguish destination dictionary replacement
+from merging and the effect of setting the loop count before and after
+adding images. Their committed goldens are cited in the observations above.
