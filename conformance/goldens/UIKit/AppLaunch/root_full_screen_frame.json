@@ -1,0 +1,23 @@
+{
+  "probe": "UIKit/AppLaunch/root_full_screen_frame",
+  "records": [
+    {
+      "key": "windowBounds",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 402.0, 874.0]
+    },
+    {
+      "key": "rootFrame",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 402.0, 874.0]
+    },
+    {
+      "key": "attachment",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5ece73715d0b0103614564f43a8e85c08a2b87e31df4cf3cc45625060f08398c"
+}
