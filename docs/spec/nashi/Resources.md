@@ -34,16 +34,31 @@ substitutions, fail with a diagnostic naming the path and kind. Duplicate JSON
 keys and duplicate output paths fail. A failed resource compilation leaves the
 previous published bundle intact.
 
-## Not probed
+## Public API coverage and remaining gaps
 
-The resource compiler's format and build tests are Nashi-specific. The public
-API inventory currently excludes named `UIColor` initializers (see
-`docs/known-gaps.md`, UIKit/UIColor), and the public `String.LocalizationValue`
-interpolation witness is unavailable (see `docs/spec/Foundation/LocalizedStrings.md`).
+The resource compiler's format and build tests are Nashi-specific.
 The integration test reads the color record via Bundle and constructs a UIColor
 using its components. It uses a localized format key followed by
-`String.localizedStringWithFormat` to check argument substitution. Public API
-observations for a named color in a built asset catalog and for an interpolated
-localization literal are still needed to connect those APIs to the compiled
-resources. The Xcode project plan continues to describe its resource paths for
-the subsequent Xcode build item.
+`String.localizedStringWithFormat` to check argument substitution.
+
+The declaration of `UIColor.init(named:)` is documented at
+https://developer.apple.com/documentation/uikit/uicolor/init(named:). Its
+compile and missing-name probes are in UIKit/UIColor. A successful lookup needs
+a compiled color asset in the oracle host's main bundle. The oracle's current
+Swift-only host build has no asset-catalog compilation or resource fixture
+input (`oracle/OracleHost/run.py`, `build_host`). A positive universal sRGB
+lookup requires that facility before it can be observed on both platforms.
+
+Apple documents interpolated localized values at
+https://developer.apple.com/documentation/swift/string/localizationvalue.
+`Foundation/LocalizedStrings/string_interpolated_translation` uses the
+documented literal syntax with a String and an Int, a table with positional
+arguments in reverse order, and an explicit formatting locale. The returned
+string distinguishes a successful translated lookup with substitution from
+fallback to the development string. The overload declarations for interpolation
+are still missing from Apple's documentation (see the LocalizedStrings memo).
+The new probe needs an oracle answer and a permitted source for the declarations
+before the target can compile the same literal.
+
+The Xcode project plan continues to describe its resource paths for the
+subsequent Xcode build item.

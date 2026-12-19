@@ -1029,7 +1029,8 @@ converted RGB components, so their differences propagate from those inputs.
 Members and conformances with a documentation page that the area of fixed colors does not declare (`docs/spec/UIKit/UIColor.md`, "Scope"); none has an `api-docs` entry:
 
 - 2026-12-18 `init(displayP3Red:green:blue:alpha:)`, `init(red:green:blue:alpha:exposure:)`, `init(red:green:blue:alpha:linearExposure:)`, `linearExposure`, `applyingContentHeadroom(_:)` and `standardDynamicRange`: they need spaces and headroom that `CoreGraphics` lacks.
-- 2026-12-18 `init(named:)`, `init(named:in:compatibleWith:)`, `init(named:inBundle:compatibleWithTraitCollection:)` and `init(resource:)` (asset catalogs); `init(patternImage:)` (`UIImage` and patterns); `init(ciColor:)`, `init(CIColor:)` and `ciColor` (Core Image); `init(_:)` from SwiftUI's `Color`.
+- 2026-12-18 `init(named:in:compatibleWith:)`, `init(named:inBundle:compatibleWithTraitCollection:)` and `init(resource:)` (asset catalogs); `init(patternImage:)` (`UIImage` and patterns); `init(ciColor:)`, `init(CIColor:)` and `ciColor` (Core Image); `init(_:)` from SwiftUI's `Color`.
+- 2026-12-19 `init(named:)` now has an API inventory entry and compile and missing-name probes. A positive lookup needs an oracle host asset-catalog fixture (see `docs/spec/nashi/Resources.md`).
 - 2026-12-18 `set()`, `setFill()` and `setStroke()` (the current drawing context), `accessibilityName`, `prominence`, `withProminence(_:)` and `UIColor.Prominence`.
 - 2026-12-18 `init(coder:)` with the conformances `NSCoding` and `NSSecureCoding`, and the conformances `NSItemProviderReading` and `NSItemProviderWriting`.
 

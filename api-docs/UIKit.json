@@ -13223,6 +13223,23 @@
       "url": "https://developer.apple.com/documentation/uikit/uiaccessibilitycontentsizecategoryimageadjusting/adjustsimagesizeforaccessibilitycontentsizecategory",
       "area": "UIKit/UIImageView",
       "compileProbe": "UIKit/UIImageView/compile_UIImageView_adjustsImageSizeForAccessibilityContentSizeCategory"
+    },
+    {
+      "name": "UIColor.init(named:)",
+      "kind": "init",
+      "declaration": "init?(named name: String)",
+      "availability": {
+        "iOS": "11.0",
+        "iPadOS": "11.0",
+        "macCatalyst": "13.1",
+        "tvOS": "11.0",
+        "visionOS": "1.0",
+        "watchOS": "4.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uicolor/init(named:)",
+      "area": "UIKit/UIColor",
+      "compileProbe": "UIKit/UIColor/compile_UIColor_init_named"
     }
   ]
 }

@@ -207,10 +207,12 @@ serves both conformances.
 Consequences on the target, until a documented overload is available:
 - A literal without interpolations (`String(localized: "Hello")`, `let r: LocalizedStringResource
   = "Hello"`) compiles and goes through `init(stringLiteral:)`.
-- A literal with an interpolated value (`"\(n) items"`) does not compile against Nashi. On the
-  simulator it compiles. Not probed: a compile probe that interpolates an `Int`, a `String` and a
-  `Date` into `String(localized:)` would record which overloads the simulator accepts. Under R6
-  that record alone does not let Nashi declare them.
+- A literal with an interpolated value (`"\(n) items"`) does not compile against Nashi. [LV],
+  checked again on 2026-12-19, documents interpolation in `String(localized:)`. The public probe
+  `string_interpolated_translation` uses an interpolated `String` and `Int` with a bundle table
+  whose translated value reverses the two positional arguments. An oracle answer will determine
+  whether the translated format is found and the arguments substituted. Under R6 that record
+  alone does not supply the overload declarations.
 
 ### The table files [RG] [PL]
 
@@ -447,7 +449,8 @@ depend on the simulator installation.
 
 ## Not probed
 
-- Interpolated arguments remain outside the documented API surface. See docs/known-gaps.md.
+- The interpolation overload declarations remain undocumented. The public interpolation use
+  described above awaits its oracle answer. See docs/known-gaps.md.
 
 ## Implementation status
 

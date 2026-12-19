@@ -14,6 +14,7 @@ Read 2026-12-18, one page at a time. `UC` is https://developer.apple.com/documen
 |---|---|
 | [C] | UC |
 | [RGB] | UC/init(red:green:blue:alpha:) |
+| [Named] | UC/init(named:) (read 2026-12-19) |
 | [W] | UC/init(white:alpha:) |
 | [HSB] | UC/init(hue:saturation:brightness:alpha:) |
 | [CG] | UC/init(cgcolor:)-27r9g |
@@ -62,7 +63,7 @@ How the entries were transcribed:
   without those named below.
 
 Not in this area, each recorded in `docs/known-gaps.md`: archiving, item providers, Display P3, the
-exposure and headroom members, prominence, named and resource colors, pattern images,
+exposure and headroom members, prominence, remaining named and resource color initializers, pattern images,
 `CIColor`, SwiftUI's `Color`, `accessibilityName`, the three drawing methods, and color literals.
 
 Two things are in the area and are not pursued in it; the probes that show them stay unchanged and
@@ -76,6 +77,13 @@ failing, and no further probe is added for either:
 other probes of the area, and must not bend a conversion to the recorded samples.
 
 ## Documented behavior
+
+Named asset colors [Named]
+- `init?(named name: String)` looks up a color by its asset name and uses the asset's specified
+  color space. Its compile probe and the public missing-name and empty-name probes await oracle
+  observation. A successful lookup of a universal sRGB asset requires the oracle host to build
+  an asset catalog into its main bundle. The current Swift-only host has no such fixture facility
+  (see `docs/spec/nashi/Resources.md`).
 
 The type
 - A color is a class instance derived from `NSObject`; [C] lists it as `Sendable`, and asks that what a
