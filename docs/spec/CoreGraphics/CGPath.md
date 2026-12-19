@@ -4,7 +4,7 @@
 Spec memo for `CGPath` and `CGMutablePath` as values, apart from drawing (PROMPT.md §7.6, a baseline
 area: nothing under `Sources/`). "Documented behavior" is an own-words summary of the cited pages.
 "Candidate rules" is Nashi's own derivation, to be checked. "Recorded by the oracle" holds what the
-goldens of this area say. Both oracle runs are incorporated below.
+goldens of this area say. The latest oracle run (fadd32efda) is incorporated below.
 
 ## Sources
 
@@ -289,11 +289,26 @@ Rounded rectangles (both constructions gave the same elements except for `.null`
 
 Arcs by angles (U23–U29)
 - A 135-degree sweep has a quarter then a 45-degree cubic. An arc beginning at 45 degrees
-  with a 90-degree sweep is a single cubic. Sweeps just above and below a quarter by 1e-9
-  both report one cubic (`relative_sweep_10`, `arc_axis_crossing`, `relative_sweep_7`,
-  `relative_sweep_8`). The exact bits of the quarter handle correspond to 0.5522847498
+  with a 90-degree sweep is a single cubic (`relative_sweep_10`, `arc_axis_crossing`).
+  The exact bits of the quarter handle correspond to 0.5522847498
   times the radius, and the 30-degree first control y is 17.55366634498611 at radius 100
   (`relative_sweep_10`, `relative_sweep_9`).
+- At radius 100, sweeps of π/2 + 1e-9 and π/2 + 1e-8 emit a single cubic ending
+  exactly at (0, 100), with first control y = 55.228474979999994. Sweeps of
+  π/2 + 1e-7 and π/2 + 1e-6 emit that same quarter cubic and a second small
+  cubic ending at the requested angle (`relative_sweep_7`,
+  `relative_quarter_above_1e8`, `relative_quarter_above_1e7`,
+  `relative_quarter_above_1e6`). The small remainder is omitted at 1e-8 but
+  retained at 1e-7. Even when omitted, the requested endpoint can be reflected
+  in `currentPoint`: the 1e-8 case reports (-1e-6, 100), although the last
+  reported element ends at (0, 100). These current-point coordinates are
+  recorded to six decimal places.
+- Below π/2 by 1e-9, 1e-8, 1e-7 or 1e-6, all four sweeps emit one cubic
+  ending at the requested angle, with a different handle from the exact
+  quarter. Already at 1e-9 below, the first control y has bits
+  `404b9d3eaabe4685` (55.22847494402689), and the endpoint x is
+  1.000000143972711e-7 (`relative_sweep_8`, `relative_quarter_below_1e8`,
+  `relative_quarter_below_1e7`, `relative_quarter_below_1e6`).
 - For `addArc`, the sampled sweeps in the requested direction are retained, including multiple
   turns. Opposite sweeps wrap to the requested direction; +2π clockwise is a full clockwise
   circle while -2π counterclockwise gives zero. The respective cubic counts for false/true, by the probe
@@ -319,8 +334,13 @@ Arcs by tangents, from (0, 0) unless said otherwise
   constant 0.5522847498 again (control x 45.522847498) (`tangent_right_angle`). The right turn is its mirror
   image (`tangent_right_turn`).
 - A turn of 135 degrees gives a quarter first, then a cubic for the remaining 45 (`tangent_acute`); a turn
-  of 45 degrees gives one cubic (`tangent_obtuse`). The 45-degree handle agrees with the candidate formula
-  to the six decimals recorded.
+  of 45 degrees gives one cubic. For current point (0, 0), tangents (50, 0) and
+  (100, 50), and radius 10, the joining line ends at (45.85786437626905, 0).
+  The recorded bits of the cubic's first control, second control and endpoint give
+  (48.51002927466449, 1.6239826268154712e-16),
+  (51.053568403654175, 1.0535684036541781), and
+  (52.928932188134524, 2.9289321881345254), respectively
+  (`tangent_obtuse`).
 - The line is always added, even with length zero, when the current point is the arc's start
   (`tangent_already_tangent`), against [tan]. With radius 80 it runs backwards to (-30, 0)
   (`tangent_large_radius`).
@@ -381,8 +401,11 @@ Containment (U45–U50)
   tested points (`containment_open_triangle`, `containment_line`, `containment_move`,
   `containment_empty`).
 - Along the circle's 45-degree direction the three radii up through 99.99 are included
-  and those from 100.01 up excluded. The quadratic includes (50, 49.9), excludes
-  (50, 50.1) and (50, 75) (`containment_circle`, `containment_quadratic`).
+  and those from 100.01 up excluded (`containment_circle`). The finer samples at
+  radii 100 minus 1e-3, 1e-5 and 1e-7 are included, while radius 100 and each
+  counterpart above it are excluded under both fill rules
+  (`containment_circle_near_boundary`). The quadratic includes (50, 49.9),
+  excludes (50, 50.1) and (50, 75) (`containment_quadratic`).
 - Translation, scaling and rotation transform the point; the singular case excludes
   both sampled points (`containment_transform_translation`, `containment_transform_scale`,
   `containment_transform_rotation`, `containment_transform_singular`). Both rules exclude
@@ -429,10 +452,16 @@ To compare the recordings with; none is an oracle answer.
 - For non-quarter cubics, the mathematical tangent handle length is
   `(4/3) * tan(a/4) * r`. Exact arithmetic and rounding for general sweeps remain to be
   inferred from the recorded bits. The recorded quarter constant for ellipses, arcs and
-  rounded rectangles is 0.5522847498. Near-quarter sweeps suggest a tolerance whose
-  threshold is still unknown.
+  rounded rectangles is 0.5522847498. For the sampled positive sweeps, generate
+  whole quarters before a remainder, and omit a sufficiently small positive
+  remainder from the reported elements while preserving the requested current
+  point. The observed cutoff lies between 1e-8 and 1e-7 radians. Sweeps below
+  a quarter use a non-quarter cubic even 1e-9 below it.
 - Extremes of a curve: where the derivative of a coordinate is zero inside the segment.
 - Containment: open subpaths count as closed, as they do in a fill.
+  The circle result at 45 degrees is consistent with the cubic midpoint
+  lying slightly inside the nominal radius when using the recorded truncated
+  quarter handle constant. The samples constrain containment at that angle.
 
 ## How to record
 
@@ -448,9 +477,9 @@ To compare the recordings with; none is an oracle answer.
 ## Unspecified: confirm with a probe
 
 The questions retain their numbers for probe references. The recordings cover U1–U57
-for the sampled cases. U23–U24 still leave the exact angle tolerance and general rounding rule
-undetermined, U30 lacks the exact bits of the 45-degree tangent-arc handle, and U48 leaves
-the general precision of curved containment undetermined.
+for the sampled cases, including the U23–U24 near-quarter sweeps, U30 tangent control
+bits and U48 near-boundary containment samples. These observations constrain the
+general rules to the recorded precision and inputs.
 
 Declarations
 - U1. `apply(info:function:)`: is the function type a C function pointer (a literal that captures a local
@@ -516,11 +545,16 @@ Arcs by angles
 - U23. How a sweep is divided: center (0, 0), radius 100, from 0 by `.pi/6`, `.pi/2`, `0.75 * .pi`, `.pi`,
   `1.5 * .pi`, `2 * .pi`. Equal parts and "quarters, then the rest" differ at `0.75 * .pi`
   (a joint at 67.5 or at 90 degrees). From `.pi/4` by `.pi/2`: one curve, or a joint at the axis.
-  For relative arcs, sample sweeps of π/2 ± 1e-9, ± 1e-8, ± 1e-7 and ± 1e-6, recording
-  element counts and coordinate bits to see whether a tiny last curve appears or the remaining
-  angle is rounded away or folded into the first cubic.
+  Relative sweeps π/2 ± 1e-9, ± 1e-8, ± 1e-7 and ± 1e-6 are recorded with counts and
+  bits in `relative_sweep_7`, `relative_sweep_8` and `relative_quarter_*`.
+  Positive remainders of 1e-9 and 1e-8 are omitted from the elements, whereas 1e-7
+  and 1e-6 add another cubic. The current point still reflects the requested sweep
+  in the 1e-8 case.
 - U24. Handle length for `.pi/6` and for 67.5 or 90 degrees, with bits, against the candidate formula.
   End points with bits: against `cos` and `sin` of the angle times the radius plus the center.
+  The recorded quarter handle and the 30-degree case are in `relative_sweep_10`
+  and `relative_sweep_9`; the below-quarter cases of U23 use a different handle
+  even at 1e-9 below the quarter.
 - U25. Which sweep `addArc` takes. For both values of `clockwise`: end minus start of 0, `.pi/2`, `-.pi/2`,
   `2 * .pi`, `-2 * .pi`, `2.5 * .pi`, `-2.5 * .pi`, `4 * .pi`. Each case separates "reduced to one turn"
   (a quarter for 2.5) from "as given" (five quarters), and shows whether a whole turn against the
@@ -537,10 +571,9 @@ Arcs by angles
 Arcs by tangents
 - U30. A right-angle corner: current (0, 0), tangents (50, 0) and (50, 50), radius 10: the line ends at
   (40, 0) and the arc at (50, 10). One curve? Which handles? Then an acute (45 degrees) and an obtuse (135)
-  corner, and a right turn as well as a left turn. The quarter handle is recorded; the 45-degree
-  remainder in `tangent_acute` and the sole cubic in `tangent_obtuse` have only six-decimal
-  coordinates in the existing goldens. `tangent_obtuse` now asks for the controls and endpoints
-  as bits to settle their rounding. Exact values await its next oracle answer.
+  corner, and a right turn as well as a left turn. The quarter handle is recorded
+  in `tangent_right_angle`; the 45-degree cubic's controls and endpoint are recorded
+  as bits in `tangent_obtuse` and given under "Recorded by the oracle".
 - U31. Current point exactly at the arc's start (40, 0): no line. Radius 80 in the corner of U30, which puts
   the start behind the current point at (-30, 0): line backwards, or limited.
 - U32. Degenerate input, one per probe: three points on a line going on, and turning back; `tangent1End`
@@ -597,8 +630,10 @@ Containment
 - U47. An open triangle (closed for the test or not), a line only, a move only, an empty path.
 - U48. Curves: the circle of radius 100, along 45 degrees at radii 99, 99.9, 99.99, 100.01, 100.1 and 101;
   and the bulge of the quadratic of U42 at (50, 49.9), (50, 50.1) and (50, 75). How finely is the curve
-  followed? Sample the circle at radii 100 ± 1e-3, ± 1e-5 and ± 1e-7, and exactly 100,
-  under both rules (`containment_circle_near_boundary`).
+  followed? The finer circle samples at radii 100 ± 1e-3, ± 1e-5 and ± 1e-7,
+  and exactly 100, are recorded under both rules in `containment_circle_near_boundary`.
+  All three below-radius samples are inside and all four at or above radius 100
+  are outside.
 - U49. The transform: the path (100, 0, 10, 10), point (5, 5), translation (100, 0): true if the point
   moves. A scale and rotation; a singular transform.
 - U50. A point with NaN or infinity.
