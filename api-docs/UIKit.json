@@ -12304,6 +12304,925 @@
       "url": "https://developer.apple.com/documentation/uikit/uiimage/resizingmode-swift.enum/init(rawvalue:)",
       "area": "UIKit/UIImage",
       "compileProbe": "UIKit/UIImage/compile_UIImage_ResizingMode_init_rawValue"
+    },
+    {
+      "name": "UIImageView",
+      "kind": "class",
+      "declaration": "@MainActor class UIImageView",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiimageview",
+      "area": "UIKit/UIImageView",
+      "compileProbe": "UIKit/UIImageView/compile_type_UIImageView",
+      "membersTranscribed": true
+    },
+    {
+      "name": "UIImageView:CVarArg",
+      "kind": "conformance",
+      "declaration": "extension UIImageView : CVarArg",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiimageview",
+      "area": "UIKit/UIImageView",
+      "compileProbe": "UIKit/UIImageView/compile_conformances_UIImageView"
+    },
+    {
+      "name": "UIImageView:CustomDebugStringConvertible",
+      "kind": "conformance",
+      "declaration": "extension UIImageView : CustomDebugStringConvertible",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiimageview",
+      "area": "UIKit/UIImageView",
+      "compileProbe": "UIKit/UIImageView/compile_conformances_UIImageView"
+    },
+    {
+      "name": "UIImageView:CustomStringConvertible",
+      "kind": "conformance",
+      "declaration": "extension UIImageView : CustomStringConvertible",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiimageview",
+      "area": "UIKit/UIImageView",
+      "compileProbe": "UIKit/UIImageView/compile_conformances_UIImageView"
+    },
+    {
+      "name": "UIImageView:Equatable",
+      "kind": "conformance",
+      "declaration": "extension UIImageView : Equatable",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiimageview",
+      "area": "UIKit/UIImageView",
+      "compileProbe": "UIKit/UIImageView/compile_conformances_UIImageView"
+    },
+    {
+      "name": "UIImageView:Hashable",
+      "kind": "conformance",
+      "declaration": "extension UIImageView : Hashable",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiimageview",
+      "area": "UIKit/UIImageView",
+      "compileProbe": "UIKit/UIImageView/compile_conformances_UIImageView"
+    },
+    {
+      "name": "UIImageView:NSObjectProtocol",
+      "kind": "conformance",
+      "declaration": "extension UIImageView : NSObjectProtocol",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiimageview",
+      "area": "UIKit/UIImageView",
+      "compileProbe": "UIKit/UIImageView/compile_conformances_UIImageView"
+    },
+    {
+      "name": "UIImageView:CALayerDelegate",
+      "kind": "conformance",
+      "declaration": "extension UIImageView : CALayerDelegate",
+      "availability": {
+        "iOS": "10.0",
+        "iPadOS": "10.0",
+        "macCatalyst": "13.1",
+        "tvOS": "10.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiimageview",
+      "area": "UIKit/UIImageView",
+      "compileProbe": "UIKit/UIImageView/compile_conformances_UIImageView"
+    },
+    {
+      "name": "UIImageView:CLBodyIdentifiable",
+      "kind": "conformance",
+      "declaration": "extension UIImageView : CLBodyIdentifiable",
+      "availability": {
+        "iOS": "27.0",
+        "iPadOS": "27.0",
+        "macCatalyst": "27.0",
+        "tvOS": "27.0",
+        "visionOS": "27.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiimageview",
+      "area": "UIKit/UIImageView"
+    },
+    {
+      "name": "UIImageView:CMBodyIdentifiable",
+      "kind": "conformance",
+      "declaration": "extension UIImageView : CMBodyIdentifiable",
+      "availability": {
+        "iOS": "27.0",
+        "iPadOS": "27.0",
+        "macCatalyst": "27.0",
+        "visionOS": "27.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiimageview",
+      "area": "UIKit/UIImageView"
+    },
+    {
+      "name": "UIImageView:NSCoding",
+      "kind": "conformance",
+      "declaration": "extension UIImageView : NSCoding",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiimageview",
+      "area": "UIKit/UIImageView",
+      "compileProbe": "UIKit/UIImageView/compile_conformances_UIImageView"
+    },
+    {
+      "name": "UIImageView:NSTouchBarProvider",
+      "kind": "conformance",
+      "declaration": "extension UIImageView : NSTouchBarProvider",
+      "availability": {
+        "iOS": null,
+        "iPadOS": "13.0",
+        "macCatalyst": "13.1"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiimageview",
+      "area": "UIKit/UIImageView",
+      "compileProbe": null
+    },
+    {
+      "name": "UIImageView:Sendable",
+      "kind": "conformance",
+      "declaration": "extension UIImageView : Sendable",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiimageview",
+      "area": "UIKit/UIImageView",
+      "compileProbe": "UIKit/UIImageView/compile_conformances_UIImageView"
+    },
+    {
+      "name": "UIImageView:SendableMetatype",
+      "kind": "conformance",
+      "declaration": "extension UIImageView : SendableMetatype",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiimageview",
+      "area": "UIKit/UIImageView",
+      "compileProbe": "UIKit/UIImageView/compile_conformances_UIImageView"
+    },
+    {
+      "name": "UIImageView:UIAccessibilityIdentification",
+      "kind": "conformance",
+      "declaration": "extension UIImageView : UIAccessibilityIdentification",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiimageview",
+      "area": "UIKit/UIImageView",
+      "compileProbe": "UIKit/UIImageView/compile_conformances_UIImageView"
+    },
+    {
+      "name": "UIImageView:UIActivityItemsConfigurationProviding",
+      "kind": "conformance",
+      "declaration": "extension UIImageView : UIActivityItemsConfigurationProviding",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiimageview",
+      "area": "UIKit/UIImageView",
+      "compileProbe": "UIKit/UIImageView/compile_conformances_UIImageView"
+    },
+    {
+      "name": "UIImageView:UIAppearance",
+      "kind": "conformance",
+      "declaration": "extension UIImageView : UIAppearance",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiimageview",
+      "area": "UIKit/UIImageView",
+      "compileProbe": "UIKit/UIImageView/compile_conformances_UIImageView"
+    },
+    {
+      "name": "UIImageView:UIAppearanceContainer",
+      "kind": "conformance",
+      "declaration": "extension UIImageView : UIAppearanceContainer",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiimageview",
+      "area": "UIKit/UIImageView",
+      "compileProbe": "UIKit/UIImageView/compile_conformances_UIImageView"
+    },
+    {
+      "name": "UIImageView:UICoordinateSpace",
+      "kind": "conformance",
+      "declaration": "extension UIImageView : UICoordinateSpace",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiimageview",
+      "area": "UIKit/UIImageView",
+      "compileProbe": "UIKit/UIImageView/compile_conformances_UIImageView"
+    },
+    {
+      "name": "UIImageView:UIDynamicItem",
+      "kind": "conformance",
+      "declaration": "extension UIImageView : UIDynamicItem",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiimageview",
+      "area": "UIKit/UIImageView",
+      "compileProbe": "UIKit/UIImageView/compile_conformances_UIImageView"
+    },
+    {
+      "name": "UIImageView:UIFocusEnvironment",
+      "kind": "conformance",
+      "declaration": "extension UIImageView : UIFocusEnvironment",
+      "availability": {
+        "iOS": "9.0",
+        "iPadOS": "9.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiimageview",
+      "area": "UIKit/UIImageView",
+      "compileProbe": "UIKit/UIImageView/compile_conformances_UIImageView"
+    },
+    {
+      "name": "UIImageView:UIFocusItem",
+      "kind": "conformance",
+      "declaration": "extension UIImageView : UIFocusItem",
+      "availability": {
+        "iOS": "10.0",
+        "iPadOS": "10.0",
+        "macCatalyst": "13.1",
+        "tvOS": "10.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiimageview",
+      "area": "UIKit/UIImageView",
+      "compileProbe": "UIKit/UIImageView/compile_conformances_UIImageView"
+    },
+    {
+      "name": "UIImageView:UIFocusItemContainer",
+      "kind": "conformance",
+      "declaration": "extension UIImageView : UIFocusItemContainer",
+      "availability": {
+        "iOS": "12.0",
+        "iPadOS": "12.0",
+        "macCatalyst": "13.1",
+        "tvOS": "12.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiimageview",
+      "area": "UIKit/UIImageView",
+      "compileProbe": "UIKit/UIImageView/compile_conformances_UIImageView"
+    },
+    {
+      "name": "UIImageView:UILargeContentViewerItem",
+      "kind": "conformance",
+      "declaration": "extension UIImageView : UILargeContentViewerItem",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiimageview",
+      "area": "UIKit/UIImageView",
+      "compileProbe": "UIKit/UIImageView/compile_conformances_UIImageView"
+    },
+    {
+      "name": "UIImageView:UIPasteConfigurationSupporting",
+      "kind": "conformance",
+      "declaration": "extension UIImageView : UIPasteConfigurationSupporting",
+      "availability": {
+        "iOS": "11.0",
+        "iPadOS": "11.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiimageview",
+      "area": "UIKit/UIImageView",
+      "compileProbe": "UIKit/UIImageView/compile_conformances_UIImageView"
+    },
+    {
+      "name": "UIImageView:UIPopoverPresentationControllerSourceItem",
+      "kind": "conformance",
+      "declaration": "extension UIImageView : UIPopoverPresentationControllerSourceItem",
+      "availability": {
+        "iOS": "16.0",
+        "iPadOS": "16.0",
+        "macCatalyst": "16.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiimageview",
+      "area": "UIKit/UIImageView",
+      "compileProbe": "UIKit/UIImageView/compile_conformances_UIImageView"
+    },
+    {
+      "name": "UIImageView:UIResponderStandardEditActions",
+      "kind": "conformance",
+      "declaration": "extension UIImageView : UIResponderStandardEditActions",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiimageview",
+      "area": "UIKit/UIImageView",
+      "compileProbe": "UIKit/UIImageView/compile_conformances_UIImageView"
+    },
+    {
+      "name": "UIImageView:UITraitChangeObservable",
+      "kind": "conformance",
+      "declaration": "extension UIImageView : UITraitChangeObservable",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "tvOS": "17.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiimageview",
+      "area": "UIKit/UIImageView",
+      "compileProbe": "UIKit/UIImageView/compile_conformances_UIImageView"
+    },
+    {
+      "name": "UIImageView:UITraitEnvironment",
+      "kind": "conformance",
+      "declaration": "extension UIImageView : UITraitEnvironment",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiimageview",
+      "area": "UIKit/UIImageView",
+      "compileProbe": "UIKit/UIImageView/compile_conformances_UIImageView"
+    },
+    {
+      "name": "UIImageView:UIUserActivityRestoring",
+      "kind": "conformance",
+      "declaration": "extension UIImageView : UIUserActivityRestoring",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiimageview",
+      "area": "UIKit/UIImageView",
+      "compileProbe": "UIKit/UIImageView/compile_conformances_UIImageView"
+    },
+    {
+      "name": "UIImageView:UIAccessibilityContentSizeCategoryImageAdjusting",
+      "kind": "conformance",
+      "declaration": "extension UIImageView : UIAccessibilityContentSizeCategoryImageAdjusting",
+      "availability": {
+        "iOS": "11.0",
+        "iPadOS": "11.0",
+        "macCatalyst": "13.1",
+        "tvOS": "11.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiimageview",
+      "area": "UIKit/UIImageView",
+      "compileProbe": "UIKit/UIImageView/compile_conformances_UIImageView"
+    },
+    {
+      "name": "UIImageView.init(image:)",
+      "kind": "init",
+      "declaration": "init(image: UIImage?)",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiimageview/init(image:)",
+      "area": "UIKit/UIImageView",
+      "compileProbe": "UIKit/UIImageView/compile_UIImageView_init_image"
+    },
+    {
+      "name": "UIImageView.init(image:highlightedImage:)",
+      "kind": "init",
+      "declaration": "init(image: UIImage?, highlightedImage: UIImage?)",
+      "availability": {
+        "iOS": "3.0",
+        "iPadOS": "3.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiimageview/init(image:highlightedimage:)",
+      "area": "UIKit/UIImageView",
+      "compileProbe": "UIKit/UIImageView/compile_UIImageView_init_image_highlightedImage"
+    },
+    {
+      "name": "UIImageView.image",
+      "kind": "property",
+      "declaration": "var image: UIImage? { get set }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiimageview/image",
+      "area": "UIKit/UIImageView",
+      "compileProbe": "UIKit/UIImageView/compile_UIImageView_image"
+    },
+    {
+      "name": "UIImageView.highlightedImage",
+      "kind": "property",
+      "declaration": "var highlightedImage: UIImage? { get set }",
+      "availability": {
+        "iOS": "3.0",
+        "iPadOS": "3.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiimageview/highlightedimage",
+      "area": "UIKit/UIImageView",
+      "compileProbe": "UIKit/UIImageView/compile_UIImageView_highlightedImage"
+    },
+    {
+      "name": "UIImageView.animationImages",
+      "kind": "property",
+      "declaration": "var animationImages: [UIImage]? { get set }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiimageview/animationimages",
+      "area": "UIKit/UIImageView",
+      "compileProbe": "UIKit/UIImageView/compile_UIImageView_animationImages"
+    },
+    {
+      "name": "UIImageView.highlightedAnimationImages",
+      "kind": "property",
+      "declaration": "var highlightedAnimationImages: [UIImage]? { get set }",
+      "availability": {
+        "iOS": "3.0",
+        "iPadOS": "3.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiimageview/highlightedanimationimages",
+      "area": "UIKit/UIImageView",
+      "compileProbe": "UIKit/UIImageView/compile_UIImageView_highlightedAnimationImages"
+    },
+    {
+      "name": "UIImageView.animationDuration",
+      "kind": "property",
+      "declaration": "var animationDuration: TimeInterval { get set }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiimageview/animationduration",
+      "area": "UIKit/UIImageView",
+      "compileProbe": "UIKit/UIImageView/compile_UIImageView_animationDuration"
+    },
+    {
+      "name": "UIImageView.animationRepeatCount",
+      "kind": "property",
+      "declaration": "var animationRepeatCount: Int { get set }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiimageview/animationrepeatcount",
+      "area": "UIKit/UIImageView",
+      "compileProbe": "UIKit/UIImageView/compile_UIImageView_animationRepeatCount"
+    },
+    {
+      "name": "UIImageView.startAnimating()",
+      "kind": "method",
+      "declaration": "func startAnimating()",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiimageview/startanimating()",
+      "area": "UIKit/UIImageView",
+      "compileProbe": "UIKit/UIImageView/compile_UIImageView_startAnimating"
+    },
+    {
+      "name": "UIImageView.stopAnimating()",
+      "kind": "method",
+      "declaration": "func stopAnimating()",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiimageview/stopanimating()",
+      "area": "UIKit/UIImageView",
+      "compileProbe": "UIKit/UIImageView/compile_UIImageView_stopAnimating"
+    },
+    {
+      "name": "UIImageView.isAnimating",
+      "kind": "property",
+      "declaration": "var isAnimating: Bool { get }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiimageview/isanimating",
+      "area": "UIKit/UIImageView",
+      "compileProbe": "UIKit/UIImageView/compile_UIImageView_isAnimating"
+    },
+    {
+      "name": "UIImageView.isUserInteractionEnabled",
+      "kind": "property",
+      "declaration": "var isUserInteractionEnabled: Bool { get set }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiimageview/isuserinteractionenabled",
+      "area": "UIKit/UIImageView",
+      "compileProbe": "UIKit/UIImageView/compile_UIImageView_isUserInteractionEnabled"
+    },
+    {
+      "name": "UIImageView.isHighlighted",
+      "kind": "property",
+      "declaration": "var isHighlighted: Bool { get set }",
+      "availability": {
+        "iOS": "3.0",
+        "iPadOS": "3.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiimageview/ishighlighted",
+      "area": "UIKit/UIImageView",
+      "compileProbe": "UIKit/UIImageView/compile_UIImageView_isHighlighted"
+    },
+    {
+      "name": "UIImageView.tintColor",
+      "kind": "property",
+      "declaration": "var tintColor: UIColor! { get set }",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiimageview/tintcolor",
+      "area": "UIKit/UIImageView",
+      "compileProbe": "UIKit/UIImageView/compile_UIImageView_tintColor"
+    },
+    {
+      "name": "UIImageView.preferredSymbolConfiguration",
+      "kind": "property",
+      "declaration": "var preferredSymbolConfiguration: UIImage.SymbolConfiguration? { get set }",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.1",
+        "tvOS": "13.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiimageview/preferredsymbolconfiguration",
+      "area": "UIKit/UIImageView",
+      "compileProbe": "UIKit/UIImageView/compile_UIImageView_preferredSymbolConfiguration"
+    },
+    {
+      "name": "UIImageView.addSymbolEffect(_:options:animated:completion:)",
+      "kind": "method",
+      "declaration": "@MainActor @preconcurrency func addSymbolEffect(_ effect: some IndefiniteSymbolEffect & SymbolEffect, options: SymbolEffectOptions = .default, animated: Bool = true, completion: UISymbolEffectCompletion? = nil)",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "tvOS": "17.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiimageview/addsymboleffect(_:options:animated:completion:)-18jqj",
+      "area": "UIKit/UIImageView",
+      "compileProbe": "UIKit/UIImageView/compile_UIImageView_addSymbolEffect_indefinite"
+    },
+    {
+      "name": "UIImageView.addSymbolEffect(_:options:animated:completion:)",
+      "kind": "method",
+      "declaration": "@MainActor @preconcurrency func addSymbolEffect(_ effect: some DiscreteSymbolEffect & IndefiniteSymbolEffect & SymbolEffect, options: SymbolEffectOptions = .default, animated: Bool = true, completion: UISymbolEffectCompletion? = nil)",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "tvOS": "17.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiimageview/addsymboleffect(_:options:animated:completion:)-2ixnm",
+      "area": "UIKit/UIImageView",
+      "compileProbe": "UIKit/UIImageView/compile_UIImageView_addSymbolEffect_discrete_indefinite"
+    },
+    {
+      "name": "UIImageView.addSymbolEffect(_:options:animated:completion:)",
+      "kind": "method",
+      "declaration": "@MainActor @preconcurrency func addSymbolEffect(_ effect: some DiscreteSymbolEffect & SymbolEffect, options: SymbolEffectOptions = .default, animated: Bool = true, completion: UISymbolEffectCompletion? = nil)",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "tvOS": "17.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiimageview/addsymboleffect(_:options:animated:completion:)-896qd",
+      "area": "UIKit/UIImageView",
+      "compileProbe": "UIKit/UIImageView/compile_UIImageView_addSymbolEffect_discrete"
+    },
+    {
+      "name": "UIImageView.removeSymbolEffect(ofType:options:animated:completion:)",
+      "kind": "method",
+      "declaration": "@MainActor @preconcurrency func removeSymbolEffect(ofType effect: some IndefiniteSymbolEffect & SymbolEffect, options: SymbolEffectOptions = .default, animated: Bool = true, completion: UISymbolEffectCompletion? = nil)",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "tvOS": "17.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiimageview/removesymboleffect(oftype:options:animated:completion:)-218lh",
+      "area": "UIKit/UIImageView",
+      "compileProbe": "UIKit/UIImageView/compile_UIImageView_removeSymbolEffect_indefinite"
+    },
+    {
+      "name": "UIImageView.removeSymbolEffect(ofType:options:animated:completion:)",
+      "kind": "method",
+      "declaration": "@MainActor @preconcurrency func removeSymbolEffect(ofType effect: some DiscreteSymbolEffect & IndefiniteSymbolEffect & SymbolEffect, options: SymbolEffectOptions = .default, animated: Bool = true, completion: UISymbolEffectCompletion? = nil)",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "tvOS": "17.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiimageview/removesymboleffect(oftype:options:animated:completion:)-31zec",
+      "area": "UIKit/UIImageView",
+      "compileProbe": "UIKit/UIImageView/compile_UIImageView_removeSymbolEffect_discrete_indefinite"
+    },
+    {
+      "name": "UIImageView.removeSymbolEffect(ofType:options:animated:completion:)",
+      "kind": "method",
+      "declaration": "@MainActor @preconcurrency func removeSymbolEffect(ofType effect: some DiscreteSymbolEffect & SymbolEffect, options: SymbolEffectOptions = .default, animated: Bool = true, completion: UISymbolEffectCompletion? = nil)",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "tvOS": "17.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiimageview/removesymboleffect(oftype:options:animated:completion:)-2boi2",
+      "area": "UIKit/UIImageView",
+      "compileProbe": "UIKit/UIImageView/compile_UIImageView_removeSymbolEffect_discrete"
+    },
+    {
+      "name": "UIImageView.setSymbolImage(_:contentTransition:options:completion:)",
+      "kind": "method",
+      "declaration": "@MainActor @preconcurrency func setSymbolImage(_ image: UIImage, contentTransition: some ContentTransitionSymbolEffect & SymbolEffect, options: SymbolEffectOptions = .default, completion: UISymbolEffectCompletion? = nil)",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "tvOS": "17.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiimageview/setsymbolimage(_:contenttransition:options:completion:)",
+      "area": "UIKit/UIImageView",
+      "compileProbe": "UIKit/UIImageView/compile_UIImageView_setSymbolImage"
+    },
+    {
+      "name": "UIImageView.removeAllSymbolEffects(options:animated:)",
+      "kind": "method",
+      "declaration": "@MainActor @preconcurrency func removeAllSymbolEffects(options: SymbolEffectOptions = .default, animated: Bool = true)",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "tvOS": "17.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiimageview/removeallsymboleffects(options:animated:)",
+      "area": "UIKit/UIImageView",
+      "compileProbe": "UIKit/UIImageView/compile_UIImageView_removeAllSymbolEffects"
+    },
+    {
+      "name": "UIImageView.adjustsImageWhenAncestorFocused",
+      "kind": "property",
+      "declaration": "var adjustsImageWhenAncestorFocused: Bool { get set }",
+      "availability": {
+        "iOS": null,
+        "iPadOS": null,
+        "tvOS": "9.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiimageview/adjustsimagewhenancestorfocused",
+      "area": "UIKit/UIImageView",
+      "compileProbe": null
+    },
+    {
+      "name": "UIImageView.focusedFrameGuide",
+      "kind": "property",
+      "declaration": "var focusedFrameGuide: UILayoutGuide { get }",
+      "availability": {
+        "iOS": null,
+        "iPadOS": null,
+        "tvOS": "9.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiimageview/focusedframeguide",
+      "area": "UIKit/UIImageView",
+      "compileProbe": null
+    },
+    {
+      "name": "UIImageView.masksFocusEffectToContents",
+      "kind": "property",
+      "declaration": "var masksFocusEffectToContents: Bool { get set }",
+      "availability": {
+        "iOS": null,
+        "iPadOS": null,
+        "tvOS": "11.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiimageview/masksfocuseffecttocontents",
+      "area": "UIKit/UIImageView",
+      "compileProbe": null
+    },
+    {
+      "name": "UIImageView.overlayContentView",
+      "kind": "property",
+      "declaration": "var overlayContentView: UIView { get }",
+      "availability": {
+        "iOS": null,
+        "iPadOS": null,
+        "tvOS": "11.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiimageview/overlaycontentview",
+      "area": "UIKit/UIImageView",
+      "compileProbe": null
+    },
+    {
+      "name": "UIImageView.imageDynamicRange",
+      "kind": "property",
+      "declaration": "var imageDynamicRange: UIImage.DynamicRange { get }",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "tvOS": "17.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiimageview/imagedynamicrange",
+      "area": "UIKit/UIImageView",
+      "compileProbe": "UIKit/UIImageView/compile_UIImageView_imageDynamicRange"
+    },
+    {
+      "name": "UIImageView.preferredImageDynamicRange",
+      "kind": "property",
+      "declaration": "var preferredImageDynamicRange: UIImage.DynamicRange { get set }",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "tvOS": "17.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiimageview/preferredimagedynamicrange",
+      "area": "UIKit/UIImageView",
+      "compileProbe": "UIKit/UIImageView/compile_UIImageView_preferredImageDynamicRange"
+    },
+    {
+      "name": "UIImageView.adjustsImageSizeForAccessibilityContentSizeCategory",
+      "kind": "property",
+      "declaration": "@MainActor var adjustsImageSizeForAccessibilityContentSizeCategory: Bool { get set }",
+      "requirementOf": "UIAccessibilityContentSizeCategoryImageAdjusting",
+      "availability": {
+        "iOS": "11.0",
+        "iPadOS": "11.0",
+        "macCatalyst": "13.1",
+        "tvOS": "11.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiaccessibilitycontentsizecategoryimageadjusting/adjustsimagesizeforaccessibilitycontentsizecategory",
+      "area": "UIKit/UIImageView",
+      "compileProbe": "UIKit/UIImageView/compile_UIImageView_adjustsImageSizeForAccessibilityContentSizeCategory"
     }
   ]
 }

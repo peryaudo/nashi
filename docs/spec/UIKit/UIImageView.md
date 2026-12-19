@@ -1,0 +1,276 @@
+<!-- SPDX-License-Identifier: Apache-2.0 -->
+# UIKit/UIImageView
+
+Spec memo for the view that shows an image: its images and highlight, its sizes, what its layer holds
+for each content mode, the tint of template images and the animation properties as values (PROMPT.md
+§7.6 step 2, a baseline area: nothing under `Sources/`).
+
+State of this memo (2026-12-19): documented behavior and open questions. The oracle has not run for
+this area.
+
+## Sources
+
+Read 2026-12-19 from developer.apple.com, at most one page per second, in their JSON form under
+`https://developer.apple.com/tutorials/data/documentation/...`. `K` stands for
+`https://developer.apple.com/documentation/uikit`, `IV` for `K/uiimageview`.
+
+| Tag | Page |
+|---|---|
+| [IV] | IV |
+| [init] | IV/init(image:), IV/init(image:highlightedimage:) |
+| [image] | IV/image |
+| [hi] | IV/highlightedimage |
+| [isHi] | IV/ishighlighted |
+| [user] | IV/isuserinteractionenabled |
+| [tint] | IV/tintcolor |
+| [Vtint] | K/uiview/tintcolor |
+| [anim] | IV/animationimages, IV/highlightedanimationimages |
+| [dur] | IV/animationduration |
+| [count] | IV/animationrepeatcount |
+| [run] | IV/startanimating(), IV/stopanimating(), IV/isanimating |
+| [animated] | K/uiimage/animatedimage(with:duration:), K/uiimage/images, K/uiimage/duration |
+| [fits] | K/uiview/sizethatfits(_:) |
+| [toFit] | K/uiview/sizetofit() |
+| [intr] | K/uiview/intrinsiccontentsize |
+| [mode] | K/uiview/contentmode-swift.property, K/uiview/contentmode-swift.enum, with the pages of `scaleToFill`, `scaleAspectFit`, `scaleAspectFill`, `redraw`, `center`, `top`, `topLeft` |
+| [symbol] | IV/preferredsymbolconfiguration and the pages of the eight symbol effect methods |
+| [range] | IV/imagedynamicrange, IV/preferredimagedynamicrange |
+| [a11y] | K/uiaccessibilitycontentsizecategoryimageadjusting and the page of its one property |
+| [tv] | IV/adjustsimagewhenancestorfocused, IV/focusedframeguide, IV/masksfocuseffecttocontents, IV/overlaycontentview |
+
+Oracle answers of other areas used below, by their memo: [DrawRect](DrawRect.md) (the layer's gravity per
+content mode of a plain view, Q3–Q4), [UIImage](UIImage.md) (the images themselves) and
+[LayerContents](../QuartzCore/LayerContents.md) (how a layer places its contents).
+
+## Scope
+
+The entries of `api-docs/UIKit.json` with `"area": "UIKit/UIImageView"`: the class with every member and
+conformance its page lists, so `membersTranscribed` is true.
+
+- Specified here: the two initializers, `image`, `highlightedImage`, `isHighlighted`, `tintColor`,
+  `isUserInteractionEnabled`, and the seven animation members.
+- `intrinsicContentSize`, `sizeThatFits(_:)`, `sizeToFit()`, `contentMode`, `init(frame:)` and the other
+  inherited members have their entries under `UIKit/UIView`, `ContentMode.rawValue` under
+  `UIKit/DrawRect`. They are used here without entries of their own.
+- Entries for the inventory only, observed by compile probes and nothing else: the symbol configuration
+  and the eight symbol effect methods [symbol], the two dynamic range properties [range], and
+  `adjustsImageSizeForAccessibilityContentSizeCategory` [a11y].
+- The four tvOS members [tv] have a null iOS version and a null `compileProbe`.
+- `Copyable` and `Escapable`, which the page lists, have no entry, as in `UIKit/UIView`. The versions of
+  the inherited conformances are those of the `UIView` entries. `CLBodyIdentifiable` and
+  `CMBodyIdentifiable` start after the pinned iOS 26.2 and have no compile probe.
+
+**Compile probes.** Each entry names its probe. All conformances share
+`compile_conformances_UIImageView`. The three overloads of `addSymbolEffect` and of `removeSymbolEffect`
+differ only in the constraint on the effect. The suffix of the probe name says which: `indefinite`,
+`discrete` or `discrete_indefinite`. Their probes call them with an effect of a type that has exactly
+those conformances, or through a generic function with that constraint, and need `import Symbols`.
+
+## Documented behavior
+
+Creation
+- D1. The initializers take optional images, give the view its initial size from them, and set
+  `isUserInteractionEnabled` to false. [init] False is the default for the class as a whole. [user]
+- D2. An animated image with a positive duration starts to play by itself when given to an
+  initializer. [init]
+- D3. `image` and `highlightedImage` are nil unless given to an initializer. [image] [hi]
+
+Which image shows
+- D4. Not highlighted: `image`, or `animationImages` when that holds images. [image] [anim]
+- D5. Highlighted: `highlightedImage`, or `highlightedAnimationImages` when that holds images. [hi] [isHi]
+- D6. Highlighted with both highlighted properties nil: the ordinary ones. [isHi] The page of `image` says
+  that the view then applies a default highlight to the image; that of `isHighlighted` mentions no
+  change of its look. [image]
+- D7. The two array properties are nil by default and may hold one image several times. A value other
+  than nil hides the still image. [anim]
+
+Size
+- D8. Setting `image` does not resize the view; `sizeToFit()` does, afterwards. [image]
+- D9. `sizeThatFits(_:)` of an image view gives the size of the image it is showing, and resizes
+  nothing. [fits] `sizeToFit()` applies what `sizeThatFits(_:)` returns. [toFit]
+- D10. `intrinsicContentSize` is the natural size from the view's own properties and does not depend on
+  its frame; an axis without one has `noIntrinsicMetric`. No page says what it is for an image
+  view. [intr]
+
+Content mode
+- D11. The default is `scaleToFill`. [mode] For an image without cap insets the mode alone decides how it is
+  shown: the two aspect modes keep the proportions, `scaleToFill` does not, every other mode places it
+  unscaled. [IV]
+- D12. With cap insets, they say which parts are scaled; `scaleToFill` is the usual mode then. [IV]
+- D13. `scaleAspectFit` leaves the rest of the bounds transparent. `scaleAspectFill` may cut part of the
+  image off; whether anything is cut without `clipsToBounds` is not said. [mode]
+- D14. The class does not draw through `draw(_:)`. [IV]
+
+Transparency
+- D15. The image is composited onto the view's background, which shows through where the image is
+  transparent. [IV]
+- D16. Of a nonopaque view, the alpha of each pixel is multiplied by the view's `alpha`. The page says
+  that an opaque one ignores its `alpha`. [IV]
+
+Tint
+- D17. The tint color applies to template images. [tint] The page gives nil as the default; that of
+  `UIView` says that the property reads as the first color set going up the hierarchy, and else as one
+  the system defines. [Vtint]
+- D18. The rendering mode of the image decides whether it is a template ([UIImage](UIImage.md) D12–D13).
+
+Animation properties
+- D19. `animationDuration` is in seconds and 0 by default, which stands for 1/30 of a second per
+  image. [dur] `animationRepeatCount` is 0 by default, which repeats without end. [count]
+- D20. `startAnimating()` always starts at the first image; `isAnimating` says whether the animation
+  runs. [run]
+- D21. An image made by `animatedImage(with:duration:)` is said to have the same result as its images
+  assigned to `animationImages`. [IV]
+
+## Working model
+
+A hypothesis to choose samples by, not a requirement. With an image of size (w, h) in points and bounds (W, H),
+y down, the image fills this rectangle:
+
+| Mode | Size | Origin | Gravity of a plain view's layer |
+|---|---|---|---|
+| `scaleToFill`, `redraw` | (W, H) | (0, 0) | `resize` |
+| `scaleAspectFit` | s(w, h), s = min(W/w, H/h) | centered | `resizeAspect` |
+| `scaleAspectFill` | s(w, h), s = max(W/w, H/h) | centered | `resizeAspectFill` |
+| `center` | (w, h) | centered | `center` |
+| `top`, `bottom` | (w, h) | ((W - w)/2, 0), ((W - w)/2, H - h) | `bottom`, `top` |
+| `left`, `right` | (w, h) | (0, (H - h)/2), (W - w, (H - h)/2) | `left`, `right` |
+| `topLeft`, `topRight` | (w, h) | (0, 0), (W - w, 0) | `bottomLeft`, `bottomRight` |
+| `bottomLeft`, `bottomRight` | (w, h) | (0, H - h), (W - w, H - h) | `topLeft`, `topRight` |
+
+The last column is `layer_mapping_*` of `UIKit/DrawRect`, recorded for a plain `UIView`; whether the
+layer of an image view follows it is Q12.
+
+For a 32×16 point image in 96×80: `scaleAspectFit` fills (0, 16, 96, 48), `scaleAspectFill` (-32, 0, 160, 80),
+`center` (32, 32, 32, 16).
+
+## How the probes should record
+
+- **Images**, from bytes the probe states, row 0 at the top, sRGB, 8 bits, `premultipliedLast`:
+
+| Image | Pixels | Scale | Content |
+|---|---|---|---|
+| A | 32×16 | 1 | four columns, two rows of flat 8×8 cells; row 0 red, green, blue, yellow; row 1 cyan, magenta, (102, 102, 102), (255, 102, 0) |
+| B | 64×32 | 2 | as A, cells 16×16 |
+| H | 24×40 | 1 | three columns, five rows of flat 8×8 cells, none of a color in A |
+| T | 32×16 | 1 | as A, row 0 with alpha 0, 51, 153, 255, row 1 opaque |
+| N | 32×32 | 1 | columns and rows of 8, 16, 8; nine colors; cap insets of 8 on every side |
+
+- A and H differ in both sides and in which is longer, so that a size tells which image it came from. B has
+  A's size in points and other pixels, so that points and pixels are told apart.
+- **The layer row.** For every case record together: whether `layer.contents` is nil, a `CGImage`, a `UIImage`
+  or something else; when it is a `CGImage`, its width and height and whether it is the image's `cgImage`
+  (`===`); `contentsGravity`, `contentsScale`, `contentsRect`, `contentsCenter`, `isOpaque`,
+  `masksToBounds`, `needsDisplayOnBoundsChange`; and the numbers of subviews and of sublayers. The
+  class name of contents of another kind is not recorded.
+- **When.** The layer row is recorded at three moments: at once after the last property is set, after
+  `layoutIfNeeded()` and `layer.displayIfNeeded()`, and after a turn of the run loop. Once detached, and
+  once in a shown window.
+- **Samples** through `r.samples`, with the image view at (40, 16, 96, 80) in a plain 176×112 container
+  whose background is clear, so that overflow shows; the points at the centers of the cells the model
+  gives, at least 3 points from its edges, and outside the image. It draws with `render(in:)`, which may
+  leave out what only the screen shows. Where a sample disagrees with the documentation (tint and
+  highlight above all), one case is also recorded with `drawHierarchy(in:afterScreenUpdates:)` from a
+  shown window.
+- **Snapshots** through `r.snapshot`, with the image view inside a plain container.
+- Animations are recorded as values and never by time: no probe waits for a frame.
+- A color is recorded by its components, an image by identity with the one that was set.
+- Inputs marked **alone** may end the process. Each goes in a probe of its own, and what is recorded is
+  only whether the process ended.
+
+## Unspecified: confirm with a probe
+
+Creation and defaults
+- Q1. Of `init(frame:)`, `init()`, `init(image:)` with A, with B, with nil, and of
+  `init(image:highlightedImage:)` with (A, H), (H, A), (nil, H), (A, nil): `frame`, `bounds`, the two
+  images, `isHighlighted`, `isUserInteractionEnabled`. This tells whether the size is that of the first
+  image, of the highlighted one, or the larger on each axis, and whether it is in points.
+- Q2. The defaults of a fresh view: `contentMode`, `isOpaque`, `layer.isOpaque`, `clipsToBounds`,
+  `contentScaleFactor`, `backgroundColor`, `clearsContextBeforeDrawing`, the four content hugging and
+  compression priorities, all animation members, and the layer row without an image. Is the view opaque, as a
+  plain `UIView` is?
+- Q3. Are the images that were set returned by identity? Is the image given to the initializer?
+
+Sizes
+- Q4. `intrinsicContentSize` with no image, with A, with B, with an image of fractional size (7×5 pixels at
+  scale 2), with an empty `UIImage()`, with right orientation, with nonzero `alignmentRectInsets`; and after
+  `image` is set back to nil. Is the empty case (-1, -1) or (0, 0), and do the insets or rounding count?
+- Q5. `sizeThatFits(_:)` for the same images with proposals (0, 0), (10, 10), (1000, 1000), (-1, -1): always the
+  image's size, or limited by the proposal? With no image: zero, the bounds, or the proposal? With the
+  bounds at two sizes.
+- Q6. Whether `sizeToFit()` sets the bounds to the answer of Q5, keeps the center or the origin of the
+  frame, and what it does without an image.
+- Q7. With A and H set, all three sizes at `isHighlighted` false and true, and with one of the two nil: does the
+  size follow the image shown, or always `image`?
+- Q8. The same sizes with `image` nil and `animationImages` [A, H], with `image` H and `animationImages`
+  [A], and while animating. Does `contentMode` or `preferredSymbolConfiguration` change a size of A?
+- Q9. Whether setting `image` leaves the frame as it is (D8): detached without constraints, and for an
+  image of another size in an Auto Layout container with two edges pinned, after `layoutIfNeeded()`.
+
+What the layer holds
+- Q10. The layer row for A, B, T and N in `scaleToFill`, and with an image replaced and set back to nil. At
+  which of the three moments do the contents appear, and is it the image's own `cgImage`?
+- Q11. `contentsScale` with A and with B: the scale of the image, of the view or of the screen? Does setting
+  `contentScaleFactor` to 1 and 2 before and after the image change it?
+- Q12. The layer row for each of the thirteen content modes with A: does the gravity follow the table above?
+  This domain has to be recorded whole. Set before the image, and after it.
+- Q13. Samples for each of the thirteen modes with A, and for `scaleAspectFit`, `scaleAspectFill`, `center`,
+  `topLeft` and `bottomRight` with B: does the drawing follow the working model?
+- Q14. The modes with an image larger than the view (A in a 16×8 view) and `clipsToBounds` false and true: is the
+  overflow drawn?
+- Q15. `contentMode` after the layer's gravity is set directly, and the gravity after the next change of
+  image: which of the two wins?
+- Q16. Whether a content mode changed after display, or a changed bounds size, replaces the contents or only
+  the gravity (identity of the contents before and after).
+- Q17. N in `scaleToFill`, `center` and `scaleAspectFit`, stretching and tiling: `contentsCenter` and the
+  size of the contents, and samples of the nine cells in 96×80.
+- Q18. A with each of the eight orientations in `scaleToFill`: do the contents have the stored
+  pixels or pixels already turned (their width and height, and identity with `cgImage`)? Samples of the
+  four corner cells, to compare with the displayed pixels of [UIImage](UIImage.md) D9.
+- Q19. An image with `alignmentRectInsets` (4, 2, 4, 2) in `center` and `scaleToFill`: is it moved or resized?
+
+Highlight
+- Q20. With A and H: the layer row and samples at `isHighlighted` false, true and false again.
+- Q21. With A alone and `isHighlighted` true: the samples of A. Are they A's colors, or changed as D6's default
+  highlight would have it? With H alone and `isHighlighted` false: nothing?
+- Q22. `isHighlighted` and `highlightedImage` set in either order give the same result?
+
+Tint
+- Q23. `tintColor` of a fresh view, inherited from a superview, set to red, and set back to nil: is nil ever read,
+  as [tint] says, or the color of [Vtint]?
+- Q24. T as `alwaysTemplate`, `automatic` and `alwaysOriginal`, with an own tint (51, 102, 204), an inherited one
+  and a translucent one (alpha 0.5): samples of all eight cells. Does the template give tint times alpha?
+- Q25. What the layer holds for the template: pixels already tinted, the image's own `cgImage`, or something else?
+  Compare the row before and after the tint changes, detached and in a shown window.
+- Q26. Does a changed tint, own or inherited, change the samples without setting the image again?
+- Q27. `tintAdjustmentMode` `.dimmed` with a template and with an original image: samples.
+- Q28. An image from `withTintColor(_:)` with mode original, and with mode template under another tint:
+  which color shows?
+- Q29. A template as `highlightedImage`, and a template in N's form with cap insets, under the tint.
+
+Transparency
+- Q30. T over a background color, with `alpha` 1 and 0.5, `isOpaque` true and false: samples with the view as a
+  child. Is `alpha` ignored for the opaque view, as D16 says?
+- Q31. `isOpaque` and `layer.isOpaque` before and after an opaque image, T and nil are set.
+
+Animation properties as values
+- Q32. `animationImages` and `highlightedAnimationImages`: set to [A, H, A], to [] and to nil. Count and identity
+  read back; is [] kept apart from nil?
+- Q33. `animationDuration` set to 2.5, 0, -1; `animationRepeatCount` to 3, 0, -1: what reads back? Is the
+  duration still 0 after images are set, or 1/30 per image? NaN and infinity as the duration, **alone**.
+- Q34. `isAnimating` before and after `startAnimating()` and after `stopAnimating()`: with two images, one, [],
+  nil with a still image, and with only highlighted images while highlighted and not; detached, and in a
+  shown window. Started twice; stopped without a start.
+- Q35. Whether `image`, `animationImages`, `animationDuration`, `animationRepeatCount` or `isHighlighted` set while
+  animating stops it, and whether removal from the window does (read at once, and after a run loop turn).
+- Q36. With `image` A and `animationImages` [H]: samples and the layer row before the start, after it, and after the
+  stop. Is A hidden as soon as the array is set (D7), or only while animating? `render(in:)` of an
+  animating view shows the model values.
+- Q37. An image of `animatedImage(with: [A, A], duration: 1)` by the initializer and by `image`: `isAnimating`,
+  `image` by identity, `animationImages`, `animationDuration`, the sizes; the same with duration 0.
+
+Structure
+- Q38. Structural snapshots at 96×80 of an image view with A, with nil, with A and H highlighted, with a template
+  and a tint, with rounded corners and clipping, and with a plain subview: has the image view children of its own?
+- Q39. An image view in a shown window after the turn: does the snapshot or the number of subviews change?
+- Q40. A subclass that overrides `draw(_:)` and counts its calls through display and layout: zero calls, as D14
+  suggests? Is `draw(_:)` called once `setNeedsDisplay()` was?
