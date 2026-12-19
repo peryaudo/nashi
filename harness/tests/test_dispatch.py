@@ -8887,6 +8887,9 @@ class DispatchTest(Scratch):
                 missing = parent / f".origin-{owner.pid}-{dead_start}-missing" / "main"
                 git(self.root, "worktree", "add", "--detach", str(missing), "main")
                 shutil.rmtree(missing.parent)
+                half = parent / f".origin-{owner.pid}-{dead_start}-half" / "main"
+                git(self.root, "worktree", "add", "--detach", str(half), "main")
+                (half / ".git").unlink()
                 abandoned = parent / f".origin-{owner.pid}-{dead_start}-abandoned"
                 abandoned.mkdir()
                 if not live.exists():
@@ -8904,9 +8907,98 @@ class DispatchTest(Scratch):
                 self.assertFalse(stale.parent.exists())
                 self.assertNotIn(str(stale), listed)
                 self.assertNotIn(str(missing), listed)
+                self.assertNotIn(str(half), listed)
+                self.assertFalse(half.parent.exists())
                 self.assertFalse(abandoned.exists())
                 self.assertTrue(live.is_dir())
                 self.assertIn(str(live), listed)
+
+    def test_startup_cleans_legacy_checkouts_and_preserves_live_replay(self):
+        parent = Path(self.root, ".worktrees")
+        live = parent / ".origin-live1234" / "main"
+        git(self.root, "worktree", "add", "--detach", str(live), "main")
+        user = subprocess.Popen([sys.executable, "-c", "import time; time.sleep(60)"], cwd=live)
+        for startup in ("failure-origin", "dispatch"):
+            with self.subTest(startup=startup):
+                stale = parent / ".origin-stale123" / "main"
+                half = parent / ".origin-half1234" / "main"
+                for tree in (stale, half):
+                    git(self.root, "worktree", "add", "--detach", str(tree), "main")
+                (half / ".git").unlink()
+                if startup == "failure-origin":
+                    result = subprocess.run(["harness/failure-origin"], cwd=self.root, env=scratch_env(),
+                                            capture_output=True, text=True, timeout=10)
+                    self.assertIn("usage:", result.stderr)
+                else:
+                    self.assertEqual(self.dispatch("pause").returncode, 0)
+                    self.start()
+                    self.wait_for(lambda e: e["event"] == "dispatcher-started")
+                    self.stop()
+                listed = git(self.root, "worktree", "list", "--porcelain")
+                for tree in (stale, half):
+                    self.assertFalse(tree.parent.exists())
+                    self.assertNotIn(str(tree), listed)
+                self.assertEqual(user.poll(), None)
+                self.assertTrue(live.is_dir())
+                self.assertIn(str(live), listed)
+        user.terminate()
+        user.wait(timeout=5)
+        result = subprocess.run(["harness/failure-origin"], cwd=self.root, env=scratch_env(),
+                                capture_output=True, text=True, timeout=10)
+        self.assertIn("usage:", result.stderr)
+        self.assertFalse(live.parent.exists())
+        self.assertNotIn(str(live), git(self.root, "worktree", "list", "--porcelain"))
+
+    def test_legacy_owner_is_protected_before_the_replay_worker_starts(self):
+        parent = Path(self.root, ".worktrees")
+        stale = parent / ".origin-stale123" / "main"
+        live = parent / ".origin-live1234" / "main"
+        git(self.root, "worktree", "add", "--detach", str(stale), "main")
+        # Process start timestamps have clock-tick precision.
+        time.sleep(2 / os.sysconf("SC_CLK_TCK"))
+        script = Path(self.root, "harness/failure-origin")
+        original = script.read_bytes()
+        write(script, """#!/usr/bin/env python3
+from pathlib import Path
+import subprocess, time
+subprocess.run(["git", "worktree", "add", "--detach",
+                str(Path.cwd() / ".worktrees/.origin-live1234/main"), "main"], check=True)
+Path(".git/legacy-ready").touch()
+time.sleep(60)
+""", 0o755)
+        owner = subprocess.Popen([str(script)], cwd=self.root, stdout=subprocess.DEVNULL,
+                                 stderr=subprocess.DEVNULL)
+        ready = Path(self.root, ".git/legacy-ready")
+        deadline = time.monotonic() + 5
+        while not ready.exists() and time.monotonic() < deadline:
+            time.sleep(0.01)
+        self.assertTrue(ready.exists())
+        script.write_bytes(original)
+        result = subprocess.run(["harness/failure-origin"], cwd=self.root, env=scratch_env(),
+                                capture_output=True, text=True, timeout=10)
+        self.assertIn("usage:", result.stderr)
+        listed = git(self.root, "worktree", "list", "--porcelain")
+        self.assertFalse(stale.parent.exists())
+        self.assertNotIn(str(stale), listed)
+        self.assertTrue(live.is_dir())
+        self.assertIn(str(live), listed)
+        self.assertIsNone(owner.poll())
+        owner.terminate()
+        owner.wait(timeout=5)
+
+    def test_cancel_reports_origin_cleanup_git_failure(self):
+        dispatcher = self.load_script("tools/dispatch")
+        dispatcher.write_json(dispatcher.path("control.json"), {"paused": True, "cancel": [ITEM]})
+        loop = dispatcher.Loop()
+        failed = subprocess.CalledProcessError(1, ["git", "worktree", "remove"])
+        with patch.object(dispatcher, "cleanup_origins", side_effect=failed):
+            loop.tick()
+        self.assertEqual(dispatcher.read_json(dispatcher.path("control.json"), {})["cancel"], [ITEM])
+        events = self.events()
+        failure, = [event for event in events if event["event"] == "cancel-failed"]
+        self.assertEqual((failure["item"], failure["error"]),
+                         (ITEM, "cannot clean temporary checkouts: git exited 1"))
+        self.assertFalse(any(event["event"] == "item-cancelled" for event in events))
 
     def test_origin_cleanup_rejects_non_directory_owned_entries(self):
         parent = Path(self.root, ".worktrees")
@@ -8937,7 +9029,9 @@ from pathlib import Path
 if os.fork() == 0:
     os.setsid()
     signal.signal(signal.SIGTERM, signal.SIG_IGN)
-    Path(".git/detached-child").write_text(str(os.getpid()))
+    pending = Path(".git/detached-child.tmp")
+    pending.write_text(str(os.getpid()))
+    pending.rename(".git/detached-child")
 while True:
     time.sleep(0.1)
 """, 0o755)

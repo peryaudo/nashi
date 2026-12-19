@@ -343,7 +343,10 @@ class Loop:
         if run and run["meta"].get("flow") in ("area", "fix"):
             meta = run["meta"]
             record_cancel(item, meta["flow"], meta["pid"], restart=bool(planner and planner["restart"]))
-        cleanup_origins(ROOT)
+        try:
+            cleanup_origins(ROOT)
+        except subprocess.CalledProcessError as error:
+            raise ValueError(f"cannot clean temporary checkouts: git exited {error.returncode}") from error
         parked = tool("harness/item", "park", item)
         if parked.returncode:
             raise ValueError(f"harness/item park exited {parked.returncode}: {parked.stderr.strip()}")

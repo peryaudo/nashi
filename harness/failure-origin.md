@@ -30,8 +30,13 @@ Temporary checkouts live at `.worktrees/.origin-<pid>-<start>-<random>/main`,
 where `start` is the owner process start time from Linux `/proc`. Both the
 dispatcher and failure-origin remove abandoned checkouts and their Git
 registrations at startup, preserving live owners even during concurrent
-replays. The dispatcher also cleans abandoned checkouts when cancelling an
-item.
+replays. Legacy `.origin-<random>` names are checked for live process use
+through Linux `/proc`. A live failure-origin invocation that started before
+a legacy directory was last changed may still own it while its worker is
+starting, so cleanup preserves such directories until the owner exits.
+Abandoned directories are removed before removing their Git registrations,
+including locked registrations and partially deleted checkouts. The
+dispatcher also cleans abandoned checkouts when cancelling an item.
 
 - `varying` means the unit disappeared on the unchanged item, regardless
   of the replay on main.
