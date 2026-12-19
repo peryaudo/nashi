@@ -239,6 +239,13 @@ at least 1.5 points from every edge, the edges of the overlap, of the clip and o
 rectangle included. The background is painted with `normal` on a new, transparent bitmap. Each
 drawing probe also samples a background pixel the source does not cover.
 
+## Holdout coverage
+
+The holdout repeats each mode with alternate color pairs and source/backdrop alphas,
+including opaque and transparent backdrops. It repeats selected group composites,
+global-alpha comparisons, layer alpha and mode reset, nesting, bounded layers,
+clipping, isolation and group reach with alternate drawing inputs.
+
 ## Not probed
 
 Nothing has run yet. Outside the plan, each "Unspecified: confirm with a probe":
