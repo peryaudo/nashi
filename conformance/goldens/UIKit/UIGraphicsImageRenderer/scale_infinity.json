@@ -7,6 +7,21 @@
       "value": "inf"
     },
     {
+      "key": "calls",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "imageScale",
+      "kind": "value",
+      "value": 1.0
+    },
+    {
+      "key": "hasCGImage",
+      "kind": "value",
+      "value": false
+    },
+    {
       "key": "size",
       "kind": "value",
       "value": [0.0, 0.0]
@@ -14,5 +29,5 @@
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "4a1345cfc78ce04eb722ccd696dc29449c66a06fa8857fbd76b6c07e790d05e2"
+  "source_sha256": "1dda0799ff5b66d974ac8de619922a73d7439fce5951b35015d1e48fca4d0132"
 }

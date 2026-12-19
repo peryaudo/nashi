@@ -1,0 +1,24 @@
+{
+  "probe": "UIKit/UIGraphicsImageRenderer/cobalt_badger_atoll",
+  "records": [
+    {
+      "key": "clip",
+      "kind": "value",
+      "value": [5.0, 4.0, 20.0, 16.0]
+    },
+    {
+      "key": "pixels",
+      "kind": "sample",
+      "value": [
+        [1.0, 0.0, 0.0, 1.0],
+        [0.74902, 0.0, 0.0, 1.0],
+        [0.74902, 0.25098, 0.0, 1.0],
+        [1.0, 0.0, 0.0, 1.0],
+        [1.0, 0.0, 0.0, 1.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0f1649b5923e95da5a8d0ec2850c52eead1f503222f49b73856efde617a7c82f"
+}

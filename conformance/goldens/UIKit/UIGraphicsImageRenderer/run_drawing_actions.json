@@ -17,6 +17,25 @@
       "value": false
     },
     {
+      "key": "completionSize",
+      "kind": "value",
+      "value": [40.0, 30.0]
+    },
+    {
+      "key": "completionHasCGImage",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "completionPixels",
+      "kind": "sample",
+      "value": [
+        [0.0, 1.0, 0.0, 1.0],
+        [1.0, 0.0, 0.0, 1.0],
+        [0.0, 0.0, 0.0, 0.0]
+      ]
+    },
+    {
       "key": "threw",
       "kind": "value",
       "value": false
@@ -29,5 +48,5 @@
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "412115d3def42b575f0545348a95a029001906c9fe62f5b0611bb6c40ee91b09"
+  "source_sha256": "c10a215c6dd987bf0ed60fc11505d66b4e78125f22d7bfb919ba4ccdd99f4e11"
 }

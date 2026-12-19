@@ -7,6 +7,21 @@
       "value": "nan"
     },
     {
+      "key": "calls",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "imageScale",
+      "kind": "value",
+      "value": 1.0
+    },
+    {
+      "key": "hasCGImage",
+      "kind": "value",
+      "value": false
+    },
+    {
       "key": "size",
       "kind": "value",
       "value": [0.0, 0.0]
@@ -14,5 +29,5 @@
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "3aedf325e968b488adb88dbf289ece4b3c584512866de70d83dbeeef8584a8e8"
+  "source_sha256": "27792886edebfd805f33cd87ac601b2716aff525ac0158b868065c7821eb64d1"
 }
