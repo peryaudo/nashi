@@ -790,8 +790,9 @@ def check_transcript_commands(commands, cwd, roots):
         for word in words:
             check_transcript_path(word, cwd, roots, recursive=recursive, pattern=True)
             # Attached options and paths quoted inside an interpreter argument.
-            _, equals, value = word.partition("=")
-            if equals:
+            option, equals, value = word.partition("=")
+            # A filter on file names only narrows the places a search is given.
+            if equals and not (prog in {"grep", "egrep", "fgrep"} and option in {"--include", "--exclude", "--exclude-dir"}):
                 check_transcript_path(value, cwd, roots, recursive=recursive, pattern=True)
             for embedded in re.findall(r"""['"]([^'"\n]+)['"]""", word):
                 check_transcript_path(embedded, cwd, roots, recursive=recursive, pattern=True)

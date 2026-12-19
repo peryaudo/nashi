@@ -1087,7 +1087,9 @@ class RunFlowTest(Scratch):
                 env = dict(scratch_env(), NASHI_ROLE=role, NASHI_STATE_DIR=str(run_dir.parent.parent), CLAUDE_PROJECT_DIR=self.root)
                 for hook in ("pretool.py", "codex.py"):
                     for command in (f"cat {path}", 'cat "$NASHI_STATE_DIR"/worker-exits/*.out',
-                                    f"rg diagnostic {path.parent}"):
+                                    f"rg diagnostic {path.parent}",
+                                    "grep -rn --include='*' diagnostic harness/state",
+                                    f"grep -rn --include='*.out' diagnostic {path.parent}"):
                         with self.subTest(role=role, hook=hook, command=command):
                             event = dict(cwd=self.root, agent_type=f"nashi-{role}", tool_name="Bash",
                                          tool_input=dict(command=command))
@@ -1095,6 +1097,16 @@ class RunFlowTest(Scratch):
                                                     input=json.dumps(event), capture_output=True, text=True, env=env, timeout=10)
                             self.assertEqual(denied.returncode, 2, denied.stderr)
                             self.assertIn("must not access worker exit records", denied.stderr)
+                    if role != "reviewer":
+                        continue
+                    # A filter on file names is no place, whatever it matches.
+                    for option in ("--include=*", "--exclude='*.o'", "--exclude-dir=*"):
+                        command = f"grep -rn {option} diagnostic docs"
+                        with self.subTest(hook=hook, command=command):
+                            event = dict(cwd=self.root, agent_type="nashi-reviewer", tool_name="Bash", tool_input=dict(command=command))
+                            allowed = subprocess.run([sys.executable, os.path.join(self.root, ".claude/hooks", hook)],
+                                                     input=json.dumps(event), capture_output=True, text=True, env=env, timeout=10)
+                            self.assertEqual(allowed.returncode, 0, allowed.stderr)
 
         assert_records_are_private()
         dispatcher = self.load_script("tools/dispatch")
