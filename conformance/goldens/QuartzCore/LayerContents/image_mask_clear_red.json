@@ -1,0 +1,16 @@
+{
+  "probe": "QuartzCore/LayerContents/image_mask_clear_red",
+  "records": [
+    {
+      "key": "rgba",
+      "kind": "sample",
+      "value": [
+        [0.74902, 0.74902, 0.74902, 0.74902],
+        [0.74902, 0.74902, 0.74902, 0.74902]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "77c15596ea63209c55b5673e4ac20e8de4186db1d6370f36c9640c96f9ad800d"
+}

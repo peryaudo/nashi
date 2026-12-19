@@ -1,0 +1,16 @@
+{
+  "probe": "QuartzCore/LayerContents/image_mask_black_green",
+  "records": [
+    {
+      "key": "rgba",
+      "kind": "sample",
+      "value": [
+        [0.74902, 0.74902, 0.74902, 1.0],
+        [0.74902, 0.74902, 0.74902, 1.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2ae64524af58d0376d360f8a77eaae514dc8fd52ae674a7f4423d025cb86951a"
+}
