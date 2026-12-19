@@ -142,41 +142,32 @@ public final class CGContext: Hashable {
         } else {
             format = first ? PIXMAN_b8g8r8a8 : PIXMAN_a8b8g8r8
         }
-        // Pixman has no interleaved gray/alpha format. Expand one scanline to RGBA,
-        // composite on that scanline, and pack the gray and alpha bytes back.
-        let destinationImage = monochrome
-            ? pixman_image_create_bits(PIXMAN_a8b8g8r8, w, 1, nil, 0)
-            : pixman_image_create_bits(format, w, h, storage.assumingMemoryBound(to: UInt32.self), stride)
-        guard let destination = destinationImage else {
-            nashiUnimplemented(clear ? "CGContext.clear(_:)" : "CGContext.fill(_:)")
-        }
-        defer { pixman_image_unref(destination) }
         let alpha = clear ? 0 : state.colorAlpha * state.alpha
         func channel(_ value: CGFloat) -> UInt16 { UInt16((value * alpha * 255).rounded()) * 257 }
         var color = pixman_color_t(red: channel(state.red), green: channel(state.green),
                                   blue: channel(state.blue), alpha: channel(1))
-        guard let source = pixman_image_create_solid_fill(&color) else {
+        let destination = monochrome ? nil
+            : pixman_image_create_bits(format, w, h, storage.assumingMemoryBound(to: UInt32.self), stride)
+        let source = monochrome ? nil : pixman_image_create_solid_fill(&color)
+        defer {
+            if let destination { pixman_image_unref(destination) }
+            if let source { pixman_image_unref(source) }
+        }
+        guard monochrome || (source != nil && destination != nil) else {
             nashiUnimplemented(clear ? "CGContext.clear(_:)" : "CGContext.fill(_:)")
         }
-        defer { pixman_image_unref(source) }
         let operation = clear || state.blend == .copy ? PIXMAN_OP_SRC : PIXMAN_OP_OVER
-        let scanline = monochrome ? UnsafeMutableRawPointer(pixman_image_get_data(destination)!).assumingMemoryBound(to: UInt8.self) : nil
+        let pixelBytes = bitsPerPixel / 8
+        let alphaOnly = alphaInfo.rawValue == 7
+        let sourceGray = UInt8(color.red >> 8)
+        let sourceAlpha = UInt8(color.alpha >> 8)
+        let complement = operation == PIXMAN_OP_SRC ? 0 : 255 - Int(sourceAlpha)
+        // Packed gray samples are consistent with truncating the destination contribution.
+        func grayBlend(_ source: UInt8, _ destination: UInt8) -> UInt8 {
+            UInt8(clamping: Int(source) + Int(destination) * complement / 255)
+        }
         for row in 0..<height {
             let bitmapRow = storage.advanced(by: row * bytesPerRow).assumingMemoryBound(to: UInt8.self)
-            if let scanline {
-                for x in 0..<width {
-                    let offset = x * (bitsPerPixel / 8)
-                    let gray = alphaInfo.rawValue == 7 ? 0 : bitmapRow[offset]
-                    scanline[x * 4] = gray
-                    scanline[x * 4 + 1] = gray
-                    scanline[x * 4 + 2] = gray
-                    if bitsPerPixel == 16 {
-                        scanline[x * 4 + 3] = bitmapRow[offset + 1]
-                    } else {
-                        scanline[x * 4 + 3] = alphaInfo.rawValue == 7 ? bitmapRow[offset] : 255
-                    }
-                }
-            }
             var start: Int?
             for x in 0...width {
                 let point = CGPoint(x: CGFloat(x) + 0.5, y: CGFloat(height - row) - 0.5).applying(inverse)
@@ -184,18 +175,27 @@ public final class CGContext: Hashable {
                 if covered {
                     if start == nil { start = x }
                 } else if let first = start {
-                    pixman_image_composite32(operation, source, nil, destination,
-                                            0, 0, 0, 0, Int32(first), monochrome ? 0 : Int32(row), Int32(x - first), 1)
-                    start = nil
-                }
-            }
-            if let scanline {
-                for x in 0..<width {
-                    let offset = x * (bitsPerPixel / 8)
-                    bitmapRow[offset] = scanline[x * 4 + (alphaInfo.rawValue == 7 ? 3 : 0)]
-                    if bitsPerPixel == 16 {
-                        bitmapRow[offset + 1] = scanline[x * 4 + 3]
+                    if let source, let destination {
+                        // Pixman's source extents, including padding, must fit in signed 16 bits.
+                        let maximumRun = 16_384
+                        var column = first
+                        while column < x {
+                            let count = min(x - column, maximumRun)
+                            pixman_image_composite32(operation, source, nil, destination,
+                                                    0, 0, 0, 0, Int32(column), Int32(row), Int32(count), 1)
+                            column += count
+                        }
+                    } else {
+                        for column in first..<x {
+                            let offset = column * pixelBytes
+                            let component = alphaOnly ? sourceAlpha : sourceGray
+                            bitmapRow[offset] = grayBlend(component, bitmapRow[offset])
+                            if bitsPerPixel == 16 {
+                                bitmapRow[offset + 1] = grayBlend(sourceAlpha, bitmapRow[offset + 1])
+                            }
+                        }
                     }
+                    start = nil
                 }
             }
         }

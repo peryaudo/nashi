@@ -339,6 +339,12 @@ Paths
 Each is "Unspecified: confirm with a probe"; the inputs named would settle it.
 
 - A bitmap too large to allocate.
+- Creation and rectangle drawing across a wide, shallow bitmap (for example 40000 by 1).
+  Record whether creation succeeds and the stored pixels on both sides of column 32768
+  after a full-width fill and clear.
+- The exact normal-blend quantization rule in packed gray layouts. Vary the destination
+  gray and alpha bytes, source gray, color alpha and global alpha independently, recording
+  the normal and copy bytes. Include source alpha zero and values close to a byte boundary.
 - Drawing from more than one thread.
 - Creation with component widths other than the recorded 5- and 8-bit requests, floating-point
   components, and additional destination color-space models. Vary the width and component
@@ -540,7 +546,7 @@ must be at least the width times the pixel size and divisible by the pixel
 size in bytes; automatic allocation rounds that minimum up to a multiple
 of 32.
 
-### Drawing over initialized storage across layouts (awaiting oracle answers)
+### Drawing over initialized storage across layouts
 
 `layout_normal_fill`, `layout_copy_fill` and `layout_clear_rect` each
 record the exact integer bytes of an interior pixel in an 8-by-8 caller
@@ -563,8 +569,19 @@ alpha 0.4. The clear probe clears the same full-bitmap rectangle using
 the default graphics state. The two independent initial pixels distinguish
 source replacement from destination-dependent blending, and the exact
 bytes expose whether the layouts with skipped or absent alpha change
-their storage or compositing behavior. Creation success is recorded in
-each case. The three probes await their first oracle answers.
+their storage or compositing behavior. Creation succeeds in every case.
+
+The three oracle goldens record the same RGB results for alpha and skipped
+byte layouts, in their corresponding byte orders. In RGBA order the normal
+fill produces [96, 67, 73, 194] and [127, 114, 131, 255]; copy produces
+[82, 31, 10, 102] for either initial pixel. Clear writes zero to every byte.
+For 16-bit gray, both alpha layouts produce [91, 193] and [150, 255] under
+normal fill, [48, 102] under copy, and [0, 0] under clear. The corresponding
+single-channel gray and alpha layouts record the respective component alone.
+The gray normal samples are consistent with rounding the premultiplied source
+to bytes and truncating the destination contribution, while the RGB samples
+match the rounding rule of `normal_blend_quantization`. The gray samples
+alone do not distinguish other possible fixed-point quantization rules.
 
 The supported bitmap spaces are DeviceRGB, sRGB and DeviceGray. Other component
 widths and raw order/alpha inputs outside the observed domain trap pending

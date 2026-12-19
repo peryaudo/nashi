@@ -3,7 +3,7 @@
 
 Rectangle drawing and bitmap creation are judged on the Nashi target.
 The public `make conform FILTER=CoreGraphics/BitmapContext` run reported
-154/209 PASS (55 TRAP). All 55 traps are the probes listed below.
+157/212 PASS (55 TRAP). All 55 traps are the probes listed below.
 The following public probes wait for BitmapContextPaths (path creation,
 path filling, ellipse drawing, and clipping, including clip state):
 
