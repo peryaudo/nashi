@@ -1,0 +1,91 @@
+{
+  "probe": "CoreGraphics/CGPath/relative_quarter_below_1e7",
+  "records": [
+    {
+      "key": "elements",
+      "kind": "value",
+      "value": [
+        {
+          "bits": [
+            ["4059000000000000", "0"]
+          ],
+          "points": [
+            [100.0, 0.0]
+          ],
+          "type": "moveToPoint"
+        },
+        {
+          "bits": [
+            ["4059000000000000", "404b9d3e8a4fb1d9"],
+            ["404b9d3ede3287d7", "4058ffffe8d5e335"],
+            ["3ee4f8b5894f272d", "4058ffffffffffdd"]
+          ],
+          "points": [
+            [100.0, 55.228471],
+            [55.228481, 99.999994],
+            [0.00001, 100.0]
+          ],
+          "type": "addCurveToPoint"
+        }
+      ]
+    },
+    {
+      "key": "elementCount",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "empty",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "current",
+      "kind": "value",
+      "value": [0.00001, 100.0]
+    },
+    {
+      "key": "controlBox",
+      "kind": "value",
+      "value": [0.00001, 0.0, 99.99999, 100.0]
+    },
+    {
+      "key": "controlBoxNull",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "controlBoxInfinite",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "controlBoxBits",
+      "kind": "value",
+      "value": ["3ee4f8b5894f272d", "0", "4058ffffd60e94ed", "4058ffffffffffdd"]
+    },
+    {
+      "key": "pathBox",
+      "kind": "value",
+      "value": [0.00001, 0.0, 99.99999, 100.0]
+    },
+    {
+      "key": "pathBoxNull",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "pathBoxInfinite",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "pathBoxBits",
+      "kind": "value",
+      "value": ["3ee4f8b5894f272d", "0", "4058ffffd60e94ed", "4058ffffffffffdd"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d6d63b24b81efc5fb489e7f7ca07125a59e15a8bd9e56c37bf6325e8d1c9f4bf"
+}

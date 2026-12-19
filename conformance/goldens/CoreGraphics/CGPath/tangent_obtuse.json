@@ -6,18 +6,29 @@
       "kind": "value",
       "value": [
         {
+          "bits": [
+            ["0", "0"]
+          ],
           "points": [
             [0.0, 0.0]
           ],
           "type": "moveToPoint"
         },
         {
+          "bits": [
+            ["4046edce7ff83d50", "0"]
+          ],
           "points": [
             [45.857864, 0.0]
           ],
           "type": "addLineToPoint"
         },
         {
+          "bits": [
+            ["40484148a3a757e2", "3ca7677039a1ef9c"],
+            ["404986db5456e595", "3ff0db6a8adcb2ad"],
+            ["404a76e73ffc1ea8", "40076e73ffc1ea82"]
+          ],
           "points": [
             [48.510029, 0.0],
             [51.053568, 1.053568],
@@ -53,6 +64,11 @@
       "value": false
     },
     {
+      "key": "controlBoxBits",
+      "kind": "value",
+      "value": ["0", "0", "404a76e73ffc1ea8", "40076e73ffc1ea82"]
+    },
+    {
       "key": "pathBox",
       "kind": "value",
       "value": [0.0, 0.0, 52.928932, 2.928932]
@@ -66,9 +82,14 @@
       "key": "pathBoxInfinite",
       "kind": "value",
       "value": false
+    },
+    {
+      "key": "pathBoxBits",
+      "kind": "value",
+      "value": ["0", "0", "404a76e73ffc1ea8", "40076e73ffc1ea82"]
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "7329f764f90b8ff6e031383845572250a674213a940323063cca2835ff921d31"
+  "source_sha256": "c9546b14c3fb87c11f6ca696d509837b7b3f38866377cd00cbfe62ce7c15ec1d"
 }

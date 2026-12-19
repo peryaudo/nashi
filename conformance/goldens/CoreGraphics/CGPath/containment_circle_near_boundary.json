@@ -1,0 +1,23 @@
+{
+  "probe": "CoreGraphics/CGPath/containment_circle_near_boundary",
+  "records": [
+    {
+      "key": "radiusBits",
+      "kind": "value",
+      "value": ["4058ffef9db22d0e", "4058ffffd60e94ee", "4058ffffff94a036", "4059000000000000", "40590000006b5fca", "4059000029f16b12", "40590010624dd2f2"]
+    },
+    {
+      "key": "winding",
+      "kind": "value",
+      "value": [true, true, true, false, false, false, false]
+    },
+    {
+      "key": "evenOdd",
+      "kind": "value",
+      "value": [true, true, true, false, false, false, false]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e991a92e1889323f8eadf0551357fc85d069790776fdc285d419bb1579659492"
+}

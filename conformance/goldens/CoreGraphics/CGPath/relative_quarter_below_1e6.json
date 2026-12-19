@@ -1,0 +1,91 @@
+{
+  "probe": "CoreGraphics/CGPath/relative_quarter_below_1e6",
+  "records": [
+    {
+      "key": "elements",
+      "kind": "value",
+      "value": [
+        {
+          "bits": [
+            ["4059000000000000", "0"]
+          ],
+          "points": [
+            [100.0, 0.0]
+          ],
+          "type": "moveToPoint"
+        },
+        {
+          "bits": [
+            ["4059000000000000", "404b9d3d6379b211"],
+            ["404b9d40aa560045", "4058ffff185add62"],
+            ["3f1a36e2eb19e018", "4058fffffffff241"]
+          ],
+          "points": [
+            [100.0, 55.228436],
+            [55.228536, 99.999945],
+            [0.0001, 100.0]
+          ],
+          "type": "addCurveToPoint"
+        }
+      ]
+    },
+    {
+      "key": "elementCount",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "empty",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "current",
+      "kind": "value",
+      "value": [0.0001, 100.0]
+    },
+    {
+      "key": "controlBox",
+      "kind": "value",
+      "value": [0.0001, 0.0, 99.9999, 100.0]
+    },
+    {
+      "key": "controlBoxNull",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "controlBoxInfinite",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "controlBoxBits",
+      "kind": "value",
+      "value": ["3f1a36e2eb19e018", "0", "4058fffe5c91d14e", "4058fffffffff241"]
+    },
+    {
+      "key": "pathBox",
+      "kind": "value",
+      "value": [0.0001, 0.0, 99.9999, 100.0]
+    },
+    {
+      "key": "pathBoxNull",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "pathBoxInfinite",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "pathBoxBits",
+      "kind": "value",
+      "value": ["3f1a36e2eb19e018", "0", "4058fffe5c91d14e", "4058fffffffff241"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2b956fda6bb9c463b5ffb57ffbed2f209d9606c151de06e894638b8619e85801"
+}

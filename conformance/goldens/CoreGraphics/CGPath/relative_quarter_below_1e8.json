@@ -1,0 +1,91 @@
+{
+  "probe": "CoreGraphics/CGPath/relative_quarter_below_1e8",
+  "records": [
+    {
+      "key": "elements",
+      "kind": "value",
+      "value": [
+        {
+          "bits": [
+            ["4059000000000000", "0"]
+          ],
+          "points": [
+            [100.0, 0.0]
+          ],
+          "type": "moveToPoint"
+        },
+        {
+          "bits": [
+            ["4059000000000000", "404b9d3ea7cb7ed4"],
+            ["404b9d3eb02efaa5", "4058fffffdaefd20"],
+            ["3eb0c6f7a0b939bb", "4059000000000000"]
+          ],
+          "points": [
+            [100.0, 55.228475],
+            [55.228476, 99.999999],
+            [0.000001, 100.0]
+          ],
+          "type": "addCurveToPoint"
+        }
+      ]
+    },
+    {
+      "key": "elementCount",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "empty",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "current",
+      "kind": "value",
+      "value": [0.000001, 100.0]
+    },
+    {
+      "key": "controlBox",
+      "kind": "value",
+      "value": [0.000001, 0.0, 99.999999, 100.0]
+    },
+    {
+      "key": "controlBoxNull",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "controlBoxInfinite",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "controlBoxBits",
+      "kind": "value",
+      "value": ["3eb0c6f7a0b939bb", "0", "4058fffffbce4218", "4059000000000000"]
+    },
+    {
+      "key": "pathBox",
+      "kind": "value",
+      "value": [0.000001, 0.0, 99.999999, 100.0]
+    },
+    {
+      "key": "pathBoxNull",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "pathBoxInfinite",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "pathBoxBits",
+      "kind": "value",
+      "value": ["3eb0c6f7a0b939bb", "0", "4058fffffbce4218", "4059000000000000"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3ef1f2b3e6cbdd40022bd1b71612d87ed75070a13680e231a7fb8540582ae349"
+}
