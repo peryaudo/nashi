@@ -10,6 +10,8 @@ the run stuck. The command is run as the runner runs it, in a worktree whose ite
 the script. harness/commit-goldens itself is run in a scratch repository.
 """
 import hashlib
+import importlib.machinery
+import importlib.util
 import json
 import os
 import re
@@ -1096,6 +1098,20 @@ class CommitGoldensScriptTest(unittest.TestCase):
             with self.subTest(argv=argv):
                 self.assertEqual(self.commit_goldens(*argv).returncode, 2)
         self.assertEqual(self.head(), before)
+
+
+class RequestWaitTest(unittest.TestCase):
+    """A busy Mac is waited for longer than its longest runs take, and an absent one is not."""
+
+    def test_probes_wait_for_a_busy_mac_for_two_hours(self):
+        loader = importlib.machinery.SourceFileLoader("oracle_request_waits", os.path.join(ROOT, "harness", "oracle-request"))
+        request = importlib.util.module_from_spec(importlib.util.spec_from_loader(loader.name, loader))
+        loader.exec_module(request)
+        for argv, timeout in ((["--area", "Foundation/Demo"], 7200), (["Foundation/Demo/a"], 7200), (["--kind", "ping"], 1800),
+                              (["--kind", "env"], 1800), (["--area", "Foundation/Demo", "--timeout", "2"], 2)):
+            with self.subTest(argv=argv):
+                args = request.arguments(argv)
+                self.assertEqual((args.timeout, args.unreachable), (timeout, 300))
 
 
 if __name__ == "__main__":

@@ -26,7 +26,8 @@ under the shared oracle lock before that handler has landed on main (oracle/READ
 The request ends with status 6 before --timeout when the Mac stays unreachable: the daemon keeps
 harness/state/oracle-unreachable-since from its first failed connection until the Mac answers
 again, and a request that has seen that file for --unreachable seconds without a break (300 unless
-given) stops waiting. A Mac that answers and is busy with an earlier run is waited for.
+given) stops waiting. A Mac that answers and is busy with an earlier run is waited for: two hours
+for probes and half an hour for the other kinds, unless --timeout says otherwise.
 
 Exit codes (oracle/README.md, "Exit statuses"): 0 ok; for probes 1 a probe has no
 golden, 2 the request cannot be used, 3 ORACLE_ENV.json and the Mac disagree, 4 the run itself
@@ -55,6 +56,11 @@ EXIT_UNUSABLE = 2
 EXIT_REQUEST_FAILED = 5
 EXIT_QUEUED = 6
 UNREACHABLE_SECONDS = 300
+# How long a request waits for a Mac that answers. Probe runs share one simulator, and one run can
+# hold it for half an hour: a request that gives up meanwhile parks its item, and the goldens have
+# no worktree to be written into when they come. A Mac that is away ends the wait much sooner.
+WAIT_SECONDS = 1800
+RUN_WAIT_SECONDS = 7200
 AREA = re.compile(r"[A-Za-z][A-Za-z0-9_]*/[A-Za-z][A-Za-z0-9_]*\Z")
 NAME = re.compile(r"[A-Za-z0-9_]+\Z")
 SUFFIX = ".swift"
@@ -216,17 +222,19 @@ def new_job_id():
     return "%015d-%s" % (time.time_ns() // 1000000, uuid.uuid4().hex[:8])
 
 
-def main():
+def arguments(argv=None):
     parser = argparse.ArgumentParser()
     parser.add_argument("--kind", choices=["ping", "env", "run", "app-tree"], default="run")
     parser.add_argument("--app-source")
     parser.add_argument("--checkout-daemon", action="store_true",
                         help="validate app-tree using this checkout's daemon under the shared oracle lock")
-    parser.add_argument("--timeout", type=seconds, default=1800)
+    parser.add_argument("--timeout", type=seconds)
     parser.add_argument("--unreachable", type=seconds, default=UNREACHABLE_SECONDS)
     parser.add_argument("--area")
     parser.add_argument("probes", nargs="*")
-    args = parser.parse_args()
+    args = parser.parse_args(argv)
+    if args.timeout is None:
+        args.timeout = RUN_WAIT_SECONDS if args.kind == "run" else WAIT_SECONDS
     if args.kind == "app-tree":
         if not args.app_source or args.probes or args.area is not None:
             parser.error("--kind app-tree requires --app-source and takes no probe ids or area")
@@ -240,6 +248,11 @@ def main():
             parser.error("%r is not an area <Module>/<Area>" % args.area)
     elif args.kind == "run" and not args.probes:
         parser.error("give probe ids or --area <Module>/<Area>, or --kind ping|env")
+    return args
+
+
+def main():
+    args = arguments()
     here = os.path.dirname(os.path.abspath(__file__))
     worktree = git(here, "--show-toplevel")
     root = os.path.dirname(git(here, "--git-common-dir"))
