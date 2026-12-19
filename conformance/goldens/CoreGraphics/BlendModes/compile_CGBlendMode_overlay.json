@@ -1,0 +1,13 @@
+{
+  "probe": "CoreGraphics/BlendModes/compile_CGBlendMode_overlay",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0fa05e8877a260c3ca29a0fdf380b7691208401a29a7c292027ec7e075025a20"
+}

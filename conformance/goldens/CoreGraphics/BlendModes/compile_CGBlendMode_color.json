@@ -1,0 +1,13 @@
+{
+  "probe": "CoreGraphics/BlendModes/compile_CGBlendMode_color",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "656510f8f89f851a5e58f42abcc4a92a43d8db9fbdfd46b6d02e6985c925e9bd"
+}

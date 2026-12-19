@@ -1,0 +1,13 @@
+{
+  "probe": "CoreGraphics/BlendModes/compile_CGBlendMode_lighten",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "64f82bd58a700dc39f99579da1ce510fd8d5df68bde4b5e65887ed49c9203719"
+}

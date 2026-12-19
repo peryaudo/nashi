@@ -1,0 +1,13 @@
+{
+  "probe": "CoreGraphics/BlendModes/compile_CGBlendMode_exclusion",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "82eef9deb73a0467d928186f1e52423a0f49d24b506b7970b6c09da90144092e"
+}

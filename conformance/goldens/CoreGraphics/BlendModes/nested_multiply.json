@@ -1,0 +1,17 @@
+{
+  "probe": "CoreGraphics/BlendModes/nested_multiply",
+  "records": [
+    {
+      "key": "samples",
+      "kind": "sample",
+      "value": [
+        [0.882353, 0.341176, 0.156863, 1.0],
+        [0.466667, 0.415686, 0.160784, 1.0],
+        [0.882353, 0.341176, 0.156863, 1.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d5cdea93a6e61cf4badae459e606f686eec1e82cc1219e29da7ccd6335ac65d4"
+}

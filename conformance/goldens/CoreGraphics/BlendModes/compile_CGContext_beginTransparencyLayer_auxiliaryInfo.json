@@ -1,0 +1,13 @@
+{
+  "probe": "CoreGraphics/BlendModes/compile_CGContext_beginTransparencyLayer_auxiliaryInfo",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3ec09b9c7c7a1a7ee32ca7e2c44a38cc5e0fe1accf204e75436307c3f3a35517"
+}

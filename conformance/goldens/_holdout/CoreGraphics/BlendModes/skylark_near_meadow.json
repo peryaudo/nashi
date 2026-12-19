@@ -1,0 +1,17 @@
+{
+  "probe": "CoreGraphics/BlendModes/skylark_near_meadow",
+  "records": [
+    {
+      "key": "samples",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.0, 0.0, 0.0],
+        [0.301961, 0.701961, 0.8, 1.0],
+        [0.0, 0.0, 0.0, 0.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2d8241acffb296fa027a748da945c6ca264b87c7703f915faf84b9849e48a1f6"
+}

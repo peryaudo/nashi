@@ -1,0 +1,27 @@
+{
+  "probe": "CoreGraphics/BlendModes/path_across_layer",
+  "records": [
+    {
+      "key": "emptyInside",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "emptyAfter",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "samples",
+      "kind": "sample",
+      "value": [
+        [0.2, 0.901961, 0.6, 1.0],
+        [0.2, 0.901961, 0.6, 1.0],
+        [0.0, 0.0, 0.0, 0.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f40215f3236f7091223efaa63b5e57701a975af1321876fbd73268d4a082d0c6"
+}

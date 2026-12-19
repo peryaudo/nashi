@@ -1,0 +1,13 @@
+{
+  "probe": "CoreGraphics/BlendModes/raw_invalid",
+  "records": [
+    {
+      "key": "results",
+      "kind": "value",
+      "value": ["-1", "28", "1000"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e878e79b32024ced7ca2d5c049fd38ecff3e4db41a24785bc8eb93b0f42b0f33"
+}

@@ -1,0 +1,17 @@
+{
+  "probe": "CoreGraphics/BlendModes/clip_before_layer",
+  "records": [
+    {
+      "key": "samples",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.0, 0.0, 0.0],
+        [0.2, 0.901961, 0.6, 1.0],
+        [0.0, 0.0, 0.0, 0.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bed278268086103e04f81f056c7606fc221c4b39bad19ddba89f5d8fb2d11c49"
+}

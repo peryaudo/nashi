@@ -1,0 +1,17 @@
+{
+  "probe": "CoreGraphics/BlendModes/crane_near_marsh",
+  "records": [
+    {
+      "key": "samples",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.0, 0.0, 0.0],
+        [0.301961, 0.701961, 0.8, 1.0],
+        [0.0, 0.0, 0.0, 0.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c5be0129d804c83fd9fb6d7ab0b1d2d051f88216476d0bf9299f6547302f7000"
+}

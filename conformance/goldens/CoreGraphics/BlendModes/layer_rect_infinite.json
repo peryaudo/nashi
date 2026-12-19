@@ -1,0 +1,17 @@
+{
+  "probe": "CoreGraphics/BlendModes/layer_rect_infinite",
+  "records": [
+    {
+      "key": "samples",
+      "kind": "sample",
+      "value": [
+        [0.2, 0.901961, 0.6, 1.0],
+        [0.2, 0.901961, 0.6, 1.0],
+        [0.2, 0.901961, 0.6, 1.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6bb93a407b1e8f5fc739d4e18bc19ea08a1865520a5f492bea657b294b1dc79d"
+}

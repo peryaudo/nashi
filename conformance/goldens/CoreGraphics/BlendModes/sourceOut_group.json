@@ -1,0 +1,24 @@
+{
+  "probe": "CoreGraphics/BlendModes/sourceOut_group",
+  "records": [
+    {
+      "key": "samples",
+      "kind": "sample",
+      "value": [
+        [
+          [0.0, 0.0, 0.0, 0.0],
+          [0.47451, 0.34902, 0.4, 0.498039],
+          [0.0, 0.0, 0.0, 0.0]
+        ],
+        [
+          [0.0, 0.0, 0.0, 0.0],
+          [0.282353, 0.207843, 0.239216, 0.298039],
+          [0.0, 0.0, 0.0, 0.0]
+        ]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "21b7c146bb0dc3faea40b53c9edefad6dbdd24cf8c0e400b2e2e568f7788b12f"
+}

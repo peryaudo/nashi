@@ -1,0 +1,17 @@
+{
+  "probe": "CoreGraphics/BlendModes/tern_above_reefs",
+  "records": [
+    {
+      "key": "samples",
+      "kind": "sample",
+      "value": [
+        [0.862745, 0.380392, 0.117647, 1.0],
+        [0.454902, 0.368627, 0.192157, 1.0],
+        [0.862745, 0.380392, 0.117647, 1.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1e037887cbb89035d513e7bdafbc0599fbddc1b6e0bf19efecadefa632644b1e"
+}

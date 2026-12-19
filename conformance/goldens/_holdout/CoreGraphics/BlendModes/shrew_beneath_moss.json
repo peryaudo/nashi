@@ -1,0 +1,24 @@
+{
+  "probe": "CoreGraphics/BlendModes/shrew_beneath_moss",
+  "records": [
+    {
+      "key": "samples",
+      "kind": "sample",
+      "value": [
+        [
+          [0.0, 0.0, 0.0, 0.0],
+          [0.0, 0.0, 0.0, 0.0],
+          [0.701961, 0.301961, 0.2, 1.0]
+        ],
+        [
+          [0.0, 0.0, 0.0, 0.0],
+          [0.211765, 0.490196, 0.560784, 0.701961],
+          [0.701961, 0.301961, 0.2, 1.0]
+        ]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2dfa28274d9126a3428908f23d545c915d28d935fd5c0efa9a7f22c8b5f24c5f"
+}

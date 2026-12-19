@@ -1,0 +1,17 @@
+{
+  "probe": "CoreGraphics/BlendModes/nested_alpha",
+  "records": [
+    {
+      "key": "samples",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.0, 0.0, 0.0],
+        [0.031373, 0.137255, 0.090196, 0.152941],
+        [0.0, 0.0, 0.0, 0.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a4178d37ff1fc4dfa764cf6426b19404136e6eceea4c08dd497eea4f98b52250"
+}

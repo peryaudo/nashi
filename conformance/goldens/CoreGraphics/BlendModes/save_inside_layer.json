@@ -1,0 +1,17 @@
+{
+  "probe": "CoreGraphics/BlendModes/save_inside_layer",
+  "records": [
+    {
+      "key": "samples",
+      "kind": "sample",
+      "value": [
+        [0.8, 0.101961, 0.4, 1.0],
+        [0.443137, 0.580392, 0.521569, 1.0],
+        [0.8, 0.101961, 0.4, 1.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0b8928934d519261f6462983075e0897462f44634b945278e37dcabf8b8f3958"
+}

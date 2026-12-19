@@ -1,0 +1,17 @@
+{
+  "probe": "CoreGraphics/BlendModes/puffin_beyond_cliffs",
+  "records": [
+    {
+      "key": "samples",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.0, 0.0, 0.0],
+        [0.078431, 0.031373, 0.023529, 0.109804],
+        [0.0, 0.0, 0.0, 0.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5600cabaeb1a23be9ebf263a7f67cc2fe41e593204af5ee93455568726f39ead"
+}

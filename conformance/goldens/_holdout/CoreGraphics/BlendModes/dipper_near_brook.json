@@ -1,0 +1,24 @@
+{
+  "probe": "CoreGraphics/BlendModes/dipper_near_brook",
+  "records": [
+    {
+      "key": "samples",
+      "kind": "sample",
+      "value": [
+        [
+          [0.0, 0.0, 0.0, 0.0],
+          [0.85098, 0.34902, 0.14902, 1.0],
+          [0.0, 0.0, 0.0, 0.0]
+        ],
+        [
+          [0.0, 0.0, 0.0, 0.0],
+          [0.596078, 0.243137, 0.105882, 0.701961],
+          [0.0, 0.0, 0.0, 0.0]
+        ]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3807bcc122a3169e359e61dbe37f2b23f492fbc9afb07bb14089bdb644189d51"
+}

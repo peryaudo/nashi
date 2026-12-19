@@ -1,0 +1,17 @@
+{
+  "probe": "CoreGraphics/BlendModes/clear_no_alpha",
+  "records": [
+    {
+      "key": "samples",
+      "kind": "sample",
+      "value": [
+        [0.05098, 0.901961, 0.701961, 1.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.05098, 0.901961, 0.701961, 1.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b4d5a058b89c2af90b10b6a76053b482f7f32f91e0d032aa52f1fb41dbffcea2"
+}

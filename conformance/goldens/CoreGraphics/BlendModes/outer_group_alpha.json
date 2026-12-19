@@ -1,0 +1,17 @@
+{
+  "probe": "CoreGraphics/BlendModes/outer_group_alpha",
+  "records": [
+    {
+      "key": "samples",
+      "kind": "sample",
+      "value": [
+        [0.4, 0.05098, 0.2, 0.501961],
+        [0.101961, 0.45098, 0.301961, 0.501961],
+        [0.101961, 0.45098, 0.301961, 0.501961]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2b603a45145080d88fb15203336e1c0342dfabe1bca26175b164eb37031c0beb"
+}

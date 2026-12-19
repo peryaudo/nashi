@@ -1,0 +1,17 @@
+{
+  "probe": "CoreGraphics/BlendModes/thrush_beside_alders",
+  "records": [
+    {
+      "key": "samples",
+      "kind": "sample",
+      "value": [
+        [0.494118, 0.211765, 0.141176, 0.701961],
+        [0.211765, 0.419608, 0.560784, 0.701961],
+        [0.211765, 0.419608, 0.560784, 0.701961]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4b17e4f52f96a1065ba3094a7febd4bba7571653a5dfdcb1f438ff8d3ab831ce"
+}

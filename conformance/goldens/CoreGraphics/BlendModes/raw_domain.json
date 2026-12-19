@@ -1,0 +1,13 @@
+{
+  "probe": "CoreGraphics/BlendModes/raw_domain",
+  "records": [
+    {
+      "key": "results",
+      "kind": "value",
+      "value": ["0", "1", "2", "3", "4", "5", "6", "7", "8", "9", "10", "11", "12", "13", "14", "15", "16", "17", "18", "19", "20", "21", "22", "23", "24", "25", "26", "27"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3408197ba59f99130eac10ce739a250807543bf388c36bf69945c277c689ffd0"
+}

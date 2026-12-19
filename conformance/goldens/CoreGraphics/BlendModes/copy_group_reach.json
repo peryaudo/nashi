@@ -1,0 +1,24 @@
+{
+  "probe": "CoreGraphics/BlendModes/copy_group_reach",
+  "records": [
+    {
+      "key": "samples",
+      "kind": "sample",
+      "value": [
+        [
+          [0.0, 0.0, 0.0, 0.0],
+          [0.0, 0.0, 0.0, 0.0],
+          [0.8, 0.101961, 0.4, 1.0]
+        ],
+        [
+          [0.0, 0.0, 0.0, 0.0],
+          [0.121569, 0.541176, 0.360784, 0.6],
+          [0.8, 0.101961, 0.4, 1.0]
+        ]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e38d477d038083edc0dba6482042552c482b7934a2cbddb675d964bd1f5f082d"
+}

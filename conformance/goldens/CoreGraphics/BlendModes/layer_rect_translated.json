@@ -1,0 +1,17 @@
+{
+  "probe": "CoreGraphics/BlendModes/layer_rect_translated",
+  "records": [
+    {
+      "key": "samples",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.0, 0.0, 0.0],
+        [0.2, 0.901961, 0.6, 1.0],
+        [0.0, 0.0, 0.0, 0.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7db0e5211f70dc4b5bcda40e81882a3e6b2ebc4b98b4f5c18bc55c61d76fc802"
+}

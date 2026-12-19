@@ -1,0 +1,13 @@
+{
+  "probe": "CoreGraphics/BlendModes/raw_values",
+  "records": [
+    {
+      "key": "values",
+      "kind": "value",
+      "value": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "69a7a088b27efb238c420d712ca4d352b6e8d90b14b90be808dd000dbde85f4d"
+}

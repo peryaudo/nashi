@@ -1,0 +1,17 @@
+{
+  "probe": "CoreGraphics/BlendModes/xor_no_alpha",
+  "records": [
+    {
+      "key": "samples",
+      "kind": "sample",
+      "value": [
+        [0.05098, 0.901961, 0.701961, 1.0],
+        [0.019608, 0.360784, 0.282353, 0.4],
+        [0.05098, 0.901961, 0.701961, 1.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ae021d152054f37b987af5ab866b50e5852f1381a43a9b6c33b8b7d69d7be0b4"
+}

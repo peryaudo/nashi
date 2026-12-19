@@ -1,0 +1,17 @@
+{
+  "probe": "CoreGraphics/BlendModes/clip_inside_layer",
+  "records": [
+    {
+      "key": "samples",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.0, 0.0, 0.0],
+        [0.2, 0.901961, 0.6, 1.0],
+        [0.0, 0.0, 0.0, 0.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3429fd7cea56cfb468fc8f397b82acbf07e7ae9b965f4e91ca117cab07d6e0dc"
+}

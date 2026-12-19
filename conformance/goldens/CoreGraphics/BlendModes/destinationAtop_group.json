@@ -1,0 +1,24 @@
+{
+  "probe": "CoreGraphics/BlendModes/destinationAtop_group",
+  "records": [
+    {
+      "key": "samples",
+      "kind": "sample",
+      "value": [
+        [
+          [0.0, 0.0, 0.0, 0.0],
+          [0.498039, 0.8, 0.74902, 1.0],
+          [0.0, 0.0, 0.0, 0.0]
+        ],
+        [
+          [0.0, 0.0, 0.0, 0.0],
+          [0.298039, 0.478431, 0.447059, 0.6],
+          [0.0, 0.0, 0.0, 0.0]
+        ]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "dcabc2ac10706c94242e37c692a78b5aba9a8c4c443741c090f428ac071c141f"
+}

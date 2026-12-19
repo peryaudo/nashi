@@ -1,0 +1,24 @@
+{
+  "probe": "CoreGraphics/BlendModes/sourceOut_group_reach",
+  "records": [
+    {
+      "key": "samples",
+      "kind": "sample",
+      "value": [
+        [
+          [0.0, 0.0, 0.0, 0.0],
+          [0.0, 0.0, 0.0, 0.0],
+          [0.8, 0.101961, 0.4, 1.0]
+        ],
+        [
+          [0.0, 0.0, 0.0, 0.0],
+          [0.0, 0.0, 0.0, 0.0],
+          [0.8, 0.101961, 0.4, 1.0]
+        ]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f1ec5de2e48592ba034fd05ed181590bbb52f94fcb79b138fe727741cdddd705"
+}

@@ -1,0 +1,17 @@
+{
+  "probe": "CoreGraphics/BlendModes/begin_without_end",
+  "records": [
+    {
+      "key": "samples",
+      "kind": "sample",
+      "value": [
+        [0.8, 0.101961, 0.4, 1.0],
+        [0.8, 0.101961, 0.4, 1.0],
+        [0.8, 0.101961, 0.4, 1.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "93eb96131a9e29ce40560fadc7be29a1a501bf4e79d3ff4cabf81d501a90284d"
+}

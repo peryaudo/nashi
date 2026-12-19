@@ -1,0 +1,24 @@
+{
+  "probe": "CoreGraphics/BlendModes/grouse_beyond_copse",
+  "records": [
+    {
+      "key": "samples",
+      "kind": "sample",
+      "value": [
+        [
+          [0.0, 0.0, 0.0, 0.0],
+          [0.341176, 0.141176, 0.058824, 0.4],
+          [0.0, 0.0, 0.0, 0.0]
+        ],
+        [
+          [0.0, 0.0, 0.0, 0.0],
+          [0.239216, 0.098039, 0.043137, 0.282353],
+          [0.0, 0.0, 0.0, 0.0]
+        ]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f6ee38a7e72695b7c99c57b434b68b38a4d4b53a2c2ae98e359e664b5506ad7e"
+}

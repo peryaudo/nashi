@@ -1,0 +1,13 @@
+{
+  "probe": "CoreGraphics/BlendModes/raw_round_trip",
+  "records": [
+    {
+      "key": "roundTrips",
+      "kind": "value",
+      "value": [true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true, true]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "de2f8d7825e465fede05052fbbbc2a006ce8de96b7ed0a22224de3798ff981d2"
+}

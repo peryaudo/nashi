@@ -1,0 +1,24 @@
+{
+  "probe": "CoreGraphics/BlendModes/destinationOut_opaque",
+  "records": [
+    {
+      "key": "samples",
+      "kind": "sample",
+      "value": [
+        [
+          [0.05098, 0.901961, 0.701961, 1.0],
+          [0.0, 0.0, 0.0, 0.0],
+          [0.05098, 0.901961, 0.701961, 1.0]
+        ],
+        [
+          [0.8, 0.101961, 0.4, 1.0],
+          [0.0, 0.0, 0.0, 0.0],
+          [0.8, 0.101961, 0.4, 1.0]
+        ]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "07a61b18db26e8fb238332fbfc927be3a9175afabfd2519586d9b3ca48430f47"
+}

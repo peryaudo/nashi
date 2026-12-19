@@ -1,0 +1,17 @@
+{
+  "probe": "CoreGraphics/BlendModes/layer_rect_outside",
+  "records": [
+    {
+      "key": "samples",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "84c48b909e99c94d548596c56c9dd9c2a5874c05587c04e510b98fda9399d793"
+}

@@ -1,0 +1,17 @@
+{
+  "probe": "CoreGraphics/BlendModes/seal_beyond_shoal",
+  "records": [
+    {
+      "key": "samples",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.0, 0.0, 0.0],
+        [0.035294, 0.078431, 0.090196, 0.113725],
+        [0.0, 0.0, 0.0, 0.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "054b891a0a2778557c3d51e57eeec8bbae78295a3e7f4fe803cc6d0dfe2007a1"
+}

@@ -1,0 +1,17 @@
+{
+  "probe": "CoreGraphics/BlendModes/layer_rect_zero_width",
+  "records": [
+    {
+      "key": "samples",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "41af05a3d1941a4f242e7aeb52446a7fd42709af36132e099d516d9a0dbd00e1"
+}

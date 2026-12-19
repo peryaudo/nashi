@@ -1,0 +1,17 @@
+{
+  "probe": "CoreGraphics/BlendModes/restored_fill",
+  "records": [
+    {
+      "key": "samples",
+      "kind": "sample",
+      "value": [
+        [0.8, 0.101961, 0.4, 1.0],
+        [0.8, 0.101961, 0.4, 1.0],
+        [0.8, 0.101961, 0.4, 1.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f871bf6d1ef38b5e8549fc4a87dc666e1a44cca61282597f6c5ae1634ce5a925"
+}

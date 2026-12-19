@@ -1,0 +1,24 @@
+{
+  "probe": "CoreGraphics/BlendModes/xor_opaque",
+  "records": [
+    {
+      "key": "samples",
+      "kind": "sample",
+      "value": [
+        [
+          [0.05098, 0.901961, 0.701961, 1.0],
+          [0.0, 0.0, 0.0, 0.0],
+          [0.05098, 0.901961, 0.701961, 1.0]
+        ],
+        [
+          [0.8, 0.101961, 0.4, 1.0],
+          [0.0, 0.0, 0.0, 0.0],
+          [0.8, 0.101961, 0.4, 1.0]
+        ]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b1ebdafe5b5aafeeb59af9abffd9d9a5187ecb016ca2e2443c83f7019f890244"
+}

@@ -1,0 +1,24 @@
+{
+  "probe": "CoreGraphics/BlendModes/colorDodge_opaque",
+  "records": [
+    {
+      "key": "samples",
+      "kind": "sample",
+      "value": [
+        [
+          [0.05098, 0.901961, 0.701961, 1.0],
+          [1.0, 1.0, 1.0, 1.0],
+          [0.05098, 0.901961, 0.701961, 1.0]
+        ],
+        [
+          [0.8, 0.101961, 0.4, 1.0],
+          [1.0, 1.0, 1.0, 1.0],
+          [0.8, 0.101961, 0.4, 1.0]
+        ]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f6e4578e83c3662868ef8920bc6c1f077799f5b2ec5d81a7edc30ae4d6c2ded0"
+}

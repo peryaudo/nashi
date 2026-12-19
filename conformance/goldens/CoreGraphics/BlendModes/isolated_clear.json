@@ -1,0 +1,17 @@
+{
+  "probe": "CoreGraphics/BlendModes/isolated_clear",
+  "records": [
+    {
+      "key": "samples",
+      "kind": "sample",
+      "value": [
+        [0.2, 0.901961, 0.6, 1.0],
+        [0.8, 0.101961, 0.4, 1.0],
+        [0.8, 0.101961, 0.4, 1.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "88f84dd89390603c84f5d92fe6da1f0174612bf62477f5c666d7d8bd074ba173"
+}

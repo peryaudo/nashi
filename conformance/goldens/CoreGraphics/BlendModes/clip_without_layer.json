@@ -1,0 +1,17 @@
+{
+  "probe": "CoreGraphics/BlendModes/clip_without_layer",
+  "records": [
+    {
+      "key": "samples",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.0, 0.0, 0.0],
+        [0.2, 0.901961, 0.6, 1.0],
+        [0.0, 0.0, 0.0, 0.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cceb1aa78e43029623619275e2bb8a3a80d501806c6fe33e32e38dbef59be6f0"
+}
