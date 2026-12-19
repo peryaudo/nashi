@@ -1,0 +1,48 @@
+{
+  "probe": "ImageIO/ImageSource/thumbnail_orientation_5_false",
+  "records": [
+    {
+      "key": "created",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "thumbnail_layout",
+      "kind": "value",
+      "value": [32, 21, 8, 32, 128, 6, 6]
+    },
+    {
+      "key": "thumbnail_space",
+      "kind": "value",
+      "value": "kCGColorSpaceSRGB"
+    },
+    {
+      "key": "thumbnail_model",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "thumbnail_provider",
+      "kind": "value",
+      "value": [
+        [255, 211, 34, 70],
+        [255, 40, 180, 91],
+        [255, 25, 81, 220],
+        [255, 230, 171, 35]
+      ]
+    },
+    {
+      "key": "thumbnail_drawn",
+      "kind": "sample",
+      "value": [
+        [0.827451, 0.133333, 0.27451, 1.0],
+        [0.156863, 0.705882, 0.356863, 1.0],
+        [0.098039, 0.317647, 0.862745, 1.0],
+        [0.901961, 0.670588, 0.137255, 1.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d4140f8692a6fceacfbc1ba80a46256c583e9f323446eb5dd1f8d8fd795b00cb"
+}
