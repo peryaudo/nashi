@@ -1,0 +1,544 @@
+{
+  "probe": "CoreGraphics/BitmapContext/create_srgb_order_formats",
+  "records": [
+    {
+      "key": "0.0.created",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "0.1.created",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "0.1.bitsPerPixel",
+      "kind": "value",
+      "value": 32
+    },
+    {
+      "key": "0.1.stride",
+      "kind": "value",
+      "value": 64
+    },
+    {
+      "key": "0.1.alphaInfo",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "0.1.bitmapInfo",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "0.1.pixels",
+      "kind": "value",
+      "value": [
+        [51, 153, 230, 255],
+        [20, 61, 92, 102]
+      ]
+    },
+    {
+      "key": "0.2.created",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "0.2.bitsPerPixel",
+      "kind": "value",
+      "value": 32
+    },
+    {
+      "key": "0.2.stride",
+      "kind": "value",
+      "value": 64
+    },
+    {
+      "key": "0.2.alphaInfo",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "0.2.bitmapInfo",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "0.2.pixels",
+      "kind": "value",
+      "value": [
+        [255, 51, 153, 230],
+        [102, 20, 61, 92]
+      ]
+    },
+    {
+      "key": "0.3.created",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "0.4.created",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "0.5.created",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "0.5.bitsPerPixel",
+      "kind": "value",
+      "value": 32
+    },
+    {
+      "key": "0.5.stride",
+      "kind": "value",
+      "value": 64
+    },
+    {
+      "key": "0.5.alphaInfo",
+      "kind": "value",
+      "value": 5
+    },
+    {
+      "key": "0.5.bitmapInfo",
+      "kind": "value",
+      "value": 5
+    },
+    {
+      "key": "0.5.pixels",
+      "kind": "value",
+      "value": [
+        [51, 153, 230, 255],
+        [20, 61, 92, 102]
+      ]
+    },
+    {
+      "key": "0.6.created",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "0.6.bitsPerPixel",
+      "kind": "value",
+      "value": 32
+    },
+    {
+      "key": "0.6.stride",
+      "kind": "value",
+      "value": 64
+    },
+    {
+      "key": "0.6.alphaInfo",
+      "kind": "value",
+      "value": 6
+    },
+    {
+      "key": "0.6.bitmapInfo",
+      "kind": "value",
+      "value": 6
+    },
+    {
+      "key": "0.6.pixels",
+      "kind": "value",
+      "value": [
+        [255, 51, 153, 230],
+        [102, 20, 61, 92]
+      ]
+    },
+    {
+      "key": "0.7.created",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "4096.0.created",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "4096.1.created",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "4096.2.created",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "4096.3.created",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "4096.4.created",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "4096.5.created",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "4096.6.created",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "4096.7.created",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "8192.0.created",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "8192.1.created",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "8192.1.bitsPerPixel",
+      "kind": "value",
+      "value": 32
+    },
+    {
+      "key": "8192.1.stride",
+      "kind": "value",
+      "value": 64
+    },
+    {
+      "key": "8192.1.alphaInfo",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "8192.1.bitmapInfo",
+      "kind": "value",
+      "value": 8193
+    },
+    {
+      "key": "8192.1.pixels",
+      "kind": "value",
+      "value": [
+        [255, 230, 153, 51],
+        [102, 92, 61, 20]
+      ]
+    },
+    {
+      "key": "8192.2.created",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "8192.2.bitsPerPixel",
+      "kind": "value",
+      "value": 32
+    },
+    {
+      "key": "8192.2.stride",
+      "kind": "value",
+      "value": 64
+    },
+    {
+      "key": "8192.2.alphaInfo",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "8192.2.bitmapInfo",
+      "kind": "value",
+      "value": 8194
+    },
+    {
+      "key": "8192.2.pixels",
+      "kind": "value",
+      "value": [
+        [230, 153, 51, 255],
+        [92, 61, 20, 102]
+      ]
+    },
+    {
+      "key": "8192.3.created",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "8192.4.created",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "8192.5.created",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "8192.5.bitsPerPixel",
+      "kind": "value",
+      "value": 32
+    },
+    {
+      "key": "8192.5.stride",
+      "kind": "value",
+      "value": 64
+    },
+    {
+      "key": "8192.5.alphaInfo",
+      "kind": "value",
+      "value": 5
+    },
+    {
+      "key": "8192.5.bitmapInfo",
+      "kind": "value",
+      "value": 8197
+    },
+    {
+      "key": "8192.5.pixels",
+      "kind": "value",
+      "value": [
+        [255, 230, 153, 51],
+        [102, 92, 61, 20]
+      ]
+    },
+    {
+      "key": "8192.6.created",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "8192.6.bitsPerPixel",
+      "kind": "value",
+      "value": 32
+    },
+    {
+      "key": "8192.6.stride",
+      "kind": "value",
+      "value": 64
+    },
+    {
+      "key": "8192.6.alphaInfo",
+      "kind": "value",
+      "value": 6
+    },
+    {
+      "key": "8192.6.bitmapInfo",
+      "kind": "value",
+      "value": 8198
+    },
+    {
+      "key": "8192.6.pixels",
+      "kind": "value",
+      "value": [
+        [230, 153, 51, 255],
+        [92, 61, 20, 102]
+      ]
+    },
+    {
+      "key": "8192.7.created",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "12288.0.created",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "12288.1.created",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "12288.2.created",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "12288.3.created",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "12288.4.created",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "12288.5.created",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "12288.6.created",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "12288.7.created",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "16384.0.created",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "16384.1.created",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "16384.1.bitsPerPixel",
+      "kind": "value",
+      "value": 32
+    },
+    {
+      "key": "16384.1.stride",
+      "kind": "value",
+      "value": 64
+    },
+    {
+      "key": "16384.1.alphaInfo",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "16384.1.bitmapInfo",
+      "kind": "value",
+      "value": 16385
+    },
+    {
+      "key": "16384.1.pixels",
+      "kind": "value",
+      "value": [
+        [51, 153, 230, 255],
+        [20, 61, 92, 102]
+      ]
+    },
+    {
+      "key": "16384.2.created",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "16384.2.bitsPerPixel",
+      "kind": "value",
+      "value": 32
+    },
+    {
+      "key": "16384.2.stride",
+      "kind": "value",
+      "value": 64
+    },
+    {
+      "key": "16384.2.alphaInfo",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "16384.2.bitmapInfo",
+      "kind": "value",
+      "value": 16386
+    },
+    {
+      "key": "16384.2.pixels",
+      "kind": "value",
+      "value": [
+        [255, 51, 153, 230],
+        [102, 20, 61, 92]
+      ]
+    },
+    {
+      "key": "16384.3.created",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "16384.4.created",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "16384.5.created",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "16384.5.bitsPerPixel",
+      "kind": "value",
+      "value": 32
+    },
+    {
+      "key": "16384.5.stride",
+      "kind": "value",
+      "value": 64
+    },
+    {
+      "key": "16384.5.alphaInfo",
+      "kind": "value",
+      "value": 5
+    },
+    {
+      "key": "16384.5.bitmapInfo",
+      "kind": "value",
+      "value": 16389
+    },
+    {
+      "key": "16384.5.pixels",
+      "kind": "value",
+      "value": [
+        [51, 153, 230, 255],
+        [20, 61, 92, 102]
+      ]
+    },
+    {
+      "key": "16384.6.created",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "16384.6.bitsPerPixel",
+      "kind": "value",
+      "value": 32
+    },
+    {
+      "key": "16384.6.stride",
+      "kind": "value",
+      "value": 64
+    },
+    {
+      "key": "16384.6.alphaInfo",
+      "kind": "value",
+      "value": 6
+    },
+    {
+      "key": "16384.6.bitmapInfo",
+      "kind": "value",
+      "value": 16390
+    },
+    {
+      "key": "16384.6.pixels",
+      "kind": "value",
+      "value": [
+        [255, 51, 153, 230],
+        [102, 20, 61, 92]
+      ]
+    },
+    {
+      "key": "16384.7.created",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "dc4daac5a7bcef0ac41aa7acf0f31061ae7e4f15216e7e79ec536578dacca02f"
+}
