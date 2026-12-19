@@ -289,3 +289,19 @@ nothing else after it (R64).
 - Products of demand and count outside the range of `Int` (`.max(Int.max)` with the count 2), and a
   negative count with a limited request. Settled by those calls, each the last step of a probe of
   its own; the second may end the process, by analogy with `collect(_:)`.
+
+## Probe coverage
+
+The public probes in `conformance/probes/Combine/CollectByTime/` cover compile
+declarations, stored properties and initialization, scheduler calls and clock
+boundaries, count-triggered groups, finite and unlimited demand, completion and
+failure, cancellation, and interactions with other publishers and subscribers.
+The manual scheduler records each scheduling operation, advances only by
+explicit ticks, and bounds the number of actions run per advance. Its stored
+actions can also be invoked directly to observe early or cancelled work.
+
+The holdout set samples the public behaviors for recurring groups, empty
+periods, boundary ordering, early actions, count grouping and timer phase,
+upstream demand and exhausted demand, completion, failure, and cancellation,
+with different scheduler intervals, values or counts. Oracle observations
+remain pending for both sets.
