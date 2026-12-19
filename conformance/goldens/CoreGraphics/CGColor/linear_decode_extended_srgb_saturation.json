@@ -1,0 +1,1393 @@
+{
+  "probe": "CoreGraphics/CGColor/linear_decode_extended_srgb_saturation",
+  "records": [
+    {
+      "key": "destinationName",
+      "kind": "value",
+      "value": "kCGColorSpaceExtendedLinearSRGB"
+    },
+    {
+      "key": "0.inputBits",
+      "kind": "value",
+      "value": ["4197d78400000000", "3fd3333333333333", "3fe3333333333333", "3fe6666666666666"]
+    },
+    {
+      "key": "0.present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "0.space",
+      "kind": "value",
+      "value": "kCGColorSpaceExtendedLinearSRGB"
+    },
+    {
+      "key": "0.classification",
+      "kind": "value",
+      "value": ["finite", "finite", "finite", "finite"]
+    },
+    {
+      "key": "0.finiteValues",
+      "kind": "value",
+      "value": [1.3937816212990853e+19, 0.073239, 0.318547, 0.7]
+    },
+    {
+      "key": "0.finiteBits",
+      "kind": "value",
+      "value": ["43e82da240000000", "3fb2bfc9c0000000", "3fd4631200000000", "3fe6666666666666"]
+    },
+    {
+      "key": "1.inputBits",
+      "kind": "value",
+      "value": ["c197d78400000000", "3fd3333333333333", "3fe3333333333333", "3fe6666666666666"]
+    },
+    {
+      "key": "1.present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "1.space",
+      "kind": "value",
+      "value": "kCGColorSpaceExtendedLinearSRGB"
+    },
+    {
+      "key": "1.classification",
+      "kind": "value",
+      "value": ["finite", "finite", "finite", "finite"]
+    },
+    {
+      "key": "1.finiteValues",
+      "kind": "value",
+      "value": [-1.3937816212990853e+19, 0.073239, 0.318547, 0.7]
+    },
+    {
+      "key": "1.finiteBits",
+      "kind": "value",
+      "value": ["c3e82da240000000", "3fb2bfc9c0000000", "3fd4631200000000", "3fe6666666666666"]
+    },
+    {
+      "key": "2.inputBits",
+      "kind": "value",
+      "value": ["426d1a94a2000000", "3fd3333333333333", "3fe3333333333333", "3fe6666666666666"]
+    },
+    {
+      "key": "2.present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "2.space",
+      "kind": "value",
+      "value": "kCGColorSpaceExtendedLinearSRGB"
+    },
+    {
+      "key": "2.classification",
+      "kind": "value",
+      "value": ["finite", "finite", "finite", "finite"]
+    },
+    {
+      "key": "2.finiteValues",
+      "kind": "value",
+      "value": [5.548732921470356e+28, 0.073239, 0.318547, 0.7]
+    },
+    {
+      "key": "2.finiteBits",
+      "kind": "value",
+      "value": ["45e6694160000000", "3fb2bfc9c0000000", "3fd4631200000000", "3fe6666666666666"]
+    },
+    {
+      "key": "3.inputBits",
+      "kind": "value",
+      "value": ["c26d1a94a2000000", "3fd3333333333333", "3fe3333333333333", "3fe6666666666666"]
+    },
+    {
+      "key": "3.present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "3.space",
+      "kind": "value",
+      "value": "kCGColorSpaceExtendedLinearSRGB"
+    },
+    {
+      "key": "3.classification",
+      "kind": "value",
+      "value": ["finite", "finite", "finite", "finite"]
+    },
+    {
+      "key": "3.finiteValues",
+      "kind": "value",
+      "value": [-5.548732921470356e+28, 0.073239, 0.318547, 0.7]
+    },
+    {
+      "key": "3.finiteBits",
+      "kind": "value",
+      "value": ["c5e6694160000000", "3fb2bfc9c0000000", "3fd4631200000000", "3fe6666666666666"]
+    },
+    {
+      "key": "4.inputBits",
+      "kind": "value",
+      "value": ["430c6bf526340000", "3fd3333333333333", "3fe3333333333333", "3fe6666666666666"]
+    },
+    {
+      "key": "4.present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "4.space",
+      "kind": "value",
+      "value": "kCGColorSpaceExtendedLinearSRGB"
+    },
+    {
+      "key": "4.classification",
+      "kind": "value",
+      "value": ["finite", "finite", "finite", "finite"]
+    },
+    {
+      "key": "4.finiteValues",
+      "kind": "value",
+      "value": [8.794164413631812e+35, 0.073239, 0.318547, 0.7]
+    },
+    {
+      "key": "4.finiteBits",
+      "kind": "value",
+      "value": ["47652bd280000000", "3fb2bfc9c0000000", "3fd4631200000000", "3fe6666666666666"]
+    },
+    {
+      "key": "5.inputBits",
+      "kind": "value",
+      "value": ["c30c6bf526340000", "3fd3333333333333", "3fe3333333333333", "3fe6666666666666"]
+    },
+    {
+      "key": "5.present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "5.space",
+      "kind": "value",
+      "value": "kCGColorSpaceExtendedLinearSRGB"
+    },
+    {
+      "key": "5.classification",
+      "kind": "value",
+      "value": ["finite", "finite", "finite", "finite"]
+    },
+    {
+      "key": "5.finiteValues",
+      "kind": "value",
+      "value": [-8.794164413631812e+35, 0.073239, 0.318547, 0.7]
+    },
+    {
+      "key": "5.finiteBits",
+      "kind": "value",
+      "value": ["c7652bd280000000", "3fb2bfc9c0000000", "3fd4631200000000", "3fe6666666666666"]
+    },
+    {
+      "key": "6.inputBits",
+      "kind": "value",
+      "value": ["433c6bf526340000", "3fd3333333333333", "3fe3333333333333", "3fe6666666666666"]
+    },
+    {
+      "key": "6.present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "6.space",
+      "kind": "value",
+      "value": "kCGColorSpaceExtendedLinearSRGB"
+    },
+    {
+      "key": "6.classification",
+      "kind": "value",
+      "value": ["finite", "finite", "finite", "finite"]
+    },
+    {
+      "key": "6.finiteValues",
+      "kind": "value",
+      "value": [1.2930399177459845e+38, 0.073239, 0.318547, 0.7]
+    },
+    {
+      "key": "6.finiteBits",
+      "kind": "value",
+      "value": ["47d851c2c0000000", "3fb2bfc9c0000000", "3fd4631200000000", "3fe6666666666666"]
+    },
+    {
+      "key": "7.inputBits",
+      "kind": "value",
+      "value": ["c33c6bf526340000", "3fd3333333333333", "3fe3333333333333", "3fe6666666666666"]
+    },
+    {
+      "key": "7.present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "7.space",
+      "kind": "value",
+      "value": "kCGColorSpaceExtendedLinearSRGB"
+    },
+    {
+      "key": "7.classification",
+      "kind": "value",
+      "value": ["finite", "finite", "finite", "finite"]
+    },
+    {
+      "key": "7.finiteValues",
+      "kind": "value",
+      "value": [-1.2930399177459845e+38, 0.073239, 0.318547, 0.7]
+    },
+    {
+      "key": "7.finiteBits",
+      "kind": "value",
+      "value": ["c7d851c2c0000000", "3fb2bfc9c0000000", "3fd4631200000000", "3fe6666666666666"]
+    },
+    {
+      "key": "8.inputBits",
+      "kind": "value",
+      "value": ["4341c37937e08000", "3fd3333333333333", "3fe3333333333333", "3fe6666666666666"]
+    },
+    {
+      "key": "8.present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "8.space",
+      "kind": "value",
+      "value": "kCGColorSpaceExtendedLinearSRGB"
+    },
+    {
+      "key": "8.classification",
+      "kind": "value",
+      "value": ["finite", "finite", "finite", "finite"]
+    },
+    {
+      "key": "8.finiteValues",
+      "kind": "value",
+      "value": [2.2090034738275998e+38, 0.073239, 0.318547, 0.7]
+    },
+    {
+      "key": "8.finiteBits",
+      "kind": "value",
+      "value": ["47e4c5fb80000000", "3fb2bfc9c0000000", "3fd4631200000000", "3fe6666666666666"]
+    },
+    {
+      "key": "9.inputBits",
+      "kind": "value",
+      "value": ["c341c37937e08000", "3fd3333333333333", "3fe3333333333333", "3fe6666666666666"]
+    },
+    {
+      "key": "9.present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "9.space",
+      "kind": "value",
+      "value": "kCGColorSpaceExtendedLinearSRGB"
+    },
+    {
+      "key": "9.classification",
+      "kind": "value",
+      "value": ["finite", "finite", "finite", "finite"]
+    },
+    {
+      "key": "9.finiteValues",
+      "kind": "value",
+      "value": [-2.2090034738275998e+38, 0.073239, 0.318547, 0.7]
+    },
+    {
+      "key": "9.finiteBits",
+      "kind": "value",
+      "value": ["c7e4c5fb80000000", "3fb2bfc9c0000000", "3fd4631200000000", "3fe6666666666666"]
+    },
+    {
+      "key": "10.inputBits",
+      "kind": "value",
+      "value": ["43438a388a43c000", "3fd3333333333333", "3fe3333333333333", "3fe6666666666666"]
+    },
+    {
+      "key": "10.present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "10.space",
+      "kind": "value",
+      "value": "kCGColorSpaceExtendedLinearSRGB"
+    },
+    {
+      "key": "10.classification",
+      "kind": "value",
+      "value": ["finite", "finite", "finite", "finite"]
+    },
+    {
+      "key": "10.finiteValues",
+      "kind": "value",
+      "value": [2.7767503060457856e+38, 0.073239, 0.318547, 0.7]
+    },
+    {
+      "key": "10.finiteBits",
+      "kind": "value",
+      "value": ["47ea1cc880000000", "3fb2bfc9c0000000", "3fd4631200000000", "3fe6666666666666"]
+    },
+    {
+      "key": "11.inputBits",
+      "kind": "value",
+      "value": ["c3438a388a43c000", "3fd3333333333333", "3fe3333333333333", "3fe6666666666666"]
+    },
+    {
+      "key": "11.present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "11.space",
+      "kind": "value",
+      "value": "kCGColorSpaceExtendedLinearSRGB"
+    },
+    {
+      "key": "11.classification",
+      "kind": "value",
+      "value": ["finite", "finite", "finite", "finite"]
+    },
+    {
+      "key": "11.finiteValues",
+      "kind": "value",
+      "value": [-2.7767503060457856e+38, 0.073239, 0.318547, 0.7]
+    },
+    {
+      "key": "11.finiteBits",
+      "kind": "value",
+      "value": ["c7ea1cc880000000", "3fb2bfc9c0000000", "3fd4631200000000", "3fe6666666666666"]
+    },
+    {
+      "key": "12.inputBits",
+      "kind": "value",
+      "value": ["434412a522fb2000", "3fd3333333333333", "3fe3333333333333", "3fe6666666666666"]
+    },
+    {
+      "key": "12.present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "12.space",
+      "kind": "value",
+      "value": "kCGColorSpaceExtendedLinearSRGB"
+    },
+    {
+      "key": "12.classification",
+      "kind": "value",
+      "value": ["finite", "finite", "finite", "finite"]
+    },
+    {
+      "key": "12.finiteValues",
+      "kind": "value",
+      "value": [2.961976166565598e+38, 0.073239, 0.318547, 0.7]
+    },
+    {
+      "key": "12.finiteBits",
+      "kind": "value",
+      "value": ["47ebdab2c0000000", "3fb2bfc9c0000000", "3fd4631200000000", "3fe6666666666666"]
+    },
+    {
+      "key": "13.inputBits",
+      "kind": "value",
+      "value": ["c34412a522fb2000", "3fd3333333333333", "3fe3333333333333", "3fe6666666666666"]
+    },
+    {
+      "key": "13.present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "13.space",
+      "kind": "value",
+      "value": "kCGColorSpaceExtendedLinearSRGB"
+    },
+    {
+      "key": "13.classification",
+      "kind": "value",
+      "value": ["finite", "finite", "finite", "finite"]
+    },
+    {
+      "key": "13.finiteValues",
+      "kind": "value",
+      "value": [-2.961976166565598e+38, 0.073239, 0.318547, 0.7]
+    },
+    {
+      "key": "13.finiteBits",
+      "kind": "value",
+      "value": ["c7ebdab2c0000000", "3fb2bfc9c0000000", "3fd4631200000000", "3fe6666666666666"]
+    },
+    {
+      "key": "14.inputBits",
+      "kind": "value",
+      "value": ["4344401eab384000", "3fd3333333333333", "3fe3333333333333", "3fe6666666666666"]
+    },
+    {
+      "key": "14.present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "14.space",
+      "kind": "value",
+      "value": "kCGColorSpaceExtendedLinearSRGB"
+    },
+    {
+      "key": "14.classification",
+      "kind": "value",
+      "value": ["finite", "finite", "finite", "finite"]
+    },
+    {
+      "key": "14.finiteValues",
+      "kind": "value",
+      "value": [3.0252986606445826e+38, 0.073239, 0.318547, 0.7]
+    },
+    {
+      "key": "14.finiteBits",
+      "kind": "value",
+      "value": ["47ec732440000000", "3fb2bfc9c0000000", "3fd4631200000000", "3fe6666666666666"]
+    },
+    {
+      "key": "15.inputBits",
+      "kind": "value",
+      "value": ["c344401eab384000", "3fd3333333333333", "3fe3333333333333", "3fe6666666666666"]
+    },
+    {
+      "key": "15.present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "15.space",
+      "kind": "value",
+      "value": "kCGColorSpaceExtendedLinearSRGB"
+    },
+    {
+      "key": "15.classification",
+      "kind": "value",
+      "value": ["finite", "finite", "finite", "finite"]
+    },
+    {
+      "key": "15.finiteValues",
+      "kind": "value",
+      "value": [-3.0252986606445826e+38, 0.073239, 0.318547, 0.7]
+    },
+    {
+      "key": "15.finiteBits",
+      "kind": "value",
+      "value": ["c7ec732440000000", "3fb2bfc9c0000000", "3fd4631200000000", "3fe6666666666666"]
+    },
+    {
+      "key": "16.inputBits",
+      "kind": "value",
+      "value": ["4345237e5469e000", "3fd3333333333333", "3fe3333333333333", "3fe6666666666666"]
+    },
+    {
+      "key": "16.present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "16.space",
+      "kind": "value",
+      "value": "kCGColorSpaceExtendedLinearSRGB"
+    },
+    {
+      "key": "16.classification",
+      "kind": "value",
+      "value": ["finite", "finite", "finite", "finite"]
+    },
+    {
+      "key": "16.finiteValues",
+      "kind": "value",
+      "value": [3.3535889311929044e+38, 0.073239, 0.318547, 0.7]
+    },
+    {
+      "key": "16.finiteBits",
+      "kind": "value",
+      "value": ["47ef8978c0000000", "3fb2bfc9c0000000", "3fd4631200000000", "3fe6666666666666"]
+    },
+    {
+      "key": "17.inputBits",
+      "kind": "value",
+      "value": ["c345237e5469e000", "3fd3333333333333", "3fe3333333333333", "3fe6666666666666"]
+    },
+    {
+      "key": "17.present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "17.space",
+      "kind": "value",
+      "value": "kCGColorSpaceExtendedLinearSRGB"
+    },
+    {
+      "key": "17.classification",
+      "kind": "value",
+      "value": ["finite", "finite", "finite", "finite"]
+    },
+    {
+      "key": "17.finiteValues",
+      "kind": "value",
+      "value": [-3.3535889311929044e+38, 0.073239, 0.318547, 0.7]
+    },
+    {
+      "key": "17.finiteBits",
+      "kind": "value",
+      "value": ["c7ef8978c0000000", "3fb2bfc9c0000000", "3fd4631200000000", "3fe6666666666666"]
+    },
+    {
+      "key": "18.inputBits",
+      "kind": "value",
+      "value": ["434550f7dca70000", "3fd3333333333333", "3fe3333333333333", "3fe6666666666666"]
+    },
+    {
+      "key": "18.present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "18.space",
+      "kind": "value",
+      "value": "kCGColorSpaceExtendedLinearSRGB"
+    },
+    {
+      "key": "18.classification",
+      "kind": "value",
+      "value": ["finite", "finite", "finite", "finite"]
+    },
+    {
+      "key": "18.finiteValues",
+      "kind": "value",
+      "value": [3.4028234663852886e+38, 0.073239, 0.318547, 0.7]
+    },
+    {
+      "key": "18.finiteBits",
+      "kind": "value",
+      "value": ["47efffffe0000000", "3fb2bfc9c0000000", "3fd4631200000000", "3fe6666666666666"]
+    },
+    {
+      "key": "19.inputBits",
+      "kind": "value",
+      "value": ["c34550f7dca70000", "3fd3333333333333", "3fe3333333333333", "3fe6666666666666"]
+    },
+    {
+      "key": "19.present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "19.space",
+      "kind": "value",
+      "value": "kCGColorSpaceExtendedLinearSRGB"
+    },
+    {
+      "key": "19.classification",
+      "kind": "value",
+      "value": ["finite", "finite", "finite", "finite"]
+    },
+    {
+      "key": "19.finiteValues",
+      "kind": "value",
+      "value": [-3.4028234663852886e+38, 0.073239, 0.318547, 0.7]
+    },
+    {
+      "key": "19.finiteBits",
+      "kind": "value",
+      "value": ["c7efffffe0000000", "3fb2bfc9c0000000", "3fd4631200000000", "3fe6666666666666"]
+    },
+    {
+      "key": "20.inputBits",
+      "kind": "value",
+      "value": ["434717b72f0a4000", "3fd3333333333333", "3fe3333333333333", "3fe6666666666666"]
+    },
+    {
+      "key": "20.present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "20.space",
+      "kind": "value",
+      "value": "kCGColorSpaceExtendedLinearSRGB"
+    },
+    {
+      "key": "20.classification",
+      "kind": "value",
+      "value": ["finite", "finite", "finite", "finite"]
+    },
+    {
+      "key": "20.finiteValues",
+      "kind": "value",
+      "value": [3.4028234663852886e+38, 0.073239, 0.318547, 0.7]
+    },
+    {
+      "key": "20.finiteBits",
+      "kind": "value",
+      "value": ["47efffffe0000000", "3fb2bfc9c0000000", "3fd4631200000000", "3fe6666666666666"]
+    },
+    {
+      "key": "21.inputBits",
+      "kind": "value",
+      "value": ["c34717b72f0a4000", "3fd3333333333333", "3fe3333333333333", "3fe6666666666666"]
+    },
+    {
+      "key": "21.present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "21.space",
+      "kind": "value",
+      "value": "kCGColorSpaceExtendedLinearSRGB"
+    },
+    {
+      "key": "21.classification",
+      "kind": "value",
+      "value": ["finite", "finite", "finite", "finite"]
+    },
+    {
+      "key": "21.finiteValues",
+      "kind": "value",
+      "value": [-3.4028234663852886e+38, 0.073239, 0.318547, 0.7]
+    },
+    {
+      "key": "21.finiteBits",
+      "kind": "value",
+      "value": ["c7efffffe0000000", "3fb2bfc9c0000000", "3fd4631200000000", "3fe6666666666666"]
+    },
+    {
+      "key": "22.inputBits",
+      "kind": "value",
+      "value": ["4351c37937e08000", "3fd3333333333333", "3fe3333333333333", "3fe6666666666666"]
+    },
+    {
+      "key": "22.present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "22.space",
+      "kind": "value",
+      "value": "kCGColorSpaceExtendedLinearSRGB"
+    },
+    {
+      "key": "22.classification",
+      "kind": "value",
+      "value": ["finite", "finite", "finite", "finite"]
+    },
+    {
+      "key": "22.finiteValues",
+      "kind": "value",
+      "value": [3.4028234663852886e+38, 0.073239, 0.318547, 0.7]
+    },
+    {
+      "key": "22.finiteBits",
+      "kind": "value",
+      "value": ["47efffffe0000000", "3fb2bfc9c0000000", "3fd4631200000000", "3fe6666666666666"]
+    },
+    {
+      "key": "23.inputBits",
+      "kind": "value",
+      "value": ["c351c37937e08000", "3fd3333333333333", "3fe3333333333333", "3fe6666666666666"]
+    },
+    {
+      "key": "23.present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "23.space",
+      "kind": "value",
+      "value": "kCGColorSpaceExtendedLinearSRGB"
+    },
+    {
+      "key": "23.classification",
+      "kind": "value",
+      "value": ["finite", "finite", "finite", "finite"]
+    },
+    {
+      "key": "23.finiteValues",
+      "kind": "value",
+      "value": [-3.4028234663852886e+38, 0.073239, 0.318547, 0.7]
+    },
+    {
+      "key": "23.finiteBits",
+      "kind": "value",
+      "value": ["c7efffffe0000000", "3fb2bfc9c0000000", "3fd4631200000000", "3fe6666666666666"]
+    },
+    {
+      "key": "24.inputBits",
+      "kind": "value",
+      "value": ["43abc16d674ec800", "3fd3333333333333", "3fe3333333333333", "3fe6666666666666"]
+    },
+    {
+      "key": "24.present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "24.space",
+      "kind": "value",
+      "value": "kCGColorSpaceExtendedLinearSRGB"
+    },
+    {
+      "key": "24.classification",
+      "kind": "value",
+      "value": ["finite", "finite", "finite", "finite"]
+    },
+    {
+      "key": "24.finiteValues",
+      "kind": "value",
+      "value": [3.4028234663852886e+38, 0.073239, 0.318547, 0.7]
+    },
+    {
+      "key": "24.finiteBits",
+      "kind": "value",
+      "value": ["47efffffe0000000", "3fb2bfc9c0000000", "3fd4631200000000", "3fe6666666666666"]
+    },
+    {
+      "key": "25.inputBits",
+      "kind": "value",
+      "value": ["c3abc16d674ec800", "3fd3333333333333", "3fe3333333333333", "3fe6666666666666"]
+    },
+    {
+      "key": "25.present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "25.space",
+      "kind": "value",
+      "value": "kCGColorSpaceExtendedLinearSRGB"
+    },
+    {
+      "key": "25.classification",
+      "kind": "value",
+      "value": ["finite", "finite", "finite", "finite"]
+    },
+    {
+      "key": "25.finiteValues",
+      "kind": "value",
+      "value": [-3.4028234663852886e+38, 0.073239, 0.318547, 0.7]
+    },
+    {
+      "key": "25.finiteBits",
+      "kind": "value",
+      "value": ["c7efffffe0000000", "3fb2bfc9c0000000", "3fd4631200000000", "3fe6666666666666"]
+    },
+    {
+      "key": "26.inputBits",
+      "kind": "value",
+      "value": ["44ea784379d99db4", "3fd3333333333333", "3fe3333333333333", "3fe6666666666666"]
+    },
+    {
+      "key": "26.present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "26.space",
+      "kind": "value",
+      "value": "kCGColorSpaceExtendedLinearSRGB"
+    },
+    {
+      "key": "26.classification",
+      "kind": "value",
+      "value": ["finite", "finite", "finite", "finite"]
+    },
+    {
+      "key": "26.finiteValues",
+      "kind": "value",
+      "value": [3.4028234663852886e+38, 0.073239, 0.318547, 0.7]
+    },
+    {
+      "key": "26.finiteBits",
+      "kind": "value",
+      "value": ["47efffffe0000000", "3fb2bfc9c0000000", "3fd4631200000000", "3fe6666666666666"]
+    },
+    {
+      "key": "27.inputBits",
+      "kind": "value",
+      "value": ["c4ea784379d99db4", "3fd3333333333333", "3fe3333333333333", "3fe6666666666666"]
+    },
+    {
+      "key": "27.present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "27.space",
+      "kind": "value",
+      "value": "kCGColorSpaceExtendedLinearSRGB"
+    },
+    {
+      "key": "27.classification",
+      "kind": "value",
+      "value": ["finite", "finite", "finite", "finite"]
+    },
+    {
+      "key": "27.finiteValues",
+      "kind": "value",
+      "value": [-3.4028234663852886e+38, 0.073239, 0.318547, 0.7]
+    },
+    {
+      "key": "27.finiteBits",
+      "kind": "value",
+      "value": ["c7efffffe0000000", "3fb2bfc9c0000000", "3fd4631200000000", "3fe6666666666666"]
+    },
+    {
+      "key": "28.inputBits",
+      "kind": "value",
+      "value": ["47d2ced32a16a1b1", "3fd3333333333333", "3fe3333333333333", "3fe6666666666666"]
+    },
+    {
+      "key": "28.present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "28.space",
+      "kind": "value",
+      "value": "kCGColorSpaceExtendedLinearSRGB"
+    },
+    {
+      "key": "28.classification",
+      "kind": "value",
+      "value": ["finite", "finite", "finite", "finite"]
+    },
+    {
+      "key": "28.finiteValues",
+      "kind": "value",
+      "value": [3.4028234663852886e+38, 0.073239, 0.318547, 0.7]
+    },
+    {
+      "key": "28.finiteBits",
+      "kind": "value",
+      "value": ["47efffffe0000000", "3fb2bfc9c0000000", "3fd4631200000000", "3fe6666666666666"]
+    },
+    {
+      "key": "29.inputBits",
+      "kind": "value",
+      "value": ["c7d2ced32a16a1b1", "3fd3333333333333", "3fe3333333333333", "3fe6666666666666"]
+    },
+    {
+      "key": "29.present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "29.space",
+      "kind": "value",
+      "value": "kCGColorSpaceExtendedLinearSRGB"
+    },
+    {
+      "key": "29.classification",
+      "kind": "value",
+      "value": ["finite", "finite", "finite", "finite"]
+    },
+    {
+      "key": "29.finiteValues",
+      "kind": "value",
+      "value": [-3.4028234663852886e+38, 0.073239, 0.318547, 0.7]
+    },
+    {
+      "key": "29.finiteBits",
+      "kind": "value",
+      "value": ["c7efffffe0000000", "3fb2bfc9c0000000", "3fd4631200000000", "3fe6666666666666"]
+    },
+    {
+      "key": "30.inputBits",
+      "kind": "value",
+      "value": ["483d6329f1c35ca5", "3fd3333333333333", "3fe3333333333333", "3fe6666666666666"]
+    },
+    {
+      "key": "30.present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "30.space",
+      "kind": "value",
+      "value": "kCGColorSpaceExtendedLinearSRGB"
+    },
+    {
+      "key": "30.classification",
+      "kind": "value",
+      "value": ["finite", "finite", "finite", "finite"]
+    },
+    {
+      "key": "30.finiteValues",
+      "kind": "value",
+      "value": [3.4028234663852886e+38, 0.073239, 0.318547, 0.7]
+    },
+    {
+      "key": "30.finiteBits",
+      "kind": "value",
+      "value": ["47efffffe0000000", "3fb2bfc9c0000000", "3fd4631200000000", "3fe6666666666666"]
+    },
+    {
+      "key": "31.inputBits",
+      "kind": "value",
+      "value": ["c83d6329f1c35ca5", "3fd3333333333333", "3fe3333333333333", "3fe6666666666666"]
+    },
+    {
+      "key": "31.present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "31.space",
+      "kind": "value",
+      "value": "kCGColorSpaceExtendedLinearSRGB"
+    },
+    {
+      "key": "31.classification",
+      "kind": "value",
+      "value": ["finite", "finite", "finite", "finite"]
+    },
+    {
+      "key": "31.finiteValues",
+      "kind": "value",
+      "value": [-3.4028234663852886e+38, 0.073239, 0.318547, 0.7]
+    },
+    {
+      "key": "31.finiteBits",
+      "kind": "value",
+      "value": ["c7efffffe0000000", "3fb2bfc9c0000000", "3fd4631200000000", "3fe6666666666666"]
+    },
+    {
+      "key": "32.inputBits",
+      "kind": "value",
+      "value": ["434428a1a0000000", "3fd3333333333333", "3fe3333333333333", "3fe6666666666666"]
+    },
+    {
+      "key": "32.present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "32.space",
+      "kind": "value",
+      "value": "kCGColorSpaceExtendedLinearSRGB"
+    },
+    {
+      "key": "32.classification",
+      "kind": "value",
+      "value": ["finite", "finite", "finite", "finite"]
+    },
+    {
+      "key": "32.finiteValues",
+      "kind": "value",
+      "value": [2.9924886179251394e+38, 0.073239, 0.318547, 0.7]
+    },
+    {
+      "key": "32.finiteBits",
+      "kind": "value",
+      "value": ["47ec242780000000", "3fb2bfc9c0000000", "3fd4631200000000", "3fe6666666666666"]
+    },
+    {
+      "key": "33.inputBits",
+      "kind": "value",
+      "value": ["c34428a1a0000000", "3fd3333333333333", "3fe3333333333333", "3fe6666666666666"]
+    },
+    {
+      "key": "33.present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "33.space",
+      "kind": "value",
+      "value": "kCGColorSpaceExtendedLinearSRGB"
+    },
+    {
+      "key": "33.classification",
+      "kind": "value",
+      "value": ["finite", "finite", "finite", "finite"]
+    },
+    {
+      "key": "33.finiteValues",
+      "kind": "value",
+      "value": [-2.9924886179251394e+38, 0.073239, 0.318547, 0.7]
+    },
+    {
+      "key": "33.finiteBits",
+      "kind": "value",
+      "value": ["c7ec242780000000", "3fb2bfc9c0000000", "3fd4631200000000", "3fe6666666666666"]
+    },
+    {
+      "key": "34.inputBits",
+      "kind": "value",
+      "value": ["434428a1c0000000", "3fd3333333333333", "3fe3333333333333", "3fe6666666666666"]
+    },
+    {
+      "key": "34.present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "34.space",
+      "kind": "value",
+      "value": "kCGColorSpaceExtendedLinearSRGB"
+    },
+    {
+      "key": "34.classification",
+      "kind": "value",
+      "value": ["finite", "finite", "finite", "finite"]
+    },
+    {
+      "key": "34.finiteValues",
+      "kind": "value",
+      "value": [2.9924886179251394e+38, 0.073239, 0.318547, 0.7]
+    },
+    {
+      "key": "34.finiteBits",
+      "kind": "value",
+      "value": ["47ec242780000000", "3fb2bfc9c0000000", "3fd4631200000000", "3fe6666666666666"]
+    },
+    {
+      "key": "35.inputBits",
+      "kind": "value",
+      "value": ["c34428a1c0000000", "3fd3333333333333", "3fe3333333333333", "3fe6666666666666"]
+    },
+    {
+      "key": "35.present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "35.space",
+      "kind": "value",
+      "value": "kCGColorSpaceExtendedLinearSRGB"
+    },
+    {
+      "key": "35.classification",
+      "kind": "value",
+      "value": ["finite", "finite", "finite", "finite"]
+    },
+    {
+      "key": "35.finiteValues",
+      "kind": "value",
+      "value": [-2.9924886179251394e+38, 0.073239, 0.318547, 0.7]
+    },
+    {
+      "key": "35.finiteBits",
+      "kind": "value",
+      "value": ["c7ec242780000000", "3fb2bfc9c0000000", "3fd4631200000000", "3fe6666666666666"]
+    },
+    {
+      "key": "36.inputBits",
+      "kind": "value",
+      "value": ["434428a1e0000000", "3fd3333333333333", "3fe3333333333333", "3fe6666666666666"]
+    },
+    {
+      "key": "36.present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "36.space",
+      "kind": "value",
+      "value": "kCGColorSpaceExtendedLinearSRGB"
+    },
+    {
+      "key": "36.classification",
+      "kind": "value",
+      "value": ["finite", "finite", "finite", "finite"]
+    },
+    {
+      "key": "36.finiteValues",
+      "kind": "value",
+      "value": [2.9924886179251394e+38, 0.073239, 0.318547, 0.7]
+    },
+    {
+      "key": "36.finiteBits",
+      "kind": "value",
+      "value": ["47ec242780000000", "3fb2bfc9c0000000", "3fd4631200000000", "3fe6666666666666"]
+    },
+    {
+      "key": "37.inputBits",
+      "kind": "value",
+      "value": ["c34428a1e0000000", "3fd3333333333333", "3fe3333333333333", "3fe6666666666666"]
+    },
+    {
+      "key": "37.present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "37.space",
+      "kind": "value",
+      "value": "kCGColorSpaceExtendedLinearSRGB"
+    },
+    {
+      "key": "37.classification",
+      "kind": "value",
+      "value": ["finite", "finite", "finite", "finite"]
+    },
+    {
+      "key": "37.finiteValues",
+      "kind": "value",
+      "value": [-2.9924886179251394e+38, 0.073239, 0.318547, 0.7]
+    },
+    {
+      "key": "37.finiteBits",
+      "kind": "value",
+      "value": ["c7ec242780000000", "3fb2bfc9c0000000", "3fd4631200000000", "3fe6666666666666"]
+    },
+    {
+      "key": "38.inputBits",
+      "kind": "value",
+      "value": ["43454478a0000000", "3fd3333333333333", "3fe3333333333333", "3fe6666666666666"]
+    },
+    {
+      "key": "38.present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "38.space",
+      "kind": "value",
+      "value": "kCGColorSpaceExtendedLinearSRGB"
+    },
+    {
+      "key": "38.classification",
+      "kind": "value",
+      "value": ["nan", "finite", "finite", "finite"]
+    },
+    {
+      "key": "38.finiteValues",
+      "kind": "value",
+      "value": [null, 0.073239, 0.318547, 0.7]
+    },
+    {
+      "key": "38.finiteBits",
+      "kind": "value",
+      "value": [null, "3fb2bfc9c0000000", "3fd4631200000000", "3fe6666666666666"]
+    },
+    {
+      "key": "39.inputBits",
+      "kind": "value",
+      "value": ["c3454478a0000000", "3fd3333333333333", "3fe3333333333333", "3fe6666666666666"]
+    },
+    {
+      "key": "39.present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "39.space",
+      "kind": "value",
+      "value": "kCGColorSpaceExtendedLinearSRGB"
+    },
+    {
+      "key": "39.classification",
+      "kind": "value",
+      "value": ["nan", "finite", "finite", "finite"]
+    },
+    {
+      "key": "39.finiteValues",
+      "kind": "value",
+      "value": [null, 0.073239, 0.318547, 0.7]
+    },
+    {
+      "key": "39.finiteBits",
+      "kind": "value",
+      "value": [null, "3fb2bfc9c0000000", "3fd4631200000000", "3fe6666666666666"]
+    },
+    {
+      "key": "40.inputBits",
+      "kind": "value",
+      "value": ["43454478c0000000", "3fd3333333333333", "3fe3333333333333", "3fe6666666666666"]
+    },
+    {
+      "key": "40.present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "40.space",
+      "kind": "value",
+      "value": "kCGColorSpaceExtendedLinearSRGB"
+    },
+    {
+      "key": "40.classification",
+      "kind": "value",
+      "value": ["nan", "finite", "finite", "finite"]
+    },
+    {
+      "key": "40.finiteValues",
+      "kind": "value",
+      "value": [null, 0.073239, 0.318547, 0.7]
+    },
+    {
+      "key": "40.finiteBits",
+      "kind": "value",
+      "value": [null, "3fb2bfc9c0000000", "3fd4631200000000", "3fe6666666666666"]
+    },
+    {
+      "key": "41.inputBits",
+      "kind": "value",
+      "value": ["c3454478c0000000", "3fd3333333333333", "3fe3333333333333", "3fe6666666666666"]
+    },
+    {
+      "key": "41.present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "41.space",
+      "kind": "value",
+      "value": "kCGColorSpaceExtendedLinearSRGB"
+    },
+    {
+      "key": "41.classification",
+      "kind": "value",
+      "value": ["nan", "finite", "finite", "finite"]
+    },
+    {
+      "key": "41.finiteValues",
+      "kind": "value",
+      "value": [null, 0.073239, 0.318547, 0.7]
+    },
+    {
+      "key": "41.finiteBits",
+      "kind": "value",
+      "value": [null, "3fb2bfc9c0000000", "3fd4631200000000", "3fe6666666666666"]
+    },
+    {
+      "key": "42.inputBits",
+      "kind": "value",
+      "value": ["43454478e0000000", "3fd3333333333333", "3fe3333333333333", "3fe6666666666666"]
+    },
+    {
+      "key": "42.present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "42.space",
+      "kind": "value",
+      "value": "kCGColorSpaceExtendedLinearSRGB"
+    },
+    {
+      "key": "42.classification",
+      "kind": "value",
+      "value": ["nan", "finite", "finite", "finite"]
+    },
+    {
+      "key": "42.finiteValues",
+      "kind": "value",
+      "value": [null, 0.073239, 0.318547, 0.7]
+    },
+    {
+      "key": "42.finiteBits",
+      "kind": "value",
+      "value": [null, "3fb2bfc9c0000000", "3fd4631200000000", "3fe6666666666666"]
+    },
+    {
+      "key": "43.inputBits",
+      "kind": "value",
+      "value": ["c3454478e0000000", "3fd3333333333333", "3fe3333333333333", "3fe6666666666666"]
+    },
+    {
+      "key": "43.present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "43.space",
+      "kind": "value",
+      "value": "kCGColorSpaceExtendedLinearSRGB"
+    },
+    {
+      "key": "43.classification",
+      "kind": "value",
+      "value": ["nan", "finite", "finite", "finite"]
+    },
+    {
+      "key": "43.finiteValues",
+      "kind": "value",
+      "value": [null, 0.073239, 0.318547, 0.7]
+    },
+    {
+      "key": "43.finiteBits",
+      "kind": "value",
+      "value": [null, "3fb2bfc9c0000000", "3fd4631200000000", "3fe6666666666666"]
+    },
+    {
+      "key": "44.inputBits",
+      "kind": "value",
+      "value": ["7ff0000000000000", "3fd3333333333333", "3fe3333333333333", "3fe6666666666666"]
+    },
+    {
+      "key": "44.present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "44.space",
+      "kind": "value",
+      "value": "kCGColorSpaceExtendedLinearSRGB"
+    },
+    {
+      "key": "44.classification",
+      "kind": "value",
+      "value": ["finite", "finite", "finite", "finite"]
+    },
+    {
+      "key": "44.finiteValues",
+      "kind": "value",
+      "value": [3.4028234663852886e+38, 0.073239, 0.318547, 0.7]
+    },
+    {
+      "key": "44.finiteBits",
+      "kind": "value",
+      "value": ["47efffffe0000000", "3fb2bfc9c0000000", "3fd4631200000000", "3fe6666666666666"]
+    },
+    {
+      "key": "45.inputBits",
+      "kind": "value",
+      "value": ["fff0000000000000", "3fd3333333333333", "3fe3333333333333", "3fe6666666666666"]
+    },
+    {
+      "key": "45.present",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "45.space",
+      "kind": "value",
+      "value": "kCGColorSpaceExtendedLinearSRGB"
+    },
+    {
+      "key": "45.classification",
+      "kind": "value",
+      "value": ["finite", "finite", "finite", "finite"]
+    },
+    {
+      "key": "45.finiteValues",
+      "kind": "value",
+      "value": [-3.4028234663852886e+38, 0.073239, 0.318547, 0.7]
+    },
+    {
+      "key": "45.finiteBits",
+      "kind": "value",
+      "value": ["c7efffffe0000000", "3fb2bfc9c0000000", "3fd4631200000000", "3fe6666666666666"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f0863e6ab1e7e2f8ebdf74a0e2c7e5798650509ec8cb95f5dd3c23c4ff9eace4"
+}
