@@ -1,0 +1,18 @@
+{
+  "probe": "CoreGraphics/CGAffineTransform/translated_first_product_rounding",
+  "records": [
+    {
+      "key": "translation",
+      "kind": "value",
+      "value": [0.0, 0.0]
+    },
+    {
+      "key": "bits",
+      "kind": "value",
+      "value": ["3c90000000000000", "3c90000000000000"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d4400391dde67d17d43e1e5415ddf5b42e89ccd77c8ddfede3598d28eb262aa1"
+}
