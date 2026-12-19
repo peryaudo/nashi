@@ -1,0 +1,18 @@
+{
+  "probe": "CoreGraphics/Geometry/rect_edge_raw_generic",
+  "records": [
+    {
+      "key": "isNil",
+      "kind": "value",
+      "value": [false, false, false]
+    },
+    {
+      "key": "rawValues",
+      "kind": "value",
+      "value": ["0", "4", "4294967295"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "28ed09fc6d5c564bae5de8a3620fe51a4fe7f61020ad2d2150cd561f5c7c53c5"
+}
