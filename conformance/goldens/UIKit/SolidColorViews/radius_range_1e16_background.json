@@ -1,0 +1,68 @@
+{
+  "probe": "UIKit/SolidColorViews/radius_range_1e16_background",
+  "records": [
+    {
+      "key": "stored",
+      "kind": "value",
+      "value": 1e+16
+    },
+    {
+      "key": "tree",
+      "kind": "snapshot",
+      "value": {
+        "alpha": 1.0,
+        "backgroundColor": [1.0, 1.0, 1.0, 1.0],
+        "bounds": [0.0, 0.0, 160.0, 150.0],
+        "children": [
+          {
+            "alpha": 1.0,
+            "backgroundColor": [1.0, 0.0, 0.0, 1.0],
+            "bounds": [0.0, 0.0, 40.0, 40.0],
+            "children": [],
+            "class": "UIView",
+            "frame": [52.0, 42.0, 40.0, 40.0],
+            "isHidden": false,
+            "layer": {
+              "bounds": [0.0, 0.0, 40.0, 40.0],
+              "cornerRadius": 1e+16,
+              "opacity": 1.0,
+              "position": [72.0, 62.0],
+              "transform": [1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0]
+            },
+            "rootFrame": [52.0, 42.0, 40.0, 40.0],
+            "tintColor": [0.0, 0.0, 0.0, 1.0]
+          }
+        ],
+        "class": "UIView",
+        "frame": [0.0, 0.0, 160.0, 150.0],
+        "isHidden": false,
+        "layer": {
+          "bounds": [0.0, 0.0, 160.0, 150.0],
+          "cornerRadius": 0.0,
+          "opacity": 1.0,
+          "position": [80.0, 75.0],
+          "transform": [1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0]
+        },
+        "rootFrame": [0.0, 0.0, 160.0, 150.0],
+        "tintColor": [0.0, 0.0, 0.0, 1.0]
+      }
+    },
+    {
+      "key": "rgba",
+      "kind": "sample",
+      "value": [
+        [1.0, 1.0, 1.0, 1.0],
+        [1.0, 1.0, 1.0, 1.0],
+        [1.0, 1.0, 1.0, 1.0],
+        [1.0, 1.0, 1.0, 1.0],
+        [1.0, 1.0, 1.0, 1.0],
+        [1.0, 1.0, 1.0, 1.0],
+        [1.0, 1.0, 1.0, 1.0],
+        [1.0, 1.0, 1.0, 1.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "842e1b1019952c0ad431d43b932f8f6a9e201eaaa7abc05f0914285be32a0d85"
+}

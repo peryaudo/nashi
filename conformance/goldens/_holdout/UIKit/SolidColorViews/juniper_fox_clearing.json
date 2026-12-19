@@ -1,0 +1,68 @@
+{
+  "probe": "UIKit/SolidColorViews/juniper_fox_clearing",
+  "records": [
+    {
+      "key": "stored",
+      "kind": "value",
+      "value": -3.402823567797337e+38
+    },
+    {
+      "key": "tree",
+      "kind": "snapshot",
+      "value": {
+        "alpha": 1.0,
+        "backgroundColor": [0.0, 1.0, 0.0, 1.0],
+        "bounds": [0.0, 0.0, 176.0, 160.0],
+        "children": [
+          {
+            "alpha": 1.0,
+            "backgroundColor": [1.0, 0.0, 0.0, 1.0],
+            "bounds": [0.0, 0.0, 48.0, 36.0],
+            "children": [],
+            "class": "UIView",
+            "frame": [56.0, 46.0, 48.0, 36.0],
+            "isHidden": false,
+            "layer": {
+              "bounds": [0.0, 0.0, 48.0, 36.0],
+              "cornerRadius": -3.402823567797337e+38,
+              "opacity": 1.0,
+              "position": [80.0, 64.0],
+              "transform": [1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0]
+            },
+            "rootFrame": [56.0, 46.0, 48.0, 36.0],
+            "tintColor": [0.0, 0.0, 0.0, 1.0]
+          }
+        ],
+        "class": "UIView",
+        "frame": [0.0, 0.0, 176.0, 160.0],
+        "isHidden": false,
+        "layer": {
+          "bounds": [0.0, 0.0, 176.0, 160.0],
+          "cornerRadius": 0.0,
+          "opacity": 1.0,
+          "position": [88.0, 80.0],
+          "transform": [1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0]
+        },
+        "rootFrame": [0.0, 0.0, 176.0, 160.0],
+        "tintColor": [0.0, 0.0, 0.0, 1.0]
+      }
+    },
+    {
+      "key": "rgba",
+      "kind": "sample",
+      "value": [
+        [1.0, 0.0, 0.0, 1.0],
+        [1.0, 0.0, 0.0, 1.0],
+        [1.0, 0.0, 0.0, 1.0],
+        [0.0, 1.0, 0.0, 1.0],
+        [0.0, 1.0, 0.0, 1.0],
+        [0.0, 1.0, 0.0, 1.0],
+        [0.0, 1.0, 0.0, 1.0],
+        [0.0, 1.0, 0.0, 1.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6b68cc8b68889e2777042fad15ee8b1a31bcf63c22d7603b81f1e69ca2394e48"
+}
