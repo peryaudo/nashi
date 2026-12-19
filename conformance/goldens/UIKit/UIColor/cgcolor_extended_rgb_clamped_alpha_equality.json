@@ -1,0 +1,428 @@
+{
+  "probe": "UIKit/UIColor/cgcolor_extended_rgb_clamped_alpha_equality",
+  "records": [
+    {
+      "key": "0.firstGetter.success",
+      "kind": "value",
+      "value": [true, true, true]
+    },
+    {
+      "key": "0.firstGetter.alphas",
+      "kind": "value",
+      "value": [-0.5, -0.5, -0.5]
+    },
+    {
+      "key": "0.secondGetter.success",
+      "kind": "value",
+      "value": [true, true, true]
+    },
+    {
+      "key": "0.secondGetter.alphas",
+      "kind": "value",
+      "value": [-0.25, -0.25, -0.25]
+    },
+    {
+      "key": "0.quartzAlphas",
+      "kind": "value",
+      "value": [0.0, 0.0]
+    },
+    {
+      "key": "0.quartzEqual",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "0.equal",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "0.isEqual",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "0.reverseEqual",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "0.hashEqual",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "0.hashValueEqual",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "0.setCount",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "1.firstGetter.success",
+      "kind": "value",
+      "value": [true, true, true]
+    },
+    {
+      "key": "1.firstGetter.alphas",
+      "kind": "value",
+      "value": [-0.5, -0.5, -0.5]
+    },
+    {
+      "key": "1.secondGetter.success",
+      "kind": "value",
+      "value": [true, true, true]
+    },
+    {
+      "key": "1.secondGetter.alphas",
+      "kind": "value",
+      "value": [0.0, 0.0, 0.0]
+    },
+    {
+      "key": "1.quartzAlphas",
+      "kind": "value",
+      "value": [0.0, 0.0]
+    },
+    {
+      "key": "1.quartzEqual",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "1.equal",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "1.isEqual",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "1.reverseEqual",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "1.hashEqual",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "1.hashValueEqual",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "1.setCount",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "2.firstGetter.success",
+      "kind": "value",
+      "value": [true, true, true]
+    },
+    {
+      "key": "2.firstGetter.alphas",
+      "kind": "value",
+      "value": [1.5, 1.5, 1.5]
+    },
+    {
+      "key": "2.secondGetter.success",
+      "kind": "value",
+      "value": [true, true, true]
+    },
+    {
+      "key": "2.secondGetter.alphas",
+      "kind": "value",
+      "value": [2.0, 2.0, 2.0]
+    },
+    {
+      "key": "2.quartzAlphas",
+      "kind": "value",
+      "value": [1.0, 1.0]
+    },
+    {
+      "key": "2.quartzEqual",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "2.equal",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "2.isEqual",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "2.reverseEqual",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "2.hashEqual",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "2.hashValueEqual",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "2.setCount",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "3.firstGetter.success",
+      "kind": "value",
+      "value": [true, true, true]
+    },
+    {
+      "key": "3.firstGetter.alphas",
+      "kind": "value",
+      "value": [1.5, 1.5, 1.5]
+    },
+    {
+      "key": "3.secondGetter.success",
+      "kind": "value",
+      "value": [true, true, true]
+    },
+    {
+      "key": "3.secondGetter.alphas",
+      "kind": "value",
+      "value": [1.0, 1.0, 1.0]
+    },
+    {
+      "key": "3.quartzAlphas",
+      "kind": "value",
+      "value": [1.0, 1.0]
+    },
+    {
+      "key": "3.quartzEqual",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "3.equal",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "3.isEqual",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "3.reverseEqual",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "3.hashEqual",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "3.hashValueEqual",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "3.setCount",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "4.firstGetter.success",
+      "kind": "value",
+      "value": [true, true, true]
+    },
+    {
+      "key": "4.firstGetter.alphas",
+      "kind": "value",
+      "value": [-0.5, -0.5, -0.5]
+    },
+    {
+      "key": "4.secondGetter.success",
+      "kind": "value",
+      "value": [true, true, true]
+    },
+    {
+      "key": "4.secondGetter.alphas",
+      "kind": "value",
+      "value": [-0.5, -0.5, -0.5]
+    },
+    {
+      "key": "4.quartzAlphas",
+      "kind": "value",
+      "value": [0.0, 0.0]
+    },
+    {
+      "key": "4.quartzEqual",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "4.equal",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "4.isEqual",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "4.reverseEqual",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "4.hashEqual",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "4.hashValueEqual",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "4.setCount",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "5.firstGetter.success",
+      "kind": "value",
+      "value": [true, true, true]
+    },
+    {
+      "key": "5.firstGetter.alphas",
+      "kind": "value",
+      "value": [1.5, 1.5, 1.5]
+    },
+    {
+      "key": "5.secondGetter.success",
+      "kind": "value",
+      "value": [true, true, true]
+    },
+    {
+      "key": "5.secondGetter.alphas",
+      "kind": "value",
+      "value": [1.5, 1.5, 1.5]
+    },
+    {
+      "key": "5.quartzAlphas",
+      "kind": "value",
+      "value": [1.0, 1.0]
+    },
+    {
+      "key": "5.quartzEqual",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "5.equal",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "5.isEqual",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "5.reverseEqual",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "5.hashEqual",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "5.hashValueEqual",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "5.setCount",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "6.firstGetter.success",
+      "kind": "value",
+      "value": [true, true, true]
+    },
+    {
+      "key": "6.firstGetter.alphas",
+      "kind": "value",
+      "value": [-0.5, -0.5, -0.5]
+    },
+    {
+      "key": "6.secondGetter.success",
+      "kind": "value",
+      "value": [true, true, true]
+    },
+    {
+      "key": "6.secondGetter.alphas",
+      "kind": "value",
+      "value": [1.5, 1.5, 1.5]
+    },
+    {
+      "key": "6.quartzAlphas",
+      "kind": "value",
+      "value": [0.0, 1.0]
+    },
+    {
+      "key": "6.quartzEqual",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "6.equal",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "6.isEqual",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "6.reverseEqual",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "6.hashEqual",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "6.hashValueEqual",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "6.setCount",
+      "kind": "value",
+      "value": 2
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "769b9779bb359027f158a326f473731010944d11103a0d1bfa97387d85b5cb0d"
+}
