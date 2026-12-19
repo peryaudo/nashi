@@ -247,3 +247,13 @@ Layouts
 - Use from several threads.
 - Output that cannot be written for lack of space or rights: a destination on a read-only place in
   the sandbox.
+
+## Holdout coverage
+
+The holdout covers ordinary PNG and JPEG read-back, sequences and missing frames, empty
+options and initially nonempty data, orientation (including conflicting keys), resolution,
+maximum size, date, sharing color space, contradictory dimensions, destination properties,
+quality, alpha background, small images, TIFF/Exif, context mutation, PNG animation, filters
+and text, JPEG JFIF, and adding from a source. It uses different quadrant colors and image
+sizes from the public observations where applicable. The oracle has yet to confirm these
+observations.
