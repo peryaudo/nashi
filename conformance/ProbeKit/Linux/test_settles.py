@@ -19,6 +19,7 @@ import shutil
 import sys
 import tempfile
 import unittest
+import unittest.mock
 
 sys.dont_write_bytecode = True
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -100,6 +101,10 @@ class Settles(unittest.TestCase):
     def setUp(self):
         self.home = os.path.realpath(tempfile.mkdtemp(prefix="nashi-settles-"))
         self.addCleanup(shutil.rmtree, self.home, True)
+        # The counts below are those of a machine with memory to spare, whatever this one has free.
+        ample = unittest.mock.patch.object(runner, "available_memory", return_value=2 ** 50)
+        ample.start()
+        self.addCleanup(ample.stop)
 
     def tree(self, mode, names=NAMES, broken=BROKEN, later=()):
         tree = stand.Tree(self)
@@ -316,6 +321,23 @@ class Settles(unittest.TestCase):
         self.assertIn("conform: the failed job of build 1 does not compile the sources of this stage; no type-check follows it\n", printed)
         self.assertEqual(self.frontend_calls(tree), [])
         self.assertEqual(sorted(name for name in names if tree.document(name).get("status") == "build_error"), broken)
+
+    def test_the_frontends_of_a_type_check_fit_in_half_of_the_free_memory(self):
+        each = runner.FRONTEND_MEMORY
+        for sources, cpus, free, parts, expected in (
+                (400, 32, 64 * each, 1, 32), (400, 32, 24 * each, 1, 12), (400, 32, 24 * each, 2, 6), (400, 32, 2 * each, 1, 1),
+                (400, 32, 24 * each, 8, 1), (400, 32, 0, 1, 1), (3, 32, 64 * each, 1, 3), (400, 32, None, 8, 32), (400, 4, 64 * each, 0, 4)):
+            with self.subTest(sources=sources, cpus=cpus, free=free, parts=parts), \
+                    unittest.mock.patch.object(runner, "available_memory", return_value=free):
+                self.assertEqual(runner.frontends(sources, cpus, parts), expected)
+        pool = runner.Pool(self.home, 3)
+        first, second = pool.take(), pool.take()
+        self.assertEqual(pool.held(), 2)
+        pool.give(*first)
+        pool.give(*second)
+        self.assertEqual(pool.held(), 0)
+        unittest.mock.patch.stopall()
+        self.assertTrue(0 < runner.available_memory() < 2 ** 50)
 
     def test_a_log_that_is_no_regular_file_gives_no_type_check(self):
         tree, names, broken = self.small("")

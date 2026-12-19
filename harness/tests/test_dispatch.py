@@ -8693,7 +8693,7 @@ Path(".git/item-scope").write_text(json.dumps({"flow": os.getpid(), "parent": pa
         scope = Path(self.root, ".git/scope")
         self.assertTrue(scope.exists(), "start bypassed systemd-run")
         self.assertEqual(json.loads(scope.read_text()), [
-            pid, ["--user", "--scope", "-q", "--slice=nashi.slice", "-p", "OOMPolicy=continue", "--",
+            pid, ["--user", "--scope", "-q", "--slice=nashi.slice", "-p", "OOMPolicy=continue", "-p", "ManagedOOMPreference=avoid", "--",
                   shutil.which("python3"), os.path.join(self.root, "tools/dispatch"), "run"]])
         ended = self.wait_for(lambda e: e["event"] == "item-ended", seconds=10)
         self.assertEqual((ended["item"], ended["status"]), (ITEM, "landed"))
