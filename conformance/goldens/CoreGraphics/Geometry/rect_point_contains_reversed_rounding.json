@@ -1,0 +1,13 @@
+{
+  "probe": "CoreGraphics/Geometry/rect_point_contains_reversed_rounding",
+  "records": [
+    {
+      "key": "contained",
+      "kind": "value",
+      "value": [true, false, false]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7164953c6ce86b937873edb4bbc19fcdd7c3f545f8362e78d9ef16150e35aaf4"
+}

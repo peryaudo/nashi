@@ -1,0 +1,13 @@
+{
+  "probe": "CoreGraphics/Geometry/rect_offset_reversed_rounding",
+  "records": [
+    {
+      "key": "components",
+      "kind": "value",
+      "value": ["bfd3333333333333", "bfd3333333333333", "3fe6666666666666", "3fe6666666666666"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2796da208c8935edffcccd044f186d16ad6b9b72fb3a0b0fb23e9389fcd55545"
+}

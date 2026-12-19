@@ -1,0 +1,13 @@
+{
+  "probe": "CoreGraphics/Geometry/harbor_marble_pendant",
+  "records": [
+    {
+      "key": "components",
+      "kind": "value",
+      "value": ["bfb9999999999994", "bfb9999999999994", "3fe6666666666666", "3fe6666666666666"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7d07f87cae8448eb5471ffa0d80631b599a204add95346eb015c974a6809a49d"
+}

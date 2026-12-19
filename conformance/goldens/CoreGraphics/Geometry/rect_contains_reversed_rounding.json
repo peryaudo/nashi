@@ -1,0 +1,13 @@
+{
+  "probe": "CoreGraphics/Geometry/rect_contains_reversed_rounding",
+  "records": [
+    {
+      "key": "contained",
+      "kind": "value",
+      "value": [true, false]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8897955d543df1ae8398f91f808e14f2701b5bafb98cc1c903fa512a8b184669"
+}
