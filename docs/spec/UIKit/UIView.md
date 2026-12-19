@@ -659,3 +659,28 @@ them, and the conformance tool discarded their probes. The named probes have gol
 The first run also exposed recorder conversion failures for Core Graphics
 values. Those probes now explicitly record the components as Swift Double
 arrays, retaining the same coordinates and comparison kind.
+
+## Not probed
+
+- V24–V28 establish the view tree when backing layers are immediate children,
+  including bare sibling layers. The records do not establish view ownership or
+  the callbacks when backing layers are moved through an intermediate bare
+  layer, or reparented directly between two backing layers. Record both view
+  and layer ancestry, lifetime, and callbacks before and after such changes.
+- V45 establishes the listed tint transitions. To determine notification behavior
+  on an attachment that preserves effective tint, record a detached subtree
+  with an explicit tint equal to its destination's tint, attaching both to a
+  detached parent and to a parent in a window. Record each notification and
+  effective color, including an explicitly tinted descendant.
+- The structural snapshots establish unchanged descendant geometry under default
+  layout. They do not record the layout callbacks or dirty state: record a
+  subclass's `layoutSubviews()` invocations on repeated `layoutIfNeeded()` calls,
+  after `setNeedsLayout()`, after changing bounds origin or size, and when a
+  parent and child are both marked as needing layout.
+- The later compile probes do not record the values of the animation,
+  autoresizing, content mode, and tint adjustment option and enum cases. Record
+  the raw value of every named case or option in the inventory, and the results
+  of raw-value initialization for valid and invalid enum values. Record the
+  values of `layoutFittingCompressedSize`, `layoutFittingExpandedSize`,
+  `noIntrinsicMetric`, `requiresConstraintBasedLayout`, `areAnimationsEnabled`,
+  and `inheritedAnimationDuration` in a detached default view's context.

@@ -62,6 +62,7 @@ open class CALayer: NSObject, NSSecureCoding {
             let rect = CGRect(x: -offset.x, y: -offset.y, width: bounds.size.width, height: bounds.size.height)
             let matrix = CATransform3DTranslate(transform, 0, 0, -anchorPointZ)
             let projected = Self.mapRect(rect) { Self.project($0, matrix) }
+            if projected.isInfinite { return projected }
             return CGRect(x: projected.origin.x + position.x, y: projected.origin.y + position.y,
                           width: projected.size.width, height: projected.size.height)
         }
@@ -80,6 +81,13 @@ open class CALayer: NSObject, NSSecureCoding {
     }
     open func setAffineTransform(_ m: CGAffineTransform) { transform = CATransform3DMakeAffineTransform(m) }
 
+    // The backing view is retained by the layer's parent while attached.
+    @_spi(NashiUIKit) public weak var backingView: AnyObject?
+    private var retainedViews: [ObjectIdentifier: AnyObject] = [:]
+    private func retainView(of layer: CALayer) {
+        retainedViews[ObjectIdentifier(layer)] = layer.backingView
+    }
+
     private var children: [CALayer] = []
     private weak var parent: CALayer?
     open var superlayer: CALayer? { parent }
@@ -89,14 +97,18 @@ open class CALayer: NSObject, NSSecureCoding {
             let next = newValue ?? []
             for child in next { validateInsertion(child) }
             let previous = children
+            let nextViews = next.compactMap { $0.backingView }
             for child in previous where child.parent === self { child.parent = nil }
             children = []
             for child in next {
                 if child.parent !== self { child.detachFromParent() }
                 child.parent = self
             }
+            let previousViews = retainedViews
             children = next
-            withExtendedLifetime(previous) {}
+            retainedViews = [:]
+            for child in next { retainView(of: child) }
+            withExtendedLifetime((previous, previousViews, nextViews)) {}
         }
     }
     private func validateInsertion(_ layer: CALayer) {
@@ -111,9 +123,11 @@ open class CALayer: NSObject, NSSecureCoding {
         validateInsertion(layer)
         var destination = min(index, children.count)
         if layer.parent === self, let old = self.index(of: layer), old < destination { destination -= 1 }
+        let view = layer.backingView
         layer.detachFromParent()
         children.insert(layer, at: destination)
         layer.parent = self
+        retainedViews[ObjectIdentifier(layer)] = view
     }
     open func addSublayer(_ layer: CALayer) { insert(layer, at: children.count) }
     open func insertSublayer(_ layer: CALayer, at idx: UInt32) { insert(layer, at: Int(idx)) }
@@ -126,18 +140,25 @@ open class CALayer: NSObject, NSSecureCoding {
     open func removeFromSuperlayer() { detachFromParent() }
 
     private func detachFromParent() {
-        if let parent, let index = parent.index(of: self) { parent.children.remove(at: index) }
+        let previous = parent
         parent = nil
+        if let previous, let index = previous.index(of: self) {
+            previous.children.remove(at: index)
+            previous.retainedViews.removeValue(forKey: ObjectIdentifier(self))
+        }
     }
     open func replaceSublayer(_ oldLayer: CALayer, with newLayer: CALayer) {
         precondition(index(of: oldLayer) != nil, "Old layer must be a child")
         guard oldLayer !== newLayer else { return }
         validateInsertion(newLayer)
+        let view = newLayer.backingView
         newLayer.detachFromParent()
         let index = index(of: oldLayer)!
         children[index] = newLayer
         oldLayer.parent = nil
         newLayer.parent = self
+        retainedViews[ObjectIdentifier(newLayer)] = view
+        retainedViews.removeValue(forKey: ObjectIdentifier(oldLayer))
     }
 
     // Each edge projects onto the parent plane before proceeding to the next edge.
