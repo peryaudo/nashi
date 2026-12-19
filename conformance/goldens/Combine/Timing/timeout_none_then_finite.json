@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Timing/timeout_none_then_finite",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["schedule #0 from 1050 every 50 at 1000", "down subscription at 1000", "advanced to 1010", "down request 0 at 1010", "schedule #1 from 1060 every 50 at 1010", "cancel timer #0 at 1010", "up request 0 at 1010", "advanced to 1025", "down request 1 at 1025", "up request 1 at 1025", "advanced to 1050", "run #1 at 1060", "cancel timer #1 at 1060", "up cancel at 1060", "down finished at 1060", "advanced to 1060", "advanced to 1075"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "118ce84c67a4bb0d3dedfb5bb522d5a746b2db3dae000ea4ed8ab8d891790322"
+}

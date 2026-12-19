@@ -1,0 +1,13 @@
+{
+  "probe": "Combine/Timing/timeout_element_before_request",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["schedule #0 from 1050 every 50 at 1000", "down subscription at 1000", "advanced to 1010", "up sends 1 at 1010", "cancel timer #0 at 1010", "schedule #1 from 1060 every 50 at 1010", "schedule at 1010", "up gets back 0", "run #2 at 1010", "down value 1 at 1010", "advanced to 1025", "down request 1 at 1025", "schedule #3 from 1075 every 50 at 1025", "cancel timer #1 at 1025", "up request 1 at 1025", "advanced to 1050", "advanced to 1060", "run #3 at 1075", "cancel timer #3 at 1075", "up cancel at 1075", "down finished at 1075", "advanced to 1075"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2fcd27b9b9cde66cc712628d9b3612145fb0a3a5fe1371f4e95713f22704d369"
+}
