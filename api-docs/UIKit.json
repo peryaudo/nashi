@@ -11147,6 +11147,1163 @@
       "url": "https://developer.apple.com/documentation/uikit/uiviewcontroller/viewdidlayoutsubviews()",
       "area": "UIKit/UIViewController",
       "compileProbe": "UIKit/AppLaunch/compile_UIViewController_viewDidLayoutSubviews"
+    },
+    {
+      "name": "UIImage",
+      "kind": "class",
+      "declaration": "class UIImage",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiimage",
+      "area": "UIKit/UIImage",
+      "compileProbe": "UIKit/UIImage/compile_type_UIImage",
+      "membersTranscribed": false
+    },
+    {
+      "name": "UIImage:CVarArg",
+      "kind": "conformance",
+      "declaration": "extension UIImage : CVarArg",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiimage",
+      "area": "UIKit/UIImage",
+      "compileProbe": "UIKit/UIImage/compile_conformances_UIImage"
+    },
+    {
+      "name": "UIImage:CustomDebugStringConvertible",
+      "kind": "conformance",
+      "declaration": "extension UIImage : CustomDebugStringConvertible",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiimage",
+      "area": "UIKit/UIImage",
+      "compileProbe": "UIKit/UIImage/compile_conformances_UIImage"
+    },
+    {
+      "name": "UIImage:CustomStringConvertible",
+      "kind": "conformance",
+      "declaration": "extension UIImage : CustomStringConvertible",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiimage",
+      "area": "UIKit/UIImage",
+      "compileProbe": "UIKit/UIImage/compile_conformances_UIImage"
+    },
+    {
+      "name": "UIImage:Equatable",
+      "kind": "conformance",
+      "declaration": "extension UIImage : Equatable",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiimage",
+      "area": "UIKit/UIImage",
+      "compileProbe": "UIKit/UIImage/compile_conformances_UIImage"
+    },
+    {
+      "name": "UIImage:Hashable",
+      "kind": "conformance",
+      "declaration": "extension UIImage : Hashable",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiimage",
+      "area": "UIKit/UIImage",
+      "compileProbe": "UIKit/UIImage/compile_conformances_UIImage"
+    },
+    {
+      "name": "UIImage:NSObjectProtocol",
+      "kind": "conformance",
+      "declaration": "extension UIImage : NSObjectProtocol",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiimage",
+      "area": "UIKit/UIImage",
+      "compileProbe": "UIKit/UIImage/compile_conformances_UIImage"
+    },
+    {
+      "name": "UIImage:Sendable",
+      "kind": "conformance",
+      "declaration": "extension UIImage : Sendable",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiimage",
+      "area": "UIKit/UIImage",
+      "compileProbe": "UIKit/UIImage/compile_conformances_UIImage"
+    },
+    {
+      "name": "UIImage.init(data:)",
+      "kind": "init",
+      "declaration": "init?(data: Data)",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiimage/init(data:)",
+      "area": "UIKit/UIImage",
+      "compileProbe": "UIKit/UIImage/compile_UIImage_init_data"
+    },
+    {
+      "name": "UIImage.init(data:scale:)",
+      "kind": "init",
+      "declaration": "init?(data: Data, scale: CGFloat)",
+      "availability": {
+        "iOS": "6.0",
+        "iPadOS": "6.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiimage/init(data:scale:)",
+      "area": "UIKit/UIImage",
+      "compileProbe": "UIKit/UIImage/compile_UIImage_init_data_scale"
+    },
+    {
+      "name": "UIImage.init(cgImage:)",
+      "kind": "init",
+      "declaration": "init(cgImage: CGImage)",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiimage/init(cgimage:)-14qlb",
+      "area": "UIKit/UIImage",
+      "compileProbe": "UIKit/UIImage/compile_UIImage_init_cgImage"
+    },
+    {
+      "name": "UIImage.init(cgImage:scale:orientation:)",
+      "kind": "init",
+      "declaration": "init(cgImage: CGImage, scale: CGFloat, orientation: UIImage.Orientation)",
+      "availability": {
+        "iOS": "4.0",
+        "iPadOS": "4.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiimage/init(cgimage:scale:orientation:)-2ouhh",
+      "area": "UIKit/UIImage",
+      "compileProbe": "UIKit/UIImage/compile_UIImage_init_cgImage_scale_orientation"
+    },
+    {
+      "name": "UIImage.cgImage",
+      "kind": "property",
+      "declaration": "var cgImage: CGImage? { get }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiimage/cgimage",
+      "area": "UIKit/UIImage",
+      "compileProbe": "UIKit/UIImage/compile_UIImage_cgImage"
+    },
+    {
+      "name": "UIImage.size",
+      "kind": "property",
+      "declaration": "var size: CGSize { get }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiimage/size",
+      "area": "UIKit/UIImage",
+      "compileProbe": "UIKit/UIImage/compile_UIImage_size"
+    },
+    {
+      "name": "UIImage.scale",
+      "kind": "property",
+      "declaration": "var scale: CGFloat { get }",
+      "availability": {
+        "iOS": "4.0",
+        "iPadOS": "4.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiimage/scale",
+      "area": "UIKit/UIImage",
+      "compileProbe": "UIKit/UIImage/compile_UIImage_scale"
+    },
+    {
+      "name": "UIImage.imageOrientation",
+      "kind": "property",
+      "declaration": "var imageOrientation: UIImage.Orientation { get }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiimage/imageorientation",
+      "area": "UIKit/UIImage",
+      "compileProbe": "UIKit/UIImage/compile_UIImage_imageOrientation"
+    },
+    {
+      "name": "UIImage.renderingMode",
+      "kind": "property",
+      "declaration": "var renderingMode: UIImage.RenderingMode { get }",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiimage/renderingmode-swift.property",
+      "area": "UIKit/UIImage",
+      "compileProbe": "UIKit/UIImage/compile_UIImage_renderingMode"
+    },
+    {
+      "name": "UIImage.imageRendererFormat",
+      "kind": "property",
+      "declaration": "var imageRendererFormat: UIGraphicsImageRendererFormat { get }",
+      "availability": {
+        "iOS": "10.0",
+        "iPadOS": "10.0",
+        "macCatalyst": "13.1",
+        "tvOS": "10.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiimage/imagerendererformat",
+      "area": "UIKit/UIImage",
+      "compileProbe": "UIKit/UIImage/compile_UIImage_imageRendererFormat"
+    },
+    {
+      "name": "UIImage.capInsets",
+      "kind": "property",
+      "declaration": "var capInsets: UIEdgeInsets { get }",
+      "availability": {
+        "iOS": "5.0",
+        "iPadOS": "5.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiimage/capinsets",
+      "area": "UIKit/UIImage",
+      "compileProbe": "UIKit/UIImage/compile_UIImage_capInsets"
+    },
+    {
+      "name": "UIImage.resizingMode",
+      "kind": "property",
+      "declaration": "var resizingMode: UIImage.ResizingMode { get }",
+      "availability": {
+        "iOS": "6.0",
+        "iPadOS": "6.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiimage/resizingmode-swift.property",
+      "area": "UIKit/UIImage",
+      "compileProbe": "UIKit/UIImage/compile_UIImage_resizingMode"
+    },
+    {
+      "name": "UIImage.alignmentRectInsets",
+      "kind": "property",
+      "declaration": "var alignmentRectInsets: UIEdgeInsets { get }",
+      "availability": {
+        "iOS": "6.0",
+        "iPadOS": "6.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiimage/alignmentrectinsets",
+      "area": "UIKit/UIImage",
+      "compileProbe": "UIKit/UIImage/compile_UIImage_alignmentRectInsets"
+    },
+    {
+      "name": "UIImage.images",
+      "kind": "property",
+      "declaration": "var images: [UIImage]? { get }",
+      "availability": {
+        "iOS": "5.0",
+        "iPadOS": "5.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiimage/images",
+      "area": "UIKit/UIImage",
+      "compileProbe": "UIKit/UIImage/compile_UIImage_images"
+    },
+    {
+      "name": "UIImage.duration",
+      "kind": "property",
+      "declaration": "var duration: TimeInterval { get }",
+      "availability": {
+        "iOS": "5.0",
+        "iPadOS": "5.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiimage/duration",
+      "area": "UIKit/UIImage",
+      "compileProbe": "UIKit/UIImage/compile_UIImage_duration"
+    },
+    {
+      "name": "UIImage.isSymbolImage",
+      "kind": "property",
+      "declaration": "var isSymbolImage: Bool { get }",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.1",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiimage/issymbolimage",
+      "area": "UIKit/UIImage",
+      "compileProbe": "UIKit/UIImage/compile_UIImage_isSymbolImage"
+    },
+    {
+      "name": "UIImage.flipsForRightToLeftLayoutDirection",
+      "kind": "property",
+      "declaration": "var flipsForRightToLeftLayoutDirection: Bool { get }",
+      "availability": {
+        "iOS": "9.0",
+        "iPadOS": "9.0",
+        "macCatalyst": "13.1",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiimage/flipsforrighttoleftlayoutdirection",
+      "area": "UIKit/UIImage",
+      "compileProbe": "UIKit/UIImage/compile_UIImage_flipsForRightToLeftLayoutDirection"
+    },
+    {
+      "name": "UIImage.baselineOffsetFromBottom",
+      "kind": "property",
+      "declaration": "var baselineOffsetFromBottom: CGFloat? { get }",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "tvOS": "13.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiimage/baselineoffsetfrombottom-3emg",
+      "area": "UIKit/UIImage",
+      "compileProbe": "UIKit/UIImage/compile_UIImage_baselineOffsetFromBottom"
+    },
+    {
+      "name": "UIImage.isHighDynamicRange",
+      "kind": "property",
+      "declaration": "var isHighDynamicRange: Bool { get }",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "tvOS": "17.0",
+        "visionOS": "1.0",
+        "watchOS": "10.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiimage/ishighdynamicrange",
+      "area": "UIKit/UIImage",
+      "compileProbe": "UIKit/UIImage/compile_UIImage_isHighDynamicRange"
+    },
+    {
+      "name": "UIImage.withRenderingMode(_:)",
+      "kind": "method",
+      "declaration": "func withRenderingMode(_ renderingMode: UIImage.RenderingMode) -> UIImage",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiimage/withrenderingmode(_:)",
+      "area": "UIKit/UIImage",
+      "compileProbe": "UIKit/UIImage/compile_UIImage_withRenderingMode"
+    },
+    {
+      "name": "UIImage.withTintColor(_:)",
+      "kind": "method",
+      "declaration": "func withTintColor(_ color: UIColor) -> UIImage",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.1",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiimage/withtintcolor(_:)",
+      "area": "UIKit/UIImage",
+      "compileProbe": "UIKit/UIImage/compile_UIImage_withTintColor"
+    },
+    {
+      "name": "UIImage.withTintColor(_:renderingMode:)",
+      "kind": "method",
+      "declaration": "func withTintColor(_ color: UIColor, renderingMode: UIImage.RenderingMode) -> UIImage",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.1",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiimage/withtintcolor(_:renderingmode:)",
+      "area": "UIKit/UIImage",
+      "compileProbe": "UIKit/UIImage/compile_UIImage_withTintColor_renderingMode"
+    },
+    {
+      "name": "UIImage.resizableImage(withCapInsets:)",
+      "kind": "method",
+      "declaration": "func resizableImage(withCapInsets capInsets: UIEdgeInsets) -> UIImage",
+      "availability": {
+        "iOS": "5.0",
+        "iPadOS": "5.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiimage/resizableimage(withcapinsets:)",
+      "area": "UIKit/UIImage",
+      "compileProbe": "UIKit/UIImage/compile_UIImage_resizableImage"
+    },
+    {
+      "name": "UIImage.resizableImage(withCapInsets:resizingMode:)",
+      "kind": "method",
+      "declaration": "func resizableImage(withCapInsets capInsets: UIEdgeInsets, resizingMode: UIImage.ResizingMode) -> UIImage",
+      "availability": {
+        "iOS": "6.0",
+        "iPadOS": "6.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiimage/resizableimage(withcapinsets:resizingmode:)",
+      "area": "UIKit/UIImage",
+      "compileProbe": "UIKit/UIImage/compile_UIImage_resizableImage_resizingMode"
+    },
+    {
+      "name": "UIImage.withAlignmentRectInsets(_:)",
+      "kind": "method",
+      "declaration": "func withAlignmentRectInsets(_ alignmentInsets: UIEdgeInsets) -> UIImage",
+      "availability": {
+        "iOS": "6.0",
+        "iPadOS": "6.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiimage/withalignmentrectinsets(_:)",
+      "area": "UIKit/UIImage",
+      "compileProbe": "UIKit/UIImage/compile_UIImage_withAlignmentRectInsets"
+    },
+    {
+      "name": "UIImage.withHorizontallyFlippedOrientation()",
+      "kind": "method",
+      "declaration": "func withHorizontallyFlippedOrientation() -> UIImage",
+      "availability": {
+        "iOS": "10.0",
+        "iPadOS": "10.0",
+        "macCatalyst": "13.1",
+        "tvOS": "10.0",
+        "visionOS": "1.0",
+        "watchOS": "3.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiimage/withhorizontallyflippedorientation()",
+      "area": "UIKit/UIImage",
+      "compileProbe": "UIKit/UIImage/compile_UIImage_withHorizontallyFlippedOrientation"
+    },
+    {
+      "name": "UIImage.draw(at:)",
+      "kind": "method",
+      "declaration": "func draw(at point: CGPoint)",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiimage/draw(at:)",
+      "area": "UIKit/UIImage",
+      "compileProbe": "UIKit/UIImage/compile_UIImage_draw_at"
+    },
+    {
+      "name": "UIImage.draw(at:blendMode:alpha:)",
+      "kind": "method",
+      "declaration": "func draw(at point: CGPoint, blendMode: CGBlendMode, alpha: CGFloat)",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiimage/draw(at:blendmode:alpha:)",
+      "area": "UIKit/UIImage",
+      "compileProbe": "UIKit/UIImage/compile_UIImage_draw_at_blendMode_alpha"
+    },
+    {
+      "name": "UIImage.draw(in:)",
+      "kind": "method",
+      "declaration": "func draw(in rect: CGRect)",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiimage/draw(in:)",
+      "area": "UIKit/UIImage",
+      "compileProbe": "UIKit/UIImage/compile_UIImage_draw_in"
+    },
+    {
+      "name": "UIImage.draw(in:blendMode:alpha:)",
+      "kind": "method",
+      "declaration": "func draw(in rect: CGRect, blendMode: CGBlendMode, alpha: CGFloat)",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiimage/draw(in:blendmode:alpha:)",
+      "area": "UIKit/UIImage",
+      "compileProbe": "UIKit/UIImage/compile_UIImage_draw_in_blendMode_alpha"
+    },
+    {
+      "name": "UIImage.drawAsPattern(in:)",
+      "kind": "method",
+      "declaration": "func drawAsPattern(in rect: CGRect)",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiimage/drawaspattern(in:)",
+      "area": "UIKit/UIImage",
+      "compileProbe": "UIKit/UIImage/compile_UIImage_drawAsPattern"
+    },
+    {
+      "name": "UIImage.pngData()",
+      "kind": "method",
+      "declaration": "func pngData() -> Data?",
+      "availability": {
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiimage/pngdata()",
+      "area": "UIKit/UIImage",
+      "compileProbe": "UIKit/UIImage/compile_UIImage_pngData"
+    },
+    {
+      "name": "UIImage.jpegData(compressionQuality:)",
+      "kind": "method",
+      "declaration": "func jpegData(compressionQuality: CGFloat) -> Data?",
+      "availability": {
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiimage/jpegdata(compressionquality:)",
+      "area": "UIKit/UIImage",
+      "compileProbe": "UIKit/UIImage/compile_UIImage_jpegData"
+    },
+    {
+      "name": "UIImage.init()",
+      "kind": "init",
+      "declaration": "init()",
+      "requirementOf": "NSObject",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/objectivec/nsobject-swift.class/init()",
+      "area": "UIKit/UIImage",
+      "compileProbe": "UIKit/UIImage/compile_UIImage_init"
+    },
+    {
+      "name": "UIImage.isEqual(_:)",
+      "kind": "method",
+      "declaration": "func isEqual(_ object: Any?) -> Bool",
+      "requirementOf": "NSObjectProtocol",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/objectivec/nsobjectprotocol/isequal(_:)",
+      "area": "UIKit/UIImage",
+      "compileProbe": "UIKit/UIImage/compile_UIImage_isEqual"
+    },
+    {
+      "name": "UIImage.hash",
+      "kind": "property",
+      "declaration": "var hash: Int { get }",
+      "requirementOf": "NSObjectProtocol",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/objectivec/nsobjectprotocol/hash",
+      "area": "UIKit/UIImage",
+      "compileProbe": "UIKit/UIImage/compile_UIImage_hash"
+    },
+    {
+      "name": "UIImage.Orientation",
+      "kind": "enum",
+      "declaration": "enum Orientation",
+      "availability": {
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiimage/orientation",
+      "area": "UIKit/UIImage",
+      "compileProbe": "UIKit/UIImage/compile_type_UIImage_Orientation",
+      "membersTranscribed": true
+    },
+    {
+      "name": "UIImage.Orientation:BitwiseCopyable",
+      "kind": "conformance",
+      "declaration": "extension UIImage.Orientation : BitwiseCopyable",
+      "availability": {
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiimage/orientation",
+      "area": "UIKit/UIImage",
+      "compileProbe": "UIKit/UIImage/compile_conformances_UIImage_Orientation"
+    },
+    {
+      "name": "UIImage.Orientation:Equatable",
+      "kind": "conformance",
+      "declaration": "extension UIImage.Orientation : Equatable",
+      "availability": {
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiimage/orientation",
+      "area": "UIKit/UIImage",
+      "compileProbe": "UIKit/UIImage/compile_conformances_UIImage_Orientation"
+    },
+    {
+      "name": "UIImage.Orientation:Hashable",
+      "kind": "conformance",
+      "declaration": "extension UIImage.Orientation : Hashable",
+      "availability": {
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiimage/orientation",
+      "area": "UIKit/UIImage",
+      "compileProbe": "UIKit/UIImage/compile_conformances_UIImage_Orientation"
+    },
+    {
+      "name": "UIImage.Orientation:RawRepresentable",
+      "kind": "conformance",
+      "declaration": "extension UIImage.Orientation : RawRepresentable",
+      "availability": {
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiimage/orientation",
+      "area": "UIKit/UIImage",
+      "compileProbe": "UIKit/UIImage/compile_conformances_UIImage_Orientation"
+    },
+    {
+      "name": "UIImage.Orientation:Sendable",
+      "kind": "conformance",
+      "declaration": "extension UIImage.Orientation : Sendable",
+      "availability": {
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiimage/orientation",
+      "area": "UIKit/UIImage",
+      "compileProbe": "UIKit/UIImage/compile_conformances_UIImage_Orientation"
+    },
+    {
+      "name": "UIImage.Orientation.up",
+      "kind": "case",
+      "declaration": "case up",
+      "availability": {
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiimage/orientation/up",
+      "area": "UIKit/UIImage",
+      "compileProbe": "UIKit/UIImage/compile_UIImage_Orientation_up"
+    },
+    {
+      "name": "UIImage.Orientation.down",
+      "kind": "case",
+      "declaration": "case down",
+      "availability": {
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiimage/orientation/down",
+      "area": "UIKit/UIImage",
+      "compileProbe": "UIKit/UIImage/compile_UIImage_Orientation_down"
+    },
+    {
+      "name": "UIImage.Orientation.left",
+      "kind": "case",
+      "declaration": "case left",
+      "availability": {
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiimage/orientation/left",
+      "area": "UIKit/UIImage",
+      "compileProbe": "UIKit/UIImage/compile_UIImage_Orientation_left"
+    },
+    {
+      "name": "UIImage.Orientation.right",
+      "kind": "case",
+      "declaration": "case right",
+      "availability": {
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiimage/orientation/right",
+      "area": "UIKit/UIImage",
+      "compileProbe": "UIKit/UIImage/compile_UIImage_Orientation_right"
+    },
+    {
+      "name": "UIImage.Orientation.upMirrored",
+      "kind": "case",
+      "declaration": "case upMirrored",
+      "availability": {
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiimage/orientation/upmirrored",
+      "area": "UIKit/UIImage",
+      "compileProbe": "UIKit/UIImage/compile_UIImage_Orientation_upMirrored"
+    },
+    {
+      "name": "UIImage.Orientation.downMirrored",
+      "kind": "case",
+      "declaration": "case downMirrored",
+      "availability": {
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiimage/orientation/downmirrored",
+      "area": "UIKit/UIImage",
+      "compileProbe": "UIKit/UIImage/compile_UIImage_Orientation_downMirrored"
+    },
+    {
+      "name": "UIImage.Orientation.leftMirrored",
+      "kind": "case",
+      "declaration": "case leftMirrored",
+      "availability": {
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiimage/orientation/leftmirrored",
+      "area": "UIKit/UIImage",
+      "compileProbe": "UIKit/UIImage/compile_UIImage_Orientation_leftMirrored"
+    },
+    {
+      "name": "UIImage.Orientation.rightMirrored",
+      "kind": "case",
+      "declaration": "case rightMirrored",
+      "availability": {
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiimage/orientation/rightmirrored",
+      "area": "UIKit/UIImage",
+      "compileProbe": "UIKit/UIImage/compile_UIImage_Orientation_rightMirrored"
+    },
+    {
+      "name": "UIImage.Orientation.init(rawValue:)",
+      "kind": "init",
+      "declaration": "init?(rawValue: Int)",
+      "availability": {
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiimage/orientation/init(rawvalue:)",
+      "area": "UIKit/UIImage",
+      "compileProbe": "UIKit/UIImage/compile_UIImage_Orientation_init_rawValue"
+    },
+    {
+      "name": "UIImage.RenderingMode",
+      "kind": "enum",
+      "declaration": "enum RenderingMode",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiimage/renderingmode-swift.enum",
+      "area": "UIKit/UIImage",
+      "compileProbe": "UIKit/UIImage/compile_type_UIImage_RenderingMode",
+      "membersTranscribed": true
+    },
+    {
+      "name": "UIImage.RenderingMode:BitwiseCopyable",
+      "kind": "conformance",
+      "declaration": "extension UIImage.RenderingMode : BitwiseCopyable",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiimage/renderingmode-swift.enum",
+      "area": "UIKit/UIImage",
+      "compileProbe": "UIKit/UIImage/compile_conformances_UIImage_RenderingMode"
+    },
+    {
+      "name": "UIImage.RenderingMode:Equatable",
+      "kind": "conformance",
+      "declaration": "extension UIImage.RenderingMode : Equatable",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiimage/renderingmode-swift.enum",
+      "area": "UIKit/UIImage",
+      "compileProbe": "UIKit/UIImage/compile_conformances_UIImage_RenderingMode"
+    },
+    {
+      "name": "UIImage.RenderingMode:Hashable",
+      "kind": "conformance",
+      "declaration": "extension UIImage.RenderingMode : Hashable",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiimage/renderingmode-swift.enum",
+      "area": "UIKit/UIImage",
+      "compileProbe": "UIKit/UIImage/compile_conformances_UIImage_RenderingMode"
+    },
+    {
+      "name": "UIImage.RenderingMode:RawRepresentable",
+      "kind": "conformance",
+      "declaration": "extension UIImage.RenderingMode : RawRepresentable",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiimage/renderingmode-swift.enum",
+      "area": "UIKit/UIImage",
+      "compileProbe": "UIKit/UIImage/compile_conformances_UIImage_RenderingMode"
+    },
+    {
+      "name": "UIImage.RenderingMode:Sendable",
+      "kind": "conformance",
+      "declaration": "extension UIImage.RenderingMode : Sendable",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiimage/renderingmode-swift.enum",
+      "area": "UIKit/UIImage",
+      "compileProbe": "UIKit/UIImage/compile_conformances_UIImage_RenderingMode"
+    },
+    {
+      "name": "UIImage.RenderingMode.automatic",
+      "kind": "case",
+      "declaration": "case automatic",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiimage/renderingmode-swift.enum/automatic",
+      "area": "UIKit/UIImage",
+      "compileProbe": "UIKit/UIImage/compile_UIImage_RenderingMode_automatic"
+    },
+    {
+      "name": "UIImage.RenderingMode.alwaysOriginal",
+      "kind": "case",
+      "declaration": "case alwaysOriginal",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiimage/renderingmode-swift.enum/alwaysoriginal",
+      "area": "UIKit/UIImage",
+      "compileProbe": "UIKit/UIImage/compile_UIImage_RenderingMode_alwaysOriginal"
+    },
+    {
+      "name": "UIImage.RenderingMode.alwaysTemplate",
+      "kind": "case",
+      "declaration": "case alwaysTemplate",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiimage/renderingmode-swift.enum/alwaystemplate",
+      "area": "UIKit/UIImage",
+      "compileProbe": "UIKit/UIImage/compile_UIImage_RenderingMode_alwaysTemplate"
+    },
+    {
+      "name": "UIImage.RenderingMode.init(rawValue:)",
+      "kind": "init",
+      "declaration": "init?(rawValue: Int)",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiimage/renderingmode-swift.enum/init(rawvalue:)",
+      "area": "UIKit/UIImage",
+      "compileProbe": "UIKit/UIImage/compile_UIImage_RenderingMode_init_rawValue"
+    },
+    {
+      "name": "UIImage.ResizingMode",
+      "kind": "enum",
+      "declaration": "enum ResizingMode",
+      "availability": {
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiimage/resizingmode-swift.enum",
+      "area": "UIKit/UIImage",
+      "compileProbe": "UIKit/UIImage/compile_type_UIImage_ResizingMode",
+      "membersTranscribed": true
+    },
+    {
+      "name": "UIImage.ResizingMode:BitwiseCopyable",
+      "kind": "conformance",
+      "declaration": "extension UIImage.ResizingMode : BitwiseCopyable",
+      "availability": {
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiimage/resizingmode-swift.enum",
+      "area": "UIKit/UIImage",
+      "compileProbe": "UIKit/UIImage/compile_conformances_UIImage_ResizingMode"
+    },
+    {
+      "name": "UIImage.ResizingMode:Equatable",
+      "kind": "conformance",
+      "declaration": "extension UIImage.ResizingMode : Equatable",
+      "availability": {
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiimage/resizingmode-swift.enum",
+      "area": "UIKit/UIImage",
+      "compileProbe": "UIKit/UIImage/compile_conformances_UIImage_ResizingMode"
+    },
+    {
+      "name": "UIImage.ResizingMode:Hashable",
+      "kind": "conformance",
+      "declaration": "extension UIImage.ResizingMode : Hashable",
+      "availability": {
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiimage/resizingmode-swift.enum",
+      "area": "UIKit/UIImage",
+      "compileProbe": "UIKit/UIImage/compile_conformances_UIImage_ResizingMode"
+    },
+    {
+      "name": "UIImage.ResizingMode:RawRepresentable",
+      "kind": "conformance",
+      "declaration": "extension UIImage.ResizingMode : RawRepresentable",
+      "availability": {
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiimage/resizingmode-swift.enum",
+      "area": "UIKit/UIImage",
+      "compileProbe": "UIKit/UIImage/compile_conformances_UIImage_ResizingMode"
+    },
+    {
+      "name": "UIImage.ResizingMode:Sendable",
+      "kind": "conformance",
+      "declaration": "extension UIImage.ResizingMode : Sendable",
+      "availability": {
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiimage/resizingmode-swift.enum",
+      "area": "UIKit/UIImage",
+      "compileProbe": "UIKit/UIImage/compile_conformances_UIImage_ResizingMode"
+    },
+    {
+      "name": "UIImage.ResizingMode.tile",
+      "kind": "case",
+      "declaration": "case tile",
+      "availability": {
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiimage/resizingmode-swift.enum/tile",
+      "area": "UIKit/UIImage",
+      "compileProbe": "UIKit/UIImage/compile_UIImage_ResizingMode_tile"
+    },
+    {
+      "name": "UIImage.ResizingMode.stretch",
+      "kind": "case",
+      "declaration": "case stretch",
+      "availability": {
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiimage/resizingmode-swift.enum/stretch",
+      "area": "UIKit/UIImage",
+      "compileProbe": "UIKit/UIImage/compile_UIImage_ResizingMode_stretch"
+    },
+    {
+      "name": "UIImage.ResizingMode.init(rawValue:)",
+      "kind": "init",
+      "declaration": "init?(rawValue: Int)",
+      "availability": {
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiimage/resizingmode-swift.enum/init(rawvalue:)",
+      "area": "UIKit/UIImage",
+      "compileProbe": "UIKit/UIImage/compile_UIImage_ResizingMode_init_rawValue"
     }
   ]
 }
