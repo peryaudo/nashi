@@ -106,7 +106,9 @@ The drawn area
 
 The setup is that of BitmapContext.md, "How the probes record": 64×64 pixels, 8 bits per component,
 device RGB, `premultipliedLast`, the stored premultiplied bytes divided by 255, kind `.sample`
-(tolerance 2/255 per component). One drawing per context.
+(tolerance 2/255 per component). One drawing per context. The quantization probes use
+strips of height 12 and width 24 plus the ramp length, so even the longest dense sample
+set is bounded.
 
 - The first row in memory is the top one (BitmapContext.md, U1). The points below are in user space
   with y up, and name the center of a pixel: the point (x + 0.5, y + 0.5) is column x, row 63 - y.
@@ -200,9 +202,16 @@ interpretations use the sample tolerance above.
 
 ### Colors along the ramp
 
-- U15. The black-to-white 16-point ramp agrees with evaluation at pixel centers.
-  At column 24 it gives approximately 0.518, consistent with (24.5 - 16)/16.
-  (`pixel_position`)
+- U15. The black-to-white 16-point ramp gives approximately 0.518 at column 24,
+  compared with the pixel-center parameter (24.5 - 16)/16 = 0.53125.
+  The difference exceeds 2/255, and the samples at the same column on different
+  rows differ by one byte. The pixel evaluation and quantization rules therefore
+  remain open. (`pixel_position`)
+  The new `quantization_linear_*` and `quantization_radial_*` probes sample
+  black-to-white ramps of lengths 16, 32 and 1024 at identical pixel-center
+  parameters, clear of the painted ends. Linear probes sample two rows to
+  reveal row-dependent rounding or dithering. Their oracle observations
+  are pending.
 - U16. Device RGB and sRGB both interpolate the encoded components. Black-to-white
   samples at t = 11.5/32 are approximately 0.357 in both spaces.
   (`black_white_device`, `black_white_srgb`)
@@ -319,8 +328,8 @@ Each needs further oracle observation; the inputs named would settle it.
   neutral and chromatic ramps, including extended components above 1.
 - U18. For both initializers with stops [0.25, 0.75] and no options, sample
   t = 0.875 to confirm the nearest-color behavior at the upper end of D5.
-- U20. Coincident linear points: samples above and below the point at the
-  same x coordinate would help establish the degenerate boundary.
+- U20. Coincident linear points: samples above and below the point on opposite
+  sides of the boundary observe the degenerate behavior without sampling its edge.
 - U27. Negative end radius: compare the concentric radii 24 to -8 with
   24 to 8 and 24 to 0, sampling inside the inner disc and the annulus.
 
@@ -330,9 +339,6 @@ Each needs further oracle observation; the inputs named would settle it.
   the count: the first may end the process, the second reads memory the caller does not own.
 - Pixels on the edge of an end that does not extend, on the rim of a circle and at the point of a cone:
   whether they are antialiased. Whole bitmaps as in `CoreGraphics/EdgeCoverage` would settle it.
-- Exact bytes along a ramp: whether colors come from a table of limited size, how they are rounded,
-  and whether they are dithered. A ramp over 4096 pixels with every byte recorded would settle it; the tolerance of 2/255
-  hides it here.
 - NaN and infinite locations, components, points, radii and headroom: one probe per argument.
 - Contexts in gray, in sRGB, with `noneSkipLast` or with more than 8 bits per component, and
   headroom in a context that can show it: the basic linear probe in each.

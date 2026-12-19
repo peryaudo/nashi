@@ -18,7 +18,7 @@ func probe_CoreGraphics_Gradients_coincident_option_0(_ r: Recorder) {
                                 space: CGColorSpaceCreateDeviceRGB(),
                                 bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue)!
         context.drawLinearGradient(gradient, start: CGPoint(x: 16, y: 32), end: CGPoint(x: 16, y: 32), options: [])
-        let points = [(4, 32), (12, 32), (19, 32), (27, 32), (39, 32), (39, 12), (50, 32), (60, 32), (16, 12), (16, 27), (16, 36), (16, 52), (8, 24), (24, 40)]
+        let points = [(4, 32), (12, 32), (19, 32), (27, 32), (39, 32), (39, 12), (50, 32), (60, 32), (8, 24), (24, 40)]
         let samples = points.map { x, y in
             let offset = ((size - 1 - y) * size + x) * 4
             return (0..<4).map { Double(buffer[offset + $0]) / 255 }
