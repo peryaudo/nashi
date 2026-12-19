@@ -8050,7 +8050,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/coregraphics/cgcontext/drawshading(_:)",
       "area": "CoreGraphics/CGContext",
-      "compileProbe": "CoreGraphics/CGContext/compile_CGContext_drawShading"
+      "compileProbe": "CoreGraphics/Shading/compile_CGContext_drawShading"
     },
     {
       "name": "CGContext.textMatrix",
@@ -9238,6 +9238,305 @@
       "url": "https://developer.apple.com/documentation/coregraphics/cgbitmapcontextreleasedatacallback",
       "area": "CoreGraphics/CGContext",
       "compileProbe": "CoreGraphics/CGContext/compile_type_CGBitmapContextReleaseDataCallback"
+    },
+    {
+      "name": "CGShading",
+      "kind": "class",
+      "declaration": "class CGShading",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgshading",
+      "area": "CoreGraphics/Shading",
+      "compileProbe": "CoreGraphics/Shading/compile_type_CGShading"
+    },
+    {
+      "name": "CGShading:Equatable",
+      "kind": "conformance",
+      "declaration": "extension CGShading : Equatable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgshading",
+      "area": "CoreGraphics/Shading",
+      "compileProbe": "CoreGraphics/Shading/compile_conformances_CGShading"
+    },
+    {
+      "name": "CGShading:Hashable",
+      "kind": "conformance",
+      "declaration": "extension CGShading : Hashable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgshading",
+      "area": "CoreGraphics/Shading",
+      "compileProbe": "CoreGraphics/Shading/compile_conformances_CGShading"
+    },
+    {
+      "name": "CGShading.init(axialSpace:start:end:function:extendStart:extendEnd:)",
+      "kind": "init",
+      "declaration": "init?(axialSpace space: CGColorSpace, start: CGPoint, end: CGPoint, function: CGFunction, extendStart: Bool, extendEnd: Bool)",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.2",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgshading/init(axialspace:start:end:function:extendstart:extendend:)",
+      "area": "CoreGraphics/Shading",
+      "compileProbe": "CoreGraphics/Shading/compile_CGShading_init_axialSpace_start_end_function_extendStart_extendEnd"
+    },
+    {
+      "name": "CGShading.init(radialSpace:start:startRadius:end:endRadius:function:extendStart:extendEnd:)",
+      "kind": "init",
+      "declaration": "init?(radialSpace space: CGColorSpace, start: CGPoint, startRadius: CGFloat, end: CGPoint, endRadius: CGFloat, function: CGFunction, extendStart: Bool, extendEnd: Bool)",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.2",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgshading/init(radialspace:start:startradius:end:endradius:function:extendstart:extendend:)",
+      "area": "CoreGraphics/Shading",
+      "compileProbe": "CoreGraphics/Shading/compile_CGShading_init_radialSpace_start_startRadius_end_endRadius_function_extendStart_extendEnd"
+    },
+    {
+      "name": "CGShading.init(axialHeadroom:space:start:end:function:extendStart:extendEnd:)",
+      "kind": "init",
+      "declaration": "init?(axialHeadroom headroom: Float, space: CGColorSpace, start: CGPoint, end: CGPoint, function: CGFunction, extendStart: Bool, extendEnd: Bool)",
+      "availability": {
+        "iOS": "26.0",
+        "iPadOS": "26.0",
+        "macCatalyst": "26.0",
+        "macOS": "26.0",
+        "tvOS": "26.0",
+        "visionOS": "26.0",
+        "watchOS": "26.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgshading/init(axialheadroom:space:start:end:function:extendstart:extendend:)",
+      "area": "CoreGraphics/Shading",
+      "compileProbe": "CoreGraphics/Shading/compile_CGShading_init_axialHeadroom_space_start_end_function_extendStart_extendEnd"
+    },
+    {
+      "name": "CGShading.init(radialHeadroom:space:start:startRadius:end:endRadius:function:extendStart:extendEnd:)",
+      "kind": "init",
+      "declaration": "init?(radialHeadroom headroom: Float, space: CGColorSpace, start: CGPoint, startRadius: CGFloat, end: CGPoint, endRadius: CGFloat, function: CGFunction, extendStart: Bool, extendEnd: Bool)",
+      "availability": {
+        "iOS": "26.0",
+        "iPadOS": "26.0",
+        "macCatalyst": "26.0",
+        "macOS": "26.0",
+        "tvOS": "26.0",
+        "visionOS": "26.0",
+        "watchOS": "26.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgshading/init(radialheadroom:space:start:startradius:end:endradius:function:extendstart:extendend:)",
+      "area": "CoreGraphics/Shading",
+      "compileProbe": "CoreGraphics/Shading/compile_CGShading_init_radialHeadroom_space_start_startRadius_end_endRadius_function_extendStart_extendEnd"
+    },
+    {
+      "name": "CGShading.contentHeadroom",
+      "kind": "property",
+      "declaration": "var contentHeadroom: Float { get }",
+      "availability": {
+        "iOS": "26.0",
+        "iPadOS": "26.0",
+        "macCatalyst": "26.0",
+        "macOS": "26.0",
+        "tvOS": "26.0",
+        "visionOS": "26.0",
+        "watchOS": "26.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgshading/contentheadroom",
+      "area": "CoreGraphics/Shading",
+      "compileProbe": "CoreGraphics/Shading/compile_CGShading_contentHeadroom"
+    },
+    {
+      "name": "CGShading.typeID",
+      "kind": "property",
+      "declaration": "class var typeID: CFTypeID { get }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.2",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgshading/typeid",
+      "area": "CoreGraphics/Shading",
+      "compileProbe": "CoreGraphics/Shading/compile_CGShading_typeID"
+    },
+    {
+      "name": "CGFunction",
+      "kind": "class",
+      "declaration": "class CGFunction",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgfunction",
+      "area": "CoreGraphics/Shading",
+      "compileProbe": "CoreGraphics/Shading/compile_type_CGFunction"
+    },
+    {
+      "name": "CGFunction:Equatable",
+      "kind": "conformance",
+      "declaration": "extension CGFunction : Equatable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgfunction",
+      "area": "CoreGraphics/Shading",
+      "compileProbe": "CoreGraphics/Shading/compile_conformances_CGFunction"
+    },
+    {
+      "name": "CGFunction:Hashable",
+      "kind": "conformance",
+      "declaration": "extension CGFunction : Hashable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgfunction",
+      "area": "CoreGraphics/Shading",
+      "compileProbe": "CoreGraphics/Shading/compile_conformances_CGFunction"
+    },
+    {
+      "name": "CGFunction.init(info:domainDimension:domain:rangeDimension:range:callbacks:)",
+      "kind": "init",
+      "declaration": "init?(info: UnsafeMutableRawPointer?, domainDimension: Int, domain: UnsafePointer<CGFloat>?, rangeDimension: Int, range: UnsafePointer<CGFloat>?, callbacks: UnsafePointer<CGFunctionCallbacks>)",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.2",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgfunction/init(info:domaindimension:domain:rangedimension:range:callbacks:)",
+      "area": "CoreGraphics/Shading",
+      "compileProbe": "CoreGraphics/Shading/compile_CGFunction_init_info_domainDimension_domain_rangeDimension_range_callbacks"
+    },
+    {
+      "name": "CGFunction.typeID",
+      "kind": "property",
+      "declaration": "class var typeID: CFTypeID { get }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.2",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgfunction/typeid",
+      "area": "CoreGraphics/Shading",
+      "compileProbe": "CoreGraphics/Shading/compile_CGFunction_typeID"
+    },
+    {
+      "name": "CGFunctionEvaluateCallback",
+      "kind": "typealias",
+      "declaration": "typealias CGFunctionEvaluateCallback = (UnsafeMutableRawPointer?, UnsafePointer<CGFloat>, UnsafeMutablePointer<CGFloat>) -> Void",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgfunctionevaluatecallback",
+      "area": "CoreGraphics/Shading",
+      "compileProbe": "CoreGraphics/Shading/compile_typealias_CGFunctionEvaluateCallback"
+    },
+    {
+      "name": "CGFunctionReleaseInfoCallback",
+      "kind": "typealias",
+      "declaration": "typealias CGFunctionReleaseInfoCallback = (UnsafeMutableRawPointer?) -> Void",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgfunctionreleaseinfocallback",
+      "area": "CoreGraphics/Shading",
+      "compileProbe": "CoreGraphics/Shading/compile_typealias_CGFunctionReleaseInfoCallback"
+    },
+    {
+      "name": "CGFunctionCallbacks",
+      "kind": "struct",
+      "declaration": "struct CGFunctionCallbacks",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgfunctioncallbacks",
+      "area": "CoreGraphics/Shading",
+      "compileProbe": "CoreGraphics/Shading/compile_type_CGFunctionCallbacks"
+    },
+    {
+      "name": "CGFunctionCallbacks:BitwiseCopyable",
+      "kind": "conformance",
+      "declaration": "extension CGFunctionCallbacks : BitwiseCopyable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgfunctioncallbacks",
+      "area": "CoreGraphics/Shading",
+      "compileProbe": "CoreGraphics/Shading/compile_conformances_CGFunctionCallbacks"
+    },
+    {
+      "name": "CGFunctionCallbacks:Sendable",
+      "kind": "conformance",
+      "declaration": "extension CGFunctionCallbacks : Sendable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgfunctioncallbacks",
+      "area": "CoreGraphics/Shading",
+      "compileProbe": "CoreGraphics/Shading/compile_conformances_CGFunctionCallbacks"
+    },
+    {
+      "name": "CGFunctionCallbacks.init()",
+      "kind": "init",
+      "declaration": "init()",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgfunctioncallbacks/init()",
+      "area": "CoreGraphics/Shading",
+      "compileProbe": "CoreGraphics/Shading/compile_CGFunctionCallbacks_init"
+    },
+    {
+      "name": "CGFunctionCallbacks.init(version:evaluate:releaseInfo:)",
+      "kind": "init",
+      "declaration": "init(version: UInt32, evaluate: CGFunctionEvaluateCallback?, releaseInfo: CGFunctionReleaseInfoCallback?)",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgfunctioncallbacks/init(version:evaluate:releaseinfo:)",
+      "area": "CoreGraphics/Shading",
+      "compileProbe": "CoreGraphics/Shading/compile_CGFunctionCallbacks_init_version_evaluate_releaseInfo"
+    },
+    {
+      "name": "CGFunctionCallbacks.version",
+      "kind": "property",
+      "declaration": "var version: UInt32",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgfunctioncallbacks/version",
+      "area": "CoreGraphics/Shading",
+      "compileProbe": "CoreGraphics/Shading/compile_CGFunctionCallbacks_version"
+    },
+    {
+      "name": "CGFunctionCallbacks.evaluate",
+      "kind": "property",
+      "declaration": "var evaluate: CGFunctionEvaluateCallback?",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgfunctioncallbacks/evaluate",
+      "area": "CoreGraphics/Shading",
+      "compileProbe": "CoreGraphics/Shading/compile_CGFunctionCallbacks_evaluate"
+    },
+    {
+      "name": "CGFunctionCallbacks.releaseInfo",
+      "kind": "property",
+      "declaration": "var releaseInfo: CGFunctionReleaseInfoCallback?",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgfunctioncallbacks/releaseinfo",
+      "area": "CoreGraphics/Shading",
+      "compileProbe": "CoreGraphics/Shading/compile_CGFunctionCallbacks_releaseInfo"
     }
   ]
 }
