@@ -118,6 +118,11 @@ class CheckOwners(unittest.TestCase):
         self.assertEqual(modules(["Sources/Foundation/Date.swift"], available), ["Foundation", "UIKit"])
         self.assertEqual(modules(["Sources/Combine/Publisher.swift"], available), ["Combine"])
 
+    def test_cross_area_promotion_selects_the_other_module_for_check(self):
+        modules = CHECK["affected_modules"]
+        paths = ["Sources/UIKit/UIView.swift", "conformance/probes/Combine/Operators/public.swift"]
+        self.assertEqual(modules(paths, {"UIKit", "Combine"}), ["Combine", "UIKit"])
+
     def test_mode_check_requires_its_diagnostic(self):
         command = "tools/some-new-check"
         self.assertIsNone(check_owner(command))

@@ -1603,8 +1603,8 @@ class Ratchet(Case):
         self.assertEqual(code, 0, out)
         self.assertIn("ratchet ok (3 probes listed)", out)
 
-    def moved_probe(self, changed=False, golden=1, actual=1):
-        probe = "M/A/" + SECRET
+    def moved_probe(self, changed=False, golden=1, actual=1, area="M/A"):
+        probe = area + "/" + SECRET
         self.tree.probe(probe, HOLDOUT)
         self.tree.listing(HOLDOUT, ["M/A/h", probe])
 
@@ -1639,6 +1639,29 @@ class Ratchet(Case):
         self.assertEqual(self.tree.listed(HOLDOUT), ["M/A/h"])
         self.assertEqual(self.tree.listed(), sorted(["M/A/p", "M/A/q", probe]))
         self.assertEqual(self.tree.conform("--ratchet")[0], 0)
+
+    def test_landing_checks_a_move_in_another_module(self):
+        probe = self.moved_probe(area="N/B")
+        self.tree.probe("N/B/replacement", HOLDOUT)
+        changed = runpy.run_path(CONFORM)["changed"]
+        session = SimpleNamespace(results=self.tree.results, close=lambda: None)
+        args = SimpleNamespace(changed="M,N", smoke=None, area="M/A")
+        out = io.StringIO()
+        with unittest.mock.patch.dict(changed.__globals__, {"run_probes": lambda *args: (session, None),
+                                                          "regressions": lambda *args: []}), redirect_stdout(out):
+            self.assertEqual(changed(args, self.tree.root), 0)
+        self.assertIn("conform: N: 1 public and 1 holdout probes run; no listed probe regressed", out.getvalue())
+        self.assertIn(probe, self.tree.listed(HOLDOUT))
+        self.assertNotIn(probe, self.tree.listed())
+        self.assertEqual(self.tree.conform("--ratchet")[0], 0)
+
+        self.tree.probe(probe, actual=2)
+        out = io.StringIO()
+        with unittest.mock.patch.dict(changed.__globals__, {"run_probes": lambda *args: (session, None),
+                                                          "regressions": lambda *args: []}), redirect_stdout(out):
+            self.assertEqual(changed(args, self.tree.root), 1)
+        self.assertIn("RATCHET a holdout probe of N/B", out.getvalue())
+        self.assertNotIn(SECRET, out.getvalue())
 
     def test_changed_move_fails_even_with_a_new_passing_oracle_golden(self):
         probe = self.moved_probe(changed=True)

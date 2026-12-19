@@ -796,33 +796,37 @@ class Item(ItemStart):
             task += "\nThese failures are not yours. Leave them alone.\n" + self.steps.repair_units(dict(main=origin["main"], varying=origin["varying"]))
         return task
 
-    def owns_name_collision(self, unit):
+    def name_collision_areas(self, unit):
         if self.kind not in ("area", "baseline") or len(unit) != 2:
-            return False
+            return []
         command, detail = unit
         path, separator, areas = detail.rpartition(": ")
-        if command != HOLDOUT_NAMES_LINT or not separator or areas != self.item:
-            return False
+        if command != HOLDOUT_NAMES_LINT or not separator:
+            return []
         module, _ = self.item.split("/")
-        return path in (f"docs/spec/{self.item}.md", f"api-docs/{module}.json") or path.startswith((
+        if path in (f"docs/spec/{self.item}.md", f"api-docs/{module}.json") or path.startswith((
             f"conformance/probes/{self.item}/", f"conformance/goldens/{self.item}/", f"Sources/{module}/",
-        ))
+        )):
+            return [area for area in areas.split(", ") if re.fullmatch(AREA, area)]
+        return []
 
     def repair_name_collisions(self, output, units):
         if any(tuple(unit) in self.answered_checks for unit in units):
             self.stuck(f"holdout name collision returned after the probe author answered in {self.item}")
+        areas = sorted({area for unit in units for area in self.name_collision_areas(unit)})
         report = self.steps.landing_name_report(self.wt)
         task = (f"The lint {HOLDOUT_NAMES_LINT} failed in {self.item}. Read the judge output "
                 f"at {output} and the sealed lint report at {report} in the item worktree. "
                 "Promote the colliding holdout probes for these diagnostics and commit their replacements "
-                "as required by your role. Describe the repair by area and return the item's area in areas.\n"
+                "as required by your role. Describe the repair by area and return every affected holdout area in areas.\n"
                 + compact(units))
         self.author(task, sealed=True, coverage_error=lambda answer: (
-            None if answer.get("areas") == [self.item] else "Return the item's area for the oracle request."
+            None if sorted(answer.get("areas", [])) == areas
+            else "Return every affected holdout area for the oracle request: " + compact(areas)
         ))
         self.answered_checks.update(map(tuple, units))
         self.completed("Spec and probes")
-        self.request_goldens([self.item])
+        self.request_goldens(areas)
         self.require_goldens(self.check_goldens())
         self.completed("Oracle")
 
@@ -914,7 +918,7 @@ class Item(ItemStart):
                 signature = self.judge_failure(output)
                 if not signature:
                     self.defect(f"harness/check-signature gave no valid result for {output}")
-                collisions = [unit for unit in sorted(signature) if self.owns_name_collision(unit)]
+                collisions = [unit for unit in sorted(signature) if self.name_collision_areas(unit)]
                 if collisions:
                     self.repair_name_collisions(output, collisions)
                     signature.difference_update(map(tuple, collisions))
@@ -1009,7 +1013,7 @@ class Item(ItemStart):
                     reason = "check also failed on main" if main else "only varying failures on two consecutive landings"
                     self.finish("blocked", reason, varying_bases=None if main else list(bases.values()))
                 failed_patch = self.steps.patch_id(self.wt)
-                collisions = [unit for unit in origin["item"] if self.owns_name_collision(unit)]
+                collisions = [unit for unit in origin["item"] if self.name_collision_areas(unit)]
                 if collisions:
                     self.repair_name_collisions(land["output"], collisions)
                     origin = dict(origin, item=[unit for unit in origin["item"] if unit not in collisions])

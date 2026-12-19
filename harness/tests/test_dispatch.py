@@ -55,6 +55,7 @@ LINE = "- [ ] fix %s -- make the demo true" % ITEM
 
 AGENT_RUN = r'''#!/usr/bin/env python3
 import hashlib, json, os, re, shlex, subprocess, sys
+from pathlib import Path
 if sys.argv[1:] == ["--preflight"]:
     sys.exit(0)
 root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -244,6 +245,16 @@ elif role == "reviewer":
 elif role == "spec-author" and "--schema" in sys.argv:
     emit({"summary": how.get("summary", "s")})
 elif role == "probe-author" and "--schema" in sys.argv:
+    if promotion := how.get("promote"):
+        private = Path(promotion)
+        public = Path("conformance/probes", *private.parts[2:])
+        replacement = private.with_name("replacement_fixture.swift")
+        (Path(wt) / public.parent).mkdir(parents=True, exist_ok=True)
+        subprocess.run(["git", "-C", wt, "mv", "--", str(private), str(public)], check=True)
+        (Path(wt) / replacement).write_text((Path(wt) / public).read_text())
+        subprocess.run(["git", "-C", wt, "add", "--", str(replacement)], check=True)
+        subprocess.run(["git", "-C", wt, "commit", "-qm", "promote observation", "--",
+                        str(private), str(public), str(replacement)], check=True)
     if path := how.get("addPublic"):
         path = os.path.join("conformance/probes", item, path + ".swift")
         with open(os.path.join(wt, path), "w") as stream:
@@ -5507,27 +5518,34 @@ class AreaConflictTest(FixConflictTest):
             self.assertNotIn(report, call["task"])
         self.assert_holdout_privacy(name, result)
 
-    def test_preland_other_area_collision_goes_to_the_memos_owner(self):
+    def test_preland_other_area_collision_goes_to_sealed_author(self):
         name = Path(HELD).stem
         memo = f"docs/spec/{ITEM}.md"
         write(Path(self.root, HELD), "// private fixture\n")
         write(Path(self.root, memo), "original memo\n")
         git(self.root, "add", "--", HELD, memo)
         git(self.root, "commit", "-qm", "set up other area collision fixture", "--", HELD, memo)
+        other = "Demo/Zed"
         self.scenario({
-            "implementer": {"turns": [dict(write=memo, contents=name + "\n"), {}]},
-            "spec-author": {"turns": [{}, dict(align=memo)]},
-            "probe-author": {"areas": [ITEM]},
+            "implementer": {"write": memo, "contents": name + "\n"},
+            "probe-author": {"turns": [dict(areas=[ITEM]), dict(areas=[ITEM]),
+                                       dict(areas=[other], promote=HELD)]},
         })
 
         result = self.run_item([])
         self.assertEqual(result["status"], "landed", result)
-        self.assert_route(self.clean[:-1] + ["Spec and probes", "spec-author", "probe-author"]
-                          + self.oracle + self.clean)
-        spec = self.calls()[-4]
-        self.assertEqual(spec["role"], "spec-author")
-        self.assertEqual(json.loads(spec["task"].splitlines()[2]),
-                         [[NAME_LINT, f"{memo}: Demo/Zed"]])
+        self.assert_route(self.clean[:-1] + ["Spec and probes", "probe-author", "probe-author"] + self.oracle + self.land)
+        author = self.calls()[-1]
+        self.assertIn("Return every affected holdout area for the oracle request", author["task"])
+        self.assertEqual(author["role"], "probe-author")
+        self.assertIn("conformance/holdout/.holdout-names-change.txt", author["task"])
+        self.assertIn(f"{memo}: {other}", author["task"])
+        self.assertIn(f"harness/oracle-request --area {other}", (self.run_dir / "log").read_text())
+        public = Path(self.root, "conformance/probes", other, Path(HELD).name)
+        self.assertEqual(public.read_text(), "// private fixture\n")
+        self.assertEqual(Path(self.root, memo).read_text(), name + "\n")
+        self.assertFalse(Path(self.root, HELD).exists())
+        self.assertEqual(Path(self.root, HELD).with_name("replacement_fixture.swift").read_text(), public.read_text())
         self.assert_holdout_privacy(name, result)
 
     def test_preland_api_docs_failure_goes_to_the_spec_author_before_landing(self):
@@ -5586,19 +5604,23 @@ fi
         report = "conformance/holdout/.holdout-names-change.txt"
         own = f"Sources/Foundation/Demo.swift: {ITEM}"
         outside = f"Sources/Other/Demo.swift: {ITEM}"
-        other_area = "Sources/Foundation/Demo.swift: Foundation/Other"
+        other_area = "Sources/Foundation/Demo.swift: Foundation/Other, Foundation/Third"
+        no_area = "Sources/Foundation/Demo.swift: no area of the holdout"
         name = Path(HELD).stem
-        self.replay_fixture(command, [own, outside, other_area])
-        self.arrange_holdout_author(dict(areas=[ITEM], addPublic="public_observation"))
-        result = self.run_item([dict(self.check, records=[[command, [own, outside, other_area]]],
+        self.replay_fixture(command, [own, outside, other_area, no_area])
+        self.arrange_holdout_author(dict(areas=[ITEM, "Foundation/Other", "Foundation/Third"], addPublic="public_observation"))
+        result = self.run_item([dict(self.check, records=[[command, [own, outside, other_area, no_area]]],
                                      collisionReport=f"'Sources/Foundation/Demo.swift':1: {name!r}\n")])
         self.assertEqual(result["status"], "landed", result)
-        self.assert_route(self.clean + self.repair + self.clean)
+        self.assert_route(self.clean + self.repair + ["oracle-request", "commit-goldens"] * 2 + self.clean)
         author, worker = self.calls()[-3:-1]
         self.assertIn(report, author["task"])
         self.assertIn(own, author["task"])
+        self.assertIn(other_area, author["task"])
+        for area in ("Foundation/Other", "Foundation/Third"):
+            self.assertIn(f"harness/oracle-request --area {area}", (self.run_dir / "log").read_text())
         self.assertEqual(json.loads(worker["task"].splitlines()[1]),
-                         [[command, other_area], [command, outside]])
+                         [[command, no_area], [command, outside]])
         for call in self.calls():
             if call != author:
                 self.assertNotIn(report, call["task"])

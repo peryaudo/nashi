@@ -51,9 +51,10 @@ item as stuck. The two item flows exercise this contract in
 
 For `failed`, use the [same owner rules as landing](land-result.md)
 for every lint diagnostic.
-An own-area collision goes to the probe author with the sealed report,
-followed by Oracle. Other collision diagnostics go to the file's owner.
-When an own-area repair resolves the only diagnostic, the flow retries
+A collision in the item's files naming any holdout area goes to the probe
+author with the sealed report, followed by Oracle for the named areas.
+Other collision diagnostics go to the file's owner.
+When a sealed repair resolves the only diagnostic, the flow retries
 Land after Oracle.
 
 For remaining failures, compare the [failure units](check-signature.md) with
