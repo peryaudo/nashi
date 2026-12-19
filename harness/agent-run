@@ -276,6 +276,10 @@ def child_env(role):
     env.pop("NASHI_WORKER_OUTPUT_FD", None)
     env["NASHI_ROLE"] = role
     env["NASHI_AGENT_SESSION"] = "1"
+    if role in ("reviewer", "spec-author"):
+        # On a subscription a `claude -p` session writes its cache for an hour, at 2 times the input
+        # price against 1.25. These roles seldom pause for more than five minutes (ADR-0258).
+        env["CLAUDE_CODE_PROMPT_CACHE_TTL"] = "5m"
     return env
 
 

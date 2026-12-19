@@ -10128,6 +10128,23 @@ else:
         self.assertEqual(len(step["continuations"]), 1)
         self.assertIs(step["ok"], False)
 
+    def test_the_prompt_cache_of_a_reviewer_and_a_spec_author_lives_five_minutes(self):
+        write(Path(self.root, "claude"), """#!/usr/bin/env python3
+import json, os, sys
+from pathlib import Path
+sys.stdin.read()
+Path("ttl").write_text(str(os.environ.get("CLAUDE_CODE_PROMPT_CACHE_TTL")))
+print(json.dumps({"type": "result", "is_error": False, "result": "done", "session_id": "s"}))
+""", 0o755)
+        env = {"PATH": self.root + os.pathsep + os.environ["PATH"], "CLAUDE_CODE_PROMPT_CACHE_TTL": "1h"}
+        for role, ttl in (("reviewer", "5m"), ("spec-author", "5m"), ("planner", "None")):
+            with self.subTest(role=role):
+                write(Path(self.root, f".claude/agents/nashi-{role}.md"),
+                      f"---\nname: nashi-{role}\nmodel: claude-opus-5-5\n---\n\nWork.\n")
+                ran = self.run_it(role, stdin="Work.", env=env)
+                self.assertEqual(ran.returncode, 0, ran.stderr)
+                self.assertEqual(Path(self.root, "ttl").read_text(), ttl)
+
     def test_a_usage_limit_during_a_codex_continuation_waits_and_is_recorded(self):
         ran, turns, step = self.codex_turns("""
 if turn == 0:
