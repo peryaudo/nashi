@@ -250,8 +250,9 @@ Copies and crops
   The first oracle run recorded no source image in `format_alpha_gray` or `copy_alpha`.
   The latter now records source existence explicitly. `copy_alpha_snapshot` attempts the same
   question with a bitmap context and records its existence and the snapshot's alpha mode.
-  If neither route produces an alpha-only source, this part of U17 cannot be reached by those
-  constructors; a nil copy in that situation gives no answer about copying an alpha-only image.
+  The second oracle run confirms that the context exists and creates a snapshot, but the
+  snapshot reports alphaInfo.none (raw value 0). The nil copy of that snapshot observes a
+  different alpha mode. This part of U17 cannot be reached by the recorded constructors.
 - U18. Crop rectangles: fractional (0.5, 0.5, 1, 1 gives 2 by 2 if rounded outward); partly outside on
   each side; touching the image from outside; wholly outside; zero width; zero size inside a pixel
   (0.5, 0.5, 0, 0); negative width and height inside the image; `.null`; `.infinite`; `.zero`; an
@@ -484,9 +485,14 @@ Each is "Unspecified: confirm with a probe"; the inputs named would settle it.
 
 - CMYK, indexed and Lab images: their spaces have no entries yet (`docs/known-gaps.md`,
   CoreGraphics/CGColor). One image per layout once they do.
-- U17, `copy(colorSpace:)` when the source's actual alphaInfo is alphaOnly. Neither recorded
-  creation route produces that source. If another public route can make one, record the actual
-  source alpha mode, copy existence, properties and bytes.
+- U17, `copy(colorSpace:)` when the source's actual alphaInfo is alphaOnly. The raw initializer
+  and the bitmap-context snapshot do not produce such a source in the recorded cases. Both
+  documented Swift constructors require a nonoptional CGColorSpace (see their declarations
+  in api-docs and [new] and [Qctx]), so passing a nil space is unavailable through these APIs.
+  The other raw constructor creates an image mask, for which [alpha] documents alphaInfo.none,
+  confirmed by `mask_8_8`. No documented construction route within this area's scope is
+  known to produce the required source. A public route that does so would allow recording
+  the actual source alpha mode, copy existence, properties and bytes.
 - Images whose size in bytes overflows or cannot be allocated: `bytesPerRow * height` just above
   `Int.max`.
 - A `releaseData`, pointer or position function that returns more bytes than asked.
