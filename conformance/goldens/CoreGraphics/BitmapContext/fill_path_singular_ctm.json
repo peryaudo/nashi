@@ -1,0 +1,29 @@
+{
+  "probe": "CoreGraphics/BitmapContext/fill_path_singular_ctm",
+  "records": [
+    {
+      "key": "before",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "after",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "pixels",
+      "kind": "value",
+      "value": [
+        [0, 0, 0, 0],
+        [255, 64, 0, 255],
+        [255, 64, 0, 255],
+        [255, 64, 0, 255],
+        [0, 0, 0, 0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8fa63d29aebeaf28bc1f0dbd1f32fc98708ef435c979c8aeb8bb2cb251ea2efc"
+}

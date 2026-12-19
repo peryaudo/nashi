@@ -1,0 +1,58 @@
+{
+  "probe": "CoreGraphics/BitmapContext/clip_rotated_polygons",
+  "records": [
+    {
+      "key": "first_0",
+      "kind": "value",
+      "value": [-26.0, -26.0, 52.0, 52.0]
+    },
+    {
+      "key": "intersection_0",
+      "kind": "value",
+      "value": [-23.0, -20.0, 46.0, 46.0]
+    },
+    {
+      "key": "transformed_0",
+      "kind": "value",
+      "value": [-20.884776, -10.892136, 32.526912, 32.526912]
+    },
+    {
+      "key": "pixels_0",
+      "kind": "value",
+      "value": [
+        [255, 64, 0, 255],
+        [0, 0, 0, 0],
+        [0, 0, 0, 0],
+        [0, 0, 0, 0]
+      ]
+    },
+    {
+      "key": "first_1",
+      "kind": "value",
+      "value": [-26.0, -26.0, 52.0, 52.0]
+    },
+    {
+      "key": "intersection_1",
+      "kind": "value",
+      "value": [-16.0, -6.0, 32.0, 32.0]
+    },
+    {
+      "key": "transformed_1",
+      "kind": "value",
+      "value": [-20.884776, -0.992641, 22.627417, 22.627417]
+    },
+    {
+      "key": "pixels_1",
+      "kind": "value",
+      "value": [
+        [0, 0, 0, 0],
+        [0, 0, 0, 0],
+        [0, 0, 0, 0],
+        [0, 0, 0, 0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1a808b64d173d5a705479719d5a034dcdb23dd20f7b6c4bf373998f5fcc91907"
+}

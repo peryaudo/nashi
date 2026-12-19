@@ -1,0 +1,188 @@
+{
+  "probe": "CoreGraphics/BitmapContext/zero_sized_path_rectangles",
+  "records": [
+    {
+      "key": "empty_0_0",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "consumed_0_0",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "pixels_0_0",
+      "kind": "value",
+      "value": [
+        [0, 0, 0, 0],
+        [0, 0, 0, 0],
+        [0, 0, 0, 0],
+        [0, 0, 0, 0]
+      ]
+    },
+    {
+      "key": "empty_0_1",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "consumed_0_1",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "pixels_0_1",
+      "kind": "value",
+      "value": [
+        [0, 0, 0, 0],
+        [0, 0, 0, 0],
+        [0, 0, 0, 0],
+        [0, 0, 0, 0]
+      ]
+    },
+    {
+      "key": "empty_0_2",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "consumed_0_2",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "pixels_0_2",
+      "kind": "value",
+      "value": [
+        [0, 0, 0, 0],
+        [0, 0, 0, 0],
+        [0, 0, 0, 0],
+        [0, 0, 0, 0]
+      ]
+    },
+    {
+      "key": "empty_1_0",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "consumed_1_0",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "pixels_1_0",
+      "kind": "value",
+      "value": [
+        [0, 0, 0, 0],
+        [0, 0, 0, 0],
+        [0, 0, 0, 0],
+        [0, 0, 0, 0]
+      ]
+    },
+    {
+      "key": "empty_1_1",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "consumed_1_1",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "pixels_1_1",
+      "kind": "value",
+      "value": [
+        [0, 0, 0, 0],
+        [0, 0, 0, 0],
+        [0, 0, 0, 0],
+        [0, 0, 0, 0]
+      ]
+    },
+    {
+      "key": "empty_1_2",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "consumed_1_2",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "pixels_1_2",
+      "kind": "value",
+      "value": [
+        [0, 0, 0, 0],
+        [0, 0, 0, 0],
+        [0, 0, 0, 0],
+        [0, 0, 0, 0]
+      ]
+    },
+    {
+      "key": "empty_2_0",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "consumed_2_0",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "pixels_2_0",
+      "kind": "value",
+      "value": [
+        [0, 0, 0, 0],
+        [0, 0, 0, 0],
+        [0, 0, 0, 0],
+        [0, 0, 0, 0]
+      ]
+    },
+    {
+      "key": "empty_2_1",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "consumed_2_1",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "pixels_2_1",
+      "kind": "value",
+      "value": [
+        [0, 0, 0, 0],
+        [0, 0, 0, 0],
+        [0, 0, 0, 0],
+        [0, 0, 0, 0]
+      ]
+    },
+    {
+      "key": "empty_2_2",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "consumed_2_2",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "pixels_2_2",
+      "kind": "value",
+      "value": [
+        [0, 0, 0, 0],
+        [0, 0, 0, 0],
+        [0, 0, 0, 0],
+        [0, 0, 0, 0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "23dc023d27f5095afc557c8a51c2c114d4a6e05fccb8b375e2cdbfcf816eab7d"
+}

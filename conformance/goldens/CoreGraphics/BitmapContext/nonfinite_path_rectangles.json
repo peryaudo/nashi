@@ -1,0 +1,800 @@
+{
+  "probe": "CoreGraphics/BitmapContext/nonfinite_path_rectangles",
+  "records": [
+    {
+      "key": "empty_0_0_0",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "consumed_0_0_0",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "pixels_0_0_0",
+      "kind": "value",
+      "value": [
+        [0, 0, 0, 0],
+        [0, 0, 0, 0],
+        [0, 0, 0, 0],
+        [0, 0, 0, 0],
+        [0, 0, 0, 0],
+        [0, 0, 0, 0]
+      ]
+    },
+    {
+      "key": "empty_0_0_1",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "consumed_0_0_1",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "pixels_0_0_1",
+      "kind": "value",
+      "value": [
+        [0, 0, 0, 0],
+        [0, 0, 0, 0],
+        [0, 0, 0, 0],
+        [0, 0, 0, 0],
+        [0, 0, 0, 0],
+        [0, 0, 0, 0]
+      ]
+    },
+    {
+      "key": "empty_0_0_2",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "consumed_0_0_2",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "pixels_0_0_2",
+      "kind": "value",
+      "value": [
+        [0, 0, 0, 0],
+        [0, 0, 0, 0],
+        [0, 0, 0, 0],
+        [0, 0, 0, 0],
+        [0, 0, 0, 0],
+        [0, 0, 0, 0]
+      ]
+    },
+    {
+      "key": "empty_0_1_0",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "consumed_0_1_0",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "pixels_0_1_0",
+      "kind": "value",
+      "value": [
+        [0, 0, 0, 0],
+        [0, 0, 0, 0],
+        [0, 0, 0, 0],
+        [0, 0, 0, 0],
+        [0, 0, 0, 0],
+        [0, 0, 0, 0]
+      ]
+    },
+    {
+      "key": "empty_0_1_1",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "consumed_0_1_1",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "pixels_0_1_1",
+      "kind": "value",
+      "value": [
+        [0, 0, 0, 0],
+        [0, 0, 0, 0],
+        [0, 0, 0, 0],
+        [0, 0, 0, 0],
+        [0, 0, 0, 0],
+        [0, 0, 0, 0]
+      ]
+    },
+    {
+      "key": "empty_0_1_2",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "consumed_0_1_2",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "pixels_0_1_2",
+      "kind": "value",
+      "value": [
+        [0, 0, 0, 0],
+        [0, 0, 0, 0],
+        [0, 0, 0, 0],
+        [0, 0, 0, 0],
+        [0, 0, 0, 0],
+        [0, 0, 0, 0]
+      ]
+    },
+    {
+      "key": "empty_0_2_0",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "consumed_0_2_0",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "pixels_0_2_0",
+      "kind": "value",
+      "value": [
+        [0, 0, 0, 0],
+        [0, 0, 0, 0],
+        [0, 0, 0, 0],
+        [0, 0, 0, 0],
+        [0, 0, 0, 0],
+        [0, 0, 0, 0]
+      ]
+    },
+    {
+      "key": "empty_0_2_1",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "consumed_0_2_1",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "pixels_0_2_1",
+      "kind": "value",
+      "value": [
+        [0, 0, 0, 0],
+        [0, 0, 0, 0],
+        [0, 0, 0, 0],
+        [0, 0, 0, 0],
+        [0, 0, 0, 0],
+        [0, 0, 0, 0]
+      ]
+    },
+    {
+      "key": "empty_0_2_2",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "consumed_0_2_2",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "pixels_0_2_2",
+      "kind": "value",
+      "value": [
+        [0, 0, 0, 0],
+        [0, 0, 0, 0],
+        [0, 0, 0, 0],
+        [0, 0, 0, 0],
+        [0, 0, 0, 0],
+        [0, 0, 0, 0]
+      ]
+    },
+    {
+      "key": "empty_0_3_0",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "consumed_0_3_0",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "pixels_0_3_0",
+      "kind": "value",
+      "value": [
+        [0, 0, 0, 0],
+        [0, 0, 0, 0],
+        [0, 0, 0, 0],
+        [0, 0, 0, 0],
+        [0, 0, 0, 0],
+        [0, 0, 0, 0]
+      ]
+    },
+    {
+      "key": "empty_0_3_1",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "consumed_0_3_1",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "pixels_0_3_1",
+      "kind": "value",
+      "value": [
+        [0, 0, 0, 0],
+        [0, 0, 0, 0],
+        [0, 0, 0, 0],
+        [0, 0, 0, 0],
+        [0, 0, 0, 0],
+        [0, 0, 0, 0]
+      ]
+    },
+    {
+      "key": "empty_0_3_2",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "consumed_0_3_2",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "pixels_0_3_2",
+      "kind": "value",
+      "value": [
+        [0, 0, 0, 0],
+        [0, 0, 0, 0],
+        [0, 0, 0, 0],
+        [0, 0, 0, 0],
+        [0, 0, 0, 0],
+        [0, 0, 0, 0]
+      ]
+    },
+    {
+      "key": "empty_1_0_0",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "consumed_1_0_0",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "pixels_1_0_0",
+      "kind": "value",
+      "value": [
+        [0, 0, 0, 0],
+        [0, 0, 0, 0],
+        [0, 0, 0, 0],
+        [0, 0, 0, 0],
+        [0, 0, 0, 0],
+        [0, 0, 0, 0]
+      ]
+    },
+    {
+      "key": "empty_1_0_1",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "consumed_1_0_1",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "pixels_1_0_1",
+      "kind": "value",
+      "value": [
+        [0, 0, 0, 0],
+        [0, 0, 0, 0],
+        [0, 0, 0, 0],
+        [0, 0, 0, 0],
+        [0, 0, 0, 0],
+        [0, 0, 0, 0]
+      ]
+    },
+    {
+      "key": "empty_1_0_2",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "consumed_1_0_2",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "pixels_1_0_2",
+      "kind": "value",
+      "value": [
+        [0, 0, 0, 0],
+        [0, 0, 0, 0],
+        [0, 0, 0, 0],
+        [0, 0, 0, 0],
+        [0, 0, 0, 0],
+        [0, 0, 0, 0]
+      ]
+    },
+    {
+      "key": "empty_1_1_0",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "consumed_1_1_0",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "pixels_1_1_0",
+      "kind": "value",
+      "value": [
+        [0, 0, 0, 0],
+        [0, 0, 0, 0],
+        [0, 0, 0, 0],
+        [0, 0, 0, 0],
+        [0, 0, 0, 0],
+        [0, 0, 0, 0]
+      ]
+    },
+    {
+      "key": "empty_1_1_1",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "consumed_1_1_1",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "pixels_1_1_1",
+      "kind": "value",
+      "value": [
+        [0, 0, 0, 0],
+        [0, 0, 0, 0],
+        [0, 0, 0, 0],
+        [0, 0, 0, 0],
+        [0, 0, 0, 0],
+        [0, 0, 0, 0]
+      ]
+    },
+    {
+      "key": "empty_1_1_2",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "consumed_1_1_2",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "pixels_1_1_2",
+      "kind": "value",
+      "value": [
+        [0, 0, 0, 0],
+        [0, 0, 0, 0],
+        [0, 0, 0, 0],
+        [0, 0, 0, 0],
+        [0, 0, 0, 0],
+        [0, 0, 0, 0]
+      ]
+    },
+    {
+      "key": "empty_1_2_0",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "consumed_1_2_0",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "pixels_1_2_0",
+      "kind": "value",
+      "value": [
+        [0, 0, 0, 0],
+        [0, 0, 0, 0],
+        [0, 0, 0, 0],
+        [0, 0, 0, 0],
+        [0, 0, 0, 0],
+        [0, 0, 0, 0]
+      ]
+    },
+    {
+      "key": "empty_1_2_1",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "consumed_1_2_1",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "pixels_1_2_1",
+      "kind": "value",
+      "value": [
+        [0, 0, 0, 0],
+        [0, 0, 0, 0],
+        [0, 0, 0, 0],
+        [0, 0, 0, 0],
+        [0, 0, 0, 0],
+        [0, 0, 0, 0]
+      ]
+    },
+    {
+      "key": "empty_1_2_2",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "consumed_1_2_2",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "pixels_1_2_2",
+      "kind": "value",
+      "value": [
+        [0, 0, 0, 0],
+        [0, 0, 0, 0],
+        [0, 0, 0, 0],
+        [0, 0, 0, 0],
+        [0, 0, 0, 0],
+        [0, 0, 0, 0]
+      ]
+    },
+    {
+      "key": "empty_1_3_0",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "consumed_1_3_0",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "pixels_1_3_0",
+      "kind": "value",
+      "value": [
+        [0, 0, 0, 0],
+        [0, 0, 0, 0],
+        [0, 0, 0, 0],
+        [0, 0, 0, 0],
+        [0, 0, 0, 0],
+        [0, 0, 0, 0]
+      ]
+    },
+    {
+      "key": "empty_1_3_1",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "consumed_1_3_1",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "pixels_1_3_1",
+      "kind": "value",
+      "value": [
+        [0, 0, 0, 0],
+        [0, 0, 0, 0],
+        [0, 0, 0, 0],
+        [0, 0, 0, 0],
+        [0, 0, 0, 0],
+        [0, 0, 0, 0]
+      ]
+    },
+    {
+      "key": "empty_1_3_2",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "consumed_1_3_2",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "pixels_1_3_2",
+      "kind": "value",
+      "value": [
+        [0, 0, 0, 0],
+        [0, 0, 0, 0],
+        [0, 0, 0, 0],
+        [0, 0, 0, 0],
+        [0, 0, 0, 0],
+        [0, 0, 0, 0]
+      ]
+    },
+    {
+      "key": "empty_2_0_0",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "consumed_2_0_0",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "pixels_2_0_0",
+      "kind": "value",
+      "value": [
+        [0, 0, 0, 0],
+        [0, 0, 0, 0],
+        [0, 0, 0, 0],
+        [0, 0, 0, 0],
+        [0, 0, 0, 0],
+        [0, 0, 0, 0]
+      ]
+    },
+    {
+      "key": "empty_2_0_1",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "consumed_2_0_1",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "pixels_2_0_1",
+      "kind": "value",
+      "value": [
+        [0, 0, 0, 0],
+        [0, 0, 0, 0],
+        [0, 0, 0, 0],
+        [0, 0, 0, 0],
+        [0, 0, 0, 0],
+        [0, 0, 0, 0]
+      ]
+    },
+    {
+      "key": "empty_2_0_2",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "consumed_2_0_2",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "pixels_2_0_2",
+      "kind": "value",
+      "value": [
+        [0, 0, 0, 0],
+        [0, 0, 0, 0],
+        [0, 0, 0, 0],
+        [0, 0, 0, 0],
+        [0, 0, 0, 0],
+        [0, 0, 0, 0]
+      ]
+    },
+    {
+      "key": "empty_2_1_0",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "consumed_2_1_0",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "pixels_2_1_0",
+      "kind": "value",
+      "value": [
+        [0, 0, 0, 0],
+        [0, 0, 0, 0],
+        [0, 0, 0, 0],
+        [0, 0, 0, 0],
+        [0, 0, 0, 0],
+        [0, 0, 0, 0]
+      ]
+    },
+    {
+      "key": "empty_2_1_1",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "consumed_2_1_1",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "pixels_2_1_1",
+      "kind": "value",
+      "value": [
+        [0, 0, 0, 0],
+        [0, 0, 0, 0],
+        [0, 0, 0, 0],
+        [0, 0, 0, 0],
+        [0, 0, 0, 0],
+        [0, 0, 0, 0]
+      ]
+    },
+    {
+      "key": "empty_2_1_2",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "consumed_2_1_2",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "pixels_2_1_2",
+      "kind": "value",
+      "value": [
+        [0, 0, 0, 0],
+        [0, 0, 0, 0],
+        [0, 0, 0, 0],
+        [0, 0, 0, 0],
+        [0, 0, 0, 0],
+        [0, 0, 0, 0]
+      ]
+    },
+    {
+      "key": "empty_2_2_0",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "consumed_2_2_0",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "pixels_2_2_0",
+      "kind": "value",
+      "value": [
+        [0, 0, 0, 0],
+        [0, 0, 0, 0],
+        [0, 0, 0, 0],
+        [0, 0, 0, 0],
+        [0, 0, 0, 0],
+        [0, 0, 0, 0]
+      ]
+    },
+    {
+      "key": "empty_2_2_1",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "consumed_2_2_1",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "pixels_2_2_1",
+      "kind": "value",
+      "value": [
+        [0, 0, 0, 0],
+        [0, 0, 0, 0],
+        [0, 0, 0, 0],
+        [0, 0, 0, 0],
+        [0, 0, 0, 0],
+        [0, 0, 0, 0]
+      ]
+    },
+    {
+      "key": "empty_2_2_2",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "consumed_2_2_2",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "pixels_2_2_2",
+      "kind": "value",
+      "value": [
+        [0, 0, 0, 0],
+        [0, 0, 0, 0],
+        [0, 0, 0, 0],
+        [0, 0, 0, 0],
+        [0, 0, 0, 0],
+        [0, 0, 0, 0]
+      ]
+    },
+    {
+      "key": "empty_2_3_0",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "consumed_2_3_0",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "pixels_2_3_0",
+      "kind": "value",
+      "value": [
+        [0, 0, 0, 0],
+        [0, 0, 0, 0],
+        [0, 0, 0, 0],
+        [0, 0, 0, 0],
+        [0, 0, 0, 0],
+        [0, 0, 0, 0]
+      ]
+    },
+    {
+      "key": "empty_2_3_1",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "consumed_2_3_1",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "pixels_2_3_1",
+      "kind": "value",
+      "value": [
+        [0, 0, 0, 0],
+        [0, 0, 0, 0],
+        [0, 0, 0, 0],
+        [0, 0, 0, 0],
+        [0, 0, 0, 0],
+        [0, 0, 0, 0]
+      ]
+    },
+    {
+      "key": "empty_2_3_2",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "consumed_2_3_2",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "pixels_2_3_2",
+      "kind": "value",
+      "value": [
+        [0, 0, 0, 0],
+        [0, 0, 0, 0],
+        [0, 0, 0, 0],
+        [0, 0, 0, 0],
+        [0, 0, 0, 0],
+        [0, 0, 0, 0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e4cca6eee3b40144a1cc31ebae94d02bf205a0d3a511a81036c4446be4d08e34"
+}

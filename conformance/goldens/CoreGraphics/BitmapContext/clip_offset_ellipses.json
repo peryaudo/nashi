@@ -1,0 +1,34 @@
+{
+  "probe": "CoreGraphics/BitmapContext/clip_offset_ellipses",
+  "records": [
+    {
+      "key": "first",
+      "kind": "value",
+      "value": [5.25, 8.75, 40.0, 34.0]
+    },
+    {
+      "key": "intersection",
+      "kind": "value",
+      "value": [24.75, 20.25, 20.5, 22.5]
+    },
+    {
+      "key": "transformed",
+      "kind": "value",
+      "value": [14.333333, 30.333333, 13.666667, 30.0]
+    },
+    {
+      "key": "pixels",
+      "kind": "value",
+      "value": [
+        [255, 64, 0, 255],
+        [0, 0, 0, 0],
+        [0, 0, 0, 0],
+        [255, 64, 0, 255],
+        [0, 0, 0, 0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d4f76a27080bb4b3234e01a33e21f29e3e7be3a913cdf474f5675b4ed83136c3"
+}
