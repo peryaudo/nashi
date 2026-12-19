@@ -1,0 +1,258 @@
+{
+  "probe": "CoreGraphics/Geometry/rect_nonfinite_standardized_hash",
+  "records": [
+    {
+      "key": "storedComponents_0_0",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "standardizedComponents_0_0",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "standardizedValue_0_0",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "storedComponents_0_1",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "standardizedComponents_0_1",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "standardizedValue_0_1",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "storedComponents_0_2",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "standardizedComponents_0_2",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "standardizedValue_0_2",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "storedComponents_0_3",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "standardizedComponents_0_3",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "standardizedValue_0_3",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "storedComponents_0_4",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "standardizedComponents_0_4",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "standardizedValue_0_4",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "storedComponents_0_5",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "standardizedComponents_0_5",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "standardizedValue_0_5",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "storedComponents_0_6",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "standardizedComponents_0_6",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "standardizedValue_0_6",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "storedComponents_0_7",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "standardizedComponents_0_7",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "standardizedValue_0_7",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "negativeExtentPair_0",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "storedComponents_1_0",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "standardizedComponents_1_0",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "standardizedValue_1_0",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "storedComponents_1_1",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "standardizedComponents_1_1",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "standardizedValue_1_1",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "storedComponents_1_2",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "standardizedComponents_1_2",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "standardizedValue_1_2",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "storedComponents_1_3",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "standardizedComponents_1_3",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "standardizedValue_1_3",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "storedComponents_1_4",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "standardizedComponents_1_4",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "standardizedValue_1_4",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "storedComponents_1_5",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "standardizedComponents_1_5",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "standardizedValue_1_5",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "storedComponents_1_6",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "standardizedComponents_1_6",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "standardizedValue_1_6",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "storedComponents_1_7",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "standardizedComponents_1_7",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "standardizedValue_1_7",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "negativeExtentPair_1",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "006b7a65329dcc228dcece31391200bb67428755e7cdca9b5fa023e5ccba294e"
+}

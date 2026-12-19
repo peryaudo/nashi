@@ -1,0 +1,168 @@
+{
+  "probe": "CoreGraphics/Geometry/rect_nonfinite_paired_equality",
+  "records": [
+    {
+      "key": "equal_0_0",
+      "kind": "value",
+      "value": [true, false, false, false, false, false, false, false]
+    },
+    {
+      "key": "equalTo_0_0",
+      "kind": "value",
+      "value": [true, false, false, false, false, false, false, false]
+    },
+    {
+      "key": "equal_0_1",
+      "kind": "value",
+      "value": [false, true, false, false, false, false, false, false]
+    },
+    {
+      "key": "equalTo_0_1",
+      "kind": "value",
+      "value": [false, true, false, false, false, false, false, false]
+    },
+    {
+      "key": "equal_0_2",
+      "kind": "value",
+      "value": [false, false, false, false, false, false, false, false]
+    },
+    {
+      "key": "equalTo_0_2",
+      "kind": "value",
+      "value": [false, false, false, false, false, false, false, false]
+    },
+    {
+      "key": "equal_0_3",
+      "kind": "value",
+      "value": [false, false, false, true, false, false, false, false]
+    },
+    {
+      "key": "equalTo_0_3",
+      "kind": "value",
+      "value": [false, false, false, true, false, false, false, false]
+    },
+    {
+      "key": "equal_0_4",
+      "kind": "value",
+      "value": [false, false, false, false, true, false, false, false]
+    },
+    {
+      "key": "equalTo_0_4",
+      "kind": "value",
+      "value": [false, false, false, false, true, false, false, false]
+    },
+    {
+      "key": "equal_0_5",
+      "kind": "value",
+      "value": [false, false, false, false, false, true, true, true]
+    },
+    {
+      "key": "equalTo_0_5",
+      "kind": "value",
+      "value": [false, false, false, false, false, true, true, true]
+    },
+    {
+      "key": "equal_0_6",
+      "kind": "value",
+      "value": [false, false, false, false, false, true, true, true]
+    },
+    {
+      "key": "equalTo_0_6",
+      "kind": "value",
+      "value": [false, false, false, false, false, true, true, true]
+    },
+    {
+      "key": "equal_0_7",
+      "kind": "value",
+      "value": [false, false, false, false, false, true, true, true]
+    },
+    {
+      "key": "equalTo_0_7",
+      "kind": "value",
+      "value": [false, false, false, false, false, true, true, true]
+    },
+    {
+      "key": "equal_1_0",
+      "kind": "value",
+      "value": [true, false, false, false, false, false, false, false]
+    },
+    {
+      "key": "equalTo_1_0",
+      "kind": "value",
+      "value": [true, false, false, false, false, false, false, false]
+    },
+    {
+      "key": "equal_1_1",
+      "kind": "value",
+      "value": [false, true, false, false, false, false, false, false]
+    },
+    {
+      "key": "equalTo_1_1",
+      "kind": "value",
+      "value": [false, true, false, false, false, false, false, false]
+    },
+    {
+      "key": "equal_1_2",
+      "kind": "value",
+      "value": [false, false, false, false, false, false, false, false]
+    },
+    {
+      "key": "equalTo_1_2",
+      "kind": "value",
+      "value": [false, false, false, false, false, false, false, false]
+    },
+    {
+      "key": "equal_1_3",
+      "kind": "value",
+      "value": [false, false, false, true, false, false, false, false]
+    },
+    {
+      "key": "equalTo_1_3",
+      "kind": "value",
+      "value": [false, false, false, true, false, false, false, false]
+    },
+    {
+      "key": "equal_1_4",
+      "kind": "value",
+      "value": [false, false, false, false, true, false, false, false]
+    },
+    {
+      "key": "equalTo_1_4",
+      "kind": "value",
+      "value": [false, false, false, false, true, false, false, false]
+    },
+    {
+      "key": "equal_1_5",
+      "kind": "value",
+      "value": [false, false, false, false, false, true, true, true]
+    },
+    {
+      "key": "equalTo_1_5",
+      "kind": "value",
+      "value": [false, false, false, false, false, true, true, true]
+    },
+    {
+      "key": "equal_1_6",
+      "kind": "value",
+      "value": [false, false, false, false, false, true, true, true]
+    },
+    {
+      "key": "equalTo_1_6",
+      "kind": "value",
+      "value": [false, false, false, false, false, true, true, true]
+    },
+    {
+      "key": "equal_1_7",
+      "kind": "value",
+      "value": [false, false, false, false, false, true, true, true]
+    },
+    {
+      "key": "equalTo_1_7",
+      "kind": "value",
+      "value": [false, false, false, false, false, true, true, true]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b4635e678bd33586871473ac16325782bc3be283eed651290720b5b733cd22a3"
+}

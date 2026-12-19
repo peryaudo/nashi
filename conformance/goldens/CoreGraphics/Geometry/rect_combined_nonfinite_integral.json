@@ -1,0 +1,16 @@
+{
+  "probe": "CoreGraphics/Geometry/rect_combined_nonfinite_integral",
+  "records": [
+    {
+      "key": "results",
+      "kind": "value",
+      "value": [
+        ["fff0000000000000", "0", "7ff8000000000000", "3ff0000000000000"],
+        ["0", "fff0000000000000", "3ff0000000000000", "7ff8000000000000"]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9184a77926febff9e08ef1162abd95a236ab3f70a51d6237a045641c013b8e5d"
+}

@@ -1,0 +1,108 @@
+{
+  "probe": "CoreGraphics/Geometry/rect_nonfinite_paired_intersects",
+  "records": [
+    {
+      "key": "results_0_0",
+      "kind": "value",
+      "value": [true, true, true, false, false, true, true, true]
+    },
+    {
+      "key": "results_0_1",
+      "kind": "value",
+      "value": [true, true, true, false, false, true, true, true]
+    },
+    {
+      "key": "results_0_2",
+      "kind": "value",
+      "value": [true, true, true, true, true, true, true, true]
+    },
+    {
+      "key": "results_0_3",
+      "kind": "value",
+      "value": [false, false, true, true, true, true, true, true]
+    },
+    {
+      "key": "results_0_4",
+      "kind": "value",
+      "value": [false, false, true, true, true, true, true, true]
+    },
+    {
+      "key": "results_0_5",
+      "kind": "value",
+      "value": [true, true, true, true, true, true, true, true]
+    },
+    {
+      "key": "results_0_6",
+      "kind": "value",
+      "value": [true, true, true, true, true, true, true, true]
+    },
+    {
+      "key": "results_0_7",
+      "kind": "value",
+      "value": [true, true, true, true, true, true, true, true]
+    },
+    {
+      "key": "combinedLeft_0",
+      "kind": "value",
+      "value": [true, false, true]
+    },
+    {
+      "key": "combinedRight_0",
+      "kind": "value",
+      "value": [true, false, true]
+    },
+    {
+      "key": "results_1_0",
+      "kind": "value",
+      "value": [true, true, true, false, false, true, true, true]
+    },
+    {
+      "key": "results_1_1",
+      "kind": "value",
+      "value": [true, true, true, false, false, true, true, true]
+    },
+    {
+      "key": "results_1_2",
+      "kind": "value",
+      "value": [true, true, true, true, true, true, true, true]
+    },
+    {
+      "key": "results_1_3",
+      "kind": "value",
+      "value": [false, false, true, true, true, true, true, true]
+    },
+    {
+      "key": "results_1_4",
+      "kind": "value",
+      "value": [false, false, true, true, true, true, true, true]
+    },
+    {
+      "key": "results_1_5",
+      "kind": "value",
+      "value": [true, true, true, true, true, true, true, true]
+    },
+    {
+      "key": "results_1_6",
+      "kind": "value",
+      "value": [true, true, true, true, true, true, true, true]
+    },
+    {
+      "key": "results_1_7",
+      "kind": "value",
+      "value": [true, true, true, true, true, true, true, true]
+    },
+    {
+      "key": "combinedLeft_1",
+      "kind": "value",
+      "value": [true, false, true]
+    },
+    {
+      "key": "combinedRight_1",
+      "kind": "value",
+      "value": [true, false, true]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ee0a89181bfcd57629b156ced9587ccadee3f6229f133384438b81771f399a9c"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "CoreGraphics/Geometry/rect_combined_nonfinite_contains_point",
+  "records": [
+    {
+      "key": "answers_0",
+      "kind": "value",
+      "value": [false, false, false, false, false, false, false, false, false]
+    },
+    {
+      "key": "answers_1",
+      "kind": "value",
+      "value": [false, false, false, false, false, false, false, false, false]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0ac01786f46aade0feff78d6e9ebcf3cb9fc6a0abb6ab706c07ea19df354d098"
+}

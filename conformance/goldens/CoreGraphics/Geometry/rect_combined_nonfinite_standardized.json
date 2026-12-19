@@ -1,0 +1,16 @@
+{
+  "probe": "CoreGraphics/Geometry/rect_combined_nonfinite_standardized",
+  "records": [
+    {
+      "key": "results",
+      "kind": "value",
+      "value": [
+        ["fff0000000000000", "0", "7ff0000000000000", "3ff0000000000000"],
+        ["0", "fff0000000000000", "3ff0000000000000", "7ff0000000000000"]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "352fae516d0d01aca25157d56e69425a763c734c7c7e9ffeeb4d42a0cfbd9617"
+}
