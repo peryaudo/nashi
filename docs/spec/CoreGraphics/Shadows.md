@@ -29,15 +29,20 @@ Fetched 2026-12-19, one page at a time (for the reference pages, their DocC data
 
 ## Scope
 
-The entries of `api-docs/CoreGraphics.json` with `"area": "CoreGraphics/Shadows"` are the two methods:
+Both `setShadow` entries in `api-docs/CoreGraphics.json` belong to `CoreGraphics/CGContext`.
+The ownership table in [CGContext.md](CGContext.md) assigns their behavior to this area.
+`CoreGraphics/Shadows` has no API entries of its own. Its two compile probes record the
+same signatures as the compile probes named by the CGContext entries:
 
-- `CGContext.setShadow(offset:blur:)`, compile probe `compile_CGContext_setShadow_offset_blur`,
-  type `(CGContext) -> (CGSize, CGFloat) -> Void`;
-- `CGContext.setShadow(offset:blur:color:)`, compile probe
-  `compile_CGContext_setShadow_offset_blur_color`, type
-  `(CGContext) -> (CGSize, CGFloat, CGColor?) -> Void`.
+- `CGContext.setShadow(offset:blur:)`, type `(CGContext) -> (CGSize, CGFloat) -> Void`.
+  The entry names `CoreGraphics/CGContext/compile_CGContext_setShadow_offset_blur`;
+  this area records it with `CoreGraphics/Shadows/compile_CGContext_setShadow_offset_blur`.
+- `CGContext.setShadow(offset:blur:color:)`, type `(CGContext) -> (CGSize, CGFloat, CGColor?) -> Void`.
+  The entry names `CoreGraphics/CGContext/compile_CGContext_setShadow_offset_blur_color`;
+  this area records it with `CoreGraphics/Shadows/compile_CGContext_setShadow_offset_blur_color`.
 
-Neither page shows a default argument. The pages give no version for tvOS, so the entries have none.
+Neither page shows a default argument. The pages give no version for tvOS, and the CGContext
+entries omit tvOS availability.
 
 - The probes also use filling, clipping, transforms and the state stack
   (`CoreGraphics/BitmapContext`), stroking (`CoreGraphics/Stroke`), layers
