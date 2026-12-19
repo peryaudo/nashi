@@ -300,3 +300,11 @@ with a positive scale or zero for screen scale. The four crashing sources were d
 The probes legacy_invalid_before_call, legacy_nearest_positive_width,
 legacy_nearest_positive_size and legacy_nearest_positive_scale observe the state before
 the failing call and the neighboring valid inputs. The remaining recorder failures were repaired before the committed oracle run.
+
+Additional review coverage asks U5 for call count, returned image scale and CGImage
+presence at both nonfinite scales. U15 now samples default fill and stroke in a
+nonopaque legacy image context. U22 tests the explicit multiply operations with
+a narrowed clip and half global alpha and samples subsequent direct fill and stroke.
+U35 samples drawing from the two closures in the completion context's currentImage.
+U44 uses a separately allocated bitmap context pushed inside renderer drawing and
+samples its stroke and the renderer's strokes on either side of the push.
