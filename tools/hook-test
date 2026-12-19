@@ -19,6 +19,9 @@ import tempfile
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 HOOK = os.path.join(ROOT, ".claude", "hooks", "pretool.py")
+# The refusals provoked here are no worker's: in a worker's session the hook would add each of them
+# to the dispatcher's events.
+os.environ.pop("NASHI_AGENT_SESSION", None)
 DENY, ALLOW = 2, 0
 
 
