@@ -33,6 +33,9 @@ LONG_RUN = os.path.join(HARNESS, "long-run")
 AGENTS = os.path.join(os.path.dirname(HARNESS), ".claude", "agents")
 CLIENT = os.path.join(HARNESS, "long_run_client.py")
 REQUEST_LIMIT = 128 * 1024  # Protocol v1 in harness/agent-step.md.
+# A landing runs these tests with the dispatcher's own state directory in the environment. A usage
+# limit the tests play must not be written there: it would hold every item.
+os.environ.pop("NASHI_STATE_DIR", None)
 
 
 def command_shapes(cwd):
