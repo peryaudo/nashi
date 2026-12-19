@@ -72,7 +72,7 @@ properties the goal names, `tag`, and the four conversions.
   `CoreGraphics/CGAffineTransform`, points and rectangles to `CoreGraphics/Geometry`. Probes use them.
 - What a view looks like when drawn is for `UIKit/SolidColorViews`. Here only held values are observed.
 - Compile probes: each entry names its probe in `compileProbe`. The six conformances share
-  `compile_conformances_UIView`. None of these probes exists yet.
+  `compile_conformances_UIView`. The compile probes record successful type checking of the declarations.
 - The page declares the class `@MainActor` [V]; its members inherit that isolation, and their pages do not
   repeat it. `backgroundColor` is marked `@NSCopying` [bg] and `tintColor` is implicitly unwrapped [tint].
 - The pages of many members give no version of introduction; those entries have empty `availability`.
@@ -332,7 +332,21 @@ probes that bound it are recorded (R66), and no golden comes of it.
   that `tag` stays free for its own probes.
 - The sixteen fields of `CATransform3D` are written as an array of `Double` in the order m11, m12, ..., m44.
 
-## Not probed
+## Probe coverage
 
-Everything above: the oracle has not run for this area. The inputs that would settle each point are given
-with it. [tf3] was read only to fix the scope.
+The public probes are in `conformance/probes/UIKit/UIView/`. Their names identify the property or
+operation exercised. Compile probes cover the declarations listed in Scope. Runtime probes cover
+creation, layer-backed geometry and appearance, tree ordering and reparenting, callback logs,
+tag lookup, window membership, coordinate conversion, snapshots, and the independent dangerous
+inputs of V60–V66. The holdout samples the same behaviors with changed inputs, including geometry,
+tree ordering, callbacks, appearance, conversions and snapshots.
+
+The lifetime probes drain an autorelease pool before reading a weak reference. The tint default
+probe observes the host's standing interface style without changing it. The subclass initializer
+probe restores its read counter before returning.
+
+## Not yet answered
+
+The oracle has not run. The public and holdout probes still need simulator compilation and
+observation, including the boundary calls that may end the process. [tf3] was read only to fix
+the scope.
