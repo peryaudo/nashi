@@ -280,12 +280,20 @@ thirteen failures consist of eleven color-space conversion probes (five
 original and six new), the no-argument initializer identity and the
 reflected name.
 
-## Additional unprobed cases
+## Additional oracle questions
 
-- Equality, hash and unchanged-alpha identity for two native extended
-  colors made from CGColors with different out-of-range alpha but the same
-  clamped Quartz alpha. Record each getter, Quartz alpha, equality, hash
-  agreement and identity when replacing with the original or clamped alpha.
+- The new `cgcolor_extended_*_clamped_alpha_equality` probes compare both
+  extended spaces with pairs of distinct negative alphas and pairs above one,
+  including comparisons with the corresponding endpoint, equal original-alpha
+  controls and a pair across the two endpoints. They record each getter's
+  success and alpha, Quartz equality, UIColor equality, hash agreement and Set
+  cardinality. The `cgcolor_extended_*_clamped_alpha_identity` probes replace
+  each original alpha with itself, its clamped endpoint and another original
+  alpha sharing that endpoint. They distinguish identity and equality based
+  on the original getter alpha from identity and equality based on the Quartz
+  representation. The four probes await oracle answers.
+
+## Additional unprobed cases
 - Hue beyond the finite multiplication range, and combinations of nonfinite
   hue, saturation and brightness. Record space and component bit patterns.
 
