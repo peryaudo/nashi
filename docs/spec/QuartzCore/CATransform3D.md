@@ -269,27 +269,44 @@ The public goldens establish the expected values for these probes.
   zero angle and all three tested axes, with propagation of nonfinite entries and loss of the
   original negative zero. Even a rotation constructed as identity takes the concatenation path.
 
-## Additional probes awaiting oracle values
+## Observations at the cutoffs and of dense inverses
 
-- The normalization cutoff remains between tested axis lengths 1e-10 and 0.5 for a coordinate
-  axis (their squares are 1e-20 and 0.25). `rotation_axis_ulp_boundary` records full matrix bits
-  at intermediate lengths from 1e-9 through 0.1, around the square root of `CGFloat.ulpOfOne`,
-  and around its equal-component mixed-axis counterpart. Mixed axes with component proportions
-  0.6 and 0.8 test an approximately equal total length in another direction. Narrow the boundary
-  further if the new observations locate it elsewhere.
-- The angular snapping cutoff remains between 1e-7 and 1e-6 radians near zero.
-  `rotation_snapping_ulp_boundary` records both signs of offsets spanning this range, including
-  `Float.ulpOfOne` expressed as CGFloat with neighbors in both precisions, about zero, pi/2
-  and pi, for coordinate and mixed axes. It also observes the adjacent representable angles
-  around the shifted cardinal angles to distinguish snapping of sine from snapping of cosine.
-- The arithmetic order of general inverses is not uniquely identified by the previous matrices.
-  `invert_dense_cancellation` records all sixteen inverse entry bits for four dense decimal
-  matrices with nearly proportional rows or columns and widely differing magnitudes, and for
-  their transpositions and row/column permutations. These move cancellation in the cofactors
-  and determinant among different terms.
+- `rotation_snapping_ulp_boundary`: the cutoff near a cardinal angle applies to the value of the
+  sine or cosine, not to the angle. The evidence is the pair at `.pi / 2 - 1e-7` and `.pi / 2 + 1e-7`:
+  the cosines are 1.0000000011961889e-07, which is kept, and -9.999999999715422e-08, which becomes
+  positive zero. The largest magnitude recorded as suppressed is 9.999999999999982e-08 (the sine of
+  1e-7), so the cutoff lies between that and 1.0000000011961889e-07; 1e-7 is the round
+  number inside (derived). `Float.ulpOfOne` is excluded: it and its neighbors are kept.
+  Where one of the two is suppressed the other is exactly 1 or -1, though its unsuppressed value
+  is 0.999999999999995. The same holds near 0, `.pi / 2` and `.pi`, for both axes tested.
+- `rotation_axis_ulp_boundary`: every axis up to length 1e-7 in a coordinate direction, and (1e-7, 1e-7, 0)
+  in a mixed one, gives the identity; every axis from 1e-6 up is normalized. In squared length
+  the identity reaches at least 2e-14, and normalization begins at or below 9.999999999999998e-13 (the
+  axis (0.6e-6, 0.8e-6, 0)). The square root of `CGFloat.ulpOfOne` is not the cutoff. The entries of
+  one mixed direction differ in their last bits between lengths, so the rounding of the
+  normalization is visible.
+- `invert_dense_cancellation`: the inverses are not correctly rounded. Against the exact rational
+  inverse of the stated inputs the largest relative error of an entry is between 5e-9 and 3e-6,
+  depending on the matrix. Inverting the transpose does not give the
+  transpose of the inverse bit for bit: no entry agrees for three of the four matrices, and
+  eight of sixteen agree for the third. The order of the operations is therefore observable, and a
+  candidate must reproduce the bits of all twelve records.
+
+## Not probed
+
+- The axis cutoff between squared lengths 2e-14 and 9.999999999999998e-13. Axes `(L, 0, 0)` with `L` from
+  1.5e-7 to 9e-7, then one-step neighbors of the length found, settle its place and whether the limit
+  itself is included. `(L, L, 0)` with the same `L` tells a limit on the squared length from one on
+  the largest component.
+- Whether a sine or cosine of exactly the cutoff is suppressed. An angle near `.pi / 2` moves the
+  cosine in steps of 2.2e-16 and cannot hit it; angles around 1e-7 move the sine one step at a time:
+  the sine reaches 1e-7 some thirteen
+  steps above the angle 1e-7, so record the first twenty angles after it.
 
 ## Target verification
 
 `make build` completed with zero errors and warnings. The target conformance judge
 reported 108/109 public probes passing, with `reflected_type` differing in its
 importer-module qualification (see `docs/known-gaps/QuartzCore/CATransform3D.md`).
+That run came before `rotation_axis_ulp_boundary`, `rotation_snapping_ulp_boundary` and
+`invert_dense_cancellation`, whose results on the target are not recorded here.
