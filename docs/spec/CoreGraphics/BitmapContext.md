@@ -414,15 +414,42 @@ path equality and agreeing hashes follow the same-construction comparisons in
 the CGPath memo, U54. The separate EdgeCoverage memo describes the remaining questions about fractional
 rasterization and edge quantization.
 
-For complex clip intersections, public observations establish the sampled interior
-and the bounds of axis-aligned rectangular intersections only. The implementation
-intersects the geometric bounds with the covered pixel extents. Not probed:
-`boundingBoxOfClipPath` after clipping to overlapping offset ellipses or disjoint
-rotated polygons, including fractional coordinates and a later CTM change. Record
-the bounds as well as pixels. Also not probed: paths constructed with zero or
-nonfinite rectangle dimensions, nonfinite rounded corner radii, or filling an
-existing path after setting a singular CTM. Record `isPathEmpty`, clip bounds
-where applicable, and the painted pixels for each case.
+For complex clip intersections, the earlier oracle observations establish the
+sampled interior and the bounds of axis-aligned rectangular intersections.
+The implementation intersects the geometric bounds with the covered pixel extents.
+The following additional public probes await oracle answers:
+
+- `clip_offset_ellipses` clips successively to two overlapping, diagonally
+  offset ellipses of unequal sizes with fractional origins. It records
+  `boundingBoxOfClipPath` after each clip and after a translation and nonuniform
+  scale. The lens is smaller than the intersection of the two bounding rectangles,
+  distinguishing bounds of the actual clip from bounds of the input rectangles
+  or pixel extents. Interior and exterior samples check that the clip stays
+  fixed in device space under the later CTM.
+- `clip_rotated_polygons` uses two parallel rectangles rotated by 45 degrees
+  about a fractional translation. Their perpendicular offsets are 6 and 20
+  in separate contexts for widths of 16 along the perpendicular axis.
+  The second case has overlapping device-space bounding rectangles but disjoint
+  polygons. Bounds are recorded after each clip and after undoing the rotation
+  and changing the translation, followed by interior and exterior samples.
+  This distinguishes bounding rectangle intersection from geometric intersection,
+  including empty intersections and changes of the user-space bounding box.
+- `zero_sized_path_rectangles` varies zero width, zero height and both together
+  across `CGContext.addRect`, the immutable rectangle initializer and
+  `CGMutablePath.addRect`. `nonfinite_path_rectangles` repeats the three
+  constructions for NaN and both infinities in each rectangle component
+  independently. Both record context path emptiness before and after fill and
+  exact integer RGBA samples, distinguishing absent paths, retained degenerate
+  paths, rejected drawing, and drawing extending to the bitmap boundaries.
+- `nonfinite_rounded_radii` varies NaN and both infinities independently in
+  each corner radius, with the other radius fixed at 24. It uses both rounded
+  rectangle path builders, records context path emptiness before and after
+  filling, and samples the corner, side middles, center and exterior. This
+  distinguishes empty, rectangular, clamped-rounded and unpainted results.
+- `fill_path_singular_ctm` adds a finite rectangle under the identity CTM
+  before applying a zero horizontal scale. It records emptiness before and
+  after filling and exact interior and exterior pixel bytes, distinguishing
+  suppression under a singular CTM from filling the already fixed path.
 
 ### Additional public oracle answers
 
