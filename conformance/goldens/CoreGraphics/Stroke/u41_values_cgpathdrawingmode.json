@@ -15,9 +15,14 @@
       "key": "valid",
       "kind": "value",
       "value": [true, true, true, true, true, true, true, true]
+    },
+    {
+      "key": "returnedRaw",
+      "kind": "value",
+      "value": [0, 1, 2, 3, 4, 5, -1, 2147483647]
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "abe108e643d5ed8193e341d5b7cdadbcfb04ff962c844eaef3580df718420a14"
+  "source_sha256": "c740ad0ab3696622c930a5c6156ccae83b38915df29b3e08de3bb535bf6671d0"
 }
