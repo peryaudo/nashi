@@ -2956,8 +2956,7 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/coregraphics/cgimagealphainfo",
       "area": "CoreGraphics/CGImage",
-      "compileProbe": "CoreGraphics/BitmapContext/compile_type_CGImageAlphaInfo",
-      "membersTranscribed": false
+      "compileProbe": "CoreGraphics/BitmapContext/compile_type_CGImageAlphaInfo"
     },
     {
       "name": "CGImageAlphaInfo:BitwiseCopyable",
@@ -9537,6 +9536,1917 @@
       "url": "https://developer.apple.com/documentation/coregraphics/cgfunctioncallbacks/releaseinfo",
       "area": "CoreGraphics/Shading",
       "compileProbe": "CoreGraphics/Shading/compile_CGFunctionCallbacks_releaseInfo"
+    },
+    {
+      "name": "CGImage",
+      "kind": "class",
+      "declaration": "class CGImage",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgimage",
+      "area": "CoreGraphics/CGImage",
+      "compileProbe": "CoreGraphics/CGImage/compile_type_CGImage",
+      "membersTranscribed": false
+    },
+    {
+      "name": "CGImage:Equatable",
+      "kind": "conformance",
+      "declaration": "extension CGImage : Equatable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgimage",
+      "area": "CoreGraphics/CGImage",
+      "compileProbe": "CoreGraphics/CGImage/compile_CGImage_conforms_Equatable"
+    },
+    {
+      "name": "CGImage:Hashable",
+      "kind": "conformance",
+      "declaration": "extension CGImage : Hashable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgimage",
+      "area": "CoreGraphics/CGImage",
+      "compileProbe": "CoreGraphics/CGImage/compile_CGImage_conforms_Hashable"
+    },
+    {
+      "name": "CGImage:Sendable",
+      "kind": "conformance",
+      "declaration": "extension CGImage : Sendable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgimage",
+      "area": "CoreGraphics/CGImage",
+      "compileProbe": "CoreGraphics/CGImage/compile_CGImage_conforms_Sendable"
+    },
+    {
+      "name": "CGImage.==(_:_:)",
+      "kind": "operator",
+      "declaration": "static func == (lhs: CGImage, rhs: CGImage) -> Bool",
+      "requirementOf": "Equatable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/equatable/==(_:_:)",
+      "area": "CoreGraphics/CGImage",
+      "compileProbe": "CoreGraphics/CGImage/compile_CGImage_equal"
+    },
+    {
+      "name": "CGImage.hash(into:)",
+      "kind": "method",
+      "declaration": "func hash(into hasher: inout Hasher)",
+      "requirementOf": "Hashable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/hashable/hash(into:)",
+      "area": "CoreGraphics/CGImage",
+      "compileProbe": "CoreGraphics/CGImage/compile_CGImage_hash"
+    },
+    {
+      "name": "CGImage.hashValue",
+      "kind": "property",
+      "declaration": "var hashValue: Int { get }",
+      "requirementOf": "Hashable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/hashable/hashvalue",
+      "area": "CoreGraphics/CGImage",
+      "compileProbe": "CoreGraphics/CGImage/compile_CGImage_hashValue"
+    },
+    {
+      "name": "CGImage.init(width:height:bitsPerComponent:bitsPerPixel:bytesPerRow:space:bitmapInfo:provider:decode:shouldInterpolate:intent:)",
+      "kind": "init",
+      "declaration": "init?(width: Int, height: Int, bitsPerComponent: Int, bitsPerPixel: Int, bytesPerRow: Int, space: CGColorSpace, bitmapInfo: CGBitmapInfo, provider: CGDataProvider, decode: UnsafePointer<CGFloat>?, shouldInterpolate: Bool, intent: CGColorRenderingIntent)",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgimage/init(width:height:bitspercomponent:bitsperpixel:bytesperrow:space:bitmapinfo:provider:decode:shouldinterpolate:intent:)",
+      "area": "CoreGraphics/CGImage",
+      "compileProbe": "CoreGraphics/CGImage/compile_CGImage_init_provider"
+    },
+    {
+      "name": "CGImage.init(maskWidth:height:bitsPerComponent:bitsPerPixel:bytesPerRow:provider:decode:shouldInterpolate:)",
+      "kind": "init",
+      "declaration": "init?(maskWidth width: Int, height: Int, bitsPerComponent: Int, bitsPerPixel: Int, bytesPerRow: Int, provider: CGDataProvider, decode: UnsafePointer<CGFloat>?, shouldInterpolate: Bool)",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgimage/init(maskwidth:height:bitspercomponent:bitsperpixel:bytesperrow:provider:decode:shouldinterpolate:)",
+      "area": "CoreGraphics/CGImage",
+      "compileProbe": "CoreGraphics/CGImage/compile_CGImage_init_mask"
+    },
+    {
+      "name": "CGImage.isMask",
+      "kind": "property",
+      "declaration": "var isMask: Bool { get }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgimage/ismask",
+      "area": "CoreGraphics/CGImage",
+      "compileProbe": "CoreGraphics/CGImage/compile_CGImage_isMask"
+    },
+    {
+      "name": "CGImage.width",
+      "kind": "property",
+      "declaration": "var width: Int { get }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgimage/width",
+      "area": "CoreGraphics/CGImage",
+      "compileProbe": "CoreGraphics/CGImage/compile_CGImage_width"
+    },
+    {
+      "name": "CGImage.height",
+      "kind": "property",
+      "declaration": "var height: Int { get }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgimage/height",
+      "area": "CoreGraphics/CGImage",
+      "compileProbe": "CoreGraphics/CGImage/compile_CGImage_height"
+    },
+    {
+      "name": "CGImage.bitsPerComponent",
+      "kind": "property",
+      "declaration": "var bitsPerComponent: Int { get }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgimage/bitspercomponent",
+      "area": "CoreGraphics/CGImage",
+      "compileProbe": "CoreGraphics/CGImage/compile_CGImage_bitsPerComponent"
+    },
+    {
+      "name": "CGImage.bitsPerPixel",
+      "kind": "property",
+      "declaration": "var bitsPerPixel: Int { get }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgimage/bitsperpixel",
+      "area": "CoreGraphics/CGImage",
+      "compileProbe": "CoreGraphics/CGImage/compile_CGImage_bitsPerPixel"
+    },
+    {
+      "name": "CGImage.bytesPerRow",
+      "kind": "property",
+      "declaration": "var bytesPerRow: Int { get }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgimage/bytesperrow",
+      "area": "CoreGraphics/CGImage",
+      "compileProbe": "CoreGraphics/CGImage/compile_CGImage_bytesPerRow"
+    },
+    {
+      "name": "CGImage.colorSpace",
+      "kind": "property",
+      "declaration": "var colorSpace: CGColorSpace? { get }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgimage/colorspace",
+      "area": "CoreGraphics/CGImage",
+      "compileProbe": "CoreGraphics/CGImage/compile_CGImage_colorSpace"
+    },
+    {
+      "name": "CGImage.alphaInfo",
+      "kind": "property",
+      "declaration": "var alphaInfo: CGImageAlphaInfo { get }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgimage/alphainfo",
+      "area": "CoreGraphics/CGImage",
+      "compileProbe": "CoreGraphics/CGImage/compile_CGImage_alphaInfo"
+    },
+    {
+      "name": "CGImage.dataProvider",
+      "kind": "property",
+      "declaration": "var dataProvider: CGDataProvider? { get }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgimage/dataprovider",
+      "area": "CoreGraphics/CGImage",
+      "compileProbe": "CoreGraphics/CGImage/compile_CGImage_dataProvider"
+    },
+    {
+      "name": "CGImage.decode",
+      "kind": "property",
+      "declaration": "var decode: UnsafePointer<CGFloat>? { get }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgimage/decode",
+      "area": "CoreGraphics/CGImage",
+      "compileProbe": "CoreGraphics/CGImage/compile_CGImage_decode"
+    },
+    {
+      "name": "CGImage.shouldInterpolate",
+      "kind": "property",
+      "declaration": "var shouldInterpolate: Bool { get }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgimage/shouldinterpolate",
+      "area": "CoreGraphics/CGImage",
+      "compileProbe": "CoreGraphics/CGImage/compile_CGImage_shouldInterpolate"
+    },
+    {
+      "name": "CGImage.renderingIntent",
+      "kind": "property",
+      "declaration": "var renderingIntent: CGColorRenderingIntent { get }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgimage/renderingintent",
+      "area": "CoreGraphics/CGImage",
+      "compileProbe": "CoreGraphics/CGImage/compile_CGImage_renderingIntent"
+    },
+    {
+      "name": "CGImage.bitmapInfo",
+      "kind": "property",
+      "declaration": "var bitmapInfo: CGBitmapInfo { get }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.4",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgimage/bitmapinfo",
+      "area": "CoreGraphics/CGImage",
+      "compileProbe": "CoreGraphics/CGImage/compile_CGImage_bitmapInfo"
+    },
+    {
+      "name": "CGImage.utType",
+      "kind": "property",
+      "declaration": "var utType: CFString? { get }",
+      "availability": {
+        "iOS": "9.0",
+        "iPadOS": "9.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.11",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgimage/uttype",
+      "area": "CoreGraphics/CGImage",
+      "compileProbe": "CoreGraphics/CGImage/compile_CGImage_utType"
+    },
+    {
+      "name": "CGImage.byteOrderInfo",
+      "kind": "property",
+      "declaration": "var byteOrderInfo: CGImageByteOrderInfo { get }",
+      "availability": {
+        "iOS": "12.0",
+        "iPadOS": "12.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.14",
+        "tvOS": "12.0",
+        "visionOS": "1.0",
+        "watchOS": "5.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgimage/byteorderinfo",
+      "area": "CoreGraphics/CGImage",
+      "compileProbe": "CoreGraphics/CGImage/compile_CGImage_byteOrderInfo"
+    },
+    {
+      "name": "CGImage.pixelFormatInfo",
+      "kind": "property",
+      "declaration": "var pixelFormatInfo: CGImagePixelFormatInfo { get }",
+      "availability": {
+        "iOS": "12.0",
+        "iPadOS": "12.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.14",
+        "tvOS": "12.0",
+        "visionOS": "1.0",
+        "watchOS": "5.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgimage/pixelformatinfo",
+      "area": "CoreGraphics/CGImage",
+      "compileProbe": "CoreGraphics/CGImage/compile_CGImage_pixelFormatInfo"
+    },
+    {
+      "name": "CGImage.copy()",
+      "kind": "method",
+      "declaration": "func copy() -> CGImage?",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.4",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgimage/copy()",
+      "area": "CoreGraphics/CGImage",
+      "compileProbe": "CoreGraphics/CGImage/compile_CGImage_copy"
+    },
+    {
+      "name": "CGImage.copy(colorSpace:)",
+      "kind": "method",
+      "declaration": "func copy(colorSpace space: CGColorSpace) -> CGImage?",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.3",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgimage/copy(colorspace:)",
+      "area": "CoreGraphics/CGImage",
+      "compileProbe": "CoreGraphics/CGImage/compile_CGImage_copy_colorSpace"
+    },
+    {
+      "name": "CGImage.cropping(to:)",
+      "kind": "method",
+      "declaration": "func cropping(to rect: CGRect) -> CGImage?",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.4",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgimage/cropping(to:)",
+      "area": "CoreGraphics/CGImage",
+      "compileProbe": "CoreGraphics/CGImage/compile_CGImage_cropping"
+    },
+    {
+      "name": "CGDataProvider",
+      "kind": "class",
+      "declaration": "class CGDataProvider",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgdataprovider",
+      "area": "CoreGraphics/CGImage",
+      "compileProbe": "CoreGraphics/CGImage/compile_type_CGDataProvider",
+      "membersTranscribed": false
+    },
+    {
+      "name": "CGDataProvider:Equatable",
+      "kind": "conformance",
+      "declaration": "extension CGDataProvider : Equatable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgdataprovider",
+      "area": "CoreGraphics/CGImage",
+      "compileProbe": "CoreGraphics/CGImage/compile_CGDataProvider_conforms_Equatable"
+    },
+    {
+      "name": "CGDataProvider:Hashable",
+      "kind": "conformance",
+      "declaration": "extension CGDataProvider : Hashable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgdataprovider",
+      "area": "CoreGraphics/CGImage",
+      "compileProbe": "CoreGraphics/CGImage/compile_CGDataProvider_conforms_Hashable"
+    },
+    {
+      "name": "CGDataProvider.==(_:_:)",
+      "kind": "operator",
+      "declaration": "static func == (lhs: CGDataProvider, rhs: CGDataProvider) -> Bool",
+      "requirementOf": "Equatable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/equatable/==(_:_:)",
+      "area": "CoreGraphics/CGImage",
+      "compileProbe": "CoreGraphics/CGImage/compile_CGDataProvider_equal"
+    },
+    {
+      "name": "CGDataProvider.hash(into:)",
+      "kind": "method",
+      "declaration": "func hash(into hasher: inout Hasher)",
+      "requirementOf": "Hashable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/hashable/hash(into:)",
+      "area": "CoreGraphics/CGImage",
+      "compileProbe": "CoreGraphics/CGImage/compile_CGDataProvider_hash"
+    },
+    {
+      "name": "CGDataProvider.hashValue",
+      "kind": "property",
+      "declaration": "var hashValue: Int { get }",
+      "requirementOf": "Hashable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/hashable/hashvalue",
+      "area": "CoreGraphics/CGImage",
+      "compileProbe": "CoreGraphics/CGImage/compile_CGDataProvider_hashValue"
+    },
+    {
+      "name": "CGDataProvider.init(sequentialInfo:callbacks:)",
+      "kind": "init",
+      "declaration": "init?(sequentialInfo info: UnsafeMutableRawPointer?, callbacks: UnsafePointer<CGDataProviderSequentialCallbacks>)",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgdataprovider/init(sequentialinfo:callbacks:)",
+      "area": "CoreGraphics/CGImage",
+      "compileProbe": "CoreGraphics/CGImage/compile_CGDataProvider_init_sequential"
+    },
+    {
+      "name": "CGDataProvider.init(directInfo:size:callbacks:)",
+      "kind": "init",
+      "declaration": "init?(directInfo info: UnsafeMutableRawPointer?, size: off_t, callbacks: UnsafePointer<CGDataProviderDirectCallbacks>)",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgdataprovider/init(directinfo:size:callbacks:)",
+      "area": "CoreGraphics/CGImage",
+      "compileProbe": "CoreGraphics/CGImage/compile_CGDataProvider_init_direct"
+    },
+    {
+      "name": "CGDataProvider.init(data:)",
+      "kind": "init",
+      "declaration": "init?(data: CFData)",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.4",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgdataprovider/init(data:)",
+      "area": "CoreGraphics/CGImage",
+      "compileProbe": "CoreGraphics/CGImage/compile_CGDataProvider_init_data"
+    },
+    {
+      "name": "CGDataProvider.init(url:)",
+      "kind": "init",
+      "declaration": "init?(url: CFURL)",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgdataprovider/init(url:)",
+      "area": "CoreGraphics/CGImage",
+      "compileProbe": "CoreGraphics/CGImage/compile_CGDataProvider_init_url"
+    },
+    {
+      "name": "CGDataProvider.init(dataInfo:data:size:releaseData:)",
+      "kind": "init",
+      "declaration": "init?(dataInfo info: UnsafeMutableRawPointer?, data: UnsafeRawPointer, size: Int, releaseData: CGDataProviderReleaseDataCallback)",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgdataprovider/init(datainfo:data:size:releasedata:)",
+      "area": "CoreGraphics/CGImage",
+      "compileProbe": "CoreGraphics/CGImage/compile_CGDataProvider_init_dataInfo"
+    },
+    {
+      "name": "CGDataProvider.init(filename:)",
+      "kind": "init",
+      "declaration": "init?(filename: UnsafePointer<CChar>)",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgdataprovider/init(filename:)",
+      "area": "CoreGraphics/CGImage",
+      "compileProbe": "CoreGraphics/CGImage/compile_CGDataProvider_init_filename"
+    },
+    {
+      "name": "CGDataProvider.data",
+      "kind": "property",
+      "declaration": "var data: CFData? { get }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.3",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgdataprovider/data",
+      "area": "CoreGraphics/CGImage",
+      "compileProbe": "CoreGraphics/CGImage/compile_CGDataProvider_data"
+    },
+    {
+      "name": "CGDataProvider.info",
+      "kind": "property",
+      "declaration": "var info: UnsafeMutableRawPointer? { get }",
+      "availability": {
+        "iOS": "11.0",
+        "iPadOS": "11.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.13",
+        "tvOS": "11.0",
+        "visionOS": "1.0",
+        "watchOS": "4.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgdataprovider/info",
+      "area": "CoreGraphics/CGImage",
+      "compileProbe": "CoreGraphics/CGImage/compile_CGDataProvider_info"
+    },
+    {
+      "name": "CGDataProviderGetBytesCallback",
+      "kind": "typealias",
+      "declaration": "typealias CGDataProviderGetBytesCallback = (UnsafeMutableRawPointer?, UnsafeMutableRawPointer, Int) -> Int",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgdataprovidergetbytescallback",
+      "area": "CoreGraphics/CGImage",
+      "compileProbe": "CoreGraphics/CGImage/compile_type_CGDataProviderGetBytesCallback"
+    },
+    {
+      "name": "CGDataProviderSkipForwardCallback",
+      "kind": "typealias",
+      "declaration": "typealias CGDataProviderSkipForwardCallback = (UnsafeMutableRawPointer?, off_t) -> off_t",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgdataproviderskipforwardcallback",
+      "area": "CoreGraphics/CGImage",
+      "compileProbe": "CoreGraphics/CGImage/compile_type_CGDataProviderSkipForwardCallback"
+    },
+    {
+      "name": "CGDataProviderRewindCallback",
+      "kind": "typealias",
+      "declaration": "typealias CGDataProviderRewindCallback = (UnsafeMutableRawPointer?) -> Void",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgdataproviderrewindcallback",
+      "area": "CoreGraphics/CGImage",
+      "compileProbe": "CoreGraphics/CGImage/compile_type_CGDataProviderRewindCallback"
+    },
+    {
+      "name": "CGDataProviderReleaseInfoCallback",
+      "kind": "typealias",
+      "declaration": "typealias CGDataProviderReleaseInfoCallback = (UnsafeMutableRawPointer?) -> Void",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgdataproviderreleaseinfocallback",
+      "area": "CoreGraphics/CGImage",
+      "compileProbe": "CoreGraphics/CGImage/compile_type_CGDataProviderReleaseInfoCallback"
+    },
+    {
+      "name": "CGDataProviderGetBytePointerCallback",
+      "kind": "typealias",
+      "declaration": "typealias CGDataProviderGetBytePointerCallback = (UnsafeMutableRawPointer?) -> UnsafeRawPointer?",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgdataprovidergetbytepointercallback",
+      "area": "CoreGraphics/CGImage",
+      "compileProbe": "CoreGraphics/CGImage/compile_type_CGDataProviderGetBytePointerCallback"
+    },
+    {
+      "name": "CGDataProviderReleaseBytePointerCallback",
+      "kind": "typealias",
+      "declaration": "typealias CGDataProviderReleaseBytePointerCallback = (UnsafeMutableRawPointer?, UnsafeRawPointer) -> Void",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgdataproviderreleasebytepointercallback",
+      "area": "CoreGraphics/CGImage",
+      "compileProbe": "CoreGraphics/CGImage/compile_type_CGDataProviderReleaseBytePointerCallback"
+    },
+    {
+      "name": "CGDataProviderGetBytesAtPositionCallback",
+      "kind": "typealias",
+      "declaration": "typealias CGDataProviderGetBytesAtPositionCallback = (UnsafeMutableRawPointer?, UnsafeMutableRawPointer, off_t, Int) -> Int",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgdataprovidergetbytesatpositioncallback",
+      "area": "CoreGraphics/CGImage",
+      "compileProbe": "CoreGraphics/CGImage/compile_type_CGDataProviderGetBytesAtPositionCallback"
+    },
+    {
+      "name": "CGDataProviderReleaseDataCallback",
+      "kind": "typealias",
+      "declaration": "typealias CGDataProviderReleaseDataCallback = (UnsafeMutableRawPointer?, UnsafeRawPointer, Int) -> Void",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgdataproviderreleasedatacallback",
+      "area": "CoreGraphics/CGImage",
+      "compileProbe": "CoreGraphics/CGImage/compile_type_CGDataProviderReleaseDataCallback"
+    },
+    {
+      "name": "CGDataProviderSequentialCallbacks",
+      "kind": "struct",
+      "declaration": "struct CGDataProviderSequentialCallbacks",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgdataprovidersequentialcallbacks",
+      "area": "CoreGraphics/CGImage",
+      "compileProbe": "CoreGraphics/CGImage/compile_type_CGDataProviderSequentialCallbacks"
+    },
+    {
+      "name": "CGDataProviderSequentialCallbacks:BitwiseCopyable",
+      "kind": "conformance",
+      "declaration": "extension CGDataProviderSequentialCallbacks : BitwiseCopyable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgdataprovidersequentialcallbacks",
+      "area": "CoreGraphics/CGImage",
+      "compileProbe": "CoreGraphics/CGImage/compile_CGDataProviderSequentialCallbacks_conforms_BitwiseCopyable"
+    },
+    {
+      "name": "CGDataProviderSequentialCallbacks:Sendable",
+      "kind": "conformance",
+      "declaration": "extension CGDataProviderSequentialCallbacks : Sendable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgdataprovidersequentialcallbacks",
+      "area": "CoreGraphics/CGImage",
+      "compileProbe": "CoreGraphics/CGImage/compile_CGDataProviderSequentialCallbacks_conforms_Sendable"
+    },
+    {
+      "name": "CGDataProviderSequentialCallbacks.init()",
+      "kind": "init",
+      "declaration": "init()",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgdataprovidersequentialcallbacks/init()",
+      "area": "CoreGraphics/CGImage",
+      "compileProbe": "CoreGraphics/CGImage/compile_CGDataProviderSequentialCallbacks_init"
+    },
+    {
+      "name": "CGDataProviderSequentialCallbacks.init(version:getBytes:skipForward:rewind:releaseInfo:)",
+      "kind": "init",
+      "declaration": "init(version: UInt32, getBytes: CGDataProviderGetBytesCallback?, skipForward: CGDataProviderSkipForwardCallback?, rewind: CGDataProviderRewindCallback?, releaseInfo: CGDataProviderReleaseInfoCallback?)",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgdataprovidersequentialcallbacks/init(version:getbytes:skipforward:rewind:releaseinfo:)",
+      "area": "CoreGraphics/CGImage",
+      "compileProbe": "CoreGraphics/CGImage/compile_CGDataProviderSequentialCallbacks_init_members"
+    },
+    {
+      "name": "CGDataProviderSequentialCallbacks.version",
+      "kind": "property",
+      "declaration": "var version: UInt32",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgdataprovidersequentialcallbacks/version",
+      "area": "CoreGraphics/CGImage",
+      "compileProbe": "CoreGraphics/CGImage/compile_CGDataProviderSequentialCallbacks_version"
+    },
+    {
+      "name": "CGDataProviderSequentialCallbacks.getBytes",
+      "kind": "property",
+      "declaration": "var getBytes: CGDataProviderGetBytesCallback?",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgdataprovidersequentialcallbacks/getbytes",
+      "area": "CoreGraphics/CGImage",
+      "compileProbe": "CoreGraphics/CGImage/compile_CGDataProviderSequentialCallbacks_getBytes"
+    },
+    {
+      "name": "CGDataProviderSequentialCallbacks.skipForward",
+      "kind": "property",
+      "declaration": "var skipForward: CGDataProviderSkipForwardCallback?",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgdataprovidersequentialcallbacks/skipforward",
+      "area": "CoreGraphics/CGImage",
+      "compileProbe": "CoreGraphics/CGImage/compile_CGDataProviderSequentialCallbacks_skipForward"
+    },
+    {
+      "name": "CGDataProviderSequentialCallbacks.rewind",
+      "kind": "property",
+      "declaration": "var rewind: CGDataProviderRewindCallback?",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgdataprovidersequentialcallbacks/rewind",
+      "area": "CoreGraphics/CGImage",
+      "compileProbe": "CoreGraphics/CGImage/compile_CGDataProviderSequentialCallbacks_rewind"
+    },
+    {
+      "name": "CGDataProviderSequentialCallbacks.releaseInfo",
+      "kind": "property",
+      "declaration": "var releaseInfo: CGDataProviderReleaseInfoCallback?",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgdataprovidersequentialcallbacks/releaseinfo",
+      "area": "CoreGraphics/CGImage",
+      "compileProbe": "CoreGraphics/CGImage/compile_CGDataProviderSequentialCallbacks_releaseInfo"
+    },
+    {
+      "name": "CGDataProviderDirectCallbacks",
+      "kind": "struct",
+      "declaration": "struct CGDataProviderDirectCallbacks",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgdataproviderdirectcallbacks",
+      "area": "CoreGraphics/CGImage",
+      "compileProbe": "CoreGraphics/CGImage/compile_type_CGDataProviderDirectCallbacks"
+    },
+    {
+      "name": "CGDataProviderDirectCallbacks:BitwiseCopyable",
+      "kind": "conformance",
+      "declaration": "extension CGDataProviderDirectCallbacks : BitwiseCopyable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgdataproviderdirectcallbacks",
+      "area": "CoreGraphics/CGImage",
+      "compileProbe": "CoreGraphics/CGImage/compile_CGDataProviderDirectCallbacks_conforms_BitwiseCopyable"
+    },
+    {
+      "name": "CGDataProviderDirectCallbacks:Sendable",
+      "kind": "conformance",
+      "declaration": "extension CGDataProviderDirectCallbacks : Sendable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgdataproviderdirectcallbacks",
+      "area": "CoreGraphics/CGImage",
+      "compileProbe": "CoreGraphics/CGImage/compile_CGDataProviderDirectCallbacks_conforms_Sendable"
+    },
+    {
+      "name": "CGDataProviderDirectCallbacks.init()",
+      "kind": "init",
+      "declaration": "init()",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgdataproviderdirectcallbacks/init()",
+      "area": "CoreGraphics/CGImage",
+      "compileProbe": "CoreGraphics/CGImage/compile_CGDataProviderDirectCallbacks_init"
+    },
+    {
+      "name": "CGDataProviderDirectCallbacks.init(version:getBytePointer:releaseBytePointer:getBytesAtPosition:releaseInfo:)",
+      "kind": "init",
+      "declaration": "init(version: UInt32, getBytePointer: CGDataProviderGetBytePointerCallback?, releaseBytePointer: CGDataProviderReleaseBytePointerCallback?, getBytesAtPosition: CGDataProviderGetBytesAtPositionCallback?, releaseInfo: CGDataProviderReleaseInfoCallback?)",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgdataproviderdirectcallbacks/init(version:getbytepointer:releasebytepointer:getbytesatposition:releaseinfo:)",
+      "area": "CoreGraphics/CGImage",
+      "compileProbe": "CoreGraphics/CGImage/compile_CGDataProviderDirectCallbacks_init_members"
+    },
+    {
+      "name": "CGDataProviderDirectCallbacks.version",
+      "kind": "property",
+      "declaration": "var version: UInt32",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgdataproviderdirectcallbacks/version",
+      "area": "CoreGraphics/CGImage",
+      "compileProbe": "CoreGraphics/CGImage/compile_CGDataProviderDirectCallbacks_version"
+    },
+    {
+      "name": "CGDataProviderDirectCallbacks.getBytePointer",
+      "kind": "property",
+      "declaration": "var getBytePointer: CGDataProviderGetBytePointerCallback?",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgdataproviderdirectcallbacks/getbytepointer",
+      "area": "CoreGraphics/CGImage",
+      "compileProbe": "CoreGraphics/CGImage/compile_CGDataProviderDirectCallbacks_getBytePointer"
+    },
+    {
+      "name": "CGDataProviderDirectCallbacks.releaseBytePointer",
+      "kind": "property",
+      "declaration": "var releaseBytePointer: CGDataProviderReleaseBytePointerCallback?",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgdataproviderdirectcallbacks/releasebytepointer",
+      "area": "CoreGraphics/CGImage",
+      "compileProbe": "CoreGraphics/CGImage/compile_CGDataProviderDirectCallbacks_releaseBytePointer"
+    },
+    {
+      "name": "CGDataProviderDirectCallbacks.getBytesAtPosition",
+      "kind": "property",
+      "declaration": "var getBytesAtPosition: CGDataProviderGetBytesAtPositionCallback?",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgdataproviderdirectcallbacks/getbytesatposition",
+      "area": "CoreGraphics/CGImage",
+      "compileProbe": "CoreGraphics/CGImage/compile_CGDataProviderDirectCallbacks_getBytesAtPosition"
+    },
+    {
+      "name": "CGDataProviderDirectCallbacks.releaseInfo",
+      "kind": "property",
+      "declaration": "var releaseInfo: CGDataProviderReleaseInfoCallback?",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgdataproviderdirectcallbacks/releaseinfo",
+      "area": "CoreGraphics/CGImage",
+      "compileProbe": "CoreGraphics/CGImage/compile_CGDataProviderDirectCallbacks_releaseInfo"
+    },
+    {
+      "name": "CFData",
+      "kind": "class",
+      "declaration": "class CFData",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/corefoundation/cfdata",
+      "area": "CoreGraphics/CGImage",
+      "compileProbe": "CoreGraphics/CGImage/compile_type_CFData"
+    },
+    {
+      "name": "CFData:Equatable",
+      "kind": "conformance",
+      "declaration": "extension CFData : Equatable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/corefoundation/cfdata",
+      "area": "CoreGraphics/CGImage",
+      "compileProbe": "CoreGraphics/CGImage/compile_CFData_conforms_Equatable"
+    },
+    {
+      "name": "CFData:Hashable",
+      "kind": "conformance",
+      "declaration": "extension CFData : Hashable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/corefoundation/cfdata",
+      "area": "CoreGraphics/CGImage",
+      "compileProbe": "CoreGraphics/CGImage/compile_CFData_conforms_Hashable"
+    },
+    {
+      "name": "CFData.==(_:_:)",
+      "kind": "operator",
+      "declaration": "static func == (lhs: CFData, rhs: CFData) -> Bool",
+      "requirementOf": "Equatable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/equatable/==(_:_:)",
+      "area": "CoreGraphics/CGImage",
+      "compileProbe": "CoreGraphics/CGImage/compile_CFData_equal"
+    },
+    {
+      "name": "CFData.hash(into:)",
+      "kind": "method",
+      "declaration": "func hash(into hasher: inout Hasher)",
+      "requirementOf": "Hashable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/hashable/hash(into:)",
+      "area": "CoreGraphics/CGImage",
+      "compileProbe": "CoreGraphics/CGImage/compile_CFData_hash"
+    },
+    {
+      "name": "CFData.hashValue",
+      "kind": "property",
+      "declaration": "var hashValue: Int { get }",
+      "requirementOf": "Hashable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/hashable/hashvalue",
+      "area": "CoreGraphics/CGImage",
+      "compileProbe": "CoreGraphics/CGImage/compile_CFData_hashValue"
+    },
+    {
+      "name": "CFURL",
+      "kind": "class",
+      "declaration": "class CFURL",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/corefoundation/cfurl",
+      "area": "CoreGraphics/CGImage",
+      "compileProbe": "CoreGraphics/CGImage/compile_type_CFURL"
+    },
+    {
+      "name": "CFURL:Equatable",
+      "kind": "conformance",
+      "declaration": "extension CFURL : Equatable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/corefoundation/cfurl",
+      "area": "CoreGraphics/CGImage",
+      "compileProbe": "CoreGraphics/CGImage/compile_CFURL_conforms_Equatable"
+    },
+    {
+      "name": "CFURL:Hashable",
+      "kind": "conformance",
+      "declaration": "extension CFURL : Hashable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/corefoundation/cfurl",
+      "area": "CoreGraphics/CGImage",
+      "compileProbe": "CoreGraphics/CGImage/compile_CFURL_conforms_Hashable"
+    },
+    {
+      "name": "CFURL.==(_:_:)",
+      "kind": "operator",
+      "declaration": "static func == (lhs: CFURL, rhs: CFURL) -> Bool",
+      "requirementOf": "Equatable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/equatable/==(_:_:)",
+      "area": "CoreGraphics/CGImage",
+      "compileProbe": "CoreGraphics/CGImage/compile_CFURL_equal"
+    },
+    {
+      "name": "CFURL.hash(into:)",
+      "kind": "method",
+      "declaration": "func hash(into hasher: inout Hasher)",
+      "requirementOf": "Hashable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/hashable/hash(into:)",
+      "area": "CoreGraphics/CGImage",
+      "compileProbe": "CoreGraphics/CGImage/compile_CFURL_hash"
+    },
+    {
+      "name": "CFURL.hashValue",
+      "kind": "property",
+      "declaration": "var hashValue: Int { get }",
+      "requirementOf": "Hashable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/hashable/hashvalue",
+      "area": "CoreGraphics/CGImage",
+      "compileProbe": "CoreGraphics/CGImage/compile_CFURL_hashValue"
+    },
+    {
+      "name": "CGImageAlphaInfo.none",
+      "kind": "case",
+      "declaration": "case none",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgimagealphainfo/none",
+      "area": "CoreGraphics/CGImage",
+      "compileProbe": "CoreGraphics/CGImage/compile_CGImageAlphaInfo_none"
+    },
+    {
+      "name": "CGImageAlphaInfo.first",
+      "kind": "case",
+      "declaration": "case first",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgimagealphainfo/first",
+      "area": "CoreGraphics/CGImage",
+      "compileProbe": "CoreGraphics/CGImage/compile_CGImageAlphaInfo_first"
+    },
+    {
+      "name": "CGImageAlphaInfo.noneSkipFirst",
+      "kind": "case",
+      "declaration": "case noneSkipFirst",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgimagealphainfo/noneskipfirst",
+      "area": "CoreGraphics/CGImage",
+      "compileProbe": "CoreGraphics/CGImage/compile_CGImageAlphaInfo_noneSkipFirst"
+    },
+    {
+      "name": "CGImageAlphaInfo.alphaOnly",
+      "kind": "case",
+      "declaration": "case alphaOnly",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgimagealphainfo/alphaonly",
+      "area": "CoreGraphics/CGImage",
+      "compileProbe": "CoreGraphics/CGImage/compile_CGImageAlphaInfo_alphaOnly"
+    },
+    {
+      "name": "CGImageByteOrderInfo",
+      "kind": "enum",
+      "declaration": "enum CGImageByteOrderInfo",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgimagebyteorderinfo",
+      "area": "CoreGraphics/CGImage",
+      "compileProbe": "CoreGraphics/CGImage/compile_type_CGImageByteOrderInfo",
+      "membersTranscribed": false
+    },
+    {
+      "name": "CGImageByteOrderInfo:BitwiseCopyable",
+      "kind": "conformance",
+      "declaration": "extension CGImageByteOrderInfo : BitwiseCopyable",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgimagebyteorderinfo",
+      "area": "CoreGraphics/CGImage",
+      "compileProbe": "CoreGraphics/CGImage/compile_CGImageByteOrderInfo_conforms_BitwiseCopyable"
+    },
+    {
+      "name": "CGImageByteOrderInfo:CaseIterable",
+      "kind": "conformance",
+      "declaration": "extension CGImageByteOrderInfo : CaseIterable",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgimagebyteorderinfo",
+      "area": "CoreGraphics/CGImage",
+      "compileProbe": "CoreGraphics/CGImage/compile_CGImageByteOrderInfo_conforms_CaseIterable"
+    },
+    {
+      "name": "CGImageByteOrderInfo:CustomDebugStringConvertible",
+      "kind": "conformance",
+      "declaration": "extension CGImageByteOrderInfo : CustomDebugStringConvertible",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgimagebyteorderinfo",
+      "area": "CoreGraphics/CGImage",
+      "compileProbe": "CoreGraphics/CGImage/compile_CGImageByteOrderInfo_conforms_CustomDebugStringConvertible"
+    },
+    {
+      "name": "CGImageByteOrderInfo:Equatable",
+      "kind": "conformance",
+      "declaration": "extension CGImageByteOrderInfo : Equatable",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgimagebyteorderinfo",
+      "area": "CoreGraphics/CGImage",
+      "compileProbe": "CoreGraphics/CGImage/compile_CGImageByteOrderInfo_conforms_Equatable"
+    },
+    {
+      "name": "CGImageByteOrderInfo:Hashable",
+      "kind": "conformance",
+      "declaration": "extension CGImageByteOrderInfo : Hashable",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgimagebyteorderinfo",
+      "area": "CoreGraphics/CGImage",
+      "compileProbe": "CoreGraphics/CGImage/compile_CGImageByteOrderInfo_conforms_Hashable"
+    },
+    {
+      "name": "CGImageByteOrderInfo:RawRepresentable",
+      "kind": "conformance",
+      "declaration": "extension CGImageByteOrderInfo : RawRepresentable",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgimagebyteorderinfo",
+      "area": "CoreGraphics/CGImage",
+      "compileProbe": "CoreGraphics/CGImage/compile_CGImageByteOrderInfo_conforms_RawRepresentable"
+    },
+    {
+      "name": "CGImageByteOrderInfo:Sendable",
+      "kind": "conformance",
+      "declaration": "extension CGImageByteOrderInfo : Sendable",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgimagebyteorderinfo",
+      "area": "CoreGraphics/CGImage",
+      "compileProbe": "CoreGraphics/CGImage/compile_CGImageByteOrderInfo_conforms_Sendable"
+    },
+    {
+      "name": "CGImageByteOrderInfo.orderMask",
+      "kind": "case",
+      "declaration": "case orderMask",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": true,
+      "deprecatedAt": {
+        "iOS": "27.3",
+        "iPadOS": "27.3",
+        "macCatalyst": "27.3",
+        "macOS": "27.3",
+        "tvOS": "27.3",
+        "visionOS": "27.3",
+        "watchOS": "27.3"
+      },
+      "url": "https://developer.apple.com/documentation/coregraphics/cgimagebyteorderinfo/ordermask",
+      "area": "CoreGraphics/CGImage",
+      "compileProbe": "CoreGraphics/CGImage/compile_CGImageByteOrderInfo_orderMask"
+    },
+    {
+      "name": "CGImageByteOrderInfo.orderDefault",
+      "kind": "case",
+      "declaration": "case orderDefault",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgimagebyteorderinfo/orderdefault",
+      "area": "CoreGraphics/CGImage",
+      "compileProbe": "CoreGraphics/CGImage/compile_CGImageByteOrderInfo_orderDefault"
+    },
+    {
+      "name": "CGImageByteOrderInfo.order16Little",
+      "kind": "case",
+      "declaration": "case order16Little",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgimagebyteorderinfo/order16little",
+      "area": "CoreGraphics/CGImage",
+      "compileProbe": "CoreGraphics/CGImage/compile_CGImageByteOrderInfo_order16Little"
+    },
+    {
+      "name": "CGImageByteOrderInfo.order32Little",
+      "kind": "case",
+      "declaration": "case order32Little",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgimagebyteorderinfo/order32little",
+      "area": "CoreGraphics/CGImage",
+      "compileProbe": "CoreGraphics/CGImage/compile_CGImageByteOrderInfo_order32Little"
+    },
+    {
+      "name": "CGImageByteOrderInfo.order16Big",
+      "kind": "case",
+      "declaration": "case order16Big",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgimagebyteorderinfo/order16big",
+      "area": "CoreGraphics/CGImage",
+      "compileProbe": "CoreGraphics/CGImage/compile_CGImageByteOrderInfo_order16Big"
+    },
+    {
+      "name": "CGImageByteOrderInfo.order32Big",
+      "kind": "case",
+      "declaration": "case order32Big",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgimagebyteorderinfo/order32big",
+      "area": "CoreGraphics/CGImage",
+      "compileProbe": "CoreGraphics/CGImage/compile_CGImageByteOrderInfo_order32Big"
+    },
+    {
+      "name": "CGImageByteOrderInfo.init(rawValue:)",
+      "kind": "init",
+      "declaration": "init?(rawValue: UInt32)",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgimagebyteorderinfo/init(rawvalue:)",
+      "area": "CoreGraphics/CGImage",
+      "compileProbe": "CoreGraphics/CGImage/compile_CGImageByteOrderInfo_init_rawValue"
+    },
+    {
+      "name": "CGImageByteOrderInfo.rawValue",
+      "kind": "property",
+      "declaration": "var rawValue: UInt32 { get }",
+      "requirementOf": "RawRepresentable",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/rawrepresentable/rawvalue-swift.property",
+      "area": "CoreGraphics/CGImage",
+      "compileProbe": "CoreGraphics/CGImage/compile_CGImageByteOrderInfo_rawValue"
+    },
+    {
+      "name": "CGImagePixelFormatInfo",
+      "kind": "enum",
+      "declaration": "enum CGImagePixelFormatInfo",
+      "availability": {
+        "iOS": "12.0",
+        "iPadOS": "12.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.14",
+        "tvOS": "12.0",
+        "visionOS": "1.0",
+        "watchOS": "5.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgimagepixelformatinfo",
+      "area": "CoreGraphics/CGImage",
+      "compileProbe": "CoreGraphics/CGImage/compile_type_CGImagePixelFormatInfo"
+    },
+    {
+      "name": "CGImagePixelFormatInfo:BitwiseCopyable",
+      "kind": "conformance",
+      "declaration": "extension CGImagePixelFormatInfo : BitwiseCopyable",
+      "availability": {
+        "iOS": "12.0",
+        "iPadOS": "12.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.14",
+        "tvOS": "12.0",
+        "visionOS": "1.0",
+        "watchOS": "5.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgimagepixelformatinfo",
+      "area": "CoreGraphics/CGImage",
+      "compileProbe": "CoreGraphics/CGImage/compile_CGImagePixelFormatInfo_conforms_BitwiseCopyable"
+    },
+    {
+      "name": "CGImagePixelFormatInfo:CaseIterable",
+      "kind": "conformance",
+      "declaration": "extension CGImagePixelFormatInfo : CaseIterable",
+      "availability": {
+        "iOS": "12.0",
+        "iPadOS": "12.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.14",
+        "tvOS": "12.0",
+        "visionOS": "1.0",
+        "watchOS": "5.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgimagepixelformatinfo",
+      "area": "CoreGraphics/CGImage",
+      "compileProbe": "CoreGraphics/CGImage/compile_CGImagePixelFormatInfo_conforms_CaseIterable"
+    },
+    {
+      "name": "CGImagePixelFormatInfo:CustomDebugStringConvertible",
+      "kind": "conformance",
+      "declaration": "extension CGImagePixelFormatInfo : CustomDebugStringConvertible",
+      "availability": {
+        "iOS": "12.0",
+        "iPadOS": "12.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.14",
+        "tvOS": "12.0",
+        "visionOS": "1.0",
+        "watchOS": "5.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgimagepixelformatinfo",
+      "area": "CoreGraphics/CGImage",
+      "compileProbe": "CoreGraphics/CGImage/compile_CGImagePixelFormatInfo_conforms_CustomDebugStringConvertible"
+    },
+    {
+      "name": "CGImagePixelFormatInfo:Equatable",
+      "kind": "conformance",
+      "declaration": "extension CGImagePixelFormatInfo : Equatable",
+      "availability": {
+        "iOS": "12.0",
+        "iPadOS": "12.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.14",
+        "tvOS": "12.0",
+        "visionOS": "1.0",
+        "watchOS": "5.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgimagepixelformatinfo",
+      "area": "CoreGraphics/CGImage",
+      "compileProbe": "CoreGraphics/CGImage/compile_CGImagePixelFormatInfo_conforms_Equatable"
+    },
+    {
+      "name": "CGImagePixelFormatInfo:Hashable",
+      "kind": "conformance",
+      "declaration": "extension CGImagePixelFormatInfo : Hashable",
+      "availability": {
+        "iOS": "12.0",
+        "iPadOS": "12.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.14",
+        "tvOS": "12.0",
+        "visionOS": "1.0",
+        "watchOS": "5.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgimagepixelformatinfo",
+      "area": "CoreGraphics/CGImage",
+      "compileProbe": "CoreGraphics/CGImage/compile_CGImagePixelFormatInfo_conforms_Hashable"
+    },
+    {
+      "name": "CGImagePixelFormatInfo:RawRepresentable",
+      "kind": "conformance",
+      "declaration": "extension CGImagePixelFormatInfo : RawRepresentable",
+      "availability": {
+        "iOS": "12.0",
+        "iPadOS": "12.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.14",
+        "tvOS": "12.0",
+        "visionOS": "1.0",
+        "watchOS": "5.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgimagepixelformatinfo",
+      "area": "CoreGraphics/CGImage",
+      "compileProbe": "CoreGraphics/CGImage/compile_CGImagePixelFormatInfo_conforms_RawRepresentable"
+    },
+    {
+      "name": "CGImagePixelFormatInfo:Sendable",
+      "kind": "conformance",
+      "declaration": "extension CGImagePixelFormatInfo : Sendable",
+      "availability": {
+        "iOS": "12.0",
+        "iPadOS": "12.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.14",
+        "tvOS": "12.0",
+        "visionOS": "1.0",
+        "watchOS": "5.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgimagepixelformatinfo",
+      "area": "CoreGraphics/CGImage",
+      "compileProbe": "CoreGraphics/CGImage/compile_CGImagePixelFormatInfo_conforms_Sendable"
+    },
+    {
+      "name": "CGImagePixelFormatInfo.mask",
+      "kind": "case",
+      "declaration": "case mask",
+      "availability": {
+        "iOS": "12.0",
+        "iPadOS": "12.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.14",
+        "tvOS": "12.0",
+        "visionOS": "1.0",
+        "watchOS": "5.0"
+      },
+      "deprecated": true,
+      "deprecatedAt": {
+        "iOS": "27.3",
+        "iPadOS": "27.3",
+        "macCatalyst": "27.3",
+        "macOS": "27.3",
+        "tvOS": "27.3",
+        "visionOS": "27.3",
+        "watchOS": "27.3"
+      },
+      "url": "https://developer.apple.com/documentation/coregraphics/cgimagepixelformatinfo/mask",
+      "area": "CoreGraphics/CGImage",
+      "compileProbe": "CoreGraphics/CGImage/compile_CGImagePixelFormatInfo_mask"
+    },
+    {
+      "name": "CGImagePixelFormatInfo.packed",
+      "kind": "case",
+      "declaration": "case packed",
+      "availability": {
+        "iOS": "12.0",
+        "iPadOS": "12.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.14",
+        "tvOS": "12.0",
+        "visionOS": "1.0",
+        "watchOS": "5.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgimagepixelformatinfo/packed",
+      "area": "CoreGraphics/CGImage",
+      "compileProbe": "CoreGraphics/CGImage/compile_CGImagePixelFormatInfo_packed"
+    },
+    {
+      "name": "CGImagePixelFormatInfo.RGB555",
+      "kind": "case",
+      "declaration": "case RGB555",
+      "availability": {
+        "iOS": "12.0",
+        "iPadOS": "12.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.14",
+        "tvOS": "12.0",
+        "visionOS": "1.0",
+        "watchOS": "5.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgimagepixelformatinfo/rgb555",
+      "area": "CoreGraphics/CGImage",
+      "compileProbe": "CoreGraphics/CGImage/compile_CGImagePixelFormatInfo_RGB555"
+    },
+    {
+      "name": "CGImagePixelFormatInfo.RGB565",
+      "kind": "case",
+      "declaration": "case RGB565",
+      "availability": {
+        "iOS": "12.0",
+        "iPadOS": "12.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.14",
+        "tvOS": "12.0",
+        "visionOS": "1.0",
+        "watchOS": "5.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgimagepixelformatinfo/rgb565",
+      "area": "CoreGraphics/CGImage",
+      "compileProbe": "CoreGraphics/CGImage/compile_CGImagePixelFormatInfo_RGB565"
+    },
+    {
+      "name": "CGImagePixelFormatInfo.RGB101010",
+      "kind": "case",
+      "declaration": "case RGB101010",
+      "availability": {
+        "iOS": "12.0",
+        "iPadOS": "12.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.14",
+        "tvOS": "12.0",
+        "visionOS": "1.0",
+        "watchOS": "5.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgimagepixelformatinfo/rgb101010",
+      "area": "CoreGraphics/CGImage",
+      "compileProbe": "CoreGraphics/CGImage/compile_CGImagePixelFormatInfo_RGB101010"
+    },
+    {
+      "name": "CGImagePixelFormatInfo.RGBCIF10",
+      "kind": "case",
+      "declaration": "case RGBCIF10",
+      "availability": {
+        "iOS": "12.0",
+        "iPadOS": "12.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.14",
+        "tvOS": "12.0",
+        "visionOS": "1.0",
+        "watchOS": "5.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgimagepixelformatinfo/rgbcif10",
+      "area": "CoreGraphics/CGImage",
+      "compileProbe": "CoreGraphics/CGImage/compile_CGImagePixelFormatInfo_RGBCIF10"
+    },
+    {
+      "name": "CGImagePixelFormatInfo.init(rawValue:)",
+      "kind": "init",
+      "declaration": "init?(rawValue: UInt32)",
+      "availability": {
+        "iOS": "12.0",
+        "iPadOS": "12.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.14",
+        "tvOS": "12.0",
+        "visionOS": "1.0",
+        "watchOS": "5.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coregraphics/cgimagepixelformatinfo/init(rawvalue:)",
+      "area": "CoreGraphics/CGImage",
+      "compileProbe": "CoreGraphics/CGImage/compile_CGImagePixelFormatInfo_init_rawValue"
+    },
+    {
+      "name": "CGImagePixelFormatInfo.rawValue",
+      "kind": "property",
+      "declaration": "var rawValue: UInt32 { get }",
+      "requirementOf": "RawRepresentable",
+      "availability": {
+        "iOS": "12.0",
+        "iPadOS": "12.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.14",
+        "tvOS": "12.0",
+        "visionOS": "1.0",
+        "watchOS": "5.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/rawrepresentable/rawvalue-swift.property",
+      "area": "CoreGraphics/CGImage",
+      "compileProbe": "CoreGraphics/CGImage/compile_CGImagePixelFormatInfo_rawValue"
+    },
+    {
+      "name": "CGBitmapInfo.alphaInfoMask",
+      "kind": "property",
+      "declaration": "static var alphaInfoMask: CGBitmapInfo { get }",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "7.0",
+        "macOS": "10.9",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": true,
+      "deprecatedAt": {
+        "iOS": "27.3",
+        "iPadOS": "27.3",
+        "macCatalyst": "27.3",
+        "macOS": "27.3",
+        "tvOS": "27.3",
+        "visionOS": "27.3",
+        "watchOS": "27.3"
+      },
+      "url": "https://developer.apple.com/documentation/coregraphics/cgbitmapinfo/alphainfomask",
+      "area": "CoreGraphics/CGImage",
+      "compileProbe": "CoreGraphics/CGImage/compile_CGBitmapInfo_alphaInfoMask"
+    },
+    {
+      "name": "CGBitmapInfo.floatInfoMask",
+      "kind": "property",
+      "declaration": "static var floatInfoMask: CGBitmapInfo { get }",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "7.0",
+        "macOS": "10.9",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": true,
+      "deprecatedAt": {
+        "iOS": "27.3",
+        "iPadOS": "27.3",
+        "macCatalyst": "27.3",
+        "macOS": "27.3",
+        "tvOS": "27.3",
+        "visionOS": "27.3",
+        "watchOS": "27.3"
+      },
+      "url": "https://developer.apple.com/documentation/coregraphics/cgbitmapinfo/floatinfomask",
+      "area": "CoreGraphics/CGImage",
+      "compileProbe": "CoreGraphics/CGImage/compile_CGBitmapInfo_floatInfoMask"
+    },
+    {
+      "name": "CGBitmapInfo.byteOrderMask",
+      "kind": "property",
+      "declaration": "static var byteOrderMask: CGBitmapInfo { get }",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "7.0",
+        "macOS": "10.9",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": true,
+      "deprecatedAt": {
+        "iOS": "27.3",
+        "iPadOS": "27.3",
+        "macCatalyst": "27.3",
+        "macOS": "27.3",
+        "tvOS": "27.3",
+        "visionOS": "27.3",
+        "watchOS": "27.3"
+      },
+      "url": "https://developer.apple.com/documentation/coregraphics/cgbitmapinfo/byteordermask",
+      "area": "CoreGraphics/CGImage",
+      "compileProbe": "CoreGraphics/CGImage/compile_CGBitmapInfo_byteOrderMask"
+    },
+    {
+      "name": "CGBitmapInfo.floatComponents",
+      "kind": "property",
+      "declaration": "static var floatComponents: CGBitmapInfo { get }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": true,
+      "deprecatedAt": {
+        "iOS": "27.3",
+        "iPadOS": "27.3",
+        "macCatalyst": "27.3",
+        "macOS": "27.3",
+        "tvOS": "27.3",
+        "visionOS": "27.3",
+        "watchOS": "27.3"
+      },
+      "url": "https://developer.apple.com/documentation/coregraphics/cgbitmapinfo/floatcomponents",
+      "area": "CoreGraphics/CGImage",
+      "compileProbe": "CoreGraphics/CGImage/compile_CGBitmapInfo_floatComponents"
+    },
+    {
+      "name": "CGBitmapInfo.byteOrderDefault",
+      "kind": "property",
+      "declaration": "static var byteOrderDefault: CGBitmapInfo { get }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": true,
+      "deprecatedAt": {
+        "iOS": "27.3",
+        "iPadOS": "27.3",
+        "macCatalyst": "27.3",
+        "macOS": "27.3",
+        "tvOS": "27.3",
+        "visionOS": "27.3",
+        "watchOS": "27.3"
+      },
+      "url": "https://developer.apple.com/documentation/coregraphics/cgbitmapinfo/byteorderdefault",
+      "area": "CoreGraphics/CGImage",
+      "compileProbe": "CoreGraphics/CGImage/compile_CGBitmapInfo_byteOrderDefault"
+    },
+    {
+      "name": "CGBitmapInfo.byteOrder16Little",
+      "kind": "property",
+      "declaration": "static var byteOrder16Little: CGBitmapInfo { get }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": true,
+      "deprecatedAt": {
+        "iOS": "27.3",
+        "iPadOS": "27.3",
+        "macCatalyst": "27.3",
+        "macOS": "27.3",
+        "tvOS": "27.3",
+        "visionOS": "27.3",
+        "watchOS": "27.3"
+      },
+      "url": "https://developer.apple.com/documentation/coregraphics/cgbitmapinfo/byteorder16little",
+      "area": "CoreGraphics/CGImage",
+      "compileProbe": "CoreGraphics/CGImage/compile_CGBitmapInfo_byteOrder16Little"
+    },
+    {
+      "name": "CGBitmapInfo.byteOrder32Little",
+      "kind": "property",
+      "declaration": "static var byteOrder32Little: CGBitmapInfo { get }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": true,
+      "deprecatedAt": {
+        "iOS": "27.3",
+        "iPadOS": "27.3",
+        "macCatalyst": "27.3",
+        "macOS": "27.3",
+        "tvOS": "27.3",
+        "visionOS": "27.3",
+        "watchOS": "27.3"
+      },
+      "url": "https://developer.apple.com/documentation/coregraphics/cgbitmapinfo/byteorder32little",
+      "area": "CoreGraphics/CGImage",
+      "compileProbe": "CoreGraphics/CGImage/compile_CGBitmapInfo_byteOrder32Little"
+    },
+    {
+      "name": "CGBitmapInfo.byteOrder16Big",
+      "kind": "property",
+      "declaration": "static var byteOrder16Big: CGBitmapInfo { get }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": true,
+      "deprecatedAt": {
+        "iOS": "27.3",
+        "iPadOS": "27.3",
+        "macCatalyst": "27.3",
+        "macOS": "27.3",
+        "tvOS": "27.3",
+        "visionOS": "27.3",
+        "watchOS": "27.3"
+      },
+      "url": "https://developer.apple.com/documentation/coregraphics/cgbitmapinfo/byteorder16big",
+      "area": "CoreGraphics/CGImage",
+      "compileProbe": "CoreGraphics/CGImage/compile_CGBitmapInfo_byteOrder16Big"
+    },
+    {
+      "name": "kCGBitmapByteOrder16Host",
+      "kind": "property",
+      "declaration": "var kCGBitmapByteOrder16Host: CGBitmapInfo { get }",
+      "availability": {},
+      "deprecated": true,
+      "deprecatedAt": {
+        "iOS": "27.3",
+        "iPadOS": "27.3",
+        "macCatalyst": "27.3",
+        "macOS": "27.3",
+        "tvOS": "27.3",
+        "visionOS": "27.3",
+        "watchOS": "27.3"
+      },
+      "url": "https://developer.apple.com/documentation/coregraphics/kcgbitmapbyteorder16host",
+      "area": "CoreGraphics/CGImage",
+      "compileProbe": "CoreGraphics/CGImage/compile_kCGBitmapByteOrder16Host"
+    },
+    {
+      "name": "kCGBitmapByteOrder32Host",
+      "kind": "property",
+      "declaration": "var kCGBitmapByteOrder32Host: CGBitmapInfo { get }",
+      "availability": {},
+      "deprecated": true,
+      "deprecatedAt": {
+        "iOS": "27.3",
+        "iPadOS": "27.3",
+        "macCatalyst": "27.3",
+        "macOS": "27.3",
+        "tvOS": "27.3",
+        "visionOS": "27.3",
+        "watchOS": "27.3"
+      },
+      "url": "https://developer.apple.com/documentation/coregraphics/kcgbitmapbyteorder32host",
+      "area": "CoreGraphics/CGImage",
+      "compileProbe": "CoreGraphics/CGImage/compile_kCGBitmapByteOrder32Host"
     }
   ]
 }

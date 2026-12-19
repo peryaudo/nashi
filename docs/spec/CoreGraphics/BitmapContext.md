@@ -54,7 +54,8 @@ in `api-docs/CoreGraphics.json` only those of `CGPathFillRule` have this area.
 - The entries of `CGContext` and its members are in `CoreGraphics/CGContext`
   ([CGContext.md](CGContext.md)), those of the two path types in `CoreGraphics/CGPath`, those of
   `CGBlendMode` in `CoreGraphics/BlendModes`, and those of `CGImageAlphaInfo` and `CGBitmapInfo` in
-  `CoreGraphics/CGImage`. Their compile probes written here stay here, and the entries name them.
+  `CoreGraphics/CGImage`, which also lists the remaining cases of `CGImageAlphaInfo`. Their compile
+  probes written here stay here, and the entries name them.
 - The other blend modes and transparency layers are specified in `CoreGraphics/BlendModes`.
   Stroking, curves and arcs, gradients, shadows, images, text, PDF, masks and the path queries
   belong to other areas.
