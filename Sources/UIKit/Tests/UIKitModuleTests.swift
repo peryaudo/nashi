@@ -670,8 +670,8 @@ final class UIKitBuildToolTests: XCTestCase {
 }
 
 final class UIKitAppLaunchTests: XCTestCase {
-    // Check the documented launch sequence (AppLaunch D6–D9, D28) and the resulting root hierarchy.
-    // The relative order of activation and appearance awaits the standalone oracle experiment.
+    // Check the documented launch sequence (AppLaunch D6–D12, D28) and the resulting root hierarchy.
+    // The relative order of activation and appearance is unspecified in the documentation.
     func testBothApplicationEntryPoints() throws {
         let build = try ModuleBuild.made()
         let trace = """
@@ -726,11 +726,14 @@ final class UIKitAppLaunchTests: XCTestCase {
                 func application(_ app: UIApplication, willFinishLaunchingWithOptions options: [UIApplication.LaunchOptionsKey: Any]?) -> Bool {
                     precondition(app === UIApplication.shared && app.delegate === self)
                     precondition(app.applicationState == .inactive)
+                    precondition(options?.isEmpty == true)
                     Trace.shared.launch.append("will")
                     return true
                 }
 
                 func application(_ app: UIApplication, didFinishLaunchingWithOptions options: [UIApplication.LaunchOptionsKey: Any]?) -> Bool {
+                    precondition(app === UIApplication.shared && app.delegate === self)
+                    precondition(options?.isEmpty == true)
                     Trace.shared.launch.append("did")
                     let window = UIWindow(frame: UIScreen.main.bounds)
                     let controller = Controller()

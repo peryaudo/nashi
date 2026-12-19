@@ -70,8 +70,8 @@ open class UIApplication: UIResponder {
     fileprivate func launch(_ delegate: any UIApplicationDelegate) -> Never {
         retainedDelegate = delegate
         self.delegate = delegate
-        _ = delegate.application?(self, willFinishLaunchingWithOptions: nil)
-        _ = delegate.application?(self, didFinishLaunchingWithOptions: nil)
+        _ = delegate.application?(self, willFinishLaunchingWithOptions: [:])
+        _ = delegate.application?(self, didFinishLaunchingWithOptions: [:])
         NotificationCenter.default.post(name: Self.didFinishLaunchingNotification, object: self)
         RunLoop.main.perform { [self] in
             MainActor.assumeIsolated {

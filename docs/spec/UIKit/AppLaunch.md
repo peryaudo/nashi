@@ -239,6 +239,9 @@ The following answers are from the public goldens in `conformance/goldens/UIKit/
 - Q10–Q11: `window_default`, `window_full_screen`, `window_offset_frame` show the default frame is the
   screen, explicit frames are retained, windows begin hidden, non-key, eligible and rootless.
   `root_assignment_hidden` shows hidden assignment neither loads nor attaches the root.
+  `root_assignment_preloaded` shows an already loaded view stays loaded and retains its identity and frame,
+  with no superview or window and no window subviews. `root_replacement_hidden` shows that replacing an
+  unloaded root while hidden leaves both controllers unloaded, with the new root selected and no window subviews.
 - Q12: `root_key_hierarchy` and `root_visible_hierarchy` show one window child, then another intermediate
   view, then the root view, attached in both cases. Only the first window is key.
 - Q13–Q14: `root_default_frame`, `root_custom_frame`, `root_zero_frame` show the root's initial frame
