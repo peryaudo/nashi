@@ -2,7 +2,7 @@
 # CoreGraphics/ColorSpaces gaps
 
 - 2026-12-19 (baseline): `make conform FILTER=CoreGraphics/ColorSpaces` reported
-  `public 0/309 PASS (309 FAIL)`. All 309 public probes await CoreGraphics on
+  `public 0/329 PASS (329 FAIL)`. All 329 public probes await CoreGraphics on
   Linux (`build_error`, `no such module 'CoreGraphics'`). The affected probes are:
 
   `base_copy_variant_1`, `base_copy_variant_2`, `base_copy_variant_3`,
@@ -44,7 +44,8 @@
   `hlg_test_3`, `hlg_test_4`, `hlg_test_5`,
   `hlg_test_6`, `icc_color_roundtrip_1`, `icc_color_roundtrip_2`,
   `icc_color_roundtrip_3`, `icc_color_roundtrip_4`, `icc_color_roundtrip_5`,
-  `icc_color_roundtrip_6`, `icc_equality`, `icc_equality_gray`,
+  `icc_color_roundtrip_6`, `icc_color_roundtrip_cmyk`, `icc_color_roundtrip_gray`,
+  `icc_color_roundtrip_lab`, `icc_color_roundtrip_xyz`, `icc_equality`, `icc_equality_gray`,
   `icc_header_1`, `icc_header_2`, `icc_header_3`,
   `icc_header_4`, `icc_header_5`, `icc_header_6`,
   `icc_input_cfdata`, `icc_input_empty`, `icc_input_missing_last`,
@@ -66,7 +67,12 @@
   `indexed_base_itur_2100_PQ`, `indexed_base_sRGB`, `indexed_color_0`,
   `indexed_color_1`, `indexed_color_2`, `indexed_color_3`,
   `indexed_color_4`, `indexed_color_5`, `indexed_color_6`,
-  `indexed_color_7`, `indexed_equality`, `indexed_lab_color`,
+  `indexed_color_7`, `indexed_conversion_lab_above_range`, `indexed_conversion_lab_below_range`,
+  `indexed_conversion_lab_nan`, `indexed_conversion_lab_negative_infinity`, `indexed_conversion_lab_positive_infinity`,
+  `indexed_conversion_lab_table_1`, `indexed_conversion_lab_table_2`, `indexed_conversion_srgb_above_range`,
+  `indexed_conversion_srgb_below_range`, `indexed_conversion_srgb_nan`, `indexed_conversion_srgb_negative_infinity`,
+  `indexed_conversion_srgb_positive_infinity`, `indexed_conversion_srgb_table_1`, `indexed_conversion_srgb_table_2`,
+  `indexed_copy_base_lab`, `indexed_copy_base_srgb`, `indexed_equality`, `indexed_lab_color`,
   `indexed_last_0`, `indexed_last_1`, `indexed_last_254`,
   `indexed_last_255`, `indexed_last_256`, `indexed_last_negative_1`,
   `indexed_mutation`, `indexed_traits_displayP3`, `indexed_traits_sRGB`,

@@ -319,8 +319,9 @@ prefix, `nil` means absent, and `unnamed` means a present space with a nil name.
   its standard-range copy is identical to itself, and base-copy names sRGB
   (`variant_recreated_sRGB_0`–`4`, `variant_recreated_displayP3_0`–`4`,
   `variant_recreated_indexed_0`–`4`).
-  The indexed base-copy probe compares identity and equality with the indexed input,
-  so it leaves identity with the original base unrecorded.
+  For indexed spaces over sRGB and Lab, both the base-copy result and `baseColorSpace`
+  are present, equal and identical to the supplied base and to each other
+  (`indexed_copy_base_srgb`, `indexed_copy_base_lab`).
 
 ICC data
 - I1. Profiles are present for all 39 named inputs and absent for the three device spaces
@@ -342,7 +343,16 @@ ICC data
   Extended range is lost for extended RGB/gray, retained for XYZ, and HDR tests retain
   their original results (`icc_roundtrip_1`–`6`).
   The recorded RGB representative conversions agree component by component
-  (`icc_color_roundtrip_1`–`6`); non-RGB inputs record unavailable.
+  (`icc_color_roundtrip_1`–`6`). The follow-up non-RGB roundtrip probes preserve
+  the raw model and component count in every case. At gray level 0.4, gamma 2.2
+  and extended gray both convert to [0.4, 0.4, 0.4, 1], and linear and extended
+  linear gray to [0.665185, 0.665185, 0.665185, 1], with matching restored colors
+  (`icc_color_roundtrip_gray`). Generic CMYK (0.2, 0.4, 0.6, 0.1) converts to
+  [0.692492, 0.537545, 0.390251, 1] and generic XYZ (0.2, 0.4, 0.6) to
+  [0, 0.792261, 0.88921, 1], both unchanged after recreation
+  (`icc_color_roundtrip_cmyk`, `icc_color_roundtrip_xyz`). Generic Lab (50, 16, -16)
+  converts to [0.534285, 0.431145, 0.574284, 1] originally and
+  [0.539030, 0.429544, 0.571460, 1] after recreation (`icc_color_roundtrip_lab`).
 - I5. CFData, NSData, NSMutableData and the good sRGB profile with trailing bytes
   all recreate sRGB. Empty data, prefixes of 64 and 128 bytes, missing last byte,
   zero data, NSString and NSNumber return nil (`icc_input_*`, one per input).
@@ -378,12 +388,29 @@ Indexed spaces
   with rounding half up and clamping. Conversion of the recorded index 0 gives
   [0.066667, 0.211765, 0.356863, 1], and indices 1 and 2 both give
   [0.937255, 0.078431, 0.223529, 1] (`indexed_color_0`–`7`).
-  Thus the conversion does not simply return the byte-scaled table entry for every index.
+  With two different five-entry tables over each of sRGB and Lab, index 0 converts
+  to the first table entry and every stored index from 1 through 4 converts to the
+  last table entry (`indexed_conversion_srgb_table_1`, `indexed_conversion_srgb_table_2`,
+  `indexed_conversion_lab_table_1`, `indexed_conversion_lab_table_2`). This first-or-last
+  selection also explains the earlier three-entry conversions. For both five-entry
+  bases, NaN, negative infinity and -1 are accepted with stored index 0, while
+  positive infinity and 5 are accepted with stored index 4. Their converted colors
+  match the respective endpoint conversions (`indexed_conversion_srgb_nan`,
+  `indexed_conversion_srgb_negative_infinity`, `indexed_conversion_srgb_below_range`,
+  `indexed_conversion_srgb_positive_infinity`, `indexed_conversion_srgb_above_range`,
+  `indexed_conversion_lab_nan`, `indexed_conversion_lab_negative_infinity`,
+  `indexed_conversion_lab_below_range`, `indexed_conversion_lab_positive_infinity`,
+  `indexed_conversion_lab_above_range`). Alpha is 1 throughout these probes.
   The Lab comparison (`indexed_lab_color`) records distinct direct Lab conversions for
   the five entries but only two indexed conversion values, identical in sRGB and extended
   sRGB. Index 0 gives [0.239216, 0.231373, 0.231373, 1], indices 1–4 give
-  [0.501961, 0.466667, 0.356863, 1]. This does not establish a general scaling rule
-  for Lab table bytes.
+  [0.501961, 0.466667, 0.356863, 1]. Direct conversion using L = byte * 100 / 255,
+  a and b = byte - 128 gives [0.233374, 0.233374, 0.233374, 1] for the first
+  entry and [0.499038, 0.466071, 0.361684, 1] for the last entry. The indexed
+  colors are close to those direct conversions, differing by up to 0.005842 and
+  0.004821 respectively in an RGB component. The same differences occur in both
+  sRGB and extended sRGB. These observations do not establish an exact general
+  scaling rule for Lab table bytes.
 
 Equality
 - E1. There are 38 distinct spaces among the 42 keys. The only equal pairs with different
@@ -398,7 +425,8 @@ Equality
 - Conversion and drawing in the new spaces: their matrices, transfer functions and white points. The inputs
   that would settle them are ramps and primaries of each space converted to `extendedLinearSRGB`. The
   open `Float` arithmetic of CGColor.md, "Not probed", is not taken up here.
-- Whether the profile of a space describes the same colors as the space, beyond the one color of I4.
+- Whether the profile of a space describes the same colors as the space throughout its
+  component domain, beyond the representative RGB, gray, CMYK, Lab and XYZ colors of I4.
 - A table shorter than m * (last + 1) bytes: creation would read past the caller's memory [idx], so a
   result means nothing.
 - Pattern spaces as an input of the members of this area: they need the pattern initializer, which is
@@ -436,17 +464,3 @@ causes termination. The recreated sRGB and Display P3 probes
 and guard its presence before reading properties. The recreated indexed probe (`variant_recreated_indexed_4`)
 records a present sRGB base. Pattern spaces and other ICC-created non-indexed
 spaces remain untested.
-
-## Follow-up probes awaiting oracle observations
-
-- X8. Two distinct five-entry tables for each of sRGB and Lab record the input
-  and returned tables, indexed components, and converted components at indices
-  0 through 4. Separate probes for each base and each of NaN, positive infinity,
-  negative infinity, -1 and 5 record creation and conversion at the boundaries.
-- V4. Indexed base copies for sRGB and Lab compare equality and identity with
-  both the supplied base and the indexed space's base property, after checking
-  the result's presence.
-- I4. Representative non-RGB colors use gray level 0.4, CMYK
-  (0.2, 0.4, 0.6, 0.1), Lab (50, 16, -16), and XYZ (0.2, 0.4, 0.6), all
-  with alpha 1. Record the original and ICC-restored conversions to sRGB
-  and the models and component counts of their spaces.
