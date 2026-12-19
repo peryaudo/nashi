@@ -1,0 +1,28 @@
+{
+  "probe": "UIKit/UIView/SystemAnimation_raw_values",
+  "records": [
+    {
+      "key": "delete",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "inputs",
+      "kind": "value",
+      "value": [0, 1]
+    },
+    {
+      "key": "valid",
+      "kind": "value",
+      "value": [true, true]
+    },
+    {
+      "key": "returnedRawValues",
+      "kind": "value",
+      "value": [0, 1]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2258475b107d474583d3bb3a178aaaf3166f53776dba72956c8f76542f570f34"
+}

@@ -1,0 +1,48 @@
+{
+  "probe": "UIKit/UIView/AutoresizingMask_raw_values",
+  "records": [
+    {
+      "key": "flexibleLeftMargin",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "flexibleWidth",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "flexibleRightMargin",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "flexibleTopMargin",
+      "kind": "value",
+      "value": 8
+    },
+    {
+      "key": "flexibleHeight",
+      "kind": "value",
+      "value": 16
+    },
+    {
+      "key": "flexibleBottomMargin",
+      "kind": "value",
+      "value": 32
+    },
+    {
+      "key": "empty",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "combined",
+      "kind": "value",
+      "value": 63
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ded8257c4d185ee8d9676950ec840a2de1132a9dae1d0e5482a73ce8535a8d9a"
+}

@@ -1,0 +1,43 @@
+{
+  "probe": "UIKit/UIView/AnimationCurve_raw_values",
+  "records": [
+    {
+      "key": "easeInOut",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "easeIn",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "easeOut",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "linear",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "inputs",
+      "kind": "value",
+      "value": [-1, 0, 1, 2, 3, 4]
+    },
+    {
+      "key": "valid",
+      "kind": "value",
+      "value": [true, true, true, true, true, true]
+    },
+    {
+      "key": "returnedRawValues",
+      "kind": "value",
+      "value": [-1, 0, 1, 2, 3, 4]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ec59d924359524732246171d8dacb6f9b43e294448e2102c416f9770f8825743"
+}

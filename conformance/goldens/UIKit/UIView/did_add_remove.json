@@ -1,0 +1,54 @@
+{
+  "probe": "UIKit/UIView/did_add_remove",
+  "records": [
+    {
+      "key": "events",
+      "kind": "value",
+      "value": [
+        [1, 3, 4, -1, 4],
+        [4, 1, 2, 1],
+        [4, 2, -1, 2],
+        [2, 4, 4, -1, 5, 4],
+        [2, 3, 4, -1, 5, 4],
+        [4, 1, -1, 2],
+        [4, 2, -1, -1],
+        [2, 5, 4, -1, 5]
+      ]
+    },
+    {
+      "key": "viewParents",
+      "kind": "value",
+      "value": [-1, -1, -1, -1, 2]
+    },
+    {
+      "key": "viewChildren",
+      "kind": "value",
+      "value": [
+        [],
+        [5],
+        [],
+        [],
+        []
+      ]
+    },
+    {
+      "key": "layerChildren",
+      "kind": "value",
+      "value": [
+        [],
+        [5],
+        [],
+        [],
+        []
+      ]
+    },
+    {
+      "key": "layerParents",
+      "kind": "value",
+      "value": [-1, -1, -1, -1, 2]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4d1644ba798070c73766cf88cb2b6ff1c413951a125eb60c433d052175247eda"
+}

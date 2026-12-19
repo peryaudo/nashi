@@ -1,0 +1,38 @@
+{
+  "probe": "UIKit/UIView/layer_reparent_lifetime",
+  "records": [
+    {
+      "key": "directalive",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "directoldParent",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "directnewParent",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "barealive",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "bareoldParent",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "barenewParent",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "de02bcf271ee6d3d49bfb7bcf8dfbe56a3e68b322ce841a26cf4d2829401c114"
+}

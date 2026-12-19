@@ -1,0 +1,53 @@
+{
+  "probe": "UIKit/UIView/layout_callback_order",
+  "records": [
+    {
+      "key": "first",
+      "kind": "value",
+      "value": [1, 2]
+    },
+    {
+      "key": "second",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "explicit",
+      "kind": "value",
+      "value": [1]
+    },
+    {
+      "key": "repeatExplicit",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "origin",
+      "kind": "value",
+      "value": [1]
+    },
+    {
+      "key": "size",
+      "kind": "value",
+      "value": [1]
+    },
+    {
+      "key": "childOnly",
+      "kind": "value",
+      "value": [2]
+    },
+    {
+      "key": "both",
+      "kind": "value",
+      "value": [1, 2]
+    },
+    {
+      "key": "repeatBoth",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c7dd4ada8d03979178921dfcbb352ae341ede9df5399ac5e87f83bf763a47a66"
+}

@@ -1,0 +1,33 @@
+{
+  "probe": "UIKit/UIView/default_layout_constants",
+  "records": [
+    {
+      "key": "detached",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "requiresConstraintBasedLayout",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "compressed",
+      "kind": "value",
+      "value": [0.0, 0.0]
+    },
+    {
+      "key": "expanded",
+      "kind": "value",
+      "value": [10000.0, 10000.0]
+    },
+    {
+      "key": "noIntrinsicMetric",
+      "kind": "value",
+      "value": -1.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ca6e9114b98d229613d9b0c0b46aa3799751306c14114e4067dbeac5c1d4d156"
+}

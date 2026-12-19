@@ -1,0 +1,128 @@
+{
+  "probe": "UIKit/UIView/pivot_displacement_trial",
+  "records": [
+    {
+      "key": "initialViewAnchor",
+      "kind": "value",
+      "value": [0.5, 0.5]
+    },
+    {
+      "key": "initialLayerAnchor",
+      "kind": "value",
+      "value": [0.5, 0.5]
+    },
+    {
+      "key": "initialFrame",
+      "kind": "value",
+      "value": [30.0, 40.0, 90.0, 60.0]
+    },
+    {
+      "key": "initialBounds",
+      "kind": "value",
+      "value": [12.0, -8.0, 90.0, 60.0]
+    },
+    {
+      "key": "initialCenter",
+      "kind": "value",
+      "value": [75.0, 70.0]
+    },
+    {
+      "key": "initialLayerFrame",
+      "kind": "value",
+      "value": [30.0, 40.0, 90.0, 60.0]
+    },
+    {
+      "key": "initialLayerBounds",
+      "kind": "value",
+      "value": [12.0, -8.0, 90.0, 60.0]
+    },
+    {
+      "key": "initialLayerPosition",
+      "kind": "value",
+      "value": [75.0, 70.0]
+    },
+    {
+      "key": "viewViewAnchor",
+      "kind": "value",
+      "value": [0.1, 0.9]
+    },
+    {
+      "key": "viewLayerAnchor",
+      "kind": "value",
+      "value": [0.1, 0.9]
+    },
+    {
+      "key": "viewFrame",
+      "kind": "value",
+      "value": [66.0, 16.0, 90.0, 60.0]
+    },
+    {
+      "key": "viewBounds",
+      "kind": "value",
+      "value": [12.0, -8.0, 90.0, 60.0]
+    },
+    {
+      "key": "viewCenter",
+      "kind": "value",
+      "value": [75.0, 70.0]
+    },
+    {
+      "key": "viewLayerFrame",
+      "kind": "value",
+      "value": [66.0, 16.0, 90.0, 60.0]
+    },
+    {
+      "key": "viewLayerBounds",
+      "kind": "value",
+      "value": [12.0, -8.0, 90.0, 60.0]
+    },
+    {
+      "key": "viewLayerPosition",
+      "kind": "value",
+      "value": [75.0, 70.0]
+    },
+    {
+      "key": "layerViewAnchor",
+      "kind": "value",
+      "value": [0.65, 0.25]
+    },
+    {
+      "key": "layerLayerAnchor",
+      "kind": "value",
+      "value": [0.65, 0.25]
+    },
+    {
+      "key": "layerFrame",
+      "kind": "value",
+      "value": [16.5, 55.0, 90.0, 60.0]
+    },
+    {
+      "key": "layerBounds",
+      "kind": "value",
+      "value": [12.0, -8.0, 90.0, 60.0]
+    },
+    {
+      "key": "layerCenter",
+      "kind": "value",
+      "value": [75.0, 70.0]
+    },
+    {
+      "key": "layerLayerFrame",
+      "kind": "value",
+      "value": [16.5, 55.0, 90.0, 60.0]
+    },
+    {
+      "key": "layerLayerBounds",
+      "kind": "value",
+      "value": [12.0, -8.0, 90.0, 60.0]
+    },
+    {
+      "key": "layerLayerPosition",
+      "kind": "value",
+      "value": [75.0, 70.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "53e583a22ec81a0645c55f57a5a65b13e3ccc2eb9a249d2af8ace7819ae71cf3"
+}

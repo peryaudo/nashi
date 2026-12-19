@@ -1,0 +1,193 @@
+{
+  "probe": "UIKit/UIView/layer_direct_reparent",
+  "records": [
+    {
+      "key": "initialviewParent",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "initialwindow",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "initialaViews",
+      "kind": "value",
+      "value": [4]
+    },
+    {
+      "key": "initialbViews",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "initiallayerParent",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "initiallayerMembership",
+      "kind": "value",
+      "value": [true, false, false]
+    },
+    {
+      "key": "initialevents",
+      "kind": "value",
+      "value": [
+        [2, 3, 1, -1, -1],
+        [2, 1, 1, -1, -1],
+        [2, 4, -1, 1, 1],
+        [2, 2, -1, 1, 1],
+        [4, 3, 1, -1, -1],
+        [4, 1, 2, -1, -1],
+        [4, 4, -1, 2, 1],
+        [4, 2, -1, 2, 1],
+        [2, 6, 4, 1, 1]
+      ]
+    },
+    {
+      "key": "directviewParent",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "directwindow",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "directaViews",
+      "kind": "value",
+      "value": [4]
+    },
+    {
+      "key": "directbViews",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "directlayerParent",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "directlayerMembership",
+      "kind": "value",
+      "value": [false, true, false]
+    },
+    {
+      "key": "directevents",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "bareviewParent",
+      "kind": "value",
+      "value": -1
+    },
+    {
+      "key": "barewindow",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "bareaViews",
+      "kind": "value",
+      "value": [4]
+    },
+    {
+      "key": "barebViews",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "barelayerParent",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "barelayerMembership",
+      "kind": "value",
+      "value": [false, false, true]
+    },
+    {
+      "key": "bareevents",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "returnviewParent",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "returnwindow",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "returnaViews",
+      "kind": "value",
+      "value": [4]
+    },
+    {
+      "key": "returnbViews",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "returnlayerParent",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "returnlayerMembership",
+      "kind": "value",
+      "value": [true, false, false]
+    },
+    {
+      "key": "returnevents",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "removedviewParent",
+      "kind": "value",
+      "value": -1
+    },
+    {
+      "key": "removedwindow",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "removedaViews",
+      "kind": "value",
+      "value": [4]
+    },
+    {
+      "key": "removedbViews",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "removedlayerParent",
+      "kind": "value",
+      "value": -1
+    },
+    {
+      "key": "removedlayerMembership",
+      "kind": "value",
+      "value": [false, false, false]
+    },
+    {
+      "key": "removedevents",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4601ee3896e4e6571bd991b69fa76682c426f2eaf59d0b5906c096293d7edbd2"
+}

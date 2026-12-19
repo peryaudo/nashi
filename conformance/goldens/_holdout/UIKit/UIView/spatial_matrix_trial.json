@@ -1,0 +1,128 @@
+{
+  "probe": "UIKit/UIView/spatial_matrix_trial",
+  "records": [
+    {
+      "key": "initialViewTransform",
+      "kind": "value",
+      "value": [1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0]
+    },
+    {
+      "key": "initialLayerTransform",
+      "kind": "value",
+      "value": [1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0]
+    },
+    {
+      "key": "initialFrame",
+      "kind": "value",
+      "value": [30.0, 40.0, 90.0, 60.0]
+    },
+    {
+      "key": "initialBounds",
+      "kind": "value",
+      "value": [12.0, -8.0, 90.0, 60.0]
+    },
+    {
+      "key": "initialCenter",
+      "kind": "value",
+      "value": [75.0, 70.0]
+    },
+    {
+      "key": "initialLayerFrame",
+      "kind": "value",
+      "value": [30.0, 40.0, 90.0, 60.0]
+    },
+    {
+      "key": "initialLayerBounds",
+      "kind": "value",
+      "value": [12.0, -8.0, 90.0, 60.0]
+    },
+    {
+      "key": "initialLayerPosition",
+      "kind": "value",
+      "value": [75.0, 70.0]
+    },
+    {
+      "key": "viewViewTransform",
+      "kind": "value",
+      "value": [0.968912, 0.0, -0.247404, 0.0, 0.0, 1.0, 0.0, 0.0, 0.247404, 0.0, 0.968912, -0.001, 0.0, 0.0, 0.0, 1.0]
+    },
+    {
+      "key": "viewLayerTransform",
+      "kind": "value",
+      "value": [0.968912, 0.0, -0.247404, 0.0, 0.0, 1.0, 0.0, 0.0, 0.247404, 0.0, 0.968912, -0.001, 0.0, 0.0, 0.0, 1.0]
+    },
+    {
+      "key": "viewFrame",
+      "kind": "value",
+      "value": [31.398941, 40.0, 87.202118, 60.0]
+    },
+    {
+      "key": "viewBounds",
+      "kind": "value",
+      "value": [12.0, -8.0, 90.0, 60.0]
+    },
+    {
+      "key": "viewCenter",
+      "kind": "value",
+      "value": [75.0, 70.0]
+    },
+    {
+      "key": "viewLayerFrame",
+      "kind": "value",
+      "value": [31.398941, 40.0, 87.202118, 60.0]
+    },
+    {
+      "key": "viewLayerBounds",
+      "kind": "value",
+      "value": [12.0, -8.0, 90.0, 60.0]
+    },
+    {
+      "key": "viewLayerPosition",
+      "kind": "value",
+      "value": [75.0, 70.0]
+    },
+    {
+      "key": "layerViewTransform",
+      "kind": "value",
+      "value": [1.0, 0.0, 0.0, 0.0, 0.0, 0.900447, -0.434966, 0.0, 0.0, 0.434966, 0.900447, -0.004, 0.0, 0.0, 0.0, 1.0]
+    },
+    {
+      "key": "layerLayerTransform",
+      "kind": "value",
+      "value": [1.0, 0.0, 0.0, 0.0, 0.0, 0.900447, -0.434966, 0.0, 0.0, 0.434966, 0.900447, -0.004, 0.0, 0.0, 0.0, 1.0]
+    },
+    {
+      "key": "layerFrame",
+      "kind": "value",
+      "value": [30.0, 42.986587, 90.0, 54.026826]
+    },
+    {
+      "key": "layerBounds",
+      "kind": "value",
+      "value": [12.0, -8.0, 90.0, 60.0]
+    },
+    {
+      "key": "layerCenter",
+      "kind": "value",
+      "value": [75.0, 70.0]
+    },
+    {
+      "key": "layerLayerFrame",
+      "kind": "value",
+      "value": [30.0, 42.986587, 90.0, 54.026826]
+    },
+    {
+      "key": "layerLayerBounds",
+      "kind": "value",
+      "value": [12.0, -8.0, 90.0, 60.0]
+    },
+    {
+      "key": "layerLayerPosition",
+      "kind": "value",
+      "value": [75.0, 70.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e9f9b7b3add97a3f734bae6aed45958deb59db1618270613e136a0d3666fd520"
+}

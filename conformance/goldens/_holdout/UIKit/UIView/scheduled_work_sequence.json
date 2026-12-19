@@ -1,0 +1,53 @@
+{
+  "probe": "UIKit/UIView/scheduled_work_sequence",
+  "records": [
+    {
+      "key": "first",
+      "kind": "value",
+      "value": [1, 2]
+    },
+    {
+      "key": "second",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "explicit",
+      "kind": "value",
+      "value": [1]
+    },
+    {
+      "key": "repeatExplicit",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "origin",
+      "kind": "value",
+      "value": [1]
+    },
+    {
+      "key": "size",
+      "kind": "value",
+      "value": [1]
+    },
+    {
+      "key": "childOnly",
+      "kind": "value",
+      "value": [2]
+    },
+    {
+      "key": "both",
+      "kind": "value",
+      "value": [1, 2]
+    },
+    {
+      "key": "repeatBoth",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8124b14e12c12f9f85e88974aae1d35787f1411ce6569d96895bb865e8136f7f"
+}

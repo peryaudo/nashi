@@ -1,0 +1,38 @@
+{
+  "probe": "UIKit/UIView/animation_enabled_state",
+  "records": [
+    {
+      "key": "before",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "durationBefore",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "disabled",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "durationDisabled",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "restored",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "durationRestored",
+      "kind": "value",
+      "value": 0.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bb691d6ca25accbec772aeeb46b652315c51487fc9ca07a8c7e6542f74032386"
+}

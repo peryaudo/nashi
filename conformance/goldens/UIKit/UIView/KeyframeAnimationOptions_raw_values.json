@@ -1,0 +1,78 @@
+{
+  "probe": "UIKit/UIView/KeyframeAnimationOptions_raw_values",
+  "records": [
+    {
+      "key": "layoutSubviews",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "allowUserInteraction",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "beginFromCurrentState",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "repeat",
+      "kind": "value",
+      "value": 8
+    },
+    {
+      "key": "autoreverse",
+      "kind": "value",
+      "value": 16
+    },
+    {
+      "key": "overrideInheritedDuration",
+      "kind": "value",
+      "value": 32
+    },
+    {
+      "key": "overrideInheritedOptions",
+      "kind": "value",
+      "value": 512
+    },
+    {
+      "key": "calculationModeLinear",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "calculationModeDiscrete",
+      "kind": "value",
+      "value": 1024
+    },
+    {
+      "key": "calculationModePaced",
+      "kind": "value",
+      "value": 2048
+    },
+    {
+      "key": "calculationModeCubic",
+      "kind": "value",
+      "value": 3072
+    },
+    {
+      "key": "calculationModeCubicPaced",
+      "kind": "value",
+      "value": 4096
+    },
+    {
+      "key": "empty",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "combined",
+      "kind": "value",
+      "value": 7743
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6d4ec6b45e9846b07407da46e50bcdc238e736d6b8c732c8297b409b7f062657"
+}

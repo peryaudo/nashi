@@ -1,0 +1,138 @@
+{
+  "probe": "UIKit/UIView/AnimationOptions_raw_values",
+  "records": [
+    {
+      "key": "layoutSubviews",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "allowUserInteraction",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "beginFromCurrentState",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "repeat",
+      "kind": "value",
+      "value": 8
+    },
+    {
+      "key": "autoreverse",
+      "kind": "value",
+      "value": 16
+    },
+    {
+      "key": "overrideInheritedDuration",
+      "kind": "value",
+      "value": 32
+    },
+    {
+      "key": "overrideInheritedCurve",
+      "kind": "value",
+      "value": 64
+    },
+    {
+      "key": "allowAnimatedContent",
+      "kind": "value",
+      "value": 128
+    },
+    {
+      "key": "showHideTransitionViews",
+      "kind": "value",
+      "value": 256
+    },
+    {
+      "key": "overrideInheritedOptions",
+      "kind": "value",
+      "value": 512
+    },
+    {
+      "key": "curveEaseInOut",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "curveEaseIn",
+      "kind": "value",
+      "value": 65536
+    },
+    {
+      "key": "curveEaseOut",
+      "kind": "value",
+      "value": 131072
+    },
+    {
+      "key": "curveLinear",
+      "kind": "value",
+      "value": 196608
+    },
+    {
+      "key": "transitionFlipFromLeft",
+      "kind": "value",
+      "value": 1048576
+    },
+    {
+      "key": "transitionFlipFromRight",
+      "kind": "value",
+      "value": 2097152
+    },
+    {
+      "key": "transitionCurlUp",
+      "kind": "value",
+      "value": 3145728
+    },
+    {
+      "key": "transitionCurlDown",
+      "kind": "value",
+      "value": 4194304
+    },
+    {
+      "key": "transitionCrossDissolve",
+      "kind": "value",
+      "value": 5242880
+    },
+    {
+      "key": "transitionFlipFromTop",
+      "kind": "value",
+      "value": 6291456
+    },
+    {
+      "key": "transitionFlipFromBottom",
+      "kind": "value",
+      "value": 7340032
+    },
+    {
+      "key": "preferredFramesPerSecond30",
+      "kind": "value",
+      "value": 117440512
+    },
+    {
+      "key": "preferredFramesPerSecond60",
+      "kind": "value",
+      "value": 50331648
+    },
+    {
+      "key": "flushUpdates",
+      "kind": "value",
+      "value": 268435456
+    },
+    {
+      "key": "empty",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "combined",
+      "kind": "value",
+      "value": 393413631
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ca1865d51430c83b0820c00746573d09b8c2408c0edc5e8636de1dd679e9cef3"
+}

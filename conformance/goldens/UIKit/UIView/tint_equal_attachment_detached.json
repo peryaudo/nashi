@@ -1,0 +1,45 @@
+{
+  "probe": "UIKit/UIView/tint_equal_attachment_detached",
+  "records": [
+    {
+      "key": "before",
+      "kind": "value",
+      "value": [
+        [1.0, 1.0, 0.0, 0.0, 1.0],
+        [1.0, 1.0, 0.0, 0.0, 1.0],
+        [1.0, 1.0, 0.0, 0.0, 1.0],
+        [1.0, 0.0, 0.0, 1.0, 1.0]
+      ]
+    },
+    {
+      "key": "order",
+      "kind": "value",
+      "value": [3]
+    },
+    {
+      "key": "callbackColors",
+      "kind": "value",
+      "value": [
+        [1.0, 1.0, 0.0, 0.0, 1.0]
+      ]
+    },
+    {
+      "key": "after",
+      "kind": "value",
+      "value": [
+        [1.0, 1.0, 0.0, 0.0, 1.0],
+        [1.0, 1.0, 0.0, 0.0, 1.0],
+        [1.0, 1.0, 0.0, 0.0, 1.0],
+        [1.0, 0.0, 0.0, 1.0, 1.0]
+      ]
+    },
+    {
+      "key": "inWindow",
+      "kind": "value",
+      "value": [false, false, false, false]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "984ca03a89306d00cb744e2637e13d9bb9efcf493b5684d7157f0794a2fe9fe8"
+}
