@@ -140,13 +140,13 @@ No behavior of any member is probed here. The area that owns it, of those in `BA
 | stroke color, line attributes, `strokePath()`, `stroke…`, `drawPath(using:)` | `CoreGraphics/Stroke` |
 | `drawLinearGradient`, `drawRadialGradient` | `CoreGraphics/Gradients` |
 | `drawShading(_:)` | `CoreGraphics/Shading` |
-| `setFillPattern`, `setStrokePattern`, `setPatternPhase(_:)` | `CoreGraphics/Patterns` |
+| `setFillPattern`, `setStrokePattern`, `setPatternPhase(_:)`, `setFillColorSpace(_:)`, `setStrokeColorSpace(_:)` | `CoreGraphics/Patterns` |
 | `setShadow` | `CoreGraphics/Shadows` |
 | transparency layers, the other blend modes | `CoreGraphics/BlendModes` |
 | `makeImage()` | `CoreGraphics/CGImage` |
 | `draw(_:in:byTiling:)`, `interpolationQuality` | `CoreGraphics/ImageDrawing` |
 | `clip(to:mask:)` | `CoreGraphics/ClipMasks` |
-| the initializers with a release callback; curves, arcs, `addLines(between:)`, `addRects(_:)`; `path`, `boundingBoxOfPath`, `currentPointOfPath`, `pathContains(_:mode:)`, `replacePathWithStrokedPath()`; the conversions between user and device space and `userSpaceToDeviceSpaceTransform`; the fill and stroke color spaces, the component and CMYK colors; `setFlatness(_:)`, `setRenderingIntent(_:)`, `flush()`, `synchronize()`, `typeID` | none |
+| the initializers with a release callback; curves, arcs, `addLines(between:)`, `addRects(_:)`; `path`, `boundingBoxOfPath`, `currentPointOfPath`, `pathContains(_:mode:)`, `replacePathWithStrokedPath()`; the conversions between user and device space and `userSpaceToDeviceSpaceTransform`; the component and CMYK colors; `setFlatness(_:)`, `setRenderingIntent(_:)`, `flush()`, `synchronize()`, `typeID` | none |
 | text and fonts; `CGLayer` drawing; PDF contexts and pages; tone mapping, `AuxiliaryInfo`, `synchronizeAttributes()`, `setEDRTargetHeadroom(_:)` | none |
 
 Not settled by any probe of this area:
