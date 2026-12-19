@@ -71,6 +71,14 @@ check(GradientGeometry.radial(at: (4, 3), start: (0, 0), startRadius: 2, end: (8
 check(near(GradientGeometry.radial(at: (6, 0), start: (0, 0), startRadius: 1, end: (4, 0), endRadius: 3, extensionOptions: .after), 3.5))
 // When the center speed equals the radius speed the quadratic becomes linear.
 check(near(GradientGeometry.radial(at: (3, 0), start: (0, 0), startRadius: 1, end: (2, 0), endRadius: 3), 0.5))
+// Equal center and radius speeds: the remaining equation is b*t + c = 0.
+// For radii 8 and 10 at (-4,7), b = -16 and c = 1.
+check(near(GradientGeometry.radial(at: (-4, 7), start: (0, 0), startRadius: 8, end: (2, 0), endRadius: 10, extensionOptions: .after), 1.0 / 16))
+// For radii 1 and 3 at (5,0), b = -24 and c = 24.
+check(near(GradientGeometry.radial(at: (5, 0), start: (0, 0), startRadius: 1, end: (2, 0), endRadius: 3, extensionOptions: .after), 1))
+// The common point (-3,-4) of the radius-5 and radius-15 circles
+// satisfies every member of the circle family, so the start color wins.
+check(GradientGeometry.radial(at: (-3, -4), start: (0, 0), startRadius: 5, end: (6, 8), endRadius: 15, extensionOptions: .after) == 0)
 check(GradientGeometry.radial(at: (0, 0), start: (0, 0), startRadius: 2, end: (0, 0), endRadius: 2) == nil)
 check(GradientGeometry.radial(at: (0, 0), start: (0, 0), startRadius: 2, end: (0, 0), endRadius: 2, extensionOptions: .before) == -1)
 check(GradientGeometry.radial(at: (3, 0), start: (0, 0), startRadius: 2, end: (0, 0), endRadius: 2, extensionOptions: .after) == 2)

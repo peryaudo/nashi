@@ -79,12 +79,16 @@ enum GradientGeometry {
             return extensionOptions.location(t) == nil ? nil : t
         }
         guard r0 != 0 || r1 != 0 else { return nil }
-        let scale = max(abs(dx), abs(dy), abs(px), abs(py), r0, r1)
+        // A power-of-two normalization preserves the geometry's significant
+        // bits, even when the normalization changes with the point.
+        let scale = max(abs(dx), abs(dy), abs(px), abs(py), r0, r1).binade
         let x = dx / scale, y = dy / scale
         let u = px / scale, v = py / scale
-        let radius = r0 / scale, dr = r1 / scale - radius
+        let radius = r0 / scale, dr = (r1 - r0) / scale
         // |p - (start + t*d)|² = (r0 + t*dr)².
-        let a = x * x + y * y - dr * dr
+        let centerDistance = hypot(x, y)
+        let radiusDifference = abs(dr)
+        let a = (centerDistance - radiusDifference) * (centerDistance + radiusDifference)
         let b = -2 * (u * x + v * y + radius * dr)
         let c = u * u + v * v - radius * radius
         let roots: [Double]

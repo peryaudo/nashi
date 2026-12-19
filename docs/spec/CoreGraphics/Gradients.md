@@ -448,6 +448,11 @@ and r(t) >= 0, where c and r are the linear center and radius of D10.
 A location outside 0...1 needs the corresponding extension option and uses
 that endpoint's color. The regular nondegenerate cases below support this
 rule, with the larger allowed t winning when two circles cover a point.
+Squaring the circle equation gives a quadratic in t whose leading
+coefficient is the squared center displacement minus the squared radius
+difference. When the center distance equals the magnitude of the radius
+difference, it reduces to a linear equation. At the common tangent point
+all coefficients vanish, and U26 supplies the start-color choice.
 
 - U21. With concentric radii 8 and 24, the annulus is painted with the ramp.
   Before-start fills the hole and after-end fills the exterior. Exchanging
