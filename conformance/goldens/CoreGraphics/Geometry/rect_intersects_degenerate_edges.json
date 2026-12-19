@@ -1,0 +1,18 @@
+{
+  "probe": "CoreGraphics/Geometry/rect_intersects_degenerate_edges",
+  "records": [
+    {
+      "key": "forward",
+      "kind": "value",
+      "value": [true, true, true, false, true, false, true, true]
+    },
+    {
+      "key": "reverse",
+      "kind": "value",
+      "value": [true, true, true, false, true, false, true, true]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0d2c30b488282d241634723eab3db87712b483515e77859034abe8f92fa226d7"
+}
