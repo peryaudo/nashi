@@ -1,0 +1,21 @@
+{
+  "probe": "Combine/Timing/collect_by_time_completion_exhausted",
+  "records": [
+    {
+      "key": "arrays",
+      "kind": "value",
+      "value": [
+        [91],
+        [92]
+      ]
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["now at 0", "minimum tolerance at 0", "schedule repeating #0 from 3 every 3 tolerance 0 at 0", "down subscription at 0", "down request 1 at 0", "up request 1 at 0", "up send 91 at 0", "up request 1 at 0", "advance to 3", "run #0 at 3", "down value [91] at 3", "advance to 4", "up send 92 at 4", "up request 1 at 4", "advance to 5", "up finish at 5", "cancel schedule #0 at 5", "schedule at 5", "schedule at 5", "up finish returned at 5", "advance to 9", "run #1 at 5", "down value [92] at 5", "run #2 at 5", "down finished at 5", "down request 1 at 9", "advance to 12"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d1fe53bf20ca0b977dcc661c55d5069524dda0073c10217925eed17a7622c50e"
+}

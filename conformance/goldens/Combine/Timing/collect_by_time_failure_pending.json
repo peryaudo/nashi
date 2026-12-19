@@ -1,0 +1,18 @@
+{
+  "probe": "Combine/Timing/collect_by_time_failure_pending",
+  "records": [
+    {
+      "key": "arrays",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["now at 0", "minimum tolerance at 0", "schedule repeating #0 from 3 every 3 tolerance 0 at 0", "down subscription at 0", "down request 1 at 0", "up request 1 at 0", "up send 81 at 0", "up request 1 at 0", "advance to 2", "up failure at 2", "cancel schedule #0 at 2", "schedule at 2", "up failure returned at 2", "advance to 6", "run #1 at 2", "down failure boom at 2"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "52b670c389ee88846ab3a4a322aa822969f742e63d83b579eebf266caadeae14"
+}

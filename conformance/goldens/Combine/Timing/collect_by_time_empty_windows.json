@@ -1,0 +1,20 @@
+{
+  "probe": "Combine/Timing/collect_by_time_empty_windows",
+  "records": [
+    {
+      "key": "arrays",
+      "kind": "value",
+      "value": [
+        [71]
+      ]
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["now at 0", "minimum tolerance at 0", "schedule repeating #0 from 3 every 3 tolerance 0 at 0", "down subscription at 0", "down request 3 at 0", "up request 1 at 0", "advance to 3", "run #0 at 3", "advance to 6", "run #0 at 6", "advance to 7", "up send 71 at 7", "up request 1 at 7", "advance to 9", "run #0 at 9", "down value [71] at 9", "down cancel at 9", "up cancel at 9", "cancel schedule #0 at 9"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f358ed1855c88e912a79195e82ef28aa7b09b71fa2807d130bae592b8dbdb55b"
+}

@@ -1,0 +1,21 @@
+{
+  "probe": "Combine/Timing/collect_by_time_returned_demand",
+  "records": [
+    {
+      "key": "arrays",
+      "kind": "value",
+      "value": [
+        [101],
+        [102]
+      ]
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["now at 0", "minimum tolerance at 0", "schedule repeating #0 from 3 every 3 tolerance 0 at 0", "down subscription at 0", "down request 1 at 0", "up request 1 at 0", "up send 101 at 0", "up request 1 at 0", "advance to 3", "run #0 at 3", "down value [101] at 3", "down returns demand 1 at 3", "advance to 4", "up send 102 at 4", "up request 1 at 4", "advance to 6", "run #0 at 6", "down value [102] at 6", "down returns demand 0 at 6", "advance to 7", "up send 103 at 7", "up request 1 at 7", "advance to 9", "run #0 at 9", "down cancel at 9", "up cancel at 9", "cancel schedule #0 at 9"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1e98061fb995f13c91f1fc5ddd65a6d84442339078aaaf36178223a2297d09fa"
+}
