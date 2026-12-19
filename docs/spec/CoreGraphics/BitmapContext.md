@@ -339,11 +339,6 @@ Paths
 Each is "Unspecified: confirm with a probe"; the inputs named would settle it.
 
 - A bitmap too large to allocate.
-- For positive infinite path extents, the exact ray equations and edge
-  quantization, including shifted rectangles under identity. Record nonfinite path elements before and
-  after addition and full clip coverage for the same rectangles and transforms
-  in `clip_infinite_extent_coverage` on different bitmap sizes. This would
-  distinguish finite raster clipping endpoints from fixed infinite directions.
 - Drawing from more than one thread.
 - Creation with component widths other than the recorded 5- and 8-bit requests, floating-point
   components, and additional destination color-space models. Vary the width and component
@@ -529,10 +524,41 @@ rasterization and edge quantization.
   edge with alpha 128 along
   the diagonal and the other with successive intermediate bytes 130, 135, 141,
   146, 151 and 155. The finite-edge and ray-sign model does not determine these
-  drifting slopes. A further oracle observation of nonfinite path elements
-  before and after transformation, and complete maps at different bitmap sizes
-  with identical rectangle and transform, would distinguish a finite raster
-  clipping endpoint from a fixed infinite direction and quantify the rounding.
+  drifting slopes.
+
+The following additional public probes await oracle answers for the ray geometry
+and coverage quantization:
+
+- `clip_infinite_extent_sizes` repeats identity, shifted finite-axis, scaled
+  and translated mutable cases on 32-, 64- and 256-square bitmaps, including
+  transposed shifted and scaled cases with infinite height. Two high-corner
+  cases start farther inside the largest bitmap along the descending
+  direction, exposing longer sections of the rays before they leave the
+  bitmap. After clipping and concatenating the inverse CTM, each records
+  the bounds, nullness and every nonzero constant-alpha run in each memory
+  row as [start column, length, alpha byte]. All omitted columns have
+  zero alpha. The encoding retains all edge bytes exactly and distinguishes
+  fixed ray equations from size-dependent raster endpoints or truncation.
+- `clip_infinite_extent_corner_sweep` starts with the shifted finite-axis
+  identity case and the scaled case. It changes x independently and then y
+  independently from -1 through +1 about each base origin, in quarter-point
+  steps, holding the finite extent at 5. Each 32-square bitmap records clip
+  bounds and nullness and the same lossless coverage-run format. These sweeps
+  locate changes in the edge slopes and quantization as the finite corners
+  pass the positions where the earlier maps show drift.
+- `clip_mixed_infinite_path` clips a fractional finite rectangle alone,
+  an infinite-width rectangle alone, and both in the same current path,
+  separately under winding and even-odd fill rules. Each 24-square bitmap
+  records bounds, nullness and all alpha bytes after an opaque fill.
+  The separate-shape controls distinguish coverage quantization of the
+  finite edges away from the overlap from that of those edges when an
+  unbounded subpath is present; the overlapping edges also distinguish the
+  two fill rules.
+
+The new probes use the public clipping and path-construction entry points
+without requiring path-element enumeration. If the resulting maps leave
+the ray equations ambiguous, nonfinite path elements before and after
+addition can be recorded separately using the path queries in the CGPath memo.
 
 For outlines exceeding the signed FreeType point count, each tile first clips
 and flattens contours to its neighborhood. If the resulting outline still
