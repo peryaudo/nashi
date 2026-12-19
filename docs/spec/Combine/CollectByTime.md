@@ -298,6 +298,9 @@ The public probes in `conformance/probes/Combine/CollectByTime/` cover compile
 declarations, stored properties and initialization, scheduler calls and clock
 boundaries, count-triggered groups, finite and unlimited demand, completion and
 failure, cancellation, and interactions with other publishers and subscribers.
+For each strategy, two distinct publishers constructed from a single strategy value
+are subscribed at different ticks, with separate upstream and downstream logs
+and scheduler options. These additional public probes await oracle answers.
 The manual scheduler records each scheduling operation, advances only by
 explicit ticks, and bounds the number of actions run per advance. Its stored
 actions can also be invoked directly to observe early or cancelled work.
