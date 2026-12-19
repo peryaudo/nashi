@@ -53,3 +53,7 @@ The target conform run reported crashes from recording CoreGraphics rectangles d
 `window_offset_frame`. These need the explicit numeric rectangle components used by the UIView
 probes. `application_identity` also requires the target host to run with an actual application
 delegate, as the oracle host does.
+
+The public application identity probe installs a delegate locally and restores the prior value.
+This checks the delegate property in both probe hosts. Initial creation and installation of the
+delegate by either app entry point still require the two standalone app-tree requests in the memo.

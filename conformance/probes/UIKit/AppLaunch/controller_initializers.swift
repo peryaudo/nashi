@@ -15,9 +15,12 @@ private final class AppLaunchInitTrackingController: UIViewController {
 
 @MainActor
 func probe_UIKit_AppLaunch_controller_initializers(_ r: Recorder) {
+    func rectValues(_ value: CGRect) -> [Double] {
+        [Double(value.origin.x), Double(value.origin.y), Double(value.size.width), Double(value.size.height)]
+    }
     let first = AppLaunchInitTrackingController()
     let second = AppLaunchInitTrackingController(nibName: nil, bundle: nil)
     r.record("initCalls", [first.calls, second.calls])
     r.record("initialLoaded", [first.isViewLoaded, second.isViewLoaded])
-    r.record("frames", [first.view.frame, second.view.frame], as: .geometry)
+    r.record("frames", [first.view.frame, second.view.frame].map(rectValues), as: .geometry)
 }

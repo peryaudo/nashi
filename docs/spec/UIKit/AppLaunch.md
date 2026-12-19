@@ -224,6 +224,9 @@ The following answers are from the public goldens in `conformance/goldens/UIKit/
 - Q3: `state_raw_values` gives 0, 1 and 2, and preserves -1 and 3 as raw values.
 - Q5: `application_identity` gives a singleton with a delegate and Objective-C class UIApplication.
   `application_reflected_class` records UIApplication as the reflected class.
+  The earlier identity observation was made in the already-launched oracle host. The probe now installs
+  its own delegate in both hosts, verifies identity through the shared application, and restores the
+  previous delegate. Its new records await an oracle run.
 - Q6–Q7: `launch_key_strings` confirms unchanged strings including empty, equality, hashing and lookup;
   `launch_key_bridge` confirms dictionary round trip. `launch_notification_names` gives
   UIApplicationDidFinishLaunchingNotification and UIApplicationDidBecomeActiveNotification.
@@ -396,6 +399,7 @@ final class LaunchDelegate: UIResponder, UIApplicationDelegate {
     private func flags(_ app: UIApplication, _ options: [UIApplication.LaunchOptionsKey: Any]?) -> Int {
         let optionStatus = options == nil ? 0 : (options!.isEmpty ? 1 : 2)
         return optionStatus + (app === UIApplication.shared ? 4 : 0)
+            + (app.delegate === self ? 8 : 0)
     }
 
     func application(_ app: UIApplication, willFinishLaunchingWithOptions options: [UIApplication.LaunchOptionsKey: Any]?) -> Bool {
@@ -424,7 +428,9 @@ final class LaunchDelegate: UIResponder, UIApplicationDelegate {
     }
 
     func applicationDidBecomeActive(_ application: UIApplication) {
-        LaunchLog.shared.append(13, flags: application === UIApplication.shared ? 1 : 0)
+        let flags = (application === UIApplication.shared ? 1 : 0)
+            + (application.delegate === self ? 2 : 0)
+        LaunchLog.shared.append(13, flags: flags)
     }
 
     @objc private func active(_ note: Notification) {
@@ -433,6 +439,23 @@ final class LaunchDelegate: UIResponder, UIApplicationDelegate {
 }
 ```
 
-Since the app-tree capture starts once the first key window exists, any events absent at capture
-remain open. A direct-entry version uses the same delegate without the attribute and passes
-`NSStringFromClass(LaunchDelegate.self)` to `UIApplicationMain`.
+Run this source once with the `@main` attribute. For a second app-tree request, remove that
+attribute and append the following top-level entry point to the otherwise identical source:
+
+```swift
+UIApplicationMain(CommandLine.argc, CommandLine.unsafeArgv, nil,
+                  NSStringFromClass(LaunchDelegate.self))
+```
+
+Decode the rows of both returned trees in their recorded order. Events 1, 2 and 3 give delegate
+initialization and launch options (flags 0, 1 and 2 for nil, empty and nonempty, plus 4 for shared
+application identity and 8 for delegate identity in the two launch methods). Events 4 through 10
+give loading, appearance and layout. Event 11 records the immediate result of making the window
+key and visible. Events 12 through 14 give the launch notification, activation callback and
+activation notification. The marker width records application state throughout. Run both sources
+in fresh app containers and retain the two request IDs, source hashes and decoded logs as
+public oracle evidence in this memo. The app-tree capture starts once the first key window exists,
+so the presence of events 10, 12, 13 and 14 must be verified before treating a log as complete.
+If capture precedes any of those events, the capture facility needs a completion condition for
+this experiment before Q8 can be settled. The ordinary area-probe request cannot perform either
+standalone launch.

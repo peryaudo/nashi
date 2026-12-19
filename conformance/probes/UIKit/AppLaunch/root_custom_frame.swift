@@ -10,15 +10,18 @@ private final class FrameRootCustomFrame: UIViewController {
 
 @MainActor
 func probe_UIKit_AppLaunch_root_custom_frame(_ r: Recorder) {
+    func rectValues(_ value: CGRect) -> [Double] {
+        [Double(value.origin.x), Double(value.origin.y), Double(value.size.width), Double(value.size.height)]
+    }
     let controller = FrameRootCustomFrame()
     let window = UIWindow(frame: CGRect(x: 8, y: 16, width: 150, height: 230))
     defer { window.isHidden = true; window.rootViewController = nil }
-    r.record("before", controller.view.frame, as: .geometry)
+    r.record("before", rectValues(controller.view.frame), as: .geometry)
     window.rootViewController = controller
     window.makeKeyAndVisible()
     window.layoutIfNeeded()
-    r.record("shown", controller.view.frame, as: .geometry)
+    r.record("shown", rectValues(controller.view.frame), as: .geometry)
     window.frame = CGRect(x: 10, y: 20, width: 180, height: 120)
     window.layoutIfNeeded()
-    r.record("resized", controller.view.frame, as: .geometry)
+    r.record("resized", rectValues(controller.view.frame), as: .geometry)
 }

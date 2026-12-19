@@ -30,6 +30,9 @@ private final class AppearanceAppearanceVisibleThenKey: UIViewController {
 
 @MainActor
 func probe_UIKit_AppLaunch_appearance_visible_then_key(_ r: Recorder) {
+    func rectValues(_ value: CGRect) -> [Double] {
+        [Double(value.origin.x), Double(value.origin.y), Double(value.size.width), Double(value.size.height)]
+    }
     let controller = AppearanceAppearanceVisibleThenKey()
     let window = UIWindow(frame: CGRect(x: 0, y: 0, width: 140, height: 210))
     defer { window.isHidden = true; window.rootViewController = nil }
@@ -39,7 +42,7 @@ func probe_UIKit_AppLaunch_appearance_visible_then_key(_ r: Recorder) {
     r.record("afterShow", controller.events)
     ProbeRunLoop.run(until: { controller.events.contains("didAppear") }, timeout: 0.2)
     r.record("afterTurn", controller.events)
-    r.record("frames", controller.frames, as: .geometry)
+    r.record("frames", controller.frames.map(rectValues), as: .geometry)
     r.record("attached", controller.attached)
     r.record("parented", controller.parented)
     r.record("animated", controller.animatedValues)

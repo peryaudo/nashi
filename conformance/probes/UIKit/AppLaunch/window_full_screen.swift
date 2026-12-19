@@ -6,8 +6,11 @@ import ProbeKit
 
 @MainActor
 func probe_UIKit_AppLaunch_window_full_screen(_ r: Recorder) {
+    func rectValues(_ value: CGRect) -> [Double] {
+        [Double(value.origin.x), Double(value.origin.y), Double(value.size.width), Double(value.size.height)]
+    }
     let window = UIWindow(frame: UIScreen.main.bounds)
-    r.record("frame", window.frame, as: .geometry)
+    r.record("frame", rectValues(window.frame), as: .geometry)
     r.record("hidden", window.isHidden)
     r.record("key", window.isKeyWindow)
     r.record("canBecomeKey", window.canBecomeKey)
