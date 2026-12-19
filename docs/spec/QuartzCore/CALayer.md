@@ -497,7 +497,8 @@ assignments on a detached model CALayer with identity transform, bounds
 The derived position and bounds must contain no NaN. The corresponding
 `frame_size_infinity_boundary` probe records the state before assigning
 and replaces each infinite dimension with a large finite value of the same
-sign. Its golden awaits the next oracle run.
+sign. Its golden records standardized bounds and finite frame and position for
+all four large finite dimensions.
 
 ## Supplemental oracle answers
 
@@ -505,7 +506,8 @@ sign. Its golden awaits the next oracle run.
   concatenated with perspective, a noncentral anchor and anchorPointZ = 20.
   It stores bounds (15, -25, 120, 70) and position (130, 182.5), and reads
   frame (94.872686, 125.440748, 54.353036, 76.079002). The sampled setter
-  uses the requested size without affine inversion for this non-affine matrix.
+  uses the requested size without affine inversion for this non-affine matrix,
+  consistent with using the identity returned by `affineTransform()`.
 - `convert_parent_anchor_z_perspective_*` converts points and rectangles between
   a child and its grandparent through a parent with perspective sublayerTransform,
   y rotation and anchorPointZ = 30. For point (20, 5) at child z = 0, 50, -40,
@@ -515,7 +517,9 @@ sign. Its golden awaits the next oracle run.
   (-265.470245, -149.75). For rectangle (20, 5, 70, 35), the outward extents
   are respectively (56.236145, 30.434783), (71.857297, 38.888889),
   (47.904865, 25.925926); the reverse extents are (87.132572, 40.25),
-  (68.190709, 31.5), (102.286063, 47.25). Both overload directions agree.
+  (68.190709, 31.5), (102.286063, 47.25). Both overload directions agree. These observations
+  agree with subtracting the parent anchor in all three dimensions before
+  applying its sublayerTransform.
 - `convert_successive_z_rotations_rect_*` returns a direct rectangle size of
   (28.377183, 38.983785) versus (53.12592, 53.12592) when explicitly converted
   through the intermediate layer, in both directions. This supports mapping

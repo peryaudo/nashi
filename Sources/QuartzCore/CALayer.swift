@@ -55,6 +55,10 @@ open class CALayer: NSObject, NSSecureCoding {
     open var frame: CGRect {
         get {
             let offset = anchorOffset
+            if CATransform3DIsIdentity(transform) {
+                return CGRect(x: position.x - offset.x, y: position.y - offset.y,
+                              width: bounds.size.width, height: bounds.size.height)
+            }
             let rect = CGRect(x: -offset.x, y: -offset.y, width: bounds.size.width, height: bounds.size.height)
             let matrix = CATransform3DTranslate(transform, 0, 0, -anchorPointZ)
             let projected = Self.mapRect(rect) { Self.project($0, matrix) }
@@ -63,12 +67,11 @@ open class CALayer: NSObject, NSSecureCoding {
         }
         set {
             let rect = Self.standardize(newValue)
-            let affine = CATransform3DGetAffineTransform(transform)
-            let inverse = affine.inverted()
-            let size = rect.size.applying(inverse)
-            bounds = CGRect(origin: bounds.origin, size: CGSize(width: abs(size.width), height: abs(size.height)))
+            let affine = affineTransform()
             position = CGPoint(x: rect.origin.x + anchorPoint.x * rect.size.width - affine.tx,
                                y: rect.origin.y + anchorPoint.y * rect.size.height - affine.ty)
+            let size = rect.size.applying(affine.inverted())
+            bounds = CGRect(origin: bounds.origin, size: CGSize(width: abs(size.width), height: abs(size.height)))
         }
     }
 
