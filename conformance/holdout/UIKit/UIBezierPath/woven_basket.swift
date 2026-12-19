@@ -28,7 +28,8 @@ func probe_UIKit_UIBezierPath_woven_basket(_ r: Recorder) {
         return result
     }
     func state(_ p: UIBezierPath) -> [String: Any] {
-        ["elements": elements(p.cgPath), "empty": p.isEmpty, "point": p.currentPoint, "bounds": p.bounds]
+        ["elements": elements(p.cgPath), "empty": p.isEmpty, "point": [Double(p.currentPoint.x), Double(p.currentPoint.y)],
+         "bounds": [Double(p.bounds.origin.x), Double(p.bounds.origin.y), Double(p.bounds.size.width), Double(p.bounds.size.height)]]
     }
     let p = UIBezierPath(roundedRect: CGRect(x: 4, y: 8, width: 130, height: 70), byRoundingCorners: [.topRight, .bottomLeft], cornerRadii: CGSize(width: 80, height: 12))
     r.record("state", state(p))

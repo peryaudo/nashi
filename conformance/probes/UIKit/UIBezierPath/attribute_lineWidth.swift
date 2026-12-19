@@ -8,9 +8,9 @@ import ProbeKit
 func probe_UIKit_UIBezierPath_attribute_lineWidth(_ r: Recorder) {
     let p = UIBezierPath()
     p.lineWidth = 0
-    r.record("value0", p.lineWidth)
+    r.record("value0", Double(p.lineWidth))
     p.lineWidth = -3
-    r.record("value1", p.lineWidth)
+    r.record("value1", Double(p.lineWidth))
     p.lineWidth = 12
-    r.record("value2", p.lineWidth)
+    r.record("value2", Double(p.lineWidth))
 }

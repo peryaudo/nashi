@@ -28,7 +28,8 @@ func probe_UIKit_UIBezierPath_duplicate_key(_ r: Recorder) {
         return result
     }
     func state(_ p: UIBezierPath) -> [String: Any] {
-        ["elements": elements(p.cgPath), "empty": p.isEmpty, "point": p.currentPoint, "bounds": p.bounds]
+        ["elements": elements(p.cgPath), "empty": p.isEmpty, "point": [Double(p.currentPoint.x), Double(p.currentPoint.y)],
+         "bounds": [Double(p.bounds.origin.x), Double(p.bounds.origin.y), Double(p.bounds.size.width), Double(p.bounds.size.height)]]
     }
     func attributes(_ p: UIBezierPath) -> [String: Any] {
         var count = 0
@@ -36,9 +37,9 @@ func probe_UIKit_UIBezierPath_duplicate_key(_ r: Recorder) {
         p.getLineDash(nil, count: &count, phase: &phase)
         var pattern = [CGFloat](repeating: 0, count: count)
         if count > 0 { p.getLineDash(&pattern, count: &count, phase: &phase) }
-        return ["width": p.lineWidth, "cap": p.lineCapStyle.rawValue, "join": p.lineJoinStyle.rawValue,
-                "miter": p.miterLimit, "flatness": p.flatness, "exactFlatness": p.flatness == 0.6,
-                "evenOdd": p.usesEvenOddFillRule, "dash": pattern, "phase": phase]
+        return ["width": Double(p.lineWidth), "cap": p.lineCapStyle.rawValue, "join": p.lineJoinStyle.rawValue,
+                "miter": Double(p.miterLimit), "flatness": Double(p.flatness), "exactFlatness": p.flatness == 0.6,
+                "evenOdd": p.usesEvenOddFillRule, "dash": pattern.map { Double($0) }, "phase": Double(phase)]
     }
     let p = UIBezierPath()
     p.move(to: CGPoint(x: 10, y: 20))

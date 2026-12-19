@@ -14,6 +14,6 @@ func probe_UIKit_UIBezierPath_silent_drum(_ r: Recorder) {
     var pattern = [CGFloat](repeating: -99, count: 8)
     p.getLineDash(&pattern, count: &count, phase: &phase)
     r.record("count", count)
-    r.record("phase", phase)
-    r.record("buffer", pattern)
+    r.record("phase", Double(phase))
+    r.record("buffer", pattern.map { Double($0) })
 }

@@ -28,7 +28,8 @@ func probe_UIKit_UIBezierPath_silk_ribbon(_ r: Recorder) {
         return result
     }
     func state(_ p: UIBezierPath) -> [String: Any] {
-        ["elements": elements(p.cgPath), "empty": p.isEmpty, "point": p.currentPoint, "bounds": p.bounds]
+        ["elements": elements(p.cgPath), "empty": p.isEmpty, "point": [Double(p.currentPoint.x), Double(p.currentPoint.y)],
+         "bounds": [Double(p.bounds.origin.x), Double(p.bounds.origin.y), Double(p.bounds.size.width), Double(p.bounds.size.height)]]
     }
     let p = UIBezierPath()
     p.move(to: CGPoint(x: 9, y: 18))

@@ -28,7 +28,8 @@ func probe_UIKit_UIBezierPath_harbor_lantern(_ r: Recorder) {
         return result
     }
     func state(_ p: UIBezierPath) -> [String: Any] {
-        ["elements": elements(p.cgPath), "empty": p.isEmpty, "point": p.currentPoint, "bounds": p.bounds]
+        ["elements": elements(p.cgPath), "empty": p.isEmpty, "point": [Double(p.currentPoint.x), Double(p.currentPoint.y)],
+         "bounds": [Double(p.bounds.origin.x), Double(p.bounds.origin.y), Double(p.bounds.size.width), Double(p.bounds.size.height)]]
     }
     let p = UIBezierPath(arcCenter: CGPoint(x: 65, y: 80), radius: 27, startAngle: -.pi / 3, endAngle: 3 * .pi, clockwise: false)
     r.record("state", state(p))

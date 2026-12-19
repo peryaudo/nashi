@@ -28,7 +28,8 @@ func probe_UIKit_UIBezierPath_arc_backward_false(_ r: Recorder) {
         return result
     }
     func state(_ p: UIBezierPath) -> [String: Any] {
-        ["elements": elements(p.cgPath), "empty": p.isEmpty, "point": p.currentPoint, "bounds": p.bounds]
+        ["elements": elements(p.cgPath), "empty": p.isEmpty, "point": [Double(p.currentPoint.x), Double(p.currentPoint.y)],
+         "bounds": [Double(p.bounds.origin.x), Double(p.bounds.origin.y), Double(p.bounds.size.width), Double(p.bounds.size.height)]]
     }
     let p = UIBezierPath(arcCenter: CGPoint(x: 50, y: 60), radius: 40, startAngle: .pi / 2, endAngle: 0, clockwise: false)
     r.record("state", state(p))

@@ -12,9 +12,9 @@ func probe_UIKit_UIBezierPath_braided_cord(_ r: Recorder) {
         p.getLineDash(nil, count: &count, phase: &phase)
         var pattern = [CGFloat](repeating: 0, count: count)
         if count > 0 { p.getLineDash(&pattern, count: &count, phase: &phase) }
-        return ["width": p.lineWidth, "cap": p.lineCapStyle.rawValue, "join": p.lineJoinStyle.rawValue,
-                "miter": p.miterLimit, "flatness": p.flatness, "exactFlatness": p.flatness == 0.6,
-                "evenOdd": p.usesEvenOddFillRule, "dash": pattern, "phase": phase]
+        return ["width": Double(p.lineWidth), "cap": p.lineCapStyle.rawValue, "join": p.lineJoinStyle.rawValue,
+                "miter": Double(p.miterLimit), "flatness": Double(p.flatness), "exactFlatness": p.flatness == 0.6,
+                "evenOdd": p.usesEvenOddFillRule, "dash": pattern.map { Double($0) }, "phase": Double(phase)]
     }
     let p = UIBezierPath()
     p.setLineDash([7, 3, 5], count: 3, phase: -4)

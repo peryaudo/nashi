@@ -8,9 +8,9 @@ import ProbeKit
 func probe_UIKit_UIBezierPath_mountain_ridge(_ r: Recorder) {
     let p = UIBezierPath()
     p.miterLimit = 0
-    r.record("value0", p.miterLimit)
+    r.record("value0", Double(p.miterLimit))
     p.miterLimit = -1
-    r.record("value1", p.miterLimit)
+    r.record("value1", Double(p.miterLimit))
     p.miterLimit = 5
-    r.record("value2", p.miterLimit)
+    r.record("value2", Double(p.miterLimit))
 }
