@@ -452,7 +452,10 @@ Squaring the circle equation gives a quadratic in t whose leading
 coefficient is the squared center displacement minus the squared radius
 difference. When the center distance equals the magnitude of the radius
 difference, it reduces to a linear equation. At the common tangent point
-all coefficients vanish, and U26 supplies the start-color choice.
+all coefficients vanish, and U26 supplies the start-color choice. Otherwise,
+when the radii differ, the zero-radius member of the family has parameter
+-r0/(r1 - r0). At its center this is the double root of the quadratic;
+when outside 0...1 it needs the corresponding extension option.
 
 - U21. With concentric radii 8 and 24, the annulus is painted with the ramp.
   Before-start fills the hole and after-end fills the exterior. Exchanging

@@ -62,6 +62,15 @@ check(near(GradientGeometry.radial(at: (3, 4), start: (0, 0), startRadius: 2, en
 check(near(GradientGeometry.radial(at: (3, 4), start: (0, 0), startRadius: 6, end: (0, 0), endRadius: -2), 0.25))
 check(GradientGeometry.radial(at: (1, 0), start: (0, 0), startRadius: 2, end: (0, 0), endRadius: 6) == nil)
 check(near(GradientGeometry.radial(at: (1, 0), start: (0, 0), startRadius: 2, end: (0, 0), endRadius: 6, extensionOptions: .before), -0.25))
+// A contracting eccentric gradient reaches its zero-radius end at t = 1.
+check(GradientGeometry.radial(at: (2, 3), start: (0, 0), startRadius: 4, end: (2, 3), endRadius: 0) == 1)
+// Concentric radii 7 and 32 reach zero radius at t = -7/25.
+check(near(GradientGeometry.radial(at: (0, 0), start: (0, 0), startRadius: 7, end: (0, 0), endRadius: 32, extensionOptions: .before), -7.0 / 25))
+check(GradientGeometry.radial(at: (0, 0), start: (0, 0), startRadius: 7, end: (0, 0), endRadius: 32) == nil)
+// The eccentric cone with radii 3 and 9 reaches its apex at (-1,-2), t = -1/2.
+check(near(GradientGeometry.radial(at: (-1, -2), start: (0, 0), startRadius: 3, end: (2, 4), endRadius: 9, extensionOptions: .before), -0.5))
+check(GradientGeometry.radial(at: (-1, -2), start: (0, 0), startRadius: 3, end: (2, 4), endRadius: 9, extensionOptions: .after) == nil)
+check(GradientGeometry.radial(at: (0, 0), start: (0, 0), startRadius: 0, end: (2, 3), endRadius: 4) == 0)
 // Cylinder: distance two from either center gives t = 1/4 or 3/4.
 check(near(GradientGeometry.radial(at: (4, 0), start: (0, 0), startRadius: 2, end: (8, 0), endRadius: 2), 0.75))
 check(near(GradientGeometry.radial(at: (8, 0), start: (0, 0), startRadius: 2, end: (8, 0), endRadius: 2), 0.75))

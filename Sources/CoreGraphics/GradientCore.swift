@@ -98,6 +98,13 @@ enum GradientGeometry {
             if b == 0 { return c == 0 ? 0 : nil }
             roots = [-c / b]
         } else {
+            // The zero-radius circle passes through the apex alone. Compare
+            // its coordinates without dividing by the radius difference or
+            // computing a discriminant that can round below zero.
+            if dr != 0 && u * dr == -radius * x && v * dr == -radius * y {
+                let t = -radius / dr
+                return extensionOptions.location(t) == nil ? nil : t
+            }
             let discriminant = b * b - 4 * a * c
             guard discriminant >= 0 else { return nil }
             let root = discriminant.squareRoot()
