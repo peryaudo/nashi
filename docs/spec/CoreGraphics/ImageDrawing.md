@@ -5,8 +5,9 @@ Spec memo for drawing a `CGImage` into a bitmap `CGContext` with `draw(_:in:byTi
 (PROMPT.md §7.6 step 2, a baseline area: nothing under `Sources/`). Documentation statements are
 own-words summaries of the cited pages.
 
-State of this memo (2026-12-19): the oracle has not run for this area. Everything under
-"Unspecified" is open. Observations quoted from other areas name their golden.
+State of this memo (2026-12-19): the oracle has recorded the 168 public goldens for this area.
+The numbered oracle answers below cite those goldens by probe id, relative to
+`CoreGraphics/ImageDrawing/` unless otherwise qualified.
 
 ## Sources
 
@@ -79,7 +80,10 @@ Color and alpha [Qimg]
 
 ### Expected values
 
-Derived here, not stated by a page. They are what the probes compare the open points with.
+Derived here, not stated by a page. N1 is confirmed at the sampled centers and corners
+by `enlarge_eight` and `enlarge_unequal`. N2 is confirmed for the ordinary alpha kinds
+by U16 and U24 below, within the sample tolerance. U18 and U19 describe out-of-range
+components.
 
 - N1. Under quality `none` and a whole scale factor `k`, each source pixel becomes a `k` by `k` block
   of its own color.
@@ -109,7 +113,7 @@ Derived here, not stated by a page. They are what the probes compare the open po
 - **Backdrops**: opaque `(0.8, 0.2, 0.4, 1)`, translucent with the same color and alpha 0.5, and
   untouched (transparent), painted as three bands under one image with `normal`.
 
-## Unspecified: confirm with a probe
+## Questions posed for the oracle
 
 The type and the state
 - U1. The raw values of the five cases of `CGInterpolationQuality`, and the text of
@@ -118,7 +122,7 @@ The type and the state
   The reflected name of the type: under `CoreGraphics` or `__C`.
 - U2. The oracle compiler rejected each of the three conformances listed in [IQ]: `Encodable`,
   `Decodable` and `CustomDebugStringConvertible`. Individual runtime conformance checks and the
-  conditional array conformance checks await goldens. JSON encoding of an array of cases cannot
+  conditional array conformance checks are answered below. JSON encoding of an array of cases cannot
   be compiled under the pinned SDK.
 - U3. `interpolationQuality` of a new bitmap context; what is read after setting each case; what is
   read after setting the raw value 1000, if U1 gives such a value. After save, set `high`, restore
@@ -253,8 +257,192 @@ Tiling
   horizontal and vertical copies inside the clip, over the three backdrops, with an
   additional sample outside the clip in each band.
 
-A call that ends the process is recorded only as such, with its precondition and the neighboring
-inputs that return.
+## Oracle answers to the numbered questions
+
+All sample tuples expressed as bytes below are the normalized golden samples multiplied
+by 255 and rounded. These observations apply to the inputs of the questions above.
+
+### Type and state
+
+- U1. Default, none, low, medium, high have raw values 0, 1, 2, 4, 3, all round-trip
+  (`quality_raw_values`). The raw initializer accepts all tested unnamed values
+  (-1, 5, 1000) unchanged (`quality_invalid_raw`), consistent with an open raw-value
+  domain. `quality_descriptions` gives `CGInterpolationQuality(rawValue: n)` and
+  `__C.CGInterpolationQuality(rawValue: n)` for description and debug respectively
+  with those five numbers. The reflected name is `__C.CGInterpolationQuality`
+  (`quality_reflected_name`).
+- U2. The three runtime checks for CustomDebugStringConvertible, Decodable and
+  Encodable in `compile_CGInterpolationQuality_conforms_*` all record false, contrary
+  to the [IQ] conformance list. Both array checks also return false (`quality_codable`).
+- U3. Initial raw value 0, all five named values read back unchanged, and 1000
+  reads back as -24 (`quality_state`), consistent with signed 8-bit truncation.
+  Restore returns 1 (`quality_saved_state`). Inside and after a transparency layer
+  the value is 2 (`quality_transparency_layer`).
+
+### Placement, reduction and rectangles
+
+- U4. Row 0 is at highest y. `equal_size` samples from low to high y and
+  records green bytes 210, 120, 30, four of each.
+- U5. N1 holds at all three points per cell in both enlargements
+  (`enlarge_eight`, `enlarge_unequal`).
+- U6. The cell centers and outside sample agree for CTM and rectangle scaling
+  (`scale_ctm`, `enlarge_eight`).
+- U7. At the four in-image points `interpolation_none_false` and
+  `interpolation_none_true` give gray bytes 0, 0, 255, 255.
+  `interpolation_default_false` and `interpolation_high_false` both give
+  0, 63, 192, 255. Default and high interpolate even when shouldInterpolate
+  is false, contrary to a literal reading of [should]. The proposed linear
+  values in U7 do not match these recorded values.
+- U8. All five levels return the same twelve cell colors and transparent outside
+  sample (`equal_quality_default`, `equal_quality_none`, `equal_quality_low`,
+  `equal_quality_medium`, `equal_quality_high`).
+- U9. The selected pixel is at zero-based column and memory row floor(k/2)
+  for each tested factor. The 2-by-2 cell gives white (1,1), the 3-by-3 cell gives
+  (60,60,128) (1,1), the 4-by-4 cell gives (140,140,128) (2,2), and the
+  4-by-2 cell gives (140,80,128) (2,1). The flipped 2-by-2 and 4-by-4 cases
+  choose the same pixel. Goldens: `reduce_2_2_false`, `reduce_2_2_true`,
+  `reduce_3_3_false`, `reduce_4_2_false`, `reduce_4_4_false`, `reduce_4_4_true`.
+- U10. All three draw as standardized (`negative_width`, `negative_height`,
+  `negative_both`).
+- U11. All calls return with transparent samples throughout (`zero_width`,
+  `zero_height`, `zero_rect`, `null_rect`, `infinite_rect`, `nan_origin`,
+  `infinite_width`).
+- U12. The visible cells are unshifted, columns 1...3 of memory rows 1 and 0
+  (`outside_bitmap`).
+- U13. All six transforms give the original cell colors at the CTM-mapped
+  centers (`flip_y`, `flip_x`, `flip_both`, `rotate_clockwise`,
+  `rotate_counterclockwise`, `transpose`).
+- U14. The cell colors survive rotation and shear at the mapped centers
+  (`rotate_thirty`, `shear`).
+- U15. The singular sample is transparent, the restored sample is
+  (40,210,200,255) and its outside sample transparent (`singular_transform`).
+
+### Formats and alpha
+
+- U16. All drawing format probes record exists true. The RGB alpha formats
+  (`format_rgba`, `format_argb`, `format_bgra`, `format_rgba_big`,
+  `format_straight_rgba`, `format_straight_argb`, `format_srgb`,
+  `format_rgba16`, `format_rgba_float`, `format_rgba_half`) agree with N2.
+  The 0.6-alpha pixel over opaque, translucent and untouched bands gives
+  (113,112,194,255), (72,102,173,204), (31,92,153,153) respectively.
+  Gray alpha formats `format_gray_alpha` and `format_gray_straight` likewise
+  agree, giving (128,66,87,255), (87,56,66,204), (46,46,46,153).
+  `format_rgb24`, `format_skip_first`, `format_skip_last` and
+  `format_rgb101010_noneSkipFirst` give opaque RGB (51,153,255), (153,51,102),
+  (204,102,51), (0,0,0) over every band. The packed words in
+  `format_rgb101010_noneSkipLast` give (13,102,191), (38,140,89), (51,217,140),
+  (0,0,0), all opaque. Gray without alpha is opaque with equal RGB channels
+  (`format_gray8`, `format_gamma_gray`: 77,153,0,255; `format_gray16`:
+  77,152,0,255). Lower depths and packed formats are detailed in U20.
+- U17. All three preserve the backdrop at the nonzero-color, zero-alpha cell
+  (`straight_zero_alpha`, `straight_zero_alpha_argb`, `straight_zero_alpha_gray`).
+- U18. Both premultiplied kinds retain stored color above alpha and clamp the
+  composite to the byte range. The samples over opaque, black and untouched
+  are (255,131,112,255), (200,100,50,255), (200,100,50,100) respectively
+  (`above_alpha_premultipliedFirst`, `above_alpha_premultipliedLast`).
+- U19. Samples agree with limiting float components to 0...1 before global alpha
+  and compositing. The first pixel gives (230,25,115,255) over opaque and
+  (128,0,64,128) over untouched; alpha 1.5 gives (64,64,64,128) over untouched
+  (`float_outside_range`).
+- U20. Samples agree with full-range expansion to 0...255. The 5-bit triplet
+  1,15,30 gives 8,123,246 (`format_packed555`, `format_rgb555`);
+  6-bit 1,31,62 gives 4,125,250 (`format_packed565`). The 2-bit 1,2 gives
+  85,170 (`format_gray2`); 4-bit 7 gives 119 (`format_gray4`); 1-bit 0,1
+  gives 0,255 (`format_gray1`).
+- U21. `decode_gray_invert` gives gray 255,178,102,0. `decode_gray_range`
+  gives 0,27,179,255, consistent with expanding [0.25,0.75] to [0,1] and
+  clipping. `decode_rgb_skip` inverts red, leaves green, and expands the
+  blue pair [0,0.5] to [0,1], yielding (204,153,255), (102,51,204),
+  (51,102,102), (255,0,0). `decode_premultiplied` agrees with undoing
+  premultiplication, inverting each channel, then premultiplying again:
+  (31,92,153,153) becomes (122,61,0,153) over untouched, with zero alpha
+  remaining transparent.
+- U22. BGRA stores reversed RGB byte order with alpha last; the half-alpha
+  sample is (128,77,26,128) (`destination_bgra`). The skip-last destination
+  stores (26,77,128,128), including the fourth byte, and an untouched
+  pixel has all four bytes zero (`destination_skip_last`).
+- U23. The cropped grid draws the four selected colors (`cropped_grid`).
+  The snapshot draws (26,77,128,128) (`snapshot_image`). The 1-bit crop draws
+  the original source bits in the selected rows: top to bottom 01000, 11100,
+  10000 (`cropped_bit_image`), although the identical crop in
+  `CGImage/crop_bit_three_rows` reports just two provider bytes 68,136.
+
+### State and masks
+
+- U24. N2 holds. Over untouched, samples of (0.2,0.6,1) are (26,77,128,128)
+  for both opaque and no-alpha sources and (16,46,77,77) for the 0.6-alpha
+  source (`global_alpha_opaque`, `global_alpha_no_alpha`,
+  `global_alpha_translucent`); the other bands agree with the formula.
+- U25. The original cell colors survive the fill color setting (`fill_color`).
+- U26. Both clip tests give the same two surviving cell colors and other
+  samples transparent (`clip_image`, `intersected_clips`).
+- U27. Plain drawing retains the path (`path_retained_false`, empty=false).
+  Tiled drawing discards it (`path_retained_true`, empty=true).
+- U28. Inverse alpha multiplies fill alpha and global alpha. Over untouched,
+  the 8-bit mask gives alpha bytes 255,191,127,0 (`mask_eight`). With one
+  bit, 0 paints fully and 1 leaves the backdrop intact (`mask_one`).
+  Fill alpha and global alpha 0.5 both give 128,96,64,0
+  (`mask_fill_alpha`, `mask_global_alpha`). Decode [1,0] reverses coverage
+  to 0,64,128,255 (`mask_decode`). As in U4, row 0 is at the top:
+  `mask_row_order` gives alpha 255,223,191,159,127,95,63,31,0 from top to bottom.
+
+### Blend modes
+
+- U29. The nine in-image samples per mode agree with the filled-rectangle
+  compositing rules of BlendModes within the sample tolerance. The goldens are
+  `blend_normal`, `blend_multiply`, `blend_screen`, `blend_overlay`,
+  `blend_darken`, `blend_lighten`, `blend_colorDodge`, `blend_colorBurn`,
+  `blend_softLight`, `blend_hardLight`, `blend_difference`, `blend_exclusion`,
+  `blend_hue`, `blend_saturation`, `blend_color`, `blend_luminosity`,
+  `blend_clear`, `blend_copy`, `blend_sourceIn`, `blend_sourceOut`,
+  `blend_sourceAtop`, `blend_destinationOver`, `blend_destinationIn`,
+  `blend_destinationOut`, `blend_destinationAtop`, `blend_xor`,
+  `blend_plusDarker`, `blend_plusLighter`. For instance the last two over
+  alpha 0.5 with source alpha 0.6 give (125,196,185,255) and (151,222,211,255),
+  matching the samples cited in BlendModes.
+- U30. All six leave the sampled backdrop unchanged outside the rectangle,
+  both inside and outside the clip (`blend_clear`, `blend_copy`,
+  `blend_sourceIn`, `blend_sourceOut`, `blend_destinationIn`,
+  `blend_destinationAtop`).
+- U31. All six replace the backdrop with transparent black in the alpha-zero
+  cell (same six goldens as U30).
+- U32. The alpha 0.5 cases agree with composing with the scaled source
+  (`blend_alpha_copy`, `blend_alpha_multiply`, `blend_alpha_sourceIn`,
+  `blend_alpha_plusLighter`). For the 0.6-alpha cell over untouched,
+  copy, multiply and plusLighter give (73,54,61,77), sourceIn gives transparent
+  black. Copy without alpha yields opaque samples in all bands
+  (`blend_copy_no_alpha`); multiply with straight alpha matches premultiplied
+  (`blend_multiply_straight`, `blend_multiply`).
+
+### Tiling
+
+- U33. The center and outside samples agree for explicit false and the omitted
+  argument (`explicit_false`, `enlarge_eight`).
+- U34. The phase agrees with [draw]. `tile_phase` and `tile_distant_phase`
+  have the same 256 samples cycling through four columns and three rows.
+- U35. Enlarged tiles repeat the cell colors at the enlarged spacing
+  (`tile_enlarged`); reduced tiles are all white, as in U9 (`tile_reduced`).
+- U36. Both clip rectangles contain tiles with the same phase, with the gap
+  transparent (`tile_clip`).
+- U37. All three CTMs map the tile copies as predicted (`tile_flip`,
+  `tile_scale`, `tile_rotation`).
+- U38. The negative sizes give the same phase and colors as standardized
+  (`tile_negative`, `tile_phase`).
+- U39. All four return with transparent samples (`tile_zero_width`,
+  `tile_zero_height`, `tile_null`, `tile_infinite`).
+- U40. Neighboring copies agree with single-copy compositing within byte rounding.
+  Over untouched the samples are (31,92,153,153) for normal and multiply and
+  (16,46,77,77) with global alpha 0.5 (`tile_translucent_normal`,
+  `tile_translucent_multiply`, `tile_translucent_alpha`). Copy replaces the
+  backdrop with (31,92,153,153) or transparent black according to the tile cell,
+  preserving samples outside the clip (`tile_translucent_copy`).
+- U41. `mask_tile` agrees with direct mask drawing in U28 within one byte.
+  Neighboring copies give identical samples for the same cell in each band,
+  and outside the clip the backdrop is unchanged.
+
+## Ended the process
+
+The public drawing goldens record returning calls, including the invalid rectangles above.
 
 ## Holdout coverage
 
@@ -262,11 +450,11 @@ The holdout repeats public behaviors with different raw inputs, source colors or
 quality values and saved state, placement and whole-factor scaling, flips, rotation, shear,
 negative rectangles and clipping by the bitmap, interpolation settings, alpha and packed
 formats, decode, global alpha and blend modes, tile placement and clipping, masks,
-cropped images and bitmap snapshots. The oracle has yet to establish the observations.
+cropped images and bitmap snapshots. The public observations above establish the baseline.
 
 ## Not probed
 
-Unspecified as well; each point names the inputs that would settle it.
+Remaining questions beyond the observations above; each point names inputs that would settle it.
 
 - **The interpolation filters.** What `default`, `low`, `medium` and `high` compute when the image is
   scaled and may be interpolated. The two-pixel source of U7 and a single white pixel among black ones,
