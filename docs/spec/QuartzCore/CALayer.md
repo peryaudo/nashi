@@ -482,28 +482,53 @@ The probes were discarded. The boundary goldens cited in U47 observe the state
 immediately before the setters and make the same assignments with zero in place
 of NaN.
 
-## Supplemental probes awaiting oracle answers
+Oracle request 001797674250380-03c78c7c ended the process for four `frame`
+assignments on a detached model CALayer with identity transform, bounds
+(5, 6, 40, 60), position (100, 120) and anchorPoint (0.25, 0.75):
 
-- `frame_set_projective_anchor_z` assigns a frame with a y rotation concatenated
-  with perspective, a noncentral anchor and anchorPointZ = 20. The bounds,
-  position and resulting frame distinguish affine and projective setter rules.
+- `frame = CGRect(x: 10, y: 20, width: 40, height: -CGFloat.infinity)`
+  and `frame = CGRect(x: 10, y: 20, width: -CGFloat.infinity, height: 60)`
+  raised CALayerInvalidGeometry for a NaN position component.
+- `frame = CGRect(x: 10, y: 20, width: 40, height: CGFloat.infinity)`
+  and `frame = CGRect(x: 10, y: 20, width: CGFloat.infinity, height: 60)`
+  raised CALayerInvalidGeometry for a NaN bounds size component after
+  setting the position.
+
+The derived position and bounds must contain no NaN. The corresponding
+`frame_size_infinity_boundary` probe records the state before assigning
+and replaces each infinite dimension with a large finite value of the same
+sign. Its golden awaits the next oracle run.
+
+## Supplemental oracle answers
+
+- `frame_set_projective_anchor_z` assigns (100, 130, 120, 70) with a y rotation
+  concatenated with perspective, a noncentral anchor and anchorPointZ = 20.
+  It stores bounds (15, -25, 120, 70) and position (130, 182.5), and reads
+  frame (94.872686, 125.440748, 54.353036, 76.079002). The sampled setter
+  uses the requested size without affine inversion for this non-affine matrix.
 - `convert_parent_anchor_z_perspective_*` converts points and rectangles between
-  a child and its grandparent, in both directions, through a parent with an
-  independent perspective sublayerTransform, y rotation and anchorPointZ = 30.
-  Three child depths distinguish whether the parent's anchor depth enters the
-  conversion.
-- `convert_successive_z_rotations_rect_*` compares direct and intermediate
-  rectangle conversions across 30- and 45-degree rotations, in both directions.
-  The recorded extents distinguish mapping the original corners from bounding
-  the rectangle at each step.
+  a child and its grandparent through a parent with perspective sublayerTransform,
+  y rotation and anchorPointZ = 30. For point (20, 5) at child z = 0, 50, -40,
+  child-to-root results are respectively (216.553232, 107.391304),
+  (218.784825, 84.444444), (215.363049, 119.62963). The reverse results for the
+  same input are (-224.659838, -112.75), (-173.64683, -66.5),
+  (-265.470245, -149.75). For rectangle (20, 5, 70, 35), the outward extents
+  are respectively (56.236145, 30.434783), (71.857297, 38.888889),
+  (47.904865, 25.925926); the reverse extents are (87.132572, 40.25),
+  (68.190709, 31.5), (102.286063, 47.25). Both overload directions agree.
+- `convert_successive_z_rotations_rect_*` returns a direct rectangle size of
+  (28.377183, 38.983785) versus (53.12592, 53.12592) when explicitly converted
+  through the intermediate layer, in both directions. This supports mapping
+  the original corners in direct conversion.
 - The `opacity_nonfinite_*`, `cornerRadius_nonfinite_*` and
-  `borderWidth_nonfinite_*` probes each assign one of NaN, positive infinity
-  and negative infinity, then read the model getter. Separate calls isolate
-  possible process termination.
-- The `frame_size_*_infinity` and `bounds_size_*_infinity` probes assign positive
-  and negative infinity to width or height separately, with nonzero initial
-  bounds and position and a noncentral anchor. Each records the resulting bounds,
-  position and frame when the call returns. The oracle outcome will establish
-  whether any assignment or derived-frame read terminates the process.
+  `borderWidth_nonfinite_*` goldens preserve NaN and both signed infinities
+  in the model getters.
+- The `bounds_size_*_infinity` goldens record positive infinity for the
+  assigned dimension, unchanged position (100, 120), and a derived frame
+  with negative infinity as the corresponding origin and positive infinity
+  as the corresponding size. For a negative infinite input dimension the
+  corresponding bounds origin also becomes negative infinity. All four
+  assignments and derived-frame reads return. The matching `frame` setters
+  terminate the process as recorded above.
 - The two `convertTime` compile probes use Double for the time argument and
-  result, so they can compile without importing CoreFoundation.
+  result and have fresh goldens recording compiled=true.
