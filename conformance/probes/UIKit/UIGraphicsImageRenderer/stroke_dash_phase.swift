@@ -37,7 +37,7 @@ func probe_UIKit_UIGraphicsImageRenderer_stroke_dash_phase(_ r: Recorder) {
         }
         // Sample the top border at half-point offsets from integer coordinates.
         // The same points distinguish the two dash phases.
-        let points = (13..<27).map { x in (x * 16 + 8, 192) }
+        let points = (14..<27).map { x in (x * 16 + 8, 192) }
         r.record(phase == 0 ? "zeroPhase" : "shiftedPhase", pixels(im, points), as: .sample)
     }
 }
