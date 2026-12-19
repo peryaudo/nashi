@@ -269,21 +269,24 @@ The public goldens establish the expected values for these probes.
   zero angle and all three tested axes, with propagation of nonfinite entries and loss of the
   original negative zero. Even a rotation constructed as identity takes the concatenation path.
 
-## Not probed
+## Additional probes awaiting oracle values
 
-- The exact normalization cutoff remains between the recorded squared lengths at 1e-10 and
-  0.5. The implementation uses the double-precision ULP at one (`CGFloat.ulpOfOne`) for the
-  squared-length comparison. Record full matrix bits at the square root of that value and its
-  immediate neighbors, and axes of length 1e-8, 1e-6, 1e-4 and 1e-2, including mixed axes.
-- The exact angular snapping cutoff remains between 1e-7 and 1e-6 radians near zero. The
-  implementation uses `Float.ulpOfOne` as the sine/cosine tolerance pending observations at
-  neighboring angles around that value. Record full matrix bits at both signs of `Float.ulpOfOne`
-  converted to CGFloat and its immediate neighbors, and offsets of those magnitudes around
-  quarter turns.
-
-- The arithmetic order of general inverses is not uniquely identified by the recorded matrices.
-  Record inverses of dense matrices with widely differing magnitudes and cancellation in multiple
-  distinct cofactors, with the bits of all entries.
+- The normalization cutoff remains between tested axis lengths 1e-10 and 0.5 for a coordinate
+  axis (their squares are 1e-20 and 0.25). `rotation_axis_ulp_boundary` records full matrix bits
+  at intermediate lengths from 1e-9 through 0.1, around the square root of `CGFloat.ulpOfOne`,
+  and around its equal-component mixed-axis counterpart. Mixed axes with component proportions
+  0.6 and 0.8 test an approximately equal total length in another direction. Narrow the boundary
+  further if the new observations locate it elsewhere.
+- The angular snapping cutoff remains between 1e-7 and 1e-6 radians near zero.
+  `rotation_snapping_ulp_boundary` records both signs of offsets spanning this range, including
+  `Float.ulpOfOne` expressed as CGFloat with neighbors in both precisions, about zero, pi/2
+  and pi, for coordinate and mixed axes. It also observes the adjacent representable angles
+  around the shifted cardinal angles to distinguish snapping of sine from snapping of cosine.
+- The arithmetic order of general inverses is not uniquely identified by the previous matrices.
+  `invert_dense_cancellation` records all sixteen inverse entry bits for four dense decimal
+  matrices with nearly proportional rows or columns and widely differing magnitudes, and for
+  their transpositions and row/column permutations. These move cancellation in the cofactors
+  and determinant among different terms.
 
 ## Target verification
 
