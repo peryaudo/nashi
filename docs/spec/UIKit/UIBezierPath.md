@@ -69,11 +69,14 @@ documented member and conformance, and the option set `UIRectCorner`, whole.
 - Every member [B] lists has an entry (compared with the page 2026-12-19; `membersTranscribed` true).
   No member of `CGContext` is among them.
 - `init(CGPath:)` (B/init(cgpath:)-7bop1) and `init(ovalInRect:)` (B/init(ovalinrect:)) have pages with a
-  declaration, the availability of the class and no text. They look like older spellings of
-  `init(cgPath:)` and `init(ovalIn:)`; the pages mark neither as deprecated. Unspecified: confirm with a
-  probe whether the iOS compiler accepts each call or rejects the spelling. Their compile probes are
-  `compile_UIBezierPath_init_selector_CGPath` and `compile_UIBezierPath_init_selector_ovalInRect`
-  (the first is not named `..._init_CGPath`, which differs from an existing probe only in case).
+  declaration, the availability of the class and no text. The pages mark neither as deprecated.
+  The oracle's initial compiler run rejected `init(CGPath:)` as obsoleted in Swift 3 and renamed
+  to `init(cgPath:)`, and `init(ovalInRect:)` as obsoleted in Swift 3 and renamed to `init(ovalIn:)`
+  (recorded in commit `9f5cb0637d`). Both documented spellings are unavailable in current Swift.
+  Their inventory entries carry null availability for every listed platform, `deprecated: false`
+  and `compileProbe: null`. The probes `compile_UIBezierPath_init_selector_CGPath` and
+  `compile_UIBezierPath_init_selector_ovalInRect` now compile `init(cgPath:)` and `init(ovalIn:)`,
+  respectively.
 - `CGLineCap` and `CGLineJoin` belong to `CoreGraphics/Stroke`; `CGPath`, its elements and
   `applyWithBlock(_:)` to `CoreGraphics/CGPath`; `CGBlendMode` to
   `CoreGraphics/BlendModes`; the renderer and its format to `UIKit/UIGraphicsImageRenderer`;

@@ -1,20 +1,18 @@
 <!-- SPDX-License-Identifier: Apache-2.0 -->
 # UIKit/UIBezierPath
 
-- 2026-12-18 (spec) The initializers `init(CGPath:)`
-  (https://developer.apple.com/documentation/uikit/uibezierpath/init(cgpath:)-7bop1) and
-  `init(ovalInRect:)`
-  (https://developer.apple.com/documentation/uikit/uibezierpath/init(ovalinrect:)) have a page with a
-  declaration and no text. They are second spellings of `init(cgPath:)` and `init(ovalIn:)`, which
-  have full pages. Since 2026-12-19 both have an `api-docs` entry; whether the iOS compiler accepts
-  them is open until their compile probes have run on the oracle (`docs/spec/UIKit/UIBezierPath.md`, "Scope").
+- 2026-12-19 (spec) The oracle's compiler rejected `init(CGPath:)` and `init(ovalInRect:)`
+  as obsoleted in Swift 3, renamed to `init(cgPath:)` and `init(ovalIn:)` respectively
+  (commit `9f5cb0637d`, `docs/spec/UIKit/UIBezierPath.md`, "Scope"). Both documented spellings
+  have unavailable inventory entries. The two selector compile probes now compile the renamed
+  spellings.
 
-- 2026-12-18 (baseline) `make conform FILTER=UIKit/UIBezierPath` printed
-  `UIKit/UIBezierPath: public 0/305 PASS (305 FAIL)` and
-  `conform: 0/305 PASS (305 FAIL); not everything passes`.
+- 2026-12-19 (baseline) `make conform FILTER=UIKit/UIBezierPath` printed
+  `UIKit/UIBezierPath: public 0/307 PASS (307 FAIL)` and
+  `conform: 0/307 PASS (307 FAIL); not everything passes`.
   The Linux baseline lacks UIKit, including UIBezierPath and UIRectCorner, and
   therefore cannot build these probes. The later `area UIKit/UIBezierPath` item
-  owes all 305 failures, with the renderer and drawing prerequisites supplied by
+  owes all 307 failures, with the renderer and drawing prerequisites supplied by
   their respective areas. No TRAP or NO_GOLDEN results. Every public probe below
   (relative to UIKit/UIBezierPath) is FAIL.
 
@@ -104,6 +102,8 @@
   - `compile_UIBezierPath_init_rect`
   - `compile_UIBezierPath_init_roundedRect_byRoundingCorners_cornerRadii`
   - `compile_UIBezierPath_init_roundedRect_cornerRadius`
+  - `compile_UIBezierPath_init_selector_CGPath`
+  - `compile_UIBezierPath_init_selector_ovalInRect`
   - `compile_UIBezierPath_isEmpty`
   - `compile_UIBezierPath_lineCapStyle`
   - `compile_UIBezierPath_lineJoinStyle`
