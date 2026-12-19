@@ -540,6 +540,32 @@ must be at least the width times the pixel size and divisible by the pixel
 size in bytes; automatic allocation rounds that minimum up to a multiple
 of 32.
 
+### Drawing over initialized storage across layouts (awaiting oracle answers)
+
+`layout_normal_fill`, `layout_copy_fill` and `layout_clear_rect` each
+record the exact integer bytes of an interior pixel in an 8-by-8 caller
+bitmap after one operation. Each probe uses a fresh context and restores
+all its caller bytes to the initial pixel before each operation.
+
+- DeviceRGB: alpha raw values 1, 2, 5 and 6, each at orders 0, 8192 and
+  16384. The two initial pixels have component bytes (24, 60, 105, 153)
+  and (75, 139, 201, 255), arranged by the storage order established by
+  `create_rgb_order_formats`. The last component is alpha or the skipped
+  byte, so its nonzero initial values distinguish preserving it, writing
+  source alpha, compositing it, and clearing it.
+- DeviceGray: alpha 0 starts with gray bytes 73 and 171 in separate
+  contexts; alpha 7 starts with alpha bytes 153 and 255. Alpha 1 and 5
+  each start with gray-plus-alpha bytes (73, 153) and (171, 255).
+  All four layouts use order 0.
+
+The normal and copy probes fill with RGB (0.8, 0.3, 0.1) and color
+alpha 0.4. The clear probe clears the same full-bitmap rectangle using
+the default graphics state. The two independent initial pixels distinguish
+source replacement from destination-dependent blending, and the exact
+bytes expose whether the layouts with skipped or absent alpha change
+their storage or compositing behavior. Creation success is recorded in
+each case. The three probes await their first oracle answers.
+
 The supported bitmap spaces are DeviceRGB, sRGB and DeviceGray. Other component
 widths and raw order/alpha inputs outside the observed domain trap pending
 implementation, except for the five-bit DeviceRGB, premultipliedLast,
