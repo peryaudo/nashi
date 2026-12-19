@@ -27,7 +27,7 @@ func probe_CoreGraphics_Shading_fennel_pond_letter(_ r: Recorder) {
                                 bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue)!
         context.clip(to: [CGRect(x: 4, y: 4, width: 18, height: 56), CGRect(x: 40, y: 4, width: 18, height: 56)])
         context.drawShading(shading)
-        let points = [(7,32),(15,32),(28,32),(35,32),(45,32),(50,32),(57,32),(62,32)]
+        let points = [(7,32),(15,32),(28,32),(35,32),(45,32),(50,32),(53,32),(62,32)]
         let samples = points.map { x, y in
             let offset = ((size - 1 - y) * size + x) * 4
             return (0..<4).map { Double(buffer[offset + $0]) / 255 }

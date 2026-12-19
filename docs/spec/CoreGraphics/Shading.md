@@ -3,8 +3,8 @@
 
 Spec memo for `CGShading`, `CGFunction` with its callback table, and `CGContext.drawShading(_:)`
 (PROMPT.md §7.6 step 2, a baseline area: nothing under `Sources/`). Documentation statements are
-own-words summaries of the cited pages. No probe of this area has been run on the oracle yet, so
-every item U1–U41 below is open.
+own-words summaries of the cited pages. The initial oracle run has recorded public observations. The numbered questions below describe the
+coverage, with the callback reevaluation question still open as noted under U20 and U22.
 
 ## Sources
 
@@ -178,6 +178,22 @@ the cited gradient item gives for the same colors and geometry.
   over the oracle's repeated runs.
 - U22. A callback that changes its colors between two drawings through `info`: whether the second drawing
   shows the old or the new ones.
+
+  Oracle observations in the public goldens for `callback_stages` and `changed_callback_state`:
+  the former records no calls at function or shading creation, a call during the first draw and
+  no call during the second draw. Its contexts allocate their own data and no pixels are read.
+  The latter records red changing from 51/255 to 204/255 across two draws, using caller-owned
+  bitmap storage that is read and a changed color in the callback state. The general reevaluation
+  rule remains open.
+
+  The public `callback_owned_*` and `callback_supplied_*` probes compare the same shading and
+  geometry with context-owned and caller-owned bitmap storage, with and without pixel reads,
+  and with the color unchanged or changed between draws. They reset the call flag after each
+  draw and after each read to distinguish evaluation at those stages. The accessor variants
+  use `context.data` with caller-owned storage, and the read variants use the supplied buffer
+  directly. The reused variants draw twice into one context. The sequential variants release
+  each context before creating the next, while the other two-context variants keep both alive.
+  These observations are awaiting an oracle run.
 
 ### Colors along the shading
 

@@ -15,7 +15,7 @@ func probe_CoreGraphics_Shading_negative_start(_ r: Recorder) {
     }, releaseInfo: nil)
     let candidate = CGFunction(info: nil, domainDimension: 1, domain: [0, 1], rangeDimension: 4, range: [0, 1, 0, 1, 0, 1, 0, 1], callbacks: &callbacks)
     guard let function = candidate else { r.record("functionCreated", false); return }
-    let shading = CGShading(radialSpace: space, start: CGPoint(x: 32, y: 32), startRadius: -1, end: CGPoint(x: 32, y: 32), endRadius: 24, function: function, extendStart: false, extendEnd: false)
+    let shading = CGShading(radialSpace: space, start: CGPoint(x: 32, y: 32), startRadius: -3, end: CGPoint(x: 32, y: 32), endRadius: 24, function: function, extendStart: false, extendEnd: false)
     r.record("created", shading != nil)
     guard let shading else { return }
     let size = 64

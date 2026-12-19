@@ -26,7 +26,7 @@ func probe_CoreGraphics_Shading_yarrow_meadow_journal(_ r: Recorder) {
                                 space: CGColorSpaceCreateDeviceRGB(),
                                 bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue)!
         context.drawShading(shading)
-        let points = [(32, 32), (37, 32), (43, 32), (48, 32), (52, 32), (32, 48), (59, 32), (60, 32)]
+        let points = [(32, 32), (35, 32), (43, 32), (48, 32), (55, 32), (32, 48), (59, 32), (60, 32)]
         let samples = points.map { x, y in
             let offset = ((size - 1 - y) * size + x) * 4
             return (0..<4).map { Double(buffer[offset + $0]) / 255 }

@@ -26,7 +26,7 @@ func probe_CoreGraphics_Shading_willow_meadow_journal(_ r: Recorder) {
                                 space: CGColorSpaceCreateDeviceRGB(),
                                 bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue)!
         context.drawShading(shading)
-        let points = [(4, 32), (12, 32), (19, 32), (27, 32), (39, 32), (39, 12), (52, 32), (60, 32)]
+        let points = [(4, 32), (12, 32), (19, 32), (25, 32), (39, 32), (39, 12), (52, 32), (60, 32)]
         let samples = points.map { x, y in
             let offset = ((size - 1 - y) * size + x) * 4
             return (0..<4).map { Double(buffer[offset + $0]) / 255 }

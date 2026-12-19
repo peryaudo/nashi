@@ -28,7 +28,7 @@ func probe_CoreGraphics_Shading_radial_clip_ellipse(_ r: Recorder) {
         context.addEllipse(in: CGRect(x: 8, y: 8, width: 48, height: 48))
         context.clip()
         context.drawShading(shading)
-        let points = [(7,32),(15,32),(28,32),(35,32),(45,32),(50,32),(57,32),(62,32)]
+        let points = [(4,32),(15,32),(28,32),(35,32),(45,32),(50,32),(60,32),(62,32)]
         let samples = points.map { x, y in
             let offset = ((size - 1 - y) * size + x) * 4
             return (0..<4).map { Double(buffer[offset + $0]) / 255 }
