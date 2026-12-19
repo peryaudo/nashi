@@ -171,8 +171,8 @@ public final class CGContext: Hashable {
     }
 
     private func draw(_ shape: PathCore, rule: CGPathFillRule, clear: Bool) {
-        guard validTransform, !shape.elements.isEmpty else { return }
-        let coverage = shape.coverage(width: width, height: height, rule: rule)
+        guard !shape.elements.isEmpty else { return }
+        let coverage = shape.finiteContours.coverage(width: width, height: height, rule: rule)
         guard let w = Int32(exactly: width), let h = Int32(exactly: height),
               let stride = Int32(exactly: drawingStride) else {
             nashiUnimplemented(clear ? "CGContext.clear(_:)" : "CGContext.fill(_:)")
@@ -333,27 +333,14 @@ public final class CGContext: Hashable {
         intersectClip(shape, rule: rule)
     }
     private func intersectClip(_ shape: PathCore, rule: CGPathFillRule) {
-        var mask = shape.coverage(width: width, height: height, rule: rule)
+        let finiteShape = shape.finiteContours
+        var mask = finiteShape.coverage(width: width, height: height, rule: rule)
         if let old = state.clip {
             for i in mask.indices { mask[i] = Self.multiply(mask[i], old[i]) }
         }
         state.clip = mask
-        state.clipBounds = (state.clipBounds ?? deviceBounds).intersection(shape.controlBounds)
-        var minX = width, maxX = 0, minY = height, maxY = 0
-        for row in 0..<height {
-            for column in 0..<width where mask[row * width + column] != 0 {
-                minX = min(minX, column)
-                maxX = max(maxX, column + 1)
-                minY = min(minY, height - row - 1)
-                maxY = max(maxY, height - row)
-            }
-        }
-        if minX >= maxX || minY >= maxY {
-            state.clipBounds = .null
-        } else {
-            let coveredBounds = CGRect(x: minX, y: minY, width: maxX - minX, height: maxY - minY)
-            state.clipBounds = state.clipBounds?.intersection(coveredBounds)
-        }
+        state.clipBounds = (state.clipBounds ?? deviceBounds).intersection(finiteShape.controlBounds)
+
     }
     public func resetClip() { state.clip = nil; state.clipBounds = nil }
     public func beginPath() { path = PathCore() }
@@ -368,7 +355,10 @@ public final class CGContext: Hashable {
         guard p.x.isFinite, p.y.isFinite else { return }
         path.elements.append(.line(p))
     }
-    public func addRect(_ rect: CGRect) { addPath(CGPath(rect: rect, transform: nil)) }
+    public func addRect(_ rect: CGRect) {
+        guard !rect.isNull, ![rect.origin.x, rect.origin.y, rect.size.width, rect.size.height].contains(where: { $0.isNaN }) else { return }
+        addPath(CGPath(rect: rect, transform: nil))
+    }
     public func addEllipse(in rect: CGRect) { addPath(CGPath(ellipseIn: rect, transform: nil)) }
     public func addPath(_ path: CGPath) {
         guard validTransform else { return }
@@ -398,7 +388,7 @@ public class CGPath: Hashable {
         core.elements += shape(rect).applying(transform).elements
     }
     public init(rect: CGRect, transform: UnsafePointer<CGAffineTransform>?) {
-        append(rect, transform: transform?.pointee ?? .identity, shape: PathCore.rectangle)
+        core.elements += PathCore.rectangle(rect).applying(transform?.pointee ?? .identity).elements
     }
     public init(ellipseIn rect: CGRect, transform: UnsafePointer<CGAffineTransform>?) {
         append(rect, transform: transform?.pointee ?? .identity, shape: PathCore.ellipse)
@@ -409,10 +399,8 @@ public class CGPath: Hashable {
     }
 
     fileprivate func addRounded(_ rect: CGRect, width: CGFloat, height: CGFloat, transform: CGAffineTransform) {
-        guard !width.isNaN, !height.isNaN else { return }
         append(rect, transform: transform) {
-            PathCore.roundedRectangle($0, radiusX: min(max(0, width), $0.width / 2),
-                                      radiusY: min(max(0, height), $0.height / 2))
+            PathCore.roundedRectangle($0, radiusX: width, radiusY: height)
         }
     }
 
@@ -425,14 +413,16 @@ public class CGPath: Hashable {
 public final class CGMutablePath: CGPath {
     public override init() { super.init() }
     public func addRect(_ rect: CGRect, transform: CGAffineTransform = .identity) {
-        append(rect, transform: transform, shape: PathCore.rectangle)
+        core.elements += PathCore.rectangle(rect).applying(transform).elements
     }
     public func addEllipse(in rect: CGRect, transform: CGAffineTransform = .identity) {
         append(rect, transform: transform, shape: PathCore.ellipse)
     }
     public func addRoundedRect(in rect: CGRect, cornerWidth: CGFloat, cornerHeight: CGFloat,
                                transform: CGAffineTransform = .identity) {
-        addRounded(rect, width: cornerWidth, height: cornerHeight, transform: transform)
+        // The mutable builder clamps an unordered radius to the half extent.
+        addRounded(rect, width: cornerWidth.isNaN ? rect.width / 2 : cornerWidth,
+                   height: cornerHeight.isNaN ? rect.height / 2 : cornerHeight, transform: transform)
     }
 }
 

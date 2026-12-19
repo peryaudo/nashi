@@ -37,6 +37,33 @@ struct PathCore {
         PathCore(elements: elements.map { $0.applying(transform) })
     }
 
+    // Invalid coordinates are retained in path values, but cannot contribute
+    // coverage. Keep independent finite contours available for drawing.
+    var finiteContours: PathCore {
+        var result = PathCore()
+        var contour: [Element] = []
+        var valid = true
+        func finish() {
+            if valid { result.elements += contour }
+            contour.removeAll(keepingCapacity: true)
+            valid = true
+        }
+        for element in elements {
+            let points: [CGPoint]
+            switch element {
+            case .move(let p): finish(); points = [p]
+            case .line(let p): points = [p]
+            case .quad(let c, let p): points = [c, p]
+            case .cubic(let a, let b, let p): points = [a, b, p]
+            case .close: points = []
+            }
+            valid = valid && points.allSatisfy { $0.x.isFinite && $0.y.isFinite }
+            contour.append(element)
+        }
+        finish()
+        return result
+    }
+
     static func rectangle(_ rect: CGRect) -> PathCore {
         PathCore(elements: [
             .move(CGPoint(x: rect.minX, y: rect.minY)),
@@ -56,10 +83,9 @@ struct PathCore {
     }
 
     static func roundedRectangle(_ rect: CGRect, radiusX: CGFloat, radiusY: CGFloat) -> PathCore {
-        precondition(radiusX.isFinite && radiusY.isFinite)
-        let rx = min(max(0, radiusX), rect.width / 2)
-        let ry = min(max(0, radiusY), rect.height / 2)
-        guard rx > 0 && ry > 0 else { return rectangle(rect) }
+        let rx = radiusX.isNaN ? radiusX : min(max(0, radiusX), rect.width / 2)
+        let ry = radiusY.isNaN ? radiusY : min(max(0, radiusY), rect.height / 2)
+        if rx <= 0 || ry <= 0 { return rectangle(rect) }
         var path = PathCore()
         for (center, start) in [
             (CGPoint(x: rect.maxX - rx, y: rect.minY + ry), -CGFloat.pi / 2),
@@ -77,9 +103,8 @@ struct PathCore {
     // at most a quarter turn. The tangent factor is 4/3 tan(sweep/4).
     mutating func addArc(center: CGPoint, radiusX: CGFloat, radiusY: CGFloat,
                          start: CGFloat, sweep: CGFloat) {
-        precondition(center.x.isFinite && center.y.isFinite)
         precondition(start.isFinite && sweep.isFinite && abs(sweep) <= 2 * .pi)
-        precondition(radiusX.isFinite && radiusY.isFinite && radiusX >= 0 && radiusY >= 0)
+        precondition(!(radiusX < 0) && !(radiusY < 0))
         func direction(_ angle: CGFloat) -> CGPoint {
             let a = angle.truncatingRemainder(dividingBy: 2 * .pi)
             switch a {

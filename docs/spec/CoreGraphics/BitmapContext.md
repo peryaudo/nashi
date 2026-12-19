@@ -259,7 +259,7 @@ State, transformation, clip
 - U20. Two nested saves restore the alpha, fill color, CTM, clip and blend mode, as shown by
   the distinct blended regions [0.811765, 0.313725, 0.188235, 1] and
   [0.188235, 0.439216, 0.811765, 1] and unchanged background (`nested_state`).
-- U21. A zero scale on one axis prevents painting, and restoring recovers drawing (`singular_scale`).
+- U21. A zero scale on one axis prevents painting newly specified rectangles, and restoring recovers drawing (`singular_scale`).
 - U22. Disjoint rectangles clip to their union, leaving the gap unpainted even though the
   bounds are [0, 0, 64, 64] (`clip_rect_union`). Clipping to an empty array or an empty path
   changes nothing. On a new context the whole bitmap stays paintable with bounds [0, 0, 64, 64]
@@ -403,7 +403,7 @@ strides with different color, size, stride or destination inputs.
 ## Rectangle implementation scope
 
 BitmapContextFills uses the U1–U17 rectangle observations and U19–U21
-for state and transformations. Clip and path operations await BitmapContextPaths.
+for state and transformations.
 BitmapContextPaths uses PathCore geometry and the FreeType grayscale outline
 rasterizer selected in ADR-0252, with pixman compositing. The current path is
 stored in device coordinates and the saved graphics state carries the clip mask.
@@ -414,42 +414,36 @@ path equality and agreeing hashes follow the same-construction comparisons in
 the CGPath memo, U54. The separate EdgeCoverage memo describes the remaining questions about fractional
 rasterization and edge quantization.
 
-For complex clip intersections, the earlier oracle observations establish the
-sampled interior and the bounds of axis-aligned rectangular intersections.
-The implementation intersects the geometric bounds with the covered pixel extents.
-The following additional public probes await oracle answers:
+### Additional path and clipping oracle answers
 
-- `clip_offset_ellipses` clips successively to two overlapping, diagonally
-  offset ellipses of unequal sizes with fractional origins. It records
-  `boundingBoxOfClipPath` after each clip and after a translation and nonuniform
-  scale. The lens is smaller than the intersection of the two bounding rectangles,
-  distinguishing bounds of the actual clip from bounds of the input rectangles
-  or pixel extents. Interior and exterior samples check that the clip stays
-  fixed in device space under the later CTM.
-- `clip_rotated_polygons` uses two parallel rectangles rotated by 45 degrees
-  about a fractional translation. Their perpendicular offsets are 6 and 20
-  in separate contexts for widths of 16 along the perpendicular axis.
-  The second case has overlapping device-space bounding rectangles but disjoint
-  polygons. Bounds are recorded after each clip and after undoing the rotation
-  and changing the translation, followed by interior and exterior samples.
-  This distinguishes bounding rectangle intersection from geometric intersection,
-  including empty intersections and changes of the user-space bounding box.
-- `zero_sized_path_rectangles` varies zero width, zero height and both together
-  across `CGContext.addRect`, the immutable rectangle initializer and
-  `CGMutablePath.addRect`. `nonfinite_path_rectangles` repeats the three
-  constructions for NaN and both infinities in each rectangle component
-  independently. Both record context path emptiness before and after fill and
-  exact integer RGBA samples, distinguishing absent paths, retained degenerate
-  paths, rejected drawing, and drawing extending to the bitmap boundaries.
-- `nonfinite_rounded_radii` varies NaN and both infinities independently in
-  each corner radius, with the other radius fixed at 24. It uses both rounded
-  rectangle path builders, records context path emptiness before and after
-  filling, and samples the corner, side middles, center and exterior. This
-  distinguishes empty, rectangular, clamped-rounded and unpainted results.
-- `fill_path_singular_ctm` adds a finite rectangle under the identity CTM
-  before applying a zero horizontal scale. It records emptiness before and
-  after filling and exact interior and exterior pixel bytes, distinguishing
-  suppression under a singular CTM from filling the already fixed path.
+- `clip_offset_ellipses` records the first ellipse bounds [5.25, 8.75, 40, 34]
+  and the intersection [24.75, 20.25, 20.5, 22.5], matching intersection of the
+  input device-space bounding rectangles. After translation and nonuniform
+  scale, the reported bounds are [14.333333, 30.333333, 13.666667, 30].
+- `clip_rotated_polygons` confirms that bounds are computed from intersected
+  device-space bounding rectangles and mapped back through the inverse CTM.
+  Even the disjoint rotated polygons have nonempty reported bounds: the
+  intersection is [-16, -6, 32, 32] in the rotated coordinates, while all
+  sampled pixels are transparent. The overlapping pair also reports bounds
+  larger than its geometric intersection. The mask intersection determines
+  drawing independently of the reported bounds. This contradicts a reading
+  of [clip] in which the bounds enclose only the actual clipped region.
+- `zero_sized_path_rectangles` records nonempty paths before the fill for
+  all three constructions and all three zero-size combinations, transparent
+  samples and an empty path afterward.
+- `nonfinite_path_rectangles` records nonempty paths for immutable and mutable
+  rectangle builders for all twelve component/value combinations. Context
+  `addRect` rejects NaN in any component and positive infinity in the origin,
+  but retains the tested infinite extents and negative infinite origins.
+  Every tested fill consumes the path and leaves the samples transparent.
+- `nonfinite_rounded_radii` records nonempty paths for both builders. The
+  immutable NaN-radius shapes leave all samples transparent, while mutable
+  NaN-radius shapes have the same sampled pixels as positive infinite radii
+  (consistent with clamping to half the side). Negative infinite radii give
+  the sampled square corners in both builders. All fills consume the path.
+- `fill_path_singular_ctm` records a nonempty path before filling, an empty
+  path afterward and opaque interior pixels. A singular CTM applied after
+  path construction does not suppress the existing device-space path fill.
 
 ### Additional public oracle answers
 
