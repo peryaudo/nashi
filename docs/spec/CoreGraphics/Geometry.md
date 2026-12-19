@@ -475,22 +475,26 @@ bit-encoding probe sources.
   The oracle records all three nil statuses as false and raw values `0`, `4`, and
   `4294967295`, matching direct initialization.
 
-## Not probed
+## Additional non-finite operand probes awaiting oracle answers
 
-No golden records the following, and this memo states no oracle answer for them.
+- U19: `rect_divide_infinite_distances` records both slice and remainder component bits
+  at negative and positive infinity from each of the four edges, for an ordinary rectangle,
+  `infinite`, and a NaN-width rectangle. This distinguishes clamping to zero or the extent
+  from arithmetic that propagates infinity or NaN.
+- U7, U9, U11 and U13–U19: the `rect_nonfinite_*` public probes use a negative-infinite
+  or NaN origin coordinate on each axis, with finite extents. They also test a finite
+  fractional origin with positive or negative infinite extent on each axis. Classification,
+  derived dimensions and coordinates, standardized components, integral, inset, offset,
+  union, intersection, both containment predicates, intersection predicate and division
+  are recorded independently. Binary rectangle operations test both operand orders with
+  ordinary overlapping or displaced rectangles, null and infinite. These inputs distinguish
+  propagation of the exceptional component from canonicalization and ordinary edge arithmetic.
+- U20: `cgpoint_nonfinite_equality` and `cgsize_nonfinite_equality` record `==` and
+  `equalTo(_:)` for matching and opposite-signed infinities on both axes, and matching
+  second components that are both NaN or one NaN and one finite. Their corresponding `*_nonfinite_hash` probes compare
+  hashes against hashes formed by combining the two components in order, in the same process.
 
-- U19. Unspecified: confirm with a probe. `divided` at a distance of positive or negative infinity:
-  whether it is limited to the extent and to zero like a finite distance, from each edge of an
-  ordinary rectangle, of `infinite` and of one with a NaN width.
-- U9, U11, U13 to U19. Unspecified: confirm with a probe. The derived values and operations of a
-  rectangle whose origin has a negative-infinite or NaN coordinate. `rect_classification_2`,
-  `rect_classification_3` and `rect_classification_8` record only its three classifications.
-- U9, U13 to U16. Unspecified: confirm with a probe. The derived values and operations of a
-  rectangle with a finite origin and an infinite width or height, positive or negative: whether the
-  standardized origin, the center and the far edge become infinite or NaN.
-- U20. Unspecified: confirm with a probe. Point and size equality and component hashing for equal
-  positive-infinite components, opposite-signed infinite components, and NaN in the second
-  component. Record `==`, `equalTo(_:)` and hash comparisons in the same process.
+The new probes await an oracle run. This memo states no oracle answer for those inputs yet.
 
 ### Additional finite operand oracle answers
 
