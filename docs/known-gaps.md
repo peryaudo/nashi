@@ -17,7 +17,7 @@ Things Nashi does not do, with the reason. Entries are added by the decision rul
   `collect_by_time_cancel_pending`, `collect_by_time_empty_windows`,
   `collect_by_time_failure_pending`, `collect_by_time_completion_exhausted`,
   `collect_by_time_returned_demand`.
-  The Timing judge reported 243/250 public probes passing and 9/9 regression cases
+  The Timing judge in `Combine/fuzz-trial-time` reported 243/250 public probes passing and 10/10 regression cases
   passing. These seven fail to build because the compiler resolves collect to
   the existing integer-count overload. None is listed in PASSING.txt.
 
