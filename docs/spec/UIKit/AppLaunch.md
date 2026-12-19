@@ -496,3 +496,34 @@ flags), in this order:
 
 These are target results only. The flow still needs to capture and decode both standalone
 oracle logs before deciding whether the ordering, state and flags match.
+
+## Outstanding oracle comparison
+
+The flow needs two separate app-tree requests for the standalone observations above. Materialize
+the first Swift block in "Probe coverage" as `launch-at-main.swift` and the same block with
+`@main` removed and the top-level entry point appended as `launch-direct.swift`. From the item
+worktree the flow requests each source using the existing app-tree interface:
+
+```sh
+harness/oracle-request --kind app-tree --app-source launch-at-main.swift
+harness/oracle-request --kind app-tree --app-source launch-direct.swift
+```
+
+For each successful result, locate the marker container in the root controller view by its
+frame (10, 20, 100, 100). Its direct children's frames are in container coordinates. Read
+them in increasing y order, requiring y to start at zero and increase by two. Decode each
+frame [x, y, width, height] into the row (x, width minus one, height minus one).
+Compare the full ordered list independently to the target table. The required observations are:
+
+- Q4: flags modulo four in rows 2 and 3, distinguishing nil, empty and nonempty launch options.
+- Q5: delegate installation in row 1, shared and delegate identity in rows 2, 3 and 13.
+- Q8: order of rows 1 through 14, including any repeated layout events, and application
+  state at every event.
+- Q9: the four window and controller flags in row 11, with the position of that row
+  relative to the appearance callbacks.
+
+Retain both request IDs and source hashes with their decoded lists and record each comparison
+against the target. The existing ordinary area goldens cannot settle this task because their
+host has already launched. These requests must complete through the flow, since the probe
+author does not request the oracle. A successful app-tree result that lacks the appearance or
+activation events is incomplete evidence for the launch sequence.
