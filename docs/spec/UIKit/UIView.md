@@ -618,12 +618,15 @@ order inside each callback. The pseudonyms below are the probe's view labels.
   promised by [tint]. Both receiver and descendant effective tint are equal
   to the assigned pattern and to each other.
 
-## Not probed
+## Awaiting oracle observations
 
-- V54: the reverse point conversion across windows and detached trees is
-  not recorded, although both rectangle directions are recorded.
-- V65: NaN in affine b, c, d, tx and ty has no independent observation.
-  Negative infinity in alpha is also unobserved.
+- V54: convert_cross_trees now also records the reverse point conversion
+  across windows and detached trees, layer conversions in each direction,
+  and the reverse self conversion.
+- V65: transform_nan_{b,c,d,tx,ty} assign NaN independently to the five
+  remaining affine components and record the view and layer geometry.
+  alpha_infinity_negative records the view alpha and layer opacity after
+  assigning negative infinity.
 
 ## Ended the process
 
