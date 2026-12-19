@@ -1,0 +1,33 @@
+{
+  "probe": "UIKit/UIColor/sparrow_near_hedge",
+  "records": [
+    {
+      "key": "value.space",
+      "kind": "value",
+      "value": "kCGColorSpaceExtendedSRGB"
+    },
+    {
+      "key": "value.components",
+      "kind": "value",
+      "value": ["+Infinity", "+Infinity", 0.91, 0.38]
+    },
+    {
+      "key": "value.bits",
+      "kind": "value",
+      "value": ["7ff0000000000000", "7ff0000000000000", "3fed1eb851eb851f", "3fd851eb851eb852"]
+    },
+    {
+      "key": "value.alpha",
+      "kind": "value",
+      "value": 0.38
+    },
+    {
+      "key": "value.alphaBits",
+      "kind": "value",
+      "value": "3fd851eb851eb852"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2253a77f97e09e40e0e2c8290dd76a1aa96089f8ec242ddda47dd0ee306a08a4"
+}

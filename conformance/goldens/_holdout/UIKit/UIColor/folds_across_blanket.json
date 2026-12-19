@@ -1,0 +1,368 @@
+{
+  "probe": "UIKit/UIColor/folds_across_blanket",
+  "records": [
+    {
+      "key": "0.originalGetter.success",
+      "kind": "value",
+      "value": [true, true, true]
+    },
+    {
+      "key": "0.originalGetter.alphas",
+      "kind": "value",
+      "value": [-0.75, -0.75, -0.75]
+    },
+    {
+      "key": "0.originalQuartzAlpha",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "0.original.equal",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "0.original.getter.success",
+      "kind": "value",
+      "value": [true, true, true]
+    },
+    {
+      "key": "0.original.getter.alphas",
+      "kind": "value",
+      "value": [0.0, 0.0, 0.0]
+    },
+    {
+      "key": "0.original.quartzAlpha",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "0.original.quartzEqual",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "0.clamped.equal",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "0.clamped.getter.success",
+      "kind": "value",
+      "value": [true, true, true]
+    },
+    {
+      "key": "0.clamped.getter.alphas",
+      "kind": "value",
+      "value": [0.0, 0.0, 0.0]
+    },
+    {
+      "key": "0.clamped.quartzAlpha",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "0.clamped.quartzEqual",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "0.other.equal",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "0.other.getter.success",
+      "kind": "value",
+      "value": [true, true, true]
+    },
+    {
+      "key": "0.other.getter.alphas",
+      "kind": "value",
+      "value": [0.0, 0.0, 0.0]
+    },
+    {
+      "key": "0.other.quartzAlpha",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "0.other.quartzEqual",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "1.originalGetter.success",
+      "kind": "value",
+      "value": [true, true, true]
+    },
+    {
+      "key": "1.originalGetter.alphas",
+      "kind": "value",
+      "value": [-0.125, -0.125, -0.125]
+    },
+    {
+      "key": "1.originalQuartzAlpha",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "1.original.equal",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "1.original.getter.success",
+      "kind": "value",
+      "value": [true, true, true]
+    },
+    {
+      "key": "1.original.getter.alphas",
+      "kind": "value",
+      "value": [0.0, 0.0, 0.0]
+    },
+    {
+      "key": "1.original.quartzAlpha",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "1.original.quartzEqual",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "1.clamped.equal",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "1.clamped.getter.success",
+      "kind": "value",
+      "value": [true, true, true]
+    },
+    {
+      "key": "1.clamped.getter.alphas",
+      "kind": "value",
+      "value": [0.0, 0.0, 0.0]
+    },
+    {
+      "key": "1.clamped.quartzAlpha",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "1.clamped.quartzEqual",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "1.other.equal",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "1.other.getter.success",
+      "kind": "value",
+      "value": [true, true, true]
+    },
+    {
+      "key": "1.other.getter.alphas",
+      "kind": "value",
+      "value": [0.0, 0.0, 0.0]
+    },
+    {
+      "key": "1.other.quartzAlpha",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "1.other.quartzEqual",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "2.originalGetter.success",
+      "kind": "value",
+      "value": [true, true, true]
+    },
+    {
+      "key": "2.originalGetter.alphas",
+      "kind": "value",
+      "value": [1.25, 1.25, 1.25]
+    },
+    {
+      "key": "2.originalQuartzAlpha",
+      "kind": "value",
+      "value": 1.0
+    },
+    {
+      "key": "2.original.equal",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "2.original.getter.success",
+      "kind": "value",
+      "value": [true, true, true]
+    },
+    {
+      "key": "2.original.getter.alphas",
+      "kind": "value",
+      "value": [1.0, 1.0, 1.0]
+    },
+    {
+      "key": "2.original.quartzAlpha",
+      "kind": "value",
+      "value": 1.0
+    },
+    {
+      "key": "2.original.quartzEqual",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "2.clamped.equal",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "2.clamped.getter.success",
+      "kind": "value",
+      "value": [true, true, true]
+    },
+    {
+      "key": "2.clamped.getter.alphas",
+      "kind": "value",
+      "value": [1.0, 1.0, 1.0]
+    },
+    {
+      "key": "2.clamped.quartzAlpha",
+      "kind": "value",
+      "value": 1.0
+    },
+    {
+      "key": "2.clamped.quartzEqual",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "2.other.equal",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "2.other.getter.success",
+      "kind": "value",
+      "value": [true, true, true]
+    },
+    {
+      "key": "2.other.getter.alphas",
+      "kind": "value",
+      "value": [1.0, 1.0, 1.0]
+    },
+    {
+      "key": "2.other.quartzAlpha",
+      "kind": "value",
+      "value": 1.0
+    },
+    {
+      "key": "2.other.quartzEqual",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "3.originalGetter.success",
+      "kind": "value",
+      "value": [true, true, true]
+    },
+    {
+      "key": "3.originalGetter.alphas",
+      "kind": "value",
+      "value": [3.0, 3.0, 3.0]
+    },
+    {
+      "key": "3.originalQuartzAlpha",
+      "kind": "value",
+      "value": 1.0
+    },
+    {
+      "key": "3.original.equal",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "3.original.getter.success",
+      "kind": "value",
+      "value": [true, true, true]
+    },
+    {
+      "key": "3.original.getter.alphas",
+      "kind": "value",
+      "value": [1.0, 1.0, 1.0]
+    },
+    {
+      "key": "3.original.quartzAlpha",
+      "kind": "value",
+      "value": 1.0
+    },
+    {
+      "key": "3.original.quartzEqual",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "3.clamped.equal",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "3.clamped.getter.success",
+      "kind": "value",
+      "value": [true, true, true]
+    },
+    {
+      "key": "3.clamped.getter.alphas",
+      "kind": "value",
+      "value": [1.0, 1.0, 1.0]
+    },
+    {
+      "key": "3.clamped.quartzAlpha",
+      "kind": "value",
+      "value": 1.0
+    },
+    {
+      "key": "3.clamped.quartzEqual",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "3.other.equal",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "3.other.getter.success",
+      "kind": "value",
+      "value": [true, true, true]
+    },
+    {
+      "key": "3.other.getter.alphas",
+      "kind": "value",
+      "value": [1.0, 1.0, 1.0]
+    },
+    {
+      "key": "3.other.quartzAlpha",
+      "kind": "value",
+      "value": 1.0
+    },
+    {
+      "key": "3.other.quartzEqual",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "513dcd420e2d1615988b7c7f3c8998afe8eba2862457db4f58e8eaf27346a13e"
+}

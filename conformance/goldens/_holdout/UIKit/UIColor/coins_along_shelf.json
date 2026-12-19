@@ -1,0 +1,323 @@
+{
+  "probe": "UIKit/UIColor/coins_along_shelf",
+  "records": [
+    {
+      "key": "0.0.0.bits",
+      "kind": "value",
+      "value": ["3fe70a3d70a3d70a", "3fd1f8a0902de00d", "3fd1f8a0902de00d", "3fe570a3d70a3d71"]
+    },
+    {
+      "key": "0.0.1.bits",
+      "kind": "value",
+      "value": ["3fd70a3d70a3d70a", "bfc3d07c84b5dcc5", "bfc3d07c84b5dcc5", "3fe570a3d70a3d71"]
+    },
+    {
+      "key": "0.0.2.bits",
+      "kind": "value",
+      "value": ["3ff3851eb851eb85", "3ff9923a29c779a7", "3ff9923a29c779a7", "3fe570a3d70a3d71"]
+    },
+    {
+      "key": "0.1.0.bits",
+      "kind": "value",
+      "value": ["3fe70a3d70a3d70a", "3fd1f8a0902de00d", "3fd1f8a0902de00d", "3fe570a3d70a3d71"]
+    },
+    {
+      "key": "0.1.1.bits",
+      "kind": "value",
+      "value": ["3fd70a3d70a3d70a", "bfc3d07c84b5dcc5", "bfc3d07c84b5dcc5", "3fe570a3d70a3d71"]
+    },
+    {
+      "key": "0.1.2.bits",
+      "kind": "value",
+      "value": ["3ff3851eb851eb85", "3ff9923a29c779a7", "3ff9923a29c779a7", "3fe570a3d70a3d71"]
+    },
+    {
+      "key": "0.2.0.bits",
+      "kind": "value",
+      "value": ["3fe70a3d70a3d70a", "3fd1f8a0902de00d", "3fd1f8a0902de00d", "3fe570a3d70a3d71"]
+    },
+    {
+      "key": "0.2.1.bits",
+      "kind": "value",
+      "value": ["3fd70a3d70a3d70a", "bfc3d07c84b5dcc5", "bfc3d07c84b5dcc5", "3fe570a3d70a3d71"]
+    },
+    {
+      "key": "0.2.2.bits",
+      "kind": "value",
+      "value": ["3ff3851eb851eb85", "3ff9923a29c779a7", "3ff9923a29c779a7", "3fe570a3d70a3d71"]
+    },
+    {
+      "key": "1.0.0.bits",
+      "kind": "value",
+      "value": ["3fe70a3d70a3d70a", "3fe70a3d70a3d709", "3fd1f8a0902de00d", "3fe570a3d70a3d71"]
+    },
+    {
+      "key": "1.0.1.bits",
+      "kind": "value",
+      "value": ["3fd70a3d70a3d70a", "3fd70a3d70a3d708", "bfc3d07c84b5dcc5", "3fe570a3d70a3d71"]
+    },
+    {
+      "key": "1.0.2.bits",
+      "kind": "value",
+      "value": ["3ff3851eb851eb85", "3ff3851eb851eb85", "3ff9923a29c779a7", "3fe570a3d70a3d71"]
+    },
+    {
+      "key": "1.1.0.bits",
+      "kind": "value",
+      "value": ["3fe70a3d70a3d70a", "3fe70a3d70a3d70a", "3fd1f8a0902de00d", "3fe570a3d70a3d71"]
+    },
+    {
+      "key": "1.1.1.bits",
+      "kind": "value",
+      "value": ["3fd70a3d70a3d70a", "3fd70a3d70a3d70a", "bfc3d07c84b5dcc5", "3fe570a3d70a3d71"]
+    },
+    {
+      "key": "1.1.2.bits",
+      "kind": "value",
+      "value": ["3ff3851eb851eb85", "3ff3851eb851eb85", "3ff9923a29c779a7", "3fe570a3d70a3d71"]
+    },
+    {
+      "key": "1.2.0.bits",
+      "kind": "value",
+      "value": ["3fe70a3d70a3d70a", "3fe70a3d70a3d70a", "3fd1f8a0902de00d", "3fe570a3d70a3d71"]
+    },
+    {
+      "key": "1.2.1.bits",
+      "kind": "value",
+      "value": ["3fd70a3d70a3d70a", "3fd70a3d70a3d70a", "bfc3d07c84b5dcc5", "3fe570a3d70a3d71"]
+    },
+    {
+      "key": "1.2.2.bits",
+      "kind": "value",
+      "value": ["3ff3851eb851eb85", "3ff3851eb851eb85", "3ff9923a29c779a7", "3fe570a3d70a3d71"]
+    },
+    {
+      "key": "2.0.0.bits",
+      "kind": "value",
+      "value": ["3fd1f8a0902de010", "3fe70a3d70a3d70a", "3fd1f8a0902de00d", "3fe570a3d70a3d71"]
+    },
+    {
+      "key": "2.0.1.bits",
+      "kind": "value",
+      "value": ["bfc3d07c84b5dcbd", "3fd70a3d70a3d70a", "bfc3d07c84b5dcc5", "3fe570a3d70a3d71"]
+    },
+    {
+      "key": "2.0.2.bits",
+      "kind": "value",
+      "value": ["3ff9923a29c779a6", "3ff3851eb851eb85", "3ff9923a29c779a7", "3fe570a3d70a3d71"]
+    },
+    {
+      "key": "2.1.0.bits",
+      "kind": "value",
+      "value": ["3fd1f8a0902de00d", "3fe70a3d70a3d70a", "3fd1f8a0902de00d", "3fe570a3d70a3d71"]
+    },
+    {
+      "key": "2.1.1.bits",
+      "kind": "value",
+      "value": ["bfc3d07c84b5dcc5", "3fd70a3d70a3d70a", "bfc3d07c84b5dcc5", "3fe570a3d70a3d71"]
+    },
+    {
+      "key": "2.1.2.bits",
+      "kind": "value",
+      "value": ["3ff9923a29c779a7", "3ff3851eb851eb85", "3ff9923a29c779a7", "3fe570a3d70a3d71"]
+    },
+    {
+      "key": "2.2.0.bits",
+      "kind": "value",
+      "value": ["3fd1f8a0902de00d", "3fe70a3d70a3d70a", "3fd1f8a0902de00d", "3fe570a3d70a3d71"]
+    },
+    {
+      "key": "2.2.1.bits",
+      "kind": "value",
+      "value": ["bfc3d07c84b5dcc5", "3fd70a3d70a3d70a", "bfc3d07c84b5dcc5", "3fe570a3d70a3d71"]
+    },
+    {
+      "key": "2.2.2.bits",
+      "kind": "value",
+      "value": ["3ff9923a29c779a7", "3ff3851eb851eb85", "3ff9923a29c779a7", "3fe570a3d70a3d71"]
+    },
+    {
+      "key": "3.0.0.bits",
+      "kind": "value",
+      "value": ["3fd1f8a0902de00d", "3fe70a3d70a3d70a", "3fe70a3d70a3d709", "3fe570a3d70a3d71"]
+    },
+    {
+      "key": "3.0.1.bits",
+      "kind": "value",
+      "value": ["bfc3d07c84b5dcc5", "3fd70a3d70a3d70a", "3fd70a3d70a3d706", "3fe570a3d70a3d71"]
+    },
+    {
+      "key": "3.0.2.bits",
+      "kind": "value",
+      "value": ["3ff9923a29c779a7", "3ff3851eb851eb85", "3ff3851eb851eb86", "3fe570a3d70a3d71"]
+    },
+    {
+      "key": "3.1.0.bits",
+      "kind": "value",
+      "value": ["3fd1f8a0902de00d", "3fe70a3d70a3d70a", "3fe70a3d70a3d70a", "3fe570a3d70a3d71"]
+    },
+    {
+      "key": "3.1.1.bits",
+      "kind": "value",
+      "value": ["bfc3d07c84b5dcc5", "3fd70a3d70a3d70a", "3fd70a3d70a3d70a", "3fe570a3d70a3d71"]
+    },
+    {
+      "key": "3.1.2.bits",
+      "kind": "value",
+      "value": ["3ff9923a29c779a7", "3ff3851eb851eb85", "3ff3851eb851eb85", "3fe570a3d70a3d71"]
+    },
+    {
+      "key": "3.2.0.bits",
+      "kind": "value",
+      "value": ["3fd1f8a0902de00d", "3fe70a3d70a3d706", "3fe70a3d70a3d70a", "3fe570a3d70a3d71"]
+    },
+    {
+      "key": "3.2.1.bits",
+      "kind": "value",
+      "value": ["bfc3d07c84b5dcc5", "3fd70a3d70a3d702", "3fd70a3d70a3d70a", "3fe570a3d70a3d71"]
+    },
+    {
+      "key": "3.2.2.bits",
+      "kind": "value",
+      "value": ["3ff9923a29c779a7", "3ff3851eb851eb86", "3ff3851eb851eb85", "3fe570a3d70a3d71"]
+    },
+    {
+      "key": "4.0.0.bits",
+      "kind": "value",
+      "value": ["3fd1f8a0902de00d", "3fd1f8a0902de014", "3fe70a3d70a3d70a", "3fe570a3d70a3d71"]
+    },
+    {
+      "key": "4.0.1.bits",
+      "kind": "value",
+      "value": ["bfc3d07c84b5dcc5", "bfc3d07c84b5dcb4", "3fd70a3d70a3d70a", "3fe570a3d70a3d71"]
+    },
+    {
+      "key": "4.0.2.bits",
+      "kind": "value",
+      "value": ["3ff9923a29c779a7", "3ff9923a29c779a4", "3ff3851eb851eb85", "3fe570a3d70a3d71"]
+    },
+    {
+      "key": "4.1.0.bits",
+      "kind": "value",
+      "value": ["3fd1f8a0902de00d", "3fd1f8a0902de00d", "3fe70a3d70a3d70a", "3fe570a3d70a3d71"]
+    },
+    {
+      "key": "4.1.1.bits",
+      "kind": "value",
+      "value": ["bfc3d07c84b5dcc5", "bfc3d07c84b5dcc5", "3fd70a3d70a3d70a", "3fe570a3d70a3d71"]
+    },
+    {
+      "key": "4.1.2.bits",
+      "kind": "value",
+      "value": ["3ff9923a29c779a7", "3ff9923a29c779a7", "3ff3851eb851eb85", "3fe570a3d70a3d71"]
+    },
+    {
+      "key": "4.2.0.bits",
+      "kind": "value",
+      "value": ["3fd1f8a0902de00d", "3fd1f8a0902de00d", "3fe70a3d70a3d70a", "3fe570a3d70a3d71"]
+    },
+    {
+      "key": "4.2.1.bits",
+      "kind": "value",
+      "value": ["bfc3d07c84b5dcc5", "bfc3d07c84b5dcc5", "3fd70a3d70a3d70a", "3fe570a3d70a3d71"]
+    },
+    {
+      "key": "4.2.2.bits",
+      "kind": "value",
+      "value": ["3ff9923a29c779a7", "3ff9923a29c779a7", "3ff3851eb851eb85", "3fe570a3d70a3d71"]
+    },
+    {
+      "key": "5.0.0.bits",
+      "kind": "value",
+      "value": ["3fe70a3d70a3d70a", "3fd1f8a0902de00d", "3fe70a3d70a3d70a", "3fe570a3d70a3d71"]
+    },
+    {
+      "key": "5.0.1.bits",
+      "kind": "value",
+      "value": ["3fd70a3d70a3d70a", "bfc3d07c84b5dcc5", "3fd70a3d70a3d70a", "3fe570a3d70a3d71"]
+    },
+    {
+      "key": "5.0.2.bits",
+      "kind": "value",
+      "value": ["3ff3851eb851eb85", "3ff9923a29c779a7", "3ff3851eb851eb85", "3fe570a3d70a3d71"]
+    },
+    {
+      "key": "5.1.0.bits",
+      "kind": "value",
+      "value": ["3fe70a3d70a3d70a", "3fd1f8a0902de00d", "3fe70a3d70a3d70a", "3fe570a3d70a3d71"]
+    },
+    {
+      "key": "5.1.1.bits",
+      "kind": "value",
+      "value": ["3fd70a3d70a3d70a", "bfc3d07c84b5dcc5", "3fd70a3d70a3d70a", "3fe570a3d70a3d71"]
+    },
+    {
+      "key": "5.1.2.bits",
+      "kind": "value",
+      "value": ["3ff3851eb851eb85", "3ff9923a29c779a7", "3ff3851eb851eb85", "3fe570a3d70a3d71"]
+    },
+    {
+      "key": "5.2.0.bits",
+      "kind": "value",
+      "value": ["3fe70a3d70a3d70a", "3fd1f8a0902de00d", "3fe70a3d70a3d706", "3fe570a3d70a3d71"]
+    },
+    {
+      "key": "5.2.1.bits",
+      "kind": "value",
+      "value": ["3fd70a3d70a3d70a", "bfc3d07c84b5dcc5", "3fd70a3d70a3d702", "3fe570a3d70a3d71"]
+    },
+    {
+      "key": "5.2.2.bits",
+      "kind": "value",
+      "value": ["3ff3851eb851eb85", "3ff9923a29c779a7", "3ff3851eb851eb86", "3fe570a3d70a3d71"]
+    },
+    {
+      "key": "6.0.0.bits",
+      "kind": "value",
+      "value": ["3fe70a3d70a3d70a", "3fd1f8a0902de00d", "3fd1f8a0902de014", "3fe570a3d70a3d71"]
+    },
+    {
+      "key": "6.0.1.bits",
+      "kind": "value",
+      "value": ["3fd70a3d70a3d70a", "bfc3d07c84b5dcc5", "bfc3d07c84b5dcb4", "3fe570a3d70a3d71"]
+    },
+    {
+      "key": "6.0.2.bits",
+      "kind": "value",
+      "value": ["3ff3851eb851eb85", "3ff9923a29c779a7", "3ff9923a29c779a4", "3fe570a3d70a3d71"]
+    },
+    {
+      "key": "6.1.0.bits",
+      "kind": "value",
+      "value": ["3fe70a3d70a3d70a", "3fd1f8a0902de00d", "3fd1f8a0902de00d", "3fe570a3d70a3d71"]
+    },
+    {
+      "key": "6.1.1.bits",
+      "kind": "value",
+      "value": ["3fd70a3d70a3d70a", "bfc3d07c84b5dcc5", "bfc3d07c84b5dcc5", "3fe570a3d70a3d71"]
+    },
+    {
+      "key": "6.1.2.bits",
+      "kind": "value",
+      "value": ["3ff3851eb851eb85", "3ff9923a29c779a7", "3ff9923a29c779a7", "3fe570a3d70a3d71"]
+    },
+    {
+      "key": "6.2.0.bits",
+      "kind": "value",
+      "value": ["3fe70a3d70a3d70a", "3fd1f8a0902de017", "3fd1f8a0902de00d", "3fe570a3d70a3d71"]
+    },
+    {
+      "key": "6.2.1.bits",
+      "kind": "value",
+      "value": ["3fd70a3d70a3d70a", "bfc3d07c84b5dcab", "bfc3d07c84b5dcc5", "3fe570a3d70a3d71"]
+    },
+    {
+      "key": "6.2.2.bits",
+      "kind": "value",
+      "value": ["3ff3851eb851eb85", "3ff9923a29c779a4", "3ff9923a29c779a7", "3fe570a3d70a3d71"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d81d8b16aea95efab6c1098c55611780ccd8726625145afcdebe45e5e2142b3f"
+}

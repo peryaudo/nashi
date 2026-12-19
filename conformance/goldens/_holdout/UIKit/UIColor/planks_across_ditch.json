@@ -1,0 +1,638 @@
+{
+  "probe": "UIKit/UIColor/planks_across_ditch",
+  "records": [
+    {
+      "key": "kCGColorSpaceExtendedLinearSRGB.0.space",
+      "kind": "value",
+      "value": "kCGColorSpaceExtendedLinearSRGB"
+    },
+    {
+      "key": "kCGColorSpaceExtendedLinearSRGB.0.components",
+      "kind": "value",
+      "value": [-0.18, 0.61, 1.25, 0.41]
+    },
+    {
+      "key": "kCGColorSpaceExtendedLinearSRGB.0.bits",
+      "kind": "value",
+      "value": ["bfc70a3d70a3d70a", "3fe3851eb851eb85", "3ff4000000000000", "3fda3d70a3d70a3d"]
+    },
+    {
+      "key": "kCGColorSpaceExtendedLinearSRGB.0.alpha",
+      "kind": "value",
+      "value": 0.41
+    },
+    {
+      "key": "kCGColorSpaceExtendedLinearSRGB.0.equal",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "kCGColorSpaceExtendedLinearSRGB.0.replacement.0.space",
+      "kind": "value",
+      "value": "kCGColorSpaceExtendedLinearSRGB"
+    },
+    {
+      "key": "kCGColorSpaceExtendedLinearSRGB.0.replacement.0.bits",
+      "kind": "value",
+      "value": ["bfc70a3d70a3d70a", "3fe3851eb851eb85", "3ff4000000000000", "3fda3d70a3d70a3d"]
+    },
+    {
+      "key": "kCGColorSpaceExtendedLinearSRGB.0.replacement.0.alpha",
+      "kind": "value",
+      "value": 0.41
+    },
+    {
+      "key": "kCGColorSpaceExtendedLinearSRGB.0.replacement.0.equal",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "kCGColorSpaceExtendedLinearSRGB.0.replacement.1.space",
+      "kind": "value",
+      "value": "kCGColorSpaceExtendedLinearSRGB"
+    },
+    {
+      "key": "kCGColorSpaceExtendedLinearSRGB.0.replacement.1.bits",
+      "kind": "value",
+      "value": ["bfc70a3d70a3d70a", "3fe3851eb851eb85", "3ff4000000000000", "3fe3851eb851eb85"]
+    },
+    {
+      "key": "kCGColorSpaceExtendedLinearSRGB.0.replacement.1.alpha",
+      "kind": "value",
+      "value": 0.61
+    },
+    {
+      "key": "kCGColorSpaceExtendedLinearSRGB.0.replacement.1.equal",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "kCGColorSpaceExtendedLinearSRGB.0.replacement.2.space",
+      "kind": "value",
+      "value": "kCGColorSpaceExtendedLinearSRGB"
+    },
+    {
+      "key": "kCGColorSpaceExtendedLinearSRGB.0.replacement.2.bits",
+      "kind": "value",
+      "value": ["bfc70a3d70a3d70a", "3fe3851eb851eb85", "3ff4000000000000", "bfc0000000000000"]
+    },
+    {
+      "key": "kCGColorSpaceExtendedLinearSRGB.0.replacement.2.alpha",
+      "kind": "value",
+      "value": -0.125
+    },
+    {
+      "key": "kCGColorSpaceExtendedLinearSRGB.0.replacement.2.equal",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "kCGColorSpaceExtendedLinearSRGB.0.replacement.3.space",
+      "kind": "value",
+      "value": "kCGColorSpaceExtendedLinearSRGB"
+    },
+    {
+      "key": "kCGColorSpaceExtendedLinearSRGB.0.replacement.3.bits",
+      "kind": "value",
+      "value": ["bfc70a3d70a3d70a", "3fe3851eb851eb85", "3ff4000000000000", "3ffe666666666666"]
+    },
+    {
+      "key": "kCGColorSpaceExtendedLinearSRGB.0.replacement.3.alpha",
+      "kind": "value",
+      "value": 1.9
+    },
+    {
+      "key": "kCGColorSpaceExtendedLinearSRGB.0.replacement.3.equal",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "kCGColorSpaceExtendedLinearSRGB.1.space",
+      "kind": "value",
+      "value": "kCGColorSpaceExtendedLinearSRGB"
+    },
+    {
+      "key": "kCGColorSpaceExtendedLinearSRGB.1.components",
+      "kind": "value",
+      "value": [-0.18, 0.61, 1.25, -0.75]
+    },
+    {
+      "key": "kCGColorSpaceExtendedLinearSRGB.1.bits",
+      "kind": "value",
+      "value": ["bfc70a3d70a3d70a", "3fe3851eb851eb85", "3ff4000000000000", "bfe8000000000000"]
+    },
+    {
+      "key": "kCGColorSpaceExtendedLinearSRGB.1.alpha",
+      "kind": "value",
+      "value": -0.75
+    },
+    {
+      "key": "kCGColorSpaceExtendedLinearSRGB.1.equal",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "kCGColorSpaceExtendedLinearSRGB.1.replacement.0.space",
+      "kind": "value",
+      "value": "kCGColorSpaceExtendedLinearSRGB"
+    },
+    {
+      "key": "kCGColorSpaceExtendedLinearSRGB.1.replacement.0.bits",
+      "kind": "value",
+      "value": ["bfc70a3d70a3d70a", "3fe3851eb851eb85", "3ff4000000000000", "bfe8000000000000"]
+    },
+    {
+      "key": "kCGColorSpaceExtendedLinearSRGB.1.replacement.0.alpha",
+      "kind": "value",
+      "value": -0.75
+    },
+    {
+      "key": "kCGColorSpaceExtendedLinearSRGB.1.replacement.0.equal",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "kCGColorSpaceExtendedLinearSRGB.1.replacement.1.space",
+      "kind": "value",
+      "value": "kCGColorSpaceExtendedLinearSRGB"
+    },
+    {
+      "key": "kCGColorSpaceExtendedLinearSRGB.1.replacement.1.bits",
+      "kind": "value",
+      "value": ["bfc70a3d70a3d70a", "3fe3851eb851eb85", "3ff4000000000000", "3fe3851eb851eb85"]
+    },
+    {
+      "key": "kCGColorSpaceExtendedLinearSRGB.1.replacement.1.alpha",
+      "kind": "value",
+      "value": 0.61
+    },
+    {
+      "key": "kCGColorSpaceExtendedLinearSRGB.1.replacement.1.equal",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "kCGColorSpaceExtendedLinearSRGB.1.replacement.2.space",
+      "kind": "value",
+      "value": "kCGColorSpaceExtendedLinearSRGB"
+    },
+    {
+      "key": "kCGColorSpaceExtendedLinearSRGB.1.replacement.2.bits",
+      "kind": "value",
+      "value": ["bfc70a3d70a3d70a", "3fe3851eb851eb85", "3ff4000000000000", "bfc0000000000000"]
+    },
+    {
+      "key": "kCGColorSpaceExtendedLinearSRGB.1.replacement.2.alpha",
+      "kind": "value",
+      "value": -0.125
+    },
+    {
+      "key": "kCGColorSpaceExtendedLinearSRGB.1.replacement.2.equal",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "kCGColorSpaceExtendedLinearSRGB.1.replacement.3.space",
+      "kind": "value",
+      "value": "kCGColorSpaceExtendedLinearSRGB"
+    },
+    {
+      "key": "kCGColorSpaceExtendedLinearSRGB.1.replacement.3.bits",
+      "kind": "value",
+      "value": ["bfc70a3d70a3d70a", "3fe3851eb851eb85", "3ff4000000000000", "3ffe666666666666"]
+    },
+    {
+      "key": "kCGColorSpaceExtendedLinearSRGB.1.replacement.3.alpha",
+      "kind": "value",
+      "value": 1.9
+    },
+    {
+      "key": "kCGColorSpaceExtendedLinearSRGB.1.replacement.3.equal",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "kCGColorSpaceExtendedLinearSRGB.2.space",
+      "kind": "value",
+      "value": "kCGColorSpaceExtendedLinearSRGB"
+    },
+    {
+      "key": "kCGColorSpaceExtendedLinearSRGB.2.components",
+      "kind": "value",
+      "value": [-0.18, 0.61, 1.25, 1.25]
+    },
+    {
+      "key": "kCGColorSpaceExtendedLinearSRGB.2.bits",
+      "kind": "value",
+      "value": ["bfc70a3d70a3d70a", "3fe3851eb851eb85", "3ff4000000000000", "3ff4000000000000"]
+    },
+    {
+      "key": "kCGColorSpaceExtendedLinearSRGB.2.alpha",
+      "kind": "value",
+      "value": 1.25
+    },
+    {
+      "key": "kCGColorSpaceExtendedLinearSRGB.2.equal",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "kCGColorSpaceExtendedLinearSRGB.2.replacement.0.space",
+      "kind": "value",
+      "value": "kCGColorSpaceExtendedLinearSRGB"
+    },
+    {
+      "key": "kCGColorSpaceExtendedLinearSRGB.2.replacement.0.bits",
+      "kind": "value",
+      "value": ["bfc70a3d70a3d70a", "3fe3851eb851eb85", "3ff4000000000000", "3ff4000000000000"]
+    },
+    {
+      "key": "kCGColorSpaceExtendedLinearSRGB.2.replacement.0.alpha",
+      "kind": "value",
+      "value": 1.25
+    },
+    {
+      "key": "kCGColorSpaceExtendedLinearSRGB.2.replacement.0.equal",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "kCGColorSpaceExtendedLinearSRGB.2.replacement.1.space",
+      "kind": "value",
+      "value": "kCGColorSpaceExtendedLinearSRGB"
+    },
+    {
+      "key": "kCGColorSpaceExtendedLinearSRGB.2.replacement.1.bits",
+      "kind": "value",
+      "value": ["bfc70a3d70a3d70a", "3fe3851eb851eb85", "3ff4000000000000", "3fe3851eb851eb85"]
+    },
+    {
+      "key": "kCGColorSpaceExtendedLinearSRGB.2.replacement.1.alpha",
+      "kind": "value",
+      "value": 0.61
+    },
+    {
+      "key": "kCGColorSpaceExtendedLinearSRGB.2.replacement.1.equal",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "kCGColorSpaceExtendedLinearSRGB.2.replacement.2.space",
+      "kind": "value",
+      "value": "kCGColorSpaceExtendedLinearSRGB"
+    },
+    {
+      "key": "kCGColorSpaceExtendedLinearSRGB.2.replacement.2.bits",
+      "kind": "value",
+      "value": ["bfc70a3d70a3d70a", "3fe3851eb851eb85", "3ff4000000000000", "bfc0000000000000"]
+    },
+    {
+      "key": "kCGColorSpaceExtendedLinearSRGB.2.replacement.2.alpha",
+      "kind": "value",
+      "value": -0.125
+    },
+    {
+      "key": "kCGColorSpaceExtendedLinearSRGB.2.replacement.2.equal",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "kCGColorSpaceExtendedLinearSRGB.2.replacement.3.space",
+      "kind": "value",
+      "value": "kCGColorSpaceExtendedLinearSRGB"
+    },
+    {
+      "key": "kCGColorSpaceExtendedLinearSRGB.2.replacement.3.bits",
+      "kind": "value",
+      "value": ["bfc70a3d70a3d70a", "3fe3851eb851eb85", "3ff4000000000000", "3ffe666666666666"]
+    },
+    {
+      "key": "kCGColorSpaceExtendedLinearSRGB.2.replacement.3.alpha",
+      "kind": "value",
+      "value": 1.9
+    },
+    {
+      "key": "kCGColorSpaceExtendedLinearSRGB.2.replacement.3.equal",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "kCGColorSpaceExtendedLinearGray.0.space",
+      "kind": "value",
+      "value": "kCGColorSpaceExtendedLinearGray"
+    },
+    {
+      "key": "kCGColorSpaceExtendedLinearGray.0.components",
+      "kind": "value",
+      "value": [1.25, 0.41]
+    },
+    {
+      "key": "kCGColorSpaceExtendedLinearGray.0.bits",
+      "kind": "value",
+      "value": ["3ff4000000000000", "3fda3d70a3d70a3d"]
+    },
+    {
+      "key": "kCGColorSpaceExtendedLinearGray.0.alpha",
+      "kind": "value",
+      "value": 0.41
+    },
+    {
+      "key": "kCGColorSpaceExtendedLinearGray.0.equal",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "kCGColorSpaceExtendedLinearGray.0.replacement.0.space",
+      "kind": "value",
+      "value": "kCGColorSpaceExtendedLinearGray"
+    },
+    {
+      "key": "kCGColorSpaceExtendedLinearGray.0.replacement.0.bits",
+      "kind": "value",
+      "value": ["3ff4000000000000", "3fda3d70a3d70a3d"]
+    },
+    {
+      "key": "kCGColorSpaceExtendedLinearGray.0.replacement.0.alpha",
+      "kind": "value",
+      "value": 0.41
+    },
+    {
+      "key": "kCGColorSpaceExtendedLinearGray.0.replacement.0.equal",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "kCGColorSpaceExtendedLinearGray.0.replacement.1.space",
+      "kind": "value",
+      "value": "kCGColorSpaceExtendedLinearGray"
+    },
+    {
+      "key": "kCGColorSpaceExtendedLinearGray.0.replacement.1.bits",
+      "kind": "value",
+      "value": ["3ff4000000000000", "3fe3851eb851eb85"]
+    },
+    {
+      "key": "kCGColorSpaceExtendedLinearGray.0.replacement.1.alpha",
+      "kind": "value",
+      "value": 0.61
+    },
+    {
+      "key": "kCGColorSpaceExtendedLinearGray.0.replacement.1.equal",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "kCGColorSpaceExtendedLinearGray.0.replacement.2.space",
+      "kind": "value",
+      "value": "kCGColorSpaceExtendedLinearGray"
+    },
+    {
+      "key": "kCGColorSpaceExtendedLinearGray.0.replacement.2.bits",
+      "kind": "value",
+      "value": ["3ff4000000000000", "bfc0000000000000"]
+    },
+    {
+      "key": "kCGColorSpaceExtendedLinearGray.0.replacement.2.alpha",
+      "kind": "value",
+      "value": -0.125
+    },
+    {
+      "key": "kCGColorSpaceExtendedLinearGray.0.replacement.2.equal",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "kCGColorSpaceExtendedLinearGray.0.replacement.3.space",
+      "kind": "value",
+      "value": "kCGColorSpaceExtendedLinearGray"
+    },
+    {
+      "key": "kCGColorSpaceExtendedLinearGray.0.replacement.3.bits",
+      "kind": "value",
+      "value": ["3ff4000000000000", "3ffe666666666666"]
+    },
+    {
+      "key": "kCGColorSpaceExtendedLinearGray.0.replacement.3.alpha",
+      "kind": "value",
+      "value": 1.9
+    },
+    {
+      "key": "kCGColorSpaceExtendedLinearGray.0.replacement.3.equal",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "kCGColorSpaceExtendedLinearGray.1.space",
+      "kind": "value",
+      "value": "kCGColorSpaceExtendedLinearGray"
+    },
+    {
+      "key": "kCGColorSpaceExtendedLinearGray.1.components",
+      "kind": "value",
+      "value": [1.25, -0.75]
+    },
+    {
+      "key": "kCGColorSpaceExtendedLinearGray.1.bits",
+      "kind": "value",
+      "value": ["3ff4000000000000", "bfe8000000000000"]
+    },
+    {
+      "key": "kCGColorSpaceExtendedLinearGray.1.alpha",
+      "kind": "value",
+      "value": -0.75
+    },
+    {
+      "key": "kCGColorSpaceExtendedLinearGray.1.equal",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "kCGColorSpaceExtendedLinearGray.1.replacement.0.space",
+      "kind": "value",
+      "value": "kCGColorSpaceExtendedLinearGray"
+    },
+    {
+      "key": "kCGColorSpaceExtendedLinearGray.1.replacement.0.bits",
+      "kind": "value",
+      "value": ["3ff4000000000000", "bfe8000000000000"]
+    },
+    {
+      "key": "kCGColorSpaceExtendedLinearGray.1.replacement.0.alpha",
+      "kind": "value",
+      "value": -0.75
+    },
+    {
+      "key": "kCGColorSpaceExtendedLinearGray.1.replacement.0.equal",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "kCGColorSpaceExtendedLinearGray.1.replacement.1.space",
+      "kind": "value",
+      "value": "kCGColorSpaceExtendedLinearGray"
+    },
+    {
+      "key": "kCGColorSpaceExtendedLinearGray.1.replacement.1.bits",
+      "kind": "value",
+      "value": ["3ff4000000000000", "3fe3851eb851eb85"]
+    },
+    {
+      "key": "kCGColorSpaceExtendedLinearGray.1.replacement.1.alpha",
+      "kind": "value",
+      "value": 0.61
+    },
+    {
+      "key": "kCGColorSpaceExtendedLinearGray.1.replacement.1.equal",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "kCGColorSpaceExtendedLinearGray.1.replacement.2.space",
+      "kind": "value",
+      "value": "kCGColorSpaceExtendedLinearGray"
+    },
+    {
+      "key": "kCGColorSpaceExtendedLinearGray.1.replacement.2.bits",
+      "kind": "value",
+      "value": ["3ff4000000000000", "bfc0000000000000"]
+    },
+    {
+      "key": "kCGColorSpaceExtendedLinearGray.1.replacement.2.alpha",
+      "kind": "value",
+      "value": -0.125
+    },
+    {
+      "key": "kCGColorSpaceExtendedLinearGray.1.replacement.2.equal",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "kCGColorSpaceExtendedLinearGray.1.replacement.3.space",
+      "kind": "value",
+      "value": "kCGColorSpaceExtendedLinearGray"
+    },
+    {
+      "key": "kCGColorSpaceExtendedLinearGray.1.replacement.3.bits",
+      "kind": "value",
+      "value": ["3ff4000000000000", "3ffe666666666666"]
+    },
+    {
+      "key": "kCGColorSpaceExtendedLinearGray.1.replacement.3.alpha",
+      "kind": "value",
+      "value": 1.9
+    },
+    {
+      "key": "kCGColorSpaceExtendedLinearGray.1.replacement.3.equal",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "kCGColorSpaceExtendedLinearGray.2.space",
+      "kind": "value",
+      "value": "kCGColorSpaceExtendedLinearGray"
+    },
+    {
+      "key": "kCGColorSpaceExtendedLinearGray.2.components",
+      "kind": "value",
+      "value": [1.25, 1.25]
+    },
+    {
+      "key": "kCGColorSpaceExtendedLinearGray.2.bits",
+      "kind": "value",
+      "value": ["3ff4000000000000", "3ff4000000000000"]
+    },
+    {
+      "key": "kCGColorSpaceExtendedLinearGray.2.alpha",
+      "kind": "value",
+      "value": 1.25
+    },
+    {
+      "key": "kCGColorSpaceExtendedLinearGray.2.equal",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "kCGColorSpaceExtendedLinearGray.2.replacement.0.space",
+      "kind": "value",
+      "value": "kCGColorSpaceExtendedLinearGray"
+    },
+    {
+      "key": "kCGColorSpaceExtendedLinearGray.2.replacement.0.bits",
+      "kind": "value",
+      "value": ["3ff4000000000000", "3ff4000000000000"]
+    },
+    {
+      "key": "kCGColorSpaceExtendedLinearGray.2.replacement.0.alpha",
+      "kind": "value",
+      "value": 1.25
+    },
+    {
+      "key": "kCGColorSpaceExtendedLinearGray.2.replacement.0.equal",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "kCGColorSpaceExtendedLinearGray.2.replacement.1.space",
+      "kind": "value",
+      "value": "kCGColorSpaceExtendedLinearGray"
+    },
+    {
+      "key": "kCGColorSpaceExtendedLinearGray.2.replacement.1.bits",
+      "kind": "value",
+      "value": ["3ff4000000000000", "3fe3851eb851eb85"]
+    },
+    {
+      "key": "kCGColorSpaceExtendedLinearGray.2.replacement.1.alpha",
+      "kind": "value",
+      "value": 0.61
+    },
+    {
+      "key": "kCGColorSpaceExtendedLinearGray.2.replacement.1.equal",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "kCGColorSpaceExtendedLinearGray.2.replacement.2.space",
+      "kind": "value",
+      "value": "kCGColorSpaceExtendedLinearGray"
+    },
+    {
+      "key": "kCGColorSpaceExtendedLinearGray.2.replacement.2.bits",
+      "kind": "value",
+      "value": ["3ff4000000000000", "bfc0000000000000"]
+    },
+    {
+      "key": "kCGColorSpaceExtendedLinearGray.2.replacement.2.alpha",
+      "kind": "value",
+      "value": -0.125
+    },
+    {
+      "key": "kCGColorSpaceExtendedLinearGray.2.replacement.2.equal",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "kCGColorSpaceExtendedLinearGray.2.replacement.3.space",
+      "kind": "value",
+      "value": "kCGColorSpaceExtendedLinearGray"
+    },
+    {
+      "key": "kCGColorSpaceExtendedLinearGray.2.replacement.3.bits",
+      "kind": "value",
+      "value": ["3ff4000000000000", "3ffe666666666666"]
+    },
+    {
+      "key": "kCGColorSpaceExtendedLinearGray.2.replacement.3.alpha",
+      "kind": "value",
+      "value": 1.9
+    },
+    {
+      "key": "kCGColorSpaceExtendedLinearGray.2.replacement.3.equal",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0488dd7d7ede302a4074caa1b1ef5ace333f9d8d0a322d9ce13559cbb3b415e8"
+}

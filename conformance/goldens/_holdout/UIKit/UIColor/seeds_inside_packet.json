@@ -1,0 +1,58 @@
+{
+  "probe": "UIKit/UIColor/seeds_inside_packet",
+  "records": [
+    {
+      "key": "0.success.0",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "0.success.1",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "0.value.0",
+      "kind": "value",
+      "value": -0.17
+    },
+    {
+      "key": "0.success.2",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "0.value.1",
+      "kind": "value",
+      "value": 0.41
+    },
+    {
+      "key": "1.success.0",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "1.success.1",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "1.value.0",
+      "kind": "value",
+      "value": 1.21
+    },
+    {
+      "key": "1.success.2",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "1.value.1",
+      "kind": "value",
+      "value": 0.53
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5ea0c3299eaed0cf7a54acaa13b74263d62a7ce5c060f7f6eec5d839a480dc4c"
+}

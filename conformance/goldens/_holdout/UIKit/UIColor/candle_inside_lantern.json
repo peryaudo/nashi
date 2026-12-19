@@ -1,0 +1,33 @@
+{
+  "probe": "UIKit/UIColor/candle_inside_lantern",
+  "records": [
+    {
+      "key": "value.space",
+      "kind": "value",
+      "value": "kCGColorSpaceExtendedSRGB"
+    },
+    {
+      "key": "value.components",
+      "kind": "value",
+      "value": ["-Infinity", "-Infinity", "-Infinity", 0.38]
+    },
+    {
+      "key": "value.bits",
+      "kind": "value",
+      "value": ["fff0000000000000", "fff0000000000000", "fff0000000000000", "3fd851eb851eb852"]
+    },
+    {
+      "key": "value.alpha",
+      "kind": "value",
+      "value": 0.38
+    },
+    {
+      "key": "value.alphaBits",
+      "kind": "value",
+      "value": "3fd851eb851eb852"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f82a662a9a4e0605706b8fd2619f86436e6b4fc70d6f240835227767aa84b172"
+}

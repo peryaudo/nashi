@@ -1,0 +1,33 @@
+{
+  "probe": "UIKit/UIColor/pebble_beneath_bridge",
+  "records": [
+    {
+      "key": "value.space",
+      "kind": "value",
+      "value": "kCGColorSpaceExtendedSRGB"
+    },
+    {
+      "key": "value.components",
+      "kind": "value",
+      "value": [0.91, "NaN", 0.4823, 0.38]
+    },
+    {
+      "key": "value.bits",
+      "kind": "value",
+      "value": ["3fed1eb851eb851f", "fff8000000000000", "3fdede00d1b7175a", "3fd851eb851eb852"]
+    },
+    {
+      "key": "value.alpha",
+      "kind": "value",
+      "value": 0.38
+    },
+    {
+      "key": "value.alphaBits",
+      "kind": "value",
+      "value": "3fd851eb851eb852"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "19b69f6cb44a55a993a15549bd030ec7b1337bab9f65c675ea5782b62dbe0d3f"
+}

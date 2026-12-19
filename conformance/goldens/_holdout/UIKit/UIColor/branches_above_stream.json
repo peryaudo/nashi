@@ -1,0 +1,248 @@
+{
+  "probe": "UIKit/UIColor/branches_above_stream",
+  "records": [
+    {
+      "key": "nan.red.hueSuccess",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "nan.red.hueBits",
+      "kind": "value",
+      "value": ["7ff8000000000000", "7ff8000000000000", "3fec7ae147ae147b", "3fde147ae147ae14"]
+    },
+    {
+      "key": "nan.red.redSuccess",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "nan.red.redBits",
+      "kind": "value",
+      "value": ["7ff8000000000000", "3fe0f5c28f5c28f6", "3fec7ae147ae147b", "3fde147ae147ae14"]
+    },
+    {
+      "key": "nan.green.hueSuccess",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "nan.green.hueBits",
+      "kind": "value",
+      "value": ["7ff8000000000000", "3fe4da9b536a6d4e", "3fec7ae147ae147b", "3fde147ae147ae14"]
+    },
+    {
+      "key": "nan.green.redSuccess",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "nan.green.redBits",
+      "kind": "value",
+      "value": ["3fd3d70a3d70a3d7", "7ff8000000000000", "3fec7ae147ae147b", "3fde147ae147ae14"]
+    },
+    {
+      "key": "nan.blue.hueSuccess",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "nan.blue.hueBits",
+      "kind": "value",
+      "value": ["0", "0", "7ff8000000000000", "3fde147ae147ae14"]
+    },
+    {
+      "key": "nan.blue.redSuccess",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "nan.blue.redBits",
+      "kind": "value",
+      "value": ["3fd3d70a3d70a3d7", "3fe0f5c28f5c28f6", "7ff8000000000000", "3fde147ae147ae14"]
+    },
+    {
+      "key": "nan.white.hueSuccess",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "nan.white.hueBits",
+      "kind": "value",
+      "value": ["0", "0", "7ff8000000000000", "3fde147ae147ae14"]
+    },
+    {
+      "key": "nan.white.redSuccess",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "nan.white.redBits",
+      "kind": "value",
+      "value": ["7ff8000000000000", "7ff8000000000000", "7ff8000000000000", "3fde147ae147ae14"]
+    },
+    {
+      "key": "positiveInfinity.red.hueSuccess",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "positiveInfinity.red.hueBits",
+      "kind": "value",
+      "value": ["7ff8000000000000", "7ff8000000000000", "7ff0000000000000", "3fde147ae147ae14"]
+    },
+    {
+      "key": "positiveInfinity.red.redSuccess",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "positiveInfinity.red.redBits",
+      "kind": "value",
+      "value": ["7ff0000000000000", "3fe0f5c28f5c28f6", "3fec7ae147ae147b", "3fde147ae147ae14"]
+    },
+    {
+      "key": "positiveInfinity.green.hueSuccess",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "positiveInfinity.green.hueBits",
+      "kind": "value",
+      "value": ["7ff8000000000000", "7ff8000000000000", "7ff0000000000000", "3fde147ae147ae14"]
+    },
+    {
+      "key": "positiveInfinity.green.redSuccess",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "positiveInfinity.green.redBits",
+      "kind": "value",
+      "value": ["3fd3d70a3d70a3d7", "7ff0000000000000", "3fec7ae147ae147b", "3fde147ae147ae14"]
+    },
+    {
+      "key": "positiveInfinity.blue.hueSuccess",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "positiveInfinity.blue.hueBits",
+      "kind": "value",
+      "value": ["7ff8000000000000", "7ff8000000000000", "7ff0000000000000", "3fde147ae147ae14"]
+    },
+    {
+      "key": "positiveInfinity.blue.redSuccess",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "positiveInfinity.blue.redBits",
+      "kind": "value",
+      "value": ["3fd3d70a3d70a3d7", "3fe0f5c28f5c28f6", "7ff0000000000000", "3fde147ae147ae14"]
+    },
+    {
+      "key": "positiveInfinity.white.hueSuccess",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "positiveInfinity.white.hueBits",
+      "kind": "value",
+      "value": ["0", "0", "7ff0000000000000", "3fde147ae147ae14"]
+    },
+    {
+      "key": "positiveInfinity.white.redSuccess",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "positiveInfinity.white.redBits",
+      "kind": "value",
+      "value": ["7ff0000000000000", "7ff0000000000000", "7ff0000000000000", "3fde147ae147ae14"]
+    },
+    {
+      "key": "negativeInfinity.red.hueSuccess",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "negativeInfinity.red.hueBits",
+      "kind": "value",
+      "value": ["3fe0000000000000", "7ff0000000000000", "3fec7ae147ae147b", "3fde147ae147ae14"]
+    },
+    {
+      "key": "negativeInfinity.red.redSuccess",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "negativeInfinity.red.redBits",
+      "kind": "value",
+      "value": ["fff0000000000000", "3fe0f5c28f5c28f6", "3fec7ae147ae147b", "3fde147ae147ae14"]
+    },
+    {
+      "key": "negativeInfinity.green.hueSuccess",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "negativeInfinity.green.hueBits",
+      "kind": "value",
+      "value": ["3feaaaaaaaaaaaab", "7ff0000000000000", "3fec7ae147ae147b", "3fde147ae147ae14"]
+    },
+    {
+      "key": "negativeInfinity.green.redSuccess",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "negativeInfinity.green.redBits",
+      "kind": "value",
+      "value": ["3fd3d70a3d70a3d7", "fff0000000000000", "3fec7ae147ae147b", "3fde147ae147ae14"]
+    },
+    {
+      "key": "negativeInfinity.blue.hueSuccess",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "negativeInfinity.blue.hueBits",
+      "kind": "value",
+      "value": ["3fc5555555555555", "7ff0000000000000", "3fe0f5c28f5c28f6", "3fde147ae147ae14"]
+    },
+    {
+      "key": "negativeInfinity.blue.redSuccess",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "negativeInfinity.blue.redBits",
+      "kind": "value",
+      "value": ["3fd3d70a3d70a3d7", "3fe0f5c28f5c28f6", "fff0000000000000", "3fde147ae147ae14"]
+    },
+    {
+      "key": "negativeInfinity.white.hueSuccess",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "negativeInfinity.white.hueBits",
+      "kind": "value",
+      "value": ["0", "0", "fff0000000000000", "3fde147ae147ae14"]
+    },
+    {
+      "key": "negativeInfinity.white.redSuccess",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "negativeInfinity.white.redBits",
+      "kind": "value",
+      "value": ["fff0000000000000", "fff0000000000000", "fff0000000000000", "3fde147ae147ae14"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a6729f119f9a273417698d75b4d0eb7fc0afe6d9caf42cd97a613a8e3bee47cf"
+}

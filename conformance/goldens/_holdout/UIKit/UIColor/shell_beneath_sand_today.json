@@ -1,0 +1,33 @@
+{
+  "probe": "UIKit/UIColor/shell_beneath_sand_today",
+  "records": [
+    {
+      "key": "value.space",
+      "kind": "value",
+      "value": "kCGColorSpaceExtendedSRGB"
+    },
+    {
+      "key": "value.components",
+      "kind": "value",
+      "value": ["+Infinity", "+Infinity", "+Infinity", 0.38]
+    },
+    {
+      "key": "value.bits",
+      "kind": "value",
+      "value": ["7ff0000000000000", "7ff0000000000000", "7ff0000000000000", "3fd851eb851eb852"]
+    },
+    {
+      "key": "value.alpha",
+      "kind": "value",
+      "value": 0.38
+    },
+    {
+      "key": "value.alphaBits",
+      "kind": "value",
+      "value": "3fd851eb851eb852"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "37301894a7e89cf09e976c4d5fdfe3babe6a36c830af8a9fd7d5cdb7bb60bc5c"
+}

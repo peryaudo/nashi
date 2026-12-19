@@ -1,0 +1,33 @@
+{
+  "probe": "UIKit/UIColor/ribbon_around_parcel",
+  "records": [
+    {
+      "key": "value.space",
+      "kind": "value",
+      "value": "kCGColorSpaceExtendedSRGB"
+    },
+    {
+      "key": "value.components",
+      "kind": "value",
+      "value": ["NaN", "NaN", "NaN", 0.38]
+    },
+    {
+      "key": "value.bits",
+      "kind": "value",
+      "value": ["7ff8000000000000", "7ff8000000000000", "7ff8000000000000", "3fd851eb851eb852"]
+    },
+    {
+      "key": "value.alpha",
+      "kind": "value",
+      "value": 0.38
+    },
+    {
+      "key": "value.alphaBits",
+      "kind": "value",
+      "value": "3fd851eb851eb852"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d210b2aef2c699fd9189a62baa897f33e3f4ee4b74db619abbbef9aa65cbefde"
+}

@@ -1,0 +1,158 @@
+{
+  "probe": "UIKit/UIColor/pockets_inside_coat",
+  "records": [
+    {
+      "key": "0.sourceBits",
+      "kind": "value",
+      "value": ["bfc3333333333333", "3fe3851eb851eb85", "3ff4000000000000", "bfe8000000000000"]
+    },
+    {
+      "key": "0.space",
+      "kind": "value",
+      "value": "kCGColorSpaceExtendedSRGB"
+    },
+    {
+      "key": "0.components",
+      "kind": "value",
+      "value": [-0.15, 0.61, 1.25, 0.0]
+    },
+    {
+      "key": "0.bits",
+      "kind": "value",
+      "value": ["bfc3333333333333", "3fe3851eb851eb85", "3ff4000000000000", "0"]
+    },
+    {
+      "key": "0.alpha",
+      "kind": "value",
+      "value": 0.0
+    },
+    {
+      "key": "0.alphaBits",
+      "kind": "value",
+      "value": "0"
+    },
+    {
+      "key": "0.getRed",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "0.getWhite",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "0.getHue",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "0.getterAlphaBits",
+      "kind": "value",
+      "value": ["bfe8000000000000", "bfe8000000000000", "bfe8000000000000"]
+    },
+    {
+      "key": "1.sourceBits",
+      "kind": "value",
+      "value": ["bfc3333333333333", "3fe3851eb851eb85", "3ff4000000000000", "3ff4000000000000"]
+    },
+    {
+      "key": "1.space",
+      "kind": "value",
+      "value": "kCGColorSpaceExtendedSRGB"
+    },
+    {
+      "key": "1.components",
+      "kind": "value",
+      "value": [-0.15, 0.61, 1.25, 1.0]
+    },
+    {
+      "key": "1.bits",
+      "kind": "value",
+      "value": ["bfc3333333333333", "3fe3851eb851eb85", "3ff4000000000000", "3ff0000000000000"]
+    },
+    {
+      "key": "1.alpha",
+      "kind": "value",
+      "value": 1.0
+    },
+    {
+      "key": "1.alphaBits",
+      "kind": "value",
+      "value": "3ff0000000000000"
+    },
+    {
+      "key": "1.getRed",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "1.getWhite",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "1.getHue",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "1.getterAlphaBits",
+      "kind": "value",
+      "value": ["3ff4000000000000", "3ff4000000000000", "3ff4000000000000"]
+    },
+    {
+      "key": "2.sourceBits",
+      "kind": "value",
+      "value": ["bfc3333333333333", "3fe3851eb851eb85", "3ff4000000000000", "7ff8000000000000"]
+    },
+    {
+      "key": "2.space",
+      "kind": "value",
+      "value": "kCGColorSpaceExtendedSRGB"
+    },
+    {
+      "key": "2.components",
+      "kind": "value",
+      "value": [-0.15, 0.61, 1.25, "NaN"]
+    },
+    {
+      "key": "2.bits",
+      "kind": "value",
+      "value": ["bfc3333333333333", "3fe3851eb851eb85", "3ff4000000000000", "7ff8000000000000"]
+    },
+    {
+      "key": "2.alpha",
+      "kind": "value",
+      "value": "NaN"
+    },
+    {
+      "key": "2.alphaBits",
+      "kind": "value",
+      "value": "7ff8000000000000"
+    },
+    {
+      "key": "2.getRed",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "2.getWhite",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "2.getHue",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "2.getterAlphaBits",
+      "kind": "value",
+      "value": ["7ff8000000000000", "7ff8000000000000", "7ff8000000000000"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d4b464d121e0d396f6658615861bd19befc3566f3ea572125d88c5c275627112"
+}

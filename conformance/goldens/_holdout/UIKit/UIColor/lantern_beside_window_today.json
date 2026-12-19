@@ -1,0 +1,33 @@
+{
+  "probe": "UIKit/UIColor/lantern_beside_window_today",
+  "records": [
+    {
+      "key": "value.space",
+      "kind": "value",
+      "value": "kCGColorSpaceExtendedSRGB"
+    },
+    {
+      "key": "value.components",
+      "kind": "value",
+      "value": [0.91, "NaN", 0.4823, 0.38]
+    },
+    {
+      "key": "value.bits",
+      "kind": "value",
+      "value": ["3fed1eb851eb851f", "7ff8000000000000", "3fdede00d1b7175a", "3fd851eb851eb852"]
+    },
+    {
+      "key": "value.alpha",
+      "kind": "value",
+      "value": 0.38
+    },
+    {
+      "key": "value.alphaBits",
+      "kind": "value",
+      "value": "3fd851eb851eb852"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "71e0204f1ca3fec63a1f2fc90dd96a310e6912b1a3a5b0acd7cf93b017a26a10"
+}

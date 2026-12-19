@@ -1,0 +1,48 @@
+{
+  "probe": "UIKit/UIColor/letters_inside_envelope",
+  "records": [
+    {
+      "key": "kCGColorSpaceExtendedLinearSRGB.description.containsAddress",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "kCGColorSpaceExtendedLinearSRGB.description",
+      "kind": "value",
+      "value": "kCGColorSpaceModelRGB -0.18 0.61 1.25 0.41 contentHeadroom=undefined"
+    },
+    {
+      "key": "kCGColorSpaceExtendedLinearSRGB.debug.containsAddress",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "kCGColorSpaceExtendedLinearSRGB.debug",
+      "kind": "value",
+      "value": "kCGColorSpaceModelRGB -0.18 0.61 1.25 0.41 contentHeadroom=undefined"
+    },
+    {
+      "key": "kCGColorSpaceExtendedLinearGray.description.containsAddress",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "kCGColorSpaceExtendedLinearGray.description",
+      "kind": "value",
+      "value": "kCGColorSpaceModelMonochrome 1.25 0.41"
+    },
+    {
+      "key": "kCGColorSpaceExtendedLinearGray.debug.containsAddress",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "kCGColorSpaceExtendedLinearGray.debug",
+      "kind": "value",
+      "value": "kCGColorSpaceModelMonochrome 1.25 0.41"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b3819e2a758f290150e12efdd9f6978bfbab349cf5288c8f33f7d1ce10bcabb8"
+}

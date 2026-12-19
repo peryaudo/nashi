@@ -1,0 +1,98 @@
+{
+  "probe": "UIKit/UIColor/hooks_along_wall",
+  "records": [
+    {
+      "key": "0.success.0",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "0.success.1",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "0.value.0",
+      "kind": "value",
+      "value": -0.1
+    },
+    {
+      "key": "0.success.2",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "0.value.1",
+      "kind": "value",
+      "value": 0.35
+    },
+    {
+      "key": "0.success.3",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "0.value.2",
+      "kind": "value",
+      "value": 1.25
+    },
+    {
+      "key": "0.success.4",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "0.value.3",
+      "kind": "value",
+      "value": 0.41
+    },
+    {
+      "key": "1.success.0",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "1.success.1",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "1.value.0",
+      "kind": "value",
+      "value": 0.71
+    },
+    {
+      "key": "1.success.2",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "1.value.1",
+      "kind": "value",
+      "value": 0.71
+    },
+    {
+      "key": "1.success.3",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "1.value.2",
+      "kind": "value",
+      "value": 0.71
+    },
+    {
+      "key": "1.success.4",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "1.value.3",
+      "kind": "value",
+      "value": 0.53
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9945abdd68dcbdb671301c2d59ea8d4aa4d48af832417f7e7b83401b223fa60a"
+}
