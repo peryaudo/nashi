@@ -525,6 +525,36 @@ bit-encoding probe sources.
   (matching infinities compare equal, opposite infinities and NaNs compare unequal),
   and component hashing in stored order for both types.
 
+### Non-finite rectangle interactions awaiting oracle answers
+
+- U15, U16 and U18: `rect_nonfinite_paired_union`, `rect_nonfinite_paired_intersection`,
+  `rect_nonfinite_paired_contains` and `rect_nonfinite_paired_intersects` test the ordered
+  Cartesian product of eight rectangles with negative-infinite or NaN origins or either
+  sign of infinite extent, including self-pairs and pairs differing in finite origin or
+  size. The matrix is repeated with the axes exchanged. Union and intersection record
+  component bits to distinguish NaN propagation, its sign, and canonical null results.
+- U13, U14 and U19: `rect_nonfinite_distances_offsetBy`, `rect_nonfinite_distances_insetBy`
+  and `rect_nonfinite_distances_divide` take the same non-finite receivers and exercise
+  negative infinity, positive infinity, NaN and finite distances. Offset and inset move
+  the exceptional axis, and division records both rectangles from all four edges.
+  These include offsetting a negative-infinite origin by positive infinity and
+  subtracting an infinite distance from an infinite extent.
+- U9 and U11: `rect_combined_nonfinite_derived`, `rect_combined_nonfinite_standardized`
+  and `rect_combined_nonfinite_integral` record the bit patterns when an axis has both
+  a negative-infinite origin and positive-infinite extent. The paired and distance-taking
+  probes also include these two-axis variants, and `rect_combined_nonfinite_contains_point`
+  records their point containment. The paired operations test these receivers against
+  ordinary rectangles, null and infinite in both orders.
+- U20 and U21: `rect_nonfinite_paired_equality` records `==` and `equalTo(_:)` over
+  the same ordered matrix. In particular, two negative-infinite extents with different
+  finite origins can be distinguished by stored components but can have the same
+  standardized components. `rect_nonfinite_standardized_hash` compares each hash with
+  hashes of the stored components, the standardized components and the standardized
+  rectangle, and compares the hashes of that negative-infinite extent pair.
+
+These interactions are unspecified pending the next oracle run. The probes distinguish
+the alternatives above without presupposing which result the oracle will record.
+
 ### Additional finite operand oracle answers
 
 - U11: `rect_integral_fractional_empty` records (-2, 2, 1, 1) for the
