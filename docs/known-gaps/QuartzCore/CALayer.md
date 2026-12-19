@@ -35,9 +35,6 @@ Both await transaction lifetime behavior, including release at flush or commit.
 
 - `class_names` — the Objective-C name matches, but Swift reflects `QuartzCore.CALayer`
   on the target and `CALayer` on the oracle.
-- `compile_CALayer_convertTime_from`, `compile_CALayer_convertTime_to` — import
-  CoreFoundation, which the target lacks. The time argument and result can use
-  Double in a compile probe instead.
 
 The rendering declaration is present and traps pending `fix QuartzCore/LayerRender`.
 Before the CALayer target build setup, on 2026-12-19, the focused check

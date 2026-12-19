@@ -482,17 +482,28 @@ The probes were discarded. The boundary goldens cited in U47 observe the state
 immediately before the setters and make the same assignments with zero in place
 of NaN.
 
-## Not probed
+## Supplemental probes awaiting oracle answers
 
-- Setting `frame` with a non-affine transform (for example, a y rotation
-  with m34 = -1/200 and anchorPointZ = 20): record the bounds, position and
-  resulting frame. The setter currently uses the inverse affine components.
-- Converting through a parent with a nonzero anchorPointZ and an independent
-  perspective transform: record both directions of point and rectangle conversion.
-- Converting a rectangle across successive rotations about z that do not cancel:
-  record direct conversion and the result of converting through the intermediate
-  layer, to distinguish corner mapping from intermediate bounding rectangles.
-- `opacity`, `cornerRadius`, `borderWidth` with positive infinity, negative infinity,
-  and NaN: record each model getter. Their storage currently preserves the supplied values.
-- Assigning infinite sizes in `frame` or `bounds` and reading the derived frame:
-  record all components and whether setting/reading terminates the process.
+- `frame_set_projective_anchor_z` assigns a frame with a y rotation concatenated
+  with perspective, a noncentral anchor and anchorPointZ = 20. The bounds,
+  position and resulting frame distinguish affine and projective setter rules.
+- `convert_parent_anchor_z_perspective_*` converts points and rectangles between
+  a child and its grandparent, in both directions, through a parent with an
+  independent perspective sublayerTransform, y rotation and anchorPointZ = 30.
+  Three child depths distinguish whether the parent's anchor depth enters the
+  conversion.
+- `convert_successive_z_rotations_rect_*` compares direct and intermediate
+  rectangle conversions across 30- and 45-degree rotations, in both directions.
+  The recorded extents distinguish mapping the original corners from bounding
+  the rectangle at each step.
+- The `opacity_nonfinite_*`, `cornerRadius_nonfinite_*` and
+  `borderWidth_nonfinite_*` probes each assign one of NaN, positive infinity
+  and negative infinity, then read the model getter. Separate calls isolate
+  possible process termination.
+- The `frame_size_*_infinity` and `bounds_size_*_infinity` probes assign positive
+  and negative infinity to width or height separately, with nonzero initial
+  bounds and position and a noncentral anchor. Each records the resulting bounds,
+  position and frame when the call returns. The oracle outcome will establish
+  whether any assignment or derived-frame read terminates the process.
+- The two `convertTime` compile probes use Double for the time argument and
+  result, so they can compile without importing CoreFoundation.
