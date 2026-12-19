@@ -1,0 +1,13 @@
+{
+  "probe": "CoreGraphics/CGAffineTransform/compile_CGAffineTransformComponents_init_memberwise",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e378bac080649d9903f21ae05712130c6804758a7b5f024733b25aa16bf6f4bd"
+}

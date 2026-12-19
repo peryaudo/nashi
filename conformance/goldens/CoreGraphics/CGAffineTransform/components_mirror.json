@@ -1,0 +1,28 @@
+{
+  "probe": "CoreGraphics/CGAffineTransform/components_mirror",
+  "records": [
+    {
+      "key": "labels",
+      "kind": "value",
+      "value": ["scale", "horizontalShear", "rotation", "translation"]
+    },
+    {
+      "key": "style",
+      "kind": "value",
+      "value": "Optional(Swift.Mirror.DisplayStyle.struct)"
+    },
+    {
+      "key": "subjectMatches",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "typesMatch",
+      "kind": "value",
+      "value": [true, true, true, true]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a089d698642cbfc0b7fc381b0e5b3e7bb63609e73f491e612411f8b51c748765"
+}

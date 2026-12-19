@@ -1,0 +1,13 @@
+{
+  "probe": "CoreGraphics/CGAffineTransform/components_horizontalShear_mutation_1",
+  "records": [
+    {
+      "key": "components",
+      "kind": "value",
+      "value": [2.0, 3.0, -0.75, 0.523599, 10.0, 20.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "21d7bf00b8a72fe3c84b36cb8cdd4c9340070eec9d4b0186b9a6066fe33f0e8c"
+}

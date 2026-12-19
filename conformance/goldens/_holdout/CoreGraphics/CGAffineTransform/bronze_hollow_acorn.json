@@ -1,0 +1,13 @@
+{
+  "probe": "CoreGraphics/CGAffineTransform/bronze_hollow_acorn",
+  "records": [
+    {
+      "key": "components",
+      "kind": "value",
+      "value": [2.0, 3.0, 0.5, -1.047198, 10.0, 20.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ec55569dae8c52f6ec2827dacb156061b16612a1bd9a10f45844a37c1e0c2898"
+}

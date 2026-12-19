@@ -1,0 +1,18 @@
+{
+  "probe": "CoreGraphics/CGAffineTransform/components_text",
+  "records": [
+    {
+      "key": "description",
+      "kind": "value",
+      "value": "CGAffineTransformComponents(scale: (2.0, 3.0), horizontalShear: 0.5, rotation: 0.5235987755982988, translation: (10.0, 20.0))"
+    },
+    {
+      "key": "interpolation",
+      "kind": "value",
+      "value": "CGAffineTransformComponents(scale: (2.0, 3.0), horizontalShear: 0.5, rotation: 0.5235987755982988, translation: (10.0, 20.0))"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "08aa706af058ee01023247b4502b685a15b756a3ecc795c0477bb61914d237b4"
+}

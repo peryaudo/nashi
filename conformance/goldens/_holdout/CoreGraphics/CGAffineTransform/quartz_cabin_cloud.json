@@ -1,0 +1,13 @@
+{
+  "probe": "CoreGraphics/CGAffineTransform/quartz_cabin_cloud",
+  "records": [
+    {
+      "key": "point",
+      "kind": "value",
+      "value": ["+Infinity", "NaN"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e635d672cd1088372fb654df1341494b887d24d14d27a259a74a78b632071361"
+}

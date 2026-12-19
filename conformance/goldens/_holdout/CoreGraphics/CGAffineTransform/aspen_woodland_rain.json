@@ -1,0 +1,13 @@
+{
+  "probe": "CoreGraphics/CGAffineTransform/aspen_woodland_rain",
+  "records": [
+    {
+      "key": "matrix",
+      "kind": "value",
+      "value": [1.732051, 1.0, -3.448557, 1.473076, 10.0, 20.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e3fcf68765e23f5b5622f63cccf97a7738117363e90543c19c4c3726509f8f55"
+}

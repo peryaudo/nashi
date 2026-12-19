@@ -1,0 +1,13 @@
+{
+  "probe": "CoreGraphics/CGAffineTransform/crocus_prairie_bumblebee",
+  "records": [
+    {
+      "key": "components",
+      "kind": "value",
+      "value": [0.0, -2.0, 0.5, 0.523599, 10.0, 20.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e3823f916be885ee0ec1df63183cb6942c506be307140636dec60f90aa4a33f9"
+}
