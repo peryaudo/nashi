@@ -46,10 +46,14 @@ open class UIColor: NSObject, NSCopying, @unchecked Sendable {
 
     public init(hue: CGFloat, saturation: CGFloat, brightness: CGFloat, alpha: CGFloat) {
         let scaledHue = hue * 6
-        let h = scaledHue.isFinite
-            ? scaledHue.truncatingRemainder(dividingBy: 6)
-            : (hue.isFinite ? hue.truncatingRemainder(dividingBy: 1) * 6
-                            : CGFloat(sign: hue.sign, exponent: 0, significand: .nan))
+        let h: CGFloat
+        if hue.isFinite && hue.rounded(.towardZero) == hue {
+            h = 0
+        } else if scaledHue.isFinite {
+            h = scaledHue.truncatingRemainder(dividingBy: 6)
+        } else {
+            h = CGFloat(sign: hue.sign, exponent: 0, significand: .nan)
+        }
         let v = brightness
         let s = saturation
         var rgb: [CGFloat] = [0, 0, 0]
@@ -141,21 +145,33 @@ open class UIColor: NSObject, NSCopying, @unchecked Sendable {
     ) -> Bool {
         guard let values = rgbComponents() else { return false }
         let r = values[0], g = values[1], b = values[2]
-        let high = max(r, g, b), low = min(r, g, b)
+        // The ordered comparisons preserve the asymmetric NaN behavior of getHue.
+        let rgHigh = r > g ? r : g
+        let high = rgHigh > b ? rgHigh : b
+        let rgLow = g < r ? g : r
+        let low = b < rgLow ? b : rgLow
         let delta = high - low
         var h: CGFloat = 0
         var s: CGFloat = 0
-        if high > 0 && delta != 0 {
+        if high > 0 && high != low {
             s = delta / high
-            let redDistance = (high - r) / delta
-            let greenDistance = (high - g) / delta
-            let blueDistance = (high - b) / delta
+            func distance(_ component: CGFloat) -> CGFloat {
+                if high.isFinite && low == -.infinity {
+                    return component == low ? 1 : (component.isNaN ? .nan : 0)
+                }
+                return (high - component) / delta
+            }
+            let redDistance = distance(r)
+            let greenDistance = distance(g)
+            let blueDistance = distance(b)
             if high == r { h = blueDistance - greenDistance }
             else if high == g { h = 2 + redDistance - blueDistance }
             else { h = 4 + greenDistance - redDistance }
             if h < 0 { h += 6 }
             h /= 6
         }
+        if h.isNaN { h = .nan }
+        if s.isNaN { s = .nan }
         hue?.pointee = h
         saturation?.pointee = s
         brightness?.pointee = high
@@ -203,7 +219,11 @@ open class UIColor: NSObject, NSCopying, @unchecked Sendable {
         case CGColorSpace.extendedGray: label = "UIExtendedGrayColorSpace"
         default: label = space.model == .rgb ? "kCGColorSpaceModelRGB" : "kCGColorSpaceModelMonochrome"
         }
-        return ([label] + values.map { String(format: "%g", Double($0)) }).joined(separator: " ")
+        let components = ([label] + values.map { String(format: "%g", Double($0)) }).joined(separator: " ")
+        if space.name == "kCGColorSpaceExtendedLinearSRGB" {
+            return components + " contentHeadroom=undefined"
+        }
+        return components
     }
 
     open override var debugDescription: String { description }

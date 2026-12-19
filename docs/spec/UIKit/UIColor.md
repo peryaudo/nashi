@@ -330,33 +330,50 @@ public probes passing. All three compile probes pass. The twelve failures
 remain those named in `docs/known-gaps.md`, with representative exact
 oracle and target bits from the current judge diagnostics recorded there.
 
-## Additional probes awaiting oracle observations
+## Additional oracle observations of nonfinite values and descriptions
 
-- U6. `hsb_hue_multiplication_boundary` samples finite hues of both signs
-  adjacent to the overflow boundary for multiplication by six, and the largest
-  finite magnitude. It records whether the product is finite, the resulting
-  color space and component bits, to distinguish sector-zero behavior from
-  other overflow handling. `hsb_nonfinite_combinations` crosses finite controls,
-  NaN and both infinities for hue, saturation and brightness, recording space
-  and component bits to settle their combined propagation.
-- U13. `getHue_nonfinite` records success and exact output bits of `getHue`
-  and `getRed` for NaN and both infinities in each RGB component and in native
-  white. The observations will distinguish the treatment of nonfinite extrema
-  and chroma from rejection with unchanged output arguments.
-- U26. `description_cgcolor_spaces` records both descriptions for the eight
-  spaces of U7, including device and generic RGB and the non-extended gray
-  spaces. It will establish whether the labels follow the RGB/monochrome
-  models or individual space names, and whether the native formatting applies
-  to their components. Strings containing addresses are recorded only as such.
+- U6. `hsb_hue_multiplication_boundary` records extended sRGB with the same
+  sector-zero, zero-fraction components for all eight finite hues, of both signs,
+  on either side of multiplication overflow and at the largest finite magnitude.
+  `hsb_nonfinite_combinations` records extended sRGB and alpha 0.7 throughout.
+  For hue 0.35, green retains brightness and red and blue follow the sextant's
+  arithmetic, including NaN when saturation or brightness is NaN and signed
+  infinities when the interpolated factors and brightness are infinite. For
+  NaN or infinite hue, red retains brightness, blue is brightness times
+  (1 - saturation), and green is a quiet NaN with the hue's sign, even when
+  saturation and brightness are nonfinite.
+- U13. In `getHue_nonfinite`, both getters succeed in all twelve cases and
+  `getRed` preserves the components and alpha. The following are the observed
+  hue, saturation and brightness for each input (other RGB components are
+  0.2, 0.4, 0.6, respectively; alpha is always 0.7). All recorded NaNs in the
+  hue getter have positive sign.
+
+  | Nonfinite component | NaN | +infinity | -infinity |
+  |---|---|---|---|
+  | Red | NaN, NaN, 0.6 | NaN, NaN, +infinity | 1/2, +infinity, 0.6 |
+  | Green | NaN, 2/3, 0.6 | NaN, NaN, +infinity | 5/6, +infinity, 0.6 |
+  | Blue | 0, 0, NaN | NaN, NaN, +infinity | 1/6, +infinity, 0.4 |
+  | White | 0, 0, NaN | 0, 0, +infinity | 0, 0, -infinity |
+
+- U26. `description_cgcolor_spaces` records identical description and debug
+  description strings with no addresses in all eight spaces. Device RGB,
+  sRGB and generic RGB use `kCGColorSpaceModelRGB`, and device gray, gamma
+  2.2 gray and generic gray use `kCGColorSpaceModelMonochrome`. The extended
+  nonlinear spaces use `UIExtendedSRGBColorSpace` and `UIExtendedGrayColorSpace`.
+  Each label is followed by the space-separated formatted components.
 - U7, U9, U16–U17, U26. `cgcolor_extended_linear_preservation` covers the
-  two extended linear spaces from CoreGraphics/CGColor U30. It records stored
-  components, Quartz identity and equality with ordinary and out-of-range
-  source alphas, and the same properties after unchanged and changed alpha
-  replacements, including out-of-range replacements. It distinguishes the
-  behavior of the nonlinear native extended colors from that of other Quartz
-  spaces. `description_extended_linear_spaces` records descriptions of both
-  linear spaces to distinguish the model labels from the native labels.
-  Neither probe requests color-space conversion.
+  two extended linear spaces from CoreGraphics/CGColor U30. Both retain the
+  original Quartz object and components, including out-of-range source alphas.
+  Every alpha replacement creates a distinct UIColor and preserves the
+  specified alpha, including values outside 0...1. An unchanged alpha yields
+  the same Quartz object and an equal UIColor, while changed alpha yields
+  a distinct Quartz object and unequal UIColor. In
+  `description_extended_linear_spaces`, both descriptions use their model
+  labels and components. Extended linear RGB additionally appends
+  ` contentHeadroom=undefined`; extended linear gray has no suffix.
+
+The target judge reports 186/198 public probes passing, including all six
+additional probes above. The twelve documented failures remain unchanged.
 
 ## Ended the process
 
