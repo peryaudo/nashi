@@ -204,13 +204,25 @@ Window, in the running host
   returns and which after a turn of the run loop; the argument of the three appearance callbacks; `view.window`, `view.superview` and
   `view.frame` in each; how often each layout callback comes.
 - Q16. `makeKeyAndVisible()` called twice; `isHidden = false` followed by `makeKey()`: does any appearance callback repeat.
+  For an interrupted first presentation, hide the window directly after `makeKeyAndVisible()` returns, from
+  `viewWillAppear(_:)`, or from `viewIsAppearing(_:)`, then show it again. Record the ordered load, appearance and
+  layout callbacks, visibility and attachment before and after driving the run loop, whether the loaded view is reused,
+  and the final hierarchy. This distinguishes a resumed appearance from a restarted or abandoned one.
 - Q17. Replacing the root controller of a shown window by another, by nil, and by itself: what remains in the window and whether the
   old view is removed before or after the new one is loaded. (The disappearance callbacks are for `UIKit/UIViewController`.)
+  During the root view's first attachment, separately replace the root, clear it, or hide the window from
+  `willMove(toSuperview:)` and `didMoveToSuperview()`. Record the movement callback and nested mutation in the ordered
+  callback log for both controllers, root identity, load state, visibility, attachment and final hierarchy. This distinguishes
+  continuation of the original presentation from cancellation and installation of the replacement.
 - Q18. A plain subview added to the window before the root controller is set: removed, as D17 says, or kept, for a hidden and for a
   shown window.
 - Q19. Two windows, the second made key: the order of `resignKey()` on the first and `becomeKey()` on the second, and
   `isKeyWindow` of both, read inside each and after. `makeKey()` on a hidden window. `makeKeyAndVisible()` on a window whose
   `canBecomeKey` is false. `isKeyWindow` after the key window is hidden.
+  With three visible windows, transfer key status from the first to the second and have the first's `resignKey()` make
+  the third key once. Record the entry and exit of each key callback, including the nested `makeKey()` call, the three
+  `isKeyWindow` values at every entry and exit, and final key status. The log distinguishes completion of the original
+  transfer from the nested transfer superseding it.
 
 View controller, in no window
 
@@ -302,16 +314,9 @@ The following answers are from the public goldens in `conformance/goldens/UIKit/
 - A principal class that is also the delegate (D3): a standalone app that names one subclass of `UIApplication` for both.
 - A delegate or principal class name that does not exist: the same app with such a name; it may end the process.
 - Rotation, other devices, a second screen, and assigning `screen`.
-- A window hidden and shown again after its root appeared, or hidden before the deferred appearance
-  callbacks, including hiding from `viewWillAppear(_:)` or `viewIsAppearing(_:)`. Record the appearance log
-  and hierarchy after each visibility transition. The target restarts an interrupted first appearance on the next
-  showing, retaining the already loaded view. Whether the oracle resumes or restarts the callbacks is unverified.
+- A window hidden and shown again after its root completed its first appearance.
 - Replacing the controller from inside its own load or appearance callback, and changing a loaded
   root's view while it is installed. Record the final hierarchy and callback order.
-- Replacing or clearing `rootViewController` or hiding the window from the root view's `willMove(toSuperview:)`
-  or `didMoveToSuperview()`. Record both controllers' appearance logs and the final hierarchy.
-- Making another window key from `resignKey()`. Record each window's key callbacks and `isKeyWindow` inside
-  and after the callbacks.
 - `init(coder:)` and `encode(with:)` of a view controller: archiving a plain controller and reading it back.
 
 ## Probe coverage
@@ -325,9 +330,18 @@ assignment. The additional hidden-window probes cover attachment and geometry af
 controller, and load state after replacement of an unloaded controller. Compile probes cover the entries indexed to this area. The host's application state
 and its launch options are not sampled in the running probe process.
 
+The additional public probes record interrupted first presentation (`appearance_hide_after_show`,
+`appearance_hide_in_will`, `appearance_hide_in_is_appearing`), root mutation from both superview movement callbacks
+(`root_move_will_replace`, `root_move_will_clear`, `root_move_will_hide`, `root_move_did_replace`,
+`root_move_did_clear`, `root_move_did_hide`), and a nested key-window transfer (`key_transfer_reentrant_resign`).
+The appearance and movement probes record immediate and run-loop-settled state, followed by a structural snapshot
+after the callback logs have been recorded, since taking a snapshot can itself drive layout. The disappearance callbacks
+remain outside the scope of AppLaunch. The oracle answers for these new probes are pending.
+
 The holdout samples the public behaviors of window construction, hidden root installation, root
 replacement, showing and hierarchy, first appearance callbacks, view resizing, first access, resetting and assigning the
 controller view, and string keys, with other inputs. Hidden root installation also samples the preloaded controller case.
+Interrupted first appearance, root mutation from a movement callback, and nested key transfer are sampled with other window sizes.
 
 ## Standalone launch
 
