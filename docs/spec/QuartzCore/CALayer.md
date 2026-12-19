@@ -157,6 +157,9 @@ in both directions. Numbers in parentheses are the original questions.
 ### Declarations and geometry storage
 
 - U1. Both reflected and Objective-C names are `CALayer` (`class_names`).
+  The supplemental `class_objc_name` probe records the Objective-C name
+  independently for judgment despite the target's reflected-name gap. Its
+  oracle answer is pending.
 - U2. The individual `*_default` goldens confirm the table, with frame (0, 0, 0, 0)
   and nil superlayer. `borderColor_default_components` gives sRGB
   (`kCGColorSpaceSRGB`), four components (0, 0, 0, 1), and equality between new layers.
@@ -545,6 +548,25 @@ These observations establish that the singular spatial fallback applies
 even when the layer-plane projection is invertible. In the ray-intersection
 rule above, the zero z coefficient gives an indeterminate intersection
 for the sampled matrices.
+
+The supplemental `convert_edge_on_own_perspective_*` and
+`convert_edge_on_parent_perspective_*` public probes extend U42/U43 to
+x and y rotations of plus and minus pi/2 combined with m34 = -1/200.
+The parent has bounds (0, 0, 300, 200) and a central anchor, so its
+perspective pivot is (150, 100). The child has bounds (0, 0, 100, 80)
+and a central anchor. With perspective in the child's own transform,
+the probes apply the rotation about the child's anchor, followed by
+either zero translation or translation (45, -35, 0), then perspective.
+The translation places the rotated plane off the local perspective
+pivot while the child's position remains (150, 100). With perspective
+in the parent's sublayerTransform, the child instead has only the
+rotation in its own transform and position (150, 100) or (195, 65).
+Each configuration records points and rectangles in both directions
+using both overloads. Inputs include the child center, parent pivot,
+offset position and off-center samples. The component classifications
+and finite numeric components distinguish ray/plane degeneracy when
+the rotated plane contains the eye from the offset-plane intersection.
+The public oracle answers are pending.
 
 ## Not probed
 
