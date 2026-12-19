@@ -1,0 +1,150 @@
+# SPDX-License-Identifier: Apache-2.0
+import json
+import os
+from pathlib import Path
+import subprocess
+import tempfile
+import unittest
+
+
+REPOSITORY = Path(__file__).resolve().parents[2]
+PROJECT = '''// !$*UTF8*$!
+{
+    rootObject = project;
+    objects = {
+        project = { isa = PBXProject; mainGroup = root;
+            buildConfigurationList = projectConfigs; targets = (app,);
+            packageReferences = (package,); };
+        root = { isa = PBXGroup; children = (group, resource); sourceTree = "<group>"; };
+        group = { isa = PBXGroup; path = "Source Files"; children = (swift,); sourceTree = "<group>"; };
+        swift = { isa = PBXFileReference; path = main.swift; sourceTree = "<group>"; };
+        resource = { isa = PBXFileReference; path = Data.txt; sourceTree = SOURCE_ROOT; };
+        app = { isa = PBXNativeTarget; name = Demo; productType = "com.apple.product-type.application";
+            buildConfigurationList = targetConfigs; buildPhases = (sources, resources);
+            packageProductDependencies = (product,); };
+        sources = { isa = PBXSourcesBuildPhase; files = (sourceBuild,); };
+        resources = { isa = PBXResourcesBuildPhase; files = (resourceBuild,); };
+        sourceBuild = { isa = PBXBuildFile; fileRef = swift; };
+        resourceBuild = { isa = PBXBuildFile; fileRef = resource; };
+        projectConfigs = { isa = XCConfigurationList; buildConfigurations = (pd, pr); };
+        targetConfigs = { isa = XCConfigurationList; buildConfigurations = (td, tr); };
+        pd = { isa = XCBuildConfiguration; name = Debug; buildSettings = { SWIFT_VERSION = 5.0; OTHER = debug; }; };
+        pr = { isa = XCBuildConfiguration; name = Release; buildSettings = { SWIFT_VERSION = 5.0; OTHER = release; }; };
+        td = { isa = XCBuildConfiguration; name = Debug; buildSettings = { OTHER = target; CUSTOM = (one, "two words"); }; };
+        tr = { isa = XCBuildConfiguration; name = Release; buildSettings = { SWIFT_VERSION = 6.0; }; };
+        package = { isa = XCRemoteSwiftPackageReference; repositoryURL = "https://example.org/pkg";
+            requirement = { kind = exactVersion; version = 1.2.3; }; };
+        product = { isa = XCSwiftPackageProductDependency; productName = Library; package = package; };
+    };
+}
+'''
+
+
+class XcodeProjectTests(unittest.TestCase):
+    def setUp(self):
+        scratch = tempfile.TemporaryDirectory()
+        self.addCleanup(scratch.cleanup)
+        self.root = Path(scratch.name)
+        self.project = self.root / "Demo.xcodeproj"
+        self.project.mkdir()
+        self.file = self.project / "project.pbxproj"
+        self.file.write_text(PROJECT)
+        (self.root / "Source Files").mkdir()
+        (self.root / "Source Files/main.swift").touch()
+        (self.root / "Data.txt").touch()
+
+    def build(self, project, *args, status=0):
+        result = subprocess.run([REPOSITORY / "nashi", "build", project, "--json", *args],
+                                capture_output=True, text=True, timeout=15)
+        self.assertEqual(result.returncode, status, result.stderr)
+        if status:
+            self.assertEqual(result.stdout, "")
+            return json.loads(result.stderr)["error"]["message"]
+        return json.loads(result.stdout)
+
+    def test_explicit_phases_and_configurations(self):
+        debug = self.build(self.project, "--plan")
+        release = self.build(self.project, "--configuration", "release")
+        self.assertEqual(debug["configuration"], "Debug")
+        self.assertEqual(release["configuration"], "Release")
+        self.assertEqual(debug["project_build_settings"], {"SWIFT_VERSION": "5.0", "OTHER": "debug"})
+        target, = debug["targets"]
+        self.assertEqual(target["name"], "Demo")
+        self.assertEqual(target["sources"], ["Source Files/main.swift"])
+        self.assertEqual(target["resources"], ["Data.txt"])
+        self.assertEqual(target["build_settings"], {"SWIFT_VERSION": "5.0", "OTHER": "target",
+                                                   "CUSTOM": ["one", "two words"]})
+        self.assertEqual(release["targets"][0]["build_settings"], {"SWIFT_VERSION": "6.0", "OTHER": "release"})
+        self.assertEqual(target["package_dependencies"], [{"product": "Library",
+                          "repository": "https://example.org/pkg", "requirement": {"kind": "exactVersion", "version": "1.2.3"}}])
+
+    def test_invalid_project_data(self):
+        for contents in ("{", PROJECT.replace("fileRef = swift;", "fileRef = missing;"),
+                         PROJECT.replace("files = (sourceBuild,)", "files = (sourceBuild, sourceBuild,)"),
+                         PROJECT.replace("rootObject = project;", 'rootObject = project; "rootObject" = project;')):
+            with self.subTest(contents=contents):
+                self.file.write_text(contents)
+                self.build(self.project, status=1)
+
+    def test_project_file_requires_exact_regular_entry(self):
+        self.file.unlink()
+        (self.project / ".project.pbxproj").write_text(PROJECT)
+        (self.project / "Project.pbxproj").write_text(PROJECT)
+        self.build(self.project, status=1)
+        for kind in ("directory", "symlink", "fifo"):
+            with self.subTest(kind=kind):
+                if kind == "directory":
+                    self.file.mkdir()
+                elif kind == "symlink":
+                    self.file.symlink_to(self.project / "Project.pbxproj")
+                else:
+                    os.mkfifo(self.file)
+                self.assertIn("must be a regular file", self.build(self.project, status=1))
+                if kind == "directory":
+                    self.file.rmdir()
+                else:
+                    self.file.unlink()
+
+    def test_source_and_resource_require_regular_files(self):
+        for path in (self.root / "Source Files/main.swift", self.root / "Data.txt"):
+            path.unlink()
+            self.build(self.project, status=1)
+            for kind in ("directory", "symlink", "fifo"):
+                with self.subTest(path=path.name, kind=kind):
+                    if kind == "directory":
+                        path.mkdir()
+                    elif kind == "symlink":
+                        path.symlink_to(self.file)
+                    else:
+                        os.mkfifo(path)
+                    self.assertIn("must be a regular file", self.build(self.project, status=1))
+                    if kind == "directory":
+                        path.rmdir()
+                    else:
+                        path.unlink()
+            path.touch()
+
+    def test_pinned_countries_application(self):
+        root = REPOSITORY / "apps/clean-architecture-swiftui/src"
+        if not root.exists():
+            self.skipTest("pinned app absent; restore with tools/clone-apps clean-architecture-swiftui")
+        plan = self.build(root / "CountriesSwiftUI.xcodeproj")
+        targets = {target["name"]: target for target in plan["targets"]}
+        self.assertEqual(set(targets), {"CountriesSwiftUI", "UnitTests"})
+        app = targets["CountriesSwiftUI"]
+        self.assertEqual(app["product_type"], "com.apple.product-type.application")
+        self.assertEqual(app["sources"], sorted(str(path.relative_to(root)) for path in
+                                                (root / "CountriesSwiftUI").rglob("*.swift")))
+        self.assertEqual(len(app["sources"]), 36)
+        self.assertEqual(app["resources"], ["CountriesSwiftUI/Resources/Assets.xcassets",
+                                             "CountriesSwiftUI/Resources/Localizable.xcstrings"])
+        self.assertEqual(app["empty_asset_catalogs"], ["CountriesSwiftUI/Resources/Preview Assets.xcassets"])
+        self.assertEqual(app["package_dependencies"], [{"product": "EnvironmentOverrides",
+                          "repository": "https://github.com/nalexn/EnvironmentOverrides",
+                          "requirement": {"kind": "upToNextMajorVersion", "minimumVersion": "0.0.4"}}])
+        self.assertEqual(app["build_settings"]["SWIFT_VERSION"], "5.0")
+        self.assertEqual(targets["UnitTests"]["target_dependencies"], ["CountriesSwiftUI"])
+
+
+if __name__ == "__main__":
+    unittest.main()

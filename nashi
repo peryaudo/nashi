@@ -115,6 +115,228 @@ def swift_language_mode(manifest):
     raise ValueError(f"unsupported Swift tools version: {manifest['toolsVersion']['_version']}")
 
 
+def directory_entry(path):
+    if not stat.S_ISDIR(path.lstat().st_mode):
+        raise ValueError(f"{path} must be a directory")
+    return path
+
+
+def distinct_references(values):
+    if not isinstance(values, list) or any(not isinstance(value, str) for value in values):
+        raise ValueError("expected a list of project object references")
+    if len(set(values)) != len(values):
+        raise ValueError("duplicate project object reference")
+    return values
+
+
+def reject_duplicate_project_keys(source):
+    # plutil accepts repeated keys (keeping the last); validate dictionary membership
+    # separately, leaving syntax and value decoding to the toolchain parser.
+    tokens = re.compile(r'//[^\n]*|/\*.*?\*/|"(?:\\.|[^"\\])*"|<[^>]*>|[{}=;,()]|(?:[^\s{}=;,()"<>/]|/(?![/*]))+', re.S)
+    dictionaries = []
+    previous = None
+    for match in tokens.finditer(source):
+        token = match.group()
+        if token.startswith(("//", "/*")):
+            continue
+        if token == "{":
+            dictionaries.append(set())
+        elif token == "}":
+            dictionaries.pop()
+        elif token == "=":
+            key = previous
+            if key.startswith('"'):
+                if "\\" in key:
+                    # Decode uncommon escaped keys with the same parser as the document.
+                    decoded = subprocess.run(["plutil", "-convert", "json", "-o", "-", "--", "-"],
+                                             input="{" + key + "=value;}", text=True, capture_output=True)
+                    if decoded.returncode:
+                        raise ValueError("invalid escaped project key")
+                    key = next(iter(json.loads(decoded.stdout)))
+                else:
+                    key = key[1:-1]
+            if key in dictionaries[-1]:
+                raise ValueError(f"duplicate project dictionary key {key}")
+            dictionaries[-1].add(key)
+        previous = token
+
+
+class XcodeProject:
+    def __init__(self, path):
+        self.path = directory_entry(path)
+        self.root = path.parent
+        file = regular_file(path / "project.pbxproj")
+        # Use the Swift toolchain's property-list converter for OpenStep syntax.
+        converted = subprocess.run(["plutil", "-convert", "json", "-o", "-", "--", str(file)],
+                                   capture_output=True, text=True)
+        if converted.returncode:
+            raise ValueError(f"{file}: {converted.stderr or converted.stdout}")
+        document = json.loads(converted.stdout)
+        reject_duplicate_project_keys(file.read_text(encoding="utf-8"))
+        self.objects = document["objects"]
+        self.project = self.object(document["rootObject"], "PBXProject")
+        if self.project.get("projectDirPath", ""):
+            self.root = directory_entry(self.root / self.project["projectDirPath"])
+        self.parents = {}
+        self.index_group(self.project["mainGroup"], set())
+
+    def object(self, reference, kind=None):
+        obj = self.objects[reference]
+        if not isinstance(obj, dict) or not isinstance(obj.get("isa"), str):
+            raise ValueError(f"invalid project object {reference}")
+        if kind is not None and obj["isa"] != kind:
+            raise ValueError(f"expected {kind} for project object {reference}")
+        return obj
+
+    def index_group(self, reference, ancestors):
+        if reference in ancestors:
+            raise ValueError(f"cyclic project group {reference}")
+        obj = self.object(reference)
+        for child in distinct_references(obj.get("children", [])):
+            if child in self.parents:
+                raise ValueError(f"multiple groups contain {child}")
+            self.parents[child] = reference
+            self.index_group(child, ancestors | {reference})
+
+    def path_for(self, reference):
+        obj = self.object(reference)
+        tree = obj["sourceTree"]
+        if tree == "<group>":
+            base = self.path_for(self.parents[reference]) if reference in self.parents else self.root
+        elif tree in ("SOURCE_ROOT", "PROJECT_DIR"):
+            base = self.root
+        elif tree == "<absolute>":
+            base = Path("/")
+        else:
+            raise ValueError(f"unsupported source tree {tree} for {reference}")
+        directory_entry(base)
+        return base / obj.get("path", "" if "children" in obj else obj.get("name", ""))
+
+    def configuration(self, obj, name):
+        configs = self.object(obj["buildConfigurationList"], "XCConfigurationList")
+        matches = [self.object(ref, "XCBuildConfiguration") for ref in
+                   distinct_references(configs["buildConfigurations"])]
+        matches = [config for config in matches if config["name"] == name]
+        if len(matches) != 1:
+            raise ValueError(f"expected one configuration named {name}")
+        config = matches[0]
+        if "baseConfigurationReference" in config:
+            raise ValueError("external build configuration files are unsupported")
+        if not isinstance(config["buildSettings"], dict):
+            raise ValueError("expected a build settings dictionary")
+        return config["buildSettings"]
+
+    def package(self, reference):
+        package = self.object(reference)
+        if package["isa"] == "XCRemoteSwiftPackageReference":
+            return {"repository": package["repositoryURL"], "requirement": package["requirement"]}
+        if package["isa"] == "XCLocalSwiftPackageReference":
+            return {"path": package["relativePath"]}
+        raise ValueError(f"unsupported package reference {reference}")
+
+    def package_product(self, reference):
+        product = self.object(reference, "XCSwiftPackageProductDependency")
+        return {"product": product["productName"], **self.package(product["package"])}
+
+    def synchronized_files(self, directory, sources, resources, empty_catalogs):
+        source_suffixes = (".swift", ".m", ".mm", ".c", ".cc", ".cpp")
+        for path in sorted(directory_entry(directory).iterdir()):
+            if path.name.startswith("."):
+                continue
+            mode = path.lstat().st_mode
+            if stat.S_ISDIR(mode):
+                if path.suffix in source_suffixes:
+                    raise ValueError(f"{path} must be a regular file")
+                if path.suffix == ".xcassets":
+                    # A catalog with only its root metadata has no asset to process.
+                    children = [child for child in path.iterdir() if not child.name.startswith(".")]
+                    if children == [path / "Contents.json"]:
+                        regular_file(children[0])
+                        empty_catalogs.append(path)
+                    else:
+                        resources.append(path)
+                elif path.suffix in (".lproj", ".bundle"):
+                    resources.append(path)
+                else:
+                    self.synchronized_files(path, sources, resources, empty_catalogs)
+            elif stat.S_ISREG(mode):
+                if path.suffix in source_suffixes:
+                    sources.append(path)
+                elif path.suffix not in (".h", ".hpp", ".entitlements") and path.name != "Info.plist":
+                    resources.append(path)
+            else:
+                raise ValueError(f"unsupported filesystem entry {path}")
+
+    def target(self, reference, name, project_settings):
+        target = self.object(reference)
+        target_settings = self.configuration(target, name)
+        sources, resources, empty_catalogs = [], [], []
+        phases = {"PBXSourcesBuildPhase": sources, "PBXResourcesBuildPhase": resources}
+        for phase_id in distinct_references(target["buildPhases"]):
+            phase = self.object(phase_id)
+            destination = phases.get(phase["isa"])
+            if destination is None:
+                continue
+            for file_id in distinct_references(phase["files"]):
+                build_file = self.object(file_id, "PBXBuildFile")
+                path = self.path_for(build_file["fileRef"])
+                file = self.object(build_file["fileRef"])
+                file_type = file.get("explicitFileType", file.get("lastKnownFileType", ""))
+                if destination is resources and (file_type.startswith(("folder", "wrapper."))
+                                                  or path.suffix in (".xcassets", ".bundle", ".lproj")):
+                    directory_entry(path)
+                else:
+                    regular_file(path)
+                destination.append(path)
+        for group_id in distinct_references(target.get("fileSystemSynchronizedGroups", [])):
+            group = self.object(group_id, "PBXFileSystemSynchronizedRootGroup")
+            if any(group.get(key) for key in ("exceptions", "explicitFileTypes", "explicitFolders")):
+                raise ValueError(f"unsupported synchronized group overrides in {group_id}")
+            self.synchronized_files(self.path_for(group_id), sources, resources, empty_catalogs)
+        dependencies = []
+        for dep in distinct_references(target.get("dependencies", [])):
+            dependency = self.object(dep, "PBXTargetDependency")
+            dependencies.append(self.object(dependency["target"])["name"])
+        return {
+            "name": target["name"], "product_type": target.get("productType"),
+            "sources": self.file_list(sources), "resources": self.file_list(resources),
+            "empty_asset_catalogs": self.file_list(empty_catalogs),
+            "target_dependencies": dependencies,
+            "package_dependencies": [self.package_product(ref) for ref in
+                                     distinct_references(target.get("packageProductDependencies", []))],
+            "build_settings": {**project_settings, **target_settings},
+            "target_build_settings": target_settings,
+        }
+
+    def file_list(self, paths):
+        names = [os.path.relpath(path, self.root) for path in paths]
+        if len(set(names)) != len(names):
+            raise ValueError("duplicate file in target build phase")
+        return sorted(names)
+
+    def plan(self, configuration):
+        name = {"debug": "Debug", "release": "Release"}[configuration]
+        settings = self.configuration(self.project, name)
+        targets = [self.target(ref, name, settings) for ref in distinct_references(self.project["targets"])]
+        if len({target["name"] for target in targets}) != len(targets):
+            raise ValueError("duplicate project target name")
+        return {"project": str(self.path), "source_root": str(self.root), "configuration": name,
+                "project_build_settings": settings,
+                "package_dependencies": [self.package(ref) for ref in
+                                         distinct_references(self.project.get("packageReferences", []))],
+                "targets": targets}
+
+
+def print_xcode_plan(args):
+    try:
+        plan = XcodeProject(args.path.absolute()).plan(args.configuration)
+    except (KeyError, TypeError, AttributeError, RecursionError, IndexError) as error:
+        raise ValueError(f"malformed Xcode project: {error}") from error
+    print(json.dumps(plan, indent=None if args.json or os.environ.get("NASHI_OUTPUT") == "json" else 2,
+                     sort_keys=True))
+    return 0
+
+
 def build_app(args, *, quiet=False):
     package = args.path.resolve(strict=True)
     regular_file(package / "Package.swift")
@@ -395,8 +617,9 @@ def observe_session(root, args):
 def main():
     parser = argparse.ArgumentParser(description="Build, install and launch Nashi apps.")
     commands = parser.add_subparsers(dest="command", required=True)
-    build = commands.add_parser("build", help="build a SwiftPM app against Nashi frameworks")
+    build = commands.add_parser("build", help="build a SwiftPM app or print an Xcode project build plan")
     build.add_argument("path", type=Path, nargs="?", default=Path("."))
+    build.add_argument("--plan", action="store_true", help="print an Xcode project build plan")
     build.add_argument("--configuration", choices=("debug", "release"), default="debug")
     install = commands.add_parser("install", help="register a prebuilt executable under an app ID")
     install.add_argument("app", type=app_id)
@@ -423,6 +646,10 @@ def main():
     try:
         root = Path.cwd() / ".nashi"
         if args.command == "build":
+            if args.path.suffix == ".xcodeproj":
+                return print_xcode_plan(args)
+            if args.plan:
+                raise ValueError("--plan requires an .xcodeproj path")
             return build_app(args)
         elif args.command in ("tree", "screenshot"):
             observe_session(root, args)

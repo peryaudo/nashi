@@ -1,0 +1,39 @@
+# Xcode project build plan
+
+`nashi build <path>.xcodeproj [--plan] [--configuration debug|release] [--json]`
+prints a JSON plan without compiling or resolving packages. The default output is
+indented JSON. SwiftPM builds continue to produce their existing bundle output.
+
+Plan fields:
+
+- `project` and `source_root` are absolute paths. `configuration` is the name of
+  the selected project and target configuration (`Debug` or `Release`).
+- `project_build_settings` lists all inline settings from that project configuration.
+- `package_dependencies` lists local package paths or remote repository URLs and
+  their requirements.
+- `targets` lists each project target, including its name, product type, source
+  and resource paths relative to `source_root`, target dependencies by name,
+  and package products with their package references.
+- For each target, `target_build_settings` preserves all inline settings and
+  `build_settings` overlays them on the project settings by key. Values retain
+  their original plist structure, including conditional keys, variable references
+  and `$(inherited)`. The plan performs no compiler-setting evaluation.
+- `empty_asset_catalogs` identifies synchronized asset catalogs containing only
+  root metadata, which have no assets to compile.
+
+The format reader uses the official Swift toolchain's `plutil` to decode the
+OpenStep property list. Project graph interpretation follows the checked-in
+synthetic fixture and the pinned project `apps/clean-architecture-swiftui/src`
+(`apps/PINS.json`). That project uses filesystem-synchronized groups, contains
+36 Swift app sources, two nonempty app resources and a metadata-only preview
+asset catalog. Its target and project settings are separate inline dictionaries.
+
+The supported graph includes ordinary groups, explicit source and resource build
+phases, and synchronized groups without membership or type overrides. Paths in
+explicit phases must exist, with exact case; hidden entries may be explicitly
+referenced. Synchronized traversal ignores hidden entries, treats directories
+such as asset catalogs as resource units, and uses file suffixes to identify
+source files. Synchronized membership exceptions, external configuration files,
+other source-tree variables and cross-project target dependencies are unsupported
+and diagnosed. Build setting evaluation, other build phases, resource processing,
+package resolution and compilation are subsequent work.
