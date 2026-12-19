@@ -432,6 +432,7 @@ private final class StandIn {
     init(name: String) throws {
         top = try FrameworkBuild.made().directory.appendingPathComponent("stand-in-\(name)")
         let sources = thirdParty.appendingPathComponent("swift-foundation/Sources")
+        let cgFloat = "swift-corelibs-foundation/Sources/CoreGraphics/CGFloat.swift"
         let files: [(URL, String)] = [
             (thirdParty.appendingPathComponent("swift-collections/Sources/One/Collected.swift"), "public func collected() -> Int { 1 }\n"),
             (sources.appendingPathComponent("_FoundationCShims/shim.c"), "#include \"three.h\"\nint shim_unused(void) { return shim_three(); }\n"),
@@ -447,6 +448,10 @@ private final class StandIn {
             (thirdParty.appendingPathComponent("llvm-project/Sources/Foundation/Bounds.swift"), "let derivedBoundCount = 1\n"),
             (thirdParty.appendingPathComponent("swift-corelibs-foundation/Sources/Foundation/Text.swift"), "let derivedTextCount = 1\n"),
             (thirdParty.appendingPathComponent("swift-overlay/Sources/Foundation/Bridged.swift"), "let derivedBridgeCount = 1\n"),
+            // Sources/CoreGraphics is built as it is, and its sources name the CGFloat that the real
+            // ThirdParty/ gives the module.
+            (thirdParty.appendingPathComponent(cgFloat),
+             try String(contentsOf: repository.appendingPathComponent("ThirdParty").appendingPathComponent(cgFloat), encoding: .utf8)),
             // Compiled into FoundationInternationalization, as the ICU calendars of Sources/Foundation
             // are, and imports ICU `internal`, as every source of swift-foundation does. ICU writes all
             // four bytes of the version: the pointer is to the whole tuple, as one to its first element
