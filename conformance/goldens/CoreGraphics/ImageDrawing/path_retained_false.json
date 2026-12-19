@@ -1,0 +1,21 @@
+{
+  "probe": "CoreGraphics/ImageDrawing/path_retained_false",
+  "records": [
+    {
+      "key": "empty",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "samples",
+      "kind": "sample",
+      "value": [
+        [0.156863, 0.823529, 0.784314, 1.0],
+        [0.0, 0.0, 0.0, 0.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b1a9c1ce1f71024f8114aacf52f2487c877c02f3072c8655c8dee11e4d73dbc9"
+}

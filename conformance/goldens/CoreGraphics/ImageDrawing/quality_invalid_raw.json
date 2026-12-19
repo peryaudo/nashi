@@ -1,0 +1,13 @@
+{
+  "probe": "CoreGraphics/ImageDrawing/quality_invalid_raw",
+  "records": [
+    {
+      "key": "values",
+      "kind": "value",
+      "value": [-1, 5, 1000]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5de9b0f52f7900348cacda4d0d7ad1064cd23a97eb6139d61ad33b841b0dab3d"
+}

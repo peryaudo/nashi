@@ -1,0 +1,17 @@
+{
+  "probe": "CoreGraphics/ImageDrawing/tile_zero_height",
+  "records": [
+    {
+      "key": "samples",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d5ca551ab985d40756e84ab58aea877ae9edaca5d7e9dc6bae0bf7c50142c683"
+}

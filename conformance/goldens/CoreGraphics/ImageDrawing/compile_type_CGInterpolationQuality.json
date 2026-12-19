@@ -1,0 +1,13 @@
+{
+  "probe": "CoreGraphics/ImageDrawing/compile_type_CGInterpolationQuality",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "10e7b47e16c4006c85fc1574d350bba760a71e88ad57ee0f4b91f043f56e9005"
+}

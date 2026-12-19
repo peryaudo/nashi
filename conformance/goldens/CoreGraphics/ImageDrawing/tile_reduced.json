@@ -1,0 +1,18 @@
+{
+  "probe": "CoreGraphics/ImageDrawing/tile_reduced",
+  "records": [
+    {
+      "key": "samples",
+      "kind": "sample",
+      "value": [
+        [1.0, 1.0, 1.0, 1.0],
+        [1.0, 1.0, 1.0, 1.0],
+        [1.0, 1.0, 1.0, 1.0],
+        [1.0, 1.0, 1.0, 1.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "03401aae535f1b3bce66ccedb4ea661d8f75cbdcf8204b0466e440784e628d0b"
+}

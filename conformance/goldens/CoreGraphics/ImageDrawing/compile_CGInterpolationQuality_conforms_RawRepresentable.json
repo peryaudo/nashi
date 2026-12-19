@@ -1,0 +1,13 @@
+{
+  "probe": "CoreGraphics/ImageDrawing/compile_CGInterpolationQuality_conforms_RawRepresentable",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "14a74678cf8ceeea4218f1b7513abbabd11f6fcf82b5f8037395ad3c7f7706e1"
+}

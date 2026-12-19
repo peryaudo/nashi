@@ -1,0 +1,19 @@
+{
+  "probe": "CoreGraphics/ImageDrawing/clip_image",
+  "records": [
+    {
+      "key": "samples",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.392157, 0.470588, 0.588235, 1.0],
+        [0.627451, 0.117647, 0.392157, 1.0],
+        [0.0, 0.0, 0.0, 0.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b3ed7923284e431d8373273cfa334c8631718d6c7bb5df9db14c74ed6388405c"
+}

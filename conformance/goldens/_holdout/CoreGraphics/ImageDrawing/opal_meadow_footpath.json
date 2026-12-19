@@ -1,0 +1,19 @@
+{
+  "probe": "CoreGraphics/ImageDrawing/opal_meadow_footpath",
+  "records": [
+    {
+      "key": "samples",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.0, 0.0, 0.0],
+        [0.094118, 0.094118, 0.094118, 1.0],
+        [0.094118, 0.094118, 0.094118, 1.0],
+        [0.901961, 0.901961, 0.901961, 1.0],
+        [0.901961, 0.901961, 0.901961, 1.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fa4e2d82fe457b25bee9e1b03182fbe8cf344557e79bc7ebd099b27d2f48060b"
+}

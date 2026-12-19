@@ -1,0 +1,18 @@
+{
+  "probe": "CoreGraphics/ImageDrawing/quality_descriptions",
+  "records": [
+    {
+      "key": "description",
+      "kind": "value",
+      "value": ["CGInterpolationQuality(rawValue: 0)", "CGInterpolationQuality(rawValue: 1)", "CGInterpolationQuality(rawValue: 2)", "CGInterpolationQuality(rawValue: 4)", "CGInterpolationQuality(rawValue: 3)"]
+    },
+    {
+      "key": "debug",
+      "kind": "value",
+      "value": ["__C.CGInterpolationQuality(rawValue: 0)", "__C.CGInterpolationQuality(rawValue: 1)", "__C.CGInterpolationQuality(rawValue: 2)", "__C.CGInterpolationQuality(rawValue: 4)", "__C.CGInterpolationQuality(rawValue: 3)"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2918bb759a48673075bcf0e373139879dd18c1c66dedcc471e6b7aedd10089db"
+}

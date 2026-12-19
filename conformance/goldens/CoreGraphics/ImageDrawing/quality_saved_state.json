@@ -1,0 +1,13 @@
+{
+  "probe": "CoreGraphics/ImageDrawing/quality_saved_state",
+  "records": [
+    {
+      "key": "restored",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3d1491e7f910c467b1ce0e43b9477659725a91d1b01e51e7858c0440687a5dbb"
+}

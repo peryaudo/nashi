@@ -1,0 +1,13 @@
+{
+  "probe": "CoreGraphics/ImageDrawing/quality_reflected_name",
+  "records": [
+    {
+      "key": "name",
+      "kind": "value",
+      "value": "__C.CGInterpolationQuality"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cfa1837ef92434abb45091810afd0af29010205fa5d70e33e14fe88abc98e1c0"
+}

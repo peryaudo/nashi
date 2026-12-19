@@ -1,0 +1,18 @@
+{
+  "probe": "CoreGraphics/ImageDrawing/linen_meadow_footpath",
+  "records": [
+    {
+      "key": "samples",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.0, 0.0, 0.0],
+        [0.784314, 0.823529, 0.705882, 1.0],
+        [0.784314, 0.823529, 0.705882, 1.0],
+        [0.784314, 0.823529, 0.705882, 1.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "095fd955044265d0465c55b4eb179f0be838b8f09a080ce6bee37a09fd40ef96"
+}

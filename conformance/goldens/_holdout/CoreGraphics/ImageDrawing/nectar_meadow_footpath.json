@@ -1,0 +1,18 @@
+{
+  "probe": "CoreGraphics/ImageDrawing/nectar_meadow_footpath",
+  "records": [
+    {
+      "key": "samples",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.0, 0.0, 0.0],
+        [0.588235, 0.27451, 0.501961, 1.0],
+        [0.588235, 0.27451, 0.501961, 1.0],
+        [0.588235, 0.27451, 0.501961, 1.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e7287b4b249bf6db3009db8632c9a41fce66d0f5171a5b5bb93775c8391e9e25"
+}

@@ -1,0 +1,21 @@
+{
+  "probe": "CoreGraphics/ImageDrawing/singular_transform",
+  "records": [
+    {
+      "key": "singular",
+      "kind": "sample",
+      "value": [0.0, 0.0, 0.0, 0.0]
+    },
+    {
+      "key": "restored",
+      "kind": "sample",
+      "value": [
+        [0.156863, 0.823529, 0.784314, 1.0],
+        [0.0, 0.0, 0.0, 0.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8da4f4da6355c4d8e40048703191841f86962f16e6959267f58b3c09cdb7b548"
+}

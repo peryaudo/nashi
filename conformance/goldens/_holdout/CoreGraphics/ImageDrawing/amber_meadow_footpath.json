@@ -1,0 +1,13 @@
+{
+  "probe": "CoreGraphics/ImageDrawing/amber_meadow_footpath",
+  "records": [
+    {
+      "key": "values",
+      "kind": "value",
+      "value": [-2, 6, 999]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "72ad9527513b23e7aa82e623c4ab1bf428854389aa9052c38698c5ce8efd9b19"
+}

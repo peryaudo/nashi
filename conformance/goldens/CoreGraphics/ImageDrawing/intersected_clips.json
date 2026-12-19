@@ -1,0 +1,19 @@
+{
+  "probe": "CoreGraphics/ImageDrawing/intersected_clips",
+  "records": [
+    {
+      "key": "samples",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.392157, 0.470588, 0.588235, 1.0],
+        [0.627451, 0.117647, 0.392157, 1.0],
+        [0.0, 0.0, 0.0, 0.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "eb141aba2fceb8cb21c1666db7a37a918beeafdda42014d98fa4d0684042c0cc"
+}

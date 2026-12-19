@@ -1,0 +1,19 @@
+{
+  "probe": "CoreGraphics/ImageDrawing/destination_bgra",
+  "records": [
+    {
+      "key": "samples",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.0, 0.0, 0.0],
+        [0.784314, 0.823529, 0.156863, 1.0],
+        [0.588235, 0.470588, 0.392157, 1.0],
+        [0.392157, 0.117647, 0.627451, 1.0],
+        [0.501961, 0.301961, 0.101961, 0.501961]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ad53847cfa372ccaa1640294cead4a595f66ea0c294b298b27808dad3440efbe"
+}

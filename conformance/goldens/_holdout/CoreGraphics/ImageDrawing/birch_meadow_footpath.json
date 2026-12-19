@@ -1,0 +1,13 @@
+{
+  "probe": "CoreGraphics/ImageDrawing/birch_meadow_footpath",
+  "records": [
+    {
+      "key": "restored",
+      "kind": "value",
+      "value": 4
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3b8cbbad6c4736c2b2d6fafce6a484a332e9a16d98525a2b9ca378c950f01884"
+}

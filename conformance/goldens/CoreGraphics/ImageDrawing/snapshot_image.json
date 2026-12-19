@@ -1,0 +1,16 @@
+{
+  "probe": "CoreGraphics/ImageDrawing/snapshot_image",
+  "records": [
+    {
+      "key": "samples",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.0, 0.0, 0.0],
+        [0.101961, 0.301961, 0.501961, 0.501961]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fba0b9df7559c3ff942d7eb5ce73086ee975cbc13fb825188bcc8a09624338f3"
+}

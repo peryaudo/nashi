@@ -1,0 +1,19 @@
+{
+  "probe": "CoreGraphics/ImageDrawing/destination_skip_last",
+  "records": [
+    {
+      "key": "samples",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.0, 0.0, 0.0],
+        [0.156863, 0.823529, 0.784314, 1.0],
+        [0.392157, 0.470588, 0.588235, 1.0],
+        [0.627451, 0.117647, 0.392157, 1.0],
+        [0.101961, 0.301961, 0.501961, 0.501961]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ceea0f020a189cb7e14448820bbbcb19b1006f273093e11deea99f7892ac4b40"
+}

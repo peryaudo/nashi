@@ -1,0 +1,19 @@
+{
+  "probe": "CoreGraphics/ImageDrawing/interpolation_none_true",
+  "records": [
+    {
+      "key": "samples",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 1.0],
+        [0.0, 0.0, 0.0, 1.0],
+        [1.0, 1.0, 1.0, 1.0],
+        [1.0, 1.0, 1.0, 1.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8dd052a0de036bd9394c5af32e7eb159af44fefbee4411f3c5dc9d44c3de8db6"
+}

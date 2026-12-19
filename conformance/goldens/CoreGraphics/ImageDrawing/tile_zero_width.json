@@ -1,0 +1,17 @@
+{
+  "probe": "CoreGraphics/ImageDrawing/tile_zero_width",
+  "records": [
+    {
+      "key": "samples",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "86a54c01e5e548cdad9ba6076ef39f0ada598c44aaf2a2ae68222892abf6c346"
+}

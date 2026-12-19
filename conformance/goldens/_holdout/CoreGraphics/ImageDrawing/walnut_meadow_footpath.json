@@ -1,0 +1,19 @@
+{
+  "probe": "CoreGraphics/ImageDrawing/walnut_meadow_footpath",
+  "records": [
+    {
+      "key": "samples",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.0, 0.0, 0.0],
+        [0.313725, 0.764706, 0.72549, 1.0],
+        [0.529412, 0.764706, 0.54902, 1.0],
+        [0.313725, 0.470588, 0.72549, 1.0],
+        [0.529412, 0.470588, 0.54902, 1.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "57862ba90313e3d6f66491cb96cca830cfdc8484a072daf5c9375bd06e185a52"
+}

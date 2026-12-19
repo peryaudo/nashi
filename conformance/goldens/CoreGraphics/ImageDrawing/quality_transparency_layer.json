@@ -1,0 +1,18 @@
+{
+  "probe": "CoreGraphics/ImageDrawing/quality_transparency_layer",
+  "records": [
+    {
+      "key": "inside",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "after",
+      "kind": "value",
+      "value": 2
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "39ecc08746c534bc64c12798a8497257939e4796fbbe43a7c373745a2522fab8"
+}

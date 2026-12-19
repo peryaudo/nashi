@@ -1,0 +1,17 @@
+{
+  "probe": "CoreGraphics/ImageDrawing/tile_infinite",
+  "records": [
+    {
+      "key": "samples",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b6942df6ab18d75ae8cd834db7e78c2a02379c6a2d0269ed991bc19ce31fe8f0"
+}

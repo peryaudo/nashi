@@ -1,0 +1,18 @@
+{
+  "probe": "CoreGraphics/ImageDrawing/reduce_4_4_true",
+  "records": [
+    {
+      "key": "samples",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.0, 0.0, 0.0],
+        [0.54902, 0.54902, 0.501961, 1.0],
+        [0.54902, 0.54902, 0.501961, 1.0],
+        [0.54902, 0.54902, 0.501961, 1.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "448f1093a285f1a105d5f04f6f0aa7197b0eb1e58bf7d53219492a39d28bebfa"
+}

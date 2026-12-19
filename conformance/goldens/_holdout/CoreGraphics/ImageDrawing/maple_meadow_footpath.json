@@ -1,0 +1,18 @@
+{
+  "probe": "CoreGraphics/ImageDrawing/maple_meadow_footpath",
+  "records": [
+    {
+      "key": "samples",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.0, 0.0, 0.0],
+        [0.313725, 0.313725, 0.501961, 1.0],
+        [0.313725, 0.313725, 0.501961, 1.0],
+        [0.313725, 0.313725, 0.501961, 1.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4294a0181c2de64e5b9da3ba349f5ded1ce21847d918a35b6abba3753d4994b8"
+}
