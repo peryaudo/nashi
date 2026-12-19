@@ -1,0 +1,18 @@
+{
+  "probe": "UIKit/UIGraphicsImageRenderer/bronze_willow_cove",
+  "records": [
+    {
+      "key": "pixels",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.501961, 0.0, 0.501961],
+        [0.0, 0.501961, 0.0, 0.501961],
+        [0.0, 0.501961, 0.0, 0.501961],
+        [0.0, 0.0, 1.0, 1.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3c4ba608caa63c4048aef61550aff03af34c46fb9ebd4725712eb64c82ee0896"
+}

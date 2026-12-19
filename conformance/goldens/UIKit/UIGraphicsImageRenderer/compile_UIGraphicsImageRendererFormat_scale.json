@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIGraphicsImageRenderer/compile_UIGraphicsImageRendererFormat_scale",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "71b6cb860b785cdbf6eac7b21cec1ca4f5e9ecf7420df8f13454e9d9c96a63e2"
+}

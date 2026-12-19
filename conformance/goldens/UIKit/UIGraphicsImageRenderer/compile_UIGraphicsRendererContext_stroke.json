@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIGraphicsImageRenderer/compile_UIGraphicsRendererContext_stroke",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c16f014d9cf9d6108cf83bf3f110cd640913e14e7a1259207472e2e6523dd7fc"
+}

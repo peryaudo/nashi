@@ -1,0 +1,40 @@
+{
+  "probe": "UIKit/UIGraphicsImageRenderer/wide_color_samples",
+  "records": [
+    {
+      "key": "-1",
+      "kind": "sample",
+      "value": [
+        [1.0, 0.0, 0.0, 1.0],
+        [1.0, 0.145098, 0.505882, 1.0]
+      ]
+    },
+    {
+      "key": "0",
+      "kind": "sample",
+      "value": [
+        [1.0, 0.0, 0.0, 1.0],
+        [1.0, 0.145098, 0.505882, 1.0]
+      ]
+    },
+    {
+      "key": "1",
+      "kind": "sample",
+      "value": [
+        [1.0, 0.0, 0.0, 1.0],
+        [1.0, 0.145098, 0.505882, 1.0]
+      ]
+    },
+    {
+      "key": "2",
+      "kind": "sample",
+      "value": [
+        [0.917647, 0.2, 0.137255, 1.0],
+        [0.917647, 0.2, 0.498039, 1.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "68dd652a8e72e72dfb9823192a74f3f565163d74a8ed6fe50725e25c3ef2bc9e"
+}

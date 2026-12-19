@@ -1,0 +1,18 @@
+{
+  "probe": "UIKit/UIGraphicsImageRenderer/range_raw_values",
+  "records": [
+    {
+      "key": "cases",
+      "kind": "value",
+      "value": [-1, 0, 1, 2]
+    },
+    {
+      "key": "accepted",
+      "kind": "value",
+      "value": [-2, -1, 0, 1, 2, 3, 4, 100]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "db91f1b95cf99d051225c6d9835bd43e3b0f313da2baf9701d2e4b9b5939d190"
+}

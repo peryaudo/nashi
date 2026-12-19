@@ -1,0 +1,23 @@
+{
+  "probe": "UIKit/UIGraphicsImageRenderer/renderer_unbalanced_push",
+  "records": [
+    {
+      "key": "currentExtra",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "currentRenderer",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "restored",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ff15a94397e64248d4ae46a2ca066020af110f54bdaf737727a2122ad1fd932a"
+}

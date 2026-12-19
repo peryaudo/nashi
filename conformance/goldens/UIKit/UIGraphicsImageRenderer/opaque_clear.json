@@ -1,0 +1,18 @@
+{
+  "probe": "UIKit/UIGraphicsImageRenderer/opaque_clear",
+  "records": [
+    {
+      "key": "pixels",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.0, 0.0, 1.0],
+        [0.501961, 0.0, 0.0, 1.0],
+        [0.0, 0.0, 0.0, 1.0],
+        [0.0, 0.0, 0.0, 1.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "017047691c6c6dd2421fceee02f110e252ff65a4a3798c70d1f00084722216ca"
+}

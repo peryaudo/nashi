@@ -1,0 +1,19 @@
+{
+  "probe": "UIKit/UIGraphicsImageRenderer/pearl_pine_glade",
+  "records": [
+    {
+      "key": "pixels",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 1.0, 0.0, 1.0],
+        [0.0, 1.0, 0.0, 1.0],
+        [0.0, 0.0, 0.0, 0.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5ce4f686e309986bb3330dcd65fc629f25303ec69fe6941836ce3aea7c04abc4"
+}

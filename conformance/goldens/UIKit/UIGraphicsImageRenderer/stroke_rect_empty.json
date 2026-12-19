@@ -1,0 +1,19 @@
+{
+  "probe": "UIKit/UIGraphicsImageRenderer/stroke_rect_empty",
+  "records": [
+    {
+      "key": "pixels",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "029f7ee30b630c81583c0b1665f9a56f716c30218204d0c13ec9718e4cf163e2"
+}

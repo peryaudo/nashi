@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIGraphicsImageRenderer/compile_UIGraphicsRendererContext_stroke_blendMode",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bb0cc556a6a38145aab750348a2bdae701ce83dfb1bc8ba26b12c6d543aa2476"
+}

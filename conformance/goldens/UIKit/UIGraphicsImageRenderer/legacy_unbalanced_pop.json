@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIGraphicsImageRenderer/legacy_unbalanced_pop",
+  "records": [
+    {
+      "key": "restored",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "25b63d6c785ba6a99b56524c5df93e647cfc67ad117f101af04d7958b5291277"
+}

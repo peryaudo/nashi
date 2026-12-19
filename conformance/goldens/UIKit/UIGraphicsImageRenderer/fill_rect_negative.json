@@ -1,0 +1,19 @@
+{
+  "probe": "UIKit/UIGraphicsImageRenderer/fill_rect_negative",
+  "records": [
+    {
+      "key": "pixels",
+      "kind": "sample",
+      "value": [
+        [1.0, 0.0, 0.0, 1.0],
+        [1.0, 0.0, 0.0, 1.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1e28ac6318cf66d6b01a5e614f83329305e337dd75ee48cf22daaea98f4e0747"
+}

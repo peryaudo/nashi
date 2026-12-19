@@ -1,0 +1,18 @@
+{
+  "probe": "UIKit/UIGraphicsImageRenderer/empty_negative_10_10_pngData",
+  "records": [
+    {
+      "key": "calls",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "bytes",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3b75785e00e668b61a17cf598bf11c3f526d50025bab947317ab9789e0bda27a"
+}

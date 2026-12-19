@@ -1,0 +1,18 @@
+{
+  "probe": "UIKit/UIGraphicsImageRenderer/stroke_implicit_copy",
+  "records": [
+    {
+      "key": "pixels",
+      "kind": "sample",
+      "value": [
+        [0.501961, 0.0, 0.0, 0.501961],
+        [0.501961, 0.0, 0.0, 0.501961],
+        [0.0, 0.0, 1.0, 1.0],
+        [0.0, 0.0, 1.0, 1.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e26f714946c310aae2e510ec37f123bf02c059006baef45ad26df268d5dd4775"
+}

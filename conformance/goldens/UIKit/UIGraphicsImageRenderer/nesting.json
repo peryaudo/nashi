@@ -1,0 +1,60 @@
+{
+  "probe": "UIKit/UIGraphicsImageRenderer/nesting",
+  "records": [
+    {
+      "key": "distinct_true",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "inner_true",
+      "kind": "sample",
+      "value": [
+        [0.0, 1.0, 0.0, 1.0],
+        [0.0, 0.0, 0.0, 0.0]
+      ]
+    },
+    {
+      "key": "restored_true",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "outer_true",
+      "kind": "sample",
+      "value": [
+        [1.0, 0.0, 0.0, 1.0],
+        [0.0, 0.0, 0.0, 0.0]
+      ]
+    },
+    {
+      "key": "distinct_false",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "inner_false",
+      "kind": "sample",
+      "value": [
+        [0.0, 1.0, 0.0, 1.0],
+        [0.0, 0.0, 0.0, 0.0]
+      ]
+    },
+    {
+      "key": "restored_false",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "outer_false",
+      "kind": "sample",
+      "value": [
+        [1.0, 0.0, 0.0, 1.0],
+        [0.0, 0.0, 0.0, 0.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "50d019ecc268962f55f5ffdd083121820839af7b72cb19213f556a56a939d6c9"
+}

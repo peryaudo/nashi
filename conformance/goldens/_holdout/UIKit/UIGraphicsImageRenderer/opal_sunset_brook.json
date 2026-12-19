@@ -1,0 +1,33 @@
+{
+  "probe": "UIKit/UIGraphicsImageRenderer/opal_sunset_brook",
+  "records": [
+    {
+      "key": "during",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "legacyImage",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "restored",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "nested",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "outerRestored",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "951eb354420456372fdae38b8aa2c9701227aac1c6a7396f1dfafb8356d9086f"
+}

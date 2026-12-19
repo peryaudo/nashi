@@ -1,0 +1,18 @@
+{
+  "probe": "UIKit/UIGraphicsImageRenderer/renderer_unbalanced_pop",
+  "records": [
+    {
+      "key": "current",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "restored",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b51016d29cedea900163a6be9d91638b17a621e90e3e133e9b1e94dde4b34c29"
+}

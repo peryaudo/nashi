@@ -1,0 +1,23 @@
+{
+  "probe": "UIKit/UIGraphicsImageRenderer/renderer_subclass",
+  "records": [
+    {
+      "key": "threw",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["class", "context", "prepare", "draw", "class", "prepare", "draw"]
+    },
+    {
+      "key": "reused",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ba498727c1aa2bb1b3d0a74e80f6b970f1040743bce26295a4b57cbbeafc6735"
+}

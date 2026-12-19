@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIGraphicsImageRenderer/compile_conformances_UIGraphicsImageRendererFormat_Range",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3eedb69cb38c104bef550df027d438584221cf9b3393f2c1ba94b8266dd6391d"
+}

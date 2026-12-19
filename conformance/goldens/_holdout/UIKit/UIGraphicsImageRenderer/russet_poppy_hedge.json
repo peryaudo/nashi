@@ -1,0 +1,21 @@
+{
+  "probe": "UIKit/UIGraphicsImageRenderer/russet_poppy_hedge",
+  "records": [
+    {
+      "key": "pixels",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [1.0, 0.0, 0.0, 1.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f2ac4735eaa4044aea3f18ad70d7a9235bd9e7e9e3aa321dcccceaf004715b2a"
+}

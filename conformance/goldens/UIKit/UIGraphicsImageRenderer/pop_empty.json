@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIGraphicsImageRenderer/pop_empty",
+  "records": [
+    {
+      "key": "same",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "383ff1af1ccc0115c7a592fd302f6fb0f4a1cbca57d565aa0d3bfe326f744c66"
+}

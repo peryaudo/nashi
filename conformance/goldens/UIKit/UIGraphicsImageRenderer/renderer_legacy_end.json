@@ -1,0 +1,18 @@
+{
+  "probe": "UIKit/UIGraphicsImageRenderer/renderer_legacy_end",
+  "records": [
+    {
+      "key": "current",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "restored",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "24da2252df4de4e74705c15af525c33120744cde24f27ba8a2b73d0310e70474"
+}

@@ -1,0 +1,19 @@
+{
+  "probe": "UIKit/UIGraphicsImageRenderer/stroke_placement",
+  "records": [
+    {
+      "key": "pixels",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0],
+        [1.0, 0.0, 0.0, 1.0],
+        [1.0, 0.0, 0.0, 1.0],
+        [0.0, 0.0, 0.0, 0.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "268eec80ad3ae903b925a5d3ed30d6682e45716b17f0cb271b3e8ef0c7a0e547"
+}

@@ -1,0 +1,28 @@
+{
+  "probe": "UIKit/UIGraphicsImageRenderer/plain_context_stack",
+  "records": [
+    {
+      "key": "initialImage",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "plainImage",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "afterEnd",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "restored",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "976c55fbcf81fc6c598997ccc46a8385be1c6878aaa98ec41a466d2521e971a1"
+}

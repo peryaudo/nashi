@@ -1,0 +1,17 @@
+{
+  "probe": "UIKit/UIGraphicsImageRenderer/stroke_global_alpha",
+  "records": [
+    {
+      "key": "pixels",
+      "kind": "sample",
+      "value": [
+        [0.501961, 0.0, 0.0, 0.501961],
+        [0.0, 0.0, 1.0, 1.0],
+        [0.0, 0.0, 1.0, 1.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a2c602abd0e932548c59027c58f680979e297600cd33c3b5d0647e643e1b7bcf"
+}

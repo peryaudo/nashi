@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIGraphicsImageRenderer/jpeg_quality_2",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": [false, true]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1f91d088e9e313c4d05af8d53eea11bb0a7dba824dd0edc05a7563f9770d7bdd"
+}

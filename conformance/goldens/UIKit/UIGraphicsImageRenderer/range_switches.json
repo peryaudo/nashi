@@ -1,0 +1,48 @@
+{
+  "probe": "UIKit/UIGraphicsImageRenderer/range_switches",
+  "records": [
+    {
+      "key": "range_-1",
+      "kind": "value",
+      "value": [-1, 0]
+    },
+    {
+      "key": "range_0",
+      "kind": "value",
+      "value": [0, 1]
+    },
+    {
+      "key": "range_1",
+      "kind": "value",
+      "value": [1, 1]
+    },
+    {
+      "key": "range_2",
+      "kind": "value",
+      "value": [2, 0]
+    },
+    {
+      "key": "2_false",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "2_true",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "1_false",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "1_true",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "da7f95c560c8adbaaa778ec0b75edbf85aeb5257e311877c2f3e678fa7b87baa"
+}

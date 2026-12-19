@@ -1,0 +1,18 @@
+{
+  "probe": "UIKit/UIGraphicsImageRenderer/fill_implicit_copy",
+  "records": [
+    {
+      "key": "pixels",
+      "kind": "sample",
+      "value": [
+        [0.501961, 0.0, 0.0, 0.501961],
+        [0.501961, 0.0, 0.0, 0.501961],
+        [0.501961, 0.0, 0.0, 0.501961],
+        [0.0, 0.0, 1.0, 1.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a445b700d756fc024d1b8add5a9d2cdd37a065f536024c8785b4f7013a71649d"
+}

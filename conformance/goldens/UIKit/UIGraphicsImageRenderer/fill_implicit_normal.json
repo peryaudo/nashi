@@ -1,0 +1,18 @@
+{
+  "probe": "UIKit/UIGraphicsImageRenderer/fill_implicit_normal",
+  "records": [
+    {
+      "key": "pixels",
+      "kind": "sample",
+      "value": [
+        [0.501961, 0.0, 0.0, 0.501961],
+        [0.501961, 0.0, 0.0, 0.501961],
+        [0.501961, 0.0, 0.0, 0.501961],
+        [0.0, 0.0, 1.0, 1.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8b3d3663f1684215436c686e3d24c6ef457f16c4818c800fc0f6d5d3442fc419"
+}

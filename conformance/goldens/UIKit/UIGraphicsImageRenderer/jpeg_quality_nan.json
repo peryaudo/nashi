@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIGraphicsImageRenderer/jpeg_quality_nan",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": [false, true]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6889966e5b585d6ad356f095a4773384c27a38c9970798c99228503eedf206ea"
+}

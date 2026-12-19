@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIGraphicsImageRenderer/compile_conformances_UIGraphicsRenderer",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cdbeb6989b37afad5aca4f0aa8fb6f2b077020fbb118285e9b9e327589dc8669"
+}

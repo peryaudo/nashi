@@ -1,0 +1,18 @@
+{
+  "probe": "UIKit/UIGraphicsImageRenderer/legacy_no_context",
+  "records": [
+    {
+      "key": "nilImage",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "same",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "397003db9bd77771730cfe68c733d2b52969fce14ef7a0b4d8fe445c66f3d526"
+}

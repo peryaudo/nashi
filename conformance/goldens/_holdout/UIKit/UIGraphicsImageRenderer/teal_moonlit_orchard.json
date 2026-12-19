@@ -1,0 +1,40 @@
+{
+  "probe": "UIKit/UIGraphicsImageRenderer/teal_moonlit_orchard",
+  "records": [
+    {
+      "key": "-1",
+      "kind": "sample",
+      "value": [
+        [1.0, 0.0, 0.0, 1.0],
+        [1.0, 0.196078, 0.592157, 1.0]
+      ]
+    },
+    {
+      "key": "0",
+      "kind": "sample",
+      "value": [
+        [1.0, 0.0, 0.0, 1.0],
+        [1.0, 0.196078, 0.592157, 1.0]
+      ]
+    },
+    {
+      "key": "1",
+      "kind": "sample",
+      "value": [
+        [1.0, 0.0, 0.0, 1.0],
+        [1.0, 0.196078, 0.592157, 1.0]
+      ]
+    },
+    {
+      "key": "2",
+      "kind": "sample",
+      "value": [
+        [0.917647, 0.2, 0.137255, 1.0],
+        [0.917647, 0.2, 0.588235, 1.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "941b734e616087c1c2daad930968a5849f22aab9526c5ead1030a522bcbca9db"
+}

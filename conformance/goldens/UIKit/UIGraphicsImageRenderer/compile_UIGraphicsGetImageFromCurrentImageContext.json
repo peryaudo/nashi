@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIGraphicsImageRenderer/compile_UIGraphicsGetImageFromCurrentImageContext",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "400085743cb4036cdba66aba9b37ad60c1bc61dd09fb0c2cf13bd87e7b3059bf"
+}

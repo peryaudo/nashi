@@ -1,0 +1,17 @@
+{
+  "probe": "UIKit/UIGraphicsImageRenderer/fill_global_alpha",
+  "records": [
+    {
+      "key": "pixels",
+      "kind": "sample",
+      "value": [
+        [0.501961, 0.0, 0.0, 0.501961],
+        [0.501961, 0.0, 0.0, 0.501961],
+        [0.0, 0.0, 1.0, 1.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fc41a65a90020f088c4894b6df833ef704c4f2f79d227347a88e078202bde37f"
+}

@@ -1,0 +1,23 @@
+{
+  "probe": "UIKit/UIGraphicsImageRenderer/thread_context_stack",
+  "records": [
+    {
+      "key": "workerInitial",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "workerPushed",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "mainUnchanged",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "060a6cd61df674f476d21b289722083f2deb9a1c2105e1c499be27661e501501"
+}

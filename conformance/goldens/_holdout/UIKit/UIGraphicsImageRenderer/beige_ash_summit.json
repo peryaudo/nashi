@@ -1,0 +1,33 @@
+{
+  "probe": "UIKit/UIGraphicsImageRenderer/beige_ash_summit",
+  "records": [
+    {
+      "key": "drawingCurrent",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "same",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "completionCurrent",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "threw",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["draw", "completion", "default"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a99c67b8bca3b9b937499dc862f0d5d7b26cf493e2a651b27148cd0522e844c8"
+}

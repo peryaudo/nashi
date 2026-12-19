@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/UIGraphicsImageRenderer/legacy_unbalanced_end",
+  "records": [
+    {
+      "key": "restored",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8791ea5d8fb272b28458dd0c35e2894fb54dbe56c22a436c5bfe08b62ae03ecc"
+}

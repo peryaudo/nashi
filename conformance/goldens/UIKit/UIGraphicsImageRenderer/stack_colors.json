@@ -1,0 +1,24 @@
+{
+  "probe": "UIKit/UIGraphicsImageRenderer/stack_colors",
+  "records": [
+    {
+      "key": "inner",
+      "kind": "sample",
+      "value": [
+        [0.0, 1.0, 0.0, 1.0],
+        [0.0, 0.0, 0.0, 0.0]
+      ]
+    },
+    {
+      "key": "outer",
+      "kind": "sample",
+      "value": [
+        [1.0, 0.0, 0.0, 1.0],
+        [0.0, 0.0, 0.0, 0.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "def853411bfbfcdbb6b404a7c7ce359bb651da1f96f134248e4eb4680b09157d"
+}

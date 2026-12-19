@@ -1,0 +1,23 @@
+{
+  "probe": "UIKit/UIGraphicsImageRenderer/apricot_rose_glen",
+  "records": [
+    {
+      "key": "0",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "1",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "2",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "023480ab3fbc0ad581b5056d727fac64c3762d8c123627b0b8f944b27d5b5a44"
+}

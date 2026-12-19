@@ -1,0 +1,33 @@
+{
+  "probe": "UIKit/UIGraphicsImageRenderer/current_context_identity",
+  "records": [
+    {
+      "key": "during",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "legacyImage",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "restored",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "nested",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "outerRestored",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5804a959a604d0948f269b53ff7b89ddf31a69e8188b7073020e5218d8f38f3e"
+}

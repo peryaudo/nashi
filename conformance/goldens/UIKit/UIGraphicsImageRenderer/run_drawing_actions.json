@@ -1,0 +1,33 @@
+{
+  "probe": "UIKit/UIGraphicsImageRenderer/run_drawing_actions",
+  "records": [
+    {
+      "key": "drawingCurrent",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "same",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "completionCurrent",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "threw",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": ["draw", "completion", "default"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "412115d3def42b575f0545348a95a029001906c9fe62f5b0611bb6c40ee91b09"
+}

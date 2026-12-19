@@ -1,0 +1,23 @@
+{
+  "probe": "UIKit/UIGraphicsImageRenderer/pending_path",
+  "records": [
+    {
+      "key": "0",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "1",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "2",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e228f6bf77228ec2f52dba9a9cb7540a33455584e05eb68cc7e6a5006baa0d8a"
+}

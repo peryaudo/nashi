@@ -1,0 +1,16 @@
+{
+  "probe": "UIKit/UIGraphicsImageRenderer/unclosed_layer",
+  "records": [
+    {
+      "key": "pixels",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.0, 0.0, 0.0],
+        [0.0, 0.0, 0.0, 0.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a28740a8dd58133e363742736a0d1bf431d0aecbeaca63049d1cfc9e3c93c249"
+}

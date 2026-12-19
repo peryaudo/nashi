@@ -1,0 +1,18 @@
+{
+  "probe": "UIKit/UIGraphicsImageRenderer/closure_counts",
+  "records": [
+    {
+      "key": "2",
+      "kind": "value",
+      "value": [1, 1, 1]
+    },
+    {
+      "key": "0",
+      "kind": "value",
+      "value": [1, 1, 1]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e0273b1344283305e8f65cce3aab7e6f2f2c3060562a03409f8a315a4be1195f"
+}

@@ -1,0 +1,60 @@
+{
+  "probe": "UIKit/UIGraphicsImageRenderer/azure_cedar_hill",
+  "records": [
+    {
+      "key": "distinct_true",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "inner_true",
+      "kind": "sample",
+      "value": [
+        [0.0, 1.0, 0.0, 1.0],
+        [0.0, 0.0, 0.0, 0.0]
+      ]
+    },
+    {
+      "key": "restored_true",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "outer_true",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.0, 1.0, 1.0],
+        [0.0, 0.0, 0.0, 0.0]
+      ]
+    },
+    {
+      "key": "distinct_false",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "inner_false",
+      "kind": "sample",
+      "value": [
+        [0.0, 1.0, 0.0, 1.0],
+        [0.0, 0.0, 0.0, 0.0]
+      ]
+    },
+    {
+      "key": "restored_false",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "outer_false",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.0, 1.0, 1.0],
+        [0.0, 0.0, 0.0, 0.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bb54deb92762a355531d7c478cc12ee0ea37d70ea04befaa891306ab3a4254ad"
+}
