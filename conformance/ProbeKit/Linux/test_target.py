@@ -122,10 +122,11 @@ class Step(Scratch):
             self.assertEqual(call[:4], ["-target", "aarch64-nashi-linux-gnu", "-swift-version", "6"])
             self.assertIn("/modules/include", call)
             self.assertIn("/modules/lib", call)
+            self.assertIn("NASHI_TARGET_PROBE_HOST", call)
         self.assertEqual([word for word in kit if word.endswith(".swift")],
-                         [os.path.join(KIT, "Sources", name) for name in target.SETS["core"] + target.SETS["run-loop"]])
+                         [os.path.join(KIT, "Sources", name) for name in target.SETS["core"] + target.SETS["run-loop"] + target.SETS["uikit"]])
         self.assertEqual(self.sources(kit), ["JSONValue.swift", "Lock.swift", "Parts.swift", "ProbeRunLoop.swift", "Recorder.swift", "Registry.swift",
-                                             "Snapshot.swift", "VirtualClock.swift"])
+                                             "Snapshot.swift", "UIKitSnapshot.swift", "VirtualClock.swift"])
         probes = ["probe_ProbeKitSelfTest_Host_%s.swift" % name for name in ("crash", "environment", "modules", "ok", "timeout", "trap")]
         self.assertEqual(self.sources(stage), sorted(["RegisteredProbes.swift", "Stage.swift", "Staged.swift"] + probes))
         self.assertEqual([word for word in host if word.endswith(".swift")], [os.path.join(KIT, "Linux", "Host", "main.swift")])
@@ -141,7 +142,7 @@ class Step(Scratch):
         with open(os.path.join(self.out, "flags.json")) as f:
             flags = json.load(f)
         include, lib = os.path.join(self.out, "include"), os.path.join(self.out, "lib")
-        self.assertEqual(flags, dict(self.flags, swiftc_flags=["-I", "/modules/include", "-I", include, "-D", "NASHI_TARGET_PROBE_HOST"],
+        self.assertEqual(flags, dict(self.flags, swiftc_flags=["-I", "/modules/include", "-D", "NASHI_TARGET_PROBE_HOST", "-I", include],
                                      link_flags=["-L", "/modules/lib", "-L", lib, "-Xlinker", "-rpath", "-Xlinker", lib]))
         self.assertEqual(target.read_flags(os.path.join(self.out, "flags.json")), flags)
 
@@ -205,10 +206,10 @@ class Step(Scratch):
         self.assertEqual((done.returncode, done.stderr), (0, ""))
         lines = done.stdout.splitlines()
         self.assertEqual([line for line in lines if line.startswith("target.py: the source set run-loop")], [])
-        for name in ("geometry", "objects", "main-queue", "uikit"):
+        for name in ("geometry", "objects", "main-queue"):
             self.assertEqual(len([line for line in lines if line.startswith("target.py: the source set %s (" % name) and " waits for " in line]), 1, name)
         self.assertIn("target.py: the self-probe run_loop is not run: it needs the source set main-queue", lines)
-        self.assertEqual(lines[-1], "target.py: OK aarch64-nashi-linux-gnu: ProbeKit (core, run-loop) and the probe host are built, and 6 self-probes ended as written: "
+        self.assertEqual(lines[-1], "target.py: OK aarch64-nashi-linux-gnu: ProbeKit (core, run-loop, uikit) and the probe host are built, and 6 self-probes ended as written: "
                                     "crash, environment, modules, ok, timeout, trap")
 
     def test_host_bundle_metadata_flag_reaches_both_target_build_steps(self):
@@ -282,9 +283,9 @@ class Sets(Scratch):
         named = [name for files in target.SETS.values() for name in files]
         self.assertEqual(sorted(named), sorted(os.listdir(os.path.join(KIT, "Sources"))))
         self.assertEqual(len(named), len(set(named)))
-        self.assertEqual(target.TARGET_SETS, ("core", "run-loop"))
-        self.assertEqual(sorted(target.WAITS), sorted(set(target.SETS) - {"core", "run-loop"}))
-        self.assertEqual(target.set_sources(KIT), [os.path.join(KIT, "Sources", name) for name in target.SETS["core"] + target.SETS["run-loop"]])
+        self.assertEqual(target.TARGET_SETS, ("core", "run-loop", "uikit"))
+        self.assertEqual(sorted(target.WAITS), sorted(set(target.SETS) - {"core", "run-loop", "uikit"}))
+        self.assertEqual(target.set_sources(KIT), [os.path.join(KIT, "Sources", name) for name in target.SETS["core"] + target.SETS["run-loop"] + target.SETS["uikit"]])
 
     def test_the_run_loop_set_is_two_files_and_is_built_and_its_self_probe_waits_for_the_main_queue(self):
         self.assertEqual(target.SETS["run-loop"], ("ProbeRunLoop.swift", "VirtualClock.swift"))

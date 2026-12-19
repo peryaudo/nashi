@@ -40,6 +40,7 @@ extension Recorder {
         stopOnError { try recordSnapshot(key, root: root) }
     }
 
+    #if !NASHI_TARGET_PROBE_HOST
     /// Lays out the view and records the premultiplied RGBA of each point, in input order.
     /// Points are relative to the top left of the view, at one pixel per point.
     public func samples(_ key: String, _ view: UIView, size: CGSize, points: [CGPoint]) {
@@ -103,12 +104,16 @@ extension Recorder {
         }
         stopOnError { try appendScreenshot(key: key, png: png) }
     }
+    #endif
 }
 
 @MainActor
 private func snapshotNode(of view: UIView, coordinateView: UIView) -> SnapshotNode {
     // The subviews are read first: reading a button's title label below may create that label.
     let children = view.subviews.map { snapshotNode(of: $0, coordinateView: coordinateView) }
+    #if NASHI_TARGET_PROBE_HOST
+    let text: SnapshotText? = nil
+    #else
     var text: SnapshotText?
     if let label = view as? UILabel {
         text = SnapshotText(string: label.text, pointSize: Double(label.font.pointSize))
@@ -119,9 +124,15 @@ private func snapshotNode(of view: UIView, coordinateView: UIView) -> SnapshotNo
     } else if let button = view as? UIButton {
         text = SnapshotText(string: button.currentTitle, pointSize: button.titleLabel.map { Double($0.font.pointSize) })
     }
+    #endif
     let layer = view.layer
     let t = layer.transform
+    #if NASHI_TARGET_PROBE_HOST
+    let elements: [SnapshotAccessibility]? = nil
+    let accessible: SnapshotAccessibility? = nil
+    #else
     var elements: [SnapshotAccessibility]?
+    var accessible: SnapshotAccessibility?
     if let listed = view.accessibilityElements {
         var found: [SnapshotAccessibility] = []
         for case let element as NSObject in listed {
@@ -129,6 +140,8 @@ private func snapshotNode(of view: UIView, coordinateView: UIView) -> SnapshotNo
         }
         elements = found
     }
+    accessible = view.isAccessibilityElement ? accessibility(of: view) : nil
+    #endif
     return SnapshotNode(
         className: String(describing: type(of: view)),
         frame: rect(view.frame),
@@ -136,8 +149,8 @@ private func snapshotNode(of view: UIView, coordinateView: UIView) -> SnapshotNo
         rootFrame: rect(view.convert(view.bounds, to: coordinateView)),
         isHidden: view.isHidden,
         alpha: Double(view.alpha),
-        backgroundColor: rgba(view.backgroundColor, traits: view.traitCollection),
-        tintColor: rgba(view.tintColor, traits: view.traitCollection),
+        backgroundColor: rgba(view.backgroundColor, view: view),
+        tintColor: rgba(view.tintColor, view: view),
         text: text,
         layer: SnapshotLayer(
             position: [Double(layer.position.x), Double(layer.position.y)],
@@ -148,11 +161,12 @@ private func snapshotNode(of view: UIView, coordinateView: UIView) -> SnapshotNo
             ].map { Double($0) },
             cornerRadius: Double(layer.cornerRadius),
             opacity: Double(layer.opacity)),
-        accessibility: view.isAccessibilityElement ? accessibility(of: view) : nil,
+        accessibility: accessible,
         accessibilityElements: elements,
         children: children)
 }
 
+#if !NASHI_TARGET_PROBE_HOST
 @MainActor
 private func accessibility(of element: NSObject) -> SnapshotAccessibility {
     SnapshotAccessibility(
@@ -162,15 +176,22 @@ private func accessibility(of element: NSObject) -> SnapshotAccessibility {
         frame: rect(element.accessibilityFrame))
 }
 
+#endif
+
 private func rect(_ r: CGRect) -> [Double] {
     [Double(r.origin.x), Double(r.origin.y), Double(r.size.width), Double(r.size.height)]
 }
 
 @MainActor
-private func rgba(_ color: UIColor?, traits: UITraitCollection) -> SnapshotColor {
+private func rgba(_ color: UIColor?, view: UIView) -> SnapshotColor {
     guard let color = color else { return .absent }
     var r: CGFloat = 0, g: CGFloat = 0, b: CGFloat = 0, a: CGFloat = 0
-    guard color.resolvedColor(with: traits).getRed(&r, green: &g, blue: &b, alpha: &a) else { return .unconvertible }
+    #if !NASHI_TARGET_PROBE_HOST
+    let resolved = color.resolvedColor(with: view.traitCollection)
+    #else
+    let resolved = color
+    #endif
+    guard resolved.getRed(&r, green: &g, blue: &b, alpha: &a) else { return .unconvertible }
     return .rgba([Double(r), Double(g), Double(b), Double(a)])
 }
 #endif

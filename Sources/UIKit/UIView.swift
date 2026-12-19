@@ -42,5 +42,14 @@ open class UIView: UIResponder {
         get { nashiUnimplemented("UIView.tintColor") }
         set { nashiUnimplemented("UIView.tintColor") }
     }
+    open var window: UIWindow? { nashiUnimplemented("UIView.window") }
+    open func addSubview(_ view: UIView) { nashiUnimplemented("UIView.addSubview(_:)") }
+    open func convert(_ rect: CGRect, to view: UIView?) -> CGRect { nashiUnimplemented("UIView.convert(_:to:)") }
+    open func setNeedsLayout() { nashiUnimplemented("UIView.setNeedsLayout()") }
+    open func layoutIfNeeded() { nashiUnimplemented("UIView.layoutIfNeeded()") }
     open var layer: CALayer { nashiUnimplemented("UIView.layer") }
 }
+
+@MainActor
+@objc(UIWindow)
+open class UIWindow: UIView {}

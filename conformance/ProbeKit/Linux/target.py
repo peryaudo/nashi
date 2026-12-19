@@ -64,12 +64,11 @@ SETS = {
     # No file of ProbeKit: what the self-probe run_loop needs beside the run-loop set.
     "main-queue": (),
 }
-TARGET_SETS = ("core", "run-loop")
+TARGET_SETS = ("core", "run-loop", "uikit")
 # What each set that is left out waits for in Nashi's Foundation and UIKit for the target.
 WAITS = {
     "geometry": "the types CGFloat, CGPoint, CGSize and CGRect",
     "objects": "the classes NSNull, NSNumber and NSDictionary",
-    "uikit": "the classes of UIKit",
     "main-queue": "the module Dispatch and the classes Thread and NSLock",
 }
 # The self-probes that need a set beside the core.
@@ -226,8 +225,8 @@ def build(flags_path, out, kit, timeout, host=None):
         say("target.py: the source set %s (%s) is not built for %s: it waits for %s" % (name, ", ".join(SETS[name]), flags["triple"], WAITS[name]))
     for name in without:
         say("target.py: the self-probe %s is not run: it needs the source set %s" % (name, PROBE_SETS[name]))
+    flags["swiftc_flags"] += ["-D", "NASHI_TARGET_PROBE_HOST"]
     kit_flags = library(flags, "ProbeKit", kit_sources, out, timeout)
-    kit_flags["swiftc_flags"] += ["-D", "NASHI_TARGET_PROBE_HOST"]
     sources, token = stage(kit, out, own, timeout)
     flags = library(kit_flags, "ProbeStage", sources, os.path.join(out, "stage"), timeout)
     command([flags["swiftc"], "-target", flags["triple"], "-swift-version", SWIFT_VERSION, "-module-name", "ProbeHost", "-Onone",

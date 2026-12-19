@@ -40,9 +40,11 @@ carry, so every file belongs to one set:
 | main-queue | no file | `DispatchQueue.main`, `Thread`, `NSLock`: what the self-probe `run_loop` uses |
 | uikit | `UIKitSnapshot.swift` | the classes of UIKit |
 
-The core and the run-loop set are built for the target (`TARGET_SETS` of `Linux/target.py`, the
-second since `Foundation/RunLoop` is implemented there); each other set waits for what its row
-names.
+The core, run-loop and UIKit sets are built for the target (`TARGET_SETS` of `Linux/target.py`).
+Each other set waits for what its row names. The UIKit set supplies structural snapshots on the
+target. Text and accessibility observations await the corresponding UIKit APIs, and target colors
+are read directly through `getRed` while dynamic colors await trait collections. View samples and
+screenshots await the rendering APIs.
 
 The core names nothing of another set. A set adds what it has by extending a type of the core
 (`Recorder.clock`, `Recorder.snapshot`, `Recorder.samples`) or by a conformance that the core looks for at run time
@@ -52,8 +54,7 @@ ProbeKit archive so the objects that supply these conformances are included in t
 A build with every set, which the Mac's
 and the package's are, records what it did before the sets were told apart; a build without a
 set refuses the values of that set like any other value that cannot be made into JSON, and has
-no `r.clock`, `ProbeRunLoop`, `r.snapshot`, `r.samples`, or `r.screenshot` to compile against. No `#if` and
-no compiler flag tells the builds apart.
+no `r.clock`, `ProbeRunLoop`, `r.snapshot`, `r.samples`, or `r.screenshot` to compile against. The UIKit source uses the target host compiler flag `NASHI_TARGET_PROBE_HOST` for the public UIKit APIs still missing on the target.
 
 ## API for probes
 
@@ -206,8 +207,8 @@ OracleHost runs this check before it accepts a probe plan.
 The public baseline for simulator verification is `UIKit/Snapshot`. Its nested-view snapshot
 must have a golden produced by an oracle run of the item branch. The oracle host obtains the
 public class names from `api-docs/<Module>.json`, so the baseline needs the documented `UIView`
-class in `api-docs/UIKit.json` to record its public nodes as `UIView`. The snapshot API is
-unavailable on the Nashi target until the UIKit source set is enabled.
+class in `api-docs/UIKit.json` to record its public nodes as `UIView`. The snapshot API is available on the Nashi target. The declared view and layer accessors
+trap until their implementations are supplied.
 
 `Package.swift` builds this directory as the targets `ProbeKit` and `ProbeKitTests`, so
 `tools/build --test` and `make check` compile it and run these tests. `make test` runs

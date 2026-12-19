@@ -940,9 +940,8 @@ The members whose behavior the memo does not specify, and the members absent on 
 
 ## UIKit/Snapshot
 
-- `nested_views` requires UIKit and ProbeKit's UIKit snapshot API. The target
-  snapshot support awaits `UIKit/SnapshotDeclarations` and
-  `harness/probekit-snapshot`. See [the memo](spec/UIKit/Snapshot.md).
+- `nested_views` has the target structural recorder API and awaits
+  `UIKit/UIViewOnTarget` and `QuartzCore/CALayerOnTarget`. See [the memo](spec/UIKit/Snapshot.md).
 - `sample_offset_bounds` and `sample_translucent_child` require UIKit, the
   target's `CALayer.render(in:)` implementation and the target sampling API
   owed by `harness/probekit-view-samples` and subsequent rendering work.

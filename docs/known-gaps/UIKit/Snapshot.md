@@ -7,7 +7,9 @@ After adding the declaration-only view and layer APIs in
 still built with the official toolchain until its target support is ready.
 The following probes remain unskipped:
 
-- `nested_views` awaits `harness/probekit-snapshot` and the model implementations
-  `QuartzCore/CALayerOnTarget` and `UIKit/UIViewOnTarget`.
+- `nested_views` typechecks and links against the Nashi target recorder. Running
+  it directly with the target toolchain reaches the `UIView.init(frame:)`
+  unimplemented API trap. It awaits `QuartzCore/CALayerOnTarget` and
+  `UIKit/UIViewOnTarget`.
 - `sample_offset_bounds` and `sample_translucent_child` additionally await
   `harness/probekit-view-samples` and `QuartzCore/LayerRender`.

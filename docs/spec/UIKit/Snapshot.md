@@ -29,8 +29,10 @@ The target declares the view and layer properties read by a structural snapshot
 in `Sources/UIKit/UIView.swift` and `Sources/QuartzCore/CALayer.swift`, using
 the signatures from their respective API inventories. Their accessors trap
 until the model implementations are supplied by `UIKit/UIViewOnTarget` and
-`QuartzCore/CALayerOnTarget`. The structural probe also awaits the target snapshot
-support described in ProbeKit's README. The sample probes await target bitmap
+`QuartzCore/CALayerOnTarget`. The structural recorder is built for the target and shares the oracle snapshot schema.
+The public `nested_views` source typechecks and links with the Nashi compiler
+and target ProbeKit, and its direct execution reaches the `UIView.init(frame:)`
+unimplemented trap. The sample probes await target bitmap
 rendering and sampling support. At the baseline before UIKit was available,
 `make conform FILTER=UIKit/Snapshot` reported 0/3 PASS (3 FAIL), all build errors
 at the UIKit import.
