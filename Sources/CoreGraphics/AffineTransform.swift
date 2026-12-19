@@ -47,10 +47,10 @@ public struct CGAffineTransform: Sendable, BitwiseCopyable {
         let rotation = CGAffineTransform(rotationAngle: components.rotation)
         let sx = components.scale.width
         let sy = components.scale.height
-        let shear = components.horizontalShear
+        let shear = sy * components.horizontalShear
         self.init(sx * rotation.a, sx * rotation.b,
-                  sy * (rotation.c + shear * rotation.a),
-                  sy * (rotation.d + shear * rotation.b),
+                  (sy * rotation.c).addingProduct(shear, rotation.a),
+                  (sy * rotation.d).addingProduct(shear, rotation.b),
                   components.translation.dx, components.translation.dy)
     }
 
@@ -101,13 +101,13 @@ public struct CGAffineTransform: Sendable, BitwiseCopyable {
     }
 
     public func decomposed() -> CGAffineTransformComponents {
-        let sx = CGFloat(hypot(Double(a), Double(b)))
         let angle = CGFloat(atan2(Double(b), Double(a)))
         let cosine = CGFloat(cos(Double(angle)))
         let sine = CGFloat(sin(Double(angle)))
-        let sy = d * cosine - c * sine
+        let sx = abs(b) > abs(a) ? b / sine : a / cosine
+        let sy = (-c * sine).addingProduct(d, cosine)
         let mirrored = sy < 0
-        let shear = sy == 0 || sy.isNaN ? 0 : (c * cosine + d * sine) / sy
+        let shear = sy == 0 || sy.isNaN ? 0 : (d * sine).addingProduct(c, cosine) / sy
         return CGAffineTransformComponents(scale: CGSize(width: mirrored ? -sx : sx, height: mirrored ? -sy : sy),
                                            horizontalShear: shear,
                                            rotation: mirrored ? angle - CGFloat(copysign(Double.pi, Double(angle))) : angle,

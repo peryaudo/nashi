@@ -216,7 +216,7 @@ Components
   oracle probably reports their qualified names under `__C`; U3 decides. If it does, the probes
   that record those names stay unchanged and failing and are named in `docs/known-gaps.md`, as
   ADR-0248 decided for the geometry types.
-- All declarations are implemented on the target. The target judge printed 270/272 public probes passing, with the two reflected-name probes failing for the importer-module difference.
+- All declarations are implemented on the target. The target judge printed 278/280 public probes passing, with the two reflected-name probes failing for the importer-module difference.
 
 ## Probe coverage
 
@@ -317,29 +317,25 @@ These observations show that a negative computed height selects the reflected
 decomposition even if the determinant is zero or underflows. The implementation
 computes shear before flipping the scale signs and shifting the rotation.
 
-## Component arithmetic awaiting public oracle observations
+## Component arithmetic follow-up observations
 
 - U23: `decomposition_mirror_negative_quarter_turn` and
-  `decomposition_mirror_negative_oblique` use negative first-row angles and
-  negative heights. Their component bits establish whether the half-turn
-  is added or subtracted when the initial angle is negative. The preceding
-  public reflected observations establish the shift for nonnegative angles.
+  `decomposition_mirror_negative_oblique` give positive rotation after
+  shifting a negative initial angle by pi. The oblique case gives width
+  one representable step below -5, agreeing with reconstruction of the
+  first-row scale by dividing its larger-magnitude entry by the corresponding
+  sine or cosine.
 - U24: `decomposition_zero_height_nonzero_numerator` and
-  `decomposition_zero_first_row_horizontal_second` record the shear when
-  the computed height is exactly zero but the numerator is nonzero. The
-  cases distinguish returning zero from division by zero, including when
-  the first row is zero.
-- U24: `decomposition_proportional_height_rounding` uses (0.6, 0.8, 1.2, 1.6)
-  and `decomposition_proportional_height_rounding_integer` uses (1, 3, 2, 6).
-  Their component bits distinguish separate multiplication from either order
-  of fused multiplication and addition in the height calculation
-  `d*cos(angle) - c*sin(angle)`. A residual height can make the shear very
-  large or, if negative, select the reflected representation.
-- U22: `decomposition_shear_numerator_rounding` uses (1, -2, 5, 3, 7, -8),
-  with nonzero height and shear, to distinguish the rounding of
-  `c*cos(angle) + d*sin(angle)` through the component bits.
-- U21: `component_composition_rounding` records matrix bits for scale
-  (1.3, 1.7), shear 0.7, and angle 0.7. These inputs distinguish multiplying
-  the shear and rotation before applying scale from distributing scale and
-  combining the products, and distinguish fused from separately rounded
-  products.
+  `decomposition_zero_first_row_horizontal_second` give zero shear even
+  with nonzero horizontal numerator and zero height.
+- U24: `decomposition_proportional_height_rounding` and
+  `decomposition_proportional_height_rounding_integer` give positive
+  residual heights matching a rounded product of -c and sine followed by
+  a fused product of d and cosine. The integer case also gives width
+  matching division by sine.
+- U22: `decomposition_shear_numerator_rounding` gives the shear bits that
+  match a rounded product of d and sine, with the product of c and cosine
+  fused into it before dividing by the computed height.
+- U21: `component_composition_rounding` gives matrix bits matching
+  multiplication of scale.height by horizontalShear, then fusing that
+  product times cosine or sine into the scaled rotation row.
