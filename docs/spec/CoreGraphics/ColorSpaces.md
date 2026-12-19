@@ -273,3 +273,20 @@ Equality
   result means nothing.
 - Pattern spaces as an input of the members of this area: they need the pattern initializer, which is
   outside the area.
+
+## Probe coverage
+
+The public probes record the full name domain in groups, with separate records for
+names, models, component counts, output support, gamut and HDR/transfer tests.
+Variant probes record returned spaces and compare them with the input and the
+space looked up by the returned name. ICC probes record header fields, lengths,
+byte equality, recreated spaces, representative conversions and malformed inputs.
+Indexed probes record the base, table, boundary indices, equality, mutation and
+conversion. The equality matrix covers every pair of the named and device spaces.
+
+## Holdout coverage
+
+Additional observations sample named-space properties, transfer tests, the five
+variant functions, ICC recreation and repeated profile reads, and indexed spaces
+with different tables, bases, indices, and equality inputs. They also sample the
+effect of changing mutable ICC data after creation. The oracle has yet to run.
