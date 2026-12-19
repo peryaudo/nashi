@@ -359,10 +359,11 @@ computes shear before flipping the scale signs and shifting the rotation.
   second product followed by a fused first product, as in prepended matrix
   multiplication. The translation remains (7, -11).
 
-## Not probed
+## U9 first product rounding awaiting oracle observation
 
-- `translatedBy(x:y:)` with e = 1 + 2^-27, f = 1 + 2^-26,
+- `translated_first_product_rounding` records the translation component bits
+  of `translatedBy(x:y:)` with e = 1 + 2^-27, f = 1 + 2^-26,
   a = b = e, c = d = 0, tx = ty = -f and x = e, y = 0. The
-  cancellation probes establish the accumulation order, while these inputs
-  would distinguish fusing the first product with the stored translation
+  cancellation probes establish the accumulation order. These inputs
+  distinguish fusing the first product with the stored translation
   (2^-54 on both axes) from rounding that product separately (zero).
