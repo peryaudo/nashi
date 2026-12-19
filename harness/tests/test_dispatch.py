@@ -9848,7 +9848,7 @@ import json, os, subprocess, sys
 from pathlib import Path
 assert os.getpid() == os.getpgrp() == os.getsid(0)
 children = [
-    subprocess.Popen([sys.executable, "-c", "import time; time.sleep(15)"],
+    subprocess.Popen([sys.executable, "-c", "import time; time.sleep(60)"],
                      start_new_session=detached).pid
     for detached in (False, True)
 ]
@@ -9860,10 +9860,10 @@ else:
 """, 0o755)
                 ran = self.run_it(role, stdin="Work.", env={
                     "PATH": self.root + os.pathsep + os.environ["PATH"],
-                    "NASHI_AGENT_STEP_CAP_S": "1",
+                    "NASHI_AGENT_STEP_CAP_S": "5",  # time for the stand-in to start and end on a busy machine
                 })
                 self.assertEqual((ran.returncode, ran.stdout), (1, ""), ran.stderr)
-                self.assertIn("a descendant process ran past the 1-second step cap", ran.stderr)
+                self.assertIn("a descendant process ran past the 5-second step cap", ran.stderr)
                 for pid in json.loads((root / "child-pids").read_text()):
                     self.assertFalse(Path("/proc", str(pid)).exists(), pid)
                 step = json.loads((root / "steps.jsonl").read_text().splitlines()[-1])

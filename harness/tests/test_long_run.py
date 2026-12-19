@@ -114,7 +114,13 @@ def await_wrapper(name, release=None):
     # In sandbox mode the broker reaps the sandbox process, which waits for the worker.
     child = (Path(repo, "sandbox-started-worker") if mode == "on"
              else Path(repo, ".harness/long-run", name, "pid"))
-    pidfd = os.pidfd_open(int(child.read_text()))
+    try:
+        pidfd = os.pidfd_open(int(child.read_text()))
+    except ProcessLookupError:
+        # A command that waits for no release may have ended, and been reaped, before this.
+        if release is not None:
+            raise
+        return status(name)
     try:
         if release is not None:
             release.write_text("finish\\n")
