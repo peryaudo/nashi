@@ -284,6 +284,13 @@ Unspecified: confirm with a probe.
   (`legacy_default_colors`)?
 - U49. Does `setStroke()` with a plain context pushed inside the closure color only that context,
   leaving the renderer's own stroke color after the pop (`stack_stroke_colors`)?
+- U50. Does `stroke(_:)` honor a nonzero dash phase? The public `stroke_dash_phase` probe
+  compares the same sample points with phases 0 and 3, keeping the dash lengths, line width
+  and join fixed. If the phase is honored, the pattern of painted and clear points changes.
+
+The revised sample coordinates in the implicit and explicit blend probes, negative rectangle
+probes and entry color probes await fresh oracle readings. U15, U21–U23 and U26–U27 describe
+the earlier readings.
 
 ## Not probed
 

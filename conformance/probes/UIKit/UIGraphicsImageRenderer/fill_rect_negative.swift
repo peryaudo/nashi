@@ -33,5 +33,5 @@ func probe_UIKit_UIGraphicsImageRenderer_fill_rect_negative(_ r: Recorder) {
         c.cgContext.setLineWidth(4)
         c.fill(CGRect(x: 16, y: 16, width: -8, height: 8))
     }
-    r.record("pixels", pixels(im, [(16,40),(24,40),(32,40),(48,48),(4,4)]), as: .sample)
+    r.record("pixels", pixels(im, [(20,38),(28,38),(36,38),(48,48),(4,4)]), as: .sample)
 }

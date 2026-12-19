@@ -35,5 +35,5 @@ func probe_UIKit_UIGraphicsImageRenderer_russet_poppy_hedge(_ r: Recorder) {
         c.stroke(CGRect(x: 10, y: 10, width: 20, height: 12))
         c.cgContext.stroke(CGRect(x: 10, y: 25, width: 20, height: 3))
     }
-    r.record("pixels", pixels(im, [(148,192),(180,160),(212,160),(244,160),(144,144),(180,400),(180,368)]), as: .sample)
+    r.record("pixels", pixels(im, [(148,192),(180,168),(212,168),(244,168),(144,144),(180,400),(180,364)]), as: .sample)
 }

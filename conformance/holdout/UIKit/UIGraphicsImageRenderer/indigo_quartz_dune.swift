@@ -37,5 +37,5 @@ func probe_UIKit_UIGraphicsImageRenderer_indigo_quartz_dune(_ r: Recorder) {
         c.stroke(CGRect(x: 8, y: 8, width: 12, height: 12), blendMode: .multiply)
         cg.fill(CGRect(x: 25, y: 8, width: 10, height: 12))
     }
-    r.record("pixels", pixels(im, [(32,56),(48,56),(120,56),(8,8)]), as: .sample)
+    r.record("pixels", pixels(im, [(36,56),(52,56),(120,56),(8,8)]), as: .sample)
 }

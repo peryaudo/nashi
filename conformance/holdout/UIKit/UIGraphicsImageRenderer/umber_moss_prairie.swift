@@ -32,5 +32,5 @@ func probe_UIKit_UIGraphicsImageRenderer_umber_moss_prairie(_ r: Recorder) {
         c.cgContext.setLineWidth(4)
         c.stroke(CGRect(x: 20, y: 12, width: 12, height: 12))
     }
-    r.record("pixels", pixels(im, [(12,12),(40,36),(60,10),(4,54)]), as: .sample)
+    r.record("pixels", pixels(im, [(12,12),(43,36),(60,10),(4,54)]), as: .sample)
 }

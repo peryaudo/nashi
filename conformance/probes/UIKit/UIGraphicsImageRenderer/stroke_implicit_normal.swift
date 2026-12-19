@@ -37,5 +37,5 @@ func probe_UIKit_UIGraphicsImageRenderer_stroke_implicit_normal(_ r: Recorder) {
         cg.setLineWidth(4)
         c.stroke(CGRect(x: 10, y: 10, width: 20, height: 12))
     }
-    r.record("pixels", pixels(im, [(40,60),(44,60),(80,60),(16,16)]), as: .sample)
+    r.record("pixels", pixels(im, [(42,60),(48,60),(80,60),(16,16)]), as: .sample)
 }

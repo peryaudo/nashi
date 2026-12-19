@@ -37,5 +37,5 @@ func probe_UIKit_UIGraphicsImageRenderer_fill_explicit_mode(_ r: Recorder) {
         c.fill(CGRect(x: 8, y: 8, width: 12, height: 12), blendMode: .multiply)
         cg.fill(CGRect(x: 25, y: 8, width: 10, height: 12))
     }
-    r.record("pixels", pixels(im, [(32,56),(48,56),(120,56),(8,8)]), as: .sample)
+    r.record("pixels", pixels(im, [(36,56),(48,56),(120,56),(8,8)]), as: .sample)
 }
