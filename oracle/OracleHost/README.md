@@ -111,7 +111,11 @@ of the refusal; otherwise the report is on standard output only and nothing is t
    `simctl` cannot set up the console and starts no process. Each such launch gets a plan with a
    token of its own and the same probes, no result is taken from it, and its console is in a log
    of its own below `logs/`, whose first line says `simctl refused` with the status and the
-   attempt. When the third is refused too the run ends with status 4. It ends with status 4 at
+   attempt. Before retrying a status 17 refusal that names a console FIFO with `Error 17`,
+   the run removes that FIFO if its name is `launch_console-<digits>-<digits>` directly
+   in `tmp` under the dedicated device’s data path reported by `simctl list devices -j`.
+   Other paths, symbolic links and entries that are not FIFOs are left alone.
+   When the third is refused too the run ends with status 4. It ends with status 4 at
    once, without another launch, when there is no journal of the launch's token and either
    `simctl` ended with status 0, or the host had to be terminated for running too long, or
    anything is where the journal belongs (a journal of another token, one that cannot be read,

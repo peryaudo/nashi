@@ -859,8 +859,38 @@ class Runner:
                 self.log(title, console)
                 raise Stop(EXIT_FAILED, "the host did not start the plan it was given:\n%s" % shorten(console))
             self.log("%s: simctl refused with status %d, attempt %d of %d" % (title, status, attempt, LAUNCH_ATTEMPTS), console)
+            if attempt < LAUNCH_ATTEMPTS:
+                self.remove_stale_console(status, console)
         raise Stop(EXIT_FAILED, "the host did not start the plan it was given: simctl refused each of %d launches, the last with status %d:\n%s"
                                 % (LAUNCH_ATTEMPTS, status, shorten(console)))
+
+    def remove_stale_console(self, status, console):
+        if status != 17:
+            return
+        paths = re.findall(r"(?m)^Unable to establish FIFO at (/[^\r\n]+): Error 17\r?$", console)
+        if len(paths) != 1:
+            return
+        path = paths[0]
+        tmp, name = os.path.split(path)
+        data = os.path.dirname(tmp)
+        if (not re.fullmatch(r"launch_console-[0-9]+-[0-9]+", name)
+                or not data.endswith("/" + self.udid + "/data")
+                or path != os.path.join(data, "tmp", name)):
+            return
+        differences = []
+        devices = simctl_list("devices", differences)
+        if devices is None:
+            raise Stop(EXIT_FAILED, differences[0])
+        found = named_devices(devices, self.pin["device"]["simulator_name"])
+        if len(found) != 1 or found[0][1].get("udid") != self.udid or found[0][1].get("dataPath") != data:
+            return
+        if os.path.islink(data) or os.path.islink(tmp) or not os.path.isdir(tmp):
+            return
+        try:
+            if stat.S_ISFIFO(os.lstat(path).st_mode):
+                os.unlink(path)
+        except FileNotFoundError:
+            pass  # the FIFO has already gone
 
     def start(self, probes, token):
         """Writes the plan under the token and has simctl launch the host once. Returns simctl's

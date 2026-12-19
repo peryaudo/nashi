@@ -279,9 +279,10 @@ def refuse_launch(machine, number):
             with open(journal, "wb") as f:
                 f.write({"other_token": ("\n".join(lines + ["end"]) + "\n").encode(),
                          "not_utf8": b"begin " + plan["run"].encode() + b"\n\xff\n", "empty": b""}[kind])
+    path = machine.get("refusal_path", "/devices/%s/data/tmp/launch_console-%d-1" % (machine.get("refusal_names", "FAKE"), number))
     fail("An error was encountered processing the command (domain=NSPOSIXErrorDomain, code=17):\n"
-         "Unable to establish FIFO at /devices/%s/data/tmp/launch_console-%d-1: Error 17\n"
-         "File exists" % (machine.get("refusal_names", "FAKE"), number), machine.get("refusal_status", 17))
+         "Unable to establish FIFO at %s: Error 17\n"
+         "File exists" % path, machine.get("refusal_status", 17))
 
 
 def simctl(machine, args):
@@ -346,7 +347,8 @@ def simctl(machine, args):
         number = load("launch-calls.json", 0) + 1
         save("launch-calls.json", number)
         refused = machine.get("launch_refused_on", [])
-        if refused == "always" or number in refused:
+        stale = machine.get("refusal_path")
+        if refused == "always" or number in refused or (stale and os.path.lexists(stale)):
             refuse_launch(machine, number)
         host(machine, args[5:])
     else:

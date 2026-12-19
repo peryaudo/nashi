@@ -1076,6 +1076,70 @@ class Device(OracleRunCase):
                         self.assertIn("Unable to establish FIFO", text)
                         self.assertNotIn("OracleHost:", text)
 
+    def test_stale_console_fifo_is_removed_and_the_same_plan_is_retried(self):
+        a = self.probe("Foundation/Data/count")
+        data = os.path.join(self.state, "devices", DEDICATED["udid"], "data")
+        tmp = os.path.join(data, "tmp")
+        os.makedirs(tmp)
+        stale = os.path.join(tmp, "launch_console-123-456")
+        other = os.path.join(tmp, "launch_console-123-457")
+        for path in (stale, other):
+            os.mkfifo(path)
+        self.machine["devices"][RUNTIME].append(dict(DEDICATED, dataPath=data))
+        self.machine["refusal_path"] = stale
+        self.assertEqual(self.run_oracle(a), 0, self.stderr)
+        self.assertEqual(self.statuses(), {a: "golden"})
+        self.assertEqual(len(self.launches()), 4)
+        refused, = self.state_lines("refused-plans.jsonl")
+        retried = self.state_lines("plans.jsonl")[0]
+        self.assertNotEqual(refused["run"], retried["run"])
+        self.assertEqual(dict(refused, run=""), dict(retried, run=""))
+        self.assertFalse(os.path.lexists(stale))
+        self.assertTrue(stat.S_ISFIFO(os.lstat(other).st_mode))
+
+    def test_other_launch_refusals_never_remove_the_named_entry(self):
+        a = self.probe("Foundation/Data/count")
+        for kind in ("status", "device", "directory", "name", "regular", "link", "folder", "tmp_link", "case", "hidden", "other_root"):
+            with self.subTest(kind=kind):
+                self.reset()
+                self.machine = copy.deepcopy(MACHINE)
+                data = os.path.join(self.state, "devices", DEDICATED["udid"], "data")
+                self.machine["devices"][RUNTIME].append(dict(DEDICATED, dataPath=data))
+                tmp = os.path.join(data, "tmp")
+                os.makedirs(tmp)
+                if kind == "tmp_link":
+                    os.rmdir(tmp)
+                    target = os.path.join(self.state, "elsewhere")
+                    os.mkdir(target)
+                    os.symlink(target, tmp)
+                elif kind == "device":
+                    tmp = os.path.join(self.state, "devices", "OTHER-1", "data", "tmp")
+                    os.makedirs(tmp)
+                elif kind == "directory":
+                    tmp = data
+                elif kind == "other_root":
+                    tmp = os.path.join(self.state, "other", DEDICATED["udid"], "data", "tmp")
+                    os.makedirs(tmp)
+                name = {"name": "other-123-456", "case": "Launch_console-123-456", "hidden": ".launch_console-123-456"}.get(kind, "launch_console-123-456")
+                path = os.path.join(tmp, name)
+                if kind == "regular":
+                    with open(path, "wb") as f:
+                        f.write(b"not a FIFO")
+                elif kind == "folder":
+                    os.mkdir(path)
+                elif kind == "link":
+                    os.symlink(os.path.join(tmp, "missing"), path)
+                else:
+                    os.mkfifo(path)
+                mode = os.lstat(path).st_mode
+                status = 1 if kind == "status" else 17
+                self.machine.update(refusal_path=path, refusal_status=status)
+                self.assertEqual(self.run_oracle(a), 4, self.stderr)
+                self.assertEqual(len(self.launches()), 3)
+                self.assertEqual(len(self.state_lines("refused-plans.jsonl")), 3)
+                self.assertEqual(os.lstat(path).st_mode, mode)
+                self.assertIn("simctl refused each of 3 launches, the last with status %d:" % status, self.report["error"])
+
     def test_a_simctl_that_refuses_every_launch_ends_the_run_after_three(self):
         a = self.probe("Foundation/Data/count")
         for case in ({"launch_refused_on": "always"}, {"launch_refused_on": "always", "refusal_leaves_output": True},
