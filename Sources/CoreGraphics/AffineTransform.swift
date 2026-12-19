@@ -96,8 +96,8 @@ public struct CGAffineTransform: Sendable, BitwiseCopyable {
 
     public func translatedBy(x tx: CGFloat, y ty: CGFloat) -> CGAffineTransform {
         CGAffineTransform(a, b, c, d,
-                          (tx * a).addingProduct(ty, c) + self.tx,
-                          (tx * b).addingProduct(ty, d) + self.ty)
+                          self.tx.addingProduct(tx, a).addingProduct(ty, c),
+                          self.ty.addingProduct(tx, b).addingProduct(ty, d))
     }
 
     public func decomposed() -> CGAffineTransformComponents {

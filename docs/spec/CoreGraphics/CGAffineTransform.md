@@ -219,7 +219,7 @@ Components
   oracle probably reports their qualified names under `__C`; U3 decides. If it does, the probes
   that record those names stay unchanged and failing and are named in `docs/known-gaps.md`, as
   ADR-0248 decided for the geometry types.
-- All declarations are implemented on the target. The target judge printed 278/280 public probes passing, with the two reflected-name probes failing for the importer-module difference.
+- All declarations are implemented on the target. The target judge printed 285/287 public probes passing, with the two reflected-name probes failing for the importer-module difference.
 
 ## Probe coverage
 
@@ -343,19 +343,26 @@ computes shear before flipping the scale signs and shifting the rotation.
   multiplication of scale.height by horizontalShear, then fusing that
   product times cosine or sine into the scaled rotation row.
 
-## U9 translation placement awaiting oracle observations
+## U9 translation placement
 
-- `point_translation_cancellation_first/second`,
-  `concatenation_translation_cancellation_first/second`, and
-  `translated_cancellation_first/second` record both axes with a stored
-  translation of (-1e16, -2e16). The large products equal the negated
-  translation, and the small products are 1 and -1. Each API is sampled
-  with the large products in the first and second positions. Combining the
-  products before adding the translation gives zero on both axes; cancelling
-  the large product with the translation first preserves the small products.
-  The two placements distinguish which product can enter a fused sum with
-  the translation already included.
-- `rotated_general_rounding` records all six matrix component bits for
-  (1.3, 2.7, -3.1, 5.9, 7, -11) rotated by -0.4 radians. The nonintegral
-  coefficients distinguish the rounding of the two products in each
-  linear component.
+- `point_translation_cancellation_first/second` and
+  `concatenation_translation_cancellation_first/second` give positive zero
+  for both translation results in both placements. The products are combined
+  before adding the stored translation, as in the earlier product-rounding
+  observations.
+- `translated_cancellation_first` gives (1, -1) while
+  `translated_cancellation_second` gives positive zeros. Translation uses
+  the stored translation in the sum with the first product before the second
+  product is fused into the result. This matches the product order in
+  `translation_rounding_0/1`.
+- `rotated_general_rounding` records component bits matching a rounded
+  second product followed by a fused first product, as in prepended matrix
+  multiplication. The translation remains (7, -11).
+
+## Not probed
+
+- `translatedBy(x:y:)` with e = 1 + 2^-27, f = 1 + 2^-26,
+  a = b = e, c = d = 0, tx = ty = -f and x = e, y = 0. The
+  cancellation probes establish the accumulation order, while these inputs
+  would distinguish fusing the first product with the stored translation
+  (2^-54 on both axes) from rounding that product separately (zero).
