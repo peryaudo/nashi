@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: Apache-2.0
-module CoreGraphics [system] {
+module CoreGraphics {
     header "CoreGraphics/CGGeometry.h"
     header "CoreGraphics/CGColor.h"
     export *

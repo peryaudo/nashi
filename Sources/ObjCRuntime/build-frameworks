@@ -924,7 +924,8 @@ def build(out, swiftc, timeout, third_party, official, foundation_sources, earli
                           threads, runtime[:1])
     graphics_directory = os.path.join(SOURCES, "CoreGraphics")
     graphics_sources = [os.path.join(graphics_directory, name) for name in tree_files(graphics_directory, ".swift")]
-    graphics_flags = ["-import-underlying-module", "-lm", "-I", os.path.join(graphics_directory, "FreeType"),
+    # CoreGraphics shares package-only rendering helpers with QuartzCore and UIKit.
+    graphics_flags = ["-package-name", "NashiUI", "-import-underlying-module", "-lm", "-I", os.path.join(graphics_directory, "FreeType"),
                       "-I", os.path.join(graphics_directory, "Pixman")]
     graphics_flags += [argument for flag in raster_cflags for argument in ("-Xcc", flag)]
     graphics_flags += raster_libraries

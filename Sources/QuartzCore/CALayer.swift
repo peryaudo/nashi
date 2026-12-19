@@ -2,7 +2,7 @@
 
 // Model geometry and tree behavior: docs/spec/QuartzCore/CALayer.md.
 import Foundation
-@_spi(NashiLayerRendering) import CoreGraphics
+import CoreGraphics
 internal import NashiRuntime
 
 @objc(CALayer)
