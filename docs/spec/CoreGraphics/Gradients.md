@@ -287,9 +287,26 @@ quantization and rounding observable beyond that threshold (U15, U17, U21).
   inconsistent with the upper midpoint (246.033 before spatial rounding)
   but agrees with selecting the lower cell, as the fractional-boundary
   probes below suggest. These intervals identify a recurring rounding
-  pattern in the measured rows; the offsets and their dependence on
-  arbitrary rows and gradient geometry remain undetermined.
+  pattern in the measured rows.
   (`quantization_linear_*`, `quantization_radial_*`)
+
+  The consecutive-row probes translate the gradient vertically by integer
+  pixels, preserving the sampled parameters on rows 16 through 31. Both
+  linear lengths (24 and 48) give 16 distinct byte strips. The length-24
+  radial strips are identical across all 16 rows. For length 48, radial
+  rows 16 through 23 are identical and each of rows 24 through 31 gives
+  a distinct strip. For each of the four probes, the range of bytes at
+  any one column across the rows is at most one.
+  (`quantization_rows_linear_24`, `quantization_rows_linear_48`,
+  `quantization_rows_radial_24`, `quantization_rows_radial_48`)
+  Using N = 30 and N = 62 and the midpoint formula above, intersecting
+  the rounding intervals for each pair (x mod 16, y) gives a common
+  offset for both linear lengths at all 256 pairs. For the radial strips,
+  the intervals for the two lengths have empty intersections at 57 of
+  the 256 pairs. A single fixed offset for each pair, as fitted to these
+  linear strips, therefore cannot account for both radial strips. These
+  tests also change the bitmap size from 64 to 80 between lengths, so
+  the radial differences cannot be attributed to length alone.
 
   The length used for N is consistent with device-space geometry. The
   diagonal linear ramp of user-space length about 45.3 becomes about 71.6
@@ -480,10 +497,12 @@ Each needs further oracle observation; the inputs named would settle it.
 - U15. The precise boundary threshold and its dependence on length and
   cell index: repeat the fractional-cell probes with finer offsets between
   +0.001 and +0.01 at several cells of each ramp.
-- U15. The spatial rounding phase and row dependence: `quantization_rows_linear_*`
-  and `quantization_rows_radial_*` record complete interior strips on 16 consecutive
-  bitmap rows at identical parameters under integer translations of the geometry,
-  for lengths 24 and 48. Oracle observations for these probes are pending.
+- U15. Whether the linear rounding offsets recur beyond rows 16 through 31,
+  and what determines the radial rounding phase: repeat the length-24 and
+  length-48 consecutive-row strips on a common bitmap size, sampling rows
+  32 through 47 as well as 16 through 31. Translate the geometry and sample
+  columns together by integer horizontal offsets to distinguish dependence
+  on bitmap coordinates from dependence on gradient-relative coordinates.
 - Pattern and indexed color spaces (D1: refused, but whether as `nil` is not told): their initializers
   have no entry yet. One call of each older initializer with each such space would settle it.
 - A color array that holds something other than a `CGColor`, and a locations or component array shorter than
