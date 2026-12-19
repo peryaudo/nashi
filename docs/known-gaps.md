@@ -919,8 +919,8 @@ Probes that need the types to be imported from C. They stay unchanged and failin
 | `reflect_CFString` | `__C.CFStringRef` | `Swift.String` |
 | `space_equality_srgb`, `space_equality_extended_srgb`, `space_equality_gamma_gray`, `space_equality_extended_gray` | `identical` true: two spaces made from one name are one object | `identical` false; equality and hash agree. The initializer of a Swift class cannot return an existing object |
 
-The public judge after the review correction reported 225/312 PASS (87 FAIL). Besides
-the nine permitted C-import failures above, these 78 conversion probes remain failing and
+The public judge after the inverse-curve correction reported 225/322 PASS (97 FAIL). Besides
+the nine permitted C-import failures above, these 88 conversion probes remain failing and
 block the item goal:
 
 - `conversion_ramp_device_gray_to_extended_gray`, `conversion_ramp_device_gray_to_extended_srgb`,
@@ -967,3 +967,13 @@ block the item goal:
   and `convert_nonfinite_extended_srgb_to_extended_gray` still disagree on finite magnitudes.
   The gray power saturation before scaling now passes `convert_nonfinite_extended_gray_to_extended_srgb`.
   The saturation and encoding arithmetic remain unresolved.
+
+- `linear_gray_to_generic_gray`, `linear_gray_to_generic_rgb`,
+  `linear_rgb_to_generic_gray_blue`, `linear_rgb_to_generic_gray_green`,
+  `linear_rgb_to_generic_gray_neutral`, `linear_rgb_to_generic_gray_red`,
+  `linear_rgb_to_generic_rgb_blue`, `linear_rgb_to_generic_rgb_green`,
+  `linear_rgb_to_generic_rgb_neutral`, `linear_rgb_to_generic_rgb_red` still differ in
+  exact component bits. The target now uses measured positive inverse matrix coefficients
+  and a Float logarithm and exponential for the inverse generic power. For the 55 gray-to-gray
+  inputs, 45 agree exactly and the other ten differ by one Float step. The negative inverse
+  matrix terms cannot be measured from clipped primary outputs.

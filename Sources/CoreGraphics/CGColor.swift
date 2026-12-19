@@ -78,7 +78,9 @@ public final class CGColor: @unchecked Sendable, Hashable {
     }
 
     private static func genericEncoded(_ value: Double) -> Double {
-        value < 1 / 512 ? value * 16 : pow(value, 1 / 1.8)
+        let channel = Float(value)
+        if channel < 1 / 512 { return Double(channel * 16) }
+        return Double(exp2f(log2f(channel) * (1 / Float(1.8))))
     }
 
     // The generic gray conversion uses a Float power and then the sRGB curve.
@@ -100,10 +102,15 @@ public final class CGColor: @unchecked Sendable, Hashable {
     }
 
     private static func toGenericRGB(_ rgb: [Double]) -> [Double] {
-        let (r, g, b) = (rgb[0], rgb[1], rgb[2])
-        return [0.97485947 * r + 0.02729389 * g - 0.00215346 * b,
-                -0.02000817 * r + 1.05423038 * g - 0.03422220 * b,
-                0.00168372 * r + 0.00155542 * g + 0.99676077 * b]
+        let (r, g, b) = (Float(rgb[0]), Float(rgb[1]), Float(rgb[2]))
+        // The inverse-curve primary ramps determine the positive coefficients in
+        // the linear segment. The remaining terms follow from the inverse matrix.
+        let red = (0.02729376219213009 * g).addingProduct(0.9748595952987671, r)
+        let green = (1.0542303323745728 * g).addingProduct(-0.02000814, r)
+        let blue = (0.001555427210405469 * g).addingProduct(0.001683750539086759, r)
+        return [Double(red.addingProduct(-0.0021533575, b)),
+                Double(green.addingProduct(-0.03422227, b)),
+                Double(blue.addingProduct(0.9967608451843262, b))]
     }
 
     public func converted(

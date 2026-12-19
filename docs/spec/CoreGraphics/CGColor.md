@@ -564,4 +564,38 @@ arithmetic separately from that encoding. The competing inverse formulas are div
 the forward linear slope below 1/512 (equivalently multiplication by 16), and the reciprocal
 power above it, evaluated with Float or Double intermediates and different rounding at the
 transition. The extended inputs also test clipping to the bounded generic destination.
-The oracle answers are pending.
+The oracle answers confirm the piecewise inverse curve, clipped to [0, 1]. The two
+`linear_gray_to_generic_*` probes give equal encoded channels for every sample. The neighbors
+of 1/512 below the breakpoint preserve the exact multiplication by 16. At the breakpoint
+and its next two greater Float values the result is exactly 0.03125. Above it the result
+agrees numerically with the reciprocal power; for example linear 1/32 gives
+0.1458161175251007. The last bits are still distinct from a correctly rounded Double power.
+An independent evaluation of the reciprocal power via a Float logarithm, Float exponent
+product and Float exponential matches 45 of the 55 gray inputs, with the ten mismatches
+one Float step away. The implementation adopts that Float arithmetic for inverse generic
+encoding. This is an approximation of the observed arithmetic.
+
+The positive inverse matrix coefficients can be measured without the nonlinear encoding:
+`linear_rgb_to_generic_rgb_red`, `linear_rgb_to_generic_rgb_green` and
+`linear_rgb_to_generic_rgb_blue` give the output in the linear segment for sufficiently
+small primary inputs. Dividing the output by 16 and by the rounded Float input gives the
+following coefficients:
+
+| | red | green | blue |
+|---|---|---|---|
+| red | 0.9748595952987671 | 0.02729376219213009 | clipped |
+| green | clipped | 1.0542303323745728 | clipped |
+| blue | 0.001683750539086759 | 0.001555427210405469 | 0.9967608451843262 |
+
+The negative contributions are clipped at zero by the generic destination, so these ramps
+leave their exact coefficients unresolved. The target uses the inverse of the forward matrix
+for the green row's negative coefficients, and the neutral sum for the red row's negative
+coefficient. `linear_rgb_to_generic_rgb_neutral` shows the Float rounding of the matrix can
+make neutral components differ by one step. `linear_rgb_to_generic_gray_neutral` likewise
+has a few one-step differences from `linear_gray_to_generic_gray`. The exact inverse curve
+and negative matrix coefficients still need to be determined.
+
+The public judge after this change reported 225/322 PASS, with all previously passing
+public probes still passing. All ten new inverse-curve probes fail the exact bit comparison.
+The target output of `linear_gray_to_generic_gray` confirms the independent calculation:
+45 of 55 component values agree exactly and ten differ by one Float step.
