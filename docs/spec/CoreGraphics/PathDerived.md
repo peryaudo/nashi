@@ -484,9 +484,12 @@ quadratic, cubic, close. The goldens retain the full numerical records.
   operation order are 4, 6, 8, 12. Intersection box (0,-86.512562,100,173.025124)
   differs from the ideal-circle prediction. `set_{union,intersection,subtracting,symmetricDifference}_{half_plane,circles}`.
 - U46. All four subtraction slivers are nonempty, including nano whose
-  width rounds to zero in the initial golden. The revised nano probe records
-  the width in billionths of a point and its binary64 bit pattern; a new oracle
-  observation is pending. Union has four lines for nano and micro,
+  box width rounds to zero in the ordinary numerical record.
+  `set_subtracting_sliver_nano` records `widthInBillionths` = 94.991229 and
+  `widthBits` = `3e797fbf60000000`. The retained width is approximately
+  9.4991229e-8 points, about 95 times the 1e-9 displacement. Thus the nano
+  subtraction preserves a sliver but its width differs from exact set geometry.
+  Union has four lines for nano and micro,
   three for milli and tenth; scaled overlap retains the topology at both sizes.
   `set_{union,subtracting}_sliver_{nano,micro,milli,tenth}`,
   `set_{union,intersection,subtracting,symmetricDifference}_scale_{small,large}`.
@@ -531,19 +534,25 @@ quadratic, cubic, close. The goldens retain the full numerical records.
 - U58. Circle thresholds 10, 1, .1, .01 give 8, 32, 128, 256 lines with
   deviations from the ideal circle 7.612047, .50423, .031942, .019694.
   The last exceeds its threshold, so the ideal-circle error bound is refuted;
-  the cubic-to-chord error bound itself remains unmeasured in the initial
-  goldens. The revised probes sample the original path’s Bézier elements at
+  the original Bézier is the curve to which the candidate rule applies.
+  The revised probes sample the original path’s Bézier elements at
   512 equal parameter intervals per curve and record the maximum sampled
   distance to the nearest output line segment, including closing segments.
+  The `sampledBezierDeviation` values are respectively 7.638132, .511826,
+  .032592 and .008173. Each is below the corresponding threshold.
   This measures a lower estimate of the maximum geometric deviation; a value
   above threshold disproves the bound, while a smaller value does not prove
   it over all parameter values. Threshold 10
   retains the four original joints. `flatten_circle_{ten,one,tenth,hundredth}`.
 - U59. Quadratic gets 8 and 32 lines, cubic 16 and 64, at thresholds 1 and
   .1. Recorded vertices occur at uniform parameter subdivisions for these
-  curves. Straight cubic still gets four lines, small circle four. The same
-  sampled deviation measurement is added to all six U59 probes; the new
-  observations for U58–U59 are pending.
+  curves. Straight cubic still gets four lines, small circle four. The
+  sampled Bézier deviations for the quadratic are .757924 and .048733, and
+  for the cubic .292966 and .018311, in threshold order. The small circle
+  at threshold 10 gives .292893, and the straight cubic at threshold 1 gives
+  0.0. All six measurements are below their thresholds. Together with U58,
+  these observations support the candidate flattening rule when distance
+  is measured from the original Bézier, within the sampled parameter values.
   `flatten_{quadratic,cubic}_{one,tenth}`, `flatten_{straight,small_circle}`.
 - U60. Square retains rectangle status and elements but records false equality;
   open, final move and empty paths record true equality. Circle thresholds
