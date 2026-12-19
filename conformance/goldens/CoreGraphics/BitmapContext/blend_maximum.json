@@ -1,0 +1,23 @@
+{
+  "probe": "CoreGraphics/BitmapContext/blend_maximum",
+  "records": [
+    {
+      "key": "input",
+      "kind": "value",
+      "value": "2147483647"
+    },
+    {
+      "key": "initialized",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "rawValue",
+      "kind": "value",
+      "value": "2147483647"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3d3ccc56f74391ac024480b68b53a38959067ffdad6d0d282e4b9a2d52d29c7e"
+}

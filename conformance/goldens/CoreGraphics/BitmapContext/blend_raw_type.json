@@ -1,0 +1,13 @@
+{
+  "probe": "CoreGraphics/BitmapContext/blend_raw_type",
+  "records": [
+    {
+      "key": "type",
+      "kind": "value",
+      "value": "Swift.Int32"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "28c2f4fa7f3bc15d96bb7aca51d8c1730c846906eec268cce1596c2feb4eadab"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "CoreGraphics/BitmapContext/alpha_case_collection",
+  "records": [
+    {
+      "key": "type",
+      "kind": "value",
+      "value": "Swift.Array<__C.CGImageAlphaInfo>"
+    },
+    {
+      "key": "rawValues",
+      "kind": "value",
+      "value": [0, 1, 2, 3, 4, 5, 6, 7]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bfab9fee011c2e9d76af6decdab8ffb4914c99f8b06e373ca25b8b670b29b24e"
+}
