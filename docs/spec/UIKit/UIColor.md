@@ -213,3 +213,14 @@ Compile probes
   belong to the area of dynamic and system colors.
 - A pattern `CGColor`, which is the likely case of a space the getters refuse. The target declares no
   patterns. If every color of U8 converts, the false result and the untouched arguments stay unobserved.
+
+## Probe coverage
+
+The public probes cover U1–U32, including the documented fixed-color domain, and
+compile-only references to the adaptable colors and trait-dependent signatures.
+The holdout samples creation precision and extended ranges, nonfinite RGB input,
+HSB conversion, CGColor space preservation and getters, RGB/gray getter conversion,
+alpha replacement and identity, equality/hash relationships, and copying, with
+different inputs from the public probes. The oracle has not yet verified these
+probes. The uppercase initializer spelling, default initialization and subclass
+override require compiler confirmation.
