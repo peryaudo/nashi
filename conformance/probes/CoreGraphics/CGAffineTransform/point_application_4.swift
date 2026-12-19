@@ -4,6 +4,6 @@ import Foundation
 import ProbeKit
 
 func probe_CoreGraphics_CGAffineTransform_point_application_4(_ r: Recorder) {
-    let v = CGPoint(x: .infinity, y: 2).applying(CGAffineTransform.identity)
+    let v = CGPoint(x: CGFloat.infinity, y: 2).applying(CGAffineTransform.identity)
     r.record("point", [Double(v.x), Double(v.y)])
 }

@@ -118,6 +118,11 @@ Declarations
 - U2. The two initializers of the components: a call without arguments, one with each single
   argument, and the whole initializer bound to `(CGSize, CGFloat, CGFloat, CGVector)`. Whether the
   bound form compiles, or is ambiguous, tells whether both exist with one type.
+  Oracle build diagnostics on iOS 26.2 confirm ambiguity both for the typed
+  initializer reference and for the four-argument call. The remaining defaulted
+  calls compiled. For full component values, the probes omit translation to
+  select the defaulted initializer and then assign translation. The target's
+  single declaration with defaults serves the two documented entries.
 - U3. Size, stride and alignment of both types, and the stored order seen by the mirror labels.
   In separate probes: `String(reflecting:)` of each type. The geometry types record the module
   `__C` there. A target type declared in Swift prints `CoreGraphics`, so no other probe should

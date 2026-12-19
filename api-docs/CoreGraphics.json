@@ -6300,7 +6300,8 @@
       "deprecated": false,
       "url": "https://developer.apple.com/documentation/corefoundation/cgaffinetransformcomponents/init(scale:horizontalshear:rotation:translation:)-xpnj",
       "area": "CoreGraphics/CGAffineTransform",
-      "compileProbe": "CoreGraphics/CGAffineTransform/compile_CGAffineTransformComponents_init_memberwise"
+      "compileProbe": "CoreGraphics/CGAffineTransform/compile_CGAffineTransformComponents_init_memberwise",
+      "note": "The iOS 26.2 oracle compiler reports ambiguity between the memberwise and defaulted initializers for all four arguments and for a typed initializer reference. One target declaration with defaults serves both documented entries. The compile probe checks construction through omitted translation and its writable property."
     },
     {
       "name": "CGAffineTransformComponents.scale",
