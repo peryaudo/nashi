@@ -1,7 +1,9 @@
 # SPDX-License-Identifier: Apache-2.0
+import base64
 import hashlib
 import json
 import os
+import plistlib
 from pathlib import Path
 import runpy
 import shutil
@@ -545,6 +547,126 @@ print("5")
                 run = subprocess.run([executable], capture_output=True, text=True)
                 self.assertEqual(run.returncode, 0, run.stderr)
                 self.assertEqual(run.stdout, expected + "\n")
+
+    def test_build_compiles_asset_and_string_catalogs(self):
+        manifest = MANIFEST.replace('name: "MinimalApp")]',
+            'name: "MinimalApp", resources: [.process("Assets.xcassets"), .process("Localizable.xcstrings")])]')
+        with tempfile.TemporaryDirectory(prefix="nashi-resources-") as scratch:
+            package = self.make_package(scratch, manifest)
+            target = package / "Sources/MinimalApp"
+            assets = target / "Assets.xcassets"
+            metadata = {"info": {"author": "xcode", "version": 1}}
+
+            def write_json(path, document):
+                path.parent.mkdir(parents=True, exist_ok=True)
+                path.write_text(json.dumps(document))
+
+            write_json(assets / "Contents.json", metadata)
+            write_json(assets / "Accent.colorset/Contents.json", {**metadata, "colors": [
+                {"idiom": "universal", "color": {"color-space": "srgb", "components":
+                    {"red": "0.25", "green": "0x80", "blue": "0.75", "alpha": "1.000"}}}]})
+            icon = assets / "AppIcon.appiconset"
+            write_json(icon / "Contents.json", {**metadata, "images": [
+                {"idiom": "universal", "size": "1024x1024", "filename": "AppIcon.png"}]})
+            image = base64.b64decode("iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+X2uoAAAAASUVORK5CYII=")
+            (icon / "AppIcon.png").write_bytes(image)
+            catalog = target / "Localizable.xcstrings"
+            strings = {"version": "1.0", "sourceLanguage": "en", "strings": {
+                "Hello": {"localizations": {"de": {"stringUnit": {"state": "translated", "value": "Hallo"}}}},
+                "Hello %@": {"localizations": {"de": {"stringUnit": {"state": "translated", "value": "Hallo %@"}}}}}}
+            write_json(catalog, strings)
+            (target / "main.swift").write_text('''import UIKit
+let bundle = Bundle.main
+let url = bundle.url(forResource: "Accent", withExtension: "plist", subdirectory: "NashiColors")!
+let record = try PropertyListSerialization.propertyList(from: Data(contentsOf: url), format: nil) as! [String: Any]
+precondition(record["colorSpace"] as! String == "srgb")
+let components = record["components"] as! [Double]
+let color = UIColor(red: components[0], green: components[1], blue: components[2], alpha: components[3])
+var r: CGFloat = 0, g: CGFloat = 0, b: CGFloat = 0, a: CGFloat = 0
+precondition(color.getRed(&r, green: &g, blue: &b, alpha: &a))
+precondition(abs(r - 0.25) < 0.00001 && abs(g - 128.0/255) < 0.00001 && abs(b - 0.75) < 0.00001 && a == 1)
+for language in ["en", "de"] {
+    let locale = Locale(identifier: language)
+    let greeting = String(localized: LocalizedStringResource("Hello", locale: locale))
+    let format = String(localized: LocalizedStringResource("Hello %@", locale: locale))
+    print(greeting)
+    print(String.localizedStringWithFormat(format, "Ada"))
+}
+''')
+            command = [REPOSITORY / "nashi", "build", package, "--json"]
+            built = subprocess.run(command, capture_output=True, text=True, timeout=120)
+            self.assertEqual(built.returncode, 0, built.stderr)
+            products = json.loads(built.stdout)
+            bundle = Path(products["bundle"])
+            self.assertEqual((bundle / "NashiAppIcons/AppIcon/AppIcon.png").read_bytes(), image)
+            self.assertEqual(plistlib.loads((bundle / "Info.plist").read_bytes())["CFBundleDevelopmentRegion"], "en")
+            run = subprocess.run([products["executable"]], capture_output=True, text=True, timeout=10)
+            self.assertEqual(run.returncode, 0, run.stderr)
+            self.assertEqual(run.stdout, "Hello\nHello Ada\nHallo\nHallo Ada\n")
+
+            unsupported = assets / "Photo.imageset"
+            write_json(unsupported / "Contents.json", metadata)
+            rejected = subprocess.run(command, capture_output=True, text=True, timeout=120)
+            self.assertEqual(rejected.returncode, 1, rejected.stderr)
+            self.assertIn("unsupported asset kind .imageset", rejected.stderr)
+            shutil.rmtree(unsupported)
+            strings["strings"]["Hello"]["localizations"]["de"] = {"variations": {"plural": {}}}
+            write_json(catalog, strings)
+            rejected = subprocess.run(command, capture_output=True, text=True, timeout=120)
+            self.assertEqual(rejected.returncode, 1, rejected.stderr)
+            self.assertIn("unsupported string catalog kind variations", rejected.stderr)
+            self.assertEqual((bundle / "NashiAppIcons/AppIcon/AppIcon.png").read_bytes(), image)
+
+    def test_resource_compiler_rejects_invalid_inputs(self):
+        compile_resources = runpy.run_path(str(REPOSITORY / "nashi"))["compile_resources"]
+        with tempfile.TemporaryDirectory(prefix="nashi-resource-validation-") as scratch:
+            root = Path(scratch)
+            catalog = root / "Localizable.xcstrings"
+            bundle = root / "App.app"
+            bundle.mkdir()
+            for kind in ("missing", "directory", "symlink", "fifo"):
+                with self.subTest(kind=kind):
+                    if kind == "directory":
+                        catalog.mkdir()
+                    elif kind == "symlink":
+                        catalog.symlink_to(root / "absent")
+                    elif kind == "fifo":
+                        os.mkfifo(catalog)
+                    with self.assertRaises((ValueError, OSError)):
+                        compile_resources([catalog], bundle, {})
+                    if kind == "directory":
+                        catalog.rmdir()
+                    elif kind != "missing":
+                        catalog.unlink()
+            hidden = root / ".Localizable.xcstrings"
+            hidden.write_text('{"version":"1.0","sourceLanguage":"en","strings":{}}')
+            compile_resources([hidden], bundle, {})
+            self.assertTrue((bundle / "en.lproj/.Localizable.strings").is_file())
+            wrong_case = root / "Localizable.XCSTRINGS"
+            wrong_case.write_text(hidden.read_text())
+            with self.assertRaisesRegex(ValueError, "unsupported resource kind .XCSTRINGS"):
+                compile_resources([wrong_case], bundle, {})
+            catalog.write_text('{"version":"1.0","version":"1.0"}')
+            with self.assertRaisesRegex(ValueError, "duplicate JSON key version"):
+                compile_resources([catalog], bundle, {})
+            catalog.write_text('{"version":"1.0","sourceLanguage":"en","strings":{}}')
+            with self.assertRaises(FileExistsError):
+                compile_resources([catalog, catalog], bundle, {})
+
+            assets = root / "Assets.xcassets"
+            color = assets / "Accent.colorset"
+            color.mkdir(parents=True)
+            metadata = {"info": {"author": "xcode", "version": 1}}
+            (assets / "Contents.json").write_text(json.dumps(metadata))
+            components = {"red": "0.25", "green": "0.5", "blue": "0.75", "alpha": "1.0"}
+            for invalid in ("NaN", "Infinity", "-Infinity", "-0.1", "1.1", "not a number", True):
+                with self.subTest(invalid=invalid):
+                    components["red"] = invalid
+                    (color / "Contents.json").write_text(json.dumps({**metadata, "colors": [
+                        {"idiom": "universal", "color": {"color-space": "srgb", "components": components}}]}))
+                    with self.assertRaisesRegex(ValueError, "invalid red component"):
+                        compile_resources([assets], bundle, {})
+            self.assertFalse((bundle / "NashiColors/Accent.plist").exists())
 
     def test_rejects_unsupported_settings_and_resources(self):
         cases = (

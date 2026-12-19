@@ -5,6 +5,7 @@ import argparse
 import fcntl
 import hashlib
 import json
+import math
 import os
 from pathlib import Path
 import plistlib
@@ -382,6 +383,171 @@ def print_xcode_plan(args):
     return 0
 
 
+def unique_json_object(pairs):
+    result = {}
+    for key, value in pairs:
+        if key in result:
+            raise ValueError(f"duplicate JSON key {key}")
+        result[key] = value
+    return result
+
+
+def invalid_json_constant(value):
+    raise ValueError(f"invalid JSON number {value}")
+
+
+def resource_json(path):
+    try:
+        result = json.loads(regular_file(path).read_text(encoding="utf-8"),
+                            object_pairs_hook=unique_json_object, parse_constant=invalid_json_constant)
+        if not isinstance(result, dict):
+            raise ValueError("expected a JSON object")
+        return result
+    except ValueError as error:
+        raise ValueError(f"{path}: {error}") from error
+
+
+def resource_name(name):
+    if (not isinstance(name, str) or not name or name in (".", "..")
+            or "\0" in name or Path(name).name != name):
+        raise ValueError(f"invalid resource name {name!r}")
+    return name
+
+
+def write_resource_plist(destination, value):
+    destination.parent.mkdir(parents=True, exist_ok=True)
+    with destination.open("xb") as stream:
+        plistlib.dump(value, stream, fmt=plistlib.FMT_BINARY)
+
+
+def asset_metadata(path):
+    contents = resource_json(directory_entry(path) / "Contents.json")
+    if type(contents.get("info", {}).get("version")) is not int or contents["info"]["version"] != 1:
+        raise ValueError(f"{path}: unsupported asset metadata version")
+    return contents
+
+
+def compile_color_set(path, bundle):
+    contents = asset_metadata(path)
+    colors = contents["colors"]
+    if not isinstance(colors, list) or len(colors) != 1:
+        raise ValueError(f"{path}: unsupported color variants")
+    entry = colors[0]
+    if entry.get("idiom") != "universal" or set(entry) - {"idiom", "color"}:
+        raise ValueError(f"{path}: unsupported color variant")
+    if "color" not in entry:
+        return  # An unassigned color slot contains no color resource.
+    color = entry["color"]
+    space = color["color-space"]
+    if space not in ("srgb", "display-p3"):
+        raise ValueError(f"{path}: unsupported color space {space}")
+    components = []
+    for channel in ("red", "green", "blue", "alpha"):
+        value = color["components"][channel]
+        if type(value) not in (str, int, float):
+            raise ValueError(f"{path}: invalid {channel} component")
+        if isinstance(value, str) and re.fullmatch(r"0[xX][0-9a-fA-F]{2}", value):
+            number = int(value, 16) / 255
+        else:
+            try:
+                number = float(value)
+            except (ValueError, OverflowError) as error:
+                raise ValueError(f"{path}: invalid {channel} component") from error
+        if not math.isfinite(number) or not 0 <= number <= 1:
+            raise ValueError(f"{path}: invalid {channel} component")
+        components.append(number)
+    write_resource_plist(bundle / "NashiColors" / (path.stem + ".plist"),
+                         {"colorSpace": space, "components": components})
+
+
+def compile_icon_set(path, bundle):
+    contents = asset_metadata(path)
+    images = contents["images"]
+    if not isinstance(images, list):
+        raise ValueError(f"{path}: expected icon images")
+    destination = bundle / "NashiAppIcons" / path.stem
+    write_resource_plist(destination / "Contents.plist", contents)
+    filenames = set()
+    for image in images:
+        if not isinstance(image, dict):
+            raise ValueError(f"{path}: invalid icon image")
+        if "filename" not in image:
+            continue
+        filename = resource_name(image["filename"])
+        if Path(filename).suffix.lower() != ".png":
+            raise ValueError(f"{path}: unsupported app icon image {filename}")
+        source = regular_file(path / filename)
+        if filename not in filenames:
+            shutil.copyfile(source, destination / filename)
+            filenames.add(filename)
+
+
+def compile_asset_catalog(path, bundle):
+    asset_metadata(path)
+    for child in sorted(path.iterdir()):
+        if child.name == "Contents.json" or child.name.startswith("."):
+            continue
+        if child.suffix == ".colorset":
+            compile_color_set(child, bundle)
+        elif child.suffix == ".appiconset":
+            compile_icon_set(child, bundle)
+        else:
+            raise ValueError(f"{child}: unsupported asset kind {child.suffix or child.name}")
+
+
+def compile_string_catalog(path, bundle):
+    contents = resource_json(path)
+    if contents.get("version") != "1.0":
+        raise ValueError(f"{path}: unsupported string catalog version {contents.get('version')}")
+    source_language = resource_name(contents["sourceLanguage"])
+    tables = {source_language: {}}
+    unsupported = set(contents) - {"version", "sourceLanguage", "strings"}
+    if unsupported:
+        raise ValueError(f"{path}: unsupported string catalog kind {', '.join(sorted(unsupported))}")
+    for key, entry in contents["strings"].items():
+        if not isinstance(entry, dict):
+            raise ValueError(f"{path}: expected string entry for {key!r}")
+        unsupported = set(entry) - {"comment", "extractionState", "localizations", "shouldTranslate", "isCommentAutoGenerated"}
+        if unsupported:
+            raise ValueError(f"{path}: unsupported string catalog kind {', '.join(sorted(unsupported))} for {key!r}")
+        tables[source_language][key] = key
+        for language, localization in entry.get("localizations", {}).items():
+            resource_name(language)
+            if not isinstance(localization, dict):
+                raise ValueError(f"{path}: invalid localization for {key!r}")
+            if set(localization) != {"stringUnit"}:
+                raise ValueError(f"{path}: unsupported string catalog kind {', '.join(sorted(localization))} for {key!r}")
+            unit = localization["stringUnit"]
+            if not isinstance(unit, dict) or set(unit) - {"state", "value"}:
+                raise ValueError(f"{path}: unsupported string unit for {key!r}")
+            value = unit["value"]
+            if not isinstance(value, str):
+                raise ValueError(f"{path}: invalid string value for {key!r}")
+            tables.setdefault(language, {})[key] = value
+    for language, table in tables.items():
+        write_resource_plist(bundle / (language + ".lproj") / (path.stem + ".strings"), table)
+    return source_language
+
+
+def compile_resources(resources, bundle, info):
+    # Bundle resource format and consumers: docs/spec/nashi/Resources.md.
+    languages = set()
+    for path in resources:
+        try:
+            if path.suffix == ".xcassets":
+                compile_asset_catalog(path, bundle)
+            elif path.suffix == ".xcstrings":
+                languages.add(compile_string_catalog(path, bundle))
+            else:
+                raise ValueError(f"{path}: unsupported resource kind {path.suffix or path.name}")
+        except (KeyError, TypeError, AttributeError, OverflowError) as error:
+            raise ValueError(f"{path}: malformed resource: {error}") from error
+    if len(languages) > 1:
+        raise ValueError("string catalogs have different source languages")
+    if languages:
+        info.setdefault("CFBundleDevelopmentRegion", next(iter(languages)))
+
+
 def build_app(args, *, quiet=False):
     package = args.path.resolve(strict=True)
     regular_file(package / "Package.swift")
@@ -416,13 +582,21 @@ def build_app(args, *, quiet=False):
     declaration = declarations[0]
     if declaration["settings"]:
         raise ValueError(f"app target {name} has unsupported build settings")
-    if declaration["resources"] or target.get("resources"):
-        raise ValueError(f"app target {name} has unsupported resources")
     if declaration["dependencies"] or declaration.get("pluginUsages"):
         raise ValueError(f"app target {name} has unsupported dependencies or plugins")
     if not name or name in (".", "..") or Path(name).name != name:
         raise ValueError("the app target name must be a file name")
     source_dir = package / target["path"]
+    resources = []
+    if target.get("resources") and not declaration["resources"]:
+        raise ValueError(f"app target {name} has unsupported resources: explicit .process declarations required")
+    for resource in declaration["resources"]:
+        path = source_dir / resource["path"]
+        if set(resource["rule"]) != {"process"} or path.suffix not in (".xcassets", ".xcstrings"):
+            raise ValueError(f"app target {name} has unsupported resources\n{path}: unsupported resource kind or rule")
+        resources.append(path)
+    if len(set(resources)) != len(resources):
+        raise ValueError("duplicate app resource")
     sources = [regular_file(source_dir / source) for source in target["sources"]]
     if not sources or len(set(sources)) != len(sources):
         raise ValueError("expected distinct Swift source files for the app target")
@@ -451,6 +625,7 @@ def build_app(args, *, quiet=False):
     with tempfile.TemporaryDirectory(prefix=name + "-", dir=directory) as scratch:
         staged = Path(scratch) / bundle.name
         staged.mkdir()
+        compile_resources(resources, staged, info)
         command = [flags["swiftc"], "-target", flags["triple"], "-module-name", target["c99name"],
                    "-swift-version", language_mode,
                    "-O" if args.configuration == "release" else "-Onone",
@@ -473,7 +648,10 @@ def build_app(args, *, quiet=False):
         regular_file(staged / name)
         if not os.access(staged / name, os.X_OK):
             raise ValueError("the compiler did not produce an executable")
-        shutil.copyfile(plist, staged / "Info.plist")
+        if resources:
+            write_resource_plist(staged / "Info.plist", info)
+        else:
+            shutil.copyfile(plist, staged / "Info.plist")
         publish_bundle(staged, bundle)
 
     paths = {"executable": str(bundle / name), "bundle": str(bundle)}
