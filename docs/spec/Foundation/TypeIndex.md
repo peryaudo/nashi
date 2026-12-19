@@ -688,9 +688,9 @@ letters and digits becomes `_`, with none at the ends. Examples:
 
 - Six names have no compile probe that builds the name: `NSArchiver`, `NSUnarchiver` and
   `NSRealMemoryAvailable()` (their probes that write the name did not build in the oracle's SDK; the cause is not recorded), and `ProgressManager`,
-  `ProgressReporter` and `Subprogress` (iOS 27.0 names, above the oracle's iOS version, U4). Their
-  `compileProbe` in `api-docs` is null. The oracle records no compiler diagnostic in a golden, so
-  U1, U2 and U4 stay unsettled for these six. Each has a public probe of the
+  `ProgressReporter` and `Subprogress` (iOS 27.0 introductions, above the oracle's SDK version). Their
+  `compileProbe` in `api-docs` is null. U1 and U3 stay unsettled for these six, and U2 stays
+  unsettled for the three obsolete names. Each has a public probe of the
   same file name that records something else, and the goldens are recorded:
   `compile_NSArchiver` and `compile_NSUnarchiver` (`NSClassFromString`, key `present`) record
   true: both classes exist at runtime. `compile_NSRealMemoryAvailable` (`dlsym`, key
@@ -713,6 +713,16 @@ pins Xcode 26.3, Swift 6.2.4, and iOS 26.2. These declarations require a release
 guard for the runtime. A runtime availability guard alone cannot resolve a declaration absent
 from the SDK. A source that conditionally excludes the type reference on the pinned compiler
 would provide no compile observation of the declaration.
+
+To close the compile coverage gap, a supporting released SDK and oracle runtime must first
+be pinned. Add independent compile probes using `ProgressManager.self` and
+`ProgressReporter.self` as `AnyObject.Type` and `Subprogress.self` as `Any.Type`, following
+the existing `UndoManager` and `SortOrder` metatype probe forms. Each must record `compiled`
+only after the actual metatype reference has compiled. Retain the four existing Progress
+behavior probes and their observations. Associate the three inventory entries with the new
+compile probes once their oracle builds succeed. With the current pin, adding the proposed
+references would repeat the original build failures, so this review leaves the probes and
+inventory references as they stand.
 
 `tools/api-docs-check --check` therefore reports three missing compile-probe references.
 Its current-entry predicate in `tools/api-coverage` accepts every nondeprecated entry with a
