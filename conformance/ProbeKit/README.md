@@ -84,6 +84,8 @@ no compiler flag tells the builds apart.
   structure. Stops the probe when a side of the size is negative, not finite, or above 10,000
   points, when the root view has a transform (its frame is then undefined; put it in a container),
   and when the host gave the recorder no public class names.
+- `r.snapshotCurrent(key, view)` (UIKit only, main actor): lays out an existing hierarchy and
+  records its current geometry without assigning a size. Used by the oracle app-tree request.
 - `r.samples(key, view, size:, points:)` (UIKit only): gives the view the size, lays it out,
   and renders its layer with `CALayer.render(in:)` into an 8-bit premultiplied RGBA device RGB
   bitmap at one pixel per point. The bitmap dimensions are rounded up. Pass a nonempty array of

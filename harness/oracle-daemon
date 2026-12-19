@@ -15,6 +15,7 @@ every role may read only says where it is (PROMPT.md §7.4).
 Job kinds:
   ping  check that the Mac answers
   env   report the Xcode version and the installed simulator runtimes and device types
+  app-tree  build an app from Swift source and capture its key window
   run   run probes of the requesting worktree with oracle/run.sh; or, when the one id of the job
         is a batch file fuzz/<Module>/batches/<name>.json of that worktree, run the batch through
         fuzz/<Module>/Interpreter.swift (PROMPT.md §7.7). A fuzz batch writes nothing into the
@@ -93,7 +94,7 @@ BUSY_STATUS = 75
 
 # The scripts run inside ORACLE_REPO_DIR; every path in them is relative to it.
 REMOTE_BUSY = ("pid=$(cat run.pid 2>/dev/null); case \"$pid\" in ''|*[!0-9]*) pid=;; esac; "
-               "if [ -n \"$pid\" ] && ps -p \"$pid\" -o command= 2>/dev/null | grep -q 'OracleHost/run\\.py'; then exit %d; fi" % BUSY_STATUS)
+               "if [ -n \"$pid\" ] && ps -p \"$pid\" -o command= 2>/dev/null | grep -Eq 'OracleHost/(run|app_tree)\\.py'; then exit %d; fi" % BUSY_STATUS)
 REMOTE_SEND = "rm -rf ./tree ./out ./work/shots && mkdir -p tree out work/shots && tar -xf - -C tree"
 REMOTE_RUN = "echo $$ > run.pid && exec tree/oracle/run.sh --root tree --out out --work work --ids-file tree/" + IDS_FILE
 REMOTE_RUN_FUZZ = REMOTE_RUN + " --input tree/%s --timeout %d" % (FUZZ_INPUT, FUZZ_TIMEOUT)
@@ -991,7 +992,84 @@ def job_run(job):
     return held_back(job, result) if seen["holdout"] else result
 
 
-KINDS = {"ping": job_ping, "env": job_env, "run": job_run}
+APP_TREE_SYNCED = ("oracle/ORACLE_ENV.json", "oracle/OracleHost/run.py", "oracle/OracleHost/app_tree.py",
+                   "oracle/OracleHost/Sources/AppTree", "api-docs", "conformance/ProbeKit/Sources", "conformance/fonts")
+
+
+def job_app_tree(job):
+    """App-tree version 1, oracle/README.md. No probe outputs are written."""
+    run = run_module()
+    try:
+        worktree = asking_worktree(job)
+        source = job.get("source")
+        if not isinstance(source, str) or not source or len(source.encode("utf-8")) > run.MAX_FILE:
+            raise Refused(EXIT_UNUSABLE, "the app source must be nonempty UTF-8 of at most 16 MiB")
+        if job.get("probes") != [] or "area" in job:
+            raise Refused(EXIT_UNUSABLE, "an app-tree job names no probe or area")
+        body = source.encode("utf-8")
+        with tempfile.TemporaryDirectory(prefix="app-tree-") as scratch:
+            archive_path = os.path.join(scratch, "tree.tar")
+            digests = snapshot(run, worktree, archive_path, APP_TREE_SYNCED)
+            with tarfile.open(archive_path, "a") as archive:
+                add(archive, "oracle/app-source.swift", body)
+            status, _, err = remote_raw(REMOTE_BUSY, timeout=60)
+            reached()
+            if status == BUSY_STATUS:
+                raise Busy("an earlier run is still going on the Mac")
+            if status != 0:
+                raise Refused(EXIT_FAILED, "checking whether the Mac is busy failed: %s" % err)
+            with open(archive_path, "rb") as archive:
+                status, _, err = remote_raw(REMOTE_SEND, timeout=900, stdin=archive)
+            if status != 0:
+                raise Refused(EXIT_FAILED, "sending the app tree inputs failed: %s" % err)
+            status, out, err = remote_raw("echo $$ > run.pid && exec python3 tree/oracle/OracleHost/app_tree.py --root tree --work work/app-tree",
+                                          timeout=1800, timeout_fails=True)
+            report = run.strict_json(out, "the app-tree report")
+            if (not isinstance(report, dict) or type(report.get("result")) is not int or report["result"] != 1
+                    or type(report.get("exit")) is not int or report["exit"] != status or status not in (0, 2, 3, 4)
+                    or report.get("ok") is not (status == 0)):
+                raise ValueError("the app-tree report has the wrong version or exit status: %s" % err[-1000:])
+            if status == 0:
+                if (report.get("source_sha256") != run.sha256(body)
+                        or report.get("oracle_env_sha256") != digests["oracle/ORACLE_ENV.json"]
+                        or type(report.get("schema")) is not int or report["schema"] != run.RESULT_SCHEMA):
+                    raise ValueError("the app-tree report is of a different source, environment or schema")
+                check_app_node(report.get("tree"))
+            elif not isinstance(report.get("error"), str) or not report["error"]:
+                raise ValueError("the app-tree failure has no diagnostic")
+            return report
+    except Refused as error:
+        return {"result": 1, "ok": False, "exit": error.status, "error": str(error)}
+    except Unreachable:
+        raise
+    except (ValueError, OSError, UnicodeError) as error:
+        return {"result": 1, "ok": False, "exit": EXIT_FAILED, "error": str(error)}
+
+
+def check_app_node(node):
+    def number(value):
+        return type(value) is int or (type(value) is float and math.isfinite(value))
+
+    def vector(value, size):
+        return isinstance(value, list) and len(value) == size and all(number(item) for item in value)
+
+    def color(value):
+        return value is None or value == "<unconvertible>" or vector(value, 4)
+
+    if (not isinstance(node, dict) or not isinstance(node.get("class"), str)
+            or not isinstance(node.get("children"), list) or type(node.get("isHidden")) is not bool
+            or not number(node.get("alpha")) or not all(vector(node.get(key), 4) for key in ("frame", "bounds", "rootFrame"))
+            or not all(key in node and color(node[key]) for key in ("backgroundColor", "tintColor"))):
+        raise ValueError("the app-tree report contains an invalid snapshot node")
+    layer = node.get("layer")
+    if (not isinstance(layer, dict) or not vector(layer.get("position"), 2) or not vector(layer.get("bounds"), 4)
+            or not vector(layer.get("transform"), 16) or not number(layer.get("cornerRadius")) or not number(layer.get("opacity"))):
+        raise ValueError("the app-tree report contains an invalid snapshot layer")
+    for child in node["children"]:
+        check_app_node(child)
+
+
+KINDS = {"ping": job_ping, "env": job_env, "run": job_run, "app-tree": job_app_tree}
 
 
 def write_result(job, result):

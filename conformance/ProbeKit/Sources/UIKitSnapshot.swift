@@ -10,6 +10,13 @@ private struct MainThreadValue<Value>: @unchecked Sendable {
 }
 
 extension Recorder {
+    /// Records a running hierarchy in its current geometry, using the snapshot schema.
+    @MainActor
+    public func snapshotCurrent(_ key: String, _ view: UIView) {
+        view.layoutIfNeeded()
+        stopOnError { try recordSnapshot(key, root: snapshotNode(of: view, coordinateView: view.window ?? view)) }
+    }
+
     /// Records the structure of the hierarchy under `view` after giving it `size` and laying it out.
     /// Call on the main thread. What is recorded is listed in `conformance/ProbeKit/README.md`.
     /// A size that is not finite, is negative, or has a side above 10,000 points stops the probe,

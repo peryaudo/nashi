@@ -18,6 +18,7 @@ golden, and the line format of `quarantine.txt` in `tools/comparator/README.md`.
 | Job and result | "Job", "Result", "Exit statuses" | `result` 1 |
 | Cache | "Cache" | `cache` 1 |
 | Fuzz batch | "Fuzz batches" | `fuzz-batch` 1 |
+| App tree | "App tree" | `result` 1, snapshot `schema` 1 |
 
 ## One queue
 
@@ -54,6 +55,35 @@ The job remains outstanding until its queue entry leaves.
 `conformance/probes` and `conformance/holdout`, when the job runs, not when it was queued.
 
 ## What the daemon does
+
+### App tree
+
+`harness/oracle-request --kind app-tree --app-source main.swift` asks for the key window of a
+single-file Swift UIKit application, with either a top-level or `@main` entry point. The source
+must be a nonempty regular UTF-8 file of at most 16 MiB. The job has `kind: "app-tree"`,
+`probes: []`, `worktree` and `source` (the source text read when queued), alongside the usual `id`.
+The daemon sends the source, ProbeKit, the API class lists, pinned environment and app-tree runner
+to the Mac. The runner builds and signs the app with the same simulator target and environment
+checks as the probe host. A linked capture constructor schedules a main-thread capture of the first
+key window once it exists. The app must create a key window within 30 seconds of launch. The
+capture uses ProbeKit's snapshot node writer, laying out the existing window without resizing it.
+The runner returns the snapshot and terminates the app. No golden or cache entry is written.
+
+The daemon and Mac runner share this result format (version 1). A success has `result: 1`,
+`ok: true`, `exit: 0`, `schema: 1`, `source_sha256`, `oracle_env_sha256`, and `tree`, the root
+snapshot node defined in `conformance/ProbeKit/README.md`, "Snapshots". A failure has
+`result: 1`, `ok: false`, `exit` (2 unusable input, 3 environment mismatch, 4 execution failure),
+and `error` (a diagnostic). The daemon adds `id` and `kind` to the returned result. Requester
+timeouts and service failures follow the existing statuses 5 and 6; timed-out app-tree jobs
+are removed from the queue like ping and env jobs.
+
+`python3 harness/tests/test_oracle_app_tree.py` checks the request and daemon contract locally.
+With the shared daemon updated and the pinned simulator available, the flow can run
+`python3 harness/tests/test_oracle_app_tree.py --live` to build the minimal app fixture with a
+window and view, and assert the returned tree's class, color and geometry. As in probe snapshots,
+the class list controls which class names are recorded, including the window's class.
+
+### Probe runs
 
 1. Reads from the worktree what the Mac needs: `oracle/ORACLE_ENV.json`, `oracle/run.sh`,
    `oracle/OracleHost/run.py` and `Sources/`, `tools/gen-registry`, `api-docs/`,
