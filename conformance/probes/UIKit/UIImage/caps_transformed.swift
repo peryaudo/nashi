@@ -6,12 +6,18 @@ import ProbeKit
 
 @MainActor
 func probe_UIKit_UIImage_caps_transformed(_ r: Recorder) {
-    func bitmap(_ w: Int = 40, _ h: Int = 24, _ translucent: Bool = false) -> CGImage {
-        let colors: [[UInt8]] = [[210, 60, 20, 255], [30, 180, 90, 255], [40, 70, 220, 255],
-                                 translucent ? [90, 50, 10, 128] : [180, 100, 20, 255]]
-        var bytes = [UInt8]()
+    func bitmap() -> CGImage {
+        let w = 224, h = 192
+        // Three bands on each stored axis. At scale 2 their boundaries
+        // are the four distinct requested point insets.
+        var bytes: [UInt8] = []
         for y in 0..<h {
-            for x in 0..<w { bytes += colors[(y < h/2 ? 0 : 2) + (x < w/2 ? 0 : 1)] }
+            let row = y < 32 ? 0 : (y < 128 ? 1 : 2)
+            for x in 0..<w {
+                let column = x < 48 ? 0 : (x < 144 ? 1 : 2)
+                let i = row*3+column
+                bytes += [UInt8(17+i*23), UInt8(220-i*19), UInt8(31+i*11), 255]
+            }
         }
         return CGImage(width: w, height: h, bitsPerComponent: 8, bitsPerPixel: 32, bytesPerRow: w*4,
                        space: CGColorSpace(name: CGColorSpace.sRGB)!,
@@ -50,10 +56,19 @@ func probe_UIKit_UIImage_caps_transformed(_ r: Recorder) {
         withExtendedLifetime(c) {}
         return result
     }
-    let image = UIImage(cgImage: bitmap(48,32),scale: 2,orientation: .right)
-    let cap = UIEdgeInsets(top: 3,left: 4,bottom: 5,right: 6)
+    let image = UIImage(cgImage: bitmap(),scale: 2,orientation: .right)
+    let cap = UIEdgeInsets(top: 16,left: 24,bottom: 32,right: 40)
     let copy = image.resizableImage(withCapInsets: cap, resizingMode: .stretch)
-    let drawn = canvas(48,48) { _ in copy.draw(in: CGRect(x: 0,y: 0,width: 48,height: 48)) }
+    let drawn = canvas(256,272) { _ in
+        copy.draw(in: CGRect(x: 0,y: 0,width: 256,height: 272))
+    }
+    // The stored bands turn into x=64,160 and y=48,144 in displayed pixels.
+    // Under the four readings (displayed points, stored points, displayed
+    // pixels, stored pixels), the stretched x boundaries are approximately
+    // (72,240), (32,240), (82,240), (68,222); the y boundaries are
+    // (44,212), (24,232), (53,188), (48,192). Sample between those
+    // candidates, at least five destination pixels from each boundary.
     r.record("row", row(copy))
-    r.record("samples", pixels(drawn, [(4,4),(43,4),(4,43),(43,43),(24,24)]), as: .sample)
+    r.record("horizontal", pixels(drawn, [(16,120),(49,120),(77,120),(152,120),(231,120),(248,120)]), as: .sample)
+    r.record("vertical", pixels(drawn, [(152,12),(152,34),(152,120),(152,202),(152,222),(152,252)]), as: .sample)
 }

@@ -368,3 +368,25 @@ orientation, rendering and tint, cap and alignment insets, drawing and context
 state, PNG and JPEG, renderer format, plain-image attributes and equality.
 
 The oracle must establish the answers.
+
+
+### Revised observations for U18, U25, U37, U39, U40, U45 and U48
+
+- `transformed_clip`, `draw_pattern` and `caps_one_pixel` sample interior
+  colors. The pattern uses a 48-point tile and a rectangle offset by 12 points,
+  so samples can distinguish both candidate origins while retaining a margin.
+  The one-pixel center uses vertical bands of solid color.
+- `caps_transformed` uses separate colored bands bounded by the four requested
+  insets in stored pixels at scale 2. Its two sample axes distinguish the
+  candidate stretched boundaries for points and pixels, and for stored and
+  displayed axes. `caps_enlarged_draw` compares both rectangle drawing forms
+  in each resizing mode, with an ordinary image as a control.
+- `png_scale_density` reads the two pixels-per-unit fields and unit specifier
+  of the PNG pHYs chunk for the same CGImage at scales 1 and 2.
+- `encode_format_alpha_only` uses the documented optional-color-space
+  CGBitmapInfo initializer of CGContext (see [BitmapContext](../CoreGraphics/BitmapContext.md),
+  the initializer to call) with nil space, then makeImage(). It records the
+  actual alpha information and mask status as well as both encoders. The
+  earlier gray-context route in [CGImage](../CoreGraphics/CGImage.md), U19,
+  returned a mask rather than a CGImage with alphaInfo.alphaOnly. The oracle
+  must establish whether the nil-space route can produce the latter.

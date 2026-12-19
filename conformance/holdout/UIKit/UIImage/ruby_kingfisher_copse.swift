@@ -21,7 +21,7 @@ func probe_UIKit_UIImage_ruby_kingfisher_copse(_ r: Recorder) {
     }
     func row(_ image: UIImage) -> [String: Any] {
         func number(_ x: CGFloat) -> Any { x.isFinite ? (Double(x) as Any) : String(describing: x) }
-        func insets(_ i: UIEdgeInsets) -> [Any] { [i.top,i.right,i.bottom,i.right].map(number) }
+        func insets(_ i: UIEdgeInsets) -> [Any] { [i.top,i.left,i.bottom,i.right].map(number) }
         return ["size": [number(image.size.width), number(image.size.height)], "scale": number(image.scale),
                 "orientation": image.imageOrientation.rawValue, "mode": image.renderingMode.rawValue,
                 "cap": insets(image.capInsets), "resize": image.resizingMode.rawValue,

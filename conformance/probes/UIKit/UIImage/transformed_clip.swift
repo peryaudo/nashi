@@ -49,5 +49,5 @@ func probe_UIKit_UIImage_transformed_clip(_ r: Recorder) {
      c.clip(to: CGRect(x: 0,y: 0,width: 24,height: 24))
      image.draw(at: .zero)
     }
-    r.record("samples", pixels(drawn, [(52,16),(28,16),(52,44),(28,44),(52,64),(72,16)]), as: .sample)
+    r.record("samples", pixels(drawn, [(52,16),(28,16),(52,48),(28,48),(52,64),(72,16)]), as: .sample)
 }

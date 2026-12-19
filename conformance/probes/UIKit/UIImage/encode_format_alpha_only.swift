@@ -15,12 +15,17 @@ func probe_UIKit_UIImage_encode_format_alpha_only(_ r: Recorder) {
                 "alignment": insets(image.alignmentRectInsets), "rtl": image.flipsForRightToLeftLayoutDirection,
                 "pixels": image.cgImage.map { [$0.width,$0.height] } ?? []]
     }
-    let stride = (40*8+7)/8
-    let data = Data(repeating: 64,count: stride*24)
-    let provider = CGDataProvider(data: data as CFData)!
-    guard let cg = CGImage(width: 40,height: 24,bitsPerComponent: 8,bitsPerPixel: 8,bytesPerRow: stride,
-     space: CGColorSpaceCreateDeviceGray(),bitmapInfo: CGBitmapInfo(rawValue: CGImageAlphaInfo.alphaOnly.rawValue | 0),
-     provider: provider,decode: nil,shouldInterpolate: false,intent: .defaultIntent) else { r.record("created", false); return }
+    guard let context = CGContext(data: nil, width: 40, height: 24, bitsPerComponent: 8,
+                                  bytesPerRow: 40, space: nil,
+                                  bitmapInfo: CGBitmapInfo(rawValue: CGImageAlphaInfo.alphaOnly.rawValue)) else {
+        r.record("created", false)
+        return
+    }
+    context.setFillColor(gray: 1, alpha: 0.5)
+    context.fill(CGRect(x: 0,y: 0,width: 40,height: 24))
+    guard let cg = context.makeImage() else { r.record("created", false); return }
+    r.record("alphaInfo", cg.alphaInfo.rawValue)
+    r.record("isMask", cg.isMask)
     let image = UIImage(cgImage: cg)
     r.record("attributes", row(image))
     if let encoded = image.pngData() {

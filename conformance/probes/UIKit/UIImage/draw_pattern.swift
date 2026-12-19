@@ -41,10 +41,10 @@ func probe_UIKit_UIImage_draw_pattern(_ r: Recorder) {
         withExtendedLifetime(c) {}
         return result
     }
-    let image = UIImage(cgImage: bitmap(32,32), scale: 2, orientation: .right)
-    let drawn = canvas(56,56) { c in
+    let image = UIImage(cgImage: bitmap(96,96), scale: 2, orientation: .right)
+    let drawn = canvas(144,144) { c in
      c.setAlpha(0.5)
-     image.drawAsPattern(in: CGRect(x: 5,y: 3,width: 40,height: 40))
+     image.drawAsPattern(in: CGRect(x: 12,y: 12,width: 120,height: 120))
     }
-    r.record("samples", pixels(drawn, [(9,7),(17,7),(9,15),(17,15),(25,23),(41,39),(49,49)]), as: .sample)
+    r.record("samples", pixels(drawn, [(18,18),(30,18),(18,30),(30,30),(42,42),(54,54),(78,78),(102,102),(138,138)]), as: .sample)
 }
