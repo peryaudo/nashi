@@ -6,6 +6,6 @@ import ImageIO
 import ProbeKit
 
 func probe_ImageIO_ImageSource_compile_CGImageSourceCopyTypeIdentifiers(_ r: Recorder) {
-    let _: () -> CFArray = CGImageSourceCopyTypeIdentifiers()
+    let _: () -> CFArray = CGImageSourceCopyTypeIdentifiers
     r.record("compiled", true)
 }

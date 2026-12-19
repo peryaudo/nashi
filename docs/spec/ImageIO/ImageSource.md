@@ -337,10 +337,9 @@ same source, property, decode, thumbnail and incremental-final behaviors with al
 dimensions and encodings. Its full account is under `conformance/holdout/`.
 
 Coverage still needs expansion for some of the detailed unspecified cases. These include
-16-bit RGB and interlaced PNG, embedded JPEG thumbnail precedence, conflicting Exif
-resolution and dimensions, GIF canvas/disposal/color-map variants, animation disposal and
-blend modes, APNG default-image exclusion, mutable-data ownership, and partial images
-retained across updates.
+embedded JPEG thumbnail precedence, conflicting Exif resolution and dimensions, GIF
+canvas and color-map variants, the complete set of animation disposal and blend modes,
+and the remaining incremental update permutations.
 
 ## Oracle results
 

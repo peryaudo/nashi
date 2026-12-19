@@ -6,6 +6,6 @@ import ImageIO
 import ProbeKit
 
 func probe_ImageIO_ImageSource_compile_CGImageSourceGetTypeID(_ r: Recorder) {
-    let _: () -> CFTypeID = CGImageSourceGetTypeID()
+    let _: () -> CFTypeID = CGImageSourceGetTypeID
     r.record("compiled", true)
 }
