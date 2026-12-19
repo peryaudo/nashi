@@ -238,25 +238,61 @@ quantization and rounding observable beyond that threshold (U15, U17, U21).
   Linear versus radial samples differ by at most one byte at each matched
   parameter, and the two sampled linear rows also differ by at most one byte.
   (`quantization_linear_*`, `quantization_radial_*`)
-  These results support quantizing the interpolation parameter before
-  computing the color. For lengths 16 and 32, replacing t by
-  (floor(N*t) + 0.5)/N with N = 30 and 46 respectively approximates the
-  recorded black-to-white values within one byte. The 56-point bounded
-  headroom ramp has uneven successive increments, for example red bytes
-  46, 48, 52, 57, 60, and agrees within one byte per channel with the
-  same midpoint model using N = 62. (`headroom_curve_default_bounded`)
-  These are candidate quantization grids inferred from the recorded ramps;
-  the general rule selecting N and the exact spatial rounding/dithering
-  pattern remain open. The new quantization probes add lengths 8, 24, 48, 64 and 128.
-  The strip probes sample half-pixel parameters in both geometries. The spatial
-  probes use a common pixel-centered origin, horizontal, vertical and diagonal
-  directions, and seven parallel offsets. They record pixel positions alongside
-  RGBA samples, with identical positions for the two geometries and identical
-  ramp parameters on the central line of each orientation. The other offsets
-  vary radial distance while preserving the linear projection. All sampled
-  positions are at least 1.5 pixels from both geometries’ ends. The new
-  oracle observations are pending. (`quantization_spatial_*`, `quantization_linear_*`,
-  `quantization_radial_*`)
+  The strips support quantizing the interpolation parameter before computing
+  the color. For interior t, replace it by (ceil(N*t) - 0.5)/N, the midpoint
+  of the cell ending at or immediately above t. The tested strip lengths and
+  corresponding N are:
+
+  | Length | 8 | 16 | 24 | 32 | 48 | 64 | 128 | 1024 |
+  |---|---:|---:|---:|---:|---:|---:|---:|---:|
+  | N | 14 | 30 | 30 | 46 | 62 | 78 | 142 | 255 |
+
+  For lengths up to 128, N = 16*(floor(length/16) + 1) - 2 fits every
+  sampled strip component in both geometries within one byte. At length
+  1024, N = 255 fits within approximately half a byte; N = 254 and 256 each
+  have deviations exceeding one byte. The supported model therefore has a
+  maximum N of 255, although the transition to this cap is not recorded.
+  (`quantization_linear_*`, `quantization_radial_*`)
+  The 56-point bounded headroom ramp has uneven successive increments,
+  for example red bytes 46, 48, 52, 57, 60, and fits within one byte per
+  channel using N = 62. (`headroom_curve_default_bounded`)
+
+  The length used for N is consistent with device-space geometry. The
+  diagonal linear ramp of user-space length about 45.3 becomes about 71.6
+  under the (2, 1) scale and about 55.1 under shear. Their samples fit N = 78
+  and 62, respectively, within one byte per component, using inverse-CTM
+  projection for t. The scaled concentric radial ramp with radius difference
+  16 has a maximum device-space radius difference of 32 and fits N = 46
+  within one byte. In these tests, the user-space lengths alone give
+  deviations of about 2.08, 2.79 and 4.12 bytes respectively.
+  (`linear_scale`, `linear_shear`, `radial_scale`)
+
+  The spatial probes record seven parallel offsets in horizontal, vertical
+  and diagonal directions, alongside precise pixel positions (at least
+  1.5 pixels from both ends). The horizontal and vertical samples establish
+  the integer boundary convention: when N*t is an integer, every sampled
+  row selects the lower cell, ceil(N*t) - 1. For example, at t = 0.5 the
+  length-8 ramps give gray bytes 118 or 119 (lower-cell midpoint about
+  118.4), and length-24 ramps give 123 or 124 (midpoint 123.25). Choosing
+  the upper cell would shift the result by about 18 or 9 bytes respectively.
+  All horizontal and vertical spatial samples fit the stated model within
+  one byte, and parallel rows at the same t differ by at most one byte.
+  (`quantization_spatial_horizontal_*`, `quantization_spatial_vertical_*`)
+
+  The diagonal linear and concentric radial spatial samples generally
+  follow the same model and choose the lower cell at sampled exact radial
+  ties. There are also samples extremely close to a boundary from above
+  that select the lower cell. For example, in the length-48 radial ramp
+  the pixel offsets (21, 15) and (15, 21) from its center have geometric
+  N*t about 23.000677 but give gray bytes 93 and 92 instead of the upper
+  midpoint about 96.65. The length-64 radial offsets (43, 39) and (39, 43)
+  have N*t about 61.000511 and give byte 198 instead of about 201.06.
+  At length 128, the diagonal linear and radial samples with offset
+  (49, 49) have N*t about 68.000765 and likewise use the lower cell.
+  (`quantization_spatial_radial_48`, `quantization_spatial_radial_64`,
+  `quantization_spatial_radial_128`, `quantization_spatial_diagonal_128`)
+  The precise parameter rounding near a cell boundary, the start of the cap,
+  and the one-byte spatial rounding variations remain open.
 - U16. Device RGB and sRGB both interpolate the encoded components. Black-to-white
   samples at t = 11.5/32 are approximately 0.357 in both spaces.
   (`black_white_device`, `black_white_srgb`)
@@ -380,6 +416,13 @@ rule, with the larger allowed t winning when two circles cover a point.
 
 Each needs further oracle observation; the inputs named would settle it.
 
+- U15. The start of the grid cap: compare black-to-white linear and radial
+  strips at lengths 239, 240, 255, 256 and 257, recording all interior pixels.
+- U15. Parameter rounding near a cell boundary: vary the center or start
+  point by fractional-pixel amounts so N*t lies just below, at and just
+  above an integer in diagonal linear and concentric radial ramps. Record
+  the positions and exact bytes at equal geometric parameters across
+  orientations and rows to also distinguish the one-byte rounding pattern.
 - Pattern and indexed color spaces (D1: refused, but whether as `nil` is not told): their initializers
   have no entry yet. One call of each older initializer with each such space would settle it.
 - A color array that holds something other than a `CGColor`, and a locations or component array shorter than
