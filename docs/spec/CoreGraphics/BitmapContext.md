@@ -65,6 +65,22 @@ in `api-docs/CoreGraphics.json` only those of `CGPathFillRule` have this area.
 - Pixels on the antialiased edge of a shape belong to `CoreGraphics/EdgeCoverage`.
 - `Copyable`, `Escapable` and `SendableMetatype`, which some pages list, have no entries.
 
+### Member inventory completion (ADR-0186)
+
+The owning area for `CGBitmapInfo`, `CGBlendMode`, `CGContext`, `CGImageAlphaInfo`,
+`CGMutablePath` and `CGPath` is `CoreGraphics/BitmapContext`. All six type entries still
+have `membersTranscribed: false`. Every existing entry of these types, their members and
+conformances names a compile probe whose source and oracle golden are present. The current
+inventory is a subset of the documented interfaces, as described in Scope above.
+
+ADR-0186 assigns the complete documented member inventory to the owning area, and PROMPT.md
+§7.6 steps 2–4 assign transcription and declarations to the spec author and compile probes to
+the probe author. Completion requires the full documented inventory and declarations for the
+six types, including members outside the rectangle-fill goal, followed by compile probes and
+oracle answers for the newly transcribed entries. The six flags remain false until this work is
+complete. This is a declaration-inventory prerequisite for the owning area's landing under
+ADR-0186, rather than a remaining rectangle behavior observation.
+
 **The initializer to call.** The documentation shows two. [old] takes the bitmap information as a
 `UInt32` and a non-optional color space, and is deprecated from iOS 27.3. [new] takes a
 `CGBitmapInfo` and an optional color space; its page states iOS 2.0. The pinned Xcode 26.3
