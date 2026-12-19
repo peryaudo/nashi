@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: Apache-2.0
-import CoreGraphics
+import Foundation
 import ProbeKit
 
 func probe_CoreGraphics_RecordedGeometry_geometry_values(_ r: Recorder) {

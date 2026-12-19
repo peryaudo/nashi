@@ -10,7 +10,8 @@ The public `geometry_values` probe passes actual `CGPoint`, `CGSize` and `CGRect
 values to `record`, including arrays, dictionaries, populated optionals and typed
 nil optionals. Arrays and dictionaries of optional geometry also exercise the
 recursive conversion of both populated and nil values. All records use the
-ordinary `value` comparison kind.
+ordinary `value` comparison kind. The probe imports Foundation, which supplies
+these geometry types in both the simulator and the Linux baseline package.
 
 The contract calls for the flat arrays `[1.25, -2.5]`, `[3.5, 4.25]` and
 `[-1, 2, 3, 4]` for the point, size and rectangle, respectively. Each contained
