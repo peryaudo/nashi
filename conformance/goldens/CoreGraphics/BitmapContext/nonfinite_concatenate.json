@@ -1,0 +1,26 @@
+{
+  "probe": "CoreGraphics/BitmapContext/nonfinite_concatenate",
+  "records": [
+    {
+      "key": "ctm",
+      "kind": "value",
+      "value": [
+        ["NaN", "NaN", 0.0, 1.0, 2.0, 3.0],
+        ["NaN", "+Infinity", 0.0, 1.0, 2.0, 3.0],
+        ["NaN", "-Infinity", 0.0, 1.0, 2.0, 3.0]
+      ]
+    },
+    {
+      "key": "pixels",
+      "kind": "value",
+      "value": [
+        [0, 0, 0, 0],
+        [0, 0, 0, 0],
+        [0, 0, 0, 0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a3aeab0a1e40016ace874e18dc69c70767c5a8a9cbc37622fed84dc925c523e3"
+}

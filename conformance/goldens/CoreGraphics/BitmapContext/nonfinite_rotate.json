@@ -1,0 +1,26 @@
+{
+  "probe": "CoreGraphics/BitmapContext/nonfinite_rotate",
+  "records": [
+    {
+      "key": "ctm",
+      "kind": "value",
+      "value": [
+        ["NaN", "NaN", "NaN", "NaN", 0.0, 0.0],
+        ["NaN", "NaN", "NaN", "NaN", 0.0, 0.0],
+        ["NaN", "NaN", "NaN", "NaN", 0.0, 0.0]
+      ]
+    },
+    {
+      "key": "pixels",
+      "kind": "value",
+      "value": [
+        [0, 0, 0, 0],
+        [0, 0, 0, 0],
+        [0, 0, 0, 0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "90a68e21a4df745b1fe0bdf985ed54422b895d6f76d6d877c7d6ae7606a943fa"
+}

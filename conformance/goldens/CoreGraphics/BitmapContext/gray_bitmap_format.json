@@ -1,0 +1,53 @@
+{
+  "probe": "CoreGraphics/BitmapContext/gray_bitmap_format",
+  "records": [
+    {
+      "key": "automaticStride",
+      "kind": "value",
+      "value": 64
+    },
+    {
+      "key": "created",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "bitsPerComponent",
+      "kind": "value",
+      "value": 8
+    },
+    {
+      "key": "bitsPerPixel",
+      "kind": "value",
+      "value": 16
+    },
+    {
+      "key": "bytesPerRow",
+      "kind": "value",
+      "value": 80
+    },
+    {
+      "key": "alphaInfo",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "bitmapInfo",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "pixels",
+      "kind": "value",
+      "value": [
+        [71, 102],
+        [75, 153],
+        [106, 153],
+        [0, 0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2a5f818161c85a1d30d2fc38773eb6a6cf01667b6bba8c92cc3cc0cfcfb93ea2"
+}

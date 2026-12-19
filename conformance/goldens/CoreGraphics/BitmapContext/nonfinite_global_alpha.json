@@ -1,0 +1,17 @@
+{
+  "probe": "CoreGraphics/BitmapContext/nonfinite_global_alpha",
+  "records": [
+    {
+      "key": "pixels",
+      "kind": "value",
+      "value": [
+        [0, 0, 0, 0],
+        [64, 128, 191, 255],
+        [0, 0, 0, 0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3a171ba5e943d2824b946d3c3ee0d79715a82956cd991c9c7ff08750ce98d9f8"
+}

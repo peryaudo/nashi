@@ -1,0 +1,17 @@
+{
+  "probe": "CoreGraphics/BitmapContext/exceptional_opacity_triplet",
+  "records": [
+    {
+      "key": "pixels",
+      "kind": "value",
+      "value": [
+        [0, 0, 0, 0],
+        [204, 77, 26, 255],
+        [0, 0, 0, 0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bb6aa9efbd51fdf85021678827e335dbe5dac4ba4447e20679d22fbe25b1a246"
+}

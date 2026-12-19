@@ -1,0 +1,17 @@
+{
+  "probe": "CoreGraphics/BitmapContext/nonfinite_rgb_alpha",
+  "records": [
+    {
+      "key": "pixels",
+      "kind": "value",
+      "value": [
+        [0, 0, 0, 0],
+        [64, 128, 191, 255],
+        [0, 0, 0, 0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bdc443a86f0bd3bea01ab5cd9cd3499375cb3dbbb527275f336e7f812d1ccebc"
+}

@@ -1,0 +1,26 @@
+{
+  "probe": "CoreGraphics/BitmapContext/nonfinite_scale",
+  "records": [
+    {
+      "key": "ctm",
+      "kind": "value",
+      "value": [
+        ["NaN", "NaN", 0.0, 2.0, 0.0, 0.0],
+        ["+Infinity", "NaN", 0.0, 2.0, 0.0, 0.0],
+        ["-Infinity", "NaN", 0.0, 2.0, 0.0, 0.0]
+      ]
+    },
+    {
+      "key": "pixels",
+      "kind": "value",
+      "value": [
+        [0, 0, 0, 0],
+        [0, 0, 0, 0],
+        [0, 0, 0, 0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a3fed73cef43c38043f5c1c5145009d1f197712e367cc95a2df1cabe15c92940"
+}

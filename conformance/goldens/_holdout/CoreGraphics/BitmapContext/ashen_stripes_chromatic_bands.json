@@ -1,0 +1,53 @@
+{
+  "probe": "CoreGraphics/BitmapContext/ashen_stripes_chromatic_bands",
+  "records": [
+    {
+      "key": "automaticStride",
+      "kind": "value",
+      "value": 64
+    },
+    {
+      "key": "created",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "bitsPerComponent",
+      "kind": "value",
+      "value": 8
+    },
+    {
+      "key": "bitsPerPixel",
+      "kind": "value",
+      "value": 16
+    },
+    {
+      "key": "bytesPerRow",
+      "kind": "value",
+      "value": 80
+    },
+    {
+      "key": "alphaInfo",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "bitmapInfo",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "pixels",
+      "kind": "value",
+      "value": [
+        [67, 204],
+        [76, 179],
+        [76, 179],
+        [0, 0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f5b796ba116d5f4cae84773e13e6ebf54696e8d6b4aac6c28afa0208a44f3aa1"
+}

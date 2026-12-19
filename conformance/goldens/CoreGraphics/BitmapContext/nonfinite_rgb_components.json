@@ -1,0 +1,17 @@
+{
+  "probe": "CoreGraphics/BitmapContext/nonfinite_rgb_components",
+  "records": [
+    {
+      "key": "pixels",
+      "kind": "value",
+      "value": [
+        [0, 77, 115, 153],
+        [153, 77, 115, 153],
+        [0, 77, 115, 153]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3fe4a871f8bb3ac967ffdd61269910dc9431bf3f3f6d591bbf6562f03d8bdc3c"
+}

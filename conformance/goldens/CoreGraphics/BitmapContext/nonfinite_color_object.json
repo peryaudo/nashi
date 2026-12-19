@@ -1,0 +1,25 @@
+{
+  "probe": "CoreGraphics/BitmapContext/nonfinite_color_object",
+  "records": [
+    {
+      "key": "created",
+      "kind": "value",
+      "value": [true, true, true, true, true, true]
+    },
+    {
+      "key": "pixels",
+      "kind": "value",
+      "value": [
+        [0, 77, 115, 153],
+        [0, 0, 0, 0],
+        [153, 77, 115, 153],
+        [64, 128, 191, 255],
+        [0, 77, 115, 153],
+        [0, 0, 0, 0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "49528999d65b019f04cf557fcde2e9a57b35a6985f89777760a10209cee04475"
+}

@@ -1,0 +1,26 @@
+{
+  "probe": "CoreGraphics/BitmapContext/nonfinite_translate",
+  "records": [
+    {
+      "key": "ctm",
+      "kind": "value",
+      "value": [
+        [1.0, 0.0, 0.0, 1.0, "NaN", "NaN"],
+        [1.0, 0.0, 0.0, 1.0, "+Infinity", "NaN"],
+        [1.0, 0.0, 0.0, 1.0, "-Infinity", "NaN"]
+      ]
+    },
+    {
+      "key": "pixels",
+      "kind": "value",
+      "value": [
+        [0, 0, 0, 0],
+        [0, 0, 0, 0],
+        [0, 0, 0, 0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d2ee6a1f06e0d03b5496a5f115e3fee3aaa9c2acc0753c9d2018b9766631f157"
+}
