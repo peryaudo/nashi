@@ -3,7 +3,7 @@
 internal import CNashiFreeType
 internal import NashiRuntime
 
-// The FreeType outline rasterizer chosen in ADR-0252. Coordinates are in
+// The FreeType outline rasterizer chosen in ADR-0253. Coordinates are in
 // device space, with the bottom row corresponding to y = 0.
 extension PathCore {
     private func outline() -> (points: [CGPoint], tags: [CChar], contours: [Int]) {
@@ -109,9 +109,22 @@ extension PathCore {
     // Single rectangular contours have separable axis coverage (EdgeCoverage U2–U5).
     // Clips use the direct rectangle rule (U17).
     func rectangularCoverage(width: Int, height: Int, pathFill: Bool, antialias: Bool) -> [UInt8]? {
-        guard elements.count == 5, case .move(let a) = elements[0],
-              case .line(let b) = elements[1], case .line(let c) = elements[2],
-              case .line(let d) = elements[3], elements[4] == .close else { return nil }
+        let contour = outline()
+        guard contour.contours.count == 1, contour.tags.allSatisfy({ $0 == 1 }) else { return nil }
+        var vertices: [CGPoint] = []
+        for point in contour.points where vertices.last != point { vertices.append(point) }
+        if vertices.first == vertices.last { vertices.removeLast() }
+        guard vertices.count >= 4 else { return nil }
+        let corners = vertices.indices.compactMap { index -> CGPoint? in
+            let a = vertices[(index + vertices.count - 1) % vertices.count]
+            let b = vertices[index]
+            let c = vertices[(index + 1) % vertices.count]
+            if a.x == b.x && b.x == c.x && b.y >= min(a.y, c.y) && b.y <= max(a.y, c.y) { return nil }
+            if a.y == b.y && b.y == c.y && b.x >= min(a.x, c.x) && b.x <= max(a.x, c.x) { return nil }
+            return b
+        }
+        guard corners.count == 4 else { return nil }
+        let a = corners[0], b = corners[1], c = corners[2], d = corners[3]
         guard (a.x == b.x && b.y == c.y && c.x == d.x && d.y == a.y) ||
               (a.y == b.y && b.x == c.x && c.y == d.y && d.x == a.x) else { return nil }
         func axis(_ a: CGFloat, _ b: CGFloat, count: Int) -> [UInt8] {
@@ -134,41 +147,6 @@ extension PathCore {
         return ys.reversed().flatMap { y in xs.map { UInt8(Int($0) * Int(y) / 255) } }
     }
 
-    // Integrate a convex straight-sided quadrilateral over each pixel. U6
-    // establishes area coverage to within one byte, leaving rounding open.
-    func quadrilateralCoverage(width: Int, height: Int) -> [UInt8]? {
-        guard elements.count == 5, case .move(let a) = elements[0],
-              case .line(let b) = elements[1], case .line(let c) = elements[2],
-              case .line(let d) = elements[3], elements[4] == .close else { return nil }
-        let vertices = [a, b, c, d]
-        let turns = vertices.indices.map { i -> CGFloat in
-            let p = vertices[i], q = vertices[(i + 1) % 4], r = vertices[(i + 2) % 4]
-            return (q.x - p.x) * (r.y - q.y) - (q.y - p.y) * (r.x - q.x)
-        }
-        guard turns.allSatisfy({ $0.isFinite }),
-              turns.allSatisfy({ $0 > 0 }) || turns.allSatisfy({ $0 < 0 }) else { return nil }
-        var result = [UInt8](repeating: 0, count: width * height)
-        let bounds = controlBounds.intersection(CGRect(x: 0, y: 0, width: width, height: height))
-        guard !bounds.isEmpty, !bounds.isNull else { return result }
-        for y in Int(bounds.minY.rounded(.down))..<Int(bounds.maxY.rounded(.up)) {
-            let row = Self.clipPolygon(vertices, axis: \.y, other: \.x, limit: CGFloat(y), keepGreater: true)
-            let strip = Self.clipPolygon(row, axis: \.y, other: \.x, limit: CGFloat(y + 1), keepGreater: false)
-            for x in Int(bounds.minX.rounded(.down))..<Int(bounds.maxX.rounded(.up)) {
-                let left = Self.clipPolygon(strip, axis: \.x, other: \.y, limit: CGFloat(x), keepGreater: true)
-                let pixel = Self.clipPolygon(left, axis: \.x, other: \.y, limit: CGFloat(x + 1), keepGreater: false)
-                guard var previous = pixel.last else { continue }
-                var area: CGFloat = 0
-                for point in pixel {
-                    area += (previous.x - CGFloat(x)) * (point.y - CGFloat(y)) -
-                            (point.x - CGFloat(x)) * (previous.y - CGFloat(y))
-                    previous = point
-                }
-                result[(height - 1 - y) * width + x] = UInt8(clamping: Int((abs(area) * 127.5).rounded()))
-            }
-        }
-        return result
-    }
-
     enum ScanQuantization { case nearest, truncate, fixedPoint }
 
     private struct ScanEdge: Hashable {
@@ -184,8 +162,7 @@ extension PathCore {
     // coverage. Splitting the contours into independent alpha masks would
     // lose both cancellation and even-odd parity.
     private func denseCoverage(left: Int, bottom: Int, width: Int, height: Int,
-                               rule: CGPathFillRule, quantization: ScanQuantization) -> [UInt8] {
-        let units = 64
+                               rule: CGPathFillRule, quantization: ScanQuantization, units: Int) -> [UInt8] {
         var edges: [ScanEdge: Int] = [:]
         for polyline in flattened(tolerance: 1 / CGFloat(units)) {
             let vertices = polyline.points.map {
@@ -273,14 +250,19 @@ extension PathCore {
             nashiUnimplemented("CGContext path rasterization")
         }
         defer { FT_Done_FreeType(library) }
-        // Tile to keep the rasterizer's scan coordinates within signed spans.
-        let tileSize = 16_384
+        // Straight edges need finer device coordinates than FreeType's native
+        // 26.6 grid to reproduce the area coverage observed in U6. Render on a
+        // finer grid and average its coverage back to device pixels. Keep the
+        // raster tiles bounded independently of this scale.
+        let scale = quantization == nil && original.tags.allSatisfy({ $0 == 1 }) ? 16 : 1
+        let units = 64 * scale
+        let tileSize = scale == 1 ? 16_384 : 2_048 / scale
         for bottom in stride(from: 0, to: height, by: tileSize) {
             for left in stride(from: 0, to: width, by: tileSize) {
                 let w = min(tileSize, width - left), h = min(tileSize, height - bottom)
                 // Each coordinate and the total extent must fit the rasterizer's
                 // signed range, even for paths originating far from this tile.
-                let safeRadius: CGFloat = 0x1000000 / 128 - 1
+                let safeRadius = CGFloat(0x1000000 / (2 * units) - 1)
                 let direct = quantization == nil && original.points.count <= Int(Int16.max) && original.points.allSatisfy {
                     abs($0.x - CGFloat(left)) <= safeRadius && abs($0.y - CGFloat(bottom)) <= safeRadius
                 }
@@ -294,18 +276,19 @@ extension PathCore {
                     var tags = clipped.tags
                     var contours = clipped.contours.map { Int16($0) }
                     var vectors = points.map { point in
-                        FT_Vector(x: Int(((point.x - CGFloat(left)) * 64).rounded()),
-                                  y: Int(((point.y - CGFloat(bottom)) * 64).rounded()))
+                        FT_Vector(x: Int(((point.x - CGFloat(left)) * CGFloat(units)).rounded()),
+                                  y: Int(((point.y - CGFloat(bottom)) * CGFloat(units)).rounded()))
                     }
-                    tile = [UInt8](repeating: 0, count: w * h)
+                    let rasterWidth = w * scale, rasterHeight = h * scale
+                    var raster = [UInt8](repeating: 0, count: rasterWidth * rasterHeight)
                     let error = vectors.withUnsafeMutableBufferPointer { vertices in
                         tags.withUnsafeMutableBufferPointer { curveTags in
                             contours.withUnsafeMutableBufferPointer { ends in
-                                tile.withUnsafeMutableBufferPointer { bytes in
+                                raster.withUnsafeMutableBufferPointer { bytes in
                                     var outline = FT_Outline(n_contours: contourCount, n_points: count,
                                         points: vertices.baseAddress, tags: curveTags.baseAddress,
                                         contours: ends.baseAddress, flags: rule == .evenOdd ? 2 : 0)
-                                    var bitmap = FT_Bitmap(rows: UInt32(h), width: UInt32(w), pitch: Int32(w),
+                                    var bitmap = FT_Bitmap(rows: UInt32(rasterHeight), width: UInt32(rasterWidth), pitch: Int32(rasterWidth),
                                         buffer: bytes.baseAddress, num_grays: 256, pixel_mode: 2,
                                         palette_mode: 0, palette: nil)
                                     return FT_Outline_Get_Bitmap(library, &outline, &bitmap)
@@ -314,8 +297,30 @@ extension PathCore {
                         }
                     }
                     guard error == 0 else { nashiUnimplemented("CGContext path rasterization") }
+                    if scale == 1 {
+                        tile = raster
+                    } else {
+                        tile = [UInt8](repeating: 0, count: w * h)
+                        let sampleCount = scale * scale
+                        for row in 0..<h {
+                            var sums = [Int](repeating: 0, count: w)
+                            for subrow in 0..<scale {
+                                let offset = (row * scale + subrow) * rasterWidth
+                                for column in 0..<w {
+                                    let start = offset + column * scale
+                                    for index in start..<(start + scale) {
+                                        sums[column] += Int(raster[index])
+                                    }
+                                }
+                            }
+                            for column in 0..<w {
+                                tile[row * w + column] = UInt8((sums[column] + sampleCount / 2) / sampleCount)
+                            }
+                        }
+                    }
                 } else {
-                    tile = clippedPath.denseCoverage(left: left, bottom: bottom, width: w, height: h, rule: rule, quantization: quantization ?? .nearest)
+                    tile = clippedPath.denseCoverage(left: left, bottom: bottom, width: w, height: h, rule: rule,
+                                                     quantization: quantization ?? .nearest, units: units)
                 }
                 for row in 0..<h {
                     let offset = (height - bottom - h + row) * width + left

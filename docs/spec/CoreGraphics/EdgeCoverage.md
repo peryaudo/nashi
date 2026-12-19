@@ -59,9 +59,17 @@ multiplication. `make conform FILTER=CoreGraphics/EdgeCoverage` reported 36/56 P
 on the Nashi target. All controls, compile probes, axis-aligned and rotated rectangle probes
 pass. The remaining curved-edge differences are recorded in `docs/known-gaps/CoreGraphics/EdgeCoverage.md`.
 
-For convex quadrilaterals, the implementation integrates the area in each pixel and rounds to
-the nearest byte. The rotated rectangle probes differ by at most one byte from the oracle,
-consistent with U6. For curves, the FreeType rasterizer remains in use (ADR-0252). A regression run of
+The axis-aligned rectangle rule recognizes the four geometric corners, including when the
+outline is implicitly closed or includes redundant collinear vertices. The FreeType outline
+rasterizer selected in ADR-0253 handles other contours, including slanted edges and curves.
+On straight-edged outlines it renders at 16 times device resolution (1/1024 device pixel
+coordinate steps) and averages coverage back to device pixels, using raster tiles of at most
+2048 by 2048 samples. This gives substantially finer coordinates than the 1/255 byte coverage
+scale of U6, regardless of vertex count or contour closure. The existing dense-contour
+fallback, needed beyond FreeType's outline capacity, uses the same coordinate precision.
+All six rotated-rectangle probes differ by at most one byte from their goldens in the revised
+target run. Curved edges retain native FreeType coordinates.
+A regression run of
 `make conform FILTER=CoreGraphics/BitmapContext` reported 227/230 PASS (3 FAIL),
 with the same three nonfinite extent failures recorded in that area's known gaps.
 
@@ -395,7 +403,9 @@ inputs that would settle it, except where the cell says that another golden answ
   same shapes as explicit Bézier paths with candidate control points, compared with B7 and B9.
 - Whether a curve's approximation depends on the flatness [FL]: would need B9 at several values.
 - What decides the last unit on slanted and curved edges (U6): would need single triangles whose
-  area in a pixel is known and steps by less than 1/255.
+  area in a pixel is known and steps by less than 1/255. Equivalent rotated rectangles made
+  with explicit line segments, a subdivided edge, an implicit closing edge or separate disjoint
+  contours would also distinguish whether path construction changes the edge bytes.
 - `fill(_:)` with an edge exactly halfway between two multiples of 1/256, and `fillPath()` with
   edges on multiples of 1/256 (U4, U5): would need B1 as a path, and B1 moved by 1/512.
 - A fill alpha between 254.5/255 and 1 (U10): would need B1 at alpha 0.999.

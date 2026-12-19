@@ -305,8 +305,7 @@ public final class CGContext: Hashable {
                                                                           pathFill: pathFill, antialias: antialias) {
             return rectangle
         }
-        let mask = (quantization == nil ? shape.quadrilateralCoverage(width: width, height: height) : nil)
-            ?? shape.coverage(width: width, height: height, rule: rule, quantization: quantization)
+        let mask = shape.coverage(width: width, height: height, rule: rule, quantization: quantization)
         return antialias ? mask : mask.map { $0 == 0 ? 0 : 255 }
     }
     private static func interpolate(_ a: UInt8, _ b: UInt8, _ amount: UInt8) -> UInt8 {
