@@ -16,18 +16,19 @@ discovers the self-check through `check.py`.
 | Strings | `stringSet`, `stringAppend`, `stringFind`, `stringUnit`, `stringRange`, `stringReplace`, `stringCompare`, `stringCase`, `stringComponents`, `stringEnumerate` cover mutable and immutable strings, UTF-16 indexing, search, ranges, replacement, comparison options, case mapping, components and composed-character enumeration. |
 | Collections | The legacy mutable array and dictionary operations plus the array, dictionary, set, ordered set and index set experiments below exercise mixed graphs, range selection and mutation, enumeration, sorting where ordered output exists, copying, mutable copying, equality and equal-object hash consistency. |
 | Numbers | `numberConvert`, `numberCompare`, `decimalConvert`, `decimalCompare`, `decimalArithmetic` exercise NSNumber creation, conversion, comparison, and NSDecimalNumber creation from decimal strings, conversion, comparison and arithmetic using adding, subtracting, multiplying(by:) and dividing(by:). |
-| `NSCoding` and archivers | Archive round trips are outside the §7.7 collection, string, and KVC/KVO input scope and would need a separate archive and decoding operation sequence. |
+| `NSCoding` and archivers | `archiveRoundTrip` encodes and decodes nested mixed arrays and dictionaries, recording the graph before and after. |
 | KVC/KVO | `kvcSet`, `kvcGet`, `observe`, `unobserve` exercise string-valued properties and synchronous change delivery. `kvcPath`, `kvcOperators`, `kvcUndefined`, `kvcNilScalar`, `kvoPath`, `kvoDependent`, `kvoArrayProxy`, `kvoSetProxy` cover key paths, operators, hooks, mutable proxies and indexed/set notifications. |
-| Notifications | `NotificationCenter` registration and posting are outside the §7.7 Foundation input scope. Coverage would require notification-center state and posting operations. |
+| Notifications | `notificationPost` registers two observers, posts matching and nonmatching notifications synchronously, and records callback order and payload. |
 | RunLoop and timers | Omitted because real run-loop scheduling and timer firing depend on timing. No virtual-time operations yet. |
-| Errors | Error construction and propagation are outside the §7.7 Foundation input scope. The current operations produce collection and string results or KVO changes. |
-| `NSPredicate` and `NSSortDescriptor` | The current collection operations use direct lookup, mutation and comparator sorting. Predicate evaluation and descriptor-based sorting would require inputs for predicates, descriptors and their evaluation subjects. |
-| Bridging | The collection operations bridge Swift strings to `NSString`, and collection and KVC lookups bridge results back. Mixed collections also bridge numbers and recursively constructed Foundation arrays and dictionaries. Dedicated round-trip bridging operations are future coverage. |
+| Errors | `errorInfo` constructs an NSError with a generated domain, code and user info, and reads them back. |
+| `NSPredicate` and `NSSortDescriptor` | `predicateEvaluate` parses format strings with numeric substitution arguments and evaluates them on generated numbers. `descriptorSort` sorts numbers in either direction with an NSSortDescriptor. |
+| Bridging | `bridgeRoundTrip` casts Foundation arrays, dictionaries, sets and strings to their Swift counterparts and back, recording the resulting contents. |
+| Progress | `progressTree` attaches children with explicit pending units, advances them to half completion and finishes them in reverse order, recording the tree state at every step. |
 | Value-type Foundation (§6.1) | The existing M1 conformance probes cover types such as `Date`, `URL` and `Data`. Dedicated value-type testing is outside the ObjC-layer operation sequences specified by §7.7. |
 
 Threads and their scheduling, run loops and timer firing, the network, and the current time
 are excluded from generated cases because their real execution is not deterministic. The current
-fuzzer operates synchronously with fresh objects for each case. The table identifies deterministic scope areas that would require extending the current fuzzer inputs beyond the §7.7 minimum.
+fuzzer operates synchronously with fresh objects for each case. The table includes deterministic scope areas beyond the §7.7 minimum.
 
 ## Case operations
 
@@ -154,6 +155,47 @@ members, so both effective and no-op mutations occur. The array count can reach
 zero, at which point only insertion or append is generated. These constraints
 hold even when a minimizer removes entire experiments.
 
+The following standalone experiments extend the sequence after the key-value
+operations. They use new fixtures for each invocation.
+
+| Operation | Inputs besides `op` | Result |
+|---|---|---|
+| `predicateEvaluate` | numeric `items`, signed `number` within ±1,000,000, `option` (0 equal, 1 less than, 2 greater than or equal) | Boolean evaluation for each item, in input order |
+| `descriptorSort` | numeric `items`, `option` (0 ascending, 1 descending) | Sorted number tokens |
+| `archiveRoundTrip` | mixed `items` | Original and decoded graph tokens, or error domain token and code |
+| `notificationPost` | mixed `items` | Ordered before/post callback/after records, including observer ID, name and payload token for matching posts |
+| `errorInfo` | mixed `items`, `text`, signed `number` within ±1,000,000 | Domain (prefix `fuzz.`), code, localized description and user-info item tokens |
+| `bridgeRoundTrip` | mixed `items`, `text` | Round-trip tokens for array, position-keyed dictionary, string and set of the string items |
+| `progressTree` | 2–16 integer `items`, each 2, 4, 8 or 16 | Parent completed count, fraction and finished flag, and each child count, at attachment, every half-completion, and every reverse-order finish |
+
+Predicate formats are fixed valid comparisons of SELF with a substituted
+NSNumber. The numeric subject restriction avoids invoking unsupported
+comparison selectors on mixed collection values. Descriptor sorting uses a
+nil key (direct comparison) and only mutually comparable finite numbers.
+See [NSPredicate](../../docs/spec/Foundation/NSPredicate.md) S2–S4 and
+[NSSortDescriptor](../../docs/spec/Foundation/NSSortDescriptor.md) U3–U4 and
+the process-ending comparisons P2 and following. Archives use only the
+generated finite acyclic graphs of Foundation arrays, dictionaries, strings,
+numbers and NSNull, with nonsecure encoding and matching top-level decoding.
+No malformed archives, custom classes or missing allowed classes are
+generated (see [NSCoding](../../docs/spec/Foundation/NSCoding.md)).
+Notification callbacks use a fresh center, nil queue and nil sender filter,
+and are removed once, after all posts. Even item positions post the observed
+name; odd positions post the unobserved name. This records synchronous
+delivery and registration order as in
+[NotificationCenter](../../docs/spec/Foundation/NotificationCenter.md) A-O1.
+Error domains use a custom prefix, and the localized description is always
+a string, avoiding the invalid user-info value types in
+[NSError](../../docs/spec/Foundation/NSError.md). Bridging uses only
+string keys and a homogeneous string set, and returns canonical tokens for
+unordered values. Progress children are fresh, discrete, have positive
+bounded totals, and are attached once to a separate parent. The parent total
+is the number of children, each with pending count one. Generated trees have
+2, 4 or 8 children, with power-of-two totals so half and full progress
+avoid precision overflow. This excludes duplicate parentage and current
+progress stack misuse described in [Progress](../../docs/spec/Foundation/Progress.md)
+under "Ended the process".
+
 Mixed collection result values use type-tagged tokens with recursive arrays and
 sorted dictionary entries. Comparator sorting uses the UTF-8 bytes of these
 tokens, so different types have a total ordering without sending a numeric
@@ -243,3 +285,9 @@ check requires all four initial/prior option combinations for each observing
 experiment, all edit kinds, varied edit sequence shapes and array indexes,
 both present and absent set members for each kind of edit, scalar boundary
 and zero inputs, and bounded numeric operator inputs.
+
+The additional experiments have fixed expected values for every operation, both
+descriptor directions, all predicate comparisons, notification delivery order,
+and every progress transition in a two-child tree. Generation checks require
+mixed graphs, all comparison options, varied positive child totals and tree
+sizes, and error-code boundaries. The oracle trial checks these domains.

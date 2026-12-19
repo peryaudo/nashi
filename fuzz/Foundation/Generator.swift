@@ -139,6 +139,14 @@ private func foundationFuzzCase(_ seed: Int) -> [[String: Any]] {
         ops.append(["op": name, "edits": edits,
                     "initial": random.pick([true, false]), "prior": random.pick([true, false])])
     }
+    ops.append(["op": "predicateEvaluate", "items": numbers, "number": random.pick([-7, 0, 15]),
+                "option": random.pick([0, 1, 2])])
+    ops.append(["op": "descriptorSort", "items": numbers, "option": random.pick([0, 1])])
+    for name in ["archiveRoundTrip", "notificationPost", "bridgeRoundTrip", "errorInfo"] {
+        ops.append(["op": name, "items": items, "text": random.pick(words),
+                    "number": random.pick([-1_000_000, 0, 1_000_000, 42])])
+    }
+    ops.append(["op": "progressTree", "items": (0..<random.pick([2, 4, 8])).map { _ in random.pick([2, 4, 8, 16]) }])
     return ops
 }
 

@@ -65,6 +65,7 @@ private struct FoundationFuzzOperation: Decodable {
         case indexRange, indexReplace, indexEnumerate, indexCopy
         case stringRange, stringReplace, stringCompare, stringCase, stringComponents, stringEnumerate
         case numberConvert, numberCompare, decimalConvert, decimalCompare, decimalArithmetic
+        case predicateEvaluate, descriptorSort, archiveRoundTrip, notificationPost, errorInfo, bridgeRoundTrip, progressTree
     }
 
     let op: Name
@@ -94,7 +95,7 @@ private struct FoundationFuzzOperation: Decodable {
             text = try fields.decode(String.self, forKey: .text)
         case .stringRange, .stringReplace, .stringCompare, .stringCase, .stringComponents, .stringEnumerate, .decimalConvert, .decimalCompare, .decimalArithmetic:
             text = try fields.decode(String.self, forKey: .text)
-        case .kvcPath, .kvcOperators, .kvcUndefined:
+        case .kvcPath, .kvcOperators, .kvcUndefined, .errorInfo, .bridgeRoundTrip:
             text = try fields.decode(String.self, forKey: .text)
         case .kvcSet:
             text = try fields.decode(String?.self, forKey: .text)
@@ -172,10 +173,10 @@ private struct FoundationFuzzOperation: Decodable {
         } else {
             edits = nil
         }
-        if op == .kvcNilScalar {
+        if op == .kvcNilScalar || op == .errorInfo || op == .predicateEvaluate {
             let initialNumber = try fields.decode(Int.self, forKey: .number)
             guard (-1_000_000...1_000_000).contains(initialNumber) else {
-                FoundationFuzzInput.refuse("initial scalar is outside the bounded domain")
+                FoundationFuzzInput.refuse("number is outside the bounded domain")
             }
             number = initialNumber
         } else {
@@ -186,15 +187,22 @@ private struct FoundationFuzzOperation: Decodable {
              .dictionaryReplace, .dictionaryEnumerate, .dictionarySort, .dictionaryCopy,
              .setReplace, .setEnumerate, .setCopy,
              .orderedRange, .orderedReplace, .orderedEnumerate, .orderedSort, .orderedCopy,
-             .numberConvert, .numberCompare, .kvcOperators:
+             .numberConvert, .numberCompare, .kvcOperators, .predicateEvaluate, .descriptorSort,
+             .archiveRoundTrip, .notificationPost, .errorInfo, .bridgeRoundTrip, .progressTree:
             let decoded = try fields.decode([FuzzValue].self, forKey: .items)
             guard (2...16).contains(decoded.count) else {
                 FoundationFuzzInput.refuse("items must contain 2 through 16 values")
             }
-            if op == .numberConvert || op == .numberCompare || op == .kvcOperators {
+            if [.numberConvert, .numberCompare, .kvcOperators, .predicateEvaluate, .descriptorSort].contains(op) {
                 guard decoded.allSatisfy({ $0.object is NSNumber }) else {
                     FoundationFuzzInput.refuse("number operations require numbers")
                 }
+            }
+            if op == .progressTree {
+                guard decoded.allSatisfy({ value in
+                    if case .integer(let count) = value { return [2, 4, 8, 16].contains(count) }
+                    return false
+                }) else { FoundationFuzzInput.refuse("progress child totals must be 2, 4, 8 or 16") }
             }
             items = decoded
         default:
@@ -220,9 +228,9 @@ private struct FoundationFuzzOperation: Decodable {
         default:
             operand = nil
         }
-        if op == .stringCompare {
+        if [.stringCompare, .predicateEvaluate, .descriptorSort].contains(op) {
             let selected = try fields.decode(Int.self, forKey: .option)
-            guard (0...2).contains(selected) else { FoundationFuzzInput.refuse("invalid compare option") }
+            guard (0...(op == .descriptorSort ? 1 : 2)).contains(selected) else { FoundationFuzzInput.refuse("invalid operation option") }
             option = selected
         } else {
             option = nil
@@ -309,6 +317,97 @@ private func copyRecord(_ object: NSObject, _ copy: NSObject, _ mutable: NSObjec
 private func boundedRange(_ step: FoundationFuzzOperation, _ count: Int) -> NSRange {
     let start = min(step.offset!, count)
     return NSRange(location: start, length: min(step.length!, count - start))
+}
+
+// Direct notification callbacks run on the posting thread (nil queue).
+private final class NotificationTrace: @unchecked Sendable {
+    var entries: [[String: Any]] = []
+}
+
+private func interpretAdditional(_ step: FoundationFuzzOperation) -> Any {
+    let items = step.items!.map(\.object)
+    let array = NSArray(array: items)
+    let entries = Dictionary(uniqueKeysWithValues: items.enumerated().map { ("k\($0.offset)", $0.element) })
+    switch step.op {
+    case .predicateEvaluate:
+        let formats = ["SELF == %@", "SELF < %@", "SELF >= %@"]
+        let predicate = NSPredicate(format: formats[step.option!], argumentArray: [NSNumber(value: step.number!)])
+        return items.map { predicate.evaluate(with: $0) }
+    case .descriptorSort:
+        let descriptor = NSSortDescriptor(key: nil, ascending: step.option! == 0)
+        return array.sortedArray(using: [descriptor]).map(token)
+    case .archiveRoundTrip:
+        let graph = NSDictionary(dictionary: ["items": array, "entries": NSDictionary(dictionary: entries)])
+        do {
+            let data = try NSKeyedArchiver.archivedData(withRootObject: graph, requiringSecureCoding: false)
+            let decoded = try NSKeyedUnarchiver.unarchiveTopLevelObjectWithData(data)
+            guard let decoded else { FoundationFuzzInput.refuse("archive decoded nil") }
+            return ["original": token(graph), "decoded": token(decoded)]
+        } catch {
+            return ["error": token((error as NSError).domain), "code": (error as NSError).code]
+        }
+    case .notificationPost:
+        let center = NotificationCenter()
+        let name = Notification.Name("FuzzPost")
+        let other = Notification.Name("FuzzOther")
+        let trace = NotificationTrace()
+        let observers = (0..<2).map { id in
+            center.addObserver(forName: name, object: nil, queue: nil) { notification in
+                trace.entries.append(["observer": id, "name": notification.name.rawValue,
+                                      "payload": token(notification.userInfo!["payload"]!)])
+            }
+        }
+        defer { observers.forEach { center.removeObserver($0) } }
+        for (index, item) in items.enumerated() {
+            let postedName = index % 2 == 0 ? name : other
+            trace.entries.append(["before": index])
+            center.post(name: postedName, object: nil, userInfo: ["payload": item])
+            trace.entries.append(["after": index])
+        }
+        return trace.entries
+    case .errorInfo:
+        let error = NSError(domain: "fuzz." + step.text!, code: step.number!,
+                            userInfo: [NSLocalizedDescriptionKey: step.text!, "items": array])
+        return ["domain": error.domain, "code": error.code, "description": error.localizedDescription,
+                "items": token(error.userInfo["items"]!)]
+    case .bridgeRoundTrip:
+        let dictionary = NSDictionary(dictionary: entries)
+        let swiftArray = array as! [Any]
+        let swiftDictionary = dictionary as! [String: Any]
+        let string = NSString(string: step.text!)
+        let swiftString = string as String
+        let strings = Set(items.compactMap { $0 as? String })
+        let set = strings as NSSet
+        let swiftSet = set as! Set<String>
+        return ["array": token(swiftArray as NSArray),
+                "dictionary": token(swiftDictionary as NSDictionary),
+                "string": token(swiftString as NSString),
+                "set": (swiftSet as NSSet).allObjects.map(token).sorted()]
+    case .progressTree:
+        let totals = items.map { ($0 as! NSNumber).int64Value }
+        let parent = Progress.discreteProgress(totalUnitCount: Int64(totals.count))
+        let children = totals.map { total -> Progress in
+            let child = Progress.discreteProgress(totalUnitCount: total)
+            parent.addChild(child, withPendingUnitCount: 1)
+            return child
+        }
+        func snapshot() -> [String: Any] {
+            ["completed": parent.completedUnitCount, "fraction": parent.fractionCompleted,
+             "finished": parent.isFinished, "children": children.map(\.completedUnitCount)]
+        }
+        var records = [snapshot()]
+        for child in children {
+            child.completedUnitCount = child.totalUnitCount / 2
+            records.append(snapshot())
+        }
+        for child in children.reversed() {
+            child.completedUnitCount = child.totalUnitCount
+            records.append(snapshot())
+        }
+        return records
+    default:
+        FoundationFuzzInput.refuse("unhandled additional operation")
+    }
 }
 
 private func interpretExtended(_ step: FoundationFuzzOperation) -> Any {
@@ -785,6 +884,8 @@ private func interpretFoundationFuzzCase(_ ops: [FoundationFuzzOperation]) -> [[
             }
         case .kvcPath, .kvcOperators, .kvcUndefined, .kvcNilScalar, .kvoPath, .kvoDependent, .kvoArrayProxy, .kvoSetProxy:
             value = interpretKeyValue(step, log)
+        case .predicateEvaluate, .descriptorSort, .archiveRoundTrip, .notificationPost, .errorInfo, .bridgeRoundTrip, .progressTree:
+            value = interpretAdditional(step)
         default:
             value = interpretExtended(step)
         }

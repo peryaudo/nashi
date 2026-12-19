@@ -195,7 +195,59 @@ KEY_VALUE = [
 FIXED["cases"].append(check_case("keyValue", *(step for step, _ in KEY_VALUE)))
 AFTER_OPS["keyValue"] = [expected for _, expected in KEY_VALUE]
 
+# NSPredicate, NSSortDescriptor, NSCoding, NotificationCenter (A-O1),
+# NSError, NSArray/NSDictionary/NSSet/NSString bridging, and Progress memos.
+ARRAY_TOKEN = "array:[" + ",".join(TOKENS) + "]"
+DICT_TOKEN = "dictionary:{" + ",".join(f"string:2:k{i}={item}" for i, item in enumerate(TOKENS)) + "}"
+GRAPH_TOKEN = "dictionary:{string:5:items=" + ARRAY_TOKEN + ",string:7:entries=" + DICT_TOKEN + "}"
+NOTIFICATION_TRACE = []
+for index, payload in enumerate(TOKENS):
+    NOTIFICATION_TRACE.append({"before": index})
+    if index % 2 == 0:
+        NOTIFICATION_TRACE.extend({"observer": observer, "name": "FuzzPost", "payload": payload}
+                                  for observer in range(2))
+    NOTIFICATION_TRACE.append({"after": index})
+
+
+def progress_record(completed, fraction, children):
+    return {"completed": completed, "fraction": fraction, "finished": completed == 2, "children": children}
+
+
+ADDITIONAL = [
+    (op("predicateEvaluate", items=[-1, 0, 2.5], number=0, option=0), [False, True, False]),
+    (op("predicateEvaluate", items=[-1, 0, 2.5], number=0, option=1), [True, False, False]),
+    (op("predicateEvaluate", items=[-1, 0, 2.5], number=0, option=2), [False, True, True]),
+    (op("descriptorSort", items=[2, -1, 0.5, 2], option=0), ["number:-1", "number:0.5", "number:2", "number:2"]),
+    (op("descriptorSort", items=[2, -1, 0.5, 2], option=1), ["number:2", "number:2", "number:0.5", "number:-1"]),
+    (op("archiveRoundTrip", items=MIXED), {"original": GRAPH_TOKEN, "decoded": GRAPH_TOKEN}),
+    (op("notificationPost", items=MIXED), NOTIFICATION_TRACE),
+    (op("errorInfo", items=MIXED, text="é", number=-42),
+     {"domain": "fuzz.é", "code": -42, "description": "é", "items": ARRAY_TOKEN}),
+    (op("bridgeRoundTrip", items=MIXED, text="a😀"),
+     {"array": ARRAY_TOKEN, "dictionary": DICT_TOKEN, "string": "string:3:a😀",
+      "set": ["string:1:a", "string:1:b"]}),
+    (op("progressTree", items=[2, 4]), [
+        progress_record(0, 0.0, [0, 0]), progress_record(0, 0.25, [1, 0]),
+        progress_record(0, 0.5, [1, 2]), progress_record(1, 0.75, [1, 4]),
+        progress_record(2, 1.0, [2, 4]),
+    ]),
+]
+FIXED["cases"].append(check_case("additional", *(step for step, _ in ADDITIONAL)))
+AFTER_OPS["additional"] = [[value(expected)] for _, expected in ADDITIONAL]
+
+
 REFUSED = [
+    op("predicateEvaluate", items=[1, "x"], number=0, option=0),
+    op("predicateEvaluate", items=[1, 2], number=0, option=3),
+    op("predicateEvaluate", items=[1, 2], number=True, option=0),
+    op("descriptorSort", items=[1, 2], option=2),
+    op("archiveRoundTrip", items=[1]),
+    op("notificationPost", items=[True, 2]),
+    op("errorInfo", items=MIXED, text="x", number=1_000_001),
+    op("bridgeRoundTrip", items=MIXED),
+    op("progressTree", items=[0, 2]),
+    op("progressTree", items=[2, 3.5]),
+
     op("unknown"),
     op("kvcOperators", text="x", items=["bad", 2]),
     op("kvoPath", initial=True, edits=[edit("setPath", text="x")]),
@@ -287,6 +339,10 @@ def verify(answers):
     seen_names = set()
     mixed_names = set()
     compare_options = set()
+    additional_options = {"predicateEvaluate": set(), "descriptorSort": set()}
+    progress_totals = set()
+    progress_sizes = set()
+    error_codes = set()
     seen_boundaries = set()
     observation_options = {name: set() for name in ("kvoPath", "kvoDependent", "kvoArrayProxy", "kvoSetProxy")}
     edit_kinds = {name: set() for name in observation_options}
@@ -333,6 +389,15 @@ def verify(answers):
             if step["op"] == "kvcOperators":
                 if len(items) != 2 or any(type(item) is not int or item % 2 or abs(item) > 8 for item in items):
                     yield f"{identifier} generated numbers outside the key-value operator domain"
+            if step["op"] in additional_options:
+                additional_options[step["op"]].add(step["option"])
+            if step["op"] == "progressTree":
+                progress_totals.update(items)
+                progress_sizes.add(len(items))
+                if not 2 <= len(items) <= 16 or any(type(item) is not int or item not in (2, 4, 8, 16) for item in items):
+                    yield f"{identifier} has unsafe progress child totals"
+            if step["op"] == "errorInfo":
+                error_codes.add(step["number"])
             if step["op"] == "stringCompare":
                 compare_options.add(step["option"])
         if not {"observe", "kvcSet", "kvcGet", "arrayAdd", "arrayGet", "stringUnit", "stringSet"} <= names:
@@ -345,6 +410,13 @@ def verify(answers):
 
     expected_mixed = {step["op"] for step, _ in EXTENDED
                       if "items" in step and not step["op"].startswith("number")}
+    expected_mixed.update({"archiveRoundTrip", "notificationPost", "bridgeRoundTrip", "errorInfo"})
+    if additional_options != {"predicateEvaluate": {0, 1, 2}, "descriptorSort": {0, 1}}:
+        yield f"missing predicate or descriptor options: {additional_options}"
+    if progress_totals != {2, 4, 8, 16} or progress_sizes != {2, 4, 8}:
+        yield f"insufficient progress tree variation: {progress_totals}, {progress_sizes}"
+    if not {-1_000_000, 0, 1_000_000} <= error_codes:
+        yield f"missing error code boundaries: {error_codes}"
     if expected_mixed - mixed_names:
         yield f"operations without generated mixed graphs: {sorted(expected_mixed - mixed_names)}"
     for name, options in observation_options.items():
