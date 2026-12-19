@@ -37,7 +37,8 @@ simulator does.
 ## Scope
 
 In this area: the 128 `api-docs/CoreGraphics.json` entries of `CoreGraphics/Geometry`. All but the
-three `formattedDescription` entries (U23) are declared in `Sources/CoreGraphics/Geometry.swift`.
+three `formattedDescription` entries (U23) are declared in the CoreGraphics C header
+and its Swift extensions in `Sources/CoreGraphics/Geometry.swift`.
 
 How the entries were transcribed:
 
@@ -205,22 +206,15 @@ Equality, hashing, text and coding
 
 ## For the implementer
 
-- The four structures and `CGRectEdge` are Swift declarations of the module `CoreGraphics` in this
-  area, so their qualified names begin with that module and not with `__C` (U3, U24). The public
-  probes that record those names stay unchanged and failing: 19 on the structures' and the edge's
-  layout and mirrors, and the edge text probes listed below. `docs/known-gaps.md` names each with
-  both names. Do not rename or wrap a type to print `__C`.
-  Separate `*_memory_layout` and `*_mirror_structure_*` probes record their other observations:
-  size, stride, alignment, mirror child labels, display style, and subject and child type identity
-  by metatype equality. This keeps those observations independently checkable while the qualified
-  names await the representation change.
-- `CoreGraphics/GeometryCTypes` later declares the types in a C header of the module, which also lets
-  them pass by value through Objective-C methods. `Foundation/KVCGeometryValues` waits for that item
-  (ADR-0248).
-  Its verification includes `compile_CGRectEdge_exhaustive_switch`, `rect_edge_mirror_0`
-  through `_5` and `rect_edge_text_0` through `_5`. The oracle observations below and the
-  corresponding known-gap entries establish the C enum import behavior, including formatting
-  UInt32.max as -1. These probes stay unchanged for the representation change to satisfy.
+- The four structures and `CGRectEdge` are declared in the CoreGraphics C header and imported
+  into the Swift overlay. The target imports the C `CGFloat` typedef as the Swift
+  `CoreGraphics.CGFloat` in writable key paths and in Objective-C method arguments and results.
+  The standalone Objective-C round-trip test records five successful checks.
+  `make conform FILTER=CoreGraphics/Geometry` records 547/547 public probes passing.
+- The C enum uses open C values and a frozen Swift declaration to support exhaustive switches.
+  Its Swift initializer preserves the entire UInt32 representation, including unnamed values.
+  The target's synthesized frozen-enum `RawRepresentable` witness, however, returns nil for an
+  unnamed value when invoked through a generic constraint.
 
 - Non-finite operands (an infinity or NaN in a coordinate, size or distance, and operations beyond
   the numerical bounds of `infinite`) are bounded by ADR-0248 as amended. A probe of them that does
@@ -362,9 +356,7 @@ bit-encoding probe sources.
   `rect_edge_text_*` probes record `CGRectEdge(rawValue: n)` for description and
   interpolation, `__C.CGRectEdge(rawValue: n)` for reflection, and a single
   `- __C.CGRectEdge` dump line. The displayed number for UInt32.max is -1.
-  These are observations of the C enum import, which is scheduled for
-  `CoreGraphics/GeometryCTypes` (ADR-0248). The temporary Swift struct retains
-  the raw values but cannot supply enum exhaustiveness or default enum reflection.
+  These are observations of the C enum import (ADR-0248).
 
 ### Intersection beyond the infinite rectangle's numerical bounds
 
@@ -474,6 +466,10 @@ bit-encoding probe sources.
   standardized extent.
 
 ## Not probed
+
+- `CGRectEdge.init(rawValue:)` through a generic `T: RawRepresentable` function, with
+  T equal to CGRectEdge and raw values 0, 4 and UInt32.max. Record whether each returns
+  nil and the resulting raw value when it succeeds.
 
 No golden records the following, and this memo states no answer for them. All are non-finite
 operands, for which this area adds no probe (ADR-0248 as amended). The inputs named here would settle

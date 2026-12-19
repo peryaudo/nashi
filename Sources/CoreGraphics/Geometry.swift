@@ -2,18 +2,14 @@
 
 // The geometry types of Core Graphics (docs/spec/CoreGraphics/Geometry.md).
 
-@frozen
-public struct CGPoint: Hashable, Sendable, BitwiseCopyable {
-    public var x: CGFloat
-    public var y: CGFloat
-
-    public init() {
-        self.init(x: CGFloat.zero, y: CGFloat.zero)
+extension CGPoint: Hashable {
+    public static func == (lhs: CGPoint, rhs: CGPoint) -> Bool {
+        lhs.x == rhs.x && lhs.y == rhs.y
     }
 
-    public init(x: CGFloat, y: CGFloat) {
-        self.x = x
-        self.y = y
+    public func hash(into hasher: inout Hasher) {
+        hasher.combine(x)
+        hasher.combine(y)
     }
 
     public init(x: Double, y: Double) {
@@ -48,8 +44,7 @@ extension CGPoint: CustomReflectable {
 extension CGPoint: Codable {
     public init(from decoder: any Decoder) throws {
         var container = try decoder.unkeyedContainer()
-        x = try container.decode(CGFloat.self)
-        y = try container.decode(CGFloat.self)
+        self.init(x: try container.decode(CGFloat.self), y: try container.decode(CGFloat.self))
     }
 
     public func encode(to encoder: any Encoder) throws {
@@ -59,18 +54,14 @@ extension CGPoint: Codable {
     }
 }
 
-@frozen
-public struct CGSize: Hashable, Sendable, BitwiseCopyable {
-    public var width: CGFloat
-    public var height: CGFloat
-
-    public init() {
-        self.init(width: CGFloat.zero, height: CGFloat.zero)
+extension CGSize: Hashable {
+    public static func == (lhs: CGSize, rhs: CGSize) -> Bool {
+        lhs.width == rhs.width && lhs.height == rhs.height
     }
 
-    public init(width: CGFloat, height: CGFloat) {
-        self.width = width
-        self.height = height
+    public func hash(into hasher: inout Hasher) {
+        hasher.combine(width)
+        hasher.combine(height)
     }
 
     public init(width: Double, height: Double) {
@@ -105,8 +96,7 @@ extension CGSize: CustomReflectable {
 extension CGSize: Codable {
     public init(from decoder: any Decoder) throws {
         var container = try decoder.unkeyedContainer()
-        width = try container.decode(CGFloat.self)
-        height = try container.decode(CGFloat.self)
+        self.init(width: try container.decode(CGFloat.self), height: try container.decode(CGFloat.self))
     }
 
     public func encode(to encoder: any Encoder) throws {
@@ -116,18 +106,14 @@ extension CGSize: Codable {
     }
 }
 
-@frozen
-public struct CGVector: Hashable, Sendable, BitwiseCopyable {
-    public var dx: CGFloat
-    public var dy: CGFloat
-
-    public init() {
-        self.init(dx: CGFloat.zero, dy: CGFloat.zero)
+extension CGVector: Hashable {
+    public static func == (lhs: CGVector, rhs: CGVector) -> Bool {
+        lhs.dx == rhs.dx && lhs.dy == rhs.dy
     }
 
-    public init(dx: CGFloat, dy: CGFloat) {
-        self.dx = dx
-        self.dy = dy
+    public func hash(into hasher: inout Hasher) {
+        hasher.combine(dx)
+        hasher.combine(dy)
     }
 
     public init(dx: Double, dy: Double) {
@@ -152,8 +138,7 @@ extension CGVector: CustomDebugStringConvertible {
 extension CGVector: Codable {
     public init(from decoder: any Decoder) throws {
         var container = try decoder.unkeyedContainer()
-        dx = try container.decode(CGFloat.self)
-        dy = try container.decode(CGFloat.self)
+        self.init(dx: try container.decode(CGFloat.self), dy: try container.decode(CGFloat.self))
     }
 
     public func encode(to encoder: any Encoder) throws {
@@ -163,20 +148,7 @@ extension CGVector: Codable {
     }
 }
 
-@frozen
-public struct CGRect: Sendable, BitwiseCopyable {
-    public var origin: CGPoint
-    public var size: CGSize
-
-    public init() {
-        self.init(origin: .zero, size: .zero)
-    }
-
-    public init(origin: CGPoint, size: CGSize) {
-        self.origin = origin
-        self.size = size
-    }
-
+extension CGRect {
     public init(x: CGFloat, y: CGFloat, width: CGFloat, height: CGFloat) {
         self.init(origin: CGPoint(x: x, y: y), size: CGSize(width: width, height: height))
     }
@@ -368,8 +340,7 @@ extension CGRect: CustomReflectable {
 extension CGRect: Codable {
     public init(from decoder: any Decoder) throws {
         var container = try decoder.unkeyedContainer()
-        origin = try container.decode(CGPoint.self)
-        size = try container.decode(CGSize.self)
+        self.init(origin: try container.decode(CGPoint.self), size: try container.decode(CGSize.self))
     }
 
     public func encode(to encoder: any Encoder) throws {
@@ -379,16 +350,9 @@ extension CGRect: Codable {
     }
 }
 
-@frozen
-public struct CGRectEdge: RawRepresentable, Hashable, Sendable, BitwiseCopyable {
-    public let rawValue: UInt32
-
+extension CGRectEdge {
+    // Preserve unnamed C values even though Swift can exhaustively switch on the enum.
     public init?(rawValue: UInt32) {
-        self.rawValue = rawValue
+        self = unsafeBitCast(rawValue, to: CGRectEdge.self)
     }
-
-    public static let minXEdge = CGRectEdge(rawValue: 0)!
-    public static let minYEdge = CGRectEdge(rawValue: 1)!
-    public static let maxXEdge = CGRectEdge(rawValue: 2)!
-    public static let maxYEdge = CGRectEdge(rawValue: 3)!
 }

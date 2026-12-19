@@ -18,7 +18,8 @@ is. <swiftc> is the swiftc of Nashi's toolchain, with the clang of the target be
     include/objc/            the headers of Sources/ObjCRuntime/include/objc
     include/Foundation/      the headers of every <foundation>/<part>/include/Foundation, and
                              Foundation.h, written here: it includes each of them
-    include/module.modulemap the module maps of the two (the *.modulemap files beside the headers)
+    include/CoreGraphics/    the headers of Sources/CoreGraphics/include/CoreGraphics
+    include/module.modulemap the module maps beside the staged headers
     include/<Module>.swiftmodule   NashiRuntime, ObjectiveC, Combine, CoreGraphics, Foundation,
                              and the modules of the value types: _FoundationCollections, FoundationEssentials,
                              FoundationInternationalization
@@ -405,7 +406,7 @@ def empty(out):
 
 
 def stage_headers(include, foundation_sources):
-    """Put the headers and module maps together; the Objective-C sources of Foundation by part."""
+    """Put the headers and module maps of the three frameworks together."""
     maps = []
     objc = os.path.join(include, "objc")
     os.makedirs(objc)
@@ -413,6 +414,12 @@ def stage_headers(include, foundation_sources):
     for header in regular_files(os.path.join(runtime_include, "objc"), ".h"):
         shutil.copyfile(header, os.path.join(objc, os.path.basename(header)))
     maps += regular_files(runtime_include, ".modulemap")
+    graphics_include = os.path.join(SOURCES, "CoreGraphics", "include")
+    graphics = os.path.join(include, "CoreGraphics")
+    os.makedirs(graphics)
+    for header in regular_files(os.path.join(graphics_include, "CoreGraphics"), ".h"):
+        shutil.copyfile(header, os.path.join(graphics, os.path.basename(header)))
+    maps += regular_files(graphics_include, ".modulemap")
     foundation = os.path.join(include, "Foundation")
     os.makedirs(foundation)
     names = {}
@@ -900,7 +907,7 @@ def build(out, swiftc, timeout, third_party, official, foundation_sources, earli
                           threads, runtime[:1])
     graphics_directory = os.path.join(SOURCES, "CoreGraphics")
     graphics_sources = [os.path.join(graphics_directory, name) for name in tree_files(graphics_directory, ".swift")]
-    graphics_flags = ["-lm", "-I", os.path.join(graphics_directory, "FreeType"),
+    graphics_flags = ["-import-underlying-module", "-lm", "-I", os.path.join(graphics_directory, "FreeType"),
                       "-I", os.path.join(graphics_directory, "Pixman")]
     graphics_flags += [argument for flag in raster_cflags for argument in ("-Xcc", flag)]
     graphics_flags += raster_libraries

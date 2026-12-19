@@ -62,6 +62,10 @@ final class ValueTypesTests: XCTestCase {
         XCTAssertTrue(exported.silentSuccess, exported.everything)
     }
 
+    func testGeometryValuesPassThroughObjectiveC() throws {
+        try expectChecks(5, of: try FrameworkBuild.made().program("GeometryValues", in: valueTypePrograms))
+    }
+
     /// The modules are built with library evolution, so a client that deploys to an earlier iOS
     /// version than the one they were built for compiles against them, and the availability of
     /// a declaration that states its iOS version itself is checked as on iOS.

@@ -921,29 +921,11 @@ failures above and the 90 probes named below, which are of these kinds:
 - 2026-12-18 `applying(_:)` of `CGPoint`, `CGSize` and `CGRect` is not declared and has no `api-docs` entry: it takes a `CGAffineTransform`, which belongs to the area of the transforms.
 - 2026-12-18 The C-style geometry functions and constants (`CGRectMake`, `CGRectUnion`, `CGRectZero` and the like) are not declared, though they have documentation pages; the structures' members cover what they do.
 - 2026-12-18 The three documented `formattedDescription` properties are absent in the oracle SDK, including when CoreFoundation is imported. They await an SDK with these declarations.
-- 2026-12-18 `CGRectEdge` preserves unknown UInt32 raw values as a frozen Swift struct. Switches over the edge constants require a default branch.
-- 2026-12-18 The target judge recorded 429 passing and 19 failing public geometry probes after the oracle run of the independent memory layout and mirror structure probes. All 19 remaining failures are reflected type names: the simulator reports the importer module `__C`, while the fixed-layout Swift structs in CoreGraphics reflect their defining module. Layout sizes, strides, alignments, mirror child labels, display styles and metatype equality checks agree. Matching the imported type identity requires a representation change that also preserves the existing Swift CGFloat API. `fix CoreGraphics/GeometryCTypes` makes that change (ADR-0248); until then the probes stay unchanged and failing. The oracle and target names below are confirmed by the target judge's mismatch diagnostics. The affected probes are:
-
-  | Probes | Record | Oracle | Target |
-  |---|---|---|---|
-  | `cgpoint_layout` | `names` | `__C.CGPoint`, `Swift.Array<__C.CGPoint>` | `CoreGraphics.CGPoint`, `Swift.Array<CoreGraphics.CGPoint>` |
-  | `cgsize_layout` | `names` | `__C.CGSize`, `Swift.Array<__C.CGSize>` | `CoreGraphics.CGSize`, `Swift.Array<CoreGraphics.CGSize>` |
-  | `cgvector_layout` | `names` | `__C.CGVector`, `Swift.Array<__C.CGVector>` | `CoreGraphics.CGVector`, `Swift.Array<CoreGraphics.CGVector>` |
-  | `cgrect_layout` | `names` | `__C.CGRect`, `Swift.Array<__C.CGRect>` | `CoreGraphics.CGRect`, `Swift.Array<CoreGraphics.CGRect>` |
-  | `cgrectedge_layout` | `names` | `__C.CGRectEdge`, `Swift.Array<__C.CGRectEdge>` | `CoreGraphics.CGRectEdge`, `Swift.Array<CoreGraphics.CGRectEdge>` |
-  | `cgpoint_mirror_0`, `cgpoint_mirror_1`, `cgpoint_mirror_2` | `subject` | `__C.CGPoint` | `CoreGraphics.CGPoint` |
-  | `cgsize_mirror_0`, `cgsize_mirror_1`, `cgsize_mirror_2` | `subject` | `__C.CGSize` | `CoreGraphics.CGSize` |
-  | `cgvector_mirror_0`, `cgvector_mirror_1`, `cgvector_mirror_2` | `subject` | `__C.CGVector` | `CoreGraphics.CGVector` |
-  | `rect_mirror_0`, `rect_mirror_1`, `rect_mirror_2`, `rect_mirror_3`, `rect_mirror_4` | `subject` | `__C.CGRect` | `CoreGraphics.CGRect` |
-  | the same five | `types` (the children `origin` and `size`) | `__C.CGPoint`, `__C.CGSize` | `CoreGraphics.CGPoint`, `CoreGraphics.CGSize` |
-
-- 2026-12-18 The subsequent public edge probes expose additional consequences of the planned C enum representation (ADR-0248). The target judge records 477 passing and 32 failing probes after the special rectangle operand fixes and the two additional intersection probes beyond the infinite sentinel's bounds. In addition to the 19 above, `rect_edge_text_0` through `rect_edge_text_5` record `__C.CGRectEdge(rawValue: n)` and a dump of `- __C.CGRectEdge` on the oracle. The target records `CoreGraphics.CGRectEdge(rawValue: n)` and a struct dump headed `CoreGraphics.CGRectEdge` with a `rawValue` child. For raw value UInt32.max the oracle prints -1 and the target prints 4294967295. `rect_edge_mirror_0` through `rect_edge_mirror_5` record enum style and no children on the oracle; the target has struct style and a `rawValue` child. `compile_CGRectEdge_exhaustive_switch` compiles a switch covering the four named cases on the oracle; the Swift struct requires a default branch. These probes await the imported C enum in `CoreGraphics/GeometryCTypes`.
-- 2026-12-18 After the four predicate probes beyond the infinite sentinel's bounds and the six NaN-width receiver probes, the target judge records 487 passing and the same 32 representation failures.
-- 2026-12-18 After the final 13 infinite-receiver arithmetic goldens and the removal of the infinite shortcuts from union, inset and offset, the public target judge records 500/532 PASS (32 FAIL). All 13 additional probes pass. The remaining failures are the same 32 representation probes named above, with no outstanding public non-finite operand mismatch.
-- 2026-12-18 Following the equality and hashing changes and the two finite rounding goldens, the public target judge records 502/534 PASS (32 FAIL). Both rounding probes pass. The same 32 representation probes remain failing.
-- 2026-12-18 After correcting standardized far-edge arithmetic and maximum-edge division, the public target judge records 508/540 PASS (32 FAIL). All six additional finite rounding probes pass. The same 32 representation probes remain failing.
-- 2026-12-18 Following the final four finite operand goldens, the public target judge records 512/544 PASS (32 FAIL). Fractional empty integral rounding, reversed offset rounding, and both reversed containment probes pass. The same 32 representation probes remain failing, with no public non-finite operand mismatch.
-- 2026-12-18 After correcting the intersection predicate for coincident minimum edges, the public target judge records 515/547 PASS (32 FAIL). All three degenerate-edge probes pass. The same 32 representation probes remain failing, with no public non-finite operand mismatch.
+- Settled 2026-12-18: the 32 representation failures recorded before
+  `CoreGraphics/GeometryCTypes` are resolved by importing the four structures and
+  `CGRectEdge` from the C header. The public target judge reports 547/547 PASS,
+  including the layout and mirror type names, the enum text and mirrors, unknown raw
+  values, and the exhaustive switch. No public geometry probe remains failing.
 
 ## QuartzCore/CALayer
 
