@@ -968,11 +968,7 @@ The members whose behavior the memo does not specify, and the members absent on 
 
 ## UIKit/UIView
 
-Members with a documentation page that the area of the view as a hierarchy over its layer does not declare (`docs/spec/UIKit/UIView.md`, "Scope"); none has an `api-docs` entry:
-
-- 2026-12-18 (spec) `UIView`, every member its page (https://developer.apple.com/documentation/uikit/uiview) lists beyond the entries of this area: `init(coder:)`, `anchorPoint`, `transform3D`, `isOpaque`, `tintAdjustmentMode`, `mask`, corner configuration, event settings, hit testing, gesture recognizers, interactions, traits, margins and safe area, constraints, anchors, layout guides and layout passes, autoresizing and `contentMode`, layout direction, drawing and `contentScaleFactor`, focus, motion and hover effects, content size limits, state restoration, view snapshots, accessibility and large content, animation, and the nested types.
-- 2026-12-18 (spec) The conformances of `UIView` beyond the six of this area, among them `NSCoding`, `CALayerDelegate`, `UICoordinateSpace`, `UIAppearance`, `UITraitEnvironment`, `UIDynamicItem`, the focus protocols and `Sendable`.
-- 2026-12-18 (spec) `UIResponder` (https://developer.apple.com/documentation/uikit/uiresponder) and `UIWindow` (https://developer.apple.com/documentation/uikit/uiwindow) have class entries only: none of their own members and none of their conformances is transcribed. `rootViewController` and `makeKeyAndVisible()` are for `UIKit/AppLaunch`.
+The members whose behavior the memo does not specify, and the entries without a compile probe, are in [the area's file](known-gaps/UIKit/UIView.md). `UIResponder` and `UIWindow` have class entries only, in areas of their own: none of their own members and none of their conformances is transcribed. `rootViewController` and `makeKeyAndVisible()` are for `UIKit/AppLaunch`.
 
 - 2026-12-18 (baseline): `make conform FILTER=UIKit/UIView` reported
   `public 0/262 PASS (262 FAIL)`, with zero TRAP. All 262 public probes
