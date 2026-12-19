@@ -19,7 +19,7 @@ func probe_CoreGraphics_Gradients_linear_clip_disjoint(_ r: Recorder) {
                                 bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue)!
         context.clip(to: [CGRect(x: 4, y: 4, width: 20, height: 56), CGRect(x: 40, y: 4, width: 20, height: 56)])
         context.drawLinearGradient(gradient, start: CGPoint(x: 16, y: 32), end: CGPoint(x: 48, y: 32), options: [.drawsBeforeStartLocation, .drawsAfterEndLocation])
-        let points = [(4, 32), (12, 32), (19, 32), (27, 32), (39, 32), (39, 12), (50, 32), (60, 32)]
+        let points = [(6, 32), (12, 32), (19, 32), (27, 32), (36, 32), (43, 12), (50, 32), (62, 32)]
         let samples = points.map { x, y in
             let offset = ((size - 1 - y) * size + x) * 4
             return (0..<4).map { Double(buffer[offset + $0]) / 255 }

@@ -19,7 +19,7 @@ func probe_CoreGraphics_Gradients_radial_clip_disjoint(_ r: Recorder) {
                                 bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue)!
         context.clip(to: [CGRect(x: 4, y: 4, width: 20, height: 56), CGRect(x: 40, y: 4, width: 20, height: 56)])
         context.drawRadialGradient(gradient, startCenter: CGPoint(x: 32, y: 32), startRadius: 8, endCenter: CGPoint(x: 32, y: 32), endRadius: 24, options: [.drawsBeforeStartLocation, .drawsAfterEndLocation])
-        let points = [(32, 32), (37, 32), (43, 32), (48, 32), (52, 32), (32, 48), (58, 32), (60, 32)]
+        let points = [(32, 32), (37, 32), (43, 32), (48, 32), (52, 32), (32, 48), (58, 32), (62, 32)]
         let samples = points.map { x, y in
             let offset = ((size - 1 - y) * size + x) * 4
             return (0..<4).map { Double(buffer[offset + $0]) / 255 }

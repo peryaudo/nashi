@@ -18,7 +18,7 @@ func probe_CoreGraphics_Gradients_cylinder_option_3(_ r: Recorder) {
                                 space: CGColorSpaceCreateDeviceRGB(),
                                 bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue)!
         context.drawRadialGradient(gradient, startCenter: CGPoint(x: 16, y: 32), startRadius: 8, endCenter: CGPoint(x: 48, y: 32), endRadius: 8, options: [.drawsBeforeStartLocation, .drawsAfterEndLocation])
-        let points = [(4, 32), (16, 32), (24, 32), (32, 32), (40, 32), (48, 32), (60, 32), (32, 50)]
+        let points = [(4, 32), (16, 32), (27, 32), (32, 32), (43, 32), (48, 32), (60, 32), (32, 50)]
         let samples = points.map { x, y in
             let offset = ((size - 1 - y) * size + x) * 4
             return (0..<4).map { Double(buffer[offset + $0]) / 255 }

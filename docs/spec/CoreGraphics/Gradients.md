@@ -167,6 +167,8 @@ Numbers given here are arithmetic on the inputs that tell candidate answers apar
 - U14. The initializer with a headroom: for 0, 0.5, 1, 2 and -1, each in sRGB and in extended sRGB, whether it
   gives an object and which `contentHeadroom` it then has. What a headroom of 2 changes in an 8-bit
   device RGB context with components within 0...1, against the same gradient made without one.
+  Both painting probes use extended sRGB: the oracle observations for `headroom_srgb_two`
+  and `headroom_extended_two` establish that only the latter created a gradient.
 
 ### Colors along the ramp
 
@@ -221,7 +223,8 @@ the linear center and radius of D10. "Nothing" means that no such t is allowed b
 ### Context state
 
 - U28. Transforms. A scale that differs by axis (2, 1), a rotation and a mirrored y axis, for the diagonal linear
-  gradient and for U21. Whether lines of equal color are perpendicular to the axis in user space or in
+  gradient and for U21. For radial rotation and mirroring, use distinct centers away from
+  the fixed point of the transform so that ignoring the transform changes the samples. Whether lines of equal color are perpendicular to the axis in user space or in
   the bitmap: with the scale (2, 1), a diagonal axis and two bitmap points on one such line the two
   readings differ. Whether circles become ellipses. Also a shear through `concatenate(_:)`, and a
   CTM with a zero scale on one axis (`singular_scale` of BitmapContext paints nothing).

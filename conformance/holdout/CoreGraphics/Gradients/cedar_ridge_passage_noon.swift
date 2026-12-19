@@ -21,7 +21,7 @@ func probe_CoreGraphics_Gradients_cedar_ridge_passage_noon(_ r: Recorder) {
                                 space: CGColorSpaceCreateDeviceRGB(),
                                 bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue)!
         context.drawRadialGradient(gradient, startCenter: CGPoint(x: 24, y: 32), startRadius: 8, endCenter: CGPoint(x: 40, y: 32), endRadius: 16, options: [.drawsBeforeStartLocation])
-        let points = [(3, 32), (12, 32), (24, 32), (40, 32), (44, 32), (60, 32), (30, 60)]
+        let points = [(3, 32), (12, 32), (27, 32), (40, 32), (44, 32), (60, 32), (30, 60)]
         let samples = points.map { x, y in
             let offset = ((size - 1 - y) * size + x) * 4
             return (0..<4).map { Double(buffer[offset + $0]) / 255 }

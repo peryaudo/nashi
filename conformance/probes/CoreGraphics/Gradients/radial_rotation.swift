@@ -19,8 +19,8 @@ func probe_CoreGraphics_Gradients_radial_rotation(_ r: Recorder) {
                                 bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue)!
         context.translateBy(x: 64, y: 0)
         context.rotate(by: .pi / 2)
-        context.drawRadialGradient(gradient, startCenter: CGPoint(x: 32, y: 32), startRadius: 8, endCenter: CGPoint(x: 32, y: 32), endRadius: 24, options: [.drawsBeforeStartLocation, .drawsAfterEndLocation])
-        let points = [(12, 20), (24, 30), (32, 40), (48, 20), (48, 40), (56, 52), (5, 5)]
+        context.drawRadialGradient(gradient, startCenter: CGPoint(x: 22, y: 24), startRadius: 8, endCenter: CGPoint(x: 28, y: 28), endRadius: 24, options: [.drawsBeforeStartLocation, .drawsAfterEndLocation])
+        let points = [(32, 40), (56, 52), (5, 5), (22, 40), (40, 22), (34, 22), (28, 44), (36, 42), (10, 35), (48, 30)]
         let samples = points.map { x, y in
             let offset = ((size - 1 - y) * size + x) * 4
             return (0..<4).map { Double(buffer[offset + $0]) / 255 }

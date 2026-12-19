@@ -21,7 +21,7 @@ func probe_CoreGraphics_Gradients_path_fill_after(_ r: Recorder) {
         context.setFillColor(red: 0.2, green: 0.9, blue: 0.4, alpha: 1)
         context.drawLinearGradient(gradient, start: CGPoint(x: 16, y: 32), end: CGPoint(x: 48, y: 32), options: [])
         context.fillPath()
-        let points = [(4, 32), (12, 32), (19, 32), (27, 32), (39, 32), (39, 12), (50, 32), (60, 32)]
+        let points = [(4, 32), (12, 32), (22, 32), (27, 32), (39, 32), (39, 12), (50, 32), (60, 32)]
         let samples = points.map { x, y in
             let offset = ((size - 1 - y) * size + x) * 4
             return (0..<4).map { Double(buffer[offset + $0]) / 255 }
