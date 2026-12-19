@@ -1,0 +1,328 @@
+{
+  "probe": "CoreGraphics/BitmapContext/layout_copy_fill",
+  "records": [
+    {
+      "key": "rgb.1.0.created",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "rgb.1.0.pixel",
+      "kind": "value",
+      "value": [82, 31, 10, 102]
+    },
+    {
+      "key": "rgb.1.1.created",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "rgb.1.1.pixel",
+      "kind": "value",
+      "value": [82, 31, 10, 102]
+    },
+    {
+      "key": "rgb.2.0.created",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "rgb.2.0.pixel",
+      "kind": "value",
+      "value": [102, 82, 31, 10]
+    },
+    {
+      "key": "rgb.2.1.created",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "rgb.2.1.pixel",
+      "kind": "value",
+      "value": [102, 82, 31, 10]
+    },
+    {
+      "key": "rgb.5.0.created",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "rgb.5.0.pixel",
+      "kind": "value",
+      "value": [82, 31, 10, 102]
+    },
+    {
+      "key": "rgb.5.1.created",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "rgb.5.1.pixel",
+      "kind": "value",
+      "value": [82, 31, 10, 102]
+    },
+    {
+      "key": "rgb.6.0.created",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "rgb.6.0.pixel",
+      "kind": "value",
+      "value": [102, 82, 31, 10]
+    },
+    {
+      "key": "rgb.6.1.created",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "rgb.6.1.pixel",
+      "kind": "value",
+      "value": [102, 82, 31, 10]
+    },
+    {
+      "key": "rgb.8193.0.created",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "rgb.8193.0.pixel",
+      "kind": "value",
+      "value": [102, 10, 31, 82]
+    },
+    {
+      "key": "rgb.8193.1.created",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "rgb.8193.1.pixel",
+      "kind": "value",
+      "value": [102, 10, 31, 82]
+    },
+    {
+      "key": "rgb.8194.0.created",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "rgb.8194.0.pixel",
+      "kind": "value",
+      "value": [10, 31, 82, 102]
+    },
+    {
+      "key": "rgb.8194.1.created",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "rgb.8194.1.pixel",
+      "kind": "value",
+      "value": [10, 31, 82, 102]
+    },
+    {
+      "key": "rgb.8197.0.created",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "rgb.8197.0.pixel",
+      "kind": "value",
+      "value": [102, 10, 31, 82]
+    },
+    {
+      "key": "rgb.8197.1.created",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "rgb.8197.1.pixel",
+      "kind": "value",
+      "value": [102, 10, 31, 82]
+    },
+    {
+      "key": "rgb.8198.0.created",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "rgb.8198.0.pixel",
+      "kind": "value",
+      "value": [10, 31, 82, 102]
+    },
+    {
+      "key": "rgb.8198.1.created",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "rgb.8198.1.pixel",
+      "kind": "value",
+      "value": [10, 31, 82, 102]
+    },
+    {
+      "key": "rgb.16385.0.created",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "rgb.16385.0.pixel",
+      "kind": "value",
+      "value": [82, 31, 10, 102]
+    },
+    {
+      "key": "rgb.16385.1.created",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "rgb.16385.1.pixel",
+      "kind": "value",
+      "value": [82, 31, 10, 102]
+    },
+    {
+      "key": "rgb.16386.0.created",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "rgb.16386.0.pixel",
+      "kind": "value",
+      "value": [102, 82, 31, 10]
+    },
+    {
+      "key": "rgb.16386.1.created",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "rgb.16386.1.pixel",
+      "kind": "value",
+      "value": [102, 82, 31, 10]
+    },
+    {
+      "key": "rgb.16389.0.created",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "rgb.16389.0.pixel",
+      "kind": "value",
+      "value": [82, 31, 10, 102]
+    },
+    {
+      "key": "rgb.16389.1.created",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "rgb.16389.1.pixel",
+      "kind": "value",
+      "value": [82, 31, 10, 102]
+    },
+    {
+      "key": "rgb.16390.0.created",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "rgb.16390.0.pixel",
+      "kind": "value",
+      "value": [102, 82, 31, 10]
+    },
+    {
+      "key": "rgb.16390.1.created",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "rgb.16390.1.pixel",
+      "kind": "value",
+      "value": [102, 82, 31, 10]
+    },
+    {
+      "key": "gray.0.0.created",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "gray.0.0.pixel",
+      "kind": "value",
+      "value": [48]
+    },
+    {
+      "key": "gray.0.1.created",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "gray.0.1.pixel",
+      "kind": "value",
+      "value": [48]
+    },
+    {
+      "key": "gray.1.0.created",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "gray.1.0.pixel",
+      "kind": "value",
+      "value": [48, 102]
+    },
+    {
+      "key": "gray.1.1.created",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "gray.1.1.pixel",
+      "kind": "value",
+      "value": [48, 102]
+    },
+    {
+      "key": "gray.5.0.created",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "gray.5.0.pixel",
+      "kind": "value",
+      "value": [48, 102]
+    },
+    {
+      "key": "gray.5.1.created",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "gray.5.1.pixel",
+      "kind": "value",
+      "value": [48, 102]
+    },
+    {
+      "key": "gray.7.0.created",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "gray.7.0.pixel",
+      "kind": "value",
+      "value": [102]
+    },
+    {
+      "key": "gray.7.1.created",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "gray.7.1.pixel",
+      "kind": "value",
+      "value": [102]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "502b79a6fed758019fac42f8adeebf4929792264105adeb5f442ea92c065e44a"
+}
