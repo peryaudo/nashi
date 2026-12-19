@@ -1,0 +1,13 @@
+{
+  "probe": "CoreGraphics/Geometry/rect_integral_fractional_empty",
+  "records": [
+    {
+      "key": "components",
+      "kind": "value",
+      "value": ["c000000000000000", "4000000000000000", "3ff0000000000000", "3ff0000000000000"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d6b5887b9742115ba56ecc94badb10a57f8b75ff0e83d583f819c8eb2284534c"
+}
