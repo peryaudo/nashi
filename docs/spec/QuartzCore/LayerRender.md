@@ -26,19 +26,26 @@ U1–U10 and U14–U17.
 
 This item covers solid backgrounds with affine descendant transforms and
 rectangular clips. Curved bounds, borders, non-affine transforms, and image
-contents require their own rendering work. No direct LayerRender probe set
-exists in the public area; the cited observations use view-backed layers.
+contents require their own rendering work.
 
-## Not probed
+## Unspecified
 
-- Direct root rendering with a nonzero bounds origin, nonzero position, an
-  off-center anchor and an affine transform: sample the background and a
-  contrasting child against a context with the identity CTM. The snapshot
-  observation `sample_offset_bounds` measures the view-relative result, so the
-  implementation places the receiver's bounds origin at context origin.
-- Direct rendering into a context with an existing global alpha of 0.5 or
-  blend mode copy, with overlapping children and layer opacity 0.5: record
-  interior and uncovered samples to establish how context state combines with
-  layer opacity.
-- Rendering opacity NaN and signed infinities: assign them to a colored parent
-  with an opaque child, then record stored opacity and interior samples.
+The following direct-render observations in the LayerRender public area
+await oracle answers. The examples above use view-backed layers.
+
+- U1. Receiver coordinate placement. `root_coordinates` uses a nonzero
+  bounds origin, nonzero position, off-center anchor and scaled receiver with
+  a contrasting child. Samples distinguish drawing in zero-based bounds,
+  unshifted receiver coordinates, and transformed parent coordinates.
+- U2. Interaction of context global alpha and blend mode with layer opacity.
+  `context_global_alpha` and `context_copy_blend` render overlapping
+  children at receiver opacity 0.5 into a blue destination. Samples include
+  the first child alone, their overlap, the second child alone and uncovered
+  destination, distinguishing subtree composition from per-child blending.
+- U3. Rendering nonfinite opacity. `opacity_nan`,
+  `opacity_positive_infinity` and `opacity_negative_infinity` assign the
+  respective values after setting opacity to 0.5 and record the stored value
+  together with parent-only, child and outside samples.
+
+Holdout coverage repeats receiver coordinate placement and context global
+alpha interaction using other geometry and colors.
