@@ -260,6 +260,14 @@ Copies and crops
   The source has at most 240 bytes, with distinct byte values; the `*_tall_distinct_pattern`
   cases change only the byte sequence to distinguish candidate source positions that
   yield the same shifted bits in the original sequence.
+  The `crop_bit_perturb_*`, `crop_mask_perturb_*` and `crop_four_bit_perturb_*` cases
+  map source-byte contributions directly. For each depth, the 5-by-3 unaligned crop
+  uses a 13-pixel-wide source with (height, stride) pairs (5,8), (9,8), (24,8),
+  (5,10) and (24,10). Each case first reads an all-zero source (offset -1), then
+  sets exactly one byte to 255 at each possible offset. The parallel arrays record
+  the source offset, packed stride, data length and full data bytes for every input.
+  A stride or data count of -1 records a missing image or missing data respectively.
+  Each case creates at most 241 images and drains the autorelease pool between inputs.
 - U17. `copy(colorSpace:)` from device RGB to sRGB and from device gray to gamma 2.2 gray: bytes
   unchanged or converted, and the space returned. To a space with another number of components and on a
   mask: nil, as documented. On an `alphaOnly` image: nil or not.
@@ -467,8 +475,8 @@ Copies and crops
   gives full packed length at all three depths. Changing only the byte sequence in
   `*_tall_distinct_pattern` gives [0,68,204], [0,64,134,196,139,200] and
   [1,2,0,8,25], with the same lengths as `*_tall`. A general rule for the source
-  positions after the first packed row and the short counts remains unspecified
-  (see "Not probed").
+  positions after the first packed row and the short counts remains unspecified.
+  The byte-perturbation cases described in U16 await oracle answers.
 - U17. `copy_srgb` and `copy_gray` change the name to kCGColorSpaceSRGB and
   kCGColorSpaceGenericGrayGamma2_2 respectively, preserving the samples and layout.
   `copy_mismatch` and `copy_mask_space` give nil. `copy_alpha` has no source;
@@ -561,12 +569,10 @@ Each is "Unspecified: confirm with a probe"; the inputs named would settle it.
   confirmed by `mask_8_8`. No documented construction route within this area's scope is
   known to produce the required source. A public route that does so would allow recording
   the actual source alpha mode, copy existence, properties and bytes.
-- U16, `cropping(to:)` for an unaligned sub-byte crop: the source positions of bytes
-  after the first packed row and the returned length. For the existing 13-by-5 and
-  13-by-24 sources at depths 1, 2 and 4, vary single source bytes against zero-filled
-  input, keeping stride 8 and the same 5-by-3 crop origins. Record packed stride,
-  byte count and all returned bytes for each perturbation. Vary source height between
-  5 and 24 and compare stride 8 with 10 to locate changes in returned length.
+- U16, `cropping(to:)` for an unaligned sub-byte crop: the general rule for source
+  positions after the first packed row and for returned length. The byte-perturbation
+  cases described in U16 cover all source offsets at five height/stride combinations;
+  their oracle observations are pending.
 - Images whose size in bytes overflows or cannot be allocated: `bytesPerRow * height` just above
   `Int.max`.
 - A `releaseData`, pointer or position function that returns more bytes than asked.
