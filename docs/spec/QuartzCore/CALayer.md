@@ -533,8 +533,18 @@ They convert points and rectangles between the child and its parent,
 and between the child and a translated, scaled sibling. Both overloads
 record both directions, including component classifications. The inward
 results distinguish division by the x and y scale factors from use of
-the forward spatial matrix when its determinant is zero. The oracle
-answers are pending.
+the forward spatial matrix when its determinant is zero.
+`convert_singular_z_scale_point_to` records identical outward coordinates
+for both scales (for example (170, 125) into the parent for (20, 15)).
+The corresponding inward point is (-55, -21.666667) for z scale 1 and
+has two NaN components for z scale 0. All sampled inward points into
+the zero-z-scale layer have two NaNs, including conversion from the sibling.
+`convert_singular_z_scale_rect_to` records identical outward rectangles
+and the infinite rectangle sentinel in every inward zero-z-scale case.
+These observations establish that the singular spatial fallback applies
+even when the layer-plane projection is invertible. In the ray-intersection
+rule above, the zero z coefficient gives an indeterminate intersection
+for the sampled matrices.
 
 ## Not probed
 
