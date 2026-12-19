@@ -302,8 +302,9 @@ public struct CGRect: Sendable, BitwiseCopyable {
 
     public func intersects(_ rect2: CGRect) -> Bool {
         if isNull || rect2.isNull { return false }
-        return !(maxX <= rect2.minX || rect2.maxX <= minX ||
-            maxY <= rect2.minY || rect2.maxY <= minY)
+        let separatedX = minX != rect2.minX && (maxX <= rect2.minX || rect2.maxX <= minX)
+        let separatedY = minY != rect2.minY && (maxY <= rect2.minY || rect2.maxY <= minY)
+        return !separatedX && !separatedY
     }
 
     public func divided(atDistance: CGFloat, from fromEdge: CGRectEdge) -> (slice: CGRect, remainder: CGRect) {

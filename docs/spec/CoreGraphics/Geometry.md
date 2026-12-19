@@ -508,9 +508,9 @@ each point for `CoreGraphics/GeometryNonFinite`.
   when the far edges equal the computed edge and false when they equal the
   original origin. Both predicates agree with the standardized far edges.
 
-### Finite degenerate rectangle pairs awaiting oracle
+### Finite degenerate rectangle pairs oracle answers
 
-- U16 and U18. Unspecified: whether intersection, intersection predicates and
+- U16 and U18: the probes distinguish whether intersection, intersection predicates and
   rectangle containment treat empty receivers and arguments symmetrically, and
   whether coincident empty rectangles or an empty rectangle on an ordinary
   rectangle's edge intersect. The documentation [Secs] defines the predicate
@@ -521,4 +521,14 @@ each point for `CoreGraphics/GeometryNonFinite`.
   use an interior vertical segment, two zero rectangles, vertical segments
   on the minimum and maximum x edges, horizontal segments on the minimum
   and maximum y edges, a point at the minimum corner, and two overlapping
-  collinear vertical segments. The oracle answers are pending.
+  collinear vertical segments. Intersection returns the shared rectangle in
+  all eight pairs, in both orders. The intersection predicate returns false
+  for the segments on the maximum x and y edges only. It returns true for
+  coincident zero rectangles, the minimum corner and overlapping collinear
+  segments. This agrees with treating equal minimum coordinates as overlapping
+  on that axis even when the extent is zero, and otherwise excluding contact
+  at a maximum edge. The predicate thus differs from [Secs] in the two
+  maximum-edge cases. Containment is true in the forward order for the first
+  seven pairs and in reverse order only for the coincident zero rectangles.
+  The existing inclusive rectangle containment and intersection calculations
+  agree with these results.
