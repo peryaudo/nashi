@@ -1,0 +1,27 @@
+{
+  "probe": "CoreGraphics/BlendModes/invalid_mode_negative",
+  "records": [
+    {
+      "key": "constructible",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "returned",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "samples",
+      "kind": "sample",
+      "value": [
+        [0.4, 0.05098, 0.2, 0.501961],
+        [0.282353, 0.560784, 0.439216, 0.8],
+        [0.4, 0.05098, 0.2, 0.501961]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "905abc5ac2110137ea19f3abb5384fe96ece6b5a9b43215b4bf44c527191f82a"
+}

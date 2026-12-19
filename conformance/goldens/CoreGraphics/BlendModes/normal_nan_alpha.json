@@ -1,0 +1,17 @@
+{
+  "probe": "CoreGraphics/BlendModes/normal_nan_alpha",
+  "records": [
+    {
+      "key": "samples",
+      "kind": "sample",
+      "value": [
+        [0.4, 0.05098, 0.2, 0.501961],
+        [0.4, 0.05098, 0.2, 0.501961],
+        [0.4, 0.05098, 0.2, 0.501961]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2f2bb9613ebb636d52f050a60da6d3c1035b0e7d34944267f6f5f67b230277ff"
+}
