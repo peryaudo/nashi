@@ -33,9 +33,11 @@ unit of work as the code. The result document, the place of a golden, and the li
 The snapshot self-test runs before `HostRun` is created, so a completed, uncached probe result
 from the item branch establishes that the simulator built and passed the self-test. The oracle
 cache keys an answer by the probe source and environment, so a cached golden can be reproduced
-without building a changed OracleHost. Verify self-test changes with an oracle result whose
-`cached` member is `false` and whose status is `golden` (see the Cache and Result sections of
-`oracle/README.md`). The Linux build and the stand-in tests cannot establish this simulator result.
+without building a changed OracleHost. For the snapshot implementation, use the public
+`UIKit/Snapshot` baseline probe that records a view with two nested subviews through `r.snapshot`.
+Its golden must come from an oracle run of the item branch with a result whose `cached` member
+is `false` and whose status is `golden` (see the Cache and Result sections of `oracle/README.md`).
+The Linux build and the stand-in tests cannot establish this simulator result.
 
 ## Command line
 

@@ -191,6 +191,12 @@ with a resized root, two nested subviews and a sibling. It checks the complete r
 including a hidden class name, descendant coordinates, colors, layer values and child order.
 OracleHost runs this check before it accepts a probe plan.
 
+The public baseline for simulator verification is `UIKit/Snapshot`. Its nested-view snapshot
+must have a golden produced by an oracle run of the item branch. The oracle host obtains the
+public class names from `api-docs/<Module>.json`, so the baseline needs the documented `UIView`
+class in `api-docs/UIKit.json` to record its public nodes as `UIView`. The snapshot API is
+unavailable on the Nashi target until the UIKit source set is enabled.
+
 `Package.swift` builds this directory as the targets `ProbeKit` and `ProbeKitTests`, so
 `tools/build --test` and `make check` compile it and run these tests. `make test` runs
 `check-suites`, which asks tools/build for the build and the test run and fails unless the
