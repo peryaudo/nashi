@@ -335,8 +335,7 @@ probe restores its read counter before returning.
 ## Oracle answers
 
 Each probe name below identifies a public golden in
-`conformance/goldens/UIKit/UIView/<name>.json`. A name with alternatives in braces
-denotes each of those individual goldens. The V-numbers correspond to the questions
+`conformance/goldens/UIKit/UIView/<name>.json`. The V-numbers correspond to the questions
 above. These observations describe the model values, not rendered pixels.
 
 Layer-backed behavior, confirmed and qualified by the observations below:
@@ -631,36 +630,23 @@ order inside each callback. The pseudonyms below are the probe's view labels.
 
 ## Ended the process
 
-In the simulator runs of 2026-12-18, the following public calls ended the
-process with an uncaught exception. They were discarded by the conformance tool.
+In the simulator runs of 2026-12-18 each of the following calls ended the process. No golden comes of
+them, and the conformance tool discarded their probes. The named probes have goldens and bound each case.
 
-- V64: addSubview(_:) on a UIView with four immediate children, passing the
-  receiver itself, produced an invalid-argument exception. Passing the root
-  to its immediate child's addSubview(_:) produced a cycle exception.
-  The precondition is that the added view must be neither the receiver nor
-  its ancestor. The cycle precondition and distinct-branch probes observe the
-  initial hierarchy and a valid neighboring insertion.
-- V65: assigning frame or bounds to (NaN, 20, 40, 60), or center to
-  (NaN, 20), on a UIView originally made with frame (30, 40, 90, 60) and bounds
-  origin (12, -8), produced invalid-geometry exceptions. The second run
-  independently assigned NaN to y, width and height of frame and bounds,
-  and to y of center, from the same initial state. The remaining
-  rectangle components were (10, 20, 40, 60) and point components (10, 20).
-  Each assignment ended the process with an invalid-geometry exception.
-  The precondition is that no component of frame, bounds or center may be NaN.
-  Each property's before-NaN probe observes the state immediately before the
-  rejected calls. The finite-neighbor and finite-all-components probes replace
-  the NaN component in the respective first and second run inputs with a finite
-  coordinate or size.
-- V65: the subsequent oracle run assigned a frame with origin (10, 20), width
-  40 and height 60, replacing width or height independently with positive or
-  negative infinity on a UIView with the same initial frame and bounds origin
-  as above. Each call ended the process with an invalid-geometry exception.
-  The general precondition observed for frame size is that neither size
-  component may be infinite. The before-NaN probe has the identical state
-  preceding the call, and the finite-all-components probe replaces the
-  infinite dimension with the corresponding finite dimension. Both have
-  goldens. The negative-frame probe also observes finite negative dimensions.
+- V64. `addSubview(_:)` on a view with four subviews, given the receiver itself; and `addSubview(_:)` on a
+  subview, given its own superview. Precondition: the view added is neither the receiver nor an ancestor of
+  it. Bounding probes: `boundary_cycle_precondition` (the hierarchy before the call) and
+  `boundary_cycle_distinct_branch` (a valid insertion beside it).
+- V65, NaN. One component of `frame` (x, y, width or height), of `bounds` (the same four) or of `center`
+  (x or y) set to NaN, each alone, on a view made with frame (30, 40, 90, 60) and then bounds origin
+  (12, -8). Precondition: no component of these three properties is NaN. Bounding probes:
+  `frame_before_nan`, `bounds_before_nan`, `center_before_nan` (the state before the call);
+  `frame_finite_neighbor`, `bounds_finite_neighbor`, `center_finite_neighbor`, `frame_finite_all_components`,
+  `bounds_finite_all_components`, `center_finite_all_components` (finite values in place of the NaN).
+- V65, infinity. The width or the height of `frame` set to positive or negative infinity, each alone, with
+  origin (10, 20) and the other dimension of (40, 60), on the same view. Precondition: neither dimension of
+  `frame` is infinite. Bounding probes: `frame_before_nan`, `frame_finite_all_components`,
+  `frame_negative` (finite negative dimensions), and `frame_infinity` (an infinite origin, which returns).
 
 The first run also exposed recorder conversion failures for Core Graphics
 values. Those probes now explicitly record the components as Swift Double
