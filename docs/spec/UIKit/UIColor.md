@@ -237,18 +237,29 @@ failures are the Float rounding of color space conversions, also unresolved in t
 CoreGraphics memo. The no-argument initializer identity and reflected type name
 also differ.
 
-## Additional unprobed cases
+## Additional oracle questions
 
-- Compare UIColor getters with direct and staged CGColor conversion for device
-  RGB, generic RGB, and extended sRGB, with neighboring Float inputs around
-  0.04045 and primary and mixed colors. Record Double bit patterns and separate
-  linear intermediate components to distinguish the conversion arithmetic.
-- HSB creation with NaN and either infinity in hue, saturation and brightness;
-  also small negative hues between -1/6 and zero and negative integral hues.
-  Record cgColor components and bits.
-- Initialize from extended RGB and extended gray CGColors copied with alpha
-  -0.5, 1.5 and NaN, then record the stored components and replacement-alpha
-  behavior.
+These public probes await fresh oracle answers.
+
+- The six `conversion_*_getRed` and `conversion_*_getWhite` probes compare
+  each getter with direct and staged CGColor conversion for device RGB,
+  generic RGB and extended sRGB. They sample primary, neutral and mixed colors,
+  neighboring Float inputs around 0.04045, and extended components for extended
+  sRGB. They record input and output Double bit patterns, getter success and
+  the numerical and bit values of the intermediate linear RGB components.
+  The white probes also distinguish conversion through linear gray directly
+  and through both linear RGB and linear gray. The linear-space name strings
+  are those accepted by the oracle in `docs/spec/CoreGraphics/CGColor.md` U30.
+- The `hsb_*_nan` and `hsb_*_infinity` probes isolate each nonfinite component,
+  including alpha. `hsb_small_negative_hues` samples hues between -1/6 and zero,
+  both immediate neighbors of -1/6, negative integral hues and signed zero.
+  Each records CGColor components, space and exact bits.
+- The `cgcolor_extended_*_alpha_initialization` probes construct colors from
+  extended RGB and extended gray CGColors copied with alpha -0.5, 1.5 and NaN,
+  recording source and stored bits, identity and the alpha returned by each
+  getter. The corresponding `cgcolor_extended_*_alpha_replacement` probes
+  replace the alpha of an initialized color with the same three inputs. The
+  results distinguish clamping, preservation and NaN treatment in each space.
 
 ## Ended the process
 
