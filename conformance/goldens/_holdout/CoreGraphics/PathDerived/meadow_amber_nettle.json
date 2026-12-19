@@ -1,0 +1,82 @@
+{
+  "probe": "CoreGraphics/PathDerived/meadow_amber_nettle",
+  "records": [
+    {
+      "key": "path",
+      "kind": "value",
+      "value": {
+        "box": [0.0, -6.0, 66.0, 66.0],
+        "controlBox": [0.0, -6.0, 66.0, 66.0],
+        "counts": [1, 8, 0, 0, 1],
+        "elements": [
+          {
+            "points": [
+              [0.0, 6.0]
+            ],
+            "type": 0
+          },
+          {
+            "points": [
+              [60.0, 6.0]
+            ],
+            "type": 1
+          },
+          {
+            "points": [
+              [54.0, 0.0]
+            ],
+            "type": 1
+          },
+          {
+            "points": [
+              [54.0, 60.0]
+            ],
+            "type": 1
+          },
+          {
+            "points": [
+              [66.0, 60.0]
+            ],
+            "type": 1
+          },
+          {
+            "points": [
+              [66.0, 0.0]
+            ],
+            "type": 1
+          },
+          {
+            "points": [
+              [60.0, -6.0]
+            ],
+            "type": 1
+          },
+          {
+            "points": [
+              [0.0, -6.0]
+            ],
+            "type": 1
+          },
+          {
+            "points": [
+              [0.0, 6.0]
+            ],
+            "type": 1
+          },
+          {
+            "points": [],
+            "type": 4
+          }
+        ],
+        "empty": false,
+        "evenOdd": [false, true, true],
+        "null": false,
+        "subpaths": 1,
+        "winding": [false, true, true]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "03e09d77813d28f668a2774c23a1923ab6fd2f2095bab739a6b65f807ed9901b"
+}

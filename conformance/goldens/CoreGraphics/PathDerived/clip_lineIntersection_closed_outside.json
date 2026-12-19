@@ -1,0 +1,33 @@
+{
+  "probe": "CoreGraphics/PathDerived/clip_lineIntersection_closed_outside",
+  "records": [
+    {
+      "key": "path",
+      "kind": "value",
+      "value": {
+        "box": ["+Infinity", "+Infinity", 0.0, 0.0],
+        "controlBox": ["+Infinity", "+Infinity", 0.0, 0.0],
+        "counts": [0, 0, 0, 0, 0],
+        "elements": [],
+        "empty": true,
+        "evenOdd": [false, false, false],
+        "null": true,
+        "subpaths": 0,
+        "winding": [false, false, false]
+      }
+    },
+    {
+      "key": "equalsFirst",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "equalsSecond",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6ee4c740df080d355e8290b271499e7e02f93f259c5b3ddd05874439aa807663"
+}

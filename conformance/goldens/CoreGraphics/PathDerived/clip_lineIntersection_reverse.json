@@ -1,0 +1,46 @@
+{
+  "probe": "CoreGraphics/PathDerived/clip_lineIntersection_reverse",
+  "records": [
+    {
+      "key": "path",
+      "kind": "value",
+      "value": {
+        "box": [0.0, 50.0, 100.0, 0.0],
+        "controlBox": [0.0, 50.0, 100.0, 0.0],
+        "counts": [1, 1, 0, 0, 0],
+        "elements": [
+          {
+            "points": [
+              [100.0, 50.0]
+            ],
+            "type": 0
+          },
+          {
+            "points": [
+              [0.0, 50.0]
+            ],
+            "type": 1
+          }
+        ],
+        "empty": false,
+        "evenOdd": [false, false, false],
+        "null": false,
+        "subpaths": 1,
+        "winding": [false, false, false]
+      }
+    },
+    {
+      "key": "equalsFirst",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "equalsSecond",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2552360713fc8cf1c4d18bcddb5fa32e27a75e5ae13a8ab358639781ff392cdc"
+}

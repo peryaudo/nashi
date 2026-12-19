@@ -1,0 +1,22 @@
+{
+  "probe": "CoreGraphics/PathDerived/outline_curve_quadratic",
+  "records": [
+    {
+      "key": "path",
+      "kind": "value",
+      "value": {
+        "box": [-8.944272, -4.472136, 117.888544, 64.472136],
+        "controlBox": [-8.944272, -4.472136, 117.888544, 64.472136],
+        "counts": [1, 2, 0, 4, 1],
+        "empty": false,
+        "evenOdd": [true, true, false],
+        "null": false,
+        "subpaths": 1,
+        "winding": [true, true, false]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e0174500a8cd4559392d5836782de9359b9dfd4f0e00288c99f5458b9d11a640"
+}

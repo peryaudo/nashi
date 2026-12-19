@@ -1,0 +1,23 @@
+{
+  "probe": "CoreGraphics/PathDerived/pattern_degenerate_move",
+  "records": [
+    {
+      "key": "path",
+      "kind": "value",
+      "value": {
+        "box": ["+Infinity", "+Infinity", 0.0, 0.0],
+        "controlBox": ["+Infinity", "+Infinity", 0.0, 0.0],
+        "counts": [0, 0, 0, 0, 0],
+        "elements": [],
+        "empty": false,
+        "evenOdd": [false, false, false],
+        "null": true,
+        "subpaths": 0,
+        "winding": [false, false, false]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7a62fe27f21d466cc8d616b7714d016fc8f32e55f018ecc3416d1a9d61f3732c"
+}

@@ -1,0 +1,48 @@
+{
+  "probe": "CoreGraphics/PathDerived/pattern_dash_end",
+  "records": [
+    {
+      "key": "path",
+      "kind": "value",
+      "value": {
+        "box": [0.0, 0.0, 70.0, 0.0],
+        "controlBox": [0.0, 0.0, 70.0, 0.0],
+        "counts": [2, 2, 0, 0, 0],
+        "elements": [
+          {
+            "points": [
+              [0.0, 0.0]
+            ],
+            "type": 0
+          },
+          {
+            "points": [
+              [30.0, 0.0]
+            ],
+            "type": 1
+          },
+          {
+            "points": [
+              [40.0, 0.0]
+            ],
+            "type": 0
+          },
+          {
+            "points": [
+              [70.0, 0.0]
+            ],
+            "type": 1
+          }
+        ],
+        "empty": false,
+        "evenOdd": [false, false, false],
+        "null": false,
+        "subpaths": 2,
+        "winding": [false, false, false]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "60ad6af602c54be39f5d240cdc3de4d47bed4a5362fe292ad7fbb837f5b4a960"
+}

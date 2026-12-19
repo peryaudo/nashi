@@ -1,0 +1,18 @@
+{
+  "probe": "CoreGraphics/PathDerived/meeting_equal",
+  "records": [
+    {
+      "key": "forward",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "reverse",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9091a7de1dbeb4412334bc0e31b89689867f8c3032f596f73e9357b6c16700c1"
+}

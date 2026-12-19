@@ -1,0 +1,36 @@
+{
+  "probe": "CoreGraphics/PathDerived/pattern_lengths_infinite_dash",
+  "records": [
+    {
+      "key": "path",
+      "kind": "value",
+      "value": {
+        "box": [0.0, 0.0, 100.0, 0.0],
+        "controlBox": [0.0, 0.0, 100.0, 0.0],
+        "counts": [1, 1, 0, 0, 0],
+        "elements": [
+          {
+            "points": [
+              [0.0, 0.0]
+            ],
+            "type": 0
+          },
+          {
+            "points": [
+              [100.0, 0.0]
+            ],
+            "type": 1
+          }
+        ],
+        "empty": false,
+        "evenOdd": [false, false, false],
+        "null": false,
+        "subpaths": 1,
+        "winding": [false, false, false]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "eae7752206d5e2431bf5cabc29bf61fcb9e43f60f3650c09367742fe9ff8373b"
+}

@@ -1,0 +1,22 @@
+{
+  "probe": "CoreGraphics/PathDerived/meadow_amber_poppy",
+  "records": [
+    {
+      "key": "path",
+      "kind": "value",
+      "value": {
+        "box": [-1.0, -1.0, 72.0, 72.0],
+        "controlBox": [-1.0, -1.0, 72.0, 72.0],
+        "counts": [2, 20, 0, 0, 2],
+        "empty": false,
+        "evenOdd": [true, true, false],
+        "null": false,
+        "subpaths": 2,
+        "winding": [true, true, false]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "49b796478db7b3302a1080fef1d67fa04072b32a7f5ec57bcceb3c66cdcd766b"
+}

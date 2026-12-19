@@ -1,0 +1,22 @@
+{
+  "probe": "CoreGraphics/PathDerived/flatten_threshold_infinite",
+  "records": [
+    {
+      "key": "path",
+      "kind": "value",
+      "value": {
+        "box": [-100.0, -100.0, 200.0, 200.0],
+        "controlBox": [-100.0, -100.0, 200.0, 200.0],
+        "counts": [1, 4, 0, 0, 1],
+        "empty": false,
+        "evenOdd": [],
+        "null": false,
+        "subpaths": 1,
+        "winding": []
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e4759a9834279ba44d57e9bfce72cbd97482f258ff8caedf62a7a253ed571c10"
+}

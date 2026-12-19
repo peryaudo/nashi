@@ -1,0 +1,58 @@
+{
+  "probe": "CoreGraphics/PathDerived/clip_lineSubtracting_mask_circle",
+  "records": [
+    {
+      "key": "path",
+      "kind": "value",
+      "value": {
+        "box": [-200.0, 0.0, 400.0, 0.0],
+        "controlBox": [-200.0, 0.0, 400.0, 0.0],
+        "counts": [2, 2, 0, 0, 0],
+        "elements": [
+          {
+            "points": [
+              [-200.0, 0.0]
+            ],
+            "type": 0
+          },
+          {
+            "points": [
+              [-100.0, 0.0]
+            ],
+            "type": 1
+          },
+          {
+            "points": [
+              [100.0, 0.0]
+            ],
+            "type": 0
+          },
+          {
+            "points": [
+              [200.0, 0.0]
+            ],
+            "type": 1
+          }
+        ],
+        "empty": false,
+        "evenOdd": [false, false, false],
+        "null": false,
+        "subpaths": 2,
+        "winding": [false, false, false]
+      }
+    },
+    {
+      "key": "equalsFirst",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "equalsSecond",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b85bbfd2d270f62c630ce5cfc0a6577bb0a280bbb12304f043f1f7226069b2b6"
+}

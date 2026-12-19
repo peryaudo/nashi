@@ -1,0 +1,22 @@
+{
+  "probe": "CoreGraphics/PathDerived/flatten_threshold_zero",
+  "records": [
+    {
+      "key": "path",
+      "kind": "value",
+      "value": {
+        "box": [-100.0, -100.0, 200.0, 200.0],
+        "controlBox": [-100.0, -100.0, 200.0, 200.0],
+        "counts": [1, 524288, 0, 0, 1],
+        "empty": false,
+        "evenOdd": [],
+        "null": false,
+        "subpaths": 1,
+        "winding": []
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "dcc09986e0fe1c532c7b5d75792367bbc3c53a3e4aaf21ace38dfce1f561c8d1"
+}

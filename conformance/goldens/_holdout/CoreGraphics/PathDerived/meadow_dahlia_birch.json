@@ -1,0 +1,22 @@
+{
+  "probe": "CoreGraphics/PathDerived/meadow_dahlia_birch",
+  "records": [
+    {
+      "key": "path",
+      "kind": "value",
+      "value": {
+        "box": [0.0, 0.0, 100.0, 75.0],
+        "controlBox": [0.0, 0.0, 100.0, 75.0],
+        "counts": [1, 16, 0, 0, 0],
+        "empty": false,
+        "evenOdd": [],
+        "null": false,
+        "subpaths": 1,
+        "winding": []
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "427f3b09b14fbff9c18e623e0d09bb860b145c1f862cdf458bf8f7494bd0a3cd"
+}

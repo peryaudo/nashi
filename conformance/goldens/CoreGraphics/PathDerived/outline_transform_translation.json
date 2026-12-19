@@ -1,0 +1,58 @@
+{
+  "probe": "CoreGraphics/PathDerived/outline_transform_translation",
+  "records": [
+    {
+      "key": "path",
+      "kind": "value",
+      "value": {
+        "box": [7.0, 7.0, 100.0, 8.0],
+        "controlBox": [7.0, 7.0, 100.0, 8.0],
+        "counts": [1, 4, 0, 0, 1],
+        "elements": [
+          {
+            "points": [
+              [7.0, 15.0]
+            ],
+            "type": 0
+          },
+          {
+            "points": [
+              [107.0, 15.0]
+            ],
+            "type": 1
+          },
+          {
+            "points": [
+              [107.0, 7.0]
+            ],
+            "type": 1
+          },
+          {
+            "points": [
+              [7.0, 7.0]
+            ],
+            "type": 1
+          },
+          {
+            "points": [
+              [7.0, 15.0]
+            ],
+            "type": 1
+          },
+          {
+            "points": [],
+            "type": 4
+          }
+        ],
+        "empty": false,
+        "evenOdd": [false, true, false],
+        "null": false,
+        "subpaths": 1,
+        "winding": [false, true, false]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f60d2f9460cfbd0351f98bb8ed919877f1cb0ab9344992d9e0f9c31061f556b8"
+}

@@ -1,0 +1,58 @@
+{
+  "probe": "CoreGraphics/PathDerived/outline_transform_singular",
+  "records": [
+    {
+      "key": "path",
+      "kind": "value",
+      "value": {
+        "box": [0.0, -4.0, 0.0, 8.0],
+        "controlBox": [0.0, -4.0, 0.0, 8.0],
+        "counts": [1, 4, 0, 0, 1],
+        "elements": [
+          {
+            "points": [
+              [0.0, 4.0]
+            ],
+            "type": 0
+          },
+          {
+            "points": [
+              [0.0, 4.0]
+            ],
+            "type": 1
+          },
+          {
+            "points": [
+              [0.0, -4.0]
+            ],
+            "type": 1
+          },
+          {
+            "points": [
+              [0.0, -4.0]
+            ],
+            "type": 1
+          },
+          {
+            "points": [
+              [0.0, 4.0]
+            ],
+            "type": 1
+          },
+          {
+            "points": [],
+            "type": 4
+          }
+        ],
+        "empty": false,
+        "evenOdd": [false, false, false],
+        "null": false,
+        "subpaths": 1,
+        "winding": [false, false, false]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3204536c6d0ddcc71a7336b5f4fd9ad8c82579ec433c92e30c03b5b8b6280616"
+}

@@ -1,0 +1,33 @@
+{
+  "probe": "CoreGraphics/PathDerived/clip_lineSubtracting_move",
+  "records": [
+    {
+      "key": "path",
+      "kind": "value",
+      "value": {
+        "box": ["+Infinity", "+Infinity", 0.0, 0.0],
+        "controlBox": ["+Infinity", "+Infinity", 0.0, 0.0],
+        "counts": [0, 0, 0, 0, 0],
+        "elements": [],
+        "empty": true,
+        "evenOdd": [false, false, false],
+        "null": true,
+        "subpaths": 0,
+        "winding": [false, false, false]
+      }
+    },
+    {
+      "key": "equalsFirst",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "equalsSecond",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9ab151662c3dbe1f29f3ef0929d6381542dbba55bea366eefe9b6d5eb7f31c46"
+}

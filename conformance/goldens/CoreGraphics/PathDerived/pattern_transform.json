@@ -1,0 +1,60 @@
+{
+  "probe": "CoreGraphics/PathDerived/pattern_transform",
+  "records": [
+    {
+      "key": "path",
+      "kind": "value",
+      "value": {
+        "box": [0.0, 0.0, 80.0, 0.0],
+        "controlBox": [0.0, 0.0, 80.0, 0.0],
+        "counts": [3, 3, 0, 0, 0],
+        "elements": [
+          {
+            "points": [
+              [0.0, 0.0]
+            ],
+            "type": 0
+          },
+          {
+            "points": [
+              [16.0, 0.0]
+            ],
+            "type": 1
+          },
+          {
+            "points": [
+              [32.0, 0.0]
+            ],
+            "type": 0
+          },
+          {
+            "points": [
+              [48.0, 0.0]
+            ],
+            "type": 1
+          },
+          {
+            "points": [
+              [64.0, 0.0]
+            ],
+            "type": 0
+          },
+          {
+            "points": [
+              [80.0, 0.0]
+            ],
+            "type": 1
+          }
+        ],
+        "empty": false,
+        "evenOdd": [false, false, false],
+        "null": false,
+        "subpaths": 3,
+        "winding": [false, false, false]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1983befaf7ec77f02cfa8ca39d780149a05715882c415e3f7b303c0371dd49fc"
+}

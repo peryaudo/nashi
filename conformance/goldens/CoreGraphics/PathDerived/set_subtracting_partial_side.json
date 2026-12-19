@@ -1,0 +1,62 @@
+{
+  "probe": "CoreGraphics/PathDerived/set_subtracting_partial_side",
+  "records": [
+    {
+      "key": "path",
+      "kind": "value",
+      "value": {
+        "box": [0.0, 0.0, 100.0, 100.0],
+        "controlBox": [0.0, 0.0, 100.0, 100.0],
+        "counts": [1, 3, 0, 0, 1],
+        "elements": [
+          {
+            "points": [
+              [100.0, 100.0]
+            ],
+            "type": 0
+          },
+          {
+            "points": [
+              [0.0, 100.0]
+            ],
+            "type": 1
+          },
+          {
+            "points": [
+              [0.0, 0.0]
+            ],
+            "type": 1
+          },
+          {
+            "points": [
+              [100.0, 0.0]
+            ],
+            "type": 1
+          },
+          {
+            "points": [],
+            "type": 4
+          }
+        ],
+        "empty": false,
+        "evenOdd": [true, true, false, false],
+        "null": false,
+        "subpaths": 1,
+        "winding": [true, true, false, false]
+      }
+    },
+    {
+      "key": "equalsFirst",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "equalsSecond",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a57bb9fc6677263043ed23e12b39ee64b3732ad07a7bb14469f86d2bd696fc29"
+}

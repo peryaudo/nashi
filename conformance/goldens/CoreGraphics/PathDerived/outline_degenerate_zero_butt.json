@@ -1,0 +1,23 @@
+{
+  "probe": "CoreGraphics/PathDerived/outline_degenerate_zero_butt",
+  "records": [
+    {
+      "key": "path",
+      "kind": "value",
+      "value": {
+        "box": ["+Infinity", "+Infinity", 0.0, 0.0],
+        "controlBox": ["+Infinity", "+Infinity", 0.0, 0.0],
+        "counts": [0, 0, 0, 0, 0],
+        "elements": [],
+        "empty": false,
+        "evenOdd": [false, false, false, false, false, false, false, false, false],
+        "null": true,
+        "subpaths": 0,
+        "winding": [false, false, false, false, false, false, false, false, false]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9d91dccd0be4fa56e0b28720fa30975c8e5a0bf3421c4978ec6ba031739849a2"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "CoreGraphics/PathDerived/meeting_tolerance_milli",
+  "records": [
+    {
+      "key": "overlapping",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "separated",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b74c038e67bed56f9f6e1d98133bc9e677d264e161e71cc90ac0e22205ff13d8"
+}

@@ -1,0 +1,78 @@
+{
+  "probe": "CoreGraphics/PathDerived/flatten_quadratic_one",
+  "records": [
+    {
+      "key": "path",
+      "kind": "value",
+      "value": {
+        "box": [0.0, 0.0, 100.0, 50.0],
+        "controlBox": [0.0, 0.0, 100.0, 50.0],
+        "counts": [1, 8, 0, 0, 0],
+        "elements": [
+          {
+            "points": [
+              [0.0, 0.0]
+            ],
+            "type": 0
+          },
+          {
+            "points": [
+              [12.5, 21.875]
+            ],
+            "type": 1
+          },
+          {
+            "points": [
+              [25.0, 37.5]
+            ],
+            "type": 1
+          },
+          {
+            "points": [
+              [37.5, 46.875]
+            ],
+            "type": 1
+          },
+          {
+            "points": [
+              [50.0, 50.0]
+            ],
+            "type": 1
+          },
+          {
+            "points": [
+              [62.5, 46.875]
+            ],
+            "type": 1
+          },
+          {
+            "points": [
+              [75.0, 37.5]
+            ],
+            "type": 1
+          },
+          {
+            "points": [
+              [87.5, 21.875]
+            ],
+            "type": 1
+          },
+          {
+            "points": [
+              [100.0, 0.0]
+            ],
+            "type": 1
+          }
+        ],
+        "empty": false,
+        "evenOdd": [true, false],
+        "null": false,
+        "subpaths": 1,
+        "winding": [true, false]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a2a99050ec3b43b1a6084a766074d7a8a59680bf8d05809e8a186e044e0f4017"
+}

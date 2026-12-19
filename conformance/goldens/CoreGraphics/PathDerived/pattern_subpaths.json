@@ -1,0 +1,72 @@
+{
+  "probe": "CoreGraphics/PathDerived/pattern_subpaths",
+  "records": [
+    {
+      "key": "path",
+      "kind": "value",
+      "value": {
+        "box": [0.0, 0.0, 50.0, 20.0],
+        "controlBox": [0.0, 0.0, 50.0, 20.0],
+        "counts": [4, 4, 0, 0, 0],
+        "elements": [
+          {
+            "points": [
+              [0.0, 0.0]
+            ],
+            "type": 0
+          },
+          {
+            "points": [
+              [30.0, 0.0]
+            ],
+            "type": 1
+          },
+          {
+            "points": [
+              [40.0, 0.0]
+            ],
+            "type": 0
+          },
+          {
+            "points": [
+              [50.0, 0.0]
+            ],
+            "type": 1
+          },
+          {
+            "points": [
+              [0.0, 20.0]
+            ],
+            "type": 0
+          },
+          {
+            "points": [
+              [30.0, 20.0]
+            ],
+            "type": 1
+          },
+          {
+            "points": [
+              [40.0, 20.0]
+            ],
+            "type": 0
+          },
+          {
+            "points": [
+              [50.0, 20.0]
+            ],
+            "type": 1
+          }
+        ],
+        "empty": false,
+        "evenOdd": [false, false, false],
+        "null": false,
+        "subpaths": 4,
+        "winding": [false, false, false]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "081496cafdc2abd482be9c8a86034dc4f07cf67f6114eb1bae2f14a07df3e36d"
+}

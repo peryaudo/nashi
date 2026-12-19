@@ -1,0 +1,33 @@
+{
+  "probe": "CoreGraphics/PathDerived/set_intersection_partial_side",
+  "records": [
+    {
+      "key": "path",
+      "kind": "value",
+      "value": {
+        "box": ["+Infinity", "+Infinity", 0.0, 0.0],
+        "controlBox": ["+Infinity", "+Infinity", 0.0, 0.0],
+        "counts": [0, 0, 0, 0, 0],
+        "elements": [],
+        "empty": true,
+        "evenOdd": [false, false, false, false],
+        "null": true,
+        "subpaths": 0,
+        "winding": [false, false, false, false]
+      }
+    },
+    {
+      "key": "equalsFirst",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "equalsSecond",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "250619af186f7b5c85fa9b1aa630f772e65a85d451efae79e484a8cade9c077d"
+}

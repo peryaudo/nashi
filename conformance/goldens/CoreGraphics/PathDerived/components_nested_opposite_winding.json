@@ -1,0 +1,92 @@
+{
+  "probe": "CoreGraphics/PathDerived/components_nested_opposite_winding",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "parts",
+      "kind": "value",
+      "value": [
+        {
+          "box": [0.0, 0.0, 100.0, 100.0],
+          "controlBox": [0.0, 0.0, 100.0, 100.0],
+          "counts": [2, 6, 0, 0, 2],
+          "elements": [
+            {
+              "points": [
+                [100.0, 100.0]
+              ],
+              "type": 0
+            },
+            {
+              "points": [
+                [0.0, 100.0]
+              ],
+              "type": 1
+            },
+            {
+              "points": [
+                [0.0, 0.0]
+              ],
+              "type": 1
+            },
+            {
+              "points": [
+                [100.0, 0.0]
+              ],
+              "type": 1
+            },
+            {
+              "points": [],
+              "type": 4
+            },
+            {
+              "points": [
+                [25.0, 25.0]
+              ],
+              "type": 0
+            },
+            {
+              "points": [
+                [25.0, 75.0]
+              ],
+              "type": 1
+            },
+            {
+              "points": [
+                [75.0, 75.0]
+              ],
+              "type": 1
+            },
+            {
+              "points": [
+                [75.0, 25.0]
+              ],
+              "type": 1
+            },
+            {
+              "points": [],
+              "type": 4
+            }
+          ],
+          "empty": false,
+          "evenOdd": [true, false, true, false],
+          "null": false,
+          "subpaths": 2,
+          "winding": [true, false, true, false]
+        }
+      ]
+    },
+    {
+      "key": "equalsInput",
+      "kind": "value",
+      "value": [false]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "08dec3c48bb8e4c40a3c19612e89766094d2cd3f9ab2a3a1a3c04a58a42520a1"
+}

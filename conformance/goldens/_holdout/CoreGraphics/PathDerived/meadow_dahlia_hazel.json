@@ -1,0 +1,18 @@
+{
+  "probe": "CoreGraphics/PathDerived/meadow_dahlia_hazel",
+  "records": [
+    {
+      "key": "forward",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "reverse",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5a7431cc85d81fe0c74d2203e49cc5a00d54655ac4fcb80d1b9d7348d1aa5793"
+}

@@ -1,0 +1,33 @@
+{
+  "probe": "CoreGraphics/PathDerived/normalize_degenerate_empty",
+  "records": [
+    {
+      "key": "path",
+      "kind": "value",
+      "value": {
+        "box": ["+Infinity", "+Infinity", 0.0, 0.0],
+        "controlBox": ["+Infinity", "+Infinity", 0.0, 0.0],
+        "counts": [0, 0, 0, 0, 0],
+        "elements": [],
+        "empty": true,
+        "evenOdd": [false, false, false, false],
+        "null": true,
+        "subpaths": 0,
+        "winding": [false, false, false, false]
+      }
+    },
+    {
+      "key": "equalsInput",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "rectangle",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7f835199a51fcef6ad734f46560eeec5d511a47a7ad701f13098ad1cab360763"
+}

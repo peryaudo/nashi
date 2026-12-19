@@ -1,0 +1,62 @@
+{
+  "probe": "CoreGraphics/PathDerived/set_intersection_same_object",
+  "records": [
+    {
+      "key": "path",
+      "kind": "value",
+      "value": {
+        "box": [0.0, 0.0, 100.0, 100.0],
+        "controlBox": [0.0, 0.0, 100.0, 100.0],
+        "counts": [1, 3, 0, 0, 1],
+        "elements": [
+          {
+            "points": [
+              [100.0, 100.0]
+            ],
+            "type": 0
+          },
+          {
+            "points": [
+              [0.0, 100.0]
+            ],
+            "type": 1
+          },
+          {
+            "points": [
+              [0.0, 0.0]
+            ],
+            "type": 1
+          },
+          {
+            "points": [
+              [100.0, 0.0]
+            ],
+            "type": 1
+          },
+          {
+            "points": [],
+            "type": 4
+          }
+        ],
+        "empty": false,
+        "evenOdd": [true, true, false, false],
+        "null": false,
+        "subpaths": 1,
+        "winding": [true, true, false, false]
+      }
+    },
+    {
+      "key": "equalsFirst",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "equalsSecond",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "979a483a77fd2668de15997956e06241d36513bf01ae8353e98e781cec1a7e0c"
+}

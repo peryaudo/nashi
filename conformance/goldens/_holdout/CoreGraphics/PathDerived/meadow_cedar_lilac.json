@@ -1,0 +1,52 @@
+{
+  "probe": "CoreGraphics/PathDerived/meadow_cedar_lilac",
+  "records": [
+    {
+      "key": "path",
+      "kind": "value",
+      "value": {
+        "box": [30.0, 30.0, 30.0, 30.0],
+        "controlBox": [30.0, 30.0, 30.0, 30.0],
+        "counts": [1, 2, 0, 0, 0],
+        "elements": [
+          {
+            "points": [
+              [60.0, 30.0]
+            ],
+            "type": 0
+          },
+          {
+            "points": [
+              [60.0, 60.0]
+            ],
+            "type": 1
+          },
+          {
+            "points": [
+              [30.0, 60.0]
+            ],
+            "type": 1
+          }
+        ],
+        "empty": false,
+        "evenOdd": [false, true, false],
+        "null": false,
+        "subpaths": 1,
+        "winding": [false, true, false]
+      }
+    },
+    {
+      "key": "equalsFirst",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "equalsSecond",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7cbc69717e6423ffb8995bcad26507bb2bc3de5c4fcd3b6214f60b14904a1cd0"
+}

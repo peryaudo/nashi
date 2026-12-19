@@ -1,0 +1,60 @@
+{
+  "probe": "CoreGraphics/PathDerived/pattern_phase_period",
+  "records": [
+    {
+      "key": "path",
+      "kind": "value",
+      "value": {
+        "box": [0.0, 0.0, 100.0, 0.0],
+        "controlBox": [0.0, 0.0, 100.0, 0.0],
+        "counts": [3, 3, 0, 0, 0],
+        "elements": [
+          {
+            "points": [
+              [0.0, 0.0]
+            ],
+            "type": 0
+          },
+          {
+            "points": [
+              [30.0, 0.0]
+            ],
+            "type": 1
+          },
+          {
+            "points": [
+              [40.0, 0.0]
+            ],
+            "type": 0
+          },
+          {
+            "points": [
+              [70.0, 0.0]
+            ],
+            "type": 1
+          },
+          {
+            "points": [
+              [80.0, 0.0]
+            ],
+            "type": 0
+          },
+          {
+            "points": [
+              [100.0, 0.0]
+            ],
+            "type": 1
+          }
+        ],
+        "empty": false,
+        "evenOdd": [false, false, false],
+        "null": false,
+        "subpaths": 3,
+        "winding": [false, false, false]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9e4f2d94423a7c3a6f2cf4a08cceeef558bbad0952f9fd5862d170da126d1ff4"
+}

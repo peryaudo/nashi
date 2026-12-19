@@ -1,0 +1,82 @@
+{
+  "probe": "CoreGraphics/PathDerived/outline_reversal_bevel",
+  "records": [
+    {
+      "key": "path",
+      "kind": "value",
+      "value": {
+        "box": [0.0, -12.0, 50.0, 24.0],
+        "controlBox": [0.0, -12.0, 50.0, 24.0],
+        "counts": [1, 8, 0, 0, 1],
+        "elements": [
+          {
+            "points": [
+              [0.0, 12.0]
+            ],
+            "type": 0
+          },
+          {
+            "points": [
+              [50.0, 12.0]
+            ],
+            "type": 1
+          },
+          {
+            "points": [
+              [50.0, -12.0]
+            ],
+            "type": 1
+          },
+          {
+            "points": [
+              [0.0, -12.0]
+            ],
+            "type": 1
+          },
+          {
+            "points": [
+              [0.0, 12.0]
+            ],
+            "type": 1
+          },
+          {
+            "points": [
+              [50.0, 12.0]
+            ],
+            "type": 1
+          },
+          {
+            "points": [
+              [50.0, -12.0]
+            ],
+            "type": 1
+          },
+          {
+            "points": [
+              [0.0, -12.0]
+            ],
+            "type": 1
+          },
+          {
+            "points": [
+              [0.0, 12.0]
+            ],
+            "type": 1
+          },
+          {
+            "points": [],
+            "type": 4
+          }
+        ],
+        "empty": false,
+        "evenOdd": [false, false, false],
+        "null": false,
+        "subpaths": 1,
+        "winding": [false, false, false]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "badb9c1411aad56d4bb155ddec2e526b7621d18d21276cd4e1b64b0ae86b0a54"
+}

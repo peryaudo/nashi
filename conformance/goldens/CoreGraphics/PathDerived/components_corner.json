@@ -1,0 +1,104 @@
+{
+  "probe": "CoreGraphics/PathDerived/components_corner",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "parts",
+      "kind": "value",
+      "value": [
+        {
+          "box": [100.0, 100.0, 50.0, 50.0],
+          "controlBox": [100.0, 100.0, 50.0, 50.0],
+          "counts": [1, 3, 0, 0, 1],
+          "elements": [
+            {
+              "points": [
+                [150.0, 150.0]
+              ],
+              "type": 0
+            },
+            {
+              "points": [
+                [100.0, 150.0]
+              ],
+              "type": 1
+            },
+            {
+              "points": [
+                [100.0, 100.0]
+              ],
+              "type": 1
+            },
+            {
+              "points": [
+                [150.0, 100.0]
+              ],
+              "type": 1
+            },
+            {
+              "points": [],
+              "type": 4
+            }
+          ],
+          "empty": false,
+          "evenOdd": [false, false, false, false],
+          "null": false,
+          "subpaths": 1,
+          "winding": [false, false, false, false]
+        },
+        {
+          "box": [0.0, 0.0, 100.0, 100.0],
+          "controlBox": [0.0, 0.0, 100.0, 100.0],
+          "counts": [1, 3, 0, 0, 1],
+          "elements": [
+            {
+              "points": [
+                [100.0, 100.0]
+              ],
+              "type": 0
+            },
+            {
+              "points": [
+                [0.0, 100.0]
+              ],
+              "type": 1
+            },
+            {
+              "points": [
+                [0.0, 0.0]
+              ],
+              "type": 1
+            },
+            {
+              "points": [
+                [100.0, 0.0]
+              ],
+              "type": 1
+            },
+            {
+              "points": [],
+              "type": 4
+            }
+          ],
+          "empty": false,
+          "evenOdd": [true, true, true, false],
+          "null": false,
+          "subpaths": 1,
+          "winding": [true, true, true, false]
+        }
+      ]
+    },
+    {
+      "key": "equalsInput",
+      "kind": "value",
+      "value": [false, false]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d0fdc7726c8bccef696a33861087ff088291dd58a0080a964eeab1210a1e88b9"
+}

@@ -1,0 +1,22 @@
+{
+  "probe": "CoreGraphics/PathDerived/flatten_threshold_nan",
+  "records": [
+    {
+      "key": "path",
+      "kind": "value",
+      "value": {
+        "box": [-100.0, -100.0, 200.0, 200.0],
+        "controlBox": [-100.0, -100.0, 200.0, 200.0],
+        "counts": [1, 4, 0, 0, 1],
+        "empty": false,
+        "evenOdd": [],
+        "null": false,
+        "subpaths": 1,
+        "winding": []
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ac3fd2b45f20548800c61c66dfd65164ac9d911a6851a64916790b97232356de"
+}

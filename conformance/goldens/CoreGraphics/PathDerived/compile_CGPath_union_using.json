@@ -1,0 +1,13 @@
+{
+  "probe": "CoreGraphics/PathDerived/compile_CGPath_union_using",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1a13c8dee7c32bc423e5960ba1949377579ebd1b67f60799a51ebeb6bdffe7b4"
+}

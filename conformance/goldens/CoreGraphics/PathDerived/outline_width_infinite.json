@@ -1,0 +1,58 @@
+{
+  "probe": "CoreGraphics/PathDerived/outline_width_infinite",
+  "records": [
+    {
+      "key": "path",
+      "kind": "value",
+      "value": {
+        "box": ["+Infinity", "+Infinity", 0.0, 0.0],
+        "controlBox": ["+Infinity", "+Infinity", 0.0, 0.0],
+        "counts": [1, 4, 0, 0, 1],
+        "elements": [
+          {
+            "points": [
+              ["NaN", "NaN"]
+            ],
+            "type": 0
+          },
+          {
+            "points": [
+              ["NaN", "NaN"]
+            ],
+            "type": 1
+          },
+          {
+            "points": [
+              ["NaN", "NaN"]
+            ],
+            "type": 1
+          },
+          {
+            "points": [
+              ["NaN", "NaN"]
+            ],
+            "type": 1
+          },
+          {
+            "points": [
+              ["NaN", "NaN"]
+            ],
+            "type": 1
+          },
+          {
+            "points": [],
+            "type": 4
+          }
+        ],
+        "empty": false,
+        "evenOdd": [false, false, false],
+        "null": true,
+        "subpaths": 1,
+        "winding": [false, false, false]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e32b1cc372d0f1df50c1bb28e311c9482fc9a65b8535e42dfdef9046f4950bc8"
+}

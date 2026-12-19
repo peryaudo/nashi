@@ -1,0 +1,46 @@
+{
+  "probe": "CoreGraphics/PathDerived/clip_lineIntersection_nested_winding",
+  "records": [
+    {
+      "key": "path",
+      "kind": "value",
+      "value": {
+        "box": [0.0, 50.0, 100.0, 0.0],
+        "controlBox": [0.0, 50.0, 100.0, 0.0],
+        "counts": [1, 1, 0, 0, 0],
+        "elements": [
+          {
+            "points": [
+              [0.0, 50.0]
+            ],
+            "type": 0
+          },
+          {
+            "points": [
+              [100.0, 50.0]
+            ],
+            "type": 1
+          }
+        ],
+        "empty": false,
+        "evenOdd": [false, false, false],
+        "null": false,
+        "subpaths": 1,
+        "winding": [false, false, false]
+      }
+    },
+    {
+      "key": "equalsFirst",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "equalsSecond",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "618f87e635dad362166069c1fe410456687bc2fb7dd860f9af40a7fe60bd7b3e"
+}

@@ -1,0 +1,52 @@
+{
+  "probe": "CoreGraphics/PathDerived/meadow_amber_iris",
+  "records": [
+    {
+      "key": "path",
+      "kind": "value",
+      "value": {
+        "box": [-12.727922, -12.727922, 25.455844, 25.455844],
+        "controlBox": [-12.727922, -12.727922, 25.455844, 25.455844],
+        "counts": [1, 3, 0, 0, 1],
+        "elements": [
+          {
+            "points": [
+              [-12.727922, 0.0]
+            ],
+            "type": 0
+          },
+          {
+            "points": [
+              [0.0, 12.727922]
+            ],
+            "type": 1
+          },
+          {
+            "points": [
+              [12.727922, 0.0]
+            ],
+            "type": 1
+          },
+          {
+            "points": [
+              [0.0, -12.727922]
+            ],
+            "type": 1
+          },
+          {
+            "points": [],
+            "type": 4
+          }
+        ],
+        "empty": false,
+        "evenOdd": [false, false, true],
+        "null": false,
+        "subpaths": 1,
+        "winding": [false, false, true]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ddea321e5c5ad3b0c5db594bf02538ac3df3dc8ffe53b7d59683ff45667de226"
+}

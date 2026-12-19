@@ -1,0 +1,48 @@
+{
+  "probe": "CoreGraphics/PathDerived/pattern_lengths_single",
+  "records": [
+    {
+      "key": "path",
+      "kind": "value",
+      "value": {
+        "box": [0.0, 0.0, 90.0, 0.0],
+        "controlBox": [0.0, 0.0, 90.0, 0.0],
+        "counts": [2, 2, 0, 0, 0],
+        "elements": [
+          {
+            "points": [
+              [0.0, 0.0]
+            ],
+            "type": 0
+          },
+          {
+            "points": [
+              [30.0, 0.0]
+            ],
+            "type": 1
+          },
+          {
+            "points": [
+              [60.0, 0.0]
+            ],
+            "type": 0
+          },
+          {
+            "points": [
+              [90.0, 0.0]
+            ],
+            "type": 1
+          }
+        ],
+        "empty": false,
+        "evenOdd": [false, false, false],
+        "null": false,
+        "subpaths": 2,
+        "winding": [false, false, false]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0b4166326ae05337fe2c342d07bf9cf6db763805856485acdf520344c503747c"
+}

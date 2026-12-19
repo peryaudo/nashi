@@ -1,0 +1,82 @@
+{
+  "probe": "CoreGraphics/PathDerived/outline_reversal_miter",
+  "records": [
+    {
+      "key": "path",
+      "kind": "value",
+      "value": {
+        "box": [0.0, -12.0, 50.0, 24.0],
+        "controlBox": [0.0, -12.0, 50.0, 24.0],
+        "counts": [1, 8, 0, 0, 1],
+        "elements": [
+          {
+            "points": [
+              [0.0, 12.0]
+            ],
+            "type": 0
+          },
+          {
+            "points": [
+              [50.0, 12.0]
+            ],
+            "type": 1
+          },
+          {
+            "points": [
+              [50.0, -12.0]
+            ],
+            "type": 1
+          },
+          {
+            "points": [
+              [0.0, -12.0]
+            ],
+            "type": 1
+          },
+          {
+            "points": [
+              [0.0, 12.0]
+            ],
+            "type": 1
+          },
+          {
+            "points": [
+              [50.0, 12.0]
+            ],
+            "type": 1
+          },
+          {
+            "points": [
+              [50.0, -12.0]
+            ],
+            "type": 1
+          },
+          {
+            "points": [
+              [0.0, -12.0]
+            ],
+            "type": 1
+          },
+          {
+            "points": [
+              [0.0, 12.0]
+            ],
+            "type": 1
+          },
+          {
+            "points": [],
+            "type": 4
+          }
+        ],
+        "empty": false,
+        "evenOdd": [false, false, false],
+        "null": false,
+        "subpaths": 1,
+        "winding": [false, false, false]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "696e9546b9632dc596463913a355c8a8ef634d2bdad159c4f938d4762af47d5c"
+}

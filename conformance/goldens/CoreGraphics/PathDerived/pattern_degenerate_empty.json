@@ -1,0 +1,23 @@
+{
+  "probe": "CoreGraphics/PathDerived/pattern_degenerate_empty",
+  "records": [
+    {
+      "key": "path",
+      "kind": "value",
+      "value": {
+        "box": ["+Infinity", "+Infinity", 0.0, 0.0],
+        "controlBox": ["+Infinity", "+Infinity", 0.0, 0.0],
+        "counts": [0, 0, 0, 0, 0],
+        "elements": [],
+        "empty": false,
+        "evenOdd": [false, false, false],
+        "null": true,
+        "subpaths": 0,
+        "winding": [false, false, false]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e0ffd54d61916f1314142c9555cc31e800a5db0436f8c607e2839089e343d756"
+}

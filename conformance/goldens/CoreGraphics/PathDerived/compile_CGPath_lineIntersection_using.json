@@ -1,0 +1,13 @@
+{
+  "probe": "CoreGraphics/PathDerived/compile_CGPath_lineIntersection_using",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2039e87750e08d82e5c7b0f1988aaa67719de3002a9001bf6eb9522dd6f464e2"
+}

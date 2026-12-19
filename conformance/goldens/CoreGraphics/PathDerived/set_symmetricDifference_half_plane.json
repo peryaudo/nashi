@@ -1,0 +1,32 @@
+{
+  "probe": "CoreGraphics/PathDerived/set_symmetricDifference_half_plane",
+  "records": [
+    {
+      "key": "path",
+      "kind": "value",
+      "value": {
+        "box": [-100.0, -200.0, 300.0, 400.0],
+        "controlBox": [-100.0, -200.0, 300.0, 400.0],
+        "counts": [1, 5, 0, 4, 1],
+        "empty": false,
+        "evenOdd": [false, true, true],
+        "null": false,
+        "subpaths": 1,
+        "winding": [false, true, true]
+      }
+    },
+    {
+      "key": "equalsFirst",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "equalsSecond",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "001aa5a1f321c2fce43ae526caaebd333b094a83fe83999ac3e37799ff5e8d28"
+}

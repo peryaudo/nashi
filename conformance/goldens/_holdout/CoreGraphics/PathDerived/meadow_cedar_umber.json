@@ -1,0 +1,88 @@
+{
+  "probe": "CoreGraphics/PathDerived/meadow_cedar_umber",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "parts",
+      "kind": "value",
+      "value": [
+        {
+          "box": [0.0, 0.0, 90.0, 90.0],
+          "controlBox": [0.0, 0.0, 90.0, 90.0],
+          "counts": [1, 7, 0, 0, 1],
+          "elements": [
+            {
+              "points": [
+                [60.0, 30.0]
+              ],
+              "type": 0
+            },
+            {
+              "points": [
+                [90.0, 30.0]
+              ],
+              "type": 1
+            },
+            {
+              "points": [
+                [90.0, 90.0]
+              ],
+              "type": 1
+            },
+            {
+              "points": [
+                [30.0, 90.0]
+              ],
+              "type": 1
+            },
+            {
+              "points": [
+                [30.0, 60.0]
+              ],
+              "type": 1
+            },
+            {
+              "points": [
+                [0.0, 60.0]
+              ],
+              "type": 1
+            },
+            {
+              "points": [
+                [0.0, 0.0]
+              ],
+              "type": 1
+            },
+            {
+              "points": [
+                [60.0, 0.0]
+              ],
+              "type": 1
+            },
+            {
+              "points": [],
+              "type": 4
+            }
+          ],
+          "empty": false,
+          "evenOdd": [true, true, true, false],
+          "null": false,
+          "subpaths": 1,
+          "winding": [true, true, true, false]
+        }
+      ]
+    },
+    {
+      "key": "equalsInput",
+      "kind": "value",
+      "value": [false]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "41d19281271a39c1ff8693e856833f6ed6f1c9b2fd9df78edbdb2e63b317d958"
+}

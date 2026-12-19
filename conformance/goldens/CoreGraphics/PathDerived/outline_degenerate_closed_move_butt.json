@@ -1,0 +1,23 @@
+{
+  "probe": "CoreGraphics/PathDerived/outline_degenerate_closed_move_butt",
+  "records": [
+    {
+      "key": "path",
+      "kind": "value",
+      "value": {
+        "box": ["+Infinity", "+Infinity", 0.0, 0.0],
+        "controlBox": ["+Infinity", "+Infinity", 0.0, 0.0],
+        "counts": [0, 0, 0, 0, 0],
+        "elements": [],
+        "empty": false,
+        "evenOdd": [false, false, false, false, false, false, false, false, false],
+        "null": true,
+        "subpaths": 0,
+        "winding": [false, false, false, false, false, false, false, false, false]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b6fcdf45dab2fd55ae84041fda1f2c721643de7b513ee5f2b18940dcc52300f7"
+}

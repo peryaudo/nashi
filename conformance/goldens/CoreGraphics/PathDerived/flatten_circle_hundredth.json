@@ -1,0 +1,27 @@
+{
+  "probe": "CoreGraphics/PathDerived/flatten_circle_hundredth",
+  "records": [
+    {
+      "key": "path",
+      "kind": "value",
+      "value": {
+        "box": [-100.0, -100.0, 200.0, 200.0],
+        "controlBox": [-100.0, -100.0, 200.0, 200.0],
+        "counts": [1, 256, 0, 0, 1],
+        "empty": false,
+        "evenOdd": [true, true, true, false],
+        "null": false,
+        "subpaths": 1,
+        "winding": [true, true, true, false]
+      }
+    },
+    {
+      "key": "largestMidpointDeviation",
+      "kind": "value",
+      "value": 0.019694
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b218fad5351178bef57f4a8f478e7c369c35f9a12d7b8316c5589162dee89727"
+}

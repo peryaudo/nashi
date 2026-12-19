@@ -1,0 +1,33 @@
+{
+  "probe": "CoreGraphics/PathDerived/flatten_empty",
+  "records": [
+    {
+      "key": "path",
+      "kind": "value",
+      "value": {
+        "box": ["+Infinity", "+Infinity", 0.0, 0.0],
+        "controlBox": ["+Infinity", "+Infinity", 0.0, 0.0],
+        "counts": [0, 0, 0, 0, 0],
+        "elements": [],
+        "empty": true,
+        "evenOdd": [],
+        "null": true,
+        "subpaths": 0,
+        "winding": []
+      }
+    },
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "rectangle",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "43e5e2f37488ce20a0d2665cf98b27dd2524503e03c3ed2e6891c2b3776d2d8c"
+}

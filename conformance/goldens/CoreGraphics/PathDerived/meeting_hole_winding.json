@@ -1,0 +1,18 @@
+{
+  "probe": "CoreGraphics/PathDerived/meeting_hole_winding",
+  "records": [
+    {
+      "key": "forward",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "reverse",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "30837b31ff1ae03452e4503b6854fd7e066a0378a51ebc17bd7fdb0f7555e87b"
+}

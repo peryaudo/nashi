@@ -1,0 +1,78 @@
+{
+  "probe": "CoreGraphics/PathDerived/meadow_birch_juniper",
+  "records": [
+    {
+      "key": "path",
+      "kind": "value",
+      "value": {
+        "box": [0.0, 0.0, 60.0, 60.0],
+        "controlBox": [0.0, 0.0, 60.0, 60.0],
+        "counts": [2, 4, 0, 0, 2],
+        "elements": [
+          {
+            "points": [
+              [60.0, 60.0]
+            ],
+            "type": 0
+          },
+          {
+            "points": [
+              [30.0, 30.0]
+            ],
+            "type": 1
+          },
+          {
+            "points": [
+              [60.0, 0.0]
+            ],
+            "type": 1
+          },
+          {
+            "points": [],
+            "type": 4
+          },
+          {
+            "points": [
+              [30.0, 30.0]
+            ],
+            "type": 0
+          },
+          {
+            "points": [
+              [0.0, 60.0]
+            ],
+            "type": 1
+          },
+          {
+            "points": [
+              [0.0, 0.0]
+            ],
+            "type": 1
+          },
+          {
+            "points": [],
+            "type": 4
+          }
+        ],
+        "empty": false,
+        "evenOdd": [true, false, true, false],
+        "null": false,
+        "subpaths": 2,
+        "winding": [true, false, true, false]
+      }
+    },
+    {
+      "key": "equalsInput",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "rectangle",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3b4eb0aef1df298524b7fb6daecda3418624e56c24cc17c3c49bd45606f61382"
+}

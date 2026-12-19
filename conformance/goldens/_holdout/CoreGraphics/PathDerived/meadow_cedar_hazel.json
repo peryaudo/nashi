@@ -1,0 +1,62 @@
+{
+  "probe": "CoreGraphics/PathDerived/meadow_cedar_hazel",
+  "records": [
+    {
+      "key": "path",
+      "kind": "value",
+      "value": {
+        "box": [0.0, 0.0, 120.0, 60.0],
+        "controlBox": [0.0, 0.0, 120.0, 60.0],
+        "counts": [1, 3, 0, 0, 1],
+        "elements": [
+          {
+            "points": [
+              [0.0, 0.0]
+            ],
+            "type": 0
+          },
+          {
+            "points": [
+              [120.0, 0.0]
+            ],
+            "type": 1
+          },
+          {
+            "points": [
+              [120.0, 60.0]
+            ],
+            "type": 1
+          },
+          {
+            "points": [
+              [0.0, 60.0]
+            ],
+            "type": 1
+          },
+          {
+            "points": [],
+            "type": 4
+          }
+        ],
+        "empty": false,
+        "evenOdd": [true, true, false, false],
+        "null": false,
+        "subpaths": 1,
+        "winding": [true, true, false, false]
+      }
+    },
+    {
+      "key": "equalsFirst",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "equalsSecond",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e5109501e488c38a57a4e7d5632a83e9e84cc9c20e4ccbfd37558c474a5dd059"
+}

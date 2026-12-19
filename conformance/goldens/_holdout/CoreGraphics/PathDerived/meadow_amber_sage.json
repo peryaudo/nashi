@@ -1,0 +1,58 @@
+{
+  "probe": "CoreGraphics/PathDerived/meadow_amber_sage",
+  "records": [
+    {
+      "key": "path",
+      "kind": "value",
+      "value": {
+        "box": [-9.0, 0.0, 18.0, 20.0],
+        "controlBox": [-9.0, 0.0, 18.0, 20.0],
+        "counts": [1, 4, 0, 0, 1],
+        "elements": [
+          {
+            "points": [
+              [-9.0, 0.0]
+            ],
+            "type": 0
+          },
+          {
+            "points": [
+              [-9.0, 20.0]
+            ],
+            "type": 1
+          },
+          {
+            "points": [
+              [9.0, 20.0]
+            ],
+            "type": 1
+          },
+          {
+            "points": [
+              [9.0, 0.0]
+            ],
+            "type": 1
+          },
+          {
+            "points": [
+              [-9.0, 0.0]
+            ],
+            "type": 1
+          },
+          {
+            "points": [],
+            "type": 4
+          }
+        ],
+        "empty": false,
+        "evenOdd": [false, false, true],
+        "null": false,
+        "subpaths": 1,
+        "winding": [false, false, true]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "91cb877c0af288f803c960754833d0da713fc1d9633d91d93bdce358374da759"
+}

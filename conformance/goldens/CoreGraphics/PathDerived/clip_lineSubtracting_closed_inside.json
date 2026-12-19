@@ -1,0 +1,33 @@
+{
+  "probe": "CoreGraphics/PathDerived/clip_lineSubtracting_closed_inside",
+  "records": [
+    {
+      "key": "path",
+      "kind": "value",
+      "value": {
+        "box": ["+Infinity", "+Infinity", 0.0, 0.0],
+        "controlBox": ["+Infinity", "+Infinity", 0.0, 0.0],
+        "counts": [0, 0, 0, 0, 0],
+        "elements": [],
+        "empty": true,
+        "evenOdd": [false, false, false],
+        "null": true,
+        "subpaths": 0,
+        "winding": [false, false, false]
+      }
+    },
+    {
+      "key": "equalsFirst",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "equalsSecond",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fd83ab99ceac990407383b33eadb5f7aeda6281b9bb757968e18dc9a9dd8c5f3"
+}

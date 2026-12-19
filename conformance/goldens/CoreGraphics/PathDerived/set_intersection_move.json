@@ -1,0 +1,33 @@
+{
+  "probe": "CoreGraphics/PathDerived/set_intersection_move",
+  "records": [
+    {
+      "key": "path",
+      "kind": "value",
+      "value": {
+        "box": ["+Infinity", "+Infinity", 0.0, 0.0],
+        "controlBox": ["+Infinity", "+Infinity", 0.0, 0.0],
+        "counts": [0, 0, 0, 0, 0],
+        "elements": [],
+        "empty": true,
+        "evenOdd": [false, false, false, false],
+        "null": true,
+        "subpaths": 0,
+        "winding": [false, false, false, false]
+      }
+    },
+    {
+      "key": "equalsFirst",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "equalsSecond",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b5cb21dea6e72ec57a0e0bec32e89245f552645e054dd1bdc49eb2977c3ec2c9"
+}

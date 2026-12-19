@@ -1,0 +1,114 @@
+{
+  "probe": "CoreGraphics/PathDerived/set_symmetricDifference_clockwise",
+  "records": [
+    {
+      "key": "path",
+      "kind": "value",
+      "value": {
+        "box": [0.0, 0.0, 150.0, 150.0],
+        "controlBox": [0.0, 0.0, 150.0, 150.0],
+        "counts": [2, 10, 0, 0, 2],
+        "elements": [
+          {
+            "points": [
+              [150.0, 150.0]
+            ],
+            "type": 0
+          },
+          {
+            "points": [
+              [50.0, 150.0]
+            ],
+            "type": 1
+          },
+          {
+            "points": [
+              [50.0, 100.0]
+            ],
+            "type": 1
+          },
+          {
+            "points": [
+              [100.0, 100.0]
+            ],
+            "type": 1
+          },
+          {
+            "points": [
+              [100.0, 50.0]
+            ],
+            "type": 1
+          },
+          {
+            "points": [
+              [150.0, 50.0]
+            ],
+            "type": 1
+          },
+          {
+            "points": [],
+            "type": 4
+          },
+          {
+            "points": [
+              [100.0, 50.0]
+            ],
+            "type": 0
+          },
+          {
+            "points": [
+              [50.0, 50.0]
+            ],
+            "type": 1
+          },
+          {
+            "points": [
+              [50.0, 100.0]
+            ],
+            "type": 1
+          },
+          {
+            "points": [
+              [0.0, 100.0]
+            ],
+            "type": 1
+          },
+          {
+            "points": [
+              [0.0, 0.0]
+            ],
+            "type": 1
+          },
+          {
+            "points": [
+              [100.0, 0.0]
+            ],
+            "type": 1
+          },
+          {
+            "points": [],
+            "type": 4
+          }
+        ],
+        "empty": false,
+        "evenOdd": [true, false, true, false],
+        "null": false,
+        "subpaths": 2,
+        "winding": [true, false, true, false]
+      }
+    },
+    {
+      "key": "equalsFirst",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "equalsSecond",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4c07f59e57684bc88abec094083288e1bdf916013ad450d82cff986206186e40"
+}

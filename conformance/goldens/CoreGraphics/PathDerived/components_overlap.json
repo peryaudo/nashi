@@ -1,0 +1,88 @@
+{
+  "probe": "CoreGraphics/PathDerived/components_overlap",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "parts",
+      "kind": "value",
+      "value": [
+        {
+          "box": [0.0, 0.0, 150.0, 150.0],
+          "controlBox": [0.0, 0.0, 150.0, 150.0],
+          "counts": [1, 7, 0, 0, 1],
+          "elements": [
+            {
+              "points": [
+                [100.0, 50.0]
+              ],
+              "type": 0
+            },
+            {
+              "points": [
+                [150.0, 50.0]
+              ],
+              "type": 1
+            },
+            {
+              "points": [
+                [150.0, 150.0]
+              ],
+              "type": 1
+            },
+            {
+              "points": [
+                [50.0, 150.0]
+              ],
+              "type": 1
+            },
+            {
+              "points": [
+                [50.0, 100.0]
+              ],
+              "type": 1
+            },
+            {
+              "points": [
+                [0.0, 100.0]
+              ],
+              "type": 1
+            },
+            {
+              "points": [
+                [0.0, 0.0]
+              ],
+              "type": 1
+            },
+            {
+              "points": [
+                [100.0, 0.0]
+              ],
+              "type": 1
+            },
+            {
+              "points": [],
+              "type": 4
+            }
+          ],
+          "empty": false,
+          "evenOdd": [true, true, true, false],
+          "null": false,
+          "subpaths": 1,
+          "winding": [true, true, true, false]
+        }
+      ]
+    },
+    {
+      "key": "equalsInput",
+      "kind": "value",
+      "value": [false]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9656cbb1dd1fdb2a1317747868783a4a51ae649d2795cac81ffca009848c65cb"
+}

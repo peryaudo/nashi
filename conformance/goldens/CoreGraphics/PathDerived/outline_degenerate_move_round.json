@@ -1,0 +1,23 @@
+{
+  "probe": "CoreGraphics/PathDerived/outline_degenerate_move_round",
+  "records": [
+    {
+      "key": "path",
+      "kind": "value",
+      "value": {
+        "box": ["+Infinity", "+Infinity", 0.0, 0.0],
+        "controlBox": ["+Infinity", "+Infinity", 0.0, 0.0],
+        "counts": [0, 0, 0, 0, 0],
+        "elements": [],
+        "empty": false,
+        "evenOdd": [false, false, false, false, false, false, false, false, false],
+        "null": true,
+        "subpaths": 0,
+        "winding": [false, false, false, false, false, false, false, false, false]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "820082404b48feea533139d81ff271dee0cf74ab3e4926092eaec675ce38bd34"
+}

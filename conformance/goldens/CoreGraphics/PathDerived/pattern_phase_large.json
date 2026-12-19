@@ -1,0 +1,60 @@
+{
+  "probe": "CoreGraphics/PathDerived/pattern_phase_large",
+  "records": [
+    {
+      "key": "path",
+      "kind": "value",
+      "value": {
+        "box": [5.0, 0.0, 95.0, 0.0],
+        "controlBox": [5.0, 0.0, 95.0, 0.0],
+        "counts": [3, 3, 0, 0, 0],
+        "elements": [
+          {
+            "points": [
+              [5.0, 0.0]
+            ],
+            "type": 0
+          },
+          {
+            "points": [
+              [35.0, 0.0]
+            ],
+            "type": 1
+          },
+          {
+            "points": [
+              [45.0, 0.0]
+            ],
+            "type": 0
+          },
+          {
+            "points": [
+              [75.0, 0.0]
+            ],
+            "type": 1
+          },
+          {
+            "points": [
+              [85.0, 0.0]
+            ],
+            "type": 0
+          },
+          {
+            "points": [
+              [100.0, 0.0]
+            ],
+            "type": 1
+          }
+        ],
+        "empty": false,
+        "evenOdd": [false, false, false],
+        "null": false,
+        "subpaths": 3,
+        "winding": [false, false, false]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a18de4e3dbbf444d2b830eff98415152e0455c92db4a155bb7e465e437449b9b"
+}

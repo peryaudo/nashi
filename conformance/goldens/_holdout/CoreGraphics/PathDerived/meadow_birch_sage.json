@@ -1,0 +1,32 @@
+{
+  "probe": "CoreGraphics/PathDerived/meadow_birch_sage",
+  "records": [
+    {
+      "key": "path",
+      "kind": "value",
+      "value": {
+        "box": [-60.0, -60.0, 170.0, 120.0],
+        "controlBox": [-60.0, -60.0, 170.0, 120.0],
+        "counts": [1, 0, 0, 8, 1],
+        "empty": false,
+        "evenOdd": [true, true, false, true],
+        "null": false,
+        "subpaths": 1,
+        "winding": [true, true, false, true]
+      }
+    },
+    {
+      "key": "equalsFirst",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "equalsSecond",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7044dbe26e79e927003dceb0a09c23c54976f256a165bebc858bf4d9467544bf"
+}

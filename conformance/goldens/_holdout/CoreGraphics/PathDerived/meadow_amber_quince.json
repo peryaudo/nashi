@@ -1,0 +1,22 @@
+{
+  "probe": "CoreGraphics/PathDerived/meadow_amber_quince",
+  "records": [
+    {
+      "key": "path",
+      "kind": "value",
+      "value": {
+        "box": [-46.0, -46.0, 92.0, 92.0],
+        "controlBox": [-46.0, -46.0, 92.0, 92.0],
+        "counts": [2, 0, 0, 8, 2],
+        "empty": false,
+        "evenOdd": [false, false, false],
+        "null": false,
+        "subpaths": 2,
+        "winding": [false, false, false]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fbaef96af12f118802b8097cf036858a711d1f41514ab42aec0cd90840cec880"
+}

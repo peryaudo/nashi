@@ -1,0 +1,74 @@
+{
+  "probe": "CoreGraphics/PathDerived/meadow_birch_zinnia",
+  "records": [
+    {
+      "key": "path",
+      "kind": "value",
+      "value": {
+        "box": [0.0, 0.0, 60.0, 60.0],
+        "controlBox": [0.0, 0.0, 60.0, 60.0],
+        "counts": [1, 5, 0, 0, 1],
+        "elements": [
+          {
+            "points": [
+              [60.0, 30.0]
+            ],
+            "type": 0
+          },
+          {
+            "points": [
+              [30.0, 30.0]
+            ],
+            "type": 1
+          },
+          {
+            "points": [
+              [30.0, 60.0]
+            ],
+            "type": 1
+          },
+          {
+            "points": [
+              [0.0, 60.0]
+            ],
+            "type": 1
+          },
+          {
+            "points": [
+              [0.0, 0.0]
+            ],
+            "type": 1
+          },
+          {
+            "points": [
+              [60.0, 0.0]
+            ],
+            "type": 1
+          },
+          {
+            "points": [],
+            "type": 4
+          }
+        ],
+        "empty": false,
+        "evenOdd": [true, false, false, false],
+        "null": false,
+        "subpaths": 1,
+        "winding": [true, false, false, false]
+      }
+    },
+    {
+      "key": "equalsFirst",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "equalsSecond",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "059d397689846ed4a5b5bdbe4b3447f488d1bdb6fb07a7e075b9e2fe28a0b21d"
+}

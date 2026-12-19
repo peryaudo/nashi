@@ -1,0 +1,13 @@
+{
+  "probe": "CoreGraphics/PathDerived/compile_CGPath_lineSubtracting_using",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "353da377c26e7f5d0abe4b89c2dfca519fd65b5afde7288c0a73416ea97df373"
+}

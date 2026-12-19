@@ -1,0 +1,33 @@
+{
+  "probe": "CoreGraphics/PathDerived/set_symmetricDifference_equal",
+  "records": [
+    {
+      "key": "path",
+      "kind": "value",
+      "value": {
+        "box": ["+Infinity", "+Infinity", 0.0, 0.0],
+        "controlBox": ["+Infinity", "+Infinity", 0.0, 0.0],
+        "counts": [0, 0, 0, 0, 0],
+        "elements": [],
+        "empty": true,
+        "evenOdd": [false, false, false, false],
+        "null": true,
+        "subpaths": 0,
+        "winding": [false, false, false, false]
+      }
+    },
+    {
+      "key": "equalsFirst",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "equalsSecond",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1929a2eff629e561cad055bc5ed7622d1ca4207bdafba88a9ef6e2e212bf8a9d"
+}

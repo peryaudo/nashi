@@ -1,0 +1,76 @@
+{
+  "probe": "CoreGraphics/PathDerived/meadow_birch_kelp",
+  "records": [
+    {
+      "key": "path",
+      "kind": "value",
+      "value": {
+        "box": [-40.0, -40.0, 80.0, 80.0],
+        "controlBox": [-40.0, -40.0, 80.0, 80.0],
+        "counts": [1, 0, 0, 4, 1],
+        "elements": [
+          {
+            "points": [
+              [40.0, 0.0]
+            ],
+            "type": 0
+          },
+          {
+            "points": [
+              [40.0, 22.09139],
+              [22.09139, 40.0],
+              [0.0, 40.0]
+            ],
+            "type": 3
+          },
+          {
+            "points": [
+              [-22.09139, 40.0],
+              [-40.0, 22.09139],
+              [-40.0, 0.0]
+            ],
+            "type": 3
+          },
+          {
+            "points": [
+              [-40.0, -22.09139],
+              [-22.09139, -40.0],
+              [0.0, -40.0]
+            ],
+            "type": 3
+          },
+          {
+            "points": [
+              [22.09139, -40.0],
+              [40.0, -22.09139],
+              [40.0, 0.0]
+            ],
+            "type": 3
+          },
+          {
+            "points": [],
+            "type": 4
+          }
+        ],
+        "empty": false,
+        "evenOdd": [false, false, false, false],
+        "null": false,
+        "subpaths": 1,
+        "winding": [false, false, false, false]
+      }
+    },
+    {
+      "key": "equalsInput",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "rectangle",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "077909a2992be1a690e318c24913de5c3ba71c8be4c1a86633f967d261418b16"
+}

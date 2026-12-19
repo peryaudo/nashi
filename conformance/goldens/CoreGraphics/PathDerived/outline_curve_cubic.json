@@ -1,0 +1,22 @@
+{
+  "probe": "CoreGraphics/PathDerived/outline_curve_cubic",
+  "records": [
+    {
+      "key": "path",
+      "kind": "value",
+      "value": {
+        "box": [-10.0, 0.0, 120.0, 85.0],
+        "controlBox": [-10.0, 0.0, 120.0, 113.333333],
+        "counts": [1, 2, 0, 2, 1],
+        "empty": false,
+        "evenOdd": [false, false, true],
+        "null": false,
+        "subpaths": 1,
+        "winding": [false, false, true]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fae4b723ce34123b96a257172612edc543b861dddea02f4fcb23517614a34aa5"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "CoreGraphics/PathDerived/transform_nan",
+  "records": [
+    {
+      "key": "exists",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b85886f74ade894fdda3bafd890e3f314489caf3a9ba3a3531a641e235ad890c"
+}

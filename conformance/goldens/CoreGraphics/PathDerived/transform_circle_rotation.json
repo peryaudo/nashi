@@ -1,0 +1,105 @@
+{
+  "probe": "CoreGraphics/PathDerived/transform_circle_rotation",
+  "records": [
+    {
+      "key": "exists",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "path",
+      "kind": "value",
+      "value": {
+        "box": [-100.016698, -100.016698, 200.033395, 200.033395],
+        "controlBox": [-136.60254, -136.60254, 273.205081, 273.205081],
+        "counts": [1, 0, 0, 4, 1],
+        "elements": [
+          {
+            "bits": [
+              ["4055a6900584fbe6", "4048ffffffffffff"]
+            ],
+            "points": [
+              [86.60254, 50.0]
+            ],
+            "type": 0
+          },
+          {
+            "bits": [
+              ["404d7e80b5843455", "40587512a25ed83a"],
+              ["c0015dabb424f88f", "405c8ddfb047dda2"],
+              ["c048fffffffffffe", "4055a6900584fbe6"]
+            ],
+            "points": [
+              [58.988303, 97.829262],
+              [-2.170738, 114.216778],
+              [-50.0, 86.60254]
+            ],
+            "type": 3
+          },
+          {
+            "bits": [
+              ["c0587512a25ed83a", "404d7e80b5843454"],
+              ["c05c8ddfb047dda2", "c0015dabb424f8a0"],
+              ["c055a6900584fbe6", "c048ffffffffffff"]
+            ],
+            "points": [
+              [-97.829262, 58.988303],
+              [-114.216778, -2.170738],
+              [-86.60254, -50.0]
+            ],
+            "type": 3
+          },
+          {
+            "bits": [
+              ["c04d7e80b5843453", "c0587512a25ed83a"],
+              ["40015dabb424f8af", "c05c8ddfb047dda2"],
+              ["4049000000000000", "c055a6900584fbe6"]
+            ],
+            "points": [
+              [-58.988303, -97.829262],
+              [2.170738, -114.216778],
+              [50.0, -86.60254]
+            ],
+            "type": 3
+          },
+          {
+            "bits": [
+              ["40587512a25ed83a", "c04d7e80b5843454"],
+              ["405c8ddfb047dda2", "40015dabb424f8a0"],
+              ["4055a6900584fbe6", "4048ffffffffffff"]
+            ],
+            "points": [
+              [97.829262, -58.988303],
+              [114.216778, 2.170738],
+              [86.60254, 50.0]
+            ],
+            "type": 3
+          },
+          {
+            "bits": [],
+            "points": [],
+            "type": 4
+          }
+        ],
+        "empty": false,
+        "evenOdd": [true, true],
+        "null": false,
+        "subpaths": 1,
+        "winding": [true, true]
+      }
+    },
+    {
+      "key": "equalsOriginal",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "equalsMutable",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "486768df0e353cd6260fd7ee06949609a0b8703caf5136a6e684c98f3d0345c0"
+}

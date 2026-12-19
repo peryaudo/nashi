@@ -1,0 +1,96 @@
+{
+  "probe": "CoreGraphics/PathDerived/meadow_birch_birch",
+  "records": [
+    {
+      "key": "path",
+      "kind": "value",
+      "value": {
+        "box": [0.0, 0.0, 50.000015, 0.0],
+        "controlBox": [0.0, 0.0, 50.000015, 0.0],
+        "counts": [6, 6, 0, 0, 0],
+        "elements": [
+          {
+            "points": [
+              [0.0, 0.0]
+            ],
+            "type": 0
+          },
+          {
+            "points": [
+              [0.000015, 0.0]
+            ],
+            "type": 1
+          },
+          {
+            "points": [
+              [10.0, 0.0]
+            ],
+            "type": 0
+          },
+          {
+            "points": [
+              [10.000015, 0.0]
+            ],
+            "type": 1
+          },
+          {
+            "points": [
+              [20.0, 0.0]
+            ],
+            "type": 0
+          },
+          {
+            "points": [
+              [20.000015, 0.0]
+            ],
+            "type": 1
+          },
+          {
+            "points": [
+              [30.0, 0.0]
+            ],
+            "type": 0
+          },
+          {
+            "points": [
+              [30.000015, 0.0]
+            ],
+            "type": 1
+          },
+          {
+            "points": [
+              [40.0, 0.0]
+            ],
+            "type": 0
+          },
+          {
+            "points": [
+              [40.000015, 0.0]
+            ],
+            "type": 1
+          },
+          {
+            "points": [
+              [50.0, 0.0]
+            ],
+            "type": 0
+          },
+          {
+            "points": [
+              [50.000015, 0.0]
+            ],
+            "type": 1
+          }
+        ],
+        "empty": false,
+        "evenOdd": [false, false, false],
+        "null": false,
+        "subpaths": 6,
+        "winding": [false, false, false]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0d6d51fd967dd760dbf3859bf2050cadf88261080bb60d3ac6093a02e9beaecb"
+}

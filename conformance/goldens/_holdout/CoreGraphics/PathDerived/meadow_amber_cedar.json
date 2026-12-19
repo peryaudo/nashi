@@ -1,0 +1,28 @@
+{
+  "probe": "CoreGraphics/PathDerived/meadow_amber_cedar",
+  "records": [
+    {
+      "key": "path",
+      "kind": "value",
+      "value": {
+        "box": ["+Infinity", "+Infinity", 0.0, 0.0],
+        "controlBox": ["+Infinity", "+Infinity", 0.0, 0.0],
+        "counts": [0, 0, 0, 0, 0],
+        "elements": [],
+        "empty": true,
+        "evenOdd": [],
+        "null": true,
+        "subpaths": 0,
+        "winding": []
+      }
+    },
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "21d116ebc4c138137d56eda1c2c21ba4ab0f087324ece986453eeb2a69785e68"
+}

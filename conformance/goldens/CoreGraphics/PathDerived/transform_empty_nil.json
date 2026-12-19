@@ -1,0 +1,38 @@
+{
+  "probe": "CoreGraphics/PathDerived/transform_empty_nil",
+  "records": [
+    {
+      "key": "exists",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "path",
+      "kind": "value",
+      "value": {
+        "box": ["+Infinity", "+Infinity", 0.0, 0.0],
+        "controlBox": ["+Infinity", "+Infinity", 0.0, 0.0],
+        "counts": [0, 0, 0, 0, 0],
+        "elements": [],
+        "empty": true,
+        "evenOdd": [false, false],
+        "null": true,
+        "subpaths": 0,
+        "winding": [false, false]
+      }
+    },
+    {
+      "key": "equalsOriginal",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "equalsMutable",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c65af902bbf99c8928ced60c283d459091c0461ddc99cfc3b0d8fb58bc6601ac"
+}

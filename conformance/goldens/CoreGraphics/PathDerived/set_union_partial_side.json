@@ -1,0 +1,86 @@
+{
+  "probe": "CoreGraphics/PathDerived/set_union_partial_side",
+  "records": [
+    {
+      "key": "path",
+      "kind": "value",
+      "value": {
+        "box": [0.0, 0.0, 200.0, 100.0],
+        "controlBox": [0.0, 0.0, 200.0, 100.0],
+        "counts": [1, 7, 0, 0, 1],
+        "elements": [
+          {
+            "points": [
+              [0.0, 100.0]
+            ],
+            "type": 0
+          },
+          {
+            "points": [
+              [0.0, 0.0]
+            ],
+            "type": 1
+          },
+          {
+            "points": [
+              [100.0, 0.0]
+            ],
+            "type": 1
+          },
+          {
+            "points": [
+              [100.0, 25.0]
+            ],
+            "type": 1
+          },
+          {
+            "points": [
+              [200.0, 25.0]
+            ],
+            "type": 1
+          },
+          {
+            "points": [
+              [200.0, 75.0]
+            ],
+            "type": 1
+          },
+          {
+            "points": [
+              [100.0, 75.0]
+            ],
+            "type": 1
+          },
+          {
+            "points": [
+              [100.0, 100.0]
+            ],
+            "type": 1
+          },
+          {
+            "points": [],
+            "type": 4
+          }
+        ],
+        "empty": false,
+        "evenOdd": [true, true, false, true],
+        "null": false,
+        "subpaths": 1,
+        "winding": [true, true, false, true]
+      }
+    },
+    {
+      "key": "equalsFirst",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "equalsSecond",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4bea9492de8cc199b9f6aef3cf555e7d8be10e5067c712a35a8bfda7ff0b4b90"
+}

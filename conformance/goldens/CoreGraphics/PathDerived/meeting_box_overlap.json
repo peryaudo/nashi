@@ -1,0 +1,18 @@
+{
+  "probe": "CoreGraphics/PathDerived/meeting_box_overlap",
+  "records": [
+    {
+      "key": "forward",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "reverse",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "316488659aa8b6d62c7273fa69873c880efee9991da7d1a64eb986307417f9a6"
+}

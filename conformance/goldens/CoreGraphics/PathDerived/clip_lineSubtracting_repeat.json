@@ -1,0 +1,70 @@
+{
+  "probe": "CoreGraphics/PathDerived/clip_lineSubtracting_repeat",
+  "records": [
+    {
+      "key": "path",
+      "kind": "value",
+      "value": {
+        "box": [-50.0, 50.0, 150.0, 0.0],
+        "controlBox": [-50.0, 50.0, 150.0, 0.0],
+        "counts": [3, 3, 0, 0, 0],
+        "elements": [
+          {
+            "points": [
+              [-50.0, 50.0]
+            ],
+            "type": 0
+          },
+          {
+            "points": [
+              [0.0, 50.0]
+            ],
+            "type": 1
+          },
+          {
+            "points": [
+              [100.0, 50.0]
+            ],
+            "type": 0
+          },
+          {
+            "points": [
+              [100.0, 50.0]
+            ],
+            "type": 1
+          },
+          {
+            "points": [
+              [0.0, 50.0]
+            ],
+            "type": 0
+          },
+          {
+            "points": [
+              [-50.0, 50.0]
+            ],
+            "type": 1
+          }
+        ],
+        "empty": false,
+        "evenOdd": [false, false, false],
+        "null": false,
+        "subpaths": 3,
+        "winding": [false, false, false]
+      }
+    },
+    {
+      "key": "equalsFirst",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "equalsSecond",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d59868875f3941a91c6ff6b30aa8de9b974595b09e3e63953e55e7b16fe9ebd0"
+}

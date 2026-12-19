@@ -1,0 +1,18 @@
+{
+  "probe": "CoreGraphics/PathDerived/meadow_dahlia_ginger",
+  "records": [
+    {
+      "key": "forward",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "reverse",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ca5b5a2e73d63c7de350d5690255870e1958ff9e14980f714e9668e0b1a68537"
+}

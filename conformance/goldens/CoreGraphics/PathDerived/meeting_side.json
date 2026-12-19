@@ -1,0 +1,18 @@
+{
+  "probe": "CoreGraphics/PathDerived/meeting_side",
+  "records": [
+    {
+      "key": "forward",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "reverse",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a94bf95990564e3648080cf1b767a2f7126df0f40d454f1a8ba8ec35e286a091"
+}

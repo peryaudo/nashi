@@ -1,0 +1,188 @@
+{
+  "probe": "CoreGraphics/PathDerived/outline_wide_rect",
+  "records": [
+    {
+      "key": "path",
+      "kind": "value",
+      "value": {
+        "box": [-12.0, -12.0, 32.0, 32.0],
+        "controlBox": [-12.0, -12.0, 32.0, 32.0],
+        "counts": [2, 24, 0, 0, 2],
+        "elements": [
+          {
+            "points": [
+              [0.0, 12.0]
+            ],
+            "type": 0
+          },
+          {
+            "points": [
+              [8.0, 12.0]
+            ],
+            "type": 1
+          },
+          {
+            "points": [
+              [8.0, 0.0]
+            ],
+            "type": 1
+          },
+          {
+            "points": [
+              [-4.0, 0.0]
+            ],
+            "type": 1
+          },
+          {
+            "points": [
+              [-4.0, 8.0]
+            ],
+            "type": 1
+          },
+          {
+            "points": [
+              [8.0, 8.0]
+            ],
+            "type": 1
+          },
+          {
+            "points": [
+              [8.0, -4.0]
+            ],
+            "type": 1
+          },
+          {
+            "points": [
+              [0.0, -4.0]
+            ],
+            "type": 1
+          },
+          {
+            "points": [
+              [0.0, 8.0]
+            ],
+            "type": 1
+          },
+          {
+            "points": [
+              [12.0, 8.0]
+            ],
+            "type": 1
+          },
+          {
+            "points": [
+              [12.0, 0.0]
+            ],
+            "type": 1
+          },
+          {
+            "points": [
+              [0.0, 0.0]
+            ],
+            "type": 1
+          },
+          {
+            "points": [
+              [0.0, 12.0]
+            ],
+            "type": 1
+          },
+          {
+            "points": [],
+            "type": 4
+          },
+          {
+            "points": [
+              [0.0, -12.0]
+            ],
+            "type": 0
+          },
+          {
+            "points": [
+              [-12.0, -12.0]
+            ],
+            "type": 1
+          },
+          {
+            "points": [
+              [-12.0, 0.0]
+            ],
+            "type": 1
+          },
+          {
+            "points": [
+              [-12.0, 8.0]
+            ],
+            "type": 1
+          },
+          {
+            "points": [
+              [-12.0, 20.0]
+            ],
+            "type": 1
+          },
+          {
+            "points": [
+              [0.0, 20.0]
+            ],
+            "type": 1
+          },
+          {
+            "points": [
+              [8.0, 20.0]
+            ],
+            "type": 1
+          },
+          {
+            "points": [
+              [20.0, 20.0]
+            ],
+            "type": 1
+          },
+          {
+            "points": [
+              [20.0, 8.0]
+            ],
+            "type": 1
+          },
+          {
+            "points": [
+              [20.0, 0.0]
+            ],
+            "type": 1
+          },
+          {
+            "points": [
+              [20.0, -12.0]
+            ],
+            "type": 1
+          },
+          {
+            "points": [
+              [8.0, -12.0]
+            ],
+            "type": 1
+          },
+          {
+            "points": [
+              [0.0, -12.0]
+            ],
+            "type": 1
+          },
+          {
+            "points": [],
+            "type": 4
+          }
+        ],
+        "empty": false,
+        "evenOdd": [false, true, true],
+        "null": false,
+        "subpaths": 2,
+        "winding": [true, true, true]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6b977e5f557f012258434b89b2b07a9655f2cf39062033c0a05c5209c72c651c"
+}

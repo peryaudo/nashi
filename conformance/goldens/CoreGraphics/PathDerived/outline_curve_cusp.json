@@ -1,0 +1,22 @@
+{
+  "probe": "CoreGraphics/PathDerived/outline_curve_cusp",
+  "records": [
+    {
+      "key": "path",
+      "kind": "value",
+      "value": {
+        "box": [-7.071068, -7.071068, 114.142136, 82.401882],
+        "controlBox": [-7.071068, -7.071068, 114.142136, 82.401882],
+        "counts": [1, 2, 0, 16, 1],
+        "empty": false,
+        "evenOdd": [true, false, true],
+        "null": false,
+        "subpaths": 1,
+        "winding": [true, true, true]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "be2c472a44673c9e90bc42e752e5fba7dbde9b14b12b5f1474dbadd6e2e0c3da"
+}

@@ -1,0 +1,86 @@
+{
+  "probe": "CoreGraphics/PathDerived/normalize_overlap_winding",
+  "records": [
+    {
+      "key": "path",
+      "kind": "value",
+      "value": {
+        "box": [0.0, 0.0, 150.0, 150.0],
+        "controlBox": [0.0, 0.0, 150.0, 150.0],
+        "counts": [1, 7, 0, 0, 1],
+        "elements": [
+          {
+            "points": [
+              [100.0, 50.0]
+            ],
+            "type": 0
+          },
+          {
+            "points": [
+              [150.0, 50.0]
+            ],
+            "type": 1
+          },
+          {
+            "points": [
+              [150.0, 150.0]
+            ],
+            "type": 1
+          },
+          {
+            "points": [
+              [50.0, 150.0]
+            ],
+            "type": 1
+          },
+          {
+            "points": [
+              [50.0, 100.0]
+            ],
+            "type": 1
+          },
+          {
+            "points": [
+              [0.0, 100.0]
+            ],
+            "type": 1
+          },
+          {
+            "points": [
+              [0.0, 0.0]
+            ],
+            "type": 1
+          },
+          {
+            "points": [
+              [100.0, 0.0]
+            ],
+            "type": 1
+          },
+          {
+            "points": [],
+            "type": 4
+          }
+        ],
+        "empty": false,
+        "evenOdd": [true, true, true, true],
+        "null": false,
+        "subpaths": 1,
+        "winding": [true, true, true, true]
+      }
+    },
+    {
+      "key": "equalsInput",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "rectangle",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a33e8332a47365e9e59646d5efafc95f6a6a826f39470012ac3b2374b0f34d79"
+}

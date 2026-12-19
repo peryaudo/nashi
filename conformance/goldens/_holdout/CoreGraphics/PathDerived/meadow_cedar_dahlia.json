@@ -1,0 +1,32 @@
+{
+  "probe": "CoreGraphics/PathDerived/meadow_cedar_dahlia",
+  "records": [
+    {
+      "key": "path",
+      "kind": "value",
+      "value": {
+        "box": [-60.0, -60.0, 85.0, 120.0],
+        "controlBox": [-60.0, -60.0, 85.0, 120.0],
+        "counts": [1, 0, 0, 6, 1],
+        "empty": false,
+        "evenOdd": [false, false, false, true],
+        "null": false,
+        "subpaths": 1,
+        "winding": [false, false, false, true]
+      }
+    },
+    {
+      "key": "equalsFirst",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "equalsSecond",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "69d0b446e9581925f0b9bbd625d61422158e2676dd8468c4c2ef498d52289dde"
+}

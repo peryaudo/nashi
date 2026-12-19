@@ -1,0 +1,72 @@
+{
+  "probe": "CoreGraphics/PathDerived/pattern_lengths_negative_gap",
+  "records": [
+    {
+      "key": "path",
+      "kind": "value",
+      "value": {
+        "box": [0.0, 0.0, 100.0, 0.0],
+        "controlBox": [0.0, 0.0, 100.0, 0.0],
+        "counts": [4, 4, 0, 0, 0],
+        "elements": [
+          {
+            "points": [
+              [0.0, 0.0]
+            ],
+            "type": 0
+          },
+          {
+            "points": [
+              [20.0, 0.0]
+            ],
+            "type": 1
+          },
+          {
+            "points": [
+              [30.0, 0.0]
+            ],
+            "type": 0
+          },
+          {
+            "points": [
+              [50.0, 0.0]
+            ],
+            "type": 1
+          },
+          {
+            "points": [
+              [60.0, 0.0]
+            ],
+            "type": 0
+          },
+          {
+            "points": [
+              [80.0, 0.0]
+            ],
+            "type": 1
+          },
+          {
+            "points": [
+              [90.0, 0.0]
+            ],
+            "type": 0
+          },
+          {
+            "points": [
+              [100.0, 0.0]
+            ],
+            "type": 1
+          }
+        ],
+        "empty": false,
+        "evenOdd": [false, false, false],
+        "null": false,
+        "subpaths": 4,
+        "winding": [false, false, false]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "217a0b18b5a46ce4251244e9e24deb9423cc46b551cfaea11420987ee24039ec"
+}

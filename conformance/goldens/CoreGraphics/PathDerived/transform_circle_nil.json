@@ -1,0 +1,81 @@
+{
+  "probe": "CoreGraphics/PathDerived/transform_circle_nil",
+  "records": [
+    {
+      "key": "exists",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "path",
+      "kind": "value",
+      "value": {
+        "box": [-100.0, -100.0, 200.0, 200.0],
+        "controlBox": [-100.0, -100.0, 200.0, 200.0],
+        "counts": [1, 0, 0, 4, 1],
+        "elements": [
+          {
+            "points": [
+              [100.0, 0.0]
+            ],
+            "type": 0
+          },
+          {
+            "points": [
+              [100.0, 55.228475],
+              [55.228475, 100.0],
+              [0.0, 100.0]
+            ],
+            "type": 3
+          },
+          {
+            "points": [
+              [-55.228475, 100.0],
+              [-100.0, 55.228475],
+              [-100.0, 0.0]
+            ],
+            "type": 3
+          },
+          {
+            "points": [
+              [-100.0, -55.228475],
+              [-55.228475, -100.0],
+              [0.0, -100.0]
+            ],
+            "type": 3
+          },
+          {
+            "points": [
+              [55.228475, -100.0],
+              [100.0, -55.228475],
+              [100.0, 0.0]
+            ],
+            "type": 3
+          },
+          {
+            "points": [],
+            "type": 4
+          }
+        ],
+        "empty": false,
+        "evenOdd": [true, true],
+        "null": false,
+        "subpaths": 1,
+        "winding": [true, true]
+      }
+    },
+    {
+      "key": "equalsOriginal",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "equalsMutable",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8d539db344ca9746fb1736748059baec2b46540c4b5fe7a174e87c72b3826b23"
+}

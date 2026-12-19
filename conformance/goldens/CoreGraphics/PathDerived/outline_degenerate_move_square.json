@@ -1,0 +1,23 @@
+{
+  "probe": "CoreGraphics/PathDerived/outline_degenerate_move_square",
+  "records": [
+    {
+      "key": "path",
+      "kind": "value",
+      "value": {
+        "box": ["+Infinity", "+Infinity", 0.0, 0.0],
+        "controlBox": ["+Infinity", "+Infinity", 0.0, 0.0],
+        "counts": [0, 0, 0, 0, 0],
+        "elements": [],
+        "empty": false,
+        "evenOdd": [false, false, false, false, false, false, false, false, false],
+        "null": true,
+        "subpaths": 0,
+        "winding": [false, false, false, false, false, false, false, false, false]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "529f91efe681a154ef483b0d9bd8464b5621519c994f3ed5e318956680e3bdfe"
+}

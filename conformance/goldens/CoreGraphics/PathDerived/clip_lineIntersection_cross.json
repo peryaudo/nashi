@@ -1,0 +1,46 @@
+{
+  "probe": "CoreGraphics/PathDerived/clip_lineIntersection_cross",
+  "records": [
+    {
+      "key": "path",
+      "kind": "value",
+      "value": {
+        "box": [0.0, 50.0, 100.0, 0.0],
+        "controlBox": [0.0, 50.0, 100.0, 0.0],
+        "counts": [1, 1, 0, 0, 0],
+        "elements": [
+          {
+            "points": [
+              [0.0, 50.0]
+            ],
+            "type": 0
+          },
+          {
+            "points": [
+              [100.0, 50.0]
+            ],
+            "type": 1
+          }
+        ],
+        "empty": false,
+        "evenOdd": [false, false, false],
+        "null": false,
+        "subpaths": 1,
+        "winding": [false, false, false]
+      }
+    },
+    {
+      "key": "equalsFirst",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "equalsSecond",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "05e97ab9e0d30b75bd759dec9b2a27b60107e6d9c157be6f2f52203a228d17d0"
+}

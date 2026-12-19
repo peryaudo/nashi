@@ -1,0 +1,158 @@
+{
+  "probe": "CoreGraphics/PathDerived/set_symmetricDifference_nested_evenOdd",
+  "records": [
+    {
+      "key": "path",
+      "kind": "value",
+      "value": {
+        "box": [0.0, 0.0, 240.0, 100.0],
+        "controlBox": [0.0, 0.0, 240.0, 100.0],
+        "counts": [1, 19, 0, 0, 1],
+        "elements": [
+          {
+            "points": [
+              [100.0, 40.0]
+            ],
+            "type": 0
+          },
+          {
+            "points": [
+              [75.0, 40.0]
+            ],
+            "type": 1
+          },
+          {
+            "points": [
+              [75.0, 60.0]
+            ],
+            "type": 1
+          },
+          {
+            "points": [
+              [40.0, 60.0]
+            ],
+            "type": 1
+          },
+          {
+            "points": [
+              [40.0, 40.0]
+            ],
+            "type": 1
+          },
+          {
+            "points": [
+              [75.0, 40.0]
+            ],
+            "type": 1
+          },
+          {
+            "points": [
+              [75.0, 25.0]
+            ],
+            "type": 1
+          },
+          {
+            "points": [
+              [25.0, 25.0]
+            ],
+            "type": 1
+          },
+          {
+            "points": [
+              [25.0, 75.0]
+            ],
+            "type": 1
+          },
+          {
+            "points": [
+              [75.0, 75.0]
+            ],
+            "type": 1
+          },
+          {
+            "points": [
+              [75.0, 60.0]
+            ],
+            "type": 1
+          },
+          {
+            "points": [
+              [100.0, 60.0]
+            ],
+            "type": 1
+          },
+          {
+            "points": [
+              [100.0, 40.0]
+            ],
+            "type": 1
+          },
+          {
+            "points": [
+              [240.0, 40.0]
+            ],
+            "type": 1
+          },
+          {
+            "points": [
+              [240.0, 60.0]
+            ],
+            "type": 1
+          },
+          {
+            "points": [
+              [100.0, 60.0]
+            ],
+            "type": 1
+          },
+          {
+            "points": [
+              [100.0, 100.0]
+            ],
+            "type": 1
+          },
+          {
+            "points": [
+              [0.0, 100.0]
+            ],
+            "type": 1
+          },
+          {
+            "points": [
+              [0.0, 0.0]
+            ],
+            "type": 1
+          },
+          {
+            "points": [
+              [100.0, 0.0]
+            ],
+            "type": 1
+          },
+          {
+            "points": [],
+            "type": 4
+          }
+        ],
+        "empty": false,
+        "evenOdd": [true, false, false, true, true],
+        "null": false,
+        "subpaths": 1,
+        "winding": [true, false, false, true, true]
+      }
+    },
+    {
+      "key": "equalsFirst",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "equalsSecond",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5dc5322dd80c6a057f121b4151c146a4ed4688798b47ea9a25dde5b9b2f0eef8"
+}

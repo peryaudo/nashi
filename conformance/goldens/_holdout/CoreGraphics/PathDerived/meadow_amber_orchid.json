@@ -1,0 +1,82 @@
+{
+  "probe": "CoreGraphics/PathDerived/meadow_amber_orchid",
+  "records": [
+    {
+      "key": "path",
+      "kind": "value",
+      "value": {
+        "box": [0.0, -9.0, 35.0, 18.0],
+        "controlBox": [0.0, -9.0, 35.0, 18.0],
+        "counts": [1, 8, 0, 0, 1],
+        "elements": [
+          {
+            "points": [
+              [0.0, 9.0]
+            ],
+            "type": 0
+          },
+          {
+            "points": [
+              [35.0, 9.0]
+            ],
+            "type": 1
+          },
+          {
+            "points": [
+              [35.0, -9.0]
+            ],
+            "type": 1
+          },
+          {
+            "points": [
+              [0.0, -9.0]
+            ],
+            "type": 1
+          },
+          {
+            "points": [
+              [0.0, 9.0]
+            ],
+            "type": 1
+          },
+          {
+            "points": [
+              [35.0, 9.0]
+            ],
+            "type": 1
+          },
+          {
+            "points": [
+              [35.0, -9.0]
+            ],
+            "type": 1
+          },
+          {
+            "points": [
+              [0.0, -9.0]
+            ],
+            "type": 1
+          },
+          {
+            "points": [
+              [0.0, 9.0]
+            ],
+            "type": 1
+          },
+          {
+            "points": [],
+            "type": 4
+          }
+        ],
+        "empty": false,
+        "evenOdd": [false, false, false],
+        "null": false,
+        "subpaths": 1,
+        "winding": [false, false, false]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c82761b9e9dbe7aaef14e08df1fd73c55f77995b371a67c679541b4c89a4e312"
+}

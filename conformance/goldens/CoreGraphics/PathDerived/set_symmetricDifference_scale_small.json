@@ -1,0 +1,114 @@
+{
+  "probe": "CoreGraphics/PathDerived/set_symmetricDifference_scale_small",
+  "records": [
+    {
+      "key": "path",
+      "kind": "value",
+      "value": {
+        "box": [0.0, 0.0, 0.15, 0.15],
+        "controlBox": [0.0, 0.0, 0.15, 0.15],
+        "counts": [2, 10, 0, 0, 2],
+        "elements": [
+          {
+            "points": [
+              [0.15, 0.15]
+            ],
+            "type": 0
+          },
+          {
+            "points": [
+              [0.05, 0.15]
+            ],
+            "type": 1
+          },
+          {
+            "points": [
+              [0.05, 0.1]
+            ],
+            "type": 1
+          },
+          {
+            "points": [
+              [0.1, 0.1]
+            ],
+            "type": 1
+          },
+          {
+            "points": [
+              [0.1, 0.05]
+            ],
+            "type": 1
+          },
+          {
+            "points": [
+              [0.15, 0.05]
+            ],
+            "type": 1
+          },
+          {
+            "points": [],
+            "type": 4
+          },
+          {
+            "points": [
+              [0.1, 0.05]
+            ],
+            "type": 0
+          },
+          {
+            "points": [
+              [0.05, 0.05]
+            ],
+            "type": 1
+          },
+          {
+            "points": [
+              [0.05, 0.1]
+            ],
+            "type": 1
+          },
+          {
+            "points": [
+              [0.0, 0.1]
+            ],
+            "type": 1
+          },
+          {
+            "points": [
+              [0.0, 0.0]
+            ],
+            "type": 1
+          },
+          {
+            "points": [
+              [0.1, 0.0]
+            ],
+            "type": 1
+          },
+          {
+            "points": [],
+            "type": 4
+          }
+        ],
+        "empty": false,
+        "evenOdd": [true, false, true],
+        "null": false,
+        "subpaths": 2,
+        "winding": [true, false, true]
+      }
+    },
+    {
+      "key": "equalsFirst",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "equalsSecond",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6e237216bf8a81bd9b7ab22b25dcbe6e32fa3980eb1cf3661c14379e7c3680ed"
+}

@@ -1,0 +1,48 @@
+{
+  "probe": "CoreGraphics/PathDerived/clip_lineSubtracting_quadratic",
+  "records": [
+    {
+      "key": "path",
+      "kind": "value",
+      "value": {
+        "box": [0.0, 0.0, 50.0, 50.0],
+        "controlBox": [0.0, 0.0, 50.0, 50.0],
+        "counts": [1, 0, 0, 1, 0],
+        "elements": [
+          {
+            "points": [
+              [0.0, 0.0]
+            ],
+            "type": 0
+          },
+          {
+            "points": [
+              [16.666667, 33.333333],
+              [33.333333, 50.0],
+              [50.0, 50.0]
+            ],
+            "type": 3
+          }
+        ],
+        "empty": false,
+        "evenOdd": [false, false, false],
+        "null": false,
+        "subpaths": 1,
+        "winding": [false, false, false]
+      }
+    },
+    {
+      "key": "equalsFirst",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "equalsSecond",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "041181c06319a93d466d6c63b6886cbbe346f21dcf95a78c10f620955b1ded2a"
+}

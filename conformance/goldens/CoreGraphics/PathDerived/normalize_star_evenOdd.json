@@ -1,0 +1,132 @@
+{
+  "probe": "CoreGraphics/PathDerived/normalize_star_evenOdd",
+  "records": [
+    {
+      "key": "path",
+      "kind": "value",
+      "value": {
+        "box": [-80.901699, -95.105652, 180.901699, 190.211303],
+        "controlBox": [-80.901699, -95.105652, 180.901699, 190.211303],
+        "counts": [2, 13, 0, 0, 2],
+        "elements": [
+          {
+            "points": [
+              [30.901699, -22.451399]
+            ],
+            "type": 0
+          },
+          {
+            "points": [
+              [100.0, 0.0]
+            ],
+            "type": 1
+          },
+          {
+            "points": [
+              [30.901699, 22.451399]
+            ],
+            "type": 1
+          },
+          {
+            "points": [
+              [30.901699, 95.105652]
+            ],
+            "type": 1
+          },
+          {
+            "points": [
+              [-11.803399, 36.327126]
+            ],
+            "type": 1
+          },
+          {
+            "points": [
+              [30.901699, 22.451399]
+            ],
+            "type": 1
+          },
+          {
+            "points": [
+              [30.901699, -22.451399]
+            ],
+            "type": 1
+          },
+          {
+            "points": [
+              [-11.803399, -36.327126]
+            ],
+            "type": 1
+          },
+          {
+            "points": [
+              [30.901699, -95.105652]
+            ],
+            "type": 1
+          },
+          {
+            "points": [],
+            "type": 4
+          },
+          {
+            "points": [
+              [-11.803399, -36.327126]
+            ],
+            "type": 0
+          },
+          {
+            "points": [
+              [-38.196601, 0.0]
+            ],
+            "type": 1
+          },
+          {
+            "points": [
+              [-11.803399, 36.327126]
+            ],
+            "type": 1
+          },
+          {
+            "points": [
+              [-80.901699, 58.778525]
+            ],
+            "type": 1
+          },
+          {
+            "points": [
+              [-38.196601, 0.0]
+            ],
+            "type": 1
+          },
+          {
+            "points": [
+              [-80.901699, -58.778525]
+            ],
+            "type": 1
+          },
+          {
+            "points": [],
+            "type": 4
+          }
+        ],
+        "empty": false,
+        "evenOdd": [false, false, true, false],
+        "null": false,
+        "subpaths": 2,
+        "winding": [false, false, true, false]
+      }
+    },
+    {
+      "key": "equalsInput",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "rectangle",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "dc3ea9986fdfa1706601c228671b6ab26cc23e2e755566d9c05739ba096b4319"
+}

@@ -1,0 +1,48 @@
+{
+  "probe": "CoreGraphics/PathDerived/pattern_gap_end",
+  "records": [
+    {
+      "key": "path",
+      "kind": "value",
+      "value": {
+        "box": [0.0, 0.0, 70.0, 0.0],
+        "controlBox": [0.0, 0.0, 70.0, 0.0],
+        "counts": [2, 2, 0, 0, 0],
+        "elements": [
+          {
+            "points": [
+              [0.0, 0.0]
+            ],
+            "type": 0
+          },
+          {
+            "points": [
+              [30.0, 0.0]
+            ],
+            "type": 1
+          },
+          {
+            "points": [
+              [40.0, 0.0]
+            ],
+            "type": 0
+          },
+          {
+            "points": [
+              [70.0, 0.0]
+            ],
+            "type": 1
+          }
+        ],
+        "empty": false,
+        "evenOdd": [false, false, false],
+        "null": false,
+        "subpaths": 2,
+        "winding": [false, false, false]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2b57049d2bb3f93476cc384b7d2d58ade7541beaebfca0caff368d1061ebadd0"
+}

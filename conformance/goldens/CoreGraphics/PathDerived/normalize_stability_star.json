@@ -1,0 +1,93 @@
+{
+  "probe": "CoreGraphics/PathDerived/normalize_stability_star",
+  "records": [
+    {
+      "key": "path",
+      "kind": "value",
+      "value": {
+        "box": [-80.901699, -95.105652, 180.901699, 190.211303],
+        "controlBox": [-80.901699, -95.105652, 180.901699, 190.211303],
+        "counts": [1, 9, 0, 0, 1],
+        "elements": [
+          {
+            "points": [
+              [30.901699, -22.451399]
+            ],
+            "type": 0
+          },
+          {
+            "points": [
+              [100.0, 0.0]
+            ],
+            "type": 1
+          },
+          {
+            "points": [
+              [30.901699, 22.451399]
+            ],
+            "type": 1
+          },
+          {
+            "points": [
+              [30.901699, 95.105652]
+            ],
+            "type": 1
+          },
+          {
+            "points": [
+              [-11.803399, 36.327126]
+            ],
+            "type": 1
+          },
+          {
+            "points": [
+              [-80.901699, 58.778525]
+            ],
+            "type": 1
+          },
+          {
+            "points": [
+              [-38.196601, 0.0]
+            ],
+            "type": 1
+          },
+          {
+            "points": [
+              [-80.901699, -58.778525]
+            ],
+            "type": 1
+          },
+          {
+            "points": [
+              [-11.803399, -36.327126]
+            ],
+            "type": 1
+          },
+          {
+            "points": [
+              [30.901699, -95.105652]
+            ],
+            "type": 1
+          },
+          {
+            "points": [],
+            "type": 4
+          }
+        ],
+        "empty": false,
+        "evenOdd": [true, true],
+        "null": false,
+        "subpaths": 1,
+        "winding": [true, true]
+      }
+    },
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "60ea023a75f50afa882a9fe1f3d1d80aacadb49fd7f1c74319f52ad7610e8972"
+}

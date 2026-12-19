@@ -1,0 +1,33 @@
+{
+  "probe": "CoreGraphics/PathDerived/meadow_birch_willow",
+  "records": [
+    {
+      "key": "path",
+      "kind": "value",
+      "value": {
+        "box": ["+Infinity", "+Infinity", 0.0, 0.0],
+        "controlBox": ["+Infinity", "+Infinity", 0.0, 0.0],
+        "counts": [0, 0, 0, 0, 0],
+        "elements": [],
+        "empty": true,
+        "evenOdd": [false, false, false, false],
+        "null": true,
+        "subpaths": 0,
+        "winding": [false, false, false, false]
+      }
+    },
+    {
+      "key": "equalsFirst",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "equalsSecond",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1bb8ae14a18cf2f1d481dd52217f9fa2b728328af4b2e8432aecae3216c3a86d"
+}

@@ -1,0 +1,58 @@
+{
+  "probe": "CoreGraphics/PathDerived/meadow_cedar_orchid",
+  "records": [
+    {
+      "key": "path",
+      "kind": "value",
+      "value": {
+        "box": [-20.0, 30.0, 100.0, 0.0],
+        "controlBox": [-20.0, 30.0, 100.0, 0.0],
+        "counts": [2, 2, 0, 0, 0],
+        "elements": [
+          {
+            "points": [
+              [-20.0, 30.0]
+            ],
+            "type": 0
+          },
+          {
+            "points": [
+              [0.0, 30.0]
+            ],
+            "type": 1
+          },
+          {
+            "points": [
+              [60.0, 30.0]
+            ],
+            "type": 0
+          },
+          {
+            "points": [
+              [80.0, 30.0]
+            ],
+            "type": 1
+          }
+        ],
+        "empty": false,
+        "evenOdd": [false, false, false],
+        "null": false,
+        "subpaths": 2,
+        "winding": [false, false, false]
+      }
+    },
+    {
+      "key": "equalsFirst",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "equalsSecond",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "636a14e0523a1240e3e445e45117d365c46c57a688504e97376e45011aa0e71e"
+}

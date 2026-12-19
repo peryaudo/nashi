@@ -1,0 +1,60 @@
+{
+  "probe": "CoreGraphics/PathDerived/meadow_amber_zinnia",
+  "records": [
+    {
+      "key": "path",
+      "kind": "value",
+      "value": {
+        "box": [0.0, 0.0, 60.0, 0.0],
+        "controlBox": [0.0, 0.0, 60.0, 0.0],
+        "counts": [3, 3, 0, 0, 0],
+        "elements": [
+          {
+            "points": [
+              [0.0, 0.0]
+            ],
+            "type": 0
+          },
+          {
+            "points": [
+              [12.0, 0.0]
+            ],
+            "type": 1
+          },
+          {
+            "points": [
+              [24.0, 0.0]
+            ],
+            "type": 0
+          },
+          {
+            "points": [
+              [36.0, 0.0]
+            ],
+            "type": 1
+          },
+          {
+            "points": [
+              [48.0, 0.0]
+            ],
+            "type": 0
+          },
+          {
+            "points": [
+              [60.0, 0.0]
+            ],
+            "type": 1
+          }
+        ],
+        "empty": false,
+        "evenOdd": [false, false, false],
+        "null": false,
+        "subpaths": 3,
+        "winding": [false, false, false]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bbc81b11352983aeb5d622a4bb7a1c75912e8b42133a0e092ad0e8f432c87a71"
+}

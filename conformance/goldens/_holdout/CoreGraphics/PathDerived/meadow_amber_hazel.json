@@ -1,0 +1,82 @@
+{
+  "probe": "CoreGraphics/PathDerived/meadow_amber_hazel",
+  "records": [
+    {
+      "key": "path",
+      "kind": "value",
+      "value": {
+        "box": [-3.0, 2.0, 76.0, 16.0],
+        "controlBox": [-3.0, 2.0, 76.0, 16.0],
+        "counts": [1, 8, 0, 0, 1],
+        "elements": [
+          {
+            "points": [
+              [5.0, 18.0]
+            ],
+            "type": 0
+          },
+          {
+            "points": [
+              [65.0, 18.0]
+            ],
+            "type": 1
+          },
+          {
+            "points": [
+              [73.0, 18.0]
+            ],
+            "type": 1
+          },
+          {
+            "points": [
+              [73.0, 2.0]
+            ],
+            "type": 1
+          },
+          {
+            "points": [
+              [65.0, 2.0]
+            ],
+            "type": 1
+          },
+          {
+            "points": [
+              [5.0, 2.0]
+            ],
+            "type": 1
+          },
+          {
+            "points": [
+              [-3.0, 2.0]
+            ],
+            "type": 1
+          },
+          {
+            "points": [
+              [-3.0, 18.0]
+            ],
+            "type": 1
+          },
+          {
+            "points": [
+              [5.0, 18.0]
+            ],
+            "type": 1
+          },
+          {
+            "points": [],
+            "type": 4
+          }
+        ],
+        "empty": false,
+        "evenOdd": [false, true, false],
+        "null": false,
+        "subpaths": 1,
+        "winding": [false, true, false]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "264a4117597ba8a334bae834d2f6dc76a92ba4787a65862fd88d933a872d3164"
+}

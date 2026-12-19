@@ -1,0 +1,38 @@
+{
+  "probe": "CoreGraphics/PathDerived/transform_empty_identity",
+  "records": [
+    {
+      "key": "exists",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "path",
+      "kind": "value",
+      "value": {
+        "box": ["+Infinity", "+Infinity", 0.0, 0.0],
+        "controlBox": ["+Infinity", "+Infinity", 0.0, 0.0],
+        "counts": [0, 0, 0, 0, 0],
+        "elements": [],
+        "empty": true,
+        "evenOdd": [false, false],
+        "null": true,
+        "subpaths": 0,
+        "winding": [false, false]
+      }
+    },
+    {
+      "key": "equalsOriginal",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "equalsMutable",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7a8699918a8e3ef82789591eeee85e489cc276e232d172e8537f8a56d39ec919"
+}

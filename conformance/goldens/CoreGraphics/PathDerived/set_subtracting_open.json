@@ -1,0 +1,74 @@
+{
+  "probe": "CoreGraphics/PathDerived/set_subtracting_open",
+  "records": [
+    {
+      "key": "path",
+      "kind": "value",
+      "value": {
+        "box": [0.0, 0.0, 100.0, 100.0],
+        "controlBox": [0.0, 0.0, 100.0, 100.0],
+        "counts": [1, 5, 0, 0, 1],
+        "elements": [
+          {
+            "points": [
+              [100.0, 50.0]
+            ],
+            "type": 0
+          },
+          {
+            "points": [
+              [50.0, 50.0]
+            ],
+            "type": 1
+          },
+          {
+            "points": [
+              [50.0, 100.0]
+            ],
+            "type": 1
+          },
+          {
+            "points": [
+              [0.0, 100.0]
+            ],
+            "type": 1
+          },
+          {
+            "points": [
+              [0.0, 0.0]
+            ],
+            "type": 1
+          },
+          {
+            "points": [
+              [100.0, 0.0]
+            ],
+            "type": 1
+          },
+          {
+            "points": [],
+            "type": 4
+          }
+        ],
+        "empty": false,
+        "evenOdd": [true, false, false, false],
+        "null": false,
+        "subpaths": 1,
+        "winding": [true, false, false, false]
+      }
+    },
+    {
+      "key": "equalsFirst",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "equalsSecond",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cc939aac119d73ea02faf0752371bc2a3597c5fe3c403eb7d2782dbf51c56ce3"
+}

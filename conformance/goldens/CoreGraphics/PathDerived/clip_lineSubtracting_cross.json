@@ -1,0 +1,58 @@
+{
+  "probe": "CoreGraphics/PathDerived/clip_lineSubtracting_cross",
+  "records": [
+    {
+      "key": "path",
+      "kind": "value",
+      "value": {
+        "box": [-50.0, 50.0, 200.0, 0.0],
+        "controlBox": [-50.0, 50.0, 200.0, 0.0],
+        "counts": [2, 2, 0, 0, 0],
+        "elements": [
+          {
+            "points": [
+              [-50.0, 50.0]
+            ],
+            "type": 0
+          },
+          {
+            "points": [
+              [0.0, 50.0]
+            ],
+            "type": 1
+          },
+          {
+            "points": [
+              [100.0, 50.0]
+            ],
+            "type": 0
+          },
+          {
+            "points": [
+              [150.0, 50.0]
+            ],
+            "type": 1
+          }
+        ],
+        "empty": false,
+        "evenOdd": [false, false, false],
+        "null": false,
+        "subpaths": 2,
+        "winding": [false, false, false]
+      }
+    },
+    {
+      "key": "equalsFirst",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "equalsSecond",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "360c0aff04c2557d793912bd6c640d9dffa915d74122c6b2caafaec5ca2af031"
+}

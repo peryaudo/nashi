@@ -1,0 +1,22 @@
+{
+  "probe": "CoreGraphics/PathDerived/meadow_cedar_zinnia",
+  "records": [
+    {
+      "key": "path",
+      "kind": "value",
+      "value": {
+        "box": [-60.0, -60.0, 120.0, 120.0],
+        "controlBox": [-60.0, -60.0, 120.0, 120.0],
+        "counts": [1, 32, 0, 0, 1],
+        "empty": false,
+        "evenOdd": [],
+        "null": false,
+        "subpaths": 1,
+        "winding": []
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8c2fceffa04449c4385c7e8fb26e80bb0a8a79983ff477b4cc590178863ba0c1"
+}

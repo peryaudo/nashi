@@ -1,0 +1,46 @@
+{
+  "probe": "CoreGraphics/PathDerived/meadow_cedar_juniper",
+  "records": [
+    {
+      "key": "path",
+      "kind": "value",
+      "value": {
+        "box": [0.0, 30.0, 60.0, 0.0],
+        "controlBox": [0.0, 30.0, 60.0, 0.0],
+        "counts": [1, 1, 0, 0, 0],
+        "elements": [
+          {
+            "points": [
+              [0.0, 30.0]
+            ],
+            "type": 0
+          },
+          {
+            "points": [
+              [60.0, 30.0]
+            ],
+            "type": 1
+          }
+        ],
+        "empty": false,
+        "evenOdd": [false, false, false],
+        "null": false,
+        "subpaths": 1,
+        "winding": [false, false, false]
+      }
+    },
+    {
+      "key": "equalsFirst",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "equalsSecond",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "08463876e0d2819e15de5aedcdb53e97e617e7c09cca1fc1c1c787c0cc526762"
+}

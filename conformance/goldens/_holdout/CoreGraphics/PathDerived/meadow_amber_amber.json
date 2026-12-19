@@ -1,0 +1,70 @@
+{
+  "probe": "CoreGraphics/PathDerived/meadow_amber_amber",
+  "records": [
+    {
+      "key": "path",
+      "kind": "value",
+      "value": {
+        "box": [-24.748737, 10.606602, 63.63961, 63.63961],
+        "controlBox": [-24.748737, 10.606602, 63.63961, 63.63961],
+        "counts": [1, 3, 0, 0, 1],
+        "elements": [
+          {
+            "bits": [
+              ["c00c48c6001f0abe", "4025369480174810"]
+            ],
+            "points": [
+              [-3.535534, 10.606602]
+            ],
+            "type": 0
+          },
+          {
+            "bits": [
+              ["4043720820155764", "404a8439a01d1a13"]
+            ],
+            "points": [
+              [38.890873, 53.033009]
+            ],
+            "type": 1
+          },
+          {
+            "bits": [
+              ["4031ad7bc01366b9", "40528fc1f0145f0e"]
+            ],
+            "points": [
+              [17.67767, 74.246212]
+            ],
+            "type": 1
+          },
+          {
+            "bits": [
+              ["c038bfad401b2967", "403fd1dec022ec18"]
+            ],
+            "points": [
+              [-24.748737, 31.819805]
+            ],
+            "type": 1
+          },
+          {
+            "bits": [],
+            "points": [],
+            "type": 4
+          }
+        ],
+        "empty": false,
+        "evenOdd": [],
+        "null": false,
+        "subpaths": 1,
+        "winding": []
+      }
+    },
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3bc9a82a7218654fff9d829ae712a508d3ff655de6333936613366af57d02328"
+}

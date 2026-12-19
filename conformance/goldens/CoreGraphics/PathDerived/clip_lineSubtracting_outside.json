@@ -1,0 +1,46 @@
+{
+  "probe": "CoreGraphics/PathDerived/clip_lineSubtracting_outside",
+  "records": [
+    {
+      "key": "path",
+      "kind": "value",
+      "value": {
+        "box": [-40.0, 50.0, 30.0, 0.0],
+        "controlBox": [-40.0, 50.0, 30.0, 0.0],
+        "counts": [1, 1, 0, 0, 0],
+        "elements": [
+          {
+            "points": [
+              [-40.0, 50.0]
+            ],
+            "type": 0
+          },
+          {
+            "points": [
+              [-10.0, 50.0]
+            ],
+            "type": 1
+          }
+        ],
+        "empty": false,
+        "evenOdd": [false, false, false],
+        "null": false,
+        "subpaths": 1,
+        "winding": [false, false, false]
+      }
+    },
+    {
+      "key": "equalsFirst",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "equalsSecond",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "589c9d9aadca48685365d090fcec9d3f3a80a2c0dcdca36453fec2950a1f6d8c"
+}

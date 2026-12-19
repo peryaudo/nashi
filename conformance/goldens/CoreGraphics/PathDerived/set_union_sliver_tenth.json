@@ -1,0 +1,62 @@
+{
+  "probe": "CoreGraphics/PathDerived/set_union_sliver_tenth",
+  "records": [
+    {
+      "key": "path",
+      "kind": "value",
+      "value": {
+        "box": [0.0, 0.0, 100.1, 100.0],
+        "controlBox": [0.0, 0.0, 100.1, 100.0],
+        "counts": [1, 3, 0, 0, 1],
+        "elements": [
+          {
+            "points": [
+              [0.0, 0.0]
+            ],
+            "type": 0
+          },
+          {
+            "points": [
+              [100.1, 0.0]
+            ],
+            "type": 1
+          },
+          {
+            "points": [
+              [100.1, 100.0]
+            ],
+            "type": 1
+          },
+          {
+            "points": [
+              [0.0, 100.0]
+            ],
+            "type": 1
+          },
+          {
+            "points": [],
+            "type": 4
+          }
+        ],
+        "empty": false,
+        "evenOdd": [true, true, false, false],
+        "null": false,
+        "subpaths": 1,
+        "winding": [true, true, false, false]
+      }
+    },
+    {
+      "key": "equalsFirst",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "equalsSecond",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "695565a1e007afb630f727dafbffca4ee46da1c04dae9d4b403fb7af07c01a41"
+}

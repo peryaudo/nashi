@@ -1,0 +1,56 @@
+{
+  "probe": "CoreGraphics/PathDerived/meadow_cedar_nettle",
+  "records": [
+    {
+      "key": "path",
+      "kind": "value",
+      "value": {
+        "box": [0.0, -60.0, 60.0, 120.0],
+        "controlBox": [0.0, -60.0, 60.0, 120.0],
+        "counts": [1, 0, 0, 2, 0],
+        "elements": [
+          {
+            "points": [
+              [0.0, -60.0]
+            ],
+            "type": 0
+          },
+          {
+            "points": [
+              [33.137085, -60.0],
+              [60.0, -33.137085],
+              [60.0, 0.0]
+            ],
+            "type": 3
+          },
+          {
+            "points": [
+              [60.0, 33.137085],
+              [33.137085, 60.0],
+              [0.0, 60.0]
+            ],
+            "type": 3
+          }
+        ],
+        "empty": false,
+        "evenOdd": [true, false, false],
+        "null": false,
+        "subpaths": 1,
+        "winding": [true, false, false]
+      }
+    },
+    {
+      "key": "equalsFirst",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "equalsSecond",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1efea2bdc6ce1779bc80a299e00f9ab3551f379dbd2b48365bada840b8c2ab43"
+}

@@ -1,0 +1,62 @@
+{
+  "probe": "CoreGraphics/PathDerived/set_intersection_clockwise",
+  "records": [
+    {
+      "key": "path",
+      "kind": "value",
+      "value": {
+        "box": [50.0, 50.0, 50.0, 50.0],
+        "controlBox": [50.0, 50.0, 50.0, 50.0],
+        "counts": [1, 3, 0, 0, 1],
+        "elements": [
+          {
+            "points": [
+              [100.0, 100.0]
+            ],
+            "type": 0
+          },
+          {
+            "points": [
+              [50.0, 100.0]
+            ],
+            "type": 1
+          },
+          {
+            "points": [
+              [50.0, 50.0]
+            ],
+            "type": 1
+          },
+          {
+            "points": [
+              [100.0, 50.0]
+            ],
+            "type": 1
+          },
+          {
+            "points": [],
+            "type": 4
+          }
+        ],
+        "empty": false,
+        "evenOdd": [false, true, false, false],
+        "null": false,
+        "subpaths": 1,
+        "winding": [false, true, false, false]
+      }
+    },
+    {
+      "key": "equalsFirst",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "equalsSecond",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a4396bd3b774a9721f5bf27be17b57d81ba81b8d74198eb040db67f4c2b00649"
+}

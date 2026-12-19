@@ -1,0 +1,32 @@
+{
+  "probe": "CoreGraphics/PathDerived/set_union_circles",
+  "records": [
+    {
+      "key": "path",
+      "kind": "value",
+      "value": {
+        "box": [-100.0, -100.0, 300.0, 200.0],
+        "controlBox": [-100.0, -100.0, 300.0, 200.0],
+        "counts": [1, 0, 0, 8, 1],
+        "empty": false,
+        "evenOdd": [true, true, true],
+        "null": false,
+        "subpaths": 1,
+        "winding": [true, true, true]
+      }
+    },
+    {
+      "key": "equalsFirst",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "equalsSecond",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1167374409e6a17cd900390de15e14fbb48e10602f2c7dcf9542072b97575c7b"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "CoreGraphics/PathDerived/meadow_dahlia_fern",
+  "records": [
+    {
+      "key": "forward",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "reverse",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "eefed98da46036b6de41a4c181185a1e418cde014a814270643b8a2c60952623"
+}

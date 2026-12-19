@@ -1,0 +1,88 @@
+{
+  "probe": "CoreGraphics/PathDerived/meadow_amber_juniper",
+  "records": [
+    {
+      "key": "path",
+      "kind": "value",
+      "value": {
+        "box": [0.0, -6.0, 66.0, 66.0],
+        "controlBox": [0.0, -6.0, 66.0, 66.0],
+        "counts": [1, 9, 0, 0, 1],
+        "elements": [
+          {
+            "points": [
+              [0.0, 6.0]
+            ],
+            "type": 0
+          },
+          {
+            "points": [
+              [60.0, 6.0]
+            ],
+            "type": 1
+          },
+          {
+            "points": [
+              [54.0, 0.0]
+            ],
+            "type": 1
+          },
+          {
+            "points": [
+              [54.0, 60.0]
+            ],
+            "type": 1
+          },
+          {
+            "points": [
+              [66.0, 60.0]
+            ],
+            "type": 1
+          },
+          {
+            "points": [
+              [66.0, 0.0]
+            ],
+            "type": 1
+          },
+          {
+            "points": [
+              [66.0, -6.0]
+            ],
+            "type": 1
+          },
+          {
+            "points": [
+              [60.0, -6.0]
+            ],
+            "type": 1
+          },
+          {
+            "points": [
+              [0.0, -6.0]
+            ],
+            "type": 1
+          },
+          {
+            "points": [
+              [0.0, 6.0]
+            ],
+            "type": 1
+          },
+          {
+            "points": [],
+            "type": 4
+          }
+        ],
+        "empty": false,
+        "evenOdd": [true, true, true],
+        "null": false,
+        "subpaths": 1,
+        "winding": [true, true, true]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9af4274db6162139130a3a84ca0ea87fa1581ac3b488dfc6eb814829c1888740"
+}

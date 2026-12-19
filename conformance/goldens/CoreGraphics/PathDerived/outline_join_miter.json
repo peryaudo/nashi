@@ -1,0 +1,88 @@
+{
+  "probe": "CoreGraphics/PathDerived/outline_join_miter",
+  "records": [
+    {
+      "key": "path",
+      "kind": "value",
+      "value": {
+        "box": [0.0, -10.0, 110.0, 110.0],
+        "controlBox": [0.0, -10.0, 110.0, 110.0],
+        "counts": [1, 9, 0, 0, 1],
+        "elements": [
+          {
+            "points": [
+              [0.0, 10.0]
+            ],
+            "type": 0
+          },
+          {
+            "points": [
+              [100.0, 10.0]
+            ],
+            "type": 1
+          },
+          {
+            "points": [
+              [90.0, 0.0]
+            ],
+            "type": 1
+          },
+          {
+            "points": [
+              [90.0, 100.0]
+            ],
+            "type": 1
+          },
+          {
+            "points": [
+              [110.0, 100.0]
+            ],
+            "type": 1
+          },
+          {
+            "points": [
+              [110.0, 0.0]
+            ],
+            "type": 1
+          },
+          {
+            "points": [
+              [110.0, -10.0]
+            ],
+            "type": 1
+          },
+          {
+            "points": [
+              [100.0, -10.0]
+            ],
+            "type": 1
+          },
+          {
+            "points": [
+              [0.0, -10.0]
+            ],
+            "type": 1
+          },
+          {
+            "points": [
+              [0.0, 10.0]
+            ],
+            "type": 1
+          },
+          {
+            "points": [],
+            "type": 4
+          }
+        ],
+        "empty": false,
+        "evenOdd": [true, true, true, true, false],
+        "null": false,
+        "subpaths": 1,
+        "winding": [true, true, true, true, false]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0ad09b0a5ede7bb3ee04dcff1facf3111c373d7687956ffd1065e370f4d83285"
+}

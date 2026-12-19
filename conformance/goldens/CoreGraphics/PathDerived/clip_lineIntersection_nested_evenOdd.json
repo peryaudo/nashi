@@ -1,0 +1,58 @@
+{
+  "probe": "CoreGraphics/PathDerived/clip_lineIntersection_nested_evenOdd",
+  "records": [
+    {
+      "key": "path",
+      "kind": "value",
+      "value": {
+        "box": [0.0, 50.0, 100.0, 0.0],
+        "controlBox": [0.0, 50.0, 100.0, 0.0],
+        "counts": [2, 2, 0, 0, 0],
+        "elements": [
+          {
+            "points": [
+              [0.0, 50.0]
+            ],
+            "type": 0
+          },
+          {
+            "points": [
+              [25.0, 50.0]
+            ],
+            "type": 1
+          },
+          {
+            "points": [
+              [75.0, 50.0]
+            ],
+            "type": 0
+          },
+          {
+            "points": [
+              [100.0, 50.0]
+            ],
+            "type": 1
+          }
+        ],
+        "empty": false,
+        "evenOdd": [false, false, false],
+        "null": false,
+        "subpaths": 2,
+        "winding": [false, false, false]
+      }
+    },
+    {
+      "key": "equalsFirst",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "equalsSecond",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "82744a0ed271bc980ddfe0dc76d7ef692cb6aec6a4769dfa1d7a0e68a16064ec"
+}

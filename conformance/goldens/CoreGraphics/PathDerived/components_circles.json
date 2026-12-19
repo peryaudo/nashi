@@ -1,0 +1,44 @@
+{
+  "probe": "CoreGraphics/PathDerived/components_circles",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "parts",
+      "kind": "value",
+      "value": [
+        {
+          "box": [-100.0, -100.0, 200.0, 200.0],
+          "controlBox": [-100.0, -100.0, 200.0, 200.0],
+          "counts": [1, 0, 0, 4, 1],
+          "empty": false,
+          "evenOdd": [true, true, false, false],
+          "null": false,
+          "subpaths": 1,
+          "winding": [true, true, false, false]
+        },
+        {
+          "box": [150.0, -100.0, 200.0, 200.0],
+          "controlBox": [150.0, -100.0, 200.0, 200.0],
+          "counts": [1, 0, 0, 4, 1],
+          "empty": false,
+          "evenOdd": [false, false, false, true],
+          "null": false,
+          "subpaths": 1,
+          "winding": [false, false, false, true]
+        }
+      ]
+    },
+    {
+      "key": "equalsInput",
+      "kind": "value",
+      "value": [false, false]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cb6c5efbc56589a7b203e53551b49bd425d4804c4933d6885b9c0f2dfdb1982a"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "CoreGraphics/PathDerived/compile_CGPath_copy_dashingWithPhase_lengths_transform",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "feb1454c5d5582e56bcba3f0d04876c78c8198eae549f9affbfa3482c2cafffc"
+}

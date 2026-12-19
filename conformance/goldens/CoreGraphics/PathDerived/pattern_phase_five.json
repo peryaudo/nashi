@@ -1,0 +1,60 @@
+{
+  "probe": "CoreGraphics/PathDerived/pattern_phase_five",
+  "records": [
+    {
+      "key": "path",
+      "kind": "value",
+      "value": {
+        "box": [0.0, 0.0, 100.0, 0.0],
+        "controlBox": [0.0, 0.0, 100.0, 0.0],
+        "counts": [3, 3, 0, 0, 0],
+        "elements": [
+          {
+            "points": [
+              [0.0, 0.0]
+            ],
+            "type": 0
+          },
+          {
+            "points": [
+              [25.0, 0.0]
+            ],
+            "type": 1
+          },
+          {
+            "points": [
+              [35.0, 0.0]
+            ],
+            "type": 0
+          },
+          {
+            "points": [
+              [65.0, 0.0]
+            ],
+            "type": 1
+          },
+          {
+            "points": [
+              [75.0, 0.0]
+            ],
+            "type": 0
+          },
+          {
+            "points": [
+              [100.0, 0.0]
+            ],
+            "type": 1
+          }
+        ],
+        "empty": false,
+        "evenOdd": [false, false, false],
+        "null": false,
+        "subpaths": 3,
+        "winding": [false, false, false]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "13d470fa371566d637ed08ed2756bf2298f6cd5d8ee6fb28ecacfcc3c13cbf6f"
+}

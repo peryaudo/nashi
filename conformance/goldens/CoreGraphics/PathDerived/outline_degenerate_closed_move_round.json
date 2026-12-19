@@ -1,0 +1,66 @@
+{
+  "probe": "CoreGraphics/PathDerived/outline_degenerate_closed_move_round",
+  "records": [
+    {
+      "key": "path",
+      "kind": "value",
+      "value": {
+        "box": [-12.0, -12.0, 24.0, 24.0],
+        "controlBox": [-13.171573, -13.171573, 26.343146, 26.343146],
+        "counts": [1, 0, 0, 4, 1],
+        "elements": [
+          {
+            "points": [
+              [-8.485281, 8.485281]
+            ],
+            "type": 0
+          },
+          {
+            "points": [
+              [-3.79899, 13.171573],
+              [3.79899, 13.171573],
+              [8.485281, 8.485281]
+            ],
+            "type": 3
+          },
+          {
+            "points": [
+              [13.171573, 3.79899],
+              [13.171573, -3.79899],
+              [8.485281, -8.485281]
+            ],
+            "type": 3
+          },
+          {
+            "points": [
+              [3.79899, -13.171573],
+              [-3.79899, -13.171573],
+              [-8.485281, -8.485281]
+            ],
+            "type": 3
+          },
+          {
+            "points": [
+              [-13.171573, -3.79899],
+              [-13.171573, 3.79899],
+              [-8.485281, 8.485281]
+            ],
+            "type": 3
+          },
+          {
+            "points": [],
+            "type": 4
+          }
+        ],
+        "empty": false,
+        "evenOdd": [true, false, false, false, false, true, true, false, false],
+        "null": false,
+        "subpaths": 1,
+        "winding": [true, false, false, false, false, true, true, false, false]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "27947843de6af33d4e0a40e9c824a7a2bff1cfcc48dd1e14e35aa4d487d7667a"
+}

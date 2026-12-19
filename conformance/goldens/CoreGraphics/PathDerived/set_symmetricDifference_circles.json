@@ -1,0 +1,32 @@
+{
+  "probe": "CoreGraphics/PathDerived/set_symmetricDifference_circles",
+  "records": [
+    {
+      "key": "path",
+      "kind": "value",
+      "value": {
+        "box": [-100.0, -100.0, 300.0, 200.0],
+        "controlBox": [-100.0, -100.0, 300.0, 200.0],
+        "counts": [2, 0, 0, 12, 2],
+        "empty": false,
+        "evenOdd": [false, true, true],
+        "null": false,
+        "subpaths": 2,
+        "winding": [false, true, true]
+      }
+    },
+    {
+      "key": "equalsFirst",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "equalsSecond",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "eb9010a228b1919cf39c72ef5a8b1c4bbccbd9e8320768f54379cb4ac117ead6"
+}

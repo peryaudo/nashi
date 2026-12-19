@@ -1,0 +1,102 @@
+{
+  "probe": "CoreGraphics/PathDerived/pattern_closed",
+  "records": [
+    {
+      "key": "path",
+      "kind": "value",
+      "value": {
+        "box": [0.0, 0.0, 100.0, 100.0],
+        "controlBox": [0.0, 0.0, 100.0, 100.0],
+        "counts": [5, 8, 0, 0, 0],
+        "elements": [
+          {
+            "points": [
+              [0.0, 0.0]
+            ],
+            "type": 0
+          },
+          {
+            "points": [
+              [60.0, 0.0]
+            ],
+            "type": 1
+          },
+          {
+            "points": [
+              [90.0, 0.0]
+            ],
+            "type": 0
+          },
+          {
+            "points": [
+              [100.0, 0.0]
+            ],
+            "type": 1
+          },
+          {
+            "points": [
+              [100.0, 50.0]
+            ],
+            "type": 1
+          },
+          {
+            "points": [
+              [100.0, 80.0]
+            ],
+            "type": 0
+          },
+          {
+            "points": [
+              [100.0, 100.0]
+            ],
+            "type": 1
+          },
+          {
+            "points": [
+              [60.0, 100.0]
+            ],
+            "type": 1
+          },
+          {
+            "points": [
+              [30.0, 100.0]
+            ],
+            "type": 0
+          },
+          {
+            "points": [
+              [0.0, 100.0]
+            ],
+            "type": 1
+          },
+          {
+            "points": [
+              [0.0, 70.0]
+            ],
+            "type": 1
+          },
+          {
+            "points": [
+              [0.0, 40.0]
+            ],
+            "type": 0
+          },
+          {
+            "points": [
+              [0.0, 0.0]
+            ],
+            "type": 1
+          }
+        ],
+        "empty": false,
+        "evenOdd": [true, true, true],
+        "null": false,
+        "subpaths": 5,
+        "winding": [true, true, true]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4f6a3412551a37d241f60074322e559171625c5750a5ce27193c2add563da2ae"
+}

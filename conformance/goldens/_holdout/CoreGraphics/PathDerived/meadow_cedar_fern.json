@@ -1,0 +1,90 @@
+{
+  "probe": "CoreGraphics/PathDerived/meadow_cedar_fern",
+  "records": [
+    {
+      "key": "path",
+      "kind": "value",
+      "value": {
+        "box": [0.0, 0.0, 100.0, 60.0],
+        "controlBox": [0.0, 0.0, 100.0, 60.0],
+        "counts": [2, 6, 0, 0, 2],
+        "elements": [
+          {
+            "points": [
+              [60.0, 60.0]
+            ],
+            "type": 0
+          },
+          {
+            "points": [
+              [0.0, 60.0]
+            ],
+            "type": 1
+          },
+          {
+            "points": [
+              [0.0, 0.0]
+            ],
+            "type": 1
+          },
+          {
+            "points": [
+              [60.0, 0.0]
+            ],
+            "type": 1
+          },
+          {
+            "points": [],
+            "type": 4
+          },
+          {
+            "points": [
+              [100.0, 20.0]
+            ],
+            "type": 0
+          },
+          {
+            "points": [
+              [80.0, 20.0]
+            ],
+            "type": 1
+          },
+          {
+            "points": [
+              [80.0, 0.0]
+            ],
+            "type": 1
+          },
+          {
+            "points": [
+              [100.0, 0.0]
+            ],
+            "type": 1
+          },
+          {
+            "points": [],
+            "type": 4
+          }
+        ],
+        "empty": false,
+        "evenOdd": [true, true, false, false],
+        "null": false,
+        "subpaths": 2,
+        "winding": [true, true, false, false]
+      }
+    },
+    {
+      "key": "equalsFirst",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "equalsSecond",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d44c4ce263e68a9d7a3b750bd059ff1369ecc688315061f7a9d8125e6bff9dea"
+}

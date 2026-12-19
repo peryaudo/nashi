@@ -1,0 +1,64 @@
+{
+  "probe": "CoreGraphics/PathDerived/meadow_cedar_violet",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "parts",
+      "kind": "value",
+      "value": [
+        {
+          "box": [0.0, 0.0, 120.0, 60.0],
+          "controlBox": [0.0, 0.0, 120.0, 60.0],
+          "counts": [1, 3, 0, 0, 1],
+          "elements": [
+            {
+              "points": [
+                [0.0, 0.0]
+              ],
+              "type": 0
+            },
+            {
+              "points": [
+                [120.0, 0.0]
+              ],
+              "type": 1
+            },
+            {
+              "points": [
+                [120.0, 60.0]
+              ],
+              "type": 1
+            },
+            {
+              "points": [
+                [0.0, 60.0]
+              ],
+              "type": 1
+            },
+            {
+              "points": [],
+              "type": 4
+            }
+          ],
+          "empty": false,
+          "evenOdd": [true, true, false, false],
+          "null": false,
+          "subpaths": 1,
+          "winding": [true, true, false, false]
+        }
+      ]
+    },
+    {
+      "key": "equalsInput",
+      "kind": "value",
+      "value": [false]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2f4da140930d91bda7e309c080ea93ae92fd2bf22e037d140625b825f9c2ea2f"
+}

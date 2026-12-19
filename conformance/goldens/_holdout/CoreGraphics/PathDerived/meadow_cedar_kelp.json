@@ -1,0 +1,46 @@
+{
+  "probe": "CoreGraphics/PathDerived/meadow_cedar_kelp",
+  "records": [
+    {
+      "key": "path",
+      "kind": "value",
+      "value": {
+        "box": [0.0, 30.0, 60.0, 0.0],
+        "controlBox": [0.0, 30.0, 60.0, 0.0],
+        "counts": [1, 1, 0, 0, 0],
+        "elements": [
+          {
+            "points": [
+              [60.0, 30.0]
+            ],
+            "type": 0
+          },
+          {
+            "points": [
+              [0.0, 30.0]
+            ],
+            "type": 1
+          }
+        ],
+        "empty": false,
+        "evenOdd": [false, false, false],
+        "null": false,
+        "subpaths": 1,
+        "winding": [false, false, false]
+      }
+    },
+    {
+      "key": "equalsFirst",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "equalsSecond",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "524fd8886013c38764346c3017ef14c7f79675331c50968496be58e4b4b14482"
+}

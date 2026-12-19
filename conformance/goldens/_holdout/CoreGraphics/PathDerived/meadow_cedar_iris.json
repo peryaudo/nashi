@@ -1,0 +1,32 @@
+{
+  "probe": "CoreGraphics/PathDerived/meadow_cedar_iris",
+  "records": [
+    {
+      "key": "path",
+      "kind": "value",
+      "value": {
+        "box": [-60.0, -60.0, 170.0, 120.0],
+        "controlBox": [-60.0, -60.0, 170.0, 120.0],
+        "counts": [2, 0, 0, 12, 2],
+        "empty": false,
+        "evenOdd": [false, true, false, true],
+        "null": false,
+        "subpaths": 2,
+        "winding": [false, true, false, true]
+      }
+    },
+    {
+      "key": "equalsFirst",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "equalsSecond",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b1f74f1eb542b50a70fefc3c2e46c1f553c626d2498c9616dc27ac97e75c4d96"
+}

@@ -1,0 +1,32 @@
+{
+  "probe": "CoreGraphics/PathDerived/set_subtracting_circles",
+  "records": [
+    {
+      "key": "path",
+      "kind": "value",
+      "value": {
+        "box": [-100.0, -100.0, 150.0, 200.0],
+        "controlBox": [-100.0, -100.0, 150.0, 200.0],
+        "counts": [1, 0, 0, 6, 1],
+        "empty": false,
+        "evenOdd": [false, true, false],
+        "null": false,
+        "subpaths": 1,
+        "winding": [false, true, false]
+      }
+    },
+    {
+      "key": "equalsFirst",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "equalsSecond",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "89f4b7c431fd2ae42b72c09f865a469a085131728f2e58d45be025fdcf187cbb"
+}

@@ -1,0 +1,32 @@
+{
+  "probe": "CoreGraphics/PathDerived/set_union_half_plane",
+  "records": [
+    {
+      "key": "path",
+      "kind": "value",
+      "value": {
+        "box": [-100.0, -200.0, 300.0, 400.0],
+        "controlBox": [-100.0, -200.0, 300.0, 400.0],
+        "counts": [1, 4, 0, 2, 1],
+        "empty": false,
+        "evenOdd": [true, true, true],
+        "null": false,
+        "subpaths": 1,
+        "winding": [true, true, true]
+      }
+    },
+    {
+      "key": "equalsFirst",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "equalsSecond",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ad798107a3521441067d4f45bc9f1704ab339d9c8a77c0e63d05bb3d87941c0b"
+}

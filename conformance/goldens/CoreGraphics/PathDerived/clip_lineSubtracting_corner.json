@@ -1,0 +1,46 @@
+{
+  "probe": "CoreGraphics/PathDerived/clip_lineSubtracting_corner",
+  "records": [
+    {
+      "key": "path",
+      "kind": "value",
+      "value": {
+        "box": [-50.0, -50.0, 100.0, 100.0],
+        "controlBox": [-50.0, -50.0, 100.0, 100.0],
+        "counts": [1, 1, 0, 0, 0],
+        "elements": [
+          {
+            "points": [
+              [-50.0, 50.0]
+            ],
+            "type": 0
+          },
+          {
+            "points": [
+              [50.0, -50.0]
+            ],
+            "type": 1
+          }
+        ],
+        "empty": false,
+        "evenOdd": [false, false, false],
+        "null": false,
+        "subpaths": 1,
+        "winding": [false, false, false]
+      }
+    },
+    {
+      "key": "equalsFirst",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "equalsSecond",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cdecbcd61c5f31aa9e3c025cf23518217eaaec44f7a5f00d330e8dbdc43723c3"
+}

@@ -1,0 +1,72 @@
+{
+  "probe": "CoreGraphics/PathDerived/meadow_amber_umber",
+  "records": [
+    {
+      "key": "path",
+      "kind": "value",
+      "value": {
+        "box": [0.0, 0.0, 60.0, 0.0],
+        "controlBox": [0.0, 0.0, 60.0, 0.0],
+        "counts": [4, 4, 0, 0, 0],
+        "elements": [
+          {
+            "points": [
+              [0.0, 0.0]
+            ],
+            "type": 0
+          },
+          {
+            "points": [
+              [9.0, 0.0]
+            ],
+            "type": 1
+          },
+          {
+            "points": [
+              [17.0, 0.0]
+            ],
+            "type": 0
+          },
+          {
+            "points": [
+              [29.0, 0.0]
+            ],
+            "type": 1
+          },
+          {
+            "points": [
+              [37.0, 0.0]
+            ],
+            "type": 0
+          },
+          {
+            "points": [
+              [49.0, 0.0]
+            ],
+            "type": 1
+          },
+          {
+            "points": [
+              [57.0, 0.0]
+            ],
+            "type": 0
+          },
+          {
+            "points": [
+              [60.0, 0.0]
+            ],
+            "type": 1
+          }
+        ],
+        "empty": false,
+        "evenOdd": [false, false, false],
+        "null": false,
+        "subpaths": 4,
+        "winding": [false, false, false]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "35d7bf5bdd863837dbc9cc5ccb0547760db712530aca27b4e28208c5e0b9019a"
+}

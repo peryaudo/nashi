@@ -1,0 +1,58 @@
+{
+  "probe": "CoreGraphics/PathDerived/outline_transform_vertical",
+  "records": [
+    {
+      "key": "path",
+      "kind": "value",
+      "value": {
+        "box": [-16.0, 0.0, 32.0, 10.0],
+        "controlBox": [-16.0, 0.0, 32.0, 10.0],
+        "counts": [1, 4, 0, 0, 1],
+        "elements": [
+          {
+            "points": [
+              [-16.0, 0.0]
+            ],
+            "type": 0
+          },
+          {
+            "points": [
+              [-16.0, 10.0]
+            ],
+            "type": 1
+          },
+          {
+            "points": [
+              [16.0, 10.0]
+            ],
+            "type": 1
+          },
+          {
+            "points": [
+              [16.0, 0.0]
+            ],
+            "type": 1
+          },
+          {
+            "points": [
+              [-16.0, 0.0]
+            ],
+            "type": 1
+          },
+          {
+            "points": [],
+            "type": 4
+          }
+        ],
+        "empty": false,
+        "evenOdd": [false, false, true],
+        "null": false,
+        "subpaths": 1,
+        "winding": [false, false, true]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2391819d36c8b6215c37fa180c3e68e69b71e1c0e0c27f4d30b1966d7cb0aa89"
+}

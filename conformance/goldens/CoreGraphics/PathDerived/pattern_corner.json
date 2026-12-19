@@ -1,0 +1,90 @@
+{
+  "probe": "CoreGraphics/PathDerived/pattern_corner",
+  "records": [
+    {
+      "key": "path",
+      "kind": "value",
+      "value": {
+        "box": [0.0, 0.0, 100.0, 90.0],
+        "controlBox": [0.0, 0.0, 100.0, 90.0],
+        "counts": [5, 6, 0, 0, 0],
+        "elements": [
+          {
+            "points": [
+              [0.0, 0.0]
+            ],
+            "type": 0
+          },
+          {
+            "points": [
+              [30.0, 0.0]
+            ],
+            "type": 1
+          },
+          {
+            "points": [
+              [40.0, 0.0]
+            ],
+            "type": 0
+          },
+          {
+            "points": [
+              [70.0, 0.0]
+            ],
+            "type": 1
+          },
+          {
+            "points": [
+              [80.0, 0.0]
+            ],
+            "type": 0
+          },
+          {
+            "points": [
+              [100.0, 0.0]
+            ],
+            "type": 1
+          },
+          {
+            "points": [
+              [100.0, 10.0]
+            ],
+            "type": 1
+          },
+          {
+            "points": [
+              [100.0, 20.0]
+            ],
+            "type": 0
+          },
+          {
+            "points": [
+              [100.0, 50.0]
+            ],
+            "type": 1
+          },
+          {
+            "points": [
+              [100.0, 60.0]
+            ],
+            "type": 0
+          },
+          {
+            "points": [
+              [100.0, 90.0]
+            ],
+            "type": 1
+          }
+        ],
+        "empty": false,
+        "evenOdd": [true, true, true],
+        "null": false,
+        "subpaths": 5,
+        "winding": [true, true, true]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bec682c171fe358b8011ccc94579076faf08ddbdc7ded74e0d3c7a721d1da9e3"
+}

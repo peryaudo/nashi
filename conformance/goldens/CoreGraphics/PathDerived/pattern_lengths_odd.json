@@ -1,0 +1,60 @@
+{
+  "probe": "CoreGraphics/PathDerived/pattern_lengths_odd",
+  "records": [
+    {
+      "key": "path",
+      "kind": "value",
+      "value": {
+        "box": [0.0, 0.0, 90.0, 0.0],
+        "controlBox": [0.0, 0.0, 90.0, 0.0],
+        "counts": [3, 3, 0, 0, 0],
+        "elements": [
+          {
+            "points": [
+              [0.0, 0.0]
+            ],
+            "type": 0
+          },
+          {
+            "points": [
+              [10.0, 0.0]
+            ],
+            "type": 1
+          },
+          {
+            "points": [
+              [30.0, 0.0]
+            ],
+            "type": 0
+          },
+          {
+            "points": [
+              [60.0, 0.0]
+            ],
+            "type": 1
+          },
+          {
+            "points": [
+              [70.0, 0.0]
+            ],
+            "type": 0
+          },
+          {
+            "points": [
+              [90.0, 0.0]
+            ],
+            "type": 1
+          }
+        ],
+        "empty": false,
+        "evenOdd": [false, false, false],
+        "null": false,
+        "subpaths": 3,
+        "winding": [false, false, false]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "45735d3f7aa07f86280bd8f29c72a4210728bb048cbdaf2ce1751d33b1bdd341"
+}

@@ -1,0 +1,62 @@
+{
+  "probe": "CoreGraphics/PathDerived/set_intersection_contained",
+  "records": [
+    {
+      "key": "path",
+      "kind": "value",
+      "value": {
+        "box": [25.0, 25.0, 50.0, 50.0],
+        "controlBox": [25.0, 25.0, 50.0, 50.0],
+        "counts": [1, 3, 0, 0, 1],
+        "elements": [
+          {
+            "points": [
+              [75.0, 75.0]
+            ],
+            "type": 0
+          },
+          {
+            "points": [
+              [25.0, 75.0]
+            ],
+            "type": 1
+          },
+          {
+            "points": [
+              [25.0, 25.0]
+            ],
+            "type": 1
+          },
+          {
+            "points": [
+              [75.0, 25.0]
+            ],
+            "type": 1
+          },
+          {
+            "points": [],
+            "type": 4
+          }
+        ],
+        "empty": false,
+        "evenOdd": [true, false, false],
+        "null": false,
+        "subpaths": 1,
+        "winding": [true, false, false]
+      }
+    },
+    {
+      "key": "equalsFirst",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "equalsSecond",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f83c63ce0042364e298a40d80351619bd49c3b52a453818a049eb26c2afbb64b"
+}

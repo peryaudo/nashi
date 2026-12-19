@@ -1,0 +1,62 @@
+{
+  "probe": "CoreGraphics/PathDerived/set_intersection_scale_small",
+  "records": [
+    {
+      "key": "path",
+      "kind": "value",
+      "value": {
+        "box": [0.05, 0.05, 0.05, 0.05],
+        "controlBox": [0.05, 0.05, 0.05, 0.05],
+        "counts": [1, 3, 0, 0, 1],
+        "elements": [
+          {
+            "points": [
+              [0.1, 0.1]
+            ],
+            "type": 0
+          },
+          {
+            "points": [
+              [0.05, 0.1]
+            ],
+            "type": 1
+          },
+          {
+            "points": [
+              [0.05, 0.05]
+            ],
+            "type": 1
+          },
+          {
+            "points": [
+              [0.1, 0.05]
+            ],
+            "type": 1
+          },
+          {
+            "points": [],
+            "type": 4
+          }
+        ],
+        "empty": false,
+        "evenOdd": [false, true, false],
+        "null": false,
+        "subpaths": 1,
+        "winding": [false, true, false]
+      }
+    },
+    {
+      "key": "equalsFirst",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "equalsSecond",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9a6fa6d79ab67fc8b3ab10afbb8181e71ae92c9b4c56e80dafab7eea416a19d4"
+}

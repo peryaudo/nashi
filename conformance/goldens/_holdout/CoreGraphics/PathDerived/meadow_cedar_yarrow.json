@@ -1,0 +1,22 @@
+{
+  "probe": "CoreGraphics/PathDerived/meadow_cedar_yarrow",
+  "records": [
+    {
+      "key": "path",
+      "kind": "value",
+      "value": {
+        "box": [-60.0, -60.0, 120.0, 120.0],
+        "controlBox": [-60.0, -60.0, 120.0, 120.0],
+        "counts": [1, 16, 0, 0, 1],
+        "empty": false,
+        "evenOdd": [],
+        "null": false,
+        "subpaths": 1,
+        "winding": []
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "66f2bb689082203cc29e6207ffed3d45f8d5523e4b6c96dd678fbcc0cf30bba2"
+}

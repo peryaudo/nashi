@@ -1,0 +1,60 @@
+{
+  "probe": "CoreGraphics/PathDerived/meadow_birch_amber",
+  "records": [
+    {
+      "key": "path",
+      "kind": "value",
+      "value": {
+        "box": [0.0, 0.0, 45.0, 0.0],
+        "controlBox": [0.0, 0.0, 45.0, 0.0],
+        "counts": [3, 3, 0, 0, 0],
+        "elements": [
+          {
+            "points": [
+              [0.0, 0.0]
+            ],
+            "type": 0
+          },
+          {
+            "points": [
+              [5.0, 0.0]
+            ],
+            "type": 1
+          },
+          {
+            "points": [
+              [15.0, 0.0]
+            ],
+            "type": 0
+          },
+          {
+            "points": [
+              [30.0, 0.0]
+            ],
+            "type": 1
+          },
+          {
+            "points": [
+              [35.0, 0.0]
+            ],
+            "type": 0
+          },
+          {
+            "points": [
+              [45.0, 0.0]
+            ],
+            "type": 1
+          }
+        ],
+        "empty": false,
+        "evenOdd": [false, false, false],
+        "null": false,
+        "subpaths": 3,
+        "winding": [false, false, false]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "93d4057452d36393899db466029766d6c94d9f450cb0bc3b99683cdad07a7226"
+}

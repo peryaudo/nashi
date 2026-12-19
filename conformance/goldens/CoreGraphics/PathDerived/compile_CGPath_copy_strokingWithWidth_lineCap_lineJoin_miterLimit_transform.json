@@ -1,0 +1,13 @@
+{
+  "probe": "CoreGraphics/PathDerived/compile_CGPath_copy_strokingWithWidth_lineCap_lineJoin_miterLimit_transform",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "efc06c768e8dfc0416c2e6e406d71527fe7dc8b16c00ff25a5e4a1cbef9dc391"
+}

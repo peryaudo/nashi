@@ -1,0 +1,27 @@
+{
+  "probe": "CoreGraphics/PathDerived/flatten_circle_tenth",
+  "records": [
+    {
+      "key": "path",
+      "kind": "value",
+      "value": {
+        "box": [-100.0, -100.0, 200.0, 200.0],
+        "controlBox": [-100.0, -100.0, 200.0, 200.0],
+        "counts": [1, 128, 0, 0, 1],
+        "empty": false,
+        "evenOdd": [true, true, true, false],
+        "null": false,
+        "subpaths": 1,
+        "winding": [true, true, true, false]
+      }
+    },
+    {
+      "key": "largestMidpointDeviation",
+      "kind": "value",
+      "value": 0.031942
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3d3af31c6518df14894eae44860c4b5fd0dfd853d4bcadd0570bfddd182546fc"
+}

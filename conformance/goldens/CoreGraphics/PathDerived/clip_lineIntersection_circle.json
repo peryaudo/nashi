@@ -1,0 +1,56 @@
+{
+  "probe": "CoreGraphics/PathDerived/clip_lineIntersection_circle",
+  "records": [
+    {
+      "key": "path",
+      "kind": "value",
+      "value": {
+        "box": [0.0, -100.0, 100.0, 200.0],
+        "controlBox": [0.0, -100.0, 100.0, 200.0],
+        "counts": [1, 0, 0, 2, 0],
+        "elements": [
+          {
+            "points": [
+              [0.0, -100.0]
+            ],
+            "type": 0
+          },
+          {
+            "points": [
+              [55.228475, -100.0],
+              [100.0, -55.228475],
+              [100.0, 0.0]
+            ],
+            "type": 3
+          },
+          {
+            "points": [
+              [100.0, 55.228475],
+              [55.228475, 100.0],
+              [0.0, 100.0]
+            ],
+            "type": 3
+          }
+        ],
+        "empty": false,
+        "evenOdd": [true, true, true],
+        "null": false,
+        "subpaths": 1,
+        "winding": [true, true, true]
+      }
+    },
+    {
+      "key": "equalsFirst",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "equalsSecond",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5aed9f7d90e025490329fa72bc257b64f71fb56995a5687dc44439ba4e0fc0c4"
+}

@@ -1,0 +1,46 @@
+{
+  "probe": "CoreGraphics/PathDerived/meadow_cedar_reed",
+  "records": [
+    {
+      "key": "path",
+      "kind": "value",
+      "value": {
+        "box": [-20.0, 0.0, 100.0, 0.0],
+        "controlBox": [-20.0, 0.0, 100.0, 0.0],
+        "counts": [1, 1, 0, 0, 0],
+        "elements": [
+          {
+            "points": [
+              [-20.0, 0.0]
+            ],
+            "type": 0
+          },
+          {
+            "points": [
+              [80.0, 0.0]
+            ],
+            "type": 1
+          }
+        ],
+        "empty": false,
+        "evenOdd": [false, false, false],
+        "null": false,
+        "subpaths": 1,
+        "winding": [false, false, false]
+      }
+    },
+    {
+      "key": "equalsFirst",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "equalsSecond",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7204995708defd5cf2fb04a30ee29b796f6a53f88e334b35cbf6f26dc1862044"
+}

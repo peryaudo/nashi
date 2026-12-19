@@ -1,0 +1,496 @@
+{
+  "probe": "CoreGraphics/PathDerived/independence_stroke",
+  "records": [
+    {
+      "key": "firstBefore",
+      "kind": "value",
+      "value": {
+        "box": [0.0, 0.0, 100.0, 100.0],
+        "controlBox": [0.0, 0.0, 100.0, 100.0],
+        "counts": [1, 3, 0, 0, 1],
+        "elements": [
+          {
+            "points": [
+              [0.0, 0.0]
+            ],
+            "type": 0
+          },
+          {
+            "points": [
+              [100.0, 0.0]
+            ],
+            "type": 1
+          },
+          {
+            "points": [
+              [100.0, 100.0]
+            ],
+            "type": 1
+          },
+          {
+            "points": [
+              [0.0, 100.0]
+            ],
+            "type": 1
+          },
+          {
+            "points": [],
+            "type": 4
+          }
+        ],
+        "empty": false,
+        "evenOdd": [],
+        "null": false,
+        "subpaths": 1,
+        "winding": []
+      }
+    },
+    {
+      "key": "secondBefore",
+      "kind": "value",
+      "value": {
+        "box": [50.0, 50.0, 100.0, 100.0],
+        "controlBox": [50.0, 50.0, 100.0, 100.0],
+        "counts": [1, 3, 0, 0, 1],
+        "elements": [
+          {
+            "points": [
+              [50.0, 50.0]
+            ],
+            "type": 0
+          },
+          {
+            "points": [
+              [150.0, 50.0]
+            ],
+            "type": 1
+          },
+          {
+            "points": [
+              [150.0, 150.0]
+            ],
+            "type": 1
+          },
+          {
+            "points": [
+              [50.0, 150.0]
+            ],
+            "type": 1
+          },
+          {
+            "points": [],
+            "type": 4
+          }
+        ],
+        "empty": false,
+        "evenOdd": [],
+        "null": false,
+        "subpaths": 1,
+        "winding": []
+      }
+    },
+    {
+      "key": "resultBefore",
+      "kind": "value",
+      "value": {
+        "box": [-5.0, -5.0, 110.0, 110.0],
+        "controlBox": [-5.0, -5.0, 110.0, 110.0],
+        "counts": [2, 20, 0, 0, 2],
+        "elements": [
+          {
+            "points": [
+              [0.0, 5.0]
+            ],
+            "type": 0
+          },
+          {
+            "points": [
+              [100.0, 5.0]
+            ],
+            "type": 1
+          },
+          {
+            "points": [
+              [95.0, 0.0]
+            ],
+            "type": 1
+          },
+          {
+            "points": [
+              [95.0, 100.0]
+            ],
+            "type": 1
+          },
+          {
+            "points": [
+              [100.0, 95.0]
+            ],
+            "type": 1
+          },
+          {
+            "points": [
+              [0.0, 95.0]
+            ],
+            "type": 1
+          },
+          {
+            "points": [
+              [5.0, 100.0]
+            ],
+            "type": 1
+          },
+          {
+            "points": [
+              [5.0, 0.0]
+            ],
+            "type": 1
+          },
+          {
+            "points": [
+              [0.0, 5.0]
+            ],
+            "type": 1
+          },
+          {
+            "points": [],
+            "type": 4
+          },
+          {
+            "points": [
+              [0.0, -5.0]
+            ],
+            "type": 0
+          },
+          {
+            "points": [
+              [-5.0, -5.0]
+            ],
+            "type": 1
+          },
+          {
+            "points": [
+              [-5.0, 0.0]
+            ],
+            "type": 1
+          },
+          {
+            "points": [
+              [-5.0, 100.0]
+            ],
+            "type": 1
+          },
+          {
+            "points": [
+              [-5.0, 105.0]
+            ],
+            "type": 1
+          },
+          {
+            "points": [
+              [0.0, 105.0]
+            ],
+            "type": 1
+          },
+          {
+            "points": [
+              [100.0, 105.0]
+            ],
+            "type": 1
+          },
+          {
+            "points": [
+              [105.0, 105.0]
+            ],
+            "type": 1
+          },
+          {
+            "points": [
+              [105.0, 100.0]
+            ],
+            "type": 1
+          },
+          {
+            "points": [
+              [105.0, 0.0]
+            ],
+            "type": 1
+          },
+          {
+            "points": [
+              [105.0, -5.0]
+            ],
+            "type": 1
+          },
+          {
+            "points": [
+              [100.0, -5.0]
+            ],
+            "type": 1
+          },
+          {
+            "points": [
+              [0.0, -5.0]
+            ],
+            "type": 1
+          },
+          {
+            "points": [],
+            "type": 4
+          }
+        ],
+        "empty": false,
+        "evenOdd": [],
+        "null": false,
+        "subpaths": 2,
+        "winding": []
+      }
+    },
+    {
+      "key": "firstAfterOperation",
+      "kind": "value",
+      "value": {
+        "box": [0.0, 0.0, 100.0, 100.0],
+        "controlBox": [0.0, 0.0, 100.0, 100.0],
+        "counts": [1, 3, 0, 0, 1],
+        "elements": [
+          {
+            "points": [
+              [0.0, 0.0]
+            ],
+            "type": 0
+          },
+          {
+            "points": [
+              [100.0, 0.0]
+            ],
+            "type": 1
+          },
+          {
+            "points": [
+              [100.0, 100.0]
+            ],
+            "type": 1
+          },
+          {
+            "points": [
+              [0.0, 100.0]
+            ],
+            "type": 1
+          },
+          {
+            "points": [],
+            "type": 4
+          }
+        ],
+        "empty": false,
+        "evenOdd": [],
+        "null": false,
+        "subpaths": 1,
+        "winding": []
+      }
+    },
+    {
+      "key": "secondAfterOperation",
+      "kind": "value",
+      "value": {
+        "box": [50.0, 50.0, 100.0, 100.0],
+        "controlBox": [50.0, 50.0, 100.0, 100.0],
+        "counts": [1, 3, 0, 0, 1],
+        "elements": [
+          {
+            "points": [
+              [50.0, 50.0]
+            ],
+            "type": 0
+          },
+          {
+            "points": [
+              [150.0, 50.0]
+            ],
+            "type": 1
+          },
+          {
+            "points": [
+              [150.0, 150.0]
+            ],
+            "type": 1
+          },
+          {
+            "points": [
+              [50.0, 150.0]
+            ],
+            "type": 1
+          },
+          {
+            "points": [],
+            "type": 4
+          }
+        ],
+        "empty": false,
+        "evenOdd": [],
+        "null": false,
+        "subpaths": 1,
+        "winding": []
+      }
+    },
+    {
+      "key": "resultAfterMutation",
+      "kind": "value",
+      "value": {
+        "box": [-5.0, -5.0, 110.0, 110.0],
+        "controlBox": [-5.0, -5.0, 110.0, 110.0],
+        "counts": [2, 20, 0, 0, 2],
+        "elements": [
+          {
+            "points": [
+              [0.0, 5.0]
+            ],
+            "type": 0
+          },
+          {
+            "points": [
+              [100.0, 5.0]
+            ],
+            "type": 1
+          },
+          {
+            "points": [
+              [95.0, 0.0]
+            ],
+            "type": 1
+          },
+          {
+            "points": [
+              [95.0, 100.0]
+            ],
+            "type": 1
+          },
+          {
+            "points": [
+              [100.0, 95.0]
+            ],
+            "type": 1
+          },
+          {
+            "points": [
+              [0.0, 95.0]
+            ],
+            "type": 1
+          },
+          {
+            "points": [
+              [5.0, 100.0]
+            ],
+            "type": 1
+          },
+          {
+            "points": [
+              [5.0, 0.0]
+            ],
+            "type": 1
+          },
+          {
+            "points": [
+              [0.0, 5.0]
+            ],
+            "type": 1
+          },
+          {
+            "points": [],
+            "type": 4
+          },
+          {
+            "points": [
+              [0.0, -5.0]
+            ],
+            "type": 0
+          },
+          {
+            "points": [
+              [-5.0, -5.0]
+            ],
+            "type": 1
+          },
+          {
+            "points": [
+              [-5.0, 0.0]
+            ],
+            "type": 1
+          },
+          {
+            "points": [
+              [-5.0, 100.0]
+            ],
+            "type": 1
+          },
+          {
+            "points": [
+              [-5.0, 105.0]
+            ],
+            "type": 1
+          },
+          {
+            "points": [
+              [0.0, 105.0]
+            ],
+            "type": 1
+          },
+          {
+            "points": [
+              [100.0, 105.0]
+            ],
+            "type": 1
+          },
+          {
+            "points": [
+              [105.0, 105.0]
+            ],
+            "type": 1
+          },
+          {
+            "points": [
+              [105.0, 100.0]
+            ],
+            "type": 1
+          },
+          {
+            "points": [
+              [105.0, 0.0]
+            ],
+            "type": 1
+          },
+          {
+            "points": [
+              [105.0, -5.0]
+            ],
+            "type": 1
+          },
+          {
+            "points": [
+              [100.0, -5.0]
+            ],
+            "type": 1
+          },
+          {
+            "points": [
+              [0.0, -5.0]
+            ],
+            "type": 1
+          },
+          {
+            "points": [],
+            "type": 4
+          }
+        ],
+        "empty": false,
+        "evenOdd": [],
+        "null": false,
+        "subpaths": 2,
+        "winding": []
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b283f6a53af76f07c3bb356b8d038d7a9b54d2d15746c297d87548ea5d4cd7cd"
+}

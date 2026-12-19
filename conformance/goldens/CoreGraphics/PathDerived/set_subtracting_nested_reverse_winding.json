@@ -1,0 +1,62 @@
+{
+  "probe": "CoreGraphics/PathDerived/set_subtracting_nested_reverse_winding",
+  "records": [
+    {
+      "key": "path",
+      "kind": "value",
+      "value": {
+        "box": [100.0, 40.0, 140.0, 20.0],
+        "controlBox": [100.0, 40.0, 140.0, 20.0],
+        "counts": [1, 3, 0, 0, 1],
+        "elements": [
+          {
+            "points": [
+              [240.0, 60.0]
+            ],
+            "type": 0
+          },
+          {
+            "points": [
+              [100.0, 60.0]
+            ],
+            "type": 1
+          },
+          {
+            "points": [
+              [100.0, 40.0]
+            ],
+            "type": 1
+          },
+          {
+            "points": [
+              [240.0, 40.0]
+            ],
+            "type": 1
+          },
+          {
+            "points": [],
+            "type": 4
+          }
+        ],
+        "empty": false,
+        "evenOdd": [false, false, false, false, true],
+        "null": false,
+        "subpaths": 1,
+        "winding": [false, false, false, false, true]
+      }
+    },
+    {
+      "key": "equalsFirst",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "equalsSecond",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d9ff7853730db522ce638eb798491a09993cee4fabd0c008ff8859d24d0bdc99"
+}

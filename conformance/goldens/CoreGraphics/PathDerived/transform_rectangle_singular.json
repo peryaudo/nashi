@@ -1,0 +1,67 @@
+{
+  "probe": "CoreGraphics/PathDerived/transform_rectangle_singular",
+  "records": [
+    {
+      "key": "exists",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "path",
+      "kind": "value",
+      "value": {
+        "box": [0.0, 0.0, 0.0, 100.0],
+        "controlBox": [0.0, 0.0, 0.0, 100.0],
+        "counts": [1, 3, 0, 0, 1],
+        "elements": [
+          {
+            "points": [
+              [0.0, 0.0]
+            ],
+            "type": 0
+          },
+          {
+            "points": [
+              [0.0, 0.0]
+            ],
+            "type": 1
+          },
+          {
+            "points": [
+              [0.0, 100.0]
+            ],
+            "type": 1
+          },
+          {
+            "points": [
+              [0.0, 100.0]
+            ],
+            "type": 1
+          },
+          {
+            "points": [],
+            "type": 4
+          }
+        ],
+        "empty": false,
+        "evenOdd": [false, false],
+        "null": false,
+        "subpaths": 1,
+        "winding": [false, false]
+      }
+    },
+    {
+      "key": "equalsOriginal",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "equalsMutable",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4ac454616f9bed0ff69afd5431f7132c36cc0d7ee67985c1d2ed171f2b6c4071"
+}

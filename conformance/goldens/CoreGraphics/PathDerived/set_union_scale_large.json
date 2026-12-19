@@ -1,0 +1,86 @@
+{
+  "probe": "CoreGraphics/PathDerived/set_union_scale_large",
+  "records": [
+    {
+      "key": "path",
+      "kind": "value",
+      "value": {
+        "box": [0.0, 0.0, 150000000.0, 150000000.0],
+        "controlBox": [0.0, 0.0, 150000000.0, 150000000.0],
+        "counts": [1, 7, 0, 0, 1],
+        "elements": [
+          {
+            "points": [
+              [100000000.0, 50000000.0]
+            ],
+            "type": 0
+          },
+          {
+            "points": [
+              [150000000.0, 50000000.0]
+            ],
+            "type": 1
+          },
+          {
+            "points": [
+              [150000000.0, 150000000.0]
+            ],
+            "type": 1
+          },
+          {
+            "points": [
+              [50000000.0, 150000000.0]
+            ],
+            "type": 1
+          },
+          {
+            "points": [
+              [50000000.0, 100000000.0]
+            ],
+            "type": 1
+          },
+          {
+            "points": [
+              [0.0, 100000000.0]
+            ],
+            "type": 1
+          },
+          {
+            "points": [
+              [0.0, 0.0]
+            ],
+            "type": 1
+          },
+          {
+            "points": [
+              [100000000.0, 0.0]
+            ],
+            "type": 1
+          },
+          {
+            "points": [],
+            "type": 4
+          }
+        ],
+        "empty": false,
+        "evenOdd": [true, true, true],
+        "null": false,
+        "subpaths": 1,
+        "winding": [true, true, true]
+      }
+    },
+    {
+      "key": "equalsFirst",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "equalsSecond",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "32a3642df8d45a9582016a6f03682e254b64e09d7455ad8360b64bd234f7faf6"
+}

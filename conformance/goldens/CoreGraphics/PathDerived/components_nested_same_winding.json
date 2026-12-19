@@ -1,0 +1,64 @@
+{
+  "probe": "CoreGraphics/PathDerived/components_nested_same_winding",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "parts",
+      "kind": "value",
+      "value": [
+        {
+          "box": [0.0, 0.0, 100.0, 100.0],
+          "controlBox": [0.0, 0.0, 100.0, 100.0],
+          "counts": [1, 3, 0, 0, 1],
+          "elements": [
+            {
+              "points": [
+                [100.0, 100.0]
+              ],
+              "type": 0
+            },
+            {
+              "points": [
+                [0.0, 100.0]
+              ],
+              "type": 1
+            },
+            {
+              "points": [
+                [0.0, 0.0]
+              ],
+              "type": 1
+            },
+            {
+              "points": [
+                [100.0, 0.0]
+              ],
+              "type": 1
+            },
+            {
+              "points": [],
+              "type": 4
+            }
+          ],
+          "empty": false,
+          "evenOdd": [true, true, true, false],
+          "null": false,
+          "subpaths": 1,
+          "winding": [true, true, true, false]
+        }
+      ]
+    },
+    {
+      "key": "equalsInput",
+      "kind": "value",
+      "value": [false]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b9f1db69d18ed646d8e18b76767b33a010b6ae649114fe48affca4e87526e535"
+}

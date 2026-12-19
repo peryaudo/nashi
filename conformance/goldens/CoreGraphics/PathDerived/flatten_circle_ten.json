@@ -1,0 +1,87 @@
+{
+  "probe": "CoreGraphics/PathDerived/flatten_circle_ten",
+  "records": [
+    {
+      "key": "path",
+      "kind": "value",
+      "value": {
+        "box": [-100.0, -100.0, 200.0, 200.0],
+        "controlBox": [-100.0, -100.0, 200.0, 200.0],
+        "counts": [1, 8, 0, 0, 1],
+        "elements": [
+          {
+            "points": [
+              [100.0, 0.0]
+            ],
+            "type": 0
+          },
+          {
+            "points": [
+              [70.710678, 70.710678]
+            ],
+            "type": 1
+          },
+          {
+            "points": [
+              [0.0, 100.0]
+            ],
+            "type": 1
+          },
+          {
+            "points": [
+              [-70.710678, 70.710678]
+            ],
+            "type": 1
+          },
+          {
+            "points": [
+              [-100.0, 0.0]
+            ],
+            "type": 1
+          },
+          {
+            "points": [
+              [-70.710678, -70.710678]
+            ],
+            "type": 1
+          },
+          {
+            "points": [
+              [0.0, -100.0]
+            ],
+            "type": 1
+          },
+          {
+            "points": [
+              [70.710678, -70.710678]
+            ],
+            "type": 1
+          },
+          {
+            "points": [
+              [100.0, 0.0]
+            ],
+            "type": 1
+          },
+          {
+            "points": [],
+            "type": 4
+          }
+        ],
+        "empty": false,
+        "evenOdd": [true, true, true, false],
+        "null": false,
+        "subpaths": 1,
+        "winding": [true, true, true, false]
+      }
+    },
+    {
+      "key": "largestMidpointDeviation",
+      "kind": "value",
+      "value": 7.612047
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "09b31af0a4ec2dd2e40713c82df45e1566dcaf9c0aed687eb01784ed8264f54a"
+}

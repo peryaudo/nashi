@@ -1,0 +1,32 @@
+{
+  "probe": "CoreGraphics/PathDerived/normalize_curve_quadratic",
+  "records": [
+    {
+      "key": "path",
+      "kind": "value",
+      "value": {
+        "box": [0.0, 0.0, 100.0, 50.0],
+        "controlBox": [0.0, 0.0, 100.0, 66.666667],
+        "counts": [1, 1, 0, 1, 1],
+        "empty": false,
+        "evenOdd": [false, false, false, false],
+        "null": false,
+        "subpaths": 1,
+        "winding": [false, false, false, false]
+      }
+    },
+    {
+      "key": "equalsInput",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "rectangle",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "945a5d246b7a24f4099452f3cb95be1ce60f1ebbec352fdf78585b36d87e883f"
+}

@@ -1,0 +1,60 @@
+{
+  "probe": "CoreGraphics/PathDerived/meadow_amber_willow",
+  "records": [
+    {
+      "key": "path",
+      "kind": "value",
+      "value": {
+        "box": [6.0, 0.0, 52.0, 0.0],
+        "controlBox": [6.0, 0.0, 52.0, 0.0],
+        "counts": [3, 3, 0, 0, 0],
+        "elements": [
+          {
+            "points": [
+              [6.0, 0.0]
+            ],
+            "type": 0
+          },
+          {
+            "points": [
+              [18.0, 0.0]
+            ],
+            "type": 1
+          },
+          {
+            "points": [
+              [26.0, 0.0]
+            ],
+            "type": 0
+          },
+          {
+            "points": [
+              [38.0, 0.0]
+            ],
+            "type": 1
+          },
+          {
+            "points": [
+              [46.0, 0.0]
+            ],
+            "type": 0
+          },
+          {
+            "points": [
+              [58.0, 0.0]
+            ],
+            "type": 1
+          }
+        ],
+        "empty": false,
+        "evenOdd": [false, false, false],
+        "null": false,
+        "subpaths": 3,
+        "winding": [false, false, false]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "805491a614970dc2298c797bbebec0f515c9416fe50f30cde0a240c91ba2c1ed"
+}

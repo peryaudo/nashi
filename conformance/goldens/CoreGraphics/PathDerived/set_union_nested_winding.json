@@ -1,0 +1,86 @@
+{
+  "probe": "CoreGraphics/PathDerived/set_union_nested_winding",
+  "records": [
+    {
+      "key": "path",
+      "kind": "value",
+      "value": {
+        "box": [0.0, 0.0, 240.0, 100.0],
+        "controlBox": [0.0, 0.0, 240.0, 100.0],
+        "counts": [1, 7, 0, 0, 1],
+        "elements": [
+          {
+            "points": [
+              [100.0, 40.0]
+            ],
+            "type": 0
+          },
+          {
+            "points": [
+              [240.0, 40.0]
+            ],
+            "type": 1
+          },
+          {
+            "points": [
+              [240.0, 60.0]
+            ],
+            "type": 1
+          },
+          {
+            "points": [
+              [100.0, 60.0]
+            ],
+            "type": 1
+          },
+          {
+            "points": [
+              [100.0, 100.0]
+            ],
+            "type": 1
+          },
+          {
+            "points": [
+              [0.0, 100.0]
+            ],
+            "type": 1
+          },
+          {
+            "points": [
+              [0.0, 0.0]
+            ],
+            "type": 1
+          },
+          {
+            "points": [
+              [100.0, 0.0]
+            ],
+            "type": 1
+          },
+          {
+            "points": [],
+            "type": 4
+          }
+        ],
+        "empty": false,
+        "evenOdd": [true, true, true, true, true],
+        "null": false,
+        "subpaths": 1,
+        "winding": [true, true, true, true, true]
+      }
+    },
+    {
+      "key": "equalsFirst",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "equalsSecond",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9121cef6119e8ccccb580b2093c9b17a196c1ad57084189112be9fe10ac7cbfd"
+}

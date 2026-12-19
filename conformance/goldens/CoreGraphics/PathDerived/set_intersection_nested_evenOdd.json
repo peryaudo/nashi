@@ -1,0 +1,62 @@
+{
+  "probe": "CoreGraphics/PathDerived/set_intersection_nested_evenOdd",
+  "records": [
+    {
+      "key": "path",
+      "kind": "value",
+      "value": {
+        "box": [75.0, 40.0, 25.0, 20.0],
+        "controlBox": [75.0, 40.0, 25.0, 20.0],
+        "counts": [1, 3, 0, 0, 1],
+        "elements": [
+          {
+            "points": [
+              [100.0, 60.0]
+            ],
+            "type": 0
+          },
+          {
+            "points": [
+              [75.0, 60.0]
+            ],
+            "type": 1
+          },
+          {
+            "points": [
+              [75.0, 40.0]
+            ],
+            "type": 1
+          },
+          {
+            "points": [
+              [100.0, 40.0]
+            ],
+            "type": 1
+          },
+          {
+            "points": [],
+            "type": 4
+          }
+        ],
+        "empty": false,
+        "evenOdd": [false, false, true, false, false],
+        "null": false,
+        "subpaths": 1,
+        "winding": [false, false, true, false, false]
+      }
+    },
+    {
+      "key": "equalsFirst",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "equalsSecond",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ae18119e99c7f60e3d82b2c34d8a0761c79c1cce937756a520b4679cc7a0b985"
+}

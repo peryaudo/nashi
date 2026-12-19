@@ -1,0 +1,32 @@
+{
+  "probe": "CoreGraphics/PathDerived/set_intersection_circles",
+  "records": [
+    {
+      "key": "path",
+      "kind": "value",
+      "value": {
+        "box": [0.0, -86.512562, 100.0, 173.025124],
+        "controlBox": [0.0, -86.512562, 100.0, 173.025124],
+        "counts": [1, 0, 0, 4, 1],
+        "empty": false,
+        "evenOdd": [true, false, false],
+        "null": false,
+        "subpaths": 1,
+        "winding": [true, false, false]
+      }
+    },
+    {
+      "key": "equalsFirst",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "equalsSecond",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "264417ef7f05c0ad8b928fd034cd099cbe6030a49624377e99aaf9bbb24282f3"
+}

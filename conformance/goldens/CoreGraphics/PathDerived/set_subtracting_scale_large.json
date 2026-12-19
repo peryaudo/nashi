@@ -1,0 +1,74 @@
+{
+  "probe": "CoreGraphics/PathDerived/set_subtracting_scale_large",
+  "records": [
+    {
+      "key": "path",
+      "kind": "value",
+      "value": {
+        "box": [0.0, 0.0, 100000000.0, 100000000.0],
+        "controlBox": [0.0, 0.0, 100000000.0, 100000000.0],
+        "counts": [1, 5, 0, 0, 1],
+        "elements": [
+          {
+            "points": [
+              [100000000.0, 50000000.0]
+            ],
+            "type": 0
+          },
+          {
+            "points": [
+              [50000000.0, 50000000.0]
+            ],
+            "type": 1
+          },
+          {
+            "points": [
+              [50000000.0, 100000000.0]
+            ],
+            "type": 1
+          },
+          {
+            "points": [
+              [0.0, 100000000.0]
+            ],
+            "type": 1
+          },
+          {
+            "points": [
+              [0.0, 0.0]
+            ],
+            "type": 1
+          },
+          {
+            "points": [
+              [100000000.0, 0.0]
+            ],
+            "type": 1
+          },
+          {
+            "points": [],
+            "type": 4
+          }
+        ],
+        "empty": false,
+        "evenOdd": [true, false, false],
+        "null": false,
+        "subpaths": 1,
+        "winding": [true, false, false]
+      }
+    },
+    {
+      "key": "equalsFirst",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "equalsSecond",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c0399bbc9bb222a689f286d2a7e80efb957c878f95e9bbe4d04408ccd8d41fd1"
+}

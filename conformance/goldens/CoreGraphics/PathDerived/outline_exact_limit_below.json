@@ -1,0 +1,82 @@
+{
+  "probe": "CoreGraphics/PathDerived/outline_exact_limit_below",
+  "records": [
+    {
+      "key": "path",
+      "kind": "value",
+      "value": {
+        "box": [-35.2, -30.6, 70.4, 40.2],
+        "controlBox": [-35.2, -30.6, 70.4, 40.2],
+        "counts": [1, 8, 0, 0, 1],
+        "elements": [
+          {
+            "points": [
+              [-35.2, -11.4]
+            ],
+            "type": 0
+          },
+          {
+            "points": [
+              [-7.2, 9.6]
+            ],
+            "type": 1
+          },
+          {
+            "points": [
+              [7.2, 9.6]
+            ],
+            "type": 1
+          },
+          {
+            "points": [
+              [35.2, -11.4]
+            ],
+            "type": 1
+          },
+          {
+            "points": [
+              [20.8, -30.6]
+            ],
+            "type": 1
+          },
+          {
+            "points": [
+              [-7.2, -9.6]
+            ],
+            "type": 1
+          },
+          {
+            "points": [
+              [7.2, -9.6]
+            ],
+            "type": 1
+          },
+          {
+            "points": [
+              [-20.8, -30.6]
+            ],
+            "type": 1
+          },
+          {
+            "points": [
+              [-35.2, -11.4]
+            ],
+            "type": 1
+          },
+          {
+            "points": [],
+            "type": 4
+          }
+        ],
+        "empty": false,
+        "evenOdd": [false, false],
+        "null": false,
+        "subpaths": 1,
+        "winding": [false, false]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d5b2b3b84579f35b7f687b5c2715ffa64a4ac48f7a70b6094009d6505b4b15e1"
+}

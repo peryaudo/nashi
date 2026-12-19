@@ -1,0 +1,36 @@
+{
+  "probe": "CoreGraphics/PathDerived/pattern_lengths_infinite_gap",
+  "records": [
+    {
+      "key": "path",
+      "kind": "value",
+      "value": {
+        "box": [0.0, 0.0, 20.0, 0.0],
+        "controlBox": [0.0, 0.0, 20.0, 0.0],
+        "counts": [1, 1, 0, 0, 0],
+        "elements": [
+          {
+            "points": [
+              [0.0, 0.0]
+            ],
+            "type": 0
+          },
+          {
+            "points": [
+              [20.0, 0.0]
+            ],
+            "type": 1
+          }
+        ],
+        "empty": false,
+        "evenOdd": [false, false, false],
+        "null": false,
+        "subpaths": 1,
+        "winding": [false, false, false]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9a35fd5bd358cb0c07c483b342d1bb3aec26929ec6dbe72ff04f8415176c1b3a"
+}

@@ -1,0 +1,78 @@
+{
+  "probe": "CoreGraphics/PathDerived/meadow_amber_fern",
+  "records": [
+    {
+      "key": "path",
+      "kind": "value",
+      "value": {
+        "box": [-3.0, 2.0, 76.0, 16.0],
+        "controlBox": [-3.0, 2.0, 76.0, 16.0],
+        "counts": [1, 2, 0, 4, 1],
+        "elements": [
+          {
+            "points": [
+              [5.0, 18.0]
+            ],
+            "type": 0
+          },
+          {
+            "points": [
+              [65.0, 18.0]
+            ],
+            "type": 1
+          },
+          {
+            "points": [
+              [69.418278, 18.0],
+              [73.0, 14.418278],
+              [73.0, 10.0]
+            ],
+            "type": 3
+          },
+          {
+            "points": [
+              [73.0, 5.581722],
+              [69.418278, 2.0],
+              [65.0, 2.0]
+            ],
+            "type": 3
+          },
+          {
+            "points": [
+              [5.0, 2.0]
+            ],
+            "type": 1
+          },
+          {
+            "points": [
+              [0.581722, 2.0],
+              [-3.0, 5.581722],
+              [-3.0, 10.0]
+            ],
+            "type": 3
+          },
+          {
+            "points": [
+              [-3.0, 14.418278],
+              [0.581722, 18.0],
+              [5.0, 18.0]
+            ],
+            "type": 3
+          },
+          {
+            "points": [],
+            "type": 4
+          }
+        ],
+        "empty": false,
+        "evenOdd": [false, true, false],
+        "null": false,
+        "subpaths": 1,
+        "winding": [false, true, false]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1cfa94929254cd10274c6201ad132009b7183e6cd1434cd89b6b07950107e4c8"
+}

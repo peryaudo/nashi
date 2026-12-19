@@ -1,0 +1,58 @@
+{
+  "probe": "CoreGraphics/PathDerived/outline_width_small",
+  "records": [
+    {
+      "key": "path",
+      "kind": "value",
+      "value": {
+        "box": [0.0, -0.0005, 100.0, 0.001],
+        "controlBox": [0.0, -0.0005, 100.0, 0.001],
+        "counts": [1, 4, 0, 0, 1],
+        "elements": [
+          {
+            "points": [
+              [0.0, 0.0005]
+            ],
+            "type": 0
+          },
+          {
+            "points": [
+              [100.0, 0.0005]
+            ],
+            "type": 1
+          },
+          {
+            "points": [
+              [100.0, -0.0005]
+            ],
+            "type": 1
+          },
+          {
+            "points": [
+              [0.0, -0.0005]
+            ],
+            "type": 1
+          },
+          {
+            "points": [
+              [0.0, 0.0005]
+            ],
+            "type": 1
+          },
+          {
+            "points": [],
+            "type": 4
+          }
+        ],
+        "empty": false,
+        "evenOdd": [true, false, false],
+        "null": false,
+        "subpaths": 1,
+        "winding": [true, false, false]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "13e1f70530be19300cdcb5c8c74d5ad914a7c26929ea5f26cca7590b160cfe6e"
+}

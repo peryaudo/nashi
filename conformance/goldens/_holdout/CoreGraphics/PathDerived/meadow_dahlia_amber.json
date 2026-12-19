@@ -1,0 +1,22 @@
+{
+  "probe": "CoreGraphics/PathDerived/meadow_dahlia_amber",
+  "records": [
+    {
+      "key": "path",
+      "kind": "value",
+      "value": {
+        "box": [0.0, 0.0, 100.0, 50.0],
+        "controlBox": [0.0, 0.0, 100.0, 50.0],
+        "counts": [1, 16, 0, 0, 0],
+        "empty": false,
+        "evenOdd": [],
+        "null": false,
+        "subpaths": 1,
+        "winding": []
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c82f006a1b90765639bb8b3199a3cbab3e0d28ecd97ae23bb062c7973165e8b1"
+}

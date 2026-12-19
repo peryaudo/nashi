@@ -1,0 +1,18 @@
+{
+  "probe": "CoreGraphics/PathDerived/meadow_dahlia_elm",
+  "records": [
+    {
+      "key": "forward",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "reverse",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5bbf43b6b7b5c7b096f9518f3f1a6cb7076bdbc8e56d129f406bfad038b88481"
+}

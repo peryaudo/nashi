@@ -1,0 +1,58 @@
+{
+  "probe": "CoreGraphics/PathDerived/meadow_amber_dahlia",
+  "records": [
+    {
+      "key": "path",
+      "kind": "value",
+      "value": {
+        "box": [5.0, 2.0, 60.0, 16.0],
+        "controlBox": [5.0, 2.0, 60.0, 16.0],
+        "counts": [1, 4, 0, 0, 1],
+        "elements": [
+          {
+            "points": [
+              [5.0, 18.0]
+            ],
+            "type": 0
+          },
+          {
+            "points": [
+              [65.0, 18.0]
+            ],
+            "type": 1
+          },
+          {
+            "points": [
+              [65.0, 2.0]
+            ],
+            "type": 1
+          },
+          {
+            "points": [
+              [5.0, 2.0]
+            ],
+            "type": 1
+          },
+          {
+            "points": [
+              [5.0, 18.0]
+            ],
+            "type": 1
+          },
+          {
+            "points": [],
+            "type": 4
+          }
+        ],
+        "empty": false,
+        "evenOdd": [false, true, false],
+        "null": false,
+        "subpaths": 1,
+        "winding": [false, true, false]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e8affd72d29b47883f6b1b0c4e09ab7829e89c66c9b3469eafba74796ad80212"
+}

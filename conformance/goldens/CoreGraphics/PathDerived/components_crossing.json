@@ -1,0 +1,92 @@
+{
+  "probe": "CoreGraphics/PathDerived/components_crossing",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "parts",
+      "kind": "value",
+      "value": [
+        {
+          "box": [50.0, 0.0, 50.0, 100.0],
+          "controlBox": [50.0, 0.0, 50.0, 100.0],
+          "counts": [1, 2, 0, 0, 1],
+          "elements": [
+            {
+              "points": [
+                [100.0, 100.0]
+              ],
+              "type": 0
+            },
+            {
+              "points": [
+                [50.0, 50.0]
+              ],
+              "type": 1
+            },
+            {
+              "points": [
+                [100.0, 0.0]
+              ],
+              "type": 1
+            },
+            {
+              "points": [],
+              "type": 4
+            }
+          ],
+          "empty": false,
+          "evenOdd": [false, true, true, false],
+          "null": false,
+          "subpaths": 1,
+          "winding": [false, true, true, false]
+        },
+        {
+          "box": [0.0, 0.0, 50.0, 100.0],
+          "controlBox": [0.0, 0.0, 50.0, 100.0],
+          "counts": [1, 2, 0, 0, 1],
+          "elements": [
+            {
+              "points": [
+                [50.0, 50.0]
+              ],
+              "type": 0
+            },
+            {
+              "points": [
+                [0.0, 100.0]
+              ],
+              "type": 1
+            },
+            {
+              "points": [
+                [0.0, 0.0]
+              ],
+              "type": 1
+            },
+            {
+              "points": [],
+              "type": 4
+            }
+          ],
+          "empty": false,
+          "evenOdd": [true, false, false, false],
+          "null": false,
+          "subpaths": 1,
+          "winding": [true, false, false, false]
+        }
+      ]
+    },
+    {
+      "key": "equalsInput",
+      "kind": "value",
+      "value": [false, false]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9fdd55ef7e054702d971f0616cab6f932d7162c3372b7269ab5c2ea21884ae32"
+}

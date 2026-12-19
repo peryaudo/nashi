@@ -1,0 +1,56 @@
+{
+  "probe": "CoreGraphics/PathDerived/meadow_cedar_sage",
+  "records": [
+    {
+      "key": "path",
+      "kind": "value",
+      "value": {
+        "box": [-60.0, -60.0, 60.0, 120.0],
+        "controlBox": [-60.0, -60.0, 60.0, 120.0],
+        "counts": [1, 0, 0, 2, 0],
+        "elements": [
+          {
+            "points": [
+              [0.0, 60.0]
+            ],
+            "type": 0
+          },
+          {
+            "points": [
+              [-33.137085, 60.0],
+              [-60.0, 33.137085],
+              [-60.0, 0.0]
+            ],
+            "type": 3
+          },
+          {
+            "points": [
+              [-60.0, -33.137085],
+              [-33.137085, -60.0],
+              [0.0, -60.0]
+            ],
+            "type": 3
+          }
+        ],
+        "empty": false,
+        "evenOdd": [false, false, false],
+        "null": false,
+        "subpaths": 1,
+        "winding": [false, false, false]
+      }
+    },
+    {
+      "key": "equalsFirst",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "equalsSecond",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "df93ac8fe50ddbce410b489b05d2419af345f0885f568dbd1d86a4cb03b48a43"
+}

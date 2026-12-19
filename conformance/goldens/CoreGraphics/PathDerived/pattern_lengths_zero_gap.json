@@ -1,0 +1,84 @@
+{
+  "probe": "CoreGraphics/PathDerived/pattern_lengths_zero_gap",
+  "records": [
+    {
+      "key": "path",
+      "kind": "value",
+      "value": {
+        "box": [0.0, 0.0, 100.0, 0.0],
+        "controlBox": [0.0, 0.0, 100.0, 0.0],
+        "counts": [5, 5, 0, 0, 0],
+        "elements": [
+          {
+            "points": [
+              [0.0, 0.0]
+            ],
+            "type": 0
+          },
+          {
+            "points": [
+              [20.0, 0.0]
+            ],
+            "type": 1
+          },
+          {
+            "points": [
+              [20.0, 0.0]
+            ],
+            "type": 0
+          },
+          {
+            "points": [
+              [40.0, 0.0]
+            ],
+            "type": 1
+          },
+          {
+            "points": [
+              [40.0, 0.0]
+            ],
+            "type": 0
+          },
+          {
+            "points": [
+              [60.0, 0.0]
+            ],
+            "type": 1
+          },
+          {
+            "points": [
+              [60.0, 0.0]
+            ],
+            "type": 0
+          },
+          {
+            "points": [
+              [80.0, 0.0]
+            ],
+            "type": 1
+          },
+          {
+            "points": [
+              [80.0, 0.0]
+            ],
+            "type": 0
+          },
+          {
+            "points": [
+              [100.0, 0.0]
+            ],
+            "type": 1
+          }
+        ],
+        "empty": false,
+        "evenOdd": [false, false, false],
+        "null": false,
+        "subpaths": 5,
+        "winding": [false, false, false]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c7ba4d3810a92011038d33bd80d33428d4e7510dc50f459557aac57204f8e506"
+}

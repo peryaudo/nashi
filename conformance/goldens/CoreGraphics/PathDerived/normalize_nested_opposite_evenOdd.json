@@ -1,0 +1,90 @@
+{
+  "probe": "CoreGraphics/PathDerived/normalize_nested_opposite_evenOdd",
+  "records": [
+    {
+      "key": "path",
+      "kind": "value",
+      "value": {
+        "box": [0.0, 0.0, 100.0, 100.0],
+        "controlBox": [0.0, 0.0, 100.0, 100.0],
+        "counts": [2, 6, 0, 0, 2],
+        "elements": [
+          {
+            "points": [
+              [100.0, 100.0]
+            ],
+            "type": 0
+          },
+          {
+            "points": [
+              [0.0, 100.0]
+            ],
+            "type": 1
+          },
+          {
+            "points": [
+              [0.0, 0.0]
+            ],
+            "type": 1
+          },
+          {
+            "points": [
+              [100.0, 0.0]
+            ],
+            "type": 1
+          },
+          {
+            "points": [],
+            "type": 4
+          },
+          {
+            "points": [
+              [25.0, 25.0]
+            ],
+            "type": 0
+          },
+          {
+            "points": [
+              [25.0, 75.0]
+            ],
+            "type": 1
+          },
+          {
+            "points": [
+              [75.0, 75.0]
+            ],
+            "type": 1
+          },
+          {
+            "points": [
+              [75.0, 25.0]
+            ],
+            "type": 1
+          },
+          {
+            "points": [],
+            "type": 4
+          }
+        ],
+        "empty": false,
+        "evenOdd": [true, true, false, false],
+        "null": false,
+        "subpaths": 2,
+        "winding": [true, true, false, false]
+      }
+    },
+    {
+      "key": "equalsInput",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "rectangle",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "56445c26f5c452ec77d02e5f1a4dd63899fd8ba3269e7ceb4856e6b933da5033"
+}

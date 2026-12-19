@@ -1,0 +1,92 @@
+{
+  "probe": "CoreGraphics/PathDerived/set_subtracting_nested_winding",
+  "records": [
+    {
+      "key": "path",
+      "kind": "value",
+      "value": {
+        "box": [0.0, 0.0, 100.0, 100.0],
+        "controlBox": [0.0, 0.0, 100.0, 100.0],
+        "counts": [1, 8, 0, 0, 1],
+        "elements": [
+          {
+            "points": [
+              [100.0, 40.0]
+            ],
+            "type": 0
+          },
+          {
+            "points": [
+              [75.0, 40.0]
+            ],
+            "type": 1
+          },
+          {
+            "points": [
+              [40.0, 40.0]
+            ],
+            "type": 1
+          },
+          {
+            "points": [
+              [40.0, 60.0]
+            ],
+            "type": 1
+          },
+          {
+            "points": [
+              [100.0, 60.0]
+            ],
+            "type": 1
+          },
+          {
+            "points": [
+              [100.0, 100.0]
+            ],
+            "type": 1
+          },
+          {
+            "points": [
+              [0.0, 100.0]
+            ],
+            "type": 1
+          },
+          {
+            "points": [
+              [0.0, 0.0]
+            ],
+            "type": 1
+          },
+          {
+            "points": [
+              [100.0, 0.0]
+            ],
+            "type": 1
+          },
+          {
+            "points": [],
+            "type": 4
+          }
+        ],
+        "empty": false,
+        "evenOdd": [false, true, false, true, false],
+        "null": false,
+        "subpaths": 1,
+        "winding": [false, true, false, true, false]
+      }
+    },
+    {
+      "key": "equalsFirst",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "equalsSecond",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5a8198dec776ea6475b7b9a1aede00d09090b4b154b59864110507dafc8efbb9"
+}

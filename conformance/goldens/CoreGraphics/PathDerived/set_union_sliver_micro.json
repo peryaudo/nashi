@@ -1,0 +1,68 @@
+{
+  "probe": "CoreGraphics/PathDerived/set_union_sliver_micro",
+  "records": [
+    {
+      "key": "path",
+      "kind": "value",
+      "value": {
+        "box": [0.0, 0.0, 100.000001, 100.0],
+        "controlBox": [0.0, 0.0, 100.000001, 100.0],
+        "counts": [1, 4, 0, 0, 1],
+        "elements": [
+          {
+            "points": [
+              [0.0, 0.0]
+            ],
+            "type": 0
+          },
+          {
+            "points": [
+              [100.000001, 0.0]
+            ],
+            "type": 1
+          },
+          {
+            "points": [
+              [100.000001, 100.0]
+            ],
+            "type": 1
+          },
+          {
+            "points": [
+              [0.000001, 100.0]
+            ],
+            "type": 1
+          },
+          {
+            "points": [
+              [0.0, 100.0]
+            ],
+            "type": 1
+          },
+          {
+            "points": [],
+            "type": 4
+          }
+        ],
+        "empty": false,
+        "evenOdd": [true, true, false, false],
+        "null": false,
+        "subpaths": 1,
+        "winding": [true, true, false, false]
+      }
+    },
+    {
+      "key": "equalsFirst",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "equalsSecond",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bd182fb18a519d15dd931142457299b22563979bb188bfe27af00c843e15224d"
+}

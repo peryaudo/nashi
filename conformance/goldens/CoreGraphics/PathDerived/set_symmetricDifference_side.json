@@ -1,0 +1,62 @@
+{
+  "probe": "CoreGraphics/PathDerived/set_symmetricDifference_side",
+  "records": [
+    {
+      "key": "path",
+      "kind": "value",
+      "value": {
+        "box": [0.0, 0.0, 200.0, 100.0],
+        "controlBox": [0.0, 0.0, 200.0, 100.0],
+        "counts": [1, 3, 0, 0, 1],
+        "elements": [
+          {
+            "points": [
+              [0.0, 0.0]
+            ],
+            "type": 0
+          },
+          {
+            "points": [
+              [200.0, 0.0]
+            ],
+            "type": 1
+          },
+          {
+            "points": [
+              [200.0, 100.0]
+            ],
+            "type": 1
+          },
+          {
+            "points": [
+              [0.0, 100.0]
+            ],
+            "type": 1
+          },
+          {
+            "points": [],
+            "type": 4
+          }
+        ],
+        "empty": false,
+        "evenOdd": [true, true, false, true],
+        "null": false,
+        "subpaths": 1,
+        "winding": [true, true, false, true]
+      }
+    },
+    {
+      "key": "equalsFirst",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "equalsSecond",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bfba03c3ecbf355f1dfec60fa0593d81c529c6cd6aa72baa2362557b1271f071"
+}

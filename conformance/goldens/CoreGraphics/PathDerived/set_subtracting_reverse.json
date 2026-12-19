@@ -1,0 +1,74 @@
+{
+  "probe": "CoreGraphics/PathDerived/set_subtracting_reverse",
+  "records": [
+    {
+      "key": "path",
+      "kind": "value",
+      "value": {
+        "box": [50.0, 50.0, 100.0, 100.0],
+        "controlBox": [50.0, 50.0, 100.0, 100.0],
+        "counts": [1, 5, 0, 0, 1],
+        "elements": [
+          {
+            "points": [
+              [150.0, 150.0]
+            ],
+            "type": 0
+          },
+          {
+            "points": [
+              [50.0, 150.0]
+            ],
+            "type": 1
+          },
+          {
+            "points": [
+              [50.0, 100.0]
+            ],
+            "type": 1
+          },
+          {
+            "points": [
+              [100.0, 100.0]
+            ],
+            "type": 1
+          },
+          {
+            "points": [
+              [100.0, 50.0]
+            ],
+            "type": 1
+          },
+          {
+            "points": [
+              [150.0, 50.0]
+            ],
+            "type": 1
+          },
+          {
+            "points": [],
+            "type": 4
+          }
+        ],
+        "empty": false,
+        "evenOdd": [false, false, true, false],
+        "null": false,
+        "subpaths": 1,
+        "winding": [false, false, true, false]
+      }
+    },
+    {
+      "key": "equalsFirst",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "equalsSecond",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "23b00e19491dab6082dd5c0e9d64fc02a758df2778817645d1d4a86a63e3de3b"
+}

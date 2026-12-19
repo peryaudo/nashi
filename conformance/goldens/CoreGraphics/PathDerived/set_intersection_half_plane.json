@@ -1,0 +1,32 @@
+{
+  "probe": "CoreGraphics/PathDerived/set_intersection_half_plane",
+  "records": [
+    {
+      "key": "path",
+      "kind": "value",
+      "value": {
+        "box": [0.0, -100.0, 100.0, 200.0],
+        "controlBox": [0.0, -100.0, 100.0, 200.0],
+        "counts": [1, 1, 0, 2, 1],
+        "empty": false,
+        "evenOdd": [true, false, false],
+        "null": false,
+        "subpaths": 1,
+        "winding": [true, false, false]
+      }
+    },
+    {
+      "key": "equalsFirst",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "equalsSecond",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "df9bce79d5141c4077101ee7207636dcf6c48f480f2088a2b4f050705ab41a58"
+}

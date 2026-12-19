@@ -1,0 +1,60 @@
+{
+  "probe": "CoreGraphics/PathDerived/pattern_phase_boundary",
+  "records": [
+    {
+      "key": "path",
+      "kind": "value",
+      "value": {
+        "box": [10.0, 0.0, 90.0, 0.0],
+        "controlBox": [10.0, 0.0, 90.0, 0.0],
+        "counts": [3, 3, 0, 0, 0],
+        "elements": [
+          {
+            "points": [
+              [10.0, 0.0]
+            ],
+            "type": 0
+          },
+          {
+            "points": [
+              [40.0, 0.0]
+            ],
+            "type": 1
+          },
+          {
+            "points": [
+              [50.0, 0.0]
+            ],
+            "type": 0
+          },
+          {
+            "points": [
+              [80.0, 0.0]
+            ],
+            "type": 1
+          },
+          {
+            "points": [
+              [90.0, 0.0]
+            ],
+            "type": 0
+          },
+          {
+            "points": [
+              [100.0, 0.0]
+            ],
+            "type": 1
+          }
+        ],
+        "empty": false,
+        "evenOdd": [false, false, false],
+        "null": false,
+        "subpaths": 3,
+        "winding": [false, false, false]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "82ab33167a14379ef2d8795696314ea6e56434257bf15a8d3f325a5b548392f5"
+}

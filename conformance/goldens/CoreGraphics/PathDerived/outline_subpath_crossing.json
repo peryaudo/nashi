@@ -1,0 +1,92 @@
+{
+  "probe": "CoreGraphics/PathDerived/outline_subpath_crossing",
+  "records": [
+    {
+      "key": "path",
+      "kind": "value",
+      "value": {
+        "box": [-3.535534, -3.535534, 107.071068, 107.071068],
+        "controlBox": [-3.535534, -3.535534, 107.071068, 107.071068],
+        "counts": [2, 8, 0, 0, 2],
+        "elements": [
+          {
+            "points": [
+              [-3.535534, 3.535534]
+            ],
+            "type": 0
+          },
+          {
+            "points": [
+              [96.464466, 103.535534]
+            ],
+            "type": 1
+          },
+          {
+            "points": [
+              [103.535534, 96.464466]
+            ],
+            "type": 1
+          },
+          {
+            "points": [
+              [3.535534, -3.535534]
+            ],
+            "type": 1
+          },
+          {
+            "points": [
+              [-3.535534, 3.535534]
+            ],
+            "type": 1
+          },
+          {
+            "points": [],
+            "type": 4
+          },
+          {
+            "points": [
+              [96.464466, -3.535534]
+            ],
+            "type": 0
+          },
+          {
+            "points": [
+              [-3.535534, 96.464466]
+            ],
+            "type": 1
+          },
+          {
+            "points": [
+              [3.535534, 103.535534]
+            ],
+            "type": 1
+          },
+          {
+            "points": [
+              [103.535534, 3.535534]
+            ],
+            "type": 1
+          },
+          {
+            "points": [
+              [96.464466, -3.535534]
+            ],
+            "type": 1
+          },
+          {
+            "points": [],
+            "type": 4
+          }
+        ],
+        "empty": false,
+        "evenOdd": [false, false, false],
+        "null": false,
+        "subpaths": 2,
+        "winding": [true, true, false]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "99c752fa74eec3d0508180a797c9cf2062e7a9ebe8e86627e3eac3b0d8250838"
+}

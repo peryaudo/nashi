@@ -1,0 +1,23 @@
+{
+  "probe": "CoreGraphics/PathDerived/outline_degenerate_empty_round",
+  "records": [
+    {
+      "key": "path",
+      "kind": "value",
+      "value": {
+        "box": ["+Infinity", "+Infinity", 0.0, 0.0],
+        "controlBox": ["+Infinity", "+Infinity", 0.0, 0.0],
+        "counts": [0, 0, 0, 0, 0],
+        "elements": [],
+        "empty": false,
+        "evenOdd": [false, false, false, false, false, false, false, false, false],
+        "null": true,
+        "subpaths": 0,
+        "winding": [false, false, false, false, false, false, false, false, false]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "eb79806d03a09394d8f13f5ad62b68b58aff64d17ab265a5c839120147d43723"
+}

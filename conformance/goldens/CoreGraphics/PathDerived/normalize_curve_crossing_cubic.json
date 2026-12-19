@@ -1,0 +1,32 @@
+{
+  "probe": "CoreGraphics/PathDerived/normalize_curve_crossing_cubic",
+  "records": [
+    {
+      "key": "path",
+      "kind": "value",
+      "value": {
+        "box": [0.0, 0.0, 100.0, 74.981963],
+        "controlBox": [0.0, 0.0, 100.0, 85.641854],
+        "counts": [1, 1, 0, 3, 1],
+        "empty": false,
+        "evenOdd": [false, false, true, false],
+        "null": false,
+        "subpaths": 1,
+        "winding": [false, false, true, false]
+      }
+    },
+    {
+      "key": "equalsInput",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "rectangle",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ad419c64094ffa2b5b5a07bf72d6476c49b732497aa41823cd388ea33f65f60d"
+}

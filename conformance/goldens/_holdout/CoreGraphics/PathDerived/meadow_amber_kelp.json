@@ -1,0 +1,82 @@
+{
+  "probe": "CoreGraphics/PathDerived/meadow_amber_kelp",
+  "records": [
+    {
+      "key": "path",
+      "kind": "value",
+      "value": {
+        "box": [0.0, -9.0, 35.0, 18.0],
+        "controlBox": [0.0, -9.0, 35.0, 18.0],
+        "counts": [1, 8, 0, 0, 1],
+        "elements": [
+          {
+            "points": [
+              [0.0, 9.0]
+            ],
+            "type": 0
+          },
+          {
+            "points": [
+              [35.0, 9.0]
+            ],
+            "type": 1
+          },
+          {
+            "points": [
+              [35.0, -9.0]
+            ],
+            "type": 1
+          },
+          {
+            "points": [
+              [0.0, -9.0]
+            ],
+            "type": 1
+          },
+          {
+            "points": [
+              [0.0, 9.0]
+            ],
+            "type": 1
+          },
+          {
+            "points": [
+              [35.0, 9.0]
+            ],
+            "type": 1
+          },
+          {
+            "points": [
+              [35.0, -9.0]
+            ],
+            "type": 1
+          },
+          {
+            "points": [
+              [0.0, -9.0]
+            ],
+            "type": 1
+          },
+          {
+            "points": [
+              [0.0, 9.0]
+            ],
+            "type": 1
+          },
+          {
+            "points": [],
+            "type": 4
+          }
+        ],
+        "empty": false,
+        "evenOdd": [false, false, false],
+        "null": false,
+        "subpaths": 1,
+        "winding": [false, false, false]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "90b3561b3a6221a14d435e1197265f78cff7fa8eca7563ef94c6ed77c1592711"
+}

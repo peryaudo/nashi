@@ -1,0 +1,114 @@
+{
+  "probe": "CoreGraphics/PathDerived/meadow_cedar_elm",
+  "records": [
+    {
+      "key": "path",
+      "kind": "value",
+      "value": {
+        "box": [0.0, 0.0, 90.0, 90.0],
+        "controlBox": [0.0, 0.0, 90.0, 90.0],
+        "counts": [2, 10, 0, 0, 2],
+        "elements": [
+          {
+            "points": [
+              [90.0, 90.0]
+            ],
+            "type": 0
+          },
+          {
+            "points": [
+              [30.0, 90.0]
+            ],
+            "type": 1
+          },
+          {
+            "points": [
+              [30.0, 60.0]
+            ],
+            "type": 1
+          },
+          {
+            "points": [
+              [60.0, 60.0]
+            ],
+            "type": 1
+          },
+          {
+            "points": [
+              [60.0, 30.0]
+            ],
+            "type": 1
+          },
+          {
+            "points": [
+              [90.0, 30.0]
+            ],
+            "type": 1
+          },
+          {
+            "points": [],
+            "type": 4
+          },
+          {
+            "points": [
+              [60.0, 30.0]
+            ],
+            "type": 0
+          },
+          {
+            "points": [
+              [30.0, 30.0]
+            ],
+            "type": 1
+          },
+          {
+            "points": [
+              [30.0, 60.0]
+            ],
+            "type": 1
+          },
+          {
+            "points": [
+              [0.0, 60.0]
+            ],
+            "type": 1
+          },
+          {
+            "points": [
+              [0.0, 0.0]
+            ],
+            "type": 1
+          },
+          {
+            "points": [
+              [60.0, 0.0]
+            ],
+            "type": 1
+          },
+          {
+            "points": [],
+            "type": 4
+          }
+        ],
+        "empty": false,
+        "evenOdd": [true, false, true, false],
+        "null": false,
+        "subpaths": 2,
+        "winding": [true, false, true, false]
+      }
+    },
+    {
+      "key": "equalsFirst",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "equalsSecond",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d2e54373c135af27fe5928f0868576f3c98afb36e7a0bedb362346b28c42f397"
+}

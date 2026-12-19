@@ -1,0 +1,72 @@
+{
+  "probe": "CoreGraphics/PathDerived/meadow_birch_fern",
+  "records": [
+    {
+      "key": "path",
+      "kind": "value",
+      "value": {
+        "box": [0.0, 0.0, 60.0, 60.0],
+        "controlBox": [0.0, 0.0, 60.0, 60.0],
+        "counts": [4, 4, 0, 0, 0],
+        "elements": [
+          {
+            "points": [
+              [0.0, 0.0]
+            ],
+            "type": 0
+          },
+          {
+            "points": [
+              [22.0, 0.0]
+            ],
+            "type": 1
+          },
+          {
+            "points": [
+              [35.0, 0.0]
+            ],
+            "type": 0
+          },
+          {
+            "points": [
+              [57.0, 0.0]
+            ],
+            "type": 1
+          },
+          {
+            "points": [
+              [60.0, 10.0]
+            ],
+            "type": 0
+          },
+          {
+            "points": [
+              [60.0, 32.0]
+            ],
+            "type": 1
+          },
+          {
+            "points": [
+              [60.0, 45.0]
+            ],
+            "type": 0
+          },
+          {
+            "points": [
+              [60.0, 60.0]
+            ],
+            "type": 1
+          }
+        ],
+        "empty": false,
+        "evenOdd": [false, false, false],
+        "null": false,
+        "subpaths": 4,
+        "winding": [false, false, false]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "439f25f340ba36df3b87dcd73765d0a2efdb4e8d8818a13d8c671639ba34b96c"
+}

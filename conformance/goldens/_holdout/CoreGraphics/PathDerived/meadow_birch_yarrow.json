@@ -1,0 +1,32 @@
+{
+  "probe": "CoreGraphics/PathDerived/meadow_birch_yarrow",
+  "records": [
+    {
+      "key": "path",
+      "kind": "value",
+      "value": {
+        "box": [-10.0, -54.492324, 70.0, 108.984648],
+        "controlBox": [-10.0, -54.492324, 70.0, 108.984648],
+        "counts": [1, 0, 0, 4, 1],
+        "empty": false,
+        "evenOdd": [true, false, false, false],
+        "null": false,
+        "subpaths": 1,
+        "winding": [true, false, false, false]
+      }
+    },
+    {
+      "key": "equalsFirst",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "equalsSecond",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f3c9885a4aac025f19da2679e6a90c11743088142dc0346296f4eddc7a855f75"
+}

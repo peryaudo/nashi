@@ -1,0 +1,86 @@
+{
+  "probe": "CoreGraphics/PathDerived/meadow_birch_orchid",
+  "records": [
+    {
+      "key": "path",
+      "kind": "value",
+      "value": {
+        "box": [0.0, 0.0, 90.0, 90.0],
+        "controlBox": [0.0, 0.0, 90.0, 90.0],
+        "counts": [1, 7, 0, 0, 1],
+        "elements": [
+          {
+            "points": [
+              [60.0, 30.0]
+            ],
+            "type": 0
+          },
+          {
+            "points": [
+              [90.0, 30.0]
+            ],
+            "type": 1
+          },
+          {
+            "points": [
+              [90.0, 90.0]
+            ],
+            "type": 1
+          },
+          {
+            "points": [
+              [30.0, 90.0]
+            ],
+            "type": 1
+          },
+          {
+            "points": [
+              [30.0, 60.0]
+            ],
+            "type": 1
+          },
+          {
+            "points": [
+              [0.0, 60.0]
+            ],
+            "type": 1
+          },
+          {
+            "points": [
+              [0.0, 0.0]
+            ],
+            "type": 1
+          },
+          {
+            "points": [
+              [60.0, 0.0]
+            ],
+            "type": 1
+          },
+          {
+            "points": [],
+            "type": 4
+          }
+        ],
+        "empty": false,
+        "evenOdd": [true, true, true, false],
+        "null": false,
+        "subpaths": 1,
+        "winding": [true, true, true, false]
+      }
+    },
+    {
+      "key": "equalsFirst",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "equalsSecond",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6e1f19b1d9033ec2e6b3a11191ab65e24889e413ef4da429bf5cbecdb7382129"
+}

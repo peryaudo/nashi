@@ -1,0 +1,120 @@
+{
+  "probe": "CoreGraphics/PathDerived/meadow_birch_dahlia",
+  "records": [
+    {
+      "key": "path",
+      "kind": "value",
+      "value": {
+        "box": [0.0, 0.0, 60.0, 60.0],
+        "controlBox": [0.0, 0.0, 60.0, 60.0],
+        "counts": [7, 9, 0, 0, 0],
+        "elements": [
+          {
+            "points": [
+              [0.0, 0.0]
+            ],
+            "type": 0
+          },
+          {
+            "points": [
+              [22.0, 0.0]
+            ],
+            "type": 1
+          },
+          {
+            "points": [
+              [35.0, 0.0]
+            ],
+            "type": 0
+          },
+          {
+            "points": [
+              [57.0, 0.0]
+            ],
+            "type": 1
+          },
+          {
+            "points": [
+              [60.0, 10.0]
+            ],
+            "type": 0
+          },
+          {
+            "points": [
+              [60.0, 32.0]
+            ],
+            "type": 1
+          },
+          {
+            "points": [
+              [60.0, 45.0]
+            ],
+            "type": 0
+          },
+          {
+            "points": [
+              [60.0, 60.0]
+            ],
+            "type": 1
+          },
+          {
+            "points": [
+              [53.0, 60.0]
+            ],
+            "type": 1
+          },
+          {
+            "points": [
+              [40.0, 60.0]
+            ],
+            "type": 0
+          },
+          {
+            "points": [
+              [18.0, 60.0]
+            ],
+            "type": 1
+          },
+          {
+            "points": [
+              [5.0, 60.0]
+            ],
+            "type": 0
+          },
+          {
+            "points": [
+              [0.0, 60.0]
+            ],
+            "type": 1
+          },
+          {
+            "points": [
+              [0.0, 43.0]
+            ],
+            "type": 1
+          },
+          {
+            "points": [
+              [0.0, 30.0]
+            ],
+            "type": 0
+          },
+          {
+            "points": [
+              [0.0, 8.0]
+            ],
+            "type": 1
+          }
+        ],
+        "empty": false,
+        "evenOdd": [false, false, false],
+        "null": false,
+        "subpaths": 7,
+        "winding": [false, false, false]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "df9921c0565022baeb8e81d64e185fea93204db2de5a63794d3babf82548cf9a"
+}

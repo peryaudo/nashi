@@ -1,0 +1,52 @@
+{
+  "probe": "CoreGraphics/PathDerived/flatten_move",
+  "records": [
+    {
+      "key": "path",
+      "kind": "value",
+      "value": {
+        "box": [0.0, 0.0, 200.0, 200.0],
+        "controlBox": [0.0, 0.0, 200.0, 200.0],
+        "counts": [2, 1, 0, 0, 0],
+        "elements": [
+          {
+            "points": [
+              [0.0, 0.0]
+            ],
+            "type": 0
+          },
+          {
+            "points": [
+              [100.0, 0.0]
+            ],
+            "type": 1
+          },
+          {
+            "points": [
+              [200.0, 200.0]
+            ],
+            "type": 0
+          }
+        ],
+        "empty": false,
+        "evenOdd": [],
+        "null": false,
+        "subpaths": 2,
+        "winding": []
+      }
+    },
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "rectangle",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "611cc96e493292d5ab8171e14de16ff82bfa8364b3ffd9d57f797abedc4ac8ae"
+}

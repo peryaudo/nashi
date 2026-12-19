@@ -1,0 +1,118 @@
+{
+  "probe": "CoreGraphics/PathDerived/outline_self_crossing",
+  "records": [
+    {
+      "key": "path",
+      "kind": "value",
+      "value": {
+        "box": [-3.535534, -12.071068, 108.535534, 124.142136],
+        "controlBox": [-3.535534, -12.071068, 108.535534, 124.142136],
+        "counts": [1, 14, 0, 0, 1],
+        "elements": [
+          {
+            "points": [
+              [-3.535534, 3.535534]
+            ],
+            "type": 0
+          },
+          {
+            "points": [
+              [96.464466, 103.535534]
+            ],
+            "type": 1
+          },
+          {
+            "points": [
+              [105.0, 112.071068]
+            ],
+            "type": 1
+          },
+          {
+            "points": [
+              [105.0, 100.0]
+            ],
+            "type": 1
+          },
+          {
+            "points": [
+              [105.0, 0.0]
+            ],
+            "type": 1
+          },
+          {
+            "points": [
+              [105.0, -12.071068]
+            ],
+            "type": 1
+          },
+          {
+            "points": [
+              [96.464466, -3.535534]
+            ],
+            "type": 1
+          },
+          {
+            "points": [
+              [-3.535534, 96.464466]
+            ],
+            "type": 1
+          },
+          {
+            "points": [
+              [3.535534, 103.535534]
+            ],
+            "type": 1
+          },
+          {
+            "points": [
+              [103.535534, 3.535534]
+            ],
+            "type": 1
+          },
+          {
+            "points": [
+              [95.0, 0.0]
+            ],
+            "type": 1
+          },
+          {
+            "points": [
+              [95.0, 100.0]
+            ],
+            "type": 1
+          },
+          {
+            "points": [
+              [103.535534, 96.464466]
+            ],
+            "type": 1
+          },
+          {
+            "points": [
+              [3.535534, -3.535534]
+            ],
+            "type": 1
+          },
+          {
+            "points": [
+              [-3.535534, 3.535534]
+            ],
+            "type": 1
+          },
+          {
+            "points": [],
+            "type": 4
+          }
+        ],
+        "empty": false,
+        "evenOdd": [false, false, false],
+        "null": false,
+        "subpaths": 1,
+        "winding": [true, true, false]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "80115222766fa4083b72d93366c0f11a8a33c6708133f6ffac1c0e6643d92d6a"
+}

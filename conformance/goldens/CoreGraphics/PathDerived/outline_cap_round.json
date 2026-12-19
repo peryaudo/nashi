@@ -1,0 +1,78 @@
+{
+  "probe": "CoreGraphics/PathDerived/outline_cap_round",
+  "records": [
+    {
+      "key": "path",
+      "kind": "value",
+      "value": {
+        "box": [-5.0, -5.0, 110.0, 10.0],
+        "controlBox": [-5.0, -5.0, 110.0, 10.0],
+        "counts": [1, 2, 0, 4, 1],
+        "elements": [
+          {
+            "points": [
+              [0.0, 5.0]
+            ],
+            "type": 0
+          },
+          {
+            "points": [
+              [100.0, 5.0]
+            ],
+            "type": 1
+          },
+          {
+            "points": [
+              [102.761424, 5.0],
+              [105.0, 2.761424],
+              [105.0, 0.0]
+            ],
+            "type": 3
+          },
+          {
+            "points": [
+              [105.0, -2.761424],
+              [102.761424, -5.0],
+              [100.0, -5.0]
+            ],
+            "type": 3
+          },
+          {
+            "points": [
+              [0.0, -5.0]
+            ],
+            "type": 1
+          },
+          {
+            "points": [
+              [-2.761424, -5.0],
+              [-5.0, -2.761424],
+              [-5.0, 0.0]
+            ],
+            "type": 3
+          },
+          {
+            "points": [
+              [-5.0, 2.761424],
+              [-2.761424, 5.0],
+              [0.0, 5.0]
+            ],
+            "type": 3
+          },
+          {
+            "points": [],
+            "type": 4
+          }
+        ],
+        "empty": false,
+        "evenOdd": [true, false, true],
+        "null": false,
+        "subpaths": 1,
+        "winding": [true, false, true]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0f754472f100eceaa28afa205bb149d87b5543f7e1d5aaead5d6f740af67598a"
+}

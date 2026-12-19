@@ -1,0 +1,52 @@
+{
+  "probe": "CoreGraphics/PathDerived/clip_lineIntersection_closed",
+  "records": [
+    {
+      "key": "path",
+      "kind": "value",
+      "value": {
+        "box": [50.0, 50.0, 50.0, 50.0],
+        "controlBox": [50.0, 50.0, 50.0, 50.0],
+        "counts": [1, 2, 0, 0, 0],
+        "elements": [
+          {
+            "points": [
+              [100.0, 50.0]
+            ],
+            "type": 0
+          },
+          {
+            "points": [
+              [100.0, 100.0]
+            ],
+            "type": 1
+          },
+          {
+            "points": [
+              [50.0, 100.0]
+            ],
+            "type": 1
+          }
+        ],
+        "empty": false,
+        "evenOdd": [false, false, false],
+        "null": false,
+        "subpaths": 1,
+        "winding": [false, false, false]
+      }
+    },
+    {
+      "key": "equalsFirst",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "equalsSecond",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9fe629aa8107f9c2cfb0b71063185f4e1d86e68c37c9bce6764110d2ef148aee"
+}

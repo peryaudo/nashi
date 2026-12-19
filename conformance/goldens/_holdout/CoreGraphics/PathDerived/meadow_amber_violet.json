@@ -1,0 +1,60 @@
+{
+  "probe": "CoreGraphics/PathDerived/meadow_amber_violet",
+  "records": [
+    {
+      "key": "path",
+      "kind": "value",
+      "value": {
+        "box": [3.0, 0.0, 52.0, 0.0],
+        "controlBox": [3.0, 0.0, 52.0, 0.0],
+        "counts": [3, 3, 0, 0, 0],
+        "elements": [
+          {
+            "points": [
+              [3.0, 0.0]
+            ],
+            "type": 0
+          },
+          {
+            "points": [
+              [15.0, 0.0]
+            ],
+            "type": 1
+          },
+          {
+            "points": [
+              [23.0, 0.0]
+            ],
+            "type": 0
+          },
+          {
+            "points": [
+              [35.0, 0.0]
+            ],
+            "type": 1
+          },
+          {
+            "points": [
+              [43.0, 0.0]
+            ],
+            "type": 0
+          },
+          {
+            "points": [
+              [55.0, 0.0]
+            ],
+            "type": 1
+          }
+        ],
+        "empty": false,
+        "evenOdd": [false, false, false],
+        "null": false,
+        "subpaths": 3,
+        "winding": [false, false, false]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5efb4cd8d4e613c4dbdfca0513c1dc5ab03f7b033c13e8762601b8bdff97ba3e"
+}

@@ -1,0 +1,72 @@
+{
+  "probe": "CoreGraphics/PathDerived/meadow_birch_ginger",
+  "records": [
+    {
+      "key": "path",
+      "kind": "value",
+      "value": {
+        "box": [0.0, 0.0, 60.0, 0.0],
+        "controlBox": [0.0, 0.0, 60.0, 0.0],
+        "counts": [4, 4, 0, 0, 0],
+        "elements": [
+          {
+            "points": [
+              [0.0, 0.0]
+            ],
+            "type": 0
+          },
+          {
+            "points": [
+              [12.0, 0.0]
+            ],
+            "type": 1
+          },
+          {
+            "points": [
+              [18.0, 0.0]
+            ],
+            "type": 0
+          },
+          {
+            "points": [
+              [30.0, 0.0]
+            ],
+            "type": 1
+          },
+          {
+            "points": [
+              [36.0, 0.0]
+            ],
+            "type": 0
+          },
+          {
+            "points": [
+              [48.0, 0.0]
+            ],
+            "type": 1
+          },
+          {
+            "points": [
+              [54.0, 0.0]
+            ],
+            "type": 0
+          },
+          {
+            "points": [
+              [60.0, 0.0]
+            ],
+            "type": 1
+          }
+        ],
+        "empty": false,
+        "evenOdd": [false, false, false],
+        "null": false,
+        "subpaths": 4,
+        "winding": [false, false, false]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ae9c10d31bc8fbe6aee488ca3f1b6a381784bd91f3ac92f661a1b200a68fd665"
+}

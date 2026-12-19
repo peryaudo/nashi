@@ -1,0 +1,68 @@
+{
+  "probe": "CoreGraphics/PathDerived/set_intersection_nested_reverse_winding",
+  "records": [
+    {
+      "key": "path",
+      "kind": "value",
+      "value": {
+        "box": [40.0, 40.0, 60.0, 20.0],
+        "controlBox": [40.0, 40.0, 60.0, 20.0],
+        "counts": [1, 4, 0, 0, 1],
+        "elements": [
+          {
+            "points": [
+              [100.0, 60.0]
+            ],
+            "type": 0
+          },
+          {
+            "points": [
+              [40.0, 60.0]
+            ],
+            "type": 1
+          },
+          {
+            "points": [
+              [40.0, 40.0]
+            ],
+            "type": 1
+          },
+          {
+            "points": [
+              [75.0, 40.0]
+            ],
+            "type": 1
+          },
+          {
+            "points": [
+              [100.0, 40.0]
+            ],
+            "type": 1
+          },
+          {
+            "points": [],
+            "type": 4
+          }
+        ],
+        "empty": false,
+        "evenOdd": [true, false, true, false, false],
+        "null": false,
+        "subpaths": 1,
+        "winding": [true, false, true, false, false]
+      }
+    },
+    {
+      "key": "equalsFirst",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "equalsSecond",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a9b62f28ffa2bf7c1ccc97f8f23a95bcde475ac0b296e92987e189715a61e5a3"
+}

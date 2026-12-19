@@ -1,0 +1,80 @@
+{
+  "probe": "CoreGraphics/PathDerived/transform_rectangle_rotation",
+  "records": [
+    {
+      "key": "exists",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "path",
+      "kind": "value",
+      "value": {
+        "box": [-50.0, 0.0, 136.60254, 136.60254],
+        "controlBox": [-50.0, 0.0, 136.60254, 136.60254],
+        "counts": [1, 3, 0, 0, 1],
+        "elements": [
+          {
+            "bits": [
+              ["0", "0"]
+            ],
+            "points": [
+              [0.0, 0.0]
+            ],
+            "type": 0
+          },
+          {
+            "bits": [
+              ["4055a6900584fbe6", "4048ffffffffffff"]
+            ],
+            "points": [
+              [86.60254, 50.0]
+            ],
+            "type": 1
+          },
+          {
+            "bits": [
+              ["40424d200b09f7cd", "4061134802c27df3"]
+            ],
+            "points": [
+              [36.60254, 136.60254]
+            ],
+            "type": 1
+          },
+          {
+            "bits": [
+              ["c048ffffffffffff", "4055a6900584fbe6"]
+            ],
+            "points": [
+              [-50.0, 86.60254]
+            ],
+            "type": 1
+          },
+          {
+            "bits": [],
+            "points": [],
+            "type": 4
+          }
+        ],
+        "empty": false,
+        "evenOdd": [true, true],
+        "null": false,
+        "subpaths": 1,
+        "winding": [true, true]
+      }
+    },
+    {
+      "key": "equalsOriginal",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "equalsMutable",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "efd654112f8b0ecc839b892984a0cd90102dfa209e6cf68a547579828544d221"
+}

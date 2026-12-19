@@ -1,0 +1,66 @@
+{
+  "probe": "CoreGraphics/PathDerived/meadow_amber_ginger",
+  "records": [
+    {
+      "key": "path",
+      "kind": "value",
+      "value": {
+        "box": [-9.0, -9.0, 18.0, 18.0],
+        "controlBox": [-9.87868, -9.87868, 19.757359, 19.757359],
+        "counts": [1, 0, 0, 4, 1],
+        "elements": [
+          {
+            "points": [
+              [-6.363961, 6.363961]
+            ],
+            "type": 0
+          },
+          {
+            "points": [
+              [-2.849242, 9.87868],
+              [2.849242, 9.87868],
+              [6.363961, 6.363961]
+            ],
+            "type": 3
+          },
+          {
+            "points": [
+              [9.87868, 2.849242],
+              [9.87868, -2.849242],
+              [6.363961, -6.363961]
+            ],
+            "type": 3
+          },
+          {
+            "points": [
+              [2.849242, -9.87868],
+              [-2.849242, -9.87868],
+              [-6.363961, -6.363961]
+            ],
+            "type": 3
+          },
+          {
+            "points": [
+              [-9.87868, -2.849242],
+              [-9.87868, 2.849242],
+              [-6.363961, 6.363961]
+            ],
+            "type": 3
+          },
+          {
+            "points": [],
+            "type": 4
+          }
+        ],
+        "empty": false,
+        "evenOdd": [false, false, true],
+        "null": false,
+        "subpaths": 1,
+        "winding": [false, false, true]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "38a0a0569f4516968d4d51516bef2ed43f09e8669e106c4b7cf2a855fc3bc75f"
+}

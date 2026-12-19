@@ -1,0 +1,22 @@
+{
+  "probe": "CoreGraphics/PathDerived/meadow_amber_reed",
+  "records": [
+    {
+      "key": "path",
+      "kind": "value",
+      "value": {
+        "box": [-5.366563, -2.683282, 110.733126, 58.683282],
+        "controlBox": [-5.366563, -2.683282, 110.733126, 58.683282],
+        "counts": [1, 2, 0, 4, 1],
+        "empty": false,
+        "evenOdd": [false, false, false],
+        "null": false,
+        "subpaths": 1,
+        "winding": [false, false, false]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "140de7313d29917be60399f814594250890e63d16f73f80c6c18dc35aeda8ce2"
+}

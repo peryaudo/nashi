@@ -1,0 +1,58 @@
+{
+  "probe": "CoreGraphics/PathDerived/outline_cap_butt",
+  "records": [
+    {
+      "key": "path",
+      "kind": "value",
+      "value": {
+        "box": [0.0, -5.0, 100.0, 10.0],
+        "controlBox": [0.0, -5.0, 100.0, 10.0],
+        "counts": [1, 4, 0, 0, 1],
+        "elements": [
+          {
+            "points": [
+              [0.0, 5.0]
+            ],
+            "type": 0
+          },
+          {
+            "points": [
+              [100.0, 5.0]
+            ],
+            "type": 1
+          },
+          {
+            "points": [
+              [100.0, -5.0]
+            ],
+            "type": 1
+          },
+          {
+            "points": [
+              [0.0, -5.0]
+            ],
+            "type": 1
+          },
+          {
+            "points": [
+              [0.0, 5.0]
+            ],
+            "type": 1
+          },
+          {
+            "points": [],
+            "type": 4
+          }
+        ],
+        "empty": false,
+        "evenOdd": [true, false, false],
+        "null": false,
+        "subpaths": 1,
+        "winding": [true, false, false]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "933ad8f3b2c9d6e3086604c56475fbaffb51b541b8a9b8f71f94ff7b3c955648"
+}

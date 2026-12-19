@@ -1,0 +1,68 @@
+{
+  "probe": "CoreGraphics/PathDerived/flatten_small_circle",
+  "records": [
+    {
+      "key": "path",
+      "kind": "value",
+      "value": {
+        "box": [-1.0, -1.0, 2.0, 2.0],
+        "controlBox": [-1.0, -1.0, 2.0, 2.0],
+        "counts": [1, 4, 0, 0, 1],
+        "elements": [
+          {
+            "points": [
+              [1.0, 0.0]
+            ],
+            "type": 0
+          },
+          {
+            "points": [
+              [0.0, 1.0]
+            ],
+            "type": 1
+          },
+          {
+            "points": [
+              [-1.0, 0.0]
+            ],
+            "type": 1
+          },
+          {
+            "points": [
+              [0.0, -1.0]
+            ],
+            "type": 1
+          },
+          {
+            "points": [
+              [1.0, 0.0]
+            ],
+            "type": 1
+          },
+          {
+            "points": [],
+            "type": 4
+          }
+        ],
+        "empty": false,
+        "evenOdd": [],
+        "null": false,
+        "subpaths": 1,
+        "winding": []
+      }
+    },
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "rectangle",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d9a5737d0f43174cbc787d3932dec7592c73449aaf7299aeaef7c5c41777d7d0"
+}

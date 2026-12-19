@@ -1,0 +1,23 @@
+{
+  "probe": "CoreGraphics/PathDerived/components_move",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "parts",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "equalsInput",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e634661c85b52a800957ac9edef88a4a9d6d2b6410dc2f13c5d7be352d5b0624"
+}
