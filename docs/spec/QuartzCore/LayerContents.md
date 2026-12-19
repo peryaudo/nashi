@@ -173,7 +173,12 @@ nothing. Map the requested rectangle including any out-of-image portion, leaving
 undrawn. Positive scale divides the natural size; zero scale draws nothing in the center
 case, and -1 behaves as 1 there. For resizes without nine-part content, positive scale cancels
 out of the destination geometry. Nine-part content uses the fitted/filled destination rectangle
-and preserves the outer cells' natural point sizes where there is room. Each zero center extent
+and preserves the outer cells' natural point sizes where there is room. For the tested
+out-of-unit center (0.5, 0.5, 1, 1), the samples fit a model that preserves the first
+16 source pixels on both axes and stretches the full requested center, including its
+out-of-image portion, over the remaining destination. Only the portion mapped from
+inside the image is drawn. The exact clipping boundaries and behavior for other
+out-of-unit centers remain unmeasured (U21). Each zero center extent
 acts as a one-source-pixel interval centered at the supplied coordinate. The tested positive
 extent of 0.005 in a 32-pixel image retains its fractional width from the supplied origin,
 including at a pixel boundary, contrary to the very-small-extent rule in D14. Context interpolation
@@ -291,10 +296,24 @@ and sample coordinates. The observations apply to the tested renderer and inputs
   the destination, consistent with applying the center to the cropped image.
   `nine_parts_small` shows only the four corner colors, with the split at the
   destination midpoint on each axis, consistent with compressing the vertical
-  corners and retaining the horizontal corners. `nine_parts_outside` shows
-  the unstretched 32×32 image at the bounds' origin, with the remaining sampled
-  area clear. D14 leaves this last result undefined; the observation is specific
-  to the tested out-of-unit center.
+  corners and retaining the horizontal corners.
+
+  `nine_parts_outside` tests center (0.5, 0.5, 1, 1) on a 32×32 image in
+  a 96×80 layer. In layer coordinates, the column at x=48.5 reads blue,
+  cyan, cyan and orange at y=4.5, 12.5, 20.5 and 40.5, respectively. The row
+  at y=40.5 reads magenta, gray, gray and orange at x=4.5, 12.5, 20.5 and
+  48.5. All samples at x=76.5 or greater or y=60.5 or greater are clear.
+  These observations fit applying the nine-part division without clamping the
+  requested center to the source: the first 16 pixels keep their natural size,
+  then the requested source interval [16,48) stretches to destination [16,96)
+  horizontally (2.5×) and [16,80) vertically (2×). The in-image portion
+  [16,32) therefore reaches x=56 and y=48, with the portion mapped from outside
+  the image left undrawn. The samples establish stretching beyond the original
+  image's size and a clear region before the far edges, consistent with this model.
+  They do not locate the exact transition to clear: the last colored and first
+  clear samples bracket it between x=48.5 and 76.5 and between y=40.5 and 60.5.
+  D14 leaves out-of-unit centers undefined; other out-of-unit rectangles are
+  unmeasured.
 
   The twelve `nine_parts_pixel_*` goldens record the complete horizontal and vertical
   center traces of a 96×80 destination with a 32×32 source at scale 1. Source pixel
@@ -410,6 +429,11 @@ and sample coordinates. The observations apply to the tested renderer and inputs
 
 ## Not probed
 
+- Exact clipping boundaries for `contentsCenter` (0.5, 0.5, 1, 1) in U21:
+  record full horizontal and vertical traces with interpolation disabled through
+  the expected transitions at x=56 and y=48. Other out-of-unit centers, such as
+  (-0.5, -0.5, 1, 1) on the same image and layer, would test whether the model
+  also applies to a center extending past the leading edges.
 - `contentsRect`, `contentsCenter` and `contentsScale` with NaN or infinity: setting each, reading it back and
   drawing image A with `resize` and `center` would settle them.
 - What the screen shows as opposed to `render(in:)`. Only a screenshot of a window would tell.
