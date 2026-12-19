@@ -5,7 +5,7 @@ Spec memo for the image content of a `CALayer` and how `render(in:)` draws it (P
 a baseline area: nothing under `Sources/`). Documentation statements are own-words summaries of the
 cited pages.
 
-State of this memo (2026-12-19): the 151 public probes have oracle goldens. The observations below
+State of this memo (2026-12-19): the 167 public probes have oracle goldens. The observations below
 specify render(in:) on those inputs; the placement model follows the sampled results. Linux baseline
 results are recorded in [known gaps](../../known-gaps/QuartzCore/LayerContents.md).
 
@@ -116,8 +116,9 @@ Rendering
   a sublayer of a plain host view's layer. The host is colorless unless stated, so that nothing drawn reads
   as four zeros.
 - Points are named by their pixel `(x, y)` in the host, y down, and asked for at `(x + 0.5, y + 0.5)`.
-- Samples keep at least 3 points and 2 source pixels from every edge that any candidate answer
-  puts there, cell edges of the image included. U22 is the one measure that samples a ramp.
+- Flat-cell samples generally keep at least 3 points and 2 source pixels from candidate edges,
+  including cell edges. U22 samples a ramp; U21 also records complete center traces through
+  every destination pixel, including seams, to resolve subpixel stretch intervals.
 - Layers are 1 pixel per point in the bitmap. `contentsScale` is set explicitly wherever it matters.
 - Images are made from bytes the probe states, row 0 first, device RGB, 8 bits, `premultipliedLast`,
   `shouldInterpolate` true. "Row 0" is the first row in memory. Every cell is one flat color.
@@ -172,7 +173,10 @@ nothing. Map the requested rectangle including any out-of-image portion, leaving
 undrawn. Positive scale divides the natural size; zero scale draws nothing in the center
 case, and -1 behaves as 1 there. For resizes without nine-part content, positive scale cancels
 out of the destination geometry. Nine-part content uses the fitted/filled destination rectangle
-and preserves the outer cells' natural point sizes where there is room. Context interpolation
+and preserves the outer cells' natural point sizes where there is room. Each zero center extent
+acts as a one-source-pixel interval centered at the supplied coordinate. The tested positive
+extent of 0.005 in a 32-pixel image retains its fractional width from the supplied origin,
+including at a pixel boundary, contrary to the very-small-extent rule in D14. Context interpolation
 quality controls sampling in render(in:). See U4–U23 for the evidence and limits of this model.
 
 ## Oracle answers to U1–U34
@@ -279,8 +283,8 @@ and sample coordinates. The observations apply to the tested renderer and inputs
   with yellow at the left, the middle green throughout the interior and cyan at
   the right (the upper and lower corner rows lie outside the sampled region).
 - U21. `nine_parts_point` matches `nine_parts_resize` at the recorded points:
-  the center color stretches across the middle, consistent with D14 but these
-  broad color cells cannot distinguish the precise single-pixel width.
+  the center color stretches across the middle. The individual-pixel probes below
+  distinguish the precise interval and the effect of interpolation.
   `nine_parts_horizontal` and `nine_parts_vertical` show three-part scaling
   along only the designated axis. `nine_parts_crop` shows only the four upper-left
   source cells with red in the first corner and the middle color across most of
@@ -291,6 +295,59 @@ and sample coordinates. The observations apply to the tested renderer and inputs
   the unstretched 32×32 image at the bounds' origin, with the remaining sampled
   area clear. D14 leaves this last result undefined; the observation is specific
   to the tested out-of-unit center.
+
+  The twelve `nine_parts_pixel_*` goldens record the complete horizontal and vertical
+  center traces of a 96×80 destination with a 32×32 source at scale 1. Source pixel
+  (x,y) has RGB bytes (73x mod 256, 101y mod 256, 64), with alpha 255. Thus columns
+  15 and 16 have red bytes 71 and 144, and rows 15 and 16 have green bytes 235 and 80.
+  The following intervals refer to zero-based destination pixels, inclusive.
+
+  With interpolation `.none`:
+
+  - `nine_parts_pixel_zero_boundary_none` sets center (0.5,0.5,0,0). Horizontal
+    pixels 15–47 are column 15 and 48–80 are column 16; vertical pixels 15–39
+    are row 15 and 40–64 are row 16. The outer pixels retain their natural
+    sizes. The result is consistent with stretching one source pixel centered
+    on the boundary, half from each adjoining pixel.
+  - `nine_parts_pixel_zero_width_none` and `nine_parts_pixel_zero_height_none`
+    produce the same boundary split on the zero-extent axis, while the other
+    axis expands its 16-pixel center normally (four destination pixels per
+    source row or five per source column, respectively).
+  - `nine_parts_pixel_zero_pixel_center_none` sets both zero extents at 0.515625,
+    the center of source pixel 16. Horizontal pixels 16–80 and vertical pixels
+    16–64 are pixel 16 alone, consistent with the one-pixel centered interval.
+  - `nine_parts_pixel_tiny_boundary_none` sets (0.5,0.5,0.005,0.005), and
+    `nine_parts_pixel_tiny_pixel_center_none` sets (0.513125,0.513125,0.005,0.005).
+    Both give the same nearest traces as the zero extent at pixel center, with
+    pixel 16 alone stretched. At the boundary this differs from a zero extent:
+    the positive extent selects the fractional interval starting at the supplied
+    origin, rather than widening it to a centered whole source pixel as D14
+    describes for very small extents.
+
+  With `.default` interpolation, the same geometry produces mixed samples.
+  The following examples give component bytes, using the red channel for the
+  horizontal trace and green for the vertical trace:
+
+  - `nine_parts_pixel_zero_boundary_default` has a staircase between columns 15
+    and 16: horizontal pixels 20–27 are 76, 28–35 are 81, 36–43 are 90,
+    44–47 are 108, 48–51 are 107, 52–59 are 125, 60–67 are 134, and 68–75
+    are 139. Vertically it descends from 235 through 226, 216, 197, 158,
+    157, 118, 99 and 89 to 80. The small reversal at the horizontal midpoint
+    is present in the golden.
+  - `nine_parts_pixel_zero_width_default` reproduces that horizontal staircase,
+    and `nine_parts_pixel_zero_height_default` reproduces the vertical staircase.
+    On the nonzero axis, both show varying interpolated colors across the expanded
+    16-pixel center, rather than runs of four or five identical source pixels.
+  - `nine_parts_pixel_zero_pixel_center_default` blends around pixel 16 even
+    though the `.none` trace selects that pixel alone. Horizontal pixels 16–19
+    have red 107, 44–52 have 144, and 77–80 have 180. Vertically pixels 16–18
+    have green 157, 37–43 have 80, and 62–64 have 130.
+  - `nine_parts_pixel_tiny_boundary_default` has two broad plateaus: red 107 at
+    x=16–40 and 125 at x=41–79; green 157 at y=16–34 and 118 at y=35–64.
+    These blends straddle the boundary color and differ from the zero-extent
+    staircase. `nine_parts_pixel_tiny_pixel_center_default` is nearly constant
+    at pixel 16, with red 139 at x=16–22, 144 at x=23–73 and 148 at x=74–79,
+    and green 89 at y=17–21, 80 at y=22–58 and 86 at y=59–64.
 
 ### Sampling
 
@@ -326,8 +383,12 @@ and sample coordinates. The observations apply to the tested renderer and inputs
   image is premultiplied and the skipped alpha byte is ignored.
 - U29. `nonimage_string` and `nonimage_uiimage` show only the background.
   `image_mask` shows (192,203,255,255)/255 at both points for a mask with
-  bytes 64 over opaque blue; a mask is drawn with color. The foreground mask
-  color on a clear context is not established by this golden.
+  bytes 64 over opaque blue. The foreground is white: `image_mask_clear_red`
+  and `image_mask_clear_green` both record premultiplied RGBA
+  (0.74902,0.74902,0.74902,0.74902) at both samples. Over opaque black,
+  `image_mask_black_red` and `image_mask_black_green` both record
+  (0.74902,0.74902,0.74902,1). This agrees with coverage (255−64)/255
+  and establishes that the tested context fill colors have no effect.
 - U30. `nonimage_nil` shows only the half-transparent background after clearing
   the image.
 
@@ -346,21 +407,6 @@ and sample coordinates. The observations apply to the tested renderer and inputs
   opaque is false and opaque black when true.
 - U34. `draw_assigned_image` records the assigned image's red and magenta
   samples and zero calls to draw(in:).
-
-## Additional probes awaiting oracle answers
-
-- U21. The new `nine_parts_pixel_*` probes use a distinct color for each source
-  pixel, encoding its column in red and row in green. They record the complete
-  horizontal and vertical destination center traces with default interpolation
-  and with interpolation disabled. The traces deliberately include the seams,
-  an exception to the flat-cell sampling rule, to distinguish exact stretch
-  intervals. Inputs cover a zero or tiny rectangle centered at a source-pixel
-  boundary or center, and zero width and height separately.
-- U29. The new `image_mask_clear_*` and `image_mask_black_*` probes repeat
-  the same mask and interior sample points on clear and opaque black backgrounds
-  with red and green context fill colors. The clear samples establish the
-  premultiplied foreground RGBA, and the black samples distinguish composition
-  and any effect of the context fill.
 
 ## Not probed
 

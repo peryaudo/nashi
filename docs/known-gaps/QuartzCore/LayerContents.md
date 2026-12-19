@@ -2,7 +2,7 @@
 # QuartzCore/LayerContents
 
 - 2026-12-19 (baseline): `make conform FILTER=QuartzCore/LayerContents` reported
-  `public 0/151 PASS (151 FAIL)` (exit 2 from make; no TRAP results).
+  `public 0/167 PASS (167 FAIL)` (exit 2 from make; no TRAP results).
   Every probe below failed to build on Linux with a missing CoreGraphics module.
   The compile and raw-value probes await QuartzCore's CALayerContentsGravity and
   CALayerContentsFilter types and their conformances. The value storage and drawing
@@ -61,6 +61,20 @@
   `scale_center_zero`, `scale_resizeAspectFill_two`, `scale_resizeAspect_two`,
   `scale_resize_two`, `scale_topLeft_half`, `scale_topLeft_two`,
   `view_defaults`.
+
+  The sixteen follow-up probes also have result FAIL (build_error, missing CoreGraphics).
+  The individual-pixel ones await CGImage, bitmap CGContext interpolation and CALayer
+  contentsCenter slicing under render(in:); the mask ones await CGImage mask construction,
+  CGContext, CALayer contents and source-over composition under render(in:).
+
+  `nine_parts_pixel_tiny_boundary_default`, `nine_parts_pixel_tiny_boundary_none`,
+  `nine_parts_pixel_tiny_pixel_center_default`, `nine_parts_pixel_tiny_pixel_center_none`,
+  `nine_parts_pixel_zero_boundary_default`, `nine_parts_pixel_zero_boundary_none`,
+  `nine_parts_pixel_zero_height_default`, `nine_parts_pixel_zero_height_none`,
+  `nine_parts_pixel_zero_pixel_center_default`, `nine_parts_pixel_zero_pixel_center_none`,
+  `nine_parts_pixel_zero_width_default`, `nine_parts_pixel_zero_width_none`,
+  `image_mask_black_green`, `image_mask_black_red`, `image_mask_clear_green`,
+  `image_mask_clear_red`.
 
 - `CALayerContentsFormat`, the type of `CALayer.contentsFormat`, has no `api-docs` entry yet. Its page
   (https://developer.apple.com/documentation/quartzcore/calayercontentsformat) lists `init(rawValue:)`,
