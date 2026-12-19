@@ -1,0 +1,18 @@
+{
+  "probe": "QuartzCore/CALayer/convert_documented_detached_rect_from",
+  "records": [
+    {
+      "key": "v0",
+      "kind": "value",
+      "value": [185.0, 145.0, 100.0, 100.0]
+    },
+    {
+      "key": "v1",
+      "kind": "value",
+      "value": [-220.0, -140.0, 400.0, 400.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7bf19bb54e95328c152d03352be65215808421a380157b31bb84cdab0af5cacb"
+}

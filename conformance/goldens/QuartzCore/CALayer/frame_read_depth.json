@@ -1,0 +1,38 @@
+{
+  "probe": "QuartzCore/CALayer/frame_read_depth",
+  "records": [
+    {
+      "key": "f-false-0",
+      "kind": "value",
+      "value": [100.0, 70.0, 40.0, 40.0]
+    },
+    {
+      "key": "f-false-1",
+      "kind": "value",
+      "value": [100.0, 70.0, 40.0, 40.0]
+    },
+    {
+      "key": "f-false-2",
+      "kind": "value",
+      "value": [82.679492, 70.0, 40.0, 40.0]
+    },
+    {
+      "key": "f-true-0",
+      "kind": "value",
+      "value": [100.0, 70.0, 40.0, 40.0]
+    },
+    {
+      "key": "f-true-1",
+      "kind": "value",
+      "value": [100.0, 70.0, 40.0, 40.0]
+    },
+    {
+      "key": "f-true-2",
+      "kind": "value",
+      "value": [86.072265, 71.818182, 36.363636, 36.363636]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ef4cee0ea47f272b2b74e988eb55a78ac07ad37e4cd06f5202dde7adddd093b1"
+}

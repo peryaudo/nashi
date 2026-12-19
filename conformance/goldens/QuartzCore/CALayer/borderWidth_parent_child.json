@@ -1,0 +1,18 @@
+{
+  "probe": "QuartzCore/CALayer/borderWidth_parent_child",
+  "records": [
+    {
+      "key": "parent",
+      "kind": "value",
+      "value": 5.0
+    },
+    {
+      "key": "child",
+      "kind": "value",
+      "value": 0.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "414d74e277000867a098f983c694b608dfb76995a8fc57c84249bf90b823348f"
+}

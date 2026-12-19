@@ -1,0 +1,23 @@
+{
+  "probe": "QuartzCore/CALayer/seaside_postcard_trip",
+  "records": [
+    {
+      "key": "v0",
+      "kind": "value",
+      "value": [59.0, 110.0]
+    },
+    {
+      "key": "v1",
+      "kind": "value",
+      "value": [143.0, 172.5]
+    },
+    {
+      "key": "v2",
+      "kind": "value",
+      "value": [183.0, 192.5]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c9bc56e4aba62b151e78c419ada68439255865d1672b2f76d3fc9178d2806792"
+}

@@ -1,0 +1,23 @@
+{
+  "probe": "QuartzCore/CALayer/rural_postcard_trip",
+  "records": [
+    {
+      "key": "v0",
+      "kind": "value",
+      "value": [-11.0, -40.0, 35.0, 20.0]
+    },
+    {
+      "key": "v1",
+      "kind": "value",
+      "value": [-35.5, -240.0, 17.5, 40.0]
+    },
+    {
+      "key": "v2",
+      "kind": "value",
+      "value": [-55.5, -280.0, 17.5, 40.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "dc918db20cba069f573831f7c6aec426d04cf543a6fde6ab2df4e9f762f8bff3"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "QuartzCore/CALayer/anchorPoint_outside",
+  "records": [
+    {
+      "key": "stored",
+      "kind": "value",
+      "value": [-1.0, 2.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d3addbbf0a7105f43a26bc6202bdf9ff2712308ad30477e27ebec6711ad94710"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "QuartzCore/CALayer/convert_rect_empty",
+  "records": [
+    {
+      "key": "identity",
+      "kind": "value",
+      "value": [10.0, 20.0, 0.0, 0.0]
+    },
+    {
+      "key": "translated",
+      "kind": "value",
+      "value": [50.0, 50.0, 0.0, 0.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "19a09a95004311634dc94de7a6c49c41c5e1ce562a34eb29f3ef2f358acfeaa6"
+}

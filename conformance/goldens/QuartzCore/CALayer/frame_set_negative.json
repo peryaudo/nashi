@@ -1,0 +1,23 @@
+{
+  "probe": "QuartzCore/CALayer/frame_set_negative",
+  "records": [
+    {
+      "key": "bounds",
+      "kind": "value",
+      "value": [15.0, -25.0, 40.0, 60.0]
+    },
+    {
+      "key": "position",
+      "kind": "value",
+      "value": [80.0, 70.0]
+    },
+    {
+      "key": "frame",
+      "kind": "value",
+      "value": [60.0, 40.0, 40.0, 60.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7df21a5fd815ba849446bce63b078395816e8df4c4f248a3d8eda4d639866b15"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "QuartzCore/CALayer/convert_scaled_rect_to",
+  "records": [
+    {
+      "key": "v0",
+      "kind": "value",
+      "value": [-110.0, 25.833333, 140.0, 3.333333]
+    },
+    {
+      "key": "v1",
+      "kind": "value",
+      "value": [-30.0, 32.5, 140.0, 3.333333]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "07dc85f99b24f1a14b2ded95b67722decd43ef54b475ad07688b93d1efb700e4"
+}

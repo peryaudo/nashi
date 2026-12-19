@@ -1,0 +1,13 @@
+{
+  "probe": "QuartzCore/CALayer/zPosition_range",
+  "records": [
+    {
+      "key": "stored",
+      "kind": "value",
+      "value": 3.4028234663852886e+38
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "08ab6c59387585ac89e8590c85e0e35b8c01cedadef7b10efb41e1e81ffdc5dc"
+}

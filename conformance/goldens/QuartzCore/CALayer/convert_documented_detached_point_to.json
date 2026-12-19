@@ -1,0 +1,18 @@
+{
+  "probe": "QuartzCore/CALayer/convert_documented_detached_point_to",
+  "records": [
+    {
+      "key": "v0",
+      "kind": "value",
+      "value": [-220.0, -140.0]
+    },
+    {
+      "key": "v1",
+      "kind": "value",
+      "value": [185.0, 145.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b8a079231e0227db56f1835884835643ee7a40b723551e4e2971e08af06e76c3"
+}

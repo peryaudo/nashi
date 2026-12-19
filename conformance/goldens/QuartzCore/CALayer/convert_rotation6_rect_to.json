@@ -1,0 +1,18 @@
+{
+  "probe": "QuartzCore/CALayer/convert_rotation6_rect_to",
+  "records": [
+    {
+      "key": "v0",
+      "kind": "value",
+      "value": [88.169873, -28.791651, 40.310889, 34.820508]
+    },
+    {
+      "key": "v1",
+      "kind": "value",
+      "value": [72.5, -26.291651, 90.621778, 86.961524]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "61787a818a84476228f06eade2d2f3073a1a9fa089b20fb19321fd64b73583d9"
+}

@@ -1,0 +1,28 @@
+{
+  "probe": "QuartzCore/CALayer/frame_set_negative_scale",
+  "records": [
+    {
+      "key": "bounds",
+      "kind": "value",
+      "value": [15.0, -25.0, 60.0, 140.0]
+    },
+    {
+      "key": "position",
+      "kind": "value",
+      "value": [160.0, 165.0]
+    },
+    {
+      "key": "frame",
+      "kind": "value",
+      "value": [100.0, 130.0, 120.0, 70.0]
+    },
+    {
+      "key": "finite",
+      "kind": "value",
+      "value": [true, true, true, true]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e707cd1fbb5eaab4991646b6e519bede80e526f294ba873e02063b1883d54bcb"
+}

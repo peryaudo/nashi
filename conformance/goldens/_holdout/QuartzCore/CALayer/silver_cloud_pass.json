@@ -1,0 +1,13 @@
+{
+  "probe": "QuartzCore/CALayer/silver_cloud_pass",
+  "records": [
+    {
+      "key": "f",
+      "kind": "value",
+      "value": [139.0, 28.0, 110.0, 70.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9f75d8e878a05284529c7ac73a01b63de1db56fd27fae353ce3cce224914c350"
+}

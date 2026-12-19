@@ -1,0 +1,18 @@
+{
+  "probe": "QuartzCore/CALayer/convert_documented_attached_point_to",
+  "records": [
+    {
+      "key": "v0",
+      "kind": "value",
+      "value": [-220.0, -140.0]
+    },
+    {
+      "key": "v1",
+      "kind": "value",
+      "value": [185.0, 145.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bcc44945610c8af58273817c6d374f39e63e65a65d641bc32f1fb9daffa02316"
+}

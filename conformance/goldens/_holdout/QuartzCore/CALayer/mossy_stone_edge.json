@@ -1,0 +1,18 @@
+{
+  "probe": "QuartzCore/CALayer/mossy_stone_edge",
+  "records": [
+    {
+      "key": "parent",
+      "kind": "value",
+      "value": -8.0
+    },
+    {
+      "key": "child",
+      "kind": "value",
+      "value": 0.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7a1c1e0c73abd4e6122500707874d34a3bafb129f80091a239cb8cb91838074e"
+}

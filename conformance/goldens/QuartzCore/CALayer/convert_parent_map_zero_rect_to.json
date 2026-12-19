@@ -1,0 +1,23 @@
+{
+  "probe": "QuartzCore/CALayer/convert_parent_map_zero_rect_to",
+  "records": [
+    {
+      "key": "v0",
+      "kind": "value",
+      "value": [155.0, 115.0, 70.0, 60.0]
+    },
+    {
+      "key": "v1",
+      "kind": "value",
+      "value": [65.0, -35.0, 35.0, 20.0]
+    },
+    {
+      "key": "v2",
+      "kind": "value",
+      "value": [195.0, 235.0, 70.0, 60.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "adce3e2f315d6f70754b436becb5f4b5de5a21ba222ce9823732dcc4cc3df8c6"
+}

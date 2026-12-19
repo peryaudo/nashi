@@ -1,0 +1,18 @@
+{
+  "probe": "QuartzCore/CALayer/borderColor_parent_child",
+  "records": [
+    {
+      "key": "parent",
+      "kind": "value",
+      "value": [0.45, 0.5]
+    },
+    {
+      "key": "child",
+      "kind": "value",
+      "value": [0.0, 0.0, 0.0, 1.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "dc1a279fe9bc97fa8b78a4573a80f4e1e57be53c445c278c58ebea545f90850c"
+}

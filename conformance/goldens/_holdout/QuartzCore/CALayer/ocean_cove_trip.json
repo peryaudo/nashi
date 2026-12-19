@@ -1,0 +1,13 @@
+{
+  "probe": "QuartzCore/CALayer/ocean_cove_trip",
+  "records": [
+    {
+      "key": "f",
+      "kind": "value",
+      "value": [96.473721, 48.126933, 130.262794, 115.621778]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3f05cb333a32567671919bfb703c3864bcc9c4e8cdb05cd605363a7cfe3c3e32"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "QuartzCore/CALayer/convert_depth_point_from",
+  "records": [
+    {
+      "key": "v0",
+      "kind": "value",
+      "value": [-82.358984, 63.5]
+    },
+    {
+      "key": "v1",
+      "kind": "value",
+      "value": [-102.358984, 23.5]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f7e7061c50c56ad846ff41015a82c3987fdb95ff85c4ce66c68ea817b3ecec04"
+}

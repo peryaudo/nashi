@@ -1,0 +1,13 @@
+{
+  "probe": "QuartzCore/CALayer/copper_lantern_glow",
+  "records": [
+    {
+      "key": "f",
+      "kind": "value",
+      "value": [-78.0, 69.0, 220.0, 35.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f60622c165f6511793dca32af90bda187b62e2b9e61625f67fdabacd7e8b67ab"
+}

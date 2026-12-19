@@ -1,0 +1,28 @@
+{
+  "probe": "QuartzCore/CALayer/convert_singular_point_to",
+  "records": [
+    {
+      "key": "finite0",
+      "kind": "value",
+      "value": [true, true]
+    },
+    {
+      "key": "v0",
+      "kind": "value",
+      "value": [90.0, 170.0]
+    },
+    {
+      "key": "finite1",
+      "kind": "value",
+      "value": [true, true]
+    },
+    {
+      "key": "v1",
+      "kind": "value",
+      "value": [70.0, -100.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "80623c9e553d8ad22a80ca027cc293c88173546b94141909f60e4aabe8206e83"
+}

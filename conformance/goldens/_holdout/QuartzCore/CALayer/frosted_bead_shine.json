@@ -1,0 +1,58 @@
+{
+  "probe": "QuartzCore/CALayer/frosted_bead_shine",
+  "records": [
+    {
+      "key": "same-0",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "space-0",
+      "kind": "value",
+      "value": "kCGColorSpaceSRGB"
+    },
+    {
+      "key": "components-0",
+      "kind": "value",
+      "value": [0.2, 0.4, 0.6, 1.0]
+    },
+    {
+      "key": "same-1",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "space-1",
+      "kind": "value",
+      "value": "kCGColorSpaceGenericGray"
+    },
+    {
+      "key": "components-1",
+      "kind": "value",
+      "value": [0.6, 1.0]
+    },
+    {
+      "key": "same-2",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "space-2",
+      "kind": "value",
+      "value": "kCGColorSpaceSRGB"
+    },
+    {
+      "key": "components-2",
+      "kind": "value",
+      "value": [0.7, 0.2, 0.4, 0.5]
+    },
+    {
+      "key": "nil",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c505e06be5faa7eeec8606b209ef9e3978fec19b512b5ef9808a4f9442710608"
+}

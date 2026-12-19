@@ -1,0 +1,18 @@
+{
+  "probe": "QuartzCore/CALayer/backgroundColor_parent_child",
+  "records": [
+    {
+      "key": "parent",
+      "kind": "value",
+      "value": [0.45, 0.5]
+    },
+    {
+      "key": "child",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "94bae957786210e208856ea4923124bd435cc3fb4596b1228d1facef4bc1c09c"
+}

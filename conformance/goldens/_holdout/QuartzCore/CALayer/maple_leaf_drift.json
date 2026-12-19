@@ -1,0 +1,13 @@
+{
+  "probe": "QuartzCore/CALayer/maple_leaf_drift",
+  "records": [
+    {
+      "key": "f",
+      "kind": "value",
+      "value": [93.947441, 60.813467, 208.025589, 140.310889]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e0a2785714a032a51d3731eaecf6ffff49e565c5510a9892ca10493de5e62279"
+}

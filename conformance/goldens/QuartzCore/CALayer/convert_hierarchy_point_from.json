@@ -1,0 +1,38 @@
+{
+  "probe": "QuartzCore/CALayer/convert_hierarchy_point_from",
+  "records": [
+    {
+      "key": "v0",
+      "kind": "value",
+      "value": [-45.0, 65.0]
+    },
+    {
+      "key": "v1",
+      "kind": "value",
+      "value": [65.0, -35.0]
+    },
+    {
+      "key": "v2",
+      "kind": "value",
+      "value": [85.0, 55.0]
+    },
+    {
+      "key": "v3",
+      "kind": "value",
+      "value": [-65.0, -25.0]
+    },
+    {
+      "key": "v4",
+      "kind": "value",
+      "value": [105.0, 95.0]
+    },
+    {
+      "key": "v5",
+      "kind": "value",
+      "value": [-85.0, -65.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8717103d4b0a2b2c35b72bca4d0647cd097c9b7a030c5e031f93e1c37b53c9d2"
+}

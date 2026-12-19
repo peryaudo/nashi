@@ -1,0 +1,13 @@
+{
+  "probe": "QuartzCore/CALayer/misty_valley_route_circle_inbound",
+  "records": [
+    {
+      "key": "v",
+      "kind": "value",
+      "value": [-0.333333, 83.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "460ae317e6622fe88df7a74eca7eca885db11af1fd0b8bd5960b21b97cce13c7"
+}

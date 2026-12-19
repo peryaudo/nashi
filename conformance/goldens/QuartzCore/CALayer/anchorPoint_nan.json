@@ -1,0 +1,13 @@
+{
+  "probe": "QuartzCore/CALayer/anchorPoint_nan",
+  "records": [
+    {
+      "key": "stored",
+      "kind": "value",
+      "value": ["NaN", 0.5]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "062dfc6a5340e7c11b7d01ba961920dc479ff0d8534bccff1d11d38bd3b8e8ca"
+}

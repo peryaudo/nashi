@@ -1,0 +1,68 @@
+{
+  "probe": "QuartzCore/CALayer/chalkboard_diagonal_mark",
+  "records": [
+    {
+      "key": "bounds-0",
+      "kind": "value",
+      "value": [15.0, -25.0, 150.0, 90.0]
+    },
+    {
+      "key": "position-0",
+      "kind": "value",
+      "value": [100.0, 130.0]
+    },
+    {
+      "key": "frame-0",
+      "kind": "value",
+      "value": [100.0, 130.0, 150.0, 90.0]
+    },
+    {
+      "key": "bounds-1",
+      "kind": "value",
+      "value": [15.0, -25.0, 150.0, 90.0]
+    },
+    {
+      "key": "position-1",
+      "kind": "value",
+      "value": [250.0, 220.0]
+    },
+    {
+      "key": "frame-1",
+      "kind": "value",
+      "value": [100.0, 130.0, 150.0, 90.0]
+    },
+    {
+      "key": "bounds-2",
+      "kind": "value",
+      "value": [15.0, -25.0, 150.0, 90.0]
+    },
+    {
+      "key": "position-2",
+      "kind": "value",
+      "value": [137.5, 197.5]
+    },
+    {
+      "key": "frame-2",
+      "kind": "value",
+      "value": [100.0, 130.0, 150.0, 90.0]
+    },
+    {
+      "key": "bounds-3",
+      "kind": "value",
+      "value": [15.0, -25.0, 150.0, 90.0]
+    },
+    {
+      "key": "position-3",
+      "kind": "value",
+      "value": [-50.0, 310.0]
+    },
+    {
+      "key": "frame-3",
+      "kind": "value",
+      "value": [100.0, 130.0, 150.0, 90.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9742b93aa2e50b2a4526e894360644fae177cc51b7ecbd74c273ec0518930931"
+}

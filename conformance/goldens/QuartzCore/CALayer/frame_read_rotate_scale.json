@@ -1,0 +1,18 @@
+{
+  "probe": "QuartzCore/CALayer/frame_read_rotate_scale",
+  "records": [
+    {
+      "key": "center",
+      "kind": "value",
+      "value": [30.717968, 71.339746, 178.564065, 37.320508]
+    },
+    {
+      "key": "offset",
+      "kind": "value",
+      "value": [75.358984, 72.009619, 178.564065, 37.320508]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ff4047055b8ff38c09322a3a38fcd83953b6696ac0c35e8ca91bdba4af257baf"
+}

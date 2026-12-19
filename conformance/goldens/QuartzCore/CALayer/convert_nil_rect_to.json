@@ -1,0 +1,23 @@
+{
+  "probe": "QuartzCore/CALayer/convert_nil_rect_to",
+  "records": [
+    {
+      "key": "v0",
+      "kind": "value",
+      "value": [45.0, 90.0, 35.0, 20.0]
+    },
+    {
+      "key": "v1",
+      "kind": "value",
+      "value": [115.0, 162.5, 70.0, 10.0]
+    },
+    {
+      "key": "v2",
+      "kind": "value",
+      "value": [155.0, 182.5, 70.0, 10.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b0a524539db62937c90470b0902bbfa8d734502a304ac47a1ab526d85cf7d549"
+}

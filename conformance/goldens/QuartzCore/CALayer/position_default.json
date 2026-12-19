@@ -1,0 +1,13 @@
+{
+  "probe": "QuartzCore/CALayer/position_default",
+  "records": [
+    {
+      "key": "default",
+      "kind": "value",
+      "value": [0.0, 0.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "70295e37aded0ff0ee01504f4778df15dc94d5af578a051bd153d8ca23d0ede7"
+}

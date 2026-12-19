@@ -1,0 +1,18 @@
+{
+  "probe": "QuartzCore/CALayer/setAffineTransform_matrix",
+  "records": [
+    {
+      "key": "matrix",
+      "kind": "value",
+      "value": [2.0, 3.0, 0.0, 0.0, 4.0, 5.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 6.0, 7.0, 0.0, 1.0]
+    },
+    {
+      "key": "affine",
+      "kind": "value",
+      "value": [2.0, 3.0, 4.0, 5.0, 6.0, 7.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "03f5880e49aa8fab7755a6ad1d5690965bd65d3a1dc5147cc318c78c066ad128"
+}

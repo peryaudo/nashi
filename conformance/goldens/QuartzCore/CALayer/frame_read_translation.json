@@ -1,0 +1,18 @@
+{
+  "probe": "QuartzCore/CALayer/frame_read_translation",
+  "records": [
+    {
+      "key": "center",
+      "kind": "value",
+      "value": [110.0, 50.0, 80.0, 40.0]
+    },
+    {
+      "key": "offset",
+      "kind": "value",
+      "value": [130.0, 40.0, 80.0, 40.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5f94bea532f5b86e5d76bde62dbf56783517e5cf0a0ccc0320f72b1b89a03821"
+}

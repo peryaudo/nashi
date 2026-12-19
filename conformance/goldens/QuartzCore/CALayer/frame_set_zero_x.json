@@ -1,0 +1,28 @@
+{
+  "probe": "QuartzCore/CALayer/frame_set_zero_x",
+  "records": [
+    {
+      "key": "bounds",
+      "kind": "value",
+      "value": [15.0, -25.0, 0.0, 140.0]
+    },
+    {
+      "key": "position",
+      "kind": "value",
+      "value": [160.0, 165.0]
+    },
+    {
+      "key": "frame",
+      "kind": "value",
+      "value": [160.0, 25.0, 0.0, 280.0]
+    },
+    {
+      "key": "finite",
+      "kind": "value",
+      "value": [true, true, true, true]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2e244bbb01e632e5322ee5ddb7e164ad9372a59a2024e955484d7611cc0b96fc"
+}

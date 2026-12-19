@@ -1,0 +1,28 @@
+{
+  "probe": "QuartzCore/CALayer/frame_set_rotation30",
+  "records": [
+    {
+      "key": "bounds",
+      "kind": "value",
+      "value": [15.0, -25.0, 138.923048, 0.621778]
+    },
+    {
+      "key": "position",
+      "kind": "value",
+      "value": [160.0, 165.0]
+    },
+    {
+      "key": "frame",
+      "kind": "value",
+      "value": [99.689111, 130.0, 120.621778, 70.0]
+    },
+    {
+      "key": "finite",
+      "kind": "value",
+      "value": [true, true, true, true]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e8fa5ebe4c0e90d89ed0747650e3c6e7542b7c295f9819377567fb17c1d9632e"
+}

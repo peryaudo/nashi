@@ -1,0 +1,58 @@
+{
+  "probe": "QuartzCore/CALayer/backgroundColor_storage",
+  "records": [
+    {
+      "key": "same-0",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "space-0",
+      "kind": "value",
+      "value": "kCGColorSpaceSRGB"
+    },
+    {
+      "key": "components-0",
+      "kind": "value",
+      "value": [0.2, 0.4, 0.6, 1.0]
+    },
+    {
+      "key": "same-1",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "space-1",
+      "kind": "value",
+      "value": "kCGColorSpaceGenericGray"
+    },
+    {
+      "key": "components-1",
+      "kind": "value",
+      "value": [0.3, 1.0]
+    },
+    {
+      "key": "same-2",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "space-2",
+      "kind": "value",
+      "value": "kCGColorSpaceSRGB"
+    },
+    {
+      "key": "components-2",
+      "kind": "value",
+      "value": [0.7, 0.2, 0.4, 0.5]
+    },
+    {
+      "key": "nil",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "079b977beeedef29c5fba7a3aedb63ea624e82158aa0b0142ac201a66887bf07"
+}

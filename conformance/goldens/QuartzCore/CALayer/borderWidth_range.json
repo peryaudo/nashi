@@ -1,0 +1,23 @@
+{
+  "probe": "QuartzCore/CALayer/borderWidth_range",
+  "records": [
+    {
+      "key": "stored-0",
+      "kind": "value",
+      "value": -3.0
+    },
+    {
+      "key": "stored-1",
+      "kind": "value",
+      "value": 100.0
+    },
+    {
+      "key": "stored-2",
+      "kind": "value",
+      "value": 0.1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "93082ed47c0894620712cdfc4d596d0bb9ee1a163fde411a920383bf95999082"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "QuartzCore/CALayer/convert_rect_negative",
+  "records": [
+    {
+      "key": "identity",
+      "kind": "value",
+      "value": [-20.0, -20.0, 30.0, 40.0]
+    },
+    {
+      "key": "translated",
+      "kind": "value",
+      "value": [20.0, 10.0, 30.0, 40.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0df7a63065a2de35f74939fc4024d4e7827279a329bbbdf59a4ebf0bb7fa2a1d"
+}

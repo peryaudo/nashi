@@ -1,0 +1,68 @@
+{
+  "probe": "QuartzCore/CALayer/frame_set_anchor",
+  "records": [
+    {
+      "key": "bounds-0",
+      "kind": "value",
+      "value": [15.0, -25.0, 120.0, 70.0]
+    },
+    {
+      "key": "position-0",
+      "kind": "value",
+      "value": [100.0, 130.0]
+    },
+    {
+      "key": "frame-0",
+      "kind": "value",
+      "value": [100.0, 130.0, 120.0, 70.0]
+    },
+    {
+      "key": "bounds-1",
+      "kind": "value",
+      "value": [15.0, -25.0, 120.0, 70.0]
+    },
+    {
+      "key": "position-1",
+      "kind": "value",
+      "value": [220.0, 200.0]
+    },
+    {
+      "key": "frame-1",
+      "kind": "value",
+      "value": [100.0, 130.0, 120.0, 70.0]
+    },
+    {
+      "key": "bounds-2",
+      "kind": "value",
+      "value": [15.0, -25.0, 120.0, 70.0]
+    },
+    {
+      "key": "position-2",
+      "kind": "value",
+      "value": [130.0, 182.5]
+    },
+    {
+      "key": "frame-2",
+      "kind": "value",
+      "value": [100.0, 130.0, 120.0, 70.0]
+    },
+    {
+      "key": "bounds-3",
+      "kind": "value",
+      "value": [15.0, -25.0, 120.0, 70.0]
+    },
+    {
+      "key": "position-3",
+      "kind": "value",
+      "value": [-20.0, 270.0]
+    },
+    {
+      "key": "frame-3",
+      "kind": "value",
+      "value": [100.0, 130.0, 120.0, 70.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e3b73e3b9ef10ca37a7805855590cada0aea50fdf9e9fecf3d1693e1eba34c4e"
+}

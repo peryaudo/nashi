@@ -1,0 +1,13 @@
+{
+  "probe": "QuartzCore/CALayer/bounds_position_unchanged",
+  "records": [
+    {
+      "key": "position",
+      "kind": "value",
+      "value": [100.0, 200.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "45ff2fd4d70da1f5cc137b9182115db43cc0567694045b83d849e5f3d40bb786"
+}

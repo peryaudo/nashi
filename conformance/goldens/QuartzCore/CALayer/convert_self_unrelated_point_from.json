@@ -1,0 +1,18 @@
+{
+  "probe": "QuartzCore/CALayer/convert_self_unrelated_point_from",
+  "records": [
+    {
+      "key": "v0",
+      "kind": "value",
+      "value": [10.0, 15.0]
+    },
+    {
+      "key": "v1",
+      "kind": "value",
+      "value": [-220.0, -40.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0e54b48b1c4950fc4067ce0313fef21dcd8a6d328fdd7ad28b92c8762eaaa34c"
+}

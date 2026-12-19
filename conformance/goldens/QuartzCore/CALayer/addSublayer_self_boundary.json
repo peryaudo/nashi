@@ -1,0 +1,23 @@
+{
+  "probe": "QuartzCore/CALayer/addSublayer_self_boundary",
+  "records": [
+    {
+      "key": "initialParent",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "initialChildren",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "childParent",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5876bb15f359312d102791807425a6a6ead2ca8a1d99242c5543312153f2a8d2"
+}

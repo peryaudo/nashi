@@ -1,0 +1,28 @@
+{
+  "probe": "QuartzCore/CALayer/frame_set_order",
+  "records": [
+    {
+      "key": "anchorAfter",
+      "kind": "value",
+      "value": [120.0, 130.0, 40.0, 60.0]
+    },
+    {
+      "key": "anchorBefore",
+      "kind": "value",
+      "value": [100.0, 100.0, 40.0, 60.0]
+    },
+    {
+      "key": "addedAfter",
+      "kind": "value",
+      "value": [100.0, 100.0, 40.0, 60.0]
+    },
+    {
+      "key": "addedBefore",
+      "kind": "value",
+      "value": [100.0, 100.0, 40.0, 60.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "85aa221b852db77d72c2bdd11643ad4ca83b0a93bc1dd962ebad1eb89d0d8590"
+}

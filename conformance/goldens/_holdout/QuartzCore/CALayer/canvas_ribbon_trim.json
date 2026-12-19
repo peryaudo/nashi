@@ -1,0 +1,18 @@
+{
+  "probe": "QuartzCore/CALayer/canvas_ribbon_trim",
+  "records": [
+    {
+      "key": "parent",
+      "kind": "value",
+      "value": -6.0
+    },
+    {
+      "key": "child",
+      "kind": "value",
+      "value": 0.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e70945eb97a5ee2ef637015c03de947a5eaec4f7b8e643623d7c909fa73f405d"
+}

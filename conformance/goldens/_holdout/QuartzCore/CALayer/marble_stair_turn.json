@@ -1,0 +1,13 @@
+{
+  "probe": "QuartzCore/CALayer/marble_stair_turn",
+  "records": [
+    {
+      "key": "f",
+      "kind": "value",
+      "value": [92.0, 79.0, 70.0, 110.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "167852edc86ac0735edb9fcc4f8b7c01ce25e47b286874e3599f7ae3d895080a"
+}

@@ -1,0 +1,28 @@
+{
+  "probe": "QuartzCore/CALayer/convert_singular_rect_from",
+  "records": [
+    {
+      "key": "finite0",
+      "kind": "value",
+      "value": [true, true, true, true]
+    },
+    {
+      "key": "v0",
+      "kind": "value",
+      "value": [70.0, -100.0, 0.0, 40.0]
+    },
+    {
+      "key": "finite1",
+      "kind": "value",
+      "value": [true, true, true, true]
+    },
+    {
+      "key": "v1",
+      "kind": "value",
+      "value": [90.0, 170.0, 0.0, 40.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c129f0c98d794a2d2943dfe1742a4f2b6114b7559a248fbb42abee700e3664e4"
+}

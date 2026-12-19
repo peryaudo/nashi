@@ -1,0 +1,18 @@
+{
+  "probe": "QuartzCore/CALayer/convert_rect_infinite",
+  "records": [
+    {
+      "key": "identity",
+      "kind": "value",
+      "value": [-8.988465674311579e+307, -8.988465674311579e+307, 1.7976931348623157e+308, 1.7976931348623157e+308]
+    },
+    {
+      "key": "translated",
+      "kind": "value",
+      "value": [-8.988465674311579e+307, -8.988465674311579e+307, 1.7976931348623157e+308, 1.7976931348623157e+308]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "150c7634ea91fce2af2642b4be99bedc3e130df79d86447915bae16c3d559a4f"
+}

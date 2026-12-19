@@ -1,0 +1,23 @@
+{
+  "probe": "QuartzCore/CALayer/affineTransform_depth",
+  "records": [
+    {
+      "key": "a-0",
+      "kind": "value",
+      "value": [1.0, 0.0, 0.0, 1.0, 0.0, 0.0]
+    },
+    {
+      "key": "a-1",
+      "kind": "value",
+      "value": [1.0, 0.0, 0.0, 1.0, 0.0, 0.0]
+    },
+    {
+      "key": "a-2",
+      "kind": "value",
+      "value": [1.0, 0.0, 0.0, 1.0, 0.0, 0.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "67f462183ff52f0b9324c62d58283663b3a55bac2ba19784b2b6a8e027fcbd0d"
+}

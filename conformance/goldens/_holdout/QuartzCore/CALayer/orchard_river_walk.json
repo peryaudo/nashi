@@ -1,0 +1,28 @@
+{
+  "probe": "QuartzCore/CALayer/orchard_river_walk",
+  "records": [
+    {
+      "key": "f-0",
+      "kind": "value",
+      "value": [120.0, 90.0, 120.0, 60.0]
+    },
+    {
+      "key": "f-1",
+      "kind": "value",
+      "value": [0.0, 30.0, 120.0, 60.0]
+    },
+    {
+      "key": "f-2",
+      "kind": "value",
+      "value": [90.0, 45.0, 120.0, 60.0]
+    },
+    {
+      "key": "f-3",
+      "kind": "value",
+      "value": [240.0, -30.0, 120.0, 60.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "18cebeee59ead4ee6cc31f9b115155837e746f5457e16f84fa585b0c4790c2e1"
+}

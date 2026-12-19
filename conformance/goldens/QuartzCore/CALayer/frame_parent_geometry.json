@@ -1,0 +1,23 @@
+{
+  "probe": "QuartzCore/CALayer/frame_parent_geometry",
+  "records": [
+    {
+      "key": "sublayerMap",
+      "kind": "value",
+      "value": [80.0, 70.0, 80.0, 40.0]
+    },
+    {
+      "key": "parentMap",
+      "kind": "value",
+      "value": [80.0, 70.0, 80.0, 40.0]
+    },
+    {
+      "key": "parentOrigin",
+      "kind": "value",
+      "value": [80.0, 70.0, 80.0, 40.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "02bb87b9424717bd555e559150f72046df70f6fc4139e1e32ef1b5385ead92c4"
+}

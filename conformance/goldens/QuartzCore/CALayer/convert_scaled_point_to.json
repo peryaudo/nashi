@@ -1,0 +1,18 @@
+{
+  "probe": "QuartzCore/CALayer/convert_scaled_point_to",
+  "records": [
+    {
+      "key": "v0",
+      "kind": "value",
+      "value": [-110.0, 25.833333]
+    },
+    {
+      "key": "v1",
+      "kind": "value",
+      "value": [-30.0, 32.5]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "42320552c45fa0d71b760fe20a82aa0ea57f0395bb73ec98cc1108203cb639e9"
+}

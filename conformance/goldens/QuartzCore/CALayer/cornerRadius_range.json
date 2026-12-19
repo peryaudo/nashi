@@ -1,0 +1,23 @@
+{
+  "probe": "QuartzCore/CALayer/cornerRadius_range",
+  "records": [
+    {
+      "key": "stored-0",
+      "kind": "value",
+      "value": -3.0
+    },
+    {
+      "key": "stored-1",
+      "kind": "value",
+      "value": 100.0
+    },
+    {
+      "key": "stored-2",
+      "kind": "value",
+      "value": 0.1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f4f3e3353848c37a05e3be5ca0774d61add50fcd9d4091d0ee319562125d2175"
+}

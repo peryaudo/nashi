@@ -1,0 +1,28 @@
+{
+  "probe": "QuartzCore/CALayer/summer_harvest_measure",
+  "records": [
+    {
+      "key": "bounds",
+      "kind": "value",
+      "value": [15.0, -25.0, 75.0, 180.0]
+    },
+    {
+      "key": "position",
+      "kind": "value",
+      "value": [175.0, 175.0]
+    },
+    {
+      "key": "frame",
+      "kind": "value",
+      "value": [100.0, 130.0, 150.0, 90.0]
+    },
+    {
+      "key": "finite",
+      "kind": "value",
+      "value": [true, true, true, true]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f591fb0cd08942453c91b58e1bab52040cdd43bcba8dccb50f15d9f68998c795"
+}

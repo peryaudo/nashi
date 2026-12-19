@@ -1,0 +1,13 @@
+{
+  "probe": "QuartzCore/CALayer/transform_nan",
+  "records": [
+    {
+      "key": "stored",
+      "kind": "value",
+      "value": "NaN"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e0ed01e11f0a467488b6f27dbbb4b26e32b9cbe353b1aed4dbe7d794bfd21b6c"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "QuartzCore/CALayer/bounds_default",
+  "records": [
+    {
+      "key": "default",
+      "kind": "value",
+      "value": [0.0, 0.0, 0.0, 0.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "227b2ddc07445b0ff0056b5b4e8cea54d8c285f6956effd33fcd14446ff3b43a"
+}

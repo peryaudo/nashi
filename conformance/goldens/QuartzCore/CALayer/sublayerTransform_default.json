@@ -1,0 +1,13 @@
+{
+  "probe": "QuartzCore/CALayer/sublayerTransform_default",
+  "records": [
+    {
+      "key": "default",
+      "kind": "value",
+      "value": [1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9841f215502bc506c0db615d078180f4e17349519417a5bb42ad6fa053fa6cf8"
+}

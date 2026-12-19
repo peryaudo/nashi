@@ -1,0 +1,13 @@
+{
+  "probe": "QuartzCore/CALayer/anchorPoint_default",
+  "records": [
+    {
+      "key": "default",
+      "kind": "value",
+      "value": [0.5, 0.5]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "907a34b235e55ad6ec87acf5c45ce4dbec3ef1d1e96daa04a6502ded3fc8416b"
+}

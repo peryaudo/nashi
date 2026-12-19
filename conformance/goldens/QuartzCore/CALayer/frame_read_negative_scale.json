@@ -1,0 +1,18 @@
+{
+  "probe": "QuartzCore/CALayer/frame_read_negative_scale",
+  "records": [
+    {
+      "key": "center",
+      "kind": "value",
+      "value": [40.0, 80.0, 160.0, 20.0]
+    },
+    {
+      "key": "offset",
+      "kind": "value",
+      "value": [0.0, 75.0, 160.0, 20.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "04b2027f43bbc60eadd0c9ab3177524d72f82b5c5e2bbae0a3dbe4fcb04c0c72"
+}

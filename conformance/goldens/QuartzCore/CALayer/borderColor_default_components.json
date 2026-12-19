@@ -1,0 +1,28 @@
+{
+  "probe": "QuartzCore/CALayer/borderColor_default_components",
+  "records": [
+    {
+      "key": "space",
+      "kind": "value",
+      "value": "kCGColorSpaceSRGB"
+    },
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "components",
+      "kind": "value",
+      "value": [0.0, 0.0, 0.0, 1.0]
+    },
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a60ea8b22ea33ac38d05237a9b24634f4df666a1aea673660cb0be442ac07be3"
+}

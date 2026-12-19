@@ -1,0 +1,13 @@
+{
+  "probe": "QuartzCore/CALayer/frame_infinity",
+  "records": [
+    {
+      "key": "stored",
+      "kind": "value",
+      "value": ["+Infinity", 20.0, 40.0, 50.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "812f50ee4935b001b6d200eaabb72bdd1833dc2891c96cb7a84b823673bf5a23"
+}

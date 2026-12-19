@@ -1,0 +1,28 @@
+{
+  "probe": "QuartzCore/CALayer/frame_set_scale",
+  "records": [
+    {
+      "key": "bounds",
+      "kind": "value",
+      "value": [15.0, -25.0, 60.0, 140.0]
+    },
+    {
+      "key": "position",
+      "kind": "value",
+      "value": [160.0, 165.0]
+    },
+    {
+      "key": "frame",
+      "kind": "value",
+      "value": [100.0, 130.0, 120.0, 70.0]
+    },
+    {
+      "key": "finite",
+      "kind": "value",
+      "value": [true, true, true, true]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "37f591315d3a58a99d2beb6a89484246b71e699832902e21733400ec44b6c5a9"
+}

@@ -1,0 +1,28 @@
+{
+  "probe": "QuartzCore/CALayer/frame_set_translation",
+  "records": [
+    {
+      "key": "bounds",
+      "kind": "value",
+      "value": [15.0, -25.0, 120.0, 70.0]
+    },
+    {
+      "key": "position",
+      "kind": "value",
+      "value": [130.0, 185.0]
+    },
+    {
+      "key": "frame",
+      "kind": "value",
+      "value": [100.0, 130.0, 120.0, 70.0]
+    },
+    {
+      "key": "finite",
+      "kind": "value",
+      "value": [true, true, true, true]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "41acf1a616a7e3b3c4f79e0b55faa3a254e92b03f1c2f7c512fe9bade9c4813c"
+}

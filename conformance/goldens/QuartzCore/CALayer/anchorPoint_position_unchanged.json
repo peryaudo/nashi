@@ -1,0 +1,13 @@
+{
+  "probe": "QuartzCore/CALayer/anchorPoint_position_unchanged",
+  "records": [
+    {
+      "key": "position",
+      "kind": "value",
+      "value": [100.0, 200.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "dac07f7c8cc82b1f378b174676ae5a3c66b238417b65a4c81eb88b20463c7fdd"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "QuartzCore/CALayer/anchorPoint_infinity",
+  "records": [
+    {
+      "key": "stored",
+      "kind": "value",
+      "value": ["+Infinity", 0.5]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "172d87666ad303652611096a1996bbc5c30ad25f0633a458b498c78fbd37050f"
+}

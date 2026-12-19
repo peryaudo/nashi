@@ -1,0 +1,18 @@
+{
+  "probe": "QuartzCore/CALayer/convert_depth_rect_from",
+  "records": [
+    {
+      "key": "v0",
+      "kind": "value",
+      "value": [-82.358984, 63.5, 77.0, 22.0]
+    },
+    {
+      "key": "v1",
+      "kind": "value",
+      "value": [-102.358984, 23.5, 77.0, 22.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5bc832d3028feb4dddb207b51eb537334ffb2e32198f86398b6fddd36357423f"
+}

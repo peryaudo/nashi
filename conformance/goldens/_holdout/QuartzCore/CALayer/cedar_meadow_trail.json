@@ -1,0 +1,13 @@
+{
+  "probe": "QuartzCore/CALayer/cedar_meadow_trail",
+  "records": [
+    {
+      "key": "f",
+      "kind": "value",
+      "value": [98.0, 69.0, 220.0, 35.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2abfb0c13d8ea2e2eef4c53984820651fdf4c99eadd463dcb2f3f94efc67584f"
+}

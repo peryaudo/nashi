@@ -1,0 +1,13 @@
+{
+  "probe": "QuartzCore/CALayer/amber_hill_path",
+  "records": [
+    {
+      "key": "f",
+      "kind": "value",
+      "value": [92.422836, 52.523341, 127.279221, 127.279221]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ed39182d0ac09ecf4f2a919bf53c81f4d0298594783428dcd4db43fad063b7a9"
+}

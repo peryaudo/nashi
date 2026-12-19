@@ -1,0 +1,18 @@
+{
+  "probe": "QuartzCore/CALayer/frame_read_rotation90",
+  "records": [
+    {
+      "key": "center",
+      "kind": "value",
+      "value": [100.0, 50.0, 40.0, 80.0]
+    },
+    {
+      "key": "offset",
+      "kind": "value",
+      "value": [110.0, 70.0, 40.0, 80.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d28fee4c83cb883824b3f3e756bacb9350a7b1f0b0a71bb232036b7d2f3657ab"
+}

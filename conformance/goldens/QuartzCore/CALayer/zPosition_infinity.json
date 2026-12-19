@@ -1,0 +1,13 @@
+{
+  "probe": "QuartzCore/CALayer/zPosition_infinity",
+  "records": [
+    {
+      "key": "stored",
+      "kind": "value",
+      "value": 3.4028234663852886e+38
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cf1541ebc62037ffd3609cb346ad586184fb1d2cab5f72032a6a28f7a87ba486"
+}

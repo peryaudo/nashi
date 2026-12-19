@@ -1,0 +1,13 @@
+{
+  "probe": "QuartzCore/CALayer/transform_infinity",
+  "records": [
+    {
+      "key": "stored",
+      "kind": "value",
+      "value": "+Infinity"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ba02c5b8af5ebbfc9221270a2e4c2f7ef705325f130c478ff72365b366be4d7f"
+}

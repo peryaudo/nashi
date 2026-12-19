@@ -1,0 +1,13 @@
+{
+  "probe": "QuartzCore/CALayer/brookside_evening_route_circle_outbound",
+  "records": [
+    {
+      "key": "v",
+      "kind": "value",
+      "value": [99.794229, -3.605118]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d8a04e7941e5f411c04fa6ab05f6d9b4f8ab35688bb6945fb8154c304c9e80a6"
+}

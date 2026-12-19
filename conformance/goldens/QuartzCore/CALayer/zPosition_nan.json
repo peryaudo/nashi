@@ -1,0 +1,13 @@
+{
+  "probe": "QuartzCore/CALayer/zPosition_nan",
+  "records": [
+    {
+      "key": "stored",
+      "kind": "value",
+      "value": "NaN"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "269df5a88b64b5b30d338e3050484310f33f4b8c6cdb696039e13ae70a7d9fc6"
+}

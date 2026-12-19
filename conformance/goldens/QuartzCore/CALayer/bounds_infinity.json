@@ -1,0 +1,13 @@
+{
+  "probe": "QuartzCore/CALayer/bounds_infinity",
+  "records": [
+    {
+      "key": "stored",
+      "kind": "value",
+      "value": [5.0, 6.0, "+Infinity", 40.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "160c3e92c1b55d6a6434584931ed0313fb1341182243ae548809fd3ea8fe8a04"
+}

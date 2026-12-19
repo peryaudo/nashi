@@ -1,0 +1,23 @@
+{
+  "probe": "QuartzCore/CALayer/convert_parent_map_center_point_to",
+  "records": [
+    {
+      "key": "v0",
+      "kind": "value",
+      "value": [-95.0, -185.0]
+    },
+    {
+      "key": "v1",
+      "kind": "value",
+      "value": [65.0, -35.0]
+    },
+    {
+      "key": "v2",
+      "kind": "value",
+      "value": [-55.0, -65.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bdc000bbb04e20ddf3955a492ceb8afd3a7b14a2ccccc20281af603b260c535e"
+}

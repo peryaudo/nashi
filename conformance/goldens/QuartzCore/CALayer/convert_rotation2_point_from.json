@@ -1,0 +1,18 @@
+{
+  "probe": "QuartzCore/CALayer/convert_rotation2_point_from",
+  "records": [
+    {
+      "key": "v0",
+      "kind": "value",
+      "value": [0.0, 140.0]
+    },
+    {
+      "key": "v1",
+      "kind": "value",
+      "value": [2.5, 56.666667]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8a6c2d0b5ad99dac1f97b0c6e14c6e383c5ac3a74cad72a5830a824e58d610f8"
+}

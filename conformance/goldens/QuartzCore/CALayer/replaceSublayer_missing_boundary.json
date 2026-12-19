@@ -1,0 +1,28 @@
+{
+  "probe": "QuartzCore/CALayer/replaceSublayer_missing_boundary",
+  "records": [
+    {
+      "key": "outsideParent",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "oldParent",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "replacement",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "detached",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "db84e55f9b283515b1415cf221000fa099216269c4b9416ea08b5f44da7f2143"
+}

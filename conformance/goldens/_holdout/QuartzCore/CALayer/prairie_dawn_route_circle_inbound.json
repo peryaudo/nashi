@@ -1,0 +1,13 @@
+{
+  "probe": "QuartzCore/CALayer/prairie_dawn_route_circle_inbound",
+  "records": [
+    {
+      "key": "v",
+      "kind": "value",
+      "value": [-51.0, 46.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "311f0ab688cd3bf1385989b10f0a17ed35e36fe17ab594e4ddf41a0417cb6f17"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "QuartzCore/CALayer/cornerRadius_default",
+  "records": [
+    {
+      "key": "default",
+      "kind": "value",
+      "value": 0.0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "dfed16eced5a345c9e72cef826593bb97715f383d7aff7d0bd9238b7b2bbd027"
+}

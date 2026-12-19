@@ -1,0 +1,23 @@
+{
+  "probe": "QuartzCore/CALayer/addSublayer_cycle_boundary",
+  "records": [
+    {
+      "key": "ancestor",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "descendant",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "middle",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ed2435f3d4c8b144662e31c6a16aa6cbd0787b7b7c0d83a8786adc738f96bcb3"
+}

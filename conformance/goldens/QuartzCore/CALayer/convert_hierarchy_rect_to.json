@@ -1,0 +1,38 @@
+{
+  "probe": "QuartzCore/CALayer/convert_hierarchy_rect_to",
+  "records": [
+    {
+      "key": "v0",
+      "kind": "value",
+      "value": [65.0, -35.0, 35.0, 20.0]
+    },
+    {
+      "key": "v1",
+      "kind": "value",
+      "value": [-45.0, 65.0, 35.0, 20.0]
+    },
+    {
+      "key": "v2",
+      "kind": "value",
+      "value": [-65.0, -25.0, 35.0, 20.0]
+    },
+    {
+      "key": "v3",
+      "kind": "value",
+      "value": [85.0, 55.0, 35.0, 20.0]
+    },
+    {
+      "key": "v4",
+      "kind": "value",
+      "value": [-85.0, -65.0, 35.0, 20.0]
+    },
+    {
+      "key": "v5",
+      "kind": "value",
+      "value": [105.0, 95.0, 35.0, 20.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "df6e01ed1a6d0b6c192b20e957d54e6d49463b904e82f0f045b4be40fe0de50d"
+}

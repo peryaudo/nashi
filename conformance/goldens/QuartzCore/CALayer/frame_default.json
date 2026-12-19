@@ -1,0 +1,13 @@
+{
+  "probe": "QuartzCore/CALayer/frame_default",
+  "records": [
+    {
+      "key": "default",
+      "kind": "value",
+      "value": [0.0, 0.0, 0.0, 0.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "41e422bf8f6571f37ee6509bb21e3ae1a8a6fda07ea48c33ca287bd5c80d1ba3"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "QuartzCore/CALayer/convert_self_unrelated_rect_to",
+  "records": [
+    {
+      "key": "v0",
+      "kind": "value",
+      "value": [10.0, 15.0, 35.0, 20.0]
+    },
+    {
+      "key": "v1",
+      "kind": "value",
+      "value": [240.0, 70.0, 35.0, 20.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fbc2a94d804f5d6c32f345fb06edf4f13482862a5883d70c1b08b4f83d66c704"
+}

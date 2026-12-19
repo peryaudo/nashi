@@ -1,0 +1,18 @@
+{
+  "probe": "QuartzCore/CALayer/convert_rect_null",
+  "records": [
+    {
+      "key": "identity",
+      "kind": "value",
+      "value": ["+Infinity", "+Infinity", 0.0, 0.0]
+    },
+    {
+      "key": "translated",
+      "kind": "value",
+      "value": ["+Infinity", "+Infinity", 0.0, 0.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "75fe057f729bc0bd111306520afd419b7dd4892e2105f67ecbfbb9d506432ffc"
+}

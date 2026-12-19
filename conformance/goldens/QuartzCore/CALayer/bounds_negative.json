@@ -1,0 +1,18 @@
+{
+  "probe": "QuartzCore/CALayer/bounds_negative",
+  "records": [
+    {
+      "key": "bounds",
+      "kind": "value",
+      "value": [-20.0, -20.0, 30.0, 40.0]
+    },
+    {
+      "key": "frame",
+      "kind": "value",
+      "value": [-15.0, -20.0, 30.0, 40.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8df5488bad37164df26b190416a86862514e248f5b8f36923fb9cb3ca9f05791"
+}

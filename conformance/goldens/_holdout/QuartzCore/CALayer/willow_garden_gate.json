@@ -1,0 +1,13 @@
+{
+  "probe": "QuartzCore/CALayer/willow_garden_gate",
+  "records": [
+    {
+      "key": "f",
+      "kind": "value",
+      "value": [21.0, 62.0, 110.0, 70.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "181ec00526b0613e5c3f03d23cf3ac5fb2f75ed1832be077674b16f07cfd019e"
+}
