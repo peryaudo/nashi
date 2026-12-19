@@ -101,3 +101,10 @@ UIKit/UIView
 CoreGraphics/EdgeCoverage
 UIKit/SolidColorViews
 UIKit/AppLaunch
+Combine/Protocols
+Combine/Subjects
+Combine/Sink
+Combine/Published
+Combine/Future
+Combine/Sequence
+Combine/Combining
