@@ -92,6 +92,29 @@ class CheckOwners(unittest.TestCase):
         self.assertEqual(check_owner(judge), "implementer")
         validate({judge: []}, CHECK)
 
+    def test_scenario_and_api_usage_prepare_all_clones_before_parallel_checks(self):
+        main = CHECK["main"]
+        commands = []
+
+        def git(*args, **options):
+            return {"merge-base": "base\n", "diff": "apps/clean-architecture-swiftui/scenario.json\0",
+                    "ls-files": ""}[args[0]]
+
+        def phase(name, checks, timings):
+            commands.extend(checks)
+            return [(check, 0, "") for check in checks]
+
+        with tempfile.TemporaryDirectory() as root, \
+                patch.dict(main.__globals__, WT=root, git=git, phase=phase, flaky_entries=lambda: {}), \
+                patch("os.listdir", return_value=[]), patch.dict(os.environ, FULL=""), redirect_stdout(io.StringIO()):
+            self.assertEqual(main(), 0)
+        clone = CHECK["CLONE_APPS"]
+        self.assertEqual(commands.count(clone), 1)
+        self.assertLess(commands.index(clone), commands.index(CHECK["API_USAGE"]))
+        self.assertLess(commands.index(clone), commands.index(CHECK["APP_SCENARIO_LIVE"]))
+        self.assertEqual(check_owner(clone), "implementer")
+        validate({clone: []}, CHECK)
+
     def test_oracle_unavailable_has_a_separate_landing_result(self):
         app_tree_judge = CHECK["APP_TREE_LIVE"]
         run_landing_checks = CHECK["main"]

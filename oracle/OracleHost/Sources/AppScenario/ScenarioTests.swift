@@ -5,6 +5,7 @@ final class ScenarioTests: XCTestCase {
     struct Element: Decodable {
         let type: String
         let label: String?
+        let labelPrefix: String?
     }
     struct Step: Decodable {
         let id: String
@@ -21,14 +22,19 @@ final class ScenarioTests: XCTestCase {
     private func element(_ spec: Element, in app: XCUIApplication) -> XCUIElement {
         let queries: [String: XCUIElementQuery] = [
             "staticText": app.staticTexts, "button": app.buttons,
-            "searchField": app.searchFields, "image": app.images
+            "searchField": app.searchFields, "image": app.images,
+            "any": app.descendants(matching: .any)
         ]
         let query = queries[spec.type]!
+        if let prefix = spec.labelPrefix {
+            return query.matching(NSPredicate(format: "label BEGINSWITH %@", prefix)).firstMatch
+        }
         return spec.label.map { query.matching(identifier: $0).firstMatch } ?? query.firstMatch
     }
 
     @MainActor
     func testScenario() throws {
+        continueAfterFailure = false
         let directory = URL(fileURLWithPath: try XCTUnwrap(ProcessInfo.processInfo.environment["NASHI_SCENARIO_EXCHANGE"]))
         let manifest = try JSONDecoder().decode(Manifest.self,
             from: Data(contentsOf: directory.appendingPathComponent("scenario.json")))
@@ -44,7 +50,7 @@ final class ScenarioTests: XCTestCase {
                 app.launch()
             case "tap", "type":
                 let target = element(try XCTUnwrap(step.element), in: app)
-                XCTAssertTrue(target.waitForExistence(timeout: 20), step.id)
+                XCTAssertTrue(target.waitForExistence(timeout: 20), "\(step.id): \(app.debugDescription)")
                 target.tap()
                 if step.action == "type" {
                     target.typeText(try XCTUnwrap(step.text))
@@ -52,7 +58,8 @@ final class ScenarioTests: XCTestCase {
             default:
                 XCTFail("Unknown action \(step.action)")
             }
-            XCTAssertTrue(element(step.wait, in: app).waitForExistence(timeout: 20), step.id)
+            XCTAssertTrue(element(step.wait, in: app).waitForExistence(timeout: 20),
+                          "\(step.id): \(app.debugDescription)")
             // Let UI animations settle before requesting the in-process UIKit snapshot.
             Thread.sleep(forTimeInterval: 1)
             try Data().write(to: directory.appendingPathComponent("request-\(index)"), options: .atomic)

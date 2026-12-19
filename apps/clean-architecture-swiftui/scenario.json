@@ -8,11 +8,11 @@
     {"method": "GET", "url": "https://flagcdn.com/w640/ca.jpg", "file": "fixtures/red.png", "contentType": "image/png"}
   ],
   "steps": [
-    {"id": "launch", "action": "launch", "wait": {"type": "staticText", "label": "Canada"}},
-    {"id": "search", "action": "type", "element": {"type": "searchField"}, "text": "Canada", "wait": {"type": "staticText", "label": "Canada"}},
-    {"id": "country", "action": "tap", "element": {"type": "staticText", "label": "Canada"}, "wait": {"type": "staticText", "label": "Ottawa"}},
+    {"id": "launch", "action": "launch", "wait": {"type": "any", "labelPrefix": "Canada"}},
+    {"id": "search", "action": "type", "element": {"type": "searchField"}, "text": "Canada", "wait": {"type": "any", "labelPrefix": "Canada"}},
+    {"id": "country", "action": "tap", "element": {"type": "any", "labelPrefix": "Canada"}, "wait": {"type": "any", "labelPrefix": "Ottawa"}},
     {"id": "flag", "action": "tap", "element": {"type": "image"}, "wait": {"type": "button", "label": "Close"}},
-    {"id": "close", "action": "tap", "element": {"type": "button", "label": "Close"}, "wait": {"type": "staticText", "label": "Ottawa"}},
+    {"id": "close", "action": "tap", "element": {"type": "button", "label": "Close"}, "wait": {"type": "any", "labelPrefix": "Ottawa"}},
     {"id": "back", "action": "tap", "element": {"type": "button", "label": "Countries"}, "wait": {"type": "searchField"}}
   ]
 }

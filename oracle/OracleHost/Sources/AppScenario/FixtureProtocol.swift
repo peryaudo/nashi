@@ -18,6 +18,11 @@ final class FixtureProtocol: URLProtocol {
         request.url?.scheme == "http" || request.url?.scheme == "https"
     }
 
+    override class func canInit(with task: URLSessionTask) -> Bool {
+        guard let request = task.currentRequest ?? task.originalRequest else { return false }
+        return canInit(with: request)
+    }
+
     override class func canonicalRequest(for request: URLRequest) -> URLRequest {
         request
     }

@@ -39,6 +39,7 @@ TEST_SUITES = ("UnimplementedTests JSONValueTests ProbeRunLoopTests RecorderTest
 BUILD = "tools/build --build-tests"
 SUITES = "conformance/ProbeKit/check-suites " + " ".join(TEST_SUITES)
 API_USAGE = "tools/api-usage/run --check docs/api-usage.md"
+CLONE_APPS = "tools/clone-apps"
 PYTHON_CHECK = """python3 -B -c 'import sys; compile(open(sys.argv[1]).read(), sys.argv[1], "exec")' """
 BASH_CHECK = "bash -n "
 # Keep the original selection for root checkouts using the legacy preland worker mode.
@@ -237,6 +238,10 @@ def main():
 
     phases, results = {}, []
     began = time.monotonic()
+    # The scenario judge restores its target clone. The API usage judge accepts
+    # either all pinned clones or none, so prepare all before either can run.
+    if APP_SCENARIO_LIVE in lint and API_USAGE in after_build:
+        results += phase("app-clones", [CLONE_APPS], phases)
     with concurrent.futures.ThreadPoolExecutor(max_workers=3) as pool:
         linting = pool.submit(phase, "lint", lint, phases)
         built = phase("build", [BUILD], phases)

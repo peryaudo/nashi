@@ -806,7 +806,7 @@ CHECK_OWNERS = {
     r"conformance/ProbeKit/check-suites(?: --self-test| [A-Za-z0-9_]+(?: [A-Za-z0-9_]+)*)": "implementer",
     r"tools/api-usage/run --check docs/api-usage\.md": "implementer",
     r"harness/adr-purpose|tools/(?:claudemd-check|hook-test|readme-check)": "implementer",
-    r"tools/clone-apps --(?:check|self-test)|tools/gen-registry --self-test|tools/conform --selftest": "implementer",
+    r"tools/clone-apps(?: --(?:check|self-test))?|tools/gen-registry --self-test|tools/conform --selftest": "implementer",
     r"tools/check --validate-flaky-list": "implementer",
     r"python3 -B -m unittest discover -s fuzz/minimize/tests": "implementer",
     # Only a sealed landing report distinguishes a holdout ratchet from other area failures.

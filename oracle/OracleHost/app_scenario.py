@@ -23,9 +23,11 @@ def manifest(directory):
     def name(value):
         return isinstance(value, str) and re.fullmatch(r"[A-Za-z0-9_-]+", value)
     def element(value):
-        return (isinstance(value, dict) and value.keys() <= {"type", "label"}
-                and value.get("type") in ("staticText", "button", "searchField", "image")
-                and ("label" not in value or isinstance(value["label"], str)))
+        return (isinstance(value, dict) and value.keys() <= {"type", "label", "labelPrefix"}
+                and value.get("type") in ("staticText", "button", "searchField", "image", "any")
+                and not ("label" in value and "labelPrefix" in value)
+                and all(isinstance(value[key], str) and value[key]
+                        for key in ("label", "labelPrefix") if key in value))
     require(isinstance(doc, dict) and set(doc) == {"version", "project", "target", "fixtures", "steps"}
             and type(doc.get("version")) is int and doc["version"] == 1, "version or fields")
     require(isinstance(doc.get("project"), str) and doc["project"].endswith(".xcodeproj")
@@ -196,6 +198,10 @@ def execute(root, work, app_name, pin):
                 raise ValueError("invalid step snapshot for " + step["id"])
             snapshots.append({"id": step["id"], "tree": tree["records"][0]["value"]})
         return snapshots, run.sha256(data)
+    except run.Stop as error:
+        served = [fixture["url"] for index, fixture in enumerate(doc["fixtures"])
+                  if (exchange / ("served-%d" % index)).is_file()]
+        raise run.Stop(error.status, error.message + "\nServed fixtures: " + json.dumps(served)) from error
     finally:
         app_tree.uninstall_if_present(udid)
 

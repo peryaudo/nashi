@@ -350,8 +350,9 @@ target name (`target`), and two arrays:
 - `steps` entries have a unique `id`, an `action` (`launch` first,
   followed by `tap` or `type`), and a `wait` element query. Tap and type
   specify an `element`, and type specifies nonempty `text`. An element
-  query has a `type` (`staticText`, `button`, `searchField`, or `image`)
-  and optionally a `label` identifying the element. There are at most 30 steps.
+  query has a `type` (`staticText`, `button`, `searchField`, `image`, or `any`),
+  and optionally either a `label` identifying the element or a `labelPrefix`
+  matching the start of its accessibility label. There are at most 30 steps.
 
 The Mac runner copies the app source to its work directory, adds a UI-testing
 target and test-only recording and fixture sources to the copied Xcode project,
@@ -366,7 +367,9 @@ entry points:
 <https://developer.apple.com/documentation/foundation/urlsessionconfiguration/protocolclasses>.
 
 Fixture interception is installed before app startup by supplying a URLProtocol
-to default and ephemeral URLSession configurations. The registered protocol
+to default and ephemeral URLSession configurations and at URLSession creation.
+The UI-controlled app process clears the unit-test-host environment marker so that
+apps with a unit-test-only entry point can launch normally. The registered protocol
 claims all HTTP and HTTPS requests and terminates the run for an unmatched
 request. This path is intended for apps using these URLSession configurations;
 background sessions, raw sockets and WebKit networking require separate

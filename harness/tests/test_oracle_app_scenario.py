@@ -22,6 +22,7 @@ class ScenarioTests(unittest.TestCase):
         self.assertEqual([step["id"] for step in doc["steps"]],
                          ["launch", "search", "country", "flag", "close", "back"])
         self.assertEqual(len(doc["fixtures"]), 3)
+        self.assertEqual(doc["steps"][0]["wait"], {"type": "any", "labelPrefix": "Canada"})
 
     def test_invalid_inputs(self):
         base = {"version": 1, "project": "Example.xcodeproj", "target": "Example",
@@ -37,7 +38,9 @@ class ScenarioTests(unittest.TestCase):
             scenario.write_text(json.dumps(base))
             self.assertEqual(app_scenario.manifest(directory)[0], base)
             for changed in (dict(base, version=True), dict(base, steps=[]),
-                            dict(base, fixtures=base["fixtures"] * 2)):
+                            dict(base, fixtures=base["fixtures"] * 2),
+                            dict(base, steps=[{"id": "launch", "action": "launch",
+                                               "wait": {"type": "any", "label": "Canada", "labelPrefix": "Can"}}])):
                 scenario.write_text(json.dumps(changed))
                 with self.assertRaises(ValueError):
                     app_scenario.manifest(directory)
