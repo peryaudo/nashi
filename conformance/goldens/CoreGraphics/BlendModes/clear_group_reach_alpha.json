@@ -1,0 +1,24 @@
+{
+  "probe": "CoreGraphics/BlendModes/clear_group_reach_alpha",
+  "records": [
+    {
+      "key": "samples",
+      "kind": "sample",
+      "value": [
+        [
+          [0.0, 0.0, 0.0, 0.0],
+          [0.0, 0.0, 0.0, 0.0],
+          [0.8, 0.101961, 0.4, 1.0]
+        ],
+        [
+          [0.0, 0.0, 0.0, 0.0],
+          [0.0, 0.0, 0.0, 0.0],
+          [0.8, 0.101961, 0.4, 1.0]
+        ]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a6fb025ecd497c88d65d1fe0224608648bae93d2d415f397c27d9569be6b83ea"
+}

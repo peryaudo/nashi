@@ -1,0 +1,24 @@
+{
+  "probe": "CoreGraphics/BlendModes/destinationIn_group_alpha",
+  "records": [
+    {
+      "key": "samples",
+      "kind": "sample",
+      "value": [
+        [
+          [0.0, 0.0, 0.0, 0.0],
+          [0.011765, 0.227451, 0.176471, 0.25098],
+          [0.0, 0.0, 0.0, 0.0]
+        ],
+        [
+          [0.0, 0.0, 0.0, 0.0],
+          [0.007843, 0.137255, 0.105882, 0.152941],
+          [0.0, 0.0, 0.0, 0.0]
+        ]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c788693a58f5b1ada7fafa40d60413433e41723a5844cdb826093c475f17189a"
+}
