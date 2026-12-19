@@ -417,7 +417,10 @@ Copies and crops
   `copy_mismatch` and `copy_mask_space` give nil. `copy_alpha` has no source;
   `copy_alpha_snapshot` has a source with alpha raw value 0 despite requesting alphaOnly
   on the context, and returns nil for the color-space copy. Neither establishes a copy of
-  a source whose alphaInfo is alphaOnly.
+  a source whose alphaInfo is alphaOnly. The nil copy of the snapshot also differs from
+  the successful copy of a gray image with alphaInfo.none in `copy_gray`. The expanded
+  `copy_alpha_snapshot` records the source's mask status, color space and other properties
+  before calling copy, to distinguish these cases. Its new source records await the oracle.
 - U18. For the 5-by-4 RGBA source, `crop_fractional` gives 2-by-2 starting at byte 1;
   `crop_left` 2-by-2 starting at 25; `crop_right` 1-by-2 starting at 41;
   `crop_top` 3-by-1 starting at 5; `crop_bottom` 3-by-1 starting at 77;
@@ -434,6 +437,9 @@ Snapshots
   padding. Automatic stride is 32 for each; explicit stride is 16 for RGB and 8 for gray.
   Alpha and bitmap flags are respectively 1/1, 2/8194, 5/5 and 0/0. All are non-masks,
   shouldInterpolate true, default intent, nil decode and nil utType.
+  The earlier `copy_alpha_snapshot` golden establishes that an alphaOnly gray context
+  produces a snapshot with alphaInfo.none. Its remaining source properties await the oracle
+  in the expanded probe.
 - U20. `snapshot_fill_read`, `snapshot_fill_unread`, `snapshot_memory_read`,
   `snapshot_memory_unread`, `snapshot_caller_read` and `snapshot_caller_unread` keep the
   original 32 bytes after the change, regardless of whether the image bytes were read earlier.
@@ -444,9 +450,12 @@ Data providers
 
 - U22. `provider_empty` and both `provider_memory_0_*` return nil, with nil data. `provider_bytes`
   and `provider_single` return the initial bytes on both reads.
-- U23. Both `provider_memory_8_*` record no release before the pool drains, then one release
+- U23. Both `provider_memory_8_true` and `provider_memory_8_false` read provider.data
+  before dropping the provider and record no release before the pool drains, then one release
   with size 8 and matching data pointer (the callback receives the info needed to access its
-  state); the zero-size variants never call release. `memory_image_false`
+  state). The zero-size variants never call release. `provider_memory_8_unread` drops the
+  provider without a data read and records callback arguments and count before and after
+  draining its pool; its result awaits the oracle. `memory_image_false`
   and `memory_image_true` record no release while the image exists, one after the image goes,
   and still one after the earlier Data is gone. In the true variant that earlier Data retains
   the original bytes.

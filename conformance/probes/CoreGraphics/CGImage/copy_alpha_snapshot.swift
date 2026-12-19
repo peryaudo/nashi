@@ -15,6 +15,30 @@ func probe_CoreGraphics_CGImage_copy_alpha_snapshot(_ r: Recorder) {
     let source = context?.makeImage()
     r.record("sourceAlpha", source?.alphaInfo.rawValue)
     r.record("sourceExists", source != nil)
+    if let source {
+        r.record("sourceSize", [source.width, source.height])
+        r.record("sourceLayout", [source.bitsPerComponent, source.bitsPerPixel, source.bytesPerRow])
+        r.record("sourceBitmap", source.bitmapInfo.rawValue)
+        r.record("sourceByteOrder", source.byteOrderInfo.rawValue)
+        r.record("sourcePixelFormat", source.pixelFormatInfo.rawValue)
+        r.record("sourceSpaceModel", source.colorSpace?.model.rawValue)
+        r.record("sourceSpaceName", source.colorSpace?.name.map { $0 as String })
+        r.record("sourceSpaceComponents", source.colorSpace?.numberOfComponents)
+        r.record("sourceMask", source.isMask)
+        r.record("sourceDecodeNil", source.decode == nil)
+        if let decode = source.decode {
+            let components = source.isMask ? 1 : source.colorSpace?.numberOfComponents
+            if let components {
+                r.record("sourceDecode", UnsafeBufferPointer(start: decode, count: 2 * components).map { Double($0) })
+            }
+        }
+        r.record("sourceInterpolate", source.shouldInterpolate)
+        r.record("sourceIntent", source.renderingIntent.rawValue)
+        r.record("sourceType", source.utType.map { $0 as String })
+        let bytes = source.dataProvider?.data.map { Array($0 as Data) }
+        r.record("sourceCount", bytes?.count)
+        r.record("sourceBytes", bytes)
+    }
     let image = source?.copy(colorSpace: CGColorSpaceCreateDeviceGray())
     r.record("exists", image != nil)
     guard let image else { return }
