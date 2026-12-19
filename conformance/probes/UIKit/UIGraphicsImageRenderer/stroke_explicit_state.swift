@@ -37,7 +37,7 @@ func probe_UIKit_UIGraphicsImageRenderer_stroke_explicit_state(_ r: Recorder) {
         cg.setFillColor(red: 1, green: 0, blue: 0, alpha: 1)
         cg.setStrokeColor(red: 0, green: 1, blue: 0, alpha: 1)
         cg.setLineWidth(4)
-        c.stroke(CGRect(x: 8, y: 8, width: 12, height: 12), blendMode: .multiply)
+        c.stroke(CGRect(x: 2, y: 8, width: 18, height: 12), blendMode: .multiply)
         let clip = cg.boundingBoxOfClipPath
         r.record("clip", [Double(clip.origin.x), Double(clip.origin.y),
                           Double(clip.width), Double(clip.height)])
@@ -46,6 +46,6 @@ func probe_UIKit_UIGraphicsImageRenderer_stroke_explicit_state(_ r: Recorder) {
     }
     // Sample the explicit drawing, a later direct fill and stroke, and
     // corresponding points outside the original clip.
-    r.record("pixels", pixels(im, [(34,56),(52,56),(112,48),(136,48),
+    r.record("pixels", pixels(im, [(12,36),(34,36),(52,56),(112,48),(136,48),
                                    (112,84),(136,84),(112,112),(12,12)]), as: .sample)
 }

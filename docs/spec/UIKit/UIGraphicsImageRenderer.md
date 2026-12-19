@@ -274,8 +274,9 @@ Unspecified: confirm with a probe.
 - U45. With scale NaN or infinity: does the closure run, what is the image's scale, and has the
   image a CGImage (`scale_nan`, `scale_infinity`; their committed goldens hold only U5's fields)?
 - U46. Do the explicit-mode fill and stroke honor the narrowed clip and a global alpha of 0.5, and
-  leave both, and the fill and stroke colors, in place for later direct drawing
-  (`fill_explicit_state`, `stroke_explicit_state`)?
+  leave both, and the fill and stroke colors, in place for later direct drawing? The drawing
+  rectangles cross the clip boundary, with samples on both sides
+  (`fill_explicit_state`, `stroke_explicit_state`).
 - U47. Does a fill made in the completion closure appear in `currentImage` beside the fill of the
   drawing closure, or only the latter, or neither (`run_drawing_actions`; its committed golden holds
   only U35's fields)?
@@ -300,7 +301,8 @@ drawing and clipping, image snapshots, encodings, nested drawing and the older g
 stack. The range-selection table includes both opacity settings and each of the seven content
 categories in U30. The probes in the holdout set repeat public observations with different
 dimensions, colors, scales or drawing coordinates, covering format copying, image and context
-geometry, range selection, drawing and clipping, snapshots, reuse, nesting, encoding and legacy
+geometry, range selection, drawing and clipping (including explicit blend mode with global alpha
+and a rectangle that crosses the clip boundary), snapshots, reuse, nesting, encoding and legacy
 context-stack behavior. The public observations above cite the committed oracle goldens.
 
 ## Ended the process
