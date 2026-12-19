@@ -919,8 +919,9 @@ Probes that need the types to be imported from C. They stay unchanged and failin
 | `reflect_CFString` | `__C.CFStringRef` | `Swift.String` |
 | `space_equality_srgb`, `space_equality_extended_srgb`, `space_equality_gamma_gray`, `space_equality_extended_gray` | `identical` true: two spaces made from one name are one object | `identical` false; equality and hash agree. The initializer of a Swift class cannot return an existing object |
 
-The public judge after recording generic RGB NaN conversions reported 220/306 PASS
-(86 FAIL). Besides the nine C-import failures above, these conversion probes remain failing:
+The public judge after the review correction reported 225/312 PASS (87 FAIL). Besides
+the nine permitted C-import failures above, these 78 conversion probes remain failing and
+block the item goal:
 
 - `conversion_ramp_device_gray_to_extended_gray`, `conversion_ramp_device_gray_to_extended_srgb`,
   `conversion_ramp_device_rgb_to_extended_gray`, `conversion_ramp_device_rgb_to_extended_srgb`,
@@ -948,7 +949,8 @@ The public judge after recording generic RGB NaN conversions reported 220/306 PA
   `convert_extended_roundtrip`, `convert_extended_srgb_to_device_gray`,
   `convert_extended_srgb_to_device_rgb`, `convert_extended_srgb_to_extended_gray`,
   `convert_extended_srgb_to_gamma_gray`, `convert_extended_srgb_to_srgb`,
-  `convert_gamma_gray_to_extended_srgb`, `convert_initializer_generic_gray`,
+  `convert_gamma_gray_to_extended_srgb`, `convert_generic_gray_to_generic_rgb`,
+  `convert_generic_rgb_to_generic_gray`,
   `convert_initializer_generic_rgb`, `convert_intents_extended_srgb`,
   `convert_rounding_gamma_gray`, `convert_rounding_srgb`, `convert_srgb_to_device_gray`,
   `convert_srgb_to_extended_gray`, `convert_srgb_to_extended_srgb`,

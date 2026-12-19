@@ -81,6 +81,16 @@ public final class CGColor: @unchecked Sendable, Hashable {
         value < 1 / 512 ? value * 16 : pow(value, 1 / 1.8)
     }
 
+    // The generic gray conversion uses a Float power and then the sRGB curve.
+    private static func convertedGenericGray(_ value: Double) -> Double {
+        let gray = Float(value)
+        let linear = gray < 1 / 32 ? gray / 16 : powf(gray, 1.8)
+        let encoded: Float = linear <= 0.0031308
+            ? 12.92 * linear
+            : 1.055 * powf(linear, 1 / 2.4) - 0.055
+        return Double(linear >= 1 ? 1 : encoded)
+    }
+
     // Linear RGB primary observations in the spec memo give the matrix columns.
     private static func fromGenericRGB(_ rgb: [Double]) -> [Double] {
         let (r, g, b) = (rgb[0], rgb[1], rgb[2])
@@ -118,6 +128,12 @@ public final class CGColor: @unchecked Sendable, Hashable {
         if sourceGray == destinationGray && !sourceGeneric && !destinationGeneric &&
             !space.extended && !destination.extended {
             return CGColor(space: destination, values: values, clamp: false)
+        }
+
+        if sourceGray && sourceGeneric && !destinationGeneric && !destination.linear {
+            let value = CGFloat(Self.convertedGenericGray(input[0]))
+            let components = Array(repeating: value, count: destination.numberOfComponents)
+            return CGColor(space: destination, values: components + [alpha], clamp: false)
         }
 
         var channels: [Double]

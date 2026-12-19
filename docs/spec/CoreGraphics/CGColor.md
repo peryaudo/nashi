@@ -498,7 +498,8 @@ The public judge reports 220/306 PASS (86 FAIL), with the remaining failures unc
   established the names of the returned spaces and did not attempt these lookups. The public
   probes `space_generic_gray_name_lookup` and `space_generic_rgb_name_lookup` pass each
   reported name to the initializer and record acceptance, returned name, model and equality
-  with the original space. The oracle answer is pending.
+  with the original space. Both goldens accept the name, return the same name and model,
+  and compare equal to the original space.
 - U34 (extends U18 and U27). What does conversion between the two generic spaces give in each
   direction? `convert_generic_gray_to_generic_rgb` samples black, white, midtones and the
   generic curve's low segment and breakpoint. `convert_generic_rgb_to_generic_gray` samples
@@ -507,8 +508,12 @@ The public judge reports 220/306 PASS (86 FAIL), with the remaining failures unc
   space equality and name, components and their Double bit patterns, and alpha. The results
   can distinguish repetition of the original gray value with unchanged precision from a
   transfer-curve round trip, and luminance in decoded versus encoded channels. Additional
-  holdout coverage uses different inputs for generic RGB to generic gray. The oracle answers
-  are pending.
+  holdout coverage uses different inputs for generic RGB to generic gray. Both goldens return
+  the requested generic space and unchanged alpha. The gray-to-RGB components are equal
+  across all three channels and agree numerically with the input gray, with Float rather than
+  Double precision. The RGB-to-gray primary outputs are 0.454557, 0.802931 and 0.253331;
+  these agree numerically with decoding, matrix transformation, luminance and inverse generic
+  encoding. The exact component bits remain unresolved.
 - U35 (extends U16 and U17). `equality_nan` compares one object to itself and to its
   identity-preserving copy. Whether distinct objects with NaN components compare equal
   remains open, as does equality of distinct objects with NaN alpha. The public probes
@@ -516,4 +521,25 @@ The public judge reports 220/306 PASS (86 FAIL), with the remaining failures unc
   generic gray colors with the same inputs, check identity, NaN preservation and component
   bit-pattern equality, then record equality in both directions, equal hashes if equal, and
   the Set count. These distinguish equality based on numeric values from equality that also
-  equates identical NaN bit patterns. The oracle answers are pending.
+  equates identical NaN bit patterns. Both goldens record distinct objects with equal NaN
+  component bit patterns, equality in either direction, equal hashes and a set count of one.
+  This confirms the existing bit-pattern equality for identical NaNs.
+
+## Review investigation
+
+The first target run with U33–U35 recorded 224/312 PASS. The four name-lookup and
+NaN-equality probes passed; both generic-to-generic conversion probes differed in component
+bits. A candidate using Float fused scale and offset for decoding, `exp2f(log2f(x) * exponent)`
+for power, reciprocal-scale division for encoding, Float fused matrix accumulation, and direct
+Float rounding for same-model RGB conversion gave 213/312 PASS. It was rejected because it
+introduced failures in earlier passing cases. The independently observed linear-stage
+coefficients remain valid, but neither the separate linear curves nor the direct conversions
+are reproduced exactly by this candidate.
+
+Restoring the existing model with a Float generic gray power and Float sRGB encoding for
+generic gray converted to nongeneric encoded spaces gives 225/312 PASS. In particular,
+`convert_initializer_generic_gray` passes, with its original alpha and the oracle's exact
+component bits. The low curve and bounded endpoint continue to agree with the numerical
+generic-gray conversion probes. This candidate does not reproduce the other exact conversion
+outputs. The 78 non-C-import conversion failures are still blocking the item goal, and their
+names are recorded in `docs/known-gaps.md`.
