@@ -124,7 +124,9 @@ of the refusal; otherwise the report is on standard output only and nothing is t
    attempt. Before retrying a status 17 refusal that names a console FIFO with `Error 17`,
    the run removes that FIFO if its name is `launch_console-<digits>-<digits>` directly
    in `tmp` under the dedicated device’s data path reported by `simctl list devices -j`.
-   Other paths, symbolic links and entries that are not FIFOs are left alone.
+   Other paths, symbolic links and entries that are not FIFOs are left alone. Hosts that crashed
+   can leave a row of such FIFOs, so a refusal whose FIFO was removed is not one of the three,
+   for at most 200 of them in one launch.
    When the third is refused too the run ends with status 4. It ends with status 4 at
    once, without another launch, when there is no journal of the launch's token and either
    `simctl` ended with status 0, or the host had to be terminated for running too long, or

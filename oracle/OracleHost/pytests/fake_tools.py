@@ -348,6 +348,11 @@ def simctl(machine, args):
         save("launch-calls.json", number)
         refused = machine.get("launch_refused_on", [])
         stale = machine.get("refusal_path")
+        # Of a row of leftover FIFOs a launch meets the first that is still there.
+        for path in machine.get("refusal_row", []):
+            if os.path.lexists(path):
+                stale = machine["refusal_path"] = path
+                break
         if refused == "always" or number in refused or (stale and os.path.lexists(stale)):
             refuse_launch(machine, number)
         host(machine, args[5:])

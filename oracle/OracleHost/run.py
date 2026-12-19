@@ -53,6 +53,7 @@ MAX_TEXT = 16000
 MAX_TIMEOUT = 600.0
 LAUNCH_ALLOWANCE = 120.0
 LAUNCH_ATTEMPTS = 3  # launches of one plan before a simctl that refuses each of them ends the run
+STALE_CONSOLES = 200  # leftover console FIFOs removed for one plan, whose refusals are not among those attempts
 JOINT_BUILDS = 2  # failed builds of all probes together before each probe left is built by itself
 ALONE_JOBS = max(1, min(8, os.cpu_count() or 1))  # builds of one probe that run at a time
 ALONE_UNPLACED = "the host builds without any probe and not with this probe alone; the compiler places no error in the probe:"
@@ -849,10 +850,13 @@ class Runner:
         """One launch of the host for the probes, in order. Returns the journal's events and the
         console output. A launch simctl refuses (it ends with a failure and nothing is where the
         journal belongs) is made again, LAUNCH_ATTEMPTS times in all. Anything there that is not
-        the journal of the launch's token was left by a host that started: the run stops."""
+        the journal of the launch's token was left by a host that started: the run stops. Hosts that
+        crashed can leave a row of console FIFOs, and each launch meets the one of its own number: a
+        refusal whose FIFO was removed is not counted, for up to STALE_CONSOLES of them."""
         self.launches += 1
         title = "run %d, launch %d" % (run, self.launches)
-        for attempt in range(1, LAUNCH_ATTEMPTS + 1):
+        attempt, removed = 1, 0
+        while True:
             token = "r%d-l%d-%s" % (run, self.launches, os.urandom(6).hex())
             status, console = self.start(probes, token)
             journal = os.path.join(self.directory, "out", "journal.txt")
@@ -864,38 +868,44 @@ class Runner:
                 self.log(title, console)
                 raise Stop(EXIT_FAILED, "the host did not start the plan it was given:\n%s" % shorten(console))
             self.log("%s: simctl refused with status %d, attempt %d of %d" % (title, status, attempt, LAUNCH_ATTEMPTS), console)
-            if attempt < LAUNCH_ATTEMPTS:
-                self.remove_stale_console(status, console)
-        raise Stop(EXIT_FAILED, "the host did not start the plan it was given: simctl refused each of %d launches, the last with status %d:\n%s"
-                                % (LAUNCH_ATTEMPTS, status, shorten(console)))
+            if removed < STALE_CONSOLES and attempt < LAUNCH_ATTEMPTS and self.remove_stale_console(status, console):
+                removed += 1
+            elif attempt < LAUNCH_ATTEMPTS:
+                attempt += 1
+            else:
+                raise Stop(EXIT_FAILED, "the host did not start the plan it was given: simctl refused each of %d launches, the last with status %d:\n%s"
+                                        % (LAUNCH_ATTEMPTS, status, shorten(console)))
 
     def remove_stale_console(self, status, console):
+        """Removes the one console FIFO a refusal names; whether it did."""
         if status != 17:
-            return
+            return False
         paths = re.findall(r"(?m)^Unable to establish FIFO at (/[^\r\n]+): Error 17\r?$", console)
         if len(paths) != 1:
-            return
+            return False
         path = paths[0]
         tmp, name = os.path.split(path)
         data = os.path.dirname(tmp)
         if (not re.fullmatch(r"launch_console-[0-9]+-[0-9]+", name)
                 or not data.endswith("/" + self.udid + "/data")
                 or path != os.path.join(data, "tmp", name)):
-            return
+            return False
         differences = []
         devices = simctl_list("devices", differences)
         if devices is None:
             raise Stop(EXIT_FAILED, differences[0])
         found = named_devices(devices, self.pin["device"]["simulator_name"])
         if len(found) != 1 or found[0][1].get("udid") != self.udid or found[0][1].get("dataPath") != data:
-            return
+            return False
         if os.path.islink(data) or os.path.islink(tmp) or not os.path.isdir(tmp):
-            return
+            return False
         try:
             if stat.S_ISFIFO(os.lstat(path).st_mode):
                 os.unlink(path)
+                return True
         except FileNotFoundError:
             pass  # the FIFO has already gone
+        return False
 
     def start(self, probes, token):
         """Writes the plan under the token and has simctl launch the host once. Returns simctl's

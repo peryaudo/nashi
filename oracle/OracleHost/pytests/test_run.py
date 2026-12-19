@@ -1098,6 +1098,30 @@ class Device(OracleRunCase):
         self.assertFalse(os.path.lexists(stale))
         self.assertTrue(stat.S_ISFIFO(os.lstat(other).st_mode))
 
+    def test_a_row_of_stale_console_fifos_is_cleared_up_to_the_limit(self):
+        run = load_source("nashi_oracle_run_under_test", os.path.join(os.path.dirname(HERE), "run.py"))
+        a = self.probe("Foundation/Data/count")
+        for count, status in ((5, 0), (run.STALE_CONSOLES + 3, 4)):
+            with self.subTest(count=count):
+                self.reset()
+                self.machine = copy.deepcopy(MACHINE)
+                data = os.path.join(self.state, "devices", DEDICATED["udid"], "data")
+                tmp = os.path.join(data, "tmp")
+                os.makedirs(tmp)
+                row = [os.path.join(tmp, "launch_console-%d-1" % (9000 + n)) for n in range(count)]
+                for path in row:
+                    os.mkfifo(path)
+                self.machine["devices"][RUNTIME].append(dict(DEDICATED, dataPath=data))
+                self.machine["refusal_row"] = row
+                self.assertEqual(self.run_oracle(a), status, self.stderr)
+                left = [path for path in row if os.path.lexists(path)]
+                if status == 0:
+                    self.assertEqual(self.statuses(), {a: "golden"})
+                    self.assertEqual((left, len(self.launches())), ([], count + 3))
+                else:
+                    self.assertIn("simctl refused each of 3 launches, the last with status 17:", self.report["error"])
+                    self.assertEqual((left, len(self.launches())), (row[-3:], run.STALE_CONSOLES + 3))
+
     def test_other_launch_refusals_never_remove_the_named_entry(self):
         a = self.probe("Foundation/Data/count")
         for kind in ("status", "device", "directory", "name", "regular", "link", "folder", "tmp_link", "case", "hidden", "other_root"):
