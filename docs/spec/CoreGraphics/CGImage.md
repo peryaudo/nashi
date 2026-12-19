@@ -275,6 +275,10 @@ Copies and crops
   (width 5). Packed stride times crop height is 9 for width 5 and 12 for width
   7 if the observed packed strides persist. These inputs test equality with
   the source stride as well as both sides of that boundary.
+  The `crop_mask_perturb_24_*_w5_h6` and `crop_four_bit_perturb_24_*_w5_h6`
+  cases use six-row crops at width 5 with the same unaligned x of 1. Each depth
+  compares source strides 8, 9 and 10 at source height 24, recording the output
+  of every single-byte perturbation as above.
 - U17. `copy(colorSpace:)` from device RGB to sRGB and from device gray to gamma 2.2 gray: bytes
   unchanged or converted, and the space returned. To a space with another number of components and on a
   mask: nil, as documented. On an `alphaOnly` image: nil or not.
@@ -564,6 +568,9 @@ Copies and crops
   - `crop_four_bit_perturb_24_10_w7_h3` returns 7 bytes at stride 4. Its first
     packed row starts at 0, output byte 4 takes bytes 10 and 11, byte 5 takes
     bytes 11 and 30, and byte 6 takes bytes 30 and 31.
+
+  The six-row width-5 cases at depths 2 and 4 described in U16 await oracle
+  answers for the source positions and returned counts in this exceptional layout.
 - U17. `copy_srgb` and `copy_gray` change the name to kCGColorSpaceSRGB and
   kCGColorSpaceGenericGrayGamma2_2 respectively, preserving the samples and layout.
   `copy_mismatch` and `copy_mask_space` give nil. `copy_alpha` has no source;
@@ -657,10 +664,8 @@ Each is "Unspecified: confirm with a probe"; the inputs named would settle it.
   known to produce the required source. A public route that does so would allow recording
   the actual source alpha mode, copy existence, properties and bytes.
 - U16, `cropping(to:)` for unaligned sub-byte crops with `H*p > S`: a general
-  rule for the subsequent source positions and partial output length. In particular,
-  compare crops of width 5 and height 6 at depths 2 and 4 on 13-by-24 sources with
-  strides 8, 9 and 10 using the byte-perturbation method. Record the packed stride,
-  returned length and which output bits change for each source byte.
+  rule for the subsequent source positions and partial output length. The six-row
+  byte-perturbation cases described in U16 have been added and await oracle answers.
 - Images whose size in bytes overflows or cannot be allocated: `bytesPerRow * height` just above
   `Int.max`.
 - A `releaseData`, pointer or position function that returns more bytes than asked.
