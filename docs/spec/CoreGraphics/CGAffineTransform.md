@@ -203,7 +203,10 @@ Components
   rotation. Which field takes the sign.
 - U24. `decomposed()` of singular transforms: all zero, scale (0, 2), scale (2, 0), proportional
   rows; and of a NaN component. Which fields are zero, NaN or infinite, and whether the transform
-  built from them equals the source.
+  built from them equals the source. To distinguish the sign of the determinant from the sign of
+  the computed height when choosing a reflection, probe zero first rows with negative d, both
+  with and without shear, and a mirrored scale whose determinant underflows to signed zero.
+  Record component bits so that signed zeros and tiny nonzero scales remain distinguishable.
 
 ## For the implementer
 
@@ -272,8 +275,8 @@ equality, components, reflection and coding behaviors with other values. The pub
   by rotation, with scale applied to each row and translation stored directly.
 - U22–U24: `component_decomposition_0–11` recover the sampled input components.
   `decomposition_4–6` give angles in [-pi, pi]. The reflected cases (7–10)
-  put the negative sign in scale.width. The singular diagonal cases (11–13)
-  give zero shear and angle. Proportional rows (14) give near-zero height and
+  put the negative sign in scale.width. The sampled nonnegative singular diagonal
+  cases (11–13) give zero shear and angle. Proportional rows (14) give near-zero height and
   a large finite shear, and the NaN case (15) gives NaN scales and rotation
   with zero shear.
 
@@ -294,3 +297,16 @@ equality, components, reflection and coding behaviors with other values. The pub
   and positive residual b and c of 1.2246467991473532e-16. These observations
   are consistent with shifting the angle by a signed half-turn after computing
   shear from the original angle.
+
+## U24 sign rule awaiting public oracle observations
+
+- `decomposition_negative_singular_diagonal` uses scale (0, -7).
+- `decomposition_negative_singular_shear` uses (0, 0, 3, -8, 5, -6).
+- `decomposition_underflow_mirror` uses scale (1e-200, -1e-200), with
+  determinant bits recorded separately.
+
+These public probes distinguish a negative-determinant test from a test of
+negative computed height. The latter can choose a reflected decomposition
+when the determinant is signed zero. Component bits distinguish sign and
+rotation changes even when the scales round to zero. The public oracle
+results must establish the rule for these inputs.
