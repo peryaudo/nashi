@@ -234,11 +234,9 @@ are zero. These results describe the observed inputs.
 
 - U23–U24. A positive phase shifts the pattern right or up in base space. Phase (4, 0)
   gives B, A at (2.5, 4.5), (6.5, 4.5), regardless of whether scale 2 is in force when
-  setting, when using, or both. A phase of (8, 0) with a scaled pattern matrix gave B, A, B
-  at (4.5, 12.5), (12.5, 12.5), (24.5, 12.5) in the prior `phase_matrix_scaled` golden.
-  The third point, half a pixel from the A/B boundary at x = 24, has been moved to
-  (30.5, 12.5), where the same base-space mapping predicts B; the refreshed golden must
-  confirm this interior sample. With a turned matrix the phase gives B at (4.5, 12.5).
+  setting, when using, or both. A phase of (8, 0) with a pattern matrix scaled by (2, 2)
+  gives B, A, B at (4.5, 12.5), (12.5, 12.5), and (30.5, 12.5).
+  With a turned matrix the phase gives B at (4.5, 12.5).
   This confirms D18's default-space description and contradicts its user-space wording under
   a nonidentity CTM (`phase_x`, `phase_y`, `phase_small`, `phase_ctm_scaled`,
   `phase_set_under_scale`, `phase_use_under_scale`, `phase_matrix_scaled`, `phase_matrix_turned`).
