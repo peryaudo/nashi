@@ -26,7 +26,7 @@ unit of work as the code. The result document, the place of a golden, and the li
 | `oracle/run.sh` | finds the `python3` that comes with Xcode and starts `run.py` |
 | `run.py` | the run: environment check, build, device, three runs, goldens, quarantine |
 | `Sources/Core/` | the host without UIKit: plan, journal, watchdog, running a probe; the target `OracleHostCore` of `Package.swift`, tested on Linux by `Tests/` |
-| `Sources/App/main.swift` | the UIKit entry point, compiled only on the Mac |
+| `Sources/App/` | the UIKit entry point and snapshot self-test, compiled only for the simulator |
 | `Tests/` | XCTest cases for `Sources/Core` (`HostPlanTests`, `HostRunTests`), run by `make test` |
 | `pytests/` | tests of `oracle/run.sh` against stand-ins for Xcode's tools (`test_run.py`), of the daemon's run job (`test_daemon.py`, contract in `oracle/README.md`), and of `--input` and the daemon's fuzz batches (`test_fuzz.py`, which `test_daemon.py` loads with its own), all run by `make lint` through `test_run.py` |
 

@@ -175,7 +175,8 @@ def check_node(node, side):
 
 def effective(nodes, side, hoisted=False):
     """The public nodes of a child list. A <private> node is replaced by its own effective
-    children, which are marked as hoisted: their frames are comparable only in the coordinates of the snapshot's root."""
+    children, which are marked as hoisted: their frames are compared in the common coordinate
+    system defined by ProbeKit's schema."""
     result = []
     for node in nodes:
         check_node(node, side)

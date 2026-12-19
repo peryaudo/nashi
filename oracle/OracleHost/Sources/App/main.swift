@@ -46,6 +46,7 @@ final class OracleHostDelegate: NSObject, UIApplicationDelegate {
     ) -> Bool {
         let run: HostRun
         do {
+            try checkUIKitSnapshot()
             run = try HostRun(directory: hostDirectory(), table: registeredProbes(), publicClassNames: bundledPublicClassNames())
         } catch {
             FileHandle.standardError.write(Data("OracleHost: \(error)\n".utf8))

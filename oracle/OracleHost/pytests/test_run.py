@@ -275,7 +275,8 @@ class Goldens(OracleRunCase):
             self.assertEqual(call["args"][call["args"].index("-swift-version") + 1], "6")
         self.assertIn(os.path.join(self.root, "conformance", "ProbeKit", "Sources", "Recorder.swift"), builds[0]["args"])
         sources = [a for a in builds[1]["args"] if a.endswith(".swift")]
-        self.assertEqual(sorted(os.path.basename(s) for s in sources), ["HostRun.swift", "RegisteredProbes.swift", "count.swift", "main.swift"])
+        self.assertEqual(sorted(os.path.basename(s) for s in sources),
+                         ["HostRun.swift", "RegisteredProbes.swift", "SnapshotSelfTest.swift", "count.swift", "main.swift"])
         installed = os.path.join(self.state, "installed")
         with open(os.path.join(installed, "Info.plist"), "rb") as f:
             info = plistlib.load(f)

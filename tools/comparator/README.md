@@ -179,9 +179,8 @@ exponent beyond ±400: it is refused by its spelling, before anything is compute
 ### Record kinds
 
 The kind chooses the rule of §7.3. It must be the same on both sides, an unknown kind never passes,
-and a missing kind is `value`. Nothing is inferred from key names outside a snapshot. ProbeKit
-writes `value` and `snapshot` today; until it writes the other kinds, a rectangle, a color, a sample
-point, or a text measurement recorded with `r.record` is held to the `value` rule, which is stricter.
+and a missing kind is `value`. Nothing is inferred from key names outside a snapshot.
+`conformance/ProbeKit/README.md` describes how to select a kind with the recording APIs.
 
 | `kind` | Value | Rule |
 |---|---|---|
@@ -213,6 +212,9 @@ values pass only if their own difference is within the limit.
 
 ### Snapshots
 
+The recorded node fields and their representations are defined in schema 1 in
+`conformance/ProbeKit/README.md` ("Snapshot node").
+
 A node is an object with a string `class` and optionally `children` (an array of nodes). All other
 fields are compared as a `value`, except, at any depth inside the node:
 
@@ -222,8 +224,8 @@ fields are compared as a `value`, except, at any depth inside the node:
 Nodes whose `class` is `"<private>"` are not compared and need not exist on both sides. In every
 child list a private node is replaced by its own children (repeatedly), and the resulting lists of
 public nodes are compared in order. A public node that had a private node between itself and the
-node it is compared under is compared by `rootFrame` (its frame in the coordinates of the snapshot's
-root, which it must then carry) instead of `frame`, and its `layer.position` is not compared.
+node it is compared under is compared by `rootFrame` (the window frame, or root frame for a
+detached hierarchy, which it must then carry) instead of `frame`, and its `layer.position` is not compared.
 Elsewhere `rootFrame` is ignored.
 
 ## Results

@@ -25,7 +25,7 @@ extension Recorder {
             view.frame = CGRect(origin: view.frame.origin, size: size)
             view.setNeedsLayout()
             view.layoutIfNeeded()
-            return snapshotNode(of: view, root: view)
+            return snapshotNode(of: view, coordinateView: view.window ?? view)
         }
         guard let root = root else {
             probeKitFailure("snapshot(\"\(key)\"): the root view has a transform, so its frame is not defined")
@@ -52,9 +52,9 @@ extension Recorder {
 }
 
 @MainActor
-private func snapshotNode(of view: UIView, root: UIView) -> SnapshotNode {
+private func snapshotNode(of view: UIView, coordinateView: UIView) -> SnapshotNode {
     // The subviews are read first: reading a button's title label below may create that label.
-    let children = view.subviews.map { snapshotNode(of: $0, root: root) }
+    let children = view.subviews.map { snapshotNode(of: $0, coordinateView: coordinateView) }
     var text: SnapshotText?
     if let label = view as? UILabel {
         text = SnapshotText(string: label.text, pointSize: Double(label.font.pointSize))
@@ -79,7 +79,7 @@ private func snapshotNode(of view: UIView, root: UIView) -> SnapshotNode {
         className: String(describing: type(of: view)),
         frame: rect(view.frame),
         bounds: rect(view.bounds),
-        rootFrame: rect(view.convert(view.bounds, to: root)),
+        rootFrame: rect(view.convert(view.bounds, to: coordinateView)),
         isHidden: view.isHidden,
         alpha: Double(view.alpha),
         backgroundColor: rgba(view.backgroundColor, traits: view.traitCollection),

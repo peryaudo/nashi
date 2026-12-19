@@ -163,11 +163,14 @@ that needs a change of the contract and a new `schema`.
 
 ## Snapshot node
 
+The `snapshot` record's value is the root node below. The comparator applies the snapshot
+rules of PROMPT.md §7.3, as described in `tools/comparator/README.md`, to this schema.
+
 | Member | Content |
 |---|---|
 | `class` | the class name, or `"<private>"` when it is not in `publicClassNames` |
 | `frame`, `bounds` | `[x, y, width, height]` |
-| `rootFrame` | the view's bounds converted to the snapshot's root view, for comparing nodes below a `<private>` node |
+| `rootFrame` | the view's bounds converted to the window, or to the snapshot's root for a detached hierarchy, for comparing nodes below a `<private>` node |
 | `isHidden`, `alpha` | |
 | `backgroundColor`, `tintColor` | `[r, g, b, a]` resolved for the view's traits; `null` when the view has no such color; `"<unconvertible>"` when it has one without RGBA components, such as a pattern |
 | `text` | `{ "string", "pointSize" }`, only for a public class with text (`UILabel`, `UITextField`, `UITextView`, `UIButton`) |
@@ -182,6 +185,11 @@ that needs a change of the contract and a new `schema`.
 The checks behind the public entry points throw, so the tests call them directly, and run
 themselves again in a child process to see the public call stop it. The one check that needs a
 view, the root transform in `snapshot`, has no test on Linux.
+
+On the simulator, `oracle/OracleHost/Sources/App/SnapshotSelfTest.swift` exercises `r.snapshot`
+with a resized root, two nested subviews and a sibling. It checks the complete result document,
+including a hidden class name, descendant coordinates, colors, layer values and child order.
+OracleHost runs this check before it accepts a probe plan.
 
 `Package.swift` builds this directory as the targets `ProbeKit` and `ProbeKitTests`, so
 `tools/build --test` and `make check` compile it and run these tests. `make test` runs

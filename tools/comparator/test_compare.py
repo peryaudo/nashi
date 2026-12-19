@@ -478,6 +478,23 @@ class Snapshots(Base):
                                  ("opacity", 0.99, False), ("transform", [1, 0, 0, 1, 0.4, 0], False)):
             self.snap(self.tree(layer=layer), self.tree(layer=dict(layer, **{key: value})), same=same)
 
+    def test_nested_layer_transform_and_opacity_use_the_general_tolerance(self):
+        identity = [1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1]
+
+        def tree(transform, opacity):
+            layer = {"position": [6, 4], "bounds": [0, 0, 12, 8], "transform": transform,
+                     "cornerRadius": 2.0, "opacity": opacity}
+            inner = node("UIView", (3, 4, 12, 8), layer=layer, rootFrame=[13, 24, 12, 8])
+            return node("UIView", children=[private([inner])])
+
+        golden = tree(identity, 0.5)
+        for sign in (-1, 1):
+            for difference, same in ((0.000001, True), (0.000002, False)):
+                transform = list(identity)
+                transform[12] = sign * difference
+                self.snap(golden, tree(transform, 0.5), same=same, expect="transform")
+                self.snap(golden, tree(identity, 0.5 + sign * difference), same=same, expect="opacity")
+
     def test_colors_within_one_255th(self):
         for key in ("backgroundColor", "tintColor"):
             golden = self.tree(**{key: [0.2, 0.4, 0.6, 1.0]})

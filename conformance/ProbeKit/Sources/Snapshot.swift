@@ -70,7 +70,7 @@ struct SnapshotNode: Equatable, Sendable {
     var className: String
     var frame: [Double]
     var bounds: [Double]
-    /// The view's bounds in the coordinate system of the snapshot's root view.
+    /// The view's bounds in window coordinates, or in root coordinates for a detached hierarchy.
     var rootFrame: [Double]
     var isHidden: Bool
     var alpha: Double
