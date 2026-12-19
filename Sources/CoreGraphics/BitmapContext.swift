@@ -24,6 +24,7 @@ public final class CGContext: Hashable {
 
     private var state = State()
     private var path = PathCore()
+    private var pathBounds = CGRect.null
     private var stack: [State] = []
     private var layers: [TransparencyLayer] = []
     private let storage: UnsafeMutableRawPointer
@@ -164,7 +165,7 @@ public final class CGContext: Hashable {
             // input geometry is retained for the clip's reported bounds.
             let visible = clippedToViewport || !rect.size.width.isFinite || !rect.size.height.isFinite
                 ? rect.intersection(viewport) : rect
-            guard !visible.isEmpty else { continue }
+            guard !visible.isNull, !clippedToViewport || !visible.isEmpty else { continue }
             result.elements += PathCore.rectangle(visible).applying(ctm).elements
         }
         return result
@@ -283,8 +284,9 @@ public final class CGContext: Hashable {
     public func clip(to rect: CGRect) { clip(to: [rect]) }
     public func clip(to rects: [CGRect]) {
         beginPath()
-        guard !rects.isEmpty else { return }
-        intersectClip(rectangles(rects, clippedToViewport: false), rule: .winding)
+        let shape = rectangles(rects, clippedToViewport: false)
+        guard !shape.elements.isEmpty else { return }
+        intersectClip(shape, bounds: shape.finiteContours.controlBounds, rule: .winding)
     }
 
     public func beginTransparencyLayer(auxiliaryInfo: CFDictionary?) {
@@ -333,31 +335,34 @@ public final class CGContext: Hashable {
     }
     public func clip(using rule: CGPathFillRule = .winding) {
         let shape = path
+        let bounds = pathBounds
         beginPath()
         guard !shape.elements.isEmpty else { return }
-        intersectClip(shape, rule: rule)
+        intersectClip(shape, bounds: bounds, rule: rule)
     }
-    private func intersectClip(_ shape: PathCore, rule: CGPathFillRule) {
+    private func intersectClip(_ shape: PathCore, bounds: CGRect, rule: CGPathFillRule) {
         let finiteShape = shape.finiteContours
         var mask = finiteShape.coverage(width: width, height: height, rule: rule)
         if let old = state.clip {
             for i in mask.indices { mask[i] = Self.multiply(mask[i], old[i]) }
         }
         state.clip = mask
-        state.clipBounds = (state.clipBounds ?? deviceBounds).intersection(finiteShape.controlBounds)
+        state.clipBounds = (state.clipBounds ?? deviceBounds).intersection(bounds)
     }
     public func resetClip() { state.clip = nil; state.clipBounds = nil }
-    public func beginPath() { path = PathCore() }
+    public func beginPath() { path = PathCore(); pathBounds = .null }
     public func move(to point: CGPoint) {
         let p = point.applying(ctm)
         guard p.x.isFinite, p.y.isFinite else { return }
         path.elements.append(.move(p))
+        pathBounds = pathBounds.union(CGRect(origin: p, size: .zero))
     }
     public func addLine(to point: CGPoint) {
         guard !isPathEmpty else { return }
         let p = point.applying(ctm)
         guard p.x.isFinite, p.y.isFinite else { return }
         path.elements.append(.line(p))
+        pathBounds = pathBounds.union(CGRect(origin: p, size: .zero))
     }
     public func addRect(_ rect: CGRect) {
         guard !rect.isNull, ![rect.origin.x, rect.origin.y, rect.size.width, rect.size.height].contains(where: { $0.isNaN }) else { return }
@@ -367,6 +372,7 @@ public final class CGContext: Hashable {
     public func addPath(_ path: CGPath) {
         guard finiteTransform else { return }
         self.path.elements += path.core.applying(ctm).elements
+        pathBounds = pathBounds.union(path.bounds(applying: ctm))
     }
     public func closePath() {
         guard !isPathEmpty, path.elements.last != .close else { return }
@@ -381,6 +387,7 @@ public final class CGContext: Hashable {
 
 public class CGPath: Hashable {
     fileprivate var core = PathCore()
+    private var boundPoints: [CGPoint] = []
     fileprivate init() {}
 
     private static func valid(_ rect: CGRect) -> Bool {
@@ -389,10 +396,31 @@ public class CGPath: Hashable {
     fileprivate func append(_ rect: CGRect, transform: CGAffineTransform, shape: (CGRect) -> PathCore) {
         guard Self.valid(rect) else { return }
         guard [transform.a, transform.b, transform.c, transform.d, transform.tx, transform.ty].allSatisfy({ $0.isFinite }) else { return }
-        core.elements += shape(rect).applying(transform).elements
+        appendShape(shape(rect), rect: rect, transform: transform)
     }
+    private func appendShape(_ shape: PathCore, rect: CGRect, transform: CGAffineTransform) {
+        let transformed = shape.applying(transform)
+        core.elements += transformed.elements
+        guard !transformed.finiteContours.elements.isEmpty else { return }
+        // The shape builders retain the defining rectangle for their control
+        // bounds, even when its transformed corners lie outside the curve.
+        boundPoints += [
+            CGPoint(x: rect.minX, y: rect.minY), CGPoint(x: rect.maxX, y: rect.minY),
+            CGPoint(x: rect.maxX, y: rect.maxY), CGPoint(x: rect.minX, y: rect.maxY)
+        ].map { $0.applying(transform) }
+    }
+    fileprivate func appendRectangle(_ rect: CGRect, transform: CGAffineTransform) {
+        appendShape(PathCore.rectangle(rect), rect: rect, transform: transform)
+    }
+    fileprivate func bounds(applying transform: CGAffineTransform) -> CGRect {
+        boundPoints.reduce(CGRect.null) { bounds, point in
+            bounds.union(CGRect(origin: point.applying(transform), size: .zero))
+        }
+    }
+    public var boundingBox: CGRect { bounds(applying: .identity) }
+    public var boundingBoxOfPath: CGRect { core.finiteContours.curveBounds }
     public init(rect: CGRect, transform: UnsafePointer<CGAffineTransform>?) {
-        core.elements += PathCore.rectangle(rect).applying(transform?.pointee ?? .identity).elements
+        appendRectangle(rect, transform: transform?.pointee ?? .identity)
     }
     public init(ellipseIn rect: CGRect, transform: UnsafePointer<CGAffineTransform>?) {
         append(rect, transform: transform?.pointee ?? .identity, shape: PathCore.ellipse)
@@ -417,7 +445,7 @@ public class CGPath: Hashable {
 public final class CGMutablePath: CGPath {
     public override init() { super.init() }
     public func addRect(_ rect: CGRect, transform: CGAffineTransform = .identity) {
-        core.elements += PathCore.rectangle(rect).applying(transform).elements
+        appendRectangle(rect, transform: transform)
     }
     public func addEllipse(in rect: CGRect, transform: CGAffineTransform = .identity) {
         append(rect, transform: transform, shape: PathCore.ellipse)

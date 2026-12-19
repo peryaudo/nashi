@@ -463,27 +463,25 @@ rasterization and edge quantization.
   rectangle fill opaque. The recorded transparent fills do not establish
   the coverage of a singular clip independently of the singular CTM.
 
-Unspecified, awaiting the oracle:
-
-- `clip_rotated_curves` adds an ellipse and a rounded rectangle in separate
-  128-by-128 contexts using a 36-degree rotation and fractional translation.
-  Both curves and their control points lie inside the bitmap. It records
-  nullness and bounds of the resulting clip in the rotated coordinates and
-  after returning to device coordinates. It also records the control-point
-  and tight curve bounds of the corresponding transformed mutable paths
-  using the public queries described in [CGPath.md](CGPath.md). The two
-  candidate boxes differ for these curves, distinguishing which box the clip
-  reports and how the box is converted back into user space.
-- `clip_degenerate_rectangles` compares direct rectangle clipping with adding
-  the same rectangle to the current path and clipping that path under the
-  identity CTM. Each construction uses a fresh context and repeats with a
-  prior rectangular clip. The inputs are zero width, zero height, both
-  dimensions zero, a positive-size rectangle disjoint from the prior clip,
-  and the null rectangle. Each records nullness and the four components of
-  the clip bounds, path emptiness, and exact interior and exterior pixel
-  samples after a full fill. These distinguish a null intersection from a
-  nonnull zero-extent box or an unchanged clip, including whether the
-  reported bounds and the painted region agree for degenerate inputs.
+- `clip_rotated_curves` records identical device-space control and clip bounds
+  [36.604599, 38.316916, 55.290803, 50.866168] for the rotated ellipse and
+  rounded rectangle, matching the transformed defining rectangle. Their
+  tight curve bounds differ: [43.156329, 45.658285, 42.187343, 36.18343] and
+  [40.225559, 42.269577, 48.048882, 42.960846], respectively. With the rotation
+  still in place both clip queries return [-37.314791, -36.825356, 74.629582,
+  73.650713], consistent with mapping the device bounding rectangle back
+  through the inverse CTM. The defining rectangle contributes to the control
+  bounds even where its corners are beyond the transformed curve or controls.
+- `clip_degenerate_rectangles` records identical bounds and samples for both
+  clipping entry points. Zero width, zero height and both zero retain their
+  nonnull input bounds (also after the prior clip when contained within it),
+  while all sampled pixels remain transparent. A positive-size rectangle
+  disjoint from the prior clip produces null bounds and transparent samples;
+  on a fresh context it instead retains its finite bounds and paints inside.
+  The null rectangle leaves the previous clip unchanged, including its
+  samples and bounds, whether the prior clip is restricted or full. Adding
+  the null rectangle to the current path leaves it empty. Every clip call
+  leaves an empty current path.
 
 ### Additional public oracle answers
 
