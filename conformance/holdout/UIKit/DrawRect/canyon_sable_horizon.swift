@@ -43,9 +43,10 @@ private func drawingView(_ frame: CGRect = CGRect(x: 0, y: 0, width: 60, height:
 @MainActor
 func probe_UIKit_DrawRect_canyon_sable_horizon(_ r: Recorder) {
     let v = drawingView()
+    v.contentScaleFactor = 2
     v.layer.displayIfNeeded()
     r.record("first", v.calls)
-    v.contentScaleFactor = 1.0
+    v.contentScaleFactor = 2
     r.record("before", v.calls)
     r.record("marked", v.layer.needsDisplay())
     v.layer.displayIfNeeded()

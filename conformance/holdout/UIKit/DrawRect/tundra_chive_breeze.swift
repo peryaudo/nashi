@@ -58,10 +58,12 @@ func probe_UIKit_DrawRect_tundra_chive_breeze(_ r: Recorder) {
     }
     v.layer.displayIfNeeded()
     r.record("first", v.calls)
+    r.samples("beforeRGBA", v, size: v.bounds.size, points: [CGPoint(x: 12, y: 10), CGPoint(x: 48, y: 10), CGPoint(x: 20, y: 31), CGPoint(x: 51, y: 32)])
+    r.record("beforeScaleChange", v.calls)
     v.contentScaleFactor = 3
     v.layer.displayIfNeeded()
     r.record("calls", v.calls)
     r.record("contexts", v.contexts)
-    r.samples("rgba", v, size: v.bounds.size, points: [CGPoint(x: 8, y: 8), CGPoint(x: 24, y: 18), CGPoint(x: 48, y: 28)])
+    r.samples("rgba", v, size: v.bounds.size, points: [CGPoint(x: 12, y: 10), CGPoint(x: 48, y: 10), CGPoint(x: 20, y: 31), CGPoint(x: 51, y: 32)])
     r.record("afterRender", v.calls)
 }

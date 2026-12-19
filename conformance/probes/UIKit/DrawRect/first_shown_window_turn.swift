@@ -50,7 +50,7 @@ func probe_UIKit_DrawRect_first_shown_window_turn(_ r: Recorder) {
     window.isHidden = false
     defer { window.isHidden = true }
     r.record("before", v.calls)
-    ProbeRunLoop.turn(2)
+    ProbeRunLoop.run(until: { !v.calls.isEmpty }, timeout: 0.5)
     r.record("calls", v.calls)
     r.record("contexts", v.contexts)
 }

@@ -42,22 +42,26 @@ private func drawingView(_ frame: CGRect = CGRect(x: 0, y: 0, width: 60, height:
 
 @MainActor
 func probe_UIKit_DrawRect_forest_spruce_river(_ r: Recorder) {
-    let v = drawingView()
+    let v = drawingView(CGRect(x: 0, y: 0, width: 66, height: 48))
     let parent = UIView(frame: CGRect(x: 0, y: 0, width: 100, height: 80))
     parent.backgroundColor = UIColor(red: 0.2, green: 0.7, blue: 0.3, alpha: 1)
     v.frame.origin = CGPoint(x: 10, y: 10)
     parent.addSubview(v)
     v.clearsContextBeforeDrawing = false
+    v.paint = { view, c in
+        c.setFillColor(UIColor(red: 0.25, green: 0.4, blue: 0.85, alpha: 1).cgColor)
+        c.fill(view.bounds)
+    }
     v.layer.displayIfNeeded()
     r.record("first", v.calls)
     v.paint = { _, c in
-        c.setFillColor(UIColor(red: 0.1, green: 0.2, blue: 0.9, alpha: 1).cgColor)
-        c.fill(CGRect(x: 0, y: 0, width: 20, height: 20))
+        c.setFillColor(UIColor(red: 0.65, green: 0.3, blue: 0.12, alpha: 1).cgColor)
+        c.fill(CGRect(x: 0, y: 0, width: 24, height: 24))
     }
     v.setNeedsDisplay()
     v.layer.displayIfNeeded()
     r.record("calls", v.calls)
     r.record("contexts", v.contexts)
-    r.samples("rgba", parent, size: parent.bounds.size, points: [CGPoint(x: 18, y: 18), CGPoint(x: 34, y: 28), CGPoint(x: 58, y: 38), CGPoint(x: 80, y: 60)])
+    r.samples("rgba", parent, size: parent.bounds.size, points: [CGPoint(x: 20, y: 20), CGPoint(x: 40, y: 35), CGPoint(x: 65, y: 45), CGPoint(x: 85, y: 65)])
     r.record("afterRender", v.calls)
 }

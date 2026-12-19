@@ -151,7 +151,9 @@ Values
 - Q3. `ContentMode(rawValue:)` for -1, 13 and 100: nil, or a value; if a value, its `rawValue`.
 - Q4. Which property of the view changes which of the layer, in both directions: for each content mode the
   layer's `contentsGravity` and `needsDisplayOnBoundsChange`; both values of `isOpaque`; a scale of 1, 2 and 3. Then set
-  the layer's value and read the view's.
+  the layer's value and read the view's. The reverse gravity mapping probes cover all twelve
+  gravities used by the modes with the bounds-change flag false, and read the mode again
+  after setting and clearing the flag separately.
 - Q5. Does setting `backgroundColor` to an opaque color, a translucent one, `.clear` or nil change `isOpaque` of the
   view or of the layer?
 - Q6. `contentScaleFactor` set to 0, to -1, to 0.5 and to 1.5: the value read back, the layer's value, and the
@@ -269,8 +271,11 @@ The result at points
 6. Set `contentScaleFactor`, `isOpaque`, `backgroundColor` and `contentMode` explicitly in every probe that is not about
    their defaults. The default scale may be that of the pinned device; only Q1 depends on it.
 7. A probe that needs the real cycle makes its own `UIWindow(frame:)` with an explicit frame, shows it with
-   `isHidden = false`, never makes it key, drives `ProbeRunLoop.turn`, and hides it at the end. Record what was
-   called, never after how many turns or how long. A window without a scene may not be shown: if the first golden says
+   `isHidden = false`, never makes it key, and hides it at the end. For a shown window the run-loop
+   probe waits for the first call using `ProbeRunLoop.run(until:timeout:)` with a 0.5-second bound.
+   A fixed number of nonwaiting passes depends on which work is ready and does not establish
+   whether drawing occurs. The hierarchy-order probe uses `CATransaction.flush()` to request
+   the drawing cycle explicitly. Record what was called, never after how many turns or how long. A window without a scene may not be shown: if the first golden says
    so, its questions go to "Not probed".
 8. Sizes stay at or below 200 points and scales at or below 3.
 9. Sample pixel centers at least 2 points from every edge of the content, the original and the scaled one, under

@@ -58,10 +58,12 @@ func probe_UIKit_DrawRect_scale_replacement_samples(_ r: Recorder) {
     }
     v.layer.displayIfNeeded()
     r.record("first", v.calls)
+    r.samples("beforeRGBA", v, size: v.bounds.size, points: [CGPoint(x: 10, y: 8), CGPoint(x: 44, y: 8), CGPoint(x: 16, y: 30), CGPoint(x: 48, y: 30)])
+    r.record("beforeScaleChange", v.calls)
     v.contentScaleFactor = 2
     v.layer.displayIfNeeded()
     r.record("calls", v.calls)
     r.record("contexts", v.contexts)
-    r.samples("rgba", v, size: v.bounds.size, points: [CGPoint(x: 8, y: 8), CGPoint(x: 24, y: 18), CGPoint(x: 48, y: 28)])
+    r.samples("rgba", v, size: v.bounds.size, points: [CGPoint(x: 10, y: 8), CGPoint(x: 44, y: 8), CGPoint(x: 16, y: 30), CGPoint(x: 48, y: 30)])
     r.record("afterRender", v.calls)
 }
