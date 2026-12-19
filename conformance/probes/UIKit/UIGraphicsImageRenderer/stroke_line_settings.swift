@@ -30,10 +30,12 @@ func probe_UIKit_UIGraphicsImageRenderer_stroke_line_settings(_ r: Recorder) {
     let im = renderer.image { c in
         c.cgContext.setStrokeColor(red: 1, green: 0, blue: 0, alpha: 1)
         c.cgContext.setLineWidth(4)
-        c.cgContext.setLineJoin(.round)
-        c.cgContext.setLineDash(phase: 0, lengths: [4, 4])
         c.stroke(CGRect(x: 10, y: 10, width: 20, height: 12))
         c.cgContext.stroke(CGRect(x: 10, y: 25, width: 20, height: 3))
     }
-    r.record("pixels", pixels(im, [(148,192),(180,160),(212,160),(244,160),(144,144),(180,400),(180,368)]), as: .sample)
+    // At y = 16, sweep from outside the left edge through the interior.
+    r.record("width", pixels(im, [(120,256),(132,256),(140,256),(148,256),
+                                  (156,256),(164,256),(172,256),(184,256),
+                                  (200,256),(216,256),(232,256),(248,256)]), as: .sample)
+    r.record("laterWidth", pixels(im, [(320,380),(320,392),(320,408),(320,424),(320,440)]), as: .sample)
 }

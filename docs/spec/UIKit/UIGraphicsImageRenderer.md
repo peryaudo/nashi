@@ -336,3 +336,17 @@ legacy_nearest_positive_size and legacy_nearest_positive_scale observe the state
 the failing call and the neighboring valid inputs. The remaining oracle recorder failures
 were repaired by converting geometry and CGFloat explicitly to JSON-compatible numeric arrays
 and Double values.
+
+### Extended observations after review
+
+U25 now has separate width, dash, join and undersized-rectangle observations, with
+a transverse border sweep and corner samples for both join styles. A combined-settings
+probe also records the interaction and the subsequent Core Graphics stroke. U14 has an
+opaque legacy context observation of both context and image formats. U28 reads the
+snapshot again after translating and clipping the context, with samples on both sides
+of the clip inside the painted region. U29 samples the previously returned image before
+and after a late fill, and the late snapshot after drawing. U17 records the next
+context's full entry state and samples after an unbalanced save or restore. U42 records
+fill colors after popping both repeated and distinct contexts, including changes made
+to the covered context. U7 copies an opaque format and a renderer's bounded format.
+These new and revised observations require fresh oracle answers.

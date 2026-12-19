@@ -9,6 +9,22 @@ func probe_UIKit_UIGraphicsImageRenderer_retained_currentImage(_ r: Recorder) {
         [Double(size.width), Double(size.height)]
     }
 
+    func pixels(_ im: UIImage, _ points: [(Int, Int)]) -> [[Double]] {
+        guard let cg = im.cgImage,
+              let space = CGColorSpace(name: CGColorSpace.sRGB),
+              let c = CGContext(data: nil, width: cg.width, height: cg.height, bitsPerComponent: 8,
+                                bytesPerRow: 0, space: space, bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue),
+              let data = c.data else { return [] }
+        c.interpolationQuality = .none
+        c.setBlendMode(.copy)
+        c.draw(cg, in: CGRect(x: 0, y: 0, width: cg.width, height: cg.height))
+        let bytes = data.assumingMemoryBound(to: UInt8.self)
+        let result = points.map { x, y in
+            (0..<4).map { Double(bytes[y * c.bytesPerRow + x * 4 + $0]) / 255 }
+        }
+        withExtendedLifetime(c) {}
+        return result
+    }
     let f = UIGraphicsImageRendererFormat()
     f.scale = 2
     f.opaque = false
@@ -16,6 +32,13 @@ func probe_UIKit_UIGraphicsImageRenderer_retained_currentImage(_ r: Recorder) {
     let renderer = UIGraphicsImageRenderer(bounds: CGRect(x: 0, y: 0, width: 40, height: 30), format: f)
 
     var kept: UIGraphicsImageRendererContext?
-    let im = renderer.image { c in kept = c }
-    r.record("image", sizeValues(kept!.currentImage.size))
+    let im = renderer.image { c in
+        kept = c
+        c.cgContext.setFillColor(red: 1, green: 0, blue: 0, alpha: 1)
+        c.fill(CGRect(x: 3, y: 4, width: 12, height: 8))
+    }
+    let late = kept!.currentImage
+    r.record("image", sizeValues(late.size))
+    r.record("late", pixels(late, [(16,16),(50,40)]), as: .sample)
+    r.record("returned", pixels(im, [(16,16),(50,40)]), as: .sample)
 }

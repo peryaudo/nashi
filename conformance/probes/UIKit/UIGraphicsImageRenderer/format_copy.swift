@@ -25,9 +25,15 @@ func probe_UIKit_UIGraphicsImageRenderer_format_copy(_ r: Recorder) {
     f.scale = 3
     f.opaque = true
     r.record("original", values(f))
+    let opaqueCopy = f.copy() as! UIGraphicsImageRendererFormat
+    r.record("opaqueCopy", values(opaqueCopy))
+    r.record("opaqueEquality", [f === opaqueCopy, f == opaqueCopy])
     let first = renderer.format as! UIGraphicsImageRendererFormat
     let second = renderer.format as! UIGraphicsImageRendererFormat
     r.record("renderer", values(first))
+    let rendererCopy = first.copy() as! UIGraphicsImageRendererFormat
+    r.record("rendererCopy", values(rendererCopy))
+    r.record("rendererCopyEquality", [first === rendererCopy, first == rendererCopy])
     r.record("identity", first === second)
     first.scale = 4
     let im = renderer.image { c in

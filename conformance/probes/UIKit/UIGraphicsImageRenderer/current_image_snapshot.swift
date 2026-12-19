@@ -46,6 +46,7 @@ func probe_UIKit_UIGraphicsImageRenderer_current_image_snapshot(_ r: Recorder) {
 
     var before: UIImage?
     var after: UIImage?
+    var transformed: UIImage?
     let final = renderer.image { c in
         before = c.currentImage
         r.record("identity", before === c.currentImage)
@@ -53,10 +54,21 @@ func probe_UIKit_UIGraphicsImageRenderer_current_image_snapshot(_ r: Recorder) {
         c.fill(CGRect(x: 4, y: 4, width: 12, height: 12))
         after = c.currentImage
         c.cgContext.translateBy(x: 6, y: 0)
-        c.clip(to: CGRect(x: 0, y: 0, width: 4, height: 4))
+        c.clip(to: CGRect(x: 0, y: 6, width: 6, height: 6))
+        transformed = c.currentImage
     }
-    for (i, im) in [before!, after!, final].enumerated() {
+    for (i, im) in [before!, after!, transformed!, final].enumerated() {
         r.record("info_" + String(i), info(im))
-        r.record("pixels_" + String(i), pixels(im, [(16,16),(50,40)]), as: .sample)
+        let points = [(18,18),(28,28),(50,40)]
+        if let cg = im.cgImage {
+            for (index, point) in points.enumerated() {
+                let key = "pixel_" + String(i) + "_" + String(index)
+                if point.0 < cg.width && point.1 < cg.height {
+                    r.record(key, pixels(im, [point]), as: .sample)
+                } else {
+                    r.record(key, "outside image")
+                }
+            }
+        }
     }
 }
