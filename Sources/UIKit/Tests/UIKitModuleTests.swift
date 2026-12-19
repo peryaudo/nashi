@@ -7,7 +7,7 @@
 //
 // What is held: `canImport(UIKit)` is true and `import UIKit` resolves exactly when the module is
 // on the search path, acceptance test 4 of toolchain/acceptance passes with it and fails without
-// it, the module declares no public symbol, and the tool refuses what it cannot build from.
+// it, each public declaration has an API inventory entry, and the tool refuses what it cannot build from.
 
 import Foundation
 import XCTest
@@ -49,6 +49,7 @@ struct SymbolGraph: Decodable {
         }
 
         var names: Names
+        var pathComponents: [String]
     }
 
     var module: Module
@@ -266,12 +267,34 @@ final class UIKitAcceptanceTests: XCTestCase {
 final class UIKitPublicSymbolTests: XCTestCase {
     /// Re-exported modules contribute their own symbols to UIKit's graphs. Source locations
     /// identify the declarations and extensions that originate in UIKit itself.
-    func testTheModuleDeclaresNoPublicSymbol() throws {
+    func testTheModuleDeclaresOnlyDocumentedPublicSymbols() throws {
         let build = try ModuleBuild.made()
         let (_, graph) = try SymbolGraph.read(build.module)
         XCTAssertEqual(graph.module.name, "UIKit")
         XCTAssertTrue(graph.symbols.contains { $0.names.title == "CATransform3D" })
-        XCTAssertEqual(try declaredSymbols(in: build.module, sources: repository.appendingPathComponent("Sources/UIKit")), [])
+        XCTAssertEqual(try undocumentedSymbols(in: build.module, sources: repository.appendingPathComponent("Sources/UIKit")), [])
+    }
+
+    private struct APIDocs: Decodable {
+        struct Entry: Decodable {
+            var name: String
+        }
+
+        var module: String
+        var symbols: [Entry]
+    }
+
+    private func undocumentedSymbols(in output: URL, sources: URL) throws -> [String] {
+        let inventory = repository.appendingPathComponent("api-docs/UIKit.json")
+        guard try inventory.resourceValues(forKeys: [.isRegularFileKey]).isRegularFile == true else {
+            throw TestFailure(description: "\(inventory.path) is not a regular file")
+        }
+        let docs = try JSONDecoder().decode(APIDocs.self, from: Data(contentsOf: inventory))
+        guard docs.module == "UIKit" else {
+            throw TestFailure(description: "\(inventory.path) describes \(docs.module), expected UIKit")
+        }
+        let documented = Set(docs.symbols.map(\.name))
+        return try declaredSymbols(in: output, sources: sources).filter { !documented.contains($0) }
     }
 
     private func declaredSymbols(in output: URL, sources: URL) throws -> [String] {
@@ -284,7 +307,7 @@ final class UIKitPublicSymbolTests: XCTestCase {
             for symbol in graph.symbols {
                 if let uri = symbol.location?.uri, let location = URL(string: uri), location.isFileURL,
                    location.standardizedFileURL.path.hasPrefix(prefix) {
-                    names.append(symbol.names.title)
+                    names.append(symbol.pathComponents.joined(separator: "."))
                 }
             }
         }
@@ -292,7 +315,7 @@ final class UIKitPublicSymbolTests: XCTestCase {
     }
 
     /// The graph does show a public declaration when there is one, and an extension of a type of
-    /// another module as a second file, so the test above fails once the module declares either.
+    /// another module as a second file. Both undocumented declarations fail the inventory check.
     func testTheSymbolGraphShowsPublicDeclarations() throws {
         let build = try ModuleBuild.made()
         let declared = try build.build(["One.swift": "public func nashiDeclared() {}\nfunc notPublic() {}\n"], name: "declared")
@@ -300,14 +323,27 @@ final class UIKitPublicSymbolTests: XCTestCase {
         let one = try SymbolGraph.read(declared.out)
         XCTAssertEqual(one.files, ["UIKit.symbols.json"])
         XCTAssertEqual(one.graph.symbols.map(\.names.title), ["nashiDeclared()"])
-        XCTAssertEqual(try declaredSymbols(in: declared.out, sources: declared.out.deletingLastPathComponent().appendingPathComponent("sources")), ["nashiDeclared()"])
+        let declaredSources = declared.out.deletingLastPathComponent().appendingPathComponent("sources")
+        XCTAssertEqual(try declaredSymbols(in: declared.out, sources: declaredSources), ["nashiDeclared()"])
+        XCTAssertEqual(try undocumentedSymbols(in: declared.out, sources: declaredSources), ["nashiDeclared()"])
 
         let extended = try build.build(["Two.swift": "extension Int { public func nashiExtended() {} }\n"], name: "extended")
         XCTAssertTrue(extended.ended.silentSuccess, extended.ended.everything)
         let two = try SymbolGraph.read(extended.out)
         XCTAssertEqual(two.files, ["UIKit.symbols.json", "UIKit@Swift.symbols.json"])
         XCTAssertEqual(two.graph.symbols.map(\.names.title), [])
-        XCTAssertEqual(try declaredSymbols(in: extended.out, sources: extended.out.deletingLastPathComponent().appendingPathComponent("sources")), ["nashiExtended()"])
+        let extendedSources = extended.out.deletingLastPathComponent().appendingPathComponent("sources")
+        XCTAssertEqual(try declaredSymbols(in: extended.out, sources: extendedSources), ["Int.nashiExtended()"])
+        XCTAssertEqual(try undocumentedSymbols(in: extended.out, sources: extendedSources), ["Int.nashiExtended()"])
+    }
+
+    func testDocumentedPublicDeclarationPassesTheInventoryCheck() throws {
+        let build = try ModuleBuild.made()
+        let documented = try build.build(["One.swift": "public class UIView {}\n"], name: "documented")
+        XCTAssertTrue(documented.ended.silentSuccess, documented.ended.everything)
+        let sources = documented.out.deletingLastPathComponent().appendingPathComponent("sources")
+        XCTAssertEqual(try declaredSymbols(in: documented.out, sources: sources), ["UIView"])
+        XCTAssertEqual(try undocumentedSymbols(in: documented.out, sources: sources), [])
     }
 }
 
