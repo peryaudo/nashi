@@ -545,4 +545,19 @@ open class UIView: UIResponder, @preconcurrency NSCoding {
 
 @MainActor
 @objc(UIWindow)
-open class UIWindow: UIView {}
+open class UIWindow: UIView {
+    open var rootViewController: UIViewController? {
+        get { nashiUnimplemented("UIWindow.rootViewController") }
+        set { nashiUnimplemented("UIWindow.rootViewController") }
+    }
+    open var screen: UIScreen {
+        get { nashiUnimplemented("UIWindow.screen") }
+        set { nashiUnimplemented("UIWindow.screen") }
+    }
+    open var isKeyWindow: Bool { nashiUnimplemented("UIWindow.isKeyWindow") }
+    open var canBecomeKey: Bool { nashiUnimplemented("UIWindow.canBecomeKey") }
+    open func makeKeyAndVisible() { nashiUnimplemented("UIWindow.makeKeyAndVisible()") }
+    open func makeKey() { nashiUnimplemented("UIWindow.makeKey()") }
+    open func becomeKey() { nashiUnimplemented("UIWindow.becomeKey()") }
+    open func resignKey() { nashiUnimplemented("UIWindow.resignKey()") }
+}
