@@ -151,14 +151,16 @@ implementer answer in ordinary Work sets `workFinished: true` in run
 metadata. Successful Work steps in older run logs also count.
 
 The flow supplies each role with its own paths, the replayed commit and
-the main-side diff for those paths. For a merge driver refusal, the flow
+the path of a read-only main-side diff for those paths. The diff stays in a
+snapshot for the duration of the rebase resolution, so its size does not
+consume the worker's initial prompt. For a merge driver refusal, the flow
 also supplies the kind, all diagnostics and three read-only files made
 from index stages 1, 2 and 3 (base, current main side and replayed side).
 A missing stage 1 is represented by a labelled empty file when both sides
 added the path. The task tells the owner when the driver did not leave
 markers. The owner writes the entire merged document. Both hooks scope
-reads and writes to the assignment, with the three snapshots available
-only for reading. The flow passes the assigned paths as a JSON array in
+reads and writes to the assignment, with the diff and merge-side snapshots
+available only for reading. The flow passes the assigned paths as a JSON array in
 `NASHI_REBASE_PATHS` and the absolute snapshot paths as a JSON array in
 `NASHI_REBASE_INPUTS`. The worker continues its session of this run when
 available, leaves the resolution unstaged and answers with a summary or

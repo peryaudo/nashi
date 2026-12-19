@@ -53,6 +53,14 @@ class CheckOwners(unittest.TestCase):
             self.assertEqual(main(), 0)
         self.assertEqual(executed.count("tools/lint-integrity"), 1)
 
+    def test_unit_tests_run_for_a_change_of_a_test_or_of_the_command_nashi(self):
+        selected = CHECK["UNIT_PATHS"].match
+        for path in ("Tests/NashiBuildTests/test_build.py", "Tests/NashiRuntimeTests/NashiBuildTests.swift", "nashi",
+                     "Sources/nashi/main.swift"):
+            self.assertTrue(selected(path), path)
+        for path in ("docs/nashi", "nashi.md", "BACKLOG.md"):
+            self.assertFalse(selected(path), path)
+
     def test_similarity_work_budget_runs_for_changes_to_either_tree_or_tools(self):
         command = "python3 harness/tests/test_thirdparty_similarity.py"
         select = CHECK["tool_tests"]

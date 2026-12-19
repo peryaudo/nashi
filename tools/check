@@ -58,8 +58,8 @@ LAND_ONLY_LINTS = (
 # The self-tests of the tools and judges, run when a path of TOOL_PATHS changed.
 TOOL_PATHS = re.compile(r"(tools/|harness/|\.claude/|Makefile|conformance/ProbeKit/|oracle/|fuzz/)")
 # What the unit tests of the package (Package.swift) build or read: its targets, the sources the
-# Nashi target is built from and the tools that build it.
-UNIT_PATHS = re.compile(r"(Sources/|ThirdParty/|toolchain/|conformance/ProbeKit/|oracle/OracleHost/|tools/api-usage/"
+# Nashi target is built from, the command nashi and the tools that build it.
+UNIT_PATHS = re.compile(r"(Sources/|Tests/|nashi$|ThirdParty/|toolchain/|conformance/ProbeKit/|oracle/OracleHost/|tools/api-usage/"
                         r"|tools/swift-decls/|tools/build$|tools/check$|harness/env\.sh$|Package\.(swift|resolved)$)")
 SIMILARITY_TEST = "python3 harness/tests/test_thirdparty_similarity.py"
 TOOL_TESTS = ["python3 -B tools/api-usage/Tests/test_coverage.py", "python3 -B harness/tests/test_api_docs_check.py",

@@ -54,7 +54,7 @@ HELD = "/".join(["conformance", "holdout", "Demo", "Zed", "zz_none.swift"])
 LINE = "- [ ] fix %s -- make the demo true" % ITEM
 
 AGENT_RUN = r'''#!/usr/bin/env python3
-import json, os, re, shlex, subprocess, sys
+import hashlib, json, os, re, shlex, subprocess, sys
 if sys.argv[1:] == ["--preflight"]:
     sys.exit(0)
 root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -133,10 +133,21 @@ if raw := os.environ.get("NASHI_REBASE_PATHS"):
             event = dict(cwd=wt, agent_type="nashi-" + role, tool_name=tool, tool_input=tool_input)
             result = subprocess.run([sys.executable, hook], input=json.dumps(event), capture_output=True, text=True)
             assert result.returncode == 2 and "paths assigned to this role" in result.stderr, result
-    if "sides" in how:
+    if "sides" in how or "diffSize" in how:
         inputs = json.loads(os.environ["NASHI_REBASE_INPUTS"])
-        assert len(inputs) == 3, inputs
-        for source, expected in zip(inputs, how["sides"]):
+        assert len(inputs) == (4 if "sides" in how else 1), inputs
+        assert inputs[0] in task, task
+        assert os.stat(inputs[0]).st_mode & 0o777 == 0o400, inputs[0]
+        with open(inputs[0]) as stream:
+            main_diff = stream.read()
+        assert main_diff.startswith("diff --git "), main_diff
+        if "diffSize" in how:
+            assert len(main_diff) >= how["diffSize"], len(main_diff)
+            assert len(task) < how["diffSize"], len(task)
+        if "diffSHA256" in how:
+            with open(inputs[0], "rb") as stream:
+                assert hashlib.sha256(stream.read()).hexdigest() == how["diffSHA256"]
+        for source, expected in zip(inputs[1:], how.get("sides", [])):
             assert source in task, task
             with open(source) as stream:
                 assert stream.read() == expected, source
@@ -1634,6 +1645,47 @@ class StartRebaseTest(Scratch):
         if current:
             git(self.root, "branch", "-f", self.branch, main)
         return prior if kept else None, main
+
+    def test_large_api_docs_rebase_handoff_uses_read_only_diff(self):
+        from test_api_docs_merge import entry, text
+
+        root = Path(self.root)
+        driver_path = "tools/api-docs-merge"
+        shutil.copy2(Path(ROOT, driver_path), root / driver_path)
+        write(root / ".gitattributes", "api-docs/*.json merge=nashi-api-docs\n")
+        names = [f"member{i}" for i in range(40)]
+        base = text([entry(name) for name in names])
+        main = text([entry(name, declaration="func " + name + "(" + "x" * 4096 + ")",
+                           area="Foundation/Main") for name in names])
+        replayed = text([entry(name, area="Foundation/Item") for name in names])
+        write(root / self.protected, base)
+        self.commit(root, "install API merge driver", ".gitattributes", self.protected, driver_path)
+        subprocess.run([driver_path, "--register"], cwd=root, check=True, capture_output=True)
+        self.advance(conflict=self.protected, contents=(replayed, main))
+        self.scenario({"implementer": {"turns": [dict(resolve="owned", resolution=main,
+                                                        sides=[base, main, replayed], diffSize=131072)]}})
+        result = self.run_kind("fix")
+        self.assertEqual(result["status"], "landed", result)
+        self.assertEqual(git(root, "show", f"main:{self.protected}"), main)
+        first = self.calls()[0]
+        self.assertEqual(first["mode"], "fresh")
+        for name in names:
+            self.assertIn(f'conflict: the entry {{"name": "{name}"', first["task"])
+
+    def test_multi_million_character_diff_stays_in_read_only_file(self):
+        path = "Sources/demo.txt"
+        main = "main-side text " * 250000 + "\n"
+        _, onto = self.advance(conflict=path, contents=("item side\n", main))
+        expected = subprocess.check_output(["git", "diff", "--no-ext-diff", "--no-textconv",
+                                            "--no-renames", "--no-color", onto + "^", onto,
+                                            "--", path], cwd=self.root)
+        self.scenario({"implementer": {"turns": [dict(resolve="owned", diffSize=3000000,
+                                                        diffSHA256=hashlib.sha256(expected).hexdigest())]}})
+        result = self.run_kind("fix")
+        self.assertEqual(result["status"], "landed", result)
+        task = self.calls()[0]["task"]
+        self.assertNotIn("main-side text", task)
+        self.assertLess(len(task), 10000)
 
     def test_park_removes_the_rest_of_a_worktree_git_has_forgotten(self):
         # A build still writing while git removes the worktree makes it leave a directory it no longer knows.
