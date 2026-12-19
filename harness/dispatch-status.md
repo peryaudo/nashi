@@ -12,8 +12,9 @@ without consulting the queue, processes or load itself.
   cleanup. The `dispatcher-started` event follows cleanup, before item adoption
   and the first tick.
 - `load` is the object from `tools/load`. It reports `cpu_busy` as a
-  percentage, `mem_available_gib` in GiB, the integer count `items` and
-  the boolean decision `room`. An empty object means load was unavailable.
+  percentage, `mem_available_gib` in GiB, the integer count `items`,
+  the integer count `waiting` of those that wait for the oracle's answer
+  about an area and take no place, and the boolean decision `room`. An empty object means load was unavailable.
 - `runs` is an array. Each entry gives the strings `item`, `flow` and
   `phase`, integer elapsed `minutes`, and boolean `alive`. A run can remain
   listed after it ends. `ended_unrecorded` is then true. `last` is the

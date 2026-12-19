@@ -10620,6 +10620,56 @@ exit 1
         self.assertEqual(schema["required"], ["a"])
 
 
+class LoadTest(unittest.TestCase):
+    """tools/load: which items take one of the places."""
+
+    def setUp(self):
+        self.root = Path(os.path.realpath(self.enterContext(tempfile.TemporaryDirectory())))
+        (self.root / "tools").mkdir()
+        (self.root / "harness").mkdir()
+        shutil.copy(os.path.join(ROOT, "tools/load"), self.root / "tools/load")
+        write(self.root / "harness/oracle-request", "import sys\nprint(1, flush=True)\nsys.stdin.read()\n")
+        samples = self.root / "home/.cache/nashi-profiler/utilization.tsv"
+        samples.parent.mkdir(parents=True)
+        samples.write_text("%f\t20\n" % (time.time() + 30))
+        for command in (["init", "-q", "-b", "main"], ["-c", "user.name=t", "-c", "user.email=t@t", "commit", "-q", "--allow-empty", "-m", "a"]):
+            subprocess.run(["git", "-C", self.root, *command], check=True)
+
+    def items(self, *names):
+        for name in names:
+            subprocess.run(["git", "-C", self.root, "worktree", "add", "-q", "-b", "item/" + name, self.root / ".worktrees" / name], check=True)
+
+    def request(self, item, *arguments):
+        process = subprocess.Popen([sys.executable, self.root / "harness/oracle-request", *arguments], cwd=self.root / ".worktrees" / item,
+                                   stdin=subprocess.PIPE, stdout=subprocess.PIPE)
+        self.addCleanup(process.communicate)
+        process.stdout.readline()
+
+    def load(self, at_work, worktrees):
+        env = dict(os.environ, HOME=str(self.root / "home"), NASHI_MAX_ITEMS=str(at_work), NASHI_MAX_WORKTREES=str(worktrees))
+        done = subprocess.run([sys.executable, self.root / "tools/load"], env=env, capture_output=True, text=True, check=True)
+        found = json.loads(done.stdout)
+        # The free memory of the machine the test runs on decides nothing here.
+        if found["mem_available_gib"] <= 8.1:
+            self.skipTest("not enough free memory for any item")
+        return found["items"], found["waiting"], found["room"]
+
+    def test_an_item_that_waits_for_an_area_takes_no_place(self):
+        self.items("A_a", "B_b", "C_c")
+        self.assertEqual(self.load(3, 9), (3, 0, False))
+        self.assertEqual(self.load(4, 9), (3, 0, True))
+        self.request("A_a", "--area", "A/a")
+        self.request("A_a", "--area", "A/b")
+        self.assertEqual(self.load(3, 9), (3, 1, True))
+        self.assertEqual(self.load(2, 9), (3, 1, False))
+        self.assertEqual(self.load(3, 3), (3, 1, False))
+
+    def test_a_fuzz_request_leaves_its_item_at_work(self):
+        self.items("A_a")
+        self.request("A_a", "fuzz/Foundation/batches/a.json", "--timeout", "7200")
+        self.assertEqual(self.load(1, 9), (1, 0, False))
+
+
 class CodexHookTest(unittest.TestCase):
     """.claude/hooks/codex.py gives a Codex session the rules of pretool.py for its role."""
     HOOK = os.path.join(ROOT, ".claude", "hooks", "codex.py")

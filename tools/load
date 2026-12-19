@@ -1,10 +1,12 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: Apache-2.0
 """Whether the machine has room for one more item: prints {"cpu_busy", "mem_available_gib",
-"items", "room"}. CPU busy % is over the last minute, from the samples of /proc/stat that
+"items", "waiting", "room"}. CPU busy % is over the last minute, from the samples of /proc/stat that
 tools/profiler keeps, or over a few seconds sampled here when it is not running. There is room
 while the CPUs are below CPU_BUSY, the memory available holds one more item's measured peak
-(ITEM_PEAK_GIB), and fewer than NASHI_MAX_ITEMS (default 12) item worktrees exist."""
+(ITEM_PEAK_GIB), fewer than NASHI_MAX_ITEMS (default 12) items are at work, and fewer than
+NASHI_MAX_WORKTREES (default 20) item worktrees exist. An item is not at work while it waits for
+the oracle's answer about an area: there is one simulator, and the wait uses nothing here."""
 import json
 import os
 import subprocess
@@ -12,6 +14,7 @@ import time
 
 CPU_BUSY = 90.0
 ITEM_PEAK_GIB = 8  # one `make check` of Foundation peaked at 6.4 GiB (2026-12-07), rounded up
+WORKTREES = os.path.join(os.path.dirname(os.path.dirname(os.path.realpath(__file__))), ".worktrees")
 SAMPLES = os.path.expanduser("~/.cache/nashi-profiler/utilization.tsv")
 
 
@@ -35,10 +38,30 @@ def busy():
     return 100.0 * (1 - (idle2 - idle) / max(1, total2 - total))
 
 
+def waiting():
+    """The item worktrees in which `harness/oracle-request --area` runs. The requests of a fuzz run
+    are not counted: its Linux side works meanwhile."""
+    found = set()
+    for pid in filter(str.isdigit, os.listdir("/proc")):
+        try:
+            with open("/proc/%s/cmdline" % pid, "rb") as f:
+                words = f.read().split(b"\0")
+            if b"--area" not in words or not any(word.endswith(b"harness/oracle-request") for word in words[:3]):
+                continue
+            place = os.path.relpath(os.readlink("/proc/%s/cwd" % pid), WORKTREES).split(os.sep)[0]
+        except OSError:  # it ended, or is another user's
+            continue
+        if place not in (os.curdir, os.pardir):
+            found.add(place)
+    return len(found)
+
+
 with open("/proc/meminfo") as f:
     available = [int(line.split()[1]) for line in f if line.startswith("MemAvailable:")][0] / 1024 ** 2
 root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 items = subprocess.run(["git", "-C", root, "worktree", "list", "--porcelain"], capture_output=True, text=True).stdout.count("branch refs/heads/item/")
 cpu = busy()
-room = cpu < CPU_BUSY and available > ITEM_PEAK_GIB and items < int(os.environ.get("NASHI_MAX_ITEMS", "12"))
-print(json.dumps({"cpu_busy": round(cpu, 1), "mem_available_gib": round(available, 1), "items": items, "room": room}))
+idle = min(items, waiting())
+room = (cpu < CPU_BUSY and available > ITEM_PEAK_GIB and items - idle < int(os.environ.get("NASHI_MAX_ITEMS", "12"))
+        and items < int(os.environ.get("NASHI_MAX_WORKTREES", "20")))
+print(json.dumps({"cpu_busy": round(cpu, 1), "mem_available_gib": round(available, 1), "items": items, "waiting": idle, "room": room}))
