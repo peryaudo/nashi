@@ -248,10 +248,23 @@ colors. The true exterior contour and the distance to it from those positions re
   `masksToBounds`, remains unspecified. To locate the actual exterior contour, scan pixel centers
   across the left and top edges and corners of 40×40 at radii 36 and 40, 60×36 and 36×60 at radii
   48 and 60, including (-4.5, 0.5) and its transposed point. Record the snapshot and RGBA in paired
-  background and clipping cases, with a covering child extending beyond the scan. Edge coverage
-  measurements belong to CoreGraphics/EdgeCoverage. The resulting contour could establish
-  clearance for exterior interior-only samples and distinguish the candidate path from the
-  additional exterior coverage observed above.
+  background and clipping cases, with a covering child extending beyond the scan. A bounded
+  scan can use the existing root and parent origins with the child extending 16 points past
+  every side, and the pixel centers from -7.5 through 7.5 on both axes relative to each of the
+  four corners (reflect the same offsets about the right and bottom edges). Compare all
+  paired RGBA values, including fractional coverage. The background and clip colors in the
+  historical goldens above distinguish coverage of the background from coverage of its child.
+  This experiment would intentionally sample the contour and its antialiased pixels. It
+  requires a separate edge-coverage item with the UIKit/CALayer rendering setup, analogous to
+  the deliberate edge measurements in CoreGraphics/EdgeCoverage. R24 and the current item goal
+  require points away from edges, and memo recording rule 6 requires one point of clearance
+  around the entire pixel. The final paired grids already have full or empty coverage at every
+  retained coordinate in the latest goldens. Adding a dense exterior scan here would reintroduce
+  the partial-coverage samples removed by the preceding repairs. Sparse samples at unobserved
+  exterior positions cannot establish the actual contour or guarantee the required clearance.
+  The separate scan could establish clearance for exterior interior-only samples and distinguish
+  the candidate path from the additional exterior coverage observed above. No additional oracle
+  request for SolidColorViews is needed for this memo clarification.
 
 ## How every probe records
 
