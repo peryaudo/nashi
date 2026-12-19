@@ -19,6 +19,6 @@ func probe_CoreGraphics_BlendModes_layer_clip_box_bounded(_ r: Recorder) {
     let c = bitmap()
     c.beginTransparencyLayer(in: center, auxiliaryInfo: nil)
     let box = c.boundingBoxOfClipPath
-    r.record("clip", [box.origin.x, box.origin.y, box.width, box.height])
+    r.record("clip", [Double(box.origin.x), Double(box.origin.y), Double(box.width), Double(box.height)])
     c.endTransparencyLayer()
 }

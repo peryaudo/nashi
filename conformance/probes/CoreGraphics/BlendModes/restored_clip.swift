@@ -22,5 +22,5 @@ func probe_CoreGraphics_BlendModes_restored_clip(_ r: Recorder) {
     c.clip(to: center)
     c.endTransparencyLayer()
     let box = c.boundingBoxOfClipPath
-    r.record("clip", [box.origin.x, box.origin.y, box.width, box.height])
+    r.record("clip", [Double(box.origin.x), Double(box.origin.y), Double(box.width), Double(box.height)])
 }

@@ -22,5 +22,5 @@ func probe_CoreGraphics_BlendModes_restored_transform(_ r: Recorder) {
     c.translateBy(x: 5, y: 7)
     c.endTransparencyLayer()
     let t = c.ctm
-    r.record("transform", [t.a, t.b, t.c, t.d, t.tx, t.ty])
+    r.record("transform", [Double(t.a), Double(t.b), Double(t.c), Double(t.d), Double(t.tx), Double(t.ty)])
 }
