@@ -347,15 +347,25 @@ and sample coordinates. The observations apply to the tested renderer and inputs
 - U34. `draw_assigned_image` records the assigned image's red and magenta
   samples and zero calls to draw(in:).
 
+## Additional probes awaiting oracle answers
+
+- U21. The new `nine_parts_pixel_*` probes use a distinct color for each source
+  pixel, encoding its column in red and row in green. They record the complete
+  horizontal and vertical destination center traces with default interpolation
+  and with interpolation disabled. The traces deliberately include the seams,
+  an exception to the flat-cell sampling rule, to distinguish exact stretch
+  intervals. Inputs cover a zero or tiny rectangle centered at a source-pixel
+  boundary or center, and zero width and height separately.
+- U29. The new `image_mask_clear_*` and `image_mask_black_*` probes repeat
+  the same mask and interior sample points on clear and opaque black backgrounds
+  with red and green context fill colors. The clear samples establish the
+  premultiplied foreground RGBA, and the black samples distinguish composition
+  and any effect of the context fill.
+
 ## Not probed
 
 - `contentsRect`, `contentsCenter` and `contentsScale` with NaN or infinity: setting each, reading it back and
   drawing image A with `resize` and `center` would settle them.
-- The exact one-pixel stretch interval for zero or very small contentsCenter dimensions:
-  use an image with a different color in every source pixel around the center and sample
-  the stretched region and seams. The broad cells in U21 do not distinguish the interval.
-- The mask foreground RGBA: repeat U29 with the same mask on clear and opaque black
-  backgrounds and with a different context fill color.
 - What the screen shows as opposed to `render(in:)`. Only a screenshot of a window would tell.
 - `minificationFilterBias` other than 0 with `trilinear`: the image of U23 with biases -1 and 1.
 - These properties under a transform, and layers with a mask or filters: the layouts above with a
