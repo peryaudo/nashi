@@ -1,0 +1,16 @@
+{
+  "probe": "CoreGraphics/Stroke/gray_negative",
+  "records": [
+    {
+      "key": "pixels",
+      "kind": "sample",
+      "value": [
+        [0.0, 0.0, 0.0, 0.701961],
+        [0.0, 0.0, 0.0, 0.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5ccdd0b63a2bbdf85dcc45dc14ec8cfff2bf78e071e0e497b9e41c611458dee9"
+}
