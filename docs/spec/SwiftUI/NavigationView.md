@@ -81,9 +81,10 @@ The public goldens record the following observations at 402 by 874 points.
 ### Layout and structure
 
 - V1, V6. `titled_stack_style` and `titled_explicit_style` record a bar at (0,62,402,106), content at (0,168,402,672), and toolbar item at (342,69,40,30). Both record title A and two A labels. In contrast to the documented title behavior in D4, `titled_default` records the same bar and content, but an empty controller title, one space label and no item preference or item body evaluation. A second capture after an additional 0.30 seconds of run-loop driving records the same values and structural snapshot.
-- `fixed_flag_content` records centered 300 by 200 content at (51,404), with the toolbar button content at (336,69,40,30). `fixed_flag_default` has the same content frame but the blank bar.
+- `fixed_flag_content` records centered 300 by 200 content at (51,404), with the toolbar button content at (336,69,40,30). `fixed_flag_default` has the same content frame but the blank bar. Compared with the plain toolbar view at x=342,
+  the button label is inset six further points within its capsule. The target uses a ten-point horizontal inset for a button, preserving the four-point inset for plain toolbar views described in NavigationStack U1.
 - V2. `untitled_default` and `untitled_fixed` retain the blank large bar; `untitled_default` also records unchanged frames, label, controller count, root and owner counts and snapshot at the longer settle. `untitled_stack_style` has no bar and content begins at y=62. `untitled_toolbar` records a 54-point bar and content starting at y=116, with no title labels.
-- V3. `stack_flag_default` and `stack_flag_explicit_style` have identical recorded frames, title, label text and counts; the stack's item body runs twice.
+- V3. `stack_flag_default` and `stack_flag_explicit_style` have identical recorded frames, title, label text and counts; the stack's item body runs twice. The target refreshes the button label when the initial root toolbar transfers into its navigation-bar host (NavigationStack U1).
 - V4. `two_builder_children` records only the first child's frame and body, no title and no bar.
 - V5. `inner_style` records the same initial blank bar and root frame as the default container.
 - S1, S2. The mounted cases record one navigation controller with one controller on its stack. The snapshots record the view hierarchy and the title and label values above. Automatic-style snapshots contain a public UIView enclosing the title and bar decoration; the explicit stack style and NavigationStack snapshots expose the title labels and decoration without that public wrapper.
@@ -118,7 +119,7 @@ oracle readings confirm the default layout in this compact-width case (D7a, D7b)
 ## Not probed
 
 Pushing inside a `NavigationView` needs a tap, which no public call on the oracle's host delivers
-([TouchEvents](../UIKit/TouchEvents.md)); only the forms of [NavigationStack](NavigationStack.md) by path can be driven, and a `NavigationView` has no path. So pushing and popping are not probed here. The longer-settle readings establish that the initial blank bar persists through the additional 0.30-second interval in the three revised probes. Longer intervals are unprobed. Whether an unrelated owner update or an independently updating child title causes the same transition is unprobed.
+([TouchEvents](../UIKit/TouchEvents.md)); only the forms of [NavigationStack](NavigationStack.md) by path can be driven, and a `NavigationView` has no path. So pushing and popping are not probed here. The longer-settle readings establish that the initial blank bar persists through the additional 0.30-second interval in the three revised probes. Longer intervals are unprobed. Whether an unrelated owner update or an independently updating child title causes the same transition is unprobed. The minimum capsule width and horizontal label inset for buttons with other ideal sizes, wrapped buttons, and their evaluations when pushed or popped are unprobed.
 
 ## Declarations
 

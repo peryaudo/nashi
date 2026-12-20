@@ -28,11 +28,10 @@ The behavior this area covers is in [the memo](../../spec/SwiftUI/NavigationView
 
 ## Public check differences
 
-The target judge reports **19/23 PASS (3 FAIL, 1 TRAP)** for the revised public probes. Both style compile probes and `titled_automatic_style` pass.
+The target judge reports **22/23 PASS (1 TRAP)** for the revised public probes. Both style compile probes and `titled_automatic_style` pass.
 
 - `titled_columns_style`: the oracle records a blank large bar at (0,62,402,106), the root at (0,168,402,672), owner and root counts of one and no toolbar evaluation, unchanged after the longer settle. The target reaches `nashiUnimplemented("View.navigationViewStyle(_:)")` during column layout, which is excluded by the goal.
-- `fixed_flag_content`: the oracle records the toolbar button label frame at (336,69,40,30) in both preference readings, and the target places it at (342,69,40,30).
-- `stack_flag_default` and `stack_flag_explicit_style`: both record the same toolbar button label frame difference, and the oracle's item body count is two while the target's is one. These are gaps in the shared NavigationStack toolbar hosting and button layout. The content snapshots pass where the judge does not report a difference.
+`fixed_flag_content`, `stack_flag_default` and `stack_flag_explicit_style` now pass with the toolbar button label at (336,69,40,30) and the stack item body count of two. The label's first transfer into the stack's bar host reevaluates the label, and a button item has a larger horizontal inset than plain toolbar content. The NavigationStack rerun reports 33/81 PASS, 48 FAIL, matching its documented baseline.
 
 ## Title label geometry
 
@@ -55,7 +54,7 @@ For the following automatic-style probes the blank large title in the initial sn
 - `navigation_view_fixed_flag_default`, `navigation_view_inner_style`, `navigation_view_titled_default`
 - `navigation_view_title_change_default`, `navigation_view_untitled_default`, `navigation_view_untitled_fixed`
 
-The longer-settle records in `navigation_view_titled_default`, `navigation_view_untitled_default` and `navigation_view_title_change_default` retain the initial blank bar through the additional 0.30-second observation interval. The judge reports the same blank-label width difference in these second snapshots. In `navigation_view_title_change_default` the large title B after the update is 22.333333 points wide on the oracle and 24.666667 on the target. The judge limits the reported differences per probe. The three toolbar button cases also have the preference and count gaps recorded above.
+The longer-settle records in `navigation_view_titled_default`, `navigation_view_untitled_default` and `navigation_view_title_change_default` retain the initial blank bar through the additional 0.30-second observation interval. The judge reports the same blank-label width difference in these second snapshots. In `navigation_view_title_change_default` the large title B after the update is 22.333333 points wide on the oracle and 24.666667 on the target. The judge limits the reported differences per probe.
 
 ## Open behavior beyond the closed probe set
 

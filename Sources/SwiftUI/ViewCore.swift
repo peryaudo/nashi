@@ -3049,11 +3049,22 @@ internal nonisolated enum NavigationTarget {
     let make: (NavigationElement) -> any View
 }
 
+private protocol NavigationToolbarButton {}
+extension Button: NavigationToolbarButton {}
+
 @MainActor private struct NavigationToolbarInput {
     let view: any View
     let node: ViewNode
     let environment: EnvironmentValues
     let revision: Int
+
+    var isButton: Bool { view is any NavigationToolbarButton }
+
+    func measure(_ layout: ViewLayout, width: CGFloat) -> (size: CGSize, capsuleWidth: CGFloat) {
+        let inset: CGFloat = isButton ? 10 : 4
+        let size = layout.size(CGSize(width: max(0, width - 32 - 2 * inset), height: 36))
+        return (size, max(44, size.width + 2 * inset))
+    }
 }
 
 @MainActor private struct NavigationToolbarLayout {
@@ -3521,8 +3532,7 @@ internal nonisolated struct NavigationStackView<Root: View>: View, LayoutView {
                 var trailing = rect.maxX - 16
                 for item in screens[index].toolbar {
                     let layout = item.layout
-                    let size = layout.size(CGSize(width: max(0, rect.width - 40), height: 36))
-                    let capsuleWidth = max(44, size.width + 8)
+                    let (size, capsuleWidth) = item.input.measure(layout, width: rect.width)
                     let y = (shown ? barFrame.minY : 0) + (44 - size.height) / 2
                     let frame = CGRect(x: trailing - (capsuleWidth + size.width) / 2, y: y, width: size.width, height: size.height)
                     engine.navigationScreen = screens[index]
@@ -3553,8 +3563,7 @@ internal nonisolated struct NavigationStackView<Root: View>: View, LayoutView {
                     var trailing = rect.maxX - 16
                     for item in items {
                         let layout = engine.build(item.view, node: item.node, environment: item.environment, revision: item.revision)
-                        let size = layout.size(CGSize(width: max(0, rect.width - 40), height: 36))
-                        let capsuleWidth = max(44, size.width + 8)
+                        let (size, capsuleWidth) = item.measure(layout, width: rect.width)
                         let frame = CGRect(x: trailing - (capsuleWidth + size.width) / 2, y: (44 - size.height) / 2, width: size.width, height: size.height)
                         _ = HiddenLayout.$active.withValue(true) { layout.render(in: frame) }
                         trailing -= capsuleWidth + 8
@@ -3583,9 +3592,13 @@ internal nonisolated struct NavigationStackView<Root: View>: View, LayoutView {
                 // The initial root toolbar moves from its initial appearance into
                 // its navigation-bar host. Later destinations mount directly there.
                 if !legacy && !hasBack && !screen.toolbar.isEmpty {
-                    let items = screen.toolbar.map(\.node)
+                    let items = screen.toolbar.map(\.input)
                     engine.enqueueDelivery {
-                        let removals = items.reversed().flatMap { $0.transferNavigationAppearance() }
+                        let removals = items.reversed().flatMap { $0.node.transferNavigationAppearance() }
+                        for item in items where item.isButton {
+                            // Reevaluate the button label when it moves into the bar host.
+                            item.node.children[0]?.refreshNavigationContent()
+                        }
                         for removal in removals { removal() }
                         engine.invalidate()
                     }
