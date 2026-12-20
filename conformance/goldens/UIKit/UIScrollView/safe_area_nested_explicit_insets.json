@@ -1,0 +1,53 @@
+{
+  "probe": "UIKit/UIScrollView/safe_area_nested_explicit_insets",
+  "records": [
+    {
+      "key": "beforeSafe",
+      "kind": "geometry",
+      "value": [62.0, 0.0, 0.0, 0.0]
+    },
+    {
+      "key": "beforeAdjusted",
+      "kind": "geometry",
+      "value": [62.0, 0.0, 0.0, 0.0]
+    },
+    {
+      "key": "beforeOuterAdjusted",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 0.0, 0.0]
+    },
+    {
+      "key": "neverSafe",
+      "kind": "geometry",
+      "value": [62.0, 0.0, 0.0, 0.0]
+    },
+    {
+      "key": "neverAdjusted",
+      "kind": "geometry",
+      "value": [62.0, 0.0, 0.0, 0.0]
+    },
+    {
+      "key": "neverOuterAdjusted",
+      "kind": "geometry",
+      "value": [10.0, 0.0, 20.0, 0.0]
+    },
+    {
+      "key": "automaticSafe",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 0.0, 0.0]
+    },
+    {
+      "key": "automaticAdjusted",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 0.0, 0.0]
+    },
+    {
+      "key": "automaticOuterAdjusted",
+      "kind": "geometry",
+      "value": [72.0, 0.0, 54.0, 0.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bf753fe1d9d6045b4c6d84574cde4edf6202d37a2ca430efe56913a1d41db299"
+}

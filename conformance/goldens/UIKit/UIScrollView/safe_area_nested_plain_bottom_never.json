@@ -1,0 +1,38 @@
+{
+  "probe": "UIKit/UIScrollView/safe_area_nested_plain_bottom_never",
+  "records": [
+    {
+      "key": "beforeSafe",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 34.0, 0.0]
+    },
+    {
+      "key": "beforeOuterOffset",
+      "kind": "geometry",
+      "value": [0.0, 0.0]
+    },
+    {
+      "key": "endSafe",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 34.0, 0.0]
+    },
+    {
+      "key": "endOuterOffset",
+      "kind": "geometry",
+      "value": [0.0, 600.0]
+    },
+    {
+      "key": "endLayoutSafe",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 34.0, 0.0]
+    },
+    {
+      "key": "endLayoutOuterOffset",
+      "kind": "geometry",
+      "value": [0.0, 600.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1b4b0060b159f7c72192d583de49decd32bbf96501e16b5da010cdd5daac9487"
+}
