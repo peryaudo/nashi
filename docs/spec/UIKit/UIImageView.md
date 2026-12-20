@@ -557,7 +557,10 @@ U33 and the center and placement observations in Q17.
   filtering. The target agrees on the growing-axis edge and transposition, but
   predicts red 81 and 91 where the oracle records 85 and 94. The signed coefficient
   quantization at this additional reduction ratio is unresolved; the black impulse
-  sweeps at 32:8 and 32:11 did not expose the negative lobes.
+  sweeps at 32:8 and 32:11 did not expose the negative lobes. Comparing independent
+  coefficient rounding, truncation and normalization with a remainder assigned to
+  the maximum weight did not match all the committed reductions. The existing
+  cumulative model remains the one that passes the earlier reduction probes.
   The two alpha cases, reduced to 11×6, agree within the sample tolerance. The
   transparent-to-orange edge has oracle alpha 118 at column 4, and column 5 is
   opaque with green 84. The colored-band transition records premultiplied red 22,
@@ -572,11 +575,14 @@ both adjoining cap intervals. The target expands the zero source center by half
 of a pixel on either side, adjusts the corresponding destination caps, and maps
 all destination pixels in one draw to avoid seams at the fractional boundaries.
 For example, 16-pixel caps on a 32-pixel source have leading and trailing extents
-of 15.5 pixels each, with the middle stretched between them. A regression test
-checks the default interpolation trace and opaque coverage across the whole view.
-Overlapping, negative, or fractional source-pixel caps, zero centers at the
-outer source edge, and reduction of a band in a zero-center image are unsupported.
-The renderer traps instead of rounding or silently omitting a source interval.
+of 15.5 pixels each, with the middle stretched between them. The nonempty-center
+path also maps all destination pixels in a single draw, using the applicable
+source interval and local device scale for filtering. Outer image coverage is
+applied once, so fractional internal boundaries cannot introduce translucent
+seams. Regression tests cover zero centers and opaque nonempty centers in centered,
+fractionally enlarged, and fractionally reduced destinations. Overlapping, negative,
+or fractional source-pixel caps, zero centers at the outer source edge, and reduction
+of a band in a zero-center image are unsupported.
 
 ### Not probed
 

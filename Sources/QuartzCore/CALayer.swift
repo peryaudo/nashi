@@ -458,8 +458,8 @@ open class CALayer: NSObject, NSSecureCoding {
             let leadingX = caps.origin.x * scale, trailingX = caps.size.width * scale
             let leadingY = caps.origin.y * scale, trailingY = caps.size.height * scale
             let pixelWidth = CGFloat(image.width), pixelHeight = CGFloat(image.height)
-            // Reject overlapping, negative or fractional caps before cropping can
-            // standardize or widen them (UIImageView Q17, LayerContents U21).
+            // Only nonoverlapping integer source caps are observed in Q17.
+            // LayerContents U21 supplies the zero-center boundary rule.
             guard [leadingX, trailingX, leadingY, trailingY].allSatisfy({
                 $0.isFinite && $0 >= 0 && $0 == $0.rounded()
             }), leadingX + trailingX <= pixelWidth, leadingY + trailingY <= pixelHeight else {
@@ -484,38 +484,48 @@ open class CALayer: NSObject, NSSecureCoding {
             let top = sourceY[1] / scale, bottom = (pixelHeight - sourceY[2]) / scale
             let destX = [0, left / size.width, 1 - right / size.width, 1]
             let destY = [0, top / size.height, 1 - bottom / size.height, 1]
-            if zeroX || zeroY {
-                // Draw once so fractional boundaries have no independent slice
-                // coverage or overlap. Sampling uses the original neighboring pixels.
-                let transform = ctx.ctm
-                let deviceX = (transform.a * transform.a + transform.b * transform.b).squareRoot() / size.width
-                let deviceY = (transform.c * transform.c + transform.d * transform.d).squareRoot() / size.height
+            // All parts share the image's outer coverage. The sampling interval
+            // changes at each cap boundary, but coverage is applied only once.
+            let transform = ctx.ctm
+            let deviceWidth = (transform.a * transform.a + transform.b * transform.b).squareRoot()
+            let deviceHeight = (transform.c * transform.c + transform.d * transform.d).squareRoot()
+            let zeroCenter = zeroX || zeroY
+            if zeroCenter {
+                let deviceX = deviceWidth / size.width, deviceY = deviceHeight / size.height
                 guard deviceX >= scale, deviceY >= scale,
                       (size.width - left - right) * deviceX >= sourceX[2] - sourceX[1],
                       (size.height - top - bottom) * deviceY >= sourceY[2] - sourceY[1] else {
                     nashiUnimplemented("CALayer.render(in:)")
                 }
-                func map(_ coordinate: CGFloat, source: [CGFloat], destination: [CGFloat]) -> CGFloat {
-                    let index = coordinate < destination[1] ? 0 : coordinate < destination[2] ? 1 : 2
-                    let length = destination[index + 1] - destination[index]
-                    if length == 0 { return source[index + 1] }
-                    let fraction = (coordinate - destination[index]) / length
-                    return source[index] + fraction * (source[index + 1] - source[index])
+            }
+            func map(_ coordinate: CGFloat, source: [CGFloat], destination: [CGFloat],
+                     deviceExtent: CGFloat) -> (LayerImageAxisSample, Int) {
+                var index = 0
+                for part in 0..<3 where destination[part + 1] > destination[part] {
+                    index = part
+                    if coordinate < destination[part + 1] { break }
                 }
-                ctx.drawLayerImage(image, in: unit) { u, v in
-                    CGPoint(x: map(u, source: sourceX, destination: destX),
-                            y: map(v, source: sourceY, destination: destY))
+                let length = destination[index + 1] - destination[index]
+                let fraction = (coordinate - destination[index]) / length
+                let sourceLength = source[index + 1] - source[index]
+                if zeroCenter {
+                    // The half-pixel intervals sample the original neighbors (U21).
+                    return (LayerImageAxisSample(coordinate: source[index] + fraction * sourceLength,
+                                                offset: 0, count: Int(source[3]), deviceScale: 1), index)
                 }
-            } else {
-                for row in 0..<3 {
-                    for column in 0..<3 {
-                        let target = CGRect(x: destX[column], y: 1 - destY[row+1], width: destX[column+1] - destX[column], height: destY[row+1] - destY[row])
-                        if target.isEmpty { continue }
-                        let crop = CGRect(x: sourceX[column], y: sourceY[row], width: sourceX[column+1] - sourceX[column], height: sourceY[row+1] - sourceY[row])
-                        guard let part = image.cropping(to: crop) else { nashiUnimplemented("CALayer.render(in:)") }
-                        ctx.drawLayerImage(part, in: target)
-                    }
-                }
+                // Integer source intervals retain the filtering of their former crops.
+                guard sourceLength > 0 else { nashiUnimplemented("CALayer.render(in:)") }
+                let sample = LayerImageAxisSample(coordinate: fraction * sourceLength,
+                                                  offset: Int(source[index]), count: Int(sourceLength),
+                                                  deviceScale: length * deviceExtent / sourceLength)
+                return (sample, index)
+            }
+            ctx.drawLayerImage(image, in: unit) { u, v in
+                let (horizontal, column) = map(u, source: sourceX, destination: destX, deviceExtent: deviceWidth)
+                let (vertical, row) = map(v, source: sourceY, destination: destY, deviceExtent: deviceHeight)
+                let origin = CGPoint(x: destX[column], y: 1 - destY[row + 1]).applying(transform)
+                let aligned = origin.x == origin.x.rounded() && origin.y == origin.y.rounded()
+                return (horizontal, vertical, aligned)
             }
         }
     }

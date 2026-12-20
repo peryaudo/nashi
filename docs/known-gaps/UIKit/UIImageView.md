@@ -105,7 +105,9 @@ cannot compile `UIImage.SymbolConfiguration(pointSize:)`.
   85 and 94 at two positions where the target has 81 and 91, respectively. The
   two alpha reduction rows agree within the sample tolerance. The signed filter
   coefficient quantization at 32:13 remains unresolved by the earlier black
-  impulse sweeps; an impulse on a gray baseline can expose negative weights.
+  impulse sweeps; independent coefficient rounding and maximum-weight remainder
+  rules do not match all the existing reductions. An impulse on a gray baseline
+  can expose the signed weights.
 
 The corrected `fractional_filtering` probe passed before the review fixes. The earlier clear
 pixels came from an image view whose convenience initializer did not publish the image to

@@ -25,6 +25,24 @@ private struct UnboundedRectangle {
     public static let high = Self(rawValue: 3)!
 }
 
+// One axis of a layer's piecewise bitmap mapping. Coordinates and scale
+// describe the selected source interval, in source pixels.
+package struct LayerImageAxisSample {
+    package let coordinate: CGFloat
+    package let offset: Int
+    package let count: Int
+    package let deviceScale: CGFloat
+
+    package init(coordinate: CGFloat, offset: Int, count: Int, deviceScale: CGFloat) {
+        self.coordinate = coordinate
+        self.offset = offset
+        self.count = count
+        self.deviceScale = deviceScale
+    }
+}
+
+package typealias LayerImageSourceMap = (CGFloat, CGFloat) -> (LayerImageAxisSample, LayerImageAxisSample, Bool)
+
 public final class CGContext: Hashable {
     private struct State {
         var shouldAntialias = true
@@ -319,12 +337,12 @@ public final class CGContext: Hashable {
     }
 
     package func drawLayerImage(_ image: CGImage, in rect: CGRect,
-                                sourceMap: ((CGFloat, CGFloat) -> CGPoint)? = nil) {
+                                sourceMap: LayerImageSourceMap? = nil) {
         drawImage(image, in: rect, byTiling: false, allowScaling: true, sourceMap: sourceMap)
     }
 
     private func drawImage(_ image: CGImage, in rect: CGRect, byTiling: Bool, allowScaling: Bool,
-                           sourceMap: ((CGFloat, CGFloat) -> CGPoint)? = nil) {
+                           sourceMap: LayerImageSourceMap? = nil) {
         guard validTransform, !rect.isNull, !rect.isInfinite,
               rect.origin.x.isFinite, rect.origin.y.isFinite,
               rect.size.width.isFinite, rect.size.height.isFinite else { return }
@@ -367,14 +385,15 @@ public final class CGContext: Hashable {
         let reduceY = allowScaling && image.shouldInterpolate && verticalScale < 1
         // Q13 and ImageDrawing U9: whole-factor noninterpolating reductions
         // choose the source pixel at the mapped center on aligned device axes.
-        func wholeReduction(_ scale: CGFloat) -> Bool {
+        func wholeReduction(_ scale: CGFloat, aligned: Bool) -> Bool {
             guard allowScaling, !image.shouldInterpolate, scale > 0, scale < 1,
-                  origin.x == origin.x.rounded(), origin.y == origin.y.rounded() else { return false }
+                  aligned else { return false }
             let factor = 1 / scale
             return factor.isFinite && factor == factor.rounded()
         }
-        let nearestX = wholeReduction(horizontalScale)
-        let nearestY = wholeReduction(verticalScale)
+        let aligned = origin.x == origin.x.rounded() && origin.y == origin.y.rounded()
+        let nearestX = wholeReduction(horizontalScale, aligned: aligned)
+        let nearestY = wholeReduction(verticalScale, aligned: aligned)
         let inverse = ctm.inverted()
         let coverage = byTiling ? nil : rasterCoverage(rectangles([rect]).finiteContours, rule: .winding, pathFill: false)
         if byTiling { beginPath() }
@@ -458,11 +477,12 @@ public final class CGContext: Hashable {
         }
 
         func axisWeights(_ coordinate: CGFloat, count: Int, deviceScale: CGFloat,
-                         reducing: Bool) -> [(index: Int, weight: CGFloat)] {
+                         reducing: Bool, nearest: Bool = false) -> [(index: Int, weight: CGFloat)] {
             if !reducing {
                 let center = coordinate - 0.5
                 let index = Int(floor(center))
-                let weight = phaseWeight(center - CGFloat(index))
+                let fraction = center - CGFloat(index)
+                let weight = nearest ? fraction.rounded() : phaseWeight(fraction)
                 return [(max(0, min(count - 1, index)), 1 - weight),
                         (max(0, min(count - 1, index + 1)), weight)]
             }
@@ -500,19 +520,33 @@ public final class CGContext: Hashable {
             }
         }
 
-        func reducedSample(_ x: CGFloat, _ y: CGFloat) -> [CGFloat] {
-            let horizontal = axisWeights(x, count: image.width, deviceScale: horizontalScale, reducing: reduceX)
-            let vertical = axisWeights(y, count: image.height, deviceScale: verticalScale, reducing: reduceY)
+        func weightedSample(_ horizontal: [(Int, CGFloat)], _ vertical: [(Int, CGFloat)],
+                            offsetX: Int, offsetY: Int) -> [CGFloat] {
             var result = [CGFloat](repeating: 0, count: 4)
             for (iy, wy) in vertical {
                 for (ix, wx) in horizontal {
-                    let rgba = sample(ix, iy)
+                    let rgba = sample(offsetX + ix, offsetY + iy)
                     let weight = wx * wy
                     for channel in 0..<4 { result[channel] += rgba[channel] * weight }
                 }
             }
             let alpha = Self.clamp(result[3])
             return result.prefix(3).map { min(alpha, Self.clamp($0)) } + [alpha]
+        }
+
+        func reducedSample(_ x: CGFloat, _ y: CGFloat) -> [CGFloat] {
+            let horizontal = axisWeights(x, count: image.width, deviceScale: horizontalScale, reducing: reduceX)
+            let vertical = axisWeights(y, count: image.height, deviceScale: verticalScale, reducing: reduceY)
+            return weightedSample(horizontal, vertical, offsetX: 0, offsetY: 0)
+        }
+
+        func mappedSample(_ x: LayerImageAxisSample, _ y: LayerImageAxisSample, aligned: Bool) -> [CGFloat] {
+            func weights(_ axis: LayerImageAxisSample) -> [(Int, CGFloat)] {
+                axisWeights(axis.coordinate, count: axis.count, deviceScale: axis.deviceScale,
+                            reducing: image.shouldInterpolate && axis.deviceScale < 1,
+                            nearest: wholeReduction(axis.deviceScale, aligned: aligned))
+            }
+            return weightedSample(weights(x), weights(y), offsetX: x.offset, offsetY: y.offset)
         }
 
         let destinationFirst = drawingAlphaInfo.rawValue == 2 || drawingAlphaInfo.rawValue == 6
@@ -541,8 +575,8 @@ public final class CGContext: Hashable {
                 let y = v*CGFloat(image.height)
                 let rgba: [CGFloat]
                 if let sourceMap {
-                    let source = sourceMap(u, v)
-                    rgba = filteredSample(source.x, source.y)
+                    let (horizontal, vertical, aligned) = sourceMap(u, v)
+                    rgba = mappedSample(horizontal, vertical, aligned: aligned)
                 } else if reduceX || reduceY {
                     rgba = reducedSample(x, y)
                 } else if allowScaling && !unitMapping {

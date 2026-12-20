@@ -543,6 +543,55 @@ final class UIKitImportTests: XCTestCase {
         XCTAssertTrue(ran.silentSuccess, ran.everything)
     }
 
+    func testImageViewCapsKeepOpaqueCoverageAtFractionalBoundaries() throws {
+        let build = try ModuleBuild.made()
+        let source = """
+            import Foundation
+            import UIKit
+            @MainActor func verify() {
+                var bytes: [UInt8] = []
+                for y in 0..<32 {
+                    for x in 0..<32 {
+                        bytes += [UInt8(x * 73 % 256), UInt8(y * 101 % 256), 64, 255]
+                    }
+                }
+                let image = CGImage(width: 32, height: 32, bitsPerComponent: 8, bitsPerPixel: 32,
+                                    bytesPerRow: 128, space: CGColorSpaceCreateDeviceRGB(),
+                                    bitmapInfo: CGBitmapInfo(rawValue: CGImageAlphaInfo.premultipliedLast.rawValue),
+                                    provider: CGDataProvider(data: Data(bytes))!, decode: nil,
+                                    shouldInterpolate: true, intent: .defaultIntent)!
+                let view = UIImageView(image: UIImage(cgImage: image).resizableImage(withCapInsets:
+                    UIEdgeInsets(top: 8, left: 8, bottom: 8, right: 8)))
+                func check(size: CGSize, mode: UIView.ContentMode, width: Int, height: Int,
+                           interiorX: Range<Int>, interiorY: Range<Int>) {
+                    view.frame = CGRect(origin: .zero, size: size)
+                    view.contentMode = mode
+                    let ctx = CGContext(data: nil, width: width, height: height, bitsPerComponent: 8,
+                                        bytesPerRow: width * 4, space: CGColorSpaceCreateDeviceRGB(),
+                                        bitmapInfo: CGBitmapInfo.byteOrder32Big.rawValue | CGImageAlphaInfo.premultipliedLast.rawValue)!
+                    ctx.translateBy(x: 0, y: CGFloat(height))
+                    ctx.scaleBy(x: 1, y: -1)
+                    view.layer.render(in: ctx)
+                    let pixels = ctx.data!.assumingMemoryBound(to: UInt8.self)
+                    for y in interiorY {
+                        for x in interiorX { precondition(pixels[y * ctx.bytesPerRow + x * 4 + 3] == 255) }
+                    }
+                }
+                check(size: CGSize(width: 33, height: 33), mode: .center,
+                      width: 33, height: 33, interiorX: 1..<32, interiorY: 1..<32)
+                check(size: CGSize(width: 96.5, height: 80.5), mode: .scaleToFill,
+                      width: 97, height: 81, interiorX: 0..<96, interiorY: 0..<80)
+                check(size: CGSize(width: 24.5, height: 25.5), mode: .scaleToFill,
+                      width: 25, height: 26, interiorX: 0..<24, interiorY: 0..<25)
+            }
+            MainActor.assumeIsolated { verify() }
+            """
+        let compiled = try build.compile(source, name: "fractional-cap-coverage", with: build.flags)
+        XCTAssertTrue(compiled.ended.silentSuccess, compiled.ended.everything)
+        let ran = try execute([compiled.program.path])
+        XCTAssertTrue(ran.silentSuccess, ran.everything)
+    }
+
     func testTransparencyLayerSharesGraphicsStateStack() throws {
         let build = try ModuleBuild.made()
         let source = """
