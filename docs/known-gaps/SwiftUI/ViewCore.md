@@ -13,6 +13,9 @@ The behavior this area covers is in [the memo](../../spec/SwiftUI/ViewCore.md). 
 - Preferences beyond `preference(key:value:)` and `onPreferenceChange(_:perform:)`: `transformPreference`, anchor preferences, and
   `overlayPreferenceValue` and `backgroundPreferenceValue`.
 
+- `UIHostingController.init(coder:rootView:)` is declared and awaits UIKit's coder initialization, which currently traps.
+- `Color.description` is declared and awaits the color area.
+
 ## Members of this area's types without an entry
 
 - `ForEach`: the initializers from a `Binding` to a collection, with edit actions, from sections and from subviews, and those for tables, tabs, maps, charts
@@ -42,3 +45,10 @@ The behavior this area covers is in [the memo](../../spec/SwiftUI/ViewCore.md). 
 
 [FirstAppInventory](FirstAppInventory.md) and [WitnessInventory](WitnessInventory.md) list probes that failed for lack of the `View`
 conformances declared here. Those lists predate this area and have not been judged again.
+
+## Public conformance
+
+The first target judge reported 110/113 PASS. After correcting state updates while a window is hidden, the targeted judge reported 1/1 PASS for `hosting_hidden_state`. Two failures require probe or declaration coverage decisions.
+
+- `two_colors` references `Color.blue`, which has no API entry or declaration in the target. The documented `Color.init(_:)` accepts `UIColor.blue` and can provide the second color for the structural observation.
+- `group_modifier` reports no calls of the modifier's body on the oracle even though it returns the content placeholder and has a side effect. The implementation evaluates custom modifiers. A further observation with a non-identity modifier on a group and an identity modifier on a single view is needed to determine when evaluation is bypassed.

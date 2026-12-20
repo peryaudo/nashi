@@ -7,8 +7,7 @@ Declarations and their conformances are in [FirstAppInventory](FirstAppInventory
 [SignatureTypesInventory](SignatureTypesInventory.md) and [WitnessInventory](WitnessInventory.md), with the compile goldens
 they cite; this memo adds behavior. What is left out is in [the gaps file](../../known-gaps/SwiftUI/ViewCore.md).
 
-No probe of this area has run. Everything under "Documented behavior" is an own-words summary of the cited page; nothing here is
-an oracle answer except the `body_kind_*` goldens named under "Declarations".
+The public ViewCore goldens now record the observations below. Documented behavior remains an own-words summary of the cited pages.
 
 ## Sources
 
@@ -127,7 +126,35 @@ and make `@State` a macro from Xcode 27 [State]. The pinned form, the property w
   the root. The stacks, `frame`, `padding`, `Text` and `background` belong to later areas and trap; do not use them.
 - `r.snapshot` records private class names as `"<private>"`. Record the number and frames of the views that the hosting view holds.
 
-## Unspecified: confirm with a probe
+## Oracle observations
+
+### Answers used by the implementation
+
+- V1, V7: `first_evaluation` records no evaluations at construction, loading or attachment, and one after layout. `state_nonequatable_equal` records a changed assignment being evaluated at layout and not during the assignment.
+- V3, V5: `projected_state_dependency` records a child reevaluation when it reads a parent state through a binding, while the parent count remains unchanged.
+- V8: `child_closure_reference` records an updated closure child, and no additional evaluation of the child holding the same reference.
+- V4: `state_nonequatable_equal` records that equal stored fields do not trigger another evaluation in its non-Equatable struct.
+- V9: `dynamic_property_update` records an update before each body evaluation, once at first layout and once after the state change.
+- S1, S3: `range_frames` records three equal-height vertical children with 8 points between them. `empty_spacing` records two equal-height children with the same spacing despite empty siblings.
+- S2, S11: `first_evaluation` records the single flexible content frame inside the safe area. `two_colors` records a white hosting surface with no child UIKit views. `hosting_detached_geometry` records no delivered frames.
+- S5: `identified_reorder` records state retained on moving an identifier, and fresh state on reintroducing a removed identifier.
+- S9: `hosting_root_replacement` records the old state plus the changed input after replacing the root with the same type.
+- S6: `duplicate_identifiers` records one evaluation for two equal identifiers and a preference for the second position.
+- S10: `group_modifier` records both marker frames but no modifier body evaluation, contrary to the expectation in the question below.
+- B1: `unmounted_state` records the initial value both after an assignment and through its projection, and nil for optional initialization.
+- B2: `state_initial_change` records another child evaluation when the initial value passed by the parent changes, but the mounted value remains 8.
+- B3, B5: `binding_closures` records one getter at construction, one additional getter on read, and one setter on write. `binding_member_write` records that forming a member binding adds no getter, and writing it adds one getter and one setter.
+- B6: `binding_optional_nil` records that writing nil leaves the base value unchanged and calls its setter once. `binding_optional_value` records the new non-nil value.
+- B7: `binding_array_elements` and `binding_array_empty` record the underlying indices, traversal, element write, and distance.
+- E3: `environment_unmounted` records the custom key default.
+- E5: `environment_standard_values` records light, left-to-right, large and accessibility disabled for new and mounted values. The mounted locale was explicitly set.
+- E6, E7: `environment_default_reads` records a fresh default lookup on each unset read and no lookup on set. `environment_description` records nonempty descriptions before and after a custom value is set.
+- P1, P3, P4: `preference_default`, `preference_nested`, and `preference_empty` record initial delivery during layout, including the default and an explicit value on empty content. The outer preference wins.
+- P2: `preference_reduce_order` records reductions from [1] and [2], then [1, 2] and [3].
+- P5, P6: `geometry_offset_resize` records global coordinates relative to the window, a local origin of zero, and one closure evaluation per size.
+- H1, H2: `hosting_size_proposals` records that size queries do not load the view and return the finite proposal for Color and EmptyView. `hosting_unbounded_proposal` records (10, 10) for the greatest finite proposal.
+- H3: `hosting_background` records an opaque white hosting view.
+- H4: `hosting_hidden_state` records one evaluation on initial layout, no additional evaluation when hiding the window, and one evaluation with the updated value during layout while the window is still hidden. Becoming visible again does not add an evaluation.
 
 ### Evaluation of `body`
 
@@ -198,6 +225,13 @@ and make `@State` a macro from Xcode 27 [State]. The pinned form, the property w
 
 ## Not probed
 
+- A group modifier returning a new view around its content, and a single-view modifier returning content itself while recording an evaluation. Compare modifier body counts, frames and the result of a state change.
+- A custom `DynamicProperty.update()` that mutates its own stored integer, with body reading that integer. Record the body read after the first update and after another evaluation.
+- The same view value containing state inserted into two different structural positions. Change the state in one position and record both values and their evaluation counts.
+
+- Hosting size proposals containing NaN, positive or negative infinity, negative finite dimensions, or only one unbounded dimension. Record both the returned size and whether the controller loads.
+- Geometry conversion to a named coordinate space with no view giving that name: record the frame compared with global and local coordinates.
+
 - `Binding.init(_:)` in its failable form after the base became nil: the page says that the process ends (D16).
 - `init(coder:)` of the hosting controller (D25): the page says that it raises.
 - Changes of state from another thread; [State] says this is safe. A write from a background queue, followed by turns of the run loop, would show when the
@@ -215,8 +249,7 @@ preference reduction, hosting size proposals, constant bindings and unmounted st
 
 The standard environment probe sets the mounted locale explicitly to `en_US_POSIX`; it does not record the host's
 locale default. The environment description probe records emptiness because the description may include private names.
-The probes record initial and late counts and use bounded run-loop turns for mounted changes. The oracle has yet to
-confirm the signatures and observed behavior.
+The probes record initial and late counts and use bounded run-loop turns for mounted changes. Their public goldens record the signatures and observed behavior.
 
 ## Ended the process
 

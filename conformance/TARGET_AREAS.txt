@@ -138,6 +138,7 @@ SwiftUI/FirstAppInventory
 SwiftUI/SignatureTypesInventory
 SwiftUI/WitnessInventory
 ImageIO/ImageSource
+SwiftUI/ViewCore
 
 SwiftData/FirstAppInventory
 UIKit/FirstAppInventory

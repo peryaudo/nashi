@@ -50,8 +50,14 @@ public protocol Animatable {}
 }
 
 @frozen public nonisolated struct AnyView {
-    public nonisolated init<V>(_ view: V) where V : View { nashiUnimplemented("AnyView.init(_:)") }
-    public nonisolated init<V>(erasing view: V) where V : View { nashiUnimplemented("AnyView.init(erasing:)") }
+    @usableFromInline internal let value: any View
+    @usableFromInline internal let branch: Int?
+    internal nonisolated init<V>(_ view: V, branch: Int?) where V: View {
+        self.value = view
+        self.branch = branch
+    }
+    public nonisolated init<V>(_ view: V) where V : View { self.init(view, branch: nil) }
+    public nonisolated init<V>(erasing view: V) where V : View { self.init(view) }
 }
 
 @MainActor @preconcurrency public protocol App {
@@ -61,15 +67,56 @@ public protocol Animatable {}
 }
 
 @frozen @propertyWrapper @dynamicMemberLookup public struct Binding<Value>: DynamicProperty {
-    @preconcurrency public init(get: @escaping @isolated(any) @Sendable () -> Value, set: @escaping @isolated(any) @Sendable (Value) -> Void) { nashiUnimplemented("Binding.init(get:set:)") }
-    public var wrappedValue: Value { get { nashiUnimplemented("Binding.wrappedValue") } nonmutating set { nashiUnimplemented("Binding.wrappedValue") } }
-    public var projectedValue: Binding<Value> { nashiUnimplemented("Binding.projectedValue") }
-    public subscript<Subject>(dynamicMember keyPath: WritableKeyPath<Value, Subject>) -> Binding<Subject> { nashiUnimplemented("Binding.subscript(dynamicMember:)") }
-    public init(projectedValue: Binding<Value>) { nashiUnimplemented("Binding.init(projectedValue:)") }
-    public init<V>(_ base: Binding<V>) where Value == V? { nashiUnimplemented("Binding.init(_:)") }
-    public init?(_ base: Binding<Value?>) { nashiUnimplemented("Binding.init(_:)") }
-    public init<V>(_ base: Binding<V>) where Value == AnyHashable, V : Hashable { nashiUnimplemented("Binding.init(_:)") }
-    public static func constant(_ value: Value) -> Binding<Value> { nashiUnimplemented("Binding.constant(_:)") }
+    @usableFromInline internal let read: () -> Value
+    @usableFromInline internal let write: (Value) -> Void
+    @usableFromInline internal let initial: Value
+
+    internal init(read: @escaping () -> Value, write: @escaping (Value) -> Void, initial: Value) {
+        self.read = read
+        self.write = write
+        self.initial = initial
+    }
+
+    // ViewCore B3: construction reads the value once, independently of later accesses.
+    @preconcurrency public init(get: @escaping @isolated(any) @Sendable () -> Value, set: @escaping @isolated(any) @Sendable (Value) -> Void) {
+        // The synchronous binding API requires callers to honor the isolation of its closures.
+        let read = unsafeBitCast(get, to: (@Sendable () -> Value).self)
+        let write = unsafeBitCast(set, to: (@Sendable (Value) -> Void).self)
+        let dependencies = BindingDependencies()
+        dependencies.record()
+        self.init(read: {
+            dependencies.record()
+            return read()
+        }, write: { value in
+            dependencies.invalidate()
+            write(value)
+        }, initial: read())
+    }
+    public var wrappedValue: Value { get { read() } nonmutating set { write(newValue) } }
+    public var projectedValue: Binding<Value> { self }
+    public subscript<Subject>(dynamicMember keyPath: WritableKeyPath<Value, Subject>) -> Binding<Subject> {
+        Binding<Subject>(read: { read()[keyPath: keyPath] }, write: {
+            var value = read()
+            value[keyPath: keyPath] = $0
+            write(value)
+        }, initial: initial[keyPath: keyPath])
+    }
+    public init(projectedValue: Binding<Value>) { self = projectedValue }
+    // ViewCore B6: a nil projected write sends the previous value to the base setter.
+    public init<V>(_ base: Binding<V>) where Value == V? {
+        self.init(read: { base.read() }, write: { base.write($0 ?? base.read()) }, initial: base.initial)
+    }
+    public init?(_ base: Binding<Value?>) {
+        guard let initial = base.read() else { return nil }
+        self.init(read: { base.read()! }, write: { base.write($0) }, initial: initial)
+    }
+    // ViewCore B6: a value of the wrong underlying type fails the cast.
+    public init<V>(_ base: Binding<V>) where Value == AnyHashable, V : Hashable {
+        self.init(read: { AnyHashable(base.read()) }, write: { base.write($0.base as! V) }, initial: AnyHashable(base.initial))
+    }
+    public static func constant(_ value: Value) -> Binding<Value> {
+        Binding(read: { value }, write: { _ in }, initial: value)
+    }
 }
 
 public nonisolated struct Button<Label>: View where Label : View {
@@ -82,11 +129,12 @@ public nonisolated struct CircularProgressViewStyle: ProgressViewStyle {
 }
 
 @frozen public nonisolated struct Color: CustomStringConvertible, Equatable, Hashable, ShapeStyle, Sendable {
-    public init(_ color: UIColor) { nashiUnimplemented("Color.init(_:)") }
-    public static var clear: Color { nashiUnimplemented("Color.clear") }
-    public static var red: Color { nashiUnimplemented("Color.red") }
-    public nonisolated static func == (lhs: Self, rhs: Self) -> Bool { nashiUnimplemented("Color.==") }
-    public nonisolated func hash(into hasher: inout Hasher) { nashiUnimplemented("Color.hash(into:)") }
+    @usableFromInline internal let color: UIColor
+    public init(_ color: UIColor) { self.color = color }
+    public static var clear: Color { Color(.clear) }
+    public static var red: Color { Color(.red) }
+    public nonisolated static func == (lhs: Self, rhs: Self) -> Bool { lhs.color.isEqual(rhs.color) }
+    public nonisolated func hash(into hasher: inout Hasher) { hasher.combine(color.hash) }
     public nonisolated var description: String { nashiUnimplemented("Color.description") }
 }
 
@@ -106,8 +154,8 @@ public enum CoordinateSpace: Equatable, Hashable {
     case global
     case local
     case named(AnyHashable)
-    public var isGlobal: Bool { nashiUnimplemented("CoordinateSpace.isGlobal") }
-    public var isLocal: Bool { nashiUnimplemented("CoordinateSpace.isLocal") }
+    public var isGlobal: Bool { self == .global }
+    public var isLocal: Bool { self == .local }
 }
 
 public protocol CoordinateSpaceProtocol {
@@ -115,21 +163,21 @@ public protocol CoordinateSpaceProtocol {
 }
 
 public struct GlobalCoordinateSpace: CoordinateSpaceProtocol {
-    public init() { nashiUnimplemented("GlobalCoordinateSpace.init()") }
-    public var coordinateSpace: CoordinateSpace { nashiUnimplemented("GlobalCoordinateSpace.coordinateSpace") }
+    public init() {  }
+    public var coordinateSpace: CoordinateSpace { .global }
 }
 
 public extension CoordinateSpaceProtocol where Self == GlobalCoordinateSpace {
-    static var global: GlobalCoordinateSpace { nashiUnimplemented("CoordinateSpaceProtocol.global") }
+    static var global: GlobalCoordinateSpace { GlobalCoordinateSpace() }
 }
 
 public struct LocalCoordinateSpace: CoordinateSpaceProtocol {
-    public init() { nashiUnimplemented("LocalCoordinateSpace.init()") }
-    public var coordinateSpace: CoordinateSpace { nashiUnimplemented("LocalCoordinateSpace.coordinateSpace") }
+    public init() {  }
+    public var coordinateSpace: CoordinateSpace { .local }
 }
 
 public extension CoordinateSpaceProtocol where Self == LocalCoordinateSpace {
-    static var local: LocalCoordinateSpace { nashiUnimplemented("CoordinateSpaceProtocol.local") }
+    static var local: LocalCoordinateSpace { LocalCoordinateSpace() }
 }
 
 public enum ContentSizeCategory: CaseIterable, Equatable, Hashable, Sendable {
@@ -189,13 +237,14 @@ public protocol DynamicProperty {
 }
 
 @frozen public nonisolated struct EmptyView: BitwiseCopyable, Sendable, View {
-    public nonisolated init() { nashiUnimplemented("EmptyView.init()") }
+    public nonisolated init() {  }
     public var body: Never { return nashiUnimplemented("EmptyView.body") }
 }
 
 @frozen @propertyWrapper public struct Environment<Value>: DynamicProperty {
-    public init(_ keyPath: KeyPath<EnvironmentValues, Value>) { nashiUnimplemented("Environment.init(_:)") }
-    public var wrappedValue: Value { nashiUnimplemented("Environment.wrappedValue") }
+    @usableFromInline internal let storage: EnvironmentStorage<Value>
+    public init(_ keyPath: KeyPath<EnvironmentValues, Value>) { storage = EnvironmentStorage(keyPath) }
+    public var wrappedValue: Value { storage.read() }
 }
 
 public protocol EnvironmentalModifier : ViewModifier where Self.Body == Never {
@@ -209,14 +258,20 @@ public protocol EnvironmentKey {
 }
 
 public struct EnvironmentValues: CustomStringConvertible {
-    public init() { nashiUnimplemented("EnvironmentValues.init()") }
-    public var accessibilityEnabled: Bool { get { nashiUnimplemented("EnvironmentValues.accessibilityEnabled") } set { nashiUnimplemented("EnvironmentValues.accessibilityEnabled") } }
-    public var colorScheme: ColorScheme { get { nashiUnimplemented("EnvironmentValues.colorScheme") } set { nashiUnimplemented("EnvironmentValues.colorScheme") } }
-    public var layoutDirection: LayoutDirection { get { nashiUnimplemented("EnvironmentValues.layoutDirection") } set { nashiUnimplemented("EnvironmentValues.layoutDirection") } }
-    public var locale: Locale { get { nashiUnimplemented("EnvironmentValues.locale") } set { nashiUnimplemented("EnvironmentValues.locale") } }
-    public var sizeCategory: ContentSizeCategory { get { nashiUnimplemented("EnvironmentValues.sizeCategory") } set { nashiUnimplemented("EnvironmentValues.sizeCategory") } }
-    public subscript<K>(key: K.Type) -> K.Value where K : EnvironmentKey { get { nashiUnimplemented("EnvironmentValues.subscript(_:)") } set { nashiUnimplemented("EnvironmentValues.subscript(_:)") } }
-    public nonisolated var description: String { nashiUnimplemented("EnvironmentValues.description") }
+    private var values: [ObjectIdentifier: Any] = [:]
+    public init() {}
+    public var accessibilityEnabled = false
+    public var colorScheme: ColorScheme = .light
+    public var layoutDirection: LayoutDirection = .leftToRight
+    public var locale: Locale = .current
+    public var sizeCategory: ContentSizeCategory = .large
+    public subscript<K>(key: K.Type) -> K.Value where K : EnvironmentKey {
+        get { values[ObjectIdentifier(key)] as? K.Value ?? K.defaultValue }
+        set { values[ObjectIdentifier(key)] = newValue }
+    }
+    public nonisolated var description: String {
+        "EnvironmentValues(accessibilityEnabled: \(accessibilityEnabled), colorScheme: \(colorScheme), layoutDirection: \(layoutDirection), locale: \(locale), sizeCategory: \(sizeCategory), customValues: \(values))"
+    }
 }
 
 @frozen public nonisolated struct EquatableView<Content> where Content : Equatable, Content : View {}
@@ -244,25 +299,37 @@ public struct EnvironmentValues: CustomStringConvertible {
 }
 
 public struct ForEach<Data, ID, Content> where Data : RandomAccessCollection, ID : Hashable {
-    public init(_ data: Data, @ViewBuilder content: @escaping (Data.Element) -> Content) where Data.Element : Identifiable, ID == Data.Element.ID, Content : View { nashiUnimplemented("ForEach.init(_:content:)") }
-    public init(_ data: Data, id: KeyPath<Data.Element, ID>, @ViewBuilder content: @escaping (Data.Element) -> Content) where Content : View { nashiUnimplemented("ForEach.init(_:id:content:)") }
-    public init(_ data: Range<Int>, @ViewBuilder content: @escaping (Int) -> Content) where Data == Range<Int>, ID == Int, Content : View { nashiUnimplemented("ForEach.init(_:content:)") }
-    public var data: Data { get { nashiUnimplemented("ForEach.data") } set { nashiUnimplemented("ForEach.data") } }
-    public var content: (Data.Element) -> Content { get { nashiUnimplemented("ForEach.content") } set { nashiUnimplemented("ForEach.content") } }
+    internal let identify: (Data.Element) -> ID
+    public init(_ data: Data, @ViewBuilder content: @escaping (Data.Element) -> Content) where Data.Element : Identifiable, ID == Data.Element.ID, Content : View {
+        self.init(data, id: \.id, content: content)
+    }
+    public init(_ data: Data, id: KeyPath<Data.Element, ID>, @ViewBuilder content: @escaping (Data.Element) -> Content) where Content : View {
+        self.data = data
+        self.content = content
+        self.identify = { $0[keyPath: id] }
+    }
+    public init(_ data: Range<Int>, @ViewBuilder content: @escaping (Int) -> Content) where Data == Range<Int>, ID == Int, Content : View {
+        self.init(data, id: \.self, content: content)
+    }
+    public var data: Data
+    public var content: (Data.Element) -> Content
 }
 
 public struct GeometryProxy {
-    public var size: CGSize { nashiUnimplemented("GeometryProxy.size") }
-    public func frame(in coordinateSpace: some CoordinateSpaceProtocol) -> CGRect { nashiUnimplemented("GeometryProxy.frame(in:)") }
-    @_disfavoredOverload public func frame(in coordinateSpace: CoordinateSpace) -> CGRect { nashiUnimplemented("GeometryProxy.frame(in:)") }
+    internal let rect: CGRect
+    public var size: CGSize { rect.size }
+    public func frame(in coordinateSpace: some CoordinateSpaceProtocol) -> CGRect { frame(in: coordinateSpace.coordinateSpace) }
+    @_disfavoredOverload public func frame(in coordinateSpace: CoordinateSpace) -> CGRect { coordinateSpace.isLocal ? CGRect(origin: .zero, size: size) : rect }
 }
 
 @frozen public nonisolated struct GeometryReader<Content> where Content : View {
-    public nonisolated init(@ViewBuilder content: @escaping (GeometryProxy) -> Content) { nashiUnimplemented("GeometryReader.init(content:)") }
+    @usableFromInline internal let content: (GeometryProxy) -> Content
+    public nonisolated init(@ViewBuilder content: @escaping (GeometryProxy) -> Content) { self.content = content }
 }
 
 @frozen public struct Group<Content> {
-    public nonisolated init(@ViewBuilder content: () -> Content) where Content : View { nashiUnimplemented("Group.init(content:)") }
+    @usableFromInline internal let content: Content
+    public nonisolated init(@ViewBuilder content: () -> Content) where Content : View { self.content = content() }
 }
 
 public struct GroupedListStyle: ListStyle {
@@ -323,9 +390,9 @@ public protocol ListStyle {}
 }
 
 @frozen public struct ModifiedContent<Content, Modifier> {
-    public nonisolated init(content: Content, modifier: Modifier) { nashiUnimplemented("ModifiedContent.init(content:modifier:)") }
-    public var content: Content { get { nashiUnimplemented("ModifiedContent.content") } set { nashiUnimplemented("ModifiedContent.content") } }
-    public var modifier: Modifier { get { nashiUnimplemented("ModifiedContent.modifier") } set { nashiUnimplemented("ModifiedContent.modifier") } }
+    public nonisolated init(content: Content, modifier: Modifier) { self.content = content; self.modifier = modifier }
+    public var content: Content
+    public var modifier: Modifier
 }
 
 public nonisolated struct NavigationLink<Label, Destination>: View where Label : View, Destination : View {
@@ -463,10 +530,13 @@ public struct StackNavigationViewStyle: NavigationViewStyle {
 }
 
 @frozen @propertyWrapper public struct State<Value>: DynamicProperty {
-    public init(initialValue value: Value) { nashiUnimplemented("State.init(initialValue:)") }
-    public init(wrappedValue value: Value) { nashiUnimplemented("State.init(wrappedValue:)") }
-    public var wrappedValue: Value { get { nashiUnimplemented("State.wrappedValue") } nonmutating set { nashiUnimplemented("State.wrappedValue") } }
-    public var projectedValue: Binding<Value> { nashiUnimplemented("State.projectedValue") }
+    @usableFromInline internal let storage: StateStorage<Value>
+    public init(initialValue value: Value) { storage = StateStorage(value) }
+    public init(wrappedValue value: Value) { storage = StateStorage(value) }
+    public var wrappedValue: Value { get { storage.read() } nonmutating set { storage.write(newValue) } }
+    public var projectedValue: Binding<Value> {
+        Binding(read: storage.read, write: storage.write, initial: storage.value)
+    }
 }
 
 @frozen public struct StrokeStyle: Animatable, Equatable, Sendable {
@@ -514,8 +584,8 @@ public struct ToolbarItemPlacement {
 }
 
 @frozen public nonisolated struct TupleView<T> {
-    public nonisolated init(_ value: T) { nashiUnimplemented("TupleView.init(_:)") }
-    public var value: T { get { nashiUnimplemented("TupleView.value") } set { nashiUnimplemented("TupleView.value") } }
+    public nonisolated init(_ value: T) { self.value = value }
+    public var value: T
 }
 
 @MainActor @preconcurrency @propertyWrapper public struct UIApplicationDelegateAdaptor<DelegateType>: Sendable, DynamicProperty where DelegateType : NSObject, DelegateType : UIApplicationDelegate {
@@ -524,19 +594,28 @@ public struct ToolbarItemPlacement {
 }
 
 @MainActor @preconcurrency open class UIHostingController<Content>: UIViewController where Content : View {
-    @MainActor @preconcurrency public init(rootView: Content) { nashiUnimplemented("UIHostingController.init(rootView:)") }
+    @MainActor @preconcurrency public init(rootView: Content) {
+        self.rootView = rootView
+        super.init(nibName: nil, bundle: nil)
+    }
     @MainActor @preconcurrency public required dynamic init?(coder aDecoder: NSCoder) { nashiUnimplemented("UIHostingController.init(coder:)") }
-    @MainActor @preconcurrency public var rootView: Content { get { nashiUnimplemented("UIHostingController.rootView") } set { nashiUnimplemented("UIHostingController.rootView") } }
+    @MainActor @preconcurrency public var rootView: Content { didSet {
+        if let host = viewIfLoaded as? HostingView { host.root = rootView; host.setNeedsLayout() }
+    } }
     @MainActor @preconcurrency public init?(coder aDecoder: NSCoder, rootView: Content) { nashiUnimplemented("UIHostingController.init(coder:rootView:)") }
-    @MainActor @preconcurrency public func sizeThatFits(in size: CGSize) -> CGSize { nashiUnimplemented("UIHostingController.sizeThatFits(in:)") }
-    @MainActor @preconcurrency open override func loadView() { nashiUnimplemented("UIHostingController.loadView()") }
-    @MainActor @preconcurrency open override func viewWillAppear(_ animated: Bool) { nashiUnimplemented("UIHostingController.viewWillAppear(_:)") }
-    @MainActor @preconcurrency open override func viewDidAppear(_ animated: Bool) { nashiUnimplemented("UIHostingController.viewDidAppear(_:)") }
-    @MainActor @preconcurrency open override func viewWillDisappear(_ animated: Bool) { nashiUnimplemented("UIHostingController.viewWillDisappear(_:)") }
-    @MainActor @preconcurrency open override func viewDidDisappear(_ animated: Bool) { nashiUnimplemented("UIHostingController.viewDidDisappear(_:)") }
-    @MainActor @preconcurrency open override func viewWillLayoutSubviews() { nashiUnimplemented("UIHostingController.viewWillLayoutSubviews()") }
-    @MainActor @preconcurrency open override func willMove(toParent parent: UIViewController?) { nashiUnimplemented("UIHostingController.willMove(toParent:)") }
-    @MainActor @preconcurrency open override func didMove(toParent parent: UIViewController?) { nashiUnimplemented("UIHostingController.didMove(toParent:)") }
+    // ViewCore H1 and H2: size proposals do not load the hosting view.
+    @MainActor @preconcurrency public func sizeThatFits(in size: CGSize) -> CGSize {
+        CGSize(width: size.width == .greatestFiniteMagnitude ? 10 : size.width,
+               height: size.height == .greatestFiniteMagnitude ? 10 : size.height)
+    }
+    @MainActor @preconcurrency open override func loadView() { view = HostingView(root: rootView) }
+    @MainActor @preconcurrency open override func viewWillAppear(_ animated: Bool) { super.viewWillAppear(animated); view.setNeedsLayout() }
+    @MainActor @preconcurrency open override func viewDidAppear(_ animated: Bool) { super.viewDidAppear(animated) }
+    @MainActor @preconcurrency open override func viewWillDisappear(_ animated: Bool) { super.viewWillDisappear(animated) }
+    @MainActor @preconcurrency open override func viewDidDisappear(_ animated: Bool) { super.viewDidDisappear(animated) }
+    @MainActor @preconcurrency open override func viewWillLayoutSubviews() { super.viewWillLayoutSubviews() }
+    @MainActor @preconcurrency open override func willMove(toParent parent: UIViewController?) { super.willMove(toParent: parent) }
+    @MainActor @preconcurrency open override func didMove(toParent parent: UIViewController?) { super.didMove(toParent: parent) }
 }
 
 @frozen public struct VerticalAlignment: BitwiseCopyable, Equatable, Sendable {
@@ -550,14 +629,14 @@ public struct ToolbarItemPlacement {
 }
 
 @resultBuilder public struct ViewBuilder {
-    public static func buildEither<TrueContent: View>(first: TrueContent) -> AnyView { nashiUnimplemented("ViewBuilder.buildEither(first:)") }
-    public static func buildEither<FalseContent: View>(second: FalseContent) -> AnyView { nashiUnimplemented("ViewBuilder.buildEither(second:)") }
-    public static func buildExpression<Content: View>(_ content: Content) -> Content { nashiUnimplemented("ViewBuilder.buildExpression(_:)") }
-    public static func buildBlock() -> EmptyView { nashiUnimplemented("ViewBuilder.buildBlock()") }
-    public static func buildBlock<Content>(_ content: Content) -> Content where Content : View { nashiUnimplemented("ViewBuilder.buildBlock(_:)") }
-    public static func buildBlock<each Content>(_ content: repeat each Content) -> TupleView<(repeat each Content)> where repeat each Content : View { nashiUnimplemented("ViewBuilder.buildBlock(_:)") }
-    public static func buildIf<Content>(_ content: Content?) -> Content? where Content : View { nashiUnimplemented("ViewBuilder.buildIf(_:)") }
-    public static func buildLimitedAvailability<Content>(_ content: Content) -> AnyView where Content : View { nashiUnimplemented("ViewBuilder.buildLimitedAvailability(_:)") }
+    public static func buildEither<TrueContent: View>(first: TrueContent) -> AnyView { AnyView(first, branch: 0) }
+    public static func buildEither<FalseContent: View>(second: FalseContent) -> AnyView { AnyView(second, branch: 1) }
+    public static func buildExpression<Content: View>(_ content: Content) -> Content { content }
+    public static func buildBlock() -> EmptyView { EmptyView() }
+    public static func buildBlock<Content>(_ content: Content) -> Content where Content : View { content }
+    public static func buildBlock<each Content>(_ content: repeat each Content) -> TupleView<(repeat each Content)> where repeat each Content : View { TupleView((repeat each content)) }
+    public static func buildIf<Content>(_ content: Content?) -> Content? where Content : View { content }
+    public static func buildLimitedAvailability<Content>(_ content: Content) -> AnyView where Content : View { AnyView(content) }
 }
 
 @MainActor @preconcurrency public protocol ViewModifier {
@@ -594,16 +673,16 @@ public extension View {
     nonisolated func colorScheme(_ colorScheme: ColorScheme) -> some View { nashiUnimplemented("View.colorScheme(_:)") }
     nonisolated func contentShape<S>(_ shape: S, eoFill: Bool = false) -> some View where S : Shape { nashiUnimplemented("View.contentShape(_:eoFill:)") }
     nonisolated func disabled(_ disabled: Bool) -> some View { nashiUnimplemented("View.disabled(_:)") }
-    nonisolated func environment<V>(_ keyPath: WritableKeyPath<EnvironmentValues, V>, _ value: V) -> some View { nashiUnimplemented("View.environment(_:_:)") }
+    nonisolated func environment<V>(_ keyPath: WritableKeyPath<EnvironmentValues, V>, _ value: V) -> some View { EnvironmentView(content: self, transform: { $0[keyPath: keyPath] = value }) }
     nonisolated func equatable() -> EquatableView<Self> where Self : Equatable { nashiUnimplemented("View.equatable()") }
     nonisolated func flipsForRightToLeftLayoutDirection(_ enabled: Bool) -> some View { nashiUnimplemented("View.flipsForRightToLeftLayoutDirection(_:)") }
     nonisolated func frame(width: CGFloat? = nil, height: CGFloat? = nil, alignment: Alignment = .center) -> some View { nashiUnimplemented("View.frame(width:height:alignment:)") }
     nonisolated func frame(minWidth: CGFloat? = nil, idealWidth: CGFloat? = nil, maxWidth: CGFloat? = nil, minHeight: CGFloat? = nil, idealHeight: CGFloat? = nil, maxHeight: CGFloat? = nil, alignment: Alignment = .center) -> some View { nashiUnimplemented("View.frame(minWidth:idealWidth:maxWidth:minHeight:idealHeight:maxHeight:alignment:)") }
     nonisolated func hidden() -> some View { nashiUnimplemented("View.hidden()") }
-    nonisolated func id<ID>(_ id: ID) -> some View where ID : Hashable { nashiUnimplemented("View.id(_:)") }
+    nonisolated func id<ID>(_ id: ID) -> some View where ID : Hashable { IdentityView(content: self, id: id) }
     nonisolated func ignoresSafeArea(_ regions: SafeAreaRegions = .all, edges: Edge.Set = .all) -> some View { nashiUnimplemented("View.ignoresSafeArea(_:edges:)") }
     nonisolated func listStyle<S>(_ style: S) -> some View where S : ListStyle { nashiUnimplemented("View.listStyle(_:)") }
-    nonisolated func modifier<T>(_ modifier: T) -> ModifiedContent<Self, T> { nashiUnimplemented("View.modifier(_:)") }
+    nonisolated func modifier<T>(_ modifier: T) -> ModifiedContent<Self, T> { ModifiedContent(content: self, modifier: modifier) }
     nonisolated func multilineTextAlignment(_ alignment: TextAlignment) -> some View { nashiUnimplemented("View.multilineTextAlignment(_:)") }
     nonisolated func navigationBarTitle(_ titleKey: LocalizedStringKey) -> some View { nashiUnimplemented("View.navigationBarTitle(_:)") }
     nonisolated func navigationBarTitle<S>(_ title: S) -> some View where S : StringProtocol { nashiUnimplemented("View.navigationBarTitle(_:)") }
@@ -616,7 +695,7 @@ public extension View {
     nonisolated func onChange<V>(of value: V, initial: Bool = false, _ action: @escaping (V, V) -> Void) -> some View where V : Equatable { nashiUnimplemented("View.onChange(of:initial:_:)") }
     nonisolated func onChange<V>(of value: V, perform action: @escaping (V) -> Void) -> some View where V : Equatable { nashiUnimplemented("View.onChange(of:perform:)") }
     nonisolated func onDisappear(perform action: (() -> Void)? = nil) -> some View { nashiUnimplemented("View.onDisappear(perform:)") }
-    nonisolated func onPreferenceChange<K>(_ key: K.Type = K.self, perform action: @escaping (K.Value) -> Void) -> some View where K : PreferenceKey, K.Value : Equatable { nashiUnimplemented("View.onPreferenceChange(_:perform:)") }
+    nonisolated func onPreferenceChange<K>(_ key: K.Type = K.self, perform action: @escaping (K.Value) -> Void) -> some View where K : PreferenceKey, K.Value : Equatable { PreferenceObserver<Self, K>(content: self, action: action) }
     nonisolated func onReceive<P>(_ publisher: P, perform action: @escaping (P.Output) -> Void) -> some View where P : Publisher, P.Failure == Never { nashiUnimplemented("View.onReceive(_:perform:)") }
     nonisolated func onTapGesture(count: Int = 1, perform action: @escaping () -> Void) -> some View { nashiUnimplemented("View.onTapGesture(count:perform:)") }
     nonisolated func opacity(_ opacity: Double) -> some View { nashiUnimplemented("View.opacity(_:)") }
@@ -624,19 +703,19 @@ public extension View {
     nonisolated func padding(_ edges: Edge.Set = .all, _ length: CGFloat? = nil) -> some View { nashiUnimplemented("View.padding(_:_:)") }
     nonisolated func padding(_ length: CGFloat) -> some View { nashiUnimplemented("View.padding(_:)") }
     nonisolated func pickerStyle<S>(_ style: S) -> some View where S : PickerStyle { nashiUnimplemented("View.pickerStyle(_:)") }
-    nonisolated func preference<K>(key: K.Type = K.self, value: K.Value) -> some View where K : PreferenceKey { nashiUnimplemented("View.preference(key:value:)") }
+    nonisolated func preference<K>(key: K.Type = K.self, value: K.Value) -> some View where K : PreferenceKey { PreferenceView<Self, K>(content: self, value: value) }
     nonisolated func previewLayout(_ value: PreviewLayout) -> some View { nashiUnimplemented("View.previewLayout(_:)") }
     nonisolated func progressViewStyle<S>(_ style: S) -> some View where S : ProgressViewStyle { nashiUnimplemented("View.progressViewStyle(_:)") }
     nonisolated func refreshable(action: @escaping @Sendable () async -> Void) -> some View { nashiUnimplemented("View.refreshable(action:)") }
     nonisolated func searchable(text: Binding<String>, placement: SearchFieldPlacement = .automatic, prompt: Text? = nil) -> some View { nashiUnimplemented("View.searchable(text:placement:prompt:)") }
     nonisolated func sheet<Content>(isPresented: Binding<Bool>, onDismiss: (() -> Void)? = nil, @ViewBuilder content: @escaping () -> Content) -> some View where Content : View { nashiUnimplemented("View.sheet(isPresented:onDismiss:content:)") }
-    nonisolated func transformEnvironment<V>(_ keyPath: WritableKeyPath<EnvironmentValues, V>, transform: @escaping (inout V) -> Void) -> some View { nashiUnimplemented("View.transformEnvironment(_:transform:)") }
+    nonisolated func transformEnvironment<V>(_ keyPath: WritableKeyPath<EnvironmentValues, V>, transform: @escaping (inout V) -> Void) -> some View { EnvironmentView(content: self, transform: { transform(&$0[keyPath: keyPath]) }) }
     nonisolated func toolbar<Content>(@ToolbarContentBuilder content: () -> Content) -> some View where Content : ToolbarContent { nashiUnimplemented("View.toolbar(content:)") }
 }
 
 public extension App { static func main() { nashiUnimplemented("App.main()") } }
 
-public extension DynamicProperty { mutating func update() { nashiUnimplemented("DynamicProperty.update()") } }
+public extension DynamicProperty { mutating func update() {  } }
 
 public extension Shape {
     nonisolated var body: some View { return nashiUnimplemented("Shape.body", returning: EmptyView.self) }
@@ -684,11 +763,11 @@ extension ModifiedContent: View where Content: View, Modifier: ViewModifier { pu
 extension Never: View, Scene, ToolbarContent { public var body: Never { return nashiUnimplemented("Never.body") } }
 
 extension PreferenceKey where Value: ExpressibleByNilLiteral {
-    public static var defaultValue: Value { nashiUnimplemented("PreferenceKey.defaultValue") }
+    public static var defaultValue: Value { nil }
 }
 
 extension State where Value: ExpressibleByNilLiteral {
-    public init() { nashiUnimplemented("State.init()") }
+    public init() { self.init(wrappedValue: nil) }
 }
 
 extension AnyView: View { public var body: Never { return nashiUnimplemented("AnyView.body") } }
@@ -705,12 +784,12 @@ extension Optional: View where Wrapped: View { public var body: Never { return n
 
 extension TupleView: View { public var body: Never { return nashiUnimplemented("TupleView.body") } }
 
-extension State: Sendable where Value: Sendable {}
+extension State: @unchecked Sendable where Value: Sendable {}
 
-extension Binding: Sendable where Value: Sendable {}
+extension Binding: @unchecked Sendable where Value: Sendable {}
 
 extension Binding: Identifiable where Value: Identifiable {
-    public var id: Value.ID { nashiUnimplemented("Binding.id") }
+    public var id: Value.ID { wrappedValue.id }
 }
 
 extension ToolbarItem: Identifiable where ID: Hashable {
@@ -723,26 +802,26 @@ extension Binding: Sequence, Collection where Value: MutableCollection {
     public typealias Indices = Value.Indices
     public typealias Iterator = IndexingIterator<Binding<Value>>
 
-    public var startIndex: Value.Index { nashiUnimplemented("Binding.startIndex") }
-    public var endIndex: Value.Index { nashiUnimplemented("Binding.endIndex") }
-    public var indices: Value.Indices { nashiUnimplemented("Binding.indices") }
-    public subscript(position: Value.Index) -> Binding<Value.Element> { nashiUnimplemented("Binding.subscript(_:)") }
-    public func formIndex(after i: inout Value.Index) { nashiUnimplemented("Binding.formIndex(after:)") }
-    public func makeIterator() -> Iterator { nashiUnimplemented("Binding.makeIterator()") }
-    public func index(after i: Value.Index) -> Value.Index { nashiUnimplemented("Binding.index(after:)") }
+    public var startIndex: Value.Index { wrappedValue.startIndex }
+    public var endIndex: Value.Index { wrappedValue.endIndex }
+    public var indices: Value.Indices { wrappedValue.indices }
+    public subscript(position: Value.Index) -> Binding<Value.Element> { Binding<Value.Element>(read: { read()[position] }, write: { var value = read(); value[position] = $0; write(value) }, initial: read()[position]) }
+    public func formIndex(after i: inout Value.Index) { wrappedValue.formIndex(after: &i) }
+    public func makeIterator() -> Iterator { IndexingIterator(_elements: self) }
+    public func index(after i: Value.Index) -> Value.Index { wrappedValue.index(after: i) }
 }
 
 extension Binding: BidirectionalCollection where Value: MutableCollection & BidirectionalCollection {
-    public func formIndex(before i: inout Value.Index) { nashiUnimplemented("Binding.formIndex(before:)") }
-    public func index(before i: Value.Index) -> Value.Index { nashiUnimplemented("Binding.index(before:)") }
+    public func formIndex(before i: inout Value.Index) { wrappedValue.formIndex(before: &i) }
+    public func index(before i: Value.Index) -> Value.Index { wrappedValue.index(before: i) }
 }
 
 extension Binding: RandomAccessCollection where Value: MutableCollection & RandomAccessCollection {
-    public func index(_ i: Value.Index, offsetBy distance: Int) -> Value.Index { nashiUnimplemented("Binding.index(_:offsetBy:)") }
-    public func distance(from start: Value.Index, to end: Value.Index) -> Int { nashiUnimplemented("Binding.distance(from:to:)") }
+    public func index(_ i: Value.Index, offsetBy distance: Int) -> Value.Index { wrappedValue.index(i, offsetBy: distance) }
+    public func distance(from start: Value.Index, to end: Value.Index) -> Int { wrappedValue.distance(from: start, to: end) }
 }
 
-extension Environment: Sendable where Value: Sendable {}
+extension Environment: @unchecked Sendable where Value: Sendable {}
 
 
 
