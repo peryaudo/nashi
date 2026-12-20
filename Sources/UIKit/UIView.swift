@@ -37,8 +37,9 @@ open class UIResponder: NSObject {
         if let controller = self as? UIViewController { return controller.viewIfLoaded?.window }
         return nil
     }
-    open var canBecomeFirstResponder: Bool { false }
-    open var canResignFirstResponder: Bool { true }
+    internal var focusEligibility: Bool { /* TextInput D3, O2: responders are ineligible by default. */ false }
+    open var canBecomeFirstResponder: Bool { focusEligibility }
+    open var canResignFirstResponder: Bool { /* TextInput D4, O2: default resignation is permitted. */ true }
     open var isFirstResponder: Bool { focusOwner?.focusedResponder === self }
     // TextInput U1 and U11: custom responders recheck eligibility, while a field
     // consults its editing delegate once per acquisition.

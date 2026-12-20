@@ -160,7 +160,7 @@ open class UITextField: UIControl, UIKeyInput {
             cursor = isFirstResponder ? storedText.count : 0
         }
     }
-    open override var canBecomeFirstResponder: Bool {
+    internal override var focusEligibility: Bool {
         isEnabled && (delegate?.textFieldShouldBeginEditing?(self) ?? true)
     }
     internal override var additionalFocusEligibilityChecks: Int { 0 }

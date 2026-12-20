@@ -44,7 +44,7 @@ iPadOS 2.0, Mac Catalyst 13.1, visionOS 1.0, read from the five pages):
 | `resignFirstResponder()` | method returning `Bool` | `UIKit/TouchEvents/compile_UIResponder_resignFirstResponder` |
 
 The probes override the three properties and `resignFirstResponder()` in app subclasses of `UIView`, so all five must stay
-`open`. Already declared and unimplemented (KeyboardNotifications): `UIKeyInput` with `hasText`, `insertText(_:)`,
+`open`. `UITextField` inherits the public eligibility getter from `UIResponder`; its field-specific default is supplied internally. Previously declared by KeyboardNotifications: `UIKeyInput` with `hasText`, `insertText(_:)`,
 `deleteBackward()`; `UITextField : UIControl, UIKeyInput` with `text`, `hasText`, `insertText(_:)`, `deleteBackward()`.
 `UITextField(frame:)` is `UIControl.init(frame:)` inherited; every `key_input_*` and `focus_text_field` probe constructs the
 field that way, so that initializer must work for them. The `UIKeyInput` pages give the platforms but no version, so their
