@@ -28,6 +28,7 @@ private final class Journal: @unchecked Sendable {
     var pathCount = 0
     var actions: [() -> Void] = []
     var stateActions: [String: () -> Void] = [:]
+    var nextInstance = 1
 }
 
 private struct Marker: View {
@@ -43,28 +44,43 @@ private struct Marker: View {
     }
 }
 
+private final class InstanceIdentity {
+    var ordinal: Int?
+}
+
 private struct Content: View {
     let journal: Journal
     let name: String
     var width: CGFloat? = nil
     var height: CGFloat? = nil
     @State private var added: CGFloat = 0
+    @State private var identity = InstanceIdentity()
     @Environment(\.isEnabled) private var enabled
 
     var body: some View {
-        journal.counts[name, default: 0] += 1
-        journal.enabled[name] = enabled
-        journal.stateActions[name] = { added += 10 }
+        let instanceName: String
+        if name == "root" {
+            instanceName = name
+        } else {
+            if identity.ordinal == nil {
+                identity.ordinal = journal.nextInstance
+                journal.nextInstance += 1
+            }
+            instanceName = name + "#" + String(identity.ordinal!)
+        }
+        journal.counts[instanceName, default: 0] += 1
+        journal.enabled[instanceName] = enabled
+        journal.stateActions[instanceName] = { added += 10 }
         return Color.red.frame(width: width, height: height.map { $0 + added })
-            .background { Marker(name: name) }
+            .background { Marker(name: instanceName) }
             .onPreferenceChange(Frames.self) { readings in
                 for reading in readings {
                     journal.local[reading.name] = reading.frame
                     journal.insets[reading.name] = reading.insets
                 }
             }
-            .onAppear { journal.events.append("appear:" + name) }
-            .onDisappear { journal.events.append("disappear:" + name) }
+            .onAppear { journal.events.append("appear:" + instanceName) }
+            .onDisappear { journal.events.append("disappear:" + instanceName) }
     }
 }
 
@@ -177,13 +193,19 @@ private struct Owner<Root: View>: View {
 @MainActor
 func probe_SwiftUI_NavigationStack_repeat_element(_ r: Recorder) {
     let journal = Journal()
-    let root = Owner(journal: journal, path: NavigationPath([2, 2]), root: { revision in
+    let root = Owner(journal: journal, path: NavigationPath(), root: { revision in
         Content(journal: journal, name: "root").navigationTitle("Root")
             .navigationDestination(for: Int.self) { value in
                 let _ = journal.counts["destinationClosure", default: 0] += 1
                 Content(journal: journal, name: "number" + String(value), width: 70, height: 30)
                     .navigationTitle("Number " + String(value))
             }
-    }, operations: [{ $0.removeLast() }])
-    observe(r, journal, root, steps: [{ journal.stateActions["number2"]?() }, { journal.actions[0]() }])
+    }, operations: [{ $0.append(2) }, { $0.append(2) }, { $0.removeLast() }])
+    observe(r, journal, root, steps: [
+        { journal.actions[0]() },
+        { journal.stateActions["number2#1"]?() },
+        { journal.actions[1]() },
+        { journal.stateActions["number2#2"]?(); journal.stateActions["number2#2"]?() },
+        { journal.actions[2]() }
+    ])
 }

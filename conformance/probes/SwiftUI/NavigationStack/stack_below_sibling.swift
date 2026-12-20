@@ -155,5 +155,5 @@ private func observe<V: View>(_ r: Recorder, _ journal: Journal, _ root: V,
 @MainActor
 func probe_SwiftUI_NavigationStack_stack_below_sibling(_ r: Recorder) {
     let journal = Journal()
-    observe(r, journal, VStack(spacing: 0) { Color.blue.frame(height: 200); NavigationStack { Content(journal: journal, name: "root").navigationTitle("Root") } })
+    observe(r, journal, VStack(spacing: 0) { Color(UIColor.blue).frame(height: 200); NavigationStack { Content(journal: journal, name: "root").navigationTitle("Root") } })
 }

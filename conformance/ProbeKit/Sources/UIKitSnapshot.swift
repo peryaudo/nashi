@@ -112,7 +112,12 @@ private func snapshotNode(of view: UIView, coordinateView: UIView) -> SnapshotNo
     // The subviews are read first: reading a button's title label below may create that label.
     let children = view.subviews.map { snapshotNode(of: $0, coordinateView: coordinateView) }
     #if NASHI_TARGET_PROBE_HOST
-    let text: SnapshotText? = nil
+    let text: SnapshotText?
+    if let label = view as? UILabel {
+        text = SnapshotText(string: label.text, pointSize: Double(label.font.pointSize))
+    } else {
+        text = nil
+    }
     #else
     var text: SnapshotText?
     if let label = view as? UILabel {
