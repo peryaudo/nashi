@@ -15577,6 +15577,1419 @@
       "url": "https://developer.apple.com/documentation/uikit/uitextfield/text",
       "area": "UIKit/UITextField",
       "compileProbe": "UIKit/TouchEvents/compile_UITextField_text"
+    },
+    {
+      "name": "UIResponder.keyboardWillShowNotification",
+      "kind": "property",
+      "declaration": "nonisolated class let keyboardWillShowNotification: NSNotification.Name",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiresponder/keyboardwillshownotification",
+      "area": "UIKit/UIResponder",
+      "compileProbe": "UIKit/FirstAppInventory/compile_UIResponder_keyboardWillShowNotification"
+    },
+    {
+      "name": "UIResponder.keyboardWillHideNotification",
+      "kind": "property",
+      "declaration": "nonisolated class let keyboardWillHideNotification: NSNotification.Name",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiresponder/keyboardwillhidenotification",
+      "area": "UIKit/UIResponder",
+      "compileProbe": "UIKit/FirstAppInventory/compile_UIResponder_keyboardWillHideNotification"
+    },
+    {
+      "name": "UIApplication.keyboardWillShowNotification",
+      "kind": "property",
+      "declaration": "nonisolated class let keyboardWillShowNotification: NSNotification.Name",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiresponder/keyboardwillshownotification",
+      "area": "UIKit/UIApplication",
+      "compileProbe": "UIKit/FirstAppInventory/compile_UIApplication_keyboardWillShowNotification"
+    },
+    {
+      "name": "UIApplication.keyboardWillHideNotification",
+      "kind": "property",
+      "declaration": "nonisolated class let keyboardWillHideNotification: NSNotification.Name",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiresponder/keyboardwillhidenotification",
+      "area": "UIKit/UIApplication",
+      "compileProbe": "UIKit/FirstAppInventory/compile_UIApplication_keyboardWillHideNotification"
+    },
+    {
+      "name": "UIResponder.keyboardFrameEndUserInfoKey",
+      "kind": "property",
+      "declaration": "nonisolated class let keyboardFrameEndUserInfoKey: String",
+      "availability": {
+        "iOS": "3.2",
+        "iPadOS": "3.2",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiresponder/keyboardframeenduserinfokey",
+      "area": "UIKit/UIResponder",
+      "compileProbe": "UIKit/FirstAppInventory/compile_UIResponder_keyboardFrameEndUserInfoKey"
+    },
+    {
+      "name": "UIApplication.openSettingsURLString",
+      "kind": "property",
+      "declaration": "nonisolated class let openSettingsURLString: String",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiapplication/opensettingsurlstring",
+      "area": "UIKit/UIApplication",
+      "compileProbe": "UIKit/FirstAppInventory/compile_UIApplication_openSettingsURLString"
+    },
+    {
+      "name": "UIApplication.windows",
+      "kind": "property",
+      "declaration": "var windows: [UIWindow] { get }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": true,
+      "deprecatedAt": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0"
+      },
+      "url": "https://developer.apple.com/documentation/uikit/uiapplication/windows",
+      "area": "UIKit/UIApplication",
+      "compileProbe": "UIKit/FirstAppInventory/compile_UIApplication_windows"
+    },
+    {
+      "name": "UIApplication.open(_:options:completionHandler:)",
+      "kind": "method",
+      "declaration": "func open(_ url: URL, options: [UIApplication.OpenExternalURLOptionsKey : Any] = [:], completionHandler completion: (@MainActor @Sendable (Bool) -> Void)? = nil)",
+      "availability": {
+        "iOS": "10.0",
+        "iPadOS": "10.0",
+        "macCatalyst": "13.1",
+        "tvOS": "10.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiapplication/open(_:options:completionhandler:)",
+      "area": "UIKit/UIApplication",
+      "compileProbe": "UIKit/FirstAppInventory/compile_UIApplication_open_options_completionHandler"
+    },
+    {
+      "name": "UIApplication.open(_:options:)",
+      "kind": "method",
+      "declaration": "func open(_ url: URL, options: [UIApplication.OpenExternalURLOptionsKey : Any] = [:]) async -> Bool",
+      "availability": {
+        "iOS": "10.0",
+        "iPadOS": "10.0",
+        "macCatalyst": "13.1",
+        "tvOS": "10.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiapplication/open(_:options:completionhandler:)",
+      "area": "UIKit/UIApplication",
+      "compileProbe": "UIKit/FirstAppInventory/compile_UIApplication_open_options_async"
+    },
+    {
+      "name": "UIApplication.OpenExternalURLOptionsKey",
+      "kind": "struct",
+      "declaration": "struct OpenExternalURLOptionsKey",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiapplication/openexternalurloptionskey",
+      "area": "UIKit/UIApplication",
+      "compileProbe": "UIKit/FirstAppInventory/compile_type_UIApplication_OpenExternalURLOptionsKey",
+      "membersTranscribed": true
+    },
+    {
+      "name": "UIApplication.OpenExternalURLOptionsKey:Equatable",
+      "kind": "conformance",
+      "declaration": "extension UIApplication.OpenExternalURLOptionsKey : Equatable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiapplication/openexternalurloptionskey",
+      "area": "UIKit/UIApplication",
+      "compileProbe": "UIKit/FirstAppInventory/compile_conformances_UIApplication_OpenExternalURLOptionsKey"
+    },
+    {
+      "name": "UIApplication.OpenExternalURLOptionsKey:Hashable",
+      "kind": "conformance",
+      "declaration": "extension UIApplication.OpenExternalURLOptionsKey : Hashable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiapplication/openexternalurloptionskey",
+      "area": "UIKit/UIApplication",
+      "compileProbe": "UIKit/FirstAppInventory/compile_conformances_UIApplication_OpenExternalURLOptionsKey"
+    },
+    {
+      "name": "UIApplication.OpenExternalURLOptionsKey:RawRepresentable",
+      "kind": "conformance",
+      "declaration": "extension UIApplication.OpenExternalURLOptionsKey : RawRepresentable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiapplication/openexternalurloptionskey",
+      "area": "UIKit/UIApplication",
+      "compileProbe": "UIKit/FirstAppInventory/compile_conformances_UIApplication_OpenExternalURLOptionsKey"
+    },
+    {
+      "name": "UIApplication.OpenExternalURLOptionsKey:Sendable",
+      "kind": "conformance",
+      "declaration": "extension UIApplication.OpenExternalURLOptionsKey : Sendable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiapplication/openexternalurloptionskey",
+      "area": "UIKit/UIApplication",
+      "compileProbe": "UIKit/FirstAppInventory/compile_conformances_UIApplication_OpenExternalURLOptionsKey"
+    },
+    {
+      "name": "UIApplication.OpenExternalURLOptionsKey:SendableMetatype",
+      "kind": "conformance",
+      "declaration": "extension UIApplication.OpenExternalURLOptionsKey : SendableMetatype",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiapplication/openexternalurloptionskey",
+      "area": "UIKit/UIApplication",
+      "compileProbe": "UIKit/FirstAppInventory/compile_conformances_UIApplication_OpenExternalURLOptionsKey"
+    },
+    {
+      "name": "UIApplication.OpenExternalURLOptionsKey.init(rawValue:)",
+      "kind": "init",
+      "declaration": "init(rawValue: String)",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiapplication/openexternalurloptionskey/init(rawvalue:)",
+      "area": "UIKit/UIApplication",
+      "compileProbe": "UIKit/FirstAppInventory/compile_UIApplication_OpenExternalURLOptionsKey_init_rawValue"
+    },
+    {
+      "name": "UIApplication.OpenExternalURLOptionsKey.rawValue",
+      "kind": "property",
+      "declaration": "var rawValue: String { get }",
+      "requirementOf": "RawRepresentable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/rawrepresentable/rawvalue-swift.property",
+      "area": "UIKit/UIApplication",
+      "compileProbe": "UIKit/FirstAppInventory/compile_UIApplication_OpenExternalURLOptionsKey_rawValue"
+    },
+    {
+      "name": "UIApplication.OpenExternalURLOptionsKey.universalLinksOnly",
+      "kind": "property",
+      "declaration": "static let universalLinksOnly: UIApplication.OpenExternalURLOptionsKey",
+      "availability": {
+        "iOS": "10.0",
+        "iPadOS": "10.0",
+        "macCatalyst": "13.1",
+        "tvOS": "10.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiapplication/openexternalurloptionskey/universallinksonly",
+      "area": "UIKit/UIApplication",
+      "compileProbe": "UIKit/FirstAppInventory/compile_UIApplication_OpenExternalURLOptionsKey_universalLinksOnly"
+    },
+    {
+      "name": "UIApplication.OpenExternalURLOptionsKey.eventAttribution",
+      "kind": "property",
+      "declaration": "static let eventAttribution: UIApplication.OpenExternalURLOptionsKey",
+      "availability": {
+        "iOS": "14.5",
+        "iPadOS": "14.5",
+        "macCatalyst": "14.5",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiapplication/openexternalurloptionskey/eventattribution",
+      "area": "UIKit/UIApplication",
+      "compileProbe": "UIKit/FirstAppInventory/compile_UIApplication_OpenExternalURLOptionsKey_eventAttribution"
+    },
+    {
+      "name": "UIWindow.windowLevel",
+      "kind": "property",
+      "declaration": "var windowLevel: UIWindow.Level { get set }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiwindow/windowlevel",
+      "area": "UIKit/UIWindow",
+      "compileProbe": "UIKit/FirstAppInventory/compile_UIWindow_windowLevel"
+    },
+    {
+      "name": "UIWindow.Level",
+      "kind": "struct",
+      "declaration": "struct Level",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiwindow/level",
+      "area": "UIKit/UIWindow",
+      "compileProbe": "UIKit/FirstAppInventory/compile_type_UIWindow_Level",
+      "membersTranscribed": true
+    },
+    {
+      "name": "UIWindow.Level:BitwiseCopyable",
+      "kind": "conformance",
+      "declaration": "extension UIWindow.Level : BitwiseCopyable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiwindow/level",
+      "area": "UIKit/UIWindow",
+      "compileProbe": "UIKit/FirstAppInventory/compile_conformances_UIWindow_Level"
+    },
+    {
+      "name": "UIWindow.Level:Comparable",
+      "kind": "conformance",
+      "declaration": "extension UIWindow.Level : Comparable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiwindow/level",
+      "area": "UIKit/UIWindow",
+      "compileProbe": "UIKit/FirstAppInventory/compile_conformances_UIWindow_Level"
+    },
+    {
+      "name": "UIWindow.Level:Equatable",
+      "kind": "conformance",
+      "declaration": "extension UIWindow.Level : Equatable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiwindow/level",
+      "area": "UIKit/UIWindow",
+      "compileProbe": "UIKit/FirstAppInventory/compile_conformances_UIWindow_Level"
+    },
+    {
+      "name": "UIWindow.Level:Hashable",
+      "kind": "conformance",
+      "declaration": "extension UIWindow.Level : Hashable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiwindow/level",
+      "area": "UIKit/UIWindow",
+      "compileProbe": "UIKit/FirstAppInventory/compile_conformances_UIWindow_Level"
+    },
+    {
+      "name": "UIWindow.Level:RawRepresentable",
+      "kind": "conformance",
+      "declaration": "extension UIWindow.Level : RawRepresentable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiwindow/level",
+      "area": "UIKit/UIWindow",
+      "compileProbe": "UIKit/FirstAppInventory/compile_conformances_UIWindow_Level"
+    },
+    {
+      "name": "UIWindow.Level:Sendable",
+      "kind": "conformance",
+      "declaration": "extension UIWindow.Level : Sendable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiwindow/level",
+      "area": "UIKit/UIWindow",
+      "compileProbe": "UIKit/FirstAppInventory/compile_conformances_UIWindow_Level"
+    },
+    {
+      "name": "UIWindow.Level:SendableMetatype",
+      "kind": "conformance",
+      "declaration": "extension UIWindow.Level : SendableMetatype",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiwindow/level",
+      "area": "UIKit/UIWindow",
+      "compileProbe": "UIKit/FirstAppInventory/compile_conformances_UIWindow_Level"
+    },
+    {
+      "name": "UIWindow.Level.init(rawValue:)",
+      "kind": "init",
+      "declaration": "init(rawValue: CGFloat)",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiwindow/level/init(rawvalue:)",
+      "area": "UIKit/UIWindow",
+      "compileProbe": "UIKit/FirstAppInventory/compile_UIWindow_Level_init_rawValue"
+    },
+    {
+      "name": "UIWindow.Level.rawValue",
+      "kind": "property",
+      "declaration": "var rawValue: CGFloat { get }",
+      "requirementOf": "RawRepresentable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/rawrepresentable/rawvalue-swift.property",
+      "area": "UIKit/UIWindow",
+      "compileProbe": "UIKit/FirstAppInventory/compile_UIWindow_Level_rawValue"
+    },
+    {
+      "name": "UIWindow.Level.init(_:)",
+      "kind": "init",
+      "declaration": "init(_ rawValue: CGFloat)",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiwindow/level/init(_:)",
+      "area": "UIKit/UIWindow",
+      "compileProbe": "UIKit/FirstAppInventory/compile_UIWindow_Level_init"
+    },
+    {
+      "name": "UIWindow.Level.normal",
+      "kind": "property",
+      "declaration": "static let normal: UIWindow.Level",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiwindow/level/normal",
+      "area": "UIKit/UIWindow",
+      "compileProbe": "UIKit/FirstAppInventory/compile_UIWindow_Level_normal"
+    },
+    {
+      "name": "UIWindow.Level.statusBar",
+      "kind": "property",
+      "declaration": "static let statusBar: UIWindow.Level",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiwindow/level/statusbar",
+      "area": "UIKit/UIWindow",
+      "compileProbe": "UIKit/FirstAppInventory/compile_UIWindow_Level_statusBar"
+    },
+    {
+      "name": "UIWindow.Level.alert",
+      "kind": "property",
+      "declaration": "static let alert: UIWindow.Level",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiwindow/level/alert",
+      "area": "UIKit/UIWindow",
+      "compileProbe": "UIKit/FirstAppInventory/compile_UIWindow_Level_alert"
+    },
+    {
+      "name": "UIBackgroundFetchResult",
+      "kind": "enum",
+      "declaration": "enum UIBackgroundFetchResult",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uibackgroundfetchresult",
+      "area": "UIKit/UIBackgroundFetchResult",
+      "compileProbe": "UIKit/FirstAppInventory/compile_type_UIBackgroundFetchResult",
+      "membersTranscribed": true
+    },
+    {
+      "name": "UIBackgroundFetchResult:BitwiseCopyable",
+      "kind": "conformance",
+      "declaration": "extension UIBackgroundFetchResult : BitwiseCopyable",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uibackgroundfetchresult",
+      "area": "UIKit/UIBackgroundFetchResult",
+      "compileProbe": "UIKit/FirstAppInventory/compile_conformances_UIBackgroundFetchResult"
+    },
+    {
+      "name": "UIBackgroundFetchResult:Equatable",
+      "kind": "conformance",
+      "declaration": "extension UIBackgroundFetchResult : Equatable",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uibackgroundfetchresult",
+      "area": "UIKit/UIBackgroundFetchResult",
+      "compileProbe": "UIKit/FirstAppInventory/compile_conformances_UIBackgroundFetchResult"
+    },
+    {
+      "name": "UIBackgroundFetchResult:Hashable",
+      "kind": "conformance",
+      "declaration": "extension UIBackgroundFetchResult : Hashable",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uibackgroundfetchresult",
+      "area": "UIKit/UIBackgroundFetchResult",
+      "compileProbe": "UIKit/FirstAppInventory/compile_conformances_UIBackgroundFetchResult"
+    },
+    {
+      "name": "UIBackgroundFetchResult:RawRepresentable",
+      "kind": "conformance",
+      "declaration": "extension UIBackgroundFetchResult : RawRepresentable",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uibackgroundfetchresult",
+      "area": "UIKit/UIBackgroundFetchResult",
+      "compileProbe": "UIKit/FirstAppInventory/compile_conformances_UIBackgroundFetchResult"
+    },
+    {
+      "name": "UIBackgroundFetchResult:Sendable",
+      "kind": "conformance",
+      "declaration": "extension UIBackgroundFetchResult : Sendable",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uibackgroundfetchresult",
+      "area": "UIKit/UIBackgroundFetchResult",
+      "compileProbe": "UIKit/FirstAppInventory/compile_conformances_UIBackgroundFetchResult"
+    },
+    {
+      "name": "UIBackgroundFetchResult:SendableMetatype",
+      "kind": "conformance",
+      "declaration": "extension UIBackgroundFetchResult : SendableMetatype",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uibackgroundfetchresult",
+      "area": "UIKit/UIBackgroundFetchResult",
+      "compileProbe": "UIKit/FirstAppInventory/compile_conformances_UIBackgroundFetchResult"
+    },
+    {
+      "name": "UIBackgroundFetchResult.newData",
+      "kind": "case",
+      "declaration": "case newData",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uibackgroundfetchresult/newdata",
+      "area": "UIKit/UIBackgroundFetchResult",
+      "compileProbe": "UIKit/FirstAppInventory/compile_UIBackgroundFetchResult_newData"
+    },
+    {
+      "name": "UIBackgroundFetchResult.noData",
+      "kind": "case",
+      "declaration": "case noData",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uibackgroundfetchresult/nodata",
+      "area": "UIKit/UIBackgroundFetchResult",
+      "compileProbe": "UIKit/FirstAppInventory/compile_UIBackgroundFetchResult_noData"
+    },
+    {
+      "name": "UIBackgroundFetchResult.failed",
+      "kind": "case",
+      "declaration": "case failed",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uibackgroundfetchresult/failed",
+      "area": "UIKit/UIBackgroundFetchResult",
+      "compileProbe": "UIKit/FirstAppInventory/compile_UIBackgroundFetchResult_failed"
+    },
+    {
+      "name": "UIBackgroundFetchResult.init(rawValue:)",
+      "kind": "init",
+      "declaration": "init?(rawValue: UInt)",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uibackgroundfetchresult/init(rawvalue:)",
+      "area": "UIKit/UIBackgroundFetchResult",
+      "compileProbe": "UIKit/FirstAppInventory/compile_UIBackgroundFetchResult_init_rawValue"
+    },
+    {
+      "name": "UIBackgroundFetchResult.rawValue",
+      "kind": "property",
+      "declaration": "var rawValue: UInt { get }",
+      "requirementOf": "RawRepresentable",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/rawrepresentable/rawvalue-swift.property",
+      "area": "UIKit/UIBackgroundFetchResult",
+      "compileProbe": "UIKit/FirstAppInventory/compile_UIBackgroundFetchResult_rawValue"
+    },
+    {
+      "name": "UIFeedbackGenerator",
+      "kind": "class",
+      "declaration": "@MainActor class UIFeedbackGenerator",
+      "availability": {
+        "iOS": "10.0",
+        "iPadOS": "10.0",
+        "macCatalyst": "13.1"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uifeedbackgenerator",
+      "area": "UIKit/UIFeedbackGenerator",
+      "compileProbe": "UIKit/FirstAppInventory/compile_type_UIFeedbackGenerator",
+      "membersTranscribed": false
+    },
+    {
+      "name": "UIFeedbackGenerator.init()",
+      "kind": "init",
+      "declaration": "init()",
+      "availability": {
+        "iOS": "10.0",
+        "iPadOS": "10.0",
+        "macCatalyst": "13.1"
+      },
+      "deprecated": true,
+      "deprecatedAt": {
+        "iOS": "27.0",
+        "iPadOS": "27.0",
+        "macCatalyst": "27.3"
+      },
+      "url": "https://developer.apple.com/documentation/uikit/uifeedbackgenerator/init()",
+      "area": "UIKit/UIFeedbackGenerator",
+      "compileProbe": "UIKit/FirstAppInventory/compile_UIFeedbackGenerator_init"
+    },
+    {
+      "name": "UIImpactFeedbackGenerator",
+      "kind": "class",
+      "declaration": "@MainActor class UIImpactFeedbackGenerator",
+      "availability": {
+        "iOS": "10.0",
+        "iPadOS": "10.0",
+        "macCatalyst": "13.1"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiimpactfeedbackgenerator",
+      "area": "UIKit/UIImpactFeedbackGenerator",
+      "compileProbe": "UIKit/FirstAppInventory/compile_type_UIImpactFeedbackGenerator",
+      "membersTranscribed": false
+    },
+    {
+      "name": "UIImpactFeedbackGenerator.init(style:)",
+      "kind": "init",
+      "declaration": "init(style: UIImpactFeedbackGenerator.FeedbackStyle)",
+      "availability": {
+        "iOS": "10.0",
+        "iPadOS": "10.0",
+        "macCatalyst": "13.1"
+      },
+      "deprecated": true,
+      "deprecatedAt": {
+        "iOS": "27.0",
+        "iPadOS": "27.0",
+        "macCatalyst": "27.3"
+      },
+      "url": "https://developer.apple.com/documentation/uikit/uiimpactfeedbackgenerator/init(style:)",
+      "area": "UIKit/UIImpactFeedbackGenerator",
+      "compileProbe": "UIKit/FirstAppInventory/compile_UIImpactFeedbackGenerator_init_style"
+    },
+    {
+      "name": "UIImpactFeedbackGenerator.impactOccurred()",
+      "kind": "method",
+      "declaration": "func impactOccurred()",
+      "availability": {
+        "iOS": "10.0",
+        "iPadOS": "10.0",
+        "macCatalyst": "13.1"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiimpactfeedbackgenerator/impactoccurred()",
+      "area": "UIKit/UIImpactFeedbackGenerator",
+      "compileProbe": "UIKit/FirstAppInventory/compile_UIImpactFeedbackGenerator_impactOccurred"
+    },
+    {
+      "name": "UIImpactFeedbackGenerator.FeedbackStyle",
+      "kind": "enum",
+      "declaration": "enum FeedbackStyle",
+      "availability": {
+        "iOS": "10.0",
+        "iPadOS": "10.0",
+        "macCatalyst": "13.1"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiimpactfeedbackgenerator/feedbackstyle",
+      "area": "UIKit/UIImpactFeedbackGenerator",
+      "compileProbe": "UIKit/FirstAppInventory/compile_type_UIImpactFeedbackGenerator_FeedbackStyle",
+      "membersTranscribed": true
+    },
+    {
+      "name": "UIImpactFeedbackGenerator.FeedbackStyle:BitwiseCopyable",
+      "kind": "conformance",
+      "declaration": "extension UIImpactFeedbackGenerator.FeedbackStyle : BitwiseCopyable",
+      "availability": {
+        "iOS": "10.0",
+        "iPadOS": "10.0",
+        "macCatalyst": "13.1"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiimpactfeedbackgenerator/feedbackstyle",
+      "area": "UIKit/UIImpactFeedbackGenerator",
+      "compileProbe": "UIKit/FirstAppInventory/compile_conformances_UIImpactFeedbackGenerator_FeedbackStyle"
+    },
+    {
+      "name": "UIImpactFeedbackGenerator.FeedbackStyle:Equatable",
+      "kind": "conformance",
+      "declaration": "extension UIImpactFeedbackGenerator.FeedbackStyle : Equatable",
+      "availability": {
+        "iOS": "10.0",
+        "iPadOS": "10.0",
+        "macCatalyst": "13.1"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiimpactfeedbackgenerator/feedbackstyle",
+      "area": "UIKit/UIImpactFeedbackGenerator",
+      "compileProbe": "UIKit/FirstAppInventory/compile_conformances_UIImpactFeedbackGenerator_FeedbackStyle"
+    },
+    {
+      "name": "UIImpactFeedbackGenerator.FeedbackStyle:Hashable",
+      "kind": "conformance",
+      "declaration": "extension UIImpactFeedbackGenerator.FeedbackStyle : Hashable",
+      "availability": {
+        "iOS": "10.0",
+        "iPadOS": "10.0",
+        "macCatalyst": "13.1"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiimpactfeedbackgenerator/feedbackstyle",
+      "area": "UIKit/UIImpactFeedbackGenerator",
+      "compileProbe": "UIKit/FirstAppInventory/compile_conformances_UIImpactFeedbackGenerator_FeedbackStyle"
+    },
+    {
+      "name": "UIImpactFeedbackGenerator.FeedbackStyle:RawRepresentable",
+      "kind": "conformance",
+      "declaration": "extension UIImpactFeedbackGenerator.FeedbackStyle : RawRepresentable",
+      "availability": {
+        "iOS": "10.0",
+        "iPadOS": "10.0",
+        "macCatalyst": "13.1"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiimpactfeedbackgenerator/feedbackstyle",
+      "area": "UIKit/UIImpactFeedbackGenerator",
+      "compileProbe": "UIKit/FirstAppInventory/compile_conformances_UIImpactFeedbackGenerator_FeedbackStyle"
+    },
+    {
+      "name": "UIImpactFeedbackGenerator.FeedbackStyle:Sendable",
+      "kind": "conformance",
+      "declaration": "extension UIImpactFeedbackGenerator.FeedbackStyle : Sendable",
+      "availability": {
+        "iOS": "10.0",
+        "iPadOS": "10.0",
+        "macCatalyst": "13.1"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiimpactfeedbackgenerator/feedbackstyle",
+      "area": "UIKit/UIImpactFeedbackGenerator",
+      "compileProbe": "UIKit/FirstAppInventory/compile_conformances_UIImpactFeedbackGenerator_FeedbackStyle"
+    },
+    {
+      "name": "UIImpactFeedbackGenerator.FeedbackStyle:SendableMetatype",
+      "kind": "conformance",
+      "declaration": "extension UIImpactFeedbackGenerator.FeedbackStyle : SendableMetatype",
+      "availability": {
+        "iOS": "10.0",
+        "iPadOS": "10.0",
+        "macCatalyst": "13.1"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiimpactfeedbackgenerator/feedbackstyle",
+      "area": "UIKit/UIImpactFeedbackGenerator",
+      "compileProbe": "UIKit/FirstAppInventory/compile_conformances_UIImpactFeedbackGenerator_FeedbackStyle"
+    },
+    {
+      "name": "UIImpactFeedbackGenerator.FeedbackStyle.light",
+      "kind": "case",
+      "declaration": "case light",
+      "availability": {
+        "iOS": "10.0",
+        "iPadOS": "10.0",
+        "macCatalyst": "13.1"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiimpactfeedbackgenerator/feedbackstyle/light",
+      "area": "UIKit/UIImpactFeedbackGenerator",
+      "compileProbe": "UIKit/FirstAppInventory/compile_UIImpactFeedbackGenerator_FeedbackStyle_light"
+    },
+    {
+      "name": "UIImpactFeedbackGenerator.FeedbackStyle.medium",
+      "kind": "case",
+      "declaration": "case medium",
+      "availability": {
+        "iOS": "10.0",
+        "iPadOS": "10.0",
+        "macCatalyst": "13.1"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiimpactfeedbackgenerator/feedbackstyle/medium",
+      "area": "UIKit/UIImpactFeedbackGenerator",
+      "compileProbe": "UIKit/FirstAppInventory/compile_UIImpactFeedbackGenerator_FeedbackStyle_medium"
+    },
+    {
+      "name": "UIImpactFeedbackGenerator.FeedbackStyle.heavy",
+      "kind": "case",
+      "declaration": "case heavy",
+      "availability": {
+        "iOS": "10.0",
+        "iPadOS": "10.0",
+        "macCatalyst": "13.1"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiimpactfeedbackgenerator/feedbackstyle/heavy",
+      "area": "UIKit/UIImpactFeedbackGenerator",
+      "compileProbe": "UIKit/FirstAppInventory/compile_UIImpactFeedbackGenerator_FeedbackStyle_heavy"
+    },
+    {
+      "name": "UIImpactFeedbackGenerator.FeedbackStyle.soft",
+      "kind": "case",
+      "declaration": "case soft",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.1"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiimpactfeedbackgenerator/feedbackstyle/soft",
+      "area": "UIKit/UIImpactFeedbackGenerator",
+      "compileProbe": "UIKit/FirstAppInventory/compile_UIImpactFeedbackGenerator_FeedbackStyle_soft"
+    },
+    {
+      "name": "UIImpactFeedbackGenerator.FeedbackStyle.rigid",
+      "kind": "case",
+      "declaration": "case rigid",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.1"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiimpactfeedbackgenerator/feedbackstyle/rigid",
+      "area": "UIKit/UIImpactFeedbackGenerator",
+      "compileProbe": "UIKit/FirstAppInventory/compile_UIImpactFeedbackGenerator_FeedbackStyle_rigid"
+    },
+    {
+      "name": "UIImpactFeedbackGenerator.FeedbackStyle.init(rawValue:)",
+      "kind": "init",
+      "declaration": "init?(rawValue: Int)",
+      "availability": {
+        "iOS": "10.0",
+        "iPadOS": "10.0",
+        "macCatalyst": "13.1"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiimpactfeedbackgenerator/feedbackstyle/init(rawvalue:)",
+      "area": "UIKit/UIImpactFeedbackGenerator",
+      "compileProbe": "UIKit/FirstAppInventory/compile_UIImpactFeedbackGenerator_FeedbackStyle_init_rawValue"
+    },
+    {
+      "name": "UIImpactFeedbackGenerator.FeedbackStyle.rawValue",
+      "kind": "property",
+      "declaration": "var rawValue: Int { get }",
+      "requirementOf": "RawRepresentable",
+      "availability": {
+        "iOS": "10.0",
+        "iPadOS": "10.0",
+        "macCatalyst": "13.1"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/rawrepresentable/rawvalue-swift.property",
+      "area": "UIKit/UIImpactFeedbackGenerator",
+      "compileProbe": "UIKit/FirstAppInventory/compile_UIImpactFeedbackGenerator_FeedbackStyle_rawValue"
+    },
+    {
+      "name": "UINotificationFeedbackGenerator",
+      "kind": "class",
+      "declaration": "@MainActor class UINotificationFeedbackGenerator",
+      "availability": {
+        "iOS": "10.0",
+        "iPadOS": "10.0",
+        "macCatalyst": "13.1"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uinotificationfeedbackgenerator",
+      "area": "UIKit/UINotificationFeedbackGenerator",
+      "compileProbe": "UIKit/FirstAppInventory/compile_type_UINotificationFeedbackGenerator",
+      "membersTranscribed": false
+    },
+    {
+      "name": "UINotificationFeedbackGenerator.init()",
+      "kind": "init",
+      "declaration": "init()",
+      "availability": {
+        "iOS": "10.0",
+        "iPadOS": "10.0",
+        "macCatalyst": "13.1"
+      },
+      "deprecated": true,
+      "deprecatedAt": {
+        "iOS": "27.0",
+        "iPadOS": "27.0",
+        "macCatalyst": "27.3"
+      },
+      "url": "https://developer.apple.com/documentation/uikit/uifeedbackgenerator/init()",
+      "area": "UIKit/UINotificationFeedbackGenerator",
+      "compileProbe": "UIKit/FirstAppInventory/compile_UINotificationFeedbackGenerator_init"
+    },
+    {
+      "name": "UINotificationFeedbackGenerator.notificationOccurred(_:)",
+      "kind": "method",
+      "declaration": "func notificationOccurred(_ notificationType: UINotificationFeedbackGenerator.FeedbackType)",
+      "availability": {
+        "iOS": "10.0",
+        "iPadOS": "10.0",
+        "macCatalyst": "13.1"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uinotificationfeedbackgenerator/notificationoccurred(_:)",
+      "area": "UIKit/UINotificationFeedbackGenerator",
+      "compileProbe": "UIKit/FirstAppInventory/compile_UINotificationFeedbackGenerator_notificationOccurred"
+    },
+    {
+      "name": "UINotificationFeedbackGenerator.FeedbackType",
+      "kind": "enum",
+      "declaration": "enum FeedbackType",
+      "availability": {
+        "iOS": "10.0",
+        "iPadOS": "10.0",
+        "macCatalyst": "13.1"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uinotificationfeedbackgenerator/feedbacktype",
+      "area": "UIKit/UINotificationFeedbackGenerator",
+      "compileProbe": "UIKit/FirstAppInventory/compile_type_UINotificationFeedbackGenerator_FeedbackType",
+      "membersTranscribed": true
+    },
+    {
+      "name": "UINotificationFeedbackGenerator.FeedbackType:BitwiseCopyable",
+      "kind": "conformance",
+      "declaration": "extension UINotificationFeedbackGenerator.FeedbackType : BitwiseCopyable",
+      "availability": {
+        "iOS": "10.0",
+        "iPadOS": "10.0",
+        "macCatalyst": "13.1"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uinotificationfeedbackgenerator/feedbacktype",
+      "area": "UIKit/UINotificationFeedbackGenerator",
+      "compileProbe": "UIKit/FirstAppInventory/compile_conformances_UINotificationFeedbackGenerator_FeedbackType"
+    },
+    {
+      "name": "UINotificationFeedbackGenerator.FeedbackType:Equatable",
+      "kind": "conformance",
+      "declaration": "extension UINotificationFeedbackGenerator.FeedbackType : Equatable",
+      "availability": {
+        "iOS": "10.0",
+        "iPadOS": "10.0",
+        "macCatalyst": "13.1"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uinotificationfeedbackgenerator/feedbacktype",
+      "area": "UIKit/UINotificationFeedbackGenerator",
+      "compileProbe": "UIKit/FirstAppInventory/compile_conformances_UINotificationFeedbackGenerator_FeedbackType"
+    },
+    {
+      "name": "UINotificationFeedbackGenerator.FeedbackType:Hashable",
+      "kind": "conformance",
+      "declaration": "extension UINotificationFeedbackGenerator.FeedbackType : Hashable",
+      "availability": {
+        "iOS": "10.0",
+        "iPadOS": "10.0",
+        "macCatalyst": "13.1"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uinotificationfeedbackgenerator/feedbacktype",
+      "area": "UIKit/UINotificationFeedbackGenerator",
+      "compileProbe": "UIKit/FirstAppInventory/compile_conformances_UINotificationFeedbackGenerator_FeedbackType"
+    },
+    {
+      "name": "UINotificationFeedbackGenerator.FeedbackType:RawRepresentable",
+      "kind": "conformance",
+      "declaration": "extension UINotificationFeedbackGenerator.FeedbackType : RawRepresentable",
+      "availability": {
+        "iOS": "10.0",
+        "iPadOS": "10.0",
+        "macCatalyst": "13.1"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uinotificationfeedbackgenerator/feedbacktype",
+      "area": "UIKit/UINotificationFeedbackGenerator",
+      "compileProbe": "UIKit/FirstAppInventory/compile_conformances_UINotificationFeedbackGenerator_FeedbackType"
+    },
+    {
+      "name": "UINotificationFeedbackGenerator.FeedbackType:Sendable",
+      "kind": "conformance",
+      "declaration": "extension UINotificationFeedbackGenerator.FeedbackType : Sendable",
+      "availability": {
+        "iOS": "10.0",
+        "iPadOS": "10.0",
+        "macCatalyst": "13.1"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uinotificationfeedbackgenerator/feedbacktype",
+      "area": "UIKit/UINotificationFeedbackGenerator",
+      "compileProbe": "UIKit/FirstAppInventory/compile_conformances_UINotificationFeedbackGenerator_FeedbackType"
+    },
+    {
+      "name": "UINotificationFeedbackGenerator.FeedbackType:SendableMetatype",
+      "kind": "conformance",
+      "declaration": "extension UINotificationFeedbackGenerator.FeedbackType : SendableMetatype",
+      "availability": {
+        "iOS": "10.0",
+        "iPadOS": "10.0",
+        "macCatalyst": "13.1"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uinotificationfeedbackgenerator/feedbacktype",
+      "area": "UIKit/UINotificationFeedbackGenerator",
+      "compileProbe": "UIKit/FirstAppInventory/compile_conformances_UINotificationFeedbackGenerator_FeedbackType"
+    },
+    {
+      "name": "UINotificationFeedbackGenerator.FeedbackType.success",
+      "kind": "case",
+      "declaration": "case success",
+      "availability": {
+        "iOS": "10.0",
+        "iPadOS": "10.0",
+        "macCatalyst": "13.1"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uinotificationfeedbackgenerator/feedbacktype/success",
+      "area": "UIKit/UINotificationFeedbackGenerator",
+      "compileProbe": "UIKit/FirstAppInventory/compile_UINotificationFeedbackGenerator_FeedbackType_success"
+    },
+    {
+      "name": "UINotificationFeedbackGenerator.FeedbackType.warning",
+      "kind": "case",
+      "declaration": "case warning",
+      "availability": {
+        "iOS": "10.0",
+        "iPadOS": "10.0",
+        "macCatalyst": "13.1"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uinotificationfeedbackgenerator/feedbacktype/warning",
+      "area": "UIKit/UINotificationFeedbackGenerator",
+      "compileProbe": "UIKit/FirstAppInventory/compile_UINotificationFeedbackGenerator_FeedbackType_warning"
+    },
+    {
+      "name": "UINotificationFeedbackGenerator.FeedbackType.error",
+      "kind": "case",
+      "declaration": "case error",
+      "availability": {
+        "iOS": "10.0",
+        "iPadOS": "10.0",
+        "macCatalyst": "13.1"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uinotificationfeedbackgenerator/feedbacktype/error",
+      "area": "UIKit/UINotificationFeedbackGenerator",
+      "compileProbe": "UIKit/FirstAppInventory/compile_UINotificationFeedbackGenerator_FeedbackType_error"
+    },
+    {
+      "name": "UINotificationFeedbackGenerator.FeedbackType.init(rawValue:)",
+      "kind": "init",
+      "declaration": "init?(rawValue: Int)",
+      "availability": {
+        "iOS": "10.0",
+        "iPadOS": "10.0",
+        "macCatalyst": "13.1"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uinotificationfeedbackgenerator/feedbacktype/init(rawvalue:)",
+      "area": "UIKit/UINotificationFeedbackGenerator",
+      "compileProbe": "UIKit/FirstAppInventory/compile_UINotificationFeedbackGenerator_FeedbackType_init_rawValue"
+    },
+    {
+      "name": "UINotificationFeedbackGenerator.FeedbackType.rawValue",
+      "kind": "property",
+      "declaration": "var rawValue: Int { get }",
+      "requirementOf": "RawRepresentable",
+      "availability": {
+        "iOS": "10.0",
+        "iPadOS": "10.0",
+        "macCatalyst": "13.1"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/rawrepresentable/rawvalue-swift.property",
+      "area": "UIKit/UINotificationFeedbackGenerator",
+      "compileProbe": "UIKit/FirstAppInventory/compile_UINotificationFeedbackGenerator_FeedbackType_rawValue"
+    },
+    {
+      "name": "UIScene",
+      "kind": "class",
+      "declaration": "@MainActor class UIScene",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.1",
+        "tvOS": "13.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiscene",
+      "area": "UIKit/UIScene",
+      "compileProbe": "UIKit/FirstAppInventory/compile_type_UIScene",
+      "membersTranscribed": false
+    },
+    {
+      "name": "UIScene.ConnectionOptions",
+      "kind": "class",
+      "declaration": "@MainActor class ConnectionOptions",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.1",
+        "tvOS": "13.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiscene/connectionoptions",
+      "area": "UIKit/UIScene",
+      "compileProbe": "UIKit/FirstAppInventory/compile_type_UIScene_ConnectionOptions",
+      "membersTranscribed": false
+    },
+    {
+      "name": "UISceneConfiguration",
+      "kind": "class",
+      "declaration": "@MainActor class UISceneConfiguration",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.1",
+        "tvOS": "13.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uisceneconfiguration",
+      "area": "UIKit/UISceneConfiguration",
+      "compileProbe": "UIKit/FirstAppInventory/compile_type_UISceneConfiguration",
+      "membersTranscribed": false
+    },
+    {
+      "name": "UISceneConfiguration.init(name:sessionRole:)",
+      "kind": "init",
+      "declaration": "init(name: String?, sessionRole: UISceneSession.Role)",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.1",
+        "tvOS": "13.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uisceneconfiguration/init(name:sessionrole:)",
+      "area": "UIKit/UISceneConfiguration",
+      "compileProbe": "UIKit/FirstAppInventory/compile_UISceneConfiguration_init_name_sessionRole"
+    },
+    {
+      "name": "UISceneConfiguration.delegateClass",
+      "kind": "property",
+      "declaration": "var delegateClass: AnyClass? { get set }",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.1",
+        "tvOS": "13.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uisceneconfiguration/delegateclass",
+      "area": "UIKit/UISceneConfiguration",
+      "compileProbe": "UIKit/FirstAppInventory/compile_UISceneConfiguration_delegateClass"
+    },
+    {
+      "name": "UISceneSession",
+      "kind": "class",
+      "declaration": "@MainActor class UISceneSession",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.1",
+        "tvOS": "13.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiscenesession",
+      "area": "UIKit/UISceneSession",
+      "compileProbe": "UIKit/FirstAppInventory/compile_type_UISceneSession",
+      "membersTranscribed": false
+    },
+    {
+      "name": "UISceneSession.role",
+      "kind": "property",
+      "declaration": "var role: UISceneSession.Role { get }",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.1",
+        "tvOS": "13.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiscenesession/role-swift.property",
+      "area": "UIKit/UISceneSession",
+      "compileProbe": "UIKit/FirstAppInventory/compile_UISceneSession_role"
+    },
+    {
+      "name": "UISceneSession.Role",
+      "kind": "struct",
+      "declaration": "struct Role",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.1",
+        "tvOS": "13.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiscenesession/role-swift.struct",
+      "area": "UIKit/UISceneSession",
+      "compileProbe": "UIKit/FirstAppInventory/compile_type_UISceneSession_Role",
+      "membersTranscribed": false
+    },
+    {
+      "name": "UISceneSession.Role:Equatable",
+      "kind": "conformance",
+      "declaration": "extension UISceneSession.Role : Equatable",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.1",
+        "tvOS": "13.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiscenesession/role-swift.struct",
+      "area": "UIKit/UISceneSession",
+      "compileProbe": "UIKit/FirstAppInventory/compile_conformances_UISceneSession_Role"
+    },
+    {
+      "name": "UISceneSession.Role:Hashable",
+      "kind": "conformance",
+      "declaration": "extension UISceneSession.Role : Hashable",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.1",
+        "tvOS": "13.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiscenesession/role-swift.struct",
+      "area": "UIKit/UISceneSession",
+      "compileProbe": "UIKit/FirstAppInventory/compile_conformances_UISceneSession_Role"
+    },
+    {
+      "name": "UISceneSession.Role:RawRepresentable",
+      "kind": "conformance",
+      "declaration": "extension UISceneSession.Role : RawRepresentable",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.1",
+        "tvOS": "13.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiscenesession/role-swift.struct",
+      "area": "UIKit/UISceneSession",
+      "compileProbe": "UIKit/FirstAppInventory/compile_conformances_UISceneSession_Role"
+    },
+    {
+      "name": "UISceneSession.Role:Sendable",
+      "kind": "conformance",
+      "declaration": "extension UISceneSession.Role : Sendable",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.1",
+        "tvOS": "13.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiscenesession/role-swift.struct",
+      "area": "UIKit/UISceneSession",
+      "compileProbe": "UIKit/FirstAppInventory/compile_conformances_UISceneSession_Role"
+    },
+    {
+      "name": "UISceneSession.Role:SendableMetatype",
+      "kind": "conformance",
+      "declaration": "extension UISceneSession.Role : SendableMetatype",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.1",
+        "tvOS": "13.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiscenesession/role-swift.struct",
+      "area": "UIKit/UISceneSession",
+      "compileProbe": "UIKit/FirstAppInventory/compile_conformances_UISceneSession_Role"
+    },
+    {
+      "name": "UISceneSession.Role.init(rawValue:)",
+      "kind": "init",
+      "declaration": "init(rawValue: String)",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.1",
+        "tvOS": "13.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiscenesession/role-swift.struct/init(rawvalue:)",
+      "area": "UIKit/UISceneSession",
+      "compileProbe": "UIKit/FirstAppInventory/compile_UISceneSession_Role_init_rawValue"
+    },
+    {
+      "name": "UISceneSession.Role.rawValue",
+      "kind": "property",
+      "declaration": "var rawValue: String { get }",
+      "requirementOf": "RawRepresentable",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.1",
+        "tvOS": "13.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/rawrepresentable/rawvalue-swift.property",
+      "area": "UIKit/UISceneSession",
+      "compileProbe": "UIKit/FirstAppInventory/compile_UISceneSession_Role_rawValue"
+    },
+    {
+      "name": "UISceneSession.Role.windowApplication",
+      "kind": "property",
+      "declaration": "static let windowApplication: UISceneSession.Role",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.1",
+        "tvOS": "13.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiscenesession/role-swift.struct/windowapplication",
+      "area": "UIKit/UISceneSession",
+      "compileProbe": "UIKit/FirstAppInventory/compile_UISceneSession_Role_windowApplication"
+    },
+    {
+      "name": "UISceneDelegate",
+      "kind": "protocol",
+      "declaration": "@MainActor protocol UISceneDelegate : NSObjectProtocol",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.1",
+        "tvOS": "13.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiscenedelegate",
+      "area": "UIKit/UISceneDelegate",
+      "compileProbe": "UIKit/FirstAppInventory/compile_type_UISceneDelegate",
+      "membersTranscribed": false
+    },
+    {
+      "name": "UIWindowSceneDelegate",
+      "kind": "protocol",
+      "declaration": "@MainActor protocol UIWindowSceneDelegate : UISceneDelegate",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.1",
+        "tvOS": "13.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiwindowscenedelegate",
+      "area": "UIKit/UIWindowSceneDelegate",
+      "compileProbe": "UIKit/FirstAppInventory/compile_type_UIWindowSceneDelegate",
+      "membersTranscribed": false
+    },
+    {
+      "name": "UIOpenURLContext",
+      "kind": "class",
+      "declaration": "@MainActor class UIOpenURLContext",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.1",
+        "tvOS": "13.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiopenurlcontext",
+      "area": "UIKit/UIOpenURLContext",
+      "compileProbe": "UIKit/FirstAppInventory/compile_type_UIOpenURLContext",
+      "membersTranscribed": false
+    },
+    {
+      "name": "UIOpenURLContext.url",
+      "kind": "property",
+      "declaration": "var url: URL { get }",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.1",
+        "tvOS": "13.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiopenurlcontext/url",
+      "area": "UIKit/UIOpenURLContext",
+      "compileProbe": "UIKit/FirstAppInventory/compile_UIOpenURLContext_url"
+    },
+    {
+      "name": "UIImageWriteToSavedPhotosAlbum(_:_:_:_:)",
+      "kind": "function",
+      "declaration": "func UIImageWriteToSavedPhotosAlbum(_ image: UIImage, _ completionTarget: Any?, _ completionSelector: Selector?, _ contextInfo: UnsafeMutableRawPointer?)",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiimagewritetosavedphotosalbum(_:_:_:_:)",
+      "area": "UIKit/FirstAppInventory",
+      "compileProbe": "UIKit/FirstAppInventory/compile_UIImageWriteToSavedPhotosAlbum"
     }
   ]
 }
