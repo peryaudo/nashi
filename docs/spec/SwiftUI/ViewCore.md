@@ -255,6 +255,10 @@ no late evaluation was recorded in these probes.
   including a non-Equatable enum whose case changes with an unchanged payload.
   For an Equatable value whose custom equality ignores a stored field, record the immediate value read after
   the write and the subsequent body value and counts.
+  Compare mounted array state with custom element equality across equal rebuilt assignments, changes of the ignored field and a change
+  of the compared field. Record the immediate state reads and subsequent body values (`state_array_custom_equality`).
+  Compare concrete class metatype and `Any.Type` state across repeated equal assignments and changes of the represented class
+  (`state_metatype_values`).
 - V5. Whether changing a state that `body` does not read evaluates it, also where only `$state` is passed to a child.
   Compare state read in a deferred `GeometryReader` closure and a projected binding read in a `ForEach` closure,
   counting the owner and each closure separately after changes.
@@ -283,6 +287,8 @@ no late evaluation was recorded in these probes.
   changes of an associated field and callback, and a case transition (`child_enum_callback_payloads`).
   Compare arrays of elements with custom equality and arrays with synthesized element equality, first reconstructed from equal elements,
   then passed from stored arrays, and subsequently changing the ignored field twice and the compared field once (`child_array_custom_equality`).
+  Compare stored dictionary and set inputs with custom element equality across repeated equal rebuilds, ignored-field changes and a compared-field change.
+  Record their displayed elements in sorted order (`child_dictionary_set_custom_equality`).
   Compare concrete class metatype and `Any.Type` inputs across unrelated parent updates and changes of the represented class
   (`child_metatype_inputs`).
   Compare children reading and only storing the same projected binding, a member projection, and a constant binding,
@@ -348,6 +354,9 @@ no late evaluation was recorded in these probes.
   In a GeometryReader closure that reads an environment value only above a width threshold, change the value
   below that threshold, resize above it, change the value again and record owner and closure counts and shown values (V5).
 - E2. Whether setting an equal value evaluates the readers, for a type that is `Equatable` and one that is not.
+  Rebuild arrays with custom element equality on every parent evaluation, first equal, then with ignored-field changes and a compared-field change.
+  Read the mounted environment immediately after requesting each update and record subsequent body values and counts (`environment_array_custom_equality`).
+  Compare repeated equal concrete class metatype and `Any.Type` overrides and changes of the represented class (`environment_metatype_values`).
   For a closure-valued key, compare reader counts after a sibling change, repeated parent evaluations passing the same stored callback, and changed
   captures (`environment_closure_value`). For a computed default returning a fresh class instance, compare reader counts after sibling changes
   and unrelated parent evaluations without overriding the key (`environment_fresh_reference_default`).
