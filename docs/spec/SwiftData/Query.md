@@ -143,8 +143,6 @@ The remaining entries keep their probes in `SwiftData/FirstAppInventory` and `Sw
 
 ## Not probed
 
-- The identity, schema and autosave setting of the default context without an installed container. A view without a container reading both environment and query contexts would settle these. The target uses an empty in-memory context.
-
 - A fetch that fails, for D4: no way is known to make a query's fetch fail with an in-memory store without ending the process. The input that would settle
   it is a mounted query whose fetch throws, then one that succeeds.
 - The moments of autosave beyond what Q9 shows: an insert with autosave on and records of `hasChanges` after turns, after a layout and after the window is hidden.
@@ -155,3 +153,9 @@ The remaining entries keep their probes in `SwiftData/FirstAppInventory` and `Sw
 The first public set observes Q1–Q25. The hosting-controller probes record the cumulative body log and count at first layout, after turns, and after layout and further turns. The action that copies a query's array into parent state also records its calls separately. The context-identity case leaves the container's default autosave setting in place without writing data. Except for that case, store-backed probes disable autosave and save explicitly where needed. The two unmounted cases ask whether the call or mount ends the process; the empty mounted container provides the bounding case.
 
 The holdout set samples the same behaviors with different data: initial populated results, reverse ordering, filter-only results, matching insertion, visible deletion, entry into a filter after a property change, rollback of insertion, a saved insertion from another context, a rebuilt sort order, and simultaneous updates to two queries in one view. See `conformance/holdout/` for that set. The public results above are drawn from the recorded goldens.
+
+## First review observations awaiting oracle
+
+- `string_key_path_order` extends Q6 with mixed case, embedded numbers, an accented letter and an optional nil. It records the forward and reverse orders from each string key path and the corresponding default `SortDescriptor` fetch, distinguishing natural collation from Swift string ordering. These initializers offer no locale parameter. The probe observes their default behavior under the oracle process's standing locale, without changing process settings.
+- `saved_pending_ties` extends Q6 and Q21 with one saved row and one pending row sharing a sort key. It records each forward and reverse key-path query (including optional keys), each descriptor-array query and the equivalent fetch before and after saving. It does not assume a tie-breaking rule.
+- `default_context_facts` extends Q24 with the identity of the environment and query contexts, repeated reads of both, their container schema entity names and autosave settings, and whether the query reports a fetch error. It observes the process's default context without modifying it.
