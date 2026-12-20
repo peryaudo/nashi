@@ -1,0 +1,28 @@
+{
+  "probe": "SwiftUI/AppScene/adaptor_distinct_classes",
+  "records": [
+    {
+      "key": "initialized",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "secondType",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "sameObject",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "hostUnchanged",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "63dca495c6d10f65000535336ce6276ea094b6f0779beeb3529b80617b832729"
+}
