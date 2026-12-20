@@ -212,7 +212,7 @@ Use a test font at sizes whose line height is no whole number of pixels, such as
 
 The public goldens cover the key and text equalities, primitive format-key candidates, locale and table selection, missing and empty content, percent and positional interpolation, explicit specifiers, the registered face, whitespace and line breaks, wrapping at widths, alignment, container placement, fitting, font styles and modifiers, and settled updates to content, locale, font, weight and alignment. The additional system-font area covers style and modifier measurements. The holdout set samples wrapping, whitespace, explicit lines, alignment, locale lookup, empty content, container frames, line rounding, content updates, horizontal competition, font defaults and font precedence with other inputs.
 
-Remaining observations include runtime format keys and values for Bool and Character interpolation and localized Markdown styling. The gaps file names these limits. The observations below summarize the goldens used in the implementation.
+Remaining observations include explicit format specifiers for Bool and Character interpolation and localized Markdown styling. The gaps file names these limits. The observations below summarize the goldens used in the implementation.
 
 ## Oracle observations used in implementation
 
@@ -265,9 +265,18 @@ The target unit tests `test_swiftui_text_line_alignment` and `test_build_compile
 - F6: `SystemFont/unknown_face_comparison` records sizes 41×14, 68×23 and 108.666667×37 at 12, 20 and 32 points. Its width comparisons change with point size, and the height comparisons differ at 32. The new measurements do not identify a unique system face and the target uses the configured system fallback.
 - L6/L7: `repeated_tabs` records widths consistent with the 28-point tab interval for two successive tabs at both 16 and 24 points and all starting columns. `empty_line_sizes` and `SystemFont/empty_style_heights` record zero width and 14-point height for each tested empty string, independently of font size or style. The existing rules match these observations.
 - K10: `key_equality` records copied interpolated keys equal and independently created interpolated keys unequal. The target preserves the interpolation identity across copies.
-- A1: both `compile_bool_interpolation` and `compile_character_interpolation` record successful compilation. The closures are uncalled, so neither the key specifier nor the rendered value is observed. Rendering Bool and Character interpolations remains open.
+- A1: both `compile_bool_interpolation` and `compile_character_interpolation` record successful compilation. The closures are uncalled, so neither the key specifier nor the rendered value is observed. The separate runtime observations below establish their direct interpolation behavior.
 
 ## Second review probe changes
 
 - A1: The successful compile goldens for Bool and Character establish that their direct interpolation calls are accepted. `bool_interpolation_keys` tests `true` and `false`, while `character_interpolation_keys` tests an ASCII and a Japanese character. Each candidate format key in the fixture table has a distinct translation length, shorter than either untranslated key, so the measured width identifies the selected candidate independently of the rendered argument.
-- `bool_interpolation_values` and `character_interpolation_values` measure each value with a translation containing the candidate format specifier and with a missing key. Verbatim controls distinguish textual Boolean words from numeric-width output, and character-width output from numeric code-point output. Identical-width glyphs cannot be distinguished by these measurements alone. In particular, a one-digit Boolean measurement cannot distinguish the digits zero and one. Both runtime observations await oracle goldens.
+- `bool_interpolation_values` and `character_interpolation_values` measure each value with a translation containing the candidate format specifier and with a missing key. Verbatim controls distinguish textual Boolean words from numeric-width output, and character-width output from numeric code-point output. Identical-width glyphs cannot be distinguished by these measurements alone. In particular, a one-digit Boolean measurement cannot distinguish the digits zero and one. Both runtime observations have oracle goldens.
+
+## Bool and Character runtime oracle answers
+
+- A1: `bool_interpolation_keys` and `character_interpolation_keys` record 10-point widths for both Boolean values and both characters, matching the fixture translation `x` selected by `%@`. They select the object/string format key.
+- `bool_interpolation_values` records translated widths 220 and 230 for true and false, and untranslated widths 100 and 110. These match the respective `true` and `false` verbatim word controls. The target uses the Swift Boolean string representation as the string interpolation argument. The direct measurements use the English locale; Boolean output under other locales remains unobserved.
+- `character_interpolation_values` records translated widths 190 and 200 for the Latin and Japanese character, and untranslated widths 70 and 80. These match the respective character controls and differ from the numeric code-point controls. The target converts the Character to its String representation, preserving the character as a whole. A multi-scalar Character was not measured.
+- Explicit `specifier:` on Bool and Character, including alternate numeric and textual conversions, remains unobserved. The direct interpolation probes establish the default format only.
+
+All four runtime probes pass on the target. The refreshed Text conformance run reports 52/53 passing, with `height_constraint` remaining in the truncation gap.

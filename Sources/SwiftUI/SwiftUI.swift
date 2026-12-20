@@ -468,6 +468,12 @@ public protocol ListStyle {}
         public mutating func appendInterpolation<T>(_ value: T) {
             let specifier: String
             switch value {
+            case let boolean as Bool where type(of: value) == Bool.self:
+                appendInterpolation(String(boolean))
+                return
+            case let character as Character:
+                appendInterpolation(String(character))
+                return
             case is Int, is Int64: specifier = "%lld"
             case is UInt, is UInt64: specifier = "%llu"
             case is Int8, is Int16, is Int32: specifier = "%d"

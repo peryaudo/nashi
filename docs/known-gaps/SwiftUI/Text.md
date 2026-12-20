@@ -50,9 +50,9 @@ Its requirements and conforming types have no documentation.
 
 ## Public probe results and remaining gaps
 
-The refreshed target Text run reported 48/49 passing. The previously failing `custom_bold`, `environment_defaults` and `number_locale` now pass with the refreshed oracle records.
+The final target Text run reported 52/53 passing. The four Bool and Character runtime probes pass, as do the previously failing `custom_bold`, `environment_defaults` and `number_locale`.
 
 - `height_constraint` (default truncation, outside the goal): the oracle records a 50-by-40-point inner frame at a 45-point proposed height. The target measures the two fitting lines as 30 by 40. The golden remains unchanged.
-- Rendering Bool and Character interpolations remains open. Both compile probes are accepted by the oracle and target. Their uncalled closures establish compilation only, leaving the runtime format specifiers and localized values unobserved.
+- Direct Bool and Character interpolation is implemented with the `%@` format and string arguments from the runtime observations. Alternate explicit `specifier:` conversions for these two types remain unobserved.
 
 See [SystemFont](SystemFont.md) for the additional system-font probe results.
