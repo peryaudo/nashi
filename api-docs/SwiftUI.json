@@ -11877,6 +11877,107 @@
       "note": "The documented Collection requirement takes an inout Index; the established conditional conformance uses Value.Index. The generic and concrete witnesses await the oracle.",
       "where": "Value : MutableCollection",
       "requirementOf": "Collection"
+    },
+    {
+      "name": "ColorScheme.allCases",
+      "kind": "property",
+      "declaration": "static var allCases: [ColorScheme] { get }",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/caseiterable/allcases",
+      "area": "SwiftUI/EnvironmentTypes",
+      "compileProbe": "SwiftUI/FirstAppInventory/compile_conformances_ColorScheme",
+      "requirementOf": "CaseIterable",
+      "note": "The enum conformance is established by the public compile witness. The case order is not established; the declaration traps pending the owning area."
+    },
+    {
+      "name": "ContentMode.allCases",
+      "kind": "property",
+      "declaration": "static var allCases: [ContentMode] { get }",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/caseiterable/allcases",
+      "area": "SwiftUI/Layout",
+      "compileProbe": "SwiftUI/FirstAppInventory/compile_conformances_ContentMode",
+      "requirementOf": "CaseIterable",
+      "note": "The enum conformance is established by the public compile witness. The case order is not established; the declaration traps pending the owning area."
+    },
+    {
+      "name": "LayoutDirection.allCases",
+      "kind": "property",
+      "declaration": "static var allCases: [LayoutDirection] { get }",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/caseiterable/allcases",
+      "area": "SwiftUI/EnvironmentTypes",
+      "compileProbe": "SwiftUI/FirstAppInventory/compile_conformances_LayoutDirection",
+      "requirementOf": "CaseIterable",
+      "note": "The enum conformance is established by the public compile witness. The case order is not established; the declaration traps pending the owning area."
+    },
+    {
+      "name": "TextAlignment.allCases",
+      "kind": "property",
+      "declaration": "static var allCases: [TextAlignment] { get }",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/caseiterable/allcases",
+      "area": "SwiftUI/Text",
+      "compileProbe": "SwiftUI/FirstAppInventory/compile_conformances_TextAlignment",
+      "requirementOf": "CaseIterable",
+      "note": "The enum conformance is established by the public compile witness. The case order is not established; the declaration traps pending the owning area."
+    },
+    {
+      "name": "Binding.formIndex(before:)",
+      "kind": "method",
+      "declaration": "func formIndex(before i: inout Value.Index)",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/bidirectionalcollection/formindex(before:)",
+      "area": "SwiftUI/ViewCore",
+      "compileProbe": "SwiftUI/FirstAppInventory/compile_conformances_Binding",
+      "note": "Documented BidirectionalCollection requirement; the conformance and index type are established by the existing witnesses.",
+      "where": "Value : MutableCollection, Value : BidirectionalCollection",
+      "requirementOf": "BidirectionalCollection"
     }
   ]
 }

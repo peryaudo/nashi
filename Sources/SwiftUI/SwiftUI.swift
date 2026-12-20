@@ -81,11 +81,13 @@ public nonisolated struct CircularProgressViewStyle: ProgressViewStyle {
 }
 
 public enum ColorScheme: CaseIterable, Equatable, Hashable, Sendable {
+    public static var allCases: [ColorScheme] { nashiUnimplemented("ColorScheme.allCases") }
     case dark
     case light
 }
 
 @frozen public enum ContentMode: BitwiseCopyable, CaseIterable, Equatable, Hashable, Sendable {
+    public static var allCases: [ContentMode] { nashiUnimplemented("ContentMode.allCases") }
     case fit
     case fill
 }
@@ -252,6 +254,7 @@ public protocol InsettableShape : Shape {
 }
 
 public enum LayoutDirection: CaseIterable, Equatable, Hashable, Sendable {
+    public static var allCases: [LayoutDirection] { nashiUnimplemented("LayoutDirection.allCases") }
     case leftToRight
     case rightToLeft
 }
@@ -442,6 +445,7 @@ public struct StackNavigationViewStyle: NavigationViewStyle {
 }
 
 @frozen public enum TextAlignment: BitwiseCopyable, CaseIterable, Equatable, Hashable, Sendable {
+    public static var allCases: [TextAlignment] { nashiUnimplemented("TextAlignment.allCases") }
     case center
     case leading
     case trailing
@@ -496,7 +500,17 @@ public struct ToolbarItemPlacement {
     @ViewBuilder var body: Body { get }
 }
 
+public struct _ConditionalContent<TrueContent: View, FalseContent: View>: View {
+    public var body: Never { return nashiUnimplemented("_ConditionalContent.body") }
+}
+
+public struct _ViewModifier_Content<Modifier: ViewModifier>: View {
+    public var body: Never { return nashiUnimplemented("_ViewModifier_Content.body") }
+}
+
 @resultBuilder public struct ViewBuilder {
+    public static func buildEither<TrueContent: View, FalseContent: View>(first: TrueContent) -> _ConditionalContent<TrueContent, FalseContent> { nashiUnimplemented("ViewBuilder.buildEither(first:)") }
+    public static func buildEither<TrueContent: View, FalseContent: View>(second: FalseContent) -> _ConditionalContent<TrueContent, FalseContent> { nashiUnimplemented("ViewBuilder.buildEither(second:)") }
     public static func buildExpression<Content: View>(_ content: Content) -> Content { nashiUnimplemented("ViewBuilder.buildExpression(_:)") }
     public static func buildBlock() -> EmptyView { nashiUnimplemented("ViewBuilder.buildBlock()") }
     public static func buildBlock<Content>(_ content: Content) -> Content where Content : View { nashiUnimplemented("ViewBuilder.buildBlock(_:)") }
@@ -507,6 +521,12 @@ public struct ToolbarItemPlacement {
 
 @MainActor @preconcurrency public protocol ViewModifier {
     associatedtype Body : View
+    typealias Content = _ViewModifier_Content<Self>
+    @ViewBuilder @MainActor @preconcurrency func body(content: Content) -> Body
+}
+
+public extension ViewModifier where Body == Never {
+    @MainActor @preconcurrency func body(content: Content) -> Body { return nashiUnimplemented("ViewModifier.body(content:)") }
 }
 
 @frozen public nonisolated struct VStack<Content>: View where Content : View {
@@ -611,23 +631,27 @@ extension ToolbarItem: Identifiable where ID: Hashable {
     public var id: ID { nashiUnimplemented("ToolbarItem.id") }
 }
 
-extension Binding where Value: MutableCollection {
+extension Binding: Sequence, Collection where Value: MutableCollection {
     public typealias Index = Value.Index
     public typealias Element = Binding<Value.Element>
     public typealias Indices = Value.Indices
+    public typealias Iterator = IndexingIterator<Binding<Value>>
 
     public var startIndex: Value.Index { nashiUnimplemented("Binding.startIndex") }
     public var endIndex: Value.Index { nashiUnimplemented("Binding.endIndex") }
     public var indices: Value.Indices { nashiUnimplemented("Binding.indices") }
     public subscript(position: Value.Index) -> Binding<Value.Element> { nashiUnimplemented("Binding.subscript(_:)") }
+    public func formIndex(after i: inout Value.Index) { nashiUnimplemented("Binding.formIndex(after:)") }
+    public func makeIterator() -> Iterator { nashiUnimplemented("Binding.makeIterator()") }
     public func index(after i: Value.Index) -> Value.Index { nashiUnimplemented("Binding.index(after:)") }
 }
 
-extension Binding where Value: MutableCollection & BidirectionalCollection {
+extension Binding: BidirectionalCollection where Value: MutableCollection & BidirectionalCollection {
+    public func formIndex(before i: inout Value.Index) { nashiUnimplemented("Binding.formIndex(before:)") }
     public func index(before i: Value.Index) -> Value.Index { nashiUnimplemented("Binding.index(before:)") }
 }
 
-extension Binding where Value: MutableCollection & RandomAccessCollection {
+extension Binding: RandomAccessCollection where Value: MutableCollection & RandomAccessCollection {
     public func index(_ i: Value.Index, offsetBy distance: Int) -> Value.Index { nashiUnimplemented("Binding.index(_:offsetBy:)") }
     public func distance(from start: Value.Index, to end: Value.Index) -> Int { nashiUnimplemented("Binding.distance(from:to:)") }
 }

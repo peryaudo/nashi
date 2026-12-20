@@ -321,6 +321,11 @@ The subsequent oracle commit `2629f8b0e6` records goldens for the six repaired p
   integer values, and with a user-defined Equatable type, would establish which
   additional arguments satisfy the observed protocol constraint. The follow-up
   numeric witness covers Int, Double and Float.
+- Macro runtime behavior belongs to the owning areas. The compile witnesses cover
+  a typed environment entry with an initial value and Preview with and without
+  layout traits. Additional witnesses could use an inferred entry type, an
+  optional entry without an explicit value, and a Preview body supplied as a
+  nonliteral closure expression.
 - `#colorLiteral`, which the report lists as unresolved: an argument of `Color.init(_:)` there. Compiling
   `Color(#colorLiteral(red: 1, green: 0, blue: 0, alpha: 1))` with `import SwiftUI` alone, and with UIKit too,
   would show what it needs.
@@ -529,6 +534,40 @@ The public standard-library requirement
 takes an inout Index. The inventory adds the corresponding `Binding` witness under its
 established `Value : MutableCollection` constraint, with `Value.Index` as the index type.
 `compile_Binding_formIndex_after` checks the signature for both a generic mutable collection
-and `Binding<[Int]>` without running the collection operation. Its oracle golden is pending.
-The optimized target compiler issue remains for the landing judge to verify after the
-explicit witness is declared.
+and `Binding<[Int]>` without running the collection operation. The oracle golden
+`compile_Binding_formIndex_after` records `compiles: true`.
+
+### Target declaration review
+
+The target now declares both entered generic View result types, the ViewModifier
+alias and its body requirements, and the two buildEither overloads. The target's
+representation follows the struct entries above, with executable members trapping.
+The oracle does not establish additional members of the result types.
+
+An optimized target compilation with the explicit `Binding.formIndex(after:)` witness
+progressed past the original SIL verifier abort and failed in the synthesized
+`BidirectionalCollection.formIndex(before:)` witness. The latter is a documented
+standard-library requirement
+([formIndex(before:)](https://developer.apple.com/documentation/swift/bidirectionalcollection/formindex(before:))).
+An explicit trapping witness for both requirements allows optimized compilation and
+the documented conditional collection conformances, including Iterator, to be declared.
+
+The CaseIterable conformances of ColorScheme, ContentMode, LayoutDirection and TextAlignment
+are established by their public compile witnesses. Their allCases witnesses use the
+standard array result for enum CaseIterable conformances and trap. No oracle here
+establishes the ordering of those arrays; the respective owning areas need probes
+recording the complete arrays before implementing the values.
+
+The SwiftUI macros use a host plugin built alongside the existing Foundation macro
+plugin with the official host SwiftSyntax modules. Preview expands its view-building
+closure into a private PreviewProvider conformer, so its body is type-checked by
+ViewBuilder. Entry expands a named environment property into a private EnvironmentKey
+peer and accessors using the documented EnvironmentValues subscript. The framework
+operations in these expansions still trap until their areas implement them. This
+is Nashi's declaration-only expansion strategy. The public compile witnesses check
+the two Preview call forms and the environment property form of Entry.
+
+The review build succeeds and the target-stage public conformance judge records
+414/418 PASS (4 FAIL). The four remaining compile errors and their missing signature
+types are recorded in the known-gaps document. The macro expansion witnesses,
+conditional collection witnesses, and the generic result type witnesses pass.

@@ -535,7 +535,7 @@ def stage_host_plugins(out, official, timeout):
     for module, sources, defines in (
         ("FoundationMacros", foundation, ["-DFOUNDATION_MACROS_LIBRARY", "-DFOUNDATION_FRAMEWORK"]),
         ("NashiSwiftDataMacros", os.path.join(owned, "NashiSwiftDataMacros"), []),
-        ("NashiSwiftUIMacros", os.path.join(owned, "NashiSwiftUIMacros"), []),
+        ("NashiSwiftUIMacros", owned, []),
     ):
         run([compiler, "-emit-library", "-parse-as-library", "-module-name", module,
              *defines, "-I", host, "-L", host, "-Xlinker", "-rpath", "-Xlinker", host,

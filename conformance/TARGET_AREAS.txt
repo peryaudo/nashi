@@ -133,6 +133,7 @@ Dispatch/FirstAppInventory
 
 CoreGraphics/CGImage
 UserNotifications/FirstAppInventory
+SwiftUI/FirstAppInventory
 
 SwiftData/FirstAppInventory
 UIKit/FirstAppInventory
