@@ -129,9 +129,9 @@ its behavior for arbitrary NSValue storage. `Foundation/KVC/g6_rect_bytes` recor
 the CGRect type encoding `{CGRect={CGPoint=dd}{CGSize=dd}}` and four boxed
 coordinates through KVC. A direct `cgRectValue` value observation needs a typed
 CGRect result, coordinates from an NSValue created using that encoding, and
-separate observations for other boxed encodings and sizes. The getter is not yet
-in `api-docs/Foundation.json`; an inventory entry is required before exposing it
-on the target.
+separate observations for other boxed encodings and sizes. The inventory entry
+and these probes now belong to Foundation/NSNumber, as described in
+`docs/spec/Foundation/NSNumber.md`. Their oracle results are pending.
 
 ## Target observations
 

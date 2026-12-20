@@ -1359,6 +1359,14 @@ Each case is left unobserved on purpose; the inputs that would settle it are nam
   casts B10 holds, and the unconditional bridge of D32: written from [Ovl] for all thirteen
   types. Inputs: `NSNumber(value: Int(300)) as? Int8`, `NSNumber(value: Double(0.1)) as?
   Float`, `NSNumber(value: Int(-1)) as? UInt`.
+## First app inventory follow-up: CGRect getter
+
+Apple's [NSValue.cgRectValue reference](https://developer.apple.com/documentation/foundation/nsvalue/cgrectvalue), fetched 2026-12-19, lists a read-only CGRect property on NSValue and the Objective-C name CGRectValue. The inventory records the declaration and availability from that page. The previous compile witnesses establish access with Foundation alone and with UIKit.
+
+The oracle's public `Foundation/KVC/g6_rect_bytes` records the encoding `{CGRect={CGPoint=dd}{CGSize=dd}}`. The new `nsvalue_cgrectvalue_rect` probe boxes fractional coordinates using that encoding and records each of the getter's four coordinates. `compile_nsvalue_cgRectValue` checks the property type, and `nsvalue_cgrectvalue_selector` records the public getter selector.
+
+Unspecified: whether the getter requires the rectangle encoding, the rectangle storage size, or both. Separate getter probes box a three-double structure, a five-double structure, and two four-double structures (flat and nested, with different names from CGRect) and record the coordinates if the calls return. Each has a storage probe stopping after a correctly sized byte read to establish that boxing itself succeeds. Oracle results, including any process termination, are pending.
+
 ## Ended the process
 
 Source: the oracle's first run of this area (cycle 44). Each public probe below ended the oracle
