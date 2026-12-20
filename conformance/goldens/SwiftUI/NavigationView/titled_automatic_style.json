@@ -1,0 +1,142 @@
+{
+  "probe": "SwiftUI/NavigationView/titled_automatic_style",
+  "records": [
+    {
+      "key": "initialContentTree",
+      "kind": "snapshot",
+      "value": {
+        "accessibilityElements": [],
+        "alpha": 1.0,
+        "backgroundColor": [1.0, 1.0, 1.0, 1.0],
+        "bounds": [0.0, 0.0, 402.0, 874.0],
+        "children": [],
+        "class": "<private>",
+        "frame": [0.0, 0.0, 402.0, 874.0],
+        "isHidden": false,
+        "layer": {
+          "bounds": [0.0, 0.0, 402.0, 874.0],
+          "cornerRadius": 0.0,
+          "opacity": 1.0,
+          "position": [201.0, 437.0],
+          "transform": [1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0]
+        },
+        "rootFrame": [0.0, 0.0, 402.0, 874.0],
+        "tintColor": [0.0, 0.533333, 1.0, 1.0]
+      }
+    },
+    {
+      "key": "initialCounts",
+      "kind": "value",
+      "value": {
+        "owner": 1,
+        "root": 1
+      }
+    },
+    {
+      "key": "initialLocalFrames",
+      "kind": "geometry",
+      "value": {
+        "root": [0.0, 168.0, 402.0, 672.0]
+      }
+    },
+    {
+      "key": "initialOuterFrames",
+      "kind": "geometry",
+      "value": {
+        "root": [0.0, 168.0, 402.0, 672.0]
+      }
+    },
+    {
+      "key": "initialControllerCounts",
+      "kind": "value",
+      "value": [1]
+    },
+    {
+      "key": "initialTitles",
+      "kind": "value",
+      "value": [""]
+    },
+    {
+      "key": "initialBarFrames",
+      "kind": "geometry",
+      "value": [
+        [0.0, 62.0, 402.0, 106.0]
+      ]
+    },
+    {
+      "key": "initialBarLabelText",
+      "kind": "value",
+      "value": [" "]
+    },
+    {
+      "key": "settledContentTree",
+      "kind": "snapshot",
+      "value": {
+        "accessibilityElements": [],
+        "alpha": 1.0,
+        "backgroundColor": [1.0, 1.0, 1.0, 1.0],
+        "bounds": [0.0, 0.0, 402.0, 874.0],
+        "children": [],
+        "class": "<private>",
+        "frame": [0.0, 0.0, 402.0, 874.0],
+        "isHidden": false,
+        "layer": {
+          "bounds": [0.0, 0.0, 402.0, 874.0],
+          "cornerRadius": 0.0,
+          "opacity": 1.0,
+          "position": [201.0, 437.0],
+          "transform": [1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0]
+        },
+        "rootFrame": [0.0, 0.0, 402.0, 874.0],
+        "tintColor": [0.0, 0.533333, 1.0, 1.0]
+      }
+    },
+    {
+      "key": "settledCounts",
+      "kind": "value",
+      "value": {
+        "owner": 1,
+        "root": 1
+      }
+    },
+    {
+      "key": "settledLocalFrames",
+      "kind": "geometry",
+      "value": {
+        "root": [0.0, 168.0, 402.0, 672.0]
+      }
+    },
+    {
+      "key": "settledOuterFrames",
+      "kind": "geometry",
+      "value": {
+        "root": [0.0, 168.0, 402.0, 672.0]
+      }
+    },
+    {
+      "key": "settledControllerCounts",
+      "kind": "value",
+      "value": [1]
+    },
+    {
+      "key": "settledTitles",
+      "kind": "value",
+      "value": [""]
+    },
+    {
+      "key": "settledBarFrames",
+      "kind": "geometry",
+      "value": [
+        [0.0, 62.0, 402.0, 106.0]
+      ]
+    },
+    {
+      "key": "settledBarLabelText",
+      "kind": "value",
+      "value": [" "]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e70397d350d01c0a099469619970056d80e94e05f6e7cb43169b4554fff09c51"
+}
