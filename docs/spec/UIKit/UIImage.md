@@ -56,9 +56,11 @@ member inventory and the enumerations `UIImage.Orientation`, `UIImage.RenderingM
   forms are documented on the completion-handler pages and have their own entries and probes.
   The class entry now has `membersTranscribed: true`. The nested `Configuration`, `SymbolConfiguration`
   and `DynamicRange` types and the related top-level `UIImageReader` have type references; their own
-  member inventories are outside this item's construction slice. The alternate initializer spellings
-  on [I] have compile probes too, with one entry for each distinct Swift signature. Their oracle
-  build results are pending.
+  member inventories are outside this item's construction slice.
+  Oracle request `001797767881306-45606a48` rejected the six alternate initializer spellings on [I]
+  as renamed: the uppercase `CGImage` and `CIImage` labels are lowercase, and the two `inBundle`
+  overloads use `in:compatibleWith:` and `in:with:`. The inventory keeps the current signatures;
+  the rejected probes now reference the renamed initializers directly by their function types.
 - Beyond the members the goal of the area names, these have entries because they are attributes of
   the same images: `capInsets`, `resizingMode`, `renderingMode`, the alignment insets,
   `withHorizontallyFlippedOrientation()`, `drawAsPattern(in:)`, `imageRendererFormat` (which
@@ -73,7 +75,10 @@ member inventory and the enumerations `UIImage.Orientation`, `UIImage.RenderingM
   `UIKit/UIGraphicsImageRenderer`. Probes use them without this area listing them.
 - What an image view does with an image is `UIKit/UIImageView`.
 - The additional listed conformances have individual compile probes, including `SendableMetatype`,
-  `Copyable`, `Escapable` and `JournalingSuggestionAsset`. `AttachableAsImage` requires Xcode 26.4
+  `Copyable` and `Escapable`. Request `001797767881306-45606a48` could not import the
+  `JournalingSuggestions` module on the simulator SDK. The conformance entry is removed, and its
+  probe records module availability, requiring the conformance only if the module imports.
+  `AttachableAsImage` requires Xcode 26.4
   and Swift 6.3, newer than the pinned oracle's Xcode 26.3 and Swift 6.2.4
   (https://developer.apple.com/documentation/testing/attachableasimage, see
   [CoreGraphics/CGImageInventory](../CoreGraphics/CGImageInventory.md), Entries that cannot be probed).

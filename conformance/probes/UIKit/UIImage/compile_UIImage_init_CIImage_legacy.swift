@@ -7,6 +7,6 @@ import ProbeKit
 
 @MainActor
 func probe_UIKit_UIImage_compile_UIImage_init_CIImage_legacy(_ r: Recorder) {
-    let _: (CIImage) -> UIImage = { UIImage(CIImage: $0) }
+    let _: (CIImage) -> UIImage = UIImage.init(ciImage:)
     r.record("compiles", true)
 }

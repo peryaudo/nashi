@@ -6,6 +6,6 @@ import ProbeKit
 
 @MainActor
 func probe_UIKit_UIImage_compile_UIImage_init_CGImage_scale_orientation_legacy(_ r: Recorder) {
-    let _: (CGImage, CGFloat, UIImage.Orientation) -> UIImage = { UIImage(CGImage: $0, scale: $1, orientation: $2) }
+    let _: (CGImage, CGFloat, UIImage.Orientation) -> UIImage = UIImage.init(cgImage:scale:orientation:)
     r.record("compiles", true)
 }

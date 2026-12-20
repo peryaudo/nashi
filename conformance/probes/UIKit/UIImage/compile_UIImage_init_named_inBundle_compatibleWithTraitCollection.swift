@@ -6,6 +6,6 @@ import ProbeKit
 
 @MainActor
 func probe_UIKit_UIImage_compile_UIImage_init_named_inBundle_compatibleWithTraitCollection(_ r: Recorder) {
-    let _: (String, Bundle?, UITraitCollection?) -> UIImage? = { UIImage(named: $0, inBundle: $1, compatibleWithTraitCollection: $2) }
+    let _: (String, Bundle?, UITraitCollection?) -> UIImage? = UIImage.init(named:in:compatibleWith:)
     r.record("compiles", true)
 }

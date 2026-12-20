@@ -30,12 +30,12 @@ pending. Their runtime behavior remains outside the M6 construction slice.
 - Dynamic range: `imageRestrictedToStandardDynamicRange()`, `UIImage.DynamicRange`, and `heicData()`, whose
   codec falls under PROMPT.md §2.3a.
 - Deprecated: `stretchableImage(withLeftCapWidth:topCapHeight:)`, `leftCapWidth`, `topCapHeight`.
-- Second spellings listed under "Initializers": `init(CGImage:)`, `init(CGImage:scale:orientation:)`,
+- Renamed spellings listed under "Initializers": `init(CGImage:)`, `init(CGImage:scale:orientation:)`,
   `init(CIImage:)`, `init(CIImage:scale:orientation:)` (two pages each),
   `init(named:inBundle:compatibleWithTraitCollection:)`, `init(named:inBundle:withConfiguration:)`.
 - Archives and item providers: `init(coder:)` and the conformances `NSCoding`, `NSSecureCoding`,
   `NSItemProviderReading`, `NSItemProviderWriting`, `UIItemProviderPresentationSizeProviding`.
-- Other conformances: `UIAccessibilityIdentification`, `JournalingSuggestionAsset`,
+- Other conformances: `UIAccessibilityIdentification`,
   `SendableMetatype`, `Copyable`, `Escapable`.
 
 `AttachableAsImage` is listed by Apple, but its Testing protocol requires Swift 6.3 and Xcode 26.4
@@ -45,8 +45,9 @@ conformance until the oracle supports it, as for CGImage in `docs/spec/CoreGraph
 
 The newly listed `UIImage.Configuration`, `UIImage.SymbolConfiguration`, `UIImage.DynamicRange`
 and `UIImageReader` have type compile probes. Their own member inventories remain open.
-The two asynchronous preparation forms are also transcribed and probed. The alternate initializer
-spellings each have a distinct compile probe, pending the pinned compiler's answer.
+The two asynchronous preparation forms are also transcribed and probed. Oracle request
+`001797767881306-45606a48` rejected all six alternate initializer spellings as renamed. Their entries
+were removed and their probes repaired to reference the current initializer signatures directly.
 
 These public compile probes require other modules or types, whose declarations must be available
 on the target for the corresponding references to compile. If missing, the probes remain unskipped.
@@ -55,7 +56,10 @@ on the target for the corresponding references to compile. If missing, the probe
   `compile_UIImage_init_ciImage_scale_orientation`, `compile_UIImage_init_CIImage_legacy`,
   `compile_UIImage_init_CIImage_scale_orientation_legacy` require CoreImage's `CIImage`.
 - `compile_UIImage_init_resource` requires DeveloperToolsSupport's `ImageResource`.
-- `compile_UIImage_conforms_JournalingSuggestionAsset` requires JournalingSuggestions.
+- `compile_UIImage_conforms_JournalingSuggestionAsset`: request `001797767881306-45606a48`
+  reported that the simulator SDK has no importable JournalingSuggestions module. The conformance
+  therefore has no current inventory entry. The repaired probe records whether the module is
+  available and checks the conformance only when available.
 - `compile_UIImage_imageAsset` requires `UIImageAsset`.
 - `compile_UIImage_conforms_NSItemProviderReading`, `compile_UIImage_conforms_NSItemProviderWriting`
   and `compile_UIImage_conforms_UIItemProviderPresentationSizeProviding` require the corresponding

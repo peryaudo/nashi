@@ -6,6 +6,6 @@ import ProbeKit
 
 @MainActor
 func probe_UIKit_UIImage_compile_UIImage_init_named_inBundle_withConfiguration(_ r: Recorder) {
-    let _: (String, Bundle?, UIImage.Configuration?) -> UIImage? = { UIImage(named: $0, inBundle: $1, withConfiguration: $2) }
+    let _: (String, Bundle?, UIImage.Configuration?) -> UIImage? = UIImage.init(named:in:with:)
     r.record("compiles", true)
 }

@@ -12614,68 +12614,6 @@
       "compileProbe": "UIKit/UIImage/compile_UIImage_topCapHeight"
     },
     {
-      "name": "UIImage.init(CGImage:)",
-      "kind": "init",
-      "declaration": "init(CGImage cgImage: CGImage)",
-      "availability": {
-        "iOS": "2.0",
-        "iPadOS": "2.0",
-        "macCatalyst": "13.1",
-        "visionOS": "1.0",
-        "watchOS": "2.0"
-      },
-      "deprecated": false,
-      "url": "https://developer.apple.com/documentation/uikit/uiimage/init(cgimage:)-8doi8",
-      "area": "UIKit/UIImage",
-      "compileProbe": "UIKit/UIImage/compile_UIImage_init_CGImage_legacy"
-    },
-    {
-      "name": "UIImage.init(CGImage:scale:orientation:)",
-      "kind": "init",
-      "declaration": "init(CGImage cgImage: CGImage, scale: CGFloat, orientation: UIImage.Orientation)",
-      "availability": {
-        "iOS": "4.0",
-        "iPadOS": "4.0",
-        "macCatalyst": "13.1",
-        "visionOS": "1.0",
-        "watchOS": "2.0"
-      },
-      "deprecated": false,
-      "url": "https://developer.apple.com/documentation/uikit/uiimage/init(cgimage:scale:orientation:)-3mxey",
-      "area": "UIKit/UIImage",
-      "compileProbe": "UIKit/UIImage/compile_UIImage_init_CGImage_scale_orientation_legacy"
-    },
-    {
-      "name": "UIImage.init(CIImage:)",
-      "kind": "init",
-      "declaration": "init(CIImage ciImage: CIImage)",
-      "availability": {
-        "iOS": "5.0",
-        "iPadOS": "5.0",
-        "macCatalyst": "13.1",
-        "visionOS": "1.0"
-      },
-      "deprecated": false,
-      "url": "https://developer.apple.com/documentation/uikit/uiimage/init(ciimage:)-3kg9b",
-      "area": "UIKit/UIImage",
-      "compileProbe": "UIKit/UIImage/compile_UIImage_init_CIImage_legacy"
-    },
-    {
-      "name": "UIImage.init(CIImage:scale:orientation:)",
-      "kind": "init",
-      "declaration": "init(CIImage ciImage: CIImage, scale: CGFloat, orientation: UIImage.Orientation)",
-      "availability": {
-        "iOS": "6.0",
-        "iPadOS": "6.0",
-        "macCatalyst": "13.1",
-        "visionOS": "1.0"
-      },
-      "deprecated": false,
-      "url": "https://developer.apple.com/documentation/uikit/uiimage/init(ciimage:scale:orientation:)-3742c",
-      "area": "UIKit/UIImage",
-      "compileProbe": "UIKit/UIImage/compile_UIImage_init_CIImage_scale_orientation_legacy"
-    },
-    {
       "name": "UIImage.init(coder:)",
       "kind": "init",
       "declaration": "init?(coder: NSCoder)",
@@ -12690,38 +12628,6 @@
       "url": "https://developer.apple.com/documentation/uikit/uiimage/init(coder:)",
       "area": "UIKit/UIImage",
       "compileProbe": "UIKit/UIImage/compile_UIImage_init_coder"
-    },
-    {
-      "name": "UIImage.init(named:inBundle:compatibleWithTraitCollection:)",
-      "kind": "init",
-      "declaration": "init?(named name: String, inBundle bundle: Bundle?, compatibleWithTraitCollection traitCollection: UITraitCollection?)",
-      "availability": {
-        "iOS": "8.0",
-        "iPadOS": "8.0",
-        "macCatalyst": "13.1",
-        "visionOS": "1.0"
-      },
-      "deprecated": false,
-      "url": "https://developer.apple.com/documentation/uikit/uiimage/init(named:inbundle:compatiblewithtraitcollection:)",
-      "area": "UIKit/UIImage",
-      "compileProbe": "UIKit/UIImage/compile_UIImage_init_named_inBundle_compatibleWithTraitCollection"
-    },
-    {
-      "name": "UIImage.init(named:inBundle:withConfiguration:)",
-      "kind": "init",
-      "declaration": "init?(named name: String, inBundle bundle: Bundle?, withConfiguration configuration: UIImage.Configuration?)",
-      "availability": {
-        "iOS": "13.0",
-        "iPadOS": "13.0",
-        "macCatalyst": "13.1",
-        "tvOS": "13.0",
-        "visionOS": "1.0",
-        "watchOS": "6.0"
-      },
-      "deprecated": false,
-      "url": "https://developer.apple.com/documentation/uikit/uiimage/init(named:inbundle:withconfiguration:)",
-      "area": "UIKit/UIImage",
-      "compileProbe": "UIKit/UIImage/compile_UIImage_init_named_inBundle_withConfiguration"
     },
     {
       "name": "UIImage:Copyable",
@@ -12866,18 +12772,6 @@
       "url": "https://developer.apple.com/documentation/uikit/uiimage",
       "area": "UIKit/UIImage",
       "compileProbe": "UIKit/UIImage/compile_UIImage_conforms_UIAccessibilityIdentification"
-    },
-    {
-      "name": "UIImage:JournalingSuggestionAsset",
-      "kind": "conformance",
-      "declaration": "extension UIImage : JournalingSuggestionAsset",
-      "availability": {
-        "iOS": "17.2"
-      },
-      "deprecated": false,
-      "url": "https://developer.apple.com/documentation/uikit/uiimage",
-      "area": "UIKit/UIImage",
-      "compileProbe": "UIKit/UIImage/compile_UIImage_conforms_JournalingSuggestionAsset"
     },
     {
       "name": "UIImage.Orientation",
