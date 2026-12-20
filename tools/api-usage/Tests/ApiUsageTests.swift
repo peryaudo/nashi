@@ -65,7 +65,11 @@ final class ApiUsageCollectorTests: XCTestCase {
                 queue.main.items.map { $0 }
                 let other = Widget()
                 other.render()
+                let configuration = Configuration.standard
+                configuration.configure()
+                Factory.current().activate()
                 callback([.banner, .sound])
+                generatedValue.render()
                 let closure = { queue in queue.schedule() }
             }
             """
@@ -77,6 +81,10 @@ final class ApiUsageCollectorTests: XCTestCase {
         XCTAssertEqual(result.members["Queue..schedule()"], 1)
         XCTAssertEqual(result.members[".schedule()"], 1)
         XCTAssertEqual(result.members["Widget..render()"], 1)
+        XCTAssertEqual(result.members["Configuration..configure()"], 1)
+        XCTAssertEqual(result.members["Factory..activate()"], 1)
+        XCTAssertEqual(result.members["generatedValue"], 1)
+        XCTAssertNil(result.members["queue"])
         XCTAssertEqual(result.members["Options..banner"], 1)
         XCTAssertEqual(result.members["Options..sound"], 1)
         XCTAssertEqual(result.members[".map()"], 1)

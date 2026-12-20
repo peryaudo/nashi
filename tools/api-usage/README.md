@@ -193,7 +193,13 @@ static path `Root.member(labels:)`. The root comes from a constructor, lexical t
 annotation, explicit receiver chain, or an implicit member's written type context.
 An app type with a single written external base or conformance can contribute that
 base as a receiver root. This is source evidence for module attribution; intermediate
-calls may return a different type. The report retains the root in the candidate column.
+calls may return a different type. The report retains the root in the candidate column. Unbound bare value receivers
+are also recorded, and appear in the framework report when an inventory match or
+compile witness supplies ownership evidence. A key `@Attribute.property` or
+`@Attribute.property..member(labels:)` preserves a bare receiver rooted in an
+unbound property of an app type with a single written attribute, including in
+extensions elsewhere in the target. The report uses this attribute context only
+when the qualified property itself has a public oracle witness.
 
 The report lists references after excluding syntactically identified app declarations,
 including qualified extension members and bare calls through lexical parameters or locals.

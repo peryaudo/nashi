@@ -141,6 +141,10 @@ let member = PlannedType.missingMember
 let transformed = planned.newModifier()
 let chain = planned.child.unlisted()
 let multiple = PlannedType.multiple()
+@PlannedType actor Repo {}
+extension Repo {
+    func use() { generated.newModifier() }
+}
 """)
         ownership = {"version": 2, "groups": [{
             "module": "NewKit", "basis": "planned", "source": "fixture planning list",
@@ -150,6 +154,7 @@ let multiple = PlannedType.multiple()
         ownership_path = self.put("docs/first-app-ownership.json", json.dumps(ownership))
         type_probe = "NewKit/FirstAppInventory/compile_ownership_type_PlannedType"
         member_probe = "NewKit/FirstAppInventory/compile_ownership_member_newModifier"
+        generated_probe = "NewKit/FirstAppInventory/compile_ownership_member_generated"
         multiple_one = "NewKit/FirstAppInventory/compile_ownership_member_multiple_one"
         multiple_two = "NewKit/FirstAppInventory/compile_ownership_member_multiple_two"
         host_probe = "HostKit/FirstAppInventory/compile_ownership_type_HostType"
@@ -161,7 +166,7 @@ let multiple = PlannedType.multiple()
         self.put(TARGETS, "Kit/Main\nNewKit/FirstAppInventory\nHostKit/Target\n")
         golden_paths = {}
         golden_documents = {}
-        for probe in (type_probe, member_probe, multiple_one, multiple_two, host_probe, targeted_host_probe, targeted_target_probe,
+        for probe in (type_probe, member_probe, generated_probe, multiple_one, multiple_two, host_probe, targeted_host_probe, targeted_target_probe,
                       mixed_host_probe, mixed_target_probe):
             source = "// Fixture compile witness " + probe + "\n"
             if probe == targeted_target_probe:
@@ -175,6 +180,7 @@ let multiple = PlannedType.multiple()
         compile_map = {"version": 2, "entries": [
             {"probe": type_probe, "reference": "PlannedType", "symbol": "PlannedType"},
             {"probe": member_probe, "reference": ".newModifier()", "symbol": "PlannedType.newModifier()"},
+            {"probe": generated_probe, "reference": "PlannedType.generated", "symbol": "PlannedType.generated"},
             {"probe": multiple_one, "reference": "PlannedType.multiple()", "symbol": "PlannedType.multiple()"},
             {"probe": host_probe, "reference": "HostType", "symbol": "HostType"},
             {"probe": targeted_host_probe, "reference": "TargetedType", "symbol": "TargetedType", "targetProbe": targeted_target_probe},
@@ -197,12 +203,14 @@ let package = Package(name: "Dependency", products: [.library(name: "Dependency"
         self.assertEqual(result.returncode, 0, result.stderr)
         report = output.read_text()
         self.assertIn("| Kit | 6 | 13 | 3 | 2 | 0 |\n", report)
-        self.assertIn("| NewKit | 8 | 10 | 1 | 1 | 1 |\n", report)
+        self.assertIn("| NewKit | 10 | 13 | 1 | 1 | 1 |\n", report)
         self.assertIn("| NewKit.Missing | types | 1 | no | no entry | Missing (explicit module qualifier) |\n", report)
         self.assertIn("| Value.notInventoried | members | 1 | no | no entry | Value.notInventoried (receiver type inventory or declaration) |\n", report)
-        self.assertIn(f"| PlannedType | types | 3 | yes | yes | PlannedType (oracle compiles: {type_probe}) |\n", report)
+        self.assertIn(f"| PlannedType | types | 4 | yes | yes | PlannedType (oracle compiles: {type_probe}) |\n", report)
         self.assertIn(f"| PlannedType.missingMember | members | 1 | no | no entry | PlannedType.missingMember (root oracle compile: {type_probe}) |\n", report)
         self.assertIn(f"| .newModifier() | members | 1 | no | no | PlannedType.newModifier() (written receiver root: PlannedType) (oracle compiles: {member_probe}) (receiver candidate) |\n", report)
+        self.assertIn(f"| .newModifier() | members | 1 | no | no | PlannedType.newModifier() (written receiver root: PlannedType.generated) (oracle compiles: {member_probe}) (receiver candidate) |\n", report)
+        self.assertIn(f"| PlannedType.generated | members | 1 | no | no | PlannedType.generated (oracle compiles: {generated_probe}) |\n", report)
         self.assertIn("| .unlisted() | members | 1 | no | no entry | .unlisted() (written receiver root: PlannedType) |\n", report)
         self.assertIn("| .child | members | 1 | no | no entry | .child (written receiver root: PlannedType) |\n", report)
         self.assertIn("| PlannedOnly | types | 1 | no | no entry | PlannedOnly (planned ownership: fixture planning list) |\n", report)
@@ -238,7 +246,7 @@ let package = Package(name: "Dependency", products: [.library(name: "Dependency"
         self.assertIn(f"| HostKit.HostType | types | 1 | unknown | yes | HostType (oracle compiles: {host_probe}) |\n", report)
         self.assertIn(f"| HostKit.TargetedType | types | 1 | yes | yes | TargetedType (oracle compiles: {targeted_host_probe}) (target evidence: {targeted_target_probe}) |\n", report)
         self.assertIn(f"| PlannedType.multiple() | members | 1 | no | no | PlannedType.multiple() (oracle compiles: {multiple_one}, {multiple_two}) |\n", report)
-        self.assertIn(f"| PlannedType | types | 3 | unknown | yes | PlannedType (oracle compiles: {type_probe}) |\n", report)
+        self.assertIn(f"| PlannedType | types | 4 | unknown | yes | PlannedType (oracle compiles: {type_probe}) |\n", report)
         self.assertIn(f"| HostKit.MixedType | types | 1 | no | some | MixedType (oracle compiles: {mixed_host_probe}, {mixed_target_probe}) (Linux: {mixed_host_probe} PASS, {mixed_target_probe} is FAIL) |\n", report)
         result = run(command + ["--verdicts", verdict_path, "--verdicts", verdict_path])
         self.assertEqual(result.returncode, 3, result.stderr)

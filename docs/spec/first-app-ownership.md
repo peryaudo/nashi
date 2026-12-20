@@ -9,9 +9,9 @@ references, including the explicit receiver spelling used in a member witness.
 
 ## Oracle answers
 
-The 184 public ownership probes under `FirstAppInventory` in SwiftUI, SwiftData, UIKit,
+The 212 public ownership probes under `FirstAppInventory` in SwiftUI, SwiftData, UIKit,
 UserNotifications, Dispatch, Foundation and Combine, plus two target-area Foundation
-witnesses (186 total), each have a current
+witnesses (214 total), each have a current
 oracle golden recording `compiles = true`. The mapping file names each probe, and the
 report checks the golden against the source hash before using it.
 
@@ -63,6 +63,23 @@ report checks the golden against the source hash before using it.
   Linux compile verdict. The source collector still cannot resolve every receiver;
   the report marks member witnesses on unresolved receivers as candidates.
 
+The 28 follow-up `compile_ownership_member_*` goldens in SwiftData, SwiftUI and
+UIKit record `compiles = true` for these additional call and property shapes.
+In SwiftData, `ModelActor_modelContext` and `ModelActor_modelContainer` compile
+access to the two properties in an actor annotated with `@SwiftData.ModelActor`.
+The collector retains the actor attribute on cross-file extensions, and the
+report uses the qualified property witness before assigning its receiver chain.
+`ModelContext_fetch` and `ModelContext_insert` compile calls with a minimal
+`@Model` entity and its `FetchDescriptor`. SwiftUI witnesses compile the Text
+modifiers overlay, opacity, offset, onDisappear, disabled, animation,
+colorScheme and flipsForRightToLeftLayoutDirection, including both recorded overlay
+argument forms. Qualified Font, Alignment, Edge.Set, ContentMode, PreviewLayout
+and LayoutDirection member witnesses establish the spellings listed in the mapping.
+UIKit's `UIWindow_windowLevel` and `UIWindow_drawHierarchy` witnesses compile the
+property and the call with a CGRect and `false`. These results establish public
+reference availability in the recorded contexts. Intermediate expression types
+and overload identities still require source-type evidence.
+
 ## Source receiver evidence
 
 The source-only collector retains roots from explicit type annotations, constructor
@@ -82,22 +99,10 @@ compile probe. Additional missing inventory names remain in Unresolved until the
 public declarations or qualified witnesses supply ownership evidence. An app-defined
 nested type such as `EnvironmentValues.Diff` is excluded from the framework inventory.
 
-Remaining chained calls can require their own witness. In particular, the source
-uses the generated `modelContext` and `modelContainer` of a `@ModelActor` actor.
-The existing macro-application and `mainContext` witnesses do not record a call
-to `ModelContext.fetch(_:)` or `ModelContext.insert(_:)`. A compile witness with a
-minimal `@Model` entity, a `FetchDescriptor<Entity>` and a `ModelContext` parameter
-would establish these call shapes. Likewise the remaining SwiftUI chained modifiers
-`overlay(_:)`, `overlay(_:alignment:)`, `opacity(_:)`, `offset(x:y:)`, and
-`onDisappear()` need public receiver witnesses on a `Text` value using the written
-argument forms to settle the unresolved occurrences. The report retains unresolved
-references when intermediate call return types or implicit argument types are absent
-from its source evidence.
-
 ## Target observations
 
-The filtered Linux conform judges reported `0/130 PASS` for SwiftUI, `0/20 PASS`
-for SwiftData, `0/15 PASS` for UIKit, and `0/12 PASS` for UserNotifications. Their
+The filtered Linux conform judges reported `0/152 PASS` for SwiftUI, `0/24 PASS`
+for SwiftData, `0/17 PASS` for UIKit, and `0/12 PASS` for UserNotifications. Their
 build diagnostics reported missing target modules. These are the missing-module
 known gaps for the item. Each probe remains listed in the corresponding
 `docs/known-gaps/<Module>/FirstAppInventory.md`; none was in the public passing list.

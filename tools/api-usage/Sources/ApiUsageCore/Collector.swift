@@ -20,6 +20,7 @@ struct FileFacts {
     var nestedTypes: [String: Set<String>] = [:]
     var declaredMembers: Set<String> = []
     var inheritedTypes: [String: Set<String>] = [:]
+    var typeAttributes: [String: Set<String>] = [:]
     var objcAttributes = 0
     var objcMembersAttributes = 0
     var selectors = 0
@@ -354,11 +355,22 @@ private final class Collector: SyntaxVisitor {
         return typePath(type)
     }
 
+    private func staticExpressionRoot(_ expression: ExprSyntax) -> String? {
+        if let path = typePath(expression) { return path }
+        if let access = expression.as(MemberAccessExprSyntax.self), let base = access.base {
+            return typePath(base)
+        }
+        return nil
+    }
+
     private func bindingRoot(_ name: String, in variable: VariableDeclSyntax) -> (matched: Bool, root: String?) {
         for binding in variable.bindings where binding.pattern.as(IdentifierPatternSyntax.self)?.identifier.text == name {
             if let type = binding.typeAnnotation?.type { return (true, annotationRoot(type)) }
-            if let call = binding.initializer?.value.as(FunctionCallExprSyntax.self) {
-                return (true, typePath(call.calledExpression))
+            if let value = binding.initializer?.value {
+                let expression = value.as(FunctionCallExprSyntax.self)?.calledExpression ?? value
+                if expression.is(MemberAccessExprSyntax.self) || value.is(FunctionCallExprSyntax.self) {
+                    return (true, staticExpressionRoot(expression))
+                }
             }
             return (true, nil)
         }
@@ -412,9 +424,12 @@ private final class Collector: SyntaxVisitor {
         if let path = typePath(expression) { return path }
         if let reference = expression.as(DeclReferenceExprSyntax.self) {
             if reference.baseName.text == "self" { return enclosingTypes.last?.last }
-            return valueRoot(reference.baseName.text, at: reference)
+            let name = reference.baseName.text
+            if let type = valueRoot(name, at: reference) { return type }
+            if identifier(reference.baseName) != nil, !isBoundValue(name, at: reference) { return name }
+            return nil
         }
-        if let call = expression.as(FunctionCallExprSyntax.self) { return typePath(call.calledExpression) }
+        if let call = expression.as(FunctionCallExprSyntax.self) { return staticExpressionRoot(call.calledExpression) }
         if allowMember, let member = expression.as(MemberAccessExprSyntax.self), let base = member.base {
             return receiverRoot(base, allowMember: false)
         }
@@ -486,25 +501,36 @@ private final class Collector: SyntaxVisitor {
         facts.inheritedTypes[name, default: []].formUnion(clause.inheritedTypes.compactMap { typePath($0.type) })
     }
 
+    private func recordTypeAttributes(_ name: String, _ attributes: AttributeListSyntax) {
+        guard extendedReferences, localDepth == 0 else { return }
+        facts.typeAttributes[name, default: []].formUnion(attributes.compactMap {
+            $0.as(AttributeSyntax.self).flatMap { typePath($0.attributeName) }
+        })
+    }
+
     // MARK: declarations
 
     override func visit(_ node: ClassDeclSyntax) -> SyntaxVisitorContinueKind {
         recordInheritance(node.name.text, node.inheritanceClause)
+        recordTypeAttributes(node.name.text, node.attributes)
         return enterType(node.name, node.genericParameterClause)
     }
     override func visitPost(_ node: ClassDeclSyntax) { leaveType() }
     override func visit(_ node: StructDeclSyntax) -> SyntaxVisitorContinueKind {
         recordInheritance(node.name.text, node.inheritanceClause)
+        recordTypeAttributes(node.name.text, node.attributes)
         return enterType(node.name, node.genericParameterClause)
     }
     override func visitPost(_ node: StructDeclSyntax) { leaveType() }
     override func visit(_ node: EnumDeclSyntax) -> SyntaxVisitorContinueKind {
         recordInheritance(node.name.text, node.inheritanceClause)
+        recordTypeAttributes(node.name.text, node.attributes)
         return enterType(node.name, node.genericParameterClause)
     }
     override func visitPost(_ node: EnumDeclSyntax) { leaveType() }
     override func visit(_ node: ActorDeclSyntax) -> SyntaxVisitorContinueKind {
         recordInheritance(node.name.text, node.inheritanceClause)
+        recordTypeAttributes(node.name.text, node.attributes)
         return enterType(node.name, node.genericParameterClause)
     }
     override func visitPost(_ node: ActorDeclSyntax) { leaveType() }
@@ -647,8 +673,12 @@ private final class Collector: SyntaxVisitor {
             if let call = call(of: node) {
                 record(member: name + ".init" + labels(call))
             }
-        } else if extendedReferences, let name = identifier(node.baseName), let call = call(of: node) {
-            record(member: name + labels(call))
+        } else if extendedReferences, let name = identifier(node.baseName) {
+            if let call = call(of: node) {
+                record(member: name + labels(call))
+            } else if let access = node.parent?.as(MemberAccessExprSyntax.self), access.base?.id == node.id {
+                record(member: name)
+            }
         }
         return .visitChildren
     }

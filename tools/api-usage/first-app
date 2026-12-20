@@ -299,7 +299,21 @@ def render(root, files, external, descriptions, ownership, oracle_probes, verdic
     planned_counts = Counter()
     for (written, kind), count in sorted(counts.items()):
         receiver, separator, member = written.partition("..")
-        name = "." + member if separator else written
+        generated_owner = None
+        if written.startswith("@"):
+            property_name = receiver[1:]
+            module_prefix = property_name.partition(".")[0]
+            property_modules = {module_prefix} if module_prefix in modules else modules
+            modules_with_property = {module for module in property_modules
+                                     if (module, property_name.removeprefix(module + ".")) in oracle_probes}
+            if len(modules_with_property) == 1:
+                generated_owner = modules_with_property.pop()
+                receiver = property_name.removeprefix(generated_owner + ".")
+            elif separator:
+                receiver, separator = "", ""
+            else:
+                continue
+        name = "." + member if member else receiver
         stem, labels = usage["call_parts"](name)
         own_stems = [stem] if "." in stem else [stem, "." + stem]
         if separator:
@@ -348,6 +362,8 @@ def render(root, files, external, descriptions, ownership, oracle_probes, verdic
                 candidates.append((module, qualified, matches))
         # An explicit module qualifier can disambiguate. Ordinary imports cannot,
         # since another module may re-export an equally named declaration.
+        if generated_owner:
+            owners = {generated_owner: "attached attribute property witness"}
         if separator and not explicit_module and len(owners) == 1:
             receiver_module = next(iter(owners))
             if not witnesses or receiver_module in witnesses:
@@ -388,8 +404,15 @@ def render(root, files, external, descriptions, ownership, oracle_probes, verdic
                         result = "PASS" if reason is None else reason
                         detail += f"; oracle compiles: {probe}, Linux {result}"
                     alias_notes.append(detail)
+        if generated_owner and not separator:
+            app_match = False
         if app_match and not stem.startswith(".") and not candidates:
             # The app declares this bare function or qualified member spelling.
+            continue
+        # A bare value used as a receiver can be an implicitly supplied member
+        # (for example a macro-generated property). Require inventory or a witness
+        # before including it as a framework reference.
+        if kind == "members" and labels is None and "." not in stem and not candidates:
             continue
         fallback = None
         if not candidates and not app_match:

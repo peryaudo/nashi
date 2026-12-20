@@ -239,12 +239,18 @@ public enum Scan {
         var topLevel: Set<String> = []
         var nested: [String: Set<String>] = [:]
         var inherited: [String: Set<String>] = [:]
+        var attributes: [String: Set<String>] = [:]
         var declaredMemberStems: Set<String> = []
         for file in scope ?? files {
             topLevel.formUnion(file.topLevelTypes)
             nested.merge(file.nestedTypes) { $0.union($1) }
             inherited.merge(file.inheritedTypes) { $0.union($1) }
+            attributes.merge(file.typeAttributes) { $0.union($1) }
             declaredMemberStems.formUnion(file.declaredMembers.map { String($0.prefix { $0 != "(" }) })
+        }
+        func declares(_ owner: String, member: String) -> Bool {
+            let stem = owner + "." + member
+            return declaredMemberStems.contains(stem) || declaredMemberStems.contains { $0.hasSuffix("." + stem) }
         }
         func isOwn(_ reference: ScopedName) -> Bool {
             let root = String(reference.name.prefix { $0 != "." })
@@ -262,11 +268,23 @@ public enum Scan {
                 tally.types[reference.name, default: 0] += count
             }
             for (reference, count) in file.memberReferences {
-                if isOwn(reference), let separator = reference.name.range(of: "..") {
+                let bareRoot = reference.name.components(separatedBy: "..").first ?? reference.name
+                if bareRoot.first?.isLowercase == true, !bareRoot.contains("."), !bareRoot.contains("(") {
+                    let suffix = String(reference.name.dropFirst(bareRoot.count))
+                    let ownProperty = reference.enclosing.contains { declares($0, member: bareRoot) }
+                    let attached = Set(reference.enclosing.flatMap { attributes[$0, default: []] })
+                    if !ownProperty, attached.count == 1, let attribute = attached.first {
+                        tally.members["@" + attribute + "." + bareRoot + suffix, default: 0] += count
+                    } else if suffix.hasPrefix("..") {
+                        tally.members[String(suffix.dropFirst()), default: 0] += count
+                    } else if !ownProperty {
+                        tally.members[reference.name, default: 0] += count
+                    }
+                } else if isOwn(reference), let separator = reference.name.range(of: "..") {
                     let owner = String(reference.name[..<separator.lowerBound])
                     let bases = inherited[owner, default: []].subtracting(topLevel)
                     let member = String(reference.name[separator.upperBound...].prefix { $0 != "(" })
-                    let prefix = bases.count == 1 && !declaredMemberStems.contains(owner + "." + member)
+                    let prefix = bases.count == 1 && !declares(owner, member: member)
                         ? bases.first! + "." : ""
                     tally.members[prefix + "." + reference.name[separator.upperBound...], default: 0] += count
                 } else if reference.name.hasPrefix(".") || !isOwn(reference) {
