@@ -59,7 +59,7 @@ private func state(_ r: Recorder, _ key: String, _ nav: UINavigationController, 
 }
 
 @MainActor
-func probe_UIKit_UINavigationController_push_duplicate(_ r: Recorder) {
+func probe_UIKit_UINavigationController_push_navigation_before(_ r: Recorder) {
     let journal = Journal()
     let a = SampleController("A", journal)
     let b = SampleController("B", journal)
@@ -71,6 +71,8 @@ func probe_UIKit_UINavigationController_push_duplicate(_ r: Recorder) {
     window.rootViewController = nav
     window.makeKeyAndVisible()
     ProbeRunLoop.run(for: 0.06)
-    nav.pushViewController(a, animated: false)
-    state(r, "after", nav, [a, b, c, d])
+    let candidate = UINavigationController(rootViewController: b)
+    r.record("candidateTop", candidate.topViewController === b)
+    r.record("candidateParent", candidate.parent != nil)
+    state(r, "before", nav, [a, b, c, d])
 }

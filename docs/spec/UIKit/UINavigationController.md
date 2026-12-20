@@ -287,3 +287,21 @@ the standalone label initializers remain outside the implemented behavior as sta
 The holdout samples title assignment, standalone item and bar mutations, containment, pushes, pops and stack replacements,
 large-title geometry and preference changes, window geometry, scroll insets, label and back-button observations, and structural
 snapshots, with alternate inputs for the same public behaviors. The oracle has yet to verify these probes.
+
+## Ended the process
+
+Oracle request `001797759264156-dbb49288` observed the following calls terminating the app with an uncaught exception.
+All receivers were in a visible window with a navigation controller containing one plain root controller A.
+
+- `nav.navigationBar.pushItem(b.navigationItem, animated: false)` and `nav.navigationBar.setItems([b.navigationItem], animated: false)`
+  terminated for a controller-managed bar. Precondition: mutate the item stack directly only on a standalone bar.
+  `managed_bar_before_mutation` records the managed bar immediately before either call. `bar_push_pop` and `bar_replace_items`
+  exercise the corresponding valid operations on a standalone bar, and `push_shown` and `replace_stack` exercise controller-mediated changes.
+- `nav.pushViewController(a, animated: false)` terminated when A was already on the stack. Precondition: the pushed controller
+  must be absent from the stack. `push_duplicate_before` observes the occupied stack before the call, and `push_shown` pushes a distinct B.
+- `nav.pushViewController(UINavigationController(rootViewController: b), animated: false)` terminated with a nested navigation controller
+  as the argument. Precondition: a pushed controller must not itself be a navigation controller. `push_navigation_before` observes
+  the two separate stacks before the call, and `push_shown` exercises a plain controller instead.
+- `nav.setViewControllers([a, b, a], animated: false)` terminated with duplicate controller identities. Precondition: every member
+  of a replacement stack must be distinct. `replace_duplicate_before` observes the proposed stack before replacement,
+  and `replace_distinct_boundary` uses a distinct final controller.

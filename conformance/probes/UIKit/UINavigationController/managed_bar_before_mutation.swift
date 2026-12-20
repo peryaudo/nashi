@@ -59,7 +59,7 @@ private func state(_ r: Recorder, _ key: String, _ nav: UINavigationController, 
 }
 
 @MainActor
-func probe_UIKit_UINavigationController_managed_bar_push(_ r: Recorder) {
+func probe_UIKit_UINavigationController_managed_bar_before_mutation(_ r: Recorder) {
     let journal = Journal()
     let a = SampleController("A", journal)
     let b = SampleController("B", journal)
@@ -71,6 +71,7 @@ func probe_UIKit_UINavigationController_managed_bar_push(_ r: Recorder) {
     window.rootViewController = nav
     window.makeKeyAndVisible()
     ProbeRunLoop.run(for: 0.06)
-    nav.navigationBar.pushItem(b.navigationItem, animated: false)
-    state(r, "after", nav, [a, b, c, d])
+    r.record("topIsRootItem", nav.navigationBar.topItem === a.navigationItem)
+    r.record("candidateInBar", nav.navigationBar.items?.contains { $0 === b.navigationItem } ?? false)
+    state(r, "before", nav, [a, b, c, d])
 }

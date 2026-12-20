@@ -59,7 +59,7 @@ private func state(_ r: Recorder, _ key: String, _ nav: UINavigationController, 
 }
 
 @MainActor
-func probe_UIKit_UINavigationController_managed_bar_replace(_ r: Recorder) {
+func probe_UIKit_UINavigationController_replace_duplicate_before(_ r: Recorder) {
     let journal = Journal()
     let a = SampleController("A", journal)
     let b = SampleController("B", journal)
@@ -71,6 +71,8 @@ func probe_UIKit_UINavigationController_managed_bar_replace(_ r: Recorder) {
     window.rootViewController = nav
     window.makeKeyAndVisible()
     ProbeRunLoop.run(for: 0.06)
-    nav.navigationBar.setItems([b.navigationItem], animated: false)
-    state(r, "after", nav, [a, b, c, d])
+    let proposed = [a, b, a]
+    r.record("firstAndLastIdentical", proposed.first === proposed.last)
+    r.record("proposed", names(proposed))
+    state(r, "before", nav, [a, b, c, d])
 }
