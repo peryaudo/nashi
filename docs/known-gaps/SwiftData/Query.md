@@ -1,0 +1,36 @@
+<!-- SPDX-License-Identifier: Apache-2.0 -->
+# Known gaps: SwiftData/Query
+
+The area covers `Query` with a filter and a sort order in a view under `modelContainer(_:)` ([memo](../../spec/SwiftData/Query.md)). What it leaves out:
+
+## Declared, and trapping
+
+- **Animation:** the initializers with `animation`, and a `transaction` other than nil. The effect of either on the update of the view is
+  not covered.
+- **Dynamic descriptors:** `Query.init(_:transaction:)` and `init(_:animation:)`, which take a `FetchDescriptor` with its limit, offset, prefetching and
+  pending-changes options. A query built again with another filter or order is covered.
+
+## Not declared
+
+- **Sections:** `Query.sections`, the sixteen initializers with `sectionBy` and the type `SectionedResults`. They date from iOS 27.0, later than the pinned
+  release; the members of `Query` have entries, as the later members of the store do.
+- **The macros `@Query` with arguments** ([index](https://developer.apple.com/documentation/swiftdata/additionalquerymacros)). Ten are not sectioned:
+  `Query(filter:sort:transaction:)`, `Query(filter:sort:order:transaction:)` in two forms, the same three with `animation`, `Query(_:transaction:)`, `Query(_:animation:)`,
+  `Query(transaction:)` and `Query(animation:)`; sixteen more take `sectionBy`. They have no entries. `@Query(sort: \Model.name) var items: [Model]` does not
+  compile on the target; the same query assigned in the view's initializer, `_items = Query(sort: \Model.name)`, is the form that the area covers.
+- `View.modelContainer(for:inMemory:isAutosaveEnabled:isUndoEnabled:onSetup:)` for one model type and for an array of them, `View.modelContext(_:)`, and the
+  equivalents of both on `Scene`. `environment(\.modelContext, context)` sets the same value.
+
+## Undocumented
+
+- `Query.update()`: the page of `Query` does not list it. The declaration is the witness of `DynamicProperty`'s documented requirement.
+- The order of results without a sort order, and the moments at which `mainContext` saves by itself.
+
+## Probes beyond the bound of the item
+
+Changes of the same models from two contexts at once, and feedback between a query and the state it depends on that does not come to rest. They get at
+most the probes of the first review round, which may fail on the target with their goldens unchanged and are named here. None exists yet.
+
+## Open points
+
+The questions in the memo under "Unspecified" until the oracle has answered them, and the points under "Not probed".

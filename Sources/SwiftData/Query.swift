@@ -1,5 +1,5 @@
 // SPDX-License-Identifier: Apache-2.0
-// Declaration inventory: docs/spec/SwiftData/FirstAppInventory.md.
+// Spec: docs/spec/SwiftData/Query.md.
 import Foundation
 import SwiftUI
 internal import NashiRuntime
@@ -20,8 +20,51 @@ public macro Query() = #externalMacro(module: "NashiSwiftDataMacros", type: "Que
         nashiUnimplemented("Query.init(filter:sort:order:transaction:)")
     }
 
+    public init<Value>(filter: Predicate<Element>? = nil, sort keyPath: KeyPath<Element, Value?>,
+                       order: SortOrder = .forward, transaction: Transaction? = nil)
+        where Result == [Element], Value: Comparable {
+        nashiUnimplemented("Query.init(filter:sort:order:transaction:)")
+    }
+
+    public init(_ descriptor: FetchDescriptor<Element>, transaction: Transaction? = nil) where Result == [Element] {
+        nashiUnimplemented("Query.init(_:transaction:)")
+    }
+
+    public init(_ descriptor: FetchDescriptor<Element>, animation: Animation) where Result == [Element] {
+        nashiUnimplemented("Query.init(_:animation:)")
+    }
+
+    public init(filter: Predicate<Element>? = nil, sort descriptors: [SortDescriptor<Element>] = [],
+                animation: Animation) where Result == [Element] {
+        nashiUnimplemented("Query.init(filter:sort:animation:)")
+    }
+
+    public init<Value>(filter: Predicate<Element>? = nil, sort keyPath: KeyPath<Element, Value>,
+                       order: SortOrder = .forward, animation: Animation)
+        where Result == [Element], Value: Comparable {
+        nashiUnimplemented("Query.init(filter:sort:order:animation:)")
+    }
+
+    public init<Value>(filter: Predicate<Element>? = nil, sort keyPath: KeyPath<Element, Value?>,
+                       order: SortOrder = .forward, animation: Animation)
+        where Result == [Element], Value: Comparable {
+        nashiUnimplemented("Query.init(filter:sort:order:animation:)")
+    }
+
     public var wrappedValue: Result {
         nashiUnimplemented("Query.wrappedValue")
+    }
+
+    public var fetchError: (any Error)? {
+        nashiUnimplemented("Query.fetchError")
+    }
+
+    public var modelContext: ModelContext {
+        nashiUnimplemented("Query.modelContext")
+    }
+
+    nonisolated public mutating func update() {
+        nashiUnimplemented("Query.update()")
     }
 }
 

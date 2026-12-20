@@ -126,7 +126,7 @@
       "url": "https://developer.apple.com/documentation/swiftdata/query",
       "area": "SwiftData/Query",
       "compileProbe": "SwiftData/FirstAppInventory/compile_ownership_type_Query",
-      "membersTranscribed": false
+      "membersTranscribed": true
     },
     {
       "name": "Query:DynamicProperty",
@@ -7216,6 +7216,512 @@
       "area": "SwiftData/Store",
       "compileProbe": "SwiftData/Store/compile_configuration_identifiable",
       "note": "Oracle configuration_identifier records the associated ID type as Foundation.URL."
+    },
+    {
+      "name": "Query.init(_:animation:)",
+      "kind": "init",
+      "declaration": "@MainActor @preconcurrency init(_ descriptor: FetchDescriptor<Element>, animation: Animation) where Result == [Element]",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "visionOS": "1.0",
+        "watchOS": "10.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftdata/query/init(_:animation:)",
+      "area": "SwiftData/Query",
+      "compileProbe": "SwiftData/Query/compile_Query_init_descriptor"
+    },
+    {
+      "name": "Query.init(_:transaction:)",
+      "kind": "init",
+      "declaration": "@MainActor @preconcurrency init(_ descriptor: FetchDescriptor<Element>, transaction: Transaction? = nil) where Result == [Element]",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "visionOS": "1.0",
+        "watchOS": "10.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftdata/query/init(_:transaction:)",
+      "area": "SwiftData/Query",
+      "compileProbe": "SwiftData/Query/compile_Query_init_descriptor"
+    },
+    {
+      "name": "Query.init(filter:sort:animation:)",
+      "kind": "init",
+      "declaration": "@MainActor @preconcurrency init(filter: Predicate<Element>? = nil, sort descriptors: [SortDescriptor<Element>] = [], animation: Animation) where Result == [Element]",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "visionOS": "1.0",
+        "watchOS": "10.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftdata/query/init(filter:sort:animation:)",
+      "area": "SwiftData/Query",
+      "compileProbe": "SwiftData/Query/compile_Query_init_animation"
+    },
+    {
+      "name": "Query.init(filter:sort:order:animation:)",
+      "kind": "init",
+      "declaration": "@MainActor @preconcurrency init<Value>(filter: Predicate<Element>? = nil, sort keyPath: KeyPath<Element, Value?>, order: SortOrder = .forward, animation: Animation) where Result == [Element], Value : Comparable",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "visionOS": "1.0",
+        "watchOS": "10.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftdata/query/init(filter:sort:order:animation:)-1qfoj",
+      "area": "SwiftData/Query",
+      "compileProbe": "SwiftData/Query/compile_Query_init_animation"
+    },
+    {
+      "name": "Query.init(filter:sort:order:animation:)",
+      "kind": "init",
+      "declaration": "@MainActor @preconcurrency init<Value>(filter: Predicate<Element>? = nil, sort keyPath: KeyPath<Element, Value>, order: SortOrder = .forward, animation: Animation) where Result == [Element], Value : Comparable",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "visionOS": "1.0",
+        "watchOS": "10.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftdata/query/init(filter:sort:order:animation:)-3qovd",
+      "area": "SwiftData/Query",
+      "compileProbe": "SwiftData/Query/compile_Query_init_animation"
+    },
+    {
+      "name": "Query.init(filter:sort:order:transaction:)",
+      "kind": "init",
+      "declaration": "@MainActor @preconcurrency init<Value>(filter: Predicate<Element>? = nil, sort keyPath: KeyPath<Element, Value?>, order: SortOrder = .forward, transaction: Transaction? = nil) where Result == [Element], Value : Comparable",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "visionOS": "1.0",
+        "watchOS": "10.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftdata/query/init(filter:sort:order:transaction:)-8q7vs",
+      "area": "SwiftData/Query",
+      "compileProbe": "SwiftData/Query/compile_Query_init_sort_optional_key_path"
+    },
+    {
+      "name": "Query.modelContext",
+      "kind": "property",
+      "declaration": "@MainActor @preconcurrency var modelContext: ModelContext { get }",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "visionOS": "1.0",
+        "watchOS": "10.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftdata/query/modelcontext",
+      "area": "SwiftData/Query",
+      "compileProbe": "SwiftData/Query/compile_Query_modelContext"
+    },
+    {
+      "name": "Query.fetchError",
+      "kind": "property",
+      "declaration": "@MainActor @preconcurrency var fetchError: (any Error)? { get }",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "visionOS": "1.0",
+        "watchOS": "10.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftdata/query/fetcherror",
+      "area": "SwiftData/Query",
+      "compileProbe": "SwiftData/Query/compile_Query_fetchError"
+    },
+    {
+      "name": "Query.sections",
+      "kind": "property",
+      "declaration": "@MainActor @preconcurrency var sections: SectionedResults<Element, String> { get }",
+      "availability": {
+        "iOS": "27.0",
+        "iPadOS": "27.0",
+        "macCatalyst": "27.0",
+        "macOS": "27.0",
+        "tvOS": "27.0",
+        "visionOS": "27.0",
+        "watchOS": "27.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftdata/query/sections",
+      "area": "SwiftData/Query",
+      "compileProbe": null
+    },
+    {
+      "name": "Query.init(_:animation:sectionBy:)",
+      "kind": "init",
+      "declaration": "@MainActor @preconcurrency init(_ descriptor: FetchDescriptor<Element>, animation: Animation, sectionBy sectionKeyPath: KeyPath<Element, String>) where Result == SectionedResults<Element, String>",
+      "availability": {
+        "iOS": "27.0",
+        "iPadOS": "27.0",
+        "macCatalyst": "27.0",
+        "macOS": "27.0",
+        "tvOS": "27.0",
+        "visionOS": "27.0",
+        "watchOS": "27.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftdata/query/init(_:animation:sectionby:)-1yoyc",
+      "area": "SwiftData/Query",
+      "compileProbe": null
+    },
+    {
+      "name": "Query.init(_:animation:sectionBy:)",
+      "kind": "init",
+      "declaration": "@MainActor @preconcurrency init(_ descriptor: FetchDescriptor<Element>, animation: Animation, sectionBy sectionKeyPath: KeyPath<Element, String?>) where Result == SectionedResults<Element, String>",
+      "availability": {
+        "iOS": "27.0",
+        "iPadOS": "27.0",
+        "macCatalyst": "27.0",
+        "macOS": "27.0",
+        "tvOS": "27.0",
+        "visionOS": "27.0",
+        "watchOS": "27.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftdata/query/init(_:animation:sectionby:)-8yip7",
+      "area": "SwiftData/Query",
+      "compileProbe": null
+    },
+    {
+      "name": "Query.init(_:transaction:sectionBy:)",
+      "kind": "init",
+      "declaration": "@MainActor @preconcurrency init(_ descriptor: FetchDescriptor<Element>, transaction: Transaction? = nil, sectionBy sectionKeyPath: KeyPath<Element, String>) where Result == SectionedResults<Element, String>",
+      "availability": {
+        "iOS": "27.0",
+        "iPadOS": "27.0",
+        "macCatalyst": "27.0",
+        "macOS": "27.0",
+        "tvOS": "27.0",
+        "visionOS": "27.0",
+        "watchOS": "27.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftdata/query/init(_:transaction:sectionby:)-3pg23",
+      "area": "SwiftData/Query",
+      "compileProbe": null
+    },
+    {
+      "name": "Query.init(_:transaction:sectionBy:)",
+      "kind": "init",
+      "declaration": "@MainActor @preconcurrency init(_ descriptor: FetchDescriptor<Element>, transaction: Transaction? = nil, sectionBy sectionKeyPath: KeyPath<Element, String?>) where Result == SectionedResults<Element, String>",
+      "availability": {
+        "iOS": "27.0",
+        "iPadOS": "27.0",
+        "macCatalyst": "27.0",
+        "macOS": "27.0",
+        "tvOS": "27.0",
+        "visionOS": "27.0",
+        "watchOS": "27.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftdata/query/init(_:transaction:sectionby:)-8ecyq",
+      "area": "SwiftData/Query",
+      "compileProbe": null
+    },
+    {
+      "name": "Query.init(filter:sort:animation:sectionBy:)",
+      "kind": "init",
+      "declaration": "@MainActor @preconcurrency init(filter: Predicate<Element>? = nil, sort descriptors: [SortDescriptor<Element>] = [], animation: Animation, sectionBy sectionKeyPath: KeyPath<Element, String?>) where Result == SectionedResults<Element, String>",
+      "availability": {
+        "iOS": "27.0",
+        "iPadOS": "27.0",
+        "macCatalyst": "27.0",
+        "macOS": "27.0",
+        "tvOS": "27.0",
+        "visionOS": "27.0",
+        "watchOS": "27.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftdata/query/init(filter:sort:animation:sectionby:)-1sjv1",
+      "area": "SwiftData/Query",
+      "compileProbe": null
+    },
+    {
+      "name": "Query.init(filter:sort:animation:sectionBy:)",
+      "kind": "init",
+      "declaration": "@MainActor @preconcurrency init(filter: Predicate<Element>? = nil, sort descriptors: [SortDescriptor<Element>] = [], animation: Animation, sectionBy sectionKeyPath: KeyPath<Element, String>) where Result == SectionedResults<Element, String>",
+      "availability": {
+        "iOS": "27.0",
+        "iPadOS": "27.0",
+        "macCatalyst": "27.0",
+        "macOS": "27.0",
+        "tvOS": "27.0",
+        "visionOS": "27.0",
+        "watchOS": "27.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftdata/query/init(filter:sort:animation:sectionby:)-35eif",
+      "area": "SwiftData/Query",
+      "compileProbe": null
+    },
+    {
+      "name": "Query.init(filter:sort:order:animation:sectionBy:)",
+      "kind": "init",
+      "declaration": "@MainActor @preconcurrency init<Value>(filter: Predicate<Element>? = nil, sort keyPath: KeyPath<Element, Value?>, order: SortOrder = .forward, animation: Animation, sectionBy sectionKeyPath: KeyPath<Element, String?>) where Result == SectionedResults<Element, String>, Value : Comparable",
+      "availability": {
+        "iOS": "27.0",
+        "iPadOS": "27.0",
+        "macCatalyst": "27.0",
+        "macOS": "27.0",
+        "tvOS": "27.0",
+        "visionOS": "27.0",
+        "watchOS": "27.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftdata/query/init(filter:sort:order:animation:sectionby:)-39v3n",
+      "area": "SwiftData/Query",
+      "compileProbe": null
+    },
+    {
+      "name": "Query.init(filter:sort:order:animation:sectionBy:)",
+      "kind": "init",
+      "declaration": "@MainActor @preconcurrency init<Value>(filter: Predicate<Element>? = nil, sort keyPath: KeyPath<Element, Value>, order: SortOrder = .forward, animation: Animation, sectionBy sectionKeyPath: KeyPath<Element, String>) where Result == SectionedResults<Element, String>, Value : Comparable",
+      "availability": {
+        "iOS": "27.0",
+        "iPadOS": "27.0",
+        "macCatalyst": "27.0",
+        "macOS": "27.0",
+        "tvOS": "27.0",
+        "visionOS": "27.0",
+        "watchOS": "27.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftdata/query/init(filter:sort:order:animation:sectionby:)-3myq0",
+      "area": "SwiftData/Query",
+      "compileProbe": null
+    },
+    {
+      "name": "Query.init(filter:sort:order:animation:sectionBy:)",
+      "kind": "init",
+      "declaration": "@MainActor @preconcurrency init<Value>(filter: Predicate<Element>? = nil, sort keyPath: KeyPath<Element, Value>, order: SortOrder = .forward, animation: Animation, sectionBy sectionKeyPath: KeyPath<Element, String?>) where Result == SectionedResults<Element, String>, Value : Comparable",
+      "availability": {
+        "iOS": "27.0",
+        "iPadOS": "27.0",
+        "macCatalyst": "27.0",
+        "macOS": "27.0",
+        "tvOS": "27.0",
+        "visionOS": "27.0",
+        "watchOS": "27.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftdata/query/init(filter:sort:order:animation:sectionby:)-4peqq",
+      "area": "SwiftData/Query",
+      "compileProbe": null
+    },
+    {
+      "name": "Query.init(filter:sort:order:animation:sectionBy:)",
+      "kind": "init",
+      "declaration": "@MainActor @preconcurrency init<Value>(filter: Predicate<Element>? = nil, sort keyPath: KeyPath<Element, Value?>, order: SortOrder = .forward, animation: Animation, sectionBy sectionKeyPath: KeyPath<Element, String>) where Result == SectionedResults<Element, String>, Value : Comparable",
+      "availability": {
+        "iOS": "27.0",
+        "iPadOS": "27.0",
+        "macCatalyst": "27.0",
+        "macOS": "27.0",
+        "tvOS": "27.0",
+        "visionOS": "27.0",
+        "watchOS": "27.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftdata/query/init(filter:sort:order:animation:sectionby:)-6td6n",
+      "area": "SwiftData/Query",
+      "compileProbe": null
+    },
+    {
+      "name": "Query.init(filter:sort:order:transaction:sectionBy:)",
+      "kind": "init",
+      "declaration": "@MainActor @preconcurrency init<Value>(filter: Predicate<Element>? = nil, sort keyPath: KeyPath<Element, Value?>, order: SortOrder = .forward, transaction: Transaction? = nil, sectionBy sectionKeyPath: KeyPath<Element, String>) where Result == SectionedResults<Element, String>, Value : Comparable",
+      "availability": {
+        "iOS": "27.0",
+        "iPadOS": "27.0",
+        "macCatalyst": "27.0",
+        "macOS": "27.0",
+        "tvOS": "27.0",
+        "visionOS": "27.0",
+        "watchOS": "27.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftdata/query/init(filter:sort:order:transaction:sectionby:)-2kk0t",
+      "area": "SwiftData/Query",
+      "compileProbe": null
+    },
+    {
+      "name": "Query.init(filter:sort:order:transaction:sectionBy:)",
+      "kind": "init",
+      "declaration": "@MainActor @preconcurrency init<Value>(filter: Predicate<Element>? = nil, sort keyPath: KeyPath<Element, Value?>, order: SortOrder = .forward, transaction: Transaction? = nil, sectionBy sectionKeyPath: KeyPath<Element, String?>) where Result == SectionedResults<Element, String>, Value : Comparable",
+      "availability": {
+        "iOS": "27.0",
+        "iPadOS": "27.0",
+        "macCatalyst": "27.0",
+        "macOS": "27.0",
+        "tvOS": "27.0",
+        "visionOS": "27.0",
+        "watchOS": "27.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftdata/query/init(filter:sort:order:transaction:sectionby:)-62fdm",
+      "area": "SwiftData/Query",
+      "compileProbe": null
+    },
+    {
+      "name": "Query.init(filter:sort:order:transaction:sectionBy:)",
+      "kind": "init",
+      "declaration": "@MainActor @preconcurrency init<Value>(filter: Predicate<Element>? = nil, sort keyPath: KeyPath<Element, Value>, order: SortOrder = .forward, transaction: Transaction? = nil, sectionBy sectionKeyPath: KeyPath<Element, String?>) where Result == SectionedResults<Element, String>, Value : Comparable",
+      "availability": {
+        "iOS": "27.0",
+        "iPadOS": "27.0",
+        "macCatalyst": "27.0",
+        "macOS": "27.0",
+        "tvOS": "27.0",
+        "visionOS": "27.0",
+        "watchOS": "27.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftdata/query/init(filter:sort:order:transaction:sectionby:)-68vqy",
+      "area": "SwiftData/Query",
+      "compileProbe": null
+    },
+    {
+      "name": "Query.init(filter:sort:order:transaction:sectionBy:)",
+      "kind": "init",
+      "declaration": "@MainActor @preconcurrency init<Value>(filter: Predicate<Element>? = nil, sort keyPath: KeyPath<Element, Value>, order: SortOrder = .forward, transaction: Transaction? = nil, sectionBy sectionKeyPath: KeyPath<Element, String>) where Result == SectionedResults<Element, String>, Value : Comparable",
+      "availability": {
+        "iOS": "27.0",
+        "iPadOS": "27.0",
+        "macCatalyst": "27.0",
+        "macOS": "27.0",
+        "tvOS": "27.0",
+        "visionOS": "27.0",
+        "watchOS": "27.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftdata/query/init(filter:sort:order:transaction:sectionby:)-8finq",
+      "area": "SwiftData/Query",
+      "compileProbe": null
+    },
+    {
+      "name": "Query.init(filter:sort:transaction:sectionBy:)",
+      "kind": "init",
+      "declaration": "@MainActor @preconcurrency init(filter: Predicate<Element>? = nil, sort descriptors: [SortDescriptor<Element>] = [], transaction: Transaction? = nil, sectionBy sectionKeyPath: KeyPath<Element, String?>) where Result == SectionedResults<Element, String>",
+      "availability": {
+        "iOS": "27.0",
+        "iPadOS": "27.0",
+        "macCatalyst": "27.0",
+        "macOS": "27.0",
+        "tvOS": "27.0",
+        "visionOS": "27.0",
+        "watchOS": "27.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftdata/query/init(filter:sort:transaction:sectionby:)-353r3",
+      "area": "SwiftData/Query",
+      "compileProbe": null
+    },
+    {
+      "name": "Query.init(filter:sort:transaction:sectionBy:)",
+      "kind": "init",
+      "declaration": "@MainActor @preconcurrency init(filter: Predicate<Element>? = nil, sort descriptors: [SortDescriptor<Element>] = [], transaction: Transaction? = nil, sectionBy sectionKeyPath: KeyPath<Element, String>) where Result == SectionedResults<Element, String>",
+      "availability": {
+        "iOS": "27.0",
+        "iPadOS": "27.0",
+        "macCatalyst": "27.0",
+        "macOS": "27.0",
+        "tvOS": "27.0",
+        "visionOS": "27.0",
+        "watchOS": "27.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftdata/query/init(filter:sort:transaction:sectionby:)-90bbe",
+      "area": "SwiftData/Query",
+      "compileProbe": null
+    },
+    {
+      "name": "Query:Sendable",
+      "kind": "conformance",
+      "declaration": "extension Query : Sendable",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "visionOS": "1.0",
+        "watchOS": "10.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftdata/query",
+      "area": "SwiftData/Query",
+      "compileProbe": "SwiftData/Query/compile_conformances_Query"
+    },
+    {
+      "name": "Query:SendableMetatype",
+      "kind": "conformance",
+      "declaration": "extension Query : SendableMetatype",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "visionOS": "1.0",
+        "watchOS": "10.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftdata/query",
+      "area": "SwiftData/Query",
+      "compileProbe": "SwiftData/Query/compile_conformances_Query"
+    },
+    {
+      "name": "Query.update()",
+      "kind": "method",
+      "declaration": "mutating func update()",
+      "requirementOf": "DynamicProperty",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "visionOS": "1.0",
+        "watchOS": "10.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftui/dynamicproperty/update()",
+      "area": "SwiftData/Query",
+      "compileProbe": "SwiftData/Query/compile_Query_update",
+      "note": "The page of Query lists no update() of its own; the entry is the witness of the documented requirement."
     }
   ]
 }
