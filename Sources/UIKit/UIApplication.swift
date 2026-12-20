@@ -71,14 +71,19 @@ open class UIApplication: UIResponder {
         nashiUnimplemented("UIApplication.open(_:options:)")
     }
 
-    fileprivate static var instance = UIApplication()
+    fileprivate static var instance: UIApplication = {
+        let application = UIApplication()
+        application.createImplicitScene()
+        return application
+    }()
     private var retainedDelegate: (any UIApplicationDelegate)?
     private var state: State = .inactive
     private var sessionRequests: DispatchSourceRead?
 
     open class var shared: UIApplication { instance }
-    open var connectedScenes: Set<UIScene> { nashiUnimplemented("UIApplication.connectedScenes") }
-    nonisolated public class var willResignActiveNotification: NSNotification.Name { nashiUnimplemented("UIApplication.willResignActiveNotification") }
+    open private(set) var connectedScenes: Set<UIScene> = []
+    internal var windowScene: UIWindowScene? { connectedScenes.first as? UIWindowScene }
+    nonisolated public class var willResignActiveNotification: NSNotification.Name { NSNotification.Name("UIApplicationWillResignActiveNotification") }
     open unowned(unsafe) var delegate: (any UIApplicationDelegate)?
     open override var next: UIResponder? {
         guard let responder = delegate as? UIResponder, responder !== self,
@@ -143,20 +148,87 @@ open class UIApplication: UIResponder {
     fileprivate func launch(_ delegate: any UIApplicationDelegate) -> Never {
         retainedDelegate = delegate
         self.delegate = delegate
-        _ = delegate.application?(self, willFinishLaunchingWithOptions: [:])
-        _ = delegate.application?(self, didFinishLaunchingWithOptions: [:])
+        let usesScenes = Bundle.main.object(forInfoDictionaryKey: "UIApplicationSceneManifest") != nil
+            || delegate.responds(to: #selector(UIApplicationDelegate.application(_:configurationForConnecting:options:)))
+        if !usesScenes {
+            createImplicitScene()
+        }
+        let options: [LaunchOptionsKey: Any]? = usesScenes ? nil : [:]
+        _ = delegate.application?(self, willFinishLaunchingWithOptions: options)
+        _ = delegate.application?(self, didFinishLaunchingWithOptions: options)
         NotificationCenter.default.post(name: Self.didFinishLaunchingNotification, object: self)
         RunLoop.main.perform { [self] in
             MainActor.assumeIsolated {
-                state = .active
-                delegate.applicationDidBecomeActive?(self)
-                NotificationCenter.default.post(name: Self.didBecomeActiveNotification, object: self)
+                if usesScenes {
+                    connectScene(delegate)
+                } else {
+                    windowScene?.activationState = .foregroundActive
+                    state = .active
+                    delegate.applicationDidBecomeActive?(self)
+                    NotificationCenter.default.post(name: Self.didBecomeActiveNotification, object: self)
+                }
             }
         }
         startSessionRequests()
         let port = Port()
         RunLoop.main.add(port, forMode: .default)
         while true { RunLoop.main.run() }
+    }
+
+    private func createImplicitScene() {
+        let configuration = UISceneConfiguration(name: nil, sessionRole: .windowApplication)
+        let scene = UIWindowScene(session: UISceneSession(configuration: configuration), connectionOptions: UIScene.ConnectionOptions())
+        connectedScenes.insert(scene)
+    }
+
+    internal func connectScene(_ delegate: any UIApplicationDelegate) {
+        let role = UISceneSession.Role.windowApplication
+        let name = UISceneConfiguration.manifestConfigurations(for: role).first?["UISceneConfigurationName"] as? String
+        let session = UISceneSession(configuration: UISceneConfiguration(name: name, sessionRole: role))
+        let options = UIScene.ConnectionOptions()
+        if let configuration = delegate.application?(self, configurationForConnecting: session, options: options) {
+            session.storedConfiguration = configuration.copyConfiguration()
+        }
+        let configuration = session.configuration
+        let scene: UIScene
+        if configuration.sceneClass == nil || configuration.sceneClass == UIWindowScene.self {
+            scene = UIWindowScene(session: session, connectionOptions: options)
+        } else if configuration.sceneClass == UIScene.self {
+            scene = UIScene(session: session, connectionOptions: options)
+        } else {
+            nashiUnimplemented("UISceneConfiguration.sceneClass")
+        }
+        if let delegateClass = configuration.delegateClass {
+            guard let type = delegateClass as? NSObject.Type,
+                  let sceneDelegate = type.init() as? UISceneDelegate else {
+                preconditionFailure("Invalid scene delegate class")
+            }
+            scene.delegate = sceneDelegate
+        }
+        connectedScenes.insert(scene)
+        scene.delegate?.scene?(scene, willConnectTo: session, options: options)
+        NotificationCenter.default.post(name: UIScene.willConnectNotification, object: scene)
+        scene.activationState = .foregroundInactive
+        scene.delegate?.sceneWillEnterForeground?(scene)
+        NotificationCenter.default.post(name: UIScene.willEnterForegroundNotification, object: scene)
+        setSceneActive(true)
+    }
+
+    package func setSceneActive(_ active: Bool) {
+        guard let scene = connectedScenes.first else { return }
+        let target: UIScene.ActivationState = active ? .foregroundActive : .foregroundInactive
+        guard scene.activationState != target else { return }
+        scene.activationState = target
+        state = active ? .active : .inactive
+        if active {
+            scene.delegate?.sceneDidBecomeActive?(scene)
+            NotificationCenter.default.post(name: UIScene.didActivateNotification, object: scene)
+            NotificationCenter.default.post(name: Self.didBecomeActiveNotification, object: self)
+        } else {
+            scene.delegate?.sceneWillResignActive?(scene)
+            NotificationCenter.default.post(name: UIScene.willDeactivateNotification, object: scene)
+            NotificationCenter.default.post(name: Self.willResignActiveNotification, object: self)
+        }
     }
 
     private func startSessionRequests() {

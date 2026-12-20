@@ -1246,6 +1246,91 @@ final class UIKitAppLaunchTests: XCTestCase {
     }
 }
 
+// Target-only documented sequence from SceneLifecycle.md D7–D17.
+final class UIKitSceneLifecycleTests: XCTestCase {
+    func testSceneLaunchAndInterruption() throws {
+        let build = try ModuleBuild.made()
+        var flags = build.flags
+        flags.swiftc_flags += ["-package-name", "NashiUI"]
+        let source = """
+            import Foundation
+            import UIKit
+
+            @MainActor final class Trace {
+                static var events: [String] = []
+            }
+
+            @main final class AppDelegate: UIResponder, UIApplicationDelegate {
+                func application(_ app: UIApplication, willFinishLaunchingWithOptions options: [UIApplication.LaunchOptionsKey: Any]?) -> Bool {
+                    precondition(app === UIApplication.shared && options == nil)
+                    Trace.events.append("will")
+                    return true
+                }
+                func application(_ app: UIApplication, didFinishLaunchingWithOptions options: [UIApplication.LaunchOptionsKey: Any]?) -> Bool {
+                    precondition(options == nil)
+                    Trace.events.append("did")
+                    return true
+                }
+                func application(_ app: UIApplication, configurationForConnecting session: UISceneSession, options: UIScene.ConnectionOptions) -> UISceneConfiguration {
+                    Trace.events.append("configure")
+                    let configuration = UISceneConfiguration(name: nil, sessionRole: session.role)
+                    configuration.delegateClass = SceneDelegate.self
+                    return configuration
+                }
+                func applicationDidBecomeActive(_ app: UIApplication) {
+                    preconditionFailure("Unexpected application callback")
+                }
+            }
+
+            final class SceneDelegate: UIResponder, UIWindowSceneDelegate {
+                var window: UIWindow?
+                override init() {
+                    super.init()
+                    Trace.events.append("delegate")
+                }
+                func scene(_ scene: UIScene, willConnectTo session: UISceneSession, options: UIScene.ConnectionOptions) {
+                    precondition(scene.delegate === self && session.scene === scene)
+                    precondition(UIApplication.shared.connectedScenes.contains(scene))
+                    precondition(session.configuration.delegateClass == SceneDelegate.self)
+                    Trace.events.append("connect")
+                    window = UIWindow(windowScene: scene as! UIWindowScene)
+                    window?.makeKeyAndVisible()
+                }
+                func sceneWillEnterForeground(_ scene: UIScene) {
+                    Trace.events.append("foreground")
+                }
+                func sceneDidBecomeActive(_ scene: UIScene) {
+                    precondition(scene.activationState == .foregroundActive)
+                    precondition(UIApplication.shared.applicationState == .active)
+                    Trace.events.append("active")
+                    if Trace.events.count == 7 {
+                        RunLoop.main.perform {
+                            MainActor.assumeIsolated {
+                                UIApplication.shared.setSceneActive(false)
+                                UIApplication.shared.setSceneActive(true)
+                                precondition(Trace.events == ["will", "did", "configure", "delegate", "connect", "foreground", "active", "resign", "active"])
+                                print("scene verified")
+                                exit(0)
+                            }
+                        }
+                    }
+                }
+                func sceneWillResignActive(_ scene: UIScene) {
+                    precondition(scene.activationState == .foregroundInactive)
+                    precondition(UIApplication.shared.applicationState == .inactive)
+                    Trace.events.append("resign")
+                }
+            }
+            """
+        let compiled = try build.compile(source, name: "scene-launch", with: flags, parseAsLibrary: true)
+        XCTAssertTrue(compiled.ended.silentSuccess, compiled.ended.everything)
+        let ran = try execute([compiled.program.path], seconds: 10)
+        XCTAssertEqual(ran.status, 0, ran.everything)
+        XCTAssertFalse(ran.signalled, ran.everything)
+        XCTAssertEqual(ran.output, "scene verified\n")
+    }
+}
+
 // Target-only touch delivery after TouchEvents.md D9–D45. These are not oracle results.
 final class UIKitTouchDeliveryTests: XCTestCase {
     func testInjectedTapDelivery() throws {

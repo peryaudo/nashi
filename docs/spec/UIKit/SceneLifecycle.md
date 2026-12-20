@@ -3,8 +3,7 @@
 
 Spec memo for the one window scene of an app that adopts scenes: how it is configured by the application
 delegate, how its delegate is made, and the callbacks from the connection to the active state and out of it.
-Statements under "Documented behavior" are own-words summaries of the cited pages. The oracle has not run for
-this area: every question below is open.
+Statements under "Documented behavior" are own-words summaries of the cited pages. The public value probes have oracle records; the launch sequence still awaits a standalone log.
 
 ## Sources
 
@@ -261,9 +260,29 @@ the conforming-class assignments. Scene-dependent observations first record the 
 require a single window scene for the rest of the observation (Q7 through Q14).
 The holdout samples the configuration initializer and delegate-class assignment, role equality and hashing,
 activation raw values, hidden window detachment and reattachment, and the ordering of a scene's windows
-using alternate inputs. No oracle request has been made yet.
+using alternate inputs. The public oracle run has supplied the answers below.
+
+## Oracle answers
+
+- Q1: Without manifest configurations even a nonempty name resolves to nil, contrary to the simple reading of D3. Both class properties begin nil and the role is preserved (`configuration_named`, `configuration_empty`, `configuration_nil`).
+- Q2: Both class properties accept conforming and unrelated classes and nil (`delegate_class_assignment`, `delegate_class_unrelated`, `scene_class_assignment`, `scene_class_unrelated`).
+- Q3: Configuration references alias, but successive session configuration reads return distinct objects (`configuration_alias`, `session_configuration_identity`).
+- Q4: The application role is "UIWindowSceneSessionRoleApplication"; arbitrary strings including empty are preserved with value equality and hashing (`role_raw_values`).
+- Q5: Unattached, foregroundInactive, foregroundActive, background have raw values -1, 1, 0, 2 respectively; -2 and 3 are preserved (`activation_raw_values`).
+- Q6: The names are UISceneWillConnectNotification, UISceneWillEnterForegroundNotification, UISceneDidActivateNotification, UISceneWillDeactivateNotification and UIApplicationWillResignActiveNotification (`notification_names`).
+- Q7: Even the sceneless host has one window scene; its session refers back to it, has the application role and has nil name and classes (`connected_scene`).
+- Q8: Its delegate starts nil, is retained after the caller releases it, and clears on assignment of nil (`delegate_retention`).
+- Q9: The scene initializer uses the screen bounds; the window begins hidden and non-key and belongs to the scene both hidden and shown (`window_membership`).
+- Q10: Both frame and default initializers associate the window with the host scene before and after showing (`frame_window_scene`, `default_window_scene`).
+- Q11: Reassigning the same scene makes no change. Detaching removes membership and key status but preserves visibility and root attachment; reattaching does not restore key status (`detach_hidden_window`, `detach_shown_window`).
+- Q12: Making each window key transfers the key designation; hiding the second restores the first (`key_window_transfer`).
+- Q13: Membership follows creation order even when windows are shown in reverse (`window_order`).
+- Q14: The window's next is the scene and the scene's next is the application, even with a responder delegate; the screen is UIScreen.main (`responder_chain`, `scene_screen`).
+
+The target uses the configuration callback's presence or a manifest to opt into scene callbacks. A launch with neither still has an implicit window scene, as Q7 records. Activation changes state before calling the delegate, then posts the scene and application notifications in that order. These ordering choices await Q15–Q18.
 
 ## Not probed
+- Window membership retention after the last caller reference is released, and fallback key selection among three visible windows; record weak references, membership and key identity.
 - Q15 to Q18. The app described above settles Q15 and Q17; variants of it, one for each case named, settle Q16; a system
   alert raised by the app and dismissed, or the app left by Home and opened again, settles Q18.
 - D16 for more than one scene: an app with two scenes in different states.

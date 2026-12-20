@@ -59,7 +59,10 @@ open class UIView: UIResponder, @preconcurrency NSCoding {
         backingLayer.bounds = CGRect(origin: .zero, size: frame.size)
         precondition(frame.size.width.isFinite && frame.size.height.isFinite)
         backingLayer.frame = frame
-        if self is UIWindow { backingLayer.isHidden = true }
+        if let window = self as? UIWindow {
+            backingLayer.isHidden = true
+            window.associateWindowScene(UIApplication.shared.windowScene)
+        }
     }
     public override convenience init() { self.init(frame: .zero) }
     public required init?(coder: NSCoder) { nashiUnimplemented("UIView.init(coder:)") }
@@ -740,10 +743,26 @@ open class UIWindow: UIView {
 
     public convenience init() { self.init(frame: UIScreen.main.bounds) }
     @objc(initWithWindowScene:)
-    public init(windowScene: UIWindowScene) { nashiUnimplemented("UIWindow.init(windowScene:)") }
+    public convenience init(windowScene: UIWindowScene) {
+        self.init(frame: windowScene.screen.bounds)
+        associateWindowScene(windowScene)
+    }
+
+    private weak var associatedScene: UIWindowScene?
     open var windowScene: UIWindowScene? {
-        get { nashiUnimplemented("UIWindow.windowScene") }
-        set { nashiUnimplemented("UIWindow.windowScene") }
+        get { associatedScene }
+        set { associateWindowScene(newValue) }
+    }
+
+    internal func associateWindowScene(_ scene: UIWindowScene?) {
+        guard associatedScene !== scene else { return }
+        associatedScene?.removeWindow(self)
+        associatedScene = scene
+        scene?.addWindow(self)
+        if Self.keyWindow === self {
+            Self.keyWindow = nil
+            resignKey()
+        }
     }
 
     open var rootViewController: UIViewController? {
@@ -771,6 +790,9 @@ open class UIWindow: UIView {
                 if isKeyWindow {
                     Self.keyWindow = nil
                     resignKey()
+                    if Self.keyWindow == nil {
+                        windowScene?.windows.reversed().first { !$0.isHidden && $0.canBecomeKey }?.makeKey()
+                    }
                 }
             } else {
                 hasEstablishedSafeArea = true
@@ -780,7 +802,7 @@ open class UIWindow: UIView {
         }
     }
     private let windowResponder = WindowResponder()
-    open override var next: UIResponder? { windowResponder }
+    open override var next: UIResponder? { windowScene ?? windowResponder }
     open func sendEvent(_ event: UIEvent) {
         guard let touch = event.touch else { return }
         switch touch.phase {

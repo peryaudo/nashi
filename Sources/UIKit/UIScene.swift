@@ -12,68 +12,105 @@ open class UIScene: UIResponder {
     open class ConnectionOptions: NSObject {}
 
     @frozen public struct ActivationState: RawRepresentable, Hashable, Sendable, BitwiseCopyable {
-        public init?(rawValue: Int) { nashiUnimplemented("UIScene.ActivationState.init(rawValue:)") }
-        public var rawValue: Int { nashiUnimplemented("UIScene.ActivationState.rawValue") }
-        public static var unattached: Self { nashiUnimplemented("UIScene.ActivationState.unattached") }
-        public static var foregroundInactive: Self { nashiUnimplemented("UIScene.ActivationState.foregroundInactive") }
-        public static var foregroundActive: Self { nashiUnimplemented("UIScene.ActivationState.foregroundActive") }
-        public static var background: Self { nashiUnimplemented("UIScene.ActivationState.background") }
+        public init?(rawValue: Int) { self.rawValue = rawValue }
+        public let rawValue: Int
+        public static let unattached = Self(rawValue: -1)!
+        public static let foregroundInactive = Self(rawValue: 1)!
+        public static let foregroundActive = Self(rawValue: 0)!
+        public static let background = Self(rawValue: 2)!
     }
 
-    nonisolated public class var willConnectNotification: NSNotification.Name { nashiUnimplemented("UIScene.willConnectNotification") }
-    nonisolated public class var willEnterForegroundNotification: NSNotification.Name { nashiUnimplemented("UIScene.willEnterForegroundNotification") }
-    nonisolated public class var didActivateNotification: NSNotification.Name { nashiUnimplemented("UIScene.didActivateNotification") }
-    nonisolated public class var willDeactivateNotification: NSNotification.Name { nashiUnimplemented("UIScene.willDeactivateNotification") }
+    nonisolated public class var willConnectNotification: NSNotification.Name { .init("UISceneWillConnectNotification") }
+    nonisolated public class var willEnterForegroundNotification: NSNotification.Name { .init("UISceneWillEnterForegroundNotification") }
+    nonisolated public class var didActivateNotification: NSNotification.Name { .init("UISceneDidActivateNotification") }
+    nonisolated public class var willDeactivateNotification: NSNotification.Name { .init("UISceneWillDeactivateNotification") }
 
     @objc(initWithSession:connectionOptions:)
-    public init(session: UISceneSession, connectionOptions: UIScene.ConnectionOptions) { nashiUnimplemented("UIScene.init(session:connectionOptions:)") }
-
-    open var session: UISceneSession { nashiUnimplemented("UIScene.session") }
-    open var delegate: (any UISceneDelegate)? {
-        get { nashiUnimplemented("UIScene.delegate") }
-        set { nashiUnimplemented("UIScene.delegate") }
+    public init(session: UISceneSession, connectionOptions: UIScene.ConnectionOptions) {
+        self.session = session
+        super.init()
+        session.scene = self
     }
-    open var activationState: ActivationState { nashiUnimplemented("UIScene.activationState") }
+
+    open private(set) var session: UISceneSession
+    open var delegate: (any UISceneDelegate)?
+    open internal(set) var activationState: ActivationState = .unattached
 }
 
 @MainActor
 @objc(UIWindowScene)
 open class UIWindowScene: UIScene {
-    open var windows: [UIWindow] { nashiUnimplemented("UIWindowScene.windows") }
-    open var keyWindow: UIWindow? { nashiUnimplemented("UIWindowScene.keyWindow") }
-    open var screen: UIScreen { nashiUnimplemented("UIWindowScene.screen") }
-    open override var next: UIResponder? { nashiUnimplemented("UIWindowScene.next") }
+    private final class WindowReference {
+        weak var value: UIWindow?
+        init(_ value: UIWindow) { self.value = value }
+    }
+    private var members: [WindowReference] = []
+    open var windows: [UIWindow] { members.compactMap(\.value) }
+    open var keyWindow: UIWindow? { windows.first(where: \.isKeyWindow) }
+    open var screen: UIScreen { .main }
+    open override var next: UIResponder? { UIApplication.shared }
+
+    internal func addWindow(_ window: UIWindow) {
+        members.removeAll { $0.value == nil }
+        members.append(WindowReference(window))
+    }
+
+    internal func removeWindow(_ window: UIWindow) {
+        members.removeAll { $0.value == nil || $0.value === window }
+    }
 }
 
 @MainActor
 @objc(UISceneSession)
 open class UISceneSession: NSObject {
     public struct Role: RawRepresentable, Hashable, Sendable {
-        private let storage: String
-        public init(rawValue: String) { nashiUnimplemented("UISceneSession.Role.init(rawValue:)") }
-        public var rawValue: String { nashiUnimplemented("UISceneSession.Role.rawValue") }
-        public static var windowApplication: Role { nashiUnimplemented("UISceneSession.Role.windowApplication") }
+        public init(rawValue: String) { self.rawValue = rawValue }
+        public let rawValue: String
+        public static let windowApplication = Role(rawValue: "UIWindowSceneSessionRoleApplication")
     }
 
-    open var role: Role { nashiUnimplemented("UISceneSession.role") }
-    open var scene: UIScene? { nashiUnimplemented("UISceneSession.scene") }
-    open var configuration: UISceneConfiguration { nashiUnimplemented("UISceneSession.configuration") }
+    internal init(configuration: UISceneConfiguration) {
+        storedConfiguration = configuration.copyConfiguration()
+        super.init()
+    }
+
+    internal var storedConfiguration: UISceneConfiguration
+    open var role: Role { storedConfiguration.role }
+    open internal(set) weak var scene: UIScene?
+    open var configuration: UISceneConfiguration { storedConfiguration.copyConfiguration() }
 }
 
 @MainActor
 @objc(UISceneConfiguration)
 open class UISceneConfiguration: NSObject {
-    public init(name: String?, sessionRole: UISceneSession.Role) { nashiUnimplemented("UISceneConfiguration.init(name:sessionRole:)") }
-    open var name: String? { nashiUnimplemented("UISceneConfiguration.name") }
-    open var role: UISceneSession.Role { nashiUnimplemented("UISceneConfiguration.role") }
-    open var sceneClass: AnyClass? {
-        get { nashiUnimplemented("UISceneConfiguration.sceneClass") }
-        set { nashiUnimplemented("UISceneConfiguration.sceneClass") }
+    private let configurationName: String?
+    public init(name: String?, sessionRole: UISceneSession.Role) {
+        let configurations = Self.manifestConfigurations(for: sessionRole)
+        let entry = configurations.first { ($0["UISceneConfigurationName"] as? String) == name }
+        configurationName = entry?["UISceneConfigurationName"] as? String
+        role = sessionRole
+        if let className = entry?["UISceneClassName"] as? String { sceneClass = NSClassFromString(className) }
+        if let className = entry?["UISceneDelegateClassName"] as? String { delegateClass = NSClassFromString(className) }
+        super.init()
     }
-    open var delegateClass: AnyClass? {
-        get { nashiUnimplemented("UISceneConfiguration.delegateClass") }
-        set { nashiUnimplemented("UISceneConfiguration.delegateClass") }
+
+    internal static func manifestConfigurations(for role: UISceneSession.Role) -> [[String: Any]] {
+        let manifest = Bundle.main.object(forInfoDictionaryKey: "UIApplicationSceneManifest") as? [String: Any]
+        let configurations = manifest?["UISceneConfigurations"] as? [String: Any]
+        return configurations?[role.rawValue] as? [[String: Any]] ?? []
     }
+
+    internal func copyConfiguration() -> UISceneConfiguration {
+        let copy = UISceneConfiguration(name: name, sessionRole: role)
+        copy.sceneClass = sceneClass
+        copy.delegateClass = delegateClass
+        return copy
+    }
+
+    open var name: String? { configurationName }
+    open private(set) var role: UISceneSession.Role
+    open var sceneClass: AnyClass?
+    open var delegateClass: AnyClass?
 }
 
 @MainActor

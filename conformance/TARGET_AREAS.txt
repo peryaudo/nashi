@@ -102,6 +102,7 @@ UIKit/UIView
 CoreGraphics/EdgeCoverage
 UIKit/SolidColorViews
 UIKit/AppLaunch
+UIKit/SceneLifecycle
 Combine/Protocols
 Combine/Subjects
 Combine/Sink

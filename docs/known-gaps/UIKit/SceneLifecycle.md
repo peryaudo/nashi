@@ -42,10 +42,14 @@ delegate or call it. These have no oracle record and must not be reported as mat
 - The order from the application delegate's `init()` to `sceneDidBecomeActive(_:)`, with the notifications and the root
   controller's callbacks among them, and the states of the application and the scene at each entry. The memo gives the
   documented part of the order.
-- The scene made for a nil `sceneClass`, a nil or a wrong `delegateClass`, and whether the delegate method counts without
+- The scene made for a nil `sceneClass`, a subclass as `sceneClass` (currently unsupported), a nil or a wrong `delegateClass`, and whether the delegate method counts without
   the Info.plist key.
 - `sceneWillResignActive(_:)`, its notifications and the return to the active state. The target has no interruption of its
   own: only a request of the host process or a unit test can cause it.
 
 They wait for an app of Nashi's own whose launch the oracle logs (`harness/oracle-app-launch-log` in the backlog).
 `UIKit/AppLaunchStandalone`, the item behind it, has the sceneless launch only, so the scene-based log needs a line of its own.
+
+## Public probe pending correction
+
+- `window_membership`: the Linux host traps in the recorder on the CGRect geometry value. The probe should record the four scalar frame components as an array, as the window frame probes in AppLaunch do. The oracle already records those components.
