@@ -1,0 +1,18 @@
+{
+  "probe": "SwiftData/Store/fetch_negative_offset",
+  "records": [
+    {
+      "key": "offset",
+      "kind": "value",
+      "value": -1
+    },
+    {
+      "key": "error",
+      "kind": "value",
+      "value": "NSError"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b9020fa5ad9cf51122435cdf5f041cee6f67b8eecd7dca5a8cb5856693f179cb"
+}

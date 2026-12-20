@@ -1,0 +1,109 @@
+{
+  "probe": "SwiftData/Store/fetch_excluding_pending_identity",
+  "records": [
+    {
+      "key": "before.numbers",
+      "kind": "value",
+      "value": [2, 1, 2]
+    },
+    {
+      "key": "before.labels",
+      "kind": "value",
+      "value": ["entering", "leaving", "changed"]
+    },
+    {
+      "key": "before.changed",
+      "kind": "value",
+      "value": [true, true, true]
+    },
+    {
+      "key": "before.attached",
+      "kind": "value",
+      "value": [true, true, true]
+    },
+    {
+      "key": "before.contextChanges",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "before.listed",
+      "kind": "value",
+      "value": [true, true, true]
+    },
+    {
+      "key": "fetchedNumbers",
+      "kind": "value",
+      "value": [2, 2]
+    },
+    {
+      "key": "fetchedLabels",
+      "kind": "value",
+      "value": ["leaving", "staying"]
+    },
+    {
+      "key": "sameObject",
+      "kind": "value",
+      "value": [
+        [false, true, false],
+        [false, false, true]
+      ]
+    },
+    {
+      "key": "sameIdentifier",
+      "kind": "value",
+      "value": [
+        [false, true, false],
+        [false, false, true]
+      ]
+    },
+    {
+      "key": "fetchedInContext",
+      "kind": "value",
+      "value": [true, true]
+    },
+    {
+      "key": "fetchedDetached",
+      "kind": "value",
+      "value": [false, false]
+    },
+    {
+      "key": "fetchedChanges",
+      "kind": "value",
+      "value": [true, true]
+    },
+    {
+      "key": "after.numbers",
+      "kind": "value",
+      "value": [2, 2, 2]
+    },
+    {
+      "key": "after.labels",
+      "kind": "value",
+      "value": ["entering", "leaving", "staying"]
+    },
+    {
+      "key": "after.changed",
+      "kind": "value",
+      "value": [true, true, true]
+    },
+    {
+      "key": "after.attached",
+      "kind": "value",
+      "value": [true, true, true]
+    },
+    {
+      "key": "after.contextChanges",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "after.listed",
+      "kind": "value",
+      "value": [true, true, true]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "730467a37c1b12d194f59a956f47d7970a683be3f430643ddd7f9a2cbd59e227"
+}

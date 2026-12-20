@@ -1,0 +1,18 @@
+{
+  "probe": "SwiftData/Store/read_only_container_error",
+  "records": [
+    {
+      "key": "errorType",
+      "kind": "value",
+      "value": "SwiftDataError"
+    },
+    {
+      "key": "matchingConstants",
+      "kind": "value",
+      "value": ["loadIssueModelContainer"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "149b42dc53d4c38f4efadf7779679dd595ee4fbc683b481af565385a9cd6b173"
+}

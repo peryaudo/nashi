@@ -1,0 +1,13 @@
+{
+  "probe": "SwiftData/Store/entity_stored_property_order",
+  "records": [
+    {
+      "key": "stored",
+      "kind": "value",
+      "value": ["zebra", "apple", "middle", "banana"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "295cb55d3aad7a35a538c78c04a7b3e59efc68b6eca560219f8aa96780f14d33"
+}

@@ -1,0 +1,33 @@
+{
+  "probe": "SwiftData/Store/configuration_identifier",
+  "records": [
+    {
+      "key": "type",
+      "kind": "value",
+      "value": "Foundation.URL"
+    },
+    {
+      "key": "sameRead",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "equalConfigurations",
+      "kind": "value",
+      "value": [true, false, false]
+    },
+    {
+      "key": "equalIdentifiers",
+      "kind": "value",
+      "value": [true, true, true]
+    },
+    {
+      "key": "matchesName",
+      "kind": "value",
+      "value": [false, false, false]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8db00719b7f65bff37b6230b210bd3128526f6a5a17070c19caeec47138050e1"
+}

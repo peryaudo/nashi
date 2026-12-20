@@ -1,0 +1,13 @@
+{
+  "probe": "SwiftData/Store/descriptor_negative_offset",
+  "records": [
+    {
+      "key": "offset",
+      "kind": "value",
+      "value": -1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e8d581948ea148859f9b640992d275c2054ecf3c568fba95fd82e89da3bb25d4"
+}

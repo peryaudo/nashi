@@ -1,0 +1,13 @@
+{
+  "probe": "SwiftData/Store/descriptor_negative_limit",
+  "records": [
+    {
+      "key": "limit",
+      "kind": "value",
+      "value": -1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "857229d3c362cb863b426c78029201e2301d1c56b65325dbf53e0e6c790420fa"
+}
