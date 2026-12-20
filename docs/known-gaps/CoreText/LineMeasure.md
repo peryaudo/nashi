@@ -1,0 +1,35 @@
+<!-- SPDX-License-Identifier: Apache-2.0 -->
+# Known gaps: CoreText/LineMeasure
+
+The area measures Latin strings in one test font. What follows is documented Core Text API that the area
+leaves to a later item. None of it has an entry in `api-docs/CoreText.json` or a declaration unless the line
+says so. Read from the topic lists under https://developer.apple.com/documentation/coretext on 2026-12-19.
+
+## For a later item
+
+- **Attributes** of an attributed string other than `kCTFontAttributeName`: kerning, tracking, ligature,
+  colors, underline, baseline, superscript, language, writing direction, glyph info, run delegates, and
+  `CTParagraphStyle` with alignment, indents, tab stops, line spacing and line break mode. Strings with more
+  than one font. The default font of text without the attribute, which the documentation names as Helvetica 12
+  and which is no test font.
+- **Truncation and justification**: `CTLineCreateTruncatedLine`, `CTLineTruncationType`,
+  `CTLineCreateJustifiedLine`, `CTLineGetPenOffsetForFlush`.
+- **Runs**: `CTRun`, `CTLineGetGlyphRuns`.
+- **Drawing**: `CTLineDraw`, `CTFrameDraw`, `CTFontDrawGlyphs`, `CTFontCreatePathForGlyph`.
+- **Other measures of a line**: `CTLineGetBoundsWithOptions`, `CTLineGetImageBounds`, and the positions
+  `CTLineGetStringIndexForPosition`, `CTLineGetOffsetForStringIndex`, `CTLineEnumerateCaretOffsets`.
+- **Typesetter**: `CTTypesetter`, `CTFramesetterCreateWithTypesetter`, `CTFramesetterGetTypesetter`.
+- **Frames**: `CTFrameGetPath`, `CTFrameGetFrameAttributes`, the frame attribute keys, `CTFrameProgression`,
+  `CTFramePathFillRule`, and paths other than one upright rectangle. Non-nil frame attributes cannot be used:
+  `CFDictionary` is a name without members in `CoreGraphics`.
+- **Fonts**: `CTFontDescriptor` and creation from it, the eight initializers of `CTFont`, creation from a
+  `CGFont`, with options, for a string, for the user interface, and as a changed copy; traits, variations,
+  features, tables, character sets, glyph lookup, advances and bounds; the full, display and localized names;
+  the bounding box, underline and slant metrics. A font matrix other than nil or the identity.
+- **Font manager**: everything but `CTFontManagerRegisterFontsForURL` in the process scope: registration of
+  several files, unregistration, the persistent and user scopes, descriptors from files or data, the error codes.
+- `CTFontManagerScope.session` has an entry for macOS only and no declaration.
+- The type identifiers (`CTFontGetTypeID` and the like) and the functions of `CFArray`, `CFAttributedString` and
+  `CFURL`.
+- **Scripts**: right-to-left and complex scripts, Japanese line breaking, vertical text, font fallback for
+  characters the font lacks, hyphenation, tabs.

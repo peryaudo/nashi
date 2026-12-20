@@ -1,3 +1,3 @@
 // SPDX-License-Identifier: Apache-2.0
-import CoreGraphics
+@_exported import CoreGraphics
 import Foundation

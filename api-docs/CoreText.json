@@ -1,4 +1,1120 @@
 {
   "module": "CoreText",
-  "symbols": []
+  "symbols": [
+    {
+      "name": "CTFont",
+      "kind": "class",
+      "declaration": "class CTFont",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coretext/ctfont",
+      "area": "CoreText/LineMeasure",
+      "compileProbe": "CoreText/LineMeasure/compile_type_CTFont"
+    },
+    {
+      "name": "CTFont:Equatable",
+      "kind": "conformance",
+      "declaration": "extension CTFont : Equatable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coretext/ctfont",
+      "area": "CoreText/LineMeasure",
+      "compileProbe": "CoreText/LineMeasure/compile_conformances_CTFont"
+    },
+    {
+      "name": "CTFont:Hashable",
+      "kind": "conformance",
+      "declaration": "extension CTFont : Hashable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coretext/ctfont",
+      "area": "CoreText/LineMeasure",
+      "compileProbe": "CoreText/LineMeasure/compile_conformances_CTFont"
+    },
+    {
+      "name": "CTFont.==(_:_:)",
+      "kind": "operator",
+      "declaration": "static func == (lhs: CTFont, rhs: CTFont) -> Bool",
+      "requirementOf": "Equatable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/equatable/==(_:_:)",
+      "area": "CoreText/LineMeasure",
+      "compileProbe": "CoreText/LineMeasure/compile_CTFont_equal"
+    },
+    {
+      "name": "CTFont.hash(into:)",
+      "kind": "method",
+      "declaration": "func hash(into hasher: inout Hasher)",
+      "requirementOf": "Hashable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/hashable/hash(into:)",
+      "area": "CoreText/LineMeasure",
+      "compileProbe": "CoreText/LineMeasure/compile_CTFont_hash"
+    },
+    {
+      "name": "CTFont.hashValue",
+      "kind": "property",
+      "declaration": "var hashValue: Int { get }",
+      "requirementOf": "Hashable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/hashable/hashvalue",
+      "area": "CoreText/LineMeasure",
+      "compileProbe": "CoreText/LineMeasure/compile_CTFont_hashValue"
+    },
+    {
+      "name": "CTFontCreateWithName(_:_:_:)",
+      "kind": "function",
+      "declaration": "func CTFontCreateWithName(_ name: CFString, _ size: CGFloat, _ matrix: UnsafePointer<CGAffineTransform>?) -> CTFont",
+      "availability": {
+        "iOS": "3.2",
+        "iPadOS": "3.2",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coretext/ctfontcreatewithname(_:_:_:)",
+      "area": "CoreText/LineMeasure",
+      "compileProbe": "CoreText/LineMeasure/compile_CTFontCreateWithName"
+    },
+    {
+      "name": "CTFontGetSize(_:)",
+      "kind": "function",
+      "declaration": "func CTFontGetSize(_ font: CTFont) -> CGFloat",
+      "availability": {
+        "iOS": "3.2",
+        "iPadOS": "3.2",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coretext/ctfontgetsize(_:)",
+      "area": "CoreText/LineMeasure",
+      "compileProbe": "CoreText/LineMeasure/compile_CTFontGetSize"
+    },
+    {
+      "name": "CTFontGetAscent(_:)",
+      "kind": "function",
+      "declaration": "func CTFontGetAscent(_ font: CTFont) -> CGFloat",
+      "availability": {
+        "iOS": "3.2",
+        "iPadOS": "3.2",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coretext/ctfontgetascent(_:)",
+      "area": "CoreText/LineMeasure",
+      "compileProbe": "CoreText/LineMeasure/compile_CTFontGetAscent"
+    },
+    {
+      "name": "CTFontGetDescent(_:)",
+      "kind": "function",
+      "declaration": "func CTFontGetDescent(_ font: CTFont) -> CGFloat",
+      "availability": {
+        "iOS": "3.2",
+        "iPadOS": "3.2",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coretext/ctfontgetdescent(_:)",
+      "area": "CoreText/LineMeasure",
+      "compileProbe": "CoreText/LineMeasure/compile_CTFontGetDescent"
+    },
+    {
+      "name": "CTFontGetLeading(_:)",
+      "kind": "function",
+      "declaration": "func CTFontGetLeading(_ font: CTFont) -> CGFloat",
+      "availability": {
+        "iOS": "3.2",
+        "iPadOS": "3.2",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coretext/ctfontgetleading(_:)",
+      "area": "CoreText/LineMeasure",
+      "compileProbe": "CoreText/LineMeasure/compile_CTFontGetLeading"
+    },
+    {
+      "name": "CTFontGetUnitsPerEm(_:)",
+      "kind": "function",
+      "declaration": "func CTFontGetUnitsPerEm(_ font: CTFont) -> UInt32",
+      "availability": {
+        "iOS": "3.2",
+        "iPadOS": "3.2",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coretext/ctfontgetunitsperem(_:)",
+      "area": "CoreText/LineMeasure",
+      "compileProbe": "CoreText/LineMeasure/compile_CTFontGetUnitsPerEm"
+    },
+    {
+      "name": "CTFontGetCapHeight(_:)",
+      "kind": "function",
+      "declaration": "func CTFontGetCapHeight(_ font: CTFont) -> CGFloat",
+      "availability": {
+        "iOS": "3.2",
+        "iPadOS": "3.2",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coretext/ctfontgetcapheight(_:)",
+      "area": "CoreText/LineMeasure",
+      "compileProbe": "CoreText/LineMeasure/compile_CTFontGetCapHeight"
+    },
+    {
+      "name": "CTFontGetXHeight(_:)",
+      "kind": "function",
+      "declaration": "func CTFontGetXHeight(_ font: CTFont) -> CGFloat",
+      "availability": {
+        "iOS": "3.2",
+        "iPadOS": "3.2",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coretext/ctfontgetxheight(_:)",
+      "area": "CoreText/LineMeasure",
+      "compileProbe": "CoreText/LineMeasure/compile_CTFontGetXHeight"
+    },
+    {
+      "name": "CTFontCopyPostScriptName(_:)",
+      "kind": "function",
+      "declaration": "func CTFontCopyPostScriptName(_ font: CTFont) -> CFString",
+      "availability": {
+        "iOS": "3.2",
+        "iPadOS": "3.2",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coretext/ctfontcopypostscriptname(_:)",
+      "area": "CoreText/LineMeasure",
+      "compileProbe": "CoreText/LineMeasure/compile_CTFontCopyPostScriptName"
+    },
+    {
+      "name": "CTFontCopyFamilyName(_:)",
+      "kind": "function",
+      "declaration": "func CTFontCopyFamilyName(_ font: CTFont) -> CFString",
+      "availability": {
+        "iOS": "3.2",
+        "iPadOS": "3.2",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coretext/ctfontcopyfamilyname(_:)",
+      "area": "CoreText/LineMeasure",
+      "compileProbe": "CoreText/LineMeasure/compile_CTFontCopyFamilyName"
+    },
+    {
+      "name": "CTFontManagerRegisterFontsForURL(_:_:_:)",
+      "kind": "function",
+      "declaration": "func CTFontManagerRegisterFontsForURL(_ fontURL: CFURL, _ scope: CTFontManagerScope, _ error: UnsafeMutablePointer<Unmanaged<CFError>?>?) -> Bool",
+      "availability": {
+        "iOS": "4.1",
+        "iPadOS": "4.1",
+        "macCatalyst": "13.1",
+        "macOS": "10.6",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coretext/ctfontmanagerregisterfontsforurl(_:_:_:)",
+      "area": "CoreText/LineMeasure",
+      "compileProbe": "CoreText/LineMeasure/compile_CTFontManagerRegisterFontsForURL"
+    },
+    {
+      "name": "CTFontManagerScope",
+      "kind": "enum",
+      "declaration": "enum CTFontManagerScope",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coretext/ctfontmanagerscope",
+      "area": "CoreText/LineMeasure",
+      "compileProbe": "CoreText/LineMeasure/compile_type_CTFontManagerScope",
+      "membersTranscribed": true
+    },
+    {
+      "name": "CTFontManagerScope:BitwiseCopyable",
+      "kind": "conformance",
+      "declaration": "extension CTFontManagerScope : BitwiseCopyable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coretext/ctfontmanagerscope",
+      "area": "CoreText/LineMeasure",
+      "compileProbe": "CoreText/LineMeasure/compile_conformances_CTFontManagerScope"
+    },
+    {
+      "name": "CTFontManagerScope:Equatable",
+      "kind": "conformance",
+      "declaration": "extension CTFontManagerScope : Equatable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coretext/ctfontmanagerscope",
+      "area": "CoreText/LineMeasure",
+      "compileProbe": "CoreText/LineMeasure/compile_conformances_CTFontManagerScope"
+    },
+    {
+      "name": "CTFontManagerScope:Hashable",
+      "kind": "conformance",
+      "declaration": "extension CTFontManagerScope : Hashable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coretext/ctfontmanagerscope",
+      "area": "CoreText/LineMeasure",
+      "compileProbe": "CoreText/LineMeasure/compile_conformances_CTFontManagerScope"
+    },
+    {
+      "name": "CTFontManagerScope:RawRepresentable",
+      "kind": "conformance",
+      "declaration": "extension CTFontManagerScope : RawRepresentable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coretext/ctfontmanagerscope",
+      "area": "CoreText/LineMeasure",
+      "compileProbe": "CoreText/LineMeasure/compile_conformances_CTFontManagerScope"
+    },
+    {
+      "name": "CTFontManagerScope:Sendable",
+      "kind": "conformance",
+      "declaration": "extension CTFontManagerScope : Sendable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coretext/ctfontmanagerscope",
+      "area": "CoreText/LineMeasure",
+      "compileProbe": "CoreText/LineMeasure/compile_conformances_CTFontManagerScope"
+    },
+    {
+      "name": "CTFontManagerScope.none",
+      "kind": "case",
+      "declaration": "case none",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coretext/ctfontmanagerscope/none",
+      "area": "CoreText/LineMeasure",
+      "compileProbe": "CoreText/LineMeasure/compile_CTFontManagerScope_none"
+    },
+    {
+      "name": "CTFontManagerScope.process",
+      "kind": "case",
+      "declaration": "case process",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coretext/ctfontmanagerscope/process",
+      "area": "CoreText/LineMeasure",
+      "compileProbe": "CoreText/LineMeasure/compile_CTFontManagerScope_process"
+    },
+    {
+      "name": "CTFontManagerScope.persistent",
+      "kind": "case",
+      "declaration": "case persistent",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.6",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coretext/ctfontmanagerscope/persistent",
+      "area": "CoreText/LineMeasure",
+      "compileProbe": "CoreText/LineMeasure/compile_CTFontManagerScope_persistent"
+    },
+    {
+      "name": "CTFontManagerScope.session",
+      "kind": "case",
+      "declaration": "case session",
+      "availability": {
+        "iOS": null,
+        "iPadOS": null,
+        "macOS": "10.6"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coretext/ctfontmanagerscope/session",
+      "area": "CoreText/LineMeasure"
+    },
+    {
+      "name": "CTFontManagerScope.user",
+      "kind": "property",
+      "declaration": "static var user: CTFontManagerScope { get }",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.6",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "6.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coretext/ctfontmanagerscope/user",
+      "area": "CoreText/LineMeasure",
+      "compileProbe": "CoreText/LineMeasure/compile_CTFontManagerScope_user"
+    },
+    {
+      "name": "CTFontManagerScope.init(rawValue:)",
+      "kind": "init",
+      "declaration": "init?(rawValue: UInt32)",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coretext/ctfontmanagerscope/init(rawvalue:)",
+      "area": "CoreText/LineMeasure",
+      "compileProbe": "CoreText/LineMeasure/compile_CTFontManagerScope_init_rawValue"
+    },
+    {
+      "name": "CTFontManagerScope.rawValue",
+      "kind": "property",
+      "declaration": "var rawValue: UInt32 { get }",
+      "requirementOf": "RawRepresentable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/rawrepresentable/rawvalue-swift.property",
+      "area": "CoreText/LineMeasure",
+      "compileProbe": "CoreText/LineMeasure/compile_CTFontManagerScope_rawValue"
+    },
+    {
+      "name": "kCTFontAttributeName",
+      "kind": "property",
+      "declaration": "let kCTFontAttributeName: CFString",
+      "availability": {
+        "iOS": "3.2",
+        "iPadOS": "3.2",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coretext/kctfontattributename",
+      "area": "CoreText/LineMeasure",
+      "compileProbe": "CoreText/LineMeasure/compile_kCTFontAttributeName"
+    },
+    {
+      "name": "CTLine",
+      "kind": "class",
+      "declaration": "class CTLine",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coretext/ctline",
+      "area": "CoreText/LineMeasure",
+      "compileProbe": "CoreText/LineMeasure/compile_type_CTLine"
+    },
+    {
+      "name": "CTLine:Equatable",
+      "kind": "conformance",
+      "declaration": "extension CTLine : Equatable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coretext/ctline",
+      "area": "CoreText/LineMeasure",
+      "compileProbe": "CoreText/LineMeasure/compile_conformances_CTLine"
+    },
+    {
+      "name": "CTLine:Hashable",
+      "kind": "conformance",
+      "declaration": "extension CTLine : Hashable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coretext/ctline",
+      "area": "CoreText/LineMeasure",
+      "compileProbe": "CoreText/LineMeasure/compile_conformances_CTLine"
+    },
+    {
+      "name": "CTLine.==(_:_:)",
+      "kind": "operator",
+      "declaration": "static func == (lhs: CTLine, rhs: CTLine) -> Bool",
+      "requirementOf": "Equatable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/equatable/==(_:_:)",
+      "area": "CoreText/LineMeasure",
+      "compileProbe": "CoreText/LineMeasure/compile_CTLine_equal"
+    },
+    {
+      "name": "CTLine.hash(into:)",
+      "kind": "method",
+      "declaration": "func hash(into hasher: inout Hasher)",
+      "requirementOf": "Hashable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/hashable/hash(into:)",
+      "area": "CoreText/LineMeasure",
+      "compileProbe": "CoreText/LineMeasure/compile_CTLine_hash"
+    },
+    {
+      "name": "CTLine.hashValue",
+      "kind": "property",
+      "declaration": "var hashValue: Int { get }",
+      "requirementOf": "Hashable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/hashable/hashvalue",
+      "area": "CoreText/LineMeasure",
+      "compileProbe": "CoreText/LineMeasure/compile_CTLine_hashValue"
+    },
+    {
+      "name": "CTLineCreateWithAttributedString(_:)",
+      "kind": "function",
+      "declaration": "func CTLineCreateWithAttributedString(_ attrString: CFAttributedString) -> CTLine",
+      "availability": {
+        "iOS": "3.2",
+        "iPadOS": "3.2",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coretext/ctlinecreatewithattributedstring(_:)",
+      "area": "CoreText/LineMeasure",
+      "compileProbe": "CoreText/LineMeasure/compile_CTLineCreateWithAttributedString"
+    },
+    {
+      "name": "CTLineGetTypographicBounds(_:_:_:_:)",
+      "kind": "function",
+      "declaration": "func CTLineGetTypographicBounds(_ line: CTLine, _ ascent: UnsafeMutablePointer<CGFloat>?, _ descent: UnsafeMutablePointer<CGFloat>?, _ leading: UnsafeMutablePointer<CGFloat>?) -> Double",
+      "availability": {
+        "iOS": "3.2",
+        "iPadOS": "3.2",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coretext/ctlinegettypographicbounds(_:_:_:_:)",
+      "area": "CoreText/LineMeasure",
+      "compileProbe": "CoreText/LineMeasure/compile_CTLineGetTypographicBounds"
+    },
+    {
+      "name": "CTLineGetTrailingWhitespaceWidth(_:)",
+      "kind": "function",
+      "declaration": "func CTLineGetTrailingWhitespaceWidth(_ line: CTLine) -> Double",
+      "availability": {
+        "iOS": "3.2",
+        "iPadOS": "3.2",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coretext/ctlinegettrailingwhitespacewidth(_:)",
+      "area": "CoreText/LineMeasure",
+      "compileProbe": "CoreText/LineMeasure/compile_CTLineGetTrailingWhitespaceWidth"
+    },
+    {
+      "name": "CTLineGetStringRange(_:)",
+      "kind": "function",
+      "declaration": "func CTLineGetStringRange(_ line: CTLine) -> CFRange",
+      "availability": {
+        "iOS": "3.2",
+        "iPadOS": "3.2",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coretext/ctlinegetstringrange(_:)",
+      "area": "CoreText/LineMeasure",
+      "compileProbe": "CoreText/LineMeasure/compile_CTLineGetStringRange"
+    },
+    {
+      "name": "CTLineGetGlyphCount(_:)",
+      "kind": "function",
+      "declaration": "func CTLineGetGlyphCount(_ line: CTLine) -> CFIndex",
+      "availability": {
+        "iOS": "3.2",
+        "iPadOS": "3.2",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coretext/ctlinegetglyphcount(_:)",
+      "area": "CoreText/LineMeasure",
+      "compileProbe": "CoreText/LineMeasure/compile_CTLineGetGlyphCount"
+    },
+    {
+      "name": "CTFramesetter",
+      "kind": "class",
+      "declaration": "class CTFramesetter",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coretext/ctframesetter",
+      "area": "CoreText/LineMeasure",
+      "compileProbe": "CoreText/LineMeasure/compile_type_CTFramesetter"
+    },
+    {
+      "name": "CTFramesetter:Equatable",
+      "kind": "conformance",
+      "declaration": "extension CTFramesetter : Equatable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coretext/ctframesetter",
+      "area": "CoreText/LineMeasure",
+      "compileProbe": "CoreText/LineMeasure/compile_conformances_CTFramesetter"
+    },
+    {
+      "name": "CTFramesetter:Hashable",
+      "kind": "conformance",
+      "declaration": "extension CTFramesetter : Hashable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coretext/ctframesetter",
+      "area": "CoreText/LineMeasure",
+      "compileProbe": "CoreText/LineMeasure/compile_conformances_CTFramesetter"
+    },
+    {
+      "name": "CTFramesetter.==(_:_:)",
+      "kind": "operator",
+      "declaration": "static func == (lhs: CTFramesetter, rhs: CTFramesetter) -> Bool",
+      "requirementOf": "Equatable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/equatable/==(_:_:)",
+      "area": "CoreText/LineMeasure",
+      "compileProbe": "CoreText/LineMeasure/compile_CTFramesetter_equal"
+    },
+    {
+      "name": "CTFramesetter.hash(into:)",
+      "kind": "method",
+      "declaration": "func hash(into hasher: inout Hasher)",
+      "requirementOf": "Hashable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/hashable/hash(into:)",
+      "area": "CoreText/LineMeasure",
+      "compileProbe": "CoreText/LineMeasure/compile_CTFramesetter_hash"
+    },
+    {
+      "name": "CTFramesetter.hashValue",
+      "kind": "property",
+      "declaration": "var hashValue: Int { get }",
+      "requirementOf": "Hashable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/hashable/hashvalue",
+      "area": "CoreText/LineMeasure",
+      "compileProbe": "CoreText/LineMeasure/compile_CTFramesetter_hashValue"
+    },
+    {
+      "name": "CTFramesetterCreateWithAttributedString(_:)",
+      "kind": "function",
+      "declaration": "func CTFramesetterCreateWithAttributedString(_ attrString: CFAttributedString) -> CTFramesetter",
+      "availability": {
+        "iOS": "3.2",
+        "iPadOS": "3.2",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coretext/ctframesettercreatewithattributedstring(_:)",
+      "area": "CoreText/LineMeasure",
+      "compileProbe": "CoreText/LineMeasure/compile_CTFramesetterCreateWithAttributedString"
+    },
+    {
+      "name": "CTFramesetterSuggestFrameSizeWithConstraints(_:_:_:_:_:)",
+      "kind": "function",
+      "declaration": "func CTFramesetterSuggestFrameSizeWithConstraints(_ framesetter: CTFramesetter, _ stringRange: CFRange, _ frameAttributes: CFDictionary?, _ constraints: CGSize, _ fitRange: UnsafeMutablePointer<CFRange>?) -> CGSize",
+      "availability": {
+        "iOS": "3.2",
+        "iPadOS": "3.2",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coretext/ctframesettersuggestframesizewithconstraints(_:_:_:_:_:)",
+      "area": "CoreText/LineMeasure",
+      "compileProbe": "CoreText/LineMeasure/compile_CTFramesetterSuggestFrameSizeWithConstraints"
+    },
+    {
+      "name": "CTFramesetterCreateFrame(_:_:_:_:)",
+      "kind": "function",
+      "declaration": "func CTFramesetterCreateFrame(_ framesetter: CTFramesetter, _ stringRange: CFRange, _ path: CGPath, _ frameAttributes: CFDictionary?) -> CTFrame",
+      "availability": {
+        "iOS": "3.2",
+        "iPadOS": "3.2",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coretext/ctframesettercreateframe(_:_:_:_:)",
+      "area": "CoreText/LineMeasure",
+      "compileProbe": "CoreText/LineMeasure/compile_CTFramesetterCreateFrame"
+    },
+    {
+      "name": "CTFrame",
+      "kind": "class",
+      "declaration": "class CTFrame",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coretext/ctframe",
+      "area": "CoreText/LineMeasure",
+      "compileProbe": "CoreText/LineMeasure/compile_type_CTFrame"
+    },
+    {
+      "name": "CTFrame:Equatable",
+      "kind": "conformance",
+      "declaration": "extension CTFrame : Equatable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coretext/ctframe",
+      "area": "CoreText/LineMeasure",
+      "compileProbe": "CoreText/LineMeasure/compile_conformances_CTFrame"
+    },
+    {
+      "name": "CTFrame:Hashable",
+      "kind": "conformance",
+      "declaration": "extension CTFrame : Hashable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coretext/ctframe",
+      "area": "CoreText/LineMeasure",
+      "compileProbe": "CoreText/LineMeasure/compile_conformances_CTFrame"
+    },
+    {
+      "name": "CTFrame.==(_:_:)",
+      "kind": "operator",
+      "declaration": "static func == (lhs: CTFrame, rhs: CTFrame) -> Bool",
+      "requirementOf": "Equatable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/equatable/==(_:_:)",
+      "area": "CoreText/LineMeasure",
+      "compileProbe": "CoreText/LineMeasure/compile_CTFrame_equal"
+    },
+    {
+      "name": "CTFrame.hash(into:)",
+      "kind": "method",
+      "declaration": "func hash(into hasher: inout Hasher)",
+      "requirementOf": "Hashable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/hashable/hash(into:)",
+      "area": "CoreText/LineMeasure",
+      "compileProbe": "CoreText/LineMeasure/compile_CTFrame_hash"
+    },
+    {
+      "name": "CTFrame.hashValue",
+      "kind": "property",
+      "declaration": "var hashValue: Int { get }",
+      "requirementOf": "Hashable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/hashable/hashvalue",
+      "area": "CoreText/LineMeasure",
+      "compileProbe": "CoreText/LineMeasure/compile_CTFrame_hashValue"
+    },
+    {
+      "name": "CTFrameGetLines(_:)",
+      "kind": "function",
+      "declaration": "func CTFrameGetLines(_ frame: CTFrame) -> CFArray",
+      "availability": {
+        "iOS": "3.2",
+        "iPadOS": "3.2",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coretext/ctframegetlines(_:)",
+      "area": "CoreText/LineMeasure",
+      "compileProbe": "CoreText/LineMeasure/compile_CTFrameGetLines"
+    },
+    {
+      "name": "CTFrameGetLineOrigins(_:_:_:)",
+      "kind": "function",
+      "declaration": "func CTFrameGetLineOrigins(_ frame: CTFrame, _ range: CFRange, _ origins: UnsafeMutablePointer<CGPoint>)",
+      "availability": {
+        "iOS": "3.2",
+        "iPadOS": "3.2",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coretext/ctframegetlineorigins(_:_:_:)",
+      "area": "CoreText/LineMeasure",
+      "compileProbe": "CoreText/LineMeasure/compile_CTFrameGetLineOrigins"
+    },
+    {
+      "name": "CTFrameGetStringRange(_:)",
+      "kind": "function",
+      "declaration": "func CTFrameGetStringRange(_ frame: CTFrame) -> CFRange",
+      "availability": {
+        "iOS": "3.2",
+        "iPadOS": "3.2",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coretext/ctframegetstringrange(_:)",
+      "area": "CoreText/LineMeasure",
+      "compileProbe": "CoreText/LineMeasure/compile_CTFrameGetStringRange"
+    },
+    {
+      "name": "CTFrameGetVisibleStringRange(_:)",
+      "kind": "function",
+      "declaration": "func CTFrameGetVisibleStringRange(_ frame: CTFrame) -> CFRange",
+      "availability": {
+        "iOS": "3.2",
+        "iPadOS": "3.2",
+        "macCatalyst": "13.1",
+        "macOS": "10.5",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/coretext/ctframegetvisiblestringrange(_:)",
+      "area": "CoreText/LineMeasure",
+      "compileProbe": "CoreText/LineMeasure/compile_CTFrameGetVisibleStringRange"
+    },
+    {
+      "name": "CFArray",
+      "kind": "class",
+      "declaration": "class CFArray",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/corefoundation/cfarray",
+      "area": "CoreText/LineMeasure",
+      "compileProbe": "CoreText/LineMeasure/compile_type_CFArray"
+    },
+    {
+      "name": "CFArray:Equatable",
+      "kind": "conformance",
+      "declaration": "extension CFArray : Equatable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/corefoundation/cfarray",
+      "area": "CoreText/LineMeasure",
+      "compileProbe": "CoreText/LineMeasure/compile_conformances_CFArray"
+    },
+    {
+      "name": "CFArray:Hashable",
+      "kind": "conformance",
+      "declaration": "extension CFArray : Hashable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/corefoundation/cfarray",
+      "area": "CoreText/LineMeasure",
+      "compileProbe": "CoreText/LineMeasure/compile_conformances_CFArray"
+    },
+    {
+      "name": "CFArray.==(_:_:)",
+      "kind": "operator",
+      "declaration": "static func == (lhs: CFArray, rhs: CFArray) -> Bool",
+      "requirementOf": "Equatable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/equatable/==(_:_:)",
+      "area": "CoreText/LineMeasure",
+      "compileProbe": "CoreText/LineMeasure/compile_CFArray_equal"
+    },
+    {
+      "name": "CFArray.hash(into:)",
+      "kind": "method",
+      "declaration": "func hash(into hasher: inout Hasher)",
+      "requirementOf": "Hashable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/hashable/hash(into:)",
+      "area": "CoreText/LineMeasure",
+      "compileProbe": "CoreText/LineMeasure/compile_CFArray_hash"
+    },
+    {
+      "name": "CFArray.hashValue",
+      "kind": "property",
+      "declaration": "var hashValue: Int { get }",
+      "requirementOf": "Hashable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/hashable/hashvalue",
+      "area": "CoreText/LineMeasure",
+      "compileProbe": "CoreText/LineMeasure/compile_CFArray_hashValue"
+    },
+    {
+      "name": "CFAttributedString",
+      "kind": "class",
+      "declaration": "class CFAttributedString",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/corefoundation/cfattributedstring",
+      "area": "CoreText/LineMeasure",
+      "compileProbe": "CoreText/LineMeasure/compile_type_CFAttributedString"
+    },
+    {
+      "name": "CFAttributedString:Equatable",
+      "kind": "conformance",
+      "declaration": "extension CFAttributedString : Equatable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/corefoundation/cfattributedstring",
+      "area": "CoreText/LineMeasure",
+      "compileProbe": "CoreText/LineMeasure/compile_conformances_CFAttributedString"
+    },
+    {
+      "name": "CFAttributedString:Hashable",
+      "kind": "conformance",
+      "declaration": "extension CFAttributedString : Hashable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/corefoundation/cfattributedstring",
+      "area": "CoreText/LineMeasure",
+      "compileProbe": "CoreText/LineMeasure/compile_conformances_CFAttributedString"
+    },
+    {
+      "name": "CFAttributedString.==(_:_:)",
+      "kind": "operator",
+      "declaration": "static func == (lhs: CFAttributedString, rhs: CFAttributedString) -> Bool",
+      "requirementOf": "Equatable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/equatable/==(_:_:)",
+      "area": "CoreText/LineMeasure",
+      "compileProbe": "CoreText/LineMeasure/compile_CFAttributedString_equal"
+    },
+    {
+      "name": "CFAttributedString.hash(into:)",
+      "kind": "method",
+      "declaration": "func hash(into hasher: inout Hasher)",
+      "requirementOf": "Hashable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/hashable/hash(into:)",
+      "area": "CoreText/LineMeasure",
+      "compileProbe": "CoreText/LineMeasure/compile_CFAttributedString_hash"
+    },
+    {
+      "name": "CFAttributedString.hashValue",
+      "kind": "property",
+      "declaration": "var hashValue: Int { get }",
+      "requirementOf": "Hashable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/hashable/hashvalue",
+      "area": "CoreText/LineMeasure",
+      "compileProbe": "CoreText/LineMeasure/compile_CFAttributedString_hashValue"
+    },
+    {
+      "name": "CFURL",
+      "kind": "class",
+      "declaration": "class CFURL",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/corefoundation/cfurl",
+      "area": "CoreText/LineMeasure",
+      "compileProbe": "CoreText/LineMeasure/compile_type_CFURL"
+    },
+    {
+      "name": "CFURL:Equatable",
+      "kind": "conformance",
+      "declaration": "extension CFURL : Equatable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/corefoundation/cfurl",
+      "area": "CoreText/LineMeasure",
+      "compileProbe": "CoreText/LineMeasure/compile_conformances_CFURL"
+    },
+    {
+      "name": "CFURL:Hashable",
+      "kind": "conformance",
+      "declaration": "extension CFURL : Hashable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/corefoundation/cfurl",
+      "area": "CoreText/LineMeasure",
+      "compileProbe": "CoreText/LineMeasure/compile_conformances_CFURL"
+    },
+    {
+      "name": "CFURL.==(_:_:)",
+      "kind": "operator",
+      "declaration": "static func == (lhs: CFURL, rhs: CFURL) -> Bool",
+      "requirementOf": "Equatable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/equatable/==(_:_:)",
+      "area": "CoreText/LineMeasure",
+      "compileProbe": "CoreText/LineMeasure/compile_CFURL_equal"
+    },
+    {
+      "name": "CFURL.hash(into:)",
+      "kind": "method",
+      "declaration": "func hash(into hasher: inout Hasher)",
+      "requirementOf": "Hashable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/hashable/hash(into:)",
+      "area": "CoreText/LineMeasure",
+      "compileProbe": "CoreText/LineMeasure/compile_CFURL_hash"
+    },
+    {
+      "name": "CFURL.hashValue",
+      "kind": "property",
+      "declaration": "var hashValue: Int { get }",
+      "requirementOf": "Hashable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/hashable/hashvalue",
+      "area": "CoreText/LineMeasure",
+      "compileProbe": "CoreText/LineMeasure/compile_CFURL_hashValue"
+    },
+    {
+      "name": "CFIndex",
+      "kind": "typealias",
+      "declaration": "typealias CFIndex = Int",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/corefoundation/cfindex",
+      "area": "CoreText/LineMeasure",
+      "compileProbe": "CoreText/LineMeasure/compile_typealias_CFIndex"
+    },
+    {
+      "name": "CFRange",
+      "kind": "struct",
+      "declaration": "struct CFRange",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/corefoundation/cfrange",
+      "area": "CoreText/LineMeasure",
+      "compileProbe": "CoreText/LineMeasure/compile_type_CFRange",
+      "membersTranscribed": true
+    },
+    {
+      "name": "CFRange:BitwiseCopyable",
+      "kind": "conformance",
+      "declaration": "extension CFRange : BitwiseCopyable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/corefoundation/cfrange",
+      "area": "CoreText/LineMeasure",
+      "compileProbe": "CoreText/LineMeasure/compile_conformances_CFRange"
+    },
+    {
+      "name": "CFRange:Sendable",
+      "kind": "conformance",
+      "declaration": "extension CFRange : Sendable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/corefoundation/cfrange",
+      "area": "CoreText/LineMeasure",
+      "compileProbe": "CoreText/LineMeasure/compile_conformances_CFRange"
+    },
+    {
+      "name": "CFRange.init()",
+      "kind": "init",
+      "declaration": "init()",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/corefoundation/cfrange/init()",
+      "area": "CoreText/LineMeasure",
+      "compileProbe": "CoreText/LineMeasure/compile_CFRange_init"
+    },
+    {
+      "name": "CFRange.init(location:length:)",
+      "kind": "init",
+      "declaration": "init(location: CFIndex, length: CFIndex)",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/corefoundation/cfrange/init(location:length:)",
+      "area": "CoreText/LineMeasure",
+      "compileProbe": "CoreText/LineMeasure/compile_CFRange_init_location_length"
+    },
+    {
+      "name": "CFRange.location",
+      "kind": "property",
+      "declaration": "var location: CFIndex",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/corefoundation/cfrange/location",
+      "area": "CoreText/LineMeasure",
+      "compileProbe": "CoreText/LineMeasure/compile_CFRange_location"
+    },
+    {
+      "name": "CFRange.length",
+      "kind": "property",
+      "declaration": "var length: CFIndex",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/corefoundation/cfrange/length",
+      "area": "CoreText/LineMeasure",
+      "compileProbe": "CoreText/LineMeasure/compile_CFRange_length"
+    },
+    {
+      "name": "CFRangeMake(_:_:)",
+      "kind": "function",
+      "declaration": "func CFRangeMake(_ loc: CFIndex, _ len: CFIndex) -> CFRange",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/corefoundation/cfrangemake(_:_:)",
+      "area": "CoreText/LineMeasure",
+      "compileProbe": "CoreText/LineMeasure/compile_CFRangeMake"
+    }
+  ]
 }
