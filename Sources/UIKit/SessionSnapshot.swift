@@ -14,6 +14,8 @@ internal func sessionSnapshotResponse(_ request: SessionRequest) -> SessionRespo
         window.layoutIfNeeded()
         do {
             return .success(Array(try snapshot(window, in: window).utf8))
+        } catch SnapshotError.unsupportedTextField {
+            return .failure("session snapshot of UITextField requires font and accessibility support")
         } catch {
             return .failure("session tree contains non-finite geometry or appearance")
         }
@@ -85,6 +87,7 @@ private func screenshot(_ window: UIWindow) -> SessionResponse {
 
 private enum SnapshotError: Error {
     case nonFinite
+    case unsupportedTextField
 }
 
 // Preserve floating-point JSON literals even when a component is a whole number.
@@ -111,6 +114,8 @@ private func rgba(_ color: UIColor?) throws -> String {
 
 @MainActor
 private func snapshot(_ view: UIView, in window: UIWindow) throws -> String {
+    // The complete public text-field snapshot requires font and accessibility APIs.
+    if view is UITextField { throw SnapshotError.unsupportedTextField }
     let children = try view.subviews.map { try snapshot($0, in: window) }
     // Match the recorded public classes by exact type, leaving app subclasses private.
     let name: String
@@ -120,16 +125,8 @@ private func snapshot(_ view: UIView, in window: UIWindow) throws -> String {
         name = "UIWindow"
     } else if type(of: view) == UIControl.self {
         name = "UIControl"
-    } else if type(of: view) == UITextField.self {
-        name = "UITextField"
     } else {
         name = "<private>"
-    }
-    var extraFields = ""
-    if name == "UITextField", let field = view as? UITextField {
-        let text = try field.text.map { String(decoding: try JSONEncoder().encode($0), as: UTF8.self) } ?? "null"
-        // The field's font API is not declared yet.
-        extraFields = ",\"text\":{\"string\":\(text),\"pointSize\":null}"
     }
     let layer = view.layer
     let t = layer.transform
@@ -141,6 +138,6 @@ private func snapshot(_ view: UIView, in window: UIWindow) throws -> String {
         "alpha":\(number(Double(view.alpha))),"backgroundColor":\(rgba(view.backgroundColor)),
         "tintColor":\(rgba(view.tintColor)),"layer":{"position":\(numbers([layer.position.x, layer.position.y])),
         "bounds":\(rect(layer.bounds)),"transform":\(transform),"cornerRadius":\(number(Double(layer.cornerRadius))),
-        "opacity":\(number(Double(layer.opacity)))},"children":[\(children.joined(separator: ","))]\(extraFields)}
+        "opacity":\(number(Double(layer.opacity)))},"children":[\(children.joined(separator: ","))]}
         """
 }

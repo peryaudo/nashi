@@ -78,10 +78,12 @@ The package-only tap injection accepts a caller-supplied timestamp (zero by defa
 
 The target judge passed all 185 public TouchEvents probes. The focused `UIKitTouchDeliveryTests.testInjectedTapDelivery` also passed on the target. Its assertions are documentation-based and do not compare with an oracle.
 
-- First-responder acquisition, refusal, resignation and transfer have probes pending oracle confirmation and implementation. Unicode text delivery through `UIKeyInput` and the text-bearing session snapshot await the real app-scenario recording and replay.
+- First-responder acquisition, refusal, resignation, transfer and removal, and direct Unicode editing have public oracle observations in the memo. External Unicode text delivery through `UIKeyInput` awaits the live app-scenario recording and comparison.
 
-The target judge passed all 208 public TouchEvents probes, including the additional focus and direct key-input probes in the memo.
-The target can route `nashi type` to the focused field, but the live scenario is still needed to establish
-the interaction snapshots. `UITextInputTraits`, `UIControl` and `UITextField` are partially declared;
-font and accessibility defaults, input traits, selection, cursor/marked-text editing, keyboard appearance,
-and focus across window or scene changes remain outside these observations.
+The target judge passed all 212 public TouchEvents probes, including the additional focus, removal and direct key-input probes in the memo.
+The target routes `nashi type` to a focused `UIKeyInput` responder. The minimal scenario exposes
+received UTF-8 bytes through public view geometry, and the live judge compares its three trees.
+`UITextInputTraits`, `UIControl` and `UITextField` are partially declared. A `UITextField` session
+snapshot returns a diagnostic pending font and accessibility support. Input traits, selection,
+cursor/marked-text editing, keyboard appearance, and focus across window or scene changes remain
+outside these observations.

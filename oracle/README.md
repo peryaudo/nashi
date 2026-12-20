@@ -454,13 +454,13 @@ The live judge prints the decoded failure diagnostic in full, and
 No probe goldens are written. The landing judge runs
 `python3 harness/tests/test_oracle_app_scenario.py --live` to validate the
 launch snapshot (one step). After the Linux build succeeds, the same live judge
-also creates an own-source minimal UIKit app with a tap recognizer, records launch
-and tap through XCUITest, and gives the exact response to `tools/app-scenario`.
-The app changes its view's frame and color when the gesture fires, and the
-oracle waits for the changed geometry before comparing. The temporary app and
-recording are removed when the judge ends. Only the live judge can establish
-whether these interaction snapshots match. The ordinary test mode checks the
-fixture and scenario format without a Mac.
+also creates an own-source minimal UIKit app with a tap recognizer and an app-defined `UIKeyInput`
+view, records launch, tap and Unicode typing through XCUITest, and gives the exact response to
+`tools/app-scenario`. The gesture changes real view geometry and color. The input view represents
+actual received UTF-8 bytes as public child-view widths and indicates successful focus with a green
+public marker. The judge decodes the bytes before comparing the three trees. The temporary app and
+recording are removed when the judge ends. Only the live judge can establish whether these interaction
+snapshots match. The ordinary test mode checks the fixture and scenario format without a Mac.
 
 The live judge retains its successful response at
 `.build/oracle-app-scenario-recorded-trees.json` in the item worktree.
@@ -505,5 +505,6 @@ Each captured tree is compared by the shared snapshot comparator in
 first difference is printed for each failing step. Failures to build, launch,
 interact, settle, or compare cause a nonzero exit. Launch reactivation requires
 a future CLI operation. The CLI delivers point taps to UIKit and text to
-explicit NashiHost input providers. UIKit focus and text editing await the
-responder and controls implementation.
+its focused `UIKeyInput` responder or an explicit NashiHost input provider.
+A UIKit tree containing `UITextField` currently fails with a diagnostic
+pending font and accessibility support.

@@ -380,17 +380,19 @@ focus and hides its window before returning.
 - `focus_resignation`: acquisition and resignation return true, then the view is unfocused and a repeated resignation returns false. `focus_resignation_refused` records that an incumbent refusing resignation returns false and remains focused.
 - `focus_transfer`: an eligible new responder acquires focus and the incumbent loses it. `focus_transfer_blocked` and `focus_transfer_candidate_refuses` record false for replacement when the incumbent refuses resignation or the candidate refuses acquisition, with the incumbent retaining focus in each case.
 
-The target holds a weak focused responder per window, removes the association when its owning view leaves
-that window, and uses the key window's responder for host typing. The removal currently clears the association
-without calling `resignFirstResponder()` or querying `canResignFirstResponder`. The new public probes
-`focus_remove_from_window` and `focus_remove_ancestor` acquire focus before detaching the focused view
-itself or its parent. Each repeats the removal with a willing and a refusing incumbent, recording the
-window association, focus flag and counts of resignation queries and calls immediately after removal and
-after reattachment. Their oracle answers will distinguish unconditional clearing, a resignation attempt
-that consults eligibility, and retention or restoration of focus. Focus in a hidden or non-key window
-and reentrant eligibility overrides remain unobserved. Probes could acquire in one window, change the key
-window or perform a nested acquisition during a resignation override, and record both responders' focus
-flags and return values.
+The target holds a weak focused responder per window and a weak association back to that window,
+independently of the view's current window membership. `focus_remove_from_window` and
+`focus_remove_ancestor` record one resignation call and one eligibility query when a focused view or
+its parent is removed and the view permits resignation. After removal and after reattachment the
+view is unfocused; no further resignation calls or queries occur. With a refusing incumbent both
+probes record two calls and two queries during removal, and the detached view remains focused,
+including after reattachment. The target attempts resignation around the window transition and
+retains the association if both attempts refuse. The probes establish the counts and resulting
+state, not the order of the calls relative to window callbacks. Focus in a hidden or non-key window,
+a transfer between different windows, input delivered while a refusing responder is detached, and
+reentrant eligibility overrides remain unobserved. Probes could acquire in one window, change the
+key window, move a focused view to another window, or perform a nested acquisition during a
+resignation override, and record both responders' focus flags and return values.
 
 The nominal `UITextInputTraits` and `UIControl` declarations support the recorded API shapes
 `UIKeyInput : UITextInputTraits` and `UITextField : UIControl` in `api-docs/UIKit.json`.
@@ -401,18 +403,18 @@ control tracking behavior is declared here.
 
 ### Real typing through XCUITest
 
-The own-source minimal scenario in `harness/tests/minimal_scenario.py` additionally contains a public
-`UITextField` (reference: https://developer.apple.com/documentation/uikit/uitextfield).
-The app requests its focus after showing the window and marks successful acquisition in the tree with a
-green background. Launch and the existing tap capture the empty field. The subsequent `type` step taps
-that field and sends `café` through XCUITest, then captures the tree containing the field's actual text.
-The existing app-scenario judge supplies the recording and compares all three trees with the target.
-The field is in the API class list so ProbeKit can distinguish it and record its text. The target routes
-the host's text request through `UIKeyInput.insertText(_:)` on the key window's actual focused responder
-and records the public field's string. The local scenario test checks the app's focus marker and field
-string before and after typing. This is target-only evidence. The live oracle judge must establish the
-interaction match and the field's other snapshot values, including its default font size, accessibility
-metadata, and public descendants. The target does not declare the field's font or accessibility APIs yet.
+The own-source minimal scenario in `harness/tests/minimal_scenario.py` uses an app-defined view
+implementing `UIKeyInput`. The app acquires focus after showing the window and changes a public
+child view to green on successful acquisition. The launch and tap trees have no byte bars. The
+subsequent type step taps the input view and sends `café` through XCUITest. The view appends the
+actual received text and displays each UTF-8 byte as a public blue view whose width is the byte
+value plus one, in order. The live judge decodes the bars, checks the focus marker and exact text
+for each step, then compares all three recorded trees with the target using the existing snapshot
+rules. The target routes host text through `UIKeyInput.insertText(_:)` on the key window's focused
+responder. The local test verifies this delivery through the app's geometry. The live judge must
+establish the interaction match. A separate target test verifies that a real `UITextField` receives
+text through the session, but its snapshot returns a diagnostic until its font and accessibility
+APIs can be read. It does not report an absent font or omit required observations to make a match.
 
 `key_input_insert`, `key_input_empty_delete` and `key_input_unicode_delete` exercise the documented
 [UIKeyInput](https://developer.apple.com/documentation/uikit/uikeyinput) methods on a system text
@@ -423,12 +425,11 @@ records `café` and true for `hasText` after insertion into an explicitly empty 
 records an unchanged empty string and false both after deletion and after inserting an empty string.
 `key_input_unicode_delete` records `a👩‍💻`, then `a` after one deletion and an empty string after the second;
 `hasText` is true after the first and false after the second. The implementation appends text and removes
-one extended grapheme cluster. The new public `key_input_nil_text` probe records the optional text and
-`hasText` of a new field, after replacing a nonempty string with nil, and after inserting an empty string,
-deleting backward and inserting nonempty Unicode text. It resets the field to nil before the separate
-deletion and nonempty insertion cases so that a change in the empty insertion cannot determine their
-inputs. The target currently starts with nil and leaves nil unchanged on empty edits. The oracle answer
-will establish those choices. Selection and cursor-relative edits remain unobserved.
+one extended grapheme cluster. `key_input_nil_text` records an empty string and false `hasText`
+on initialization, after assigning nil over a nonempty string, after an empty insertion, and after
+resetting to nil and deleting. Inserting `é` after another nil assignment records `é` and true.
+The target normalizes nil assignments to empty text. Selection and cursor-relative edits remain
+unobserved.
 These direct calls do not establish external keyboard delivery; the live scenario addresses that question.
 
-The target comparison passed all 208 public `UIKit/TouchEvents` probes after this implementation.
+The target comparison passed all 212 public `UIKit/TouchEvents` probes after this implementation.

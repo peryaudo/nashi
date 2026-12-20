@@ -23,15 +23,18 @@ open class UIControl: UIView {}
 @MainActor
 @objc(UITextField)
 open class UITextField: UIControl, UIKeyInput {
-    open var text: String?
-    open var hasText: Bool { !(text?.isEmpty ?? true) }
+    private var storedText = ""
+    // key_input_nil_text: a nil assignment is read back as the empty string.
+    open var text: String? {
+        get { storedText }
+        set { storedText = newValue ?? "" }
+    }
+    open var hasText: Bool { !storedText.isEmpty }
     open func insertText(_ text: String) {
-        guard !text.isEmpty else { return }
-        self.text = (self.text ?? "") + text
+        storedText.append(contentsOf: text)
     }
     open func deleteBackward() {
-        guard hasText else { return }
-        text?.removeLast()
+        if !storedText.isEmpty { storedText.removeLast() }
     }
     // docs/spec/UIKit/TouchEvents.md: editable field focus in the live scenario.
     open override var canBecomeFirstResponder: Bool { true }

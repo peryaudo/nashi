@@ -443,10 +443,7 @@ UIApplicationMain(CommandLine.argc, CommandLine.unsafeArgv, nil, NSStringFromCla
                 launch, tap, type_step = scenario["steps"]
                 before, ready = runner["capture"](command, launch["wait"], None)
                 self.assertTrue(ready)
-                fields = [node for node in runner["visible"](before) if node["class"] == "UITextField"]
-                self.assertEqual(len(fields), 1)
-                self.assertEqual(fields[0]["text"]["string"], "")
-                self.assertEqual(fields[0]["backgroundColor"], [0, 1, 0, 1])
+                self.assertEqual(fixture["input_text"](before), "")
                 point = runner["coordinate"](before, tap["coordinate"])
                 self.assertIsNotNone(point)
                 command("tap", f"{point[0]},{point[1]}")
@@ -462,9 +459,57 @@ UIApplicationMain(CommandLine.argc, CommandLine.unsafeArgv, nil, NSStringFromCla
                 command("type", "--", type_step["text"])
                 typed, ready = runner["capture"](command, type_step["wait"], runner["structure"](after))
                 self.assertTrue(ready)
-                fields = [node for node in runner["visible"](typed) if node["class"] == "UITextField"]
-                self.assertEqual(len(fields), 1)
-                self.assertEqual(fields[0]["text"]["string"], type_step["text"])
+                self.assertEqual(fixture["input_text"](after), "")
+                self.assertEqual(fixture["input_text"](typed), type_step["text"])
+            finally:
+                os.kill(pid, signal.SIGTERM)
+
+    def test_text_field_input_and_unsupported_snapshot(self):
+        with tempfile.TemporaryDirectory(prefix="nashi-field-input-") as scratch:
+            package = self.make_package(scratch)
+            source = package / "Sources/MinimalApp/main.swift"
+            source.write_text(r'''// SPDX-License-Identifier: Apache-2.0
+import UIKit
+import Glibc
+final class ReportingField: UITextField {
+    override func insertText(_ value: String) {
+        super.insertText(value)
+        print("received: \(text ?? "<nil>")")
+        fflush(nil)
+    }
+}
+class FieldDelegate: UIResponder, UIApplicationDelegate {
+    var window: UIWindow?
+    func application(_ application: UIApplication, didFinishLaunchingWithOptions options: [UIApplication.LaunchOptionsKey: Any]?) -> Bool {
+        let window = UIWindow(frame: UIScreen.main.bounds)
+        let controller = UIViewController()
+        let field = ReportingField(frame: CGRect(x: 10, y: 250, width: 180, height: 40))
+        controller.view.addSubview(field)
+        window.rootViewController = controller
+        self.window = window
+        window.makeKeyAndVisible()
+        precondition(field.becomeFirstResponder() && field.isFirstResponder)
+        return true
+    }
+}
+UIApplicationMain(CommandLine.argc, CommandLine.unsafeArgv, nil, NSStringFromClass(FieldDelegate.self))
+''')
+            def command(*args, status=0):
+                result = subprocess.run([REPOSITORY / "nashi", *args], cwd=package,
+                                        capture_output=True, text=True, timeout=120)
+                self.assertEqual(result.returncode, status, result.stderr)
+                return result
+
+            command("build")
+            session = json.loads(command("run", "--json").stdout)["session"]
+            directory = package / ".nashi/sessions" / session
+            pid = int((directory / "pid").read_text())
+            try:
+                command("type", "--", "café")
+                self.assertIn("received: café\n", (directory / "output.log").read_text())
+                result = command("tree", status=1)
+                self.assertEqual(result.stdout, "")
+                self.assertIn("session snapshot of UITextField requires font and accessibility support", result.stderr)
             finally:
                 os.kill(pid, signal.SIGTERM)
 

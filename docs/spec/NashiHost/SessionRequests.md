@@ -86,6 +86,9 @@ editing behavior are owed by the later input and controls work.
 
 The focus contract is in `docs/spec/UIKit/TouchEvents.md`. The live minimal-app scenario records
 launch, tap and Unicode typing through XCUITest and compares the resulting trees with the target.
-Field text is included in the target snapshot; the field's font and accessibility metadata await
-oracle observation and their UIKit APIs. The target-only test verifies that typing reaches the
-focused text field. The landing judge determines the interaction match.
+The app's custom input view represents the received UTF-8 bytes with public view geometry, so the
+judge checks the exact received text as well as the tree comparison. The target-only test verifies
+that typing reaches that focused responder. A session snapshot containing a `UITextField` fails with
+a diagnostic until its font and accessibility APIs can supply the required observations. A separate
+target test checks that text can still be delivered to the field. The landing judge determines the
+interaction match.

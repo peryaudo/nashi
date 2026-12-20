@@ -1,11 +1,12 @@
 # SPDX-License-Identifier: Apache-2.0
 """Own-source fixture for the live app-scenario judge (oracle/README.md)."""
 import json
+from decimal import Decimal
 from pathlib import Path
 import plistlib
 import shutil
 
-from test_oracle_app_tree import app_source
+from test_oracle_app_tree import app_source, descendants
 
 ROOT = Path(__file__).resolve().parents[2]
 
@@ -50,12 +51,72 @@ def project_document():
             "objects": objects, "rootObject": project}
 
 
+def input_text(tree):
+    """Decode the app-owned public byte bars and require its focus marker."""
+    markers = [node for node in descendants(tree)
+               if node["class"] == "UIView" and node["rootFrame"] == [10, 250, 180, 40]]
+    if len(markers) != 1:
+        raise ValueError(f"expected one public input marker, found {len(markers)}")
+    marker = markers[0]
+    if marker["backgroundColor"] != [0, 1, 0, 1]:
+        raise ValueError("input marker does not show successful focus")
+    encoded = bytearray()
+    for index, bar in enumerate(marker["children"]):
+        frame = bar["frame"]
+        if (bar["class"] != "UIView" or len(frame) != 4 or frame[:2] != [0, index * 5]
+                or frame[3] != 3 or type(frame[2]) not in (int, float, Decimal)
+                or not 1 <= frame[2] <= 256 or frame[2] != int(frame[2])):
+            raise ValueError(f"invalid input byte bar at index {index}")
+        encoded.append(int(frame[2]) - 1)
+    return encoded.decode("utf-8")
+
+
 def create(app):
     source = app / "src"
     shutil.copytree(ROOT / "Tests/NashiBuildTests/MinimalApp", source)
     # One source builds on both hosts. The gesture changes real view geometry so the
     # oracle's structural wait establishes that the tap completed before capture.
     swift = app_source().replace("y: 20, width: 100", "y: 180, width: 100").replace(
+        "class TreeAppDelegate:", """final class ScenarioInputView: UIView, UIKeyInput {
+    private var received = ""
+    private let marker = UIView()
+    override init(frame: CGRect) {
+        super.init(frame: frame)
+        marker.frame = bounds
+        marker.backgroundColor = .white
+        marker.isUserInteractionEnabled = false
+        addSubview(marker)
+    }
+    required init?(coder: NSCoder) { fatalError("Scenario input is constructed in code") }
+    override var canBecomeFirstResponder: Bool { true }
+    var hasText: Bool { !received.isEmpty }
+    func insertText(_ text: String) {
+        received.append(contentsOf: text)
+        renderReceivedText()
+    }
+    func deleteBackward() {
+        if !received.isEmpty { received.removeLast() }
+        renderReceivedText()
+    }
+    func acquireFocus() {
+        if becomeFirstResponder(), isFirstResponder { marker.backgroundColor = .green }
+    }
+    override func touchesEnded(_ touches: Set<UITouch>, with event: UIEvent?) {
+        if !touches.isEmpty { acquireFocus() }
+    }
+    private func renderReceivedText() {
+        for child in marker.subviews { child.removeFromSuperview() }
+        for (index, byte) in received.utf8.enumerated() {
+            let bar = UIView(frame: CGRect(x: 0, y: CGFloat(index) * 5,
+                                           width: CGFloat(byte) + 1, height: 3))
+            bar.backgroundColor = .blue
+            bar.isUserInteractionEnabled = false
+            marker.addSubview(bar)
+        }
+    }
+}
+
+class TreeAppDelegate:""").replace(
         "    var window: UIWindow?", """    var window: UIWindow?
     @objc func tapped(_ recognizer: UITapGestureRecognizer) {
         guard let view = recognizer.view else { return }
@@ -63,13 +124,9 @@ def create(app):
         view.backgroundColor = .blue
     }""").replace("        controller.view.addSubview(view)", """        view.addGestureRecognizer(UITapGestureRecognizer(target: self, action: #selector(tapped(_:))))
         controller.view.addSubview(view)
-        let field = UITextField(frame: CGRect(x: 10, y: 250, width: 180, height: 40))
-        field.text = ""
-        field.backgroundColor = .white
-        controller.view.addSubview(field)""").replace("        window.makeKeyAndVisible()", """        window.makeKeyAndVisible()
-        if field.becomeFirstResponder(), field.isFirstResponder {
-            field.backgroundColor = .green
-        }""")
+        let input = ScenarioInputView(frame: CGRect(x: 10, y: 250, width: 180, height: 40))
+        controller.view.addSubview(input)""").replace("        window.makeKeyAndVisible()", """        window.makeKeyAndVisible()
+        input.acquireFocus()""")
     (source / "Sources/MinimalApp/main.swift").write_text(swift)
     (source / "Package.swift").write_text("""// swift-tools-version: 6.0
 // SPDX-License-Identifier: Apache-2.0
@@ -86,13 +143,13 @@ let package = Package(name: "MinimalApp", platforms: [.iOS(.v18)], targets: [.ex
     (app / "fixtures").mkdir()
     selector = {"classes": ["UIView"], "width": [100, 100], "height": [40, 40], "region": [0, 0, 1, 1]}
     changed = dict(selector, width=[120, 120])
-    input_field = {"classes": ["UITextField"], "width": [180, 180], "height": [40, 40], "region": [0, 0, 1, 1]}
+    input_field = {"classes": ["UIView"], "width": [180, 180], "height": [40, 40], "region": [0, 0, 1, 1]}
     scenario = {"version": 1, "project": project.name, "target": "MinimalApp", "fixtures": [],
                 "steps": [{"id": "launch", "action": "launch", "wait": {"snapshot": {
                     "fixtures": [], "changed": False, "match": [selector, input_field]}}},
                     {"id": "tap", "action": "tap", "coordinate": [selector], "wait": {"snapshot": {
                         "fixtures": [], "changed": True, "match": [changed, input_field]}}},
                     {"id": "type", "action": "type", "coordinate": [input_field], "text": "café",
-                     "wait": {"snapshot": {"fixtures": [], "changed": False, "match": [input_field]}}}]}
+                     "wait": {"snapshot": {"fixtures": [], "changed": True, "match": [input_field]}}}]}
     (app / "scenario.json").write_text(json.dumps(scenario), encoding="utf-8")
     return scenario

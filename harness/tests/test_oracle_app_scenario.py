@@ -19,7 +19,7 @@ import app_scenario
 import app_tree
 sys.path.insert(0, str(ROOT / "harness"))
 from check_details import APP_SCENARIO_LIVE, failed_output
-from test_oracle_app_tree import descendants, load, snapshot_node
+from test_oracle_app_tree import load, snapshot_node
 import first_app_trees
 import minimal_scenario
 
@@ -125,9 +125,14 @@ class ScenarioTests(unittest.TestCase):
             root = Path(tmp)
             (root / "apps").mkdir()
             diagnostic = root / "diagnostic.txt"
+            def marker(text):
+                return {"class": "UIView", "rootFrame": [10, 250, 180, 40], "backgroundColor": [0, 1, 0, 1],
+                        "children": [{"class": "UIView", "rootFrame": [10, 250 + index * 5, byte + 1, 3],
+                                      "frame": [0, index * 5, byte + 1, 3], "children": []}
+                                     for index, byte in enumerate(text.encode("utf-8"))]}
+
             recording = json.dumps({"ok": True, "steps": [
-                {"id": name, "tree": {"class": "UITextField", "children": [],
-                                     "text": {"string": text}}}
+                {"id": name, "tree": marker(text)}
                 for name, text in (("launch", ""), ("tap", ""), ("type", "café"))]}) + "\n"
             captured = subprocess.CompletedProcess([], 0, recording, "")
 
@@ -143,6 +148,17 @@ class ScenarioTests(unittest.TestCase):
                 compared.assert_called_once()
             self.assertEqual(diagnostic.read_text(), recording + "\ntap: FAIL\n")
             self.assertEqual(list((root / "apps").iterdir()), [])
+
+            # A wrong text (or unsuccessful focus) must fail before running Linux replay.
+            for invalid in (marker("cafe"), dict(marker("café"), backgroundColor=[1, 1, 1, 1])):
+                doc = json.loads(recording)
+                doc["steps"][2]["tree"] = invalid
+                failed = subprocess.CompletedProcess([], 0, json.dumps(doc), "")
+                with patch(__name__ + ".ROOT", root), patch(__name__ + ".request_live", return_value=failed), \
+                        patch.object(subprocess, "run") as compared, redirect_stdout(io.StringIO()):
+                    self.assertEqual(compare_live_minimal(diagnostic), 1)
+                    compared.assert_not_called()
+                self.assertEqual(diagnostic.read_text(), failed.stdout)
 
             unavailable = subprocess.CompletedProcess([], 6, '{"ok":false,"error":"unavailable"}', "")
             with patch(__name__ + ".ROOT", root), patch(__name__ + ".request_live", return_value=unavailable), \
@@ -555,12 +571,14 @@ def compare_live_minimal(diagnostic):
             return failed_live(captured, diagnostic)
         steps = json.loads(captured.stdout)["steps"]
         for step, expected in zip(steps, ("", "", "café"), strict=True):
-            fields = [node.get("text", {}).get("string") for node in descendants(step["tree"])
-                      if node["class"] == "UITextField"]
-            if fields != [expected]:
+            try:
+                received = minimal_scenario.input_text(step["tree"])
+                if received != expected:
+                    raise ValueError(f"expected input {expected!r}, recorded {received!r}")
+            except (ValueError, KeyError, TypeError) as error:
                 diagnostic.parent.mkdir(parents=True, exist_ok=True)
                 diagnostic.write_text(captured.stdout, encoding="utf-8")
-                print(f"Oracle {step['id']}: expected field text {expected!r}, recorded {fields!r}")
+                print(f"Oracle {step['id']}: {error}")
                 return 1
         (app / "recording.json").write_text(captured.stdout, encoding="utf-8")
         result = subprocess.run([str(ROOT / "tools/app-scenario"), app.name], cwd=ROOT,
