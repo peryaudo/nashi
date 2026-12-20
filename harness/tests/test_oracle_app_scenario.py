@@ -71,6 +71,47 @@ class ScenarioTests(unittest.TestCase):
                 self.assertEqual(daemon.job_app_scenario(dict(job, steps=invalid))["exit"], 2)
             remote.assert_not_called()
 
+    def test_checkout_daemon_receives_prefix_on_direct_request_and_retry(self):
+        request = load("scenario_checkout_request", ROOT / "harness/oracle-request")
+        for retry in (False, True):
+            for limit in (None, 1):
+                with self.subTest(retry=retry, limit=limit), tempfile.TemporaryDirectory() as tmp:
+                    root = Path(tmp)
+                    (root / "harness").mkdir()
+                    (root / "harness/oracle-daemon").touch()
+                    argv = ["oracle-request", "--kind", "app-scenario", "--app", "clean-architecture-swiftui",
+                            "--checkout-daemon"]
+                    if limit is not None:
+                        argv += ["--steps", str(limit)]
+                    job_id = "retry" if retry else "initial"
+                    expected = {"id": job_id, "kind": "app-scenario", "probes": [], "worktree": str(ROOT),
+                                "app": "clean-architecture-swiftui"}
+                    if limit is not None:
+                        expected["steps"] = limit
+
+                    def publish(queue, initial_id, worktree, args):
+                        (root / "oracle/results" / (initial_id + ".json")).write_text(json.dumps({
+                            "id": initial_id, "kind": "app-scenario", "ok": False,
+                            "error": "unknown job kind 'app-scenario'"}))
+
+                    def run(command, **kwargs):
+                        self.assertIn("--app-tree-check", command[2])
+                        self.assertEqual(kwargs["cwd"], str(ROOT))
+                        self.assertEqual(json.loads(kwargs["input"]), expected)
+                        answer = {"id": job_id, "kind": "app-scenario", "ok": True, "exit": 0}
+                        return subprocess.CompletedProcess(command, 0, json.dumps(answer), "")
+
+                    with patch.object(request, "git", side_effect=[str(ROOT), str(root / ".git")]), \
+                            patch.object(request, "new_job_id", side_effect=["initial", "retry"]), \
+                            patch.object(request.filecmp, "cmp", return_value=retry), \
+                            patch.object(request, "publish", side_effect=publish) as queued, \
+                            patch.object(request.subprocess, "Popen"), \
+                            patch.object(request.subprocess, "run", side_effect=run) as checked, \
+                            patch.object(sys, "argv", argv), redirect_stdout(io.StringIO()):
+                        self.assertEqual(request.main(), 0)
+                        checked.assert_called_once()
+                        self.assertEqual(queued.call_count, int(retry))
+
     def test_snapshot_geometry_and_stability(self):
         with tempfile.TemporaryDirectory() as tmp:
             executable = Path(tmp) / "snapshot-selection"

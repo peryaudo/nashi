@@ -153,6 +153,17 @@ def log_end(path):
         return "(%s cannot be read: %s)" % (path, type(error).__name__)
 
 
+def app_job_fields(args, worktree):
+    fields = {"worktree": worktree}
+    if args.kind == "app-tree":
+        fields["source"] = args.app_source_text
+    else:
+        fields["app"] = args.app
+        if args.steps is not None:
+            fields["steps"] = args.steps
+    return fields
+
+
 def publish(queue, job_id, worktree, args):
     """Publish a job as specified in oracle/README.md, "Job"."""
     # Exclude a discard between reading the area's sources and publishing its request.
@@ -164,12 +175,8 @@ def publish(queue, job_id, worktree, args):
         if args.kind == "run":
             check_tree(worktree)
             job["worktree"] = worktree
-        if args.kind == "app-tree":
-            job.update(worktree=worktree, source=args.app_source_text)
-        if args.kind == "app-scenario":
-            job.update(worktree=worktree, app=args.app)
-            if args.steps is not None:
-                job["steps"] = args.steps
+        if args.kind in ("app-tree", "app-scenario"):
+            job.update(app_job_fields(args, worktree))
         if args.area is not None:
             job.update(area=args.area, probes=area_probes(worktree, args.area))
             measured = subprocess.check_output(
@@ -201,11 +208,8 @@ def app_source(path):
 
 
 def checkout_app_tree(args, worktree, job_id):
-    job = {"id": job_id, "kind": args.kind, "probes": [], "worktree": worktree}
-    if args.kind == "app-tree":
-        job["source"] = args.app_source_text
-    else:
-        job["app"] = args.app
+    job = {"id": job_id, "kind": args.kind, "probes": []}
+    job.update(app_job_fields(args, worktree))
     command = ["bash", "-c", '. "$1" && exec "$2" --app-tree-check "$3"', "oracle-app-tree-check",
                os.path.join(worktree, "harness", "env.sh"), os.path.join(worktree, "harness", "oracle-daemon"),
                str(args.unreachable)]
