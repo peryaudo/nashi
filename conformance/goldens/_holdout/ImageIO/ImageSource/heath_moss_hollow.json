@@ -1,0 +1,38 @@
+{
+  "probe": "ImageIO/ImageSource/heath_moss_hollow",
+  "records": [
+    {
+      "key": "created",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "image_layout",
+      "kind": "value",
+      "value": [56, 40, 8, 32, 224, 5, 5]
+    },
+    {
+      "key": "image_space",
+      "kind": "value",
+      "value": "kCGColorSpaceSRGB"
+    },
+    {
+      "key": "image_model",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "image_provider",
+      "kind": "value",
+      "value": [
+        [210, 35, 70, 255],
+        [40, 180, 90, 255],
+        [25, 80, 220, 255],
+        [230, 170, 35, 255]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "eb924ed5d245ebdcf2babe2550987d7ca45568d9f5c550e1eeeda94f66145bbe"
+}

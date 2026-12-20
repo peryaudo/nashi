@@ -1,0 +1,38 @@
+{
+  "probe": "ImageIO/ImageSource/heath_lichen_hollow",
+  "records": [
+    {
+      "key": "created",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "image_layout",
+      "kind": "value",
+      "value": [56, 40, 8, 32, 224, 5, 5]
+    },
+    {
+      "key": "image_space",
+      "kind": "value",
+      "value": "kCGColorSpaceSRGB"
+    },
+    {
+      "key": "image_model",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "image_provider",
+      "kind": "value",
+      "value": [
+        [210, 35, 70, 255],
+        [40, 180, 91, 255],
+        [25, 81, 220, 255],
+        [230, 171, 35, 255]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "09602913194996ae7ced5245124933b75fcec718f9d14abb70775428c0fc3b17"
+}

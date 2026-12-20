@@ -1,0 +1,38 @@
+{
+  "probe": "ImageIO/ImageSource/decode_png_sixteen_gray_provider",
+  "records": [
+    {
+      "key": "created",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "image_layout",
+      "kind": "value",
+      "value": [48, 32, 16, 16, 96, 0, 4096]
+    },
+    {
+      "key": "image_space",
+      "kind": "value",
+      "value": "kCGColorSpaceGenericGrayGamma2_2"
+    },
+    {
+      "key": "image_model",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "image_provider",
+      "kind": "value",
+      "value": [
+        [57, 48],
+        [0, 128],
+        [0, 128],
+        [0, 128]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "932ba2fb16bdddd0a7dffd386e8f2c47faca2c1eb9ed0efad870ec895a0db325"
+}

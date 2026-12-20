@@ -1,0 +1,38 @@
+{
+  "probe": "ImageIO/ImageSource/decode_png_mono_provider",
+  "records": [
+    {
+      "key": "created",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "image_layout",
+      "kind": "value",
+      "value": [48, 32, 8, 8, 48, 0, 0]
+    },
+    {
+      "key": "image_space",
+      "kind": "value",
+      "value": "kCGColorSpaceGenericGrayGamma2_2"
+    },
+    {
+      "key": "image_model",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "image_provider",
+      "kind": "value",
+      "value": [
+        [0],
+        [0],
+        [0],
+        [255]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "39a8f6820c70255ecd07ccfd011fb483922e7dd7826de5d62017a57d320da6bb"
+}

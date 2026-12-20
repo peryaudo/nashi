@@ -1,0 +1,38 @@
+{
+  "probe": "ImageIO/ImageSource/decode_png_gray_provider",
+  "records": [
+    {
+      "key": "created",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "image_layout",
+      "kind": "value",
+      "value": [48, 32, 8, 8, 48, 0, 0]
+    },
+    {
+      "key": "image_space",
+      "kind": "value",
+      "value": "kCGColorSpaceGenericGrayGamma2_2"
+    },
+    {
+      "key": "image_model",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "image_provider",
+      "kind": "value",
+      "value": [
+        [91],
+        [128],
+        [80],
+        [173]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "27a892f889ce26fbd9130819d62560e944e768037d8c28c81c46a0ac5092c1c1"
+}

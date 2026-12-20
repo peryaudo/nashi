@@ -1,0 +1,38 @@
+{
+  "probe": "ImageIO/ImageSource/decode_png_palette_provider",
+  "records": [
+    {
+      "key": "created",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "image_layout",
+      "kind": "value",
+      "value": [48, 32, 8, 8, 48, 0, 0]
+    },
+    {
+      "key": "image_space",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "image_model",
+      "kind": "value",
+      "value": 5
+    },
+    {
+      "key": "image_provider",
+      "kind": "value",
+      "value": [
+        [92],
+        [107],
+        [203],
+        [39]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "15c0df7b5b00435c9a7786b79d822ced04f33e09fd31143baa89e2252970e30d"
+}

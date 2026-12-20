@@ -1,0 +1,38 @@
+{
+  "probe": "ImageIO/ImageSource/decode_jpeg_orientation_6_provider",
+  "records": [
+    {
+      "key": "created",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "image_layout",
+      "kind": "value",
+      "value": [48, 32, 8, 32, 192, 5, 5]
+    },
+    {
+      "key": "image_space",
+      "kind": "value",
+      "value": "kCGColorSpaceSRGB"
+    },
+    {
+      "key": "image_model",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "image_provider",
+      "kind": "value",
+      "value": [
+        [211, 34, 70, 255],
+        [40, 180, 91, 255],
+        [25, 81, 220, 255],
+        [230, 171, 35, 255]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e694f31472ead8848e133b7344490ee755042eb1ce9e35b6a13b2a822e6b1f27"
+}
