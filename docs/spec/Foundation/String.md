@@ -120,7 +120,7 @@ Not in this area, and absent from `api-docs` until their own areas add them:
 - The three `contains(_:)` of [SP]. Which module's overload a call picks cannot be told from a
   probe, and two of the three have no description.
 - The localized members (`localizedCapitalized`, `localizedCompare(_:)`,
-  `localizedStandardContains(_:)`, `capitalized(with:)`, `lowercased(with:)`, and the like;
+  `capitalized(with:)`, `lowercased(with:)`, and the like;
   `localizedStringWithFormat(_:_:)` was added later, see above): they read the current locale, which a probe
   may not depend on (PROMPT.md §7.1).
 - The file and URL members (`write(to:atomically:encoding:)`, `init(contentsOf:)`, ...), the
@@ -2490,3 +2490,19 @@ Other open cases include `inverted` of a set other than `decimalDigits`; equalit
 `StringTransform` values; `String.EnumerationOptions` values built with `init(rawValue:)` from a
 value no constant has. Each would be settled by a probe recording the member's answer over the
 inputs just named.
+
+## Added for Foundation/Predicate
+
+`StringProtocol.localizedStandardContains(_:)` is part of the Foundation/String
+inventory for the predicate macro's closure type checking. Its Swift API page is
+https://developer.apple.com/documentation/swift/stringprotocol/localizedstandardcontains(_:).
+The generic StringProtocol receiver and argument combinations are checked by
+`compile_localizedStandardContains`.
+
+Unspecified, pending oracle: `localizedStandardContains_case_accent` asks whether
+case and accent differences alter a match, `localizedStandardContains_empty`
+asks about empty receivers and needles, and `localizedStandardContains_substring`
+checks substring receivers and arguments with backing text outside the slice.
+This API has no explicit locale parameter. These probes use the standing oracle
+locale and timezone described in Foundation/Locale (`en_US_POSIX`, English, UTC),
+and do not change process-wide settings. The results describe that configuration.

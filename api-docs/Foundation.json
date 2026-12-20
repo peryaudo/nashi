@@ -9600,6 +9600,24 @@
       "compileProbe": "Foundation/String/compile_caseInsensitiveCompare"
     },
     {
+      "name": "StringProtocol.localizedStandardContains(_:)",
+      "kind": "method",
+      "declaration": "func localizedStandardContains<T>(_ string: T) -> Bool where T : StringProtocol",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "13.1",
+        "macOS": "10.10",
+        "tvOS": "9.0",
+        "visionOS": "1.0",
+        "watchOS": "2.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/stringprotocol/localizedstandardcontains(_:)",
+      "area": "Foundation/String",
+      "compileProbe": "Foundation/String/compile_localizedStandardContains"
+    },
+    {
       "name": "StringProtocol.compare(_:options:range:locale:)",
       "kind": "method",
       "declaration": "func compare<T>(_ aString: T, options mask: String.CompareOptions = [], range: Range<Self.Index>? = nil, locale: Locale? = nil) -> ComparisonResult where T : StringProtocol",
