@@ -437,18 +437,31 @@ dictionaries, layouts and sample values.
 - Exif keys beyond those in Scope, GPS, IPTC, maker notes and XMP: a JPEG with one tag each, its
   dictionary recorded whole.
 - Use from several threads.
-## Follow-up probes awaiting oracle observations
+## Follow-up oracle observations
 
 - U24: `jpeg_ycbcr_rounding` uses a quality-100, 4:4:4 JPEG with
   constant 8 × 8 YCbCr blocks. The input values straddle fractional RGB
   rounding boundaries, combine positive and negative chroma offsets, and
   approach clipping at low and high luma. The probe records full visible
-  provider rows without drawing.
+  provider rows without drawing. The twelve block samples in the golden
+  are consistent with signed chroma offsets from 128 and seven fractional
+  bits: add the rounded contributions 179 Cr / 128,
+  (-44 Cb - 91 Cr) / 128 and 227 Cb / 128 to luma, respectively,
+  then clamp each result to a byte. The controlled fixture and the earlier
+  flat-quadrant RGB JPEG provider probes agree with this conversion.
 - U26: `apng_over_rounding_rows` uses two successive over blends with full
   frame rectangles, several opaque and translucent backdrop colors and
   alpha values from zero through 255. Independent sources request the
   frames in forward and reverse order, recording full visible provider
-  rows for each frame.
+  rows for each frame. Both access orders are identical in this fixture.
+  For the recorded colors, the straight over result is obtained with
+  foreground weight alpha times 255 and background weight destination
+  alpha times (255 minus alpha). Divide the weighted straight colors by
+  the sum of weights, truncating each result, and truncate the resulting
+  alpha as the sum divided by 255. Round premultiplication when exposing
+  the provider bytes. This reproduces every row of the follow-up fixture.
+  The earlier partial-rectangle `frame_order_png_over` still records an
+  access-order difference that the full-rectangle fixture does not reproduce.
 - U29: `subsample_{png,jpeg}_{impulse,gradient,alternating}_{even,odd}_rows`
   record complete visible provider rows and layout at factors 1, 2, 3, 4,
   8 and 16. Factor 1 supplies the unscaled reference, including JPEG
@@ -456,6 +469,23 @@ dictionaries, layouts and sample values.
   vertically. Impulses away from and at the center expose filter support,
   and alternating colors expose averaging and aliasing. Padding at the end
   of a provider row is excluded because it is not image content.
+  All 12 goldens give the same sizes and bytes for factors 2 and 3.
+  JPEG factors 8 and 16 coincide, while PNG factor 16 reduces further.
+  The JPEG impulse rows at 2 and 4 exhibit ringing confined to the
+  containing 8 by 8 coefficient block; an inverse transform retaining
+  the lowest N by N coefficients, with N = 8 / factor, accounts for the
+  observed shape. The older odd-dimension JPEG fixture with half-resolution
+  chroma also responds to sampling the retained coefficients at the scaled
+  component grid. Exact inverse-transform rounding remains unsettled.
+  The PNG impulse rows show positive lobes beyond four scaled pixels.
+  Odd-gradient horizontal rows span the full width, while their vertical
+  rows advance by the integer factor. A separable five-lobe windowed-sinc
+  candidate with clamped edges and rounded intermediate
+  bytes is consistent with the support and most samples. The even and
+  odd impulse rows agree with vertical-first and horizontal-first
+  passes, respectively, for integral and fractional horizontal scaling;
+  mixed even/odd dimensions would distinguish the two causes. The full
+  rows do not establish its exact coefficients or quantization.
 - Each ordinary PNG and JPEG decode fixture also has a separate
   `decode_*_provider` probe for layout, color space and the original
   provider sample coordinates, using Foundation Data. The original decode
@@ -501,13 +531,24 @@ UIKit. Source identity and default image caching follow U6 and U31; the status
 and orientation raw representations follow U2 and U4.
 
 The target has no CoreFoundation module for the remaining probes' CFData and
-CFBoolean accessors, although CoreGraphics represents CFData with Data. Image drawing
-is a separate CoreGraphics area. These dependencies and the remaining image
+CFBoolean accessors, although CoreGraphics represents CFData with Data. The
+independent decode provider probes and numerical follow-ups use Data directly.
+Image drawing for RGB, gray and indexed images uses the target bitmap
+compositing path. CMYK color conversion remains unimplemented. These dependencies and the remaining image
 source behaviors are recorded in the area's known-gaps file.
 
-The separate public target verdicts for `source_png` and `source_jpeg`
-were each 1/1 PASS. The two enum reflection probes, supported identifiers
-and UIKit import visibility also passed their individual target runs. The
-`decode_png` and `decode_jpeg` probes failed to compile because their
-CoreFoundation imports are absent on the target. The area judge reached
-its 200-build retry limit before it could run the remaining public probes.
+The initial public area judge reached its 200-build retry limit because
+the target lacks CoreFoundation. The follow-up decode probes now use Data.
+The target builds and the individual `source_png`, `source_jpeg`,
+`decode_png`, `decode_jpeg`, `jpeg_ycbcr_rounding` and
+`apng_over_rounding_rows` runs pass. The two enum reflection probes,
+supported identifiers and UIKit import visibility passed their individual
+target runs. The remaining precise failures are recorded in the known-gaps
+file.
+
+The final follow-up build passed. Of 57 individual public target runs, 42
+passed, including all ordinary PNG and JPEG independent provider probes,
+both source probes, the controlled JPEG and APNG rounding fixtures, both
+PNG impulse row probes and ordinary decode drawing except CMYK. The remaining
+ten exact subsampling row failures, four CoreFoundation build errors and
+the CMYK drawing trap are named in the known-gaps file.

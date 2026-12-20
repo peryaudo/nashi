@@ -3,25 +3,27 @@
 
 ## Target dependencies and remaining behavior
 
-The target build passes. The ordinary PNG and JPEG decoders use libpng and
-libjpeg-turbo. Direct target calls with the public decode fixtures reproduce the
-recorded provider layouts and samples for the PNG variants and gray and CMYK
-JPEG. RGB JPEG provider rounding differs by a byte in `decode_jpeg`,
-`decode_jpeg_orientation_6` and `decode_jpeg_progressive`.
-The APNG over-composition fixture has a byte-rounding difference in
-`frame_composition_png_over`; the oracle itself recorded an access-order
-difference for `frame_order_png_over` (memo U26).
-The exact subsampling filter is outstanding; the decoder currently returns
-the full image when that factor is unsupported.
+The target builds. Ordinary PNG and JPEG decoding uses libpng and
+libjpeg-turbo with the observed JPEG provider color conversion. The controlled
+`jpeg_ycbcr_rounding` and `apng_over_rounding_rows` probes passed their
+individual target runs. RGB, gray and indexed image drawing uses the bitmap
+compositing path; CMYK color conversion still awaits the GenericCMYK-to-sRGB
+transform (`decode_jpeg_cmyk`). Its independent provider measurements
+remain available.
+
+The complete PNG and JPEG subsampling row probes establish the sizes and
+general filter behavior. The remaining exact coefficient and rounding
+differences are tracked below. The old partial-frame
+`frame_order_png_over` oracle record expects 135 in sequential frame 2
+and 134 in last-first frame 2 at the same untouched red sample. A direct
+target call records 134 in both orders; the new full-frame APNG rounding
+probe passes with both orders identical.
 
 The target lacks the CoreFoundation module imported by the following public
-probes. For pixel readback, CoreGraphics already exposes provider data as
-Foundation Data, so the probe author can measure the provider bytes directly.
-The drawn samples also depend on `CGContext.draw(_:in:byTiling:)` from
-CoreGraphics/ImageDrawing. The existing probes are retained. The PNG and JPEG
-decode probes now use Foundation Data and remain dependent on image drawing.
-Their independent provider probes await oracle goldens. The following list
-identifies the remaining CoreFoundation-import dependencies.
+probes. For pixel readback, CoreGraphics exposes provider data as Foundation
+Data, so the probe author can measure the provider bytes directly. The
+ordinary PNG and JPEG decode and independent provider probes now use Data.
+The following list identifies the remaining CoreFoundation-import dependencies.
 
   `apng_default_excluded`, `decode_gif`,
   `decode_webp`, `decode_webp_lossy`, `decode_webp_translucent`, `float_rgb16_false`,
@@ -108,18 +110,45 @@ identifies the remaining CoreFoundation-import dependencies.
   `thumbnail_webp_disabled`, `thumbnail_webp_none`, `webp_extra`, `webp_header`,
   `webp_middle`, `webp_short`, `webp_signature`.
 
-The following decode probes retain their drawn checks and await
-CoreGraphics/ImageDrawing if drawing fails on the target.
+## Follow-up target verdicts
 
-  `decode_jpeg`, `decode_jpeg_cmyk`, `decode_jpeg_gray`, `decode_jpeg_orientation_6`,
-  `decode_jpeg_progressive`, `decode_png`, `decode_png_gray`, `decode_png_gray_alpha`,
-  `decode_png_gray_trns`, `decode_png_interlaced`, `decode_png_mono`, `decode_png_palette`,
-  `decode_png_palette_transparency`, `decode_png_rgb16`, `decode_png_rgb_trns`, `decode_png_rgba`,
-  `decode_png_sixteen_gray`, `decode_png_translucent`.
+The final target build passes. In 57 individual public target runs, 42
+passed and 15 did not. All 18 ordinary PNG and JPEG independent provider
+probes passed. All original ordinary PNG and JPEG decode probes except
+`decode_jpeg_cmyk` passed, including their drawn checks. The CMYK probe
+trapped in `CGContext.draw(_:in:byTiling:)`, awaiting GenericCMYK color
+conversion. Its `decode_jpeg_cmyk_provider` probe passed.
+
+`jpeg_ycbcr_rounding`, `apng_over_rounding_rows`,
+`subsample_png_impulse_even_rows`, `subsample_png_impulse_odd_rows`,
+`source_png`, `source_jpeg` and `compile_uikit_import_visibility` also
+passed. The following ten row probes failed exact comparisons:
+
+- `subsample_jpeg_alternating_even_rows`, `subsample_jpeg_alternating_odd_rows`,
+  `subsample_jpeg_gradient_even_rows`, `subsample_jpeg_gradient_odd_rows`,
+  `subsample_jpeg_impulse_even_rows`, `subsample_jpeg_impulse_odd_rows`.
+  The reduced transform shape matches the observed block-local support,
+  but exact coefficient arithmetic and inverse-transform rounding remain
+  unresolved. The controlled YCbCr conversion fixture matches.
+- `subsample_png_alternating_even_rows`, `subsample_png_alternating_odd_rows`,
+  `subsample_png_gradient_even_rows`, `subsample_png_gradient_odd_rows`.
+  The five-lobe candidate matches the impulse rows, but filter coefficients,
+  intermediate quantization and edge treatment still differ. The odd and
+  even impulse rows distinguish fractional and integral horizontal scaling
+  from the current pass order; mixed-parity dimensions would settle the
+  cause.
+
+The other four individual failures are build errors:
+`apng_default_excluded`, `frame_order_png_over`, `subsample_jpeg_odd_8`
+and `subsample_png_2`, each importing the unavailable CoreFoundation
+module. The list above identifies all 333 remaining public probe sources
+with this import dependency. The full-area judge was not repeated because
+the dependency remains shared by more probes than its 200-build retry
+limit.
 
 The supported-identifier inventory is declared; GIF and WebP image and frame
 decoding remain outstanding. Thumbnail creation, detailed image properties and
-the remaining incremental transitions also remain outstanding. The full public-area judge exited 2 after its limit of 200 build retries.
+the remaining incremental transitions also remain outstanding. The initial full public-area judge exited 2 after its limit of 200 build retries.
 It reported 200 of 642 probes excluded by compiler diagnostics, with the first
 failure at `apng_default_excluded.swift:4:13` (`no such module 'CoreFoundation'`).
 It did not run the remaining probes or print a final pass count. The list
@@ -128,14 +157,12 @@ after the PNG and JPEG decode probe repair. `source_identity` additionally requi
 `mutable_data_ownership` requires the mutable CFData bridge. `class_reflection`
 awaits the foreign Swift class names of CGImageSourceRef and CFArrayRef.
 
-Separate public target verdicts were 1/1 PASS each for `source_png`,
-`source_jpeg`, `supported_identifiers`, `CGImageSourceStatus_reflection`,
-`CGImagePropertyOrientation_reflection` and
-`compile_uikit_import_visibility`. `decode_png` and `decode_jpeg` each
-reported 0/1 PASS with the CoreFoundation build error. `source_gif` and
-`source_webp` each reported 0/1 PASS with an unimplemented
-`CGImageSourceGetCount` trap. `class_reflection` reported 0/1 PASS because
-the source and array have different reflected class names.
+The earlier individual public target verdicts for `supported_identifiers`,
+`CGImageSourceStatus_reflection` and `CGImagePropertyOrientation_reflection`
+were 1/1 PASS each. `source_gif` and `source_webp` each reported 0/1 PASS
+with an unimplemented `CGImageSourceGetCount` trap. `class_reflection`
+reported 0/1 PASS because the source and array have different reflected class
+names.
 
 The following additional public probes exercise the deferred behaviors
 without the CoreFoundation imports. They did not receive individual verdicts

@@ -297,6 +297,128 @@ public final class CGContext: Hashable {
             }
         }
     }
+    // ImageDrawing N1–N2 and U24–U26: sample in user space, convert to
+    // premultiplied RGBA, and composite through the bitmap's existing Pixman path.
+    public func draw(_ image: CGImage, in rect: CGRect, byTiling: Bool = false) {
+        guard validTransform, !rect.isNull, !rect.isInfinite,
+              rect.origin.x.isFinite, rect.origin.y.isFinite,
+              rect.size.width.isFinite, rect.size.height.isFinite else { return }
+        let rect = rect.standardized
+        guard !rect.isEmpty else { return }
+        guard drawingPixelBytes == 4, let space = image.colorSpace,
+              let bytes = image.dataProvider?.data,
+              [CGColorSpaceModel.rgb, .monochrome, .indexed].contains(space.model),
+              [8, 16].contains(image.bitsPerComponent),
+              let w = Int32(exactly: width), let h = Int32(exactly: height),
+              let stride = Int32(exactly: drawingStride),
+              width <= 16_384 else {
+            nashiUnimplemented("CGContext.draw(_:in:byTiling:)")
+        }
+        let inverse = ctm.inverted()
+        let coverage = byTiling ? nil : rasterCoverage(rectangles([rect]).finiteContours, rule: .winding, pathFill: false)
+        if byTiling { beginPath() }
+        let alphaKind = image.alphaInfo.rawValue
+        let first = alphaKind == 2 || alphaKind == 4 || alphaKind == 6
+        let sourceBits = image.bitsPerComponent
+        let sampleBytes = sourceBits / 8
+        let components = image.bitsPerPixel / sourceBits
+        let little16 = image.bitmapInfo.rawValue & 0x7000 == 4096
+        let little32 = image.bitmapInfo.rawValue & 0x7000 == 8192 && image.bitsPerPixel == 32
+        let premultiplied = alphaKind == 1 || alphaKind == 2
+        let hasAlpha = (1...4).contains(alphaKind)
+        let indexedTable = space.colorTable
+        guard image.bitsPerPixel == components * sourceBits,
+              (space.model != .indexed || (space.baseColorSpace?.model == .rgb && indexedTable != nil)) else {
+            nashiUnimplemented("CGContext.draw(_:in:byTiling:)")
+        }
+
+        func sample(_ x: Int, _ y: Int) -> [CGFloat] {
+            let base = y*image.bytesPerRow + x*components*sampleBytes
+            func component(_ index: Int) -> CGFloat {
+                let index = little32 ? components-1-index : index
+                let offset = base + index*sampleBytes
+                guard offset >= 0, offset + sampleBytes <= bytes.count else { return 0 }
+                if sourceBits == 8 { return CGFloat(bytes[offset])/255 }
+                let high = Int(bytes[offset + (little16 ? 1 : 0)])
+                let low = Int(bytes[offset + (little16 ? 0 : 1)])
+                return CGFloat(high*256+low)/65535
+            }
+            let a = hasAlpha ? component(first ? 0 : components-1) : 1
+            let start = first ? 1 : 0
+            let rgb: [CGFloat]
+            if let table = indexedTable {
+                let index = Int((component(0)*255).rounded())*3
+                guard index+2 < table.count else { return [0,0,0,0] }
+                rgb = (0..<3).map { CGFloat(table[index+$0])/255 }
+            } else if space.model == .monochrome {
+                rgb = Array(repeating: component(start), count: 3)
+            } else {
+                rgb = (0..<3).map { component(start+$0) }
+            }
+            return rgb.map { premultiplied ? $0 : $0*a } + [a]
+        }
+
+        let destinationFirst = drawingAlphaInfo.rawValue == 2 || drawingAlphaInfo.rawValue == 6
+        let format = drawingLittleEndian
+            ? (destinationFirst ? PIXMAN_a8r8g8b8 : PIXMAN_r8g8b8a8)
+            : (destinationFirst ? PIXMAN_b8g8r8a8 : PIXMAN_a8b8g8r8)
+        guard let destination = pixman_image_create_bits(format, w, h,
+                drawingStorage.assumingMemoryBound(to: UInt32.self), stride) else {
+            nashiUnimplemented("CGContext.draw(_:in:byTiling:)")
+        }
+        defer { pixman_image_unref(destination) }
+        var pixels = [UInt32](repeating: 0, count: width)
+        var maskPixels = [UInt32](repeating: 0, count: width)
+        let linearScale = image.shouldInterpolate && (rect.width != CGFloat(image.width) || rect.height != CGFloat(image.height))
+        for row in 0..<height {
+            for column in 0..<width {
+                let amount = Self.coverageProduct(coverage?[row*width+column] ?? 255,
+                                                   state.clip?[row*width+column] ?? 255)
+                maskPixels[column] = UInt32(amount) << 24
+                guard amount != 0 else { pixels[column] = 0; continue }
+                let point = CGPoint(x: CGFloat(column)+0.5, y: CGFloat(height-row)-0.5).applying(inverse)
+                var u = (point.x-rect.minX)/rect.width
+                var v = (rect.maxY-point.y)/rect.height
+                if byTiling { u -= floor(u); v -= floor(v) }
+                u = Self.clamp(u); v = Self.clamp(v)
+                let x = u*CGFloat(image.width)
+                let y = v*CGFloat(image.height)
+                var rgba: [CGFloat]
+                if linearScale {
+                    let sx = max(0, min(CGFloat(image.width-1), x-0.5))
+                    let sy = max(0, min(CGFloat(image.height-1), y-0.5))
+                    let x0 = Int(sx), y0 = Int(sy)
+                    let dx = sx-CGFloat(x0), dy = sy-CGFloat(y0)
+                    let p = sample(x0,y0), q = sample(min(x0+1,image.width-1),y0)
+                    let r = sample(x0,min(y0+1,image.height-1)), t = sample(min(x0+1,image.width-1),min(y0+1,image.height-1))
+                    rgba = (0..<4).map { c in (p[c]*(1-dx)+q[c]*dx)*(1-dy)+(r[c]*(1-dx)+t[c]*dx)*dy }
+                } else {
+                    rgba = sample(min(image.width-1, Int(x)), min(image.height-1, Int(y)))
+                }
+                var packed: UInt32 = 0
+                for c in 0..<4 {
+                    packed |= UInt32((Self.clamp(rgba[c]*state.alpha)*255).rounded()) << (8*c)
+                }
+                pixels[column] = packed
+            }
+            pixels.withUnsafeMutableBufferPointer { colors in
+                maskPixels.withUnsafeMutableBufferPointer { masks in
+                    guard let source = pixman_image_create_bits(PIXMAN_a8b8g8r8, w, 1, colors.baseAddress, w*4),
+                          let mask = pixman_image_create_bits(PIXMAN_a8r8g8b8, w, 1, masks.baseAddress, w*4) else {
+                        nashiUnimplemented("CGContext.draw(_:in:byTiling:)")
+                    }
+                    defer { pixman_image_unref(source); pixman_image_unref(mask) }
+                    if state.blend == .copy {
+                        pixman_image_composite32(PIXMAN_OP_OUT_REVERSE, mask, nil, destination, 0, 0, 0, 0, 0, Int32(row), w, 1)
+                        pixman_image_composite32(PIXMAN_OP_ADD, source, mask, destination, 0, 0, 0, 0, 0, Int32(row), w, 1)
+                    } else {
+                        pixman_image_composite32(PIXMAN_OP_OVER, source, mask, destination, 0, 0, 0, 0, 0, Int32(row), w, 1)
+                    }
+                }
+            }
+        }
+    }
+
     private static func coverageProduct(_ a: UInt8, _ b: UInt8) -> UInt8 {
         UInt8(Int(a) * Int(b) / 255)
     }

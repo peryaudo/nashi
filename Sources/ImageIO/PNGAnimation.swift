@@ -111,7 +111,7 @@ struct PNGAnimation {
         var canvas = CFData(count: size)
         for number in 0...index {
             let frame = frames[number]
-            guard let image = decodeSourceImage(frameData(frame), type: "public.png"),
+            guard let image = decodeSourceImage(frameData(frame), type: "public.png", straightAlpha: true),
                   let bytes = image.dataProvider?.data else { return nil }
             guard image.bitsPerComponent == 8, image.bitsPerPixel == 32,
                   image.colorSpace?.model == .rgb else {
@@ -123,10 +123,21 @@ struct PNGAnimation {
                     let start = y * image.bytesPerRow + x * 4
                     let destination = (y + frame.y) * row + (x + frame.x) * 4
                     let alpha = image.alphaInfo == .noneSkipLast ? 255 : Int(bytes[start + 3])
-                    for channel in 0..<4 {
-                        let sample = channel == 3 ? alpha : Int(bytes[start + channel])
-                        let background = frame.blend == 0 ? 0 : (Int(canvas[destination + channel]) * (255 - alpha) + 127) / 255
-                        canvas[destination + channel] = UInt8(clamping: sample + background)
+                    if frame.blend == 0 {
+                        for channel in 0..<3 { canvas[destination + channel] = bytes[start + channel] }
+                        canvas[destination + 3] = UInt8(alpha)
+                    } else {
+                        // U26: retain straight samples between frames, truncate the
+                        // straight over result, and premultiply only for readback.
+                        let backgroundAlpha = Int(canvas[destination + 3]) * (255 - alpha)
+                        let foregroundAlpha = alpha * 255
+                        let totalAlpha = foregroundAlpha + backgroundAlpha
+                        for channel in 0..<3 {
+                            let color = Int(bytes[start + channel]) * foregroundAlpha
+                                + Int(canvas[destination + channel]) * backgroundAlpha
+                            canvas[destination + channel] = totalAlpha == 0 ? 0 : UInt8(color / totalAlpha)
+                        }
+                        canvas[destination + 3] = UInt8(totalAlpha / 255)
                     }
                 }
             }
@@ -137,6 +148,12 @@ struct PNGAnimation {
                     let start = y*row + frame.x*4
                     canvas.resetBytes(in: start..<(start + frame.width*4))
                 }
+            }
+        }
+        for offset in stride(from: 0, to: canvas.count, by: 4) {
+            let alpha = Int(canvas[offset + 3])
+            for channel in 0..<3 {
+                canvas[offset + channel] = UInt8((Int(canvas[offset + channel]) * alpha + 127) / 255)
             }
         }
         guard let provider = CGDataProvider(data: canvas), let space = CGColorSpace(name: CGColorSpace.sRGB) else { return nil }

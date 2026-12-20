@@ -118,7 +118,7 @@ public final class CGImageSource: Hashable {
     fileprivate var data: CFData
     fileprivate let incremental: Bool
     fileprivate var final: Bool
-    fileprivate var cached: [Int: CGImage] = [:]
+    fileprivate var cached: [Int: [Int: CGImage]] = [:]
     fileprivate init(_ data: CFData, incremental: Bool) {
         self.data = data
         self.incremental = incremental
@@ -211,30 +211,35 @@ public func CGImageSourceCreateThumbnailAtIndex(_ source: CGImageSource, _ index
 public func CGImageSourceCreateImageAtIndex(_ source: CGImageSource, _ index: Int, _ options: CFDictionary?) -> CGImage? {
     guard index >= 0 && index < CGImageSourceGetCount(source) else { return nil }
     let shouldCache = options?[kCGImageSourceShouldCache] as? Bool ?? true
-    if shouldCache, let cached = source.cached[index] { return cached }
+    let requested = options?[kCGImageSourceSubsampleFactor] as? Int ?? 1
+    let factor = requested < 2 ? 1 : 1 << (Int.bitWidth - 1 - requested.leadingZeroBitCount)
+    let supportedFactor = source.type == "public.jpeg" ? min(8, factor) : factor
+    if shouldCache, let cached = source.cached[index]?[supportedFactor] { return cached }
     let image: CGImage?
     if source.type == "public.png", let animation = PNGAnimation(source.data) {
         image = animation.image(at: index)
     } else {
-        image = decodeSourceImage(source.data, type: source.type)
+        image = decodeSourceImage(source.data, type: source.type, factor: supportedFactor)
     }
-    if shouldCache { source.cached[index] = image }
+    if shouldCache, let image { source.cached[index, default: [:]][supportedFactor] = image }
     return image
 }
 
-func decodeSourceImage(_ data: CFData, type: CFString?) -> CGImage? {
+func decodeSourceImage(_ data: CFData, type: CFString?, factor: Int = 1, straightAlpha: Bool = false) -> CGImage? {
     var decoded = NashiSourcePixels()
     let success = data.withUnsafeBytes { bytes in
         switch type {
-        case "public.png": return nashi_source_png(bytes.bindMemory(to: UInt8.self).baseAddress, bytes.count, &decoded)
-        case "public.jpeg": return nashi_source_jpeg(bytes.bindMemory(to: UInt8.self).baseAddress, bytes.count, &decoded)
+        case "public.png": return nashi_source_png(bytes.bindMemory(to: UInt8.self).baseAddress, bytes.count, &decoded, straightAlpha ? 1 : 0)
+        case "public.jpeg": return nashi_source_jpeg(bytes.bindMemory(to: UInt8.self).baseAddress, bytes.count, &decoded, UInt32(factor))
         case "com.compuserve.gif", "org.webmproject.webp":
             nashiUnimplemented("CGImageSourceCreateImageAtIndex")
         default: return Int32(0)
         }
     }
-    guard success != 0, let pixels = decoded.pixels else { return nil }
-    defer { nashi_source_free(pixels) }
+    guard success != 0 else { return nil }
+    defer { nashi_source_free(decoded.pixels) }
+    if type == "public.png" && nashi_png_subsample(&decoded, factor) == 0 { return nil }
+    guard let pixels = decoded.pixels else { return nil }
     let width = Int(decoded.width), height = Int(decoded.height)
     let stride = Int(decoded.stride), depth = Int(decoded.depth)
     let data = CFData(bytes: pixels, count: stride * height)
