@@ -548,11 +548,22 @@ U33 and the center and placement observations in Q17.
   internal coefficient rounding is not established by the oracle. The target judges
   both impulse probes and the periodic reduction probe as passing.
 
+### Additional Q13 observations awaiting the oracle
+
+- `reduction_mixed_alpha` uses `shouldInterpolate` true for all cases. It scales a
+  32×16 opaque pattern to 13×29 and its transpose from 16×32 to 29×13. Red varies
+  on the shrinking axis, green crosses an edge on the growing axis, and blue varies
+  on both. The corresponding interior sample grids distinguish how the two filters
+  combine and whether transposing the source and destination changes the response.
+  Two more 32×16 bitmaps are reduced to 11×6 with a full middle row of RGBA samples:
+  one has a transparent-to-opaque orange edge, and the other has clear, translucent
+  red and opaque blue bands. The latter can distinguish clamping of filtered color
+  components to the filtered alpha near the translucent-to-opaque transition.
+
 ### Not probed
 
-- Interpolated reduction in which only one axis shrinks, or a destination axis smaller than two
-  pixels (which the target rejects), and exact signed coefficient values (a gray background with white and black
-  impulses would expose those). The reduction goldens use square opaque bitmaps and
-  opaque black backgrounds.
+- Interpolated reduction to a destination axis smaller than two pixels (which the
+  target rejects), and exact signed coefficient values (a gray background with white
+  and black impulses would expose those).
 - A resizable image in a view smaller than its caps, or caps on an oriented image.
   The sampled rectangles of Q17 use an upright image and nonoverlapping caps.
