@@ -1142,6 +1142,20 @@ precondition(germanSize.width > englishSize.width)
             self.assertIn("unsupported string catalog kind variations", rejected.stderr)
             self.assertEqual((bundle / "NashiAppIcons/AppIcon/AppIcon.png").read_bytes(), image)
 
+    def test_swiftui_environment_comparison(self):
+        with tempfile.TemporaryDirectory(prefix="nashi-environment-comparison-") as scratch:
+            executable = Path(scratch) / "environment-comparison"
+            flags = json.loads((REPOSITORY / ".build/nashi-target/flags.json").read_bytes())
+            compiled = subprocess.run(
+                [flags["swiftc"], "-target", flags["triple"], "-swift-version", "6",
+                 "-parse-as-library", *flags["swiftc_flags"],
+                 str(HERE / "SwiftUIEnvironmentComparison.swift"),
+                 *flags["link_flags"], "-o", str(executable)],
+                capture_output=True, text=True, timeout=120)
+            self.assertEqual(compiled.returncode, 0, compiled.stderr)
+            run = subprocess.run([executable], capture_output=True, text=True, timeout=10)
+            self.assertEqual(run.returncode, 0, run.stderr)
+
     def test_swiftui_shape_body_references(self):
         with tempfile.TemporaryDirectory(prefix="nashi-shape-body-") as scratch:
             source = Path(scratch) / "ShapeBody.swift"

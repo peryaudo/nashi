@@ -36,21 +36,22 @@ private func storedChild(_ value: Any, at index: Int) -> (label: String?, value:
     return (name.flatMap { String(validatingCString: $0) }, child)
 }
 
-private struct FunctionField<Value> { let value: Value }
+private struct ReflectionField<Value> { let value: Value }
 
-private func isFunction<T>(_ type: T.Type) -> Bool {
-    var result = false
-    _forEachField(of: FunctionField<T>.self, options: _EachFieldOptions(rawValue: 1 << 1)) { _, _, _, kind in
-        result = kind == .function
+private func metadataKind<T>(_: T.Type) -> _MetadataKind? {
+    var result: _MetadataKind?
+    _forEachField(of: ReflectionField<T>.self) { _, _, _, kind in
+        result = kind
         return false
     }
     return result
 }
 
-private func isFunctionValue<T>(_ value: T) -> Bool { isFunction(T.self) }
+private func isFunction<T>(_ type: T.Type) -> Bool { metadataKind(type) == .function }
 
 private func hasFunctionPayload(_ value: Any) -> Bool {
-    if isFunctionValue(value) { return true }
+    let dynamicType = type(of: value)
+    if isFunction(dynamicType) { return true }
     let style = UnicodeScalar(Int(reflectionStyle(value)))
     guard style == "e" || style == "t" else { return false }
     return (0..<reflectionCount(value, type: type(of: value))).contains {
@@ -59,6 +60,8 @@ private func hasFunctionPayload(_ value: Any) -> Bool {
 }
 
 private func sameFieldBytes<T, F>(_ lhs: T, _ rhs: T, offset: Int, type: F.Type) -> Bool {
+    guard offset >= 0, offset <= MemoryLayout<T>.size,
+          MemoryLayout<F>.size <= MemoryLayout<T>.size - offset else { return false }
     let range = offset..<(offset + MemoryLayout<F>.size)
     return withUnsafeBytes(of: lhs) { left in
         withUnsafeBytes(of: rhs) { right in
@@ -67,14 +70,64 @@ private func sameFieldBytes<T, F>(_ lhs: T, _ rhs: T, offset: Int, type: F.Type)
     }
 }
 
+private func compareDynamicRepresentation(_ lhs: Any, _ rhs: Any) -> (same: Bool, hasPadding: Bool) {
+    guard type(of: lhs) == type(of: rhs) else { return (false, false) }
+    func compare<T>(_: T.Type) -> (same: Bool, hasPadding: Bool) {
+        guard metadataKind(T.self) != .existential,
+              let lhs = lhs as? T, let rhs = rhs as? T else { return (false, false) }
+        return compareRepresentation(lhs, rhs)
+    }
+    let dynamicType = type(of: lhs)
+    return compare(dynamicType)
+}
+
+// Raw enum storage can preserve a function that reflection reabstracts.
+// Before accepting matching bytes, ensure the other payload fields are comparable.
+private func hasComparablePayload(_ value: Any) -> Bool {
+    let dynamicType = type(of: value)
+    if isFunction(dynamicType) { return true }
+    let style = UnicodeScalar(Int(reflectionStyle(value)))
+    if style == "e" || style == "t" {
+        if style == "e", reflectionEnumCase(value) == nil { return false }
+        return (0..<reflectionCount(value, type: dynamicType)).allSatisfy {
+            hasComparablePayload(storedChild(value, at: $0).value)
+        }
+    }
+    return compareDynamicRepresentation(value, value).same
+}
+
 private func compareRepresentation<T>(_ lhs: T, _ rhs: T) -> (same: Bool, hasPadding: Bool) {
+    if let lhs = lhs as? Any.Type, let rhs = rhs as? Any.Type {
+        return (lhs == rhs, false)
+    }
+    if T.self is AnyObject.Type {
+        return ((lhs as AnyObject) === (rhs as AnyObject), false)
+    }
+    guard let kind = metadataKind(T.self) else { return (false, false) }
+    if kind == .existential {
+        return compareDynamicRepresentation(lhs as Any, rhs as Any)
+    }
+    if kind != .struct && kind != .tuple {
+        guard kind == .function || kind == .enum || kind == .optional || kind == .opaque else {
+            return (false, false)
+        }
+        if kind == .enum || kind == .optional {
+            guard hasComparablePayload(lhs) else { return (false, false) }
+        }
+        return (sameFieldBytes(lhs, rhs, offset: 0, type: T.self), false)
+    }
+    let count = reflectionCount(lhs, type: T.self)
+    guard count > 0 || MemoryLayout<T>.size == 0 else { return (false, false) }
     var index = 0
     var same = true
     var hasPadding = false
     var end = 0
-    _forEachField(of: T.self, options: _EachFieldOptions(rawValue: 1 << 1)) { _, offset, type, kind in
+    let complete = _forEachField(of: T.self) { _, offset, type, kind in
+        guard index < count else { return false }
         defer { index += 1 }
         func compare<F>(_: F.Type) {
+            guard offset >= 0, offset <= MemoryLayout<T>.size,
+                  MemoryLayout<F>.size <= MemoryLayout<T>.size - offset else { same = false; return }
             if offset > end { hasPadding = true }
             end = offset + MemoryLayout<F>.size
             // Reflection loads non-strong reference storage correctly. Only compare
@@ -82,22 +135,27 @@ private func compareRepresentation<T>(_ lhs: T, _ rhs: T) -> (same: Bool, hasPad
             let left = storedChild(lhs, at: index).value
             let right = storedChild(rhs, at: index).value
             if kind == .function || ((kind == .enum || kind == .optional) && hasFunctionPayload(left)) {
-                same = same && sameFieldBytes(lhs, rhs, offset: offset, type: F.self)
+                same = same && (kind == .function || hasComparablePayload(left))
+                    && sameFieldBytes(lhs, rhs, offset: offset, type: F.self)
                 return
             }
-            guard let left = left as? F, let right = right as? F else { same = false; return }
-            let comparison = compareRepresentation(left, right)
+            // Existential storage has its own layout. Reflect the concrete values
+            // without repacking them into the declared protocol field type.
+            let comparison: (same: Bool, hasPadding: Bool)
+            if kind == .existential || kind == .existentialMetatype {
+                comparison = compareDynamicRepresentation(left, right)
+            } else {
+                guard let left = left as? F, let right = right as? F else { same = false; return }
+                comparison = compareRepresentation(left, right)
+            }
             same = same && comparison.same
             hasPadding = hasPadding || comparison.hasPadding
         }
         compare(type)
         return same
     }
-    if index > 0 { return (same, hasPadding || end < MemoryLayout<T>.size) }
-    let identical = withUnsafeBytes(of: lhs) { left in
-        withUnsafeBytes(of: rhs) { right in left.elementsEqual(right) }
-    }
-    return (identical, false)
+    guard complete, index == count else { return (false, hasPadding) }
+    return (same, hasPadding || end < MemoryLayout<T>.size)
 }
 
 private func sameRepresentation<T>(_ lhs: T, _ rhs: T) -> Bool {
@@ -108,8 +166,8 @@ private enum FirstComparison {
     case none, state, input
 }
 
-private func compareReferenceBacked<T>(_ lhs: T, _ rhs: Any, firstComparison: FirstComparison) -> Bool? {
-    guard !_isPOD(T.self), let rhs = rhs as? T else { return nil }
+private func compareReferenceBacked<T>(_ lhs: Any, _ rhs: Any, type: T.Type, firstComparison: FirstComparison) -> Bool? {
+    guard !_isPOD(T.self), let lhs = lhs as? T, let rhs = rhs as? T else { return nil }
     guard firstComparison != .none else { return true }
     let comparison = compareRepresentation(lhs, rhs)
     // The first comparison of a nontrivial value with an alignment gap refreshes the body.
@@ -117,18 +175,23 @@ private func compareReferenceBacked<T>(_ lhs: T, _ rhs: Any, firstComparison: Fi
 }
 
 // Compare stored function representations before reflection can reabstract them.
-private func functionFields<T>(_ lhs: T, _ rhs: Any, firstInputComparison: Bool) -> [Int: Bool] {
-    guard let rhs = rhs as? T else { return [:] }
+private func functionFields<T>(_ lhs: Any, _ rhs: Any, type: T.Type, firstInputComparison: Bool) -> [Int: Bool]? {
+    let kind = metadataKind(T.self)
+    guard kind == .struct || kind == .tuple,
+          let lhs = lhs as? T, let rhs = rhs as? T else { return nil }
     var result: [Int: Bool] = [:]
     var index = 0
-    _forEachField(of: T.self, options: _EachFieldOptions(rawValue: 1 << 1)) { _, offset, type, kind in
+    let count = reflectionCount(lhs, type: T.self)
+    guard count > 0 || MemoryLayout<T>.size == 0 else { return nil }
+    let complete = _forEachField(of: T.self) { _, offset, type, kind in
+        guard index < count else { return false }
         defer { index += 1 }
         if kind == .function {
             result[index] = sameFieldBytes(lhs, rhs, offset: offset, type: type)
         } else if kind == .enum || kind == .optional {
             let left = storedChild(lhs, at: index).value
             if !(left is any Equatable) && hasFunctionPayload(left) {
-                if sameFieldBytes(lhs, rhs, offset: offset, type: type) {
+                if hasComparablePayload(left) && sameFieldBytes(lhs, rhs, offset: offset, type: type) {
                     result[index] = true
                 } else if firstInputComparison {
                     result[index] = false
@@ -137,16 +200,16 @@ private func functionFields<T>(_ lhs: T, _ rhs: Any, firstInputComparison: Bool)
         }
         return true
     }
-    return result
+    return complete && index == count ? result : nil
 }
 
-private func equalFunction<T>(_ lhs: T, _ rhs: Any) -> Bool {
-    guard let rhs = rhs as? T else { return false }
+private func equalFunction<T>(_ lhs: Any, _ rhs: Any, type: T.Type) -> Bool {
+    guard let lhs = lhs as? T, let rhs = rhs as? T else { return false }
     return isFunction(T.self) && sameRepresentation(lhs, rhs)
 }
 
-private func compareEnumPayload<T>(_ lhs: T, _ rhs: Any, firstInputComparison: Bool) -> Bool? {
-    guard let rhs = rhs as? T, !(lhs is any Equatable), hasFunctionPayload(lhs) else { return nil }
+private func compareEnumPayload<T>(_ lhs: Any, _ rhs: Any, type: T.Type, firstInputComparison: Bool) -> Bool? {
+    guard let lhs = lhs as? T, let rhs = rhs as? T, !(lhs is any Equatable), hasFunctionPayload(lhs) else { return nil }
     if sameRepresentation(lhs, rhs) { return true }
     return firstInputComparison ? false : nil
 }
@@ -159,7 +222,8 @@ internal func equalEnvironmentValue<Value>(_ lhs: Value, _ rhs: Value, structura
 }
 
 private func equal(_ lhs: Any, _ rhs: Any, structural: Bool = false, firstComparison: FirstComparison = .none) -> Bool {
-    guard type(of: lhs) == type(of: rhs) else { return false }
+    let dynamicType = type(of: lhs)
+    guard dynamicType == type(of: rhs) else { return false }
     if let lhs = lhs as? Any.Type, let rhs = rhs as? Any.Type { return lhs == rhs }
     if let lhs = lhs as? AnyKeyPath, let rhs = rhs as? AnyKeyPath { return lhs == rhs }
     if let lhs = lhs as? WeakNode, let rhs = rhs as? WeakNode { return lhs.value === rhs.value }
@@ -188,7 +252,7 @@ private func equal(_ lhs: Any, _ rhs: Any, structural: Bool = false, firstCompar
         semanticEqual = compare(comparable)
         if !structural || !semanticEqual { return semanticEqual }
         // Reference-backed Equatable values compare their representation once, then their equality.
-        if let same = compareReferenceBacked(lhs, rhs, firstComparison: firstComparison) { return same }
+        if let same = compareReferenceBacked(lhs, rhs, type: dynamicType, firstComparison: firstComparison) { return same }
         if lhs is any BinaryInteger || lhs is any BinaryFloatingPoint || lhs is Bool {
             return true
         }
@@ -199,13 +263,13 @@ private func equal(_ lhs: Any, _ rhs: Any, structural: Bool = false, firstCompar
     case "e":
         guard let a = reflectionEnumCase(lhs), let b = reflectionEnumCase(rhs),
               String(validatingCString: a) == String(validatingCString: b) else { return false }
-        if let same = compareEnumPayload(lhs, rhs, firstInputComparison: firstComparison != .none) { return same }
+        if let same = compareEnumPayload(lhs, rhs, type: dynamicType, firstInputComparison: firstComparison != .none) { return same }
     case "s", "t": break
-    default: return semanticEqual || equalFunction(lhs, rhs)
+    default: return semanticEqual || equalFunction(lhs, rhs, type: dynamicType)
     }
-    let count = reflectionCount(lhs, type: type(of: lhs))
+    let count = reflectionCount(lhs, type: dynamicType)
     guard count == reflectionCount(rhs, type: type(of: rhs)) else { return false }
-    let functions = style == "s" || style == "t" ? functionFields(lhs, rhs, firstInputComparison: firstComparison != .none) : [:]
+    guard let functions = style == "s" || style == "t" ? functionFields(lhs, rhs, type: dynamicType, firstInputComparison: firstComparison != .none) : [:] else { return false }
     for index in 0..<count {
         if let same = functions[index] {
             guard same else { return false }
