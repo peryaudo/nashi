@@ -204,11 +204,11 @@ probes cover the other declared signatures. The content replacement probe observ
 
 | Questions | Public observations |
 |---|---|
-| U1–U6 | `appear_mount_order`, `appear_nested_order`, `appear_two_actions`, `appear_writes_state`, `appear_group_and_empty`, `appear_foreach_members`, `appear_identity`, `disappear_replacement`, `appearance_nil_actions` |
+| U1–U6 | `appear_mount_order`, `appear_nested_order`, `appear_two_actions`, `appear_writes_state`, `appear_group_and_empty`, `appear_foreach_members`, `appear_dynamic_collection`, `appear_identity`, `disappear_replacement`, `appearance_nil_actions` |
 | U7–U13 | `change_initial_false`, `change_initial_order`, `change_captures`, `change_coalescing`, `change_clamps`, `change_writes_other`, `change_external_inputs`, `change_custom_equality`, `change_order`, `change_parent_child_order` |
 | U14–U16 | `receive_current_value`, `receive_passthrough_mount`, `receive_state_assignments`, `receive_stored_publisher`, `receive_rebuilt_publisher`, `receive_changed_publisher` |
 | U17–U19 | `task_started_by_appearance`, `task_external_writes`, `task_external_yield`, `task_detached_result`, `task_write_after_removal` |
-| U20–U25 | `equatable_wrapped_inputs`, `equatable_plain_inputs`, `equatable_direct_wrapper`, `equatable_comparison_baseline`, `equatable_environment_update`, `equatable_value_fields`, `equatable_string_fields`, `equatable_content_replacement` |
+| U20–U25 | `equatable_wrapped_inputs`, `equatable_plain_inputs`, `equatable_direct_wrapper`, `equatable_comparison_baseline`, `equatable_environment_update`, `equatable_value_fields`, `equatable_string_fields`, `equatable_content_replacement`, `equatable_wrapped_unchanged_stateful`, `equatable_wrapped_unchanged_stateless`, `equatable_plain_unchanged_stateful`, `equatable_plain_unchanged_stateless` |
 | U26–U30 | `environmental_resolution_inputs`, `environmental_modifier_scope`, `environmental_equal_result` |
 | U31–U34 | `modifier_receive_state`, `modifier_state_separate_instances`, `modifier_state_environment`, `modifier_state_binding` |
 
@@ -247,3 +247,15 @@ These are alternate inputs to the respective public observations above. Public o
   initial ordering difference recorded in the gaps file. `modifier_state_separate_instances` records separate
   state and five equally sized frame slots for the nested modifiers; `modifier_state_environment` and
   `modifier_state_binding` record updates through the modifier's environment and binding.
+
+## First review additions
+
+- U5: the existing `appear_foreach_members` golden records root updates without changes to the
+  constant-range membership. `appear_dynamic_collection` uses an array with explicit IDs and
+  records member and collection appearance/disappearance, body counts, and frames after appending,
+  inserting, and removing an ID.
+- U20: the four `equatable_*_unchanged_*` public probes change only a parent state value, twice.
+  They observe equality calls and body evaluations for wrapped and plain children, each with
+  and without child state, while all child inputs remain constant.
+
+These additions await oracle observations.
