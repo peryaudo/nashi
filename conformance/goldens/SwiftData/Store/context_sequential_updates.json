@@ -1,0 +1,28 @@
+{
+  "probe": "SwiftData/Store/context_sequential_updates",
+  "records": [
+    {
+      "key": "firstAfterSecondSave",
+      "kind": "value",
+      "value": ["second"]
+    },
+    {
+      "key": "numbers",
+      "kind": "value",
+      "value": [2]
+    },
+    {
+      "key": "labels",
+      "kind": "value",
+      "value": ["second"]
+    },
+    {
+      "key": "sameIdentifier",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5aac25e3dd7a02a8ce245e9df09dc3c936aefa0f7275363821f3b8f495c93215"
+}

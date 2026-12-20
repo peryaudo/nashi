@@ -1,0 +1,44 @@
+{
+  "probe": "SwiftData/Store/relationship_sequential_contexts",
+  "records": [
+    {
+      "key": "localInverse",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "movedMembership",
+      "kind": "value",
+      "value": [
+        [],
+        [10]
+      ]
+    },
+    {
+      "key": "movedInverse",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "storedMembership",
+      "kind": "value",
+      "value": [
+        [],
+        [10]
+      ]
+    },
+    {
+      "key": "storedParents",
+      "kind": "value",
+      "value": [2]
+    },
+    {
+      "key": "storedInverse",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8351bd1e8ae89a588b482b8586b7f3b20426737e72e976ed8b0272b0538a670a"
+}

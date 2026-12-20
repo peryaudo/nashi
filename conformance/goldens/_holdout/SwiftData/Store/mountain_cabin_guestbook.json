@@ -1,0 +1,28 @@
+{
+  "probe": "SwiftData/Store/mountain_cabin_guestbook",
+  "records": [
+    {
+      "key": "visible",
+      "kind": "value",
+      "value": ["birch"]
+    },
+    {
+      "key": "codes",
+      "kind": "value",
+      "value": [9]
+    },
+    {
+      "key": "nicknames",
+      "kind": "value",
+      "value": ["birch"]
+    },
+    {
+      "key": "sameIdentifier",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "dc7b1ae09ed062dd66f4325e03e92b06f5e790a1fc5d9504f8c54944a385350e"
+}
