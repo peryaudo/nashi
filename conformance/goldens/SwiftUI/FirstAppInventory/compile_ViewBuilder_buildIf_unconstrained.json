@@ -1,0 +1,13 @@
+{
+  "probe": "SwiftUI/FirstAppInventory/compile_ViewBuilder_buildIf_unconstrained",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d23e6733bcadb9a6d890d2a91ec0dd0ac2dfe1252cde8846ff66d3a0baeb2ae1"
+}
