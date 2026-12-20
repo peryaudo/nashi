@@ -1,4 +1,870 @@
 {
   "module": "SwiftData",
-  "symbols": []
+  "symbols": [
+    {
+      "name": "Model()",
+      "kind": "macro",
+      "declaration": "@attached(member, conformances: Observable, PersistentModel, Sendable, names: named(_$backingData), named(persistentBackingData), named(schemaMetadata), named(init), named(_$observationRegistrar), named(_SwiftDataNoType), named(access), named(withMutation)) @attached(memberAttribute) @attached(extension, conformances: Observable, PersistentModel, Sendable) macro Model()",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "visionOS": "1.0",
+        "watchOS": "10.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftdata/model()",
+      "area": "SwiftData/Macros",
+      "compileProbe": "SwiftData/FirstAppInventory/compile_ownership_macro_Model"
+    },
+    {
+      "name": "Attribute(_:originalName:hashModifier:)",
+      "kind": "macro",
+      "declaration": "@attached(peer) macro Attribute(_ options: Schema.Attribute.Option..., originalName: String? = nil, hashModifier: String? = nil)",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "visionOS": "1.0",
+        "watchOS": "10.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftdata/attribute(_:originalname:hashmodifier:)",
+      "area": "SwiftData/Macros",
+      "compileProbe": "SwiftData/FirstAppInventory/compile_macro_Attribute_arguments"
+    },
+    {
+      "name": "Relationship(_:deleteRule:minimumModelCount:maximumModelCount:originalName:inverse:hashModifier:)",
+      "kind": "macro",
+      "declaration": "@attached(peer) macro Relationship(_ options: Schema.Relationship.Option..., deleteRule: Schema.Relationship.DeleteRule = .nullify, minimumModelCount: Int? = 0, maximumModelCount: Int? = 0, originalName: String? = nil, inverse: AnyKeyPath? = nil, hashModifier: String? = nil)",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "visionOS": "1.0",
+        "watchOS": "10.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftdata/relationship(_:deleterule:minimummodelcount:maximummodelcount:originalname:inverse:hashmodifier:)",
+      "area": "SwiftData/Macros",
+      "compileProbe": "SwiftData/FirstAppInventory/compile_macro_Relationship_arguments"
+    },
+    {
+      "name": "Transient()",
+      "kind": "macro",
+      "declaration": "@attached(peer) macro Transient()",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "visionOS": "1.0",
+        "watchOS": "10.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftdata/transient()",
+      "area": "SwiftData/Macros",
+      "compileProbe": "SwiftData/FirstAppInventory/compile_ownership_macro_Transient"
+    },
+    {
+      "name": "ModelActor()",
+      "kind": "macro",
+      "declaration": "@attached(member, names: named(modelExecutor), named(modelContainer), named(init)) @attached(extension, conformances: ModelActor) macro ModelActor()",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "visionOS": "1.0",
+        "watchOS": "10.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftdata/modelactor()",
+      "area": "SwiftData/Macros",
+      "compileProbe": "SwiftData/FirstAppInventory/compile_ownership_macro_ModelActor"
+    },
+    {
+      "name": "Query()",
+      "kind": "macro",
+      "declaration": "@attached(accessor) @attached(peer, names: prefixed(`_`)) macro Query()",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "visionOS": "1.0",
+        "watchOS": "10.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftdata/query()",
+      "area": "SwiftData/Query",
+      "compileProbe": "SwiftData/FirstAppInventory/compile_macro_Query"
+    },
+    {
+      "name": "Query",
+      "kind": "struct",
+      "declaration": "@MainActor @preconcurrency struct Query<Element, Result> where Element : PersistentModel",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "visionOS": "1.0",
+        "watchOS": "10.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftdata/query",
+      "area": "SwiftData/Query",
+      "compileProbe": "SwiftData/FirstAppInventory/compile_ownership_type_Query",
+      "membersTranscribed": false
+    },
+    {
+      "name": "Query:DynamicProperty",
+      "kind": "conformance",
+      "declaration": "extension Query : SwiftUI.DynamicProperty",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "visionOS": "1.0",
+        "watchOS": "10.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftdata/query",
+      "area": "SwiftData/Query",
+      "compileProbe": "SwiftData/FirstAppInventory/compile_conformances_FirstApp"
+    },
+    {
+      "name": "Query.init(filter:sort:transaction:)",
+      "kind": "init",
+      "declaration": "@MainActor @preconcurrency init(filter: Predicate<Element>? = nil, sort descriptors: [SortDescriptor<Element>] = [], transaction: Transaction? = nil) where Result == [Element]",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "visionOS": "1.0",
+        "watchOS": "10.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftdata/query/init(filter:sort:transaction:)",
+      "area": "SwiftData/Query",
+      "compileProbe": "SwiftData/FirstAppInventory/compile_Query_init_transaction"
+    },
+    {
+      "name": "PersistentModel",
+      "kind": "protocol",
+      "declaration": "protocol PersistentModel : AnyObject, Observable, Hashable, Identifiable, SendableMetatype",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "visionOS": "1.0",
+        "watchOS": "10.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftdata/persistentmodel",
+      "area": "SwiftData/Store",
+      "compileProbe": "SwiftData/FirstAppInventory/compile_ownership_type_PersistentModel",
+      "membersTranscribed": false
+    },
+    {
+      "name": "ModelActor",
+      "kind": "protocol",
+      "declaration": "protocol ModelActor : Actor",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "visionOS": "1.0",
+        "watchOS": "10.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftdata/modelactor",
+      "area": "SwiftData/Store",
+      "compileProbe": "SwiftData/FirstAppInventory/compile_type_ModelActor",
+      "membersTranscribed": false
+    },
+    {
+      "name": "ModelActor.modelContainer",
+      "kind": "property",
+      "declaration": "nonisolated var modelContainer: ModelContainer { get }",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "visionOS": "1.0",
+        "watchOS": "10.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftdata/modelactor/modelcontainer",
+      "area": "SwiftData/Store",
+      "compileProbe": "SwiftData/FirstAppInventory/compile_ownership_member_ModelActor_modelContainer"
+    },
+    {
+      "name": "ModelActor.modelContext",
+      "kind": "property",
+      "declaration": "var modelContext: ModelContext { get }",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "visionOS": "1.0",
+        "watchOS": "10.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftdata/modelactor/modelcontext",
+      "area": "SwiftData/Store",
+      "compileProbe": "SwiftData/FirstAppInventory/compile_ownership_member_ModelActor_modelContext"
+    },
+    {
+      "name": "Schema",
+      "kind": "class",
+      "declaration": "final class Schema",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "visionOS": "1.0",
+        "watchOS": "10.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftdata/schema",
+      "area": "SwiftData/Store",
+      "compileProbe": "SwiftData/FirstAppInventory/compile_ownership_type_Schema",
+      "membersTranscribed": false
+    },
+    {
+      "name": "Schema.init(_:version:)",
+      "kind": "init",
+      "declaration": "init(_ types: [any PersistentModel.Type], version: Schema.Version = Version(1, 0, 0))",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "visionOS": "1.0",
+        "watchOS": "10.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftdata/schema/init(_:version:)-8jo9o",
+      "area": "SwiftData/Store",
+      "compileProbe": "SwiftData/FirstAppInventory/compile_Schema_init_types"
+    },
+    {
+      "name": "Schema.Version",
+      "kind": "struct",
+      "declaration": "struct Version",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "visionOS": "1.0",
+        "watchOS": "10.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftdata/schema/version-swift.struct",
+      "area": "SwiftData/Store",
+      "compileProbe": "SwiftData/FirstAppInventory/compile_ownership_type_Schema_Version",
+      "membersTranscribed": false
+    },
+    {
+      "name": "Schema.Version.init(_:_:_:)",
+      "kind": "init",
+      "declaration": "init(_ major: Int, _ minor: Int, _ patch: Int)",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "visionOS": "1.0",
+        "watchOS": "10.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftdata/schema/version-swift.struct/init(_:_:_:)",
+      "area": "SwiftData/Store",
+      "compileProbe": "SwiftData/FirstAppInventory/compile_Schema_Version_init"
+    },
+    {
+      "name": "Schema.Attribute",
+      "kind": "class",
+      "declaration": "class Attribute",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "visionOS": "1.0",
+        "watchOS": "10.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftdata/schema/attribute",
+      "area": "SwiftData/Store",
+      "compileProbe": "SwiftData/FirstAppInventory/compile_types_named_in_declarations",
+      "membersTranscribed": false
+    },
+    {
+      "name": "Schema.Attribute.Option",
+      "kind": "struct",
+      "declaration": "struct Option",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "visionOS": "1.0",
+        "watchOS": "10.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftdata/schema/attribute/option",
+      "area": "SwiftData/Store",
+      "compileProbe": "SwiftData/FirstAppInventory/compile_types_named_in_declarations",
+      "membersTranscribed": false
+    },
+    {
+      "name": "Schema.Attribute.Option.unique",
+      "kind": "property",
+      "declaration": "static var unique: Schema.Attribute.Option { get }",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "visionOS": "1.0",
+        "watchOS": "10.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftdata/schema/attribute/option/unique",
+      "area": "SwiftData/Store",
+      "compileProbe": "SwiftData/FirstAppInventory/compile_Schema_Attribute_Option_unique"
+    },
+    {
+      "name": "Schema.Relationship",
+      "kind": "class",
+      "declaration": "final class Relationship",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "visionOS": "1.0",
+        "watchOS": "10.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftdata/schema/relationship",
+      "area": "SwiftData/Store",
+      "compileProbe": "SwiftData/FirstAppInventory/compile_types_named_in_declarations",
+      "membersTranscribed": false
+    },
+    {
+      "name": "Schema.Relationship.Option",
+      "kind": "struct",
+      "declaration": "struct Option",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "visionOS": "1.0",
+        "watchOS": "10.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftdata/schema/relationship/option",
+      "area": "SwiftData/Store",
+      "compileProbe": "SwiftData/FirstAppInventory/compile_types_named_in_declarations",
+      "membersTranscribed": false
+    },
+    {
+      "name": "Schema.Relationship.DeleteRule",
+      "kind": "enum",
+      "declaration": "enum DeleteRule",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "visionOS": "1.0",
+        "watchOS": "10.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftdata/schema/relationship/deleterule-swift.enum",
+      "area": "SwiftData/Store",
+      "compileProbe": "SwiftData/FirstAppInventory/compile_types_named_in_declarations",
+      "membersTranscribed": false
+    },
+    {
+      "name": "Schema.Relationship.DeleteRule.nullify",
+      "kind": "case",
+      "declaration": "case nullify",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "visionOS": "1.0",
+        "watchOS": "10.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftdata/schema/relationship/deleterule-swift.enum/nullify",
+      "area": "SwiftData/Store",
+      "compileProbe": "SwiftData/FirstAppInventory/compile_default_argument_values"
+    },
+    {
+      "name": "SchemaMigrationPlan",
+      "kind": "protocol",
+      "declaration": "protocol SchemaMigrationPlan : SendableMetatype",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "visionOS": "1.0",
+        "watchOS": "10.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftdata/schemamigrationplan",
+      "area": "SwiftData/Store",
+      "compileProbe": "SwiftData/FirstAppInventory/compile_types_named_in_declarations",
+      "membersTranscribed": false
+    },
+    {
+      "name": "DataStoreConfiguration",
+      "kind": "protocol",
+      "declaration": "protocol DataStoreConfiguration : Hashable",
+      "availability": {
+        "iOS": "18.0",
+        "iPadOS": "18.0",
+        "macCatalyst": "18.0",
+        "macOS": "15.0",
+        "tvOS": "18.0",
+        "visionOS": "2.0",
+        "watchOS": "11.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftdata/datastoreconfiguration",
+      "area": "SwiftData/Store",
+      "compileProbe": "SwiftData/FirstAppInventory/compile_types_named_in_declarations",
+      "membersTranscribed": false
+    },
+    {
+      "name": "DataStoreConfiguration.name",
+      "kind": "property",
+      "declaration": "var name: String { get }",
+      "availability": {
+        "iOS": "18.0",
+        "iPadOS": "18.0",
+        "macCatalyst": "18.0",
+        "macOS": "15.0",
+        "tvOS": "18.0",
+        "visionOS": "2.0",
+        "watchOS": "11.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftdata/datastoreconfiguration/name",
+      "area": "SwiftData/Store",
+      "compileProbe": "SwiftData/FirstAppInventory/compile_DataStoreConfiguration_name"
+    },
+    {
+      "name": "ModelConfiguration",
+      "kind": "struct",
+      "declaration": "struct ModelConfiguration",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "visionOS": "1.0",
+        "watchOS": "10.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftdata/modelconfiguration",
+      "area": "SwiftData/Store",
+      "compileProbe": "SwiftData/FirstAppInventory/compile_ownership_type_ModelConfiguration",
+      "membersTranscribed": false
+    },
+    {
+      "name": "ModelConfiguration:DataStoreConfiguration",
+      "kind": "conformance",
+      "declaration": "extension ModelConfiguration : DataStoreConfiguration",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "visionOS": "1.0",
+        "watchOS": "10.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftdata/modelconfiguration",
+      "area": "SwiftData/Store",
+      "compileProbe": "SwiftData/FirstAppInventory/compile_conformances_FirstApp"
+    },
+    {
+      "name": "ModelConfiguration:Hashable",
+      "kind": "conformance",
+      "declaration": "extension ModelConfiguration : Hashable",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "visionOS": "1.0",
+        "watchOS": "10.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftdata/modelconfiguration",
+      "area": "SwiftData/Store",
+      "compileProbe": "SwiftData/FirstAppInventory/compile_conformances_FirstApp"
+    },
+    {
+      "name": "ModelConfiguration.name",
+      "kind": "property",
+      "declaration": "var name: String { get }",
+      "requirementOf": "DataStoreConfiguration",
+      "availability": {
+        "iOS": "18.0",
+        "iPadOS": "18.0",
+        "macCatalyst": "18.0",
+        "macOS": "15.0",
+        "tvOS": "18.0",
+        "visionOS": "2.0",
+        "watchOS": "11.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftdata/datastoreconfiguration/name",
+      "area": "SwiftData/Store",
+      "compileProbe": "SwiftData/FirstAppInventory/compile_ownership_member_ModelConfiguration_name"
+    },
+    {
+      "name": "ModelConfiguration.init(_:schema:isStoredInMemoryOnly:allowsSave:groupContainer:cloudKitDatabase:)",
+      "kind": "init",
+      "declaration": "init(_ name: String? = nil, schema: Schema? = nil, isStoredInMemoryOnly: Bool = false, allowsSave: Bool = true, groupContainer: ModelConfiguration.GroupContainer = .automatic, cloudKitDatabase: ModelConfiguration.CloudKitDatabase = .automatic)",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "visionOS": "1.0",
+        "watchOS": "10.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftdata/modelconfiguration/init(_:schema:isstoredinmemoryonly:allowssave:groupcontainer:cloudkitdatabase:)",
+      "area": "SwiftData/Store",
+      "compileProbe": "SwiftData/FirstAppInventory/compile_ModelConfiguration_init_arguments"
+    },
+    {
+      "name": "ModelConfiguration.GroupContainer",
+      "kind": "struct",
+      "declaration": "struct GroupContainer",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "visionOS": "1.0",
+        "watchOS": "10.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftdata/modelconfiguration/groupcontainer-swift.struct",
+      "area": "SwiftData/Store",
+      "compileProbe": "SwiftData/FirstAppInventory/compile_types_named_in_declarations",
+      "membersTranscribed": false
+    },
+    {
+      "name": "ModelConfiguration.GroupContainer.automatic",
+      "kind": "property",
+      "declaration": "static var automatic: ModelConfiguration.GroupContainer { get }",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "visionOS": "1.0",
+        "watchOS": "10.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftdata/modelconfiguration/groupcontainer-swift.struct/automatic",
+      "area": "SwiftData/Store",
+      "compileProbe": "SwiftData/FirstAppInventory/compile_default_argument_values"
+    },
+    {
+      "name": "ModelConfiguration.CloudKitDatabase",
+      "kind": "struct",
+      "declaration": "struct CloudKitDatabase",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "visionOS": "1.0",
+        "watchOS": "10.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftdata/modelconfiguration/cloudkitdatabase-swift.struct",
+      "area": "SwiftData/Store",
+      "compileProbe": "SwiftData/FirstAppInventory/compile_types_named_in_declarations",
+      "membersTranscribed": false
+    },
+    {
+      "name": "ModelConfiguration.CloudKitDatabase.automatic",
+      "kind": "property",
+      "declaration": "static var automatic: ModelConfiguration.CloudKitDatabase { get }",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "visionOS": "1.0",
+        "watchOS": "10.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftdata/modelconfiguration/cloudkitdatabase-swift.struct/automatic",
+      "area": "SwiftData/Store",
+      "compileProbe": "SwiftData/FirstAppInventory/compile_default_argument_values"
+    },
+    {
+      "name": "ModelContainer",
+      "kind": "class",
+      "declaration": "class ModelContainer",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "visionOS": "1.0",
+        "watchOS": "10.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftdata/modelcontainer",
+      "area": "SwiftData/Store",
+      "compileProbe": "SwiftData/FirstAppInventory/compile_ownership_type_ModelContainer",
+      "membersTranscribed": false
+    },
+    {
+      "name": "ModelContainer.init(for:migrationPlan:configurations:)",
+      "kind": "init",
+      "declaration": "init(for givenSchema: Schema, migrationPlan: (any SchemaMigrationPlan.Type)? = nil, configurations: [ModelConfiguration]) throws",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "visionOS": "1.0",
+        "watchOS": "10.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftdata/modelcontainer/init(for:migrationplan:configurations:)-1czix",
+      "area": "SwiftData/Store",
+      "compileProbe": "SwiftData/FirstAppInventory/compile_ModelContainer_init_migrationPlan"
+    },
+    {
+      "name": "ModelContainer.init(for:configurations:)",
+      "kind": "init",
+      "declaration": "init(for givenSchema: Schema, configurations: [any DataStoreConfiguration]) throws",
+      "availability": {
+        "iOS": "18.0",
+        "iPadOS": "18.0",
+        "macCatalyst": "18.0",
+        "macOS": "15.0",
+        "tvOS": "18.0",
+        "visionOS": "2.0",
+        "watchOS": "11.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftdata/modelcontainer/init(for:configurations:)-93ifi",
+      "area": "SwiftData/Store",
+      "compileProbe": "SwiftData/FirstAppInventory/compile_ModelContainer_init_dataStoreConfigurations"
+    },
+    {
+      "name": "ModelContainer.configurations",
+      "kind": "property",
+      "declaration": "var configurations: Set<ModelConfiguration> { get set }",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "visionOS": "1.0",
+        "watchOS": "10.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftdata/modelcontainer/configurations",
+      "area": "SwiftData/Store",
+      "compileProbe": "SwiftData/FirstAppInventory/compile_ModelContainer_configurations"
+    },
+    {
+      "name": "ModelContainer.mainContext",
+      "kind": "property",
+      "declaration": "@MainActor var mainContext: ModelContext { get }",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "visionOS": "1.0",
+        "watchOS": "10.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftdata/modelcontainer/maincontext",
+      "area": "SwiftData/Store",
+      "compileProbe": "SwiftData/FirstAppInventory/compile_ModelContainer_mainContext"
+    },
+    {
+      "name": "ModelContext",
+      "kind": "class",
+      "declaration": "class ModelContext",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "visionOS": "1.0",
+        "watchOS": "10.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftdata/modelcontext",
+      "area": "SwiftData/Store",
+      "compileProbe": "SwiftData/FirstAppInventory/compile_ownership_type_ModelContext",
+      "membersTranscribed": false
+    },
+    {
+      "name": "ModelContext.fetch(_:)",
+      "kind": "method",
+      "declaration": "func fetch<T>(_ descriptor: FetchDescriptor<T>) throws -> [T] where T : PersistentModel",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "visionOS": "1.0",
+        "watchOS": "10.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftdata/modelcontext/fetch(_:)",
+      "area": "SwiftData/Store",
+      "compileProbe": "SwiftData/FirstAppInventory/compile_ModelContext_fetch"
+    },
+    {
+      "name": "ModelContext.insert(_:)",
+      "kind": "method",
+      "declaration": "func insert<T>(_ model: T) where T : PersistentModel",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "visionOS": "1.0",
+        "watchOS": "10.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftdata/modelcontext/insert(_:)",
+      "area": "SwiftData/Store",
+      "compileProbe": "SwiftData/FirstAppInventory/compile_ModelContext_insert"
+    },
+    {
+      "name": "ModelContext.transaction(block:)",
+      "kind": "method",
+      "declaration": "func transaction(block: () throws -> Void) throws",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "visionOS": "1.0",
+        "watchOS": "10.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftdata/modelcontext/transaction(block:)",
+      "area": "SwiftData/Store",
+      "compileProbe": "SwiftData/FirstAppInventory/compile_ModelContext_transaction"
+    },
+    {
+      "name": "FetchDescriptor",
+      "kind": "struct",
+      "declaration": "struct FetchDescriptor<T> where T : PersistentModel",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "visionOS": "1.0",
+        "watchOS": "10.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftdata/fetchdescriptor",
+      "area": "SwiftData/Store",
+      "compileProbe": "SwiftData/FirstAppInventory/compile_ownership_type_FetchDescriptor",
+      "membersTranscribed": false
+    },
+    {
+      "name": "FetchDescriptor.init(predicate:sortBy:)",
+      "kind": "init",
+      "declaration": "init(predicate: Predicate<T>? = nil, sortBy: [SortDescriptor<T>] = [])",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "macOS": "14.0",
+        "tvOS": "17.0",
+        "visionOS": "1.0",
+        "watchOS": "10.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swiftdata/fetchdescriptor/init(predicate:sortby:)",
+      "area": "SwiftData/Store",
+      "compileProbe": "SwiftData/FirstAppInventory/compile_FetchDescriptor_init_arguments"
+    }
+  ]
 }

@@ -1,0 +1,193 @@
+<!-- SPDX-License-Identifier: Apache-2.0 -->
+# SwiftData/FirstAppInventory
+
+Spec memo for the symbols of `SwiftData` that [docs/first-app.md](../../first-app.md) lists for the first
+app and its package dependency. It is a baseline item (PROMPT.md §7.6): `api-docs` entries, compile
+probes and goldens, with nothing under `Sources/`. Behavior is not probed here.
+
+## Sources
+
+Fetched 2026-12-19 from developer.apple.com (the JSON form of each reference page), more than one second
+apart. The page of each symbol is the `url` of its entry in `api-docs/SwiftData.json`; the pages cited
+below are these.
+
+| Tag | Page |
+|---|---|
+| [SD] | https://developer.apple.com/documentation/swiftdata |
+| [MC] | https://developer.apple.com/documentation/swiftdata/modelconfiguration |
+| [MCi] | https://developer.apple.com/documentation/swiftdata/modelconfiguration/init(_:schema:isstoredinmemoryonly:allowssave:groupcontainer:cloudkitdatabase:) |
+| [DSC] | https://developer.apple.com/documentation/swiftdata/datastoreconfiguration |
+| [DSCn] | https://developer.apple.com/documentation/swiftdata/datastoreconfiguration/name |
+| [C1] | https://developer.apple.com/documentation/swiftdata/modelcontainer/init(for:migrationplan:configurations:)-1czix |
+| [C2] | https://developer.apple.com/documentation/swiftdata/modelcontainer/init(for:configurations:)-93ifi |
+| [Cc] | https://developer.apple.com/documentation/swiftdata/modelcontainer/configurations |
+| [Cm] | https://developer.apple.com/documentation/swiftdata/modelcontainer/maincontext |
+| [X] | https://developer.apple.com/documentation/swiftdata/modelcontext |
+| [Xf] | https://developer.apple.com/documentation/swiftdata/modelcontext/fetch(_:) |
+| [Xi] | https://developer.apple.com/documentation/swiftdata/modelcontext/insert(_:) |
+| [Xt] | https://developer.apple.com/documentation/swiftdata/modelcontext/transaction(block:) |
+| [FD] | https://developer.apple.com/documentation/swiftdata/fetchdescriptor/init(predicate:sortby:) |
+| [Q] | https://developer.apple.com/documentation/swiftdata/query |
+| [Qt] | https://developer.apple.com/documentation/swiftdata/query/init(filter:sort:transaction:) |
+| [Qa] | https://developer.apple.com/documentation/swiftdata/query/init(filter:sort:animation:) |
+| [Qm] | https://developer.apple.com/documentation/swiftdata/query() |
+| [S8] | https://developer.apple.com/documentation/swiftdata/schema/init(_:version:)-8jo9o |
+| [S1] | https://developer.apple.com/documentation/swiftdata/schema/init(_:version:)-1aea5 |
+| [Vi] | https://developer.apple.com/documentation/swiftdata/schema/version-swift.struct/init(_:_:_:) |
+| [mM] | https://developer.apple.com/documentation/swiftdata/model() |
+| [mA] | https://developer.apple.com/documentation/swiftdata/attribute(_:originalname:hashmodifier:) |
+| [mR] | https://developer.apple.com/documentation/swiftdata/relationship(_:deleterule:minimummodelcount:maximummodelcount:originalname:inverse:hashmodifier:) |
+| [mT] | https://developer.apple.com/documentation/swiftdata/transient() |
+| [mMA] | https://developer.apple.com/documentation/swiftdata/modelactor() |
+| [uniq] | https://developer.apple.com/documentation/swiftdata/schema/attribute/option/unique |
+
+## Scope and ownership
+
+The area owns no type. By ADR-0186 a type's entries belong to the area that implements it, so each entry
+is under one of three areas of the backlog, and all compile probes are this area's:
+
+| Area | Entries |
+|---|---|
+| `SwiftData/Macros` | `Model()`, `Attribute(...)`, `Relationship(...)`, `Transient()`, `ModelActor()` |
+| `SwiftData/Query` | the struct `Query`, its conformance and initializer, and the macro `Query()` |
+| `SwiftData/Store` | everything else |
+
+None of the three is listed in `conformance/TARGET_AREAS.txt` by this item. Every type entry has
+`membersTranscribed` false: only the members the first app uses are entered, and the owning area
+transcribes the rest. A coverage figure computed now says nothing about the whole module.
+
+An entry of kind `macro` is named with its argument labels, as its page titles it. This keeps the macro
+`ModelActor()` apart from the protocol `ModelActor`, and `Query()` from the struct `Query`.
+
+### Spellings of the report and their entries
+
+A spelling not in this table has an entry of the same name.
+
+| Report | Entry |
+|---|---|
+| `Model`, `Transient` | `Model()`, `Transient()` |
+| `Attribute` | `Attribute(_:originalName:hashModifier:)` |
+| `Relationship` | `Relationship(_:deleteRule:minimumModelCount:maximumModelCount:originalName:inverse:hashModifier:)` |
+| `ModelActor` (written `@ModelActor`) | `ModelActor()`; the protocol is the owner of the two actor members |
+| `Query` (type and `@Query`) | the struct `Query`; the app also writes `@Query var query: [T]`, which is `Query()` |
+| `Attribute(.unique)` | `Schema.Attribute.Option.unique` |
+| `ModelContext.transaction()` | `ModelContext.transaction(block:)`, called with a trailing closure |
+| `FetchDescriptor.init(predicate:)` | `FetchDescriptor.init(predicate:sortBy:)`, the second argument defaulted |
+| `Query.init(filter:sort:)` | `Query.init(filter:sort:transaction:)`, the third argument defaulted |
+| `ModelConfiguration.init(_:schema:isStoredInMemoryOnly:)` | `ModelConfiguration.init(_:schema:isStoredInMemoryOnly:allowsSave:groupContainer:cloudKitDatabase:)`, three arguments defaulted |
+| `ModelContainer.init(for:configurations:)` | two entries: `ModelContainer.init(for:migrationPlan:configurations:)` with the plan defaulted, and `ModelContainer.init(for:configurations:)` |
+
+### Entries the report does not list
+
+The declarations above cannot be written without the types and default values they name, so these have
+entries too: `Schema.Attribute`, `Schema.Attribute.Option`, `Schema.Relationship`,
+`Schema.Relationship.Option`, `Schema.Relationship.DeleteRule` with `nullify`, `SchemaMigrationPlan`,
+`DataStoreConfiguration` with `name`, `ModelConfiguration.GroupContainer` and
+`ModelConfiguration.CloudKitDatabase` with `automatic` each, and the conformances
+`ModelConfiguration:Hashable` (an element of a `Set` in [Cc]),
+`ModelConfiguration:DataStoreConfiguration` and `Query:DynamicProperty`.
+
+Not entered, for the owning areas: the other conformances the type pages list, the requirements of
+`PersistentModel`, `SchemaMigrationPlan` and `DataStoreConfiguration` beyond those named here, and the
+members the macro expansions need (`BackingData`, `Schema.PropertyMetadata`, `modelExecutor` and others).
+
+## What the declarations say
+
+- Availability of all entries is iOS, iPadOS, Mac Catalyst and tvOS 17.0, macOS 14.0, visionOS 1.0 and
+  watchOS 10.0, except what rests on `DataStoreConfiguration`: the protocol, its `name`, the conformance
+  and witness of `ModelConfiguration`, and [C2] are iOS, iPadOS, Mac Catalyst and tvOS 18.0, macOS 15.0,
+  visionOS 2.0, watchOS 11.0. None is deprecated.
+- The two container initializers are failable only by throwing. Both fit the app's call
+  `ModelContainer(for: schema, configurations: [configuration])`: [C1] takes `[ModelConfiguration]` and
+  an optional migration plan type that defaults to nil; [C2] takes `[any DataStoreConfiguration]`.
+- `Schema.init(_:version:)` has an array form [S8] and a variadic form [S1]. The app passes an array, so
+  only [S8] is entered; [S1] dates from iOS 26.0. The version defaults to 1.0.0.
+- `ModelContainer.configurations` can be read and set [Cc]. `mainContext` is read-only and isolated to
+  the main actor [Cm].
+- `ModelActor.modelContainer` is `nonisolated`; `ModelActor.modelContext` is isolated to the actor.
+- `Query` is a struct isolated to the main actor with two generic parameters, `Element` (a
+  `PersistentModel`) and `Result`. The initializer exists where `Result` is `[Element]`. Of the two forms
+  with a filter and a list of descriptors, only [Qt] gives its last parameter a default; [Qa] requires an
+  `Animation`, so the app's call without one is [Qt].
+- The pages of `Query` and of its macro name SwiftUI as a related module of SwiftData [Q] [Qm], which the
+  other pages read here do not. The existing goldens import both modules.
+- The macro signatures: `Attribute` takes variadic `Schema.Attribute.Option` values, an original name and
+  a hash modifier [mA]; `Relationship` takes variadic options, a delete rule (default `.nullify`), a
+  minimum and a maximum model count (both default 0), an original name, an inverse as `AnyKeyPath?` and a
+  hash modifier [mR]; the other three take nothing. `Query()` is an accessor macro that also makes a peer
+  with a leading underscore [Qm]; the app assigns that peer in an initializer.
+
+### `ModelConfiguration.name`
+
+[MC] lists no member `name`, and the address where it would be answers 404. What is documented is the
+requirement `DataStoreConfiguration.name`, a read-only `String` [DSCn], and that `ModelConfiguration`
+conforms to that protocol [MC]. The entry is therefore the witness: `requirementOf` names the protocol,
+and the URL and the availability are those of the requirement. The golden
+`SwiftData/FirstAppInventory/compile_ownership_member_ModelConfiguration_name` records that the pinned
+SDK accepts `configuration.name` as a `String`.
+
+## Documented behavior, for the areas that will test it
+
+- Container: with an empty array of configurations the framework makes one `ModelConfiguration` from the
+  app's entitlements and the type's defaults [C1] [Cc].
+- `Schema.Version`: no component may be negative [Vi].
+- `fetch(_:)` gives an empty array when nothing matches [Xf]; a descriptor without a predicate matches all
+  models of its type [FD].
+- `insert(_:)` gives the model a temporary identifier, which the first save replaces with a permanent one;
+  `rollback()` before that save drops the model [Xi]. Inserting the root of a graph of related models
+  inserts the graph [X].
+- `transaction(block:)` runs the closure, then writes the pending inserts, changes and deletes [Xt].
+- A `.unique` attribute has no equal values among the models of one type [uniq].
+- `@Model` adds conformance to `PersistentModel` and `Observable` [mM]. `@Transient` keeps a property out
+  of the store and needs a default value unless the property is optional [mT]. `@ModelActor` generates what
+  the protocol `ModelActor` requires [mMA].
+- The model counts of a relationship are enforced for an optional property only when it is not nil [mR].
+
+## Compile probes
+
+Each only type-checks its references and records `compiles`; none opens a store, and a closure that uses
+a container or a context is never called. The 27 probes `compile_ownership_*` exist with goldens, and the
+entries name one of them where it already states the whole type. The other entries name the probes below,
+which do not exist yet. An explicit type annotation on every value is what makes them check a signature.
+
+| Probe | Must reference |
+|---|---|
+| `compile_macro_Attribute_arguments` | on a `@Model` class, one `String` property with `@Attribute(.unique, originalName: "old", hashModifier: "1")` |
+| `compile_macro_Relationship_arguments` | on a `@Model` class, one to-many property with every label of the macro, in order, the rule `.nullify` and an `inverse` key path to a second `@Model` class |
+| `compile_macro_Query` | a `View` struct with `@Query var items: [Model]` and an initializer that assigns `_items` from a parameter of type `Query<Model, [Model]>`, as the app writes it |
+| `compile_Query_init_transaction` | the initializer with all three labels, typed `Predicate<Model>?`, `[SortDescriptor<Model>]`, `Transaction?`, giving `Query<Model, [Model]>`; and the call with `filter` and `sort` alone |
+| `compile_type_ModelActor` | `(any ModelActor).self`, and a generic function that passes a value constrained to `ModelActor` to one constrained to `Actor` |
+| `compile_Schema_init_types` | the initializer with `[any PersistentModel.Type]` and `Schema.Version`, giving `Schema`; and the call without `version` |
+| `compile_Schema_Version_init` | `Schema.Version.init(_:_:_:)` as `(Int, Int, Int) -> Schema.Version` |
+| `compile_Schema_Attribute_Option_unique` | `Schema.Attribute.Option.unique` as `Schema.Attribute.Option` |
+| `compile_types_named_in_declarations` | the metatypes of `Schema.Attribute`, `Schema.Attribute.Option`, `Schema.Relationship`, `Schema.Relationship.Option`, `Schema.Relationship.DeleteRule`, `ModelConfiguration.GroupContainer`, `ModelConfiguration.CloudKitDatabase`, and of `any SchemaMigrationPlan` and `any DataStoreConfiguration` |
+| `compile_default_argument_values` | `.nullify` and the two `.automatic`, each given to a name of its type |
+| `compile_DataStoreConfiguration_name` | in a generic function over `C: DataStoreConfiguration`, `name` as `String` |
+| `compile_conformances_FirstApp` | `ModelConfiguration` passed to generic parameters constrained to `Hashable` and to `DataStoreConfiguration`, and `Query<Model, [Model]>` to one constrained to `SwiftUI.DynamicProperty` |
+| `compile_ModelConfiguration_init_arguments` | the initializer with all six labels, typed `String?`, `Schema?`, `Bool`, `Bool`, `GroupContainer`, `CloudKitDatabase` |
+| `compile_ModelContainer_init_migrationPlan` | in a throwing closure, the initializer with a plan typed `(any SchemaMigrationPlan.Type)?` and configurations typed `[ModelConfiguration]` |
+| `compile_ModelContainer_init_dataStoreConfigurations` | in a throwing closure, the initializer with configurations typed `[any DataStoreConfiguration]` |
+| `compile_ModelContainer_configurations` | reading and assigning `configurations` as `Set<ModelConfiguration>` |
+| `compile_ModelContainer_mainContext` | in a `@MainActor` closure, `mainContext` as `ModelContext` |
+| `compile_ModelContext_fetch` | in a closure typed `(ModelContext, FetchDescriptor<Model>) throws -> [Model]`, the call |
+| `compile_ModelContext_insert` | in a closure typed `(ModelContext, Model) -> Void`, the call |
+| `compile_ModelContext_transaction` | in a throwing closure, one call with the label `block` and a throwing closure, and one with a trailing closure |
+| `compile_FetchDescriptor_init_arguments` | the initializer with `Predicate<Model>?` and `[SortDescriptor<Model>]`; and the calls without arguments and with `predicate` alone |
+
+## Unspecified: confirm with a probe
+
+- U1. The pinned SDK accepts each reference as typed above. The golden of each probe settles it:
+  `compiles: true`, or a compiler diagnostic that shows the entry to be wrong.
+
+## Not probed
+
+- Whether `Query` and `@Query` are visible to a file that imports SwiftData without SwiftUI: a file with
+  `import SwiftData` alone that names `Query<Model, [Model]>.self`, and one that applies `@Query`,
+  recording for each whether it compiles.
+- Which container initializer the app's call selects. Both give a `ModelContainer`, so a type annotation
+  cannot tell them apart.
+- Whether `ModelConfiguration.name` can be used at a deployment target below iOS 18.0: the same reference
+  built for iOS 17.0.
+- The value of `ModelConfiguration.name` when the initializer is given nil. The app reads the name to
+  tell its stub container from the real one: recording `name` for nil, an empty string and "stub".
+- All behavior listed above, for `SwiftData/Store`, `SwiftData/Query` and `SwiftData/Macros`.

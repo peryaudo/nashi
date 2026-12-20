@@ -36,3 +36,9 @@ Probe IDs below are relative to this area.
 - `compile_ownership_type_Query`
 - `compile_ownership_type_Schema_Version`
 - `compile_ownership_type_Schema`
+
+## Undocumented member
+
+- `ModelConfiguration.name` has no documentation page of its own (404 on 2026-12-19). Its `api-docs`
+  entry is the witness of the documented requirement `DataStoreConfiguration.name`; its availability on
+  `ModelConfiguration` itself is not documented. See `docs/spec/SwiftData/FirstAppInventory.md`.
