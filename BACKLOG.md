@@ -72,8 +72,7 @@ line is gone. A completed milestone is one line under "Completed milestones". Ot
 
 ## M14 First app first: the scenario (ADR-0261)
 
-- [ ] fix harness/app-scenario-fonts after=UIKit/UIFontTextStyles -- `tools/app-scenario` and the other tools that run an app on the target for comparison with the oracle give the run the system-font setting of `UIKit/UIFontTextStyles`, pointed at the test-only regular and bold files in `conformance/fonts` that `docs/spec/UIKit/system-font-trial.md` settles on, so that an app run by them resolves its system fonts without a trap, a run with a font file missing fails with a message that names the file, and a unit test of the tool shows both.
-- [ ] app FirstApp/FirstScreen after=harness/app-scenario-run,FirstApp/Compiles,SwiftUI/AppScene,SwiftUI/NavigationStack,SwiftData/Query,NashiHost/NetworkStub,UserNotifications/Center,harness/app-scenario-fonts -- `tools/app-scenario clean-architecture-swiftui --steps 0` exits 0: the app launches and the tree of its first screen matches the oracle's.
+- [ ] app FirstApp/FirstScreen after=harness/app-scenario-run,FirstApp/Compiles,SwiftUI/AppScene,SwiftUI/NavigationStack,SwiftData/Query,NashiHost/NetworkStub,UserNotifications/Center -- `tools/app-scenario clean-architecture-swiftui --steps 0` exits 0: the app launches and the tree of its first screen matches the oracle's.
 - [ ] app FirstApp/Scenario after=FirstApp/FirstScreen,SwiftUI/Searchable,SwiftUI/Sheet,harness/oracle-app-scenario-steps -- `tools/app-scenario clean-architecture-swiftui` exits 0: the tree after every step of the scenario matches the oracle's.
 
 ## M6 CoreGraphics and ImageIO (started behind M5, ADR-0255; lines the first app does not need)
