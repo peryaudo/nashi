@@ -1,0 +1,28 @@
+{
+  "probe": "UIKit/UIScrollView/offset_nonfinite_precondition",
+  "records": [
+    {
+      "key": "offset",
+      "kind": "geometry",
+      "value": [0.0, 0.0]
+    },
+    {
+      "key": "bounds",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 100.0, 80.0]
+    },
+    {
+      "key": "size",
+      "kind": "geometry",
+      "value": [300.0, 400.0]
+    },
+    {
+      "key": "adjusted",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 0.0, 0.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ebf5c33f8453b9b15a6770e88fdb7609e846a290fe68d45d4e6316fe3bf5a062"
+}

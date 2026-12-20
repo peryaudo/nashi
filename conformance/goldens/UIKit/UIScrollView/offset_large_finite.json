@@ -1,0 +1,18 @@
+{
+  "probe": "UIKit/UIScrollView/offset_large_finite",
+  "records": [
+    {
+      "key": "offset",
+      "kind": "geometry",
+      "value": [1000000.0, 10.0]
+    },
+    {
+      "key": "bounds",
+      "kind": "geometry",
+      "value": [1000000.0, 10.0, 100.0, 80.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f9f1565733d525fa78894282d932b1d08665c858ff312a5926d4d0b6dd742d2b"
+}
