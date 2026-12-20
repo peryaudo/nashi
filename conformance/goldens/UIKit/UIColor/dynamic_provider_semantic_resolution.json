@@ -1,0 +1,208 @@
+{
+  "probe": "UIKit/UIColor/dynamic_provider_semantic_resolution",
+  "records": [
+    {
+      "key": "initialCalls",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "step.0.calls",
+      "kind": "value",
+      "value": [0]
+    },
+    {
+      "key": "step.0.count",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "step.0.result.space",
+      "kind": "value",
+      "value": "kCGColorSpaceGenericGrayGamma2_2"
+    },
+    {
+      "key": "step.0.result.components",
+      "kind": "value",
+      "value": [0.0, 1.0]
+    },
+    {
+      "key": "step.0.result.identity",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "step.0.callsAfterQuartz",
+      "kind": "value",
+      "value": [0]
+    },
+    {
+      "key": "step.0.explicitAgain.space",
+      "kind": "value",
+      "value": "kCGColorSpaceGenericGrayGamma2_2"
+    },
+    {
+      "key": "step.0.explicitAgain.components",
+      "kind": "value",
+      "value": [0.0, 1.0]
+    },
+    {
+      "key": "step.0.explicitAgain.identity",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "step.0.direct.space",
+      "kind": "value",
+      "value": "kCGColorSpaceGenericGrayGamma2_2"
+    },
+    {
+      "key": "step.0.direct.components",
+      "kind": "value",
+      "value": [0.0, 1.0]
+    },
+    {
+      "key": "step.0.direct.identity",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "step.0.callsAfterExplicitAgain",
+      "kind": "value",
+      "value": [0]
+    },
+    {
+      "key": "step.1.calls",
+      "kind": "value",
+      "value": [0, 1]
+    },
+    {
+      "key": "step.1.count",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "step.1.result.space",
+      "kind": "value",
+      "value": "kCGColorSpaceGenericGrayGamma2_2"
+    },
+    {
+      "key": "step.1.result.components",
+      "kind": "value",
+      "value": [1.0, 1.0]
+    },
+    {
+      "key": "step.1.result.identity",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "step.1.callsAfterQuartz",
+      "kind": "value",
+      "value": [0, 1]
+    },
+    {
+      "key": "step.1.explicitAgain.space",
+      "kind": "value",
+      "value": "kCGColorSpaceGenericGrayGamma2_2"
+    },
+    {
+      "key": "step.1.explicitAgain.components",
+      "kind": "value",
+      "value": [1.0, 1.0]
+    },
+    {
+      "key": "step.1.explicitAgain.identity",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "step.1.direct.space",
+      "kind": "value",
+      "value": "kCGColorSpaceGenericGrayGamma2_2"
+    },
+    {
+      "key": "step.1.direct.components",
+      "kind": "value",
+      "value": [1.0, 1.0]
+    },
+    {
+      "key": "step.1.direct.identity",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "step.1.callsAfterExplicitAgain",
+      "kind": "value",
+      "value": [0, 1]
+    },
+    {
+      "key": "step.2.calls",
+      "kind": "value",
+      "value": [0, 1, 0]
+    },
+    {
+      "key": "step.2.count",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "step.2.result.space",
+      "kind": "value",
+      "value": "kCGColorSpaceGenericGrayGamma2_2"
+    },
+    {
+      "key": "step.2.result.components",
+      "kind": "value",
+      "value": [0.0, 1.0]
+    },
+    {
+      "key": "step.2.result.identity",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "step.2.callsAfterQuartz",
+      "kind": "value",
+      "value": [0, 1, 0]
+    },
+    {
+      "key": "step.2.explicitAgain.space",
+      "kind": "value",
+      "value": "kCGColorSpaceGenericGrayGamma2_2"
+    },
+    {
+      "key": "step.2.explicitAgain.components",
+      "kind": "value",
+      "value": [0.0, 1.0]
+    },
+    {
+      "key": "step.2.explicitAgain.identity",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "step.2.direct.space",
+      "kind": "value",
+      "value": "kCGColorSpaceGenericGrayGamma2_2"
+    },
+    {
+      "key": "step.2.direct.components",
+      "kind": "value",
+      "value": [0.0, 1.0]
+    },
+    {
+      "key": "step.2.direct.identity",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "step.2.callsAfterExplicitAgain",
+      "kind": "value",
+      "value": [0, 1, 0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9284ec1567bc7e408a47d669d35eac9bdacbfc7c3d88f4e97dccc36f9b93b454"
+}

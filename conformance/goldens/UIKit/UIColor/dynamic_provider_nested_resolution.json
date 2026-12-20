@@ -1,0 +1,298 @@
+{
+  "probe": "UIKit/UIColor/dynamic_provider_nested_resolution",
+  "records": [
+    {
+      "key": "initial.outerStyles",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "initial.innerStyles",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "initial.outerCount",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "initial.innerCount",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "step.0.resolved.outerStyles",
+      "kind": "value",
+      "value": [0]
+    },
+    {
+      "key": "step.0.resolved.innerStyles",
+      "kind": "value",
+      "value": [0]
+    },
+    {
+      "key": "step.0.resolved.outerCount",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "step.0.resolved.innerCount",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "step.0.result.space",
+      "kind": "value",
+      "value": "kCGColorSpaceExtendedSRGB"
+    },
+    {
+      "key": "step.0.result.components",
+      "kind": "value",
+      "value": [0.15, 0.35, 0.65, 0.85]
+    },
+    {
+      "key": "step.0.result.identity",
+      "kind": "value",
+      "value": [false, true, false, false]
+    },
+    {
+      "key": "step.0.quartzRead.outerStyles",
+      "kind": "value",
+      "value": [0]
+    },
+    {
+      "key": "step.0.quartzRead.innerStyles",
+      "kind": "value",
+      "value": [0]
+    },
+    {
+      "key": "step.0.quartzRead.outerCount",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "step.0.quartzRead.innerCount",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "step.0.explicitAgain.space",
+      "kind": "value",
+      "value": "kCGColorSpaceExtendedSRGB"
+    },
+    {
+      "key": "step.0.explicitAgain.components",
+      "kind": "value",
+      "value": [0.15, 0.35, 0.65, 0.85]
+    },
+    {
+      "key": "step.0.explicitAgain.identity",
+      "kind": "value",
+      "value": [false, true, false, false]
+    },
+    {
+      "key": "step.0.explicitAgain.outerStyles",
+      "kind": "value",
+      "value": [0]
+    },
+    {
+      "key": "step.0.explicitAgain.innerStyles",
+      "kind": "value",
+      "value": [0]
+    },
+    {
+      "key": "step.0.explicitAgain.outerCount",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "step.0.explicitAgain.innerCount",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "step.1.resolved.outerStyles",
+      "kind": "value",
+      "value": [0, 1]
+    },
+    {
+      "key": "step.1.resolved.innerStyles",
+      "kind": "value",
+      "value": [0, 1]
+    },
+    {
+      "key": "step.1.resolved.outerCount",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "step.1.resolved.innerCount",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "step.1.result.space",
+      "kind": "value",
+      "value": "kCGColorSpaceExtendedSRGB"
+    },
+    {
+      "key": "step.1.result.components",
+      "kind": "value",
+      "value": [0.75, 0.25, 0.45, 0.55]
+    },
+    {
+      "key": "step.1.result.identity",
+      "kind": "value",
+      "value": [false, false, true, false]
+    },
+    {
+      "key": "step.1.quartzRead.outerStyles",
+      "kind": "value",
+      "value": [0, 1]
+    },
+    {
+      "key": "step.1.quartzRead.innerStyles",
+      "kind": "value",
+      "value": [0, 1]
+    },
+    {
+      "key": "step.1.quartzRead.outerCount",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "step.1.quartzRead.innerCount",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "step.1.explicitAgain.space",
+      "kind": "value",
+      "value": "kCGColorSpaceExtendedSRGB"
+    },
+    {
+      "key": "step.1.explicitAgain.components",
+      "kind": "value",
+      "value": [0.75, 0.25, 0.45, 0.55]
+    },
+    {
+      "key": "step.1.explicitAgain.identity",
+      "kind": "value",
+      "value": [false, false, true, false]
+    },
+    {
+      "key": "step.1.explicitAgain.outerStyles",
+      "kind": "value",
+      "value": [0, 1]
+    },
+    {
+      "key": "step.1.explicitAgain.innerStyles",
+      "kind": "value",
+      "value": [0, 1]
+    },
+    {
+      "key": "step.1.explicitAgain.outerCount",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "step.1.explicitAgain.innerCount",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "step.2.resolved.outerStyles",
+      "kind": "value",
+      "value": [0, 1, 0]
+    },
+    {
+      "key": "step.2.resolved.innerStyles",
+      "kind": "value",
+      "value": [0, 1, 0]
+    },
+    {
+      "key": "step.2.resolved.outerCount",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "step.2.resolved.innerCount",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "step.2.result.space",
+      "kind": "value",
+      "value": "kCGColorSpaceExtendedSRGB"
+    },
+    {
+      "key": "step.2.result.components",
+      "kind": "value",
+      "value": [0.15, 0.35, 0.65, 0.85]
+    },
+    {
+      "key": "step.2.result.identity",
+      "kind": "value",
+      "value": [false, true, false, false]
+    },
+    {
+      "key": "step.2.quartzRead.outerStyles",
+      "kind": "value",
+      "value": [0, 1, 0]
+    },
+    {
+      "key": "step.2.quartzRead.innerStyles",
+      "kind": "value",
+      "value": [0, 1, 0]
+    },
+    {
+      "key": "step.2.quartzRead.outerCount",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "step.2.quartzRead.innerCount",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "step.2.explicitAgain.space",
+      "kind": "value",
+      "value": "kCGColorSpaceExtendedSRGB"
+    },
+    {
+      "key": "step.2.explicitAgain.components",
+      "kind": "value",
+      "value": [0.15, 0.35, 0.65, 0.85]
+    },
+    {
+      "key": "step.2.explicitAgain.identity",
+      "kind": "value",
+      "value": [false, true, false, false]
+    },
+    {
+      "key": "step.2.explicitAgain.outerStyles",
+      "kind": "value",
+      "value": [0, 1, 0]
+    },
+    {
+      "key": "step.2.explicitAgain.innerStyles",
+      "kind": "value",
+      "value": [0, 1, 0]
+    },
+    {
+      "key": "step.2.explicitAgain.outerCount",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "step.2.explicitAgain.innerCount",
+      "kind": "value",
+      "value": 3
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7434b9e79a1413783f872cd19c82dee11838e04f5d9970d5be92c39476f5078b"
+}
