@@ -530,11 +530,13 @@ remain separate.
   clearance when the perpendicular content axis overflows or the
   trailing safe-area padding does not cover the indicator thickness.
 
-## Not probed
+## Perpendicular-axis indicator clearance probes awaiting oracle answers
 
-- The matched full-screen case with content height 900 and widths
-  equal to and greater than the viewport width remains open. Assign
-  the vertical offset at the content end under never adjustment and
-  record both indicator frames after layout, to distinguish the
-  perpendicular-axis overflow rule from a dependence on vertical
-  content extent.
+- S23: `snapshot_indicator_never_vertical_only_end` and
+  `snapshot_indicator_never_both_axes_end` use the same full-screen
+  viewport, never adjustment, content height 900 and offset (0, 26).
+  Their content widths are 402 and 600, respectively. Each records
+  the complete hierarchy including both indicator frames, the bounds
+  origin and safe-area insets after layout. The matched pair distinguishes
+  trailing indicator clearance determined by perpendicular-axis overflow
+  from clearance based solely on the vertical content extent.
