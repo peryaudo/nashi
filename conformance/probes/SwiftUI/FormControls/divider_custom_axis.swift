@@ -94,6 +94,6 @@ func probe_SwiftUI_FormControls_divider_custom_axis(_ r: Recorder) {
     observe(r, HStack {
         Color.red.frame(width: 25, height: 35)
         CustomDivider().measured("wrapper")
-        Color.blue.frame(width: 18, height: 52)
+        Color(UIColor.blue).frame(width: 18, height: 52)
     }.frame(width: 220, height: 100), fit: true)
 }

@@ -119,7 +119,7 @@ private struct Root: View {
         })
         return VStack {
             Toggle(isOn: binding) { Counted(journal: journal, name: "label", content: Color.red.frame(width: 20, height: 14).measured("label")) }.measured("control")
-            Counted(journal: journal, name: "sibling", content: Color.blue.frame(width: 20, height: 12).measured("neighbor"))
+            Counted(journal: journal, name: "sibling", content: Color(UIColor.blue).frame(width: 20, height: 12).measured("neighbor"))
             Color.clear.frame(width: CGFloat(10 + unrelated), height: 3)
         }.frame(width: 240).onAppear {
             journal.advance = { step in

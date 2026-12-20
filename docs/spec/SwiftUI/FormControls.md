@@ -258,3 +258,9 @@ The holdout samples the public behaviors of bounded layout, stack spacing,
 divider orientation, state writes, missing picker tags, and the composed progress
 style with alternate ordinary inputs. The holdout source coverage is under
 `conformance/holdout/`.
+
+The ideal segmented picker recordings also compare two and five options with
+uniform short titles, uniform longer titles, and a single longer title among
+short ones. These distinguish a minimum segment width from title-dependent
+width, and equal-width segments from independently measured segments. They
+use the system-rendered segment titles as in P1 and P7.

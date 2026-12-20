@@ -87,5 +87,5 @@ private func observe<V: View>(_ r: Recorder, _ root: V, journal: Journal = Journ
 
 @MainActor
 func probe_SwiftUI_FormControls_toggle_multiple_children(_ r: Recorder) {
-    observe(r, Toggle(isOn: .constant(false)) { Color.red.frame(width: 18, height: 12).measured("first"); Color.blue.frame(width: 33, height: 22).measured("second") }.measured("control").frame(width: 240))
+    observe(r, Toggle(isOn: .constant(false)) { Color.red.frame(width: 18, height: 12).measured("first"); Color(UIColor.blue).frame(width: 33, height: 22).measured("second") }.measured("control").frame(width: 240))
 }

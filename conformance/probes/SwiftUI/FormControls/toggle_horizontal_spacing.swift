@@ -88,7 +88,7 @@ private func observe<V: View>(_ r: Recorder, _ root: V, journal: Journal = Journ
 @MainActor
 func probe_SwiftUI_FormControls_toggle_horizontal_spacing(_ r: Recorder) {
     observe(r, HStack {
-        Color.blue.frame(width: 16, height: 12).measured("before")
+        Color(UIColor.blue).frame(width: 16, height: 12).measured("before")
         Toggle(isOn: .constant(false)) { Color.red.frame(width: 18, height: 12) .measured("label") }.measured("control")
         Color.green.frame(width: 23, height: 19).measured("after")
     }.frame(width: 240))
