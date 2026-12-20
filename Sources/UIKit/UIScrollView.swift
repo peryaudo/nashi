@@ -35,24 +35,6 @@ open class UIScrollView: UIView {
             updateAdjustedInset(clampOffset: oldValue != contentSize, translateOffset: true)
         }
     }
-    open override var frame: CGRect {
-        get { super.frame }
-        set {
-            let oldSize = bounds.size
-            super.frame = newValue
-            updateAdjustedInset(clampOffset: oldSize != bounds.size, translateOffset: true)
-        }
-    }
-    open override var bounds: CGRect {
-        get { super.bounds }
-        set {
-            let oldSize = super.bounds.size
-            super.bounds = newValue
-            if oldSize != super.bounds.size {
-                updateAdjustedInset(clampOffset: true, translateOffset: true)
-            }
-        }
-    }
     open var contentOffset: CGPoint {
         get { bounds.origin }
         set {
@@ -75,11 +57,17 @@ open class UIScrollView: UIView {
     private var indicatorViews: [ScrollIndicatorView] = []
     private var indicatorBottomPadding: CGFloat = 0
 
-    internal override func establishScreenInsets(for rect: CGRect, in screenFrame: CGRect) {
-        super.establishScreenInsets(for: rect, in: screenFrame)
+    internal override func establishScreenInsets(for rect: CGRect, in screenFrame: CGRect) -> Bool {
+        let safeAreaChanged = super.establishScreenInsets(for: rect, in: screenFrame)
+        let oldPadding = indicatorBottomPadding
         // S23: the lower indicator exclusion extends 62 points into
         // the pinned screen, independently of the content safe area.
         indicatorBottomPadding = min(62, max(0, rect.maxY - screenFrame.maxY + 62))
+        return safeAreaChanged || oldPadding != indicatorBottomPadding
+    }
+
+    internal override func screenGeometryDidChange(viewportSizeChanged: Bool) {
+        updateAdjustedInset(clampOffset: viewportSizeChanged, translateOffset: true)
     }
 
     private func constrainedOffset(_ requested: CGPoint) -> CGPoint {
@@ -129,21 +117,15 @@ open class UIScrollView: UIView {
     }
     open var contentInsetAdjustmentBehavior: UIScrollView.ContentInsetAdjustmentBehavior = .automatic {
         didSet {
-            updateAdjustedInset(clampOffset: contentInsetAdjustmentBehavior == .never,
-                                translateOffset: contentInsetAdjustmentBehavior == .always)
+            let never = contentInsetAdjustmentBehavior == .never
+            let translate = !never && (contentInsetAdjustmentBehavior == .always || oldValue == .always)
+            updateAdjustedInset(clampOffset: never, translateOffset: translate)
         }
     }
     open func adjustedContentInsetDidChange() {} // Default callback, memo D16.
-    internal override func windowAttachmentDidChange() {
-        updateWindowInsets()
-    }
-    private func updateWindowInsets() {
-        retainSafeAreaInsets()
-        updateAdjustedInset(translateOffset: window?.hasBeenShown == true)
-    }
     open override func layoutSubviews() {
         super.layoutSubviews()
-        updateWindowInsets()
+        retainSafeAreaInsets()
         let offset = constrainedOffset(contentOffset)
         if offset != contentOffset { layer.bounds.origin = offset }
         layoutIndicators()

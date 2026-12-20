@@ -403,23 +403,33 @@ remain separate.
   padding at the same geometry and attachment transitions as the
   view's safe-area insets.
 
-## Safe-area callback transition probes awaiting oracle answers
+## Safe-area callback transition oracle answers
 
-- S18–S19: `adjusted_callback_parent_moved`, `adjusted_callback_center_changed`
-  and `adjusted_callback_reparented` start with laid-out overflowing scroll
-  views in a shown window, overlapping its top excluded region. Moving their
-  parent, changing their own center, or reparenting them within the window
-  moves them inside the safe area and then back.
-  `adjusted_callback_first_show` lays out a full-screen scroll view while
-  its window is hidden and then shows the window for the first time.
-- `adjusted_callback_always_to_automatic` and `adjusted_callback_bounce_disabled`
-  start with small content in a laid-out full-screen scroll view and remove
-  the condition that previously admitted the vertical safe-area contribution.
-  They distinguish retaining the negative offset from returning to the
-  leading edge.
-- Each probe records the safe-area insets, adjusted insets, offset and
-  subclass callback log before the transition, directly afterward and after
-  layout. Each callback records those same three values in that order,
-  and the log is reset before each transition so its cumulative contents
-  distinguish callbacks during the change from those during layout.
-  The oracle answers for these transitions are pending.
+- S18–S19: `adjusted_callback_parent_moved` records the original top
+  inset 62 and offset (0, -62) immediately after the parent's move.
+  Layout changes the inset to zero, the offset to (0, 0), and calls
+  `adjustedContentInsetDidChange()` once. Returning the parent produces
+  the reverse change on layout, also with one callback.
+- `adjusted_callback_center_changed` and `adjusted_callback_reparented`
+  record the same inset and offset changes immediately when the scroll
+  view's own center changes or it moves between parents in the same
+  window. Later layout adds no callback. In each case the callback reads
+  the new safe area, new adjusted inset and final translated offset.
+- `adjusted_callback_first_show` records the full-screen safe and adjusted
+  insets (62, 0, 34, 0) and offset (0, -62) after laying out the scroll
+  view in its still-hidden window. Showing that window and laying out
+  afterward produce no further callback. Safe-area geometry is therefore
+  established on window layout as well as when the window first shows.
+- `adjusted_callback_always_to_automatic` and
+  `adjusted_callback_bounce_disabled` record the removal of the vertical
+  adjusted inset for fitting content immediately, with offset (0, 0) and
+  one callback that reads the new values. Subsequent layout adds no callback.
+- The model reports established screen-inset changes through one geometry
+  transition shared by the view's setters, hierarchy refreshes and layout.
+  It stores the safe area and indicator geometry first, applies the leading
+  inset delta and any viewport-size clamp, records the adjusted state and
+  calls the adjusted-inset callback only for changed adjusted values.
+  This also applies when the view has no pending layout of its own.
+  The documented callback rule D16 applies to geometry changes, while
+  the oracle probes above establish their timing for center, parent movement,
+  reparenting and first show.

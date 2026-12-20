@@ -877,6 +877,59 @@ final class UIKitAppLaunchTests: XCTestCase {
         XCTAssertTrue(ran.silentSuccess, ran.everything)
     }
 
+    func testAdjustedInsetCallbackForTransformAndAnchorChanges() throws {
+        let build = try ModuleBuild.made()
+        let source = """
+            import UIKit
+
+            @MainActor
+            final class InsetObserver: UIScrollView {
+                var events: [(UIEdgeInsets, CGPoint)] = []
+                override func adjustedContentInsetDidChange() {
+                    events.append((adjustedContentInset, contentOffset))
+                }
+            }
+
+            @main
+            struct InsetCallbackTest {
+                @MainActor static func main() {
+                    let window = UIWindow(frame: UIScreen.main.bounds)
+                    window.isHidden = false
+                    let observer = InsetObserver(frame: CGRect(x: 0, y: 0,
+                        width: window.bounds.width, height: 360))
+                    observer.contentSize = CGSize(width: 600, height: 900)
+                    window.addSubview(observer)
+                    window.layoutIfNeeded()
+
+                    func verifyChange(_ change: () -> Void) {
+                        let previous = observer.adjustedContentInset
+                        observer.events.removeAll()
+                        change()
+                        let current = observer.adjustedContentInset
+                        precondition(current != previous)
+                        precondition(observer.events.count == 1)
+                        precondition(observer.events[0].0 == current)
+                        precondition(observer.events[0].1 == observer.contentOffset)
+                        precondition(observer.contentOffset.y == -current.top)
+                        window.layoutIfNeeded()
+                        precondition(observer.events.count == 1)
+                    }
+                    verifyChange { observer.transform = CGAffineTransform(translationX: 0, y: 100) }
+                    verifyChange { observer.transform = .identity }
+                    verifyChange { observer.anchorPoint = CGPoint(x: 0.5, y: 0.2) }
+                    verifyChange { observer.anchorPoint = CGPoint(x: 0.5, y: 0.5) }
+                }
+            }
+            """
+        let compiled = try build.compile(source, name: "inset-callback-geometry", with: build.flags, parseAsLibrary: true)
+        guard compiled.ended.silentSuccess else {
+            XCTFail(compiled.ended.everything)
+            return
+        }
+        let ran = try execute([compiled.program.path], seconds: 10)
+        XCTAssertTrue(ran.silentSuccess, ran.everything)
+    }
+
     func testReentrantRootReplacementStopsStalePresentation() throws {
         let build = try ModuleBuild.made()
         let source = """

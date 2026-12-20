@@ -87,8 +87,9 @@ open class UIView: UIResponder, @preconcurrency NSCoding {
             precondition(newValue.size.width.isFinite && newValue.size.height.isFinite)
             let previousSize = layer.bounds.size
             layer.frame = newValue
-            if previousSize != layer.bounds.size { setNeedsLayout() }
-            retainSafeAreaInsets()
+            let sizeChanged = previousSize != layer.bounds.size
+            retainSafeAreaInsets(viewportSizeChanged: sizeChanged)
+            if sizeChanged { setNeedsLayout() }
         }
     }
     open var bounds: CGRect {
@@ -97,8 +98,8 @@ open class UIView: UIResponder, @preconcurrency NSCoding {
             let previous = layer.bounds
             layer.bounds = newValue
             if previous != layer.bounds {
+                retainSafeAreaInsets(viewportSizeChanged: previous.size != layer.bounds.size)
                 setNeedsLayout()
-                retainSafeAreaInsets()
             }
         }
     }
@@ -192,26 +193,33 @@ open class UIView: UIResponder, @preconcurrency NSCoding {
         willMove(toWindow: newWindow)
         for child in subviews { child.willChangeWindow(newWindow) }
     }
-    internal func retainSafeAreaInsets() {
-        guard let host = (self as? UIWindow) ?? window, host.hasBeenShown else { return }
-        // The pinned screen's inset, limited by the host's excluded regions.
-        let screenFrame = host.screen.bounds
-        let rect = self === host ? host.frame : convert(bounds, to: host).offsetBy(dx: host.frame.minX, dy: host.frame.minY)
-        establishScreenInsets(for: rect, in: screenFrame)
+    internal func retainSafeAreaInsets(viewportSizeChanged: Bool = false) {
+        var changed = false
+        if let host = (self as? UIWindow) ?? window, host.hasEstablishedSafeArea {
+            // The pinned screen's inset, limited by the host's excluded regions.
+            let screenFrame = host.screen.bounds
+            let rect = self === host ? host.frame : convert(bounds, to: host).offsetBy(dx: host.frame.minX, dy: host.frame.minY)
+            changed = establishScreenInsets(for: rect, in: screenFrame)
+        }
+        if changed || viewportSizeChanged {
+            layoutPending = true
+            screenGeometryDidChange(viewportSizeChanged: viewportSizeChanged)
+        }
     }
-    internal func establishScreenInsets(for rect: CGRect, in screenFrame: CGRect) {
+    internal func establishScreenInsets(for rect: CGRect, in screenFrame: CGRect) -> Bool {
+        let previous = establishedSafeAreaInsets
         establishedSafeAreaInsets = UIEdgeInsets(
             top: min(62, max(0, screenFrame.minY + 62 - rect.minY)),
             left: 0, bottom: min(34, max(0, rect.maxY - screenFrame.maxY + 34)), right: 0)
+        return establishedSafeAreaInsets != previous
     }
+    internal func screenGeometryDidChange(viewportSizeChanged: Bool) {}
     fileprivate func refreshRetainedSafeAreaInsets() {
         retainSafeAreaInsets()
         for child in layerSubviews { child.refreshRetainedSafeAreaInsets() }
     }
-    internal func windowAttachmentDidChange() {}
     private func didChangeWindow() {
         for child in subviews { child.didChangeWindow() }
-        windowAttachmentDidChange()
         didMoveToWindow()
     }
     private func attach(_ view: UIView, position: ([CALayer]) -> Int) {
@@ -320,6 +328,7 @@ open class UIView: UIResponder, @preconcurrency NSCoding {
     }
     open func setNeedsLayout() { layoutPending = true }
     open func layoutIfNeeded() {
+        ((self as? UIWindow) ?? window)?.hasEstablishedSafeArea = true
         retainSafeAreaInsets()
         if layoutPending {
             layoutPending = false
@@ -645,7 +654,7 @@ open class UIWindow: UIView {
     private var presentationContainer: UIView?
     private var contentContainer: UIView?
     private var appearancePending = false
-    internal private(set) var hasBeenShown = false
+    fileprivate var hasEstablishedSafeArea = false
     private var presentationGeneration = 0
 
     public convenience init() { self.init(frame: UIScreen.main.bounds) }
@@ -677,7 +686,7 @@ open class UIWindow: UIView {
                     resignKey()
                 }
             } else {
-                hasBeenShown = true
+                hasEstablishedSafeArea = true
                 refreshRetainedSafeAreaInsets()
                 presentRoot()
             }
