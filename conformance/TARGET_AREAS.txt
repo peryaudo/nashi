@@ -124,6 +124,7 @@ Combine/Timing
 Foundation/Predicate
 UIKit/TouchEvents
 Foundation/FirstAppInventory
+Combine/FirstAppInventory
 
 CoreText/LineMeasure
 Dispatch/FirstAppInventory
