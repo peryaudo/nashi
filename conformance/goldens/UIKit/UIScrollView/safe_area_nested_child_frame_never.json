@@ -1,0 +1,195 @@
+{
+  "probe": "UIKit/UIScrollView/safe_area_nested_child_frame_never",
+  "records": [
+    {
+      "key": "beforePlainSafe",
+      "kind": "geometry",
+      "value": [62.0, 0.0, 0.0, 0.0]
+    },
+    {
+      "key": "beforeNestedSafe",
+      "kind": "geometry",
+      "value": [62.0, 0.0, 0.0, 0.0]
+    },
+    {
+      "key": "beforeNestedAdjusted",
+      "kind": "geometry",
+      "value": [62.0, 0.0, 0.0, 0.0]
+    },
+    {
+      "key": "beforeNestedOffset",
+      "kind": "geometry",
+      "value": [0.0, -62.0]
+    },
+    {
+      "key": "beforeCallbacks",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "insidePlainSafe",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 0.0, 0.0]
+    },
+    {
+      "key": "insideNestedSafe",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 0.0, 0.0]
+    },
+    {
+      "key": "insideNestedAdjusted",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 0.0, 0.0]
+    },
+    {
+      "key": "insideNestedOffset",
+      "kind": "geometry",
+      "value": [0.0, 0.0]
+    },
+    {
+      "key": "insideCallbacks",
+      "kind": "value",
+      "value": [
+        [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
+      ]
+    },
+    {
+      "key": "insideLayoutPlainSafe",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 0.0, 0.0]
+    },
+    {
+      "key": "insideLayoutNestedSafe",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 0.0, 0.0]
+    },
+    {
+      "key": "insideLayoutNestedAdjusted",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 0.0, 0.0]
+    },
+    {
+      "key": "insideLayoutNestedOffset",
+      "kind": "geometry",
+      "value": [0.0, 0.0]
+    },
+    {
+      "key": "insideLayoutCallbacks",
+      "kind": "value",
+      "value": [
+        [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
+      ]
+    },
+    {
+      "key": "bottomPlainSafe",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 34.0, 0.0]
+    },
+    {
+      "key": "bottomNestedSafe",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 34.0, 0.0]
+    },
+    {
+      "key": "bottomNestedAdjusted",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 34.0, 0.0]
+    },
+    {
+      "key": "bottomNestedOffset",
+      "kind": "geometry",
+      "value": [0.0, 0.0]
+    },
+    {
+      "key": "bottomCallbacks",
+      "kind": "value",
+      "value": [
+        [0.0, 0.0, 34.0, 0.0, 0.0, 0.0, 34.0, 0.0, 0.0, 0.0]
+      ]
+    },
+    {
+      "key": "bottomLayoutPlainSafe",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 34.0, 0.0]
+    },
+    {
+      "key": "bottomLayoutNestedSafe",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 34.0, 0.0]
+    },
+    {
+      "key": "bottomLayoutNestedAdjusted",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 34.0, 0.0]
+    },
+    {
+      "key": "bottomLayoutNestedOffset",
+      "kind": "geometry",
+      "value": [0.0, 0.0]
+    },
+    {
+      "key": "bottomLayoutCallbacks",
+      "kind": "value",
+      "value": [
+        [0.0, 0.0, 34.0, 0.0, 0.0, 0.0, 34.0, 0.0, 0.0, 0.0]
+      ]
+    },
+    {
+      "key": "returnedPlainSafe",
+      "kind": "geometry",
+      "value": [62.0, 0.0, 0.0, 0.0]
+    },
+    {
+      "key": "returnedNestedSafe",
+      "kind": "geometry",
+      "value": [62.0, 0.0, 0.0, 0.0]
+    },
+    {
+      "key": "returnedNestedAdjusted",
+      "kind": "geometry",
+      "value": [62.0, 0.0, 0.0, 0.0]
+    },
+    {
+      "key": "returnedNestedOffset",
+      "kind": "geometry",
+      "value": [0.0, -62.0]
+    },
+    {
+      "key": "returnedCallbacks",
+      "kind": "value",
+      "value": [
+        [62.0, 0.0, 0.0, 0.0, 62.0, 0.0, 0.0, 0.0, 0.0, -62.0]
+      ]
+    },
+    {
+      "key": "returnedLayoutPlainSafe",
+      "kind": "geometry",
+      "value": [62.0, 0.0, 0.0, 0.0]
+    },
+    {
+      "key": "returnedLayoutNestedSafe",
+      "kind": "geometry",
+      "value": [62.0, 0.0, 0.0, 0.0]
+    },
+    {
+      "key": "returnedLayoutNestedAdjusted",
+      "kind": "geometry",
+      "value": [62.0, 0.0, 0.0, 0.0]
+    },
+    {
+      "key": "returnedLayoutNestedOffset",
+      "kind": "geometry",
+      "value": [0.0, -62.0]
+    },
+    {
+      "key": "returnedLayoutCallbacks",
+      "kind": "value",
+      "value": [
+        [62.0, 0.0, 0.0, 0.0, 62.0, 0.0, 0.0, 0.0, 0.0, -62.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "62322dcdd5e63f8974e0fbdb884388a293fd7d9b4660685dc92f79ef6ecd7921"
+}

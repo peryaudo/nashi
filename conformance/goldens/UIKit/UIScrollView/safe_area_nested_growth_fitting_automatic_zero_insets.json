@@ -1,0 +1,192 @@
+{
+  "probe": "UIKit/UIScrollView/safe_area_nested_growth_fitting_automatic_zero_insets",
+  "records": [
+    {
+      "key": "entryTopSafe",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 0.0, 0.0]
+    },
+    {
+      "key": "entryBottomSafe",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 0.0, 0.0]
+    },
+    {
+      "key": "entryNearBottomSafe",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 0.0, 0.0]
+    },
+    {
+      "key": "entryNestedSafe",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 0.0, 0.0]
+    },
+    {
+      "key": "entryNestedAdjusted",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 0.0, 0.0]
+    },
+    {
+      "key": "entryNestedOffset",
+      "kind": "geometry",
+      "value": [0.0, 0.0]
+    },
+    {
+      "key": "entryOuterAdjusted",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 0.0, 0.0]
+    },
+    {
+      "key": "entryOuterOffset",
+      "kind": "geometry",
+      "value": [0.0, 0.0]
+    },
+    {
+      "key": "entryCallbacks",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "entryLayoutTopSafe",
+      "kind": "geometry",
+      "value": [62.0, 0.0, 0.0, 0.0]
+    },
+    {
+      "key": "entryLayoutBottomSafe",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 34.0, 0.0]
+    },
+    {
+      "key": "entryLayoutNearBottomSafe",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 4.0, 0.0]
+    },
+    {
+      "key": "entryLayoutNestedSafe",
+      "kind": "geometry",
+      "value": [62.0, 0.0, 0.0, 0.0]
+    },
+    {
+      "key": "entryLayoutNestedAdjusted",
+      "kind": "geometry",
+      "value": [62.0, 0.0, 0.0, 0.0]
+    },
+    {
+      "key": "entryLayoutNestedOffset",
+      "kind": "geometry",
+      "value": [0.0, -62.0]
+    },
+    {
+      "key": "entryLayoutOuterAdjusted",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 0.0, 0.0]
+    },
+    {
+      "key": "entryLayoutOuterOffset",
+      "kind": "geometry",
+      "value": [0.0, 0.0]
+    },
+    {
+      "key": "entryLayoutCallbacks",
+      "kind": "value",
+      "value": [
+        [62.0, 0.0, 0.0, 0.0, 62.0, 0.0, 0.0, 0.0, 0.0, -62.0]
+      ]
+    },
+    {
+      "key": "grownTopSafe",
+      "kind": "geometry",
+      "value": [62.0, 0.0, 0.0, 0.0]
+    },
+    {
+      "key": "grownBottomSafe",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 34.0, 0.0]
+    },
+    {
+      "key": "grownNearBottomSafe",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 4.0, 0.0]
+    },
+    {
+      "key": "grownNestedSafe",
+      "kind": "geometry",
+      "value": [62.0, 0.0, 0.0, 0.0]
+    },
+    {
+      "key": "grownNestedAdjusted",
+      "kind": "geometry",
+      "value": [62.0, 0.0, 0.0, 0.0]
+    },
+    {
+      "key": "grownNestedOffset",
+      "kind": "geometry",
+      "value": [0.0, -62.0]
+    },
+    {
+      "key": "grownOuterAdjusted",
+      "kind": "geometry",
+      "value": [62.0, 0.0, 34.0, 0.0]
+    },
+    {
+      "key": "grownOuterOffset",
+      "kind": "geometry",
+      "value": [0.0, -62.0]
+    },
+    {
+      "key": "grownCallbacks",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "grownLayoutTopSafe",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 0.0, 0.0]
+    },
+    {
+      "key": "grownLayoutBottomSafe",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 0.0, 0.0]
+    },
+    {
+      "key": "grownLayoutNearBottomSafe",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 0.0, 0.0]
+    },
+    {
+      "key": "grownLayoutNestedSafe",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 0.0, 0.0]
+    },
+    {
+      "key": "grownLayoutNestedAdjusted",
+      "kind": "geometry",
+      "value": [0.0, 0.0, 0.0, 0.0]
+    },
+    {
+      "key": "grownLayoutNestedOffset",
+      "kind": "geometry",
+      "value": [0.0, 0.0]
+    },
+    {
+      "key": "grownLayoutOuterAdjusted",
+      "kind": "geometry",
+      "value": [62.0, 0.0, 34.0, 0.0]
+    },
+    {
+      "key": "grownLayoutOuterOffset",
+      "kind": "geometry",
+      "value": [0.0, -62.0]
+    },
+    {
+      "key": "grownLayoutCallbacks",
+      "kind": "value",
+      "value": [
+        [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cc934f91bbcc147e23c2f29a0832c44b77ca18fde1cc5306a93c916d5430d631"
+}

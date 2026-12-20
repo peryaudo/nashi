@@ -1,0 +1,213 @@
+{
+  "probe": "UIKit/UIScrollView/snapshot_nested_indicator_never_start",
+  "records": [
+    {
+      "key": "structure",
+      "kind": "snapshot",
+      "value": {
+        "alpha": 1.0,
+        "backgroundColor": null,
+        "bounds": [0.0, 0.0, 402.0, 874.0],
+        "children": [
+          {
+            "alpha": 1.0,
+            "backgroundColor": null,
+            "bounds": [20.0, 35.0, 402.0, 180.0],
+            "children": [
+              {
+                "alpha": 0.0,
+                "backgroundColor": null,
+                "bounds": [0.0, 0.0, 3.0, 36.0],
+                "children": [
+                  {
+                    "alpha": 1.0,
+                    "backgroundColor": [0.0, 0.0, 0.0, 0.35],
+                    "bounds": [0.0, 0.0, 3.0, 36.0],
+                    "children": [],
+                    "class": "UIView",
+                    "frame": [0.0, 0.0, 3.0, 36.0],
+                    "isHidden": false,
+                    "layer": {
+                      "bounds": [0.0, 0.0, 3.0, 36.0],
+                      "cornerRadius": 1.5,
+                      "opacity": 1.0,
+                      "position": [1.5, 18.0],
+                      "transform": [1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0]
+                    },
+                    "rootFrame": [396.0, 74.333333, 3.0, 36.0],
+                    "tintColor": [0.0, 0.533333, 1.0, 1.0]
+                  }
+                ],
+                "class": "<private>",
+                "frame": [416.0, 109.333333, 3.0, 36.0],
+                "isHidden": false,
+                "layer": {
+                  "bounds": [0.0, 0.0, 3.0, 36.0],
+                  "cornerRadius": 0.0,
+                  "opacity": 0.0,
+                  "position": [417.5, 127.333333],
+                  "transform": [1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0]
+                },
+                "rootFrame": [396.0, 74.333333, 3.0, 36.0],
+                "tintColor": [0.0, 0.533333, 1.0, 1.0]
+              },
+              {
+                "alpha": 0.0,
+                "backgroundColor": null,
+                "bounds": [0.0, 0.0, 263.333333, 3.0],
+                "children": [
+                  {
+                    "alpha": 1.0,
+                    "backgroundColor": [0.0, 0.0, 0.0, 0.35],
+                    "bounds": [0.0, 0.0, 263.333333, 3.0],
+                    "children": [],
+                    "class": "UIView",
+                    "frame": [0.0, 0.0, 263.333333, 3.0],
+                    "isHidden": false,
+                    "layer": {
+                      "bounds": [0.0, 0.0, 263.333333, 3.0],
+                      "cornerRadius": 1.5,
+                      "opacity": 1.0,
+                      "position": [131.666667, 1.5],
+                      "transform": [1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0]
+                    },
+                    "rootFrame": [16.0, 174.0, 263.333333, 3.0],
+                    "tintColor": [0.0, 0.533333, 1.0, 1.0]
+                  }
+                ],
+                "class": "<private>",
+                "frame": [36.0, 209.0, 263.333333, 3.0],
+                "isHidden": false,
+                "layer": {
+                  "bounds": [0.0, 0.0, 263.333333, 3.0],
+                  "cornerRadius": 0.0,
+                  "opacity": 0.0,
+                  "position": [167.666667, 210.5],
+                  "transform": [1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0]
+                },
+                "rootFrame": [16.0, 174.0, 263.333333, 3.0],
+                "tintColor": [0.0, 0.533333, 1.0, 1.0]
+              }
+            ],
+            "class": "UIScrollView",
+            "frame": [0.0, 0.0, 402.0, 180.0],
+            "isHidden": false,
+            "layer": {
+              "bounds": [20.0, 35.0, 402.0, 180.0],
+              "cornerRadius": 0.0,
+              "opacity": 1.0,
+              "position": [201.0, 90.0],
+              "transform": [1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0]
+            },
+            "rootFrame": [0.0, 0.0, 402.0, 180.0],
+            "tintColor": [0.0, 0.533333, 1.0, 1.0]
+          },
+          {
+            "alpha": 0.0,
+            "backgroundColor": null,
+            "bounds": [0.0, 0.0, 3.0, 441.0],
+            "children": [
+              {
+                "alpha": 1.0,
+                "backgroundColor": [0.0, 0.0, 0.0, 0.35],
+                "bounds": [0.0, 0.0, 3.0, 441.0],
+                "children": [],
+                "class": "UIView",
+                "frame": [0.0, 0.0, 3.0, 441.0],
+                "isHidden": false,
+                "layer": {
+                  "bounds": [0.0, 0.0, 3.0, 441.0],
+                  "cornerRadius": 1.5,
+                  "opacity": 1.0,
+                  "position": [1.5, 220.5],
+                  "transform": [1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0]
+                },
+                "rootFrame": [396.0, 65.0, 3.0, 441.0],
+                "tintColor": [0.0, 0.533333, 1.0, 1.0]
+              }
+            ],
+            "class": "<private>",
+            "frame": [396.0, 65.0, 3.0, 441.0],
+            "isHidden": false,
+            "layer": {
+              "bounds": [0.0, 0.0, 3.0, 441.0],
+              "cornerRadius": 0.0,
+              "opacity": 0.0,
+              "position": [397.5, 285.5],
+              "transform": [1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0]
+            },
+            "rootFrame": [396.0, 65.0, 3.0, 441.0],
+            "tintColor": [0.0, 0.533333, 1.0, 1.0]
+          },
+          {
+            "alpha": 0.0,
+            "backgroundColor": null,
+            "bounds": [0.0, 0.0, 272.0, 3.0],
+            "children": [
+              {
+                "alpha": 1.0,
+                "backgroundColor": [0.0, 0.0, 0.0, 0.35],
+                "bounds": [0.0, 0.0, 272.0, 3.0],
+                "children": [],
+                "class": "UIView",
+                "frame": [0.0, 0.0, 272.0, 3.0],
+                "isHidden": false,
+                "layer": {
+                  "bounds": [0.0, 0.0, 272.0, 3.0],
+                  "cornerRadius": 1.5,
+                  "opacity": 1.0,
+                  "position": [136.0, 1.5],
+                  "transform": [1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0]
+                },
+                "rootFrame": [65.0, 868.0, 272.0, 3.0],
+                "tintColor": [0.0, 0.533333, 1.0, 1.0]
+              }
+            ],
+            "class": "<private>",
+            "frame": [65.0, 868.0, 272.0, 3.0],
+            "isHidden": false,
+            "layer": {
+              "bounds": [0.0, 0.0, 272.0, 3.0],
+              "cornerRadius": 0.0,
+              "opacity": 0.0,
+              "position": [201.0, 869.5],
+              "transform": [1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0]
+            },
+            "rootFrame": [65.0, 868.0, 272.0, 3.0],
+            "tintColor": [0.0, 0.533333, 1.0, 1.0]
+          }
+        ],
+        "class": "UIScrollView",
+        "frame": [0.0, 0.0, 402.0, 874.0],
+        "isHidden": false,
+        "layer": {
+          "bounds": [0.0, 0.0, 402.0, 874.0],
+          "cornerRadius": 0.0,
+          "opacity": 1.0,
+          "position": [201.0, 437.0],
+          "transform": [1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0]
+        },
+        "rootFrame": [0.0, 0.0, 402.0, 874.0],
+        "tintColor": [0.0, 0.533333, 1.0, 1.0]
+      }
+    },
+    {
+      "key": "nestedSafe",
+      "kind": "geometry",
+      "value": [62.0, 0.0, 0.0, 0.0]
+    },
+    {
+      "key": "nestedAdjusted",
+      "kind": "geometry",
+      "value": [62.0, 0.0, 0.0, 0.0]
+    },
+    {
+      "key": "outerOffset",
+      "kind": "geometry",
+      "value": [0.0, 0.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "915cfdedff564a399eec214a4ed7d214234946b51d2cc50883eb310544d675a5"
+}
