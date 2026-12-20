@@ -1,0 +1,209 @@
+{
+  "probe": "SwiftUI/ViewCore/task_child_geometry_layout",
+  "records": [
+    {
+      "key": "layoutCounts",
+      "kind": "value",
+      "value": {
+        "after": 1,
+        "before": 1,
+        "child": 1,
+        "geometry": 1,
+        "root": 1
+      }
+    },
+    {
+      "key": "layoutValues",
+      "kind": "value",
+      "value": {
+        "after": 0,
+        "before": 0,
+        "child": 2,
+        "geometry": 254,
+        "root": 0
+      }
+    },
+    {
+      "key": "layoutFrames",
+      "kind": "value",
+      "value": {
+        "after": [0.0, 586.0, 402.0, 254.0],
+        "before": [0.0, 62.0, 402.0, 254.0],
+        "child:2": [0.0, 324.0, 402.0, 254.0]
+      }
+    },
+    {
+      "key": "layoutTree",
+      "kind": "snapshot",
+      "value": {
+        "accessibilityElements": [],
+        "alpha": 1.0,
+        "backgroundColor": [1.0, 1.0, 1.0, 1.0],
+        "bounds": [0.0, 0.0, 402.0, 874.0],
+        "children": [],
+        "class": "<private>",
+        "frame": [0.0, 0.0, 402.0, 874.0],
+        "isHidden": false,
+        "layer": {
+          "bounds": [0.0, 0.0, 402.0, 874.0],
+          "cornerRadius": 0.0,
+          "opacity": 1.0,
+          "position": [201.0, 437.0],
+          "transform": [1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0]
+        },
+        "rootFrame": [0.0, 0.0, 402.0, 874.0],
+        "tintColor": [0.0, 0.533333, 1.0, 1.0]
+      }
+    },
+    {
+      "key": "completed",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "taskCounts",
+      "kind": "value",
+      "value": {
+        "afterLayout": {
+          "after": 1,
+          "before": 1,
+          "child": 2,
+          "geometry": 1,
+          "root": 1
+        },
+        "afterWrite": {
+          "after": 1,
+          "before": 1,
+          "child": 1,
+          "geometry": 1,
+          "root": 1
+        },
+        "beforeWrite": {
+          "after": 1,
+          "before": 1,
+          "child": 1,
+          "geometry": 1,
+          "root": 1
+        }
+      }
+    },
+    {
+      "key": "taskValues",
+      "kind": "value",
+      "value": {
+        "afterLayout": {
+          "after": 0,
+          "before": 0,
+          "child": 19,
+          "geometry": 254,
+          "root": 0
+        },
+        "afterWrite": {
+          "after": 0,
+          "before": 0,
+          "child": 2,
+          "geometry": 254,
+          "root": 0
+        },
+        "beforeWrite": {
+          "after": 0,
+          "before": 0,
+          "child": 2,
+          "geometry": 254,
+          "root": 0
+        }
+      }
+    },
+    {
+      "key": "taskFrames",
+      "kind": "value",
+      "value": {
+        "afterLayout": {
+          "additional": [0.0, 324.0, 402.0, 254.0],
+          "after": [0.0, 586.0, 402.0, 254.0],
+          "before": [0.0, 62.0, 402.0, 254.0],
+          "child:19": [0.0, 324.0, 402.0, 254.0]
+        },
+        "afterWrite": {
+          "after": [0.0, 586.0, 402.0, 254.0],
+          "before": [0.0, 62.0, 402.0, 254.0],
+          "child:2": [0.0, 324.0, 402.0, 254.0]
+        },
+        "beforeWrite": {
+          "after": [0.0, 586.0, 402.0, 254.0],
+          "before": [0.0, 62.0, 402.0, 254.0],
+          "child:2": [0.0, 324.0, 402.0, 254.0]
+        }
+      }
+    },
+    {
+      "key": "updatedCounts",
+      "kind": "value",
+      "value": {
+        "after": 1,
+        "before": 1,
+        "child": 2,
+        "geometry": 1,
+        "root": 1
+      }
+    },
+    {
+      "key": "updatedValues",
+      "kind": "value",
+      "value": {
+        "after": 0,
+        "before": 0,
+        "child": 19,
+        "geometry": 254,
+        "root": 0
+      }
+    },
+    {
+      "key": "updatedFrames",
+      "kind": "value",
+      "value": {
+        "additional": [0.0, 324.0, 402.0, 254.0],
+        "after": [0.0, 586.0, 402.0, 254.0],
+        "before": [0.0, 62.0, 402.0, 254.0],
+        "child:19": [0.0, 324.0, 402.0, 254.0]
+      }
+    },
+    {
+      "key": "updatedTree",
+      "kind": "snapshot",
+      "value": {
+        "accessibilityElements": [],
+        "alpha": 1.0,
+        "backgroundColor": [1.0, 1.0, 1.0, 1.0],
+        "bounds": [0.0, 0.0, 402.0, 874.0],
+        "children": [],
+        "class": "<private>",
+        "frame": [0.0, 0.0, 402.0, 874.0],
+        "isHidden": false,
+        "layer": {
+          "bounds": [0.0, 0.0, 402.0, 874.0],
+          "cornerRadius": 0.0,
+          "opacity": 1.0,
+          "position": [201.0, 437.0],
+          "transform": [1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0]
+        },
+        "rootFrame": [0.0, 0.0, 402.0, 874.0],
+        "tintColor": [0.0, 0.533333, 1.0, 1.0]
+      }
+    },
+    {
+      "key": "lateCounts",
+      "kind": "value",
+      "value": {
+        "after": 1,
+        "before": 1,
+        "child": 2,
+        "geometry": 1,
+        "root": 1
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d3be1cfd21eb5dcfdfabadeb4974501f3f2a935694fe84b79c5cb4f1d11c1de3"
+}
