@@ -1,0 +1,23 @@
+{
+  "probe": "Foundation/NSError/nsusercancellederror_value",
+  "records": [
+    {
+      "key": "constant",
+      "kind": "value",
+      "value": 3072
+    },
+    {
+      "key": "cocoa_code",
+      "kind": "value",
+      "value": 3072
+    },
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "dc8d5fdb28fdeadbb86452cb8d69e1945eda48d6306caed581c017370567155b"
+}
