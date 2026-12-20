@@ -41,7 +41,9 @@ the simulator. The probe host is an app that has already launched, so a probe in
 configuration, make a scene delegate or call it, and no public call starts or ends an interruption. This entry is the answer
 to a finding that asks for their oracle record: this area adds no probe and no oracle request for them.
 
-Unit tests of the target (`UIKitSceneLifecycleTests`) hold it to the documented order. They are no record of the oracle.
+Unit tests of the target hold it to the documented order. `UIKitSceneLifecycleTests.testSceneLaunchAndInterruption` logs
+the callbacks, root controller callbacks and notifications together. `testSceneConfigurationSelection` exercises the method
+alone, a manifest with two configurations alone, both, and neither. These tests have no oracle record.
 
 - **Order at launch.** The order of callbacks and notifications of a standalone launch of a scene-based app, from the
   application delegate's `init()` to `sceneDidBecomeActive(_:)`; the root controller's callbacks among them; and the states of
@@ -51,6 +53,9 @@ Unit tests of the target (`UIKitSceneLifecycleTests`) hold it to the documented 
   `application(_:configurationForConnecting:options:)`; what a configuration name that the manifest has resolves to; the scene
   made for a nil `sceneClass`; a nil or a wrong `delegateClass`; and whether the method counts without the manifest, which
   the target assumes. A subclass of `UIWindowScene` as `sceneClass` is not supported and ends in `nashiUnimplemented`.
+  Manifest class names resolve through the Objective-C runtime or a module-qualified Swift type name. In a target
+  launch test, lookup of a Swift delegate by its unqualified custom Objective-C name failed. The configuration tests
+  use module-qualified Swift class names.
 - **Interruption.** `sceneWillResignActive(_:)`, its notifications, the state inside the callback and the return to the active
   state. The target has no interruption of its own: only a request inside UIKit, by the host process or a unit test, causes it.
 

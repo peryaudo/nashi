@@ -183,8 +183,8 @@ open class UIApplication: UIResponder {
 
     internal func connectScene(_ delegate: any UIApplicationDelegate) {
         let role = UISceneSession.Role.windowApplication
-        let name = UISceneConfiguration.manifestConfigurations(for: role).first?["UISceneConfigurationName"] as? String
-        let session = UISceneSession(configuration: UISceneConfiguration(name: name, sessionRole: role))
+        let entry = UISceneConfiguration.manifestConfigurations(for: role).first
+        let session = UISceneSession(configuration: UISceneConfiguration(entry: entry, role: role))
         let options = UIScene.ConnectionOptions()
         if let configuration = delegate.application?(self, configurationForConnecting: session, options: options) {
             session.storedConfiguration = configuration.copyConfiguration()

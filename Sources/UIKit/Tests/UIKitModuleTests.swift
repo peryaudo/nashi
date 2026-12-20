@@ -1261,6 +1261,26 @@ final class UIKitSceneLifecycleTests: XCTestCase {
             }
 
             @main final class AppDelegate: UIResponder, UIApplicationDelegate {
+                override init() {
+                    super.init()
+                    Trace.events.append("appDelegate")
+                    for name in [UIApplication.didFinishLaunchingNotification, UIScene.willConnectNotification,
+                                 UIScene.willEnterForegroundNotification, UIScene.didActivateNotification,
+                                 UIApplication.didBecomeActiveNotification, UIScene.willDeactivateNotification,
+                                 UIApplication.willResignActiveNotification] {
+                        NotificationCenter.default.addObserver(self, selector: #selector(note(_:)), name: name, object: nil)
+                    }
+                }
+
+                @objc private func note(_ notification: Notification) {
+                    if notification.name.rawValue.hasPrefix("UIScene") {
+                        precondition(notification.object as? UIScene === UIApplication.shared.connectedScenes.first)
+                    } else {
+                        precondition(notification.object as? UIApplication === UIApplication.shared)
+                    }
+                    Trace.events.append(notification.name.rawValue)
+                }
+
                 func application(_ app: UIApplication, willFinishLaunchingWithOptions options: [UIApplication.LaunchOptionsKey: Any]?) -> Bool {
                     precondition(app === UIApplication.shared && options == nil)
                     Trace.events.append("will")
@@ -1282,6 +1302,19 @@ final class UIKitSceneLifecycleTests: XCTestCase {
                 }
             }
 
+            final class Controller: UIViewController {
+                override func loadView() {
+                    Trace.events.append("load")
+                    super.loadView()
+                }
+                override func viewDidLoad() { Trace.events.append("didLoad") }
+                override func viewWillAppear(_ animated: Bool) { Trace.events.append("willAppear") }
+                override func viewIsAppearing(_ animated: Bool) { Trace.events.append("isAppearing") }
+                override func viewWillLayoutSubviews() { Trace.events.append("willLayout") }
+                override func viewDidLayoutSubviews() { Trace.events.append("didLayout") }
+                override func viewDidAppear(_ animated: Bool) { Trace.events.append("didAppear") }
+            }
+
             final class SceneDelegate: UIResponder, UIWindowSceneDelegate {
                 var window: UIWindow?
                 override init() {
@@ -1290,25 +1323,37 @@ final class UIKitSceneLifecycleTests: XCTestCase {
                 }
                 func scene(_ scene: UIScene, willConnectTo session: UISceneSession, options: UIScene.ConnectionOptions) {
                     precondition(scene.delegate === self && session.scene === scene)
+                    precondition(scene.activationState == .unattached)
                     precondition(UIApplication.shared.connectedScenes.contains(scene))
                     precondition(session.configuration.delegateClass == SceneDelegate.self)
                     Trace.events.append("connect")
                     window = UIWindow(windowScene: scene as! UIWindowScene)
+                    window?.rootViewController = Controller()
                     window?.makeKeyAndVisible()
+                    Trace.events.append("shown")
                 }
                 func sceneWillEnterForeground(_ scene: UIScene) {
+                    precondition(scene.activationState == .foregroundInactive)
                     Trace.events.append("foreground")
                 }
                 func sceneDidBecomeActive(_ scene: UIScene) {
                     precondition(scene.activationState == .foregroundActive)
                     precondition(UIApplication.shared.applicationState == .active)
                     Trace.events.append("active")
-                    if Trace.events.count == 7 {
+                    if Trace.events.filter({ $0 == "active" }).count == 1 {
                         RunLoop.main.perform {
                             MainActor.assumeIsolated {
                                 UIApplication.shared.setSceneActive(false)
                                 UIApplication.shared.setSceneActive(true)
-                                precondition(Trace.events == ["will", "did", "configure", "delegate", "connect", "foreground", "active", "resign", "active"])
+                                precondition(Trace.events == [
+                                    "appDelegate", "will", "did", "UIApplicationDidFinishLaunchingNotification",
+                                    "configure", "delegate", "connect", "load", "didLoad", "willAppear", "shown",
+                                    "UISceneWillConnectNotification", "foreground", "UISceneWillEnterForegroundNotification",
+                                    "active", "UISceneDidActivateNotification", "UIApplicationDidBecomeActiveNotification",
+                                    "isAppearing", "willLayout", "didLayout", "didAppear",
+                                    "resign", "UISceneWillDeactivateNotification", "UIApplicationWillResignActiveNotification",
+                                    "active", "UISceneDidActivateNotification", "UIApplicationDidBecomeActiveNotification"
+                                ])
                                 print("scene verified")
                                 exit(0)
                             }
@@ -1328,6 +1373,84 @@ final class UIKitSceneLifecycleTests: XCTestCase {
         XCTAssertEqual(ran.status, 0, ran.everything)
         XCTAssertFalse(ran.signalled, ran.everything)
         XCTAssertEqual(ran.output, "scene verified\n")
+    }
+
+    func testSceneConfigurationSelection() throws {
+        let build = try ModuleBuild.made()
+        var flags = build.flags
+        flags.swiftc_flags += ["-module-name", "SceneConfigurationFixture"]
+        for manifest in [false, true] {
+            for method in [false, true] {
+                let configure = method ? """
+                    func application(_ app: UIApplication, configurationForConnecting session: UISceneSession,
+                                     options: UIScene.ConnectionOptions) -> UISceneConfiguration {
+                        precondition(session.configuration.name == (hasManifest ? "First" : nil))
+                        precondition(session.configuration.delegateClass == (hasManifest ? FirstScene.self : nil))
+                        let result = UISceneConfiguration(name: hasManifest ? "Second" : nil, sessionRole: session.role)
+                        precondition(result.delegateClass == (hasManifest ? SecondScene.self : nil))
+                        result.delegateClass = SecondScene.self
+                        return result
+                    }
+                    """ : ""
+                let source = """
+                    import UIKit
+
+                    let hasManifest = \(manifest)
+                    let hasMethod = \(method)
+
+                    @main final class AppDelegate: UIResponder, UIApplicationDelegate {
+                        \(configure)
+                        func applicationDidBecomeActive(_ app: UIApplication) {
+                            precondition(!hasManifest && !hasMethod)
+                            let scene = app.connectedScenes.first!
+                            precondition(scene.delegate == nil && scene.session.configuration.name == nil)
+                            print("configuration verified")
+                            exit(0)
+                        }
+                    }
+
+                    final class FirstScene: UIResponder, UIWindowSceneDelegate {
+                        func sceneDidBecomeActive(_ scene: UIScene) {
+                            precondition(hasManifest && !hasMethod)
+                            precondition(scene.session.configuration.name == "First")
+                            precondition(scene.session.configuration.delegateClass == FirstScene.self)
+                            precondition(scene.delegate === self)
+                            print("configuration verified")
+                            exit(0)
+                        }
+                    }
+
+                    final class SecondScene: UIResponder, UIWindowSceneDelegate {
+                        func sceneDidBecomeActive(_ scene: UIScene) {
+                            precondition(hasMethod)
+                            precondition(scene.session.configuration.name == (hasManifest ? "Second" : nil))
+                            precondition(scene.session.configuration.delegateClass == SecondScene.self)
+                            precondition(scene.delegate === self)
+                            print("configuration verified")
+                            exit(0)
+                        }
+                    }
+                    """
+                let compiled = try build.compile(source, name: "scene-config-\(manifest)-\(method)",
+                                                 with: flags, parseAsLibrary: true)
+                XCTAssertTrue(compiled.ended.silentSuccess, compiled.ended.everything)
+                if manifest {
+                    let configurations = [
+                        ["UISceneConfigurationName": "First", "UISceneDelegateClassName": "SceneConfigurationFixture.FirstScene"],
+                        ["UISceneConfigurationName": "Second", "UISceneDelegateClassName": "SceneConfigurationFixture.SecondScene"]
+                    ]
+                    let info = ["UIApplicationSceneManifest": [
+                        "UISceneConfigurations": ["UIWindowSceneSessionRoleApplication": configurations]
+                    ]]
+                    let data = try PropertyListSerialization.data(fromPropertyList: info, format: .xml, options: 0)
+                    try data.write(to: compiled.program.deletingLastPathComponent().appendingPathComponent("Info.plist"))
+                }
+                let ran = try execute([compiled.program.path], seconds: 10)
+                XCTAssertEqual(ran.status, 0, ran.everything)
+                XCTAssertFalse(ran.signalled, ran.everything)
+                XCTAssertEqual(ran.output, "configuration verified\n")
+            }
+        }
     }
 }
 

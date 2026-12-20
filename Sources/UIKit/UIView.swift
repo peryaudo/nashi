@@ -756,12 +756,14 @@ open class UIWindow: UIView {
 
     internal func associateWindowScene(_ scene: UIWindowScene?) {
         guard associatedScene !== scene else { return }
-        associatedScene?.removeWindow(self)
+        let previousScene = associatedScene
+        previousScene?.removeWindow(self)
         associatedScene = scene
         scene?.addWindow(self)
         if Self.keyWindow === self {
             Self.keyWindow = nil
             resignKey()
+            if Self.keyWindow == nil { previousScene?.restoreKeyWindow() }
         }
     }
 
@@ -795,6 +797,7 @@ open class UIWindow: UIView {
                     }
                 }
             } else {
+                windowScene?.rememberShownWindow(self)
                 hasEstablishedSafeArea = true
                 refreshRetainedSafeAreaInsets()
                 presentRoot()

@@ -338,7 +338,9 @@ using alternate inputs. The public oracle run has supplied the answers below.
   it stays visible. Both windows stay visible, the detached one is no longer key, and the other becomes the key window.
 - Q12: in `key_window_unused_fallback` three windows are shown in reverse order of creation. Showing alone makes none of them
   the scene's key window. After the first is made key and hidden, the second becomes key, a window that was never key: the
-  one shown last, not the one created last.
+  one shown last, not the one created last. The target tracks weak visibility history separately from key history and
+  membership, choosing the most recently key eligible visible window first and then the most recently shown eligible
+  visible window. Removing a key window restores a candidate from the previous scene, as Q11 records.
 
 ## Not probed
 

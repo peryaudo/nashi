@@ -46,6 +46,7 @@ open class UIWindowScene: UIScene {
     }
     private var members: [WindowReference] = []
     private var keyHistory: [WindowReference] = []
+    private var visibilityHistory: [WindowReference] = []
     open var windows: [UIWindow] { members.compactMap(\.value) }
     open var keyWindow: UIWindow? { windows.first(where: \.isKeyWindow) }
     open var screen: UIScreen { .main }
@@ -54,11 +55,13 @@ open class UIWindowScene: UIScene {
     internal func addWindow(_ window: UIWindow) {
         members.removeAll { $0.value == nil }
         members.append(WindowReference(window))
+        if !window.isHidden { rememberShownWindow(window) }
     }
 
     internal func removeWindow(_ window: UIWindow) {
         members.removeAll { $0.value == nil || $0.value === window }
         keyHistory.removeAll { $0.value == nil || $0.value === window }
+        visibilityHistory.removeAll { $0.value == nil || $0.value === window }
     }
 
     internal func rememberKeyWindow(_ window: UIWindow) {
@@ -66,10 +69,15 @@ open class UIWindowScene: UIScene {
         keyHistory.append(WindowReference(window))
     }
 
+    internal func rememberShownWindow(_ window: UIWindow) {
+        visibilityHistory.removeAll { $0.value == nil || $0.value === window }
+        visibilityHistory.append(WindowReference(window))
+    }
+
     internal func restoreKeyWindow() {
         // SceneLifecycle Q12: fallback can disagree with membership order.
         let history = keyHistory.reversed().compactMap(\.value)
-        let remaining = windows.reversed().filter { window in !history.contains { $0 === window } }
+        let remaining = visibilityHistory.reversed().compactMap(\.value).filter { window in !history.contains { $0 === window } }
         (history + remaining).first { !$0.isHidden && $0.canBecomeKey }?.makeKey()
     }
 }
@@ -103,9 +111,24 @@ open class UISceneConfiguration: NSObject {
         let entry = configurations.first { ($0["UISceneConfigurationName"] as? String) == name }
         configurationName = entry?["UISceneConfigurationName"] as? String
         role = sessionRole
-        if let className = entry?["UISceneClassName"] as? String { sceneClass = NSClassFromString(className) }
-        if let className = entry?["UISceneDelegateClassName"] as? String { delegateClass = NSClassFromString(className) }
         super.init()
+        applyClasses(from: entry)
+    }
+
+    internal init(entry: [String: Any]?, role: UISceneSession.Role) {
+        configurationName = entry?["UISceneConfigurationName"] as? String
+        self.role = role
+        super.init()
+        applyClasses(from: entry)
+    }
+
+    private func applyClasses(from entry: [String: Any]?) {
+        if let className = entry?["UISceneClassName"] as? String { sceneClass = Self.resolveClass(className) }
+        if let className = entry?["UISceneDelegateClassName"] as? String { delegateClass = Self.resolveClass(className) }
+    }
+
+    private static func resolveClass(_ name: String) -> AnyClass? {
+        NSClassFromString(name) ?? (_typeByName(name) as? AnyClass)
     }
 
     internal static func manifestConfigurations(for role: UISceneSession.Role) -> [[String: Any]] {
@@ -115,7 +138,7 @@ open class UISceneConfiguration: NSObject {
     }
 
     internal func copyConfiguration() -> UISceneConfiguration {
-        let copy = UISceneConfiguration(name: name, sessionRole: role)
+        let copy = UISceneConfiguration(entry: name.map { ["UISceneConfigurationName": $0] }, role: role)
         copy.sceneClass = sceneClass
         copy.delegateClass = delegateClass
         return copy
