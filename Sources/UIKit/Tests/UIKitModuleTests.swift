@@ -498,6 +498,40 @@ final class UIKitPublicSymbolTests: XCTestCase {
         XCTAssertEqual(try declaredSymbols(in: documented.out, sources: sources), ["UIView"])
         XCTAssertEqual(try undocumentedSymbols(in: documented.out, sources: sources), [])
     }
+
+    func testTheSymbolGraphOmitsUnderscoredAndUnavailableDeclarations() throws {
+        let build = try ModuleBuild.made()
+        let fixture = try build.build(["One.swift": """
+            open class Base {
+                public required init?(coder: Int) {}
+                open func f() {}
+                open func g() {}
+            }
+            public class Sub: Base {
+                @available(*, unavailable, message: "fixture")
+                public required init?(coder: Int) { fatalError() }
+                @available(iOS, unavailable) public override func f() {}
+                public override func g() {}
+                public func _hidden() {}
+                public func label(_hidden x: Int) {}
+                public func internalName(_ _hidden: Int) {}
+                public func visible(_ x: Int) {}
+            }
+            public struct Key: Error {
+                public var _domain: String { String(0) }
+            }
+            @available(*, unavailable) public struct Unavailable {
+                public func member() {}
+            }
+            @available(macOS, unavailable) public func macUnavailable() {}
+            """], name: "graph-visibility")
+        XCTAssertTrue(fixture.ended.silentSuccess, fixture.ended.everything)
+        let sources = fixture.out.deletingLastPathComponent().appendingPathComponent("sources")
+        XCTAssertEqual(try declaredSymbols(in: fixture.out, sources: sources), [
+            "Base", "Base.f()", "Base.g()", "Base.init(coder:)", "Key", "Sub", "Sub.g()",
+            "Sub.visible(_:)", "macUnavailable()"
+        ])
+    }
 }
 
 final class UIKitBuildToolTests: XCTestCase {

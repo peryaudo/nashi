@@ -13,19 +13,19 @@ directory, a FIFO), a file that is not UTF-8, or one the parser reports syntax e
 run with exit status 1 and one line on standard error; a wrong command line exits 2. On success
 the answer is one JSON object on standard output, exit status 0.
 
-## Format, version 3
+## Format, version 4
 
 ```
-{"format": 3, "files": [<file>...]}            one <file> per argument, in the order given
+{"format": 4, "files": [<file>...]}            one <file> per argument, in the order given
 <file>        {"path", "declarations", "stubs", "inheritance", "comments", "unremovedAppleLanguages"}
-declaration   {"name", "kind", "line", "enclosing"}
+declaration   {"name", "kind", "line", "enclosing", "graphVisible"}
 stub          {"name", "what", "line"}
 inheritance   {"type", "inherits", "line"}
 comment       {"kind", "line", "endLine", "text"}
 unremovedAppleLanguages   [<line>...]
 ```
 
-Version 3 adds `unremovedAppleLanguages` for check 16 of `tools/lint-integrity`.
+Version 4 adds `graphVisible` for the direct-entry rule of check 5 of `tools/lint-integrity`.
 
 - `path` is the argument as given. Lines count from 1.
 - A **declaration** is one other modules can see: written `public` or `open`, or written without
@@ -40,6 +40,14 @@ Version 3 adds `unremovedAppleLanguages` for check 16 of `tools/lint-integrity`.
   `S.init(from:)`, `S.subscript(_:)` (a subscript parameter has a label only when written with two
   names), `S.==(_:_:)` (an operator's parameters have none), `E.c(_:)`. Backticks are dropped.
   `enclosing` is the part before the last name, empty at file scope.
+- `graphVisible` is a Boolean. The Nashi compiler's default symbol graph omits declarations
+  with an underscored name (including the names of enclosing types and of function, initializer
+  or subscript parameters, except `_` itself), SPI declarations, and declarations marked
+  `@available(*, unavailable)`, `@available(iOS, unavailable)` or
+  `@available(anyAppleOS, unavailable)`. The flag is false for these declarations and members
+  of such types or extensions. The other integrity checks still read all public declarations.
+  `UIKitPublicSymbolTests.testTheSymbolGraphOmitsUnderscoredAndUnavailableDeclarations` checks
+  the corresponding omissions against the compiler's graph of a local fixture.
 - A **stub** is a body of a function, of a subscript's or a property's accessor (or its implicit
   getter), of a visible declaration, that has no statement (`what` is `empty body`) or one
   statement that gives back a literal: `nil`, `true`, `false`, a number with or without `-`, a

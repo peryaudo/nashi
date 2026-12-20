@@ -150,6 +150,56 @@ final class SwiftDeclsTests: XCTestCase {
                                                       Declaration(name: "S.f()", kind: "func", line: 5, enclosing: "S")])
     }
 
+    func testGraphVisibilityUsesTheNashiCompilerSymbolGraphRules() throws {
+        let report = try scan([
+            ("a.swift", """
+                open class Base {
+                    public required init?(coder: Int) {}
+                    open func f() {}
+                    open func g() {}
+                }
+                public class Sub: Base {
+                    @available(*, unavailable, message: "fixture")
+                    public required init?(coder: Int) { fatalError() }
+                    @available(*, unavailable) public override func f() {}
+                    public override func g() {}
+                    public func _hidden() {}
+                    public func visible(_ x: Int) {}
+                    public func label(_hidden x: Int) {}
+                    public func internalName(_ _hidden: Int) {}
+                }
+                @available(*, unavailable) public struct Unavailable {
+                    public func member() {}
+                }
+                public struct _Hidden { public func member() {} }
+                public struct Other {}
+                @available(*, unavailable) extension Other { public func member() {} }
+                @available(iOS, unavailable) public func iosUnavailable() {}
+                @available(anyAppleOS, unavailable) public func appleUnavailable() {}
+                @available(macOS, unavailable) public func macUnavailable() {}
+                @available(*, deprecated) public func deprecated() {}
+                @_spi(Fixture) public struct SPI { public func member() {} }
+                public enum Cases { case shown, _hidden, associated(_hidden: Int) }
+                """),
+            ("b.swift", """
+                extension Unavailable { public func another() {} }
+                extension _Hidden { public func another() {} }
+                extension Other { public func visible() {} }
+                """)
+        ])
+        let declarations = report.files.flatMap(\.declarations)
+        XCTAssertEqual(declarations.filter(\.graphVisible).map(\.name), [
+            "Base", "Base.init(coder:)", "Base.f()", "Base.g()", "Sub", "Sub.g()", "Sub.visible(_:)",
+            "Other", "macUnavailable()", "deprecated()", "Cases", "Cases.shown", "Cases.associated(_hidden:)",
+            "Other.visible()"
+        ])
+        XCTAssertEqual(declarations.filter { !$0.graphVisible }.map(\.name), [
+            "Sub.init(coder:)", "Sub.f()", "Sub._hidden()", "Sub.label(_hidden:)", "Sub.internalName(_:)",
+            "Unavailable", "Unavailable.member()", "_Hidden", "_Hidden.member()", "Other.member()", "iosUnavailable()",
+            "appleUnavailable()", "SPI", "SPI.member()", "Cases._hidden", "Unavailable.another()", "_Hidden.another()"
+        ])
+    }
+
     func testInheritanceClausesAreListed() throws {
         let report = try scan([("f.swift", "public class C: NSObject, P {}\nextension C.D: Q where T: R {}\nstruct S {}\n")])
         XCTAssertEqual(report.files[0].inheritance, [Inheritance(type: "C", inherits: ["NSObject", "P"], line: 1),
@@ -273,7 +323,7 @@ final class SwiftDeclsTests: XCTestCase {
         }
         let answer = try SwiftDeclsCore.run([directory + "/good.swift"])
         let report = try JSONDecoder().decode(Report.self, from: Data(answer.utf8))
-        XCTAssertEqual(report.format, 3)
+        XCTAssertEqual(report.format, 4)
         XCTAssertEqual(report.files.map(\.path), [directory + "/good.swift"])
         XCTAssertEqual(report.files[0].declarations.map(\.name), ["f()"])
     }

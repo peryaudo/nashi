@@ -20,6 +20,8 @@ public struct Declaration: Codable, Equatable, Sendable {
     public var line: Int
     /// The enclosing types, empty at file scope.
     public var enclosing: String
+    /// False for declarations omitted by the default compiler symbol graph.
+    public var graphVisible: Bool = true
 }
 
 /// A body of a public member that does nothing, or gives one literal, and says nothing about it.
@@ -56,7 +58,7 @@ public struct FileReport: Codable, Equatable, Sendable {
 
 public struct Report: Codable, Equatable, Sendable {
     /// The version of the format tools/swift-decls/README.md states.
-    public var format = 3
+    public var format = 4
     public var files: [FileReport] = []
 }
 
@@ -117,13 +119,15 @@ struct Context {
     /// The access of a member that writes none: that of a public extension, a public protocol's
     /// requirements, a public enum's cases.
     var membersPublic: Bool
+    var graphVisible: Bool
 
     static let fileScope = Context(path: [], visible: true, membersPublic: false)
 
-    init(path: [String], visible: Bool, membersPublic: Bool) {
+    init(path: [String], visible: Bool, membersPublic: Bool, graphVisible: Bool = true) {
         self.path = path
         self.visible = visible
         self.membersPublic = membersPublic
+        self.graphVisible = graphVisible
     }
 
     /// The members of an extension: seen when the extended type can be and the extension is not
@@ -132,7 +136,8 @@ struct Context {
         let extended = typeName(ext.extendedType)
         let written = access(ext.modifiers)
         self.init(path: [extended], visible: types.extensible(extended) && (written == .unwritten || written == .public || written == .open),
-                  membersPublic: written == .public)
+                  membersPublic: written == .public,
+                  graphVisible: types.graphVisible(extended) && !graphHiddenAttributes(ext.attributes))
     }
 
     func isPublic(_ written: Access) -> Bool {
@@ -165,38 +170,43 @@ func typeName(_ type: TypeSyntax) -> String {
 /// Whether each type the module declares is public, by its qualified name.
 struct TypeTable {
     var publicity: [String: Bool] = [:]
+    var graphPublicity: [String: Bool] = [:]
     var roots: Set<String> = []
 
     /// A type declared in an extension is public only if the extended type is, which a later file may
     /// declare: the files are read again until no answer changes (one round per level of nesting).
     init(_ trees: [SourceFileSyntax]) {
         var previous: [String: Bool]?
-        while previous != publicity {
+        var previousGraph: [String: Bool]?
+        while previous != publicity || previousGraph != graphPublicity {
             previous = publicity
+            previousGraph = graphPublicity
             for tree in trees {
-                collect(tree.statements.compactMap { $0.item.as(DeclSyntax.self) }, path: [], visible: true, membersPublic: false)
+                collect(tree.statements.compactMap { $0.item.as(DeclSyntax.self) }, in: .fileScope)
             }
         }
     }
 
-    private mutating func collect(_ decls: [DeclSyntax], path: [String], visible: Bool, membersPublic: Bool) {
+    private mutating func collect(_ decls: [DeclSyntax], in context: Context) {
         for decl in decls {
             if let config = decl.as(IfConfigDeclSyntax.self) {
                 for clause in config.clauses {
-                    collect(clauseDecls(clause), path: path, visible: visible, membersPublic: membersPublic)
+                    collect(clauseDecls(clause), in: context)
                 }
             } else if let (name, modifiers, members) = nominal(decl) {
-                let context = Context(path: path, visible: visible, membersPublic: membersPublic)
                 let isPublic = context.isPublic(access(modifiers))
-                let qualified = (path + [name]).joined(separator: ".")
+                let qualified = (context.path + [name]).joined(separator: ".")
                 publicity[qualified] = isPublic
-                if path.isEmpty {
+                let graphVisible = context.graphVisible && !graphHiddenName(name) && !graphHiddenDeclaration(decl)
+                graphPublicity[qualified] = graphVisible
+                if context.path.isEmpty {
                     roots.insert(name)
                 }
-                collect(members.map(\.decl), path: path + [name], visible: isPublic, membersPublic: false)
+                collect(members.map(\.decl), in: Context(path: context.path + [name], visible: isPublic,
+                                                         membersPublic: false, graphVisible: graphVisible))
             } else if let ext = decl.as(ExtensionDeclSyntax.self) {
                 let context = Context(extension: ext, types: self)
-                collect(ext.memberBlock.members.map(\.decl), path: context.path, visible: context.visible, membersPublic: context.membersPublic)
+                collect(ext.memberBlock.members.map(\.decl), in: context)
             }
         }
     }
@@ -209,6 +219,49 @@ struct TypeTable {
         let first = String(name.prefix { $0 != "." })
         return !roots.contains(first) || publicity[first] == true
     }
+
+    func graphVisible(_ name: String) -> Bool {
+        if let known = graphPublicity[name] { return known }
+        let components = name.split(separator: ".").map(String.init)
+        return !components.contains(where: graphHiddenName) &&
+            (components.first.flatMap { graphPublicity[$0] } ?? true)
+    }
+}
+
+func graphHiddenName(_ name: String) -> Bool {
+    name.hasPrefix("_") && name != "_"
+}
+
+func graphHiddenAttributes(_ attributes: AttributeListSyntax) -> Bool {
+    for element in attributes {
+        guard let attribute = element.as(AttributeSyntax.self) else { continue }
+        if attribute.attributeName.trimmedDescription == "_spi" { return true }
+        if attribute.attributeName.trimmedDescription == "available",
+           case .availability(let arguments) = attribute.arguments,
+           let platform = arguments.first?.argument.trimmedDescription,
+           ["*", "iOS", "anyAppleOS"].contains(platform),
+           arguments.contains(where: { $0.argument.trimmedDescription == "unavailable" }) {
+            return true
+        }
+    }
+    return false
+}
+
+func graphHiddenDeclaration(_ declaration: DeclSyntax) -> Bool {
+    if let attributes = declaration.asProtocol(WithAttributesSyntax.self)?.attributes,
+       graphHiddenAttributes(attributes) { return true }
+    let parameters: FunctionParameterListSyntax?
+    if let function = declaration.as(FunctionDeclSyntax.self) {
+        parameters = function.signature.parameterClause.parameters
+    } else if let initializer = declaration.as(InitializerDeclSyntax.self) {
+        parameters = initializer.signature.parameterClause.parameters
+    } else if let subscriptDecl = declaration.as(SubscriptDeclSyntax.self) {
+        parameters = subscriptDecl.parameterClause.parameters
+    } else {
+        parameters = nil
+    }
+    return parameters?.contains(where: { graphHiddenName(unquoted($0.firstName.text)) ||
+        $0.secondName.map { graphHiddenName(unquoted($0.text)) } == true }) == true
 }
 
 func nominal(_ decl: DeclSyntax) -> (String, DeclModifierListSyntax, MemberBlockItemListSyntax)? {
@@ -251,9 +304,10 @@ struct Walker {
         }
     }
 
-    mutating func record(_ name: String, _ kind: String, _ token: TokenSyntax, _ context: Context) {
+    mutating func record(_ name: String, _ kind: String, _ token: TokenSyntax, _ context: Context, _ decl: DeclSyntax) {
         declarations.append(Declaration(name: (context.path + [name]).joined(separator: "."), kind: kind, line: line(token),
-                                        enclosing: context.path.joined(separator: ".")))
+                                        enclosing: context.path.joined(separator: "."),
+                                        graphVisible: context.graphVisible && !graphHiddenName(name) && !graphHiddenDeclaration(decl)))
     }
 
     mutating func decl(_ decl: DeclSyntax, in context: Context) {
@@ -267,16 +321,17 @@ struct Walker {
             let isPublic = context.isPublic(access(modifiers))
             let token = nameToken(decl)!
             if isPublic {
-                record(name, "type", token, context)
+                record(name, "type", token, context, decl)
             }
             inherit(qualified(name, context), decl, token)
             let isProtocol = decl.is(ProtocolDeclSyntax.self)
             let isEnum = decl.is(EnumDeclSyntax.self)
-            let inner = Context(path: context.path + [name], visible: isPublic, membersPublic: isPublic && (isProtocol || isEnum))
+            let inner = Context(path: context.path + [name], visible: isPublic, membersPublic: isPublic && (isProtocol || isEnum),
+                                graphVisible: context.graphVisible && !graphHiddenName(name) && !graphHiddenDeclaration(decl))
             for member in members {
                 // An enum's cases take its access; its other members do not.
                 let memberContext = isEnum && !member.decl.is(EnumCaseDeclSyntax.self) && !member.decl.is(IfConfigDeclSyntax.self)
-                    ? Context(path: inner.path, visible: isPublic, membersPublic: false) : inner
+                    ? Context(path: inner.path, visible: isPublic, membersPublic: false, graphVisible: inner.graphVisible) : inner
                 self.decl(member.decl, in: memberContext)
             }
             return
@@ -291,7 +346,7 @@ struct Walker {
             // An operator's parameters have no argument labels.
             let isOperator = f.name.tokenKind != .identifier(f.name.text)
             let name = unquoted(f.name.text) + labels(f.signature.parameterClause.parameters.map { isOperator ? "_" : $0.firstName.text })
-            record(name, "func", f.name, context)
+            record(name, "func", f.name, context, decl)
             if let body = f.body {
                 check(body: body.statements, between: body.leftBrace, body.rightBrace, name: qualified(name, context), at: f.name,
                       sourced: sourced(Syntax(decl)))
@@ -299,12 +354,12 @@ struct Walker {
         } else if let i = decl.as(InitializerDeclSyntax.self) {
             guard context.isPublic(access(i.modifiers)) else { return }
             let name = "init" + labels(i.signature.parameterClause.parameters.map { $0.firstName.text })
-            record(name, "init", i.initKeyword, context)
+            record(name, "init", i.initKeyword, context, decl)
         } else if let s = decl.as(SubscriptDeclSyntax.self) {
             guard context.isPublic(access(s.modifiers)) else { return }
             // A subscript's parameter has an argument label only when it is written with two names.
             let name = "subscript" + labels(s.parameterClause.parameters.map { $0.secondName == nil ? "_" : $0.firstName.text })
-            record(name, "subscript", s.subscriptKeyword, context)
+            record(name, "subscript", s.subscriptKeyword, context, decl)
             if let block = s.accessorBlock {
                 check(accessors: block, name: qualified(name, context), at: s.subscriptKeyword, sourced: sourced(Syntax(decl)))
             }
@@ -313,7 +368,7 @@ struct Walker {
             for binding in v.bindings {
                 let names = identifiers(binding.pattern)
                 for token in names {
-                    record(unquoted(token.text), "var", token, context)
+                    record(unquoted(token.text), "var", token, context, decl)
                 }
                 if let block = binding.accessorBlock, names.count == 1 {
                     check(accessors: block, name: qualified(unquoted(names[0].text), context), at: names[0], sourced: sourced(Syntax(decl)))
@@ -323,14 +378,14 @@ struct Walker {
             guard context.isPublic(access(c.modifiers)) else { return }
             for element in c.elements {
                 let parameters = element.parameterClause?.parameters.map { $0.firstName?.text ?? "_" }
-                record(unquoted(element.name.text) + (parameters.map(labels) ?? ""), "case", element.name, context)
+                record(unquoted(element.name.text) + (parameters.map(labels) ?? ""), "case", element.name, context, decl)
             }
         } else if let t = decl.as(TypeAliasDeclSyntax.self) {
-            if context.isPublic(access(t.modifiers)) { record(unquoted(t.name.text), "typealias", t.name, context) }
+            if context.isPublic(access(t.modifiers)) { record(unquoted(t.name.text), "typealias", t.name, context, decl) }
         } else if let a = decl.as(AssociatedTypeDeclSyntax.self) {
-            if context.isPublic(access(a.modifiers)) { record(unquoted(a.name.text), "associatedtype", a.name, context) }
+            if context.isPublic(access(a.modifiers)) { record(unquoted(a.name.text), "associatedtype", a.name, context, decl) }
         } else if let m = decl.as(MacroDeclSyntax.self) {
-            if context.isPublic(access(m.modifiers)) { record(unquoted(m.name.text), "macro", m.name, context) }
+            if context.isPublic(access(m.modifiers)) { record(unquoted(m.name.text), "macro", m.name, context, decl) }
         }
     }
 
