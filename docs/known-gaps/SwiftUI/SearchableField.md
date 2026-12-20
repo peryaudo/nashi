@@ -78,3 +78,7 @@ these differences are open here, with the oracle and target values given above.
 ### UIKit declaration probes outside the target areas
 
 The standalone filters `UIKit/UISearchBar`, `UIKit/UIRefreshControl`, `UIKit/UISearchTextField`, and `UIKit/UITextField` each reported `no such module 'UIKit'` at the probe's import. These areas are outside `TARGET_AREAS.txt` as required by the item. The six affected recorded probes are `UIKit/UISearchBar/Style_raw_values`, `UIKit/UISearchBar/compile_UISearchBar`, `UIKit/UISearchBar/compile_UISearchBar_Style`, `UIKit/UIRefreshControl/compile_UIRefreshControl`, `UIKit/UISearchTextField/compile_UISearchTextField`, and `UIKit/UITextField/compile_UITextField_placeholder`. The module itself builds, and the SwiftUI area builds and runs the UIKit walks. Verification of the six standalone probes against a judge build that includes UIKit is open.
+
+### Probe revision awaiting oracle
+
+The strict cases now collect public search and refresh control frames alongside the existing geometry and counters, with a named test font for the supplied prompt and root environment. The full original snapshots are retained in `SwiftUI/SystemFont` to accommodate the system-rendered title, prompt, and labels; their fresh oracle answers and comparison results are pending. The earlier title-width observations above remain the last recorded target differences.

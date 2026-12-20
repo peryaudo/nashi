@@ -96,6 +96,7 @@ private func frame(_ view: UIView, in window: UIWindow) -> [Double] {
 @MainActor
 private func observe<V: View>(_ r: Recorder, _ journal: Journal, phase: String = "initial", _ root: @escaping @MainActor () -> V) {
     let host = UIHostingController(rootView: Owner(journal: journal, content: root)
+        .font(.custom("BIZUDGothic-Regular", fixedSize: 17))
         .environment(\.locale, Locale(identifier: "en_US"))
         .onPreferenceChange(Frames.self) { journal.outer = $0 })
     let originalWindows = UIApplication.shared.connectedScenes.compactMap { ($0 as? UIWindowScene)?.keyWindow }
@@ -134,11 +135,20 @@ private func observe<V: View>(_ r: Recorder, _ journal: Journal, phase: String =
     r.record(phase + "SearchFieldFrames", fields.map { frame($0, in: window) }, as: fields.isEmpty ? .value : .geometry)
     r.record(phase + "Placeholders", fields.map { $0.placeholder })
     r.record(phase + "FieldTexts", fields.map { $0.text })
-    r.snapshotCurrent(phase + "Tree", host.view)
+    let restingFields = views.compactMap { $0 as? UISearchTextField }
+    let restingRefreshControls = views.compactMap { $0 as? UIRefreshControl }
+    r.record("restingFieldFrames", restingFields.map { view -> [Double] in
+        let rect = view.convert(view.bounds, to: window)
+        return [Double(rect.minX), Double(rect.minY), Double(rect.width), Double(rect.height)]
+    }, as: restingFields.isEmpty ? .value : .geometry)
+    r.record("restingRefreshFrames", restingRefreshControls.map { view -> [Double] in
+        let rect = view.convert(view.bounds, to: window)
+        return [Double(rect.minX), Double(rect.minY), Double(rect.width), Double(rect.height)]
+    }, as: restingRefreshControls.isEmpty ? .value : .geometry)
 }
 
 @MainActor
 func probe_SwiftUI_SearchableField_searchable_uikit_prompt(_ r: Recorder) {
     let journal = Journal()
-    observe(r, journal) { NavigationStack { rows(journal, height: 30).navigationTitle("Root").searchable(text: journal.binding, prompt: Text("Find")) } }
+    observe(r, journal) { NavigationStack { rows(journal, height: 30).navigationTitle("Root").searchable(text: journal.binding, prompt: Text("Find").font(.custom("BIZUDGothic-Regular", fixedSize: 17))) } }
 }
