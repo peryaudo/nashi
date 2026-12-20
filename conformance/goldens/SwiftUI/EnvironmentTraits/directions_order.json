@@ -1,0 +1,18 @@
+{
+  "probe": "SwiftUI/EnvironmentTraits/directions_order",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "order",
+      "kind": "value",
+      "value": ["leftToRight", "rightToLeft"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d2170c3b8488f0459a8762ab4a245933b1990262a17d669fb2dd1c9132f0cd63"
+}

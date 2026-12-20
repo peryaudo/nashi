@@ -1,0 +1,67 @@
+{
+  "probe": "SwiftUI/EnvironmentTraits/cider_pebble_harvest",
+  "records": [
+    {
+      "key": "step0Counts",
+      "kind": "value",
+      "value": {
+        "root": 1,
+        "swatches": 1
+      }
+    },
+    {
+      "key": "step0Readings",
+      "kind": "value",
+      "value": {}
+    },
+    {
+      "key": "step0Frames",
+      "kind": "geometry",
+      "value": {
+        "background": [129.0, 424.0, 48.0, 54.0],
+        "separator": [225.0, 424.0, 48.0, 54.0],
+        "tertiary": [177.0, 424.0, 48.0, 54.0]
+      }
+    },
+    {
+      "key": "step0Tree",
+      "kind": "snapshot",
+      "value": {
+        "accessibilityElements": [],
+        "alpha": 1.0,
+        "backgroundColor": [1.0, 1.0, 1.0, 1.0],
+        "bounds": [0.0, 0.0, 402.0, 874.0],
+        "children": [],
+        "class": "<private>",
+        "frame": [0.0, 0.0, 402.0, 874.0],
+        "isHidden": false,
+        "layer": {
+          "bounds": [0.0, 0.0, 402.0, 874.0],
+          "cornerRadius": 0.0,
+          "opacity": 1.0,
+          "position": [201.0, 437.0],
+          "transform": [1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0]
+        },
+        "rootFrame": [0.0, 0.0, 402.0, 874.0],
+        "tintColor": [0.0, 0.533333, 1.0, 1.0]
+      }
+    },
+    {
+      "key": "step0SampleKeys",
+      "kind": "value",
+      "value": ["background", "tertiary", "separator"]
+    },
+    {
+      "key": "step0RGBA",
+      "kind": "value",
+      "value": [
+        [0, 0, 0, 255],
+        [44, 44, 46, 255],
+        [42, 42, 44, 255]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "68b90a9741ae00d00df3dfa1148b557ae8a90e3f725f71dd5d537d65e795e1ce"
+}

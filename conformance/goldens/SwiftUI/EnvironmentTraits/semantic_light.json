@@ -1,0 +1,67 @@
+{
+  "probe": "SwiftUI/EnvironmentTraits/semantic_light",
+  "records": [
+    {
+      "key": "step0Counts",
+      "kind": "value",
+      "value": {
+        "root": 1,
+        "swatches": 1
+      }
+    },
+    {
+      "key": "step0Readings",
+      "kind": "value",
+      "value": {}
+    },
+    {
+      "key": "step0Frames",
+      "kind": "geometry",
+      "value": {
+        "background": [111.0, 421.0, 60.0, 60.0],
+        "separator": [231.0, 421.0, 60.0, 60.0],
+        "tertiary": [171.0, 421.0, 60.0, 60.0]
+      }
+    },
+    {
+      "key": "step0Tree",
+      "kind": "snapshot",
+      "value": {
+        "accessibilityElements": [],
+        "alpha": 1.0,
+        "backgroundColor": [1.0, 1.0, 1.0, 1.0],
+        "bounds": [0.0, 0.0, 402.0, 874.0],
+        "children": [],
+        "class": "<private>",
+        "frame": [0.0, 0.0, 402.0, 874.0],
+        "isHidden": false,
+        "layer": {
+          "bounds": [0.0, 0.0, 402.0, 874.0],
+          "cornerRadius": 0.0,
+          "opacity": 1.0,
+          "position": [201.0, 437.0],
+          "transform": [1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0]
+        },
+        "rootFrame": [0.0, 0.0, 402.0, 874.0],
+        "tintColor": [0.0, 0.533333, 1.0, 1.0]
+      }
+    },
+    {
+      "key": "step0SampleKeys",
+      "kind": "value",
+      "value": ["background", "tertiary", "separator"]
+    },
+    {
+      "key": "step0RGBA",
+      "kind": "value",
+      "value": [
+        [255, 255, 255, 255],
+        [255, 255, 255, 255],
+        [232, 232, 232, 255]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "530ce699636225f28b177abb1cf51b758eca9425dcad7dca31f9821504bd514a"
+}

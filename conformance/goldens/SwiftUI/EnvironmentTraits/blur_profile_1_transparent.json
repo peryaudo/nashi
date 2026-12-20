@@ -1,0 +1,72 @@
+{
+  "probe": "SwiftUI/EnvironmentTraits/blur_profile_1_transparent",
+  "records": [
+    {
+      "key": "step0Counts",
+      "kind": "value",
+      "value": {
+        "leaf": 1,
+        "root": 1
+      }
+    },
+    {
+      "key": "step0Readings",
+      "kind": "value",
+      "value": {}
+    },
+    {
+      "key": "step0Frames",
+      "kind": "geometry",
+      "value": {
+        "canvas": [121.0, 371.0, 160.0, 160.0],
+        "inside": [161.0, 411.0, 80.0, 80.0],
+        "outside": [161.0, 411.0, 80.0, 80.0]
+      }
+    },
+    {
+      "key": "step0Tree",
+      "kind": "snapshot",
+      "value": {
+        "accessibilityElements": [],
+        "alpha": 1.0,
+        "backgroundColor": [1.0, 1.0, 1.0, 1.0],
+        "bounds": [0.0, 0.0, 402.0, 874.0],
+        "children": [],
+        "class": "<private>",
+        "frame": [0.0, 0.0, 402.0, 874.0],
+        "isHidden": false,
+        "layer": {
+          "bounds": [0.0, 0.0, 402.0, 874.0],
+          "cornerRadius": 0.0,
+          "opacity": 1.0,
+          "position": [201.0, 437.0],
+          "transform": [1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0]
+        },
+        "rootFrame": [0.0, 0.0, 402.0, 874.0],
+        "tintColor": [0.0, 0.533333, 1.0, 1.0]
+      }
+    },
+    {
+      "key": "step0Offsets",
+      "kind": "value",
+      "value": [-3, -2, -1, 0, 1, 2, 3]
+    },
+    {
+      "key": "step0RGBA",
+      "kind": "value",
+      "value": [
+        [1, 0, 254, 255],
+        [15, 0, 240, 255],
+        [73, 0, 182, 255],
+        [170, 0, 85, 255],
+        [235, 0, 20, 255],
+        [254, 0, 1, 255],
+        [255, 0, 0, 255],
+        [255, 0, 0, 255]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "843b3b93933406a29d544cf179eb37355773a102ec99f8ee55a372849c08b46d"
+}

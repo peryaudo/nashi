@@ -1,0 +1,18 @@
+{
+  "probe": "SwiftUI/EnvironmentTraits/schemes_endpoints",
+  "records": [
+    {
+      "key": "first",
+      "kind": "value",
+      "value": "light"
+    },
+    {
+      "key": "last",
+      "kind": "value",
+      "value": "dark"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5a39ccdcfbbc1c02304640ecd9ecdc3b0086c5d69654ee10d218185499d99e68"
+}

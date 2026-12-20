@@ -1,0 +1,59 @@
+{
+  "probe": "SwiftUI/EnvironmentTraits/scheme_scope_light",
+  "records": [
+    {
+      "key": "step0Counts",
+      "kind": "value",
+      "value": {
+        "first": 1,
+        "root": 1,
+        "second": 1,
+        "sibling": 1
+      }
+    },
+    {
+      "key": "step0Readings",
+      "kind": "value",
+      "value": {
+        "first": "light",
+        "second": "light",
+        "sibling": "light"
+      }
+    },
+    {
+      "key": "step0Frames",
+      "kind": "geometry",
+      "value": {
+        "first": [181.0, 439.0, 40.0, 24.0],
+        "second": [181.0, 471.0, 40.0, 24.0],
+        "sibling": [181.0, 407.0, 40.0, 24.0]
+      }
+    },
+    {
+      "key": "step0Tree",
+      "kind": "snapshot",
+      "value": {
+        "accessibilityElements": [],
+        "alpha": 1.0,
+        "backgroundColor": [1.0, 1.0, 1.0, 1.0],
+        "bounds": [0.0, 0.0, 402.0, 874.0],
+        "children": [],
+        "class": "<private>",
+        "frame": [0.0, 0.0, 402.0, 874.0],
+        "isHidden": false,
+        "layer": {
+          "bounds": [0.0, 0.0, 402.0, 874.0],
+          "cornerRadius": 0.0,
+          "opacity": 1.0,
+          "position": [201.0, 437.0],
+          "transform": [1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0]
+        },
+        "rootFrame": [0.0, 0.0, 402.0, 874.0],
+        "tintColor": [0.0, 0.533333, 1.0, 1.0]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a6df94bb393b9f7c313b6ef7afab70ebf8c02389f94e1a8f312f8c9cef50277d"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "SwiftUI/EnvironmentTraits/schemes_order",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "order",
+      "kind": "value",
+      "value": ["light", "dark"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4fae8c233b9c57f024d8c4306ed59d7ced7fd75e5792d188174cfcf66c598a62"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "SwiftUI/EnvironmentTraits/directions_endpoints",
+  "records": [
+    {
+      "key": "first",
+      "kind": "value",
+      "value": "leftToRight"
+    },
+    {
+      "key": "last",
+      "kind": "value",
+      "value": "rightToLeft"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8b4b5b42c42fb08e1a2efa902b70d359f92c6aae768ba176ea25743dabdcf61f"
+}

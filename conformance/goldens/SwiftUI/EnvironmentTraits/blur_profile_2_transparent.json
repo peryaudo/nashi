@@ -1,0 +1,78 @@
+{
+  "probe": "SwiftUI/EnvironmentTraits/blur_profile_2_transparent",
+  "records": [
+    {
+      "key": "step0Counts",
+      "kind": "value",
+      "value": {
+        "leaf": 1,
+        "root": 1
+      }
+    },
+    {
+      "key": "step0Readings",
+      "kind": "value",
+      "value": {}
+    },
+    {
+      "key": "step0Frames",
+      "kind": "geometry",
+      "value": {
+        "canvas": [121.0, 371.0, 160.0, 160.0],
+        "inside": [161.0, 411.0, 80.0, 80.0],
+        "outside": [161.0, 411.0, 80.0, 80.0]
+      }
+    },
+    {
+      "key": "step0Tree",
+      "kind": "snapshot",
+      "value": {
+        "accessibilityElements": [],
+        "alpha": 1.0,
+        "backgroundColor": [1.0, 1.0, 1.0, 1.0],
+        "bounds": [0.0, 0.0, 402.0, 874.0],
+        "children": [],
+        "class": "<private>",
+        "frame": [0.0, 0.0, 402.0, 874.0],
+        "isHidden": false,
+        "layer": {
+          "bounds": [0.0, 0.0, 402.0, 874.0],
+          "cornerRadius": 0.0,
+          "opacity": 1.0,
+          "position": [201.0, 437.0],
+          "transform": [1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0]
+        },
+        "rootFrame": [0.0, 0.0, 402.0, 874.0],
+        "tintColor": [0.0, 0.533333, 1.0, 1.0]
+      }
+    },
+    {
+      "key": "step0Offsets",
+      "kind": "value",
+      "value": [-6, -5, -4, -3, -2, -1, 0, 1, 2, 3, 4, 5, 6]
+    },
+    {
+      "key": "step0RGBA",
+      "kind": "value",
+      "value": [
+        [0, 0, 255, 255],
+        [2, 0, 253, 255],
+        [8, 0, 247, 255],
+        [23, 0, 232, 255],
+        [52, 0, 203, 255],
+        [97, 0, 158, 255],
+        [150, 0, 105, 255],
+        [197, 0, 58, 255],
+        [229, 0, 26, 255],
+        [246, 0, 9, 255],
+        [252, 0, 3, 255],
+        [254, 0, 1, 255],
+        [255, 0, 0, 255],
+        [255, 0, 0, 255]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2919207e500483709e4a0852d1cb16237a580a7ce8bc637334bd3ec5fd2778f7"
+}

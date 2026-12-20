@@ -1,0 +1,18 @@
+{
+  "probe": "SwiftUI/EnvironmentTraits/content_sizes_endpoints",
+  "records": [
+    {
+      "key": "first",
+      "kind": "value",
+      "value": "extraSmall"
+    },
+    {
+      "key": "last",
+      "kind": "value",
+      "value": "accessibilityExtraExtraExtraLarge"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6221f2a91d0a0cdff39525c650f1369d11932b3a961bf1bc54fb510cb796a3c8"
+}

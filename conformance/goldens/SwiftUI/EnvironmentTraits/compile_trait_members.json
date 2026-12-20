@@ -1,0 +1,13 @@
+{
+  "probe": "SwiftUI/EnvironmentTraits/compile_trait_members",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "81361f345801b8e7155afbda23a0bc586793113997c25f247c9e5b5144b0bc4b"
+}

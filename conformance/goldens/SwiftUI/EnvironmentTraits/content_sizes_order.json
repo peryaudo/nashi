@@ -1,0 +1,18 @@
+{
+  "probe": "SwiftUI/EnvironmentTraits/content_sizes_order",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 12
+    },
+    {
+      "key": "order",
+      "kind": "value",
+      "value": ["extraSmall", "small", "medium", "large", "extraLarge", "extraExtraLarge", "extraExtraExtraLarge", "accessibilityMedium", "accessibilityLarge", "accessibilityExtraLarge", "accessibilityExtraExtraLarge", "accessibilityExtraExtraExtraLarge"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3b0089250fe0ec37c5f1dd1d4bfdb07eb701eaa2ca3a5136f428fce32c15d242"
+}
