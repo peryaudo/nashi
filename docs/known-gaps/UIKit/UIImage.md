@@ -45,7 +45,7 @@ and no probe. The class entry therefore has `membersTranscribed: false`.
 The target implements the construction and attribute APIs. Drawing, tinting, resizing and
 encoding await their later implementations. The remaining public probes below are unedited and
 unskipped. The target judge (`make conform FILTER=UIKit/UIImage`) reported
-`public 92/185 PASS (12 FAIL, 81 TRAP)`. The truncated JPEG probe now reaches
+`public 111/204 PASS (12 FAIL, 81 TRAP)`. The truncated JPEG probe now reaches
 the unimplemented renderer format initializer, as do the other mixed decode/drawing probes.
 IDs are relative to `UIKit/UIImage/`.
 
@@ -53,7 +53,8 @@ IDs are relative to `UIKit/UIImage/`.
 
 These probes need the drawing methods, the image renderer, the current graphics context stack,
 interpolation quality, or UIColor drawing methods. The mixed data probes also record rendering
-samples; the construction-only scale, density and invalid-signature probes can already run.
+samples. All 19 construction-only companion probes pass, including the six decodes, ten JPEG
+Exif orientations and three truncated or trailing-data cases.
 
 - `alignment_insets`
 - `blend_modes_0_5_false`

@@ -230,16 +230,26 @@ Making an image
   are 32 bits/pixel, alpha and bitmap info 5; all three use sRGB. Gray PNG/JPEG
   are 8 bits/pixel, alpha and bitmap info 0, generic gray gamma 2.2.
   Palette PNG is 8 bits/pixel, alpha and bitmap info 0, model 5, unnamed space.
-  The interior samples retain the source quadrant colors and RGBA alpha.
+  The interior samples retain the source quadrant colors and RGBA alpha. The six
+  corresponding `_construction` goldens independently confirm successful decoding,
+  size 40×24, scale 1, orientation 0, CGImage presence, stored dimensions and these formats.
 - U6. `density_png`, `density_jpeg`: 144 dpi does not alter scale 1.
 - U7. `jpeg_exif_0` through `jpeg_exif_9`: UIKit raw orientations in that order
   are 0,0,4,1,5,6,3,7,2,0. Stored pixels remain 40×24, and drawing and size
   follow the orientation. `png_exif` honors orientation 6 as UIKit right (3).
+  The ten `jpeg_exif_*_construction` goldens independently confirm those orientations,
+  scale 1, stored dimensions 40×24, point size 24×40 for Exif 5 through 8 and
+  40×24 otherwise. Each has a CGImage with 8 bits/component, 32 bits/pixel,
+  alpha and bitmap info 5, RGB model 1 and sRGB.
 - U8. `invalid_data_empty`, `invalid_data_junk`, `invalid_data_signature`:
   nil. `invalid_data_cut_png`, `invalid_data_cut_jpeg`, `invalid_data_trailing`:
   40×24 images with CGImage. The cut PNG samples are transparent, cut JPEG
   shows the top quadrants and opaque gray bottom quadrants, trailing bytes
-  leave the PNG samples intact.
+  leave the PNG samples intact. `invalid_data_cut_png_construction`,
+  `invalid_data_cut_jpeg_construction` and `invalid_data_trailing_construction`
+  independently record successful decoding, size and stored dimensions 40×24,
+  scale 1, orientation 0 and a CGImage with 8 bits/component, 32 bits/pixel,
+  alpha and bitmap info 5, RGB model 1 and sRGB.
 - U9. `empty_attributes` and `empty_draw`: size zero, scale 1, default
   remaining attributes, nil CGImage and both encoders nil; draw leaves the sample clear.
 - U10. `plain_bitmap`, `plain_data`, `plain_renderer`: images nil, duration 0,
@@ -518,7 +528,7 @@ No public golden for this area records a process ending.
 
 ## Probe coverage
 
-The 185 public goldens cover the compile references, enum raw-value domains,
+The 204 public goldens cover the compile references, enum raw-value domains,
 CGImage and independent PNG/JPEG inputs, bitmap attributes, orientation,
 drawing in renderer and pushed contexts, all 28 blend modes, rendering and
 tint, caps and alignment, encoding, renderer format and equality. The
@@ -528,8 +538,9 @@ alpha-only context attempt. Remaining questions are listed under Not probed.
 Construction-only companions (suffix `_construction`) of the six `decode_*` probes,
 the ten `jpeg_exif_*` probes, and the three truncated or trailing-data probes of U8
 use the same encoded inputs. They record successful initialization, point size, scale,
-orientation, CGImage presence, stored dimensions and format without drawing. Their
-oracle observations are pending. The existing drawing probes retain their records.
+orientation, CGImage presence, stored dimensions and format without drawing. The
+oracle answers are incorporated in U5, U7 and U8. The existing drawing probes retain
+their records.
 
 The holdout set in `conformance/holdout/` for this area also covers the
 CGImage and data initializers, orientation, point and rectangle drawing,
