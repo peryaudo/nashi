@@ -1,0 +1,372 @@
+{
+  "probe": "SwiftData/Store/context_concurrent_move_required",
+  "records": [
+    {
+      "key": "initial.firstMembership",
+      "kind": "value",
+      "value": [
+        [10],
+        [],
+        []
+      ]
+    },
+    {
+      "key": "initial.secondMembership",
+      "kind": "value",
+      "value": [
+        [10],
+        [],
+        []
+      ]
+    },
+    {
+      "key": "initial.childParents",
+      "kind": "value",
+      "value": [1, 1]
+    },
+    {
+      "key": "initial.firstReferenceIdentity",
+      "kind": "value",
+      "value": [true, false, false]
+    },
+    {
+      "key": "initial.secondReferenceIdentity",
+      "kind": "value",
+      "value": [true, false, false]
+    },
+    {
+      "key": "initial.contextChanges",
+      "kind": "value",
+      "value": [false, false]
+    },
+    {
+      "key": "initial.parentChanges",
+      "kind": "value",
+      "value": [
+        [false, false, false],
+        [false, false, false]
+      ]
+    },
+    {
+      "key": "initial.childChanges",
+      "kind": "value",
+      "value": [false, false]
+    },
+    {
+      "key": "initial.firstListed",
+      "kind": "value",
+      "value": [false, false, false]
+    },
+    {
+      "key": "initial.secondListed",
+      "kind": "value",
+      "value": [false, false, false]
+    },
+    {
+      "key": "initial.childListed",
+      "kind": "value",
+      "value": [false, false]
+    },
+    {
+      "key": "firstMoved.firstMembership",
+      "kind": "value",
+      "value": [
+        [],
+        [10],
+        []
+      ]
+    },
+    {
+      "key": "firstMoved.secondMembership",
+      "kind": "value",
+      "value": [
+        [10],
+        [],
+        []
+      ]
+    },
+    {
+      "key": "firstMoved.childParents",
+      "kind": "value",
+      "value": [2, 1]
+    },
+    {
+      "key": "firstMoved.firstReferenceIdentity",
+      "kind": "value",
+      "value": [false, true, false]
+    },
+    {
+      "key": "firstMoved.secondReferenceIdentity",
+      "kind": "value",
+      "value": [true, false, false]
+    },
+    {
+      "key": "firstMoved.contextChanges",
+      "kind": "value",
+      "value": [true, false]
+    },
+    {
+      "key": "firstMoved.parentChanges",
+      "kind": "value",
+      "value": [
+        [true, true, false],
+        [false, false, false]
+      ]
+    },
+    {
+      "key": "firstMoved.childChanges",
+      "kind": "value",
+      "value": [true, false]
+    },
+    {
+      "key": "firstMoved.firstListed",
+      "kind": "value",
+      "value": [true, true, false]
+    },
+    {
+      "key": "firstMoved.secondListed",
+      "kind": "value",
+      "value": [false, false, false]
+    },
+    {
+      "key": "firstMoved.childListed",
+      "kind": "value",
+      "value": [true, false]
+    },
+    {
+      "key": "firstSaved.firstMembership",
+      "kind": "value",
+      "value": [
+        [],
+        [10],
+        []
+      ]
+    },
+    {
+      "key": "firstSaved.secondMembership",
+      "kind": "value",
+      "value": [
+        [10],
+        [],
+        []
+      ]
+    },
+    {
+      "key": "firstSaved.childParents",
+      "kind": "value",
+      "value": [2, 1]
+    },
+    {
+      "key": "firstSaved.firstReferenceIdentity",
+      "kind": "value",
+      "value": [false, true, false]
+    },
+    {
+      "key": "firstSaved.secondReferenceIdentity",
+      "kind": "value",
+      "value": [true, false, false]
+    },
+    {
+      "key": "firstSaved.contextChanges",
+      "kind": "value",
+      "value": [false, false]
+    },
+    {
+      "key": "firstSaved.parentChanges",
+      "kind": "value",
+      "value": [
+        [false, false, false],
+        [false, false, false]
+      ]
+    },
+    {
+      "key": "firstSaved.childChanges",
+      "kind": "value",
+      "value": [false, false]
+    },
+    {
+      "key": "firstSaved.firstListed",
+      "kind": "value",
+      "value": [false, false, false]
+    },
+    {
+      "key": "firstSaved.secondListed",
+      "kind": "value",
+      "value": [false, false, false]
+    },
+    {
+      "key": "firstSaved.childListed",
+      "kind": "value",
+      "value": [false, false]
+    },
+    {
+      "key": "secondMoved.firstMembership",
+      "kind": "value",
+      "value": [
+        [],
+        [10],
+        []
+      ]
+    },
+    {
+      "key": "secondMoved.secondMembership",
+      "kind": "value",
+      "value": [
+        [],
+        [],
+        [10]
+      ]
+    },
+    {
+      "key": "secondMoved.childParents",
+      "kind": "value",
+      "value": [2, 3]
+    },
+    {
+      "key": "secondMoved.firstReferenceIdentity",
+      "kind": "value",
+      "value": [false, true, false]
+    },
+    {
+      "key": "secondMoved.secondReferenceIdentity",
+      "kind": "value",
+      "value": [false, false, true]
+    },
+    {
+      "key": "secondMoved.contextChanges",
+      "kind": "value",
+      "value": [false, true]
+    },
+    {
+      "key": "secondMoved.parentChanges",
+      "kind": "value",
+      "value": [
+        [false, false, false],
+        [true, false, true]
+      ]
+    },
+    {
+      "key": "secondMoved.childChanges",
+      "kind": "value",
+      "value": [false, true]
+    },
+    {
+      "key": "secondMoved.firstListed",
+      "kind": "value",
+      "value": [false, false, false]
+    },
+    {
+      "key": "secondMoved.secondListed",
+      "kind": "value",
+      "value": [true, false, true]
+    },
+    {
+      "key": "secondMoved.childListed",
+      "kind": "value",
+      "value": [false, true]
+    },
+    {
+      "key": "secondSaved",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "afterSecondSave.firstMembership",
+      "kind": "value",
+      "value": [
+        [],
+        [10],
+        []
+      ]
+    },
+    {
+      "key": "afterSecondSave.secondMembership",
+      "kind": "value",
+      "value": [
+        [],
+        [],
+        [10]
+      ]
+    },
+    {
+      "key": "afterSecondSave.childParents",
+      "kind": "value",
+      "value": [2, 3]
+    },
+    {
+      "key": "afterSecondSave.firstReferenceIdentity",
+      "kind": "value",
+      "value": [false, true, false]
+    },
+    {
+      "key": "afterSecondSave.secondReferenceIdentity",
+      "kind": "value",
+      "value": [false, false, true]
+    },
+    {
+      "key": "afterSecondSave.contextChanges",
+      "kind": "value",
+      "value": [false, false]
+    },
+    {
+      "key": "afterSecondSave.parentChanges",
+      "kind": "value",
+      "value": [
+        [false, false, false],
+        [false, false, false]
+      ]
+    },
+    {
+      "key": "afterSecondSave.childChanges",
+      "kind": "value",
+      "value": [false, false]
+    },
+    {
+      "key": "afterSecondSave.firstListed",
+      "kind": "value",
+      "value": [false, false, false]
+    },
+    {
+      "key": "afterSecondSave.secondListed",
+      "kind": "value",
+      "value": [false, false, false]
+    },
+    {
+      "key": "afterSecondSave.childListed",
+      "kind": "value",
+      "value": [false, false]
+    },
+    {
+      "key": "storedParentCodes",
+      "kind": "value",
+      "value": [1, 2, 3]
+    },
+    {
+      "key": "storedMembership",
+      "kind": "value",
+      "value": [
+        [],
+        [],
+        [10]
+      ]
+    },
+    {
+      "key": "storedChildCodes",
+      "kind": "value",
+      "value": [10]
+    },
+    {
+      "key": "storedChildParents",
+      "kind": "value",
+      "value": [3]
+    },
+    {
+      "key": "storedChildIdentity",
+      "kind": "value",
+      "value": [true]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "964ee16f42eeb3a4d81014f5086d1f67517593219df98216aa2e30bc3df21027"
+}
