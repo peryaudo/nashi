@@ -17,7 +17,7 @@ typedef struct {
     unsigned char *pixels;
     size_t width, height, stride;
     unsigned depth, channels, gray, bitmap;
-    unsigned cmyk, palette_count;
+    unsigned cmyk, cmyk_inverted, palette_count;
     unsigned char palette[768];
 } NashiSourcePixels;
 
@@ -251,7 +251,7 @@ static inline void nashi_jpeg_basis(double basis[8][8], int n) {
 static inline void nashi_jpeg_block(const JCOEF *block, const UINT16 *quant,
                                     const double horizontalBasis[8][8], const double verticalBasis[8][8],
                                     int nx, int ny, unsigned char *pixel, size_t stride,
-                                    size_t columns, size_t rows) {
+                                    size_t columns, size_t rows, unsigned pixelStride) {
     double horizontal[8][8] = {{0}};
     for (int v = 0; v < ny; ++v)
         for (int x = 0; x < nx; ++x)
@@ -261,8 +261,8 @@ static inline void nashi_jpeg_block(const JCOEF *block, const UINT16 *quant,
         for (size_t x = 0; x < columns; ++x) {
             double value = 128;
             for (int v = 0; v < ny; ++v) value += horizontal[v][x] * verticalBasis[y][v];
-            int rounded = (int)floor(value + 0.5);
-            pixel[y*stride + x*4] = rounded < 0 ? 0 : rounded > 255 ? 255 : rounded;
+            pixel[y*stride + x*pixelStride] =
+                value <= 0 ? 0 : value >= 255 ? 255 : (unsigned char)floor(value + 0.5);
         }
 }
 
@@ -272,14 +272,14 @@ static inline int nashi_jpeg_dct(j_decompress_ptr jpeg, NashiSourcePixels *out, 
     out->width = jpeg->image_width / factor;
     out->height = jpeg->image_height / factor;
     if (!out->width || !out->height) return 0;
-    out->channels = 4;
+    out->channels = out->gray ? 1 : 4;
     out->depth = 8;
-    out->bitmap = 5;
-    out->stride = out->width * 4;
+    out->bitmap = out->gray ? 0 : 5;
+    out->stride = out->width * out->channels;
     if (out->height > SIZE_MAX / out->stride) return 0;
     out->pixels = calloc(out->height, out->stride);
     if (!out->pixels) return 0;
-    for (int c = 0; c < 3; ++c) {
+    for (int c = 0; c < jpeg->num_components; ++c) {
         jpeg_component_info *component = &jpeg->comp_info[c];
         if (!component->quant_table) return 0;
         int nx = 8 * jpeg->max_h_samp_factor / component->h_samp_factor / factor;
@@ -293,10 +293,13 @@ static inline int nashi_jpeg_dct(j_decompress_ptr jpeg, NashiSourcePixels *out, 
             for (size_t x = 0; x < out->width; x += nx) {
                 size_t columns = out->width-x < (size_t)nx ? out->width-x : (size_t)nx;
                 nashi_jpeg_block(blockRow[0][x/nx], component->quant_table->quantval,
-                    horizontalBasis, verticalBasis, nx, ny, out->pixels + y*out->stride+x*4+c, out->stride, columns, rows);
+                    horizontalBasis, verticalBasis, nx, ny,
+                    out->pixels + y*out->stride+x*out->channels+c, out->stride,
+                    columns, rows, out->channels);
             }
         }
     }
+    if (out->gray) return jpeg_finish_decompress(jpeg);
     for (size_t y = 0; y < out->height; ++y)
         for (size_t x = 0; x < out->width; ++x) {
             unsigned char *p = out->pixels + y*out->stride + x*4;
@@ -329,12 +332,14 @@ static inline int nashi_source_jpeg(const unsigned char *bytes, size_t size, Nas
     jpeg_read_header(jpeg, TRUE);
     out->gray = jpeg->jpeg_color_space == JCS_GRAYSCALE;
     out->cmyk = jpeg->jpeg_color_space == JCS_CMYK || jpeg->jpeg_color_space == JCS_YCCK;
+    // The Adobe CMYK fixture's provider retains complemented components (U24).
+    out->cmyk_inverted = out->cmyk && jpeg->saw_Adobe_marker;
     int ycbcr = jpeg->jpeg_color_space == JCS_YCbCr;
     int fullChroma = ycbcr && jpeg->num_components == 3;
     for (int c = 0; fullChroma && c < jpeg->num_components; ++c)
         fullChroma = jpeg->comp_info[c].h_samp_factor == jpeg->max_h_samp_factor &&
                      jpeg->comp_info[c].v_samp_factor == jpeg->max_v_samp_factor;
-    int directDCT = ycbcr && jpeg->num_components == 3;
+    int directDCT = (ycbcr && jpeg->num_components == 3) || (out->gray && jpeg->num_components == 1);
     for (int c = 0; directDCT && c < jpeg->num_components; ++c) {
         int h = jpeg->comp_info[c].h_samp_factor * factor;
         int v = jpeg->comp_info[c].v_samp_factor * factor;
@@ -342,7 +347,7 @@ static inline int nashi_source_jpeg(const unsigned char *bytes, size_t size, Nas
                     8 * jpeg->max_v_samp_factor % v == 0 &&
                     jpeg->max_h_samp_factor <= h && jpeg->max_v_samp_factor <= v;
     }
-    if (directDCT && !(fullChroma && factor == 8)) {
+    if (directDCT && !((fullChroma || out->gray) && factor == 8)) {
         int ok = nashi_jpeg_dct(jpeg, out, factor);
         if (!ok || error.corrupt) nashi_jpeg_error((j_common_ptr)jpeg);
         jpeg_destroy_decompress(jpeg);

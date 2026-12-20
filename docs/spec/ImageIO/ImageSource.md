@@ -323,8 +323,11 @@ dictionaries, layouts and sample values.
   bytes. The recorded layouts and samples agree between orders except
   for one last-frame provider byte (135 versus 134) in
   `frame_order_png_over`.
-- U27. `apng_default_excluded` returns count 2, with the first animation
-  frame (105,40,190) at index zero.
+- U27. `apng_default_excluded` returns count 2, with (105,40,190)
+  at index zero. The fixture's two fdAT frame payloads encode green
+  (80,220,120) and then purple (105,40,190), so the recorded index-zero
+  image is the second encoded animation frame. The probe does not record
+  index one or the primary index.
 - U28. The `option_kCGImageSourceShould*` and `float_{rgb16,sixteen}_*`
   goldens record layout and samples with both boolean values. For example
   `float_rgb16_true` retains 16-bit RGB and the 48-bit layout.
@@ -434,6 +437,13 @@ dictionaries, layouts and sample values.
 - ICC profiles other than sRGB, and the color conversion they need. A profile file with a free license
   and samples from a drawn image would settle the arithmetic.
 - JPEG with 12 bits or arithmetic coding, lossless JPEG.
+- APNG with a separate default image and one, two or three differently
+  colored animation frames: record count, primary index, every in-range
+  frame and the adjacent out-of-range index. U27 records only index zero
+  for the two-frame case.
+- CMYK JPEG without an Adobe marker: record the nominal component values,
+  provider samples and decode array to distinguish inverted and ordinary
+  component representations.
 - Exif keys beyond those in Scope, GPS, IPTC, maker notes and XMP: a JPEG with one tag each, its
   dictionary recorded whole.
 - Use from several threads.
@@ -494,13 +504,13 @@ dictionaries, layouts and sample values.
   fixtures cover conversion rounding, over composition and subsampling in
   the holdout set, whose coverage is recorded under `conformance/holdout/`.
 
-## Additional follow-up probes awaiting oracle observations
+## Additional follow-up oracle observations
 
 - The legacy APNG frame and PNG/JPEG subsampling probes now read the same
   provider samples through Foundation Data. The existing layout, drawn
   pixel, frame order and source observations are retained, including
   `apng_default_excluded`, `frame_order_png_over`, `subsample_png_2` and
-  `subsample_jpeg_odd_8`.
+  `subsample_jpeg_odd_8`, with refreshed oracle records.
 - U24 and U29: `jpeg_gray_ac_unit`, `jpeg_gray_ac_positive`,
   `jpeg_gray_ac_negative`, `jpeg_gray_ac_half_dc` and
   `jpeg_gray_ac_large` isolate full-resolution inverse-transform rounding
@@ -512,6 +522,14 @@ dictionaries, layouts and sample values.
   and a negative DC offset. The probes record the full visible provider
   rows at native resolution, with stride padding excluded. Local fixture
   decoding independently verifies the encoded single-coefficient blocks.
+  All five goldens record 64 × 64, 8 bits per component and pixel and a
+  64-byte stride. The unit-coefficient fixture is uniformly 128. DC-only
+  block zero is 129 with DC 4 and 128 with DC -4. The samples of block 37
+  in the positive and negative fixtures include 130 where the mathematical
+  inverse transform gives approximately 129.494 before rounding; the
+  fixtures distinguish this rounding from chroma conversion. They do not
+  establish the intermediate precision or rounding order of the inverse
+  transform when several coefficients are nonzero.
 - U24: the original `decode_jpeg_cmyk_provider` golden records
   kCGColorSpaceGenericCMYK and four provider samples. The new
   `jpeg_cmyk_conversion_ramps` uses that decoded color space for
@@ -525,7 +543,17 @@ dictionaries, layouts and sample values.
   arithmetic from JPEG provider representation and the bitmap drawing
   path. The sample values in the original provider golden complement
   the corresponding nominal CMYK fixture values; the new decode array
-  and drawing observations test how the image represents those values.
+  and drawing observations establish how the image represents those values:
+  `jpeg_cmyk_drawn_ramps` records [1,0,1,0,1,0,1,0] as its decode
+  array and the complemented CMYK provider components, including
+  [255,255,255,255] for no ink. The corresponding conversion golden gives
+  [1,0.998662,0.996269,1] for no ink and
+  [0.103641,0.099154,0.097529,1] for maximum K alone. Each ramp changes
+  with the other three components, so the transform cannot be determined
+  from four independent curves. Comparing the two goldens, 35 drawn channel
+  bytes differ from directly rounding the converted sRGB components to
+  bytes, by one or two levels. This leaves both the general four-channel
+  transform and the drawing-specific quantization unresolved.
   Existing GenericCMYK conversion evidence is in
   CoreGraphics/ColorSpaces, I4 (`icc_color_roundtrip_cmyk`).
 - Alternate grayscale coefficient and CMYK ramp fixtures cover the same
@@ -589,3 +617,16 @@ both source probes, the controlled JPEG and APNG rounding fixtures, both
 PNG impulse row probes and ordinary decode drawing except CMYK. The remaining
 ten exact subsampling row failures, four CoreFoundation build errors and
 the CMYK drawing trap are named in the known-gaps file.
+
+
+The subsequent follow-up adds the reversed decode interval for inverted
+Adobe CMYK JPEGs and uses the mathematical inverse-transform path for
+grayscale coefficients. Direct target readback of the CMYK ramp fixture
+matches its layout, decode interval and first provider pixel. In 46
+individual public runs, 36 passed. All 34 repaired legacy probes compiled,
+with 30 passing. The new grayscale unit-coefficient probe and the five
+JPEG regression probes passed. The exact four grayscale row failures,
+two CMYK traps, two legacy APNG differences and two legacy subsampling
+differences are named in the known-gaps file. The final build and four
+individual regression reruns pass after clamping the inverse-transform
+result before byte conversion.

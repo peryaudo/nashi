@@ -255,9 +255,13 @@ func decodeSourceImage(_ data: CFData, type: CFString?, factor: Int = 1, straigh
                               decoded.cmyk != 0 ? CGColorSpace.genericCMYK : CGColorSpace.sRGB)
     }
     guard let provider = CGDataProvider(data: data), let space else { return nil }
-    let image = CGImage(width: width, height: height, bitsPerComponent: depth,
-                        bitsPerPixel: depth * Int(decoded.channels), bytesPerRow: stride,
-                        space: space, bitmapInfo: CGBitmapInfo(rawValue: decoded.bitmap),
-                        provider: provider, decode: nil, shouldInterpolate: true, intent: .defaultIntent)
-    return image
+    // U24: inverted Adobe CMYK JPEG samples are represented with a reversed decode interval.
+    let decode: [CGFloat] = decoded.cmyk_inverted != 0 ? [1, 0, 1, 0, 1, 0, 1, 0] : []
+    return decode.withUnsafeBufferPointer { values in
+        CGImage(width: width, height: height, bitsPerComponent: depth,
+                bitsPerPixel: depth * Int(decoded.channels), bytesPerRow: stride,
+                space: space, bitmapInfo: CGBitmapInfo(rawValue: decoded.bitmap),
+                provider: provider, decode: decode.isEmpty ? nil : values.baseAddress,
+                shouldInterpolate: true, intent: .defaultIntent)
+    }
 }

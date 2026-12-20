@@ -8,8 +8,9 @@ libjpeg-turbo with the observed JPEG provider color conversion. The controlled
 `jpeg_ycbcr_rounding` and `apng_over_rounding_rows` probes passed their
 individual target runs. RGB, gray and indexed image drawing uses the bitmap
 compositing path; CMYK color conversion still awaits the GenericCMYK-to-sRGB
-transform (`decode_jpeg_cmyk`). Its independent provider measurements
-remain available.
+transform (`decode_jpeg_cmyk`). Its independent provider probe passes,
+and a direct target call with the new ramp fixture now records the reversed
+decode array and complemented bytes from `jpeg_cmyk_drawn_ramps`.
 
 The complete PNG and JPEG subsampling row probes establish the sizes and
 general filter behavior. The remaining exact coefficient and rounding
@@ -24,7 +25,7 @@ probes. For pixel readback, CoreGraphics exposes provider data as Foundation
 Data, so the probe author can measure the provider bytes directly. The
 ordinary PNG and JPEG decode and independent provider probes now use Data,
 as do the APNG frame and PNG/JPEG subsampling probes. The original
-provider and drawn samples are preserved, pending refreshed goldens.
+provider and drawn samples are preserved in refreshed goldens.
 The following list identifies the remaining CoreFoundation-import dependencies.
 
   `decode_gif`,
@@ -106,9 +107,9 @@ The following list identifies the remaining CoreFoundation-import dependencies.
   `thumbnail_webp_disabled`, `thumbnail_webp_none`, `webp_extra`, `webp_header`,
   `webp_middle`, `webp_short`, `webp_signature`.
 
-## Follow-up target verdicts
+## Previous follow-up target verdicts
 
-The final target build passes. In 57 individual public target runs, 42
+That target build passed. In 57 individual public target runs, 42
 passed and 15 did not. All 18 ordinary PNG and JPEG independent provider
 probes passed. All original ordinary PNG and JPEG decode probes except
 `decode_jpeg_cmyk` passed, including their drawn checks. The CMYK probe
@@ -134,13 +135,54 @@ passed. The following ten row probes failed exact comparisons:
   from the current pass order; mixed-parity dimensions would settle the
   cause.
 
-The other four individual failures are build errors:
+The other four individual failures in that run were build errors:
 `apng_default_excluded`, `frame_order_png_over`, `subsample_jpeg_odd_8`
-and `subsample_png_2`, each importing the unavailable CoreFoundation
-module. The list above identifies all 333 remaining public probe sources
-with this import dependency. The full-area judge was not repeated because
-the dependency remains shared by more probes than its 200-build retry
-limit.
+and `subsample_png_2`. Their Data-based repairs now compile.
+
+## Latest follow-up target verdicts
+
+In 46 individual public target runs, 36 passed and ten did not. All 34
+repaired legacy probes compiled and 30 passed. The remaining legacy
+failures are:
+
+- `apng_default_excluded`: index zero gives green (80,220,120) on the
+  target and purple (105,40,190) in the oracle. The purple frame is second
+  in the fixture's animation payloads; the index mapping is unresolved.
+- `frame_order_png_over`: sequential frame 2 has red 134 on the target
+  versus 135 on the oracle. The other recorded access order has 134.
+- `subsample_jpeg_odd_4`: the first provider red byte is 206 rather than
+  207. `subsample_png_16`: two blue bytes are 79 and 87 rather than 80
+  and 86. The coefficient and resampling precision differences remain
+  outstanding as in the earlier row probes.
+
+The new grayscale unit-coefficient probe `jpeg_gray_ac_unit` passes.
+The remaining controlled rows fail exact comparison:
+
+- `jpeg_gray_ac_half_dc`, `jpeg_gray_ac_large`,
+  `jpeg_gray_ac_negative`, `jpeg_gray_ac_positive`. The mathematical
+  inverse transform differs by a byte near rounding boundaries; the
+  single-frequency fixtures do not establish the intermediate rounding
+  rule for arbitrary combinations.
+
+`jpeg_cmyk_conversion_ramps` traps in
+`CGColor.converted(to:intent:options:)`, and `jpeg_cmyk_drawn_ramps`
+traps in `CGContext.draw(_:in:byTiling:)`. The ramps leave the
+four-dimensional color transform and the byte quantization of the drawing
+path unresolved. The direct target ramp call gives the observed
+1392 × 8, 8-bit-per-component, 32-bit-per-pixel layout and stride 5568,
+the decode array [1,0,1,0,1,0,1,0] and the first complemented provider
+pixel [255,255,255,255].
+
+The five regression runs `decode_jpeg_gray`,
+`decode_jpeg_gray_provider`, `decode_jpeg_cmyk_provider`,
+`jpeg_ycbcr_rounding` and `source_jpeg` all passed. The final build and
+the separate final reruns of `jpeg_gray_ac_unit`, `decode_jpeg_gray_provider`,
+`jpeg_ycbcr_rounding` and `decode_jpeg_cmyk_provider` passed after
+clamping the inverse-transform result before byte conversion.
+
+The list above names the 299 remaining public sources with CoreFoundation
+imports. The full-area judge was not repeated because this shared
+dependency still affects more probes than its 200-build retry limit.
 
 The supported-identifier inventory is declared; GIF and WebP image and frame
 decoding remain outstanding. Thumbnail creation, detailed image properties and
@@ -149,7 +191,7 @@ It reported 200 of 642 probes excluded by compiler diagnostics, with the first
 failure at `apng_default_excluded.swift:4:13` (`no such module 'CoreFoundation'`).
 It did not run the remaining probes or print a final pass count. The list
 above names the public probes that still have this import dependency
-after the PNG and JPEG decode probe repair. `source_identity` additionally requires CFGetTypeID, and
+after the PNG and JPEG decode, subsampling and APNG probe repairs. `source_identity` additionally requires CFGetTypeID, and
 `mutable_data_ownership` requires the mutable CFData bridge. `class_reflection`
 awaits the foreign Swift class names of CGImageSourceRef and CFArrayRef.
 
