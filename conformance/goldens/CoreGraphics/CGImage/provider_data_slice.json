@@ -1,0 +1,28 @@
+{
+  "probe": "CoreGraphics/CGImage/provider_data_slice",
+  "records": [
+    {
+      "key": "inputStartIndex",
+      "kind": "value",
+      "value": 10
+    },
+    {
+      "key": "startIndex",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 36
+    },
+    {
+      "key": "bytes",
+      "kind": "value",
+      "value": [10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1f296f1d97fdd09f5cee90d7f8eee8be78942375443c55be4f5e834905d4f0dd"
+}
