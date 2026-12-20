@@ -677,3 +677,7 @@ The full sample resides under `conformance/holdout/`.
   probe stops after construction and compares object identity. The three
   default getter probes record conversion failure, and a nearby explicitly
   initialized zero-white, zero-alpha color probes Quartz access.
+
+## Dynamic equality probe coverage (E1–E10)
+
+The public probes now exercise self-comparison, a shared provider closure, distinct providers with matching results, providers differing in one style, fixed versus dynamic colors, resolved colors, and comparisons to other object types. They record the provider styles called during the comparisons. The fixed comparison also observes the standing style via the provider's call when reading `cgColor` before the comparisons. The semantic cases record repeated access, the complete ordered equality and hash-equality matrices of the U33 palette, and comparisons with resolved colors in light, dark and unspecified styles. The holdout in UIKit/UIColor samples shared-provider and fixed-versus-dynamic equality with other inputs, under `conformance/holdout/`. Oracle answers are pending.

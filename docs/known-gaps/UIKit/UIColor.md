@@ -25,3 +25,5 @@ app tint, remain unobserved. See the UIColor spec memo.
 Equality where one or both colors are dynamic (`isEqual(_:)`, `==`, `hash`) has
 no oracle golden yet; the open points E1–E10 are listed under "Equality of
 dynamic colors" in the [UIColor spec memo](../../spec/UIKit/UIColor.md).
+
+The E1–E10 dynamic equality probes have been authored. Their oracle answers and target verification are pending; the behavior of dynamic equality is still open until those answers establish the rule.
