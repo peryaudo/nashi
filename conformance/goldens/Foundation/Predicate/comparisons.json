@@ -1,0 +1,38 @@
+{
+  "probe": "Foundation/Predicate/comparisons",
+  "records": [
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": [false, true, false]
+    },
+    {
+      "key": "unequal",
+      "kind": "value",
+      "value": [true, false, true]
+    },
+    {
+      "key": "less",
+      "kind": "value",
+      "value": [true, false, false]
+    },
+    {
+      "key": "lessEqual",
+      "kind": "value",
+      "value": [true, true, false]
+    },
+    {
+      "key": "greater",
+      "kind": "value",
+      "value": [false, false, true]
+    },
+    {
+      "key": "greaterEqual",
+      "kind": "value",
+      "value": [false, true, true]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "59d9c8e8e388effea2d7f6c8718af1214d4d97fb6521c3212c7255af4e81f2e8"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Predicate/localized_search",
+  "records": [
+    {
+      "key": "results",
+      "kind": "value",
+      "value": [true, true, true, true, false, false]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b97c8897522532b59a3abce74548903f2b01e92ebdc4372e19302dba9cfde3ef"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Predicate/optional_array_contains",
+  "records": [
+    {
+      "key": "results",
+      "kind": "value",
+      "value": [false, false, true, false, true]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "707c6ceda46ab31d03bccb6328e72cafa84e617478e931d38a9d3e2cd484403f"
+}

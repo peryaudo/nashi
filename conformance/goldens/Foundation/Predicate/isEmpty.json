@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Predicate/isEmpty",
+  "records": [
+    {
+      "key": "results",
+      "kind": "value",
+      "value": [true, false, false]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8cf92f916136f3ad3a1edacca514d7ef1fa7f7f917f09cce332a9b66f2e6e5ec"
+}

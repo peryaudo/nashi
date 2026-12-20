@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Predicate/localized_search_empty_needle",
+  "records": [
+    {
+      "key": "results",
+      "kind": "value",
+      "value": [false, false, false]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b2956ff7b54c8738f7edeeb10760d6443d07ca7be5f314892b89cb7e0eeb321f"
+}

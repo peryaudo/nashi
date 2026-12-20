@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/Predicate/missing_bucket_membership",
+  "records": [
+    {
+      "key": "results",
+      "kind": "value",
+      "value": [false, false, true, false]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1ac484e8247224210a21ecdbca55cafe23b5df3a369c14d405f6e13638eaf0b6"
+}
