@@ -289,15 +289,25 @@ an optional URL, and a final model actor. It also checks that a model's inferred
 with both observers notified once and preserved both observer effects, while the
 computed getter forms remained usable. These are target test results.
 
+### Additional witnesses awaiting oracle
+
+- `compile_Model_implicit_ID` and `compile_Model_explicit_ID` record the
+  associated `Identifiable.ID` type for a model without its own identifier
+  and a model declaring a stored String identifier, respectively. Each
+  records the inferred type of an unconstrained `model.id` reference and
+  tests a reference in a closure with a `PersistentIdentifier` result
+  constraint. The closures are type checked
+  without executing the getter or opening a store.
+- `model_observation_property_observers` tracks a stored Int attribute
+  with both `willSet` and `didSet`. After assigning a different value it
+  records the callback count, each observer's invocation count, the proposed
+  and previous values seen by the observers, and the resulting attribute.
+  The holdout covers the same observer effects using other inputs.
+
 ### Not probed (macros)
 
-- The exact identity type for a model that declares its own `id`, and the
-  identity, equality and hashing of distinct unsaved model instances and of
-  one instance before and after insertion and saving.
-- Observation of a stored property with `willSet` and `didSet`: register
-  tracking on the property, assign a new value and record the callback count
-  and both observer effects. The current expansion applies the same tracking
-  attribute to ordinary stored properties and those with observers.
+- The identity, equality and hashing of distinct unsaved model instances and
+  of one instance before and after insertion and saving.
 - The actor's initializer, executor and context on a container configured for
   memory only. Record whether the context's container is the same instance and
   whether repeated actor context reads yield the same object.
