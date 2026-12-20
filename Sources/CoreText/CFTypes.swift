@@ -1,9 +1,6 @@
 // SPDX-License-Identifier: Apache-2.0
 
-// The Core Foundation types that the signatures of Core Text name
-// (docs/spec/CoreText/LineMeasure.md, "Core Foundation types").
 import Foundation
-internal import NashiRuntime
 
 public typealias CFIndex = Int
 public typealias CFArray = NSArray
@@ -15,14 +12,15 @@ public struct CFRange: Sendable, BitwiseCopyable {
     public var length: CFIndex
 
     public init() {
-        nashiUnimplemented("CFRange.init()")
+        self.init(location: 0, length: 0)
     }
 
     public init(location: CFIndex, length: CFIndex) {
-        nashiUnimplemented("CFRange.init(location:length:)")
+        self.location = location
+        self.length = length
     }
 }
 
 public func CFRangeMake(_ loc: CFIndex, _ len: CFIndex) -> CFRange {
-    nashiUnimplemented("CFRangeMake(_:_:)")
+    CFRange(location: loc, length: len)
 }

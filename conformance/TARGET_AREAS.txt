@@ -121,3 +121,5 @@ Combine/Reducing
 Combine/Schedulers
 Combine/SequenceOperators
 Combine/Timing
+
+CoreText/LineMeasure

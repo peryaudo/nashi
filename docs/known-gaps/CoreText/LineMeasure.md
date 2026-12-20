@@ -33,3 +33,15 @@ says so. Read from the topic lists under https://developer.apple.com/documentati
   `CFURL`.
 - **Scripts**: right-to-left and complex scripts, Japanese line breaking, vertical text, font fallback for
   characters the font lacks, hyphenation, tabs.
+
+## Oracle coverage requiring repair
+
+The following public probes have goldens that record unavailable Liberation Sans
+files. The target can register these files, so a simulator bundle containing the
+fonts and a fresh oracle run are needed to compare the values.
+
+- `font_metrics_proportional`, `font_name_proportional`, `registration_results`
+- `line_pair_kerning`, `line_space_kerning`, `line_ligatures`
+- `break_paragraph_regular`, `break_paragraph_bold`
+- `suggest_line_heights_proportional`, `suggest_line_heights_proportional_fractional`
+- `frame_origins_proportional`, `suggested_frame_fit_proportional`

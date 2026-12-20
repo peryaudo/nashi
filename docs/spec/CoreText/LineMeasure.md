@@ -5,8 +5,8 @@ Spec memo for measuring a Latin string set in one test font: a `CTFont` by name 
 bounds of a `CTLine`, and the size, the line breaks and the line origins that a `CTFramesetter` gives for a width
 (PROMPT.md §7.6 step 2). Documentation statements are own-words summaries of the cited pages.
 
-State of this memo (2026-12-19): the oracle has not run. Everything under "Unspecified" is open, and the
-expected values are hypotheses.
+State of this memo (2026-12-19): oracle answers appear below. The original
+expected values were hypotheses.
 
 ## Sources
 
@@ -273,3 +273,57 @@ On the simulator, a successful explicit process registration is undone at the en
 A registration that was already present is left in place. On the target, per-probe registration establishes
 the test-font state described above, pending the separate unregistration API in the gaps file. The registration
 error probe removes its temporary non-font fixture before returning. No probe records a filesystem path.
+
+## Oracle answers
+
+The public goldens establish the following for BIZ UDGothic. The proportional-font
+goldens instead record `testFontAvailable = false`; the proportional metric table,
+kerning, paragraph wrapping and leading questions remain open.
+
+- U1–U2, U5: `font_metrics_regular`, `font_metrics_bold` and
+  `font_metrics_default_fractional` show linear scaling, positive descent and
+  the cap and x-height values from the font table. Zero size becomes 12.
+- U3: `font_name_matching` shows case-insensitive PostScript matching, family
+  matching to regular, and full-name matching to bold. Unknown and empty names
+  do not select either test face.
+- U4: `registration_results` shows false with an error for an already registered
+  file, a nonexistent file and a non-font file. First successful registration is
+  still unobserved.
+- U6: `object_equality` shows font equality by face and size, identity equality
+  for setters, and equal but differently hashed independently created lines
+  and frames with matching content.
+- U7–U8: `scope_values` records 0, 1, 2, 2 for the named values, and round trips
+  even the unnamed UInt32 values tested. `font_attribute_key` records NSFont.
+- U9, U13–U17: `line_fixed_width`, `line_fractional_width`,
+  `line_trailing_spaces`, `line_empty`, `line_newlines`,
+  `line_unicode_composition` and `line_metrics_glyphs` show the unrounded
+  half-em advances, trailing space included in width (including NBSP),
+  zero metrics on empty lines, zero advance but one glyph per line feed,
+  composed and decomposed acute e as one glyph and respective UTF-16 ranges,
+  and font metrics independent of glyphs.
+- U18–U24, U26: `break_exact_widths`, `break_multiple_spaces`,
+  `break_long_words`, `break_below_glyph_width`, `break_punctuation`,
+  `break_forced` and `break_fractional` establish breaks at fitting words
+  excluding trailing spaces, with all following spaces retained, character
+  fallback when no word fits, at least one character even at narrow widths,
+  opportunities at hyphen and slash, and explicit line separators included
+  in the preceding line. CRLF is one break, without a final empty line.
+- U27–U32: `suggest_widths`, `suggest_forced_breaks`,
+  `suggest_line_heights_fractional`, `suggest_height_limit`,
+  `suggest_ranges`, `suggest_empty` and `suggested_frame_fit` show width
+  excluding trailing spaces, and heights consistent with a rounded baseline
+  and ceiling of the descent-inclusive final extent. Height zero is unlimited
+  for suggestions. At size 20, exact multiples of 20 can fit one fewer line
+  than the nominal height suggests. Requested range locations are preserved.
+- U33–U38: `frame_origins`, `frame_origin_buffer`, `frame_height_limits`,
+  `frame_requested_ranges` and `frame_empty` show a rounded first baseline,
+  origins relative to the path bounding box, zero origin-range length meaning
+  all remaining lines, requested zero string length expanded to the text end,
+  and absolute line ranges.
+
+## Remaining observation needs
+
+The proportional-file lookup needs an oracle bundle path so the probes record
+actual Liberation Sans values rather than availability. The unsigned scope
+raw-value initializer round-trips the sampled unknown values. Nonidentity
+matrices, nonfinite/negative dimensions and font sizes remain unobserved.

@@ -1,32 +1,59 @@
 // SPDX-License-Identifier: Apache-2.0
 
-// Registration of font files (docs/spec/CoreText/LineMeasure.md).
 import CoreGraphics
 import Foundation
 internal import NashiRuntime
 
-public enum CTFontManagerScope: RawRepresentable, Hashable, Sendable, BitwiseCopyable {
-    case none
-    case process
-    case persistent
-
-    public static var user: CTFontManagerScope {
-        nashiUnimplemented("CTFontManagerScope.user")
-    }
+public struct CTFontManagerScope: RawRepresentable, Hashable, Sendable, BitwiseCopyable {
+    public static let none = CTFontManagerScope(rawValue: 0)!
+    public static let process = CTFontManagerScope(rawValue: 1)!
+    public static let persistent = CTFontManagerScope(rawValue: 2)!
+    public static var user: CTFontManagerScope { .persistent }
+    public let rawValue: UInt32
 
     public init?(rawValue: UInt32) {
-        nashiUnimplemented("CTFontManagerScope.init(rawValue:)")
+        self.rawValue = rawValue
+    }
+}
+
+internal final class FontRegistry: @unchecked Sendable {
+    static let shared = FontRegistry()
+    private let lock = NSLock()
+    private var faces: [String: FontFace] = [:]
+
+    func register(_ path: String) -> Bool {
+        guard let face = FontFace(path: path) else { return false }
+        lock.lock()
+        defer { lock.unlock() }
+        guard faces[face.postScript.lowercased()] == nil else { return false }
+        faces[face.postScript.lowercased()] = face
+        return true
     }
 
-    public var rawValue: UInt32 {
-        nashiUnimplemented("CTFontManagerScope.rawValue")
+    func match(_ name: String) -> FontFace {
+        lock.lock()
+        defer { lock.unlock() }
+        let key = name.lowercased()
+        if let exact = faces[key] { return exact }
+        if let full = faces.values.first(where: { $0.fullName.lowercased() == key }) { return full }
+        let family = faces.values.filter { $0.family.lowercased() == key }
+        if let regular = family.first(where: { $0.subfamily.lowercased() == "regular" }) { return regular }
+        if let first = family.sorted(by: { $0.postScript < $1.postScript }).first { return first }
+        // Use the installed Linux sans-serif fallback for unavailable names.
+        if let fallback = FontFace(path: "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf") { return fallback }
+        nashiUnimplemented("CTFontCreateWithName(_:_:_:)")
     }
 }
 
 public func CTFontManagerRegisterFontsForURL(
-    _ fontURL: CFURL,
-    _ scope: CTFontManagerScope,
+    _ fontURL: CFURL, _ scope: CTFontManagerScope,
     _ error: UnsafeMutablePointer<Unmanaged<CFError>?>?
 ) -> Bool {
-    nashiUnimplemented("CTFontManagerRegisterFontsForURL(_:_:_:)")
+    guard scope == .process else { nashiUnimplemented("CTFontManagerRegisterFontsForURL(_:_:_:)") }
+    if let path = fontURL.path, FontRegistry.shared.register(path) { return true }
+    if let error {
+        let value = NSError(domain: "CTFontManagerErrorDomain", code: 1, userInfo: nil)
+        error.pointee = Unmanaged.passRetained(unsafeBitCast(value, to: CFError.self))
+    }
+    return false
 }
