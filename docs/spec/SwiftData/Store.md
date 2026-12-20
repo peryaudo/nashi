@@ -282,3 +282,20 @@ only type-check them, within closures that are never called.
   containers with equal configurations settles it and should be recorded first.
 - Constraint counts of relationships (`minimumModelCount`, `maximumModelCount`): a to-many with a minimum of 1
   saved empty and with a maximum of 2 saved with three, recording the error and the state after it.
+
+## Probe coverage awaiting oracle
+
+Public probes now exercise versions, schema and entity metadata, configuration values,
+container and context identity and isolation, insert lifecycle, sorted and paginated
+fetches, saved and pending predicates, pending updates and deletions, uniqueness on
+separate and shared saves, inverse updates and default deletion, transactions and
+rollback, model identity, context visibility, the model actor and a value-kind
+round trip. Compile probes reference the current declarations, including the
+members outside the runtime implementation scope. The holdout set samples fetch
+predicates and windows, uniqueness replacement, inverse maintenance and transactions
+with other inputs. All observations await the oracle.
+
+The remaining variants within U4–U12 and U15 include multi-configuration and
+invalid-schema cases, additional sort and unique-collision cases, inferred inverses,
+actor subscript runtime behavior, read-only saves, autosave timing, and additional
+value-kind boundary and optional cases. No claim about their answers is made here.
