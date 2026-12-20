@@ -1,0 +1,73 @@
+{
+  "probe": "UIKit/SystemFont/navigation_font_hits_fit_long_near_mid",
+  "records": [
+    {
+      "key": "requestedTitle",
+      "kind": "text",
+      "value": {
+        "height": 20.287109,
+        "lines": [
+          {
+            "height": 20.287109,
+            "range": [0, 21],
+            "width": 161.998047
+          }
+        ],
+        "width": 161.998047
+      }
+    },
+    {
+      "key": "inlineTitle",
+      "kind": "text",
+      "value": {
+        "height": 20.287109,
+        "lines": [
+          {
+            "height": 20.287109,
+            "range": [0, 111],
+            "width": 911.508789
+          }
+        ],
+        "width": 911.508789
+      }
+    },
+    {
+      "key": "backLabelCount",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "combinedButtonSize",
+      "kind": "text",
+      "value": {
+        "height": 44.0,
+        "lines": [
+          {
+            "height": 44.0,
+            "range": [0, 0],
+            "width": 44.0
+          }
+        ],
+        "width": 44.0
+      }
+    },
+    {
+      "key": "combinedButtonOrigin",
+      "kind": "text",
+      "value": {
+        "height": 0.0,
+        "lines": [
+          {
+            "height": 0.0,
+            "range": [0, 0],
+            "width": 16.0
+          }
+        ],
+        "width": 16.0
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "33429b184640786c7c1742becfc6e17375f18021e2a76d5a168b9dc20383a8f7"
+}

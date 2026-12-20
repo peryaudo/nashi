@@ -1,0 +1,148 @@
+{
+  "probe": "UIKit/SystemFont/navigation_font_hits_fit_short_near_mid",
+  "records": [
+    {
+      "key": "requestedTitle",
+      "kind": "text",
+      "value": {
+        "height": 20.287109,
+        "lines": [
+          {
+            "height": 20.287109,
+            "range": [0, 21],
+            "width": 161.998047
+          }
+        ],
+        "width": 161.998047
+      }
+    },
+    {
+      "key": "inlineTitle",
+      "kind": "text",
+      "value": {
+        "height": 20.287109,
+        "lines": [
+          {
+            "height": 20.287109,
+            "range": [0, 3],
+            "width": 33.319336
+          }
+        ],
+        "width": 33.319336
+      }
+    },
+    {
+      "key": "backLabel0.measured",
+      "kind": "text",
+      "value": {
+        "height": 20.287109,
+        "lines": [
+          {
+            "height": 20.287109,
+            "range": [0, 21],
+            "width": 166.180352
+          }
+        ],
+        "width": 166.180352
+      }
+    },
+    {
+      "key": "backLabel0.frameSize",
+      "kind": "text",
+      "value": {
+        "height": 20.333333,
+        "lines": [
+          {
+            "height": 20.333333,
+            "range": [0, 21],
+            "width": 166.333333
+          }
+        ],
+        "width": 166.333333
+      }
+    },
+    {
+      "key": "backLabel0.origin",
+      "kind": "text",
+      "value": {
+        "height": 12.0,
+        "lines": [
+          {
+            "height": 12.0,
+            "range": [0, 0],
+            "width": 50.333333
+          }
+        ],
+        "width": 50.333333
+      }
+    },
+    {
+      "key": "backLabel0.metrics",
+      "kind": "text",
+      "value": {
+        "height": 4.100586,
+        "lines": [
+          {
+            "height": 4.100586,
+            "range": [0, 0],
+            "width": 16.186523
+          }
+        ],
+        "width": 16.186523
+      }
+    },
+    {
+      "key": "backLabel0.lineHeight",
+      "kind": "text",
+      "value": {
+        "height": 20.287109,
+        "lines": [
+          {
+            "height": 20.287109,
+            "range": [0, 0],
+            "width": 0.0
+          }
+        ],
+        "width": 0.0
+      }
+    },
+    {
+      "key": "backLabelCount",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "combinedButtonSize",
+      "kind": "text",
+      "value": {
+        "height": 44.0,
+        "lines": [
+          {
+            "height": 44.0,
+            "range": [0, 0],
+            "width": 217.666667
+          }
+        ],
+        "width": 217.666667
+      }
+    },
+    {
+      "key": "combinedButtonOrigin",
+      "kind": "text",
+      "value": {
+        "height": 0.0,
+        "lines": [
+          {
+            "height": 0.0,
+            "range": [0, 0],
+            "width": 16.0
+          }
+        ],
+        "width": 16.0
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a83ff62f568493683157194af69338095b02bb3c56c0ac70a5eef21c789c4541"
+}

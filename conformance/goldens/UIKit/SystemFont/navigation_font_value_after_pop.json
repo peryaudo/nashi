@@ -1,0 +1,108 @@
+{
+  "probe": "UIKit/SystemFont/navigation_font_value_after_pop",
+  "records": [
+    {
+      "key": "shown.0.measured",
+      "kind": "text",
+      "value": {
+        "height": 20.287109,
+        "lines": [
+          {
+            "height": 20.287109,
+            "range": [0, 7],
+            "width": 56.142583
+          }
+        ],
+        "width": 56.142583
+      }
+    },
+    {
+      "key": "shown.0.label",
+      "kind": "text",
+      "value": {
+        "height": 20.666667,
+        "lines": [
+          {
+            "height": 20.666667,
+            "range": [0, 7],
+            "width": 56.333333
+          }
+        ],
+        "width": 56.333333
+      }
+    },
+    {
+      "key": "shown.0.marginSigns",
+      "kind": "value",
+      "value": [false, false]
+    },
+    {
+      "key": "shown.0.margins",
+      "kind": "text",
+      "value": {
+        "height": 173.0,
+        "lines": [
+          {
+            "height": 173.0,
+            "range": [0, 0],
+            "width": 172.666667
+          }
+        ],
+        "width": 172.666667
+      }
+    },
+    {
+      "key": "shown.0.container",
+      "kind": "text",
+      "value": {
+        "height": 20.666667,
+        "lines": [
+          {
+            "height": 20.666667,
+            "range": [0, 0],
+            "width": 56.666667
+          }
+        ],
+        "width": 56.666667
+      }
+    },
+    {
+      "key": "shown.0.verticalMetrics",
+      "kind": "text",
+      "value": {
+        "height": 4.100586,
+        "lines": [
+          {
+            "height": 4.100586,
+            "range": [0, 0],
+            "width": 16.186523
+          }
+        ],
+        "width": 16.186523
+      }
+    },
+    {
+      "key": "shown.0.lineHeight",
+      "kind": "text",
+      "value": {
+        "height": 20.287109,
+        "lines": [
+          {
+            "height": 20.287109,
+            "range": [0, 0],
+            "width": 0.0
+          }
+        ],
+        "width": 0.0
+      }
+    },
+    {
+      "key": "shown.count",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b20ae5334e71f71af42e7274e59c38145e4b44b18f0ab8a96d9874402d2efd1b"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/SystemFont/navigation_font_labels_empty",
+  "records": [
+    {
+      "key": "shown.count",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3a769867fd92a8703b7e8cd8ed82930afb5f39109c45034757163300be7b44eb"
+}

@@ -1,0 +1,303 @@
+{
+  "probe": "UIKit/SystemFont/ochre_petal_ravine",
+  "records": [
+    {
+      "key": "large.0.measured",
+      "kind": "text",
+      "value": {
+        "height": 40.574219,
+        "lines": [
+          {
+            "height": 40.574219,
+            "range": [0, 7],
+            "width": 120.759766
+          }
+        ],
+        "width": 120.759766
+      }
+    },
+    {
+      "key": "large.0.label",
+      "kind": "text",
+      "value": {
+        "height": 40.666667,
+        "lines": [
+          {
+            "height": 40.666667,
+            "range": [0, 7],
+            "width": 121.0
+          }
+        ],
+        "width": 121.0
+      }
+    },
+    {
+      "key": "large.0.marginSigns",
+      "kind": "value",
+      "value": [false, false]
+    },
+    {
+      "key": "large.0.margins",
+      "kind": "text",
+      "value": {
+        "height": 265.0,
+        "lines": [
+          {
+            "height": 265.0,
+            "range": [0, 0],
+            "width": 16.0
+          }
+        ],
+        "width": 16.0
+      }
+    },
+    {
+      "key": "large.0.container",
+      "kind": "text",
+      "value": {
+        "height": 52.0,
+        "lines": [
+          {
+            "height": 52.0,
+            "range": [0, 0],
+            "width": 402.0
+          }
+        ],
+        "width": 402.0
+      }
+    },
+    {
+      "key": "large.0.verticalMetrics",
+      "kind": "text",
+      "value": {
+        "height": 8.201172,
+        "lines": [
+          {
+            "height": 8.201172,
+            "range": [0, 0],
+            "width": 32.373047
+          }
+        ],
+        "width": 32.373047
+      }
+    },
+    {
+      "key": "large.0.lineHeight",
+      "kind": "text",
+      "value": {
+        "height": 40.574219,
+        "lines": [
+          {
+            "height": 40.574219,
+            "range": [0, 0],
+            "width": 0.0
+          }
+        ],
+        "width": 0.0
+      }
+    },
+    {
+      "key": "large.1.measured",
+      "kind": "text",
+      "value": {
+        "height": 20.287109,
+        "lines": [
+          {
+            "height": 20.287109,
+            "range": [0, 7],
+            "width": 60.140796
+          }
+        ],
+        "width": 60.140796
+      }
+    },
+    {
+      "key": "large.1.label",
+      "kind": "text",
+      "value": {
+        "height": 20.666667,
+        "lines": [
+          {
+            "height": 20.666667,
+            "range": [0, 7],
+            "width": 60.333333
+          }
+        ],
+        "width": 60.333333
+      }
+    },
+    {
+      "key": "large.1.marginSigns",
+      "kind": "value",
+      "value": [false, false]
+    },
+    {
+      "key": "large.1.margins",
+      "kind": "text",
+      "value": {
+        "height": 171.0,
+        "lines": [
+          {
+            "height": 171.0,
+            "range": [0, 0],
+            "width": 170.666667
+          }
+        ],
+        "width": 170.666667
+      }
+    },
+    {
+      "key": "large.1.container",
+      "kind": "text",
+      "value": {
+        "height": 20.666667,
+        "lines": [
+          {
+            "height": 20.666667,
+            "range": [0, 0],
+            "width": 60.666667
+          }
+        ],
+        "width": 60.666667
+      }
+    },
+    {
+      "key": "large.1.verticalMetrics",
+      "kind": "text",
+      "value": {
+        "height": 4.100586,
+        "lines": [
+          {
+            "height": 4.100586,
+            "range": [0, 0],
+            "width": 16.186523
+          }
+        ],
+        "width": 16.186523
+      }
+    },
+    {
+      "key": "large.1.lineHeight",
+      "kind": "text",
+      "value": {
+        "height": 20.287109,
+        "lines": [
+          {
+            "height": 20.287109,
+            "range": [0, 0],
+            "width": 0.0
+          }
+        ],
+        "width": 0.0
+      }
+    },
+    {
+      "key": "large.count",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "inline.0.measured",
+      "kind": "text",
+      "value": {
+        "height": 20.287109,
+        "lines": [
+          {
+            "height": 20.287109,
+            "range": [0, 7],
+            "width": 64.16101
+          }
+        ],
+        "width": 64.16101
+      }
+    },
+    {
+      "key": "inline.0.label",
+      "kind": "text",
+      "value": {
+        "height": 20.666667,
+        "lines": [
+          {
+            "height": 20.666667,
+            "range": [0, 7],
+            "width": 64.333333
+          }
+        ],
+        "width": 64.333333
+      }
+    },
+    {
+      "key": "inline.0.marginSigns",
+      "kind": "value",
+      "value": [false, false]
+    },
+    {
+      "key": "inline.0.margins",
+      "kind": "text",
+      "value": {
+        "height": 169.0,
+        "lines": [
+          {
+            "height": 169.0,
+            "range": [0, 0],
+            "width": 168.666667
+          }
+        ],
+        "width": 168.666667
+      }
+    },
+    {
+      "key": "inline.0.container",
+      "kind": "text",
+      "value": {
+        "height": 20.666667,
+        "lines": [
+          {
+            "height": 20.666667,
+            "range": [0, 0],
+            "width": 64.666667
+          }
+        ],
+        "width": 64.666667
+      }
+    },
+    {
+      "key": "inline.0.verticalMetrics",
+      "kind": "text",
+      "value": {
+        "height": 4.100586,
+        "lines": [
+          {
+            "height": 4.100586,
+            "range": [0, 0],
+            "width": 16.186523
+          }
+        ],
+        "width": 16.186523
+      }
+    },
+    {
+      "key": "inline.0.lineHeight",
+      "kind": "text",
+      "value": {
+        "height": 20.287109,
+        "lines": [
+          {
+            "height": 20.287109,
+            "range": [0, 0],
+            "width": 0.0
+          }
+        ],
+        "width": 0.0
+      }
+    },
+    {
+      "key": "inline.count",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a9cf86644117a1cc77690b71bdfa8c7bd7c1dfb342e42954602d1431dce47707"
+}

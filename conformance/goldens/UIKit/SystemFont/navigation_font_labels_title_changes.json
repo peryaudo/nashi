@@ -1,0 +1,508 @@
+{
+  "probe": "UIKit/SystemFont/navigation_font_labels_title_changes",
+  "records": [
+    {
+      "key": "initial.0.measured",
+      "kind": "text",
+      "value": {
+        "height": 20.287109,
+        "lines": [
+          {
+            "height": 20.287109,
+            "range": [0, 7],
+            "width": 56.142583
+          }
+        ],
+        "width": 56.142583
+      }
+    },
+    {
+      "key": "initial.0.label",
+      "kind": "text",
+      "value": {
+        "height": 20.666667,
+        "lines": [
+          {
+            "height": 20.666667,
+            "range": [0, 7],
+            "width": 56.333333
+          }
+        ],
+        "width": 56.333333
+      }
+    },
+    {
+      "key": "initial.0.marginSigns",
+      "kind": "value",
+      "value": [false, false]
+    },
+    {
+      "key": "initial.0.margins",
+      "kind": "text",
+      "value": {
+        "height": 173.0,
+        "lines": [
+          {
+            "height": 173.0,
+            "range": [0, 0],
+            "width": 172.666667
+          }
+        ],
+        "width": 172.666667
+      }
+    },
+    {
+      "key": "initial.0.container",
+      "kind": "text",
+      "value": {
+        "height": 20.666667,
+        "lines": [
+          {
+            "height": 20.666667,
+            "range": [0, 0],
+            "width": 56.666667
+          }
+        ],
+        "width": 56.666667
+      }
+    },
+    {
+      "key": "initial.0.verticalMetrics",
+      "kind": "text",
+      "value": {
+        "height": 4.100586,
+        "lines": [
+          {
+            "height": 4.100586,
+            "range": [0, 0],
+            "width": 16.186523
+          }
+        ],
+        "width": 16.186523
+      }
+    },
+    {
+      "key": "initial.0.lineHeight",
+      "kind": "text",
+      "value": {
+        "height": 20.287109,
+        "lines": [
+          {
+            "height": 20.287109,
+            "range": [0, 0],
+            "width": 0.0
+          }
+        ],
+        "width": 0.0
+      }
+    },
+    {
+      "key": "initial.count",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "itemReturn.0.measured",
+      "kind": "text",
+      "value": {
+        "height": 20.287109,
+        "lines": [
+          {
+            "height": 20.287109,
+            "range": [0, 7],
+            "width": 56.142583
+          }
+        ],
+        "width": 56.142583
+      }
+    },
+    {
+      "key": "itemReturn.0.label",
+      "kind": "text",
+      "value": {
+        "height": 20.666667,
+        "lines": [
+          {
+            "height": 20.666667,
+            "range": [0, 7],
+            "width": 56.333333
+          }
+        ],
+        "width": 56.333333
+      }
+    },
+    {
+      "key": "itemReturn.0.marginSigns",
+      "kind": "value",
+      "value": [false, false]
+    },
+    {
+      "key": "itemReturn.0.margins",
+      "kind": "text",
+      "value": {
+        "height": 173.0,
+        "lines": [
+          {
+            "height": 173.0,
+            "range": [0, 0],
+            "width": 172.666667
+          }
+        ],
+        "width": 172.666667
+      }
+    },
+    {
+      "key": "itemReturn.0.container",
+      "kind": "text",
+      "value": {
+        "height": 20.666667,
+        "lines": [
+          {
+            "height": 20.666667,
+            "range": [0, 0],
+            "width": 56.666667
+          }
+        ],
+        "width": 56.666667
+      }
+    },
+    {
+      "key": "itemReturn.0.verticalMetrics",
+      "kind": "text",
+      "value": {
+        "height": 4.100586,
+        "lines": [
+          {
+            "height": 4.100586,
+            "range": [0, 0],
+            "width": 16.186523
+          }
+        ],
+        "width": 16.186523
+      }
+    },
+    {
+      "key": "itemReturn.0.lineHeight",
+      "kind": "text",
+      "value": {
+        "height": 20.287109,
+        "lines": [
+          {
+            "height": 20.287109,
+            "range": [0, 0],
+            "width": 0.0
+          }
+        ],
+        "width": 0.0
+      }
+    },
+    {
+      "key": "itemReturn.count",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "itemLayout.0.measured",
+      "kind": "text",
+      "value": {
+        "height": 20.287109,
+        "lines": [
+          {
+            "height": 20.287109,
+            "range": [0, 5],
+            "width": 43.360395
+          }
+        ],
+        "width": 43.360395
+      }
+    },
+    {
+      "key": "itemLayout.0.label",
+      "kind": "text",
+      "value": {
+        "height": 20.666667,
+        "lines": [
+          {
+            "height": 20.666667,
+            "range": [0, 5],
+            "width": 43.666667
+          }
+        ],
+        "width": 43.666667
+      }
+    },
+    {
+      "key": "itemLayout.0.marginSigns",
+      "kind": "value",
+      "value": [false, false]
+    },
+    {
+      "key": "itemLayout.0.margins",
+      "kind": "text",
+      "value": {
+        "height": 179.333333,
+        "lines": [
+          {
+            "height": 179.333333,
+            "range": [0, 0],
+            "width": 179.0
+          }
+        ],
+        "width": 179.0
+      }
+    },
+    {
+      "key": "itemLayout.0.container",
+      "kind": "text",
+      "value": {
+        "height": 20.666667,
+        "lines": [
+          {
+            "height": 20.666667,
+            "range": [0, 0],
+            "width": 44.0
+          }
+        ],
+        "width": 44.0
+      }
+    },
+    {
+      "key": "itemLayout.0.verticalMetrics",
+      "kind": "text",
+      "value": {
+        "height": 4.100586,
+        "lines": [
+          {
+            "height": 4.100586,
+            "range": [0, 0],
+            "width": 16.186523
+          }
+        ],
+        "width": 16.186523
+      }
+    },
+    {
+      "key": "itemLayout.0.lineHeight",
+      "kind": "text",
+      "value": {
+        "height": 20.287109,
+        "lines": [
+          {
+            "height": 20.287109,
+            "range": [0, 0],
+            "width": 0.0
+          }
+        ],
+        "width": 0.0
+      }
+    },
+    {
+      "key": "itemLayout.count",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "controllerReturn.0.measured",
+      "kind": "text",
+      "value": {
+        "height": 20.287109,
+        "lines": [
+          {
+            "height": 20.287109,
+            "range": [0, 5],
+            "width": 43.360395
+          }
+        ],
+        "width": 43.360395
+      }
+    },
+    {
+      "key": "controllerReturn.0.label",
+      "kind": "text",
+      "value": {
+        "height": 20.666667,
+        "lines": [
+          {
+            "height": 20.666667,
+            "range": [0, 5],
+            "width": 43.666667
+          }
+        ],
+        "width": 43.666667
+      }
+    },
+    {
+      "key": "controllerReturn.0.marginSigns",
+      "kind": "value",
+      "value": [false, false]
+    },
+    {
+      "key": "controllerReturn.0.margins",
+      "kind": "text",
+      "value": {
+        "height": 179.333333,
+        "lines": [
+          {
+            "height": 179.333333,
+            "range": [0, 0],
+            "width": 179.0
+          }
+        ],
+        "width": 179.0
+      }
+    },
+    {
+      "key": "controllerReturn.0.container",
+      "kind": "text",
+      "value": {
+        "height": 20.666667,
+        "lines": [
+          {
+            "height": 20.666667,
+            "range": [0, 0],
+            "width": 44.0
+          }
+        ],
+        "width": 44.0
+      }
+    },
+    {
+      "key": "controllerReturn.0.verticalMetrics",
+      "kind": "text",
+      "value": {
+        "height": 4.100586,
+        "lines": [
+          {
+            "height": 4.100586,
+            "range": [0, 0],
+            "width": 16.186523
+          }
+        ],
+        "width": 16.186523
+      }
+    },
+    {
+      "key": "controllerReturn.0.lineHeight",
+      "kind": "text",
+      "value": {
+        "height": 20.287109,
+        "lines": [
+          {
+            "height": 20.287109,
+            "range": [0, 0],
+            "width": 0.0
+          }
+        ],
+        "width": 0.0
+      }
+    },
+    {
+      "key": "controllerReturn.count",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "controllerLayout.0.measured",
+      "kind": "text",
+      "value": {
+        "height": 20.287109,
+        "lines": [
+          {
+            "height": 20.287109,
+            "range": [0, 7],
+            "width": 61.057773
+          }
+        ],
+        "width": 61.057773
+      }
+    },
+    {
+      "key": "controllerLayout.0.label",
+      "kind": "text",
+      "value": {
+        "height": 20.666667,
+        "lines": [
+          {
+            "height": 20.666667,
+            "range": [0, 7],
+            "width": 61.333333
+          }
+        ],
+        "width": 61.333333
+      }
+    },
+    {
+      "key": "controllerLayout.0.marginSigns",
+      "kind": "value",
+      "value": [false, false]
+    },
+    {
+      "key": "controllerLayout.0.margins",
+      "kind": "text",
+      "value": {
+        "height": 170.333333,
+        "lines": [
+          {
+            "height": 170.333333,
+            "range": [0, 0],
+            "width": 170.333333
+          }
+        ],
+        "width": 170.333333
+      }
+    },
+    {
+      "key": "controllerLayout.0.container",
+      "kind": "text",
+      "value": {
+        "height": 20.666667,
+        "lines": [
+          {
+            "height": 20.666667,
+            "range": [0, 0],
+            "width": 61.333333
+          }
+        ],
+        "width": 61.333333
+      }
+    },
+    {
+      "key": "controllerLayout.0.verticalMetrics",
+      "kind": "text",
+      "value": {
+        "height": 4.100586,
+        "lines": [
+          {
+            "height": 4.100586,
+            "range": [0, 0],
+            "width": 16.186523
+          }
+        ],
+        "width": 16.186523
+      }
+    },
+    {
+      "key": "controllerLayout.0.lineHeight",
+      "kind": "text",
+      "value": {
+        "height": 20.287109,
+        "lines": [
+          {
+            "height": 20.287109,
+            "range": [0, 0],
+            "width": 0.0
+          }
+        ],
+        "width": 0.0
+      }
+    },
+    {
+      "key": "controllerLayout.count",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4b681ac101416e7280de3599c8c7694cf1c41d759a4258214a63e606bd273ffe"
+}
