@@ -60,7 +60,8 @@ class ScenarioTests(unittest.TestCase):
         report = {"result": 1, "exit": 0, "ok": True, "schema": 1,
                   "scenario_sha256": app_scenario.run.sha256(manifest),
                   "oracle_env_sha256": "a" * 64, "unmatched_requests": [],
-                  "steps": [{"id": "launch", "tree": snapshot_node("UIWindow", [])}]}
+                  "steps": [{"id": step["id"], "tree": snapshot_node("UIWindow", [])}
+                            for step in json.loads(manifest)["steps"]]}
         raw = json.dumps(report)
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory)
@@ -70,13 +71,18 @@ class ScenarioTests(unittest.TestCase):
                     patch(__name__ + '.compare_live_minimal', return_value=0) as compared, \
                     redirect_stdout(io.StringIO()):
                 command.side_effect = [subprocess.CompletedProcess([], 0),
-                                       subprocess.CompletedProcess([], 0, raw, '')] * 3
+                                       subprocess.CompletedProcess([], 0, raw, '')] * 4
                 self.assertEqual(live(), 1)
                 retained = root / '.build/oracle-app-scenario-recorded-trees.json'
                 self.assertEqual(retained.read_text(), raw)
-                (root / first_app_trees.RECORD).write_text(raw)
+                prefix = dict(report, steps=report["steps"][:1])
+                (root / first_app_trees.RECORD).write_text(json.dumps(prefix))
                 document = root / first_app_trees.DOCUMENT
                 document.parent.mkdir()
+                document.write_text(first_app_trees.render(prefix, manifest))
+                self.assertEqual(live(), 1)
+                compared.assert_not_called()
+                (root / first_app_trees.RECORD).write_text(raw)
                 document.write_text('stale inventory')
                 self.assertEqual(live(), 1)
                 compared.assert_not_called()
@@ -509,7 +515,10 @@ fi
                     "screenshots": [], "records": [{"kind": "snapshot", "key": "tree", "value": root}]}
             path = exchange / "tree-1.json"
             path.write_text(json.dumps(tree))
+            point = "Step search: tap at screen point (20.0, 30.0)\nIn-process views under the point:\nUIView\n"
+            (exchange / "action-point.txt").write_text(point)
             diagnostic = app_scenario.failure_diagnostics(exchange, set(), "Example", "[...]\nXcode output")
+            self.assertTrue(diagnostic.startswith(point + "App state: "))
             self.assertTrue(diagnostic.endswith(
                 'In-process snapshot, step 1:\nScene states: foregroundActive\n'
                 '<private> frame=[0, 0, 10, 20] rootFrame=[0, 0, 10, 20] hidden=false alpha=1\n'
@@ -745,7 +754,7 @@ def live():
     clone = subprocess.run([str(ROOT / "tools/clone-apps"), "clean-architecture-swiftui"], cwd=ROOT)
     if clone.returncode:
         return clone.returncode
-    done = request_live("clean-architecture-swiftui", steps=1)
+    done = request_live("clean-architecture-swiftui")
     if done.returncode:
         return failed_live(done, diagnostic)
     result = json.loads(done.stdout)
@@ -754,7 +763,7 @@ def live():
     test.assertEqual(result["schema"], 1)
     test.assertIsInstance(result["unmatched_requests"], list)
     test.assertEqual([step["id"] for step in result["steps"]],
-                     ["launch"])
+                     ["launch", "search", "country", "flag", "close", "back"])
     recorded.parent.mkdir(parents=True, exist_ok=True)
     recorded.write_text(done.stdout, encoding="utf-8")
     try:
@@ -763,6 +772,9 @@ def live():
         print(f'Invalid live first-app trees at {recorded}: {error}')
         return 1
     try:
+        committed = first_app_trees.strict_json(first_app_trees.read_regular(ROOT / first_app_trees.RECORD), "recorded trees")
+        if [step["id"] for step in committed["steps"]] != [step["id"] for step in result["steps"]]:
+            raise ValueError("the committed recording must include every scenario step")
         rendered = first_app_trees.render_file(ROOT / first_app_trees.RECORD, ROOT)
         if first_app_trees.read_regular(ROOT / first_app_trees.DOCUMENT).decode('utf-8') != rendered:
             raise ValueError('the committed tree inventory differs from its recorded trees')
@@ -771,7 +783,7 @@ def live():
         print(f'Live oracle result retained at {recorded}.')
         print(live_inventory)
         return 1
-    print("oracle app-scenario: launch snapshot validated")
+    print("oracle app-scenario: all step snapshots validated")
     return compare_live_minimal(diagnostic)
 
 

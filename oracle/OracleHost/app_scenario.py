@@ -321,7 +321,9 @@ def failure_diagnostics(exchange, crashes, target, message):
     state = diagnostic(lambda: diagnostic_file(exchange / "app-state.txt"))
     unmatched = diagnostic(lambda: unmatched_requests(exchange))
     stderr = diagnostic(lambda: diagnostic_file(exchange / "app-stderr.txt"))
-    return ("App state: " + state + "\nUnmatched requests: " + json.dumps(unmatched)
+    action = exchange / "action-point.txt"
+    point = diagnostic(lambda: diagnostic_file(action)) if action.exists() or action.is_symlink() else ""
+    return (point + "App state: " + state + "\nUnmatched requests: " + json.dumps(unmatched)
             + "\nApp standard error:\n" + stderr + "\nCrash reports: "
             + json.dumps(crash_diagnostics(crashes, target)) + "\n"
             + diagnostic(lambda: failed_wait_snapshot(exchange)) + message)

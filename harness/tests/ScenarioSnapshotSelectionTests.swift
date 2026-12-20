@@ -38,6 +38,12 @@ struct ScenarioSnapshotSelectionTests {
         precondition(reordered.coordinate(matching: front) == CGPoint(x: 0.5, y: 0.45))
         let hiddenOnly = try decode(SnapshotNode.self, node("UIWindow", [0, 0, 200, 400], children: [hidden, invalid]))
         precondition(hiddenOnly.coordinate(matching: selectors) == nil)
+        let hits = snapshot.views(at: CGPoint(x: 20, y: 120))
+        precondition(hits == [
+            "UIWindow rootFrame=[0.0, 0.0, 200.0, 400.0] hidden=false alpha=1.0",
+            "  UIView rootFrame=[0.0, 0.0, 200.0, 400.0] hidden=true alpha=1.0",
+            "  <private> rootFrame=[10.0, 100.0, 180.0, 40.0] hidden=false alpha=1.0"
+        ])
 
         let relabeled = node("<private>", [10, 100, 180, 40], text: "different")
         let changedLabel = try decode(SnapshotNode.self, node("UIWindow", [0, 0, 200, 400],
@@ -98,5 +104,10 @@ struct ScenarioSnapshotSelectionTests {
         precondition(topClassMatch == topPoint)
         precondition(geometryMatch == bottomPoint)
         precondition(topGeometryMatch == topPoint)
+        let recordedField = node("<private>", [33, 803, 336, 38])
+        let overlay = node("<private>", [376, 798, 10, 31])
+        let recordedWindow = node("UIWindow", [0, 0, 402, 874], children: [recordedField, overlay])
+        let recorded = try decode(SnapshotNode.self, recordedWindow)
+        precondition(recorded.coordinate(matching: selectors) == CGPoint(x: 117.0 / 402, y: 822.0 / 874))
     }
 }

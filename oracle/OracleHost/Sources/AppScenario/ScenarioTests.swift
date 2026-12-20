@@ -50,7 +50,7 @@ final class ScenarioTests: XCTestCase {
 
     @MainActor
     func testScenario() throws {
-        continueAfterFailure = true
+        continueAfterFailure = false
         let directory = URL(fileURLWithPath: try XCTUnwrap(ProcessInfo.processInfo.environment["NASHI_SCENARIO_EXCHANGE"]))
         let manifest = try JSONDecoder().decode(Manifest.self,
             from: Data(contentsOf: directory.appendingPathComponent("scenario.json")))
@@ -60,6 +60,7 @@ final class ScenarioTests: XCTestCase {
         let language = locale.split(whereSeparator: { $0 == "_" || $0 == "-" }).first ?? "en"
         app.launchEnvironment["TZ"] = try XCTUnwrap(ProcessInfo.processInfo.environment["NASHI_SCENARIO_TZ"])
         app.launchArguments = ["-AppleLocale", locale, "-AppleLanguages", "(\(language))"]
+        let actionDiagnostic = directory.appendingPathComponent("action-point.txt")
         var serial = 0
         var previous: SnapshotNode.Structure?
         for (index, step) in manifest.steps.enumerated() {
@@ -98,14 +99,33 @@ final class ScenarioTests: XCTestCase {
                 try captureState()
                 XCTFail("\(step.id): \(reason)\n\(app.debugDescription)")
             }
-            func coordinateTarget(_ selectors: [SnapshotSelector]) throws -> CGPoint? {
+            func coordinateTarget(_ selectors: [SnapshotSelector]) throws -> (CGPoint, SnapshotNode)? {
                 let deadline = Date().addingTimeInterval(20)
                 while Date() < deadline, app.state == .runningForeground {
                     guard let snapshot = try requestSnapshot(timeout: max(0, deadline.timeIntervalSinceNow)) else { break }
-                    if let point = snapshot.coordinate(matching: selectors) { return point }
+                    if let point = snapshot.coordinate(matching: selectors) { return (point, snapshot) }
                     Thread.sleep(forTimeInterval: 0.5)
                 }
                 return nil
+            }
+            func tap(_ coordinate: XCUICoordinate, snapshot: SnapshotNode?) throws {
+                let point = coordinate.screenPoint
+                let frame = app.frame
+                var lines = ["Step \(step.id): tap at screen point \(point)",
+                             "Application frame: \(frame)",
+                             "In-process views under the point:"]
+                if let snapshot, frame.width > 0, frame.height > 0, !snapshot.rect.isNull {
+                    let window = snapshot.rect
+                    let rootPoint = CGPoint(x: window.minX + point.x - frame.minX,
+                                            y: window.minY + point.y - frame.minY)
+                    lines.append("Root point: \(rootPoint)")
+                    let views = snapshot.views(at: rootPoint)
+                    lines.append(contentsOf: views.isEmpty ? ["(no views)"] : views)
+                } else {
+                    lines.append("(no window snapshot or application frame)")
+                }
+                try Data((lines.joined(separator: "\n") + "\n").utf8).write(to: actionDiagnostic, options: .atomic)
+                coordinate.tap()
             }
             try captureState()
             switch step.action {
@@ -139,13 +159,14 @@ final class ScenarioTests: XCTestCase {
             case "tap", "type":
                 let target = step.element.map { element($0, in: app) }
                 if let target, target.waitForExistence(timeout: step.coordinate == nil ? 20 : 2), target.isHittable {
-                    target.tap()
+                    let snapshot = try requestSnapshot(timeout: 5)
+                    try tap(target.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5)), snapshot: snapshot)
                     if step.action == "type" {
                         target.typeText(try XCTUnwrap(step.text))
                     }
                 } else if let selectors = step.coordinate,
-                          let point = try coordinateTarget(selectors) {
-                    app.coordinate(withNormalizedOffset: CGVector(dx: point.x, dy: point.y)).tap()
+                          let (point, snapshot) = try coordinateTarget(selectors) {
+                    try tap(app.coordinate(withNormalizedOffset: CGVector(dx: point.x, dy: point.y)), snapshot: snapshot)
                     if step.action == "type" {
                         app.typeText(try XCTUnwrap(step.text))
                     }
@@ -193,6 +214,9 @@ final class ScenarioTests: XCTestCase {
                 return
             }
             previous = captured.structure
+            if FileManager.default.fileExists(atPath: actionDiagnostic.path) {
+                try FileManager.default.removeItem(at: actionDiagnostic)
+            }
         }
         app.terminate()
     }

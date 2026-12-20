@@ -399,12 +399,12 @@ target name (`target`), and two arrays:
   XCUI coordinate and performs a real tap, followed by typing for `type`.
   The Countries selectors use the sorted list and view sizes in the pinned
   app's CountriesList, CountryCell, CountryDetails and ModalFlagView sources.
-  The launch observation records a large-title area and navigation bar, but
-  supplies no search-field frame. The search action tries class matches at
-  both edges before geometry-only candidates, bottom first in each group.
+  The launch observation in `docs/first-app-trees.md` includes a bottom
+  view of 336 by 38 points with a search-icon-sized image and label-sized
+  sibling. A geometry selector prefers this region and taps toward its left.
+  The search action tries class matches at both edges before geometry-only candidates, bottom first in each group.
   The bottom placement is a candidate suggested by the review's cited Apple
   WWDC25 session 323 (<https://developer.apple.com/videos/play/wwdc2025/323/>).
-  Its application to the Countries NavigationStack remains unobserved.
   The exact later-step geometry still requires the live judge.
 
 The Mac runner copies the app source to its work directory, adds a UI-testing
@@ -441,9 +441,11 @@ the ProbeKit `schema`, `scenario_sha256`, `oracle_env_sha256`, and
 `unmatched_requests`, an array of objects with `method` and `url`. The daemon
 checks the original manifest digest, selected step sequence and snapshot nodes. Failures have
 `ok: false`, an exit status from the app-tree table and a diagnostic. For a failed
-scenario step the diagnostic starts with the XCUITest app state, unmatched
-requests, app standard error and newly created app or test crash reports,
-followed by the failed wait's in-process snapshot, if any, and Xcode's diagnostic.
+scenario step following input the diagnostic starts with the tapped screen
+point and the views whose root frames contained it in the pre-tap in-process
+snapshot, including hidden and overlapping views. The XCUITest app state, unmatched
+requests, app standard error and newly created app or test crash reports follow.
+The failed wait's in-process snapshot, if any, and Xcode's diagnostic come last.
 A failed action-element or post-action wait requests the same ProbeKit
 capture as a successful step, without requiring an accessibility element.
 If the snapshot wait itself expires, the test retries in diagnostic mode.
@@ -458,7 +460,8 @@ The live judge prints the decoded failure diagnostic in full, and
 `tools/check` retains it using the rules in `harness/check-signature.md`.
 No probe goldens are written. The landing judge runs
 `python3 harness/tests/test_oracle_app_scenario.py --live` to validate the
-launch snapshot (one step). After the Linux build succeeds, the same live judge
+full six-step scenario and requires the committed inventory to cover all six
+steps. After the Linux build succeeds, the same live judge
 also creates an own-source minimal UIKit app, records its launch through XCUITest,
 and gives the exact response to `tools/app-scenario --steps 0 --fixture`. The live
 scenario runs in its own phase after the other build-dependent checks. Its temporary

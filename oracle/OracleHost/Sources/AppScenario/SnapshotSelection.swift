@@ -87,6 +87,16 @@ struct SnapshotNode: Decodable {
         return [self] + children.flatMap { $0.visibleNodes() }
     }
 
+    // Include overlapping and hidden views: this is a geometric inventory,
+    // independent of which view actually receives the event.
+    func views(at point: CGPoint, depth: Int = 0) -> [String] {
+        let line = String(repeating: "  ", count: depth) +
+            "\(className) rootFrame=\(rootFrame) hidden=\(isHidden) alpha=\(alpha)"
+        return (rect.contains(point) ? [line] : []) + children.flatMap {
+            $0.views(at: point, depth: depth + 1)
+        }
+    }
+
     // Returns a normalized window coordinate. A selector describes a visible
     // view's size and where its center lies; alternatives are tried in order.
     func coordinate(matching selectors: [SnapshotSelector]) -> CGPoint? {
