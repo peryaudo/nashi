@@ -285,8 +285,14 @@ using different strings and dimensions from the public probes.
 
 ## How the public probes find the font
 
-The file lookup tries the app bundle, a location relative to the probe source and the checkout-relative
-font directory. If the font cannot be had, the probe records its unavailability instead of measuring a fallback.
+For BIZ-only measurement probes the file lookup tries the app bundle and, on the target, searches the
+ancestors of ProbeHost's working directory for `conformance/fonts/`. The runner launches the host in an
+empty directory beneath the checkout and compiles staged copies of probe sources, so a fixed number of
+source-path parents or a checkout-relative path from the working directory cannot reliably locate the fonts.
+An existing file is required before registration. Each registered face is checked by its PostScript name,
+including when repeat registration returns false. If a file or face cannot be had, the probe records its
+unavailability instead of measuring a fallback. The existing Liberation Sans probes and the registration
+experiment retain their original lookup and source as required by the item scope.
 
 On the simulator (`canImport(Darwin)`), a successful explicit process registration is undone at the end of a probe with
 [`CTFontManagerUnregisterFontsForURL`](https://developer.apple.com/documentation/coretext/ctfontmanagerunregisterfontsforurl(_:_:_:)).
