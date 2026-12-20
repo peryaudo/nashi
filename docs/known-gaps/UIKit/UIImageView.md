@@ -24,7 +24,8 @@ The oracle preserves the animated image identity and reports a still view's valu
 32×16 sizing (Q37). The distinct-frame probe also records both frame identities and durations
 1 and 0.066667.
 
-`UIImageView.startAnimating()` traps when an animation array is selected:
+The animation lifecycle APIs `UIImageView.startAnimating()`, `stopAnimating()` and
+`isAnimating` trap as unimplemented:
 
 - `animation_change_array`
 - `animation_change_duration`

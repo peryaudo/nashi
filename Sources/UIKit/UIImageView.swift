@@ -65,13 +65,9 @@ open class UIImageView: UIView {
     open var highlightedAnimationImages: [UIImage]?
     open var animationDuration: TimeInterval = 0
     open var animationRepeatCount: Int = 0
-    open var isAnimating: Bool { false } // Q34: no animation is running before a successful start.
-    open func startAnimating() {
-        if animationImages != nil || (isHighlighted && highlightedAnimationImages != nil) {
-            nashiUnimplemented("UIImageView.startAnimating()")
-        }
-    }
-    open func stopAnimating() { /* Q34: stopping a nonrunning view leaves it stopped. */ }
+    open var isAnimating: Bool { nashiUnimplemented("UIImageView.isAnimating") }
+    open func startAnimating() { nashiUnimplemented("UIImageView.startAnimating()") }
+    open func stopAnimating() { nashiUnimplemented("UIImageView.stopAnimating()") }
     open var adjustsImageSizeForAccessibilityContentSizeCategory: Bool {
         get { nashiUnimplemented("UIImageView.adjustsImageSizeForAccessibilityContentSizeCategory") }
         set { nashiUnimplemented("UIImageView.adjustsImageSizeForAccessibilityContentSizeCategory") }
