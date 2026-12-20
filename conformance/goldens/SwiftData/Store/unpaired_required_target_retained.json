@@ -1,0 +1,28 @@
+{
+  "probe": "SwiftData/Store/unpaired_required_target_retained",
+  "records": [
+    {
+      "key": "storedOwnerCodes",
+      "kind": "value",
+      "value": [1]
+    },
+    {
+      "key": "storedTargetCodes",
+      "kind": "value",
+      "value": [2]
+    },
+    {
+      "key": "storedTargetIdentity",
+      "kind": "value",
+      "value": [true]
+    },
+    {
+      "key": "storedTargetCount",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "515e84d55159bc831214f4368071fe15b001f59dcf463b04ab307a17eaccb2d9"
+}

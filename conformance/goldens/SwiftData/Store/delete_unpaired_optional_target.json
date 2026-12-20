@@ -1,0 +1,143 @@
+{
+  "probe": "SwiftData/Store/delete_unpaired_optional_target",
+  "records": [
+    {
+      "key": "inverseName",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "savedInitial.sameTarget",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "savedInitial.nilReference",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "savedInitial.changes",
+      "kind": "value",
+      "value": [false, false, false]
+    },
+    {
+      "key": "savedInitial.deleted",
+      "kind": "value",
+      "value": [false, false]
+    },
+    {
+      "key": "savedInitial.attached",
+      "kind": "value",
+      "value": [true, true]
+    },
+    {
+      "key": "deleted.sameTarget",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "deleted.nilReference",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "deleted.changes",
+      "kind": "value",
+      "value": [true, false, true]
+    },
+    {
+      "key": "deleted.deleted",
+      "kind": "value",
+      "value": [false, true]
+    },
+    {
+      "key": "deleted.attached",
+      "kind": "value",
+      "value": [true, true]
+    },
+    {
+      "key": "saved",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "afterSave.sameTarget",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "afterSave.nilReference",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "afterSave.changes",
+      "kind": "value",
+      "value": [false, false, false]
+    },
+    {
+      "key": "afterSave.deleted",
+      "kind": "value",
+      "value": [false, false]
+    },
+    {
+      "key": "afterSave.attached",
+      "kind": "value",
+      "value": [true, false]
+    },
+    {
+      "key": "storedOwnerCodes",
+      "kind": "value",
+      "value": [1]
+    },
+    {
+      "key": "storedReferenceNil",
+      "kind": "value",
+      "value": [false]
+    },
+    {
+      "key": "storedTargetIdentity",
+      "kind": "value",
+      "value": [true]
+    },
+    {
+      "key": "storedTargetCount",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "refetchedNil",
+      "kind": "value",
+      "value": [false]
+    },
+    {
+      "key": "afterRefetch.sameTarget",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "afterRefetch.nilReference",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "afterRefetch.changes",
+      "kind": "value",
+      "value": [false, false, false]
+    },
+    {
+      "key": "afterRefetch.deleted",
+      "kind": "value",
+      "value": [false, false]
+    },
+    {
+      "key": "afterRefetch.attached",
+      "kind": "value",
+      "value": [true, false]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "27e1de7b063286d9846e256eb8c14be34830cd5ebbabd4a65e9cab7992dcd02b"
+}

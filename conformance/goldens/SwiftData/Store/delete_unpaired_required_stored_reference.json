@@ -1,0 +1,38 @@
+{
+  "probe": "SwiftData/Store/delete_unpaired_required_stored_reference",
+  "records": [
+    {
+      "key": "inverseName",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "initialReference",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "saved",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "storedOwnerCodes",
+      "kind": "value",
+      "value": [1]
+    },
+    {
+      "key": "storedTargetIdentity",
+      "kind": "value",
+      "value": [true]
+    },
+    {
+      "key": "storedTargetAttached",
+      "kind": "value",
+      "value": [true]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "403887ecbd89d7f4d5066ecebdf88c871c1e74133eb89210327b1573445d5603"
+}
