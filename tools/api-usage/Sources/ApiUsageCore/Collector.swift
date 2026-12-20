@@ -19,6 +19,7 @@ struct FileFacts {
     /// Type names (and generic parameters) declared directly inside the type named by the key.
     var nestedTypes: [String: Set<String>] = [:]
     var declaredMembers: Set<String> = []
+    var inheritedTypes: [String: Set<String>] = [:]
     var objcAttributes = 0
     var objcMembersAttributes = 0
     var selectors = 0
@@ -347,6 +348,125 @@ private final class Collector: SyntaxVisitor {
         return false
     }
 
+    /// A written type annotation can also be an opaque result type.
+    private func annotationRoot(_ type: TypeSyntax) -> String? {
+        if let opaque = type.as(SomeOrAnyTypeSyntax.self) { return annotationRoot(opaque.constraint) }
+        return typePath(type)
+    }
+
+    private func bindingRoot(_ name: String, in variable: VariableDeclSyntax) -> (matched: Bool, root: String?) {
+        for binding in variable.bindings where binding.pattern.as(IdentifierPatternSyntax.self)?.identifier.text == name {
+            if let type = binding.typeAnnotation?.type { return (true, annotationRoot(type)) }
+            if let call = binding.initializer?.value.as(FunctionCallExprSyntax.self) {
+                return (true, typePath(call.calledExpression))
+            }
+            return (true, nil)
+        }
+        return (false, nil)
+    }
+
+    private func valueRoot(_ name: String, at node: some SyntaxProtocol) -> String? {
+        var ancestor = node.parent
+        while let scope = ancestor {
+            let parameters = scope.as(FunctionDeclSyntax.self)?.signature.parameterClause.parameters
+                ?? scope.as(InitializerDeclSyntax.self)?.signature.parameterClause.parameters
+                ?? scope.as(SubscriptDeclSyntax.self)?.parameterClause.parameters
+            if let parameter = parameters?.first(where: { ($0.secondName ?? $0.firstName).text == name }) {
+                return annotationRoot(parameter.type)
+            }
+            if let statements = scope.as(CodeBlockItemListSyntax.self) {
+                for statement in statements.reversed() where statement.endPosition <= node.position {
+                    if let variable = statement.item.as(VariableDeclSyntax.self) {
+                        let result = bindingRoot(name, in: variable)
+                        if result.matched { return result.root }
+                    }
+                }
+            }
+            if let members = scope.as(MemberBlockSyntax.self) {
+                for member in members.members {
+                    if let variable = member.decl.as(VariableDeclSyntax.self) {
+                        let result = bindingRoot(name, in: variable)
+                        if result.matched { return result.root }
+                    }
+                }
+            }
+            if let closure = scope.as(ClosureExprSyntax.self), let clause = closure.signature?.parameterClause {
+                switch clause {
+                case .simpleInput(let params):
+                    if params.contains(where: { $0.name.text == name }) { return nil }
+                case .parameterClause(let params):
+                    if let parameter = params.parameters.first(where: { ($0.secondName ?? $0.firstName).text == name }) {
+                        return parameter.type.flatMap(annotationRoot)
+                    }
+                @unknown default: break
+                }
+            }
+            ancestor = scope.parent
+        }
+        return nil
+    }
+
+    /// Record a written receiver root separately from a static member path. The
+    /// intermediate members can change the expression's type.
+    private func receiverRoot(_ expression: ExprSyntax, allowMember: Bool = true) -> String? {
+        if let path = typePath(expression) { return path }
+        if let reference = expression.as(DeclReferenceExprSyntax.self) {
+            if reference.baseName.text == "self" { return enclosingTypes.last?.last }
+            return valueRoot(reference.baseName.text, at: reference)
+        }
+        if let call = expression.as(FunctionCallExprSyntax.self) { return typePath(call.calledExpression) }
+        if allowMember, let member = expression.as(MemberAccessExprSyntax.self), let base = member.base {
+            return receiverRoot(base, allowMember: false)
+        }
+        if let optional = expression.as(OptionalChainingExprSyntax.self) { return receiverRoot(optional.expression, allowMember: allowMember) }
+        return nil
+    }
+
+    private func callbackArgumentRoot(_ argument: LabeledExprSyntax) -> String? {
+        guard let arguments = argument.parent?.as(LabeledExprListSyntax.self),
+              let call = arguments.parent?.as(FunctionCallExprSyntax.self),
+              let callee = call.calledExpression.as(DeclReferenceExprSyntax.self),
+              let index = arguments.firstIndex(where: { $0.id == argument.id }) else { return nil }
+        var ancestor = call.parent
+        while let scope = ancestor {
+            if let function = scope.as(FunctionDeclSyntax.self),
+               let parameter = function.signature.parameterClause.parameters.first(where: {
+                   ($0.secondName ?? $0.firstName).text == callee.baseName.text
+               }) {
+                let type = parameter.type.as(AttributedTypeSyntax.self)?.baseType ?? parameter.type
+                if let callback = type.as(FunctionTypeSyntax.self) {
+                    let offset = arguments.distance(from: arguments.startIndex, to: index)
+                    let inputs = Array(callback.parameters)
+                    if offset < inputs.count { return annotationRoot(inputs[offset].type) }
+                }
+                return nil
+            }
+            ancestor = scope.parent
+        }
+        return nil
+    }
+
+    private func implicitRoot(_ node: MemberAccessExprSyntax) -> String? {
+        if let binding = node.parent?.as(InitializerClauseSyntax.self)?.parent?.as(PatternBindingSyntax.self),
+           let type = binding.typeAnnotation?.type { return annotationRoot(type) }
+        var ancestor = node.parent
+        while let scope = ancestor {
+            if let argument = scope.as(LabeledExprSyntax.self) {
+                return callbackArgumentRoot(argument)
+            }
+            if scope.is(SwitchCaseLabelSyntax.self) {
+                var container = scope.parent
+                while let parent = container {
+                    if let switchExpr = parent.as(SwitchExprSyntax.self) { return receiverRoot(switchExpr.subject) }
+                    container = parent.parent
+                }
+            }
+            if scope.is(CodeBlockItemSyntax.self) { break }
+            ancestor = scope.parent
+        }
+        return nil
+    }
+
     // MARK: references
 
     private func record(type name: String) {
@@ -361,20 +481,38 @@ private final class Collector: SyntaxVisitor {
         }
     }
 
+    private func recordInheritance(_ name: String, _ clause: InheritanceClauseSyntax?) {
+        guard extendedReferences, localDepth == 0, let clause else { return }
+        facts.inheritedTypes[name, default: []].formUnion(clause.inheritedTypes.compactMap { typePath($0.type) })
+    }
+
     // MARK: declarations
 
-    override func visit(_ node: ClassDeclSyntax) -> SyntaxVisitorContinueKind { enterType(node.name, node.genericParameterClause) }
+    override func visit(_ node: ClassDeclSyntax) -> SyntaxVisitorContinueKind {
+        recordInheritance(node.name.text, node.inheritanceClause)
+        return enterType(node.name, node.genericParameterClause)
+    }
     override func visitPost(_ node: ClassDeclSyntax) { leaveType() }
-    override func visit(_ node: StructDeclSyntax) -> SyntaxVisitorContinueKind { enterType(node.name, node.genericParameterClause) }
+    override func visit(_ node: StructDeclSyntax) -> SyntaxVisitorContinueKind {
+        recordInheritance(node.name.text, node.inheritanceClause)
+        return enterType(node.name, node.genericParameterClause)
+    }
     override func visitPost(_ node: StructDeclSyntax) { leaveType() }
-    override func visit(_ node: EnumDeclSyntax) -> SyntaxVisitorContinueKind { enterType(node.name, node.genericParameterClause) }
+    override func visit(_ node: EnumDeclSyntax) -> SyntaxVisitorContinueKind {
+        recordInheritance(node.name.text, node.inheritanceClause)
+        return enterType(node.name, node.genericParameterClause)
+    }
     override func visitPost(_ node: EnumDeclSyntax) { leaveType() }
-    override func visit(_ node: ActorDeclSyntax) -> SyntaxVisitorContinueKind { enterType(node.name, node.genericParameterClause) }
+    override func visit(_ node: ActorDeclSyntax) -> SyntaxVisitorContinueKind {
+        recordInheritance(node.name.text, node.inheritanceClause)
+        return enterType(node.name, node.genericParameterClause)
+    }
     override func visitPost(_ node: ActorDeclSyntax) { leaveType() }
     override func visit(_ node: ProtocolDeclSyntax) -> SyntaxVisitorContinueKind { enterType(node.name, nil) }
     override func visitPost(_ node: ProtocolDeclSyntax) { leaveType() }
 
     override func visit(_ node: ExtensionDeclSyntax) -> SyntaxVisitorContinueKind {
+        if let name = typePath(node.extendedType) { recordInheritance(name, node.inheritanceClause) }
         pushTypes(typePath(node.extendedType)?.split(separator: ".").map(String.init) ?? [])
         return .visitChildren
     }
@@ -527,7 +665,11 @@ private final class Collector: SyntaxVisitor {
             let name = token.tokenKind == .keyword(.`init`) ? "init" : identifier(token)
             if let name {
                 let arguments = node.declName.argumentNames.map { labels($0) } ?? called.map { labels($0) } ?? ""
-                record(member: (node.base.flatMap { typePath($0) } ?? "") + "." + name + arguments)
+                let staticPath = node.base.flatMap { typePath($0) }
+                let receiver = extendedReferences && staticPath == nil
+                    ? (node.base.flatMap { receiverRoot($0) } ?? (node.base == nil ? implicitRoot(node) : nil)) : nil
+                let prefix = staticPath ?? receiver.map { $0 + "." } ?? ""
+                record(member: prefix + "." + name + arguments)
             }
         }
         if let base = node.base {

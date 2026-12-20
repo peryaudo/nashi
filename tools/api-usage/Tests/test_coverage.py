@@ -139,6 +139,7 @@ let planned: PlannedType
 let plannedOnly: PlannedOnly
 let member = PlannedType.missingMember
 let transformed = planned.newModifier()
+let chain = planned.child.unlisted()
 let multiple = PlannedType.multiple()
 """)
         ownership = {"version": 2, "groups": [{
@@ -196,12 +197,14 @@ let package = Package(name: "Dependency", products: [.library(name: "Dependency"
         self.assertEqual(result.returncode, 0, result.stderr)
         report = output.read_text()
         self.assertIn("| Kit | 6 | 13 | 3 | 2 | 0 |\n", report)
-        self.assertIn("| NewKit | 6 | 8 | 1 | 1 | 1 |\n", report)
+        self.assertIn("| NewKit | 8 | 10 | 1 | 1 | 1 |\n", report)
         self.assertIn("| NewKit.Missing | types | 1 | no | no entry | Missing (explicit module qualifier) |\n", report)
         self.assertIn("| Value.notInventoried | members | 1 | no | no entry | Value.notInventoried (receiver type inventory or declaration) |\n", report)
         self.assertIn(f"| PlannedType | types | 3 | yes | yes | PlannedType (oracle compiles: {type_probe}) |\n", report)
         self.assertIn(f"| PlannedType.missingMember | members | 1 | no | no entry | PlannedType.missingMember (root oracle compile: {type_probe}) |\n", report)
-        self.assertIn(f"| .newModifier() | members | 1 | no | no | PlannedType.newModifier() (oracle compiles: {member_probe}) (receiver candidate) |\n", report)
+        self.assertIn(f"| .newModifier() | members | 1 | no | no | PlannedType.newModifier() (written receiver root: PlannedType) (oracle compiles: {member_probe}) (receiver candidate) |\n", report)
+        self.assertIn("| .unlisted() | members | 1 | no | no entry | .unlisted() (written receiver root: PlannedType) |\n", report)
+        self.assertIn("| .child | members | 1 | no | no entry | .child (written receiver root: PlannedType) |\n", report)
         self.assertIn("| PlannedOnly | types | 1 | no | no entry | PlannedOnly (planned ownership: fixture planning list) |\n", report)
         self.assertIn(f"| PlannedType.multiple() | members | 1 | some | some | PlannedType.multiple() (oracle compiles: {multiple_one}, {multiple_two}) (Linux: {multiple_one} PASS, {multiple_two} is not listed in conformance/PASSING.txt) |\n", report)
         self.assertIn("| Other | 2 | 2 | 0 | 0 | 0 |\n", report)

@@ -63,6 +63,15 @@ report checks the golden against the source hash before using it.
   Linux compile verdict. The source collector still cannot resolve every receiver;
   the report marks member witnesses on unresolved receivers as candidates.
 
+## Source receiver evidence
+
+The source-only collector retains roots from explicit type annotations, constructor
+expressions, member chains, and typed implicit-member contexts. The report uses a
+unique known module for that root as a source-derived ownership candidate, preserving
+the written receiver root in the report. A root does not establish the exact
+intermediate result type, declaring extension, or overload. Public compile witnesses
+and declarations remain separate evidence for compile and target declaration status.
+
 ## Not probed
 
 The mapping deliberately distinguishes a type or function reference from a call.
@@ -72,6 +81,18 @@ an arbitrary member of that type. The report retains those rows with no entry fo
 compile probe. Additional missing inventory names remain in Unresolved until their
 public declarations or qualified witnesses supply ownership evidence. An app-defined
 nested type such as `EnvironmentValues.Diff` is excluded from the framework inventory.
+
+Remaining chained calls can require their own witness. In particular, the source
+uses the generated `modelContext` and `modelContainer` of a `@ModelActor` actor.
+The existing macro-application and `mainContext` witnesses do not record a call
+to `ModelContext.fetch(_:)` or `ModelContext.insert(_:)`. A compile witness with a
+minimal `@Model` entity, a `FetchDescriptor<Entity>` and a `ModelContext` parameter
+would establish these call shapes. Likewise the remaining SwiftUI chained modifiers
+`overlay(_:)`, `overlay(_:alignment:)`, `opacity(_:)`, `offset(x:y:)`, and
+`onDisappear()` need public receiver witnesses on a `Text` value using the written
+argument forms to settle the unresolved occurrences. The report retains unresolved
+references when intermediate call return types or implicit argument types are absent
+from its source evidence.
 
 ## Target observations
 

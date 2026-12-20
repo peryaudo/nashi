@@ -238,9 +238,13 @@ public enum Scan {
     static func resolve(_ files: [FileFacts], into tally: inout AppTally, scope: [FileFacts]? = nil) {
         var topLevel: Set<String> = []
         var nested: [String: Set<String>] = [:]
+        var inherited: [String: Set<String>] = [:]
+        var declaredMemberStems: Set<String> = []
         for file in scope ?? files {
             topLevel.formUnion(file.topLevelTypes)
             nested.merge(file.nestedTypes) { $0.union($1) }
+            inherited.merge(file.inheritedTypes) { $0.union($1) }
+            declaredMemberStems.formUnion(file.declaredMembers.map { String($0.prefix { $0 != "(" }) })
         }
         func isOwn(_ reference: ScopedName) -> Bool {
             let root = String(reference.name.prefix { $0 != "." })
@@ -257,8 +261,17 @@ public enum Scan {
             for (reference, count) in file.typeReferences where !isOwn(reference) {
                 tally.types[reference.name, default: 0] += count
             }
-            for (reference, count) in file.memberReferences where reference.name.hasPrefix(".") || !isOwn(reference) {
-                tally.members[reference.name, default: 0] += count
+            for (reference, count) in file.memberReferences {
+                if isOwn(reference), let separator = reference.name.range(of: "..") {
+                    let owner = String(reference.name[..<separator.lowerBound])
+                    let bases = inherited[owner, default: []].subtracting(topLevel)
+                    let member = String(reference.name[separator.upperBound...].prefix { $0 != "(" })
+                    let prefix = bases.count == 1 && !declaredMemberStems.contains(owner + "." + member)
+                        ? bases.first! + "." : ""
+                    tally.members[prefix + "." + reference.name[separator.upperBound...], default: 0] += count
+                } else if reference.name.hasPrefix(".") || !isOwn(reference) {
+                    tally.members[reference.name, default: 0] += count
+                }
             }
         }
     }

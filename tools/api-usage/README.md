@@ -187,7 +187,13 @@ JSON above, one `apps` entry per Swift file named by its relative path. It resol
 app-owned type names across that target, includes macro and free function spellings,
 and fails if there are no Swift files or if sources cannot be tallied. It retains
 per-file imports and adds qualified member and free function declaration spellings to
-`declaredMembers` for the first-app report.
+`declaredMembers` for the first-app report. In this source-only mode, a member key
+`Root..member(labels:)` retains a written receiver root separately from an ordinary
+static path `Root.member(labels:)`. The root comes from a constructor, lexical type
+annotation, explicit receiver chain, or an implicit member's written type context.
+An app type with a single written external base or conformance can contribute that
+base as a receiver root. This is source evidence for module attribution; intermediate
+calls may return a different type. The report retains the root in the candidate column.
 
 The report lists references after excluding syntactically identified app declarations,
 including qualified extension members and bare calls through lexical parameters or locals.

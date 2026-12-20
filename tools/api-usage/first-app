@@ -297,9 +297,13 @@ def render(root, files, external, descriptions, ownership, oracle_probes, verdic
                 scopes[name, kind].update(imports)
     rows = defaultdict(list)
     planned_counts = Counter()
-    for (name, kind), count in sorted(counts.items()):
+    for (written, kind), count in sorted(counts.items()):
+        receiver, separator, member = written.partition("..")
+        name = "." + member if separator else written
         stem, labels = usage["call_parts"](name)
         own_stems = [stem] if "." in stem else [stem, "." + stem]
+        if separator:
+            own_stems.append(receiver + stem)
         # Capitalized free functions are tallied as a type and an initializer-shaped call.
         if stem.endswith(".init") and stem.count(".") == 1:
             own_stems.append(stem.removesuffix(".init"))
@@ -308,11 +312,11 @@ def render(root, files, external, descriptions, ownership, oracle_probes, verdic
             or (labels is not None and declared_labels is not None and contains_labels(declared_labels, labels))
             for spelling in own_stems for declared_labels in own.get(spelling, ()))
         candidates = []
-        root_name = stem.removeprefix("#").partition(".")[0]
+        root_name = (receiver if separator else stem).removeprefix("#").partition(".")[0]
         if kind == "types" and name in modules:
             continue  # the collector also visits a module qualifier as a bare name
-        scope = scopes[name, kind]
-        explicit_module = root_name if root_name in modules and "." in stem else None
+        scope = scopes[written, kind]
+        explicit_module = root_name if root_name in modules and "." in (receiver if separator else stem) else None
         owners = dict(root_hints.get(root_name, {}))
         witnesses = {}
         for module, (types, entries, functions, methods) in indices.items():
@@ -323,11 +327,17 @@ def render(root, files, external, descriptions, ownership, oracle_probes, verdic
             if root_name in types or root_name in declarations[module]:
                 owners[module] = "receiver type inventory or declaration"
             exact = oracle_probes.get((module, qualified), ())
+            if separator:
+                receiver_member = receiver.removeprefix(module + ".") + name
+                exact = exact or oracle_probes.get((module, receiver_member), ())
+                direct_matches = entries.get(receiver_member, []) or usage["match_member_call"](receiver_member, functions, methods)
+                if direct_matches or receiver_member in declarations[module]:
+                    qualified = receiver_member
             if exact:
                 # The mapping is an explicit witness for the written call, including re-exported names.
                 witnesses[module] = exact
             matches = entries.get(qualified, []) or usage["match_member_call"](qualified, functions, methods)
-            if name.startswith(".") and module in scope:
+            if name.startswith(".") and not matches and qualified not in declarations[module] and module in scope:
                 member_stem, member_labels = usage["call_parts"](name[1:])
                 suffix_matches = suffixes[module].get(member_stem, ())
                 matches = [entry for documented, entry in suffix_matches if member_labels == documented]
@@ -338,9 +348,26 @@ def render(root, files, external, descriptions, ownership, oracle_probes, verdic
                 candidates.append((module, qualified, matches))
         # An explicit module qualifier can disambiguate. Ordinary imports cannot,
         # since another module may re-export an equally named declaration.
+        if separator and not explicit_module and len(owners) == 1:
+            receiver_module = next(iter(owners))
+            if not witnesses or receiver_module in witnesses:
+                candidates = [item for item in candidates if item[0] == receiver_module]
+                if not candidates:
+                    candidates = [(receiver_module, name, [])]
+        receiver_evidence = bool(separator and (explicit_module or len(owners) == 1)
+                                 and (not witnesses or any(module in owners for module in witnesses)))
         if explicit_module:
             candidates = [item for item in candidates if item[0] == explicit_module]
             owners = {explicit_module: "explicit module qualifier"}
+            if separator and not candidates:
+                candidates = [(explicit_module, name, [])]
+        if receiver_evidence and app_match:
+            # A same-spelled app member on another type is no ambiguity for a
+            # written receiver unless the app extends that receiver itself.
+            receiver_names = {receiver + stem, receiver.removeprefix((explicit_module or "") + ".") + stem}
+            app_match = any(labels == declared_labels or (labels is not None and declared_labels is not None
+                            and contains_labels(declared_labels, labels))
+                            for spelling in receiver_names for declared_labels in own.get(spelling, ()))
         alias_notes = []
         if kind == "types" and not explicit_module and len(candidates) > 1:
             candidate_keys = {(module, qualified) for module, qualified, _ in candidates}
@@ -375,7 +402,7 @@ def render(root, files, external, descriptions, ownership, oracle_probes, verdic
                 qualified = name.removeprefix(module + ".").removeprefix("#")
                 candidates = [(module, qualified, [])]
         if (not candidates or len(candidates) > 1 or app_match
-                or (name.startswith(".") and fallback is None and candidates[0][0] not in witnesses)):
+                or (name.startswith(".") and fallback is None and candidates[0][0] not in witnesses and not receiver_evidence)):
             # Imports constrain where a reference might be visible, but cannot establish its owner.
             # Receiver-less members likewise cannot be attributed from their spelling alone.
             evidence = []
@@ -390,6 +417,8 @@ def render(root, files, external, descriptions, ownership, oracle_probes, verdic
                         evidence.append("oracle compile candidates: " + ", ".join(entry["probe"] for entry in exact))
             elif owners:
                 evidence.append("receiver or prefix: " + ", ".join(sorted(owners)))
+            if separator:
+                evidence.append("written receiver root: " + receiver)
             if scope:
                 evidence.append("imports: " + ", ".join(sorted(scope)))
             rows["Unresolved"].append((name, kind, count, "unknown", "unknown", "; ".join(evidence)))
@@ -411,6 +440,8 @@ def render(root, files, external, descriptions, ownership, oracle_probes, verdic
                       "some" if found or target_passed else
                       "unknown" if passed and not has_target_witness else "no")
             detail = ", ".join(sorted(names))
+            if separator:
+                detail += f" (written receiver root: {receiver})"
             if exact:
                 detail += " (oracle compiles: " + ", ".join(entry["probe"] for entry in exact) + ")"
                 if name.startswith("."):
@@ -444,7 +475,8 @@ def render(root, files, external, descriptions, ownership, oracle_probes, verdic
                   "App-declared functions and qualified members are excluded. Missing inventory rows use",
                   "explicit module qualifiers, receiver type ownership, or `docs/first-app-ownership.json`.",
                   "`docs/first-app-compile-probes.json` links spellings to current oracle compile goldens.",
-                  "Receiver candidates demonstrate public calls on the recorded receiver and argument shape.",
+                  "Oracle receiver candidates demonstrate public calls on the recorded receiver and argument shape.",
+                  "Written receiver roots supply source-derived ownership candidates and may precede a type-changing member.",
                   "The Linux compile verdict remains independent of the oracle observation.",
                   "Documented aliases with equal type identity are counted with their underlying type for unqualified references.",
                   "Planned ownership is provisional project scope awaiting official documentation review.",

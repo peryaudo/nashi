@@ -51,6 +51,38 @@ private func tally(_ sources: String...) throws -> AppTally {
 }
 
 final class ApiUsageCollectorTests: XCTestCase {
+    func testSourceTalliesRetainWrittenReceiverRoots() throws {
+        let source = """
+            import Kit
+            struct Custom: FrameworkView {
+                var body: some FrameworkView { Custom().decorate() }
+            }
+            extension Status {
+                func check() { switch self { case .ready: break; default: break } }
+            }
+            func run(queue: Queue, callback: @escaping (Options) -> Void) {
+                queue.main.schedule()
+                queue.main.items.map { $0 }
+                let other = Widget()
+                other.render()
+                callback([.banner, .sound])
+                let closure = { queue in queue.schedule() }
+            }
+            """
+        let facts = try XCTUnwrap(FileFacts.collect(source: source, extendedReferences: true))
+        var result = AppTally(name: "app", commit: Tree.commit(0))
+        Scan.resolve([facts], into: &result)
+        XCTAssertEqual(result.members["FrameworkView..decorate()"], 1)
+        XCTAssertEqual(result.members["Status..ready"], 1)
+        XCTAssertEqual(result.members["Queue..schedule()"], 1)
+        XCTAssertEqual(result.members[".schedule()"], 1)
+        XCTAssertEqual(result.members["Widget..render()"], 1)
+        XCTAssertEqual(result.members["Options..banner"], 1)
+        XCTAssertEqual(result.members["Options..sound"], 1)
+        XCTAssertEqual(result.members[".map()"], 1)
+        XCTAssertNil(result.members["Queue..map()"])
+    }
+
     func testImportsAreCountedByTheirModule() throws {
         let app = try tally("import UIKit\nimport struct Foundation.Date\n@testable import UIKit.UIGestureRecognizerSubclass\n")
         XCTAssertEqual(app.imports, ["UIKit": 2, "Foundation": 1])
