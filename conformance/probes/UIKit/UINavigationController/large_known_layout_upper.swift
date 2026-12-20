@@ -46,20 +46,13 @@ private func labels(_ r: Recorder, _ key: String, _ bar: UINavigationBar) {
 }
 
 @MainActor
-func probe_UIKit_UINavigationController_large_unknown_layout_negative(_ r: Recorder) {
+func probe_UIKit_UINavigationController_large_known_layout_upper(_ r: Recorder) {
     let a = UIViewController()
     a.view.backgroundColor = .white
     a.title = "Library"
     let nav = UINavigationController(rootViewController: a)
-    guard let candidate = UINavigationItem.LargeTitleDisplayMode(rawValue: -1) else {
-        r.record("constructed", false)
-        return
-    }
-    r.record("constructed", true)
-    a.navigationItem.largeTitleDisplayMode = candidate
-    r.record("stored", a.navigationItem.largeTitleDisplayMode.rawValue)
+    a.navigationItem.largeTitleDisplayMode = .inline
     nav.navigationBar.prefersLargeTitles = true
-
     let window = UIWindow(frame: UIScreen.main.bounds)
     defer { window.isHidden = true; window.rootViewController = nil }
     window.rootViewController = nav

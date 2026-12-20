@@ -305,6 +305,16 @@ All receivers were in a visible window with a navigation controller containing o
   of a replacement stack must be distinct. `replace_duplicate_before` observes the proposed stack before replacement,
   and `replace_distinct_boundary` uses a distinct final controller.
 
+
+Oracle request `001797763376785-7c1352c5` also terminated the process when a navigation controller with a titled root
+was shown with `navigationBar.prefersLargeTitles = true` and the root's `largeTitleDisplayMode` set to
+`UINavigationItem.LargeTitleDisplayMode(rawValue: -1)` or raw value 4. The fatal diagnostic identifies the
+unknown large title display mode. Precondition: use a documented large title display mode when laying out a bar
+with large titles enabled. Merely constructing and storing the unknown value succeeds, as `large_title_unknown_raw`
+records. `large_unknown_before_negative` and `large_unknown_before_above` observe the controller's stored mode and
+stack before enabling large titles or showing the window. `large_known_layout_lower` and `large_known_layout_upper`
+show the nearest valid raw values (0 and 3) with the same title and record the labels. Those four probes await the oracle.
+
 ## Oracle observations used
 
 - N1: the six `*_raw_values` goldens record consecutive raw values beginning at zero in declaration order, except search placement: automatic 0, integrated (and inline) 1, stacked 2, integratedCentered 3, integratedButton 4. The initializers preserve both neighboring unknown raw values; the target uses the same open-raw-value representation as UIModalPresentationStyle.
@@ -341,6 +351,6 @@ All receivers were in a visible window with a navigation controller containing o
   structural snapshots remain intact, including their label nodes and text fields. The target snapshot recorder's missing text support is a known gap.
 - N32 and N1: leading whitespace, an embedded newline and whitespace-only titles have distinct label probes. For both title and back-button
   display modes, unknown raw values immediately outside the domain and 42 are tested for construction and assignment; neighboring unknown raw values
-  also have individual shown-layout probes when construction succeeds. No assumption is made about whether the assignment or layout is accepted.
+  also have individual shown-layout probes when construction succeeds. The oracle confirmed construction and storage for both modes; the unknown back-button modes were accepted in the shown layout. The unknown large-title layouts ended the process, as recorded above.
 
 Label layout with arbitrary Unicode outside the installed font repertoire and safe-area placement for other device idioms remain unprobed.
