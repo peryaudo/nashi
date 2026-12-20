@@ -655,35 +655,29 @@ incoming replacement's unique key remain unprobed.
   The pending deletion remains, and both stored counts remain one. The other
   two required-parent deletion probes also catch that save error. The
   implementation checks saved and pending required references before altering
-  the store. It uses the documented model validation failure constant; the
-  oracle probes do not establish which SwiftDataError constant equals the error.
+  the store. `delete_required_parent_error_constant` confirms the error equals
+  SwiftDataError.modelValidationFailure, and no other tested constant.
 
 The implementation resolves committed relationship references before
 removing any records in a save, and unlinks both pending and committed
-relationships of a deleted row. Unique replacement of a record with a
-required to-one relationship, deleting both ends of a required relationship
-in the same save, deleting a child after a pending change to its parent,
-and the detached values of a saved child after deletion remain unprobed.
+relationships of a deleted row. The following oracle observations confirm
+these paths:
 
-## Required relationship follow-up probes
+- U9/U10: `delete_required_endpoints_child_first` and
+  `delete_required_endpoints_parent_first` mark both models deleted without
+  changing the held parent's membership until save. Save succeeds in either
+  call order, removes both records, detaches both instances, clears their
+  change and deletion flags and empties the held parent's array.
+- U9/U10: `delete_child_after_reparent` moves a saved child to another
+  parent before marking it deleted. All three models are listed as changed;
+  the child remains listed as changed and deleted until save. Save detaches
+  it, clears both parents' held references to it, retains the second parent's
+  other child, and leaves the stored membership consistent with those values.
+- U8: `unique_replacement_required_parent` inserts a replacement child with
+  the same unique key and a different required parent. The original child
+  survives with its original identifier and the incoming label and parent.
+  Its first parent's array becomes empty, its second parent's array contains
+  only the surviving child, and both held children reference the second parent
+  while remaining attached. A second context reads the same stored membership.
 
-- U9/U10: `delete_required_parent_error_constant` repeats the deletion of a
-  saved parent with a surviving required child, and compares the error from
-  save with every documented SwiftDataError constant available on the oracle.
-  It also records the resulting context state and stored counts.
-- U8: `unique_replacement_required_parent` inserts a child with the same
-  unique code as a saved child, but a different required parent. It records
-  both parents' inverse arrays by count, object identity and member label
-  before and after save, the held children's parent references, and committed
-  relationship membership and identity in a fresh context.
-- U9/U10: `delete_required_endpoints_parent_first` and
-  `delete_required_endpoints_child_first` delete both endpoints before one
-  save, in the two call orders. They observe attachment, deletion and change
-  flags, pending arrays and held membership, save success or error, and
-  counts and membership in the stored data. `delete_child_after_reparent`
-  changes a saved child's required parent, then marks the child deleted
-  without an intervening save. It records both parents' held membership and
-  pending flags before and after each operation, as well as the resulting
-  stored membership, child rows and references.
-
-These cases await oracle goldens.
+The detached values of a saved child after deletion remain unprobed.
