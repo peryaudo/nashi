@@ -558,3 +558,10 @@ The additional review cases have oracle goldens:
   the updated name remains and the relationship change persists. Committing
   an unchanged relationship therefore retains the current stored membership,
   refreshing the saving instance, whereas attributes save the held snapshot.
+
+`identifier_factory_uri_components` isolates the encoded URI of a factory
+identifier with fixed store name, entity name and integer key. It records
+parsed URI components (scheme, host, port, path segments and the presence of
+other components) to establish coding compatibility. Because its inputs are
+fixed, it does not need to observe a generated store identifier or a complete
+URI string. This probe awaits an oracle golden.
