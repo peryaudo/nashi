@@ -1,0 +1,47 @@
+{
+  "probe": "SwiftUI/Layout/distant_hill_encounter",
+  "records": [
+    {
+      "key": "initialCounts",
+      "kind": "value",
+      "value": {
+        "root": 1
+      }
+    },
+    {
+      "key": "initialFrames",
+      "kind": "geometry",
+      "value": {
+        "a": [201.5, 415.0, 21.0, 29.0, 21.0, 29.0],
+        "b": [179.5, 452.0, 43.0, 35.0, 43.0, 35.0],
+        "stack": [179.5, 415.0, 43.0, 72.0, 43.0, 72.0]
+      }
+    },
+    {
+      "key": "initialTree",
+      "kind": "snapshot",
+      "value": {
+        "accessibilityElements": [],
+        "alpha": 1.0,
+        "backgroundColor": [1.0, 1.0, 1.0, 1.0],
+        "bounds": [0.0, 0.0, 402.0, 874.0],
+        "children": [],
+        "class": "<private>",
+        "frame": [0.0, 0.0, 402.0, 874.0],
+        "isHidden": false,
+        "layer": {
+          "bounds": [0.0, 0.0, 402.0, 874.0],
+          "cornerRadius": 0.0,
+          "opacity": 1.0,
+          "position": [201.0, 437.0],
+          "transform": [1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0]
+        },
+        "rootFrame": [0.0, 0.0, 402.0, 874.0],
+        "tintColor": [0.0, 0.533333, 1.0, 1.0]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6e98c22fb60223008ba438873a4b8b9fdb181b1c4a234ab7e4a01a4ab0bedfd2"
+}

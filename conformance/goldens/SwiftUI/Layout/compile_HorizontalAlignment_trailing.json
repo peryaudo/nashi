@@ -1,0 +1,13 @@
+{
+  "probe": "SwiftUI/Layout/compile_HorizontalAlignment_trailing",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "19c02e78e2419591694103d15ccd1c68da58caef4a9a9c3d51fb50c1a7c35bb4"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "SwiftUI/Layout/spacer_min_length",
+  "records": [
+    {
+      "key": "values",
+      "kind": "value",
+      "value": [null, 0.0, 20.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b2c17bcac3939ecd7c6cbb506c0293fb23b654bc1f6b0d2e81d6dc227ef7d9db"
+}

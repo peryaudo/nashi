@@ -1,0 +1,53 @@
+{
+  "probe": "SwiftUI/Layout/right_to_left",
+  "records": [
+    {
+      "key": "initialCounts",
+      "kind": "value",
+      "value": {
+        "root": 1
+      }
+    },
+    {
+      "key": "initialFrames",
+      "kind": "geometry",
+      "value": {
+        "a": [216.0, 412.5, 21.0, 17.0, 21.0, 17.0],
+        "b": [165.0, 405.5, 43.0, 31.0, 43.0, 31.0],
+        "inner": [206.0, 444.5, 20.0, 13.0, 20.0, 13.0],
+        "padded": [206.0, 444.5, 31.0, 13.0, 31.0, 13.0],
+        "row": [165.0, 405.5, 72.0, 31.0, 72.0, 31.0],
+        "stack": [165.0, 405.5, 72.0, 91.0, 72.0, 91.0],
+        "z": [194.0, 465.5, 43.0, 31.0, 43.0, 31.0],
+        "zinner": [216.0, 472.5, 21.0, 17.0, 21.0, 17.0],
+        "zouter": [194.0, 465.5, 43.0, 31.0, 43.0, 31.0]
+      }
+    },
+    {
+      "key": "initialTree",
+      "kind": "snapshot",
+      "value": {
+        "accessibilityElements": [],
+        "alpha": 1.0,
+        "backgroundColor": [1.0, 1.0, 1.0, 1.0],
+        "bounds": [0.0, 0.0, 402.0, 874.0],
+        "children": [],
+        "class": "<private>",
+        "frame": [0.0, 0.0, 402.0, 874.0],
+        "isHidden": false,
+        "layer": {
+          "bounds": [0.0, 0.0, 402.0, 874.0],
+          "cornerRadius": 0.0,
+          "opacity": 1.0,
+          "position": [201.0, 437.0],
+          "transform": [1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0]
+        },
+        "rootFrame": [0.0, 0.0, 402.0, 874.0],
+        "tintColor": [0.0, 0.533333, 1.0, 1.0]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "16dc2b6a48816c8a694242a609607adc5d54c32e3a9ac386850cea0aa9c17667"
+}

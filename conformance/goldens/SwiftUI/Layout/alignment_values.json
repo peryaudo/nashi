@@ -1,0 +1,43 @@
+{
+  "probe": "SwiftUI/Layout/alignment_values",
+  "records": [
+    {
+      "key": "constructed",
+      "kind": "value",
+      "value": [true, true, true, true, true, true, true, true, true]
+    },
+    {
+      "key": "horizontal",
+      "kind": "value",
+      "value": [
+        [true, false, false],
+        [false, true, false],
+        [false, false, true],
+        [true, false, false],
+        [false, true, false],
+        [false, false, true],
+        [true, false, false],
+        [false, true, false],
+        [false, false, true]
+      ]
+    },
+    {
+      "key": "vertical",
+      "kind": "value",
+      "value": [
+        [true, false, false],
+        [true, false, false],
+        [true, false, false],
+        [false, true, false],
+        [false, true, false],
+        [false, true, false],
+        [false, false, true],
+        [false, false, true],
+        [false, false, true]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b6a7700ee83194059cd4c6e6aab4587dc4476995ed9df39bdb04ea215587bea2"
+}

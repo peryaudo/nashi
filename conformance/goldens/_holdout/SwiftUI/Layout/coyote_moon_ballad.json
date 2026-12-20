@@ -1,0 +1,137 @@
+{
+  "probe": "SwiftUI/Layout/coyote_moon_ballad",
+  "records": [
+    {
+      "key": "initialCounts",
+      "kind": "value",
+      "value": {
+        "first": 1,
+        "last": 1,
+        "owner": 1,
+        "root": 1
+      }
+    },
+    {
+      "key": "initialFrames",
+      "kind": "geometry",
+      "value": {
+        "a": [186.5, 409.0, 29.0, 25.0, 29.0, 25.0],
+        "b": [176.0, 442.0, 50.0, 51.0, 50.0, 51.0],
+        "stack": [176.0, 409.0, 50.0, 84.0, 50.0, 84.0]
+      }
+    },
+    {
+      "key": "initialTree",
+      "kind": "snapshot",
+      "value": {
+        "accessibilityElements": [],
+        "alpha": 1.0,
+        "backgroundColor": [1.0, 1.0, 1.0, 1.0],
+        "bounds": [0.0, 0.0, 402.0, 874.0],
+        "children": [],
+        "class": "<private>",
+        "frame": [0.0, 0.0, 402.0, 874.0],
+        "isHidden": false,
+        "layer": {
+          "bounds": [0.0, 0.0, 402.0, 874.0],
+          "cornerRadius": 0.0,
+          "opacity": 1.0,
+          "position": [201.0, 437.0],
+          "transform": [1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0]
+        },
+        "rootFrame": [0.0, 0.0, 402.0, 874.0],
+        "tintColor": [0.0, 0.533333, 1.0, 1.0]
+      }
+    },
+    {
+      "key": "initialChangedCounts",
+      "kind": "value",
+      "value": {
+        "first": 2,
+        "inserted": 1,
+        "last": 2,
+        "owner": 2,
+        "root": 1
+      }
+    },
+    {
+      "key": "initialChangedFrames",
+      "kind": "geometry",
+      "value": {
+        "a": [186.5, 387.0, 29.0, 25.0, 29.0, 25.0],
+        "b": [176.0, 464.0, 50.0, 51.0, 50.0, 51.0],
+        "inserted": [192.5, 420.0, 17.0, 36.0, 17.0, 36.0],
+        "stack": [176.0, 387.0, 50.0, 128.0, 50.0, 128.0]
+      }
+    },
+    {
+      "key": "initialChangedTree",
+      "kind": "snapshot",
+      "value": {
+        "accessibilityElements": [],
+        "alpha": 1.0,
+        "backgroundColor": [1.0, 1.0, 1.0, 1.0],
+        "bounds": [0.0, 0.0, 402.0, 874.0],
+        "children": [],
+        "class": "<private>",
+        "frame": [0.0, 0.0, 402.0, 874.0],
+        "isHidden": false,
+        "layer": {
+          "bounds": [0.0, 0.0, 402.0, 874.0],
+          "cornerRadius": 0.0,
+          "opacity": 1.0,
+          "position": [201.0, 437.0],
+          "transform": [1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0]
+        },
+        "rootFrame": [0.0, 0.0, 402.0, 874.0],
+        "tintColor": [0.0, 0.533333, 1.0, 1.0]
+      }
+    },
+    {
+      "key": "initialAgainCounts",
+      "kind": "value",
+      "value": {
+        "first": 2,
+        "inserted": 1,
+        "last": 2,
+        "owner": 3,
+        "root": 1
+      }
+    },
+    {
+      "key": "initialAgainFrames",
+      "kind": "geometry",
+      "value": {
+        "a": [186.5, 409.0, 29.0, 25.0, 29.0, 25.0],
+        "b": [176.0, 442.0, 50.0, 51.0, 50.0, 51.0],
+        "stack": [176.0, 409.0, 50.0, 84.0, 50.0, 84.0]
+      }
+    },
+    {
+      "key": "initialAgainTree",
+      "kind": "snapshot",
+      "value": {
+        "accessibilityElements": [],
+        "alpha": 1.0,
+        "backgroundColor": [1.0, 1.0, 1.0, 1.0],
+        "bounds": [0.0, 0.0, 402.0, 874.0],
+        "children": [],
+        "class": "<private>",
+        "frame": [0.0, 0.0, 402.0, 874.0],
+        "isHidden": false,
+        "layer": {
+          "bounds": [0.0, 0.0, 402.0, 874.0],
+          "cornerRadius": 0.0,
+          "opacity": 1.0,
+          "position": [201.0, 437.0],
+          "transform": [1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0]
+        },
+        "rootFrame": [0.0, 0.0, 402.0, 874.0],
+        "tintColor": [0.0, 0.533333, 1.0, 1.0]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0acce3d7e612136f896873579e6d35902388a4182a9a925838feae54e3e784ed"
+}

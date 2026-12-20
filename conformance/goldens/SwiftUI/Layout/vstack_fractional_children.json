@@ -1,0 +1,48 @@
+{
+  "probe": "SwiftUI/Layout/vstack_fractional_children",
+  "records": [
+    {
+      "key": "initialCounts",
+      "kind": "value",
+      "value": {
+        "root": 1
+      }
+    },
+    {
+      "key": "initialFrames",
+      "kind": "geometry",
+      "value": {
+        "a": [199.357143, 444.928571, 3.285714, 3.285714, 3.285714, 3.285714],
+        "b": [198.928571, 448.357143, 4.142857, 4.142857, 4.142857, 4.142857],
+        "c": [198.785714, 452.642857, 4.428571, 4.428571, 4.428571, 4.428571],
+        "stack": [198.785714, 444.928571, 4.428571, 12.142857, 4.428571, 12.142857]
+      }
+    },
+    {
+      "key": "initialTree",
+      "kind": "snapshot",
+      "value": {
+        "accessibilityElements": [],
+        "alpha": 1.0,
+        "backgroundColor": [1.0, 1.0, 1.0, 1.0],
+        "bounds": [0.0, 0.0, 402.0, 874.0],
+        "children": [],
+        "class": "<private>",
+        "frame": [0.0, 0.0, 402.0, 874.0],
+        "isHidden": false,
+        "layer": {
+          "bounds": [0.0, 0.0, 402.0, 874.0],
+          "cornerRadius": 0.0,
+          "opacity": 1.0,
+          "position": [201.0, 437.0],
+          "transform": [1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0]
+        },
+        "rootFrame": [0.0, 0.0, 402.0, 874.0],
+        "tintColor": [0.0, 0.533333, 1.0, 1.0]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0adabde46333d8b8122b492a5bb8ff5dc8e59d33c6527db8e47a8542d2e96f4e"
+}

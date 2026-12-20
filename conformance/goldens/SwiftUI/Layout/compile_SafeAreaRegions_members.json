@@ -1,0 +1,13 @@
+{
+  "probe": "SwiftUI/Layout/compile_SafeAreaRegions_members",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "069eeb27e1729823495e7fa9a0b9a072579e477f6791c60ac42c1c676b26df16"
+}

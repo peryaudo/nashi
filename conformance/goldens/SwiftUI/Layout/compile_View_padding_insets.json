@@ -1,0 +1,13 @@
+{
+  "probe": "SwiftUI/Layout/compile_View_padding_insets",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "74dd857c5fe2408f4b34ffeae6782a7f7cb406668a2125c67d328fa474ed4bf2"
+}

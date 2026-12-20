@@ -1,0 +1,88 @@
+{
+  "probe": "SwiftUI/Layout/window_resize",
+  "records": [
+    {
+      "key": "initialCounts",
+      "kind": "value",
+      "value": {
+        "root": 1
+      }
+    },
+    {
+      "key": "initialFrames",
+      "kind": "geometry",
+      "value": {
+        "a": [190.5, 62.0, 21.0, 17.0, 21.0, 17.0],
+        "b": [179.5, 809.0, 43.0, 31.0, 43.0, 31.0],
+        "flex": [0.0, 87.0, 402.0, 714.0, 402.0, 714.0],
+        "stack": [0.0, 62.0, 402.0, 778.0, 402.0, 778.0]
+      }
+    },
+    {
+      "key": "initialTree",
+      "kind": "snapshot",
+      "value": {
+        "accessibilityElements": [],
+        "alpha": 1.0,
+        "backgroundColor": [1.0, 1.0, 1.0, 1.0],
+        "bounds": [0.0, 0.0, 402.0, 874.0],
+        "children": [],
+        "class": "<private>",
+        "frame": [0.0, 0.0, 402.0, 874.0],
+        "isHidden": false,
+        "layer": {
+          "bounds": [0.0, 0.0, 402.0, 874.0],
+          "cornerRadius": 0.0,
+          "opacity": 1.0,
+          "position": [201.0, 437.0],
+          "transform": [1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0]
+        },
+        "rootFrame": [0.0, 0.0, 402.0, 874.0],
+        "tintColor": [0.0, 0.533333, 1.0, 1.0]
+      }
+    },
+    {
+      "key": "initialResizedCounts",
+      "kind": "value",
+      "value": {
+        "root": 1
+      }
+    },
+    {
+      "key": "initialResizedFrames",
+      "kind": "geometry",
+      "value": {
+        "a": [149.5, 62.0, 21.0, 17.0, 21.0, 17.0],
+        "b": [138.5, 589.0, 43.0, 31.0, 43.0, 31.0],
+        "flex": [0.0, 87.0, 320.0, 494.0, 320.0, 494.0],
+        "stack": [0.0, 62.0, 320.0, 558.0, 320.0, 558.0]
+      }
+    },
+    {
+      "key": "initialResizedTree",
+      "kind": "snapshot",
+      "value": {
+        "accessibilityElements": [],
+        "alpha": 1.0,
+        "backgroundColor": [1.0, 1.0, 1.0, 1.0],
+        "bounds": [0.0, 0.0, 320.0, 620.0],
+        "children": [],
+        "class": "<private>",
+        "frame": [0.0, 0.0, 320.0, 620.0],
+        "isHidden": false,
+        "layer": {
+          "bounds": [0.0, 0.0, 320.0, 620.0],
+          "cornerRadius": 0.0,
+          "opacity": 1.0,
+          "position": [160.0, 310.0],
+          "transform": [1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0]
+        },
+        "rootFrame": [0.0, 0.0, 320.0, 620.0],
+        "tintColor": [0.0, 0.533333, 1.0, 1.0]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6c44056484a6e4cd180f569660b03f7fa58ec46113ab96e52388e600209592cd"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "SwiftUI/Layout/compile_VerticalAlignment_edges",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "52189346b9462d27c1c15514937f1cb1b8d4917d919abade8cc16860664d01fa"
+}

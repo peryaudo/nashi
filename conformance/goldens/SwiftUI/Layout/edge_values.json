@@ -1,0 +1,18 @@
+{
+  "probe": "SwiftUI/Layout/edge_values",
+  "records": [
+    {
+      "key": "cases",
+      "kind": "value",
+      "value": [0, 1, 2, 3]
+    },
+    {
+      "key": "outside",
+      "kind": "value",
+      "value": [true, true]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0f7eb4eb16db4454fbb9f68c1a427061646265140863f2e4f539b6d28108b9a8"
+}

@@ -1,0 +1,28 @@
+{
+  "probe": "SwiftUI/Layout/edge_set_values",
+  "records": [
+    {
+      "key": "raw",
+      "kind": "value",
+      "value": [1, 2, 4, 8, 10, 5, 15]
+    },
+    {
+      "key": "converted",
+      "kind": "value",
+      "value": [1, 2, 4, 8]
+    },
+    {
+      "key": "unions",
+      "kind": "value",
+      "value": [true, true, true]
+    },
+    {
+      "key": "contains",
+      "kind": "value",
+      "value": [true, true, true, true, true, true, true]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "15ec9816e953d61b8fe52157e8b906dcb4ebde4114f831991f28e63219a3cac5"
+}

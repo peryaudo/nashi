@@ -1,0 +1,13 @@
+{
+  "probe": "SwiftUI/Layout/compile_Spacer_minLength",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6f6fd5241d4e2d28709aeb7796472849961ac942be1f008f509af7ce74833b5b"
+}

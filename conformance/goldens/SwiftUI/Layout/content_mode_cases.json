@@ -1,0 +1,13 @@
+{
+  "probe": "SwiftUI/Layout/content_mode_cases",
+  "records": [
+    {
+      "key": "order",
+      "kind": "value",
+      "value": ["fit", "fill"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "38ec6f99516742a5f33cee423e3e363a29a59b78b1f284141d14dc6294869302"
+}

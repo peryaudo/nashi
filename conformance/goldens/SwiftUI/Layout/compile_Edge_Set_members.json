@@ -1,0 +1,13 @@
+{
+  "probe": "SwiftUI/Layout/compile_Edge_Set_members",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "da62257d9d1f4f66820610978668ed4c692e3779a75cdfc4d1901b6832c5f1a1"
+}

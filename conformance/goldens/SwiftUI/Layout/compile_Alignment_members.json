@@ -1,0 +1,13 @@
+{
+  "probe": "SwiftUI/Layout/compile_Alignment_members",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a6f76a71d2c7699c253322336de1caa959626ddbd51cee9c69d91a0b537021e1"
+}

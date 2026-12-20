@@ -1,0 +1,52 @@
+{
+  "probe": "SwiftUI/Layout/nested_stacks",
+  "records": [
+    {
+      "key": "initialCounts",
+      "kind": "value",
+      "value": {
+        "root": 1
+      }
+    },
+    {
+      "key": "initialFrames",
+      "kind": "geometry",
+      "value": {
+        "a": [111.0, 427.5, 21.0, 17.0, 21.0, 17.0],
+        "b": [248.0, 420.5, 43.0, 31.0, 43.0, 31.0],
+        "c": [236.0, 459.5, 55.0, 22.0, 55.0, 22.0],
+        "row1": [111.0, 420.5, 180.0, 31.0, 180.0, 31.0],
+        "row2": [111.0, 459.5, 180.0, 22.0, 180.0, 22.0],
+        "spacer1": [132.0, 436.0, 116.0, 0.0, 116.0, 0.0],
+        "spacer2": [111.0, 470.5, 125.0, 0.0, 125.0, 0.0],
+        "stack": [111.0, 420.5, 180.0, 61.0, 180.0, 61.0]
+      }
+    },
+    {
+      "key": "initialTree",
+      "kind": "snapshot",
+      "value": {
+        "accessibilityElements": [],
+        "alpha": 1.0,
+        "backgroundColor": [1.0, 1.0, 1.0, 1.0],
+        "bounds": [0.0, 0.0, 402.0, 874.0],
+        "children": [],
+        "class": "<private>",
+        "frame": [0.0, 0.0, 402.0, 874.0],
+        "isHidden": false,
+        "layer": {
+          "bounds": [0.0, 0.0, 402.0, 874.0],
+          "cornerRadius": 0.0,
+          "opacity": 1.0,
+          "position": [201.0, 437.0],
+          "transform": [1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0]
+        },
+        "rootFrame": [0.0, 0.0, 402.0, 874.0],
+        "tintColor": [0.0, 0.533333, 1.0, 1.0]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c5c8f8616be9879c74791c799a3d0bb5aadff523e5c30bc67f9f2f6624f5553c"
+}

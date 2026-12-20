@@ -1,0 +1,18 @@
+{
+  "probe": "SwiftUI/Layout/safe_area_values",
+  "records": [
+    {
+      "key": "raw",
+      "kind": "value",
+      "value": ["1", "2", "18446744073709551615"]
+    },
+    {
+      "key": "unionIsAll",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b9657fcfbeee4f817a751262af5094a39caf9308ac5a3c82c5857c09d69f7987"
+}

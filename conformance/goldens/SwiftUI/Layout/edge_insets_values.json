@@ -1,0 +1,23 @@
+{
+  "probe": "SwiftUI/Layout/edge_insets_values",
+  "records": [
+    {
+      "key": "default",
+      "kind": "value",
+      "value": [0.0, 0.0, 0.0, 0.0]
+    },
+    {
+      "key": "values",
+      "kind": "value",
+      "value": [1.0, 2.0, 3.0, 4.0]
+    },
+    {
+      "key": "equality",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9711fb54ebf05ac109c837be78f99b17660bc200846dcac53fe95840e9e12815"
+}

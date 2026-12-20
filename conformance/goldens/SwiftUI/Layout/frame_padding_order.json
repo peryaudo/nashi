@@ -1,0 +1,51 @@
+{
+  "probe": "SwiftUI/Layout/frame_padding_order",
+  "records": [
+    {
+      "key": "initialCounts",
+      "kind": "value",
+      "value": {
+        "root": 1
+      }
+    },
+    {
+      "key": "initialFrames",
+      "kind": "geometry",
+      "value": {
+        "a": [156.5, 442.5, 21.0, 17.0, 21.0, 17.0],
+        "b": [221.5, 435.5, 43.0, 31.0, 43.0, 31.0],
+        "frameA": [137.0, 426.0, 60.0, 50.0, 60.0, 50.0],
+        "frameB": [213.0, 426.0, 60.0, 50.0, 60.0, 50.0],
+        "padA": [129.0, 418.0, 76.0, 66.0, 76.0, 66.0],
+        "padB": [213.5, 427.5, 59.0, 47.0, 59.0, 47.0],
+        "stack": [129.0, 418.0, 144.0, 66.0, 144.0, 66.0]
+      }
+    },
+    {
+      "key": "initialTree",
+      "kind": "snapshot",
+      "value": {
+        "accessibilityElements": [],
+        "alpha": 1.0,
+        "backgroundColor": [1.0, 1.0, 1.0, 1.0],
+        "bounds": [0.0, 0.0, 402.0, 874.0],
+        "children": [],
+        "class": "<private>",
+        "frame": [0.0, 0.0, 402.0, 874.0],
+        "isHidden": false,
+        "layer": {
+          "bounds": [0.0, 0.0, 402.0, 874.0],
+          "cornerRadius": 0.0,
+          "opacity": 1.0,
+          "position": [201.0, 437.0],
+          "transform": [1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0]
+        },
+        "rootFrame": [0.0, 0.0, 402.0, 874.0],
+        "tintColor": [0.0, 0.533333, 1.0, 1.0]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d7ab8b11dc15ba19bf75727238629e1cee779e510c97c9357eb18e426303e34d"
+}
