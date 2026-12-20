@@ -1,0 +1,52 @@
+{
+  "probe": "UIKit/UIViewController/safe_area_after_additional",
+  "records": [
+    {
+      "key": "initial",
+      "kind": "value",
+      "value": [
+        [42.0, 0.0, 0.0, 0.0],
+        [32.0, 0.0, 0.0, 0.0]
+      ]
+    },
+    {
+      "key": "setterCallbacks",
+      "kind": "value",
+      "value": ["rootView", "controller"]
+    },
+    {
+      "key": "immediate",
+      "kind": "value",
+      "value": [
+        [57.0, 3.0, 5.0, 7.0],
+        [32.0, 0.0, 0.0, 0.0]
+      ]
+    },
+    {
+      "key": "callbacksAfterRead",
+      "kind": "value",
+      "value": ["rootView", "controller"]
+    },
+    {
+      "key": "layoutCallbacks",
+      "kind": "value",
+      "value": ["nestedView"]
+    },
+    {
+      "key": "afterLayout",
+      "kind": "value",
+      "value": [
+        [57.0, 3.0, 5.0, 7.0],
+        [47.0, 0.0, 0.0, 0.0]
+      ]
+    },
+    {
+      "key": "callbacksAfterLayoutRead",
+      "kind": "value",
+      "value": ["nestedView"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1439248a36308ba504039b7776ab39cfcb5011936b04b517be961d4f9f7f910f"
+}
