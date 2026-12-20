@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/FirstAppInventory/compile_ownership_member_NSValue_cgRectValue",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3d6ce8f91be70a7b64919be6e8c978fae1729a1ccdcdbd5c88bfc0b89761c902"
+}
