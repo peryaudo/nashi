@@ -6,8 +6,10 @@ entry in `api-docs/SwiftUI.json` after [SwiftUI/FirstAppInventory](FirstAppInven
 `Binding`'s `formIndex(after:)`. It is a baseline item (PROMPT.md §7.6): nothing is written under
 `Sources/`, and no behavior is specified.
 
-Result: four such types exist, and none of them has a documentation page. They have no entry. One entry
-is added, `Binding.formIndex(after:)`.
+Result: four such types exist, and none of them has a documentation page. This baseline
+adds no entries for those types and adds the `Binding.formIndex(after:)` requirement.
+The earlier FirstAppInventory entries and compile witnesses remain in the branch. The
+target signature differences are recorded in the FirstAppInventory known-gaps document.
 
 ## Sources
 
@@ -110,16 +112,16 @@ record the answers even if the hypothesized same-type relationship does not hold
 The holdout covers the generic and concrete method signatures with a different mutable
 collection type.
 
-The four types without a page get no probe of their name: a probe never calls a non-public API
+This baseline adds no probe of the four types without a page: a probe never calls a non-public API
 (PROMPT.md §2.3a).
 
 ## Unspecified: confirm with a probe
 
-- U1. Whether `formIndex(after:)` is available for every `Value : MutableCollection`. The generic function
-  above compiles if it is; if it needs more, the diagnostic names the missing condition.
-- U2. Whether `Binding<Value>.Index` is `Value.Index` or a type of its own. The metatype comparisons in
-  `compile_Binding_Index_identity` record whether the two types are identical. Dictionary values
-  distinguish `Value.Index` from a fixed `Int`.
+- U1. Settled by `compile_Binding_formIndex_after` and
+  `compile_Binding_formIndex_dictionary_values`: the generic mutable collection and the concrete
+  dictionary values signatures compile.
+- U2. Settled by `compile_Binding_Index_identity`: the index equals `Value.Index` for arrays and
+  dictionary values, and the dictionary values index does not equal `Int`.
 
 ## Not probed
 
@@ -131,3 +133,8 @@ The four types without a page get no probe of their name: a probe never calls a 
   It would not show constraints or members.
 - Which constraints `buildEither` puts on its parameters: a call in a generic function with unconstrained
   parameters either compiles or is rejected with the missing conformance.
+
+## Target declaration check
+
+The target declares `Binding.formIndex(after:)` explicitly with a trapping body, and
+registers this area for the target compiler. The public judge reports 3/3 PASS.

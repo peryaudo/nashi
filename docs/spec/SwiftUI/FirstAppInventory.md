@@ -202,7 +202,10 @@ an entry that names another. They are not changed. The new ones, by family:
   arguments can be assigned to `TupleView<(Text, Text)>`.
 - U4. The two `compile_ViewBuilder_buildEither_*` goldens establish that the two branches
   with `Text` arguments can be passed to the same generic `View` parameter. They do not establish
-  the underlying type declaration or its generic constraints.
+  the underlying type declaration or its generic constraints. The later
+  `compile_ViewBuilder_conditional_type` and `compile_ViewBuilder_conditional_constraint` goldens
+  record successful compilation with `_ConditionalContent<A, B>` for generic `A: View, B: View`.
+  The target uses `AnyView` under the documented-type restriction in the item goal.
 - U5. Settled by `compile_type_PreviewTrait`, `compile_type_Preview_ViewTraits`, and
   `compile_type_Preview`: all three type names are available with `import SwiftUI` alone
   (along with the probe recorder).
@@ -571,3 +574,14 @@ The review build succeeds and the target-stage public conformance judge records
 414/418 PASS (4 FAIL). The four remaining compile errors and their missing signature
 types are recorded in the known-gaps document. The macro expansion witnesses,
 conditional collection witnesses, and the generic result type witnesses pass.
+
+### Public signature restriction
+
+The item goal and [SignatureTypesInventory](SignatureTypesInventory.md) exclude public
+stand-ins for names without their own documentation pages. The target now returns
+`AnyView` from both `buildEither` overloads and uses it for `ViewModifier.Content`.
+The interpolation overloads omit the `_FormatSpecifiable` constraint and
+`PreviewProvider` omits the `_PreviewProvider` refinement. The original compile
+witnesses and oracle observations remain as recorded above. The signature differences
+and the affected probes are in the known-gaps document. The explicit trapping
+`Binding.formIndex(after:)` and `formIndex(before:)` witnesses remain in place.

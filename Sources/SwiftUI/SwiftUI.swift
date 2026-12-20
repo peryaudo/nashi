@@ -243,6 +243,7 @@ public struct GroupedListStyle: ListStyle {
         case stretch
         case tile
     }
+    public init(uiImage: UIImage) { nashiUnimplemented("Image.init(uiImage:)") }
     public func resizable(capInsets: EdgeInsets = EdgeInsets(), resizingMode: Image.ResizingMode = .stretch) -> Image { nashiUnimplemented("Image.resizable(capInsets:resizingMode:)") }
     public var body: Never { return nashiUnimplemented("Image.body") }
     public nonisolated static func == (lhs: Self, rhs: Self) -> Bool { nashiUnimplemented("Image.==") }
@@ -267,17 +268,11 @@ public nonisolated struct List<SelectionValue, Content>: View where SelectionVal
 
 public protocol ListStyle {}
 
-public protocol _FormatSpecifiable: Equatable {}
-
-extension Int: _FormatSpecifiable {}
-extension Double: _FormatSpecifiable {}
-extension Float: _FormatSpecifiable {}
-
 @frozen public struct LocalizedStringKey: Equatable, ExpressibleByStringInterpolation {
     public struct StringInterpolation: StringInterpolationProtocol {
         public init(literalCapacity: Int, interpolationCount: Int) { nashiUnimplemented("LocalizedStringKey.StringInterpolation.init(literalCapacity:interpolationCount:)") }
-        public mutating func appendInterpolation<T: _FormatSpecifiable>(_ value: T) { nashiUnimplemented("LocalizedStringKey.StringInterpolation.appendInterpolation(_:)") }
-        public mutating func appendInterpolation<T: _FormatSpecifiable>(_ value: T, specifier: String) { nashiUnimplemented("LocalizedStringKey.StringInterpolation.appendInterpolation(_:specifier:)") }
+        public mutating func appendInterpolation<T>(_ value: T) { nashiUnimplemented("LocalizedStringKey.StringInterpolation.appendInterpolation(_:)") }
+        public mutating func appendInterpolation<T>(_ value: T, specifier: String) { nashiUnimplemented("LocalizedStringKey.StringInterpolation.appendInterpolation(_:specifier:)") }
         public mutating func appendLiteral(_ literal: String) { nashiUnimplemented("LocalizedStringKey.StringInterpolation.appendLiteral(_:)") }
         public mutating func appendInterpolation(_ string: String) { nashiUnimplemented("LocalizedStringKey.StringInterpolation.appendInterpolation(_:)") }
     }
@@ -339,9 +334,7 @@ public protocol PreferenceKey {
     associatedtype Value
 }
 
-public protocol _PreviewProvider {}
-
-@MainActor @preconcurrency public protocol PreviewProvider: _PreviewProvider {
+@MainActor @preconcurrency public protocol PreviewProvider {
     associatedtype Previews : View
     @ViewBuilder @MainActor @preconcurrency static var previews: Self.Previews { get }
 }
@@ -500,17 +493,9 @@ public struct ToolbarItemPlacement {
     @ViewBuilder var body: Body { get }
 }
 
-public struct _ConditionalContent<TrueContent: View, FalseContent: View>: View {
-    public var body: Never { return nashiUnimplemented("_ConditionalContent.body") }
-}
-
-public struct _ViewModifier_Content<Modifier: ViewModifier>: View {
-    public var body: Never { return nashiUnimplemented("_ViewModifier_Content.body") }
-}
-
 @resultBuilder public struct ViewBuilder {
-    public static func buildEither<TrueContent: View, FalseContent: View>(first: TrueContent) -> _ConditionalContent<TrueContent, FalseContent> { nashiUnimplemented("ViewBuilder.buildEither(first:)") }
-    public static func buildEither<TrueContent: View, FalseContent: View>(second: FalseContent) -> _ConditionalContent<TrueContent, FalseContent> { nashiUnimplemented("ViewBuilder.buildEither(second:)") }
+    public static func buildEither<TrueContent: View>(first: TrueContent) -> AnyView { nashiUnimplemented("ViewBuilder.buildEither(first:)") }
+    public static func buildEither<FalseContent: View>(second: FalseContent) -> AnyView { nashiUnimplemented("ViewBuilder.buildEither(second:)") }
     public static func buildExpression<Content: View>(_ content: Content) -> Content { nashiUnimplemented("ViewBuilder.buildExpression(_:)") }
     public static func buildBlock() -> EmptyView { nashiUnimplemented("ViewBuilder.buildBlock()") }
     public static func buildBlock<Content>(_ content: Content) -> Content where Content : View { nashiUnimplemented("ViewBuilder.buildBlock(_:)") }
@@ -521,7 +506,7 @@ public struct _ViewModifier_Content<Modifier: ViewModifier>: View {
 
 @MainActor @preconcurrency public protocol ViewModifier {
     associatedtype Body : View
-    typealias Content = _ViewModifier_Content<Self>
+    typealias Content = AnyView
     @ViewBuilder @MainActor @preconcurrency func body(content: Content) -> Body
 }
 
