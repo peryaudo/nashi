@@ -1,0 +1,150 @@
+{
+  "probe": "SwiftData/Query/rollback_delete",
+  "records": [
+    {
+      "key": "firstLayout_0_count",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "firstLayout_0_values",
+      "kind": "value",
+      "value": [
+        ["shown"]
+      ]
+    },
+    {
+      "key": "initial_0_count",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "initial_0_values",
+      "kind": "value",
+      "value": [
+        ["shown"]
+      ]
+    },
+    {
+      "key": "initialRest_0_count",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "initialRest_0_values",
+      "kind": "value",
+      "value": [
+        ["shown"]
+      ]
+    },
+    {
+      "key": "step0Written_0_count",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "step0Written_0_values",
+      "kind": "value",
+      "value": [
+        ["shown"]
+      ]
+    },
+    {
+      "key": "step0Turns_0_count",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "step0Turns_0_values",
+      "kind": "value",
+      "value": [
+        ["shown"],
+        []
+      ]
+    },
+    {
+      "key": "step0Layout_0_count",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "step0Layout_0_values",
+      "kind": "value",
+      "value": [
+        ["shown"],
+        []
+      ]
+    },
+    {
+      "key": "step0Rest_0_count",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "step0Rest_0_values",
+      "kind": "value",
+      "value": [
+        ["shown"],
+        []
+      ]
+    },
+    {
+      "key": "step1Written_0_count",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "step1Written_0_values",
+      "kind": "value",
+      "value": [
+        ["shown"],
+        []
+      ]
+    },
+    {
+      "key": "step1Turns_0_count",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "step1Turns_0_values",
+      "kind": "value",
+      "value": [
+        ["shown"],
+        [],
+        ["shown"]
+      ]
+    },
+    {
+      "key": "step1Layout_0_count",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "step1Layout_0_values",
+      "kind": "value",
+      "value": [
+        ["shown"],
+        [],
+        ["shown"]
+      ]
+    },
+    {
+      "key": "step1Rest_0_count",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "step1Rest_0_values",
+      "kind": "value",
+      "value": [
+        ["shown"],
+        [],
+        ["shown"]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "615757bbd0c119d1055cf29fdd4d53a813b216434d013c565395ffec7942963d"
+}

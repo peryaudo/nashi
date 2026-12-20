@@ -1,0 +1,49 @@
+{
+  "probe": "SwiftData/Query/key_path_forward",
+  "records": [
+    {
+      "key": "firstLayout_0_count",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "firstLayout_0_values",
+      "kind": "value",
+      "value": [
+        ["A", "B", "C"]
+      ]
+    },
+    {
+      "key": "initial_0_count",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "initial_0_values",
+      "kind": "value",
+      "value": [
+        ["A", "B", "C"]
+      ]
+    },
+    {
+      "key": "initialRest_0_count",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "initialRest_0_values",
+      "kind": "value",
+      "value": [
+        ["A", "B", "C"]
+      ]
+    },
+    {
+      "key": "fetch",
+      "kind": "value",
+      "value": ["A", "B", "C"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b354aa10b431079bac5a41a8e829a2c6c75c72006882970a763745009f679489"
+}

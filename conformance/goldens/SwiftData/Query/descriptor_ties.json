@@ -1,0 +1,49 @@
+{
+  "probe": "SwiftData/Query/descriptor_ties",
+  "records": [
+    {
+      "key": "firstLayout_0_count",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "firstLayout_0_values",
+      "kind": "value",
+      "value": [
+        ["B", "C", "A"]
+      ]
+    },
+    {
+      "key": "initial_0_count",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "initial_0_values",
+      "kind": "value",
+      "value": [
+        ["B", "C", "A"]
+      ]
+    },
+    {
+      "key": "initialRest_0_count",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "initialRest_0_values",
+      "kind": "value",
+      "value": [
+        ["B", "C", "A"]
+      ]
+    },
+    {
+      "key": "fetch",
+      "kind": "value",
+      "value": ["B", "C", "A"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "28640ca22a6ebe446c4a46eb74a066f5c292eceebf4bfb79d87c2d408077bddc"
+}

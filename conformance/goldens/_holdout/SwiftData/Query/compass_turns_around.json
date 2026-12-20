@@ -1,0 +1,95 @@
+{
+  "probe": "SwiftData/Query/compass_turns_around",
+  "records": [
+    {
+      "key": "firstLayout_0_count",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "firstLayout_0_values",
+      "kind": "value",
+      "value": [
+        ["Y", "X", "Z"]
+      ]
+    },
+    {
+      "key": "initial_0_count",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "initial_0_values",
+      "kind": "value",
+      "value": [
+        ["Y", "X", "Z"]
+      ]
+    },
+    {
+      "key": "initialRest_0_count",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "initialRest_0_values",
+      "kind": "value",
+      "value": [
+        ["Y", "X", "Z"]
+      ]
+    },
+    {
+      "key": "step0Written_0_count",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "step0Written_0_values",
+      "kind": "value",
+      "value": [
+        ["Y", "X", "Z"]
+      ]
+    },
+    {
+      "key": "step0Turns_0_count",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "step0Turns_0_values",
+      "kind": "value",
+      "value": [
+        ["Y", "X", "Z"],
+        ["Z", "X", "Y"]
+      ]
+    },
+    {
+      "key": "step0Layout_0_count",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "step0Layout_0_values",
+      "kind": "value",
+      "value": [
+        ["Y", "X", "Z"],
+        ["Z", "X", "Y"]
+      ]
+    },
+    {
+      "key": "step0Rest_0_count",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "step0Rest_0_values",
+      "kind": "value",
+      "value": [
+        ["Y", "X", "Z"],
+        ["Z", "X", "Y"]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d438bbbb3c1ac409733c1c4e8e8ff26b667955e04454c97574029667334946b5"
+}

@@ -1,0 +1,49 @@
+{
+  "probe": "SwiftData/Query/sieve_retains_pebbles",
+  "records": [
+    {
+      "key": "firstLayout_0_count",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "firstLayout_0_values",
+      "kind": "value",
+      "value": [
+        ["C"]
+      ]
+    },
+    {
+      "key": "initial_0_count",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "initial_0_values",
+      "kind": "value",
+      "value": [
+        ["C"]
+      ]
+    },
+    {
+      "key": "initialRest_0_count",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "initialRest_0_values",
+      "kind": "value",
+      "value": [
+        ["C"]
+      ]
+    },
+    {
+      "key": "fetch",
+      "kind": "value",
+      "value": ["C"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6f27bfc7c7e37a05ad1576e67b7ce45920caec92619b368e20fc7509e5cf3d38"
+}

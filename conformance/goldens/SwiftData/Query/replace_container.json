@@ -1,0 +1,98 @@
+{
+  "probe": "SwiftData/Query/replace_container",
+  "records": [
+    {
+      "key": "firstLayout_0_count",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "firstLayout_0_values",
+      "kind": "value",
+      "value": [
+        ["first"]
+      ]
+    },
+    {
+      "key": "initial_0_count",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "initial_0_values",
+      "kind": "value",
+      "value": [
+        ["first"]
+      ]
+    },
+    {
+      "key": "initialRest_0_count",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "initialRest_0_values",
+      "kind": "value",
+      "value": [
+        ["first"]
+      ]
+    },
+    {
+      "key": "step0Written_0_count",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "step0Written_0_values",
+      "kind": "value",
+      "value": [
+        ["first"]
+      ]
+    },
+    {
+      "key": "step0Turns_0_count",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "step0Turns_0_values",
+      "kind": "value",
+      "value": [
+        ["first"],
+        ["second"],
+        ["second"]
+      ]
+    },
+    {
+      "key": "step0Layout_0_count",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "step0Layout_0_values",
+      "kind": "value",
+      "value": [
+        ["first"],
+        ["second"],
+        ["second"]
+      ]
+    },
+    {
+      "key": "step0Rest_0_count",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "step0Rest_0_values",
+      "kind": "value",
+      "value": [
+        ["first"],
+        ["second"],
+        ["second"]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8fd234cf1dcbdb64e216ab0116d1d04fe84b15f5012eb16a5191cb6d21f6fe7b"
+}

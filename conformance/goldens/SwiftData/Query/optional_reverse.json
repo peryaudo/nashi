@@ -1,0 +1,49 @@
+{
+  "probe": "SwiftData/Query/optional_reverse",
+  "records": [
+    {
+      "key": "firstLayout_0_count",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "firstLayout_0_values",
+      "kind": "value",
+      "value": [
+        ["z", "a", "nil"]
+      ]
+    },
+    {
+      "key": "initial_0_count",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "initial_0_values",
+      "kind": "value",
+      "value": [
+        ["z", "a", "nil"]
+      ]
+    },
+    {
+      "key": "initialRest_0_count",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "initialRest_0_values",
+      "kind": "value",
+      "value": [
+        ["z", "a", "nil"]
+      ]
+    },
+    {
+      "key": "fetch",
+      "kind": "value",
+      "value": ["z", "a", "nil"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0ac99ae25df89f68e7a221fa8c97209e25da71dca5c92f11979496b1774722c0"
+}

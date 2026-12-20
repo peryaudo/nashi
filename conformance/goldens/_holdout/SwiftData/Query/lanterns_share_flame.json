@@ -1,0 +1,150 @@
+{
+  "probe": "SwiftData/Query/lanterns_share_flame",
+  "records": [
+    {
+      "key": "firstLayout_0_count",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "firstLayout_0_values",
+      "kind": "value",
+      "value": [
+        ["", ""]
+      ]
+    },
+    {
+      "key": "initial_0_count",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "initial_0_values",
+      "kind": "value",
+      "value": [
+        ["", ""]
+      ]
+    },
+    {
+      "key": "initialRest_0_count",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "initialRest_0_values",
+      "kind": "value",
+      "value": [
+        ["", ""]
+      ]
+    },
+    {
+      "key": "step0Written_0_count",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "step0Written_0_values",
+      "kind": "value",
+      "value": [
+        ["", ""]
+      ]
+    },
+    {
+      "key": "step0Turns_0_count",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "step0Turns_0_values",
+      "kind": "value",
+      "value": [
+        ["", ""],
+        ["flame", "flame"]
+      ]
+    },
+    {
+      "key": "step0Layout_0_count",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "step0Layout_0_values",
+      "kind": "value",
+      "value": [
+        ["", ""],
+        ["flame", "flame"]
+      ]
+    },
+    {
+      "key": "step0Rest_0_count",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "step0Rest_0_values",
+      "kind": "value",
+      "value": [
+        ["", ""],
+        ["flame", "flame"]
+      ]
+    },
+    {
+      "key": "step1Written_0_count",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "step1Written_0_values",
+      "kind": "value",
+      "value": [
+        ["", ""],
+        ["flame", "flame"]
+      ]
+    },
+    {
+      "key": "step1Turns_0_count",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "step1Turns_0_values",
+      "kind": "value",
+      "value": [
+        ["", ""],
+        ["flame", "flame"],
+        ["wick,flame", "flame"]
+      ]
+    },
+    {
+      "key": "step1Layout_0_count",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "step1Layout_0_values",
+      "kind": "value",
+      "value": [
+        ["", ""],
+        ["flame", "flame"],
+        ["wick,flame", "flame"]
+      ]
+    },
+    {
+      "key": "step1Rest_0_count",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "step1Rest_0_values",
+      "kind": "value",
+      "value": [
+        ["", ""],
+        ["flame", "flame"],
+        ["wick,flame", "flame"]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4e87cf6e50c443390770a582c3149a5da821245ed2b5c85902a5f1263973f780"
+}

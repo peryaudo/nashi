@@ -1,0 +1,49 @@
+{
+  "probe": "SwiftData/Query/ridges_descending_heights",
+  "records": [
+    {
+      "key": "firstLayout_0_count",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "firstLayout_0_values",
+      "kind": "value",
+      "value": [
+        ["M", "L", "K"]
+      ]
+    },
+    {
+      "key": "initial_0_count",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "initial_0_values",
+      "kind": "value",
+      "value": [
+        ["M", "L", "K"]
+      ]
+    },
+    {
+      "key": "initialRest_0_count",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "initialRest_0_values",
+      "kind": "value",
+      "value": [
+        ["M", "L", "K"]
+      ]
+    },
+    {
+      "key": "fetch",
+      "kind": "value",
+      "value": ["M", "L", "K"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "af0f7c49864d63b460a605e57993891237c44aceace66bef897666d1b7eda41d"
+}

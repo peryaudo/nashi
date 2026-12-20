@@ -1,0 +1,46 @@
+{
+  "probe": "SwiftData/Query/environment_context_override",
+  "records": [
+    {
+      "key": "firstLayout_0_count",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "firstLayout_0_values",
+      "kind": "value",
+      "value": [
+        ["pending"]
+      ]
+    },
+    {
+      "key": "initial_0_count",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "initial_0_values",
+      "kind": "value",
+      "value": [
+        ["pending"],
+        ["pending"]
+      ]
+    },
+    {
+      "key": "initialRest_0_count",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "initialRest_0_values",
+      "kind": "value",
+      "value": [
+        ["pending"],
+        ["pending"]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "dc8ad511c52a8ccab560da2594d0c240d2d5b78f1c6b6debcbfb65b7d3e2bc7c"
+}

@@ -1,0 +1,51 @@
+{
+  "probe": "SwiftData/Query/pending_identity",
+  "records": [
+    {
+      "key": "firstLayout_0_count",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "firstLayout_0_values",
+      "kind": "value",
+      "value": [
+        ["pending"]
+      ]
+    },
+    {
+      "key": "initial_0_count",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "initial_0_values",
+      "kind": "value",
+      "value": [
+        ["pending"],
+        ["pending"]
+      ]
+    },
+    {
+      "key": "initialRest_0_count",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "initialRest_0_values",
+      "kind": "value",
+      "value": [
+        ["pending"],
+        ["pending"]
+      ]
+    },
+    {
+      "key": "identity",
+      "kind": "value",
+      "value": [true, true]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8c19051955e9d10e431d4110e42f25c114468456482af99e77f70df58033a788"
+}

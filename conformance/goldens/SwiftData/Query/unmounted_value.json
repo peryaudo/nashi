@@ -1,0 +1,13 @@
+{
+  "probe": "SwiftData/Query/unmounted_value",
+  "records": [
+    {
+      "key": "values",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c133b5e3a91fd88e573a25d74b1a036ad7a10407bcb04a7a6f760fe373767322"
+}

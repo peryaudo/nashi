@@ -1,0 +1,153 @@
+{
+  "probe": "SwiftData/Query/garden_sprouts_overnight",
+  "records": [
+    {
+      "key": "firstLayout_0_count",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "firstLayout_0_values",
+      "kind": "value",
+      "value": [
+        ["existing"]
+      ]
+    },
+    {
+      "key": "initial_0_count",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "initial_0_values",
+      "kind": "value",
+      "value": [
+        ["existing"]
+      ]
+    },
+    {
+      "key": "initialRest_0_count",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "initialRest_0_values",
+      "kind": "value",
+      "value": [
+        ["existing"]
+      ]
+    },
+    {
+      "key": "step0Written_0_count",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "step0Written_0_values",
+      "kind": "value",
+      "value": [
+        ["existing"]
+      ]
+    },
+    {
+      "key": "step0Turns_0_count",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "step0Turns_0_values",
+      "kind": "value",
+      "value": [
+        ["existing"],
+        ["existing", "sprout"]
+      ]
+    },
+    {
+      "key": "step0Layout_0_count",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "step0Layout_0_values",
+      "kind": "value",
+      "value": [
+        ["existing"],
+        ["existing", "sprout"]
+      ]
+    },
+    {
+      "key": "step0Rest_0_count",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "step0Rest_0_values",
+      "kind": "value",
+      "value": [
+        ["existing"],
+        ["existing", "sprout"]
+      ]
+    },
+    {
+      "key": "step1Written_0_count",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "step1Written_0_values",
+      "kind": "value",
+      "value": [
+        ["existing"],
+        ["existing", "sprout"]
+      ]
+    },
+    {
+      "key": "step1Turns_0_count",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "step1Turns_0_values",
+      "kind": "value",
+      "value": [
+        ["existing"],
+        ["existing", "sprout"],
+        ["existing", "sprout"],
+        ["existing", "sprout"]
+      ]
+    },
+    {
+      "key": "step1Layout_0_count",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "step1Layout_0_values",
+      "kind": "value",
+      "value": [
+        ["existing"],
+        ["existing", "sprout"],
+        ["existing", "sprout"],
+        ["existing", "sprout"]
+      ]
+    },
+    {
+      "key": "step1Rest_0_count",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "step1Rest_0_values",
+      "kind": "value",
+      "value": [
+        ["existing"],
+        ["existing", "sprout"],
+        ["existing", "sprout"],
+        ["existing", "sprout"]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fbfc15eef0bf1d8196d37dc31faf4a7fe928899b706201eae3aacf1cc0e509dd"
+}
