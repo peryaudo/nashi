@@ -2,7 +2,7 @@
 # Known gaps: UIKit/FirstAppInventory
 
 The public compile witnesses have successful oracle goldens. The Linux target lacks this
-module in the filtered probe build, so these 18 probes wait for
+module in the filtered probe build, so these 19 probes wait for
 the target UIKit module and UIKit/FirstAppDeclarations, UIKit/UIImageOnTarget and UIKit/SceneLifecycle.
 They remain public, with their original goldens, and are not skipped. The report records
 their Linux compile status independently of oracle ownership evidence.
@@ -14,6 +14,7 @@ Probe IDs below are relative to this area.
 - `compile_ownership_member_UIImage_init_data`
 - `compile_ownership_member_UIImpactFeedbackGenerator_init`
 - `compile_ownership_member_UINotificationFeedbackGenerator_init`
+- `compile_ownership_member_UIOpenURLContext_url`
 - `compile_ownership_member_UISceneConfiguration_init`
 - `compile_ownership_member_UIWindow_drawHierarchy`
 - `compile_ownership_member_UIWindow_windowLevel`

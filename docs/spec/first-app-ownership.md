@@ -192,8 +192,9 @@ corresponding declaration and compile evidence. App-defined alias extension
 members retain their app ownership.
 The written `Set<UIOpenURLContext>` parameter supplies the element type for
 `urlContexts.first?.url`. The receiver is a UIKit type established by the
-`compile_ownership_type_UIOpenURLContext` oracle witness, but the property
-still needs a typed compile witness. Foundation's documented optional
+`compile_ownership_type_UIOpenURLContext` oracle witness, and the typed getter witness
+`UIKit/FirstAppInventory/compile_ownership_member_UIOpenURLContext_url` records
+successful oracle compilation with Foundation.URL as the result. Foundation's documented optional
 `[URLQueryItem]` result from `URLComponents.queryItems` supplies the element
 for the `first(where:)` predicate and its bound result. The existing
 `URLQueryItem.name` and `URLQueryItem.value` entries and public compile probes
@@ -226,7 +227,7 @@ or receiver returned false. See `docs/spec/Foundation/String.md`.
 ## Target observations
 
 The filtered Linux conform judges reported `0/176 PASS` for SwiftUI (including the State initializer and Font title witnesses), `0/24 PASS`
-for SwiftData, `0/18 PASS` for UIKit, and `0/20 PASS` for UserNotifications. Their
+for SwiftData, `0/19 PASS` for UIKit, and `0/20 PASS` for UserNotifications. Their
 build diagnostics reported missing target modules. These are the missing-module
 known gaps for the item. Each probe remains listed in the corresponding
 `docs/known-gaps/<Module>/FirstAppInventory.md`; none was in the public passing list.

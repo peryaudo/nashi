@@ -218,6 +218,7 @@
     {"probe": "UIKit/FirstAppInventory/compile_ownership_member_UIImage_init_data", "reference": "UIImage.init(data:)", "symbol": "UIImage.init(data:)"},
     {"probe": "UIKit/FirstAppInventory/compile_ownership_member_UIImpactFeedbackGenerator_init", "reference": "UIImpactFeedbackGenerator.init(style:)", "symbol": "UIImpactFeedbackGenerator.init(style:)"},
     {"probe": "UIKit/FirstAppInventory/compile_ownership_member_UINotificationFeedbackGenerator_init", "reference": "UINotificationFeedbackGenerator.init()", "symbol": "UINotificationFeedbackGenerator.init()"},
+    {"probe": "UIKit/FirstAppInventory/compile_ownership_member_UIOpenURLContext_url", "reference": "UIOpenURLContext.url", "symbol": "UIOpenURLContext.url"},
     {"probe": "UIKit/FirstAppInventory/compile_ownership_member_UISceneConfiguration_init", "reference": "UISceneConfiguration.init(name:sessionRole:)", "symbol": "UISceneConfiguration.init(name:sessionRole:)"},
     {"probe": "UIKit/FirstAppInventory/compile_ownership_member_UIWindow_drawHierarchy", "reference": ".drawHierarchy(in:afterScreenUpdates:)", "symbol": "UIWindow.drawHierarchy(in:afterScreenUpdates:)"},
     {"probe": "UIKit/FirstAppInventory/compile_ownership_member_UIWindow_windowLevel", "reference": ".windowLevel", "symbol": "UIWindow.windowLevel"},
