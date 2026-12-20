@@ -38,7 +38,7 @@ The behavior this area covers is in [the memo](../../spec/SwiftUI/ViewCore.md). 
 - `body` is a public member of `AnyView`, `Color`, `ForEach`, `GeometryReader`, `Group`, `Optional` and `TupleView` on the target, because Swift requires
   a public witness. The pinned compiler offers no such member
   ([WitnessInventory](WitnessInventory.md)). Source that reads it compiles only on the target.
-- `ViewBuilder.buildEither` returns `AnyView` and `ViewModifier.Content` is `AnyView`
+- `ViewBuilder.buildEither` returns `AnyView`
   ([FirstAppInventory](FirstAppInventory.md), "Undocumented signature types").
 
 ## Compile probes of the earlier inventories
@@ -48,7 +48,4 @@ conformances declared here. Those lists predate this area and have not been judg
 
 ## Public conformance
 
-The first target judge reported 110/113 PASS. After correcting state updates while a window is hidden, the targeted judge reported 1/1 PASS for `hosting_hidden_state`. Two failures require probe or declaration coverage decisions.
-
-- `two_colors` references `Color.blue`, which has no API entry or declaration in the target. The documented `Color.init(_:)` accepts `UIColor.blue` and can provide the second color for the structural observation.
-- `group_modifier` reports no calls of the modifier's body on the oracle even though it returns the content placeholder and has a side effect. The implementation evaluates custom modifiers. A further observation with a non-identity modifier on a group and an identity modifier on a single view is needed to determine when evaluation is bypassed.
+The target judge reported 131/131 PASS for SwiftUI/ViewCore after the follow-up implementation. No public probes of this area remain failing.

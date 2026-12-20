@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: Apache-2.0
 
+@_spi(Reflection) import Swift
 import Foundation
 import UIKit
 import CoreGraphics
@@ -50,15 +51,14 @@ internal final class BindingDependencies {
 
 internal protocol MountProperty {
     func sameInput(as other: Any) -> Bool
-    @MainActor func mount(on node: ViewNode, slot: Int, environment: EnvironmentValues)
+    @MainActor mutating func mount(on node: ViewNode, slot: Int, environment: EnvironmentValues)
 }
 
-@usableFromInline internal final class StateStorage<Value>: MountProperty {
+@usableFromInline internal final class StateStorage<Value> {
     let initial: Value
     private var storedValue: Value
     private let lock = NSRecursiveLock()
     private weak var node: ViewNode?
-    private var location: StateStorage<Value>?
     private var readers: [ObjectIdentifier: WeakNode] = [:]
 
     init(_ value: Value) {
@@ -67,8 +67,7 @@ internal protocol MountProperty {
     }
 
     var value: Value {
-        let target = lock.withLock { location ?? self }
-        return target.lock.withLock { target.storedValue }
+        lock.withLock { storedValue }
     }
 
     func sameInput(as other: Any) -> Bool {
@@ -77,39 +76,30 @@ internal protocol MountProperty {
     }
 
     func read() -> Value {
-        let target = lock.withLock { location ?? self }
-        return target.lock.withLock {
+        lock.withLock {
             if let reader = EvaluationContext.node {
-                target.readers[ObjectIdentifier(reader)] = WeakNode(reader)
+                readers[ObjectIdentifier(reader)] = WeakNode(reader)
             }
-            return target.storedValue
+            return storedValue
         }
     }
 
     func write(_ value: Value) {
-        let target = lock.withLock { location ?? self }
-        let readers = target.lock.withLock {
-            guard target.node != nil, !equal(target.storedValue, value) else { return [ViewNode]() }
-            target.storedValue = value
-            target.readers = target.readers.filter { $0.value.value != nil }
-            return target.readers.values.compactMap { $0.value }
+        let targets = lock.withLock {
+            guard node != nil, !equal(storedValue, value) else { return [ViewNode]() }
+            storedValue = value
+            readers = readers.filter { $0.value.value != nil }
+            return readers.values.compactMap { $0.value }
         }
-        for reader in readers { reader.invalidate() }
+        for reader in targets { reader.invalidate() }
     }
 
-    @MainActor func mount(on node: ViewNode, slot: Int, environment: EnvironmentValues) {
-        lock.withLock {
-            if let existing = node.states[slot] as? StateStorage<Value> {
-                if existing !== self { location = existing }
-            } else {
-                node.states[slot] = self
-                self.node = node
-            }
-        }
+    @MainActor func attach(to node: ViewNode) {
+        lock.withLock { self.node = node }
     }
 }
 
-@usableFromInline internal final class EnvironmentStorage<Value>: MountProperty {
+@usableFromInline internal final class EnvironmentStorage<Value> {
     let keyPath: KeyPath<EnvironmentValues, Value>
     var environment = EnvironmentValues()
     var wasRead = false
@@ -138,8 +128,15 @@ extension State: MountProperty {
         guard let other = other as? State<Value> else { return false }
         return storage.sameInput(as: other.storage)
     }
-    @MainActor internal func mount(on node: ViewNode, slot: Int, environment: EnvironmentValues) {
-        storage.mount(on: node, slot: slot, environment: environment)
+    @MainActor internal mutating func mount(on node: ViewNode, slot: Int, environment: EnvironmentValues) {
+        if let existing = node.states[slot] as? StateStorage<Value> {
+            storage = existing
+        } else {
+            let mounted = StateStorage(storage.initial)
+            mounted.attach(to: node)
+            node.states[slot] = mounted
+            storage = mounted
+        }
     }
 }
 extension Environment: MountProperty {
@@ -147,7 +144,8 @@ extension Environment: MountProperty {
         guard let other = other as? Environment<Value> else { return false }
         return storage.sameInput(as: other.storage)
     }
-    @MainActor internal func mount(on node: ViewNode, slot: Int, environment: EnvironmentValues) {
+    @MainActor internal mutating func mount(on node: ViewNode, slot: Int, environment: EnvironmentValues) {
+        storage = EnvironmentStorage(storage.keyPath)
         storage.mount(on: node, slot: slot, environment: environment)
     }
 }
@@ -223,11 +221,6 @@ extension ForEach: ContainerView where Content: View {
         data.map { element in Child(key: identify(element), view: content(element)) }
     }
 }
-extension ModifiedContent: ContainerView where Content: View, Modifier: ViewModifier {
-    @MainActor fileprivate func children() -> [Child] {
-        [Child(key: 0, view: modifier.body(content: AnyView(content)))]
-    }
-}
 
 internal nonisolated struct IdentityView<Content: View, ID: Hashable>: View, ContainerView {
     let content: Content
@@ -264,6 +257,33 @@ private func merge(_ target: inout Preferences, _ source: Preferences) {
 @MainActor private protocol LayoutView {
     func layout(engine: ViewEngine, node: ViewNode, environment: EnvironmentValues, revision: Int) -> ViewLayout
 }
+extension _ViewModifier_Content: LayoutView {
+    @MainActor fileprivate func layout(engine: ViewEngine, node: ViewNode, environment: EnvironmentValues, revision: Int) -> ViewLayout {
+        let child = engine.build(value, node: node.child(0), environment: environment, revision: revision)
+        return ViewLayout(count: child.count == 0 ? 0 : 1, draw: child.render)
+    }
+}
+
+extension ModifiedContent: LayoutView where Content: View, Modifier: ViewModifier {
+    @MainActor fileprivate func layout(engine: ViewEngine, node: ViewNode, environment: EnvironmentValues, revision: Int) -> ViewLayout {
+        // A modifier whose body is the content placeholder has no separate body to evaluate.
+        if Modifier.Body.self == Modifier.Content.self {
+            return engine.build(content, node: node.child(0), environment: environment, revision: revision)
+        }
+        let mounted = engine.prepare(modifier, node: node, environment: environment)
+        if node.dirty || node.previous == nil || (node.inputRevision != revision && !equal(node.previous!, self)) {
+            node.dirty = false
+            node.previous = self
+            node.bodyRevision = engine.nextRevision()
+            node.body = EvaluationContext.$node.withValue(node) {
+                engine.updated(mounted).body(content: _ViewModifier_Content<Modifier>(value: content))
+            }
+        }
+        node.inputRevision = revision
+        return engine.build(node.body!, node: node.child(0), environment: environment, revision: node.bodyRevision)
+    }
+}
+
 internal nonisolated struct EnvironmentView<Content: View>: View, LayoutView {
     let content: Content
     let transform: (inout EnvironmentValues) -> Void
@@ -392,19 +412,55 @@ extension GeometryReader: LayoutView {
                 return preferences
             })
         }
-        // A node retains its body and mounted dynamic properties across equal inputs (ViewCore D9, V3-V9).
-        let old = node.previous
-        for (index, property) in Mirror(reflecting: view).children.enumerated() {
-            (property.value as? any MountProperty)?.mount(on: node, slot: index, environment: environment)
+        return buildBody(view, node: node, environment: environment, revision: revision)
+    }
+
+    // Swift's reflection key paths preserve the concrete value type when updating a copied view.
+    // The ignoreUnknown option is bit 1 in the official Swift ReflectionMirror.swift.
+    // Construct it locally because the SPI exposes its shared option as a mutable static variable.
+    fileprivate func prepare<V>(_ input: V, node: ViewNode, environment: EnvironmentValues) -> V {
+        var mounted = input
+        var slot = 0
+        _forEachFieldWithKeyPath(of: V.self, options: _EachFieldOptions(rawValue: 1 << 1)) { _, path in
+            defer { slot += 1 }
+            if let property = mounted[keyPath: path] as? any MountProperty {
+                @MainActor func mount<P: MountProperty>(_ value: P) {
+                    guard let writable = path as? WritableKeyPath<V, P> else { return }
+                    var property = value
+                    property.mount(on: node, slot: slot, environment: environment)
+                    mounted[keyPath: writable] = property
+                }
+                mount(property)
+            }
+            return true
         }
-        if node.dirty || old == nil || (node.inputRevision != revision && !equal(old!, view)) {
+        return mounted
+    }
+
+    fileprivate func updated<V>(_ input: V) -> V {
+        var view = input
+        _forEachFieldWithKeyPath(of: V.self, options: _EachFieldOptions(rawValue: 1 << 1)) { _, path in
+            if let property = view[keyPath: path] as? any DynamicProperty {
+                func update<P: DynamicProperty>(_ value: P) {
+                    guard let writable = path as? WritableKeyPath<V, P> else { return }
+                    var property = value
+                    property.update()
+                    view[keyPath: writable] = property
+                }
+                update(property)
+            }
+            return true
+        }
+        return view
+    }
+
+    private func buildBody<V: View>(_ input: V, node: ViewNode, environment: EnvironmentValues, revision: Int) -> ViewLayout {
+        let mounted = prepare(input, node: node, environment: environment)
+        if node.dirty || node.previous == nil || (node.inputRevision != revision && !equal(node.previous!, input)) {
             node.bodyRevision = nextRevision()
             node.dirty = false
-            node.previous = view
-            for property in Mirror(reflecting: view).children {
-                if var dynamic = property.value as? any DynamicProperty { dynamic.update() }
-            }
-            node.body = EvaluationContext.$node.withValue(node) { view.body }
+            node.previous = input
+            node.body = EvaluationContext.$node.withValue(node) { updated(mounted).body }
         }
         node.inputRevision = revision
         return build(node.body!, node: node.child(0), environment: environment, revision: node.bodyRevision)

@@ -108,8 +108,7 @@ and make `@State` a macro from Xcode 27 [State]. The pinned form, the property w
   `SwiftUI/WitnessInventory/body_kind_<Type>` (`body_kind_Group_View` for `Group`) record that `Body` is `Never`, so the
   witness is `var body: Never`. The pinned compiler rejects `body` as a direct member of these types; the target accepts it. That
   difference is in the gaps file.
-- `buildEither` returns `AnyView` and `ViewModifier.Content` is `AnyView` on the target, because the types of the oracle have no
-  page. This must not show in behavior: the two branches keep different identities (D8) and the content keeps its identity.
+- `buildEither` returns `AnyView` on the target, preserving different branch identities (D8). `ViewModifier.Content` uses the distinct `_ViewModifier_Content<Self>` type entered in api-docs from the documented alias and the inventory witness `compile_ViewModifier_content_type`. This distinguishes a body returning the placeholder from one explicitly returning an erased view. Its target conformance uses an implementation-only primitive `body: Never` witness; the inventory observes the conformance and type identity, without establishing the oracle Body type.
 - The constraints of `State.init()`, `ForEach.init(_: Range<Int>, content:)` and the static members of `CoordinateSpaceProtocol` are not
   in the declarations on the pages. They are what the stated use needs; the compile probes confirm them.
 - `frame(in: CoordinateSpace)` is deprecated only from 27.3. On the target it is disfavored, so that `.global` resolves to the protocol form.
@@ -134,13 +133,14 @@ and make `@State` a macro from Xcode 27 [State]. The pinned form, the property w
 - V3, V5: `projected_state_dependency` records a child reevaluation when it reads a parent state through a binding, while the parent count remains unchanged.
 - V8: `child_closure_reference` records an updated closure child, and no additional evaluation of the child holding the same reference.
 - V4: `state_nonequatable_equal` records that equal stored fields do not trigger another evaluation in its non-Equatable struct.
-- V9: `dynamic_property_update` records an update before each body evaluation, once at first layout and once after the state change.
+- V9: `dynamic_property_update` records an update before each body evaluation, once at first layout and once after the state change. `dynamic_property_mutation` records the stored value incremented from 10 to 11 before each of three evaluations, including after both state changes. Each update begins with the input property value.
 - S1, S3: `range_frames` records three equal-height vertical children with 8 points between them. `empty_spacing` records two equal-height children with the same spacing despite empty siblings.
 - S2, S11: `first_evaluation` records the single flexible content frame inside the safe area. `two_colors` records a white hosting surface with no child UIKit views. `hosting_detached_geometry` records no delivered frames.
+- D9: `same_view_value_two_positions` records independent mounted environment and state for two structural positions of the exact same input value. Writing either mounted state invalidates only the corresponding body.
 - S5: `identified_reorder` records state retained on moving an identifier, and fresh state on reintroducing a removed identifier.
 - S9: `hosting_root_replacement` records the old state plus the changed input after replacing the root with the same type.
 - S6: `duplicate_identifiers` records one evaluation for two equal identifiers and a preference for the second position.
-- S10: `group_modifier` records both marker frames but no modifier body evaluation, contrary to the expectation in the question below.
+- S10: `group_modifier` and `single_identity_modifier` record no evaluation of a modifier whose body returns its content. `group_wrapping_modifier` records one modifier and one wrapper evaluation, with the original group occupying one implicit vertical layout slot and the additional marker occupying another. This custom wrapping modifier is evaluated once for the group, contrary to the per-member expectation from D5.
 - B1: `unmounted_state` records the initial value both after an assignment and through its projection, and nil for optional initialization.
 - B2: `state_initial_change` records another child evaluation when the initial value passed by the parent changes, but the mounted value remains 8.
 - B3, B5: `binding_closures` records one getter at construction, one additional getter on read, and one setter on write. `binding_member_write` records that forming a member binding adds no getter, and writing it adds one getter and one setter.
@@ -153,6 +153,7 @@ and make `@State` a macro from Xcode 27 [State]. The pinned form, the property w
 - P2: `preference_reduce_order` records reductions from [1] and [2], then [1, 2] and [3].
 - P5, P6: `geometry_offset_resize` records global coordinates relative to the window, a local origin of zero, and one closure evaluation per size.
 - H1, H2: `hosting_size_proposals` records that size queries do not load the view and return the finite proposal for Color and EmptyView. `hosting_unbounded_proposal` records (10, 10) for the greatest finite proposal.
+- H2: the `hosting_size_color_*` and `hosting_size_empty_*` probes record each dimension independently. Negative finite dimensions become zero, positive infinity and NaN become 10, the greatest finite magnitude becomes 10, and finite nonnegative dimensions remain as proposed. The controller stays unloaded.
 - H3: `hosting_background` records an opaque white hosting view.
 - H4: `hosting_hidden_state` records one evaluation on initial layout, no additional evaluation when hiding the window, and one evaluation with the updated value during layout while the window is still hidden. Becoming visible again does not add an evaluation.
 
@@ -225,11 +226,7 @@ and make `@State` a macro from Xcode 27 [State]. The pinned form, the property w
 
 ## Not probed
 
-- A group modifier returning a new view around its content, and a single-view modifier returning content itself while recording an evaluation. Compare modifier body counts, frames and the result of a state change.
-- A custom `DynamicProperty.update()` that mutates its own stored integer, with body reading that integer. Record the body read after the first update and after another evaluation.
-- The same view value containing state inserted into two different structural positions. Change the state in one position and record both values and their evaluation counts.
-
-- Hosting size proposals containing NaN, positive or negative infinity, negative finite dimensions, or only one unbounded dimension. Record both the returned size and whether the controller loads.
+- Hosting size proposals containing negative infinity. The added infinite proposals use positive infinity; record the returned size and whether the controller loads.
 - Geometry conversion to a named coordinate space with no view giving that name: record the frame compared with global and local coordinates.
 
 - `Binding.init(_:)` in its failable form after the base became nil: the page says that the process ends (D16).
@@ -262,7 +259,7 @@ The probes record initial and late counts and use bounded run-loop turns for mou
   and `binding_hashable_same_type_write` uses the same string input with a string base.
   The earlier `binding_hashable_value` observes an integer input with the integer base.
 
-## Additional observations requested during implementation
+## Follow-up public probe coverage
 
 - S10. The initial oracle golden for `group_modifier` has no modifier body evaluations.
   `single_identity_modifier` uses the same modifier on one view, while `group_wrapping_modifier`
@@ -276,3 +273,5 @@ The probes record initial and late counts and use bounded run-loop turns for mou
 - D9. `same_view_value_two_positions` passes the very same stateful view value into two places
   with distinct environment position keys. Independent writes through the mounted closures
   distinguish separate state storage from shared storage, with counts and frames after each step.
+
+The target prepares dynamic properties on a copy of the input view using writable field key paths from the official Swift standard library reflection SPI ([ReflectionMirror.swift](https://github.com/swiftlang/swift/blob/main/stdlib/public/core/ReflectionMirror.swift)). Each node owns its mounted state location. This preserves value semantics when a view input is reused.

@@ -242,7 +242,7 @@ public protocol DynamicProperty {
 }
 
 @frozen @propertyWrapper public struct Environment<Value>: DynamicProperty {
-    @usableFromInline internal let storage: EnvironmentStorage<Value>
+    @usableFromInline internal var storage: EnvironmentStorage<Value>
     public init(_ keyPath: KeyPath<EnvironmentValues, Value>) { storage = EnvironmentStorage(keyPath) }
     public var wrappedValue: Value { storage.read() }
 }
@@ -530,7 +530,7 @@ public struct StackNavigationViewStyle: NavigationViewStyle {
 }
 
 @frozen @propertyWrapper public struct State<Value>: DynamicProperty {
-    @usableFromInline internal let storage: StateStorage<Value>
+    @usableFromInline internal var storage: StateStorage<Value>
     public init(initialValue value: Value) { storage = StateStorage(value) }
     public init(wrappedValue value: Value) { storage = StateStorage(value) }
     public var wrappedValue: Value { get { storage.read() } nonmutating set { storage.write(newValue) } }
@@ -605,8 +605,11 @@ public struct ToolbarItemPlacement {
     @MainActor @preconcurrency public init?(coder aDecoder: NSCoder, rootView: Content) { nashiUnimplemented("UIHostingController.init(coder:rootView:)") }
     // ViewCore H1 and H2: size proposals do not load the hosting view.
     @MainActor @preconcurrency public func sizeThatFits(in size: CGSize) -> CGSize {
-        CGSize(width: size.width == .greatestFiniteMagnitude ? 10 : size.width,
-               height: size.height == .greatestFiniteMagnitude ? 10 : size.height)
+        func fitted(_ dimension: CGFloat) -> CGFloat {
+            if !dimension.isFinite || dimension == .greatestFiniteMagnitude { return 10 }
+            return max(0, dimension)
+        }
+        return CGSize(width: fitted(size.width), height: fitted(size.height))
     }
     @MainActor @preconcurrency open override func loadView() { view = HostingView(root: rootView) }
     @MainActor @preconcurrency open override func viewWillAppear(_ animated: Bool) { super.viewWillAppear(animated); view.setNeedsLayout() }
@@ -641,8 +644,13 @@ public struct ToolbarItemPlacement {
 
 @MainActor @preconcurrency public protocol ViewModifier {
     associatedtype Body : View
-    typealias Content = AnyView
+    typealias Content = _ViewModifier_Content<Self>
     @ViewBuilder @MainActor @preconcurrency func body(content: Content) -> Body
+}
+
+public nonisolated struct _ViewModifier_Content<Modifier: ViewModifier>: View {
+    internal let value: any View
+    @_spi(NashiImplementation) public var body: Never { return nashiUnimplemented("_ViewModifier_Content.body") }
 }
 
 public extension ViewModifier where Body == Never {
