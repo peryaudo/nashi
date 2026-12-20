@@ -720,3 +720,31 @@ The in-memory implementation indexes records and held instances by stable
 identifier token, retaining their ordered collections for iteration. A
 materialization traversal refreshes each clean registered model at most
 once per fetch, save, rollback or lookup, including cyclic and shared graphs.
+
+## Required membership removal and unpaired target deletion
+
+- U9: `remove_required_child_save` removes a saved child from a parent's
+  to-many array while the child's to-one property is required. It records
+  membership, attachment, deletion and change flags before and after removal
+  and save, whether save throws (type, domain, code and validation comparison),
+  and the stored parent's membership and child count. The potentially
+  process-ending reads of the removed child's required reference are isolated
+  in `remove_required_child_pending_reference` before saving and
+  `remove_required_child_saved_reference` afterward. A fresh-context child
+  fetch and the subsequent reference read are likewise separate in
+  `remove_required_child_stored_fetch` and `remove_required_child_stored_reference`.
+- U9/U10: `delete_unpaired_optional_target` deletes the target of an optional
+  relationship with no opposite property, observing its schema inverse name,
+  held reference before and after deletion and save, save outcome, the fresh
+  context's reference, and its value after a refetch in the original context.
+  `delete_unpaired_required_target_save` repeats the deletion with a required
+  reference, recording the outcome including an NSError domain and code and
+  comparison with the validation error constant, and the stored counts.
+  `delete_unpaired_required_pending_reference` and
+  `delete_unpaired_required_saved_reference` isolate the held-reference reads
+  immediately after deletion and after saving. The fresh-context fetch and
+  required reference read are likewise isolated in
+  `delete_unpaired_required_stored_fetch` and
+  `delete_unpaired_required_stored_reference`.
+
+These new cases await oracle goldens.
