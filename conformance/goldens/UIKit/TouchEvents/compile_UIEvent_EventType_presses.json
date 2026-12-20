@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/TouchEvents/compile_UIEvent_EventType_presses",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f3ebcb1f27572bd947121f5e88bc3c73cd266c970e4a443b99b5a352bcb1d8a8"
+}

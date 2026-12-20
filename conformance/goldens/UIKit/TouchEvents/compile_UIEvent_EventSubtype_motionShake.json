@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/TouchEvents/compile_UIEvent_EventSubtype_motionShake",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8cf24d36389a7331ffb1fbdf4cc81483adaaa992862acbac91b54ce2f7bb506a"
+}

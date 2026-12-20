@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/TouchEvents/compile_UITouch_previousLocation_in",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "478ef6d3f08e5fce86718ca38972086e81113ff9dbaf3928756f7d86b83e01e0"
+}

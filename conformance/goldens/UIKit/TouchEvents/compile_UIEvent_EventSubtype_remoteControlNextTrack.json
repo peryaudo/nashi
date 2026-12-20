@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/TouchEvents/compile_UIEvent_EventSubtype_remoteControlNextTrack",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fdf99f8b9dc38b893af59e5a5b38df4794a4ee91a2dd74736b61a237bf89a01a"
+}

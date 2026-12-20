@@ -1,0 +1,48 @@
+{
+  "probe": "UIKit/TouchEvents/obscured_rectangle_eligibility",
+  "records": [
+    {
+      "key": "defaultEnabled",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "hidden",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "hiddenDirect",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "disabled",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "disabledDirect",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "disabledAncestor",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "hiddenAncestor",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "clear",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a448d1bb9402a930be686142b5a5c2a1d07c9ec303bec4cd9d29d6634e4db35b"
+}

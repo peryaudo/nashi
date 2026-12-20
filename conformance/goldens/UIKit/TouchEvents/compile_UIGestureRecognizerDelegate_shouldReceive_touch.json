@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/TouchEvents/compile_UIGestureRecognizerDelegate_shouldReceive_touch",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ccef5902f1c4d89246ec9c84451af176050668b2e7c68186b14101a0df1e7e1d"
+}

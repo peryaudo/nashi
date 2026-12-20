@@ -1,0 +1,28 @@
+{
+  "probe": "UIKit/TouchEvents/tap_required_counts",
+  "records": [
+    {
+      "key": "taps_2",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "taps_0",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "taps_-1",
+      "kind": "value",
+      "value": -1
+    },
+    {
+      "key": "taps_1",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "771c3aa13c22c9039a771df735a660b128e29fcbeb98fc3935eb569499c04eb5"
+}

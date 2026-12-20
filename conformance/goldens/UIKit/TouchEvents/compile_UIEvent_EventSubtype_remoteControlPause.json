@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/TouchEvents/compile_UIEvent_EventSubtype_remoteControlPause",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "896b707bffc097c67e201d1975e514868e849094651eac2270f6ffb2898d05aa"
+}

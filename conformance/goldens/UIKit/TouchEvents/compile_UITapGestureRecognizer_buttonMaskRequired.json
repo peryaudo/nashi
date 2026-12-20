@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/TouchEvents/compile_UITapGestureRecognizer_buttonMaskRequired",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "216c5ea711c9ac498c9c09c1977a99a4f61389370bbd7205dd9fb52009a68363"
+}

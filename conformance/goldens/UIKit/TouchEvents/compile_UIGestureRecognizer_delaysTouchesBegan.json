@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/TouchEvents/compile_UIGestureRecognizer_delaysTouchesBegan",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "887007674b710f0f35448a6dd0eb96136a0c50685eaf327bbfe6b4cfca8f789d"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/TouchEvents/hit_override_redirect",
+  "records": [
+    {
+      "key": "redirected",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1cda58fbd3761142ccc77e7694046b92e8389f27b10bad5f2e8ee4f745359d9b"
+}

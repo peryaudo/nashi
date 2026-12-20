@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/TouchEvents/responder_forwarding_chain",
+  "records": [
+    {
+      "key": "calls",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "76b5442ef2b302f8bf00c99f905770a0f4b0da5f1703a17a9afc1fde2b19f0b8"
+}

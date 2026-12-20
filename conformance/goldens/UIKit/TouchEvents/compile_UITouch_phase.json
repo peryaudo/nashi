@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/TouchEvents/compile_UITouch_phase",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "dd1daa6336f9dde7dbce1128438e3fd717b6e7bd8b6105b4be228081f64253f0"
+}

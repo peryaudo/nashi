@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/TouchEvents/compile_UIGestureRecognizer_State_ended",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ed2a0aa98806ea95d3d5dcd7f4138e3e99386326f36d15c393d94afa8b6af41f"
+}

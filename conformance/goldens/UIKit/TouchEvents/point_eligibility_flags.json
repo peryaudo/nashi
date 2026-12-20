@@ -1,0 +1,28 @@
+{
+  "probe": "UIKit/TouchEvents/point_eligibility_flags",
+  "records": [
+    {
+      "key": "ordinary",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "hidden",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "noninteractive",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "transparent",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "337821d5b32d53b1df27fd5f1dcadbb38a3e18a4885e9d9fd683ac0fcb4a7fa4"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/TouchEvents/compile_UIEvent_EventSubtype_remoteControlPlay",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a96a856d51202c08a90df0aa746c273a7161203cc70fd62c963eff3a3f46b18b"
+}

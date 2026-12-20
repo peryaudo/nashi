@@ -1,0 +1,53 @@
+{
+  "probe": "UIKit/TouchEvents/touch_initial",
+  "records": [
+    {
+      "key": "phase",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "type",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "tapCount",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "zeroTimestamp",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "view",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "window",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "recognizerCount",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "location",
+      "kind": "value",
+      "value": [0.0, 0.0]
+    },
+    {
+      "key": "previous",
+      "kind": "value",
+      "value": [0.0, 0.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "39981abb5f757a37960cbdf82ed9d74bc55a43b830b7245da90de1799ee62ac0"
+}

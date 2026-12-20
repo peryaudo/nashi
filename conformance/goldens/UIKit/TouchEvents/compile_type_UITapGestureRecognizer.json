@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/TouchEvents/compile_type_UITapGestureRecognizer",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f57b35e39c3ed5bcc3f1241d063905ac1fa572a074bd0dbcaab1aa27fc48f73e"
+}

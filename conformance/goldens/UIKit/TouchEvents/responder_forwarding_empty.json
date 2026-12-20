@@ -1,0 +1,28 @@
+{
+  "probe": "UIKit/TouchEvents/responder_forwarding_empty",
+  "records": [
+    {
+      "key": "calls",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "counts",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "touchMatches",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "eventMatches",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a7f2d6965b5d1705559a682eafeec35319c61fb0c0eb2500645474e6047b4c4d"
+}

@@ -1,0 +1,43 @@
+{
+  "probe": "UIKit/TouchEvents/recognizer_array_assignment",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "order",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "owners",
+      "kind": "value",
+      "value": [true, false]
+    },
+    {
+      "key": "oldCount",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "firstDetached",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "cleared",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "secondDetached",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8f9a4808e96cdcbb2a959e25ec5085baf3f3ef79fc682f859998564eafe667a3"
+}

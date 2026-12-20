@@ -1,0 +1,18 @@
+{
+  "probe": "UIKit/TouchEvents/recognizer_view_should_begin",
+  "records": [
+    {
+      "key": "detached",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "attached",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "560eb9ebdaf1012edffbd0f9a065d92f26d197b50ca75df642e7d5b6f7b34ca8"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/TouchEvents/compile_UITouch_Phase_regionExited",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7aac20fb794516a17bc99aaf6955374496b1a4d380076006389ce5e9823d0921"
+}

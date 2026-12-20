@@ -1,0 +1,53 @@
+{
+  "probe": "UIKit/TouchEvents/ownership_transfer_between_containers",
+  "records": [
+    {
+      "key": "initial",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "added",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "owner",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "duplicate",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "old",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "new",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "moved",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "removed",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "detached",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "dc349ef0b818c501a370704244038531c83ee8183d6cf6104b801c6874260425"
+}

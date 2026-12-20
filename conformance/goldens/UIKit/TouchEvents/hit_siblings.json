@@ -1,0 +1,23 @@
+{
+  "probe": "UIKit/TouchEvents/hit_siblings",
+  "records": [
+    {
+      "key": "front",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "raised",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "reordered",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e1355db4d322d6418a2c86f218002749a04f586784a8e95472b1cfe75b20bf8d"
+}

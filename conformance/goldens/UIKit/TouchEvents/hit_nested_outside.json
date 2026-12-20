@@ -1,0 +1,28 @@
+{
+  "probe": "UIKit/TouchEvents/hit_nested_outside",
+  "records": [
+    {
+      "key": "nested",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "unclipped",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "clipped",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "outsideRoot",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b87d346351b23aecd184eb4502a512184656e15e31be9cf32cf1afa186ae2d93"
+}

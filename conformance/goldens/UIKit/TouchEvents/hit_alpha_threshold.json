@@ -1,0 +1,18 @@
+{
+  "probe": "UIKit/TouchEvents/hit_alpha_threshold",
+  "records": [
+    {
+      "key": "childHits",
+      "kind": "value",
+      "value": [false, false, false, false, true, true]
+    },
+    {
+      "key": "directHits",
+      "kind": "value",
+      "value": [false, false, false, false, true, true]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f9d9879a133dda230ad28b9549eb77585573ef019bf6618dc77985897c0f82ab"
+}

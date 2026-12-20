@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/TouchEvents/button_mask_zero",
+  "records": [
+    {
+      "key": "raw",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "09de307db589795463488493e76ae865afa1ca9b01e10e5e2bc086b4a187abed"
+}

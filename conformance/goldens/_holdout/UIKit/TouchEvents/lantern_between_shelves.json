@@ -1,0 +1,28 @@
+{
+  "probe": "UIKit/TouchEvents/lantern_between_shelves",
+  "records": [
+    {
+      "key": "beforeTransfer",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "afterTransfer",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "reenabled",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "removed",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "09165ab14ccd33fdca0fe2098b1e645fc06024dfd0db25ffabb965e12effa12c"
+}

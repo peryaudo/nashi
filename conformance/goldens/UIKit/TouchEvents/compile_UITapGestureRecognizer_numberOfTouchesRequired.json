@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/TouchEvents/compile_UITapGestureRecognizer_numberOfTouchesRequired",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5591ba746dc1843d2e275a1e384ffbfab4bb7dd26c104a33352a32a48c9f6346"
+}

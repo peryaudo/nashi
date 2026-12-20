@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/TouchEvents/button_mask_negative",
+  "records": [
+    {
+      "key": "raw",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2fd02a7a38301cc820d68cb93130f1fa31352dd1af567ca5b75e6e707bbf32d1"
+}

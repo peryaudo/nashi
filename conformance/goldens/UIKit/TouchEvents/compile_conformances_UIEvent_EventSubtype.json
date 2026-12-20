@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/TouchEvents/compile_conformances_UIEvent_EventSubtype",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "04b80abde9877b9cdada11216b4820ed8560d8d4ac650cae8a46d98e4d0b4f4f"
+}

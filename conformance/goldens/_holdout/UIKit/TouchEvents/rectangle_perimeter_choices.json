@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/TouchEvents/rectangle_perimeter_choices",
+  "records": [
+    {
+      "key": "inside",
+      "kind": "value",
+      "value": [true, false, false, true, false]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "21105fd2aefc61990a38bfd404868fb29171e879a6bec50ea4e7025dd6d33d77"
+}

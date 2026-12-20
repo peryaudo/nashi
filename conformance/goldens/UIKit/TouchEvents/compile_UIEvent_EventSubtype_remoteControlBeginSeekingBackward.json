@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/TouchEvents/compile_UIEvent_EventSubtype_remoteControlBeginSeekingBackward",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6cbd858ce164d2510a76d21834846e4119187b1e6eb17c2f2d18c34b8be743b6"
+}

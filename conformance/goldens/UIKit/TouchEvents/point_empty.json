@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/TouchEvents/point_empty",
+  "records": [
+    {
+      "key": "inside",
+      "kind": "value",
+      "value": [false, false, false]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b3ac2155dedd71e0df484be75ae69b54dc386c4455e35f4c2b883d392aebd10b"
+}

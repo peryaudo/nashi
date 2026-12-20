@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/TouchEvents/compile_UIGestureRecognizerDelegate_gestureRecognizer_shouldRecognizeSimultaneouslyWith",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a80d0472e351543e61c69cb25ddee94924f8b05c6fbc135568e1197260e1d3aa"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "UIKit/TouchEvents/opacity_cutoff_samples",
+  "records": [
+    {
+      "key": "childHits",
+      "kind": "value",
+      "value": [false, false, true, true]
+    },
+    {
+      "key": "directHits",
+      "kind": "value",
+      "value": [false, false, true, true]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7bff3a8863bb377cdf16411ba963c6beed684825c9097ab6730e47b889388f25"
+}

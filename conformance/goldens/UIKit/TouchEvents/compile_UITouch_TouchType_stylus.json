@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/TouchEvents/compile_UITouch_TouchType_stylus",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bbdaeee4dc804484601ed9170393cc41857bc0dfd7553636e3e2ead5a89a1923"
+}

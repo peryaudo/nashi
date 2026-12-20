@@ -1,0 +1,58 @@
+{
+  "probe": "UIKit/TouchEvents/responder_next_detached",
+  "records": [
+    {
+      "key": "responder",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "view",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "parent",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "unloadedBefore",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "unloadedNext",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "unloadedAfter",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "controllerNext",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "rootNext",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "windowNext",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "windowApp",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9337f71eef0745dd95fef0577c14f26d202ad802ef7f852927288e0972cf2dee"
+}

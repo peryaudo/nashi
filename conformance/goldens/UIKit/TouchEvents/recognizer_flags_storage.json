@@ -1,0 +1,38 @@
+{
+  "probe": "UIKit/TouchEvents/recognizer_flags_storage",
+  "records": [
+    {
+      "key": "enabled",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "flags",
+      "kind": "value",
+      "value": [false, true, false]
+    },
+    {
+      "key": "name",
+      "kind": "value",
+      "value": "example"
+    },
+    {
+      "key": "mask",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "resetName",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "resetEnabled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "000b2c0a196776de4134e40614b889db1895f64cf6e7e4923ad30fc8b03d6597"
+}

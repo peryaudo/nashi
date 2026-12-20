@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/TouchEvents/compile_UIGestureRecognizerDelegate_gestureRecognizer_shouldRequireFailureOf",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2c7e88fb70c4b231ea8384666f7f4895234066d4dcd9fd9efe416be82aca902e"
+}

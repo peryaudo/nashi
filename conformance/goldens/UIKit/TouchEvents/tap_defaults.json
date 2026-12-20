@@ -1,0 +1,58 @@
+{
+  "probe": "UIKit/TouchEvents/tap_defaults",
+  "records": [
+    {
+      "key": "state",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "attached",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "enabled",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "touchFlags",
+      "kind": "value",
+      "value": [true, false, true]
+    },
+    {
+      "key": "required",
+      "kind": "value",
+      "value": [1, 1]
+    },
+    {
+      "key": "mask",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "touches",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "name",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "delegate",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "location",
+      "kind": "value",
+      "value": [0.0, 0.0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cd563ccebd21d874804738ef4aca21230e674f74f8e40efe33c7fd47f179e2f5"
+}

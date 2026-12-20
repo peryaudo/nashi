@@ -1,0 +1,28 @@
+{
+  "probe": "UIKit/TouchEvents/empty_payload_route_observations",
+  "records": [
+    {
+      "key": "calls",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "counts",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "touchMatches",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "eventMatches",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5deeb7321420f91f606018d0401bc33f06e38c0074432743a087ce2c47d74150"
+}

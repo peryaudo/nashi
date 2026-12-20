@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/TouchEvents/compile_type_UIEvent_ButtonMask",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2f8947a275fb9bde96cc288ef3beaeb94d95dcfc939c8bbf1b9b18bf228c37d0"
+}

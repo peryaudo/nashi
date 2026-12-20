@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/TouchEvents/hit_override_inside",
+  "records": [
+    {
+      "key": "outsideChild",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fcb94160410b5da7ceefcc8a8ca68523effdb0efc1b11760ae5834898c4aceed"
+}

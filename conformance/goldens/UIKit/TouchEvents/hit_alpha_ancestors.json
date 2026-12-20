@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/TouchEvents/hit_alpha_ancestors",
+  "records": [
+    {
+      "key": "child",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a049cc93a926cdd8ca48be91c51a61a3a9d46c33be1c6d8e20184ed796d6ba9d"
+}

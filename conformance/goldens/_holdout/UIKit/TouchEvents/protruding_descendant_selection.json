@@ -1,0 +1,28 @@
+{
+  "probe": "UIKit/TouchEvents/protruding_descendant_selection",
+  "records": [
+    {
+      "key": "nested",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "unclipped",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "clipped",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "outsideRoot",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f70d2676b2d7a2fc1a8ad813f5026679a8ed40fa700243bd0231d4870a6db994"
+}

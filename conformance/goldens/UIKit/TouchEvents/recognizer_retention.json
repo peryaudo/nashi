@@ -1,0 +1,23 @@
+{
+  "probe": "UIKit/TouchEvents/recognizer_retention",
+  "records": [
+    {
+      "key": "viewRetainsRecognizer",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "recognizerRetainsView",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "detached",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "de0c6b8710db765dbaa6c730c1ccf5bceea919c928b8f153acdccc6138f19772"
+}

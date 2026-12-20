@@ -1,0 +1,23 @@
+{
+  "probe": "UIKit/TouchEvents/hit_shifted_bounds",
+  "records": [
+    {
+      "key": "child",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "outside",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "root",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "75fd43df3e41e3ff53e74199e58372d9dec2a946fded8ee3f30bfd7d02002d8e"
+}

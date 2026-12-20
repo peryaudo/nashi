@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/TouchEvents/compile_UIGestureRecognizerDelegate_gestureRecognizerShouldBegin",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4c7fadcbbb11c24fe8eb1522328c6ed025928acd480c5f313f7df8214b44e932"
+}

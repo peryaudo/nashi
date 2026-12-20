@@ -1,0 +1,18 @@
+{
+  "probe": "UIKit/TouchEvents/recognizer_delegate_lifetime",
+  "records": [
+    {
+      "key": "assigned",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "released",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "31c791063b8607f0df416044f91ae5063e33bdd70d885eb831863097fc3389ee"
+}

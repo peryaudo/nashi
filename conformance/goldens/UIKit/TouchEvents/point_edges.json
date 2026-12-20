@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/TouchEvents/point_edges",
+  "records": [
+    {
+      "key": "inside",
+      "kind": "value",
+      "value": [true, false, false, false, true, false]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e8e9c8d3da3ec14966b1bdd9e348720e906e4d1edf866226e51a92579b1f9b02"
+}

@@ -1,0 +1,28 @@
+{
+  "probe": "UIKit/TouchEvents/hit_transformed",
+  "records": [
+    {
+      "key": "original",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "scaled",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "rotated",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "rotatedOutside",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d94f06eef5dfad40eef739904c863639a17fe24f74369194f2e89629e6159437"
+}

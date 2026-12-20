@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/TouchEvents/compile_UIApplication_sendAction_to_from_for",
+  "records": [
+    {
+      "key": "compiled",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2272302c29d552352013a604ba2a9cdc774654d3b61e890e3d232cb103632585"
+}

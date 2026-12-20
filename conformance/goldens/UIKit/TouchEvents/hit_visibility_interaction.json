@@ -1,0 +1,48 @@
+{
+  "probe": "UIKit/TouchEvents/hit_visibility_interaction",
+  "records": [
+    {
+      "key": "defaultEnabled",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "hidden",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "hiddenDirect",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "disabled",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "disabledDirect",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "disabledAncestor",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "hiddenAncestor",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "clear",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f38cb103688df5cf2d1160cfed52ecdef71ccda6905f891db5079d4faab7f374"
+}

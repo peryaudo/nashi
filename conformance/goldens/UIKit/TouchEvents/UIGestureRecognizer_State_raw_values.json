@@ -1,0 +1,28 @@
+{
+  "probe": "UIKit/TouchEvents/UIGestureRecognizer_State_raw_values",
+  "records": [
+    {
+      "key": "cases",
+      "kind": "value",
+      "value": [0, 1, 2, 3, 4, 5, 3]
+    },
+    {
+      "key": "roundTrips",
+      "kind": "value",
+      "value": [0, 1, 2, 3, 4, 5, 3]
+    },
+    {
+      "key": "outside",
+      "kind": "value",
+      "value": [-1, 6]
+    },
+    {
+      "key": "outsideResults",
+      "kind": "value",
+      "value": [-1, 6]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a153e0dd7633e3c5e1294109496e8374031e99c1d0a29930bfd36ad3fa737411"
+}

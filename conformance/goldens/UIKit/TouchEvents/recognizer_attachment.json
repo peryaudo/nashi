@@ -1,0 +1,53 @@
+{
+  "probe": "UIKit/TouchEvents/recognizer_attachment",
+  "records": [
+    {
+      "key": "initial",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "added",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "owner",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "duplicate",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "old",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "new",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "moved",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "removed",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "detached",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "31673a5ebd146392db8fd033e452b1010f5011fbc615a519fc87b0e3742c7c73"
+}

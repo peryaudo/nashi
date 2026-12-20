@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/TouchEvents/application_send_nil_target",
+  "records": [
+    {
+      "key": "handled",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7c514b638a0e7b51864abeb514cb78f6b47a5764bf8953b3b684b34b8b7a98d2"
+}

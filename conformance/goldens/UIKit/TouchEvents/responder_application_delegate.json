@@ -1,0 +1,23 @@
+{
+  "probe": "UIKit/TouchEvents/responder_application_delegate",
+  "records": [
+    {
+      "key": "responder",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "object",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "nil",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "39e6d7639f28c3e35df161be8ff36f715c55f55ea16dcbaf05909155389d23ac"
+}

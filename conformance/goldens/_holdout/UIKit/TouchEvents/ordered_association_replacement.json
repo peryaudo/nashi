@@ -1,0 +1,43 @@
+{
+  "probe": "UIKit/TouchEvents/ordered_association_replacement",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "order",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "owners",
+      "kind": "value",
+      "value": [true, false]
+    },
+    {
+      "key": "oldCount",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "firstDetached",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "cleared",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "secondDetached",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bbcaa9a8c97a12df3896c5965856edd847d58ef7ccfe26dd96929f17b36925a4"
+}

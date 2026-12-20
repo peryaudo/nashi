@@ -1,0 +1,23 @@
+{
+  "probe": "UIKit/TouchEvents/overlapping_rectangles_priority",
+  "records": [
+    {
+      "key": "front",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "raised",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "reordered",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e89b3ee91668d8c9deb2beed4223a4ecae06c948312bcf38fc2d52887963591f"
+}

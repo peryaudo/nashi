@@ -1,0 +1,28 @@
+{
+  "probe": "UIKit/TouchEvents/application_send_action",
+  "records": [
+    {
+      "key": "zero",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "one",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "two",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "calls",
+      "kind": "value",
+      "value": ["zero", "one", "two"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fb283b9e584d77026784d278d307fb34cf6137e12210508c2ec80e3f267d1bb5"
+}

@@ -1,0 +1,28 @@
+{
+  "probe": "UIKit/TouchEvents/UITouch_TouchType_raw_values",
+  "records": [
+    {
+      "key": "cases",
+      "kind": "value",
+      "value": [0, 1, 2, 3, 2]
+    },
+    {
+      "key": "roundTrips",
+      "kind": "value",
+      "value": [0, 1, 2, 3, 2]
+    },
+    {
+      "key": "outside",
+      "kind": "value",
+      "value": [-1, 4]
+    },
+    {
+      "key": "outsideResults",
+      "kind": "value",
+      "value": [-1, 4]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "23e17157ad3da9f6350030547c0e4d1d4695fb809bae2ccaf93016726f2b8696"
+}

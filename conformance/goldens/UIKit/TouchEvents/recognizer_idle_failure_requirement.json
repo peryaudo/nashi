@@ -1,0 +1,18 @@
+{
+  "probe": "UIKit/TouchEvents/recognizer_idle_failure_requirement",
+  "records": [
+    {
+      "key": "states",
+      "kind": "value",
+      "value": [0, 0]
+    },
+    {
+      "key": "afterDisabling",
+      "kind": "value",
+      "value": [0, 0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "664fd57405aa7bbe71bcc29b26c00d5c968d6fe5efb349c49c44279b20d35af7"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/TouchEvents/hit_override_order",
+  "records": [
+    {
+      "key": "log",
+      "kind": "value",
+      "value": ["root:hit:20.0,15.0", "root:inside:20.0,15.0", "sibling2:hit:0.0,15.0", "sibling1:hit:10.0,15.0", "sibling1:inside:10.0,15.0", "child1:hit:5.0,10.0", "child1:inside:5.0,10.0"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d11fcc1ec63c3f79c076cbde9ffd47f29366ad968a81d1adf469826ad8c7e0e5"
+}

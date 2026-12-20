@@ -1,0 +1,18 @@
+{
+  "probe": "UIKit/TouchEvents/responder_next_window",
+  "records": [
+    {
+      "key": "chain",
+      "kind": "value",
+      "value": ["child", "root", "controller", "other", "other", "window", "other", "application"]
+    },
+    {
+      "key": "terminated",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cf38669109e7bb926e89c5d7fbda0e9fe5a0a2eeac9d4eb918b0f817371bbde5"
+}

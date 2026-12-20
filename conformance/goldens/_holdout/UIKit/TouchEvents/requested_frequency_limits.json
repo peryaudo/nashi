@@ -1,0 +1,28 @@
+{
+  "probe": "UIKit/TouchEvents/requested_frequency_limits",
+  "records": [
+    {
+      "key": "taps_3",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "taps_-2",
+      "kind": "value",
+      "value": -2
+    },
+    {
+      "key": "taps_0",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "taps_1",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7191cdc35e1135ad7394273e0ba3994dafbdc8fdeafeac103d07c88e48f31677"
+}

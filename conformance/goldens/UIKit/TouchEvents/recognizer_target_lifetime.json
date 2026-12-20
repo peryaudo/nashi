@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/TouchEvents/recognizer_target_lifetime",
+  "records": [
+    {
+      "key": "retained",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c571d36b994a248ec23c5332b46b42de30c255bf284afc3bdae6fbdd3ac5802a"
+}

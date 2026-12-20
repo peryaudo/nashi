@@ -1,0 +1,43 @@
+{
+  "probe": "UIKit/TouchEvents/event_initial",
+  "records": [
+    {
+      "key": "type",
+      "kind": "value",
+      "value": -1
+    },
+    {
+      "key": "subtype",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "zeroTimestamp",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "all",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "view",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "window",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "recognizer",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b5ae22cb2fcdc46d43061a1a57ba768e15c9913124141aaf39ebe38e7045fb78"
+}

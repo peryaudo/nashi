@@ -1,0 +1,28 @@
+{
+  "probe": "UIKit/TouchEvents/button_mask_values",
+  "records": [
+    {
+      "key": "primary",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "secondary",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "buttons",
+      "kind": "value",
+      "value": [1, 2, 4]
+    },
+    {
+      "key": "combined",
+      "kind": "value",
+      "value": 3
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "380bf5ef30da8afe3fcde61ff2c171091e71b119d37b9fc960386981edae2f15"
+}

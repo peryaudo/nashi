@@ -1,0 +1,13 @@
+{
+  "probe": "UIKit/TouchEvents/point_shifted",
+  "records": [
+    {
+      "key": "inside",
+      "kind": "value",
+      "value": [false, true, false, false, true]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cd3129c8d8a7e5861b2be90b47d53709dab8230b8e9dda893304401fcfaa47ed"
+}

@@ -1,0 +1,23 @@
+{
+  "probe": "UIKit/TouchEvents/translated_rectangle_coordinates",
+  "records": [
+    {
+      "key": "child",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "outside",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "root",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2920c12db5a62f05433aafd513c29c4f1afffcc2a38817546e0d4ccc3537abe8"
+}

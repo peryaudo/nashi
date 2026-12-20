@@ -1,0 +1,28 @@
+{
+  "probe": "UIKit/TouchEvents/responder_forwarding_touch",
+  "records": [
+    {
+      "key": "calls",
+      "kind": "value",
+      "value": ["began", "moved", "ended", "cancelled"]
+    },
+    {
+      "key": "counts",
+      "kind": "value",
+      "value": [1, 1, 1, 1]
+    },
+    {
+      "key": "touchMatches",
+      "kind": "value",
+      "value": [true, true, true, true]
+    },
+    {
+      "key": "eventMatches",
+      "kind": "value",
+      "value": [true, true, false, false]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5c53a4aa7d7bd4730a933a9071407c075df1446b8319454fad1cd5f667c5e530"
+}
