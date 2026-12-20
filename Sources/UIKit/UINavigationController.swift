@@ -154,7 +154,7 @@ open class UINavigationController: UIViewController {
         if removedDisplayed === topViewController { removedDisplayed = nil }
         while displayed !== topViewController {
             let previous = displayed
-            if !appeared, let previous, previous.hasStartedNavigationAppearance {
+            if !appeared, let previous, previous.hasStartedNavigationAppearance, !hasTransferred(previous) {
                 managingTopAppearance = true
                 previous.interruptInitialNavigationAppearance()
                 if let previousView = previous.viewIfLoaded, previousView.superview === view {
@@ -168,6 +168,7 @@ open class UINavigationController: UIViewController {
             let returning = next?.hasCompletedNavigationAppearance == true
             let content = next?.view
             guard next === topViewController else { continue }
+            let outgoing = previous.flatMap { hasTransferred($0) ? nil : $0 }
             let removing = previous != nil && previous === removedDisplayed
             let transition = appeared && viewIfLoaded?.window != nil
             let animated = pendingAnimated
@@ -177,8 +178,8 @@ open class UINavigationController: UIViewController {
             managingTopAppearance = transition
             displayed = next
             if transition {
-                if repositioning { previous?.didMove(toParent: self) }
-                previous?.navigationWillDisappear(from: self, removing: removing, movingOut: removing && !repositioning, animated: animated)
+                if repositioning { outgoing?.didMove(toParent: self) }
+                outgoing?.navigationWillDisappear(from: self, removing: removing, movingOut: removing && !repositioning, animated: animated)
                 next?.navigationWillAppear(moving: next === newlyAddedTop, animated: animated)
             }
             if let content {
@@ -196,7 +197,11 @@ open class UINavigationController: UIViewController {
             if transition {
                 if returning || animated { next?.navigationIsAppearing(animated: animated) }
                 if animated { next?.viewIfLoaded?.layoutIfNeeded() }
-                previous?.navigationDidDisappear(removing: removing, movingOut: removing && !repositioning, animated: animated)
+                if let outgoing {
+                    outgoing.navigationDidDisappear(removing: removing, movingOut: removing && !repositioning, animated: animated)
+                } else if removing, let previous, previous.parent == nil {
+                    previous.didMove(toParent: nil)
+                }
                 if !returning && !animated { next?.navigationIsAppearing(animated: false) }
                 next?.navigationDidAppear(animated: animated)
             } else if removing, let previous, previous.parent == nil {
@@ -205,6 +210,11 @@ open class UINavigationController: UIViewController {
             managingTopAppearance = false
         }
         layoutNavigation()
+    }
+    private func hasTransferred(_ controller: UIViewController) -> Bool {
+        if let parent = controller.parent, parent !== self { return true }
+        if let superview = controller.viewIfLoaded?.superview, superview !== view { return true }
+        return false
     }
     internal func layoutNavigation() {
         guard let root = viewIfLoaded else { return }

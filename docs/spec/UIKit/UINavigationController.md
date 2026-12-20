@@ -344,6 +344,8 @@ Each as a probe of its own, since the process may end. If it does, only that fac
 
 Stack assignment can call client code from willMove and didMove. A replacement superseded by a nested replacement stops reconciling its old array; containment is reconciled against the actual children. The target unit test `testReentrantNavigationStackReplacementKeepsContainmentConsistent` checks insertion and removal reentrancy and consecutive pops requested from the incoming or outgoing appearance callback. Finishing an outgoing controller’s removal must preserve a second removal scheduled by either callback, so each detached controller receives its own moving-from-parent disappearance flags and completion. The nested-pop journals are target unit-test invariants; no oracle probe records them yet.
 
+If an app pops the displayed controller without animation and transfers it directly to another container in the same window before layout, the deferred navigation transition leaves the transferred controller's view, containment and appearance intact. This is a target invariant tested by `testDeferredPopPreservesReparentedControllerAndView`, including the appearance of a child subsequently added to the transferred controller. The general same-window transfer observation A23 in `docs/spec/UIKit/UIViewController.md` (`settled_child_move_between_containers`) records no appearance callbacks during a direct transfer between settled containers. The navigation-specific pop followed by transfer in one turn has no oracle observation.
+
 ## Probe coverage
 
 The compile probes reference the entries with a `compileProbe` assigned to this area, including the delegate and label declarations.

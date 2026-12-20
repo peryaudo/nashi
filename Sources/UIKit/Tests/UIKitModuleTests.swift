@@ -1815,6 +1815,53 @@ final class UIKitTouchDeliveryTests: XCTestCase {
 
 // Target-only back button delivery, documented in UINavigationController memo D26.
 final class UIKitNavigationTests: XCTestCase {
+    func testNavigationScrollableAxesAdjustsOnlyScrollableVerticalContent() throws {
+        let build = try ModuleBuild.made()
+        let source = """
+            import UIKit
+            import Foundation
+            @MainActor func verify(rootScroll: Bool) {
+                let root = UIViewController()
+                let scroll = UIScrollView(frame: UIScreen.main.bounds)
+                if rootScroll { root.view = scroll }
+                else { root.view.addSubview(scroll) }
+                scroll.contentSize = CGSize(width: 100, height: 200)
+                scroll.contentInsetAdjustmentBehavior = .scrollableAxes
+                let navigation = UINavigationController(rootViewController: root)
+                let window = UIWindow(frame: UIScreen.main.bounds)
+                defer { window.isHidden = true; window.rootViewController = nil }
+                window.rootViewController = navigation
+                window.makeKeyAndVisible()
+                RunLoop.main.run(until: Date(timeIntervalSinceNow: 0.01))
+                precondition(scroll.bounds.height > 200 && scroll.safeAreaInsets.top > 0 && scroll.safeAreaInsets.bottom > 0)
+                precondition(scroll.adjustedContentInset.top == 0 && scroll.adjustedContentInset.bottom == 0)
+
+                func verifyVerticalAdjustment() {
+                    precondition(scroll.adjustedContentInset.top == scroll.safeAreaInsets.top)
+                    precondition(scroll.adjustedContentInset.bottom == scroll.safeAreaInsets.bottom)
+                }
+                scroll.alwaysBounceVertical = true
+                verifyVerticalAdjustment()
+                scroll.alwaysBounceVertical = false
+                scroll.contentSize.height = scroll.bounds.height + 1
+                verifyVerticalAdjustment()
+                scroll.contentSize.height = 200
+                precondition(scroll.adjustedContentInset.top == 0 && scroll.adjustedContentInset.bottom == 0)
+                scroll.contentInsetAdjustmentBehavior = .automatic
+                verifyVerticalAdjustment()
+            }
+            MainActor.assumeIsolated {
+                verify(rootScroll: true)
+                verify(rootScroll: false)
+            }
+            """
+        let (compiled, program) = try build.compile(source, name: "navigation-scrollable-axes", with: build.flags)
+        XCTAssertTrue(compiled.silentSuccess, compiled.everything)
+        guard compiled.silentSuccess else { return }
+        let ended = try execute([program.path])
+        XCTAssertTrue(ended.silentSuccess, ended.everything)
+    }
+
     func testDeferredPopPreservesReparentedControllerAndView() throws {
         let build = try ModuleBuild.made()
         let source = """
@@ -1822,6 +1869,23 @@ final class UIKitNavigationTests: XCTestCase {
             import Foundation
             final class MovingController: UIViewController {
                 var removalCompletions = 0
+                var appearanceEvents: [String] = []
+                override func viewWillAppear(_ animated: Bool) {
+                    super.viewWillAppear(animated)
+                    appearanceEvents.append("willAppear")
+                }
+                override func viewDidAppear(_ animated: Bool) {
+                    super.viewDidAppear(animated)
+                    appearanceEvents.append("didAppear")
+                }
+                override func viewWillDisappear(_ animated: Bool) {
+                    super.viewWillDisappear(animated)
+                    appearanceEvents.append("willDisappear")
+                }
+                override func viewDidDisappear(_ animated: Bool) {
+                    super.viewDidDisappear(animated)
+                    appearanceEvents.append("didDisappear")
+                }
                 override func didMove(toParent parent: UIViewController?) {
                     super.didMove(toParent: parent)
                     if parent == nil { removalCompletions += 1 }
@@ -1847,6 +1911,7 @@ final class UIKitNavigationTests: XCTestCase {
                 window.makeKeyAndVisible()
                 RunLoop.main.run(until: Date(timeIntervalSinceNow: 0.01))
                 precondition(top.view.superview === navigation.view && top.view.window === window)
+                precondition(top.appearanceEvents == ["willAppear", "didAppear"])
                 precondition(navigation.popViewController(animated: false) === top)
                 precondition(top.parent == nil && top.view.superview === navigation.view)
                 let completions = top.removalCompletions
@@ -1861,6 +1926,15 @@ final class UIKitNavigationTests: XCTestCase {
                 precondition(container.children == [top] && top.parent === container)
                 precondition(top.view.superview === container.view && top.view.window === window)
                 precondition(top.removalCompletions == completions)
+                precondition(top.appearanceEvents == ["willAppear", "didAppear"])
+
+                let child = MovingController()
+                top.addChild(child)
+                top.view.addSubview(child.view)
+                child.didMove(toParent: top)
+                window.layoutIfNeeded()
+                RunLoop.main.run(until: Date(timeIntervalSinceNow: 0.01))
+                precondition(child.appearanceEvents == ["willAppear", "didAppear"])
             }
             MainActor.assumeIsolated { verify() }
             """
