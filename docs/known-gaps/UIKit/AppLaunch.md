@@ -89,5 +89,9 @@ The public application identity probe installs a delegate locally and restores t
 This checks the delegate property in both probe hosts, not the installation of a delegate by an entry point.
 
 The public conformance run for `UIKit/AppLaunchQuarantined` again reported 102 of 111 passing, with the same
-nine failures named above. The callback failures await `UIKit/AppLaunchReentrantPresentation`. The quarantine
-decision requires the probe author's changes and repeat oracle observations under §7.2.
+nine failures named above. The callback failures await `UIKit/AppLaunchReentrantPresentation`.
+
+The quarantine repair discards the unstable observation and narrows its replacement to first appearance
+completion and root attachment after a bounded wait for both appearance callbacks. The public
+`root_move_did_replace` probe retains the detailed callback order and hierarchy observation. The
+replacement still requires three agreeing oracle runs under §7.2.
