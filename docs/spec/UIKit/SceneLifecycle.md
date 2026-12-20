@@ -284,12 +284,17 @@ using alternate inputs. The public oracle run has supplied the answers below.
 
 The target uses the configuration callback's presence or a manifest to opt into scene callbacks. A launch with neither still has an implicit window scene, as Q7 records. Activation changes state before calling the delegate, then posts the scene and application notifications in that order. These ordering choices await Q15–Q18.
 
-## Further oracle answers pending
+## Further oracle answers
 
-- Q12: `key_window_fallback` observes selection after hiding the key window with two remaining visible candidates.
-- Q13: `window_membership_lifetime` records weak-reference survival and membership after the last caller reference
-  is released, with a drained autorelease pool, for hidden and shown windows.
-- `window_membership` now records frame geometry as four Double components, which both recorder hosts support.
+- Q12: In `key_window_fallback`, three windows become key in creation order, then the first becomes key again.
+  Hiding the first selects the third, hiding the third selects the second, and hiding the second leaves none
+  of the three key. The target selects the last eligible visible window in membership order; this observation
+  also agrees with selection by most recent prior key status.
+- Q13: `window_membership_lifetime` records that a hidden or shown window belongs to the scene while the caller
+  holds it. After releasing the last caller reference and draining the autorelease pool, both windows are gone
+  and no longer appear in the scene's windows. The target uses weak membership.
+- The corrected `window_membership` records the same screen-sized frame and hidden/shown membership as the
+  original oracle observation, using four Double geometry components.
 
 ## Not probed
 
@@ -298,6 +303,8 @@ launch capture prerequisite; the scene-enabled variant and interruption capture 
 host cannot trigger a fresh scene connection or activation transition through the documented APIs in this memo.
 - Q15 to Q18. The app described above settles Q15 and Q17; variants of it, one for each case named, settle Q16; a system
   alert raised by the app and dismissed, or the app left by Home and opened again, settles Q18.
+- Q12 with conflicting membership and prior key orders: create three windows, make them key in reverse creation order,
+  then hide the current key and record which remaining window becomes key.
 - D16 for more than one scene: an app with two scenes in different states.
 - A configuration with a storyboard, and the window that comes from it: an app with a storyboard in its manifest.
 - A subclass of `UIWindowScene` as `sceneClass` that overrides the initializer: the app above with such a class.
