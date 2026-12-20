@@ -135,3 +135,5 @@ UserNotifications/FirstAppInventory
 
 SwiftData/FirstAppInventory
 UIKit/FirstAppInventory
+
+UserNotifications/Center

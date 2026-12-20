@@ -2,35 +2,69 @@
 
 // Declarations from docs/spec/UserNotifications/FirstAppInventory.md and docs/spec/UserNotifications/Center.md.
 @_exported import Foundation
+internal import Dispatch
 internal import NashiRuntime
 
 @objc(UNUserNotificationCenter)
 public class UNUserNotificationCenter: NSObject {
-    private init(unavailable: Void) { nashiUnimplemented("UNUserNotificationCenter.init") }
+    private nonisolated(unsafe) static let shared = UNUserNotificationCenter(fresh: ())
+    private static let settingsQueue = DispatchQueue(label: "org.nashi.UNUserNotificationCenter.settings")
+    private let lock = NSLock()
+    private weak var storedDelegate: (any UNUserNotificationCenterDelegate)?
+    private var pendingAuthorization: [@Sendable (Bool, (any Error)?) -> Void] = []
+
+    private init(fresh: Void) { super.init() }
 
     public class func current() -> UNUserNotificationCenter {
-        nashiUnimplemented("UNUserNotificationCenter.current()")
+        shared
     }
 
     public weak var delegate: (any UNUserNotificationCenterDelegate)? {
-        get { nashiUnimplemented("UNUserNotificationCenter.delegate") }
-        set { nashiUnimplemented("UNUserNotificationCenter.delegate") }
+        get {
+            lock.lock()
+            defer { lock.unlock() }
+            return storedDelegate
+        }
+        set {
+            lock.lock()
+            storedDelegate = newValue
+            lock.unlock()
+        }
     }
 
     public func getNotificationSettings(completionHandler: @escaping @Sendable (UNNotificationSettings) -> Void) {
-        nashiUnimplemented("UNUserNotificationCenter.getNotificationSettings(completionHandler:)")
+        Self.settingsQueue.async {
+            completionHandler(UNNotificationSettings(fresh: ()))
+        }
     }
 
     public nonisolated(nonsending) func notificationSettings() async -> UNNotificationSettings {
-        nashiUnimplemented("UNUserNotificationCenter.notificationSettings()")
+        await withCheckedContinuation { continuation in
+            Self.settingsQueue.async {
+                continuation.resume(returning: UNNotificationSettings(fresh: ()))
+            }
+        }
     }
 
     public nonisolated(nonsending) func requestAuthorization(options: UNAuthorizationOptions = []) async throws -> Bool {
-        nashiUnimplemented("UNUserNotificationCenter.requestAuthorization(options:)")
+        try await withCheckedThrowingContinuation { continuation in
+            requestAuthorization(options: options) { granted, error in
+                if let error {
+                    continuation.resume(throwing: error)
+                } else {
+                    continuation.resume(returning: granted)
+                }
+            }
+        }
     }
 
     public func requestAuthorization(options: UNAuthorizationOptions = [], completionHandler: @escaping @Sendable (Bool, (any Error)?) -> Void) {
-        nashiUnimplemented("UNUserNotificationCenter.requestAuthorization(options:completionHandler:)")
+        if options.contains(.provisional) {
+            nashiUnimplemented("UNUserNotificationCenter.requestAuthorization(options:completionHandler:)")
+        }
+        lock.lock()
+        pendingAuthorization.append(completionHandler)
+        lock.unlock()
     }
 
     public var supportsContentExtensions: Bool {
@@ -112,66 +146,72 @@ public protocol UNUserNotificationCenterDelegate: NSObjectProtocol {
 
 @objc(UNNotificationSettings)
 public class UNNotificationSettings: NSObject, NSCopying, NSSecureCoding {
-    private init(unavailable: Void) { nashiUnimplemented("UNNotificationSettings.init") }
+    fileprivate init(fresh: Void) { super.init() }
+
+    public override func isEqual(_ object: Any?) -> Bool {
+        object is UNNotificationSettings
+    }
+
+    public override var hash: Int { authorizationStatus.hashValue }
 
     public var authorizationStatus: UNAuthorizationStatus {
-        nashiUnimplemented("UNNotificationSettings.authorizationStatus")
+        .notDetermined
     }
 
     public var notificationCenterSetting: UNNotificationSetting {
-        nashiUnimplemented("UNNotificationSettings.notificationCenterSetting")
+        .notSupported
     }
 
     public var lockScreenSetting: UNNotificationSetting {
-        nashiUnimplemented("UNNotificationSettings.lockScreenSetting")
+        .notSupported
     }
 
     public var carPlaySetting: UNNotificationSetting {
-        nashiUnimplemented("UNNotificationSettings.carPlaySetting")
+        .notSupported
     }
 
     public var alertSetting: UNNotificationSetting {
-        nashiUnimplemented("UNNotificationSettings.alertSetting")
+        .notSupported
     }
 
     public var badgeSetting: UNNotificationSetting {
-        nashiUnimplemented("UNNotificationSettings.badgeSetting")
+        .notSupported
     }
 
     public var soundSetting: UNNotificationSetting {
-        nashiUnimplemented("UNNotificationSettings.soundSetting")
+        .notSupported
     }
 
     public var criticalAlertSetting: UNNotificationSetting {
-        nashiUnimplemented("UNNotificationSettings.criticalAlertSetting")
+        .notSupported
     }
 
     public var announcementSetting: UNNotificationSetting {
-        nashiUnimplemented("UNNotificationSettings.announcementSetting")
+        .notSupported
     }
 
     public var scheduledDeliverySetting: UNNotificationSetting {
-        nashiUnimplemented("UNNotificationSettings.scheduledDeliverySetting")
+        .notSupported
     }
 
     public var timeSensitiveSetting: UNNotificationSetting {
-        nashiUnimplemented("UNNotificationSettings.timeSensitiveSetting")
+        .notSupported
     }
 
     public var alertStyle: UNAlertStyle {
-        nashiUnimplemented("UNNotificationSettings.alertStyle")
+        .none
     }
 
     public var showPreviewsSetting: UNShowPreviewsSetting {
-        nashiUnimplemented("UNNotificationSettings.showPreviewsSetting")
+        .always
     }
 
     public var providesAppNotificationSettings: Bool {
-        nashiUnimplemented("UNNotificationSettings.providesAppNotificationSettings")
+        false
     }
 
     public var directMessagesSetting: UNNotificationSetting {
-        nashiUnimplemented("UNNotificationSettings.directMessagesSetting")
+        .notSupported
     }
 
     public required init?(coder: NSCoder) {
@@ -191,61 +231,61 @@ public class UNNotificationSettings: NSObject, NSCopying, NSSecureCoding {
     }
 }
 
-public enum UNNotificationSetting: RawRepresentable, Hashable, Sendable, BitwiseCopyable {
-    case notSupported
-    case disabled
-    case enabled
+@frozen public struct UNNotificationSetting: RawRepresentable, Hashable, Sendable, BitwiseCopyable {
+    public let rawValue: Int
+    public init?(rawValue: Int) { self.rawValue = rawValue }
 
-    public init?(rawValue: Int) { nashiUnimplemented("UNNotificationSetting.init(rawValue:)") }
-    public var rawValue: Int { nashiUnimplemented("UNNotificationSetting.rawValue") }
+    public static let notSupported = Self(rawValue: 0)!
+    public static let disabled = Self(rawValue: 1)!
+    public static let enabled = Self(rawValue: 2)!
 }
 
-public enum UNAlertStyle: RawRepresentable, Hashable, Sendable, BitwiseCopyable {
-    case none
-    case banner
-    case alert
+@frozen public struct UNAlertStyle: RawRepresentable, Hashable, Sendable, BitwiseCopyable {
+    public let rawValue: Int
+    public init?(rawValue: Int) { self.rawValue = rawValue }
 
-    public init?(rawValue: Int) { nashiUnimplemented("UNAlertStyle.init(rawValue:)") }
-    public var rawValue: Int { nashiUnimplemented("UNAlertStyle.rawValue") }
+    public static let none = Self(rawValue: 0)!
+    public static let banner = Self(rawValue: 1)!
+    public static let alert = Self(rawValue: 2)!
 }
 
-public enum UNShowPreviewsSetting: RawRepresentable, Hashable, Sendable, BitwiseCopyable {
-    case always
-    case whenAuthenticated
-    case never
+@frozen public struct UNShowPreviewsSetting: RawRepresentable, Hashable, Sendable, BitwiseCopyable {
+    public let rawValue: Int
+    public init?(rawValue: Int) { self.rawValue = rawValue }
 
-    public init?(rawValue: Int) { nashiUnimplemented("UNShowPreviewsSetting.init(rawValue:)") }
-    public var rawValue: Int { nashiUnimplemented("UNShowPreviewsSetting.rawValue") }
+    public static let always = Self(rawValue: 0)!
+    public static let whenAuthenticated = Self(rawValue: 1)!
+    public static let never = Self(rawValue: 2)!
 }
 
-public enum UNAuthorizationStatus: RawRepresentable, Hashable, Sendable, BitwiseCopyable {
-    case notDetermined
-    case denied
-    case authorized
-    case provisional
-    case ephemeral
+@frozen public struct UNAuthorizationStatus: RawRepresentable, Hashable, Sendable, BitwiseCopyable {
+    public let rawValue: Int
+    public init?(rawValue: Int) { self.rawValue = rawValue }
 
-    public init?(rawValue: Int) { nashiUnimplemented("UNAuthorizationStatus.init(rawValue:)") }
-    public var rawValue: Int { nashiUnimplemented("UNAuthorizationStatus.rawValue") }
+    public static let notDetermined = Self(rawValue: 0)!
+    public static let denied = Self(rawValue: 1)!
+    public static let authorized = Self(rawValue: 2)!
+    public static let provisional = Self(rawValue: 3)!
+    public static let ephemeral = Self(rawValue: 4)!
 }
 
 @frozen public struct UNAuthorizationOptions: OptionSet, Sendable, BitwiseCopyable {
     private let storage: UInt
 
-    public init(rawValue: UInt) { nashiUnimplemented("UNAuthorizationOptions.init(rawValue:)") }
-    public var rawValue: UInt { nashiUnimplemented("UNAuthorizationOptions.rawValue") }
+    public init(rawValue: UInt) { storage = rawValue }
+    public var rawValue: UInt { storage }
 
-    public static var sound: UNAuthorizationOptions { nashiUnimplemented("UNAuthorizationOptions.sound") }
-    public static var alert: UNAuthorizationOptions { nashiUnimplemented("UNAuthorizationOptions.alert") }
-    public static var badge: UNAuthorizationOptions { nashiUnimplemented("UNAuthorizationOptions.badge") }
-    public static var carPlay: UNAuthorizationOptions { nashiUnimplemented("UNAuthorizationOptions.carPlay") }
-    public static var criticalAlert: UNAuthorizationOptions { nashiUnimplemented("UNAuthorizationOptions.criticalAlert") }
-    public static var providesAppNotificationSettings: UNAuthorizationOptions { nashiUnimplemented("UNAuthorizationOptions.providesAppNotificationSettings") }
-    public static var provisional: UNAuthorizationOptions { nashiUnimplemented("UNAuthorizationOptions.provisional") }
+    public static var sound: UNAuthorizationOptions { Self(rawValue: 1 << 1) }
+    public static var alert: UNAuthorizationOptions { Self(rawValue: 1 << 2) }
+    public static var badge: UNAuthorizationOptions { Self(rawValue: 1 << 0) }
+    public static var carPlay: UNAuthorizationOptions { Self(rawValue: 1 << 3) }
+    public static var criticalAlert: UNAuthorizationOptions { Self(rawValue: 1 << 4) }
+    public static var providesAppNotificationSettings: UNAuthorizationOptions { Self(rawValue: 1 << 5) }
+    public static var provisional: UNAuthorizationOptions { Self(rawValue: 1 << 6) }
     @available(*, deprecated)
-    public static var announcement: UNAuthorizationOptions { nashiUnimplemented("UNAuthorizationOptions.announcement") }
+    public static var announcement: UNAuthorizationOptions { Self(rawValue: 1 << 7) }
     @available(*, deprecated)
-    public static var timeSensitive: UNAuthorizationOptions { nashiUnimplemented("UNAuthorizationOptions.timeSensitive") }
+    public static var timeSensitive: UNAuthorizationOptions { Self(rawValue: 1 << 8) }
 }
 
 @frozen public struct UNNotificationPresentationOptions: OptionSet, Sendable, BitwiseCopyable {

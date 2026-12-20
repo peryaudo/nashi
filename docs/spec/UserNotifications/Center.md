@@ -2,8 +2,7 @@
 # UserNotifications/Center
 
 Spec memo for `UNUserNotificationCenter` as the fake that PROMPT.md §8 L6 allows: what an app gets that is freshly
-installed and whose person has answered nothing. No oracle has run for this memo. What the pages leave open is listed under
-"Unspecified: confirm with a probe", and no answer is assumed. The declarations the first app needed, their compile probes
+installed and whose person has answered nothing. The public oracle records establish the answers below except Q7, which remains deferred. The declarations the first app needed, their compile probes
 and the answers about `Sendable` are in [FirstAppInventory.md](FirstAppInventory.md).
 
 ## Sources
@@ -80,37 +79,30 @@ return and nothing else here uses, `UNNotificationSetting`, `UNAlertStyle`, `UNS
 - Answers given through `nashi` (§8 L6) are not part of this item. So a request with `provisional`, which D7 answers without a
   person, traps. A request whose options Q7 shows to be answered without a prompt traps too, unless a golden gives the answer.
 
-## Unspecified: confirm with a probe
+## Oracle answers
 
-The rules for the probes follow the list.
-
-- Q1. Is `current()` the same object on every call (`===`), and on a background thread? Open answers: same; equal only; different.
-- Q2. `delegate` of the shared center before anything assigned it: `nil` or an object. The probe host must not have assigned it.
-  After assigning an object: is the same object read back? After `nil`: `nil`? After the last strong
-  reference to the delegate goes away: `nil`, as D2 implies? Each probe sets `delegate` back to `nil`.
-- Q3. `getNotificationSettings`: is the handler called before the call returns, or only later? Does it run on the
-  main thread when the call was made there? Do three calls in a row give their handlers in call order (D3)? Each handler notes its
-  number under a lock and the probe records the list.
-- Q4. Every property of the settings of a fresh app, each under a key of its own, by case name and by raw value:
-  `authorizationStatus`, `notificationCenterSetting`, `lockScreenSetting`, `carPlaySetting`, `alertSetting`, `badgeSetting`,
-  `soundSetting`, `criticalAlertSetting`, `announcementSetting`, `scheduledDeliverySetting`, `timeSensitiveSetting`,
-  `directMessagesSetting`, `alertStyle`, `showPreviewsSetting`, `providesAppNotificationSettings`. No rule generates these, so the
-  fifteen are to be recorded whole (R68). For each setting the open answers are its three cases; for
-  `authorizationStatus` any answer but `notDetermined` means that the app was not fresh.
-- Q5. Does `notificationSettings()` give the same fifteen values as the handler form? Do two calls give the
-  same object, equal objects (`==`), or unequal ones, and are their hashes equal?
-- Q6. `requestAuthorization(options: [.alert, .sound])` in a fresh app that nobody answers: after a bounded wait,
-  is the call pending, or did it give `true`, `false` or an error? If an error, its domain and code. While it is pending: does
-  `getNotificationSettings` answer at all (D3 could hold it back behind the request), and is the status
-  still `notDetermined`? Record "answered" apart from the status. The same for the completion form, with whether its handler ran.
-- Q7. The same with the empty option set, which is the default argument: pending like Q6, or answered at once, and with what? No
-  page says whether a request for nothing prompts.
-- Q8. The raw values. No page gives a number. For `UNAuthorizationStatus`, `UNNotificationSetting`, `UNAlertStyle` and
-  `UNShowPreviewsSetting`: `rawValue` of every case, and `init(rawValue:)` at -1 to 5 and at 10, recording for each input `nil`
-  or the case, and the `rawValue` read back. The answers to tell apart for a number without a case are `nil` and a value that
-  keeps the number; the app's own tests pass 10 for the status.
-- Q9. `rawValue` of all nine members of `UNAuthorizationOptions`, recorded whole, the two deprecated ones included; the
-  `rawValue` of `[]`, of `[.alert, .sound]`, and of `init(rawValue:)` at 0 and at `UInt.max`, to see whether unknown bits are kept.
+- Q1. `current_identity` and `current_background` record identity and equality on repeated calls and on a background thread.
+- Q2. `a_delegate_initial`, `delegate_assignment`, `delegate_clear` and `delegate_weak` record an initially nil delegate,
+  identity after assignment, nil after clearing, and release followed by nil when the last strong reference goes away.
+- Q3. `handler_timing` records that the settings callback runs after the call returns and off the main thread.
+  `handler_order` records callback order 0, 1, 2 for three successive calls.
+- Q4. `fresh_settings` records all fifteen properties: authorization is `notDetermined`, alert style is `none`,
+  previews are `always`, and `providesAppNotificationSettings` is false. All eleven notification settings are
+  `notSupported`, including `notificationCenterSetting`, so D8's documented default does not describe the fresh state.
+- Q5. `fresh_settings_async` records the same fifteen values. `settings_equality` records distinct objects that
+  compare equal and have equal hashes.
+- Q6. `zz_request_async` and `zz_request_completion` record no answer for an alert and sound request within
+  the bounded wait, with a successful settings callback and unchanged `notDetermined` status.
+- Q7. The empty options request remains unprobed. Confirm both forms, recording whether the request and settings callbacks
+  answer and the authorization status, granted value, and error domain/code as in Q6. Pending is the provisional
+  implementation choice until this is known.
+- Q8. `authorization_status_raw_cases` gives 0 through 4 in order: notDetermined, denied, authorized, provisional, ephemeral.
+  `notification_setting_raw_cases`, `alert_style_raw_cases` and `show_previews_setting_raw_cases` give 0 through 2 in
+  the case order in their respective declarations. The corresponding four `*_raw_init` probes record preservation
+  of the unknown raw values as well as the named ones. Represent these open integer domains with raw-value structs.
+- Q9. `authorization_options_raw_cases` gives successive single bits starting at bit zero: badge, sound, alert, carPlay,
+  criticalAlert, providesAppNotificationSettings, provisional, announcement, timeSensitive.
+  `authorization_options_raw_init` records 0 for empty, 6 for alert and sound, and preservation of all bits of UInt.max.
 
 ### Rules for these probes
 
@@ -166,6 +158,8 @@ that are never called and with annotated types, as in the inventory.
 - The Objective-C name of the `openSettingsFor` method is the one its own page gives for Objective-C.
 
 ## Not probed
+
+- Q7, the empty options authorization request, as described above.
 
 - The answer of a person, `provisional`, and every state after them: a probe would end the fresh state of the oracle's device. An
   oracle run that removes the app, requests, answers and removes it again would settle it; the harness has no such run.
