@@ -15,7 +15,9 @@ func probe_UIKit_SceneLifecycle_window_membership(_ r: Recorder) {
         r.record(label, [window.isHidden, window.isKeyWindow, window.windowScene === scene,
                          scene.windows.contains { $0 === window }])
     }
-    r.record("frame", window.frame, as: .geometry)
+    let frame = window.frame
+    r.record("frame", [Double(frame.origin.x), Double(frame.origin.y),
+                       Double(frame.size.width), Double(frame.size.height)], as: .geometry)
     record("initial")
     window.isHidden = false
     record("shown")

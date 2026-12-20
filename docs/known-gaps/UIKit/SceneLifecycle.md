@@ -50,6 +50,7 @@ delegate or call it. These have no oracle record and must not be reported as mat
 They wait for an app of Nashi's own whose launch the oracle logs (`harness/oracle-app-launch-log` in the backlog).
 `UIKit/AppLaunchStandalone`, the item behind it, has the sceneless launch only, so the scene-based log needs a line of its own.
 
-## Public probe pending correction
+## Public probe verification pending
 
-- `window_membership`: the Linux host traps in the recorder on the CGRect geometry value. The probe should record the four scalar frame components as an array, as the window frame probes in AppLaunch do. The oracle already records those components.
+- `window_membership` records the four scalar frame components as a geometry array. A fresh oracle and target run must verify the revised recording.
+- `window_membership_lifetime` and `key_window_fallback` await oracle observations.

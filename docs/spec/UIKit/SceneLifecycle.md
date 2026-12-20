@@ -198,8 +198,11 @@ In the probe host, with its own scene. The host declares no manifest, so these s
   change of any of these.
 - Q12. `scene.keyWindow` after one of two windows of the probe is made key, after the other is, and after the key one is
   hidden: the first, the second, or neither. Say only which of the probe's own windows it is.
+  With three visible windows, make each key in creation order, make the first key again, and hide it:
+  does selection favor the most recently key remaining window, the second window, or neither?
 - Q13. The order of `scene.windows` for two windows shown in turn, filtered to the probe's own: the order of making, the
-  order of showing, or its reverse.
+  order of showing, or its reverse. For hidden and shown windows, does the scene retain membership after
+  the caller releases its last strong reference and drains its autorelease pool?
 - Q14. `next` of a shown window with a scene, and `next` of the scene: the scene, the application, another object, or nil;
   and whether a scene whose delegate is a `UIResponder` gives that delegate instead. `scene.screen === UIScreen.main`.
 
@@ -281,8 +284,18 @@ using alternate inputs. The public oracle run has supplied the answers below.
 
 The target uses the configuration callback's presence or a manifest to opt into scene callbacks. A launch with neither still has an implicit window scene, as Q7 records. Activation changes state before calling the delegate, then posts the scene and application notifications in that order. These ordering choices await Q15–Q18.
 
+## Further oracle answers pending
+
+- Q12: `key_window_fallback` observes selection after hiding the key window with two remaining visible candidates.
+- Q13: `window_membership_lifetime` records weak-reference survival and membership after the last caller reference
+  is released, with a drained autorelease pool, for hidden and shown windows.
+- `window_membership` now records frame geometry as four Double components, which both recorder hosts support.
+
 ## Not probed
-- Window membership retention after the last caller reference is released, and fallback key selection among three visible windows; record weak references, membership and key identity.
+
+Q15–Q18 remain pending on standalone oracle app launch logging. The existing harness backlog item supplies the
+launch capture prerequisite; the scene-enabled variant and interruption capture are still required. The per-probe
+host cannot trigger a fresh scene connection or activation transition through the documented APIs in this memo.
 - Q15 to Q18. The app described above settles Q15 and Q17; variants of it, one for each case named, settle Q16; a system
   alert raised by the app and dismissed, or the app left by Home and opened again, settles Q18.
 - D16 for more than one scene: an app with two scenes in different states.
