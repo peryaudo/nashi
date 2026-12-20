@@ -1,0 +1,13 @@
+{
+  "probe": "Foundation/NSError/compile_ownership_constant_NSUserCancelledError",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "18a92d51beb116c60c3d621c3ccb475841ead680bf1d70aae47acee2537b6048"
+}
