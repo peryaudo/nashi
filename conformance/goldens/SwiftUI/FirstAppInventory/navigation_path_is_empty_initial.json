@@ -1,0 +1,13 @@
+{
+  "probe": "SwiftUI/FirstAppInventory/navigation_path_is_empty_initial",
+  "records": [
+    {
+      "key": "isEmpty",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d2400cdb49f968c08d9d9ae9f94e4a41486bea1aae1d79ae8a737e513d2dc796"
+}

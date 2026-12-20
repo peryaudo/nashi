@@ -1,0 +1,13 @@
+{
+  "probe": "SwiftUI/FirstAppInventory/compile_ownership_member_NavigationPath_isEmpty",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2a00612fcd1d60306e6107bd0d5219b353800c4d5f08026c6dc25b0bb4e17f8f"
+}
