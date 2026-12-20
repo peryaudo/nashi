@@ -534,7 +534,7 @@ public extension View {
     nonisolated func hidden() -> some View { nashiUnimplemented("View.hidden()") }
     nonisolated func ignoresSafeArea(_ regions: SafeAreaRegions = .all, edges: Edge.Set = .all) -> some View { nashiUnimplemented("View.ignoresSafeArea(_:edges:)") }
     nonisolated func listStyle<S>(_ style: S) -> some View where S : ListStyle { nashiUnimplemented("View.listStyle(_:)") }
-    nonisolated func modifier<T>(_ modifier: T) -> ModifiedContent<Self, T> where T : ViewModifier { nashiUnimplemented("View.modifier(_:)") }
+    nonisolated func modifier<T>(_ modifier: T) -> ModifiedContent<Self, T> { nashiUnimplemented("View.modifier(_:)") }
     nonisolated func multilineTextAlignment(_ alignment: TextAlignment) -> some View { nashiUnimplemented("View.multilineTextAlignment(_:)") }
     nonisolated func navigationBarTitle(_ titleKey: LocalizedStringKey) -> some View { nashiUnimplemented("View.navigationBarTitle(_:)") }
     nonisolated func navigationBarTitle<S>(_ title: S) -> some View where S : StringProtocol { nashiUnimplemented("View.navigationBarTitle(_:)") }

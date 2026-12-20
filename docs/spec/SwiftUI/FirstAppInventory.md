@@ -318,6 +318,12 @@ The subsequent oracle commit `2629f8b0e6` records goldens for the six repaired p
   would establish their content constraints.
 - `ViewBuilder.buildBlock(_:)` and `buildIf(_:)` with a non-View argument, such as
   `Int`, would establish whether their omitted constraints permit such content.
+- The [documented `View.modifier(_:)`](https://developer.apple.com/documentation/swiftui/view/modifier(_:))
+  signature leaves its generic modifier parameter unconstrained. The target follows
+  that declaration. `compile_ownership_member_modifier` uses a `ViewModifier`
+  conformer. An unused generic function accepting `V: View` and unconstrained `T`,
+  returning `ModifiedContent<V, T>` from `view.modifier(value)`, would establish
+  whether the oracle compiler accepts the unconstrained signature.
 - `PreviewTrait<Int>.fixedLayout(width:height:)` would establish whether the
   fixed-layout member is limited to `Preview.ViewTraits`.
 - The generic interpolation overloads with typed Int8, UInt, and other fixed-width
