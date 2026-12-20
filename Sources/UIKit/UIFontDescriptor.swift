@@ -9,20 +9,29 @@ internal import NashiRuntime
 @objc(UIFontDescriptor)
 open class UIFontDescriptor: NSObject, @unchecked Sendable {
     internal let font: UIFont
+    private let convertedTraits: SymbolicTraits?
 
-    internal init(font: UIFont) {
+    internal init(font: UIFont, convertedTraits: SymbolicTraits? = nil) {
         self.font = font
+        self.convertedTraits = convertedTraits
         super.init()
     }
 
     open var pointSize: CGFloat { font.pointSize }
     open var postscriptName: String { font.fontName }
-    open var symbolicTraits: UIFontDescriptor.SymbolicTraits { font.weight >= .semibold ? .traitBold : [] }
+    open var symbolicTraits: UIFontDescriptor.SymbolicTraits { convertedTraits ?? font.traits }
     open func withSymbolicTraits(_ symbolicTraits: UIFontDescriptor.SymbolicTraits) -> UIFontDescriptor? {
-        guard symbolicTraits.subtracting(.traitBold).isEmpty else { return nil }
-        let bold = symbolicTraits.contains(.traitBold)
-        guard let variant = font.withBoldTrait(bold) else { return nil }
-        return UIFontDescriptor(font: variant)
+        guard symbolicTraits.subtracting([.traitBold, .traitItalic]).isEmpty else {
+            nashiUnimplemented("UIFontDescriptor.withSymbolicTraits(_:)")
+        }
+        guard let variant = font.withTraits(symbolicTraits) else { return nil }
+        var traits = variant.traits
+        // S21: the intermediate system descriptor carries bit 14,
+        // except for the large-title italic conversion.
+        if font.isSystem && !(font.style == .largeTitle && symbolicTraits == .traitItalic) {
+            traits.formUnion(SymbolicTraits(rawValue: 1 << 14))
+        }
+        return UIFontDescriptor(font: variant, convertedTraits: traits)
     }
 }
 

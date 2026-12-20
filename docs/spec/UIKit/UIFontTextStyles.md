@@ -117,16 +117,16 @@ The target has no Apple font. These are choices of Nashi, not statements about A
 - T2. The vertical metrics that `UIFont` reports for a system font are the observed ones, by the linear rule above, not those of
   Liberation Sans. The trial names this as what removes the height differences from layout. If S5 or S6 disproves the rule at a size
   or weight, what the goldens show there replaces it.
-- T3. `leading`, `capHeight` and `xHeight` of a system font follow S5 in the same way.
+- T3. `leading` and `capHeight` of a system font follow S5. X-height is computed from the current size and weight by the optical model of S16.
 - T4. The regular face serves the weights below semibold, the bold face semibold and above. `headline` uses the bold face: O4 shows it
   wider than body, and in the trial that face meets the size allowance for five strings of six and the regular one for two. The
-  other six styles use the regular face. S8 asks for the weights.
+  other six first-app styles use the regular face. Both extra-large title styles have bold weight, as the S21 observations confirm.
 - T5. By the trial's counts this choice puts 30 of the 42 recorded strings within the allowance: title1 5 of 6, headline 5, callout 6,
   caption1 2, caption2 2, footnote 4, body 6. The trial has no shaping, so the numbers of the target may differ. No correction of the
   widths may be fitted to single strings or goldens (PROMPT.md §2.3.1). A probe that the choice cannot meet goes to the gaps
   file with its numbers. The target judge records 30/42 PASS and 12 FAIL with shaping; see the SystemFont gaps file.
 - T6. The implementation loads the system-installed Liberation Sans regular and bold faces from the distribution font directories.
-  It shares the process font registry and HarfBuzz shaper with CoreText through the private backend of ADR-0267. Missing faces trap.
+  The Italic and Bold Italic faces of the same family serve the observed descriptor conversions. It shares the process font registry and HarfBuzz shaper with CoreText through the private backend of ADR-0267. Missing faces trap.
 - T7. `fontName` and `familyName` of a system font are not matched: the target has another font. They trap until an area
   needs them.
 
@@ -187,11 +187,23 @@ The target has no Apple font. These are choices of Nashi, not statements about A
   in the recorded resize. Preferred lineHeight excludes leading, even
   when leading is nonzero, qualifying D11.
 
-The default-style table and named-weight ratios in the implementation come
-from these public records. The ratios observed at 17 are used provisionally
-for other system sizes. This does not establish the optical-sizing rule.
+The default-style size and leading table comes from these public records.
+The S16 public samples show two optical plateaus, below 17 and above
+28 points, and the two changes in slope near 19 and 24 points. The
+implementation uses the full named-weight profiles at these four
+optical anchors, linearly interpolates between them in size and between
+adjacent named weights, then rounds to a design unit. It applies the
+same model to preferred, resized, and descriptor-derived fonts. This
+is a general approximation of the observed slopes; the samples do not
+establish Apple's exact rounding and intermediate-weight mapping.
+Residual differences are recorded in the gaps file.
 
 ## Not probed
+
+- Consecutive symbolic-trait conversions and combined bold-and-italic
+  requests, for example requesting bold on body and then clearing it,
+  or requesting both simultaneously. The named-font italic request and
+  other symbolic-trait bits also need their own observations.
 
 - The exact optical-size mapping between the observed design-unit steps,
   and weight mapping between named weights. An authoritative rule, or
@@ -232,7 +244,7 @@ sources are under
   the nearest named weight alone does not explain the intermediate results.
   The `system_xheight_resize_*` pairs have matching resized and direct
   x-heights at their recorded destinations. These samples do not establish
-  the continuous optical-size and custom-weight mapping.
+  the exact continuous optical-size and custom-weight mapping. The target uses the piecewise optical model described above.
 - S17. The `system_factory_*` and `bold_factory_*` records show zero
   gives zero metrics, negative sizes (including negative infinity) and
   NaN give 12-point metrics. The weighted factory instead gives 12 points
@@ -314,12 +326,28 @@ comparison tolerance has been changed.
   trait flags are preserved; the explicit bold and italic flags identify
   those variants directly.
 
-  S9 only establishes the bold descriptor behavior for body, headline and
-  title1. The remaining style and weight conversions are oracle questions.
-  In particular, the original bold flag may follow a weight threshold,
-  differ between factories or differ between styles. A requested trait
-  conversion may be unavailable, preserve the original weight or select
-  another weight. Comparing x-height at the original point size against
-  S16's public metrics can distinguish resulting weights where their
-  x-heights differ. The probes do not measure text widths, so a difference
-  in the selected replacement face cannot conceal these metric observations.
+  All recorded S21 conversions return a descriptor. The intermediate
+  descriptor reports bit 14 in addition to the returned font's bold and
+  italic bits, except for the large-title italic conversion, which
+  reports only italic. The resulting UIFont reports only the face traits.
+  These are raw values from the public `symbolicTraits` API; no meaning
+  is assigned to bit 14 beyond its observed presence.
+
+  The `style_traits_*` records establish that headline and both extra-large
+  titles retain bold when requested traits omit it. Both extra-large titles
+  have the original bold weight, select black for the explicit bold
+  conversion, and retain bold weight for italic and empty traits. The
+  bold conversion of largeTitle, title1 and title2 uses bold; the other
+  styles use semibold. Italic conversion preserves each original style
+  weight. The `weight_traits_*` records show that explicit bold preserves
+  every named weight except regular (which becomes semibold), and
+  clearing bold or requesting italic on a bold weighted font selects
+  regular. The ordinary and bold factory records follow the same pattern.
+  Here the inferred weights are those whose x-height matches the recorded
+  font at the same size in S16. The implementation resolves the Italic and
+  Bold Italic faces of the selected system-installed Liberation Sans
+  family for the observed italic conversions.
+
+  Requests with trait bits outside bold and italic are unimplemented.
+  Named-font italic conversion remains unobserved and traps rather
+  than assuming that no matching font exists.

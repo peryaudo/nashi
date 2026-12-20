@@ -8,8 +8,12 @@ What the area leaves out. The memo is `docs/spec/UIKit/UIFontTextStyles.md`. `ap
 
 Outside the goal of the area; each reaches `nashiUnimplemented`.
 
-- `systemFont(ofSize:weight:width:)`, `italicSystemFont(ofSize:)`, `monospacedSystemFont(ofSize:weight:)` and
-  `monospacedDigitSystemFont(ofSize:weight:)`: the two faces of the replacement family have no such variants.
+- `systemFont(ofSize:weight:width:)`, `monospacedSystemFont(ofSize:weight:)` and
+  `monospacedDigitSystemFont(ofSize:weight:)`: the selected replacement family is proportional and the width variants are out of scope.
+- `italicSystemFont(ofSize:)` as a standalone factory remains out of scope;
+  italic system descriptor conversions use the installed italic faces.
+- `UIFontDescriptor.withSymbolicTraits(_:)` with unsupported trait bits,
+  or an italic request for a named font. These trap pending observation.
 - `familyNames` and `fontNames(forFamilyName:)`: the list of fonts installed on a device.
 - `fontName` and `familyName` of a system font, whose face on the target is another one.
 - Archiving: `init(coder:)` and `encode(with:)`.
@@ -47,61 +51,36 @@ The compile probes `compile_UIFont_TextStyle_metrics` and
 
 ## Public judge results
 
-The Nashi-target judge reports 240/305 PASS and 65 FAIL. The two
-missing-type compile probes above remain the known gaps. Every named-font
-metric, lookup, descriptor, equality, resize, measurement and factory
-boundary probe passes. The system and bold factory boundary probes and
-unknown-style fallback probes pass. All 30 new resize and descriptor-size
-boundary probes and the three nonfinite-weight probes at 17 points pass.
+The Nashi-target judge reports 353/379 PASS and 26 FAIL. The two
+missing-type compile probes remain known gaps. All named-font behavioral
+probes, original metrics probes, independent descriptor metric probes,
+resize/descriptor boundary probes and nonfinite-weight boundary probes
+pass.
 
-The width distinctions in these six probes cannot be reproduced by the
-two physical faces of Liberation Sans. A planner decision is needed
-about the replacement-family constraint or the exact width observations.
+The six exact width comparisons cannot be reproduced by the two upright
+physical faces of Liberation Sans. A planner decision is needed about
+the replacement-family constraint or the exact width observations.
 
 - `body_weight_comparison`, `bold_weight_comparison`, `headline_weight_comparison`
 - `descriptor_bold_body`, `descriptor_bold_headline`, `descriptor_bold_title1`
 
-The three descriptor probes also fail optical x-height observations, as
-do `descriptor_metrics_body`, `descriptor_metrics_headline`,
-`descriptor_metrics_title1`, `system_metrics_fractional` and
-`system_metrics_large`.
+The other 18 failing probes record optical-size rounding differences.
+The model now uses the full named-weight profiles at the two plateaus
+and two changes of slope, interpolates in size and weight, and rounds
+to a design unit. The remaining recorded differences are in x-height;
+for example regular at 18 expected 9.457031 and got 9.465820, and bold
+at 22 expected 11.666016 and got 11.655273. The custom weight 0.125 at
+17 expected 8.989746 and got 8.981445. Each of these differences is one
+design unit at its respective point size. The exact intermediate mapping
+remains to be established.
 
-All 49 expanded optical-size probes fail. The ratios observed at 17
-do not establish the actual size and custom-weight mapping. The groups
-below name the complete failing set (each row lists the three or two
-suffixes for the stated prefix):
-
-| Prefix | Suffixes |
-|---|---|
-| `system_xheight_black_` | `lower`, `transition`, `upper` |
-| `system_xheight_bold_` | `lower`, `transition`, `upper` |
-| `system_xheight_heavy_` | `lower`, `transition`, `upper` |
-| `system_xheight_light_` | `lower`, `transition`, `upper` |
-| `system_xheight_medium_` | `lower`, `transition`, `upper` |
-| `system_xheight_regular_` | `lower`, `transition`, `upper` |
-| `system_xheight_semibold_` | `lower`, `transition`, `upper` |
-| `system_xheight_thin_` | `lower`, `transition`, `upper` |
-| `system_xheight_ultraLight_` | `lower`, `transition`, `upper` |
-| `system_xheight_custom_` | `large`, `small`, `transition` |
-| `system_xheight_resize_black_from_` | `large`, `small` |
-| `system_xheight_resize_bold_from_` | `large`, `small` |
-| `system_xheight_resize_heavy_from_` | `large`, `small` |
-| `system_xheight_resize_light_from_` | `large`, `small` |
-| `system_xheight_resize_medium_from_` | `large`, `small` |
-| `system_xheight_resize_regular_from_` | `large`, `small` |
-| `system_xheight_resize_semibold_from_` | `large`, `small` |
-| `system_xheight_resize_thin_from_` | `large`, `small` |
-| `system_xheight_resize_ultraLight_from_` | `large`, `small` |
-
-The remaining expanded optical probe is `system_xheight_resize_custom`.
-
-The three new nonfinite-weight probes at 28 points also fail only at
-x-height, reflecting the same optical-size dependency after normalization
-of the weight:
-
-- `weighted_factory_large_weight_infinity`: expected 15.093750, got 15.367188.
-- `weighted_factory_large_weight_nan`: expected 14.218750, got 14.710938.
-- `weighted_factory_large_weight_negative_infinity`: expected 14.218750, got 14.710938.
+- `style_traits_title2_bold`
+- `system_xheight_black_transition`, `system_xheight_bold_transition`
+- `system_xheight_custom_large`, `system_xheight_custom_small`, `system_xheight_custom_transition`
+- `system_xheight_heavy_transition`, `system_xheight_light_transition`, `system_xheight_medium_transition`
+- `system_xheight_regular_lower`, `system_xheight_regular_transition`
+- `system_xheight_resize_custom`, `system_xheight_resize_heavy_from_large`, `system_xheight_resize_heavy_from_small`
+- `system_xheight_semibold_lower`, `system_xheight_semibold_transition`, `system_xheight_thin_transition`, `system_xheight_ultraLight_transition`
 
 See [SystemFont](SystemFont.md) for the 12 shaped measurements outside
 the system-font allowance.

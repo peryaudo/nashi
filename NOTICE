@@ -295,6 +295,13 @@ Test fonts (conformance/fonts/, not part of the product):
   Liberation Sans Regular and Bold 2.1.5, digitized data copyright (c)
   2010 Google Corporation, copyright (c) 2012 Red Hat, Inc.;
   SIL Open Font License 1.1 (conformance/fonts/LiberationSans-OFL.txt).
+  The repository copies are recorded in ADR-0264.
+
+System font faces (system-installed):
+  Liberation Sans Regular, Bold, Italic and Bold Italic, 2.1.5,
+  fonts-liberation package, digitized data copyright (c) 2010 Google
+  Corporation, copyright (c) 2012 Red Hat, Inc.; SIL Open Font License
+  1.1. UIKit uses these at runtime (ADR-0267).
 
 Profiler page tests only (not bundled):
   GNOME GJS, MIT or LGPL-2.0-or-later, installed by the system.

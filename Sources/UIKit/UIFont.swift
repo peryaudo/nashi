@@ -40,7 +40,13 @@ open class UIFont: NSObject, NSCopying, NSSecureCoding, @unchecked Sendable {
 
     open class func preferredFont(forTextStyle style: UIFont.TextStyle) -> UIFont {
         guard let metrics = style.metricsAtDefaultSize else { return system(size: 12, weight: .regular, style: style) }
-        return system(size: metrics.size, weight: style == .headline || style == .extraLargeTitle2 ? .semibold : .regular, style: style)
+        let weight: Weight
+        switch style {
+        case .extraLargeTitle, .extraLargeTitle2: weight = .bold
+        case .headline: weight = .semibold
+        default: weight = .regular
+        }
+        return system(size: metrics.size, weight: weight, style: style)
     }
     open class func preferredFont(
         forTextStyle style: UIFont.TextStyle, compatibleWith traitCollection: UITraitCollection?
@@ -59,13 +65,21 @@ open class UIFont: NSObject, NSCopying, NSSecureCoding, @unchecked Sendable {
     ) -> UIFont { nashiUnimplemented("UIFont.systemFont(ofSize:weight:width:)") }
     open class func boldSystemFont(ofSize fontSize: CGFloat) -> UIFont { system(size: fontSize >= 0 ? fontSize : 12, weight: .semibold, boldFactory: true) }
 
-    internal static func system(size: CGFloat, weight: Weight, style: TextStyle? = nil, boldFactory: Bool = false) -> UIFont {
+    internal static func system(size: CGFloat, weight: Weight, style: TextStyle? = nil,
+                                boldFactory: Bool = false, italic: Bool = false) -> UIFont {
         let effectiveWeight = weight.clampedToSystemRange
-        let face = effectiveWeight >= .semibold ? systemBoldFace : systemRegularFace
+        let face: FontFace
+        if italic {
+            face = effectiveWeight >= .semibold ? systemBoldItalicFace : systemItalicFace
+        } else {
+            face = effectiveWeight >= .semibold ? systemBoldFace : systemRegularFace
+        }
         return UIFont(size: size, weight: effectiveWeight, face: face, isSystem: true, style: style, boldFactory: boldFactory)
     }
     private static let systemRegularFace = installedFace(variant: "Regular")
     private static let systemBoldFace = installedFace(variant: "Bold")
+    private static let systemItalicFace = installedFace(variant: "Italic")
+    private static let systemBoldItalicFace = installedFace(variant: "BoldItalic")
 
     private static func installedFace(variant: String) -> FontFace {
         for directory in ["/usr/share/fonts/truetype/liberation", "/usr/share/fonts/truetype/liberation2"] {
@@ -76,15 +90,44 @@ open class UIFont: NSObject, NSCopying, NSSecureCoding, @unchecked Sendable {
         nashiUnimplemented("UIFont.systemFont(ofSize:weight:)")
     }
 
-    internal func withBoldTrait(_ bold: Bool) -> UIFont? {
-        if bold == (weight >= .semibold) { return self }
-        if isSystem {
-            // The title1 descriptor width agrees with bold in S9; body agrees with semibold.
-            let newWeight: Weight = bold ? (style == .title1 ? .bold : .semibold) : .regular
-            return Self.system(size: size, weight: newWeight, style: style)
+    internal var traits: UIFontDescriptor.SymbolicTraits {
+        var result: UIFontDescriptor.SymbolicTraits = []
+        if weight >= .semibold { result.insert(.traitBold) }
+        if face.subfamily.lowercased().contains("italic") { result.insert(.traitItalic) }
+        return result
+    }
+
+    internal func withTraits(_ requested: UIFontDescriptor.SymbolicTraits) -> UIFont? {
+        let bold = requested.contains(.traitBold)
+        let italic = requested.contains(.traitItalic)
+        if !isSystem {
+            guard !italic else { nashiUnimplemented("UIFontDescriptor.withSymbolicTraits(_:)") }
+            if bold == traits.contains(.traitBold) { return self }
+            guard let variant = FontRegistry.shared.variant(of: face, bold: bold) else { return nil }
+            return UIFont(size: size, weight: bold ? .bold : .regular, face: variant, isSystem: false)
         }
-        guard let variant = FontRegistry.shared.variant(of: face, bold: bold) else { return nil }
-        return UIFont(size: size, weight: bold ? .bold : .regular, face: variant, isSystem: false)
+
+        let newWeight: Weight
+        if let style {
+            // S21: preferred styles retain their base weight when traits
+            // are cleared, and their explicit bold variant is style-specific.
+            if bold {
+                switch style {
+                case .extraLargeTitle, .extraLargeTitle2: newWeight = .black
+                case .largeTitle, .title1, .title2: newWeight = .bold
+                default: newWeight = .semibold
+                }
+            } else {
+                newWeight = weight
+            }
+        } else if bold {
+            // S21: a weighted face other than regular keeps its weight.
+            newWeight = weight == .regular ? .semibold : weight
+        } else {
+            newWeight = weight >= .semibold ? .regular : weight
+        }
+        if newWeight == weight && italic == traits.contains(.traitItalic) { return self }
+        return Self.system(size: size, weight: newWeight, style: style, italic: italic)
     }
 
     open class func italicSystemFont(ofSize fontSize: CGFloat) -> UIFont { nashiUnimplemented("UIFont.italicSystemFont(ofSize:)") }
@@ -139,11 +182,7 @@ open class UIFont: NSObject, NSCopying, NSSecureCoding, @unchecked Sendable {
         guard pointSize.isFinite else { return .nan }
         if !isSystem { return face.xHeight * scale }
         if isUnknownStyle { return pointSize * 6.275391 / 12 }
-        if let metrics = style?.metricsAtDefaultSize {
-            let originalWeight: Weight = style == .headline || style == .extraLargeTitle2 ? .semibold : .regular
-            if weight == originalWeight { return pointSize * metrics.xUnits / 2048 }
-        }
-        return pointSize * weight.xUnitsAtDefaultSize / 2048
+        return pointSize * weight.xHeightUnits(at: pointSize) / 2048
     }
     open var lineHeight: CGFloat {
         if !isSystem && pointSize.isFinite { return ascender - descender + leading }
@@ -194,21 +233,21 @@ extension UIFont {
         public static var caption1: UIFont.TextStyle { TextStyle(rawValue: "UICTFontTextStyleCaption1") }
         public static var caption2: UIFont.TextStyle { TextStyle(rawValue: "UICTFontTextStyleCaption2") }
         // Complete default-style domain, from preferred_* public records.
-        internal var metricsAtDefaultSize: (size: CGFloat, leading: CGFloat, xUnits: CGFloat)? {
+        internal var metricsAtDefaultSize: (size: CGFloat, leading: CGFloat)? {
             switch self {
-            case .largeTitle: return (34, 0.425781, 1040)
-            case .title1: return (28, 0.585937, 1040)
-            case .title2: return (22, 1.746094, 1058)
-            case .title3: return (20, 1.132813, 1069)
-            case .headline: return (17, 1.712891, 1093)
-            case .subheadline: return (15, 2.099609, 1078)
-            case .body: return (17, 1.712891, 1078)
-            case .callout: return (16, 1.90625, 1078)
-            case .footnote: return (13, 2.486328, 1078)
-            case .caption1: return (12, 1.679687, 1078)
-            case .caption2: return (11, -0.126953, 1078)
-            case .extraLargeTitle: return (36, -0.960937, 1072)
-            case .extraLargeTitle2: return (28, 0.585937, 1072)
+            case .largeTitle: return (34, 0.425781)
+            case .title1: return (28, 0.585937)
+            case .title2: return (22, 1.746094)
+            case .title3: return (20, 1.132813)
+            case .headline: return (17, 1.712891)
+            case .subheadline: return (15, 2.099609)
+            case .body: return (17, 1.712891)
+            case .callout: return (16, 1.90625)
+            case .footnote: return (13, 2.486328)
+            case .caption1: return (12, 1.679687)
+            case .caption2: return (11, -0.126953)
+            case .extraLargeTitle: return (36, -0.960937)
+            case .extraLargeTitle2: return (28, 0.585937)
             default: return nil
             }
         }
@@ -237,13 +276,43 @@ extension UIFont {
             return self
         }
 
-        internal var xUnitsAtDefaultSize: CGFloat {
-            let metrics: [(Weight, CGFloat)] = [
-                (.ultraLight, 1076), (.thin, 1077), (.light, 1077),
-                (.regular, 1078), (.medium, 1086), (.semibold, 1093),
-                (.bold, 1101), (.heavy, 1113), (.black, 1124),
-            ]
-            return metrics.min { abs($0.0.rawValue - rawValue) < abs($1.0.rawValue - rawValue) }!.1
+        // The observed optical transition has two plateaus and changes
+        // slope near 19 and 24 points (S16). Include every named weight.
+        private static let opticalSizes: [CGFloat] = [17, 19, 24, 28]
+        private static let opticalMetrics: [(weight: Weight, units: [CGFloat])] = [
+            (.ultraLight, [1076, 1073, 1047, 1040]),
+            (.thin,       [1077, 1073, 1047, 1040]),
+            (.light,      [1077, 1074, 1047, 1040]),
+            (.regular,    [1078, 1075, 1047, 1040]),
+            (.medium,     [1086, 1083, 1058, 1052]),
+            (.semibold,   [1093, 1090, 1066, 1060]),
+            (.bold,       [1101, 1098, 1077, 1072]),
+            (.heavy,      [1113, 1111, 1093, 1089]),
+            (.black,      [1124, 1122, 1108, 1104]),
+        ]
+
+        internal func xHeightUnits(at size: CGFloat) -> CGFloat {
+            let sizes = Self.opticalSizes
+            let profiles = Self.opticalMetrics
+
+            func units(_ profile: [CGFloat]) -> CGFloat {
+                if size <= sizes[0] { return profile[0] }
+                for i in 1..<sizes.count where size <= sizes[i] {
+                    let fraction = (size - sizes[i - 1]) / (sizes[i] - sizes[i - 1])
+                    return profile[i - 1] + fraction * (profile[i] - profile[i - 1])
+                }
+                return profile[profile.count - 1]
+            }
+
+            if self <= profiles[0].weight { return units(profiles[0].units).rounded() }
+            for i in 1..<profiles.count where self <= profiles[i].weight {
+                let lower = profiles[i - 1]
+                let upper = profiles[i]
+                let fraction = (rawValue - lower.weight.rawValue) / (upper.weight.rawValue - lower.weight.rawValue)
+                let lowerUnits = units(lower.units)
+                return (lowerUnits + fraction * (units(upper.units) - lowerUnits)).rounded()
+            }
+            return units(profiles[profiles.count - 1].units).rounded()
         }
 
     }
