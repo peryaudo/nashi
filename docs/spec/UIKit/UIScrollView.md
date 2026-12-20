@@ -387,9 +387,12 @@ remain separate.
   content insets. Both bottom-overlapping snapshots are consistent
   with the additional 28-point lower clearance.
 
-## Not probed
+## Lower indicator clearance probe awaiting oracle answer
 
-- A viewport ending 35 to 61 points above the bottom of the screen has
-  zero bottom safe inset. No snapshot in this range establishes whether
-  lower track padding begins at the safe-area boundary or the larger
-  excluded region suggested by the observed 28-point clearance.
+- S23: `snapshot_indicator_safe_area_bottom_clearance` uses the same viewport
+  dimensions, content size, adjustment behavior and assigned offset as the
+  bottom-only snapshot, but ends 40 points above the bottom of the screen.
+  It records the safe and adjusted insets, offset and full indicator hierarchy.
+  A zero bottom safe inset paired with additional track padding would distinguish
+  a larger indicator exclusion region from clearance activated only by a positive
+  bottom safe inset. The oracle answer for this input is pending.
