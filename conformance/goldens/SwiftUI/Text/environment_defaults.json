@@ -12,32 +12,27 @@
       "value": "leading"
     },
     {
-      "key": "mountedFontIsNil",
-      "kind": "value",
-      "value": true
-    },
-    {
-      "key": "mountedFontIsTitle",
-      "kind": "value",
-      "value": false
-    },
-    {
-      "key": "mountedAlignment",
-      "kind": "value",
-      "value": "leading"
-    },
-    {
       "key": "initialCounts",
       "kind": "value",
       "value": {
+        "mounted": 1,
         "root": 1
+      }
+    },
+    {
+      "key": "initialEnvironment",
+      "kind": "value",
+      "value": {
+        "mountedAlignment": "leading",
+        "mountedFontIsNil": "true",
+        "mountedFontIsTitle": "false"
       }
     },
     {
       "key": "initialFrames",
       "kind": "geometry",
       "value": {
-        "child": [181.0, 441.0, 40.0, 20.0, 40.0, 20.0]
+        "mounted": [181.0, 441.0, 40.0, 20.0, 40.0, 20.0]
       }
     },
     {
@@ -66,5 +61,5 @@
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "891fefcec784940b7d232b3054de82d79eb55a359b5ad20ae74a7e482b270342"
+  "source_sha256": "686b035ab574df60e21fc952fcb7a8282acbd067c860f2db1ed7165d431a7db9"
 }

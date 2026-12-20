@@ -4,10 +4,50 @@
     {
       "key": "testFontAvailable",
       "kind": "value",
-      "value": false
+      "value": true
+    },
+    {
+      "key": "initialCounts",
+      "kind": "value",
+      "value": {
+        "root": 1
+      }
+    },
+    {
+      "key": "initialFrames",
+      "kind": "geometry",
+      "value": {
+        "boldFace": [146.0, 471.0, 110.0, 20.0, 110.0, 20.0],
+        "emphasized": [146.0, 431.0, 110.0, 20.0, 110.0, 20.0],
+        "regular": [146.0, 411.0, 110.0, 20.0, 110.0, 20.0],
+        "weight": [146.0, 451.0, 110.0, 20.0, 110.0, 20.0]
+      }
+    },
+    {
+      "key": "initialTree",
+      "kind": "snapshot",
+      "value": {
+        "accessibilityElements": [],
+        "alpha": 1.0,
+        "backgroundColor": [1.0, 1.0, 1.0, 1.0],
+        "bounds": [0.0, 0.0, 402.0, 874.0],
+        "children": [],
+        "class": "<private>",
+        "frame": [0.0, 0.0, 402.0, 874.0],
+        "isHidden": false,
+        "layer": {
+          "bounds": [0.0, 0.0, 402.0, 874.0],
+          "cornerRadius": 0.0,
+          "opacity": 1.0,
+          "position": [201.0, 437.0],
+          "transform": [1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0]
+        },
+        "rootFrame": [0.0, 0.0, 402.0, 874.0],
+        "tintColor": [0.0, 0.533333, 1.0, 1.0]
+      }
     }
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "ecb3f8dce9409faef6cd05a12a9c4e78f3b162b4ef0d46a7a55c619b617946e5"
+  "source_sha256": "9d974e11337fce715c9ff7e268eb4e0c81a4d343f5c77b2216aef0899c3b0376"
 }

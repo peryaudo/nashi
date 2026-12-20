@@ -17,10 +17,34 @@
       "key": "initialFrames",
       "kind": "geometry",
       "value": {
-        "0": [81.0, 421.0, 240.0, 20.0, 240.0, 20.0],
-        "1": [81.0, 441.0, 240.0, 20.0, 240.0, 20.0],
-        "2": [77.833333, 461.0, 246.333333, 20.0, 246.333333, 20.0]
+        "0": [81.0, 381.0, 240.0, 20.0, 240.0, 20.0],
+        "1": [81.0, 401.0, 240.0, 20.0, 240.0, 20.0]
       }
+    },
+    {
+      "key": "initialMeasuredNames",
+      "kind": "value",
+      "value": ["0", "1", "2", "narrowSpace", "noBreakSpace", "noGrouping", "ordinarySpace"]
+    },
+    {
+      "key": "narrowSpaceSizeMatches",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "noBreakSpaceSizeMatches",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "ordinarySpaceSizeMatches",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "noGroupingSizeMatches",
+      "kind": "value",
+      "value": false
     },
     {
       "key": "initialTree",
@@ -48,5 +72,5 @@
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "db96ad6879bb1524d41bdfff14d1139da9d96ae74bf8f696e637771cf0d28172"
+  "source_sha256": "635264e4dcd208d5285b032566c4e58495fef3b7664f53d05ec46330fb65c285"
 }

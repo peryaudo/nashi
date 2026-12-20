@@ -7,6 +7,11 @@
       "value": true
     },
     {
+      "key": "copy",
+      "kind": "value",
+      "value": true
+    },
+    {
       "key": "same",
       "kind": "value",
       "value": false
@@ -24,5 +29,5 @@
   ],
   "schema": 1,
   "screenshots": [],
-  "source_sha256": "5a084d4043a2984ef9e6f2759c4cc0cba9fc6f8f1c53382d6ffb0a2ed39aa353"
+  "source_sha256": "e701ee25334d680b9cc21448ba0fb01340abd3930651c5e3b681f3660ae2e1f5"
 }

@@ -1,0 +1,13 @@
+{
+  "probe": "SwiftUI/Text/compile_bool_interpolation",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "52b608a7be308be5095195c296bfb9e2a5900934368c750aedfcb6569fb4e7e4"
+}

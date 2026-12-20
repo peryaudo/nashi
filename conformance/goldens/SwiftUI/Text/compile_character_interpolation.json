@@ -1,0 +1,13 @@
+{
+  "probe": "SwiftUI/Text/compile_character_interpolation",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c60c09d7014c5506deca1dbc17d3d56d0103f48360326359c0d392704e9e10f3"
+}
