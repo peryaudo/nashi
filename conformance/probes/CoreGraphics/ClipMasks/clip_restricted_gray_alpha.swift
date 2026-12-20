@@ -22,5 +22,5 @@ func probe_CoreGraphics_ClipMasks_clip_restricted_gray_alpha(_ r: Recorder) {
     c.clip(to: CGRect(x: 8, y: 8, width: 48, height: 16), mask: m)
     c.setFillColor(red: 1, green: 1, blue: 1, alpha: 1)
     c.fill(whole)
-    samples([(12, 16), (20, 16), (28, 16), (36, 16), (44, 16), (52, 16), (3, 3)])
+    samples([(14, 16), (26, 16), (38, 16), (50, 16), (3, 3)])
 }

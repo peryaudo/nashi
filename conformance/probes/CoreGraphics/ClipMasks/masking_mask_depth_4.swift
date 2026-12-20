@@ -15,7 +15,7 @@ func probe_CoreGraphics_ClipMasks_masking_mask_depth_4(_ r: Recorder) {
             return (0..<4).map { Double(p[offset + $0]) / 255 }
         }, as: .sample)
     }
-    let candidate_source = CGImage(width: 1, height: 1, bitsPerComponent: 8, bitsPerPixel: 32, bytesPerRow: 4, space: CGColorSpaceCreateDeviceRGB(), bitmapInfo: CGBitmapInfo(rawValue: CGImageAlphaInfo.noneSkipLast.rawValue), provider: CGDataProvider(data: Data([40, 120, 200, 255]) as CFData)!, decode: nil, shouldInterpolate: false, intent: .defaultIntent)
+    let candidate_source = CGImage(width: 8, height: 2, bitsPerComponent: 8, bitsPerPixel: 32, bytesPerRow: 32, space: CGColorSpaceCreateDeviceRGB(), bitmapInfo: CGBitmapInfo(rawValue: CGImageAlphaInfo.noneSkipLast.rawValue), provider: CGDataProvider(data: Data([40, 120, 200, 255, 40, 120, 200, 255, 40, 120, 200, 255, 40, 120, 200, 255, 40, 120, 200, 255, 40, 120, 200, 255, 40, 120, 200, 255, 40, 120, 200, 255, 40, 120, 200, 255, 40, 120, 200, 255, 40, 120, 200, 255, 40, 120, 200, 255, 40, 120, 200, 255, 40, 120, 200, 255, 40, 120, 200, 255, 40, 120, 200, 255]) as CFData)!, decode: nil, shouldInterpolate: false, intent: .defaultIntent)
     r.record("sourceExists", candidate_source != nil)
     guard let source = candidate_source else { return }
     let candidate_m = CGImage(maskWidth: 8, height: 2, bitsPerComponent: 4, bitsPerPixel: 4, bytesPerRow: 4, provider: CGDataProvider(data: Data([1, 35, 69, 103, 137, 171, 205, 239]) as CFData)!, decode: nil, shouldInterpolate: false)

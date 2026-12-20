@@ -307,5 +307,11 @@ restoration and reset, clear and repeated fills, transparency layers, interpolat
 masked-image sizing, alpha, blending, cropping and clipping, and color-key ranges,
 decode, component units, drawing alpha and blend modes with other inputs.
 
-All probe recordings await the oracle. The existing inventory declarations
+For U17 the public probes record a fill after reset within a saved state and,
+separately, a fill after restoring that state. U32's 4-bit domain and U35's
+blend-mode cases use matching source and mask dimensions so each sampled
+cell tests its intended coverage. The restricted gray-mask cases use
+cell-center samples.
+
+The revised probe recordings await the oracle. The existing inventory declarations
 and their compile goldens remain the source of the public API signatures.

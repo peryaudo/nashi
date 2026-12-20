@@ -18,7 +18,7 @@ func probe_CoreGraphics_ClipMasks_masking_blend_sourceIn(_ r: Recorder) {
     }
     c.setFillColor(red: 0.8, green: 0.2, blue: 0.4, alpha: 0.5)
     c.fill(whole)
-    let candidate_source = CGImage(width: 4, height: 3, bitsPerComponent: 8, bitsPerPixel: 32, bytesPerRow: 16, space: CGColorSpaceCreateDeviceRGB(), bitmapInfo: CGBitmapInfo(rawValue: CGImageAlphaInfo.noneSkipLast.rawValue), provider: CGDataProvider(data: Data([40, 30, 200, 255, 100, 30, 150, 255, 160, 30, 100, 255, 220, 30, 50, 255, 40, 120, 200, 255, 100, 120, 150, 255, 160, 120, 100, 255, 220, 120, 50, 255, 40, 210, 200, 255, 100, 210, 150, 255, 160, 210, 100, 255, 220, 210, 50, 255]) as CFData)!, decode: nil, shouldInterpolate: false, intent: .defaultIntent)
+    let candidate_source = CGImage(width: 3, height: 1, bitsPerComponent: 8, bitsPerPixel: 32, bytesPerRow: 12, space: CGColorSpaceCreateDeviceRGB(), bitmapInfo: CGBitmapInfo(rawValue: CGImageAlphaInfo.noneSkipLast.rawValue), provider: CGDataProvider(data: Data([51, 153, 255, 255, 51, 153, 255, 255, 51, 153, 255, 255]) as CFData)!, decode: nil, shouldInterpolate: false, intent: .defaultIntent)
     r.record("sourceExists", candidate_source != nil)
     guard let source = candidate_source else { return }
     let candidate_m = CGImage(width: 3, height: 1, bitsPerComponent: 8, bitsPerPixel: 8, bytesPerRow: 3, space: CGColorSpaceCreateDeviceGray(), bitmapInfo: CGBitmapInfo(rawValue: CGImageAlphaInfo.none.rawValue), provider: CGDataProvider(data: Data([0, 128, 255]) as CFData)!, decode: nil, shouldInterpolate: false, intent: .defaultIntent)
