@@ -177,6 +177,8 @@ extension Repo {
     func use() { generated.newModifier() }
 }
 struct AppView: PlannedType {
+    @PlannedType var wrappedValue: Int
+    init() { self._wrappedValue = .init(initialValue: 1) }
     let worker: Own
     func exercise() { self.worker.action(); self.worker.ownMethod() }
 }
@@ -248,14 +250,14 @@ let package = Package(name: "Dependency", products: [.library(name: "Dependency"
         self.assertEqual(result.returncode, 0, result.stderr)
         report = output.read_text()
         self.assertIn("| Kit | 17 | 41 | 3 | 2 | 0 |\n", report)
-        self.assertIn("| NewKit | 16 | 22 | 3 | 3 | 1 |\n", report)
+        self.assertIn("| NewKit | 17 | 24 | 3 | 3 | 1 |\n", report)
         self.assertIn("| NewKit.Missing | types | 1 | no | no entry | Missing (explicit module qualifier) |\n", report)
         self.assertIn("| Value.notInventoried | members | 1 | no | no entry | Value.notInventoried (receiver type inventory or declaration) |\n", report)
         self.assertIn("| .notInventoried | members | 1 | no | no entry | .notInventoried (documented receiver result: Value.shared) |\n", report)
         self.assertIn("| .choice | members | 1 | no | no entry | OtherValue.choice (documented receiver result: Value.shared.target) |\n", report)
         self.assertIn("| .choice | members | 1 | no | no entry | OtherValue.choice (written receiver root: OtherValue) |\n", report)
         self.assertIn("| .choice | members | 1 | no | no entry | OtherValue.choice (documented argument type: OtherValue) |\n", report)
-        self.assertIn(f"| PlannedType | types | 7 | yes | yes | PlannedType (oracle compiles: {type_probe}) |\n", report)
+        self.assertIn(f"| PlannedType | types | 8 | yes | yes | PlannedType (oracle compiles: {type_probe}) |\n", report)
         self.assertIn(f"| PlannedType.missingMember | members | 1 | no | no entry | PlannedType.missingMember (root oracle compile: {type_probe}) |\n", report)
         self.assertIn(f"| .newModifier() | members | 1 | no | no | PlannedType.newModifier() (written receiver root: PlannedType) (oracle compiles: {member_probe}) (receiver candidate) |\n", report)
         self.assertIn(f"| .newModifier() | members | 1 | no | no | PlannedType.newModifier() (long receiver chain root: PlannedType.one.two) (oracle compiles: {member_probe}) (receiver candidate) |\n", report)
@@ -264,6 +266,8 @@ let package = Package(name: "Dependency", products: [.library(name: "Dependency"
         self.assertIn("| .action() | members | 1 | no | no entry | .action() (written receiver root: PlannedType) |\n", report)
         self.assertIn("| .uniqueMethod() | members | 1 | no | no entry | Value.uniqueMethod() (inventory receiver candidate) |\n", report)
         self.assertIn(f"| .unique | members | 1 | yes | yes | PlannedType(.unique) (attribute argument origin: PlannedType) (oracle compiles: {type_probe}) (receiver candidate) |\n", report)
+        self.assertIn("| .init(initialValue:) | members | 1 | no | no entry | PlannedType.init(initialValue:) (written receiver root: PlannedType) |\n", report)
+        self.assertNotIn("| ._wrappedValue |", report)
         self.assertIn("| .init(get:set:) | members | 1 | no | no entry | .init(get:set:) (written receiver root: PlannedType) |\n", report)
         self.assertIn(f"| PlannedType.generated | members | 1 | no | no | PlannedType.generated (oracle compiles: {generated_probe}) |\n", report)
         self.assertNotIn("| .unlisted() | members | 1 | no |", report)
@@ -313,7 +317,7 @@ let package = Package(name: "Dependency", products: [.library(name: "Dependency"
         self.assertIn(f"| HostKit.HostType | types | 1 | unknown | yes | HostType (oracle compiles: {host_probe}) |\n", report)
         self.assertIn(f"| HostKit.TargetedType | types | 1 | yes | yes | TargetedType (oracle compiles: {targeted_host_probe}) (target evidence: {targeted_target_probe}) |\n", report)
         self.assertIn(f"| PlannedType.multiple() | members | 1 | no | no | PlannedType.multiple() (oracle compiles: {multiple_one}, {multiple_two}) |\n", report)
-        self.assertIn(f"| PlannedType | types | 7 | unknown | yes | PlannedType (oracle compiles: {type_probe}) |\n", report)
+        self.assertIn(f"| PlannedType | types | 8 | unknown | yes | PlannedType (oracle compiles: {type_probe}) |\n", report)
         self.assertIn(f"| HostKit.MixedType | types | 1 | no | some | MixedType (oracle compiles: {mixed_host_probe}, {mixed_target_probe}) (Linux: {mixed_host_probe} PASS, {mixed_target_probe} is FAIL) |\n", report)
         result = run(command + ["--verdicts", verdict_path, "--verdicts", verdict_path])
         self.assertEqual(result.returncode, 3, result.stderr)

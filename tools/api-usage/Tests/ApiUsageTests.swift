@@ -114,7 +114,7 @@ final class ApiUsageCollectorTests: XCTestCase {
                 }
             }
             extension Screen {
-                func run() { self.worker.visit(); self.flag.toggle(); self._flag = State(wrappedValue: true) }
+                func run() { self.worker.visit(); self.flag.toggle(); self._flag = State(wrappedValue: true); self._flag = .init(initialValue: false) }
             }
             extension FrameworkCenter { func run() { publisher(for: 1); shared.activate() } }
             """
@@ -128,7 +128,9 @@ final class ApiUsageCollectorTests: XCTestCase {
         XCTAssertEqual(result.members["Connection...convert()"], 1)
         XCTAssertEqual(result.members[".visit()"], 1)
         XCTAssertEqual(result.members["Bool..toggle()"], 1)
-        XCTAssertEqual(result.members["._flag"], 1)
+        XCTAssertEqual(result.propertyTypes["Screen._flag"], ["State"])
+        XCTAssertEqual(result.members["=State..init(initialValue:)"], 1)
+        XCTAssertNil(result.members["._flag"])
         XCTAssertEqual(result.members["FrameworkCenter...publisher(for:)"], 1)
         XCTAssertEqual(result.members["FrameworkCenter.shared...activate()"], 1)
         XCTAssertNil(result.members["FrameworkView..visit()"])

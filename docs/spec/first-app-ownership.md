@@ -155,6 +155,12 @@ not just the owning object's type. The documented result of
 The report therefore uses the existing Foundation inventory and compile probes for
 `returnCacheDataElseLoad` and `shared` on those types. A direct implicit initializer
 returned from a function uses its written result or the extended type for `Self`.
+The three assignments to `_countriesState`, `_details` and `_image` in the app
+refer to backing storage of properties with the written `@State` attribute.
+The `State` type witness establishes the SwiftUI type candidate, so the report
+attributes the three implicit `init(initialValue:)` calls to that type and omits
+the app-specific storage names. The initializer itself still needs a typed compile
+witness.
 The documented single `withAllowedCharacters:` parameter of
 `addingPercentEncoding` supplies `CharacterSet` for `.urlQueryAllowed`.
 The `SwiftData/FirstAppInventory/compile_ownership_macro_Attribute` source explicitly

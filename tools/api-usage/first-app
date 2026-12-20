@@ -535,7 +535,8 @@ def render(root, files, external, descriptions, ownership, oracle_probes, verdic
             if not witnesses or receiver_module in witnesses:
                 candidates = [item for item in candidates if item[0] == receiver_module]
                 if not candidates:
-                    candidates = [(receiver_module, name, [])]
+                    qualified = receiver + name if expected_type and stem == ".init" else name
+                    candidates = [(receiver_module, qualified, [])]
         receiver_evidence = bool(separator and (explicit_module or len(owners) == 1)
                                  and (not witnesses or any(module in owners for module in witnesses)))
         if explicit_module:

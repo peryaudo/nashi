@@ -331,6 +331,11 @@ public enum Scan {
                     let memberTail = tail.drop(while: { $0 == "." })
                     let member = String(memberTail.prefix { $0 != "(" })
                     let constructor = tail.hasPrefix("..")
+                    let backingStorage = member.hasPrefix("_") && declares(owner, member: String(member.dropFirst()))
+                        && propertyType(owner, member: member) != nil
+                    if backingStorage && !expected && !tail.hasPrefix(".") && member == memberTail {
+                        continue
+                    }
                     let appMember = declares(owner, member: member) || bases.contains { declares($0, member: member) }
                         || (member.hasPrefix("_") && declares(owner, member: String(member.dropFirst())))
                     let prefix = !expected && (!tail.hasPrefix(".") || constructor) && bases.count == 1 && !appMember

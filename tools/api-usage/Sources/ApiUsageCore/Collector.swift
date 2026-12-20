@@ -719,9 +719,21 @@ private final class Collector: SyntaxVisitor {
             for binding in node.bindings {
                 if let name = binding.pattern.as(IdentifierPatternSyntax.self).flatMap({ identifier($0.identifier) }) {
                     recordDeclaredMember(name)
-                    if extendedReferences, let type = binding.typeAnnotation.flatMap({ propertyAnnotationRoot($0.type) }) ?? bindingRoot(name, in: node).root {
+                    if extendedReferences {
                         let owner = enclosingTypes.flatMap { $0 }.joined(separator: ".")
-                        if !owner.isEmpty { facts.propertyTypes[owner + "." + name, default: []].insert(type) }
+                        if !owner.isEmpty {
+                            if let type = binding.typeAnnotation.flatMap({ propertyAnnotationRoot($0.type) }) ?? bindingRoot(name, in: node).root {
+                                facts.propertyTypes[owner + "." + name, default: []].insert(type)
+                            }
+                            // A reference to synthesized backing storage can use the written
+                            // wrapper type when there is a single type-shaped attribute.
+                            let attributes = node.attributes.compactMap {
+                                $0.as(AttributeSyntax.self).flatMap { typePath($0.attributeName) }
+                            }.filter(isCapitalized)
+                            if attributes.count == 1, let wrapper = attributes.first {
+                                facts.propertyTypes[owner + "._" + name, default: []].insert(wrapper)
+                            }
+                        }
                     }
                 }
             }

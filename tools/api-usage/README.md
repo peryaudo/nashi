@@ -231,7 +231,10 @@ receiver evidence. Source-only implicit member keys with no written type context
 carry `!` before the member to preserve that distinction. An assignment's implicit
 member key carries `=` and retains the assigned property's full chain. Its final
 written or documented property type supplies the expected type, with an optional
-wrapper removed. An unresolved assigned type cannot supply a module candidate.
+wrapper removed. A leading-underscore property matching a declared property with a single
+type-shaped attribute supplies that attribute as a candidate backing-storage type.
+The backing-storage name itself belongs to the app. An unresolved assigned type
+cannot supply a module candidate.
 A single-argument method context carries `^` and its written call spelling; agreeing
 documented parameter types can establish the expected type. An attribute argument
 origin carries `&` followed by the attribute name. A directly returned implicit
