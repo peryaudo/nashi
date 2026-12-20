@@ -9,10 +9,16 @@ public class ModelContext: Equatable {
 
     internal func insertModel(_ model: any PersistentModel) {
         let state = model.memory
-        guard state.context !== self else { return }
         guard container.schema.entitiesByName[state.identifier.entityName] != nil else { return }
+        if state.context === self {
+            if state.deleted {
+                state.inserted = true
+            }
+            return
+        }
         precondition(state.context == nil)
         state.context = self
+        state.inserted = true
         state.dirty = true
         registered.append(model)
         state.finishInitialRelationships(owner: model)
@@ -25,6 +31,7 @@ public class ModelContext: Equatable {
         registered.removeAll { $0 === model }
         model.memory.context = nil
         model.memory.dirty = false
+        model.memory.inserted = false
         model.memory.changedKeys.removeAll()
         model.memory.deleted = false
     }
@@ -46,20 +53,26 @@ public class ModelContext: Equatable {
     }
 
     private func resolvedValues(_ record: MemoryRecord) -> [AnyKeyPath: Any] {
-        var values = record.values
-        for (key, value) in record.values {
-            guard destination(Swift.type(of: key).valueType) != nil else { continue }
-            let related = referencedModels(value).compactMap { source -> (any PersistentModel)? in
-                guard let saved = container.records.first(where: { $0.identifier == source.persistentModelID }) else { return nil }
-                return materialize(saved)
-            }
-            if let type = Swift.type(of: key).valueType as? any ModelReference.Type {
-                values[key] = type.make(related)
-            } else if let first = related.first {
-                values[key] = first
-            }
+        record.resolvedValues { token in
+            container.records.first(where: { $0.identifier.token == token }).map(materialize)
         }
-        return values
+    }
+
+    private func comparisonModel(
+        _ record: MemoryRecord,
+        saved: [UUID: MemoryRecord],
+        pending: [UUID: MemoryRecord],
+        cache: inout [UUID: any PersistentModel]
+    ) -> any PersistentModel {
+        let token = record.identifier.token
+        if let existing = cache[token] { return existing }
+        let model = record.instantiate()
+        cache[token] = model
+        model.memory.values = record.resolvedValues { relatedToken in
+            guard let related = saved[relatedToken] ?? pending[relatedToken] else { return nil }
+            return comparisonModel(related, saved: saved, pending: pending, cache: &cache)
+        }
+        return model
     }
 
     private func fetchModels<T>(_ descriptor: FetchDescriptor<T>) throws -> [T] {
@@ -70,34 +83,70 @@ public class ModelContext: Equatable {
                 // Store memo U7: a negative offset fails with a SQLite-domain error.
                 throw NSError(domain: "NSSQLiteErrorDomain", code: 20)
             }
-            var matches: [(model: T, comparison: T)] = []
-            for record in container.records {
-                guard record.type == T.self, let model = materialize(record) as? T else { continue }
+            var models: [T] = []
+            for record in container.records where record.type == T.self {
+                guard let model = materialize(record) as? T else { continue }
                 if descriptor.includePendingChanges && model.isDeleted { continue }
-                let comparison = descriptor.includePendingChanges || (!model.memory.dirty && !model.memory.deleted)
-                    ? model : record.instantiate() as! T
-                matches.append((model, comparison))
+                models.append(model)
             }
             if descriptor.includePendingChanges {
-                matches += insertedModelsArray.compactMap { ($0 as? T).map { ($0, $0) } }
+                let additional: [T] = insertedModelsArray.compactMap { model in
+                    guard let typed = model as? T, !typed.isDeleted,
+                          !models.contains(where: { $0 === typed }) else { return nil }
+                    return typed
+                }
+                models.append(contentsOf: additional)
+            }
+            let saved = Dictionary(uniqueKeysWithValues: container.records.map { ($0.identifier.token, $0) })
+            let pending = descriptor.includePendingChanges
+                ? Dictionary(uniqueKeysWithValues: insertedModelsArray.map { ($0.memory.identifier.token, MemoryRecord($0)) })
+                : [:]
+            var cache: [UUID: any PersistentModel] = [:]
+            var roots: [any PersistentModel] = []
+            defer {
+                // Detached comparison graphs may contain cycles. Their values
+                // belong to this fetch and must not keep the graph alive.
+                for snapshot in roots { snapshot.memory.values.removeAll() }
+                for snapshot in cache.values { snapshot.memory.values.removeAll() }
+            }
+            let needsComparison = descriptor.predicate != nil || !descriptor.sortBy.isEmpty
+            var matches: [(model: T, comparison: T)] = models.compactMap { model in
+                guard needsComparison else { return (model, model) }
+                if descriptor.includePendingChanges {
+                    let record = MemoryRecord(model)
+                    guard record.hasRelationships else { return (model, model) }
+                    // Overlay the live root on the committed graph. In particular,
+                    // following an inverse back to the root reads its saved values.
+                    let comparison = record.instantiate()
+                    comparison.memory.values = record.resolvedValues { token in
+                        guard let related = saved[token] ?? pending[token] else { return nil }
+                        return comparisonModel(related, saved: saved, pending: pending, cache: &cache)
+                    }
+                    roots.append(comparison)
+                    return (model, comparison as! T)
+                }
+                guard let record = saved[model.persistentModelID.token] else { return nil }
+                if !record.hasRelationships && !model.memory.dirty && !model.memory.deleted {
+                    return (model, model)
+                }
+                return (model, comparisonModel(record, saved: saved, pending: pending, cache: &cache) as! T)
             }
             if let predicate = descriptor.predicate {
-                matches = try matches.filter { try predicate.evaluate($0.1) }
+                matches = try matches.filter { try predicate.evaluate($0.comparison) }
             }
             matches.sort { lhs, rhs in
                 for descriptor in descriptor.sortBy {
-                    let result = descriptor.compare(lhs.1, rhs.1)
+                    let result = descriptor.compare(lhs.comparison, rhs.comparison)
                     if result != .orderedSame { return result == .orderedAscending }
                 }
                 return false
             }
             let window = matches.dropFirst(offset)
             let selected = limit <= 0 ? window : window.prefix(limit)
-            // Match and sort on saved values before restoring only the returned models.
-            // Keep their registered identity and pending change state.
+            // Restore the returned dirty roots without changing related pending objects.
             if !descriptor.includePendingChanges {
-                for (model, comparison) in selected where model !== comparison {
-                    if let record = container.records.first(where: { $0.identifier == model.persistentModelID }) {
+                for (model, _) in selected where model.memory.dirty || model.memory.deleted {
+                    if let record = saved[model.persistentModelID.token] {
                         model.memory.values = resolvedValues(record)
                     }
                 }
@@ -137,10 +186,12 @@ public class ModelContext: Equatable {
                 state.values[key] = value
             }
             container.records[index] = MemoryRecord(model)
-        } else if state.identifier.storeIdentifier == nil {
+        } else if state.inserted && state.identifier.storeIdentifier == nil {
             container.records.append(MemoryRecord(model))
         } else {
-            // A stale registration must not recreate a record deleted by another context.
+            // A stale registration or an explicitly reinserted permanent identifier
+            // whose record was deleted has no stored row to update.
+            state.inserted = false
             state.dirty = false
             state.changedKeys.removeAll()
         }
@@ -152,7 +203,9 @@ public class ModelContext: Equatable {
         }.sorted { $0.name < $1.name }
         var result: [MemoryRecord] = []
         for field in unique {
-            guard let value = source.values[field.keypath] as? AnyHashable else { continue }
+            guard let raw = source.values[field.keypath],
+                  (raw as? any OptionalValue)?.isNil != true,
+                  let value = raw as? AnyHashable else { continue }
             for record in container.records where record.type == source.type &&
                 record.identifier != source.identifier && eligible.contains(record.identifier) {
                 if record.values[field.keypath] as? AnyHashable == value {
@@ -167,9 +220,9 @@ public class ModelContext: Equatable {
     private func removeMergedModel(_ model: any PersistentModel, heldValues: [AnyKeyPath: Any]) {
         clearRelationships(of: model)
         container.records.removeAll { $0.identifier == model.persistentModelID }
-        registered.removeAll { $0 === model }
-        // The incoming instance remains attached, as observed for unique replacement.
+        // The incoming instance remains registered without a stored row.
         model.memory.values = heldValues
+        model.memory.inserted = false
         model.memory.dirty = false
         model.memory.changedKeys.removeAll()
     }
@@ -185,7 +238,7 @@ public class ModelContext: Equatable {
         let uniqueKeys = Set(source.type.schemaMetadata.filter {
             ($0.metadata as? Schema.Attribute)?.isUnique == true
         }.map(\.keypath))
-        let keys = state.identifier.storeIdentifier == nil ? Set(incoming.keys) : state.changedKeys
+        let keys = state.inserted ? Set(incoming.keys) : state.changedKeys
         target.memory.values = resolvedValues(destination)
         for key in keys {
             // A collision with multiple existing rows keeps the surviving row's unique keys.
@@ -220,11 +273,14 @@ public class ModelContext: Equatable {
                 validateConfiguration(for: model)
             }
             for model in deletedModelsArray {
-                if let record = container.records.first(where: { $0.identifier == model.persistentModelID }) {
+                if !model.memory.inserted,
+                   let record = container.records.first(where: { $0.identifier == model.persistentModelID }) {
                     model.memory.values = resolvedValues(record)
                     clearRelationships(of: model)
                     container.records.removeAll { $0.identifier == model.persistentModelID }
                 }
+                // Reinserting a pending deletion keeps the stored record but
+                // the deletion still detaches the held instance when saved.
                 detach(model)
             }
 
@@ -256,8 +312,9 @@ public class ModelContext: Equatable {
                     container.nextIdentifier += 1
                     state.identifier = PersistentIdentifier(token: state.identifier.token, storeIdentifier: container.storeID,
                                                             entityName: state.identifier.entityName, savedOrder: container.nextIdentifier)
-                    container.records[index] = MemoryRecord(model, values: record.values)
+                    container.records[index] = record.replacingIdentifier(state.identifier)
                 }
+                state.inserted = false
                 state.dirty = false
                 state.changedKeys.removeAll()
             }
@@ -337,7 +394,8 @@ public class ModelContext: Equatable {
 
     public func delete<T>(_ model: T) where T: PersistentModel {
         if model.memory.context !== self { return }
-        if model.persistentModelID.storeIdentifier == nil { detach(model) } else { model.memory.deleted = true }
+        if model.memory.inserted && model.persistentModelID.storeIdentifier == nil { detach(model) }
+        else { model.memory.deleted = true }
     }
 
     public func delete<T>(
@@ -358,6 +416,7 @@ public class ModelContext: Equatable {
                 if let record = container.records.first(where: { $0.identifier == model.persistentModelID }) {
                     model.memory.values = resolvedValues(record)
                     model.memory.dirty = false
+                    model.memory.inserted = false
                     model.memory.changedKeys.removeAll()
                     model.memory.deleted = false
                 } else { detach(model) }
@@ -378,11 +437,11 @@ public class ModelContext: Equatable {
     }
 
     public var insertedModelsArray: [any PersistentModel] {
-        registered.filter { $0.persistentModelID.storeIdentifier == nil }
+        registered.filter { $0.memory.inserted }
     }
 
     public var changedModelsArray: [any PersistentModel] {
-        registered.filter { $0.persistentModelID.storeIdentifier != nil && $0.memory.dirty && !$0.memory.deleted }
+        registered.filter { !$0.memory.inserted && $0.memory.dirty && !$0.memory.deleted }
     }
 
     public var deletedModelsArray: [any PersistentModel] {
@@ -466,15 +525,54 @@ internal struct MemoryRecord {
     let identifier: PersistentIdentifier
     let type: any PersistentModel.Type
     let values: [AnyKeyPath: Any]
+    private let relationshipTokens: [AnyKeyPath: [UUID]]
+    var hasRelationships: Bool { !relationshipTokens.isEmpty }
 
-    init(_ model: any PersistentModel, values: [AnyKeyPath: Any]? = nil) {
+    init(_ model: any PersistentModel) {
         identifier = model.persistentModelID
         type = Swift.type(of: model)
-        self.values = (values ?? model.memory.values).mapValues { value in
+        var captured = model.memory.values
+        var tokens: [AnyKeyPath: [UUID]] = [:]
+        for (key, value) in captured {
+            guard destination(Swift.type(of: key).valueType) != nil else { continue }
+            tokens[key] = referencedModels(value).map { $0.persistentModelID.token }
+            if let reference = Swift.type(of: key).valueType as? any ModelReference.Type {
+                captured[key] = reference.make([])
+            }
+        }
+        relationshipTokens = tokens
+        values = captured.mapValues { value in
             if let number = value as? Double, number == 0 { return Double.zero }
             if let number = value as? Float, number == 0 { return Float.zero }
             return value
         }
+    }
+
+    private init(identifier: PersistentIdentifier, type: any PersistentModel.Type,
+                 values: [AnyKeyPath: Any], relationshipTokens: [AnyKeyPath: [UUID]]) {
+        self.identifier = identifier
+        self.type = type
+        self.values = values
+        self.relationshipTokens = relationshipTokens
+    }
+
+    func replacingIdentifier(_ identifier: PersistentIdentifier) -> MemoryRecord {
+        MemoryRecord(identifier: identifier, type: type, values: values, relationshipTokens: relationshipTokens)
+    }
+
+    func resolvedValues(_ resolve: (UUID) -> (any PersistentModel)?) -> [AnyKeyPath: Any] {
+        var result = values
+        for (key, tokens) in relationshipTokens {
+            let related = tokens.compactMap(resolve)
+            if let reference = Swift.type(of: key).valueType as? any ModelReference.Type {
+                result[key] = reference.make(related)
+            } else if let first = related.first {
+                result[key] = first
+            } else {
+                nashiUnimplemented("ModelContext.fetch(_:)")
+            }
+        }
+        return result
     }
 
     func instantiate() -> any PersistentModel {

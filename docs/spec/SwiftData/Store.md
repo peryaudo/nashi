@@ -570,30 +570,38 @@ each path component independently.
 
 ## Further lifecycle and pending relationship review
 
-The following additional public probes await oracle observations.
-
-- U6/U10: `reinsert_saved_deletion` and `reinsert_pending_deletion` reinsert
-  the same model after a committed or pending deletion, respectively. They
-  read attachment, deletion and change flags, the three context arrays and
-  identifier equality at each step, and read the resulting stored rows from
-  a second context.
-- U8: `unique_incoming_change` and `unique_incoming_delete` independently
-  change or delete the incoming object after a unique replacement save.
-  They record context and object changes, attachment, deletion flags and
-  pending arrays, and the resulting stored row and identifier.
+- U6/U10: `reinsert_saved_deletion` records that reinserting an instance
+  after a committed deletion attaches it, retains its permanent identifier,
+  marks it changed and lists it as inserted. Save clears those flags but
+  produces no stored row. This differs from ordinary insertion [Xi].
+  `reinsert_pending_deletion` records simultaneous membership in inserted
+  and deleted arrays. Save detaches the object, clears both flags and retains
+  its stored record and identifier. Explicit insertion state is therefore
+  distinct from whether an identifier is temporary.
+- U8: `unique_incoming_change` records an incoming instance remaining
+  attached after replacement, with no pending flags. Mutating it makes it
+  a changed model and saving clears its flags without updating the surviving
+  stored row. `unique_incoming_delete` records a pending deletion of that
+  instance, followed by detachment without deleting the survivor.
+  `unique_optional_nil` records two separately saved nil unique attributes
+  as distinct rows, rather than treating nil as a colliding key.
   `unique_replacement_nil_attribute` and `unique_replacement_nil_to_one`
-  compare the held and stored values when a nil incoming attribute or
-  relationship replaces a non-nil stored value. The relationship case
-  also records the inverse. `unique_optional_nil` separately inserts and
-  saves two models whose optional unique attribute is nil, then records
-  whether both persist and which identifiers are retained.
-- U9: `relationship_optional_many_nil` compares a nil optional to-many
-  relationship with an explicitly empty array. It records nil and count
-  before insertion, after insertion, after saving, after refetching and in
-  a second context.
+  record nil replacing a previously non-nil value; the latter also records
+  the inverse being cleared.
+- U9: `relationship_optional_many_nil` records both nil and empty optional
+  to-many inputs as non-nil empty collections, from initialization through
+  save and refetch in both contexts. The backing normalizes nil to empty.
 - U7b: `predicate_to_one_excluding_pending` and
-  `predicate_to_many_excluding_pending` follow a relationship in a fetch
-  predicate while related models have unsaved attribute changes that cause
-  one match to enter and another to leave. They compare both settings of
-  includePendingChanges, values and identities of fetched and related
-  objects, and the related originals' pending state after each fetch.
+  `predicate_to_many_excluding_pending` record that relationship predicates
+  match the related saved values with either setting of includePendingChanges.
+  The returned roots and their related objects retain their context identity
+  and current unsaved related values. Both related changes remain pending
+  after the fetch. The implementation captures relationship identifiers
+  with each stored record and evaluates predicates against a detached graph
+  of saved snapshots, avoiding reads of another context's live related
+  objects. Root values with pending changes included remain available to
+  the predicate, as observed by `fetch_pending`.
+
+The effects of reinsertion after editing other properties, changes to an
+incoming replacement's unique key, unsaved relationship membership changes
+in predicates, and sorting by a related model's property remain unprobed.

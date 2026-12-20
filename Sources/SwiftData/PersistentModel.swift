@@ -316,6 +316,14 @@ private indirect enum IdentifierKeyValue: Codable, Sendable {
     }
 }
 
+internal protocol OptionalValue {
+    var isNil: Bool { get }
+}
+
+extension Optional: OptionalValue {
+    var isNil: Bool { self == nil }
+}
+
 internal protocol ModelReference {
     static var target: any PersistentModel.Type? { get }
     static var multiple: Bool { get }
@@ -363,6 +371,7 @@ internal class MemoryState {
     var identifier: PersistentIdentifier
     weak var context: ModelContext?
     var dirty = false
+    var inserted = false
     var changedKeys = Set<AnyKeyPath>()
     var deleted = false
     private var initializedRelationships = false
@@ -379,6 +388,10 @@ internal class MemoryState {
         // Ordinary setter calls after initialization use write immediately.
         guard identifier.storeIdentifier == nil else { return }
         for (key, value) in values where destination(Swift.type(of: key).valueType) != nil {
+            if let type = Swift.type(of: key).valueType as? any ModelReference.Type,
+               type.multiple, (value as? any OptionalValue)?.isNil == true {
+                values[key] = type.make([])
+            }
             let references = Set(referencedModels(value).map(ObjectIdentifier.init))
             if !references.isEmpty { pendingInitialReferences[key] = references }
         }
@@ -400,7 +413,14 @@ internal class MemoryState {
         return value
     }
 
-    func write(_ key: AnyKeyPath, _ value: Any, owner: any PersistentModel) {
+    func write(_ key: AnyKeyPath, _ incoming: Any, owner: any PersistentModel) {
+        let value: Any
+        if let type = Swift.type(of: key).valueType as? any ModelReference.Type,
+           type.target != nil, type.multiple, (incoming as? any OptionalValue)?.isNil == true {
+            value = type.make([])
+        } else {
+            value = incoming
+        }
         let previous = values.updateValue(value, forKey: key)
         let pending = pendingInitialReferences[key] ?? []
         if context != nil {
