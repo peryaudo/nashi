@@ -346,6 +346,9 @@ override calls super, as the pages require. "State" means, read inside each call
 - C11. D7, once by adding the view of a child of A into the view of B, once by `addChild(_:)` while the view is already in the
   view of another controller: does the process end. Dangerous probes; record only whether the end is reached.
 - C12. `hierarchyInconsistencyException.rawValue`, whole.
+- C13. Completing containment without a transition or loaded views (D2): after `addChild(_:)`, call
+  `didMove(toParent:)` explicitly. Record the callbacks before and after the call, membership and parent identity,
+  and whether either view loads (`did_move_without_view`). The holdout covers the same completion with an existing sibling.
 
 ### Appearance in a visible window
 
