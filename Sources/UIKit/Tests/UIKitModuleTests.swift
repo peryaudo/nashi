@@ -1678,7 +1678,7 @@ final class SwiftUIAppSceneTests: XCTestCase {
 
     func testHostedFormControlBindingsByTouch() throws {
         let build = try ModuleBuild.made()
-        var flags = build.flags
+        var flags = try Flags.read(repository.appendingPathComponent(".build/nashi-target"))
         flags.swiftc_flags += ["-package-name", "NashiUI"]
         let source = """
             import SwiftUI
