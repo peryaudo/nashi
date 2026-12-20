@@ -25,7 +25,6 @@ line is gone. A completed milestone is one line under "Completed milestones". Ot
 
 ## M6 First app first: images (ADR-0261)
 
-- [ ] fix CoreGraphics/ImageSamplingCost -- Drawing an image into a bitmap context at another size costs work in proportion to the destination's pixels and not more: in `Sources/CoreGraphics/BitmapContext.swift` the filter weights of an axis-aligned mapping are computed once for each destination column and once for each row, not anew at every pixel, and no array is allocated for a single pixel or sample, while every pixel stays the same bit for bit, so that every public probe of `CoreGraphics`, `QuartzCore`, `UIKit/UIImage` and `UIKit/UIImageView` gives what it gave before and no probe or golden is added or changed; a unit test bounds the work and not the time (for a reduced and for an enlarged image the count of weight computations is at most the destination's columns plus rows), and another compares the pixels of a reduced, an enlarged and a same-size drawing with those the code before the change gives for the same inputs.
 
 ## M7 First app first: text (ADR-0261)
 
