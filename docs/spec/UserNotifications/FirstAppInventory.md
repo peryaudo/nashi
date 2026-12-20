@@ -147,10 +147,14 @@ named by no entry. Thirty-one probes are new:
 
 ## Unspecified: confirm with a probe
 
-- U1. The pinned SDK accepts each entry as typed above. The golden of the probe the entry names settles
-  it: `compiles: true`, or a diagnostic that shows the entry to be wrong.
-- U2. `rawValue` of the three value types, for which no page gives a type, is `Int` or `UInt` as the
-  initializer takes. The three `_rawValue` probes settle it.
+- U1. The pinned SDK accepts the typed references: all 41 entry witnesses named above record
+  `compiles: true` in their oracle goldens.
+- U2. `rawValue` is accepted as `Int` for `UNAuthorizationStatus` and `UInt` for both option sets,
+  as shown by `compile_UNAuthorizationStatus_rawValue`, `compile_UNAuthorizationOptions_rawValue`
+  and `compile_UNNotificationPresentationOptions_rawValue`, each recording `compiles: true`.
+
+The Linux baseline run reported 0/51 PASS (51 FAIL), because the host lacks the UserNotifications
+module. All failing public probes are listed in [known gaps](../../known-gaps/UserNotifications/FirstAppInventory.md).
 
 ## Not probed
 

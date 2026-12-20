@@ -517,7 +517,7 @@ See `tools/api-usage/README.md` for limitations.
 | .accessibilityEnabled | members | 1 | unknown | unknown | app declaration also matches; SwiftUI: EnvironmentValues.accessibilityEnabled; oracle compile candidates: SwiftUI/FirstAppInventory/compile_ownership_member_EnvironmentValues_accessibilityEnabled, SwiftUI/FirstAppInventory/compile_ownership_member_EnvironmentValues_accessibilityEnabled_set; imports: SwiftUI |
 | .alpha3Code | members | 1 | unknown | unknown | app declaration also matches; imports: Foundation, SwiftData |
 | .colorScheme | members | 1 | unknown | unknown | app declaration also matches; SwiftUI: EnvironmentValues.colorScheme; oracle compile candidates: SwiftUI/FirstAppInventory/compile_ownership_member_EnvironmentValues_colorScheme, SwiftUI/FirstAppInventory/compile_ownership_member_EnvironmentValues_colorScheme_set; imports: SwiftUI |
-| .denied | members | 4 | unknown | unknown | app declaration also matches; imports: Combine, Foundation, SwiftData, SwiftUI, UserNotifications |
+| .denied | members | 4 | unknown | unknown | app declaration also matches; UserNotifications: UNAuthorizationStatus.denied; imports: Combine, Foundation, SwiftData, SwiftUI, UserNotifications |
 | .failed(_:) | members | 4 | unknown | unknown | app declaration also matches; imports: Foundation, SwiftUI |
 | .flag | members | 1 | unknown | unknown | app declaration also matches; imports: Foundation, SwiftData |
 | .granted | members | 3 | unknown | unknown | app declaration also matches; imports: Combine, Foundation, UIKit, UserNotifications |
@@ -609,7 +609,7 @@ See `tools/api-usage/README.md` for limitations.
 | .imageDeserialization | members | 1 | unknown | unknown | app declaration also matches; imports: Combine, Foundation |
 | .imageURL | members | 1 | unknown | unknown | app declaration also matches; imports: Combine, SwiftUI |
 | .images | members | 1 | unknown | unknown | app declaration also matches; UIKit: UIImage.images; imports: SwiftData, UIKit |
-| .init() | members | 1 | unknown | unknown | app declaration also matches; imports: UserNotifications |
+| .init() | members | 1 | unknown | unknown | app declaration also matches; UserNotifications: UNAuthorizationOptions.init(rawValue:), UNAuthorizationStatus.init(rawValue:), UNNotificationPresentationOptions.init(rawValue:); imports: UserNotifications |
 | .init(appState:interactors:) | members | 1 | unknown | unknown | app declaration also matches; imports: SwiftData, SwiftUI |
 | .init(code:symbol:name:) | members | 1 | unknown | unknown | app declaration also matches; imports: Foundation, SwiftData |
 | .init(countries:) | members | 1 | unknown | unknown | imports: SwiftData, UIKit |
@@ -786,7 +786,7 @@ See `tools/api-usage/README.md` for limitations.
 | .isRunningTests | members | 2 | unknown | unknown | app declaration also matches; Foundation: .isRunningTests; written receiver root: Foundation.ProcessInfo; imports: Foundation, SwiftData, UIKit |
 | Range | types | 1 | unknown | unknown | imports: Combine, Foundation |
 | .contains(_:) | members | 1 | unknown | unknown | Combine: Optional.Publisher.contains(_:), Publisher.contains(_:), Publishers.Sequence.contains(_:), Result.Publisher.contains(_:); Foundation: CharacterSet.contains(_:), IndexSet.contains(_:), NSArray.contains(_:), NSIndexSet.contains(_:), NSOrderedSet.contains(_:), NSSet.contains(_:), NSString.EnumerationOptions.contains(_:), NSString.contains(_:); written generic receiver root: Range; imports: Combine, Foundation |
-| .authorizationStatus | members | 1 | unknown | unknown | app declaration also matches; written receiver root: SystemNotificationsSettings; imports: Foundation, UserNotifications |
+| .authorizationStatus | members | 1 | unknown | unknown | app declaration also matches; UserNotifications: UNNotificationSettings.authorizationStatus; written receiver root: SystemNotificationsSettings; imports: Foundation, UserNotifications |
 | .map | members | 1 | unknown | unknown | app declaration also matches; UserNotifications: .map; written receiver root: UNAuthorizationStatus; imports: Foundation, UserNotifications |
 | Result | types | 3 | unknown | unknown | imports: Combine, Foundation, UIKit |
 | .failure | members | 1 | unknown | unknown | written receiver root: Result; imports: Combine, Foundation |
@@ -847,16 +847,16 @@ See `tools/api-usage/README.md` for limitations.
 |---|---|---:|---|---|---|
 | UNAuthorizationOptions | types | 1 | no | no | UNAuthorizationOptions (oracle compiles: UserNotifications/FirstAppInventory/compile_ownership_type_UNAuthorizationOptions) |
 | UNAuthorizationStatus | types | 2 | no | no | UNAuthorizationStatus (oracle compiles: UserNotifications/FirstAppInventory/compile_ownership_type_UNAuthorizationStatus) |
-| .authorized | members | 1 | no | no entry | .authorized (written receiver root: UNAuthorizationStatus) |
-| .denied | members | 1 | no | no entry | .denied (written receiver root: UNAuthorizationStatus) |
-| .ephemeral | members | 1 | no | no entry | .ephemeral (written receiver root: UNAuthorizationStatus) |
-| .notDetermined | members | 1 | no | no entry | .notDetermined (written receiver root: UNAuthorizationStatus) |
-| .provisional | members | 1 | no | no entry | .provisional (written receiver root: UNAuthorizationStatus) |
+| .authorized | members | 1 | no | no | UNAuthorizationStatus.authorized (written receiver root: UNAuthorizationStatus) |
+| .denied | members | 1 | no | no | UNAuthorizationStatus.denied (written receiver root: UNAuthorizationStatus) |
+| .ephemeral | members | 1 | no | no | UNAuthorizationStatus.ephemeral (written receiver root: UNAuthorizationStatus) |
+| .notDetermined | members | 1 | no | no | UNAuthorizationStatus.notDetermined (written receiver root: UNAuthorizationStatus) |
+| .provisional | members | 1 | no | no | UNAuthorizationStatus.provisional (written receiver root: UNAuthorizationStatus) |
 | UNNotification | types | 1 | no | no | UNNotification (oracle compiles: UserNotifications/FirstAppInventory/compile_ownership_type_UNNotification) |
 | UNNotificationPresentationOptions | types | 1 | no | no | UNNotificationPresentationOptions (oracle compiles: UserNotifications/FirstAppInventory/compile_ownership_type_UNNotificationPresentationOptions) |
-| .banner | members | 1 | no | no entry | .banner (written receiver root: UNNotificationPresentationOptions) |
-| .list | members | 1 | no | no entry | .list (written receiver root: UNNotificationPresentationOptions) |
-| .sound | members | 1 | no | no entry | .sound (written receiver root: UNNotificationPresentationOptions) |
+| .banner | members | 1 | no | no | UNNotificationPresentationOptions.banner (written receiver root: UNNotificationPresentationOptions) |
+| .list | members | 1 | no | no | UNNotificationPresentationOptions.list (written receiver root: UNNotificationPresentationOptions) |
+| .sound | members | 1 | no | no | UNNotificationPresentationOptions.sound (written receiver root: UNNotificationPresentationOptions) |
 | UNNotificationResponse | types | 1 | no | no | UNNotificationResponse (oracle compiles: UserNotifications/FirstAppInventory/compile_ownership_type_UNNotificationResponse) |
 | .notification | members | 1 | no | no | UNNotificationResponse.notification (written receiver root: UNNotificationResponse) (oracle compiles: UserNotifications/FirstAppInventory/compile_ownership_member_UNNotificationResponse_notification) (receiver candidate) |
 | .request | members | 1 | no | no | UNNotification.request (long receiver chain root: UNNotificationResponse.notification) (oracle compiles: UserNotifications/FirstAppInventory/compile_ownership_member_UNNotification_request) (receiver candidate) |
@@ -866,7 +866,7 @@ See `tools/api-usage/README.md` for limitations.
 | UNUserNotificationCenter | types | 5 | no | no | UNUserNotificationCenter (oracle compiles: UserNotifications/FirstAppInventory/compile_ownership_type_UNUserNotificationCenter) |
 | .notificationSettings() | members | 1 | no | no | UNUserNotificationCenter.notificationSettings() (long receiver chain root: UNUserNotificationCenter) (oracle compiles: UserNotifications/FirstAppInventory/compile_ownership_member_notificationSettings) (receiver candidate) |
 | UNUserNotificationCenter.current() | members | 2 | no | no | UNUserNotificationCenter.current() (oracle compiles: UserNotifications/FirstAppInventory/compile_ownership_member_current) |
-| .delegate | members | 1 | no | no | UNUserNotificationCenter.delegate (long receiver chain root: UNUserNotificationCenter.current()) (oracle compiles: UserNotifications/FirstAppInventory/compile_ownership_member_UNUserNotificationCenter_delegate, UserNotifications/FirstAppInventory/compile_ownership_member_UNUserNotificationCenter_delegate_set) (receiver candidate) |
+| .delegate | members | 1 | no | no | UNUserNotificationCenter.delegate (documented receiver result: UNUserNotificationCenter.current()) (oracle compiles: UserNotifications/FirstAppInventory/compile_ownership_member_UNUserNotificationCenter_delegate, UserNotifications/FirstAppInventory/compile_ownership_member_UNUserNotificationCenter_delegate_set) (receiver candidate) |
 | UNUserNotificationCenterDelegate | types | 1 | no | no | UNUserNotificationCenterDelegate (oracle compiles: UserNotifications/FirstAppInventory/compile_ownership_type_UNUserNotificationCenterDelegate) |
 | .alert | members | 1 | no | no | UNAuthorizationOptions.alert (oracle compiles: UserNotifications/FirstAppInventory/compile_ownership_member_UNAuthorizationOptions_alert) (receiver candidate) |
-| .sound | members | 1 | no | no | UNAuthorizationOptions.sound (oracle compiles: UserNotifications/FirstAppInventory/compile_ownership_member_UNAuthorizationOptions_sound) (receiver candidate) |
+| .sound | members | 1 | no | no | UNAuthorizationOptions.sound, UNNotificationPresentationOptions.sound (oracle compiles: UserNotifications/FirstAppInventory/compile_ownership_member_UNAuthorizationOptions_sound) (receiver candidate) |
