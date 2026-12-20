@@ -496,6 +496,11 @@ invalidation without calling the view's drawing override. The view's layer rende
 contents with the existing bitmap compositor. Resizable image metadata follows UIImage
 U33 and the center and placement observations in Q17.
 
+The image-view behavior of the inherited initializers, sizing, opacity, content mode,
+scale and display methods lives in `UIView`. Its image-view paths use the observations
+above, while the corresponding paths for other view types retain their existing status.
+This keeps each public inherited declaration under its already-probed inventory entry.
+
 ### Additional oracle observations
 
 - Q22, `highlight_replacement`: after selecting the first highlighted image, replacing or

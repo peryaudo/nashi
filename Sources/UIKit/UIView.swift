@@ -70,6 +70,11 @@ open class UIView: UIResponder, @preconcurrency NSCoding {
             backingLayer.isHidden = true
             window.associateWindowScene(UIApplication.shared.windowScene)
         }
+        if self is UIImageView {
+            isUserInteractionEnabled = false
+            backingLayer.isOpaque = true
+            backingLayer.displaysAssignedContents = true
+        }
     }
     public override convenience init() { self.init(frame: .zero) }
     public required init?(coder: NSCoder) { nashiUnimplemented("UIView.init(coder:)") }
@@ -483,18 +488,31 @@ open class UIView: UIResponder, @preconcurrency NSCoding {
         for child in subviews { child.layoutIfNeeded() }
     }
 
-    // Compile-only API declarations; behavior awaits the corresponding areas.
+    // UIImageView Q2, Q31. Other view types await their drawing implementation.
     open var isOpaque: Bool {
-        get { nashiUnimplemented("UIView.isOpaque") }
-        set { nashiUnimplemented("UIView.isOpaque") }
+        get {
+            guard self is UIImageView else { nashiUnimplemented("UIView.isOpaque") }
+            return layer.isOpaque
+        }
+        set {
+            guard self is UIImageView else { nashiUnimplemented("UIView.isOpaque") }
+            layer.isOpaque = newValue
+        }
     }
     open var tintAdjustmentMode: UIView.TintAdjustmentMode {
         get { nashiUnimplemented("UIView.tintAdjustmentMode") }
         set { nashiUnimplemented("UIView.tintAdjustmentMode") }
     }
+    private var clearsContext = true
     open var clearsContextBeforeDrawing: Bool {
-        get { nashiUnimplemented("UIView.clearsContextBeforeDrawing") }
-        set { nashiUnimplemented("UIView.clearsContextBeforeDrawing") }
+        get {
+            guard self is UIImageView else { nashiUnimplemented("UIView.clearsContextBeforeDrawing") }
+            return clearsContext
+        }
+        set {
+            guard self is UIImageView else { nashiUnimplemented("UIView.clearsContextBeforeDrawing") }
+            clearsContext = newValue
+        }
     }
     open var mask: UIView? {
         get { nashiUnimplemented("UIView.mask") }
@@ -638,7 +656,14 @@ open class UIView: UIResponder, @preconcurrency NSCoding {
         set { nashiUnimplemented("UIView.insetsLayoutMarginsFromSafeArea") }
     }
     open func systemLayoutSizeFitting(_ targetSize: CGSize) -> CGSize { nashiUnimplemented("UIView.systemLayoutSizeFitting(_:)") }
-    open var intrinsicContentSize: CGSize { nashiUnimplemented("UIView.intrinsicContentSize") }
+    // UIImageView Q4–Q8.
+    open var intrinsicContentSize: CGSize {
+        guard let view = self as? UIImageView else { nashiUnimplemented("UIView.intrinsicContentSize") }
+        guard let image = view.sizingImage, image.cgImage != nil else { return CGSize(width: -1, height: -1) }
+        let insets = image.alignmentRectInsets
+        return CGSize(width: image.size.width - insets.left - insets.right,
+                      height: image.size.height - insets.top - insets.bottom)
+    }
     open func invalidateIntrinsicContentSize() { nashiUnimplemented("UIView.invalidateIntrinsicContentSize()") }
     open func alignmentRect(forFrame frame: CGRect) -> CGRect { nashiUnimplemented("UIView.alignmentRect(forFrame:)") }
     open func frame(forAlignmentRect alignmentRect: CGRect) -> CGRect { nashiUnimplemented("UIView.frame(forAlignmentRect:)") }
@@ -650,12 +675,33 @@ open class UIView: UIResponder, @preconcurrency NSCoding {
     open func updateConstraintsIfNeeded() { nashiUnimplemented("UIView.updateConstraintsIfNeeded()") }
     open var hasAmbiguousLayout: Bool { nashiUnimplemented("UIView.hasAmbiguousLayout") }
     open func exerciseAmbiguityInLayout() { nashiUnimplemented("UIView.exerciseAmbiguityInLayout()") }
+    private static let imageGravities: [CALayerContentsGravity] = [
+        .resize, .resizeAspect, .resizeAspectFill, .resize, .center, .bottom, .top,
+        .left, .right, .bottomLeft, .bottomRight, .topLeft, .topRight
+    ]
+    // UIImageView Q12 and Q15.
     open var contentMode: UIView.ContentMode {
-        get { nashiUnimplemented("UIView.contentMode") }
-        set { nashiUnimplemented("UIView.contentMode") }
+        get {
+            guard self is UIImageView else { nashiUnimplemented("UIView.contentMode") }
+            if layer.needsDisplayOnBoundsChange { return .redraw }
+            return ContentMode(rawValue: Self.imageGravities.firstIndex(of: layer.contentsGravity) ?? 4)!
+        }
+        set {
+            guard self is UIImageView, Self.imageGravities.indices.contains(newValue.rawValue) else {
+                nashiUnimplemented("UIView.contentMode")
+            }
+            layer.needsDisplayOnBoundsChange = newValue == .redraw
+            if newValue != .redraw { layer.contentsGravity = Self.imageGravities[newValue.rawValue] }
+        }
     }
-    open func sizeThatFits(_ size: CGSize) -> CGSize { nashiUnimplemented("UIView.sizeThatFits(_:)") }
-    open func sizeToFit() { nashiUnimplemented("UIView.sizeToFit()") }
+    open func sizeThatFits(_ size: CGSize) -> CGSize {
+        guard let view = self as? UIImageView else { nashiUnimplemented("UIView.sizeThatFits(_:)") }
+        return view.sizingImage?.size ?? .zero
+    }
+    open func sizeToFit() {
+        guard self is UIImageView else { nashiUnimplemented("UIView.sizeToFit()") }
+        frame = CGRect(origin: frame.origin, size: sizeThatFits(bounds.size))
+    }
     open var autoresizesSubviews: Bool {
         get { nashiUnimplemented("UIView.autoresizesSubviews") }
         set { nashiUnimplemented("UIView.autoresizesSubviews") }
@@ -679,11 +725,26 @@ open class UIView: UIResponder, @preconcurrency NSCoding {
         set { nashiUnimplemented("UIView.translatesAutoresizingMaskIntoConstraints") }
     }
     open func draw(_ rect: CGRect) { nashiUnimplemented("UIView.draw(_:)") }
-    open func setNeedsDisplay() { nashiUnimplemented("UIView.setNeedsDisplay()") }
-    open func setNeedsDisplay(_ rect: CGRect) { nashiUnimplemented("UIView.setNeedsDisplay(_:)") }
+    // UIImageView Q11 and Q40.
+    open func setNeedsDisplay() {
+        guard self is UIImageView else { nashiUnimplemented("UIView.setNeedsDisplay()") }
+        layer.setNeedsDisplay()
+    }
+    open func setNeedsDisplay(_ rect: CGRect) {
+        guard self is UIImageView else { nashiUnimplemented("UIView.setNeedsDisplay(_:)") }
+        layer.setNeedsDisplay(rect)
+    }
+    private var imageViewScale: CGFloat = 1
     open var contentScaleFactor: CGFloat {
-        get { nashiUnimplemented("UIView.contentScaleFactor") }
-        set { nashiUnimplemented("UIView.contentScaleFactor") }
+        get {
+            guard self is UIImageView else { nashiUnimplemented("UIView.contentScaleFactor") }
+            return imageViewScale
+        }
+        set {
+            guard self is UIImageView else { nashiUnimplemented("UIView.contentScaleFactor") }
+            imageViewScale = newValue
+            layer.contentsScale = newValue
+        }
     }
     open var canBecomeFocused: Bool { nashiUnimplemented("UIView.canBecomeFocused") }
     // docs/spec/UIKit/UIView.md, animation_enabled_state (outside animation blocks).

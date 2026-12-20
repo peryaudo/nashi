@@ -13,12 +13,6 @@ open class UIImageView: UIView {
     open var highlightedImage: UIImage?
     open var isHighlighted = false { didSet { if oldValue != isHighlighted { updateContents() } } }
 
-    public override init(frame: CGRect) {
-        super.init(frame: frame)
-        isUserInteractionEnabled = false
-        layer.isOpaque = true
-        layer.displaysAssignedContents = true
-    }
     public convenience init(image: UIImage?) { self.init(image: image, highlightedImage: nil) }
     public convenience init(image: UIImage?, highlightedImage: UIImage?) {
         self.init(frame: CGRect(origin: .zero, size: (image ?? highlightedImage)?.size ?? .zero))
@@ -27,8 +21,6 @@ open class UIImageView: UIView {
         // Initializer assignments do not run the image property observer.
         updateContents()
     }
-    public required init?(coder: NSCoder) { nashiUnimplemented("UIImageView.init(coder:)") }
-
     private func updateContents() {
         let shown = isHighlighted ? highlightedImage ?? image : image
         layer.contents = shown?.cgImage
@@ -67,46 +59,7 @@ open class UIImageView: UIView {
         }
     }
 
-    private var sizingImage: UIImage? { animationImages?.first ?? highlightedAnimationImages?.first ?? image ?? highlightedImage }
-    open override var intrinsicContentSize: CGSize {
-        guard let image = sizingImage, image.cgImage != nil else { return CGSize(width: -1, height: -1) }
-        let insets = image.alignmentRectInsets
-        return CGSize(width: image.size.width - insets.left - insets.right,
-                      height: image.size.height - insets.top - insets.bottom)
-    }
-    open override func sizeThatFits(_ size: CGSize) -> CGSize { sizingImage?.size ?? .zero }
-    open override func sizeToFit() { frame = CGRect(origin: frame.origin, size: sizeThatFits(bounds.size)) }
-    open override var isOpaque: Bool {
-        get { layer.isOpaque }
-        set { layer.isOpaque = newValue }
-    }
-    open override var clearsContextBeforeDrawing: Bool {
-        get { clearsContext }
-        set { clearsContext = newValue }
-    }
-    private var clearsContext = true
-    private var viewScale: CGFloat = 1
-    open override var contentScaleFactor: CGFloat {
-        get { viewScale }
-        set { viewScale = newValue; layer.contentsScale = newValue }
-    }
-    private static let gravities: [CALayerContentsGravity] = [
-        .resize, .resizeAspect, .resizeAspectFill, .resize, .center, .bottom, .top,
-        .left, .right, .bottomLeft, .bottomRight, .topLeft, .topRight
-    ]
-    open override var contentMode: UIView.ContentMode {
-        get {
-            if layer.needsDisplayOnBoundsChange { return .redraw }
-            return ContentMode(rawValue: Self.gravities.firstIndex(of: layer.contentsGravity) ?? 4)!
-        }
-        set {
-            guard Self.gravities.indices.contains(newValue.rawValue) else { nashiUnimplemented("UIImageView.contentMode") }
-            layer.needsDisplayOnBoundsChange = newValue == .redraw
-            if newValue != .redraw { layer.contentsGravity = Self.gravities[newValue.rawValue] }
-        }
-    }
-    open override func setNeedsDisplay() { layer.setNeedsDisplay() }
-    open override func setNeedsDisplay(_ rect: CGRect) { layer.setNeedsDisplay(rect) }
+    internal var sizingImage: UIImage? { animationImages?.first ?? highlightedAnimationImages?.first ?? image ?? highlightedImage }
 
     open var animationImages: [UIImage]?
     open var highlightedAnimationImages: [UIImage]?
