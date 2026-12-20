@@ -91,8 +91,8 @@ func probe_SwiftUI_Controls_garden_stone_arrangement(_ r: Recorder) {
     observe(r, VStack {
         Color.red.frame(width: 15, height: 12).measured("before")
         Group {
-            Color.green.frame(width: 36, height: 18).measured("first")
-            Color.blue.frame(width: 17, height: 21).measured("second")
+            Color(UIColor.green).frame(width: 36, height: 18).measured("first")
+            Color(UIColor.blue).frame(width: 17, height: 21).measured("second")
         }.onTapGesture {}
         Color.red.frame(width: 15, height: 12).measured("after")
     }.measured("stack"))

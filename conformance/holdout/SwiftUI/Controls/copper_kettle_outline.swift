@@ -92,6 +92,6 @@ func probe_SwiftUI_Controls_copper_kettle_outline(_ r: Recorder) {
     observe(r, VStack(spacing: 0) {
         Color.red.frame(width: 31, height: 17).measured("plain")
         Button(action: {}) { Color.red.frame(width: 31, height: 17).measured("label") }.measured("button")
-        Color.blue.frame(width: 13, height: 9).measured("neighbor")
+        Color(UIColor.blue).frame(width: 13, height: 9).measured("neighbor")
     })
 }

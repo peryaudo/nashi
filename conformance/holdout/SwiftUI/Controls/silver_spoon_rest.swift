@@ -92,6 +92,6 @@ func probe_SwiftUI_Controls_silver_spoon_rest(_ r: Recorder) {
     observe(r, VStack {
         Color.red.frame(width: 26, height: 11).measured("before")
         ProgressView().progressViewStyle(.circular).measured("indicator")
-        Color.blue.frame(width: 26, height: 11).measured("after")
+        Color(UIColor.blue).frame(width: 26, height: 11).measured("after")
     }.measured("stack"))
 }

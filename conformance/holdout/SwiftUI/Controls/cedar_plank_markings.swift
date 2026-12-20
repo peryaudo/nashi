@@ -91,6 +91,6 @@ func probe_SwiftUI_Controls_cedar_plank_markings(_ r: Recorder) {
     observe(r, HStack {
         Color.red.frame(width: 37, height: 19).measured("plain")
         Color.red.frame(width: 37, height: 19).measured("child").onTapGesture(count: 2) {}.measured("modified")
-        Color.blue.frame(width: 20, height: 14).measured("neighbor")
+        Color(UIColor.blue).frame(width: 20, height: 14).measured("neighbor")
     }.frame(width: 180, height: 80).measured("offer"))
 }
