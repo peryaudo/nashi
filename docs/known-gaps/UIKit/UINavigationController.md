@@ -123,5 +123,9 @@ not declare, so these two fail there, as do the compile probes of the members ca
 
 The latest navigation public judge reported 277/321 PASS and 44 FAIL. Every remaining failure waits for a missing type: the 43 compile probes named above and `snapshot_pushed_back` (UIImageView). The earlier `hits_wide_back` and `labels_embedded_newline` failures now pass with their revised public observations, and all of the completed transition and scroll-subview probes pass. The new `back_title_after_replacement` probe also passes.
 
+After the landing judge rejected the UIKit/UINavigationController area on its pass-rate comparison, a separate public rerun
+reported the same 277/321 PASS and 44 FAIL. The public failures remain the known gaps above. The landing output identifies no
+regression of a previously passing probe or specific additional public behavior to correct.
+
 The separate `UIKit/SystemFont` judge reported 122/137 PASS and 15 FAIL: the two navigation probes in the table above, and thirteen that
 `docs/known-gaps/UIKit/SystemFont.md` lists and that have nothing to do with the bar.
