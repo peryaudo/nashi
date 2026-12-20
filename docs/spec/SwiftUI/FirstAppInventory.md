@@ -429,3 +429,39 @@ form printed by the builder page, separately from the positive View-constrained 
 The associated-type inventory rows for `RawValue`, `AllCases`, `Iterator` and `Indices`
 record the public names; their right-hand sides must be filled from the oracle's recorded
 metatypes before generating concrete declarations.
+
+### Oracle follow-up for the inventory witnesses
+
+Request `001797747826108-31536f0e` supplied the following new public observations.
+
+- `Binding<[Int]>` has `Index == Int`, `Element == Binding<Int>`,
+  `Iterator == IndexingIterator<Binding<Array<Int>>>` and `Indices == Range<Int>`.
+  The generic collection, random-access and identifiable witnesses and the String-valued
+  toolbar item ID witness compiled. `compile_Binding_indices_generic` now asks whether
+  `Indices == Value.Indices` under the generic mutable-collection constraint.
+- `Edge.RawValue` and `Edge.Set.RawValue` are Int8; `SafeAreaRegions.RawValue` is UInt.
+  The raw initializer signatures compiled, and `Edge.AllCases` is `Array<Edge>`.
+- `InventoryContentModifier.Content` is `_ViewModifier_Content<InventoryContentModifier>`.
+  The alias entry records the generic substitution through Self. The declaration spelling
+  of the underlying type itself remains unspecified by the documentation.
+- The positive conditional-result witness compiled for `Text` and `EmptyView` with the
+  generic View constraints. The unconstrained witness was rejected with the public
+  `buildEither(first:)` signature requiring both generic arguments to conform to View.
+- The compiler rejected the unconstrained single `buildBlock` and `buildIf` calls and
+  printed a View constraint for each. It rejected the unconstrained ForEach builder
+  expression, printing `ViewBuilder.buildExpression` with its View constraint, and also
+  rejected the unconstrained Group initializer. The View-content overloads and their
+  repaired probes now retain that constraint. The additional direct builder expression
+  witness checks the signature printed in the ForEach diagnostic.
+- The compiler identified two distinct protocols named `_FormatSpecifiable` in SwiftUI
+  and Foundation. The SwiftUI protocol refines Equatable. The numeric witness now
+  qualifies the generic parameter with SwiftUI; its Int, Float and Double checks await
+  the next oracle run.
+- The typed initializer results, array type of `ContentSizeCategory.allCases`,
+  PreviewTrait specialization, inherited PreviewProvider protocol and StringInterpolation
+  initializer witnesses compiled.
+
+All six probes rejected by the compiler were repaired in place. The declaration inventory
+now records the concrete raw types and the compiler-reported constraints. The new and
+repaired witnesses require a fresh oracle answer. The own declaration kinds and full
+requirements of the types named only through public signatures remain to be established.

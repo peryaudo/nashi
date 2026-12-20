@@ -4,7 +4,7 @@ import ProbeKit
 
 @MainActor
 func probe_SwiftUI_FirstAppInventory_compile_StringInterpolation_numeric_constraint(_ r: Recorder) {
-    func reference<T: _FormatSpecifiable>(_ value: T, into interpolation: inout LocalizedStringKey.StringInterpolation) {
+    func reference<T: SwiftUI._FormatSpecifiable>(_ value: T, into interpolation: inout LocalizedStringKey.StringInterpolation) {
         interpolation.appendInterpolation(value)
     }
     let typed = { (interpolation: inout LocalizedStringKey.StringInterpolation) in
