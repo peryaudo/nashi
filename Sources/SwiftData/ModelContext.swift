@@ -15,7 +15,7 @@ public class ModelContext: Equatable {
         state.context = self
         state.dirty = true
         registered.append(model)
-        state.finishInitialCollections(owner: model)
+        state.finishInitialRelationships(owner: model)
         for value in state.values.values {
             for related in referencedModels(value) { insertModel(related) }
         }
@@ -129,6 +129,13 @@ public class ModelContext: Equatable {
     private func stage(_ model: any PersistentModel) {
         let state = model.memory
         if let index = container.records.firstIndex(where: { $0.identifier == state.identifier }) {
+            // Attributes save the held snapshot, whereas untouched relationships
+            // retain their current committed values.
+            let previous = container.records[index]
+            for (key, value) in resolvedValues(previous) where
+                destination(Swift.type(of: key).valueType) != nil && !state.changedKeys.contains(key) {
+                state.values[key] = value
+            }
             container.records[index] = MemoryRecord(model)
         } else if state.identifier.storeIdentifier == nil {
             container.records.append(MemoryRecord(model))
@@ -140,15 +147,21 @@ public class ModelContext: Equatable {
     }
 
     private func conflicts(with source: MemoryRecord, among eligible: Set<PersistentIdentifier>) -> [MemoryRecord] {
-        let unique = source.type.schemaMetadata.filter { ($0.metadata as? Schema.Attribute)?.isUnique == true }
-        return container.records.filter { record in
-            record.type == source.type && record.identifier != source.identifier &&
-                eligible.contains(record.identifier) && unique.contains { field in
-                    guard let a = source.values[field.keypath] as? AnyHashable,
-                          let b = record.values[field.keypath] as? AnyHashable else { return false }
-                    return a == b
+        let unique = source.type.schemaMetadata.filter {
+            ($0.metadata as? Schema.Attribute)?.isUnique == true
+        }.sorted { $0.name < $1.name }
+        var result: [MemoryRecord] = []
+        for field in unique {
+            guard let value = source.values[field.keypath] as? AnyHashable else { continue }
+            for record in container.records where record.type == source.type &&
+                record.identifier != source.identifier && eligible.contains(record.identifier) {
+                if record.values[field.keypath] as? AnyHashable == value {
+                    result.removeAll { $0.identifier == record.identifier }
+                    result.append(record)
                 }
+            }
         }
+        return result
     }
 
     private func removeMergedModel(_ model: any PersistentModel, heldValues: [AnyKeyPath: Any]) {

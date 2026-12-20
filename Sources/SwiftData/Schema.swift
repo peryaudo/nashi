@@ -360,8 +360,7 @@ public final class Schema: Hashable, Codable, CustomDebugStringConvertible, @unc
         private var suppliedOriginalName: String?
         public var originalName: String {
             get {
-                guard let suppliedOriginalName else { nashiUnimplemented("Schema.Relationship.originalName") }
-                return suppliedOriginalName
+                suppliedOriginalName ?? name
             }
             set { suppliedOriginalName = newValue }
         }

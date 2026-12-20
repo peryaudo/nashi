@@ -75,9 +75,6 @@ public struct ModelMacro: MemberMacro, MemberAttributeMacro, ExtensionMacro {
         of node: AttributeSyntax, attachedTo declaration: some DeclGroupSyntax,
         providingAttributesFor member: some DeclSyntaxProtocol, in context: some MacroExpansionContext
     ) throws -> [AttributeSyntax] {
-        if let initializer = member.as(InitializerDeclSyntax.self), initializer.body != nil {
-            return ["@NashiSwiftDataSupport.NashiFinishModelInitialization"]
-        }
         guard let variable = member.as(VariableDeclSyntax.self),
               variable.bindingSpecifier.tokenKind == .keyword(.var),
               !variable.modifiers.contains(where: { $0.name.tokenKind == .keyword(.static) || $0.name.tokenKind == .keyword(.class) }),
@@ -243,36 +240,3 @@ public struct QueryMacro: AccessorMacro, PeerMacro {
     }
 }
 
-// Body expansion runs the initialization finishing step after the user initializer.
-public struct FinishModelInitializationMacro: BodyMacro {
-    public static func expansion(
-        of node: AttributeSyntax, providingBodyFor declaration: some DeclSyntaxProtocol & WithOptionalCodeBlockSyntax,
-        in context: some MacroExpansionContext
-    ) throws -> [CodeBlockItemSyntax] {
-        guard let initializer = declaration.as(InitializerDeclSyntax.self), let body = initializer.body else {
-            throw MacroExpansionErrorMessage("Model initialization requires an initializer body")
-        }
-        if initializer.optionalMark == nil && initializer.signature.effectSpecifiers?.throwsClause == nil {
-            return ["defer { _ = self.persistentModelID }"] + Array(body.statements)
-        }
-        return Array(SuccessfulReturnRewriter().rewrite(body).as(CodeBlockSyntax.self)!.statements)
-            + ["_ = self.persistentModelID"]
-    }
-}
-
-private final class SuccessfulReturnRewriter: SyntaxRewriter {
-    override func visit(_ node: CodeBlockItemListSyntax) -> CodeBlockItemListSyntax {
-        var result: [CodeBlockItemSyntax] = []
-        for item in node {
-            if let statement = item.item.as(ReturnStmtSyntax.self), statement.expression == nil {
-                result.append("_ = self.persistentModelID")
-            }
-            result.append(visit(item))
-        }
-        return CodeBlockItemListSyntax(result)
-    }
-
-    override func visit(_ node: ClosureExprSyntax) -> ExprSyntax { ExprSyntax(node) }
-    override func visit(_ node: FunctionDeclSyntax) -> DeclSyntax { DeclSyntax(node) }
-    override func visit(_ node: InitializerDeclSyntax) -> DeclSyntax { DeclSyntax(node) }
-}

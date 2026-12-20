@@ -450,9 +450,9 @@ The oracle answered these questions as follows.
   insertion when the to-many property is assigned through an initializer.
   Insertion establishes both links and attaches the graph. In contrast,
   `relationship_initializer_one` records the inverse immediately when the
-  child's initializer assigns its to-one parent. The model expansion finishes
-  the initial to-one links after successful initialization and completes
-  deferred to-many links on insertion.
+  child's initializer assigns its to-one parent. The backing storage
+  distinguishes initial relationship values from later setter calls,
+  completing the deferred links on insertion.
 - U8: `unique_replace_related` records the existing parent surviving with
   both the old and incoming members, not replacement of the array. Both
   children point to the survivor, including from a second context. The
@@ -461,8 +461,7 @@ The oracle answered these questions as follows.
   survives, retaining its two unique values with the incoming label.
   The implementation stages final changed snapshots before checking
   collisions, preventing an old unique value of a simultaneously modified row
-  from causing a collision. Which row wins for different ordering of the
-  unique declarations and insertions remains unprobed.
+  from causing a collision.
 - U13: `context_disjoint_changes` records that the last save writes its
   stale snapshot, overwriting the first context's change to a different
   property. Both held objects retain their respective values. This
@@ -472,16 +471,15 @@ The oracle answered these questions as follows.
 - U5: `schema_missing_model_setup` records that the excluded type is absent
   from the schema, and its instance is detached. `schema_missing_model_insert`
   and `schema_missing_model_save` record that inserting a model absent from
-  the container schema does nothing, and save succeeds without pending work. `schema_included_model_save` confirms
-  that the same type is saved when included.
+  the container schema does nothing, and save succeeds without pending work.
+  `schema_included_model_save` confirms that the same type is saved when included.
 - U14: `identifier_order` records lexical comparison of factory-created
   identifiers for numeric primary keys 2 and 10, and lexical ordering of
   the entity and store names in the observed comparisons. Recreating the
   same factory identifier compares equal. `identifier_saved_order` records
   that two separately saved rows compare in save order and the same saved
   record fetched from a second context compares equal. The implementation
-  assigns a monotonically increasing per-container order at save. Comparison
-  of temporary identifiers and identifier coding remain unimplemented.
+  assigns a monotonically increasing per-container order at save.
 - U3: `entity_attribute_defaults` records literal integer and string
   defaults, nil for an optional without an initializer and an
   initializer-assigned attribute, empty originalName when unspecified,
@@ -492,66 +490,11 @@ The oracle answered these questions as follows.
   changes are excluded. It remains listed for deletion, and saving removes
   it from the store.
 
-The following review variants remain unprobed:
-
-- U9: an initializer which assigns a to-one relationship before another
-  required stored field, and mutation of an initially supplied array before
-  insertion. Record inverse values before and after insertion.
-- U8: two unique attributes which collide with separate rows, with
-  declaration order and insertion order independently reversed. Record
-  the surviving record's identifier and all values. Also observe two
-  simultaneous edits whose final unique values are noncolliding but one
-  temporarily collides with the other's prior value.
-- U5: a model in the container schema which is absent from all of its
-  configuration schemas. Observe insertion and save separately. Saving
-  without a matching configuration traps until observed.
-- U14: compare temporary and saved identifiers, including comparisons
-  after enough separately saved rows to distinguish numeric from lexical
-  ordering, and factory identifiers using different primary-key types.
-  Record coding structure without variable identifier contents and
-  decode to compare identity. Coding and comparisons of temporary
-  identifiers trap.
-- U3: metadata defaults from a function, optional and collection default
-  expressions, and originalName of explicitly renamed and implicit
-  relationships. The latter implicit relationship name traps until observed.
-
-## Further review probes awaiting oracle
-
-- U14: `identifier_coding_saved`, `identifier_coding_temporary` and
-  `identifier_coding_factory` encode identifiers to JSON and decode them,
-  observing the coding structure (keys and value kinds), identity equality,
-  and comparison with the original. They do not record variable identifier
-  contents. The factory case also compares integer and string primary keys.
-  `identifier_temporary_order` observes reflexivity, distinctness, strict
-  ordering and repeated-comparison consistency of temporary identifiers, and
-  compares a temporary identifier with the resulting saved identifier. It
-  does not use the direction between two independently generated temporary
-  identifiers as a result. `identifier_order_twelve_saves` saves twelve
-  rows separately and records their value order when sorted by identifier,
-  distinguishing numeric and lexical ordering past the ninth save.
-- U3: `entity_expression_defaults` reads function-produced, optional and
-  collection defaults. `entity_relationship_original_names` compares the
-  explicit original name of a to-many relationship with the implicit
-  original name of its inverse.
-- U5: `configuration_missing_model_setup`, `configuration_missing_model_insert`
-  and `configuration_missing_model_save` isolate each step for a model present
-  in the container schema and absent from its sole configuration schema.
-  The setup case records the actual container and configuration schema
-  membership, and each subsequent case records context state and any error.
-- U8: `unique_reversed_declaration`, `unique_reversed_insertion` and
-  `unique_reversed_both` vary declaration and insertion orders independently
-  and jointly from `unique_two_attribute_collision`. Each records the
-  surviving stored identifiers and values.
-- U9: `relationship_initializer_one_early` assigns the child's parent before
-  the last required property, and `relationship_initializer_many_mutation`
-  removes an initially supplied child and appends a new child before insertion.
-  Both observe inverse and membership before insertion, after insertion and
-  after save. The latter also observes the state before mutation.
-- U13: `context_relationship_attribute_changes` and
-  `context_attribute_relationship_changes` save an attribute change and a
-  to-many relationship change to the same parent from different contexts, in
-  both save orders. They record the held and stored parent state, children and
-  stored inverse references.
+The remaining unprobed variants include simultaneous edits whose final
+unique values do not collide but whose old values do, different unique
+property names and more than two colliding records, the ordering of a
+factory identifier compared with a saved identifier for the same entity,
+and the exact values and interoperability of identifier coding fields.
 
 ### Ended the process
 
@@ -570,9 +513,12 @@ The oracle quarantined `identifier_coding_saved` because its three observations
 differed. It was discarded. Two replacement cases independently observe selected
 structural properties of saved identifier coding and the identity and ordering
 after a round trip, avoiding a record of the complete encoded shape or context
-registration. They await the oracle.
+registration. The replacement cases establish the saved implementation
+object, matching entity and store fields, existence of primaryKey and a
+string URI, and
+equality and ordering after a round trip.
 
-The remaining review cases have oracle goldens:
+The additional review cases have oracle goldens:
 
 - `identifier_temporary_order` records a strict, repeatable comparison between
   distinct temporary identifiers, and the temporary identifier precedes its
@@ -582,20 +528,33 @@ The remaining review cases have oracle goldens:
   an implementation object with entityName, isTemporary, primaryKey and
   uriRepresentation fields. The factory case additionally records
   storeIdentifier and typedPrimaryKey fields, and its integer and string
-  keys for 12 compare equal.
+  keys for 12 compare equal. The implementation preserves that coding
+  structure and round-trip identity using the logical primary key and its
+  typed Codable value. The URI spelling and exact variable key contents
+  were not observed. Generated tokens use a UUID URN for the implementation's
+  round trip. Temporary identifiers have a strict lexical ordering by their
+  token, with temporary identifiers before saved ones. Saved ordering is
+  numerical within an entity and store.
 - `entity_expression_defaults` records the function result 19, optional
   integer 23, nil for the absent optional and both collection defaults,
   including an empty array. `entity_relationship_original_names` records
   the implicit originalName of the child relationship as its property name
   and the explicit originalName of the parent relationship as oldChildren.
 - All three reversed uniqueness cases record the second original record as
-  survivor with its existing unique values and the incoming label.
+  survivor with its existing unique values and the incoming label. The
+  observed collision with the name attribute takes precedence over code
+  independently of declaration and insertion order. The implementation
+  resolves conflicts in unique attribute name order; different names and
+  three or more constraints were not observed.
 - `relationship_initializer_one_early` records the child's parent immediately
   but the parent's array is empty until insertion. In
   `relationship_initializer_many_mutation`, the appended child has an inverse
   before insertion while the remaining initially supplied child gains its
-  inverse at insertion. The removed child stays detached.
+  inverse at insertion. The removed child stays detached. Pending initial
+  references are tracked individually across mutations.
 - In the two context relationship cases both children remain related after
   either save order. When the relationship change saves last, the stored
   name reverts to the stale original. When the attribute change saves last,
-  the updated name remains and the relationship change persists.
+  the updated name remains and the relationship change persists. Committing
+  an unchanged relationship therefore retains the current stored membership,
+  refreshing the saving instance, whereas attributes save the held snapshot.
