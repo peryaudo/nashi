@@ -43,6 +43,7 @@ open class UIView: UIResponder, @preconcurrency NSCoding {
     private var geometricSafeAreaInsets: UIEdgeInsets = .zero
     private var rootSafeArea: (size: CGSize, insets: UIEdgeInsets)?
     private var retainedSafeAreaFrame: CGRect?
+    private var retainsSafeAreaInsets = false
     private struct ScrollInsetGeometry: Equatable {
         var scroll: ObjectIdentifier
         var rect: CGRect
@@ -138,15 +139,18 @@ open class UIView: UIResponder, @preconcurrency NSCoding {
     open var transform: CGAffineTransform {
         get { layer.affineTransform() }
         set {
-            retainSafeAreaFrame()
             layer.setAffineTransform(newValue)
-            if retainedSafeAreaFrame == nil { retainSafeAreaInsets() }
+            let scrollGeometry = self is UIScrollView || enclosingScrollView != nil
+            retainsSafeAreaInsets = window != nil && !newValue.isIdentity && !scrollGeometry
+            retainedSafeAreaFrame = nil
+            if scrollGeometry { retainSafeAreaInsets() }
         }
     }
     open var transform3D: CATransform3D {
         get { layer.transform }
         set {
             layer.transform = newValue
+            retainsSafeAreaInsets = false
             retainedSafeAreaFrame = nil
             setNeedsLayout()
             if self is UIScrollView || enclosingScrollView != nil { retainSafeAreaInsets() }
@@ -160,7 +164,7 @@ open class UIView: UIResponder, @preconcurrency NSCoding {
             if retainedSafeAreaFrame == nil { retainSafeAreaInsets() }
         }
     }
-    // I8: affine transform and anchor changes on an attached view retain its safe-area geometry.
+    // I8: anchor changes retain the geometry until another geometry or inset assignment.
     private func retainSafeAreaFrame() {
         guard window != nil, let parent = superview, retainedSafeAreaFrame == nil,
               !(self is UIScrollView), enclosingScrollView == nil else { return }
@@ -209,6 +213,7 @@ open class UIView: UIResponder, @preconcurrency NSCoding {
         if attachedWindow !== newWindow {
             rootSafeArea = nil
             retainedSafeAreaFrame = nil
+            retainsSafeAreaInsets = false
         }
         attachedWindow = newWindow
         hasAttachedWindow = newWindow != nil
@@ -279,7 +284,7 @@ open class UIView: UIResponder, @preconcurrency NSCoding {
     internal func retainSafeAreaInsets(viewportSizeChanged: Bool = false) {
         var changed = false
         let host = (self as? UIWindow) ?? window
-        if let host, host.hasEstablishedSafeArea {
+        if !retainsSafeAreaInsets, let host, host.hasEstablishedSafeArea {
             if let scroll = enclosingScrollView {
                 changed = retainScrollContentInsets(in: scroll)
             } else {
@@ -349,6 +354,7 @@ open class UIView: UIResponder, @preconcurrency NSCoding {
         cachedSubviews = nil
         if moved {
             view.retainedSafeAreaFrame = nil
+            view.retainsSafeAreaInsets = false
             view.updateWindow(newWindow)
             view.refreshRetainedSafeAreaInsets()
             if windowChanged { view.didChangeWindow() }
@@ -576,6 +582,11 @@ open class UIView: UIResponder, @preconcurrency NSCoding {
         if includingDescendants {
             for child in layerSubviews { child.refreshRetainedSafeAreaInsets() }
         }
+    }
+    internal func refreshSafeAreaAfterAdditionalInsets() {
+        let geometryChanged = retainedSafeAreaFrame != nil
+        retainedSafeAreaFrame = nil
+        refreshSafeArea(includingDescendants: !geometryChanged)
     }
     open var insetsLayoutMarginsFromSafeArea: Bool {
         get { nashiUnimplemented("UIView.insetsLayoutMarginsFromSafeArea") }

@@ -182,9 +182,19 @@ the question stays there as the description of its probe. In a log, "A > B" mean
     leaves both insets unchanged immediately and after layout, with no callbacks.
   - `safe_area_after_transform3d`: assigning a 3D rotation leaves both insets unchanged immediately. On layout they become 12 and 2,
     with callbacks from the child view, its controller, then the nested view. Reading adds no callback.
-  The target retains the safe-area footprint for attached affine transform and anchor changes until a geometry change that
-  recalculates it. A center or bounds assignment updates the view immediately, with descendant updates on layout; a 3D transform
-  assignment defers recalculation until layout.
+  - In `safe_area_transform_then_center`, `safe_area_transform_then_bounds` and `safe_area_transform_then_additional`, the affine
+    rotation preserves the child view's insets through a subsequent center, bounds or additional-insets setter and through layout.
+    None of those setters delivers a callback. Only the bounds case changes the nested view on layout, increasing its top from 32 to
+    42 because of the changed bounds origin. The other two leave the nested view's top at 32 and record no layout callback.
+  - In `safe_area_anchor_then_center`, `safe_area_anchor_then_bounds` and `safe_area_anchor_then_additional`, the initial anchor change
+    preserves both insets, but each second setter recalculates the child view's insets immediately. The center case changes its top to
+    0, the bounds case to 17, and assigning additional insets (15, 3, 5, 7) produces (27, 3, 5, 7). In each case the nested view's top
+    remains 32 in the setter and changes on layout to 0, 17 and 17 respectively. Each second setter calls the child view and controller,
+    and layout calls the nested view. Reads add no callbacks.
+  The target retains the current insets for a nonidentity affine transform assigned after attachment, and continues recalculating
+  descendants from those retained insets. An anchor change preserves the geometric footprint until a subsequent center, bounds or
+  additional-insets assignment, which recomputes the view immediately and its descendants on layout. A 3D transform assignment
+  defers recalculation until layout.
 
 ### Edge insets values
 
@@ -537,6 +547,9 @@ open and not requests; the gaps file says what the oracle records and what the t
   corresponding callback sequences.
 - The detached manual-layout inset in A11 was observed for a zero-sized outer view. Other detached view sizes and additional insets
   during manual appearance are unmeasured.
+- I8 measures an affine rotation and one anchor change. Other affine matrices, and restoring identity after the rotation, are
+  unmeasured. The target retains insets for a nonidentity affine transform assigned after attachment and resumes recomputation
+  on a return to identity.
 - Rotation and other devices. Inputs that would settle them: the probes of P12 and I1 on them.
 - Interactive dismissal of a sheet by a drag, and `isModalInPresentation` during one.
 - `currentContext`, `overCurrentContext`, `popover` and `custom` presentations. Inputs: P4 with a child that defines the context; a delegate

@@ -91,7 +91,7 @@ open class UIViewController: UIResponder, @preconcurrency NSCoding, NSExtensionR
     open var additionalSafeAreaInsets: UIEdgeInsets = .zero {
         didSet {
             guard oldValue != additionalSafeAreaInsets, let loadedView, loadedView.window != nil else { return }
-            loadedView.refreshSafeArea()
+            loadedView.refreshSafeAreaAfterAdditionalInsets()
             if appeared {
                 RunLoop.main.perform { [weak self] in
                     MainActor.assumeIsolated {
