@@ -36,6 +36,14 @@ public func UIApplicationMain(
     }
 }
 
+// The SwiftUI entry point uses this Nashi-owned Swift ABI bridge.
+@_silgen_name("_NashiLaunchSceneApplication")
+@usableFromInline
+@MainActor
+internal func nashiLaunchSceneApplication(delegate: any UIApplicationDelegate, window: @escaping @MainActor (UIWindowScene) -> UIWindow) -> Never {
+    UIApplication.launchSceneApplication(delegate: delegate, window: window)
+}
+
 @MainActor
 @objc(UIApplication)
 open class UIApplication: UIResponder {
@@ -147,7 +155,7 @@ open class UIApplication: UIResponder {
     }
 
     // Documented sequence D6–D12, docs/spec/UIKit/AppLaunch.md.
-    @_spi(NashiImplementation) public static func launchSceneApplication(delegate: any UIApplicationDelegate, window: @escaping @MainActor (UIWindowScene) -> UIWindow) -> Never {
+    fileprivate static func launchSceneApplication(delegate: any UIApplicationDelegate, window: @escaping @MainActor (UIWindowScene) -> UIWindow) -> Never {
         let application = UIApplication()
         instance = application
         application.sceneWindowFactory = window

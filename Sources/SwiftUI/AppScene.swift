@@ -1,8 +1,12 @@
 // SPDX-License-Identifier: Apache-2.0
 
 import Foundation
-@_spi(NashiImplementation) import UIKit
+import UIKit
 internal import NashiRuntime
+
+@_silgen_name("_NashiLaunchSceneApplication")
+@MainActor
+private func nashiLaunchSceneApplication(delegate: any UIApplicationDelegate, window: @escaping @MainActor (UIWindowScene) -> UIWindow) -> Never
 
 // AppScene Q3–Q5: registration is lazy, and the registered class has one delegate.
 @MainActor internal enum AppDelegateStorage {
@@ -159,7 +163,7 @@ public extension App {
         AppDelegateStorage.beginLaunch()
         let launch = AppLaunch<Self>()
         let delegate = AppDelegateStorage.finishLaunch()
-        UIApplication.launchSceneApplication(delegate: delegate) { scene in
+        nashiLaunchSceneApplication(delegate: delegate) { scene in
             launch.makeWindow(in: scene)
         }
     }
