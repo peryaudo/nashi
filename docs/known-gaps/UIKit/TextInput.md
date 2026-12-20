@@ -38,12 +38,5 @@ What the area leaves out. The memo is `docs/spec/UIKit/TextInput.md`.
 
 The memo's Not probed section records the remaining focus and cursor cases. U10 and U12 remain outside the rules.
 
-`make conform FILTER=UIKit/TextInput` reported 52/54 public probes passing. Two transfer-order probes remain unresolved:
-
-- `focus_control_candidate_order`
-- `focus_view_candidate_order`
-
-Both record a combined eligibility log across initial incumbent acquisition and transfer. R4 needs separate logs for
-these calls to establish the order and count within each. These are probe findings, with no exemption from conformance.
-
+`make conform FILTER=UIKit/TextInput` reported 58/58 public probes passing, and
 `make conform FILTER=UIKit/TouchEvents` reported 213/213 public probes passing.

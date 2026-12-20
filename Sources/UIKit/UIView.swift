@@ -42,8 +42,10 @@ open class UIResponder: NSObject {
     internal var focusResignationEligibility: Bool { true }
     open var canResignFirstResponder: Bool { focusResignationEligibility }
     open var isFirstResponder: Bool { focusOwner?.focusedResponder === self }
-    // TextInput R4: key-input views recheck eligibility during acquisition.
-    internal var additionalFocusEligibilityChecks: Int { self is UIKeyInput ? 4 : 0 }
+    // TextInput R4: custom key-input views participate in window-wide eligibility reads.
+    fileprivate var participatesInKeyInputEligibilityScan: Bool {
+        self is UIView && self is UIKeyInput && !(self is UITextField)
+    }
     internal func didAcquireFocus() {}
     open func becomeFirstResponder() -> Bool {
         if isFirstResponder { return true }
@@ -53,15 +55,15 @@ open class UIResponder: NSObject {
         if let previous = window.focusedResponder, previous.focusWindow === window {
             guard previous.resignFirstResponder(), focusWindow === window else { return false }
         }
-        for _ in 0..<additionalFocusEligibilityChecks {
-            guard canBecomeFirstResponder, focusWindow === window else { return false }
-        }
         guard !window.isHidden,
               window.focusedResponder == nil || window.focusedResponder === self ||
               window.focusedResponder?.focusWindow !== window else { return false }
         window.focusedResponder = self
         focusOwner = window
         didAcquireFocus()
+        if participatesInKeyInputEligibilityScan {
+            for _ in 0..<4 { window.scanKeyInputEligibility(in: window) }
+        }
         return true
     }
     open func resignFirstResponder() -> Bool {
@@ -142,6 +144,11 @@ open class UIView: UIResponder, @preconcurrency NSCoding {
     open class var layerClass: AnyClass { CALayer.self }
     open var layer: CALayer { backingLayer }
     private var layerSubviews: [UIView] { (layer.sublayers ?? []).compactMap { $0.backingView as? UIView } }
+    fileprivate func scanKeyInputEligibility(in window: UIWindow) {
+        guard self === window || self.window === window else { return }
+        if participatesInKeyInputEligibilityScan { _ = canBecomeFirstResponder }
+        for child in layerSubviews { child.scanKeyInputEligibility(in: window) }
+    }
     open var subviews: [UIView] {
         if let cachedSubviews { return cachedSubviews }
         let children = layerSubviews
