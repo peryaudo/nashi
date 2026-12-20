@@ -1,0 +1,41 @@
+{
+  "probe": "SwiftUI/ViewCore/hosting_background",
+  "records": [
+    {
+      "key": "opaque",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "hasBackground",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "tree",
+      "kind": "snapshot",
+      "value": {
+        "accessibilityElements": [],
+        "alpha": 1.0,
+        "backgroundColor": [1.0, 1.0, 1.0, 1.0],
+        "bounds": [0.0, 0.0, 402.0, 874.0],
+        "children": [],
+        "class": "<private>",
+        "frame": [0.0, 0.0, 402.0, 874.0],
+        "isHidden": false,
+        "layer": {
+          "bounds": [0.0, 0.0, 402.0, 874.0],
+          "cornerRadius": 0.0,
+          "opacity": 1.0,
+          "position": [201.0, 437.0],
+          "transform": [1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0]
+        },
+        "rootFrame": [0.0, 0.0, 402.0, 874.0],
+        "tintColor": [0.0, 0.533333, 1.0, 1.0]
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3384dde6dbff5bc1efb19c2629797376e2196f9f743c50eb3006d3384203f722"
+}

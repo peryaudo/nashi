@@ -1,0 +1,23 @@
+{
+  "probe": "SwiftUI/ViewCore/binding_member_write",
+  "records": [
+    {
+      "key": "construction",
+      "kind": "value",
+      "value": [1, 0]
+    },
+    {
+      "key": "calls",
+      "kind": "value",
+      "value": [2, 1]
+    },
+    {
+      "key": "stored",
+      "kind": "value",
+      "value": [8, 3]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "953082322a2efa78de355a333fa6a701b49b2e9f585163eb854875360ab6a762"
+}

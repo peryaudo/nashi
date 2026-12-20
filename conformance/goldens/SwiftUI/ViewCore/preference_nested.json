@@ -1,0 +1,57 @@
+{
+  "probe": "SwiftUI/ViewCore/preference_nested",
+  "records": [
+    {
+      "key": "afterAttach",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "afterLayout",
+      "kind": "value",
+      "value": [
+        [8]
+      ]
+    },
+    {
+      "key": "afterTurn",
+      "kind": "value",
+      "value": [
+        [8]
+      ]
+    },
+    {
+      "key": "tree",
+      "kind": "snapshot",
+      "value": {
+        "accessibilityElements": [],
+        "alpha": 1.0,
+        "backgroundColor": [1.0, 1.0, 1.0, 1.0],
+        "bounds": [0.0, 0.0, 402.0, 874.0],
+        "children": [],
+        "class": "<private>",
+        "frame": [0.0, 0.0, 402.0, 874.0],
+        "isHidden": false,
+        "layer": {
+          "bounds": [0.0, 0.0, 402.0, 874.0],
+          "cornerRadius": 0.0,
+          "opacity": 1.0,
+          "position": [201.0, 437.0],
+          "transform": [1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0]
+        },
+        "rootFrame": [0.0, 0.0, 402.0, 874.0],
+        "tintColor": [0.0, 0.533333, 1.0, 1.0]
+      }
+    },
+    {
+      "key": "late",
+      "kind": "value",
+      "value": [
+        [8]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "35efcf4845f4f8f2b7bb75b0ee387ac061971fd6ae700a36dbd5dadfcb757203"
+}

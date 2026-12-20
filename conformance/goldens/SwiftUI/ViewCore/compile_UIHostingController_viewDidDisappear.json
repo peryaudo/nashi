@@ -1,0 +1,13 @@
+{
+  "probe": "SwiftUI/ViewCore/compile_UIHostingController_viewDidDisappear",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d87df22a18224a10ff51ac7200b3623f028a76d9b6f3335768b3aa39b8c3daa9"
+}

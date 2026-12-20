@@ -1,0 +1,33 @@
+{
+  "probe": "SwiftUI/ViewCore/ivory_petal_sky",
+  "records": [
+    {
+      "key": "construction",
+      "kind": "value",
+      "value": [1, 0]
+    },
+    {
+      "key": "read",
+      "kind": "value",
+      "value": 22
+    },
+    {
+      "key": "afterRead",
+      "kind": "value",
+      "value": [2, 0]
+    },
+    {
+      "key": "afterWrite",
+      "kind": "value",
+      "value": [2, 1]
+    },
+    {
+      "key": "stored",
+      "kind": "value",
+      "value": 15
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f50c408838a51254592c5250cd7220518507abceaa98af722a082c52a26c5fea"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "SwiftUI/ViewCore/tuple_value",
+  "records": [
+    {
+      "key": "first",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "second",
+      "kind": "value",
+      "value": "leaf"
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e86c128f60603a9e7a02fbce839f434758b9104cd58a1fd09a53bf6fe17e0e60"
+}

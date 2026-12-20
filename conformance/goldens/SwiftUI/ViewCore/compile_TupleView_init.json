@@ -1,0 +1,13 @@
+{
+  "probe": "SwiftUI/ViewCore/compile_TupleView_init",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "44da660b4d2219c889b45a1ce36b4953168c0338b3c34a15a3356c9d7663fc15"
+}

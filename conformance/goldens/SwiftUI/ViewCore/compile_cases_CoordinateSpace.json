@@ -1,0 +1,13 @@
+{
+  "probe": "SwiftUI/ViewCore/compile_cases_CoordinateSpace",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "093fd0e8ebd26c08b015780b020e8dc007fb036405596ff2a8042755f303f868"
+}

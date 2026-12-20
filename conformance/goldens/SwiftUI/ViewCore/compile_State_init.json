@@ -1,0 +1,13 @@
+{
+  "probe": "SwiftUI/ViewCore/compile_State_init",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "abda1ec277aaabf7f4b2fb213584acd388870f210c0deb820ec67d340480bf0e"
+}

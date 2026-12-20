@@ -1,0 +1,13 @@
+{
+  "probe": "SwiftUI/ViewCore/compile_GeometryProxy_frame_enum",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "eb067bf9ffcce915dd77d26f8683eddd6b7da542f9baad90ff20ffb7eb4fe2e9"
+}

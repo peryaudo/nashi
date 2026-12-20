@@ -1,0 +1,23 @@
+{
+  "probe": "SwiftUI/ViewCore/binding_unwrap",
+  "records": [
+    {
+      "key": "nilProjection",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "read",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "stored",
+      "kind": "value",
+      "value": 9
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "374e89567f8971268fe2c21a8fcf6d4fb7cd924f15133d154463b2707ed8dfb6"
+}

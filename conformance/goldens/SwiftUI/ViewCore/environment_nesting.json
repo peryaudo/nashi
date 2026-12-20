@@ -1,0 +1,86 @@
+{
+  "probe": "SwiftUI/ViewCore/environment_nesting",
+  "records": [
+    {
+      "key": "initCounts",
+      "kind": "value",
+      "value": {}
+    },
+    {
+      "key": "loadCounts",
+      "kind": "value",
+      "value": {}
+    },
+    {
+      "key": "attachCounts",
+      "kind": "value",
+      "value": {}
+    },
+    {
+      "key": "initialCounts",
+      "kind": "value",
+      "value": {
+        "default": 1,
+        "inside": 1,
+        "nested": 1,
+        "outside": 1
+      }
+    },
+    {
+      "key": "initialValues",
+      "kind": "value",
+      "value": {
+        "default": 13,
+        "inside": 20,
+        "nested": 17,
+        "outside": 17
+      }
+    },
+    {
+      "key": "initialFrames",
+      "kind": "geometry",
+      "value": {
+        "default": [0.0, 62.0, 402.0, 188.5],
+        "inside": [0.0, 455.0, 402.0, 188.5],
+        "nested": [0.0, 258.5, 402.0, 188.5],
+        "outside": [0.0, 651.5, 402.0, 188.5]
+      }
+    },
+    {
+      "key": "initialTree",
+      "kind": "snapshot",
+      "value": {
+        "accessibilityElements": [],
+        "alpha": 1.0,
+        "backgroundColor": [1.0, 1.0, 1.0, 1.0],
+        "bounds": [0.0, 0.0, 402.0, 874.0],
+        "children": [],
+        "class": "<private>",
+        "frame": [0.0, 0.0, 402.0, 874.0],
+        "isHidden": false,
+        "layer": {
+          "bounds": [0.0, 0.0, 402.0, 874.0],
+          "cornerRadius": 0.0,
+          "opacity": 1.0,
+          "position": [201.0, 437.0],
+          "transform": [1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0]
+        },
+        "rootFrame": [0.0, 0.0, 402.0, 874.0],
+        "tintColor": [0.0, 0.533333, 1.0, 1.0]
+      }
+    },
+    {
+      "key": "initialLateCounts",
+      "kind": "value",
+      "value": {
+        "default": 1,
+        "inside": 1,
+        "nested": 1,
+        "outside": 1
+      }
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5cee200db2db49ee7e2b751a42801819927f459d8cd70210e2b7e861b23c6184"
+}

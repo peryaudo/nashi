@@ -1,0 +1,13 @@
+{
+  "probe": "SwiftUI/ViewCore/compile_UIHostingController_viewWillLayoutSubviews",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "363ee1d26ecdfa2ea4661d38af52dcd6b4a56a7f4780f91ba551e0ce194b3f12"
+}

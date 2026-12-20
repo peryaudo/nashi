@@ -1,0 +1,13 @@
+{
+  "probe": "SwiftUI/ViewCore/compile_PreferenceKey_defaultValue_nil",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7e8ec63d2594bb8c70be2551a82f8418241be9355195b11ca8c7ec342a7fd11a"
+}

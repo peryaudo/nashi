@@ -1,0 +1,13 @@
+{
+  "probe": "SwiftUI/ViewCore/compile_ForEach_init_range",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "54b966af8f111bb1155473fafbaa81b2ff8864c63b4c447e14a4723b6aa080c9"
+}

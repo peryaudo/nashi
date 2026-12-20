@@ -1,0 +1,13 @@
+{
+  "probe": "SwiftUI/ViewCore/compile_Binding_init_anyHashable",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "02007a63ba985ecfa888dd3e8ea01dcf71f066ba9b7dd878f2e2353f235a1779"
+}

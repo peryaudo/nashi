@@ -1,0 +1,58 @@
+{
+  "probe": "SwiftUI/ViewCore/plum_breeze_quill",
+  "records": [
+    {
+      "key": "loadedBefore",
+      "kind": "value",
+      "value": [false, false]
+    },
+    {
+      "key": "color0",
+      "kind": "geometry",
+      "value": [80.0, 30.0]
+    },
+    {
+      "key": "empty0",
+      "kind": "geometry",
+      "value": [80.0, 30.0]
+    },
+    {
+      "key": "loaded0",
+      "kind": "value",
+      "value": [false, false]
+    },
+    {
+      "key": "color1",
+      "kind": "geometry",
+      "value": [0.0, 0.0]
+    },
+    {
+      "key": "empty1",
+      "kind": "geometry",
+      "value": [0.0, 0.0]
+    },
+    {
+      "key": "loaded1",
+      "kind": "value",
+      "value": [false, false]
+    },
+    {
+      "key": "color2",
+      "kind": "geometry",
+      "value": [275.0, 430.0]
+    },
+    {
+      "key": "empty2",
+      "kind": "geometry",
+      "value": [275.0, 430.0]
+    },
+    {
+      "key": "loaded2",
+      "kind": "value",
+      "value": [false, false]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5ff2082d39858a090bf7f91e95e816258ac9710e4bdeee5e0c34773124fd7af7"
+}

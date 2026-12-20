@@ -1,0 +1,18 @@
+{
+  "probe": "SwiftUI/ViewCore/binding_unwrap_boundary",
+  "records": [
+    {
+      "key": "empty",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "present",
+      "kind": "value",
+      "value": ""
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7d5992c7838940895d747e41e14fa54891bf2e29e13c2aa403e8714935c7179d"
+}

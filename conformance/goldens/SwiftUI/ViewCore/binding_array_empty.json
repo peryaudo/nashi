@@ -1,0 +1,23 @@
+{
+  "probe": "SwiftUI/ViewCore/binding_array_empty",
+  "records": [
+    {
+      "key": "indices",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "empty",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "distance",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6df7f28cfc1480879ad88ed52982225ed9e37f494ec8a4bbfe9cd4e548fe0efb"
+}

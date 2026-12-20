@@ -1,0 +1,13 @@
+{
+  "probe": "SwiftUI/ViewCore/compile_conformances_LocalCoordinateSpace",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5a9fa3ca7c3e729cdd2eac777997e4df34b8f095d2ccd947caa74fd611f7d7e3"
+}

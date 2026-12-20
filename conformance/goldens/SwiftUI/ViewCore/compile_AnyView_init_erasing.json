@@ -1,0 +1,13 @@
+{
+  "probe": "SwiftUI/ViewCore/compile_AnyView_init_erasing",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "3e64a532d42380bf9b8b649792033b0be046e74be02633aeaf7e85750f694f45"
+}

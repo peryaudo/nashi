@@ -1,0 +1,13 @@
+{
+  "probe": "SwiftUI/ViewCore/compile_AnyView_init",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a3e42f5d2f5e72c9dd1eab07f89420ae740bee0ad30609f2ea69662b876bd678"
+}

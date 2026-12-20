@@ -1,0 +1,43 @@
+{
+  "probe": "SwiftUI/ViewCore/environment_default_reads",
+  "records": [
+    {
+      "key": "initial",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "first",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "firstCount",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "second",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "secondCount",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "setValue",
+      "kind": "value",
+      "value": 8
+    },
+    {
+      "key": "setCount",
+      "kind": "value",
+      "value": 2
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c1be4dcfb316ddc42acff9030f91014a11eedb455024046b55e766b70b7e4e4e"
+}

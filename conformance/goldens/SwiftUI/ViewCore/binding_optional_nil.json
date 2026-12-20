@@ -1,0 +1,18 @@
+{
+  "probe": "SwiftUI/ViewCore/binding_optional_nil",
+  "records": [
+    {
+      "key": "base",
+      "kind": "value",
+      "value": 3
+    },
+    {
+      "key": "sets",
+      "kind": "value",
+      "value": 1
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9c2a0133a8d8a5bc258be2ba788b5b492693117602ce148c0f8bebcef7439b54"
+}

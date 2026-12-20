@@ -1,0 +1,13 @@
+{
+  "probe": "SwiftUI/ViewCore/compile_View_transformEnvironment",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "78806ecbc83c98eef0e99990cdb82ac220b404b65d4dcc682dd8c6a8a6e664a4"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "SwiftUI/ViewCore/compile_UIHostingController_loadView",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "293a55354274a36cb8c2b783131f1e6a9c8eeb6304f55de486930c497d23ef53"
+}

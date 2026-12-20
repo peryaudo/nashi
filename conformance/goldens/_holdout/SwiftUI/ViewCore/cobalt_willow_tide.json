@@ -1,0 +1,33 @@
+{
+  "probe": "SwiftUI/ViewCore/cobalt_willow_tide",
+  "records": [
+    {
+      "key": "indices",
+      "kind": "value",
+      "value": [0, 1]
+    },
+    {
+      "key": "values",
+      "kind": "value",
+      "value": [12, 16]
+    },
+    {
+      "key": "stored",
+      "kind": "value",
+      "value": [20, 16]
+    },
+    {
+      "key": "offset",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "distance",
+      "kind": "value",
+      "value": 2
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "20617388d233a90f17ab32a0d6f822d1fc01cc6461f420c918ed9c1c86ee4468"
+}

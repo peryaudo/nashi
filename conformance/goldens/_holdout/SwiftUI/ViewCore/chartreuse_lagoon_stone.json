@@ -1,0 +1,18 @@
+{
+  "probe": "SwiftUI/ViewCore/chartreuse_lagoon_stone",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": -9
+    },
+    {
+      "key": "projected",
+      "kind": "value",
+      "value": -9
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "83f446d62d7eafb42b507715b37cc393ea37170f2b8cafc2cb10e8e8883de083"
+}

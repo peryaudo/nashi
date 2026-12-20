@@ -1,0 +1,33 @@
+{
+  "probe": "SwiftUI/ViewCore/binding_array_elements",
+  "records": [
+    {
+      "key": "indices",
+      "kind": "value",
+      "value": [0, 1, 2]
+    },
+    {
+      "key": "values",
+      "kind": "value",
+      "value": [3, 5, 7]
+    },
+    {
+      "key": "stored",
+      "kind": "value",
+      "value": [3, 9, 7]
+    },
+    {
+      "key": "offset",
+      "kind": "value",
+      "value": 2
+    },
+    {
+      "key": "distance",
+      "kind": "value",
+      "value": 3
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f76833a4c28a23efe93b89d2170ad089188906c9000b24be4275690a48c52ea8"
+}

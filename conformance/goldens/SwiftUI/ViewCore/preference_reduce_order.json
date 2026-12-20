@@ -1,0 +1,29 @@
+{
+  "probe": "SwiftUI/ViewCore/preference_reduce_order",
+  "records": [
+    {
+      "key": "calls",
+      "kind": "value",
+      "value": [
+        [
+          [1],
+          [2]
+        ],
+        [
+          [1, 2],
+          [3]
+        ]
+      ]
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": [
+        [1, 2, 3]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "265948d4651be59c8242a17baee74961ecdb9f9ea6bc28c4a4b4eaf815a745d1"
+}

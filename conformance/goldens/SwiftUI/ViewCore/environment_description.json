@@ -1,0 +1,18 @@
+{
+  "probe": "SwiftUI/ViewCore/environment_description",
+  "records": [
+    {
+      "key": "emptyDescription",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "customDescriptionEmpty",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "27fc6790393ddfd31ee9b82ee997e0ba8e15b4186264447061b3ea013de44fb4"
+}

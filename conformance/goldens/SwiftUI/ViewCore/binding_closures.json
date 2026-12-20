@@ -1,0 +1,33 @@
+{
+  "probe": "SwiftUI/ViewCore/binding_closures",
+  "records": [
+    {
+      "key": "construction",
+      "kind": "value",
+      "value": [1, 0]
+    },
+    {
+      "key": "read",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "afterRead",
+      "kind": "value",
+      "value": [2, 0]
+    },
+    {
+      "key": "afterWrite",
+      "kind": "value",
+      "value": [2, 1]
+    },
+    {
+      "key": "stored",
+      "kind": "value",
+      "value": 9
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "94672ad8643ba7a4650bec05de2844f2aa59d46dae267d043a43c808dd8c4b71"
+}

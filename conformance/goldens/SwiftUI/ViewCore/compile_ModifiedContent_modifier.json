@@ -1,0 +1,13 @@
+{
+  "probe": "SwiftUI/ViewCore/compile_ModifiedContent_modifier",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "07ff24cef0ac9c267d469651c97066cb75f1d39dd23cf7237b0c2da26188e472"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "SwiftUI/ViewCore/compile_Binding_init_optional",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a9ed7bfc6ce970e78bfbb504ef532f4c013d938e9eef121caca17d41d408a53d"
+}

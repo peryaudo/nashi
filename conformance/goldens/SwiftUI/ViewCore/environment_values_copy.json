@@ -1,0 +1,28 @@
+{
+  "probe": "SwiftUI/ViewCore/environment_values_copy",
+  "records": [
+    {
+      "key": "default",
+      "kind": "value",
+      "value": 13
+    },
+    {
+      "key": "first",
+      "kind": "value",
+      "value": 21
+    },
+    {
+      "key": "second",
+      "kind": "value",
+      "value": 33
+    },
+    {
+      "key": "other",
+      "kind": "value",
+      "value": 27
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e8caa7bc787eab74f5901038e7299cf31f0b6fde05740197464aed0f47d526e8"
+}

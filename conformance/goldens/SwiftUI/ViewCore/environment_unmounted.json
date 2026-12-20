@@ -1,0 +1,13 @@
+{
+  "probe": "SwiftUI/ViewCore/environment_unmounted",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": 13
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d3c598504d3cd3ef39b9d9be46b84a682e8986fec51aefc27d34b7df867461f9"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "SwiftUI/ViewCore/compile_Binding_init_unwrapping",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "048a524359eb51bc7da87a270d2561d971302b6538f0f401f517e121fae7e412"
+}

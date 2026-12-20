@@ -1,0 +1,18 @@
+{
+  "probe": "SwiftUI/ViewCore/binding_constant_write",
+  "records": [
+    {
+      "key": "value",
+      "kind": "value",
+      "value": 10
+    },
+    {
+      "key": "projected",
+      "kind": "value",
+      "value": 10
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9cedbefb44f79198bf77244bf09fd1e87cd5ce5b5581a965c625130fba0f1573"
+}

@@ -1,0 +1,38 @@
+{
+  "probe": "SwiftUI/ViewCore/coordinate_spaces",
+  "records": [
+    {
+      "key": "global",
+      "kind": "value",
+      "value": [true, false, false, false, false]
+    },
+    {
+      "key": "local",
+      "kind": "value",
+      "value": [false, true, false, false, false]
+    },
+    {
+      "key": "equalNamed",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "unique",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "protocolGlobal",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "protocolLocal",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "812c839d11e13ba9d76e5b12f1c1394d60ca2854e33b408904e703fed05fb93a"
+}

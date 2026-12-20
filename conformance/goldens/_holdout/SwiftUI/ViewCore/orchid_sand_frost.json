@@ -1,0 +1,28 @@
+{
+  "probe": "SwiftUI/ViewCore/orchid_sand_frost",
+  "records": [
+    {
+      "key": "initial",
+      "kind": "value",
+      "value": 12
+    },
+    {
+      "key": "after",
+      "kind": "value",
+      "value": 12
+    },
+    {
+      "key": "projected",
+      "kind": "value",
+      "value": 12
+    },
+    {
+      "key": "optionalInitial",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "03983ff1a96e3459b53cdb3bb1b2d811180a1ce11c017d49939c201e7836dcf2"
+}

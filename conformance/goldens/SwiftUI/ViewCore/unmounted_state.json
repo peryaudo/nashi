@@ -1,0 +1,28 @@
+{
+  "probe": "SwiftUI/ViewCore/unmounted_state",
+  "records": [
+    {
+      "key": "initial",
+      "kind": "value",
+      "value": 5
+    },
+    {
+      "key": "after",
+      "kind": "value",
+      "value": 5
+    },
+    {
+      "key": "projected",
+      "kind": "value",
+      "value": 5
+    },
+    {
+      "key": "optionalInitial",
+      "kind": "value",
+      "value": null
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7925cc9035cb24799ddb0d17faa3e1782a2a32c17de4d440bcc8e627d56cb4b6"
+}

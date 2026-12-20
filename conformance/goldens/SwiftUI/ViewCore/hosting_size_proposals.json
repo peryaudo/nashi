@@ -1,0 +1,58 @@
+{
+  "probe": "SwiftUI/ViewCore/hosting_size_proposals",
+  "records": [
+    {
+      "key": "loadedBefore",
+      "kind": "value",
+      "value": [false, false]
+    },
+    {
+      "key": "color0",
+      "kind": "geometry",
+      "value": [100.0, 50.0]
+    },
+    {
+      "key": "empty0",
+      "kind": "geometry",
+      "value": [100.0, 50.0]
+    },
+    {
+      "key": "loaded0",
+      "kind": "value",
+      "value": [false, false]
+    },
+    {
+      "key": "color1",
+      "kind": "geometry",
+      "value": [0.0, 0.0]
+    },
+    {
+      "key": "empty1",
+      "kind": "geometry",
+      "value": [0.0, 0.0]
+    },
+    {
+      "key": "loaded1",
+      "kind": "value",
+      "value": [false, false]
+    },
+    {
+      "key": "color2",
+      "kind": "geometry",
+      "value": [500.0, 700.0]
+    },
+    {
+      "key": "empty2",
+      "kind": "geometry",
+      "value": [500.0, 700.0]
+    },
+    {
+      "key": "loaded2",
+      "kind": "value",
+      "value": [false, false]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bb1a0fd8c49ef7bd3ca2999443f2795d76d480f321727a97b5109684f363b814"
+}

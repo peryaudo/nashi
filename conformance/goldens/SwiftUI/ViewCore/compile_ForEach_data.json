@@ -1,0 +1,13 @@
+{
+  "probe": "SwiftUI/ViewCore/compile_ForEach_data",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5f56cfd68a4439293b3d35b573a97a83db12d46ee0d3bf81edb80719bbc3b920"
+}

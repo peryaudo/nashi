@@ -1,0 +1,13 @@
+{
+  "probe": "SwiftUI/ViewCore/compile_Binding_init_projectedValue",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4d50487f5d2f845534fb09d1515537294a1b1bd86215493d16f1ea3f188bad2a"
+}

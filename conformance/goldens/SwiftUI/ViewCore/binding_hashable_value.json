@@ -1,0 +1,18 @@
+{
+  "probe": "SwiftUI/ViewCore/binding_hashable_value",
+  "records": [
+    {
+      "key": "initial",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "base",
+      "kind": "value",
+      "value": 11
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d517a5714894d6d515d2a350e0ea1d0b2c0c748faf2d45fd651a441c176b36d5"
+}
