@@ -1,0 +1,13 @@
+{
+  "probe": "SwiftUI/FirstAppInventory/compile_ownership_member_GeometryReader_init_content_typed",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "434305d8bde0f199265a54f90d21bb841d67fcf0e93b3daec27f58c6133861a7"
+}
