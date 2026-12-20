@@ -18,7 +18,7 @@ func testMeasurement() {
     let bundledFont = sourceDirectory.appendingPathComponent("conformance/fonts/BIZUDGothic-Regular.ttf")
     precondition(bundledFont.path == CommandLine.arguments[2], bundledFont.path)
     precondition(FileManager.default.fileExists(atPath: bundledFont.path), bundledFont.path)
-    precondition(CTFontManagerRegisterFontsForURL(bundledFont as CFURL, .process, nil))
+    precondition(CTFontManagerRegisterFontsForURL(bundledFont, .process, nil))
     let bundled = CTFontCreateWithName("BIZUDGothic-Regular", 14.4, nil)
     precondition(CTFontCopyPostScriptName(bundled) == "BIZUDGothic-Regular", CTFontCopyPostScriptName(bundled))
     let bundledText = NSAttributedString(string: "Hi\nYo", attributes: [NSAttributedString.Key(kCTFontAttributeName): bundled])
@@ -47,7 +47,7 @@ func testMeasurement() {
         precondition(CTFrameGetVisibleStringRange(numberFrame).length == text.utf16.count)
     }
     let url = URL(fileURLWithPath: CommandLine.arguments[1])
-    precondition(CTFontManagerRegisterFontsForURL(url as CFURL, .process, nil))
+    precondition(CTFontManagerRegisterFontsForURL(url, .process, nil))
     let font = CTFontCreateWithName("LiberationSans", 16, nil)
     precondition(CTFontCopyPostScriptName(font) == "LiberationSans", CTFontCopyPostScriptName(font))
     precondition(CTFontGetUnitsPerEm(font) == 2048)
@@ -113,7 +113,7 @@ func testMeasurement() {
 }
 func testUnsupported(_ mode: String) {
     let url = URL(fileURLWithPath: CommandLine.arguments[1])
-    precondition(CTFontManagerRegisterFontsForURL(url as CFURL, .process, nil))
+    precondition(CTFontManagerRegisterFontsForURL(url, .process, nil))
     let font = CTFontCreateWithName("LiberationSans", 16, nil)
     let key = NSAttributedString.Key(kCTFontAttributeName)
     let attributed = NSMutableAttributedString(string: "AB", attributes: [key: font])
@@ -133,7 +133,7 @@ func testUnsupported(_ mode: String) {
         _ = CTFramesetterCreateWithAttributedString(NSAttributedString(string: "A\tB", attributes: [key: font]))
     case "unmappedLine", "unmappedFrame", "narrowSpace":
         let bundledURL = URL(fileURLWithPath: CommandLine.arguments[2])
-        precondition(CTFontManagerRegisterFontsForURL(bundledURL as CFURL, .process, nil))
+        precondition(CTFontManagerRegisterFontsForURL(bundledURL, .process, nil))
         let bundled = CTFontCreateWithName("BIZUDGothic-Regular", 20, nil)
         precondition(CTFontCopyPostScriptName(bundled) == "BIZUDGothic-Regular")
         let text = mode == "narrowSpace" ? "A\u{202F}B" : "A\u{1F600}B"

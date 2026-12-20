@@ -80,3 +80,7 @@ all 138 public probes and the target test still pass, including rejection of tab
 
 The unchanged Liberation Sans probes still record font unavailability on the target. The target test independently
 verifies actual measurement when the font file is supplied. Those probes do not establish simulator equivalence.
+
+After adopting the shared CoreGraphics `CFURL = URL` alias, `make conform FILTER=CoreText/LineMeasure`
+reported 138/138 PASS, including `object_equality`. No current public probe requires a CFURL reference type
+to pass. Its reference representation remains deferred to `CoreFoundation/TypesTrial`.

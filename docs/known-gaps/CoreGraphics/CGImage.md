@@ -3,7 +3,7 @@
 
 ## Target conformance
 
-`make build` passed with zero errors and zero warnings. The latest `make conform FILTER=CoreGraphics/CGImage`
+`make build` passed with zero errors and one CoreText deprecation warning. The latest `make conform FILTER=CoreGraphics/CGImage`
 reported `CoreGraphics/CGImage: public 360/367 PASS (7 FAIL)`. All ordinary crop probes pass,
 including the nonzero-index Data slice readback and crop.
 The following probes remain unedited.
@@ -21,7 +21,9 @@ shared with Foundation without breaking its Data value semantics.
 - `provider_mutable_false`
 - `provider_mutable_true`
 
-Reflected class names differ from the Objective-C class names. The current CFData and CFURL aliases are values.
+Reflected class names differ from the Objective-C class names. The current CFData and CFURL aliases are values
+declared together in `Sources/CoreGraphics/CFTypes.swift`. Their reference representations are deferred to
+`CoreFoundation/TypesTrial`.
 
 - `reflected_CFData`
 - `reflected_CFURL`

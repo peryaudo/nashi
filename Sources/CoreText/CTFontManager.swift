@@ -60,10 +60,10 @@ public func CTFontManagerRegisterFontsForURL(
     _ error: UnsafeMutablePointer<Unmanaged<CFError>?>?
 ) -> Bool {
     guard scope == .process else { nashiUnimplemented("CTFontManagerRegisterFontsForURL(_:_:_:)") }
-    guard let path = fontURL.path, fontURL.isFileURL else {
+    guard fontURL.isFileURL else {
         nashiUnimplemented("CTFontManagerRegisterFontsForURL(_:_:_:)")
     }
-    guard let failure = FontRegistry.shared.register(path) else { return true }
+    guard let failure = FontRegistry.shared.register(fontURL.path) else { return true }
     if let error {
         let value = NSError(domain: "com.apple.CoreText.CTFontManagerErrorDomain", code: failure.rawValue, userInfo: nil)
         error.pointee = Unmanaged.passRetained(unsafeBitCast(value, to: CFError.self))

@@ -53,17 +53,17 @@ a compile probe nor a declaration. `CTFont` has eight initializers on its page t
 
 ## Core Foundation types
 
-The signatures name `CFIndex`, `CFRange`, `CFArray`, `CFAttributedString` and `CFURL`. No module under `Sources/`
-declared them, so this module does, with entries here (ADR-0180, decision 4). `CFString` and `CFDictionary` come
-from `CoreGraphics`, `CFError` from Foundation's `NSError.h`.
+The signatures name `CFIndex`, `CFRange`, `CFArray`, `CFAttributedString` and `CFURL`. CoreText declares
+the first four (ADR-0180, decision 4). `CFString`, `CFDictionary` and `CFURL` come from `CoreGraphics`,
+and `CFError` from Foundation's `NSError.h`.
 
 - `CFArray`, `CFAttributedString` and `CFURL` are toll-free bridged with `NSArray`, `NSAttributedString` and
   `NSURL` [CFA] [CFS] [CFU]. App code writes `string as CFAttributedString`, `url as CFURL` and
-  `CTFrameGetLines(frame) as! [CTLine]`. They are committed as aliases of the Foundation classes, which is meant to make these
-  casts compile and leaves the types without a reflected name of their own. `CFString` is an alias of `String` for the
-  same reason ([CGColor.md](../CoreGraphics/CGColor.md)).
-- `api-docs/ImageIO.json` also has entries for `CFArray`, and `api-docs/CoreGraphics.json` for `CFURL`, from baseline
-  areas with no declaration. The item that declares them there must make them the same type or move these.
+  `CTFrameGetLines(frame) as! [CTLine]`. The array and attributed string are aliases of the Foundation classes.
+  `CFURL` is an alias of `URL` in CoreGraphics, shared with CGImage and CGDataProvider. `CFString` is an alias of
+  `String` ([CGColor.md](../CoreGraphics/CGColor.md)). The reference representation of `CFURL` is deferred to
+  `CoreFoundation/TypesTrial`.
+- `api-docs/ImageIO.json` also has entries for `CFArray`. A declaration there must use the same type.
 - `CFRange` has a location and a length, both `CFIndex`, which is `Int` [CFR]. The page lists `Sendable` and
   `BitwiseCopyable` and no `Equatable`: probes record the two numbers.
 

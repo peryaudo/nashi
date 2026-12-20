@@ -2,8 +2,6 @@
 public import FoundationEssentials
 import Glibc
 
-public typealias CFData = Data
-public typealias CFURL = URL
 // Provider ownership and callback reads follow memo U14 and U22–U29.
 public final class CGDataProvider: Hashable {
     private let read: () -> Data?

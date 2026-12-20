@@ -714,6 +714,10 @@ Data providers
 - U31. `cf_roundtrip` confirms the five casts compile with Foundation, preserves [2,7,19] and
   https://example.invalid/a, and records true for CFData equality and hash agreement.
 
+The target shares the `CFData = Data` and `CFURL = URL` declarations in CoreGraphics' `CFTypes.swift`
+with Foundation and CoreText. The mutable CFData and reflected-name differences remain listed in the
+area's known gaps pending `CoreFoundation/TypesTrial`.
+
 ## Not probed
 
 Each is "Unspecified: confirm with a probe"; the inputs named would settle it.
