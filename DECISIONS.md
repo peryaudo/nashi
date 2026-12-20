@@ -1590,6 +1590,7 @@ expression is compiled in Foundation to reuse the overlay's locale-aware search.
 - Merged: nothing. Kept: ADR-0251 with its amendments until M5's record is written; ADR-0252 and ADR-0186 (cited outside this file); ADR-0233 and ADR-0234 until a second area has passed the collision path.
 - M5 is not judged here: no nightly has run since `UIKit/SolidColorViewsOrdinaryRadii` landed (the last ended 2026-12-19 21:12Z). Its record is written with the next one.
 - No item is queued by this review. Not verified: the counts above come from `harness/state/dispatch/events.jsonl` as read by one script, and the grouping of the 27 stuck ends by cause is mine, from their reasons and my own amendments.
+- 2026-12-20, after the review (alarm, a burst of five hook rejections of the spec author of `SwiftUI/FormControls` in nine seconds): the same rule as in the burst on `UIKit/UIViewController`, "during a rebase resolution, use a quoted search pattern or a literal sed range and assigned files". Since the start of the period it rejected 33 commands, 24 of them from two spec authors resolving a rebase. Each costs seconds and the item went on (it was at its pre-landing lints); the two alarms cost more than the rejections. A recurring harness defect in the sense of ADR-0231, small: the task text does not say which forms the hook takes. `fix harness/rebase-resolution-commands` is queued behind `FirstApp/FirstScreen`, since neither the loop nor the chain needs it; the hook is not loosened.
 
 ## ADR-0273 — SwiftData store files
 
