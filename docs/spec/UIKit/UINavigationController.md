@@ -44,6 +44,8 @@ Read 2026-12-20, one page at a time, in their JSON form under `https://developer
 | [inherited] | U/uiviewcontroller/loadview(), U/uiview/init(frame:), U/uiview/init(coder:), U/uiview/layoutsubviews() |
 | [label] | U/uilabel, with /text, /font |
 | [sample] | U/customizing-your-app-s-navigation-bar |
+| [barTypes] | U/uibarmetrics, U/uibarposition, U/uibarstyle, U/uibehavioralstyle, with the pages of their deprecated members |
+| [barClasses] | U/uibarbuttonitem, U/uibarbuttonitemgroup, U/uinavigationbarappearance, U/uibaritem, U/uibarappearance, with their initializers |
 | [behavior] | U/uiscrollview/contentinsetadjustmentbehavior-swift.enum/automatic |
 
 The other member pages of the three classes and of their nested types were read for their declarations only, or for what the gaps
@@ -69,6 +71,8 @@ a vertical axis (from iOS 27) they say nothing about the pinned iOS 26.2.
   No public API says what text the bar shows or where. A probe can find the label among the bar's subviews by a
   cast to `UILabel` and read both. Both initializers trap on the target, so that an app's own label fails loudly instead of
   staying blank; the bar makes its label through an internal initializer.
+
+- Seven types that members of the bar and the item name are declared without behavior: see "Types declared for the members that name them".
 
 ## What must match exactly, and what the system font decides
 
@@ -109,6 +113,33 @@ structural snapshot, which the target's recorder does not write.
 - `UINavigationItem.SearchBarPlacement.inline` is a deprecated static property, not a case.
 - The pages give every nested enumeration an initializer from `Int` and no numbers. Each raw-value domain is data of its own and must be
   recorded whole (N1).
+
+## Types declared for the members that name them
+
+These declarations let the members of `UINavigationBar` and `UINavigationItem` that name them build. Every body traps, theirs and that
+of those members; nothing here is behavior to match, and each entry gets a compile probe and no value probe.
+
+| Type | Meaning | Entries |
+|---|---|---|
+| `UIBarMetrics` | which bar metrics a customization applies to: the default or the compact (phone idiom) ones, each with or without a prompt | whole |
+| `UIBarPosition` | where a bar sits in its container: not said, bottom, top, or top and joined to the screen's edge | whole |
+| `UIBarStyle` | the default look or the dark one | whole |
+| `UIBehavioralStyle` | whether a control behaves as on iPad or as on the Mac, or the system decides | whole |
+| `UIBarButtonItem` | a button for a bar | type and `init()` |
+| `UIBarButtonItemGroup` | several such buttons, with one that can stand for them | type and `init(barButtonItems:representativeItem:)` |
+| `UINavigationBarAppearance` | the look of a navigation bar as one object | type and `init()` |
+
+- Sources: [barTypes] [barClasses]. The entries of each type stand under the area with its name, `UIKit/UIBarMetrics` and so on; the three
+  classes have `membersTranscribed` false. The area that implements a type takes its entries over and completes them.
+- The enumerations are imported ones with a raw type: `Int` for the first three, `UInt` for `UIBehavioralStyle`. `landscapePhone` and
+  `landscapePhonePrompt` (deprecated in iOS 8) and `blackOpaque` (iOS 13) are static properties; `blackTranslucent` (iOS 13) is a case.
+  The pages point to `compact`, `compactPrompt` and `black` as the replacements; that a static property equals its replacement is not said.
+- `UIBarButtonItem` derives from `UIBarItem` and `UINavigationBarAppearance` from `UIBarAppearance`. Neither superclass is declared: the
+  item's goal names the types it declares, and these are not among them. The page of `UINavigationBarAppearance` lists no initializer; its
+  `init()` is the convenience initializer of `UIBarAppearance`, and the entry has that page as its URL. The target
+  declares it as a designated one, since it overrides the initializer of `NSObject`.
+- The appearance properties are `@NSCopying` on their pages and in their entries. The target's declarations leave the attribute out,
+  since they are computed and store nothing; an implementation must copy on assignment.
 
 ## Documented behavior
 
@@ -295,6 +326,10 @@ Each as a probe of its own, since the process may end. If it does, only that fac
 
 ## Not probed
 
+- The raw values of `UIBarMetrics`, `UIBarPosition`, `UIBarStyle` and `UIBehavioralStyle`, and which case `landscapePhone`,
+  `landscapePhonePrompt` and `blackOpaque` equal. No rule generates them, so whoever implements a type must record its domain whole:
+  `rawValue` of every case and deprecated name, and `init(rawValue:)` one below the least and one above the greatest value.
+- The behavior of the trapping members that name the seven declared types, their defaults included.
 - A tap on the back button, a swipe back, and the menu of a long press (D26). Only a person's touch settles them.
 - Two or more windows, rotation, and any device but the pinned one.
 - Where the leading margin changes between 402 and 403 points for fractional widths: a bar of 402.5 points would settle it.
@@ -326,6 +361,9 @@ the visible top title remains "Map". The target updates the bar's item stack and
 top controller's identity does not change.
 
 ### Landing pass-rate comparison
+
+This record predates the declaration of the seven bar types. The planner's decision of
+2026-12-20 in `DECISIONS.md` asked for them; 31 of the 43 compile probes counted here name only types that are declared now, and twelve still wait.
 
 The repeated public judge reported 277/321 PASS. The 44 failures consist of the 43 compile probes awaiting types
 and the pushed-back structural snapshot listed in the gaps file. These make up 13.7% of the public denominator.

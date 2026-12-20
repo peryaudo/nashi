@@ -85,9 +85,11 @@ area's probes reported (see "Target diagnostics"); a later judge's output replac
 Their types are not in the module, so their compile probes fail there: `UIStoryboard` and the segue types,
 `NSDirectionalEdgeInsets`, `NSDirectionalRectEdge`, `UIRectEdge`, the interface orientation types, `UIModalTransitionStyle`, the
 transitioning protocols, the presentation controllers, `UISplitViewController`,
-`UITabBarController`, `UITab`, `UITabBarItem`, `UIBarButtonItem`, `UIContentConfiguration`,
+`UITabBarController`, `UITab`, `UITabBarItem`, `UIContentConfiguration`,
 `UIContentUnavailableConfigurationState`, `UIUserInterfaceStyle`, `UITraitOverrides`, the status bar types, `UIKeyCommand`,
 `UIViewControllerRestoration`. The nested types `Transition`, `ViewLoading` and `ShowDetailTargetDidChangeMessage` are not declared either.
+`UIBarButtonItem` is in the module as a name with a trapping initializer (`docs/known-gaps/UIKit/UINavigationController.md`); the members that
+name it, `toolbarItems`, `setToolbarItems(_:animated:)` and `editButtonItem`, are not declared yet.
 
 The compile probes waiting for these types are named below (the
 `compile_UIViewController_` prefix is shared):

@@ -160,6 +160,49 @@ open class UINavigationBar: UIView {
         }
         return large
     }
+    open var standardAppearance: UINavigationBarAppearance {
+        get { nashiUnimplemented("UINavigationBar.standardAppearance") }
+        set { nashiUnimplemented("UINavigationBar.standardAppearance") }
+    }
+    open var compactAppearance: UINavigationBarAppearance? {
+        get { nashiUnimplemented("UINavigationBar.compactAppearance") }
+        set { nashiUnimplemented("UINavigationBar.compactAppearance") }
+    }
+    open var scrollEdgeAppearance: UINavigationBarAppearance? {
+        get { nashiUnimplemented("UINavigationBar.scrollEdgeAppearance") }
+        set { nashiUnimplemented("UINavigationBar.scrollEdgeAppearance") }
+    }
+    open var compactScrollEdgeAppearance: UINavigationBarAppearance? {
+        get { nashiUnimplemented("UINavigationBar.compactScrollEdgeAppearance") }
+        set { nashiUnimplemented("UINavigationBar.compactScrollEdgeAppearance") }
+    }
+    open var barStyle: UIBarStyle {
+        get { nashiUnimplemented("UINavigationBar.barStyle") }
+        set { nashiUnimplemented("UINavigationBar.barStyle") }
+    }
+    open var behavioralStyle: UIBehavioralStyle { nashiUnimplemented("UINavigationBar.behavioralStyle") }
+    open var preferredBehavioralStyle: UIBehavioralStyle {
+        get { nashiUnimplemented("UINavigationBar.preferredBehavioralStyle") }
+        set { nashiUnimplemented("UINavigationBar.preferredBehavioralStyle") }
+    }
+    open func titleVerticalPositionAdjustment(for barMetrics: UIBarMetrics) -> CGFloat {
+        nashiUnimplemented("UINavigationBar.titleVerticalPositionAdjustment(for:)")
+    }
+    open func setTitleVerticalPositionAdjustment(_ adjustment: CGFloat, for barMetrics: UIBarMetrics) {
+        nashiUnimplemented("UINavigationBar.setTitleVerticalPositionAdjustment(_:for:)")
+    }
+    open func backgroundImage(for barMetrics: UIBarMetrics) -> UIImage? {
+        nashiUnimplemented("UINavigationBar.backgroundImage(for:)")
+    }
+    open func setBackgroundImage(_ backgroundImage: UIImage?, for barMetrics: UIBarMetrics) {
+        nashiUnimplemented("UINavigationBar.setBackgroundImage(_:for:)")
+    }
+    open func backgroundImage(for barPosition: UIBarPosition, barMetrics: UIBarMetrics) -> UIImage? {
+        nashiUnimplemented("UINavigationBar.backgroundImage(for:barMetrics:)")
+    }
+    open func setBackgroundImage(_ backgroundImage: UIImage?, for barPosition: UIBarPosition, barMetrics: UIBarMetrics) {
+        nashiUnimplemented("UINavigationBar.setBackgroundImage(_:for:barMetrics:)")
+    }
     open var isTranslucent: Bool {
         get { nashiUnimplemented("UINavigationBar.isTranslucent") }
         set { nashiUnimplemented("UINavigationBar.isTranslucent") }

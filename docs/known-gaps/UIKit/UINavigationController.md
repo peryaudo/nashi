@@ -27,21 +27,21 @@ An entry named here has no specified behavior: it is inventory. "Traps" means `n
 
 ## Bar appearance
 
-- Not declared, for want of `UINavigationBarAppearance`: `standardAppearance`, `compactAppearance`, `scrollEdgeAppearance` and
-  `compactScrollEdgeAppearance` of the bar and of the item.
+- Declared and unimplemented: `standardAppearance`, `compactAppearance`, `scrollEdgeAppearance` and `compactScrollEdgeAppearance` of the bar
+  and of the item. Their getters and setters trap, so no appearance can be given to a bar.
 - Trap: `isTranslucent`, `barTintColor`, `titleTextAttributes`, `largeTitleTextAttributes`, `backIndicatorImage`,
   `backIndicatorTransitionMaskImage`, `shadowImage`.
-- Not declared, for want of `UIBarStyle`, `UIBarMetrics` and `UIBarPosition`: `barStyle`,
-  `titleVerticalPositionAdjustment(for:)` and its setter, `backgroundImage(for:)` and `backgroundImage(for:barMetrics:)` with their setters.
+- Declared and unimplemented: `barStyle`, `titleVerticalPositionAdjustment(for:)`, `backgroundImage(for:)`,
+  `backgroundImage(for:barMetrics:)` and the setter of each of the three methods.
 - The glass look of the bar and its button, and the effect at the edge of scrolled content, are not drawn. The title and explicit back-title labels expose text, font and frames but do not rasterize glyphs. The back indicator is not drawn; its hit region and tap-to-pop behavior are implemented.
 - `UIViewController.extendedLayoutIncludesOpaqueBars` traps and `edgesForExtendedLayout` is not declared; the content always extends under the bar.
 
 ## Items beyond title and back button
 
-- Not declared, for want of `UIBarButtonItem`, `UIBarButtonItemGroup` or `UIAction`: `leftBarButtonItem`,
-  `leftBarButtonItems`, `rightBarButtonItem`, `rightBarButtonItems` and their animated setters, `backBarButtonItem`, `backAction`,
-  `centerItemGroups`, `leadingItemGroups`, `trailingItemGroups`, `pinnedTrailingGroup`, `searchBarPlacementBarButtonItem`. So the first
-  source of D23 in the memo cannot be set.
+- Declared and unimplemented: `leftBarButtonItem`, `leftBarButtonItems`, `rightBarButtonItem`, `rightBarButtonItems` and their four
+  animated setters, `backBarButtonItem`, `centerItemGroups`, `leadingItemGroups`, `trailingItemGroups`, `pinnedTrailingGroup`,
+  `searchBarPlacementBarButtonItem`. `backBarButtonItem` traps when read or set, so the first source of D23 in the memo cannot be given.
+- Not declared, for want of `UIAction`: `backAction`.
 - Trap: `attributedTitle`, `largeTitle`, the four subtitle strings, `titleView`, `subtitleView`, `largeSubtitleView`, `prompt`,
   `leftItemsSupplementBackButton`, `style`, `customizationIdentifier`.
 - Search: `searchController` is not declared; `hidesSearchBarWhenScrolling`, the two placement properties and the two permissions trap.
@@ -52,12 +52,27 @@ An entry named here has no specified behavior: it is inventory. "Traps" means `n
 
 - `UINavigationBar.delegate` is not declared: `UINavigationBarDelegate` refines `UIBarPositioningDelegate`, which the target lacks.
 - The layout of a bar without a navigation controller. Only its item stack is specified.
-- Mac: `currentNSToolbarSection` traps; `behavioralStyle` and `preferredBehavioralStyle` are not declared (`UIBehavioralStyle`).
+- Mac: `currentNSToolbarSection`, `behavioralStyle` and `preferredBehavioralStyle` are declared and unimplemented.
 - Archiving and nibs: each `init(coder:)`, `UINavigationItem.encode(with:)`, and `init(nibName:bundle:)` with a name.
 - `barHideOnSwipeGestureRecognizer` is not declared (`UIPanGestureRecognizer`).
 - `UINavigationItem()`: the page lists no initializer without a title, so the target declares none.
 - The large title moving into the bar while content scrolls (D21 of the memo). Only the state at rest after showing is specified.
 - Supported orientations, state restoration, and the presentation context.
+
+## The types these members name
+
+`Sources/UIKit/UIBarTypes.swift` declares them so that the members above build. They have no behavior, get compile probes and no value
+probe, and have their entries under an area of their own name (`UIKit/UIBarMetrics` and so on), which no backlog item owns on 2026-12-20.
+
+- `UIBarMetrics`, `UIBarPosition`, `UIBarStyle`, `UIBehavioralStyle`: every case the pages list. `init(rawValue:)`, `rawValue` and the
+  deprecated names `landscapePhone`, `landscapePhonePrompt` and `blackOpaque` trap. The pages give no numbers and name a
+  replacement for each deprecated name without saying that the two are equal. No golden records them.
+- `UIBarButtonItem`: `init()` only, which traps. Not declared: its other initializers, `Style`, `SystemItem`, `Badge` and every other member.
+- `UIBarButtonItemGroup`: `init(barButtonItems:representativeItem:)` only, which traps. Not declared: `init(coder:)` and every other member.
+- `UINavigationBarAppearance`: `init()` only, which traps. Not declared: every other member, of its own or inherited.
+- The superclasses `UIBarItem` and `UIBarAppearance` are not declared. On the target the first and the third class derive from `NSObject`
+  directly, so code that passes one as its superclass does not build.
+- The conformances of the three classes (`NSCoding`, `NSCopying` and the UIKit protocols) are not declared, and they have no entries.
 
 ## The label
 
@@ -108,20 +123,28 @@ unfinished stack.
 - Not on iOS: the conformances to `NSTouchBarProvider`.
 
 The conformances that share `compile_protocols_UINavigationController` and `compile_protocols_UINavigationBar` are to protocols the target does
-not declare, so these two fail there, as do the compile probes of the members called "not declared" above.
+not declare, so these two fail there, as do the compile probes listed in the next section.
 
 ## Compile probes waiting for missing types
 
-- `compile_UINavigationBar_barStyle`, `compile_UINavigationBar_backgroundImage_for`, `compile_UINavigationBar_backgroundImage_for_barMetrics`, `compile_UINavigationBar_setBackgroundImage_for`, `compile_UINavigationBar_setBackgroundImage_for_barMetrics`, `compile_UINavigationBar_titleVerticalPositionAdjustment_for`, `compile_UINavigationBar_setTitleVerticalPositionAdjustment_for`: bar style, position and metrics types.
-- `compile_UINavigationBar_behavioralStyle`, `compile_UINavigationBar_preferredBehavioralStyle`: UIBehavioralStyle.
 - `compile_UINavigationBar_delegate`, `compile_protocols_UINavigationBar`, `compile_protocols_UINavigationController`: missing protocols.
-- `compile_UINavigationController_toolbar`, `compile_UINavigationController_barHideOnSwipeGestureRecognizer`: UIToolbar and UIPanGestureRecognizer.
-- `compile_UINavigationBar_standardAppearance`, `compile_UINavigationBar_compactAppearance`, `compile_UINavigationBar_scrollEdgeAppearance`, `compile_UINavigationBar_compactScrollEdgeAppearance`, `compile_UINavigationItem_standardAppearance`, `compile_UINavigationItem_compactAppearance`, `compile_UINavigationItem_scrollEdgeAppearance`, `compile_UINavigationItem_compactScrollEdgeAppearance`: UINavigationBarAppearance.
-- `compile_UINavigationItem_leftBarButtonItem`, `compile_UINavigationItem_leftBarButtonItems`, `compile_UINavigationItem_rightBarButtonItem`, `compile_UINavigationItem_rightBarButtonItems`, `compile_UINavigationItem_setLeftBarButton_animated`, `compile_UINavigationItem_setLeftBarButtonItems_animated`, `compile_UINavigationItem_setRightBarButton_animated`, `compile_UINavigationItem_setRightBarButtonItems_animated`, `compile_UINavigationItem_backBarButtonItem`, `compile_UINavigationItem_backAction`, `compile_UINavigationItem_centerItemGroups`, `compile_UINavigationItem_leadingItemGroups`, `compile_UINavigationItem_trailingItemGroups`, `compile_UINavigationItem_pinnedTrailingGroup`, `compile_UINavigationItem_searchBarPlacementBarButtonItem`, `compile_UINavigationItem_additionalOverflowItems`, `compile_UINavigationItem_overflowPresentationSource`, `compile_UINavigationItem_titleMenuProvider`, `compile_UINavigationItem_documentProperties`, `compile_UINavigationItem_renameDelegate`, `compile_UINavigationItem_searchController`: missing item, menu, action, document, search and delegate types.
+- `compile_UINavigationController_toolbar`, `compile_UINavigationController_barHideOnSwipeGestureRecognizer`: `UIToolbar` and `UIPanGestureRecognizer`.
+- `compile_UINavigationItem_backAction`: `UIAction`.
+- `compile_UINavigationItem_additionalOverflowItems`: `UIDeferredMenuElement`.
+- `compile_UINavigationItem_overflowPresentationSource`: `UIPopoverPresentationControllerSourceItem`.
+- `compile_UINavigationItem_titleMenuProvider`: `UIMenuElement` and `UIMenu`.
+- `compile_UINavigationItem_documentProperties`: `UIDocumentProperties`.
+- `compile_UINavigationItem_renameDelegate`: `UINavigationItemRenameDelegate`.
+- `compile_UINavigationItem_searchController`: `UISearchController`.
+
+These twelve stay failing in this item: the types are not declared here.
 
 ## Public conformance
 
-The latest navigation public judge reported 277/321 PASS and 44 FAIL. Every remaining failure waits for a missing type: the 43 compile probes named above and `snapshot_pushed_back` (UIImageView). The earlier `hits_wide_back` and `labels_embedded_newline` failures now pass with their revised public observations, and all of the completed transition and scroll-subview probes pass. The new `back_title_after_replacement` probe also passes.
+The counts in this section were judged before the bar types above were declared. Of the 43 compile probes they count, 31 name only
+types that are now declared; the twelve listed above remain. No judge has run since.
+
+The latest navigation public judge reported 277/321 PASS and 44 FAIL. Every remaining failure waits for a missing type: 43 compile probes that waited for types and `snapshot_pushed_back` (UIImageView). The earlier `hits_wide_back` and `labels_embedded_newline` failures now pass with their revised public observations, and all of the completed transition and scroll-subview probes pass. The new `back_title_after_replacement` probe also passes.
 
 After the landing judge rejected the UIKit/UINavigationController area on its pass-rate comparison, a separate public rerun
 reported the same 277/321 PASS and 44 FAIL. The public failures remain the known gaps above. The landing output identifies no

@@ -44,6 +44,71 @@ open class UINavigationItem: NSObject, @preconcurrency NSCoding {
     open var backButtonDisplayMode: UINavigationItem.BackButtonDisplayMode = .default { didSet { changed() } }
     open var hidesBackButton: Bool = false { didSet { changed() } }
     open func setHidesBackButton(_ hidesBackButton: Bool, animated: Bool) { self.hidesBackButton = hidesBackButton }
+    open var backBarButtonItem: UIBarButtonItem? {
+        get { nashiUnimplemented("UINavigationItem.backBarButtonItem") }
+        set { nashiUnimplemented("UINavigationItem.backBarButtonItem") }
+    }
+    open var leftBarButtonItem: UIBarButtonItem? {
+        get { nashiUnimplemented("UINavigationItem.leftBarButtonItem") }
+        set { nashiUnimplemented("UINavigationItem.leftBarButtonItem") }
+    }
+    open var rightBarButtonItem: UIBarButtonItem? {
+        get { nashiUnimplemented("UINavigationItem.rightBarButtonItem") }
+        set { nashiUnimplemented("UINavigationItem.rightBarButtonItem") }
+    }
+    open var leftBarButtonItems: [UIBarButtonItem]? {
+        get { nashiUnimplemented("UINavigationItem.leftBarButtonItems") }
+        set { nashiUnimplemented("UINavigationItem.leftBarButtonItems") }
+    }
+    open var rightBarButtonItems: [UIBarButtonItem]? {
+        get { nashiUnimplemented("UINavigationItem.rightBarButtonItems") }
+        set { nashiUnimplemented("UINavigationItem.rightBarButtonItems") }
+    }
+    open func setLeftBarButtonItems(_ items: [UIBarButtonItem]?, animated: Bool) {
+        nashiUnimplemented("UINavigationItem.setLeftBarButtonItems(_:animated:)")
+    }
+    open func setLeftBarButton(_ item: UIBarButtonItem?, animated: Bool) {
+        nashiUnimplemented("UINavigationItem.setLeftBarButton(_:animated:)")
+    }
+    open func setRightBarButtonItems(_ items: [UIBarButtonItem]?, animated: Bool) {
+        nashiUnimplemented("UINavigationItem.setRightBarButtonItems(_:animated:)")
+    }
+    open func setRightBarButton(_ item: UIBarButtonItem?, animated: Bool) {
+        nashiUnimplemented("UINavigationItem.setRightBarButton(_:animated:)")
+    }
+    open var centerItemGroups: [UIBarButtonItemGroup] {
+        get { nashiUnimplemented("UINavigationItem.centerItemGroups") }
+        set { nashiUnimplemented("UINavigationItem.centerItemGroups") }
+    }
+    open var leadingItemGroups: [UIBarButtonItemGroup] {
+        get { nashiUnimplemented("UINavigationItem.leadingItemGroups") }
+        set { nashiUnimplemented("UINavigationItem.leadingItemGroups") }
+    }
+    open var trailingItemGroups: [UIBarButtonItemGroup] {
+        get { nashiUnimplemented("UINavigationItem.trailingItemGroups") }
+        set { nashiUnimplemented("UINavigationItem.trailingItemGroups") }
+    }
+    open var pinnedTrailingGroup: UIBarButtonItemGroup? {
+        get { nashiUnimplemented("UINavigationItem.pinnedTrailingGroup") }
+        set { nashiUnimplemented("UINavigationItem.pinnedTrailingGroup") }
+    }
+    open var searchBarPlacementBarButtonItem: UIBarButtonItem { nashiUnimplemented("UINavigationItem.searchBarPlacementBarButtonItem") }
+    open var standardAppearance: UINavigationBarAppearance? {
+        get { nashiUnimplemented("UINavigationItem.standardAppearance") }
+        set { nashiUnimplemented("UINavigationItem.standardAppearance") }
+    }
+    open var compactAppearance: UINavigationBarAppearance? {
+        get { nashiUnimplemented("UINavigationItem.compactAppearance") }
+        set { nashiUnimplemented("UINavigationItem.compactAppearance") }
+    }
+    open var scrollEdgeAppearance: UINavigationBarAppearance? {
+        get { nashiUnimplemented("UINavigationItem.scrollEdgeAppearance") }
+        set { nashiUnimplemented("UINavigationItem.scrollEdgeAppearance") }
+    }
+    open var compactScrollEdgeAppearance: UINavigationBarAppearance? {
+        get { nashiUnimplemented("UINavigationItem.compactScrollEdgeAppearance") }
+        set { nashiUnimplemented("UINavigationItem.compactScrollEdgeAppearance") }
+    }
     open var leftItemsSupplementBackButton: Bool {
         get { nashiUnimplemented("UINavigationItem.leftItemsSupplementBackButton") }
         set { nashiUnimplemented("UINavigationItem.leftItemsSupplementBackButton") }
