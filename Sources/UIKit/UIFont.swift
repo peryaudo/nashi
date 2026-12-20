@@ -190,10 +190,10 @@ open class UIFont: NSObject, NSCopying, NSSecureCoding, @unchecked Sendable {
         return ascender - descender
     }
 
-    open class var labelFontSize: CGFloat { 17 }
-    open class var buttonFontSize: CGFloat { 18 }
-    open class var smallSystemFontSize: CGFloat { 12 }
-    open class var systemFontSize: CGFloat { 14 }
+    open class var labelFontSize: CGFloat { 17 } // docs/spec/UIKit/UIFontTextStyles.md S3
+    open class var buttonFontSize: CGFloat { 18 } // docs/spec/UIKit/UIFontTextStyles.md S3
+    open class var smallSystemFontSize: CGFloat { 12 } // docs/spec/UIKit/UIFontTextStyles.md S3
+    open class var systemFontSize: CGFloat { 14 } // docs/spec/UIKit/UIFontTextStyles.md S3
     open var fontDescriptor: UIFontDescriptor { UIFontDescriptor(font: self) }
 
     open class var supportsSecureCoding: Bool { nashiUnimplemented("UIFont.supportsSecureCoding") }
