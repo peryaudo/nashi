@@ -1,0 +1,53 @@
+{
+  "probe": "SwiftData/Store/identifier_factory_uri_components",
+  "records": [
+    {
+      "key": "hasURIComponents",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "scheme",
+      "kind": "value",
+      "value": "developer-provided"
+    },
+    {
+      "key": "host",
+      "kind": "value",
+      "value": "store"
+    },
+    {
+      "key": "port",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "leadingSlash",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "pathComponents",
+      "kind": "value",
+      "value": ["Row", "12"]
+    },
+    {
+      "key": "queryNames",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "hasFragment",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "hasUserInfo",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b6007159b15ff0c7584aa420d97e612b52714e4bbb15b7e45cfa2a74f522aca6"
+}
