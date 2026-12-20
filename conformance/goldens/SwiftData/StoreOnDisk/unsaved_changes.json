@@ -1,0 +1,18 @@
+{
+  "probe": "SwiftData/StoreOnDisk/unsaved_changes",
+  "records": [
+    {
+      "key": "numbers",
+      "kind": "value",
+      "value": [1, 2]
+    },
+    {
+      "key": "labels",
+      "kind": "value",
+      "value": ["original", "keep"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8355285429c305c3e37a6e6f37c73a30c21e4c4399cea4f65de170b6870c3d62"
+}

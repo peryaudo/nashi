@@ -1,0 +1,23 @@
+{
+  "probe": "SwiftData/StoreOnDisk/reopen_fetch",
+  "records": [
+    {
+      "key": "all",
+      "kind": "value",
+      "value": [1, 2, 3]
+    },
+    {
+      "key": "slice",
+      "kind": "value",
+      "value": ["3"]
+    },
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 3
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "fc55e96add04f48f7076c9946da9d332528bdd4864b6c37e7400ffc4dd3ebdaf"
+}

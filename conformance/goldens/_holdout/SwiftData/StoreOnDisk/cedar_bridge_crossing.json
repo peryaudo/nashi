@@ -1,0 +1,13 @@
+{
+  "probe": "SwiftData/StoreOnDisk/cedar_bridge_crossing",
+  "records": [
+    {
+      "key": "parents",
+      "kind": "value",
+      "value": [2, -1]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "cbad99d08267aeaec42bf27eb96d75eff22a29b40e5e8a2a7081c2bf8c78b309"
+}

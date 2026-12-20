@@ -1,0 +1,38 @@
+{
+  "probe": "SwiftData/StoreOnDisk/file_creation",
+  "records": [
+    {
+      "key": "configured",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "opened",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "configuration",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "empty",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "inserted",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "saved",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f7708ab0764e17ce949a9727bcb8b09a24f528e0842401442b70d253458305c1"
+}

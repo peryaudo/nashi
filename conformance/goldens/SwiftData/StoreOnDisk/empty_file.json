@@ -1,0 +1,18 @@
+{
+  "probe": "SwiftData/StoreOnDisk/empty_file",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "unchanged",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "65bb0ee3ea6fb829326ebe0f8529de92eb30814d118c2c2602429e29ada566e6"
+}

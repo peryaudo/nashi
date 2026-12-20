@@ -1,0 +1,28 @@
+{
+  "probe": "SwiftData/StoreOnDisk/lantern_festival_companions",
+  "records": [
+    {
+      "key": "members",
+      "kind": "value",
+      "value": [4, 6, 8]
+    },
+    {
+      "key": "inverse",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "sameObjects",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "reopened",
+      "kind": "value",
+      "value": [4, 6, 8, 99]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a7ae66a1410afc724821f7e95de068f9d00b9237418a3a64fccc912a3f9f888c"
+}

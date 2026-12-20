@@ -1,0 +1,28 @@
+{
+  "probe": "SwiftData/StoreOnDisk/two_configurations",
+  "records": [
+    {
+      "key": "sameURL",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "files",
+      "kind": "value",
+      "value": [true, true]
+    },
+    {
+      "key": "rows",
+      "kind": "value",
+      "value": ["row"]
+    },
+    {
+      "key": "others",
+      "kind": "value",
+      "value": [7]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "2603e25e351d759c74fef6c66c0c3f969f7df2faa6dad90c56508d932905746c"
+}

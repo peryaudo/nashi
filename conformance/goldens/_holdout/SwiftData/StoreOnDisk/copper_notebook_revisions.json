@@ -1,0 +1,18 @@
+{
+  "probe": "SwiftData/StoreOnDisk/copper_notebook_revisions",
+  "records": [
+    {
+      "key": "numbers",
+      "kind": "value",
+      "value": [1, 2]
+    },
+    {
+      "key": "labels",
+      "kind": "value",
+      "value": ["original", "keep"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6ef690a119f6331ca00dbdaa22935a582a3e7614b8344d38095ef3d50ad4ca41"
+}

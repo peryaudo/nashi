@@ -1,0 +1,18 @@
+{
+  "probe": "SwiftData/StoreOnDisk/silver_ticket_exchange",
+  "records": [
+    {
+      "key": "labels",
+      "kind": "value",
+      "value": ["new"]
+    },
+    {
+      "key": "original",
+      "kind": "value",
+      "value": [false]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ab3457d79a82605c93d9a82c1f6a871810546e0eeb40eb3b05cbb02c2235177d"
+}

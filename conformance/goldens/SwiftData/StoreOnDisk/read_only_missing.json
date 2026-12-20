@@ -1,0 +1,23 @@
+{
+  "probe": "SwiftData/StoreOnDisk/read_only_missing",
+  "records": [
+    {
+      "key": "open.errorType",
+      "kind": "value",
+      "value": "SwiftDataError"
+    },
+    {
+      "key": "open.matchingConstants",
+      "kind": "value",
+      "value": ["loadIssueModelContainer"]
+    },
+    {
+      "key": "exists",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "48effa2733ac58d264ee110a6b093a8ad12911cb524cf39e9d3d3477603bfe0c"
+}

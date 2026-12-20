@@ -1,0 +1,38 @@
+{
+  "probe": "SwiftData/StoreOnDisk/read_only_existing",
+  "records": [
+    {
+      "key": "before",
+      "kind": "value",
+      "value": ["saved"]
+    },
+    {
+      "key": "save.errorType",
+      "kind": "value",
+      "value": "NSError"
+    },
+    {
+      "key": "save.errorDomain",
+      "kind": "value",
+      "value": "NSCocoaErrorDomain"
+    },
+    {
+      "key": "save.errorCode",
+      "kind": "value",
+      "value": 513
+    },
+    {
+      "key": "pending",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "after",
+      "kind": "value",
+      "value": ["saved"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0030f7267381165cf056e229deb168f4c0f025e66c32fb899b2472273b1b73df"
+}

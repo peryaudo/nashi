@@ -1,0 +1,23 @@
+{
+  "probe": "SwiftData/StoreOnDisk/schema_added_property",
+  "records": [
+    {
+      "key": "sameEntityName",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "codes",
+      "kind": "value",
+      "value": [3]
+    },
+    {
+      "key": "notesNil",
+      "kind": "value",
+      "value": [true]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e140cea3d51b99b7653c353dd01bfa60377d473334d9491198ff94125b0305b1"
+}

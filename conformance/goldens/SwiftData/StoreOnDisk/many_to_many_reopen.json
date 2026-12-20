@@ -1,0 +1,24 @@
+{
+  "probe": "SwiftData/StoreOnDisk/many_to_many_reopen",
+  "records": [
+    {
+      "key": "members",
+      "kind": "value",
+      "value": [
+        [3, 4],
+        [3]
+      ]
+    },
+    {
+      "key": "inverse",
+      "kind": "value",
+      "value": [
+        [1, 2],
+        [1]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "27a0482dbb6c25a4f44eaa9e350522caad56783bdee03c0378a0db0c65adb10a"
+}

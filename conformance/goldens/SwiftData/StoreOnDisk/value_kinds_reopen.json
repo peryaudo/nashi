@@ -1,0 +1,23 @@
+{
+  "probe": "SwiftData/StoreOnDisk/value_kinds_reopen",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "equal",
+      "kind": "value",
+      "value": [true, true, true, true, true, true, true, true, true, true, true, true, true, true, true]
+    },
+    {
+      "key": "negativeZero",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "94b96f8f3fffeada9ed6f80d7a5d76ab95e15c2270f05f82483039728c710c06"
+}

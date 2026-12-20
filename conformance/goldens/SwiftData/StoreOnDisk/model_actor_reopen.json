@@ -1,0 +1,18 @@
+{
+  "probe": "SwiftData/StoreOnDisk/model_actor_reopen",
+  "records": [
+    {
+      "key": "actorError",
+      "kind": "value",
+      "value": null
+    },
+    {
+      "key": "labels",
+      "kind": "value",
+      "value": ["actor"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5aae119c8dc143fb4686ac4eda6bb4f55198037dd7e3c45bdd5e0c2a299e119b"
+}

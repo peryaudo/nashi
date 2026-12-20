@@ -1,0 +1,13 @@
+{
+  "probe": "SwiftData/StoreOnDisk/compile_disk_entry_points",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8f375a3f474f011f76a21de36e42273f351a5a0b47c2e4d7c75dac0c5294f49c"
+}

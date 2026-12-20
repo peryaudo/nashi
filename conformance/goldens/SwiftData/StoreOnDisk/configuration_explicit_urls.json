@@ -1,0 +1,38 @@
+{
+  "probe": "SwiftData/StoreOnDisk/configuration_explicit_urls",
+  "records": [
+    {
+      "key": "nashi_disk_explicit.data.name",
+      "kind": "value",
+      "value": "default"
+    },
+    {
+      "key": "nashi_disk_explicit.data.url",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "nashi_disk_explicit.data.flags",
+      "kind": "value",
+      "value": [false, true]
+    },
+    {
+      "key": "nashi_disk_explicit.name",
+      "kind": "value",
+      "value": "default"
+    },
+    {
+      "key": "nashi_disk_explicit.url",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "nashi_disk_explicit.flags",
+      "kind": "value",
+      "value": [false, true]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c1c76851d6b126b47d7bf0790b8d01f0ff9b12299f49da7e5ccfef65702fa73e"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "SwiftData/StoreOnDisk/winter_cabin_guestbook",
+  "records": [
+    {
+      "key": "empty",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "differentStore",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8a6e5115c106a3750199bfe8b0b798410d560674cf311b543f2052002e4127e4"
+}

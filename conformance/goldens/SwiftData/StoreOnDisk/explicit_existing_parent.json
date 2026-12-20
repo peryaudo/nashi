@@ -1,0 +1,23 @@
+{
+  "probe": "SwiftData/StoreOnDisk/explicit_existing_parent",
+  "records": [
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "parentExists",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "urlExists",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "879569f1fadb24e00e641841bcb4de1c73b6fc88863cd6d5f277d7543b7b528a"
+}

@@ -1,0 +1,33 @@
+{
+  "probe": "SwiftData/StoreOnDisk/floating_point_boundaries",
+  "records": [
+    {
+      "key": "codes",
+      "kind": "value",
+      "value": [0, 1, 2, 3]
+    },
+    {
+      "key": "zero",
+      "kind": "value",
+      "value": [true, false, false, true]
+    },
+    {
+      "key": "negative",
+      "kind": "value",
+      "value": [false, false, true, false]
+    },
+    {
+      "key": "infinite",
+      "kind": "value",
+      "value": [false, true, true, false]
+    },
+    {
+      "key": "nan",
+      "kind": "value",
+      "value": [false, false, false, false]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e1e5bae21d09adaf8ced74eae73d43bf8a6856cf0a584a7955a1781c1d64ca25"
+}

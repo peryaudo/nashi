@@ -1,0 +1,28 @@
+{
+  "probe": "SwiftData/StoreOnDisk/failed_save_reopen",
+  "records": [
+    {
+      "key": "saved",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "pending",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "ownerCount",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "targetCount",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "acdda4b3d68676c63d655972b79424e167009067dc9419c88dbd4ea5dd817954"
+}

@@ -1,0 +1,33 @@
+{
+  "probe": "SwiftData/StoreOnDisk/two_open_containers",
+  "records": [
+    {
+      "key": "second",
+      "kind": "value",
+      "value": ["old"]
+    },
+    {
+      "key": "heldBefore",
+      "kind": "value",
+      "value": ["old"]
+    },
+    {
+      "key": "secondFetched",
+      "kind": "value",
+      "value": ["new"]
+    },
+    {
+      "key": "heldAfter",
+      "kind": "value",
+      "value": ["new"]
+    },
+    {
+      "key": "first",
+      "kind": "value",
+      "value": ["new", "second"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "742d8e132562577b0d61f1f537cbf90ccb49f7c02d9ef60bffc7adc6afec2694"
+}

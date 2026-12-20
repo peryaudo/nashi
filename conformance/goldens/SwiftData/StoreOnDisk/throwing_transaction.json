@@ -1,0 +1,18 @@
+{
+  "probe": "SwiftData/StoreOnDisk/throwing_transaction",
+  "records": [
+    {
+      "key": "threw",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "labels",
+      "kind": "value",
+      "value": ["before"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7b9b39319df3ebf2782464ebd6f7556a89dd79e83c280e4e11b5eb566c6fc95e"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "SwiftData/StoreOnDisk/unique_collision_reopen",
+  "records": [
+    {
+      "key": "numbers",
+      "kind": "value",
+      "value": [1]
+    },
+    {
+      "key": "labels",
+      "kind": "value",
+      "value": ["first"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "73cf046f010a34e9299cd3724e4e519202dd8ff388aa400c97093a159826cf25"
+}

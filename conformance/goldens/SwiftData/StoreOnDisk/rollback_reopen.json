@@ -1,0 +1,18 @@
+{
+  "probe": "SwiftData/StoreOnDisk/rollback_reopen",
+  "records": [
+    {
+      "key": "numbers",
+      "kind": "value",
+      "value": [1, 2]
+    },
+    {
+      "key": "labels",
+      "kind": "value",
+      "value": ["original", "keep"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "66a71d19e96d7e6f08e5380be9d4d7dfd55b93816e59d0ece5d7a5368872f94b"
+}

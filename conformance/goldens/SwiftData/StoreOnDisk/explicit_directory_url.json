@@ -1,0 +1,28 @@
+{
+  "probe": "SwiftData/StoreOnDisk/explicit_directory_url",
+  "records": [
+    {
+      "key": "open.errorType",
+      "kind": "value",
+      "value": "SwiftDataError"
+    },
+    {
+      "key": "open.matchingConstants",
+      "kind": "value",
+      "value": ["loadIssueModelContainer"]
+    },
+    {
+      "key": "parentExists",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "urlExists",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e7309d149befd8f4efd4f6f52b1e08e1429b085f99d5bcba2acf88c2a3480d64"
+}

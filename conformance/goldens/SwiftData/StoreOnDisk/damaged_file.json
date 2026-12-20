@@ -1,0 +1,23 @@
+{
+  "probe": "SwiftData/StoreOnDisk/damaged_file",
+  "records": [
+    {
+      "key": "open.errorType",
+      "kind": "value",
+      "value": "SwiftDataError"
+    },
+    {
+      "key": "open.matchingConstants",
+      "kind": "value",
+      "value": ["loadIssueModelContainer"]
+    },
+    {
+      "key": "unchanged",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d0238c183eea2f2efe365653f0faeba9050478006a8caaad6e5422b8a8785b1c"
+}

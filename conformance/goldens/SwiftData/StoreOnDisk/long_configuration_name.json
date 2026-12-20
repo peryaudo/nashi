@@ -1,0 +1,28 @@
+{
+  "probe": "SwiftData/StoreOnDisk/long_configuration_name",
+  "records": [
+    {
+      "key": "name",
+      "kind": "value",
+      "value": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+    },
+    {
+      "key": "last",
+      "kind": "value",
+      "value": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx.store"
+    },
+    {
+      "key": "errorType",
+      "kind": "value",
+      "value": "SwiftDataError"
+    },
+    {
+      "key": "matchingConstants",
+      "kind": "value",
+      "value": ["configurationFileNameTooLong"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "561f6786e79dabf42e2d5f38941dd23b72da0a17b939d4f4993634aad2a2b69e"
+}

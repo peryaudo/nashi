@@ -1,0 +1,33 @@
+{
+  "probe": "SwiftData/StoreOnDisk/marble_courtyard_mosaic",
+  "records": [
+    {
+      "key": "second",
+      "kind": "value",
+      "value": ["old"]
+    },
+    {
+      "key": "heldBefore",
+      "kind": "value",
+      "value": ["old"]
+    },
+    {
+      "key": "secondFetched",
+      "kind": "value",
+      "value": ["new"]
+    },
+    {
+      "key": "heldAfter",
+      "kind": "value",
+      "value": ["new"]
+    },
+    {
+      "key": "first",
+      "kind": "value",
+      "value": ["new", "second"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "256945735b5c63811319c0980aded0aee77210b69ea0e4cb439878e7edd1bea6"
+}

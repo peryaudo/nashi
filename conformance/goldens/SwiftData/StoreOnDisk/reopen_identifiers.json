@@ -1,0 +1,28 @@
+{
+  "probe": "SwiftData/StoreOnDisk/reopen_identifiers",
+  "records": [
+    {
+      "key": "registeredBefore",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "matches",
+      "kind": "value",
+      "value": [false, true, true, false]
+    },
+    {
+      "key": "distinct",
+      "kind": "value",
+      "value": 4
+    },
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 4
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7acebe0e3077d66bd1dba07385a097eb6428b0581f76ea78a2b8088f7f31b47b"
+}

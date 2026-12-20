@@ -1,0 +1,18 @@
+{
+  "probe": "SwiftData/StoreOnDisk/unique_reopen",
+  "records": [
+    {
+      "key": "labels",
+      "kind": "value",
+      "value": ["new"]
+    },
+    {
+      "key": "original",
+      "kind": "value",
+      "value": [false]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bfacf5425a8ef156b11a354405cafc4a25734fb7cf8745d6541ffb6064a03c37"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "SwiftData/StoreOnDisk/relationship_delete_reopen",
+  "records": [
+    {
+      "key": "parents",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "children",
+      "kind": "value",
+      "value": [true]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9a8de3a58b93c1e1a00357eca54a721ad545ba8bb08ae9d79199ea1ec8ce5304"
+}

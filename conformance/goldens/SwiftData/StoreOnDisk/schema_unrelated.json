@@ -1,0 +1,13 @@
+{
+  "probe": "SwiftData/StoreOnDisk/schema_unrelated",
+  "records": [
+    {
+      "key": "others",
+      "kind": "value",
+      "value": [2]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "18465c17576cb2401b6c47ce100a3a275750a791b3ba5ca53a89dd105dc7600a"
+}

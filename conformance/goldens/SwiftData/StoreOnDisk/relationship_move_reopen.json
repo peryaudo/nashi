@@ -1,0 +1,13 @@
+{
+  "probe": "SwiftData/StoreOnDisk/relationship_move_reopen",
+  "records": [
+    {
+      "key": "parents",
+      "kind": "value",
+      "value": [2, -1]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "845fb442f825c448900ea162b44a48b524741e103597429ce498699bf76e1da1"
+}

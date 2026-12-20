@@ -1,0 +1,28 @@
+{
+  "probe": "SwiftData/StoreOnDisk/mixed_configurations",
+  "records": [
+    {
+      "key": "sameURL",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "errorType",
+      "kind": "value",
+      "value": "NSError"
+    },
+    {
+      "key": "errorDomain",
+      "kind": "value",
+      "value": "NSCocoaErrorDomain"
+    },
+    {
+      "key": "errorCode",
+      "kind": "value",
+      "value": 513
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8f898159a0ceffa9e825e5a8e32a7f10ad9b28b23447798bfc48b0916dc3f2a6"
+}

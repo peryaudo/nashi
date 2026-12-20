@@ -1,0 +1,18 @@
+{
+  "probe": "SwiftData/StoreOnDisk/velvet_pencil_marks",
+  "records": [
+    {
+      "key": "numbers",
+      "kind": "value",
+      "value": [4, 7]
+    },
+    {
+      "key": "labels",
+      "kind": "value",
+      "value": ["original", "keep"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8ba4d54e8ffee56ac529715e8357fce9a611e50a91404cc8c34e2e2686d0e7ac"
+}

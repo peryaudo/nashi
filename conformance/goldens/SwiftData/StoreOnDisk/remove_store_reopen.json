@@ -1,0 +1,18 @@
+{
+  "probe": "SwiftData/StoreOnDisk/remove_store_reopen",
+  "records": [
+    {
+      "key": "empty",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "differentStore",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0f0b153695166849ca57a30d4779bd84ae9ed499216480ebcbc682a1d6333a3e"
+}

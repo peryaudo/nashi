@@ -1,0 +1,23 @@
+{
+  "probe": "SwiftData/StoreOnDisk/orchard_baskets_arrive",
+  "records": [
+    {
+      "key": "all",
+      "kind": "value",
+      "value": [2, 4, 7]
+    },
+    {
+      "key": "slice",
+      "kind": "value",
+      "value": ["4"]
+    },
+    {
+      "key": "count",
+      "kind": "value",
+      "value": 3
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7b862853475ae5b69859c7d6a4f680244a8ac63c8e75722bdd897d1365b6e6f6"
+}

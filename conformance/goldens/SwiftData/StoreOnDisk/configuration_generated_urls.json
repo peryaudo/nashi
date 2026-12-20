@@ -1,0 +1,428 @@
+{
+  "probe": "SwiftData/StoreOnDisk/configuration_generated_urls",
+  "records": [
+    {
+      "key": "0.name",
+      "kind": "value",
+      "value": "default"
+    },
+    {
+      "key": "0.file",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "0.directory",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "0.last",
+      "kind": "value",
+      "value": "default.store"
+    },
+    {
+      "key": "0.parent",
+      "kind": "value",
+      "value": "Library/Application Support"
+    },
+    {
+      "key": "0.locations",
+      "kind": "value",
+      "value": [true, false]
+    },
+    {
+      "key": "0.id",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "1.name",
+      "kind": "value",
+      "value": ""
+    },
+    {
+      "key": "1.file",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "1.directory",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "1.last",
+      "kind": "value",
+      "value": ".store"
+    },
+    {
+      "key": "1.parent",
+      "kind": "value",
+      "value": "Library/Application Support"
+    },
+    {
+      "key": "1.locations",
+      "kind": "value",
+      "value": [true, false]
+    },
+    {
+      "key": "1.id",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "2.name",
+      "kind": "value",
+      "value": "stub"
+    },
+    {
+      "key": "2.file",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "2.directory",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "2.last",
+      "kind": "value",
+      "value": "stub.store"
+    },
+    {
+      "key": "2.parent",
+      "kind": "value",
+      "value": "Library/Application Support"
+    },
+    {
+      "key": "2.locations",
+      "kind": "value",
+      "value": [true, false]
+    },
+    {
+      "key": "2.id",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "3.name",
+      "kind": "value",
+      "value": "two words"
+    },
+    {
+      "key": "3.file",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "3.directory",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "3.last",
+      "kind": "value",
+      "value": "two words.store"
+    },
+    {
+      "key": "3.parent",
+      "kind": "value",
+      "value": "Library/Application Support"
+    },
+    {
+      "key": "3.locations",
+      "kind": "value",
+      "value": [true, false]
+    },
+    {
+      "key": "3.id",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "4.name",
+      "kind": "value",
+      "value": "dotted.name"
+    },
+    {
+      "key": "4.file",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "4.directory",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "4.last",
+      "kind": "value",
+      "value": "dotted.name.store"
+    },
+    {
+      "key": "4.parent",
+      "kind": "value",
+      "value": "Library/Application Support"
+    },
+    {
+      "key": "4.locations",
+      "kind": "value",
+      "value": [true, false]
+    },
+    {
+      "key": "4.id",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "5.name",
+      "kind": "value",
+      "value": "name.store"
+    },
+    {
+      "key": "5.file",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "5.directory",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "5.last",
+      "kind": "value",
+      "value": "name.store.store"
+    },
+    {
+      "key": "5.parent",
+      "kind": "value",
+      "value": "Library/Application Support"
+    },
+    {
+      "key": "5.locations",
+      "kind": "value",
+      "value": [true, false]
+    },
+    {
+      "key": "5.id",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "6.name",
+      "kind": "value",
+      "value": "naïve"
+    },
+    {
+      "key": "6.file",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "6.directory",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "6.last",
+      "kind": "value",
+      "value": "naïve.store"
+    },
+    {
+      "key": "6.parent",
+      "kind": "value",
+      "value": "Library/Application Support"
+    },
+    {
+      "key": "6.locations",
+      "kind": "value",
+      "value": [true, false]
+    },
+    {
+      "key": "6.id",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "schemaNoGroup.name",
+      "kind": "value",
+      "value": "stub"
+    },
+    {
+      "key": "schemaNoGroup.file",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "schemaNoGroup.directory",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "schemaNoGroup.last",
+      "kind": "value",
+      "value": "stub.store"
+    },
+    {
+      "key": "schemaNoGroup.parent",
+      "kind": "value",
+      "value": "Library/Application Support"
+    },
+    {
+      "key": "schemaNoGroup.locations",
+      "kind": "value",
+      "value": [true, false]
+    },
+    {
+      "key": "schemaNoGroup.id",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "noGroup.name",
+      "kind": "value",
+      "value": "stub"
+    },
+    {
+      "key": "noGroup.file",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "noGroup.directory",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "noGroup.last",
+      "kind": "value",
+      "value": "stub.store"
+    },
+    {
+      "key": "noGroup.parent",
+      "kind": "value",
+      "value": "Library/Application Support"
+    },
+    {
+      "key": "noGroup.locations",
+      "kind": "value",
+      "value": [true, false]
+    },
+    {
+      "key": "noGroup.id",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "noSchema.name",
+      "kind": "value",
+      "value": "stub"
+    },
+    {
+      "key": "noSchema.file",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "noSchema.directory",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "noSchema.last",
+      "kind": "value",
+      "value": "stub.store"
+    },
+    {
+      "key": "noSchema.parent",
+      "kind": "value",
+      "value": "Library/Application Support"
+    },
+    {
+      "key": "noSchema.locations",
+      "kind": "value",
+      "value": [true, false]
+    },
+    {
+      "key": "noSchema.id",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "boolean.name",
+      "kind": "value",
+      "value": "default"
+    },
+    {
+      "key": "boolean.file",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "boolean.directory",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "boolean.last",
+      "kind": "value",
+      "value": "default.store"
+    },
+    {
+      "key": "boolean.parent",
+      "kind": "value",
+      "value": "Library/Application Support"
+    },
+    {
+      "key": "boolean.locations",
+      "kind": "value",
+      "value": [true, false]
+    },
+    {
+      "key": "boolean.id",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "types.name",
+      "kind": "value",
+      "value": "default"
+    },
+    {
+      "key": "types.file",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "types.directory",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "types.last",
+      "kind": "value",
+      "value": "default.store"
+    },
+    {
+      "key": "types.parent",
+      "kind": "value",
+      "value": "Library/Application Support"
+    },
+    {
+      "key": "types.locations",
+      "kind": "value",
+      "value": [true, false]
+    },
+    {
+      "key": "types.id",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4ed7957b4e557c52072a3ece094f208185e29ed3585fd3edaf8aeb50e0f7a396"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "SwiftData/StoreOnDisk/unpaired_relationship_reopen",
+  "records": [
+    {
+      "key": "targetCodes",
+      "kind": "value",
+      "value": [2]
+    },
+    {
+      "key": "same",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "342dd2259ffb211b12da07a51d38b29edea37e76bd007cf6892aff60638036fd"
+}

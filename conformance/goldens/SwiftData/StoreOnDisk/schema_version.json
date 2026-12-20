@@ -1,0 +1,18 @@
+{
+  "probe": "SwiftData/StoreOnDisk/schema_version",
+  "records": [
+    {
+      "key": "others",
+      "kind": "value",
+      "value": [2]
+    },
+    {
+      "key": "rows",
+      "kind": "value",
+      "value": ["saved"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4f83d0464053eaa4126d1a1b6f706cff211f1cc587f8d907fd3dd2c38662118b"
+}

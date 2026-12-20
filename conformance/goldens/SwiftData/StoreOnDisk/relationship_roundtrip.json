@@ -1,0 +1,28 @@
+{
+  "probe": "SwiftData/StoreOnDisk/relationship_roundtrip",
+  "records": [
+    {
+      "key": "members",
+      "kind": "value",
+      "value": [2, 3]
+    },
+    {
+      "key": "inverse",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "sameObjects",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "reopened",
+      "kind": "value",
+      "value": [2, 3, 99]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "02d691fa2565515295729e6584a674d57e61ab73d33d019e52169ae1670c10bd"
+}
