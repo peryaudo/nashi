@@ -281,6 +281,11 @@ Copies and crops
   cases use six-row crops at width 5 with the same unaligned x of 1. Each depth
   compares source strides 8, 9 and 10 at source height 24, recording the output
   of every single-byte perturbation as above.
+  Four further four-bit cases compare width 5, source stride 9, crop heights
+  7 and 8, and width 7, source stride 8, crop heights 5 and 6. All use a
+  13-by-24 source and crop origin (1, 0), with the same exhaustive byte
+  perturbations. The packed stride, data count and full output for each
+  perturbation distinguish source position changes from a partial output row.
 - U17. `copy(colorSpace:)` from device RGB to sRGB and from device gray to gamma 2.2 gray: bytes
   unchanged or converted, and the space returned. To a space with another number of components and on a
   mask: nil, as documented. On an `alphaOnly` image: nil or not.
@@ -694,10 +699,9 @@ Each is "Unspecified: confirm with a probe"; the inputs named would settle it.
   rule for the subsequent source positions and partial output length remains
   unspecified beyond the recorded cases in U16. In particular, vary source stride and crop
   height around successive multiples of the packed stride, recording each perturbed byte
-  and the complete returned byte array. In particular, for a 13-by-24 four-bit image
-  and crop x 1, y 0, width 5, compare stride 9 with crop heights 7 and 8 against the
-  existing height-6 case. Also compare width 7, stride 8, crop heights 5 and 6.
-  These cases distinguish further source-stride boundaries from partial output rows.
+  and the complete returned byte array. The four further cases described in U16
+  await oracle observations to distinguish further source-stride boundaries from
+  partial output rows.
 - Images whose size in bytes overflows or cannot be allocated: `bytesPerRow * height` just above
   `Int.max`.
 - A `releaseData`, pointer or position function that returns more bytes than asked.
