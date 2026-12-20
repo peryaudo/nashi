@@ -1,0 +1,13 @@
+{
+  "probe": "SwiftData/FirstAppInventory/compile_ModelContext_insert",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "bee75003c2d7acf5f12059a73fd9dc9a1604acb337409fab94d9f1e668720ede"
+}

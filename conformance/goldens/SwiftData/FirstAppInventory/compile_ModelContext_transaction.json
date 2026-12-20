@@ -1,0 +1,13 @@
+{
+  "probe": "SwiftData/FirstAppInventory/compile_ModelContext_transaction",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9c56c59c94d27866b63ff2e8facf7ef12dc3d2376d638dcb0d6fa8fe06154cb4"
+}

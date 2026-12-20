@@ -1,0 +1,13 @@
+{
+  "probe": "SwiftData/FirstAppInventory/compile_conformances_FirstApp",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "44a9bcb951c4eb4d8f07dd37c0fe94d3c1055577ada0d1365cd2b4f39bc2aa7d"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "SwiftData/FirstAppInventory/compile_ModelContainer_init_migrationPlan",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b41e33479e0a000cbde7d95c2e8ea075865848db716a30e9d6090dc6bb36f2d4"
+}

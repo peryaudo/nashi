@@ -1,0 +1,13 @@
+{
+  "probe": "SwiftData/FirstAppInventory/compile_ModelContainer_init_dataStoreConfigurations",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9737bea37d9d875480887accf44a70bf5628ff93dfd05053b27b05d084fd8321"
+}

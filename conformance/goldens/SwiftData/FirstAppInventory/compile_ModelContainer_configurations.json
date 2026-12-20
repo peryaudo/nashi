@@ -1,0 +1,13 @@
+{
+  "probe": "SwiftData/FirstAppInventory/compile_ModelContainer_configurations",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "544a7c350395cca4d5e83a582ff4ba26c35d9ae12d276ab3fad8e642fdb042aa"
+}

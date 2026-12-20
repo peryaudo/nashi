@@ -1,0 +1,13 @@
+{
+  "probe": "SwiftData/FirstAppInventory/compile_Schema_Attribute_Option_unique",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "b8750e624fd2d54480e6a76910ee8deb9f337c961ff33f8922e56944982ff759"
+}

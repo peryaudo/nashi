@@ -1,0 +1,13 @@
+{
+  "probe": "SwiftData/FirstAppInventory/compile_types_named_in_declarations",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "230d20a550264f8418b2d05621b7b5ef08a82f227612a3d41fd9d62c208aa8e0"
+}
