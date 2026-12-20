@@ -1,0 +1,18 @@
+{
+  "probe": "SwiftUI/AppScene/quiet_embryo_tally",
+  "records": [
+    {
+      "key": "initial",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "settled",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "f00ff6cda6bd300f885e2c083f2d02e7b4e07731a0dd23925ba547209f472182"
+}

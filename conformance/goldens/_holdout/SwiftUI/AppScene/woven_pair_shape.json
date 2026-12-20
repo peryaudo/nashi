@@ -1,0 +1,23 @@
+{
+  "probe": "SwiftUI/AppScene/woven_pair_shape",
+  "records": [
+    {
+      "key": "first",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "second",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "composed",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8b22094f83e1babf95603dcde579fcab5a7a934cb72f9b8f8d4f4721e0f1e314"
+}

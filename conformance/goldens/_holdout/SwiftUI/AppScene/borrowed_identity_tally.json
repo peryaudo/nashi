@@ -1,0 +1,23 @@
+{
+  "probe": "SwiftUI/AppScene/borrowed_identity_tally",
+  "records": [
+    {
+      "key": "counts",
+      "kind": "value",
+      "value": [0, 1, 1]
+    },
+    {
+      "key": "identity",
+      "kind": "value",
+      "value": [true, true]
+    },
+    {
+      "key": "hostUnchanged",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "a6647ec3f8cf034a0a336e92bbaef0e7d8739d27323143686cfc99800e6f9ff7"
+}

@@ -1,0 +1,18 @@
+{
+  "probe": "SwiftUI/AppScene/adaptor_app_init",
+  "records": [
+    {
+      "key": "constructions",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "hostUnchanged",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8bc65e29c7c2f7ba06d2164f335d13fdfe7b1fcb17af3a764add66dfe5f7138e"
+}

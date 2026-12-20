@@ -1,0 +1,23 @@
+{
+  "probe": "SwiftUI/AppScene/scene_builder_single",
+  "records": [
+    {
+      "key": "expressionPreservesType",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "blockPreservesType",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "bodyType",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ba0bfb9cc049aeb8d8da4042447c86c64a2668ef58d08b13b601e6e40be3b43b"
+}

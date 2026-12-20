@@ -1,0 +1,28 @@
+{
+  "probe": "SwiftUI/AppScene/recurring_dawn_tally",
+  "records": [
+    {
+      "key": "initial",
+      "kind": "value",
+      "value": [1, 0]
+    },
+    {
+      "key": "1",
+      "kind": "value",
+      "value": [1, 1]
+    },
+    {
+      "key": "2",
+      "kind": "value",
+      "value": [1, 2]
+    },
+    {
+      "key": "3",
+      "kind": "value",
+      "value": [1, 3]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "49d1665a3b9ddb2559a6289120d99b344d447fbf5d550994a8f2750ebe2e4d4d"
+}

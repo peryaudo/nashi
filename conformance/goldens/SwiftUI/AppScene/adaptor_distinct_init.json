@@ -1,0 +1,18 @@
+{
+  "probe": "SwiftUI/AppScene/adaptor_distinct_init",
+  "records": [
+    {
+      "key": "initialized",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "hostUnchanged",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ecfec7b6c7f33e52187065e1eef768972ca6db8e9ab28cdc43f577f8f1a4056f"
+}

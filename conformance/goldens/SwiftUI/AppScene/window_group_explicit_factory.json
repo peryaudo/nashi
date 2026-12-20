@@ -1,0 +1,18 @@
+{
+  "probe": "SwiftUI/AppScene/window_group_explicit_factory",
+  "records": [
+    {
+      "key": "afterInit",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "afterTurns",
+      "kind": "value",
+      "value": 0
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8cd8851f23daa983958f4914feb66ec1922ebee1f845fe93267f1d354ce43f3e"
+}

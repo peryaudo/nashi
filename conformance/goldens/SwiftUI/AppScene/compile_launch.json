@@ -1,0 +1,13 @@
+{
+  "probe": "SwiftUI/AppScene/compile_launch",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1d46e5269e3ed947be003a4ecd4f0cf22a32f1977e3aa6b0cd32b48ae96be139"
+}

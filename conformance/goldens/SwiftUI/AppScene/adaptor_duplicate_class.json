@@ -1,0 +1,23 @@
+{
+  "probe": "SwiftUI/AppScene/adaptor_duplicate_class",
+  "records": [
+    {
+      "key": "initialized",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "sameObject",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "hostUnchanged",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "559a7285bb359fc833ba7e750aac036b6e541e038f0ae9feeae27054d08a2747"
+}

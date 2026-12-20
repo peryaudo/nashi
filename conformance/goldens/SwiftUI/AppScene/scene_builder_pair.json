@@ -1,0 +1,23 @@
+{
+  "probe": "SwiftUI/AppScene/scene_builder_pair",
+  "records": [
+    {
+      "key": "isFirstType",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "isSecondType",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "matchesSceneBody",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1fcf7ee8b7f52d8a41d15d1135c74c6adcfb66cda657610dd73e37fe68fc5187"
+}

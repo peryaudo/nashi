@@ -1,0 +1,18 @@
+{
+  "probe": "SwiftUI/AppScene/app_two_values",
+  "records": [
+    {
+      "key": "created",
+      "kind": "value",
+      "value": [2, 0]
+    },
+    {
+      "key": "read",
+      "kind": "value",
+      "value": [2, 2]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ac1338ebde70e7d94deca52ee0c72b4b06a5556fe886142d7b0e10919bf83754"
+}

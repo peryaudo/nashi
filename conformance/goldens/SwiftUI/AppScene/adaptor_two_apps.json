@@ -1,0 +1,28 @@
+{
+  "probe": "SwiftUI/AppScene/adaptor_two_apps",
+  "records": [
+    {
+      "key": "afterInit",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "afterReads",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "sameObject",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "hostUnchanged",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "02ed484d72ce6a4a6c6a6c66312ee6619fa14c4695964097485b8ee7cf029d56"
+}

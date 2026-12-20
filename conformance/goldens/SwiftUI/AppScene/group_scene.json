@@ -1,0 +1,18 @@
+{
+  "probe": "SwiftUI/AppScene/group_scene",
+  "records": [
+    {
+      "key": "groupType",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "bodyType",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "799d5d97354848bc36246e2115d6f0ccb30afbb74391ec53fc54e9849e260157"
+}

@@ -1,0 +1,23 @@
+{
+  "probe": "SwiftUI/AppScene/adaptor_local_reads",
+  "records": [
+    {
+      "key": "constructions",
+      "kind": "value",
+      "value": [0, 1, 1]
+    },
+    {
+      "key": "sameObject",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "hostUnchanged",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "9196e4b77cd17be7f93fbe3895ad44d73e22e0141c1f43be30dbb26f62c52b98"
+}

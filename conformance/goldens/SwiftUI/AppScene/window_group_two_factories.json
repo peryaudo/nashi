@@ -1,0 +1,18 @@
+{
+  "probe": "SwiftUI/AppScene/window_group_two_factories",
+  "records": [
+    {
+      "key": "initial",
+      "kind": "value",
+      "value": [0, 0]
+    },
+    {
+      "key": "afterTurns",
+      "kind": "value",
+      "value": [0, 0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "e3493387abba34103e7d5cfc312096f63c1dec1e1f3ecffb245e3318a45dc57e"
+}

@@ -1,0 +1,23 @@
+{
+  "probe": "SwiftUI/AppScene/app_body_reads",
+  "records": [
+    {
+      "key": "created",
+      "kind": "value",
+      "value": [1, 0]
+    },
+    {
+      "key": "firstRead",
+      "kind": "value",
+      "value": [1, 1]
+    },
+    {
+      "key": "secondRead",
+      "kind": "value",
+      "value": [1, 2]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "7c9623cb4147554194f57841f8385c9060b08371138321d9843ef574efed1d43"
+}
