@@ -293,19 +293,15 @@ The target uses the configuration callback's presence or a manifest to opt into 
   Hiding the first selects the third, hiding the third selects the second, and hiding the second leaves none
   of the three key. In `key_window_reverse_fallback`, the windows become key in reverse creation order,
   membership remains in creation order, and hiding the first selects the second. This contradicts selection
-  by last eligible member in creation order. The target prefers the most recently key visible eligible window,
-  retaining membership order separately.
+  by last eligible member in creation order. In `key_window_visibility_fallback`, all three windows are shown
+  in creation order and then become key in reverse order without changing visibility. Hiding the first leaves
+  the other two visible and selects the second, despite the third being shown later. This supports the target's
+  preference for the most recently key visible eligible window, with membership order retained separately.
 - Q13: `window_membership_lifetime` records that a hidden or shown window belongs to the scene while the caller
   holds it. After releasing the last caller reference and draining the autorelease pool, both windows are gone
   and no longer appear in the scene's windows. The target uses weak membership.
 - The corrected `window_membership` records the same screen-sized frame and hidden/shown membership as the
   original oracle observation, using four Double geometry components.
-
-## Further oracle answer pending
-
-- Q12: `key_window_visibility_fallback` shows three windows in creation order, then makes them key in
-  reverse order without changing visibility. Hiding the first distinguishes the most recently key
-  remaining window (second) from the most recently shown remaining window (third).
 
 ## Not probed
 
