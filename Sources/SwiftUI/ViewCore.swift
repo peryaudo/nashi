@@ -849,6 +849,7 @@ internal nonisolated struct IdentityView<Content: View, ID: Hashable>: View, Con
 private struct PreferenceValue {
     var value: Any
     var individualValues: [Any]? = nil
+    let defaultValue: () -> Any
     let reduce: (Any, Any) -> Any
 }
 private typealias Preferences = [ObjectIdentifier: PreferenceValue]
@@ -1058,7 +1059,7 @@ internal nonisolated struct PreferenceView<Content: View, Key: PreferenceKey>: V
             var combined = value
             for _ in 1..<count { Key.reduce(value: &combined, nextValue: { value }) }
             let members = count > 1 ? Array(repeating: value as Any, count: count) : nil
-            preferences[ObjectIdentifier(Key.self)] = PreferenceValue(value: combined, individualValues: members) { lhs, rhs in
+            preferences[ObjectIdentifier(Key.self)] = PreferenceValue(value: combined, individualValues: members, defaultValue: { Key.defaultValue }) { lhs, rhs in
                 var lhs = lhs as! Key.Value
                 Key.reduce(value: &lhs, nextValue: { rhs as! Key.Value })
                 return lhs
@@ -1878,7 +1879,17 @@ internal nonisolated struct LayeredLayoutView<Content: View, Background: View>: 
                     return preferences
                 }
                 var preferences = layer.render(in: layerRect)
-                merge(&preferences, base.render(in: rect))
+                let contentPreferences = base.render(in: rect)
+                if base.isScrollingList {
+                    // A list contributes its default for keys produced only by its background.
+                    for key in Array(preferences.keys) where contentPreferences[key] == nil {
+                        guard var preference = preferences[key] else { continue }
+                        preference.value = preference.reduce(preference.value, preference.defaultValue())
+                        preference.individualValues = nil
+                        preferences[key] = preference
+                    }
+                }
+                merge(&preferences, contentPreferences)
                 return preferences
             })
         }
@@ -3276,7 +3287,19 @@ private struct NavigationScreenIdentity: Hashable {
 
 @MainActor private final class NavigationHostingContentView: UIView {}
 @MainActor private final class NavigationToolbarHostingView: UIView {}
-@MainActor private final class NavigationSearchFieldContent: UISearchTextField {}
+@MainActor private final class NavigationSearchFieldContent: UISearchTextField {
+    private var hostedText: String?
+    override var text: String? {
+        get {
+            guard let hostedText else { nashiUnimplemented("UITextField.text") }
+            return hostedText
+        }
+        set {
+            guard let newValue else { nashiUnimplemented("UITextField.text") }
+            hostedText = newValue
+        }
+    }
+}
 @MainActor private final class NavigationSearchRegion: UIView {
     let capsule = NavigationSearchView(frame: .zero)
 
@@ -3361,6 +3384,10 @@ private func nashiMakeNavigationLabel(_ frame: CGRect) -> UILabel
 @MainActor
 private func nashiMakeSearchLabel(_ frame: CGRect) -> UILabel
 
+@_silgen_name("_NashiMakeRefreshStatusLabel")
+@MainActor
+private func nashiMakeRefreshStatusLabel(_ frame: CGRect) -> UILabel
+
 @_silgen_name("_NashiMakeHostedNavigationController")
 @MainActor
 private func nashiMakeHostedNavigationController(_ bar: UINavigationBar) -> UINavigationController
@@ -3378,7 +3405,7 @@ private func nashiMakeHostedNavigationController(_ bar: UINavigationBar) -> UINa
     let control = HostedRefreshControl(frame: .zero)
     private let inactiveContent = RefreshIndicatorContent(frame: .zero)
     private let activity = UIView(frame: .zero)
-    private let status = nashiMakeNavigationLabel(.zero)
+    private let status = nashiMakeRefreshStatusLabel(.zero)
 
     init() {
         view.addSubview(control)
@@ -3386,7 +3413,6 @@ private func nashiMakeHostedNavigationController(_ bar: UINavigationBar) -> UINa
         control.isHidden = true
         inactiveContent.addSubview(activity)
         inactiveContent.addSubview(status)
-        status.alpha = 0
         status.backgroundColor = .clear
         status.font = .systemFont(ofSize: 12)
         status.text = nil

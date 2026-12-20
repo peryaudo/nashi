@@ -191,9 +191,14 @@ open class UIView: UIResponder, @preconcurrency NSCoding {
         get { layer.isHidden }
         set { layer.isHidden = newValue }
     }
+    // Internal content can start faded independently of its backing layer.
+    internal var initialContentAlpha: CGFloat?
     open var alpha: CGFloat {
-        get { CGFloat(layer.opacity) }
-        set { layer.opacity = Float(newValue) }
+        get { initialContentAlpha ?? CGFloat(layer.opacity) }
+        set {
+            initialContentAlpha = nil
+            layer.opacity = Float(newValue)
+        }
     }
     open var backgroundColor: UIColor? {
         get { layer.backgroundColor.map(UIColor.init(cgColor:)) }

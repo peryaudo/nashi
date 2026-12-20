@@ -38,3 +38,12 @@ internal func nashiMakeNavigationLabel(_ frame: CGRect) -> UILabel {
 internal func nashiMakeSearchLabel(_ frame: CGRect) -> UILabel {
     SearchPlaceholderLabel(navigationFrame: frame)
 }
+
+@_silgen_name("_NashiMakeRefreshStatusLabel")
+@usableFromInline
+@MainActor
+internal func nashiMakeRefreshStatusLabel(_ frame: CGRect) -> UILabel {
+    let label = UILabel(navigationFrame: frame)
+    label.initialContentAlpha = 0
+    return label
+}

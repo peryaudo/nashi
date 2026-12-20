@@ -43,19 +43,19 @@ The navigation list has resting material regions with image views, but their mat
 
 ## Public probe differences
 
-The final area run reported 5/23 passing, 18 failing, and no traps. `compile_refreshable`, `compile_searchable`, `compile_toolbar_empty`, `searchable_outside`, and `searchable_untitled` pass. The four UIKit inspection cases compile and run; their reported differences are in the structural snapshot. The control and attachment counts, frames, search text and placeholders are as described above. The regular mounted cases report no differences in content, bar or row geometry, binding writes, refresh calls or body evaluations.
+The area run after the must-fix corrections reported 5/23 passing, 18 failing, and no traps. All reported differences are now the navigation title font measurements below. `compile_refreshable`, `compile_searchable`, `compile_toolbar_empty`, `searchable_outside`, and `searchable_untitled` pass. The four UIKit inspection cases compile and run; their reported differences are in the structural snapshot. The control and attachment counts, frames, search text and placeholders are as described above. The mounted cases report no differences in their content, bar or row geometry, binding writes, refresh calls or body evaluations. The refresh status label now has view alpha 0 and layer opacity 1, and the idle flag case now delivers the recorded zero preference.
 
-The navigation title uses the target's substitute system font. Its large title width is 77.666667 points versus 74.333333 in the oracle, and its inline title is 39 versus 37. All eighteen failing cases report the large title width difference. The remaining reported differences are grouped below.
+The navigation title uses the target's substitute system font. Its large title width is 77.666667 points versus 74.333333 in the oracle, and its inline title is 39 versus 37. All eighteen failing cases report the large title width difference. The cases are grouped below.
 
 | Probes | Oracle content frame | Reported differences |
 |---|---|---|
 | `unmodified_list`, `toolbar_empty_builder`, `toolbar_empty_view`, `toolbar_counted_empty` | (0, 168, 402, 672) | Navigation title widths as above. |
-| `refreshable_titled`, `refreshable_uikit_list` | (0, 168, 402, 672) | Title widths and the hidden refresh status label's layer opacity (oracle 1, target 0). The status label has view alpha 0; the target's `UIView.alpha` uses the layer opacity. |
+| `refreshable_titled`, `refreshable_uikit_list` | (0, 168, 402, 672) | Navigation title widths as above. |
 | `searchable_titled`, `searchable_automatic`, `searchable_prompt`, `searchable_stack`, `searchable_uikit_default`, `searchable_uikit_prompt` | (0, 168, 402, 620) | Navigation title widths as above. The search material and image view frames, scroll indicator and search icon are now represented in the public projection. |
-| `first_screen_chain`, `first_screen_reordered` | (0, 168, 402, 620) | Title widths and refresh status label's layer opacity (oracle 1, target 0). |
+| `first_screen_chain`, `first_screen_reordered` | (0, 168, 402, 620) | Navigation title widths as above. |
 | `searchable_fixed` | (141, 463, 120, 30) | Navigation title widths as above. |
 | `refreshable_fixed`, `refreshable_uikit_fixed` | (141, 489, 120, 30) | Navigation title widths as above. |
-| `refreshable_idle_flag` | Preference record (0, 0, 0, 0) | Target preference record (0, 168, 402, 672), and navigation title width difference. The oracle records one idle control with `isRefreshing == false`, zero refresh calls and one body evaluation; no difference in those records is reported. The zero preference result is open separately from the visual layout: this probe uses a last-value `PreferenceKey` with a zero default, unlike the collecting keys of the other mounted cases. |
+| `refreshable_idle_flag` | Preference record (0, 0, 0, 0) | Navigation title widths as above. The last-value preference now records zero on both platforms, and the oracle records one idle control with `isRefreshing == false`, zero refresh calls and one body evaluation. No difference in those records is reported. |
 
 These are differences reported by the judge, which prints a bounded number of diagnostics per failed case. The material views have the resting frames and order supported by the public observations, while the actual glass drawing is still missing. The first-app long-list upper image visibility rule and the initial scroll indicator sizing with other list heights remain open as described in the [memo](../../spec/SwiftUI/SearchableField.md).
 

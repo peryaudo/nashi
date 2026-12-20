@@ -150,7 +150,10 @@ open class UITextField: UIControl, UIKeyInput {
         get { nashiUnimplemented("UITextField.delegate") }
         set { nashiUnimplemented("UITextField.delegate") }
     }
-    open var text: String?
+    open var text: String? {
+        get { nashiUnimplemented("UITextField.text") }
+        set { nashiUnimplemented("UITextField.text") }
+    }
 
     open var hasText: Bool { nashiUnimplemented("UITextField.hasText") }
     open func insertText(_ text: String) { nashiUnimplemented("UITextField.insertText(_:)") }
