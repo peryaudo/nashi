@@ -1,0 +1,33 @@
+{
+  "probe": "SwiftUI/Text/text_equality",
+  "records": [
+    {
+      "key": "verbatimAndLiteral",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "verbatimAndStored",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "font",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "bold",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "table",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "35cf699df067a49e712fc0b73626d22009a17a67b8d6f470d1bc1eae1dabed1a"
+}

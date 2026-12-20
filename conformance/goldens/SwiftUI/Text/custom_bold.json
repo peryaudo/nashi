@@ -1,0 +1,13 @@
+{
+  "probe": "SwiftUI/Text/custom_bold",
+  "records": [
+    {
+      "key": "testFontAvailable",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "ecb3f8dce9409faef6cd05a12a9c4e78f3b162b4ef0d46a7a55c619b617946e5"
+}

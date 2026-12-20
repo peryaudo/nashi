@@ -1,0 +1,33 @@
+{
+  "probe": "SwiftUI/Text/font_equality",
+  "records": [
+    {
+      "key": "same",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "styles",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "emphasis",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "headline",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "sameHash",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "5418a1776b1fad43d9ee2e68306826d1b0ffc8c91ed3b21545b221ceec19718c"
+}

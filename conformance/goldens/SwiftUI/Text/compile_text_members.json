@@ -1,0 +1,13 @@
+{
+  "probe": "SwiftUI/Text/compile_text_members",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "97d4ba9a8ddb99cb9d3accd36385d68637d231811b7c445e82673bd4084e77eb"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "SwiftUI/Text/alignment_cases",
+  "records": [
+    {
+      "key": "cases",
+      "kind": "value",
+      "value": ["leading", "center", "trailing"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d9ee9f498c9a6f2ffbcdc46ea1337b9cc2fb6a71b7874ef31dacd93a00c804f4"
+}

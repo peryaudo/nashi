@@ -1,0 +1,18 @@
+{
+  "probe": "SwiftUI/Text/text_bundle_equality",
+  "records": [
+    {
+      "key": "sameBundle",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "differentBundle",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "0e9c9268431af513c4ae13ac96b6e794476ca60058e4e650c6dc2e73d2e27693"
+}
