@@ -1,0 +1,23 @@
+{
+  "probe": "SwiftUI/ViewCore/marigold_alder_delta",
+  "records": [
+    {
+      "key": "construction",
+      "kind": "value",
+      "value": [1, 0]
+    },
+    {
+      "key": "calls",
+      "kind": "value",
+      "value": [2, 1]
+    },
+    {
+      "key": "stored",
+      "kind": "value",
+      "value": [12, -8]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "93183e088d8fe594ece1796dbdb48670b2c1cdc1dffe9556f3ba04fb3d59ef16"
+}

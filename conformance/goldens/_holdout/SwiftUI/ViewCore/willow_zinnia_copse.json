@@ -1,0 +1,29 @@
+{
+  "probe": "SwiftUI/ViewCore/willow_zinnia_copse",
+  "records": [
+    {
+      "key": "calls",
+      "kind": "value",
+      "value": [
+        [
+          [11],
+          [22]
+        ],
+        [
+          [11, 22],
+          [33]
+        ]
+      ]
+    },
+    {
+      "key": "events",
+      "kind": "value",
+      "value": [
+        [11, 22, 33]
+      ]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "6727117e1319203df32c957bb25caf5dd68f4afe3cd0368e0f49e5432be5178b"
+}

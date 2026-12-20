@@ -1,0 +1,23 @@
+{
+  "probe": "SwiftUI/ViewCore/osprey_rosewood_plains",
+  "records": [
+    {
+      "key": "nilProjection",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "read",
+      "kind": "value",
+      "value": -4
+    },
+    {
+      "key": "stored",
+      "kind": "value",
+      "value": 19
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "c5b4aa0ea5465201d09c132265a6ef95a367c3ae29fff5592afb561d0321dbb8"
+}
