@@ -2,11 +2,12 @@
 # Known gaps: SwiftUI/NavigationView
 
 The behavior this area covers is in [the memo](../../spec/SwiftUI/NavigationView.md). The following is not covered. Unless marked "declared", the name has no declaration on the target. Pages read
-2026-12-20 under https://developer.apple.com/documentation/swiftui: navigationview, navigationviewstyle, stacknavigationviewstyle, view/navigationviewstyle(_:).
+2026-12-20 under https://developer.apple.com/documentation/swiftui: navigationview, navigationviewstyle, stacknavigationviewstyle, view/navigationviewstyle(_:), navigationviewstyle/automatic, navigationviewstyle/columns, defaultnavigationviewstyle, columnnavigationviewstyle.
 
 ## Left out by the item's goal
 
-- The column style and wide environments: `ColumnNavigationViewStyle`, `DoubleColumnNavigationViewStyle`, `DefaultNavigationViewStyle`, `NavigationViewStyle.automatic` and `NavigationViewStyle.columns`; a
+- The column style and wide environments: `DoubleColumnNavigationViewStyle`; `ColumnNavigationViewStyle` and `NavigationViewStyle.columns` (declared, so that `compile_columns_style` builds;
+  what the style lays out is `nashiUnimplemented`); what `.automatic` lays out in a wide environment (declared; the item asks it to work in a compact width); a
   `NavigationView` in a regular horizontal size class (iPad, landscape), where views after the first of its builder are placeholders of the detail column.
 - What [NavigationStack](../../spec/SwiftUI/NavigationStack.md) covers and [its gaps file](NavigationStack.md) leaves out: titles and their display modes, toolbar placements other than `automatic`, links, destinations, paths,
   the bar's look and transitions. This area adds no behavior of its own to them.
@@ -19,7 +20,7 @@ The behavior this area covers is in [the memo](../../spec/SwiftUI/NavigationView
 
 ## Not named by the goal
 
-- The attribute that the documentation shows on `NavigationViewStyle.stack` (declared without it).
+- The attribute that the documentation shows on `NavigationViewStyle.stack`, `automatic` and `columns` (declared without it).
 
 ## Beyond the bound of the item
 
@@ -27,12 +28,21 @@ The behavior this area covers is in [the memo](../../spec/SwiftUI/NavigationView
 
 ## Public check differences
 
-The oracle compiled both public probes for documented styles outside the item's scope. They wait for their target declarations:
+`compile_automatic_style` and `compile_columns_style` record that the oracle compiles `.navigationViewStyle(.automatic)` and `.navigationViewStyle(.columns)`. The declarations of
+`NavigationViewStyle.automatic`, `NavigationViewStyle.columns`, `DefaultNavigationViewStyle` and `ColumnNavigationViewStyle` are now on the branch, with `nashiUnimplemented` bodies until the
+implementer makes `automatic` work; whether they pass on the target is for the judge.
 
-- `compile_automatic_style.swift` checks `NavigationViewStyle.automatic`, which is absent on the target.
-- `compile_columns_style.swift` checks `NavigationViewStyle.columns`, which is absent on the target.
+Open, with no probe on the branch: whether `.automatic` gives the same tree, frames and counts as no modifier in a compact width, and what `.columns` gives there (memo D7a, D7b).
 
 ## Title label geometry
+
+Cause, as traced in the memo ("Widths of the title labels"): the small view is the bar's title label and its text, which the bar sets from `navigationTitle` and draws in the system's title font unless the
+bar's title text attributes name another ([largeTitleTextAttributes](https://developer.apple.com/documentation/uikit/uinavigationbar/largetitletextattributes)). Its width follows text in the system font,
+so the difference is not a fault of the target, and the strict comparison of it in these probes breaks PROMPT.md §7.3. This is a probe finding for the probe author: give the labels a test font through
+the bar's title text attributes, if SwiftUI takes them (unspecified, memo), or take the label frames out of the strict snapshot and probe them under `SwiftUI/SystemFont`, with new goldens from the oracle.
+The blank label (7.333333 against 9.666667) and the large B (22.333333 against 24.666667) differ by more than that directory's tolerance of 2 points or 5%.
+
+The judge's report before that answer:
 
 After repairing the setup color and implementing app window enumeration, the
 target judge reports **6/21 PASS, 15 FAIL**, with no traps. The two excluded

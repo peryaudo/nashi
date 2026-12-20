@@ -24,6 +24,11 @@ Fetched 2026-12-20, one page at a time, in their JSON form under `https://develo
 | [NVS] | S/navigationviewstyle |
 | [SNVS] | S/stacknavigationviewstyle |
 | [stack] | S/navigationviewstyle/stack |
+| [auto] | S/navigationviewstyle/automatic |
+| [cols] | S/navigationviewstyle/columns |
+| [DNVS] | S/defaultnavigationviewstyle and S/defaultnavigationviewstyle/init() |
+| [CNVS] | S/columnnavigationviewstyle |
+| [LTA] | `https://developer.apple.com/documentation/uikit/uinavigationbar/largetitletextattributes` and `.../uinavigationbar/titletextattributes` |
 | [migrate] | S/migrating-to-new-navigation-types |
 | [app] | `apps/clean-architecture-swiftui`, `src/CountriesSwiftUI/UI/CountryDetails/ModalFlagView.swift` (the app's own source, not Apple's) |
 
@@ -48,7 +53,16 @@ a `NavigationStack`; `NavigationView` itself is named by the item's goal and is 
   conforms to `NavigationViewStyle` [style].
 - D6. `StackNavigationViewStyle` shows one top view at a time [SNVS]; with it a navigation view stays one column also in a wide environment [style]. `NavigationViewStyle.stack` gives that style, and is the form the page
   recommends; `init()` makes the same [SNVS] [stack].
-- D7. The protocol has three more conforming types and two more static members (`automatic`, `columns`) [NVS]; they are in the gaps file.
+- D7. The protocol has three more conforming types and two more static members [NVS]. `automatic` is a static property of type `DefaultNavigationViewStyle`, offered where `Self` is that type, and
+  stands for the default style of the context the styled view is in [auto]; `DefaultNavigationViewStyle` is a struct with a public `init()` [DNVS]. `columns` is a static property of type
+  `ColumnNavigationViewStyle`, offered where `Self` is that type, and stands for a style that shows the views as a series of columns [cols] [CNVS]. `ColumnNavigationViewStyle` lists no initializer
+  [CNVS]. `automatic` and `DefaultNavigationViewStyle` have the same platforms and versions as the protocol; `columns` and `ColumnNavigationViewStyle` start at iOS 15 and macOS 12 and list neither tvOS nor
+  watchOS. All are deprecated from 27.3. `DoubleColumnNavigationViewStyle` stays in the gaps file.
+- D7a. No page says whether `.automatic` lays out a `NavigationView` in a compact width differently from giving no style at all. Unspecified: confirm with a probe that mounts the titled root of `titled_default`
+  once with no modifier and once with `.navigationViewStyle(.automatic)`, and compares the bar frame, the label texts, the item preference and the item's `body` count after the same settle; the answers are
+  "identical" or "as the stack style" or something else.
+- D7b. What `.columns` does in a compact width is not said. Unspecified: confirm with a probe of the same root with `.navigationViewStyle(.columns)`; the answers are "as no modifier", "as the stack style",
+  or "one column with no bar".
 - D8. The migration guide replaces a stack-styled `NavigationView` by a `NavigationStack` with no style modifier [migrate]. It does not say that the two lay out or evaluate alike (V1, V2).
 - D9. No page says what `navigationViewStyle` does to a `NavigationStack` (V3), nor how the style reaches a navigation view (environment or otherwise) beyond "inside the view".
 
@@ -65,7 +79,7 @@ The public goldens record the following observations at 402 by 874 points.
 
 ### Compilation
 
-- C1, C2. All four compile probes record true. `body_kind` records that the associated body type is Never. The automatic and columns members remain outside the target scope.
+- C1, C2. All four compile probes record true, among them `compile_automatic_style` (`.navigationViewStyle(.automatic)`) and `compile_columns_style` (`.navigationViewStyle(.columns)`). `body_kind` records that the associated body type is Never.
 
 ### Layout and structure
 
@@ -83,6 +97,24 @@ The public goldens record the following observations at 402 by 874 points.
 - E2. `title_change_styled` changes the title from A to B, owner count from one to two, and leaves root and item at one. `title_change_default` retains the blank bar through the additional settled capture, then changes to B with two B labels and the first item evaluation on the owner update; root remains at one and owner becomes two.
 - E3. `item_resize` changes the item width from 40 to 50 and x from 342 to 332, with item count two and owner and root still one.
 
+## Widths of the title labels
+
+The differences that most mounted probes show are the widths of the bar's title labels: the large title and the inline title that the bar makes from `navigationTitle` (A, B, or a blank label when the
+automatic container has not yet published its title). Their text is set by the bar, not placed by the probe, and the bar draws it in the font of its title text attributes; with no attributes set, that is
+the system's title font [LTA]. A label's width follows the advances of its text in that font, and the target has no Apple font (PROMPT.md §2.1.8; the test fonts stand in for it, layer L3'), so a strict comparison of these widths compares
+system-font text. The goldens agree in proportion: the oracle's large A (24.0) is about twice its inline A (11.666667), and the target's two widths (24.666667, 12.333333) keep that ratio with another font's advance.
+
+So these widths fall under the rule of PROMPT.md §7.3: they are not a fault of the target's layout of the bar, and a probe that compares them strictly is a probe finding. Two ways answer it within the
+rules, and which one holds is open:
+
+- The bar's title text attributes (`UINavigationBar.appearance()` or a `UINavigationBarAppearance` with `titleTextAttributes` and `largeTitleTextAttributes`) name a test font of `conformance/fonts/`.
+  Whether a SwiftUI `NavigationView` takes the appearance proxy's attributes is not documented. Unspecified: confirm with a probe that sets a test font of a known advance through the proxy and records the
+  large label's width of A; the answers are "the test font's advance" or "unchanged from the default".
+- The label frames leave the strict snapshot of these probes, and their widths are probed under `SwiftUI/SystemFont` with that directory's tolerance. Note that the blank label (7.333333 against 9.666667)
+  and the large B after the title change (22.333333 against 24.666667) differ by more than 2 points and 5%, so even there they would fail; the blank label's width is that of the system font's space.
+
+The frames of bar and content, the item preference, the title values and the body counts do not depend on the font and are judged strictly as they are.
+
 ## Not probed
 
 Pushing inside a `NavigationView` needs a tap, which no public call on the oracle's host delivers
@@ -91,6 +123,9 @@ Pushing inside a `NavigationView` needs a tap, which no public call on the oracl
 ## Declarations
 
 - Declared before: `NavigationViewStyle`, `StackNavigationViewStyle` with `init()` and the conformance, and `View.navigationViewStyle(_:)`.
+- Added for C2: `NavigationViewStyle.automatic` where `Self` is `DefaultNavigationViewStyle`, `NavigationViewStyle.columns` where `Self` is `ColumnNavigationViewStyle`, the struct
+  `DefaultNavigationViewStyle` with `init()` and its conformance, and the struct `ColumnNavigationViewStyle` with its conformance and no public initializer. Their bodies are `nashiUnimplemented`. The item's
+  goal asks `automatic` to work, as the default style (D7a), and `columns` to stay `nashiUnimplemented` in what it would lay out.
 - Added with entries: `NavigationView` with `init(content:)`, its conformance to `View` and `body`; `NavigationViewStyle.stack` where `Self` is `StackNavigationViewStyle`. The attribute that [stack]
   shows on the declaration of `stack` belongs to a later compiler and is left out.
 - The oracle `body_kind` golden records `NavigationView<Text>.Body == Never.self`. The first compile probe was rejected because direct access to `NavigationView<Text>.body` is unavailable. The body entry is a witness of the `View` requirement and the repaired compile probe accesses it through a generic `View` constraint.
@@ -100,7 +135,9 @@ Pushing inside a `NavigationView` needs a tap, which no public call on the oracl
 | Area | Entries |
 |---|---|
 | `SwiftUI/NavigationView` | `NavigationView`, which is whole: the type, its conformance, `init(content:)` and `body` |
-| `SwiftUI/NavigationViewStyle` | the protocol and `stack`; the protocol is not transcribed whole (`automatic` and `columns` are missing) |
+| `SwiftUI/NavigationViewStyle` | the protocol, `stack`, `automatic` and `columns`; the protocol entry stays not transcribed whole, as the item does not list the area |
+| `SwiftUI/DefaultNavigationViewStyle` | the type, its conformance and `init()`, without compile probes of their own; `.automatic` is checked by `compile_automatic_style` |
+| `SwiftUI/ColumnNavigationViewStyle` | the type and its conformance; `.columns` is checked by `compile_columns_style` |
 | `SwiftUI/StackNavigationViewStyle` | the type, whole, as before |
 | `SwiftUI/View` | `navigationViewStyle(_:)`, as before |
 
@@ -108,7 +145,7 @@ The entries under `SwiftUI/NavigationView` reference `compile_navigation_view`, 
 
 ## Probe coverage
 
-- C1 and body kind: the compile probes and `body_kind`. C2: `compile_automatic_style` and `compile_columns_style` record successful compilation on the oracle; their absent target declarations are listed in the gaps file.
+- C1 and body kind: the compile probes and `body_kind`. C2: `compile_automatic_style` and `compile_columns_style` record successful compilation on the oracle; the declarations above let them build on the target.
 - V1, V6, S1, S2, E1: `titled_default`, `titled_stack_style`, `titled_explicit_style`, `fixed_flag_default`, and `fixed_flag_content`. The fixed cases use an optional 300 by 200 colored view in a spacer-separated row and a toolbar button, as in the app's root structure.
 - V2: `untitled_default`, `untitled_stack_style`, `untitled_fixed`, and `untitled_toolbar` distinguish absence of a title from absence of a toolbar item.
 - V3: `stack_flag_default` and `stack_flag_explicit_style` mount the same flag-shaped root in a `NavigationStack` with and without the modifier.

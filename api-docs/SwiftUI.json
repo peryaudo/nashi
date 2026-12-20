@@ -5459,6 +5459,183 @@
       "compileProbe": "SwiftUI/NavigationView/compile_stack_style"
     },
     {
+      "name": "NavigationViewStyle.automatic",
+      "kind": "property",
+      "declaration": "static var automatic: DefaultNavigationViewStyle { get }",
+      "where": "Self == DefaultNavigationViewStyle",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "7.0"
+      },
+      "deprecated": true,
+      "deprecatedAt": {
+        "iOS": "27.3",
+        "iPadOS": "27.3",
+        "macCatalyst": "27.3",
+        "macOS": "27.3",
+        "tvOS": "27.3",
+        "visionOS": "27.3",
+        "watchOS": "27.3"
+      },
+      "url": "https://developer.apple.com/documentation/swiftui/navigationviewstyle/automatic",
+      "area": "SwiftUI/NavigationViewStyle",
+      "compileProbe": "SwiftUI/NavigationView/compile_automatic_style"
+    },
+    {
+      "name": "NavigationViewStyle.columns",
+      "kind": "property",
+      "declaration": "static var columns: ColumnNavigationViewStyle { get }",
+      "where": "Self == ColumnNavigationViewStyle",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": true,
+      "deprecatedAt": {
+        "iOS": "27.3",
+        "iPadOS": "27.3",
+        "macCatalyst": "27.3",
+        "macOS": "27.3",
+        "visionOS": "27.3"
+      },
+      "url": "https://developer.apple.com/documentation/swiftui/navigationviewstyle/columns",
+      "area": "SwiftUI/NavigationViewStyle",
+      "compileProbe": "SwiftUI/NavigationView/compile_columns_style"
+    },
+    {
+      "name": "DefaultNavigationViewStyle",
+      "kind": "struct",
+      "declaration": "struct DefaultNavigationViewStyle",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "7.0"
+      },
+      "deprecated": true,
+      "deprecatedAt": {
+        "iOS": "27.3",
+        "iPadOS": "27.3",
+        "macCatalyst": "27.3",
+        "macOS": "27.3",
+        "tvOS": "27.3",
+        "visionOS": "27.3",
+        "watchOS": "27.3"
+      },
+      "url": "https://developer.apple.com/documentation/swiftui/defaultnavigationviewstyle",
+      "area": "SwiftUI/DefaultNavigationViewStyle",
+      "membersTranscribed": true
+    },
+    {
+      "name": "DefaultNavigationViewStyle:NavigationViewStyle",
+      "kind": "conformance",
+      "declaration": "extension DefaultNavigationViewStyle : NavigationViewStyle",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "7.0"
+      },
+      "deprecated": true,
+      "deprecatedAt": {
+        "iOS": "27.3",
+        "iPadOS": "27.3",
+        "macCatalyst": "27.3",
+        "macOS": "27.3",
+        "tvOS": "27.3",
+        "visionOS": "27.3",
+        "watchOS": "27.3"
+      },
+      "url": "https://developer.apple.com/documentation/swiftui/defaultnavigationviewstyle",
+      "area": "SwiftUI/DefaultNavigationViewStyle"
+    },
+    {
+      "name": "DefaultNavigationViewStyle.init()",
+      "kind": "init",
+      "declaration": "init()",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.0",
+        "macOS": "10.15",
+        "tvOS": "13.0",
+        "visionOS": "1.0",
+        "watchOS": "7.0"
+      },
+      "deprecated": true,
+      "deprecatedAt": {
+        "iOS": "27.3",
+        "iPadOS": "27.3",
+        "macCatalyst": "27.3",
+        "macOS": "27.3",
+        "tvOS": "27.3",
+        "visionOS": "27.3",
+        "watchOS": "27.3"
+      },
+      "url": "https://developer.apple.com/documentation/swiftui/defaultnavigationviewstyle/init()",
+      "area": "SwiftUI/DefaultNavigationViewStyle"
+    },
+    {
+      "name": "ColumnNavigationViewStyle",
+      "kind": "struct",
+      "declaration": "struct ColumnNavigationViewStyle",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": true,
+      "deprecatedAt": {
+        "iOS": "27.3",
+        "iPadOS": "27.3",
+        "macCatalyst": "27.3",
+        "macOS": "27.3",
+        "visionOS": "27.3"
+      },
+      "url": "https://developer.apple.com/documentation/swiftui/columnnavigationviewstyle",
+      "area": "SwiftUI/ColumnNavigationViewStyle",
+      "membersTranscribed": true,
+      "note": "The documentation lists no initializer; the style is reached through NavigationViewStyle.columns."
+    },
+    {
+      "name": "ColumnNavigationViewStyle:NavigationViewStyle",
+      "kind": "conformance",
+      "declaration": "extension ColumnNavigationViewStyle : NavigationViewStyle",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "macOS": "12.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": true,
+      "deprecatedAt": {
+        "iOS": "27.3",
+        "iPadOS": "27.3",
+        "macCatalyst": "27.3",
+        "macOS": "27.3",
+        "visionOS": "27.3"
+      },
+      "url": "https://developer.apple.com/documentation/swiftui/columnnavigationviewstyle",
+      "area": "SwiftUI/ColumnNavigationViewStyle"
+    },
+    {
       "name": "Path",
       "kind": "struct",
       "declaration": "@frozen struct Path",

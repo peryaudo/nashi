@@ -136,6 +136,8 @@ public nonisolated struct CircularProgressViewStyle: ProgressViewStyle {
     public nonisolated init(tint: Color) { nashiUnimplemented("CircularProgressViewStyle.init(tint:)") }
 }
 
+public struct ColumnNavigationViewStyle: NavigationViewStyle {}
+
 @frozen public nonisolated struct Color: CustomStringConvertible, Equatable, Hashable, ShapeStyle, Sendable {
     @usableFromInline internal let color: UIColor?
     public init(_ color: UIColor) { self.color = color }
@@ -208,6 +210,10 @@ public enum ContentSizeCategory: CaseIterable, Equatable, Hashable, Sendable {
     case accessibilityExtraLarge
     case accessibilityExtraExtraLarge
     case accessibilityExtraExtraExtraLarge
+}
+
+public struct DefaultNavigationViewStyle: NavigationViewStyle {
+    public init() { nashiUnimplemented("DefaultNavigationViewStyle.init()") }
 }
 
 public nonisolated struct Divider {
@@ -674,6 +680,14 @@ public nonisolated struct NavigationView<Content>: View where Content: View {
 }
 
 public protocol NavigationViewStyle {}
+
+extension NavigationViewStyle where Self == DefaultNavigationViewStyle {
+    public static var automatic: DefaultNavigationViewStyle { nashiUnimplemented("NavigationViewStyle.automatic") }
+}
+
+extension NavigationViewStyle where Self == ColumnNavigationViewStyle {
+    public static var columns: ColumnNavigationViewStyle { nashiUnimplemented("NavigationViewStyle.columns") }
+}
 
 extension NavigationViewStyle where Self == StackNavigationViewStyle {
     public static var stack: StackNavigationViewStyle { StackNavigationViewStyle() }
