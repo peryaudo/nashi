@@ -162,3 +162,15 @@ positive radius also records the owner's and the leaf's evaluations. The holdout
 samples scheme scope, environment ordering, state changes, semantic colour resolution
 and blur profiles with alternate ordinary inputs. Its source coverage is under
 `conformance/holdout/`.
+
+### Compositing precision
+
+The semantic swatch bytes alone leave open the precision of translucency in a
+hosting view's rendering. The public `translucent_compositing` probe records
+the centre RGBA bytes of the same in-range RGB fill at alphas 0.13, 0.37 and
+0.63 over two contrasting opaque RGB backgrounds. The RGB initializer uses
+extended sRGB (see [UIColor](../UIKit/UIColor.md), U1–U4). These inputs give
+different channel bytes when source premultiplication and alpha are quantized
+to eight bits before blending, compared with rounding the composite to bytes
+at the end. The oracle's result is needed to distinguish those possibilities
+for this rendering path.

@@ -91,7 +91,7 @@ private struct Changing: View {
         return VStack(spacing: 8) {
             Reader(journal: journal, name: "dependent")
             Counted(journal: journal, name: "independent",
-                    content: Color.blue.frame(width: 32, height: 20).measured("independent"))
+                    content: Color(UIColor.blue).frame(width: 32, height: 20).measured("independent"))
         }.colorScheme(dark ? .dark : .light)
     }
 }
