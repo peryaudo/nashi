@@ -132,6 +132,12 @@ class BuildTests(unittest.TestCase):
             for mode, variable in (("systemRegular", "NASHI_SYSTEM_FONT_REGULAR"),
                                    ("systemBold", "NASHI_SYSTEM_FONT_BOLD"),
                                    ("systemFallback", "NASHI_SYSTEM_FONT_REGULAR")):
+                with self.subTest(mode=mode, setting="only the requested face"):
+                    settings = {key: value for key, value in environment.items()
+                                if not key.startswith("NASHI_SYSTEM_FONT_") or key == variable}
+                    accepted = subprocess.run([*command, mode], cwd=scratch, env=settings,
+                                              capture_output=True, text=True, timeout=10)
+                    self.assertEqual(accepted.returncode, 0, accepted.stderr)
                 for value, diagnostic in ((None, "is absent"), ("", "is empty"),
                                           ("relative.ttf", "is not an absolute path"),
                                           (str(Path(scratch) / "absent.ttf"), "names no readable font file"),
