@@ -27288,6 +27288,4029 @@
       "url": "https://developer.apple.com/documentation/swift/rawrepresentable/rawvalue-swift.property",
       "area": "UIKit/UIFontDescriptor",
       "compileProbe": "UIKit/UIFontTextStyles/compile_UIFontDescriptor_SymbolicTraits_rawValue"
+    },
+    {
+      "name": "UINavigationController",
+      "kind": "class",
+      "declaration": "@MainActor class UINavigationController",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uinavigationcontroller",
+      "area": "UIKit/UINavigationController",
+      "compileProbe": "UIKit/UINavigationController/compile_type_UINavigationController",
+      "membersTranscribed": true
+    },
+    {
+      "name": "UINavigationController:CVarArg",
+      "kind": "conformance",
+      "declaration": "extension UINavigationController : CVarArg",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uinavigationcontroller",
+      "area": "UIKit/UINavigationController",
+      "compileProbe": "UIKit/UINavigationController/compile_conformances_UINavigationController"
+    },
+    {
+      "name": "UINavigationController:CustomDebugStringConvertible",
+      "kind": "conformance",
+      "declaration": "extension UINavigationController : CustomDebugStringConvertible",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uinavigationcontroller",
+      "area": "UIKit/UINavigationController",
+      "compileProbe": "UIKit/UINavigationController/compile_conformances_UINavigationController"
+    },
+    {
+      "name": "UINavigationController:CustomStringConvertible",
+      "kind": "conformance",
+      "declaration": "extension UINavigationController : CustomStringConvertible",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uinavigationcontroller",
+      "area": "UIKit/UINavigationController",
+      "compileProbe": "UIKit/UINavigationController/compile_conformances_UINavigationController"
+    },
+    {
+      "name": "UINavigationController:Equatable",
+      "kind": "conformance",
+      "declaration": "extension UINavigationController : Equatable",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uinavigationcontroller",
+      "area": "UIKit/UINavigationController",
+      "compileProbe": "UIKit/UINavigationController/compile_conformances_UINavigationController"
+    },
+    {
+      "name": "UINavigationController:Hashable",
+      "kind": "conformance",
+      "declaration": "extension UINavigationController : Hashable",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uinavigationcontroller",
+      "area": "UIKit/UINavigationController",
+      "compileProbe": "UIKit/UINavigationController/compile_conformances_UINavigationController"
+    },
+    {
+      "name": "UINavigationController:NSCoding",
+      "kind": "conformance",
+      "declaration": "extension UINavigationController : NSCoding",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uinavigationcontroller",
+      "area": "UIKit/UINavigationController",
+      "compileProbe": "UIKit/UINavigationController/compile_conformances_UINavigationController"
+    },
+    {
+      "name": "UINavigationController:NSExtensionRequestHandling",
+      "kind": "conformance",
+      "declaration": "extension UINavigationController : NSExtensionRequestHandling",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uinavigationcontroller",
+      "area": "UIKit/UINavigationController",
+      "compileProbe": "UIKit/UINavigationController/compile_conformances_UINavigationController"
+    },
+    {
+      "name": "UINavigationController:NSObjectProtocol",
+      "kind": "conformance",
+      "declaration": "extension UINavigationController : NSObjectProtocol",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uinavigationcontroller",
+      "area": "UIKit/UINavigationController",
+      "compileProbe": "UIKit/UINavigationController/compile_conformances_UINavigationController"
+    },
+    {
+      "name": "UINavigationController:NSTouchBarProvider",
+      "kind": "conformance",
+      "declaration": "extension UINavigationController : NSTouchBarProvider",
+      "availability": {
+        "iOS": null,
+        "iPadOS": "13.0",
+        "macCatalyst": "13.1"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uinavigationcontroller",
+      "area": "UIKit/UINavigationController",
+      "compileProbe": null
+    },
+    {
+      "name": "UINavigationController:Sendable",
+      "kind": "conformance",
+      "declaration": "extension UINavigationController : Sendable",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uinavigationcontroller",
+      "area": "UIKit/UINavigationController",
+      "compileProbe": "UIKit/UINavigationController/compile_conformances_UINavigationController"
+    },
+    {
+      "name": "UINavigationController:SendableMetatype",
+      "kind": "conformance",
+      "declaration": "extension UINavigationController : SendableMetatype",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uinavigationcontroller",
+      "area": "UIKit/UINavigationController",
+      "compileProbe": "UIKit/UINavigationController/compile_conformances_UINavigationController"
+    },
+    {
+      "name": "UINavigationController:UIActivityItemsConfigurationProviding",
+      "kind": "conformance",
+      "declaration": "extension UINavigationController : UIActivityItemsConfigurationProviding",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uinavigationcontroller",
+      "area": "UIKit/UINavigationController",
+      "compileProbe": "UIKit/UINavigationController/compile_protocols_UINavigationController"
+    },
+    {
+      "name": "UINavigationController:UIAppearanceContainer",
+      "kind": "conformance",
+      "declaration": "extension UINavigationController : UIAppearanceContainer",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uinavigationcontroller",
+      "area": "UIKit/UINavigationController",
+      "compileProbe": "UIKit/UINavigationController/compile_protocols_UINavigationController"
+    },
+    {
+      "name": "UINavigationController:UIContentContainer",
+      "kind": "conformance",
+      "declaration": "extension UINavigationController : UIContentContainer",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uinavigationcontroller",
+      "area": "UIKit/UINavigationController",
+      "compileProbe": "UIKit/UINavigationController/compile_protocols_UINavigationController"
+    },
+    {
+      "name": "UINavigationController:UIFocusEnvironment",
+      "kind": "conformance",
+      "declaration": "extension UINavigationController : UIFocusEnvironment",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uinavigationcontroller",
+      "area": "UIKit/UINavigationController",
+      "compileProbe": "UIKit/UINavigationController/compile_protocols_UINavigationController"
+    },
+    {
+      "name": "UINavigationController:UIPasteConfigurationSupporting",
+      "kind": "conformance",
+      "declaration": "extension UINavigationController : UIPasteConfigurationSupporting",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uinavigationcontroller",
+      "area": "UIKit/UINavigationController",
+      "compileProbe": "UIKit/UINavigationController/compile_protocols_UINavigationController"
+    },
+    {
+      "name": "UINavigationController:UIResponderStandardEditActions",
+      "kind": "conformance",
+      "declaration": "extension UINavigationController : UIResponderStandardEditActions",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uinavigationcontroller",
+      "area": "UIKit/UINavigationController",
+      "compileProbe": "UIKit/UINavigationController/compile_protocols_UINavigationController"
+    },
+    {
+      "name": "UINavigationController:UIStateRestoring",
+      "kind": "conformance",
+      "declaration": "extension UINavigationController : UIStateRestoring",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uinavigationcontroller",
+      "area": "UIKit/UINavigationController",
+      "compileProbe": "UIKit/UINavigationController/compile_protocols_UINavigationController"
+    },
+    {
+      "name": "UINavigationController:UITraitChangeObservable",
+      "kind": "conformance",
+      "declaration": "extension UINavigationController : UITraitChangeObservable",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uinavigationcontroller",
+      "area": "UIKit/UINavigationController",
+      "compileProbe": "UIKit/UINavigationController/compile_protocols_UINavigationController"
+    },
+    {
+      "name": "UINavigationController:UITraitEnvironment",
+      "kind": "conformance",
+      "declaration": "extension UINavigationController : UITraitEnvironment",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uinavigationcontroller",
+      "area": "UIKit/UINavigationController",
+      "compileProbe": "UIKit/UINavigationController/compile_protocols_UINavigationController"
+    },
+    {
+      "name": "UINavigationController:UIUserActivityRestoring",
+      "kind": "conformance",
+      "declaration": "extension UINavigationController : UIUserActivityRestoring",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uinavigationcontroller",
+      "area": "UIKit/UINavigationController",
+      "compileProbe": "UIKit/UINavigationController/compile_protocols_UINavigationController"
+    },
+    {
+      "name": "UINavigationController.init(rootViewController:)",
+      "kind": "init",
+      "declaration": "init(rootViewController: UIViewController)",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uinavigationcontroller/init(rootviewcontroller:)",
+      "area": "UIKit/UINavigationController",
+      "compileProbe": "UIKit/UINavigationController/compile_UINavigationController_init_rootViewController"
+    },
+    {
+      "name": "UINavigationController.init(navigationBarClass:toolbarClass:)",
+      "kind": "init",
+      "declaration": "init(navigationBarClass: AnyClass?, toolbarClass: AnyClass?)",
+      "availability": {
+        "iOS": "5.0",
+        "iPadOS": "5.0",
+        "macCatalyst": "13.1",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uinavigationcontroller/init(navigationbarclass:toolbarclass:)",
+      "area": "UIKit/UINavigationController",
+      "compileProbe": "UIKit/UINavigationController/compile_UINavigationController_init_navigationBarClass_toolbarClass"
+    },
+    {
+      "name": "UINavigationController.init(nibName:bundle:)",
+      "kind": "init",
+      "declaration": "init(nibName nibNameOrNil: String?, bundle nibBundleOrNil: Bundle?)",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uinavigationcontroller/init(nibname:bundle:)",
+      "area": "UIKit/UINavigationController",
+      "compileProbe": "UIKit/UINavigationController/compile_UINavigationController_init_nibName_bundle"
+    },
+    {
+      "name": "UINavigationController.init(coder:)",
+      "kind": "init",
+      "declaration": "init?(coder aDecoder: NSCoder)",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uinavigationcontroller/init(coder:)",
+      "area": "UIKit/UINavigationController",
+      "compileProbe": "UIKit/UINavigationController/compile_UINavigationController_init_coder"
+    },
+    {
+      "name": "UINavigationController.delegate",
+      "kind": "property",
+      "declaration": "weak var delegate: (any UINavigationControllerDelegate)? { get set }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uinavigationcontroller/delegate",
+      "area": "UIKit/UINavigationController",
+      "compileProbe": "UIKit/UINavigationController/compile_UINavigationController_delegate"
+    },
+    {
+      "name": "UINavigationController.topViewController",
+      "kind": "property",
+      "declaration": "var topViewController: UIViewController? { get }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uinavigationcontroller/topviewcontroller",
+      "area": "UIKit/UINavigationController",
+      "compileProbe": "UIKit/UINavigationController/compile_UINavigationController_topViewController"
+    },
+    {
+      "name": "UINavigationController.visibleViewController",
+      "kind": "property",
+      "declaration": "var visibleViewController: UIViewController? { get }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uinavigationcontroller/visibleviewcontroller",
+      "area": "UIKit/UINavigationController",
+      "compileProbe": "UIKit/UINavigationController/compile_UINavigationController_visibleViewController"
+    },
+    {
+      "name": "UINavigationController.viewControllers",
+      "kind": "property",
+      "declaration": "var viewControllers: [UIViewController] { get set }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uinavigationcontroller/viewcontrollers",
+      "area": "UIKit/UINavigationController",
+      "compileProbe": "UIKit/UINavigationController/compile_UINavigationController_viewControllers"
+    },
+    {
+      "name": "UINavigationController.setViewControllers(_:animated:)",
+      "kind": "method",
+      "declaration": "func setViewControllers(_ viewControllers: [UIViewController], animated: Bool)",
+      "availability": {
+        "iOS": "3.0",
+        "iPadOS": "3.0",
+        "macCatalyst": "13.1",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uinavigationcontroller/setviewcontrollers(_:animated:)",
+      "area": "UIKit/UINavigationController",
+      "compileProbe": "UIKit/UINavigationController/compile_UINavigationController_setViewControllers_animated"
+    },
+    {
+      "name": "UINavigationController.pushViewController(_:animated:)",
+      "kind": "method",
+      "declaration": "func pushViewController(_ viewController: UIViewController, animated: Bool)",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uinavigationcontroller/pushviewcontroller(_:animated:)",
+      "area": "UIKit/UINavigationController",
+      "compileProbe": "UIKit/UINavigationController/compile_UINavigationController_pushViewController_animated"
+    },
+    {
+      "name": "UINavigationController.popViewController(animated:)",
+      "kind": "method",
+      "declaration": "func popViewController(animated: Bool) -> UIViewController?",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uinavigationcontroller/popviewcontroller(animated:)",
+      "area": "UIKit/UINavigationController",
+      "compileProbe": "UIKit/UINavigationController/compile_UINavigationController_popViewController_animated"
+    },
+    {
+      "name": "UINavigationController.popToRootViewController(animated:)",
+      "kind": "method",
+      "declaration": "func popToRootViewController(animated: Bool) -> [UIViewController]?",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uinavigationcontroller/poptorootviewcontroller(animated:)",
+      "area": "UIKit/UINavigationController",
+      "compileProbe": "UIKit/UINavigationController/compile_UINavigationController_popToRootViewController_animated"
+    },
+    {
+      "name": "UINavigationController.popToViewController(_:animated:)",
+      "kind": "method",
+      "declaration": "func popToViewController(_ viewController: UIViewController, animated: Bool) -> [UIViewController]?",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uinavigationcontroller/poptoviewcontroller(_:animated:)",
+      "area": "UIKit/UINavigationController",
+      "compileProbe": "UIKit/UINavigationController/compile_UINavigationController_popToViewController_animated"
+    },
+    {
+      "name": "UINavigationController.interactivePopGestureRecognizer",
+      "kind": "property",
+      "declaration": "var interactivePopGestureRecognizer: UIGestureRecognizer? { get }",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uinavigationcontroller/interactivepopgesturerecognizer",
+      "area": "UIKit/UINavigationController",
+      "compileProbe": "UIKit/UINavigationController/compile_UINavigationController_interactivePopGestureRecognizer"
+    },
+    {
+      "name": "UINavigationController.interactiveContentPopGestureRecognizer",
+      "kind": "property",
+      "declaration": "var interactiveContentPopGestureRecognizer: UIGestureRecognizer? { get }",
+      "availability": {
+        "iOS": "26.0",
+        "iPadOS": "26.0",
+        "macCatalyst": "26.0",
+        "visionOS": "26.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uinavigationcontroller/interactivecontentpopgesturerecognizer",
+      "area": "UIKit/UINavigationController",
+      "compileProbe": "UIKit/UINavigationController/compile_UINavigationController_interactiveContentPopGestureRecognizer"
+    },
+    {
+      "name": "UINavigationController.navigationBar",
+      "kind": "property",
+      "declaration": "var navigationBar: UINavigationBar { get }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uinavigationcontroller/navigationbar",
+      "area": "UIKit/UINavigationController",
+      "compileProbe": "UIKit/UINavigationController/compile_UINavigationController_navigationBar"
+    },
+    {
+      "name": "UINavigationController.setNavigationBarHidden(_:animated:)",
+      "kind": "method",
+      "declaration": "func setNavigationBarHidden(_ hidden: Bool, animated: Bool)",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uinavigationcontroller/setnavigationbarhidden(_:animated:)",
+      "area": "UIKit/UINavigationController",
+      "compileProbe": "UIKit/UINavigationController/compile_UINavigationController_setNavigationBarHidden_animated"
+    },
+    {
+      "name": "UINavigationController.toolbar",
+      "kind": "property",
+      "declaration": "var toolbar: UIToolbar! { get }",
+      "availability": {
+        "iOS": "3.0",
+        "iPadOS": "3.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uinavigationcontroller/toolbar",
+      "area": "UIKit/UINavigationController",
+      "compileProbe": "UIKit/UINavigationController/compile_UINavigationController_toolbar"
+    },
+    {
+      "name": "UINavigationController.setToolbarHidden(_:animated:)",
+      "kind": "method",
+      "declaration": "func setToolbarHidden(_ hidden: Bool, animated: Bool)",
+      "availability": {
+        "iOS": "3.0",
+        "iPadOS": "3.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uinavigationcontroller/settoolbarhidden(_:animated:)",
+      "area": "UIKit/UINavigationController",
+      "compileProbe": "UIKit/UINavigationController/compile_UINavigationController_setToolbarHidden_animated"
+    },
+    {
+      "name": "UINavigationController.isToolbarHidden",
+      "kind": "property",
+      "declaration": "var isToolbarHidden: Bool { get set }",
+      "availability": {
+        "iOS": "3.0",
+        "iPadOS": "3.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uinavigationcontroller/istoolbarhidden",
+      "area": "UIKit/UINavigationController",
+      "compileProbe": "UIKit/UINavigationController/compile_UINavigationController_isToolbarHidden"
+    },
+    {
+      "name": "UINavigationController.hideShowBarDuration",
+      "kind": "property",
+      "declaration": "class let hideShowBarDuration: CGFloat",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uinavigationcontroller/hideshowbarduration",
+      "area": "UIKit/UINavigationController",
+      "compileProbe": "UIKit/UINavigationController/compile_UINavigationController_hideShowBarDuration"
+    },
+    {
+      "name": "UINavigationController.hidesBarsOnTap",
+      "kind": "property",
+      "declaration": "var hidesBarsOnTap: Bool { get set }",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uinavigationcontroller/hidesbarsontap",
+      "area": "UIKit/UINavigationController",
+      "compileProbe": "UIKit/UINavigationController/compile_UINavigationController_hidesBarsOnTap"
+    },
+    {
+      "name": "UINavigationController.hidesBarsOnSwipe",
+      "kind": "property",
+      "declaration": "var hidesBarsOnSwipe: Bool { get set }",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uinavigationcontroller/hidesbarsonswipe",
+      "area": "UIKit/UINavigationController",
+      "compileProbe": "UIKit/UINavigationController/compile_UINavigationController_hidesBarsOnSwipe"
+    },
+    {
+      "name": "UINavigationController.hidesBarsWhenVerticallyCompact",
+      "kind": "property",
+      "declaration": "var hidesBarsWhenVerticallyCompact: Bool { get set }",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uinavigationcontroller/hidesbarswhenverticallycompact",
+      "area": "UIKit/UINavigationController",
+      "compileProbe": "UIKit/UINavigationController/compile_UINavigationController_hidesBarsWhenVerticallyCompact"
+    },
+    {
+      "name": "UINavigationController.hidesBarsWhenKeyboardAppears",
+      "kind": "property",
+      "declaration": "var hidesBarsWhenKeyboardAppears: Bool { get set }",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uinavigationcontroller/hidesbarswhenkeyboardappears",
+      "area": "UIKit/UINavigationController",
+      "compileProbe": "UIKit/UINavigationController/compile_UINavigationController_hidesBarsWhenKeyboardAppears"
+    },
+    {
+      "name": "UINavigationController.isNavigationBarHidden",
+      "kind": "property",
+      "declaration": "var isNavigationBarHidden: Bool { get set }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uinavigationcontroller/isnavigationbarhidden",
+      "area": "UIKit/UINavigationController",
+      "compileProbe": "UIKit/UINavigationController/compile_UINavigationController_isNavigationBarHidden"
+    },
+    {
+      "name": "UINavigationController.barHideOnTapGestureRecognizer",
+      "kind": "property",
+      "declaration": "unowned(unsafe) var barHideOnTapGestureRecognizer: UITapGestureRecognizer { get }",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uinavigationcontroller/barhideontapgesturerecognizer",
+      "area": "UIKit/UINavigationController",
+      "compileProbe": "UIKit/UINavigationController/compile_UINavigationController_barHideOnTapGestureRecognizer"
+    },
+    {
+      "name": "UINavigationController.barHideOnSwipeGestureRecognizer",
+      "kind": "property",
+      "declaration": "var barHideOnSwipeGestureRecognizer: UIPanGestureRecognizer { get }",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uinavigationcontroller/barhideonswipegesturerecognizer",
+      "area": "UIKit/UINavigationController",
+      "compileProbe": "UIKit/UINavigationController/compile_UINavigationController_barHideOnSwipeGestureRecognizer"
+    },
+    {
+      "name": "UINavigationController.show(_:sender:)",
+      "kind": "method",
+      "declaration": "func show(_ vc: UIViewController, sender: Any?)",
+      "availability": {
+        "iOS": "8.0",
+        "iPadOS": "8.0",
+        "macCatalyst": "13.1",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uinavigationcontroller/show(_:sender:)",
+      "area": "UIKit/UINavigationController",
+      "compileProbe": "UIKit/UINavigationController/compile_UINavigationController_show_sender"
+    },
+    {
+      "name": "UINavigationController.barContainerBehavior",
+      "kind": "property",
+      "declaration": "var barContainerBehavior: UIBarContainerBehavior { get set }",
+      "availability": {
+        "iOS": "27.3",
+        "iPadOS": "27.3",
+        "macCatalyst": "27.3",
+        "tvOS": "27.3",
+        "visionOS": "27.3"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uinavigationcontroller/barcontainerbehavior",
+      "area": "UIKit/UINavigationController",
+      "compileProbe": null
+    },
+    {
+      "name": "UINavigationController.Operation",
+      "kind": "enum",
+      "declaration": "enum Operation",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uinavigationcontroller/operation",
+      "area": "UIKit/UINavigationController",
+      "compileProbe": "UIKit/UINavigationController/compile_type_UINavigationController_Operation",
+      "membersTranscribed": true
+    },
+    {
+      "name": "UINavigationController.Operation:BitwiseCopyable",
+      "kind": "conformance",
+      "declaration": "extension UINavigationController.Operation : BitwiseCopyable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uinavigationcontroller/operation",
+      "area": "UIKit/UINavigationController",
+      "compileProbe": "UIKit/UINavigationController/compile_conformances_UINavigationController_Operation"
+    },
+    {
+      "name": "UINavigationController.Operation:Equatable",
+      "kind": "conformance",
+      "declaration": "extension UINavigationController.Operation : Equatable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uinavigationcontroller/operation",
+      "area": "UIKit/UINavigationController",
+      "compileProbe": "UIKit/UINavigationController/compile_conformances_UINavigationController_Operation"
+    },
+    {
+      "name": "UINavigationController.Operation:Hashable",
+      "kind": "conformance",
+      "declaration": "extension UINavigationController.Operation : Hashable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uinavigationcontroller/operation",
+      "area": "UIKit/UINavigationController",
+      "compileProbe": "UIKit/UINavigationController/compile_conformances_UINavigationController_Operation"
+    },
+    {
+      "name": "UINavigationController.Operation:RawRepresentable",
+      "kind": "conformance",
+      "declaration": "extension UINavigationController.Operation : RawRepresentable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uinavigationcontroller/operation",
+      "area": "UIKit/UINavigationController",
+      "compileProbe": "UIKit/UINavigationController/compile_conformances_UINavigationController_Operation"
+    },
+    {
+      "name": "UINavigationController.Operation:Sendable",
+      "kind": "conformance",
+      "declaration": "extension UINavigationController.Operation : Sendable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uinavigationcontroller/operation",
+      "area": "UIKit/UINavigationController",
+      "compileProbe": "UIKit/UINavigationController/compile_conformances_UINavigationController_Operation"
+    },
+    {
+      "name": "UINavigationController.Operation:SendableMetatype",
+      "kind": "conformance",
+      "declaration": "extension UINavigationController.Operation : SendableMetatype",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uinavigationcontroller/operation",
+      "area": "UIKit/UINavigationController",
+      "compileProbe": "UIKit/UINavigationController/compile_conformances_UINavigationController_Operation"
+    },
+    {
+      "name": "UINavigationController.Operation.none",
+      "kind": "case",
+      "declaration": "case none",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uinavigationcontroller/operation/none",
+      "area": "UIKit/UINavigationController",
+      "compileProbe": "UIKit/UINavigationController/compile_UINavigationController_Operation_none"
+    },
+    {
+      "name": "UINavigationController.Operation.push",
+      "kind": "case",
+      "declaration": "case push",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uinavigationcontroller/operation/push",
+      "area": "UIKit/UINavigationController",
+      "compileProbe": "UIKit/UINavigationController/compile_UINavigationController_Operation_push"
+    },
+    {
+      "name": "UINavigationController.Operation.pop",
+      "kind": "case",
+      "declaration": "case pop",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uinavigationcontroller/operation/pop",
+      "area": "UIKit/UINavigationController",
+      "compileProbe": "UIKit/UINavigationController/compile_UINavigationController_Operation_pop"
+    },
+    {
+      "name": "UINavigationController.Operation.init(rawValue:)",
+      "kind": "init",
+      "declaration": "init?(rawValue: Int)",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uinavigationcontroller/operation/init(rawvalue:)",
+      "area": "UIKit/UINavigationController",
+      "compileProbe": "UIKit/UINavigationController/compile_UINavigationController_Operation_init_rawValue"
+    },
+    {
+      "name": "UINavigationController.Operation.rawValue",
+      "kind": "property",
+      "declaration": "var rawValue: Int { get }",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/rawrepresentable/rawvalue-swift.property",
+      "area": "UIKit/UINavigationController",
+      "compileProbe": "UIKit/UINavigationController/compile_UINavigationController_Operation_rawValue",
+      "requirementOf": "RawRepresentable"
+    },
+    {
+      "name": "UINavigationController.loadView()",
+      "kind": "method",
+      "declaration": "func loadView()",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiviewcontroller/loadview()",
+      "area": "UIKit/UINavigationController",
+      "compileProbe": "UIKit/UINavigationController/compile_UINavigationController_loadView"
+    },
+    {
+      "name": "UINavigationBar",
+      "kind": "class",
+      "declaration": "@MainActor class UINavigationBar",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uinavigationbar",
+      "area": "UIKit/UINavigationController",
+      "compileProbe": "UIKit/UINavigationController/compile_type_UINavigationBar",
+      "membersTranscribed": true
+    },
+    {
+      "name": "UINavigationBar:CALayerDelegate",
+      "kind": "conformance",
+      "declaration": "extension UINavigationBar : CALayerDelegate",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uinavigationbar",
+      "area": "UIKit/UINavigationController",
+      "compileProbe": "UIKit/UINavigationController/compile_protocols_UINavigationBar"
+    },
+    {
+      "name": "UINavigationBar:CLBodyIdentifiable",
+      "kind": "conformance",
+      "declaration": "extension UINavigationBar : CLBodyIdentifiable",
+      "availability": {
+        "iOS": "27.0",
+        "iPadOS": "27.0",
+        "macCatalyst": "27.0",
+        "tvOS": "27.0",
+        "visionOS": "27.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uinavigationbar",
+      "area": "UIKit/UINavigationController",
+      "compileProbe": null
+    },
+    {
+      "name": "UINavigationBar:CMBodyIdentifiable",
+      "kind": "conformance",
+      "declaration": "extension UINavigationBar : CMBodyIdentifiable",
+      "availability": {
+        "iOS": "27.0",
+        "iPadOS": "27.0",
+        "macCatalyst": "27.0",
+        "visionOS": "27.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uinavigationbar",
+      "area": "UIKit/UINavigationController",
+      "compileProbe": null
+    },
+    {
+      "name": "UINavigationBar:CVarArg",
+      "kind": "conformance",
+      "declaration": "extension UINavigationBar : CVarArg",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uinavigationbar",
+      "area": "UIKit/UINavigationController",
+      "compileProbe": "UIKit/UINavigationController/compile_conformances_UINavigationBar"
+    },
+    {
+      "name": "UINavigationBar:CustomDebugStringConvertible",
+      "kind": "conformance",
+      "declaration": "extension UINavigationBar : CustomDebugStringConvertible",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uinavigationbar",
+      "area": "UIKit/UINavigationController",
+      "compileProbe": "UIKit/UINavigationController/compile_conformances_UINavigationBar"
+    },
+    {
+      "name": "UINavigationBar:CustomStringConvertible",
+      "kind": "conformance",
+      "declaration": "extension UINavigationBar : CustomStringConvertible",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uinavigationbar",
+      "area": "UIKit/UINavigationController",
+      "compileProbe": "UIKit/UINavigationController/compile_conformances_UINavigationBar"
+    },
+    {
+      "name": "UINavigationBar:Equatable",
+      "kind": "conformance",
+      "declaration": "extension UINavigationBar : Equatable",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uinavigationbar",
+      "area": "UIKit/UINavigationController",
+      "compileProbe": "UIKit/UINavigationController/compile_conformances_UINavigationBar"
+    },
+    {
+      "name": "UINavigationBar:Hashable",
+      "kind": "conformance",
+      "declaration": "extension UINavigationBar : Hashable",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uinavigationbar",
+      "area": "UIKit/UINavigationController",
+      "compileProbe": "UIKit/UINavigationController/compile_conformances_UINavigationBar"
+    },
+    {
+      "name": "UINavigationBar:NSCoding",
+      "kind": "conformance",
+      "declaration": "extension UINavigationBar : NSCoding",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uinavigationbar",
+      "area": "UIKit/UINavigationController",
+      "compileProbe": "UIKit/UINavigationController/compile_conformances_UINavigationBar"
+    },
+    {
+      "name": "UINavigationBar:NSObjectProtocol",
+      "kind": "conformance",
+      "declaration": "extension UINavigationBar : NSObjectProtocol",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uinavigationbar",
+      "area": "UIKit/UINavigationController",
+      "compileProbe": "UIKit/UINavigationController/compile_conformances_UINavigationBar"
+    },
+    {
+      "name": "UINavigationBar:NSTouchBarProvider",
+      "kind": "conformance",
+      "declaration": "extension UINavigationBar : NSTouchBarProvider",
+      "availability": {
+        "iOS": null,
+        "iPadOS": "13.0",
+        "macCatalyst": "13.1"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uinavigationbar",
+      "area": "UIKit/UINavigationController",
+      "compileProbe": null
+    },
+    {
+      "name": "UINavigationBar:Sendable",
+      "kind": "conformance",
+      "declaration": "extension UINavigationBar : Sendable",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uinavigationbar",
+      "area": "UIKit/UINavigationController",
+      "compileProbe": "UIKit/UINavigationController/compile_conformances_UINavigationBar"
+    },
+    {
+      "name": "UINavigationBar:SendableMetatype",
+      "kind": "conformance",
+      "declaration": "extension UINavigationBar : SendableMetatype",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uinavigationbar",
+      "area": "UIKit/UINavigationController",
+      "compileProbe": "UIKit/UINavigationController/compile_conformances_UINavigationBar"
+    },
+    {
+      "name": "UINavigationBar:UIAccessibilityIdentification",
+      "kind": "conformance",
+      "declaration": "extension UINavigationBar : UIAccessibilityIdentification",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uinavigationbar",
+      "area": "UIKit/UINavigationController",
+      "compileProbe": "UIKit/UINavigationController/compile_protocols_UINavigationBar"
+    },
+    {
+      "name": "UINavigationBar:UIActivityItemsConfigurationProviding",
+      "kind": "conformance",
+      "declaration": "extension UINavigationBar : UIActivityItemsConfigurationProviding",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uinavigationbar",
+      "area": "UIKit/UINavigationController",
+      "compileProbe": "UIKit/UINavigationController/compile_protocols_UINavigationBar"
+    },
+    {
+      "name": "UINavigationBar:UIAppearance",
+      "kind": "conformance",
+      "declaration": "extension UINavigationBar : UIAppearance",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uinavigationbar",
+      "area": "UIKit/UINavigationController",
+      "compileProbe": "UIKit/UINavigationController/compile_protocols_UINavigationBar"
+    },
+    {
+      "name": "UINavigationBar:UIAppearanceContainer",
+      "kind": "conformance",
+      "declaration": "extension UINavigationBar : UIAppearanceContainer",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uinavigationbar",
+      "area": "UIKit/UINavigationController",
+      "compileProbe": "UIKit/UINavigationController/compile_protocols_UINavigationBar"
+    },
+    {
+      "name": "UINavigationBar:UIBarPositioning",
+      "kind": "conformance",
+      "declaration": "extension UINavigationBar : UIBarPositioning",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uinavigationbar",
+      "area": "UIKit/UINavigationController",
+      "compileProbe": "UIKit/UINavigationController/compile_protocols_UINavigationBar"
+    },
+    {
+      "name": "UINavigationBar:UICoordinateSpace",
+      "kind": "conformance",
+      "declaration": "extension UINavigationBar : UICoordinateSpace",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uinavigationbar",
+      "area": "UIKit/UINavigationController",
+      "compileProbe": "UIKit/UINavigationController/compile_protocols_UINavigationBar"
+    },
+    {
+      "name": "UINavigationBar:UIDynamicItem",
+      "kind": "conformance",
+      "declaration": "extension UINavigationBar : UIDynamicItem",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uinavigationbar",
+      "area": "UIKit/UINavigationController",
+      "compileProbe": "UIKit/UINavigationController/compile_protocols_UINavigationBar"
+    },
+    {
+      "name": "UINavigationBar:UIFocusEnvironment",
+      "kind": "conformance",
+      "declaration": "extension UINavigationBar : UIFocusEnvironment",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uinavigationbar",
+      "area": "UIKit/UINavigationController",
+      "compileProbe": "UIKit/UINavigationController/compile_protocols_UINavigationBar"
+    },
+    {
+      "name": "UINavigationBar:UIFocusItem",
+      "kind": "conformance",
+      "declaration": "extension UINavigationBar : UIFocusItem",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uinavigationbar",
+      "area": "UIKit/UINavigationController",
+      "compileProbe": "UIKit/UINavigationController/compile_protocols_UINavigationBar"
+    },
+    {
+      "name": "UINavigationBar:UIFocusItemContainer",
+      "kind": "conformance",
+      "declaration": "extension UINavigationBar : UIFocusItemContainer",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uinavigationbar",
+      "area": "UIKit/UINavigationController",
+      "compileProbe": "UIKit/UINavigationController/compile_protocols_UINavigationBar"
+    },
+    {
+      "name": "UINavigationBar:UILargeContentViewerItem",
+      "kind": "conformance",
+      "declaration": "extension UINavigationBar : UILargeContentViewerItem",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uinavigationbar",
+      "area": "UIKit/UINavigationController",
+      "compileProbe": "UIKit/UINavigationController/compile_protocols_UINavigationBar"
+    },
+    {
+      "name": "UINavigationBar:UIPasteConfigurationSupporting",
+      "kind": "conformance",
+      "declaration": "extension UINavigationBar : UIPasteConfigurationSupporting",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uinavigationbar",
+      "area": "UIKit/UINavigationController",
+      "compileProbe": "UIKit/UINavigationController/compile_protocols_UINavigationBar"
+    },
+    {
+      "name": "UINavigationBar:UIPopoverPresentationControllerSourceItem",
+      "kind": "conformance",
+      "declaration": "extension UINavigationBar : UIPopoverPresentationControllerSourceItem",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uinavigationbar",
+      "area": "UIKit/UINavigationController",
+      "compileProbe": "UIKit/UINavigationController/compile_protocols_UINavigationBar"
+    },
+    {
+      "name": "UINavigationBar:UIResponderStandardEditActions",
+      "kind": "conformance",
+      "declaration": "extension UINavigationBar : UIResponderStandardEditActions",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uinavigationbar",
+      "area": "UIKit/UINavigationController",
+      "compileProbe": "UIKit/UINavigationController/compile_protocols_UINavigationBar"
+    },
+    {
+      "name": "UINavigationBar:UITraitChangeObservable",
+      "kind": "conformance",
+      "declaration": "extension UINavigationBar : UITraitChangeObservable",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uinavigationbar",
+      "area": "UIKit/UINavigationController",
+      "compileProbe": "UIKit/UINavigationController/compile_protocols_UINavigationBar"
+    },
+    {
+      "name": "UINavigationBar:UITraitEnvironment",
+      "kind": "conformance",
+      "declaration": "extension UINavigationBar : UITraitEnvironment",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uinavigationbar",
+      "area": "UIKit/UINavigationController",
+      "compileProbe": "UIKit/UINavigationController/compile_protocols_UINavigationBar"
+    },
+    {
+      "name": "UINavigationBar:UIUserActivityRestoring",
+      "kind": "conformance",
+      "declaration": "extension UINavigationBar : UIUserActivityRestoring",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uinavigationbar",
+      "area": "UIKit/UINavigationController",
+      "compileProbe": "UIKit/UINavigationController/compile_protocols_UINavigationBar"
+    },
+    {
+      "name": "UINavigationBar.delegate",
+      "kind": "property",
+      "declaration": "weak var delegate: (any UINavigationBarDelegate)? { get set }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uinavigationbar/delegate",
+      "area": "UIKit/UINavigationController",
+      "compileProbe": "UIKit/UINavigationController/compile_UINavigationBar_delegate"
+    },
+    {
+      "name": "UINavigationBar.pushItem(_:animated:)",
+      "kind": "method",
+      "declaration": "func pushItem(_ item: UINavigationItem, animated: Bool)",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uinavigationbar/pushitem(_:animated:)",
+      "area": "UIKit/UINavigationController",
+      "compileProbe": "UIKit/UINavigationController/compile_UINavigationBar_pushItem_animated"
+    },
+    {
+      "name": "UINavigationBar.popItem(animated:)",
+      "kind": "method",
+      "declaration": "func popItem(animated: Bool) -> UINavigationItem?",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uinavigationbar/popitem(animated:)",
+      "area": "UIKit/UINavigationController",
+      "compileProbe": "UIKit/UINavigationController/compile_UINavigationBar_popItem_animated"
+    },
+    {
+      "name": "UINavigationBar.setItems(_:animated:)",
+      "kind": "method",
+      "declaration": "func setItems(_ items: [UINavigationItem]?, animated: Bool)",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uinavigationbar/setitems(_:animated:)",
+      "area": "UIKit/UINavigationController",
+      "compileProbe": "UIKit/UINavigationController/compile_UINavigationBar_setItems_animated"
+    },
+    {
+      "name": "UINavigationBar.items",
+      "kind": "property",
+      "declaration": "var items: [UINavigationItem]? { get set }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uinavigationbar/items",
+      "area": "UIKit/UINavigationController",
+      "compileProbe": "UIKit/UINavigationController/compile_UINavigationBar_items"
+    },
+    {
+      "name": "UINavigationBar.topItem",
+      "kind": "property",
+      "declaration": "var topItem: UINavigationItem? { get }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uinavigationbar/topitem",
+      "area": "UIKit/UINavigationController",
+      "compileProbe": "UIKit/UINavigationController/compile_UINavigationBar_topItem"
+    },
+    {
+      "name": "UINavigationBar.backItem",
+      "kind": "property",
+      "declaration": "var backItem: UINavigationItem? { get }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uinavigationbar/backitem",
+      "area": "UIKit/UINavigationController",
+      "compileProbe": "UIKit/UINavigationController/compile_UINavigationBar_backItem"
+    },
+    {
+      "name": "UINavigationBar.prefersLargeTitles",
+      "kind": "property",
+      "declaration": "var prefersLargeTitles: Bool { get set }",
+      "availability": {
+        "iOS": "11.0",
+        "iPadOS": "11.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uinavigationbar/preferslargetitles",
+      "area": "UIKit/UINavigationController",
+      "compileProbe": "UIKit/UINavigationController/compile_UINavigationBar_prefersLargeTitles"
+    },
+    {
+      "name": "UINavigationBar.standardAppearance",
+      "kind": "property",
+      "declaration": "@NSCopying var standardAppearance: UINavigationBarAppearance { get set }",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.1",
+        "tvOS": "13.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uinavigationbar/standardappearance",
+      "area": "UIKit/UINavigationController",
+      "compileProbe": "UIKit/UINavigationController/compile_UINavigationBar_standardAppearance"
+    },
+    {
+      "name": "UINavigationBar.compactAppearance",
+      "kind": "property",
+      "declaration": "@NSCopying var compactAppearance: UINavigationBarAppearance? { get set }",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.1",
+        "tvOS": "13.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uinavigationbar/compactappearance",
+      "area": "UIKit/UINavigationController",
+      "compileProbe": "UIKit/UINavigationController/compile_UINavigationBar_compactAppearance"
+    },
+    {
+      "name": "UINavigationBar.scrollEdgeAppearance",
+      "kind": "property",
+      "declaration": "@NSCopying var scrollEdgeAppearance: UINavigationBarAppearance? { get set }",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.1",
+        "tvOS": "13.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uinavigationbar/scrolledgeappearance",
+      "area": "UIKit/UINavigationController",
+      "compileProbe": "UIKit/UINavigationController/compile_UINavigationBar_scrollEdgeAppearance"
+    },
+    {
+      "name": "UINavigationBar.compactScrollEdgeAppearance",
+      "kind": "property",
+      "declaration": "@NSCopying var compactScrollEdgeAppearance: UINavigationBarAppearance? { get set }",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uinavigationbar/compactscrolledgeappearance",
+      "area": "UIKit/UINavigationController",
+      "compileProbe": "UIKit/UINavigationController/compile_UINavigationBar_compactScrollEdgeAppearance"
+    },
+    {
+      "name": "UINavigationBar.isTranslucent",
+      "kind": "property",
+      "declaration": "var isTranslucent: Bool { get set }",
+      "availability": {
+        "iOS": "3.0",
+        "iPadOS": "3.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uinavigationbar/istranslucent",
+      "area": "UIKit/UINavigationController",
+      "compileProbe": "UIKit/UINavigationController/compile_UINavigationBar_isTranslucent"
+    },
+    {
+      "name": "UINavigationBar.behavioralStyle",
+      "kind": "property",
+      "declaration": "var behavioralStyle: UIBehavioralStyle { get }",
+      "availability": {
+        "iOS": "16.0",
+        "iPadOS": "16.0",
+        "macCatalyst": "16.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uinavigationbar/behavioralstyle",
+      "area": "UIKit/UINavigationController",
+      "compileProbe": "UIKit/UINavigationController/compile_UINavigationBar_behavioralStyle"
+    },
+    {
+      "name": "UINavigationBar.preferredBehavioralStyle",
+      "kind": "property",
+      "declaration": "var preferredBehavioralStyle: UIBehavioralStyle { get set }",
+      "availability": {
+        "iOS": "16.0",
+        "iPadOS": "16.0",
+        "macCatalyst": "16.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uinavigationbar/preferredbehavioralstyle",
+      "area": "UIKit/UINavigationController",
+      "compileProbe": "UIKit/UINavigationController/compile_UINavigationBar_preferredBehavioralStyle"
+    },
+    {
+      "name": "UINavigationBar.currentNSToolbarSection",
+      "kind": "property",
+      "declaration": "var currentNSToolbarSection: UINavigationBar.NSToolbarSection { get }",
+      "availability": {
+        "iOS": "16.0",
+        "iPadOS": "16.0",
+        "macCatalyst": "16.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uinavigationbar/currentnstoolbarsection",
+      "area": "UIKit/UINavigationController",
+      "compileProbe": "UIKit/UINavigationController/compile_UINavigationBar_currentNSToolbarSection"
+    },
+    {
+      "name": "UINavigationBar.NSToolbarSection",
+      "kind": "enum",
+      "declaration": "enum NSToolbarSection",
+      "availability": {
+        "iOS": "16.0",
+        "iPadOS": "16.0",
+        "macCatalyst": "16.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uinavigationbar/nstoolbarsection",
+      "area": "UIKit/UINavigationController",
+      "compileProbe": "UIKit/UINavigationController/compile_type_UINavigationBar_NSToolbarSection",
+      "membersTranscribed": true
+    },
+    {
+      "name": "UINavigationBar.NSToolbarSection:BitwiseCopyable",
+      "kind": "conformance",
+      "declaration": "extension UINavigationBar.NSToolbarSection : BitwiseCopyable",
+      "availability": {
+        "iOS": "16.0",
+        "iPadOS": "16.0",
+        "macCatalyst": "16.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uinavigationbar/nstoolbarsection",
+      "area": "UIKit/UINavigationController",
+      "compileProbe": "UIKit/UINavigationController/compile_conformances_UINavigationBar_NSToolbarSection"
+    },
+    {
+      "name": "UINavigationBar.NSToolbarSection:Equatable",
+      "kind": "conformance",
+      "declaration": "extension UINavigationBar.NSToolbarSection : Equatable",
+      "availability": {
+        "iOS": "16.0",
+        "iPadOS": "16.0",
+        "macCatalyst": "16.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uinavigationbar/nstoolbarsection",
+      "area": "UIKit/UINavigationController",
+      "compileProbe": "UIKit/UINavigationController/compile_conformances_UINavigationBar_NSToolbarSection"
+    },
+    {
+      "name": "UINavigationBar.NSToolbarSection:Hashable",
+      "kind": "conformance",
+      "declaration": "extension UINavigationBar.NSToolbarSection : Hashable",
+      "availability": {
+        "iOS": "16.0",
+        "iPadOS": "16.0",
+        "macCatalyst": "16.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uinavigationbar/nstoolbarsection",
+      "area": "UIKit/UINavigationController",
+      "compileProbe": "UIKit/UINavigationController/compile_conformances_UINavigationBar_NSToolbarSection"
+    },
+    {
+      "name": "UINavigationBar.NSToolbarSection:RawRepresentable",
+      "kind": "conformance",
+      "declaration": "extension UINavigationBar.NSToolbarSection : RawRepresentable",
+      "availability": {
+        "iOS": "16.0",
+        "iPadOS": "16.0",
+        "macCatalyst": "16.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uinavigationbar/nstoolbarsection",
+      "area": "UIKit/UINavigationController",
+      "compileProbe": "UIKit/UINavigationController/compile_conformances_UINavigationBar_NSToolbarSection"
+    },
+    {
+      "name": "UINavigationBar.NSToolbarSection:Sendable",
+      "kind": "conformance",
+      "declaration": "extension UINavigationBar.NSToolbarSection : Sendable",
+      "availability": {
+        "iOS": "16.0",
+        "iPadOS": "16.0",
+        "macCatalyst": "16.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uinavigationbar/nstoolbarsection",
+      "area": "UIKit/UINavigationController",
+      "compileProbe": "UIKit/UINavigationController/compile_conformances_UINavigationBar_NSToolbarSection"
+    },
+    {
+      "name": "UINavigationBar.NSToolbarSection:SendableMetatype",
+      "kind": "conformance",
+      "declaration": "extension UINavigationBar.NSToolbarSection : SendableMetatype",
+      "availability": {
+        "iOS": "16.0",
+        "iPadOS": "16.0",
+        "macCatalyst": "16.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uinavigationbar/nstoolbarsection",
+      "area": "UIKit/UINavigationController",
+      "compileProbe": "UIKit/UINavigationController/compile_conformances_UINavigationBar_NSToolbarSection"
+    },
+    {
+      "name": "UINavigationBar.NSToolbarSection.none",
+      "kind": "case",
+      "declaration": "case none",
+      "availability": {
+        "iOS": "16.0",
+        "iPadOS": "16.0",
+        "macCatalyst": "16.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uinavigationbar/nstoolbarsection/none",
+      "area": "UIKit/UINavigationController",
+      "compileProbe": "UIKit/UINavigationController/compile_UINavigationBar_NSToolbarSection_none"
+    },
+    {
+      "name": "UINavigationBar.NSToolbarSection.sidebar",
+      "kind": "case",
+      "declaration": "case sidebar",
+      "availability": {
+        "iOS": "16.0",
+        "iPadOS": "16.0",
+        "macCatalyst": "16.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uinavigationbar/nstoolbarsection/sidebar",
+      "area": "UIKit/UINavigationController",
+      "compileProbe": "UIKit/UINavigationController/compile_UINavigationBar_NSToolbarSection_sidebar"
+    },
+    {
+      "name": "UINavigationBar.NSToolbarSection.supplementary",
+      "kind": "case",
+      "declaration": "case supplementary",
+      "availability": {
+        "iOS": "16.0",
+        "iPadOS": "16.0",
+        "macCatalyst": "16.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uinavigationbar/nstoolbarsection/supplementary",
+      "area": "UIKit/UINavigationController",
+      "compileProbe": "UIKit/UINavigationController/compile_UINavigationBar_NSToolbarSection_supplementary"
+    },
+    {
+      "name": "UINavigationBar.NSToolbarSection.content",
+      "kind": "case",
+      "declaration": "case content",
+      "availability": {
+        "iOS": "16.0",
+        "iPadOS": "16.0",
+        "macCatalyst": "16.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uinavigationbar/nstoolbarsection/content",
+      "area": "UIKit/UINavigationController",
+      "compileProbe": "UIKit/UINavigationController/compile_UINavigationBar_NSToolbarSection_content"
+    },
+    {
+      "name": "UINavigationBar.NSToolbarSection.init(rawValue:)",
+      "kind": "init",
+      "declaration": "init?(rawValue: Int)",
+      "availability": {
+        "iOS": "16.0",
+        "iPadOS": "16.0",
+        "macCatalyst": "16.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uinavigationbar/nstoolbarsection/init(rawvalue:)",
+      "area": "UIKit/UINavigationController",
+      "compileProbe": "UIKit/UINavigationController/compile_UINavigationBar_NSToolbarSection_init_rawValue"
+    },
+    {
+      "name": "UINavigationBar.NSToolbarSection.rawValue",
+      "kind": "property",
+      "declaration": "var rawValue: Int { get }",
+      "availability": {
+        "iOS": "16.0",
+        "iPadOS": "16.0",
+        "macCatalyst": "16.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/rawrepresentable/rawvalue-swift.property",
+      "area": "UIKit/UINavigationController",
+      "compileProbe": "UIKit/UINavigationController/compile_UINavigationBar_NSToolbarSection_rawValue",
+      "requirementOf": "RawRepresentable"
+    },
+    {
+      "name": "UINavigationBar.barStyle",
+      "kind": "property",
+      "declaration": "var barStyle: UIBarStyle { get set }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uinavigationbar/barstyle",
+      "area": "UIKit/UINavigationController",
+      "compileProbe": "UIKit/UINavigationController/compile_UINavigationBar_barStyle"
+    },
+    {
+      "name": "UINavigationBar.titleTextAttributes",
+      "kind": "property",
+      "declaration": "var titleTextAttributes: [NSAttributedString.Key : Any]? { get set }",
+      "availability": {
+        "iOS": "5.0",
+        "iPadOS": "5.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uinavigationbar/titletextattributes",
+      "area": "UIKit/UINavigationController",
+      "compileProbe": "UIKit/UINavigationController/compile_UINavigationBar_titleTextAttributes"
+    },
+    {
+      "name": "UINavigationBar.largeTitleTextAttributes",
+      "kind": "property",
+      "declaration": "var largeTitleTextAttributes: [NSAttributedString.Key : Any]? { get set }",
+      "availability": {
+        "iOS": "11.0",
+        "iPadOS": "11.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uinavigationbar/largetitletextattributes",
+      "area": "UIKit/UINavigationController",
+      "compileProbe": "UIKit/UINavigationController/compile_UINavigationBar_largeTitleTextAttributes"
+    },
+    {
+      "name": "UINavigationBar.titleVerticalPositionAdjustment(for:)",
+      "kind": "method",
+      "declaration": "func titleVerticalPositionAdjustment(for barMetrics: UIBarMetrics) -> CGFloat",
+      "availability": {
+        "iOS": "5.0",
+        "iPadOS": "5.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uinavigationbar/titleverticalpositionadjustment(for:)",
+      "area": "UIKit/UINavigationController",
+      "compileProbe": "UIKit/UINavigationController/compile_UINavigationBar_titleVerticalPositionAdjustment_for"
+    },
+    {
+      "name": "UINavigationBar.setTitleVerticalPositionAdjustment(_:for:)",
+      "kind": "method",
+      "declaration": "func setTitleVerticalPositionAdjustment(_ adjustment: CGFloat, for barMetrics: UIBarMetrics)",
+      "availability": {
+        "iOS": "5.0",
+        "iPadOS": "5.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uinavigationbar/settitleverticalpositionadjustment(_:for:)",
+      "area": "UIKit/UINavigationController",
+      "compileProbe": "UIKit/UINavigationController/compile_UINavigationBar_setTitleVerticalPositionAdjustment_for"
+    },
+    {
+      "name": "UINavigationBar.tintColor",
+      "kind": "property",
+      "declaration": "var tintColor: UIColor! { get set }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uinavigationbar/tintcolor",
+      "area": "UIKit/UINavigationController",
+      "compileProbe": "UIKit/UINavigationController/compile_UINavigationBar_tintColor"
+    },
+    {
+      "name": "UINavigationBar.backIndicatorImage",
+      "kind": "property",
+      "declaration": "var backIndicatorImage: UIImage? { get set }",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uinavigationbar/backindicatorimage",
+      "area": "UIKit/UINavigationController",
+      "compileProbe": "UIKit/UINavigationController/compile_UINavigationBar_backIndicatorImage"
+    },
+    {
+      "name": "UINavigationBar.backIndicatorTransitionMaskImage",
+      "kind": "property",
+      "declaration": "var backIndicatorTransitionMaskImage: UIImage? { get set }",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uinavigationbar/backindicatortransitionmaskimage",
+      "area": "UIKit/UINavigationController",
+      "compileProbe": "UIKit/UINavigationController/compile_UINavigationBar_backIndicatorTransitionMaskImage"
+    },
+    {
+      "name": "UINavigationBar.barTintColor",
+      "kind": "property",
+      "declaration": "var barTintColor: UIColor? { get set }",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uinavigationbar/bartintcolor",
+      "area": "UIKit/UINavigationController",
+      "compileProbe": "UIKit/UINavigationController/compile_UINavigationBar_barTintColor"
+    },
+    {
+      "name": "UINavigationBar.backgroundImage(for:)",
+      "kind": "method",
+      "declaration": "func backgroundImage(for barMetrics: UIBarMetrics) -> UIImage?",
+      "availability": {
+        "iOS": "5.0",
+        "iPadOS": "5.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uinavigationbar/backgroundimage(for:)",
+      "area": "UIKit/UINavigationController",
+      "compileProbe": "UIKit/UINavigationController/compile_UINavigationBar_backgroundImage_for"
+    },
+    {
+      "name": "UINavigationBar.setBackgroundImage(_:for:)",
+      "kind": "method",
+      "declaration": "func setBackgroundImage(_ backgroundImage: UIImage?, for barMetrics: UIBarMetrics)",
+      "availability": {
+        "iOS": "5.0",
+        "iPadOS": "5.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uinavigationbar/setbackgroundimage(_:for:)",
+      "area": "UIKit/UINavigationController",
+      "compileProbe": "UIKit/UINavigationController/compile_UINavigationBar_setBackgroundImage_for"
+    },
+    {
+      "name": "UINavigationBar.backgroundImage(for:barMetrics:)",
+      "kind": "method",
+      "declaration": "func backgroundImage(for barPosition: UIBarPosition, barMetrics: UIBarMetrics) -> UIImage?",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uinavigationbar/backgroundimage(for:barmetrics:)",
+      "area": "UIKit/UINavigationController",
+      "compileProbe": "UIKit/UINavigationController/compile_UINavigationBar_backgroundImage_for_barMetrics"
+    },
+    {
+      "name": "UINavigationBar.setBackgroundImage(_:for:barMetrics:)",
+      "kind": "method",
+      "declaration": "func setBackgroundImage(_ backgroundImage: UIImage?, for barPosition: UIBarPosition, barMetrics: UIBarMetrics)",
+      "availability": {
+        "iOS": "7.0",
+        "iPadOS": "7.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uinavigationbar/setbackgroundimage(_:for:barmetrics:)",
+      "area": "UIKit/UINavigationController",
+      "compileProbe": "UIKit/UINavigationController/compile_UINavigationBar_setBackgroundImage_for_barMetrics"
+    },
+    {
+      "name": "UINavigationBar.shadowImage",
+      "kind": "property",
+      "declaration": "var shadowImage: UIImage? { get set }",
+      "availability": {
+        "iOS": "6.0",
+        "iPadOS": "6.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uinavigationbar/shadowimage",
+      "area": "UIKit/UINavigationController",
+      "compileProbe": "UIKit/UINavigationController/compile_UINavigationBar_shadowImage"
+    },
+    {
+      "name": "UINavigationBar.init(frame:)",
+      "kind": "init",
+      "declaration": "init(frame: CGRect)",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiview/init(frame:)",
+      "area": "UIKit/UINavigationController",
+      "compileProbe": "UIKit/UINavigationController/compile_UINavigationBar_init_frame"
+    },
+    {
+      "name": "UINavigationBar.init(coder:)",
+      "kind": "init",
+      "declaration": "init?(coder: NSCoder)",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiview/init(coder:)",
+      "area": "UIKit/UINavigationController",
+      "compileProbe": "UIKit/UINavigationController/compile_UINavigationBar_init_coder"
+    },
+    {
+      "name": "UINavigationBar.layoutSubviews()",
+      "kind": "method",
+      "declaration": "func layoutSubviews()",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiview/layoutsubviews()",
+      "area": "UIKit/UINavigationController",
+      "compileProbe": "UIKit/UINavigationController/compile_UINavigationBar_layoutSubviews"
+    },
+    {
+      "name": "UINavigationItem",
+      "kind": "class",
+      "declaration": "@MainActor class UINavigationItem",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uinavigationitem",
+      "area": "UIKit/UINavigationController",
+      "compileProbe": "UIKit/UINavigationController/compile_type_UINavigationItem",
+      "membersTranscribed": true
+    },
+    {
+      "name": "UINavigationItem:CVarArg",
+      "kind": "conformance",
+      "declaration": "extension UINavigationItem : CVarArg",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uinavigationitem",
+      "area": "UIKit/UINavigationController",
+      "compileProbe": "UIKit/UINavigationController/compile_conformances_UINavigationItem"
+    },
+    {
+      "name": "UINavigationItem:CustomDebugStringConvertible",
+      "kind": "conformance",
+      "declaration": "extension UINavigationItem : CustomDebugStringConvertible",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uinavigationitem",
+      "area": "UIKit/UINavigationController",
+      "compileProbe": "UIKit/UINavigationController/compile_conformances_UINavigationItem"
+    },
+    {
+      "name": "UINavigationItem:CustomStringConvertible",
+      "kind": "conformance",
+      "declaration": "extension UINavigationItem : CustomStringConvertible",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uinavigationitem",
+      "area": "UIKit/UINavigationController",
+      "compileProbe": "UIKit/UINavigationController/compile_conformances_UINavigationItem"
+    },
+    {
+      "name": "UINavigationItem:Equatable",
+      "kind": "conformance",
+      "declaration": "extension UINavigationItem : Equatable",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uinavigationitem",
+      "area": "UIKit/UINavigationController",
+      "compileProbe": "UIKit/UINavigationController/compile_conformances_UINavigationItem"
+    },
+    {
+      "name": "UINavigationItem:Hashable",
+      "kind": "conformance",
+      "declaration": "extension UINavigationItem : Hashable",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uinavigationitem",
+      "area": "UIKit/UINavigationController",
+      "compileProbe": "UIKit/UINavigationController/compile_conformances_UINavigationItem"
+    },
+    {
+      "name": "UINavigationItem:NSCoding",
+      "kind": "conformance",
+      "declaration": "extension UINavigationItem : NSCoding",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uinavigationitem",
+      "area": "UIKit/UINavigationController",
+      "compileProbe": "UIKit/UINavigationController/compile_conformances_UINavigationItem"
+    },
+    {
+      "name": "UINavigationItem:NSObjectProtocol",
+      "kind": "conformance",
+      "declaration": "extension UINavigationItem : NSObjectProtocol",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uinavigationitem",
+      "area": "UIKit/UINavigationController",
+      "compileProbe": "UIKit/UINavigationController/compile_conformances_UINavigationItem"
+    },
+    {
+      "name": "UINavigationItem:Sendable",
+      "kind": "conformance",
+      "declaration": "extension UINavigationItem : Sendable",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uinavigationitem",
+      "area": "UIKit/UINavigationController",
+      "compileProbe": "UIKit/UINavigationController/compile_conformances_UINavigationItem"
+    },
+    {
+      "name": "UINavigationItem.init(title:)",
+      "kind": "init",
+      "declaration": "init(title: String)",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uinavigationitem/init(title:)",
+      "area": "UIKit/UINavigationController",
+      "compileProbe": "UIKit/UINavigationController/compile_UINavigationItem_init_title"
+    },
+    {
+      "name": "UINavigationItem.init(coder:)",
+      "kind": "init",
+      "declaration": "init?(coder: NSCoder)",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uinavigationitem/init(coder:)",
+      "area": "UIKit/UINavigationController",
+      "compileProbe": "UIKit/UINavigationController/compile_UINavigationItem_init_coder"
+    },
+    {
+      "name": "UINavigationItem.title",
+      "kind": "property",
+      "declaration": "var title: String? { get set }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uinavigationitem/title",
+      "area": "UIKit/UINavigationController",
+      "compileProbe": "UIKit/UINavigationController/compile_UINavigationItem_title"
+    },
+    {
+      "name": "UINavigationItem.attributedTitle",
+      "kind": "property",
+      "declaration": "@MainActor @preconcurrency var attributedTitle: AttributedString? { get set }",
+      "availability": {
+        "iOS": "26.0",
+        "iPadOS": "26.0",
+        "macCatalyst": "26.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uinavigationitem/attributedtitle-25fxb",
+      "area": "UIKit/UINavigationController",
+      "compileProbe": "UIKit/UINavigationController/compile_UINavigationItem_attributedTitle"
+    },
+    {
+      "name": "UINavigationItem.largeTitle",
+      "kind": "property",
+      "declaration": "var largeTitle: String? { get set }",
+      "availability": {
+        "iOS": "26.0",
+        "iPadOS": "26.0",
+        "macCatalyst": "26.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uinavigationitem/largetitle",
+      "area": "UIKit/UINavigationController",
+      "compileProbe": "UIKit/UINavigationController/compile_UINavigationItem_largeTitle"
+    },
+    {
+      "name": "UINavigationItem.largeTitleDisplayMode",
+      "kind": "property",
+      "declaration": "var largeTitleDisplayMode: UINavigationItem.LargeTitleDisplayMode { get set }",
+      "availability": {
+        "iOS": "11.0",
+        "iPadOS": "11.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uinavigationitem/largetitledisplaymode-swift.property",
+      "area": "UIKit/UINavigationController",
+      "compileProbe": "UIKit/UINavigationController/compile_UINavigationItem_largeTitleDisplayMode"
+    },
+    {
+      "name": "UINavigationItem.LargeTitleDisplayMode",
+      "kind": "enum",
+      "declaration": "enum LargeTitleDisplayMode",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uinavigationitem/largetitledisplaymode-swift.enum",
+      "area": "UIKit/UINavigationController",
+      "compileProbe": "UIKit/UINavigationController/compile_type_UINavigationItem_LargeTitleDisplayMode",
+      "membersTranscribed": true
+    },
+    {
+      "name": "UINavigationItem.LargeTitleDisplayMode:BitwiseCopyable",
+      "kind": "conformance",
+      "declaration": "extension UINavigationItem.LargeTitleDisplayMode : BitwiseCopyable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uinavigationitem/largetitledisplaymode-swift.enum",
+      "area": "UIKit/UINavigationController",
+      "compileProbe": "UIKit/UINavigationController/compile_conformances_UINavigationItem_LargeTitleDisplayMode"
+    },
+    {
+      "name": "UINavigationItem.LargeTitleDisplayMode:Equatable",
+      "kind": "conformance",
+      "declaration": "extension UINavigationItem.LargeTitleDisplayMode : Equatable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uinavigationitem/largetitledisplaymode-swift.enum",
+      "area": "UIKit/UINavigationController",
+      "compileProbe": "UIKit/UINavigationController/compile_conformances_UINavigationItem_LargeTitleDisplayMode"
+    },
+    {
+      "name": "UINavigationItem.LargeTitleDisplayMode:Hashable",
+      "kind": "conformance",
+      "declaration": "extension UINavigationItem.LargeTitleDisplayMode : Hashable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uinavigationitem/largetitledisplaymode-swift.enum",
+      "area": "UIKit/UINavigationController",
+      "compileProbe": "UIKit/UINavigationController/compile_conformances_UINavigationItem_LargeTitleDisplayMode"
+    },
+    {
+      "name": "UINavigationItem.LargeTitleDisplayMode:RawRepresentable",
+      "kind": "conformance",
+      "declaration": "extension UINavigationItem.LargeTitleDisplayMode : RawRepresentable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uinavigationitem/largetitledisplaymode-swift.enum",
+      "area": "UIKit/UINavigationController",
+      "compileProbe": "UIKit/UINavigationController/compile_conformances_UINavigationItem_LargeTitleDisplayMode"
+    },
+    {
+      "name": "UINavigationItem.LargeTitleDisplayMode:Sendable",
+      "kind": "conformance",
+      "declaration": "extension UINavigationItem.LargeTitleDisplayMode : Sendable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uinavigationitem/largetitledisplaymode-swift.enum",
+      "area": "UIKit/UINavigationController",
+      "compileProbe": "UIKit/UINavigationController/compile_conformances_UINavigationItem_LargeTitleDisplayMode"
+    },
+    {
+      "name": "UINavigationItem.LargeTitleDisplayMode:SendableMetatype",
+      "kind": "conformance",
+      "declaration": "extension UINavigationItem.LargeTitleDisplayMode : SendableMetatype",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uinavigationitem/largetitledisplaymode-swift.enum",
+      "area": "UIKit/UINavigationController",
+      "compileProbe": "UIKit/UINavigationController/compile_conformances_UINavigationItem_LargeTitleDisplayMode"
+    },
+    {
+      "name": "UINavigationItem.LargeTitleDisplayMode.automatic",
+      "kind": "case",
+      "declaration": "case automatic",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uinavigationitem/largetitledisplaymode-swift.enum/automatic",
+      "area": "UIKit/UINavigationController",
+      "compileProbe": "UIKit/UINavigationController/compile_UINavigationItem_LargeTitleDisplayMode_automatic"
+    },
+    {
+      "name": "UINavigationItem.LargeTitleDisplayMode.always",
+      "kind": "case",
+      "declaration": "case always",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uinavigationitem/largetitledisplaymode-swift.enum/always",
+      "area": "UIKit/UINavigationController",
+      "compileProbe": "UIKit/UINavigationController/compile_UINavigationItem_LargeTitleDisplayMode_always"
+    },
+    {
+      "name": "UINavigationItem.LargeTitleDisplayMode.never",
+      "kind": "case",
+      "declaration": "case never",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uinavigationitem/largetitledisplaymode-swift.enum/never",
+      "area": "UIKit/UINavigationController",
+      "compileProbe": "UIKit/UINavigationController/compile_UINavigationItem_LargeTitleDisplayMode_never"
+    },
+    {
+      "name": "UINavigationItem.LargeTitleDisplayMode.inline",
+      "kind": "case",
+      "declaration": "case inline",
+      "availability": {
+        "iOS": "17.0",
+        "iPadOS": "17.0",
+        "macCatalyst": "17.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uinavigationitem/largetitledisplaymode-swift.enum/inline",
+      "area": "UIKit/UINavigationController",
+      "compileProbe": "UIKit/UINavigationController/compile_UINavigationItem_LargeTitleDisplayMode_inline"
+    },
+    {
+      "name": "UINavigationItem.LargeTitleDisplayMode.init(rawValue:)",
+      "kind": "init",
+      "declaration": "init?(rawValue: Int)",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uinavigationitem/largetitledisplaymode-swift.enum/init(rawvalue:)",
+      "area": "UIKit/UINavigationController",
+      "compileProbe": "UIKit/UINavigationController/compile_UINavigationItem_LargeTitleDisplayMode_init_rawValue"
+    },
+    {
+      "name": "UINavigationItem.LargeTitleDisplayMode.rawValue",
+      "kind": "property",
+      "declaration": "var rawValue: Int { get }",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/rawrepresentable/rawvalue-swift.property",
+      "area": "UIKit/UINavigationController",
+      "compileProbe": "UIKit/UINavigationController/compile_UINavigationItem_LargeTitleDisplayMode_rawValue",
+      "requirementOf": "RawRepresentable"
+    },
+    {
+      "name": "UINavigationItem.titleAlignment",
+      "kind": "property",
+      "declaration": "var titleAlignment: UINavigationItem.TitleAlignment { get set }",
+      "availability": {
+        "iOS": "27.2",
+        "iPadOS": "27.2",
+        "macCatalyst": "27.2"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uinavigationitem/titlealignment-swift.property",
+      "area": "UIKit/UINavigationController",
+      "compileProbe": null
+    },
+    {
+      "name": "UINavigationItem.TitleAlignment",
+      "kind": "enum",
+      "declaration": "enum TitleAlignment",
+      "availability": {
+        "iOS": "27.2",
+        "iPadOS": "27.2",
+        "macCatalyst": "27.2",
+        "tvOS": "27.2",
+        "visionOS": "27.2"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uinavigationitem/titlealignment-swift.enum",
+      "area": "UIKit/UINavigationController",
+      "compileProbe": null,
+      "membersTranscribed": true
+    },
+    {
+      "name": "UINavigationItem.TitleAlignment:BitwiseCopyable",
+      "kind": "conformance",
+      "declaration": "extension UINavigationItem.TitleAlignment : BitwiseCopyable",
+      "availability": {
+        "iOS": "27.2",
+        "iPadOS": "27.2",
+        "macCatalyst": "27.2",
+        "tvOS": "27.2",
+        "visionOS": "27.2"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uinavigationitem/titlealignment-swift.enum",
+      "area": "UIKit/UINavigationController",
+      "compileProbe": null
+    },
+    {
+      "name": "UINavigationItem.TitleAlignment:Equatable",
+      "kind": "conformance",
+      "declaration": "extension UINavigationItem.TitleAlignment : Equatable",
+      "availability": {
+        "iOS": "27.2",
+        "iPadOS": "27.2",
+        "macCatalyst": "27.2",
+        "tvOS": "27.2",
+        "visionOS": "27.2"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uinavigationitem/titlealignment-swift.enum",
+      "area": "UIKit/UINavigationController",
+      "compileProbe": null
+    },
+    {
+      "name": "UINavigationItem.TitleAlignment:Hashable",
+      "kind": "conformance",
+      "declaration": "extension UINavigationItem.TitleAlignment : Hashable",
+      "availability": {
+        "iOS": "27.2",
+        "iPadOS": "27.2",
+        "macCatalyst": "27.2",
+        "tvOS": "27.2",
+        "visionOS": "27.2"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uinavigationitem/titlealignment-swift.enum",
+      "area": "UIKit/UINavigationController",
+      "compileProbe": null
+    },
+    {
+      "name": "UINavigationItem.TitleAlignment:RawRepresentable",
+      "kind": "conformance",
+      "declaration": "extension UINavigationItem.TitleAlignment : RawRepresentable",
+      "availability": {
+        "iOS": "27.2",
+        "iPadOS": "27.2",
+        "macCatalyst": "27.2",
+        "tvOS": "27.2",
+        "visionOS": "27.2"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uinavigationitem/titlealignment-swift.enum",
+      "area": "UIKit/UINavigationController",
+      "compileProbe": null
+    },
+    {
+      "name": "UINavigationItem.TitleAlignment:Sendable",
+      "kind": "conformance",
+      "declaration": "extension UINavigationItem.TitleAlignment : Sendable",
+      "availability": {
+        "iOS": "27.2",
+        "iPadOS": "27.2",
+        "macCatalyst": "27.2",
+        "tvOS": "27.2",
+        "visionOS": "27.2"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uinavigationitem/titlealignment-swift.enum",
+      "area": "UIKit/UINavigationController",
+      "compileProbe": null
+    },
+    {
+      "name": "UINavigationItem.TitleAlignment:SendableMetatype",
+      "kind": "conformance",
+      "declaration": "extension UINavigationItem.TitleAlignment : SendableMetatype",
+      "availability": {
+        "iOS": "27.2",
+        "iPadOS": "27.2",
+        "macCatalyst": "27.2",
+        "tvOS": "27.2",
+        "visionOS": "27.2"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uinavigationitem/titlealignment-swift.enum",
+      "area": "UIKit/UINavigationController",
+      "compileProbe": null
+    },
+    {
+      "name": "UINavigationItem.TitleAlignment.automatic",
+      "kind": "case",
+      "declaration": "case automatic",
+      "availability": {
+        "iOS": "27.2",
+        "iPadOS": "27.2",
+        "macCatalyst": "27.2",
+        "tvOS": "27.2",
+        "visionOS": "27.2"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uinavigationitem/titlealignment-swift.enum/automatic",
+      "area": "UIKit/UINavigationController",
+      "compileProbe": null
+    },
+    {
+      "name": "UINavigationItem.TitleAlignment.center",
+      "kind": "case",
+      "declaration": "case center",
+      "availability": {
+        "iOS": "27.2",
+        "iPadOS": "27.2",
+        "macCatalyst": "27.2",
+        "tvOS": "27.2",
+        "visionOS": "27.2"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uinavigationitem/titlealignment-swift.enum/center",
+      "area": "UIKit/UINavigationController",
+      "compileProbe": null
+    },
+    {
+      "name": "UINavigationItem.TitleAlignment.leading",
+      "kind": "case",
+      "declaration": "case leading",
+      "availability": {
+        "iOS": "27.2",
+        "iPadOS": "27.2",
+        "macCatalyst": "27.2",
+        "tvOS": "27.2",
+        "visionOS": "27.2"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uinavigationitem/titlealignment-swift.enum/leading",
+      "area": "UIKit/UINavigationController",
+      "compileProbe": null
+    },
+    {
+      "name": "UINavigationItem.TitleAlignment.init(rawValue:)",
+      "kind": "init",
+      "declaration": "init?(rawValue: Int)",
+      "availability": {
+        "iOS": "27.2",
+        "iPadOS": "27.2",
+        "macCatalyst": "27.2",
+        "tvOS": "27.2",
+        "visionOS": "27.2"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uinavigationitem/titlealignment-swift.enum/init(rawvalue:)",
+      "area": "UIKit/UINavigationController",
+      "compileProbe": null
+    },
+    {
+      "name": "UINavigationItem.TitleAlignment.rawValue",
+      "kind": "property",
+      "declaration": "var rawValue: Int { get }",
+      "availability": {
+        "iOS": "27.2",
+        "iPadOS": "27.2",
+        "macCatalyst": "27.2",
+        "tvOS": "27.2",
+        "visionOS": "27.2"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/rawrepresentable/rawvalue-swift.property",
+      "area": "UIKit/UINavigationController",
+      "compileProbe": null,
+      "requirementOf": "RawRepresentable"
+    },
+    {
+      "name": "UINavigationItem.subtitle",
+      "kind": "property",
+      "declaration": "var subtitle: String? { get set }",
+      "availability": {
+        "iOS": "26.0",
+        "iPadOS": "26.0",
+        "macCatalyst": "26.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uinavigationitem/subtitle",
+      "area": "UIKit/UINavigationController",
+      "compileProbe": "UIKit/UINavigationController/compile_UINavigationItem_subtitle"
+    },
+    {
+      "name": "UINavigationItem.attributedSubtitle",
+      "kind": "property",
+      "declaration": "@MainActor @preconcurrency var attributedSubtitle: AttributedString? { get set }",
+      "availability": {
+        "iOS": "26.0",
+        "iPadOS": "26.0",
+        "macCatalyst": "26.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uinavigationitem/attributedsubtitle-wrjk",
+      "area": "UIKit/UINavigationController",
+      "compileProbe": "UIKit/UINavigationController/compile_UINavigationItem_attributedSubtitle"
+    },
+    {
+      "name": "UINavigationItem.largeSubtitle",
+      "kind": "property",
+      "declaration": "var largeSubtitle: String? { get set }",
+      "availability": {
+        "iOS": "26.0",
+        "iPadOS": "26.0",
+        "macCatalyst": "26.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uinavigationitem/largesubtitle",
+      "area": "UIKit/UINavigationController",
+      "compileProbe": "UIKit/UINavigationController/compile_UINavigationItem_largeSubtitle"
+    },
+    {
+      "name": "UINavigationItem.largeAttributedSubtitle",
+      "kind": "property",
+      "declaration": "@MainActor @preconcurrency var largeAttributedSubtitle: AttributedString? { get set }",
+      "availability": {
+        "iOS": "26.0",
+        "iPadOS": "26.0",
+        "macCatalyst": "26.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uinavigationitem/largeattributedsubtitle-4z2gx",
+      "area": "UIKit/UINavigationController",
+      "compileProbe": "UIKit/UINavigationController/compile_UINavigationItem_largeAttributedSubtitle"
+    },
+    {
+      "name": "UINavigationItem.backBarButtonItem",
+      "kind": "property",
+      "declaration": "var backBarButtonItem: UIBarButtonItem? { get set }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uinavigationitem/backbarbuttonitem",
+      "area": "UIKit/UINavigationController",
+      "compileProbe": "UIKit/UINavigationController/compile_UINavigationItem_backBarButtonItem"
+    },
+    {
+      "name": "UINavigationItem.backButtonTitle",
+      "kind": "property",
+      "declaration": "var backButtonTitle: String? { get set }",
+      "availability": {
+        "iOS": "11.0",
+        "iPadOS": "11.0",
+        "macCatalyst": "13.1",
+        "tvOS": "11.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uinavigationitem/backbuttontitle",
+      "area": "UIKit/UINavigationController",
+      "compileProbe": "UIKit/UINavigationController/compile_UINavigationItem_backButtonTitle"
+    },
+    {
+      "name": "UINavigationItem.backButtonDisplayMode",
+      "kind": "property",
+      "declaration": "var backButtonDisplayMode: UINavigationItem.BackButtonDisplayMode { get set }",
+      "availability": {
+        "iOS": "14.0",
+        "iPadOS": "14.0",
+        "macCatalyst": "14.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uinavigationitem/backbuttondisplaymode-swift.property",
+      "area": "UIKit/UINavigationController",
+      "compileProbe": "UIKit/UINavigationController/compile_UINavigationItem_backButtonDisplayMode"
+    },
+    {
+      "name": "UINavigationItem.BackButtonDisplayMode",
+      "kind": "enum",
+      "declaration": "enum BackButtonDisplayMode",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uinavigationitem/backbuttondisplaymode-swift.enum",
+      "area": "UIKit/UINavigationController",
+      "compileProbe": "UIKit/UINavigationController/compile_type_UINavigationItem_BackButtonDisplayMode",
+      "membersTranscribed": true
+    },
+    {
+      "name": "UINavigationItem.BackButtonDisplayMode:BitwiseCopyable",
+      "kind": "conformance",
+      "declaration": "extension UINavigationItem.BackButtonDisplayMode : BitwiseCopyable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uinavigationitem/backbuttondisplaymode-swift.enum",
+      "area": "UIKit/UINavigationController",
+      "compileProbe": "UIKit/UINavigationController/compile_conformances_UINavigationItem_BackButtonDisplayMode"
+    },
+    {
+      "name": "UINavigationItem.BackButtonDisplayMode:Equatable",
+      "kind": "conformance",
+      "declaration": "extension UINavigationItem.BackButtonDisplayMode : Equatable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uinavigationitem/backbuttondisplaymode-swift.enum",
+      "area": "UIKit/UINavigationController",
+      "compileProbe": "UIKit/UINavigationController/compile_conformances_UINavigationItem_BackButtonDisplayMode"
+    },
+    {
+      "name": "UINavigationItem.BackButtonDisplayMode:Hashable",
+      "kind": "conformance",
+      "declaration": "extension UINavigationItem.BackButtonDisplayMode : Hashable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uinavigationitem/backbuttondisplaymode-swift.enum",
+      "area": "UIKit/UINavigationController",
+      "compileProbe": "UIKit/UINavigationController/compile_conformances_UINavigationItem_BackButtonDisplayMode"
+    },
+    {
+      "name": "UINavigationItem.BackButtonDisplayMode:RawRepresentable",
+      "kind": "conformance",
+      "declaration": "extension UINavigationItem.BackButtonDisplayMode : RawRepresentable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uinavigationitem/backbuttondisplaymode-swift.enum",
+      "area": "UIKit/UINavigationController",
+      "compileProbe": "UIKit/UINavigationController/compile_conformances_UINavigationItem_BackButtonDisplayMode"
+    },
+    {
+      "name": "UINavigationItem.BackButtonDisplayMode:Sendable",
+      "kind": "conformance",
+      "declaration": "extension UINavigationItem.BackButtonDisplayMode : Sendable",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uinavigationitem/backbuttondisplaymode-swift.enum",
+      "area": "UIKit/UINavigationController",
+      "compileProbe": "UIKit/UINavigationController/compile_conformances_UINavigationItem_BackButtonDisplayMode"
+    },
+    {
+      "name": "UINavigationItem.BackButtonDisplayMode:SendableMetatype",
+      "kind": "conformance",
+      "declaration": "extension UINavigationItem.BackButtonDisplayMode : SendableMetatype",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uinavigationitem/backbuttondisplaymode-swift.enum",
+      "area": "UIKit/UINavigationController",
+      "compileProbe": "UIKit/UINavigationController/compile_conformances_UINavigationItem_BackButtonDisplayMode"
+    },
+    {
+      "name": "UINavigationItem.BackButtonDisplayMode.default",
+      "kind": "case",
+      "declaration": "case `default`",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uinavigationitem/backbuttondisplaymode-swift.enum/default",
+      "area": "UIKit/UINavigationController",
+      "compileProbe": "UIKit/UINavigationController/compile_UINavigationItem_BackButtonDisplayMode_default"
+    },
+    {
+      "name": "UINavigationItem.BackButtonDisplayMode.generic",
+      "kind": "case",
+      "declaration": "case generic",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uinavigationitem/backbuttondisplaymode-swift.enum/generic",
+      "area": "UIKit/UINavigationController",
+      "compileProbe": "UIKit/UINavigationController/compile_UINavigationItem_BackButtonDisplayMode_generic"
+    },
+    {
+      "name": "UINavigationItem.BackButtonDisplayMode.minimal",
+      "kind": "case",
+      "declaration": "case minimal",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uinavigationitem/backbuttondisplaymode-swift.enum/minimal",
+      "area": "UIKit/UINavigationController",
+      "compileProbe": "UIKit/UINavigationController/compile_UINavigationItem_BackButtonDisplayMode_minimal"
+    },
+    {
+      "name": "UINavigationItem.BackButtonDisplayMode.init(rawValue:)",
+      "kind": "init",
+      "declaration": "init?(rawValue: Int)",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uinavigationitem/backbuttondisplaymode-swift.enum/init(rawvalue:)",
+      "area": "UIKit/UINavigationController",
+      "compileProbe": "UIKit/UINavigationController/compile_UINavigationItem_BackButtonDisplayMode_init_rawValue"
+    },
+    {
+      "name": "UINavigationItem.BackButtonDisplayMode.rawValue",
+      "kind": "property",
+      "declaration": "var rawValue: Int { get }",
+      "availability": {},
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/rawrepresentable/rawvalue-swift.property",
+      "area": "UIKit/UINavigationController",
+      "compileProbe": "UIKit/UINavigationController/compile_UINavigationItem_BackButtonDisplayMode_rawValue",
+      "requirementOf": "RawRepresentable"
+    },
+    {
+      "name": "UINavigationItem.hidesBackButton",
+      "kind": "property",
+      "declaration": "var hidesBackButton: Bool { get set }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uinavigationitem/hidesbackbutton",
+      "area": "UIKit/UINavigationController",
+      "compileProbe": "UIKit/UINavigationController/compile_UINavigationItem_hidesBackButton"
+    },
+    {
+      "name": "UINavigationItem.setHidesBackButton(_:animated:)",
+      "kind": "method",
+      "declaration": "func setHidesBackButton(_ hidesBackButton: Bool, animated: Bool)",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uinavigationitem/sethidesbackbutton(_:animated:)",
+      "area": "UIKit/UINavigationController",
+      "compileProbe": "UIKit/UINavigationController/compile_UINavigationItem_setHidesBackButton_animated"
+    },
+    {
+      "name": "UINavigationItem.backAction",
+      "kind": "property",
+      "declaration": "@NSCopying var backAction: UIAction? { get set }",
+      "availability": {
+        "iOS": "16.0",
+        "iPadOS": "16.0",
+        "macCatalyst": "16.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uinavigationitem/backaction",
+      "area": "UIKit/UINavigationController",
+      "compileProbe": "UIKit/UINavigationController/compile_UINavigationItem_backAction"
+    },
+    {
+      "name": "UINavigationItem.style",
+      "kind": "property",
+      "declaration": "var style: UINavigationItem.ItemStyle { get set }",
+      "availability": {
+        "iOS": "16.0",
+        "iPadOS": "16.0",
+        "macCatalyst": "16.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uinavigationitem/style",
+      "area": "UIKit/UINavigationController",
+      "compileProbe": "UIKit/UINavigationController/compile_UINavigationItem_style"
+    },
+    {
+      "name": "UINavigationItem.ItemStyle",
+      "kind": "enum",
+      "declaration": "enum ItemStyle",
+      "availability": {
+        "iOS": "16.0",
+        "iPadOS": "16.0",
+        "macCatalyst": "16.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uinavigationitem/itemstyle",
+      "area": "UIKit/UINavigationController",
+      "compileProbe": "UIKit/UINavigationController/compile_type_UINavigationItem_ItemStyle",
+      "membersTranscribed": true
+    },
+    {
+      "name": "UINavigationItem.ItemStyle:BitwiseCopyable",
+      "kind": "conformance",
+      "declaration": "extension UINavigationItem.ItemStyle : BitwiseCopyable",
+      "availability": {
+        "iOS": "16.0",
+        "iPadOS": "16.0",
+        "macCatalyst": "16.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uinavigationitem/itemstyle",
+      "area": "UIKit/UINavigationController",
+      "compileProbe": "UIKit/UINavigationController/compile_conformances_UINavigationItem_ItemStyle"
+    },
+    {
+      "name": "UINavigationItem.ItemStyle:Equatable",
+      "kind": "conformance",
+      "declaration": "extension UINavigationItem.ItemStyle : Equatable",
+      "availability": {
+        "iOS": "16.0",
+        "iPadOS": "16.0",
+        "macCatalyst": "16.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uinavigationitem/itemstyle",
+      "area": "UIKit/UINavigationController",
+      "compileProbe": "UIKit/UINavigationController/compile_conformances_UINavigationItem_ItemStyle"
+    },
+    {
+      "name": "UINavigationItem.ItemStyle:Hashable",
+      "kind": "conformance",
+      "declaration": "extension UINavigationItem.ItemStyle : Hashable",
+      "availability": {
+        "iOS": "16.0",
+        "iPadOS": "16.0",
+        "macCatalyst": "16.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uinavigationitem/itemstyle",
+      "area": "UIKit/UINavigationController",
+      "compileProbe": "UIKit/UINavigationController/compile_conformances_UINavigationItem_ItemStyle"
+    },
+    {
+      "name": "UINavigationItem.ItemStyle:RawRepresentable",
+      "kind": "conformance",
+      "declaration": "extension UINavigationItem.ItemStyle : RawRepresentable",
+      "availability": {
+        "iOS": "16.0",
+        "iPadOS": "16.0",
+        "macCatalyst": "16.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uinavigationitem/itemstyle",
+      "area": "UIKit/UINavigationController",
+      "compileProbe": "UIKit/UINavigationController/compile_conformances_UINavigationItem_ItemStyle"
+    },
+    {
+      "name": "UINavigationItem.ItemStyle:Sendable",
+      "kind": "conformance",
+      "declaration": "extension UINavigationItem.ItemStyle : Sendable",
+      "availability": {
+        "iOS": "16.0",
+        "iPadOS": "16.0",
+        "macCatalyst": "16.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uinavigationitem/itemstyle",
+      "area": "UIKit/UINavigationController",
+      "compileProbe": "UIKit/UINavigationController/compile_conformances_UINavigationItem_ItemStyle"
+    },
+    {
+      "name": "UINavigationItem.ItemStyle:SendableMetatype",
+      "kind": "conformance",
+      "declaration": "extension UINavigationItem.ItemStyle : SendableMetatype",
+      "availability": {
+        "iOS": "16.0",
+        "iPadOS": "16.0",
+        "macCatalyst": "16.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uinavigationitem/itemstyle",
+      "area": "UIKit/UINavigationController",
+      "compileProbe": "UIKit/UINavigationController/compile_conformances_UINavigationItem_ItemStyle"
+    },
+    {
+      "name": "UINavigationItem.ItemStyle.navigator",
+      "kind": "case",
+      "declaration": "case navigator",
+      "availability": {
+        "iOS": "16.0",
+        "iPadOS": "16.0",
+        "macCatalyst": "16.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uinavigationitem/itemstyle/navigator",
+      "area": "UIKit/UINavigationController",
+      "compileProbe": "UIKit/UINavigationController/compile_UINavigationItem_ItemStyle_navigator"
+    },
+    {
+      "name": "UINavigationItem.ItemStyle.browser",
+      "kind": "case",
+      "declaration": "case browser",
+      "availability": {
+        "iOS": "16.0",
+        "iPadOS": "16.0",
+        "macCatalyst": "16.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uinavigationitem/itemstyle/browser",
+      "area": "UIKit/UINavigationController",
+      "compileProbe": "UIKit/UINavigationController/compile_UINavigationItem_ItemStyle_browser"
+    },
+    {
+      "name": "UINavigationItem.ItemStyle.editor",
+      "kind": "case",
+      "declaration": "case editor",
+      "availability": {
+        "iOS": "16.0",
+        "iPadOS": "16.0",
+        "macCatalyst": "16.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uinavigationitem/itemstyle/editor",
+      "area": "UIKit/UINavigationController",
+      "compileProbe": "UIKit/UINavigationController/compile_UINavigationItem_ItemStyle_editor"
+    },
+    {
+      "name": "UINavigationItem.ItemStyle.init(rawValue:)",
+      "kind": "init",
+      "declaration": "init?(rawValue: Int)",
+      "availability": {
+        "iOS": "16.0",
+        "iPadOS": "16.0",
+        "macCatalyst": "16.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uinavigationitem/itemstyle/init(rawvalue:)",
+      "area": "UIKit/UINavigationController",
+      "compileProbe": "UIKit/UINavigationController/compile_UINavigationItem_ItemStyle_init_rawValue"
+    },
+    {
+      "name": "UINavigationItem.ItemStyle.rawValue",
+      "kind": "property",
+      "declaration": "var rawValue: Int { get }",
+      "availability": {
+        "iOS": "16.0",
+        "iPadOS": "16.0",
+        "macCatalyst": "16.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/rawrepresentable/rawvalue-swift.property",
+      "area": "UIKit/UINavigationController",
+      "compileProbe": "UIKit/UINavigationController/compile_UINavigationItem_ItemStyle_rawValue",
+      "requirementOf": "RawRepresentable"
+    },
+    {
+      "name": "UINavigationItem.centerItemGroups",
+      "kind": "property",
+      "declaration": "var centerItemGroups: [UIBarButtonItemGroup] { get set }",
+      "availability": {
+        "iOS": "16.0",
+        "iPadOS": "16.0",
+        "macCatalyst": "16.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uinavigationitem/centeritemgroups",
+      "area": "UIKit/UINavigationController",
+      "compileProbe": "UIKit/UINavigationController/compile_UINavigationItem_centerItemGroups"
+    },
+    {
+      "name": "UINavigationItem.leadingItemGroups",
+      "kind": "property",
+      "declaration": "var leadingItemGroups: [UIBarButtonItemGroup] { get set }",
+      "availability": {
+        "iOS": "16.0",
+        "iPadOS": "16.0",
+        "macCatalyst": "16.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uinavigationitem/leadingitemgroups",
+      "area": "UIKit/UINavigationController",
+      "compileProbe": "UIKit/UINavigationController/compile_UINavigationItem_leadingItemGroups"
+    },
+    {
+      "name": "UINavigationItem.trailingItemGroups",
+      "kind": "property",
+      "declaration": "var trailingItemGroups: [UIBarButtonItemGroup] { get set }",
+      "availability": {
+        "iOS": "16.0",
+        "iPadOS": "16.0",
+        "macCatalyst": "16.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uinavigationitem/trailingitemgroups",
+      "area": "UIKit/UINavigationController",
+      "compileProbe": "UIKit/UINavigationController/compile_UINavigationItem_trailingItemGroups"
+    },
+    {
+      "name": "UINavigationItem.pinnedTrailingGroup",
+      "kind": "property",
+      "declaration": "var pinnedTrailingGroup: UIBarButtonItemGroup? { get set }",
+      "availability": {
+        "iOS": "16.0",
+        "iPadOS": "16.0",
+        "macCatalyst": "16.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uinavigationitem/pinnedtrailinggroup",
+      "area": "UIKit/UINavigationController",
+      "compileProbe": "UIKit/UINavigationController/compile_UINavigationItem_pinnedTrailingGroup"
+    },
+    {
+      "name": "UINavigationItem.titleView",
+      "kind": "property",
+      "declaration": "var titleView: UIView? { get set }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uinavigationitem/titleview",
+      "area": "UIKit/UINavigationController",
+      "compileProbe": "UIKit/UINavigationController/compile_UINavigationItem_titleView"
+    },
+    {
+      "name": "UINavigationItem.subtitleView",
+      "kind": "property",
+      "declaration": "@NSCopying var subtitleView: UIView? { get set }",
+      "availability": {
+        "iOS": "26.0",
+        "iPadOS": "26.0",
+        "macCatalyst": "26.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uinavigationitem/subtitleview",
+      "area": "UIKit/UINavigationController",
+      "compileProbe": "UIKit/UINavigationController/compile_UINavigationItem_subtitleView"
+    },
+    {
+      "name": "UINavigationItem.largeSubtitleView",
+      "kind": "property",
+      "declaration": "var largeSubtitleView: UIView? { get set }",
+      "availability": {
+        "iOS": "26.0",
+        "iPadOS": "26.0",
+        "macCatalyst": "26.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uinavigationitem/largesubtitleview",
+      "area": "UIKit/UINavigationController",
+      "compileProbe": "UIKit/UINavigationController/compile_UINavigationItem_largeSubtitleView"
+    },
+    {
+      "name": "UINavigationItem.leftBarButtonItems",
+      "kind": "property",
+      "declaration": "var leftBarButtonItems: [UIBarButtonItem]? { get set }",
+      "availability": {
+        "iOS": "5.0",
+        "iPadOS": "5.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uinavigationitem/leftbarbuttonitems",
+      "area": "UIKit/UINavigationController",
+      "compileProbe": "UIKit/UINavigationController/compile_UINavigationItem_leftBarButtonItems"
+    },
+    {
+      "name": "UINavigationItem.leftBarButtonItem",
+      "kind": "property",
+      "declaration": "var leftBarButtonItem: UIBarButtonItem? { get set }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uinavigationitem/leftbarbuttonitem",
+      "area": "UIKit/UINavigationController",
+      "compileProbe": "UIKit/UINavigationController/compile_UINavigationItem_leftBarButtonItem"
+    },
+    {
+      "name": "UINavigationItem.rightBarButtonItems",
+      "kind": "property",
+      "declaration": "var rightBarButtonItems: [UIBarButtonItem]? { get set }",
+      "availability": {
+        "iOS": "5.0",
+        "iPadOS": "5.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uinavigationitem/rightbarbuttonitems",
+      "area": "UIKit/UINavigationController",
+      "compileProbe": "UIKit/UINavigationController/compile_UINavigationItem_rightBarButtonItems"
+    },
+    {
+      "name": "UINavigationItem.rightBarButtonItem",
+      "kind": "property",
+      "declaration": "var rightBarButtonItem: UIBarButtonItem? { get set }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uinavigationitem/rightbarbuttonitem",
+      "area": "UIKit/UINavigationController",
+      "compileProbe": "UIKit/UINavigationController/compile_UINavigationItem_rightBarButtonItem"
+    },
+    {
+      "name": "UINavigationItem.setLeftBarButtonItems(_:animated:)",
+      "kind": "method",
+      "declaration": "func setLeftBarButtonItems(_ items: [UIBarButtonItem]?, animated: Bool)",
+      "availability": {
+        "iOS": "5.0",
+        "iPadOS": "5.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uinavigationitem/setleftbarbuttonitems(_:animated:)",
+      "area": "UIKit/UINavigationController",
+      "compileProbe": "UIKit/UINavigationController/compile_UINavigationItem_setLeftBarButtonItems_animated"
+    },
+    {
+      "name": "UINavigationItem.setLeftBarButton(_:animated:)",
+      "kind": "method",
+      "declaration": "func setLeftBarButton(_ item: UIBarButtonItem?, animated: Bool)",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uinavigationitem/setleftbarbutton(_:animated:)",
+      "area": "UIKit/UINavigationController",
+      "compileProbe": "UIKit/UINavigationController/compile_UINavigationItem_setLeftBarButton_animated"
+    },
+    {
+      "name": "UINavigationItem.setRightBarButtonItems(_:animated:)",
+      "kind": "method",
+      "declaration": "func setRightBarButtonItems(_ items: [UIBarButtonItem]?, animated: Bool)",
+      "availability": {
+        "iOS": "5.0",
+        "iPadOS": "5.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uinavigationitem/setrightbarbuttonitems(_:animated:)",
+      "area": "UIKit/UINavigationController",
+      "compileProbe": "UIKit/UINavigationController/compile_UINavigationItem_setRightBarButtonItems_animated"
+    },
+    {
+      "name": "UINavigationItem.setRightBarButton(_:animated:)",
+      "kind": "method",
+      "declaration": "func setRightBarButton(_ item: UIBarButtonItem?, animated: Bool)",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uinavigationitem/setrightbarbutton(_:animated:)",
+      "area": "UIKit/UINavigationController",
+      "compileProbe": "UIKit/UINavigationController/compile_UINavigationItem_setRightBarButton_animated"
+    },
+    {
+      "name": "UINavigationItem.verticalBarCompressionBehavior",
+      "kind": "property",
+      "declaration": "var verticalBarCompressionBehavior: UIVerticalBarCompressionBehavior { get set }",
+      "availability": {
+        "iOS": "27.1",
+        "iPadOS": "27.1",
+        "macCatalyst": "27.1",
+        "tvOS": "27.1",
+        "visionOS": "27.1"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uinavigationitem/verticalbarcompressionbehavior",
+      "area": "UIKit/UINavigationController",
+      "compileProbe": null
+    },
+    {
+      "name": "UINavigationItem.navigationBarMinimization",
+      "kind": "property",
+      "declaration": "@MainActor @preconcurrency var navigationBarMinimization: UIBarMinimization { get set }",
+      "availability": {
+        "iOS": "27.0",
+        "iPadOS": "27.0",
+        "macCatalyst": "27.0",
+        "tvOS": "27.0",
+        "visionOS": "27.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uinavigationitem/navigationbarminimization-1kj9z",
+      "area": "UIKit/UINavigationController",
+      "compileProbe": null
+    },
+    {
+      "name": "UINavigationItem.prompt",
+      "kind": "property",
+      "declaration": "var prompt: String? { get set }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uinavigationitem/prompt",
+      "area": "UIKit/UINavigationController",
+      "compileProbe": "UIKit/UINavigationController/compile_UINavigationItem_prompt"
+    },
+    {
+      "name": "UINavigationItem.leftItemsSupplementBackButton",
+      "kind": "property",
+      "declaration": "var leftItemsSupplementBackButton: Bool { get set }",
+      "availability": {
+        "iOS": "5.0",
+        "iPadOS": "5.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uinavigationitem/leftitemssupplementbackbutton",
+      "area": "UIKit/UINavigationController",
+      "compileProbe": "UIKit/UINavigationController/compile_UINavigationItem_leftItemsSupplementBackButton"
+    },
+    {
+      "name": "UINavigationItem.standardAppearance",
+      "kind": "property",
+      "declaration": "@NSCopying var standardAppearance: UINavigationBarAppearance? { get set }",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.1",
+        "tvOS": "13.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uinavigationitem/standardappearance",
+      "area": "UIKit/UINavigationController",
+      "compileProbe": "UIKit/UINavigationController/compile_UINavigationItem_standardAppearance"
+    },
+    {
+      "name": "UINavigationItem.compactAppearance",
+      "kind": "property",
+      "declaration": "@NSCopying var compactAppearance: UINavigationBarAppearance? { get set }",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.1",
+        "tvOS": "13.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uinavigationitem/compactappearance",
+      "area": "UIKit/UINavigationController",
+      "compileProbe": "UIKit/UINavigationController/compile_UINavigationItem_compactAppearance"
+    },
+    {
+      "name": "UINavigationItem.scrollEdgeAppearance",
+      "kind": "property",
+      "declaration": "@NSCopying var scrollEdgeAppearance: UINavigationBarAppearance? { get set }",
+      "availability": {
+        "iOS": "13.0",
+        "iPadOS": "13.0",
+        "macCatalyst": "13.1",
+        "tvOS": "13.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uinavigationitem/scrolledgeappearance",
+      "area": "UIKit/UINavigationController",
+      "compileProbe": "UIKit/UINavigationController/compile_UINavigationItem_scrollEdgeAppearance"
+    },
+    {
+      "name": "UINavigationItem.compactScrollEdgeAppearance",
+      "kind": "property",
+      "declaration": "@NSCopying var compactScrollEdgeAppearance: UINavigationBarAppearance? { get set }",
+      "availability": {
+        "iOS": "15.0",
+        "iPadOS": "15.0",
+        "macCatalyst": "15.0",
+        "tvOS": "15.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uinavigationitem/compactscrolledgeappearance",
+      "area": "UIKit/UINavigationController",
+      "compileProbe": "UIKit/UINavigationController/compile_UINavigationItem_compactScrollEdgeAppearance"
+    },
+    {
+      "name": "UINavigationItem.searchController",
+      "kind": "property",
+      "declaration": "var searchController: UISearchController? { get set }",
+      "availability": {
+        "iOS": "11.0",
+        "iPadOS": "11.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uinavigationitem/searchcontroller",
+      "area": "UIKit/UINavigationController",
+      "compileProbe": "UIKit/UINavigationController/compile_UINavigationItem_searchController"
+    },
+    {
+      "name": "UINavigationItem.hidesSearchBarWhenScrolling",
+      "kind": "property",
+      "declaration": "var hidesSearchBarWhenScrolling: Bool { get set }",
+      "availability": {
+        "iOS": "11.0",
+        "iPadOS": "11.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uinavigationitem/hidessearchbarwhenscrolling",
+      "area": "UIKit/UINavigationController",
+      "compileProbe": "UIKit/UINavigationController/compile_UINavigationItem_hidesSearchBarWhenScrolling"
+    },
+    {
+      "name": "UINavigationItem.searchBarPlacement",
+      "kind": "property",
+      "declaration": "var searchBarPlacement: UINavigationItem.SearchBarPlacement { get }",
+      "availability": {
+        "iOS": "16.0",
+        "iPadOS": "16.0",
+        "macCatalyst": "16.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uinavigationitem/searchbarplacement-swift.property",
+      "area": "UIKit/UINavigationController",
+      "compileProbe": "UIKit/UINavigationController/compile_UINavigationItem_searchBarPlacement"
+    },
+    {
+      "name": "UINavigationItem.preferredSearchBarPlacement",
+      "kind": "property",
+      "declaration": "var preferredSearchBarPlacement: UINavigationItem.SearchBarPlacement { get set }",
+      "availability": {
+        "iOS": "16.0",
+        "iPadOS": "16.0",
+        "macCatalyst": "16.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uinavigationitem/preferredsearchbarplacement",
+      "area": "UIKit/UINavigationController",
+      "compileProbe": "UIKit/UINavigationController/compile_UINavigationItem_preferredSearchBarPlacement"
+    },
+    {
+      "name": "UINavigationItem.SearchBarPlacement",
+      "kind": "enum",
+      "declaration": "enum SearchBarPlacement",
+      "availability": {
+        "iOS": "16.0",
+        "iPadOS": "16.0",
+        "macCatalyst": "16.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uinavigationitem/searchbarplacement-swift.enum",
+      "area": "UIKit/UINavigationController",
+      "compileProbe": "UIKit/UINavigationController/compile_type_UINavigationItem_SearchBarPlacement",
+      "membersTranscribed": true
+    },
+    {
+      "name": "UINavigationItem.SearchBarPlacement:BitwiseCopyable",
+      "kind": "conformance",
+      "declaration": "extension UINavigationItem.SearchBarPlacement : BitwiseCopyable",
+      "availability": {
+        "iOS": "16.0",
+        "iPadOS": "16.0",
+        "macCatalyst": "16.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uinavigationitem/searchbarplacement-swift.enum",
+      "area": "UIKit/UINavigationController",
+      "compileProbe": "UIKit/UINavigationController/compile_conformances_UINavigationItem_SearchBarPlacement"
+    },
+    {
+      "name": "UINavigationItem.SearchBarPlacement:Equatable",
+      "kind": "conformance",
+      "declaration": "extension UINavigationItem.SearchBarPlacement : Equatable",
+      "availability": {
+        "iOS": "16.0",
+        "iPadOS": "16.0",
+        "macCatalyst": "16.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uinavigationitem/searchbarplacement-swift.enum",
+      "area": "UIKit/UINavigationController",
+      "compileProbe": "UIKit/UINavigationController/compile_conformances_UINavigationItem_SearchBarPlacement"
+    },
+    {
+      "name": "UINavigationItem.SearchBarPlacement:Hashable",
+      "kind": "conformance",
+      "declaration": "extension UINavigationItem.SearchBarPlacement : Hashable",
+      "availability": {
+        "iOS": "16.0",
+        "iPadOS": "16.0",
+        "macCatalyst": "16.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uinavigationitem/searchbarplacement-swift.enum",
+      "area": "UIKit/UINavigationController",
+      "compileProbe": "UIKit/UINavigationController/compile_conformances_UINavigationItem_SearchBarPlacement"
+    },
+    {
+      "name": "UINavigationItem.SearchBarPlacement:RawRepresentable",
+      "kind": "conformance",
+      "declaration": "extension UINavigationItem.SearchBarPlacement : RawRepresentable",
+      "availability": {
+        "iOS": "16.0",
+        "iPadOS": "16.0",
+        "macCatalyst": "16.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uinavigationitem/searchbarplacement-swift.enum",
+      "area": "UIKit/UINavigationController",
+      "compileProbe": "UIKit/UINavigationController/compile_conformances_UINavigationItem_SearchBarPlacement"
+    },
+    {
+      "name": "UINavigationItem.SearchBarPlacement:Sendable",
+      "kind": "conformance",
+      "declaration": "extension UINavigationItem.SearchBarPlacement : Sendable",
+      "availability": {
+        "iOS": "16.0",
+        "iPadOS": "16.0",
+        "macCatalyst": "16.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uinavigationitem/searchbarplacement-swift.enum",
+      "area": "UIKit/UINavigationController",
+      "compileProbe": "UIKit/UINavigationController/compile_conformances_UINavigationItem_SearchBarPlacement"
+    },
+    {
+      "name": "UINavigationItem.SearchBarPlacement:SendableMetatype",
+      "kind": "conformance",
+      "declaration": "extension UINavigationItem.SearchBarPlacement : SendableMetatype",
+      "availability": {
+        "iOS": "16.0",
+        "iPadOS": "16.0",
+        "macCatalyst": "16.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uinavigationitem/searchbarplacement-swift.enum",
+      "area": "UIKit/UINavigationController",
+      "compileProbe": "UIKit/UINavigationController/compile_conformances_UINavigationItem_SearchBarPlacement"
+    },
+    {
+      "name": "UINavigationItem.SearchBarPlacement.automatic",
+      "kind": "case",
+      "declaration": "case automatic",
+      "availability": {
+        "iOS": "16.0",
+        "iPadOS": "16.0",
+        "macCatalyst": "16.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uinavigationitem/searchbarplacement-swift.enum/automatic",
+      "area": "UIKit/UINavigationController",
+      "compileProbe": "UIKit/UINavigationController/compile_UINavigationItem_SearchBarPlacement_automatic"
+    },
+    {
+      "name": "UINavigationItem.SearchBarPlacement.stacked",
+      "kind": "case",
+      "declaration": "case stacked",
+      "availability": {
+        "iOS": "16.0",
+        "iPadOS": "16.0",
+        "macCatalyst": "16.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uinavigationitem/searchbarplacement-swift.enum/stacked",
+      "area": "UIKit/UINavigationController",
+      "compileProbe": "UIKit/UINavigationController/compile_UINavigationItem_SearchBarPlacement_stacked"
+    },
+    {
+      "name": "UINavigationItem.SearchBarPlacement.inline",
+      "kind": "property",
+      "declaration": "static var inline: UINavigationItem.SearchBarPlacement { get }",
+      "availability": {
+        "iOS": "16.0",
+        "iPadOS": "16.0",
+        "macCatalyst": "16.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": true,
+      "url": "https://developer.apple.com/documentation/uikit/uinavigationitem/searchbarplacement-swift.enum/inline",
+      "area": "UIKit/UINavigationController",
+      "deprecatedAt": {
+        "iOS": "26.0",
+        "iPadOS": "26.0",
+        "macCatalyst": "26.0",
+        "visionOS": "26.0"
+      },
+      "compileProbe": "UIKit/UINavigationController/compile_UINavigationItem_SearchBarPlacement_inline"
+    },
+    {
+      "name": "UINavigationItem.SearchBarPlacement.integrated",
+      "kind": "case",
+      "declaration": "case integrated",
+      "availability": {
+        "iOS": "26.0",
+        "iPadOS": "26.0",
+        "macCatalyst": "26.0",
+        "visionOS": "26.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uinavigationitem/searchbarplacement-swift.enum/integrated",
+      "area": "UIKit/UINavigationController",
+      "compileProbe": "UIKit/UINavigationController/compile_UINavigationItem_SearchBarPlacement_integrated"
+    },
+    {
+      "name": "UINavigationItem.SearchBarPlacement.integratedButton",
+      "kind": "case",
+      "declaration": "case integratedButton",
+      "availability": {
+        "iOS": "26.0",
+        "iPadOS": "26.0",
+        "macCatalyst": "26.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uinavigationitem/searchbarplacement-swift.enum/integratedbutton",
+      "area": "UIKit/UINavigationController",
+      "compileProbe": "UIKit/UINavigationController/compile_UINavigationItem_SearchBarPlacement_integratedButton"
+    },
+    {
+      "name": "UINavigationItem.SearchBarPlacement.integratedCentered",
+      "kind": "case",
+      "declaration": "case integratedCentered",
+      "availability": {
+        "iOS": "26.0",
+        "iPadOS": "26.0",
+        "macCatalyst": "26.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uinavigationitem/searchbarplacement-swift.enum/integratedcentered",
+      "area": "UIKit/UINavigationController",
+      "compileProbe": "UIKit/UINavigationController/compile_UINavigationItem_SearchBarPlacement_integratedCentered"
+    },
+    {
+      "name": "UINavigationItem.SearchBarPlacement.init(rawValue:)",
+      "kind": "init",
+      "declaration": "init?(rawValue: Int)",
+      "availability": {
+        "iOS": "16.0",
+        "iPadOS": "16.0",
+        "macCatalyst": "16.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uinavigationitem/searchbarplacement-swift.enum/init(rawvalue:)",
+      "area": "UIKit/UINavigationController",
+      "compileProbe": "UIKit/UINavigationController/compile_UINavigationItem_SearchBarPlacement_init_rawValue"
+    },
+    {
+      "name": "UINavigationItem.SearchBarPlacement.rawValue",
+      "kind": "property",
+      "declaration": "var rawValue: Int { get }",
+      "availability": {
+        "iOS": "16.0",
+        "iPadOS": "16.0",
+        "macCatalyst": "16.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/swift/rawrepresentable/rawvalue-swift.property",
+      "area": "UIKit/UINavigationController",
+      "compileProbe": "UIKit/UINavigationController/compile_UINavigationItem_SearchBarPlacement_rawValue",
+      "requirementOf": "RawRepresentable"
+    },
+    {
+      "name": "UINavigationItem.searchBarPlacementAllowsExternalIntegration",
+      "kind": "property",
+      "declaration": "var searchBarPlacementAllowsExternalIntegration: Bool { get set }",
+      "availability": {
+        "iOS": "26.0",
+        "iPadOS": "26.0",
+        "macCatalyst": "26.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uinavigationitem/searchbarplacementallowsexternalintegration",
+      "area": "UIKit/UINavigationController",
+      "compileProbe": "UIKit/UINavigationController/compile_UINavigationItem_searchBarPlacementAllowsExternalIntegration"
+    },
+    {
+      "name": "UINavigationItem.searchBarPlacementAllowsToolbarIntegration",
+      "kind": "property",
+      "declaration": "var searchBarPlacementAllowsToolbarIntegration: Bool { get set }",
+      "availability": {
+        "iOS": "26.0",
+        "iPadOS": "26.0",
+        "macCatalyst": "26.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uinavigationitem/searchbarplacementallowstoolbarintegration",
+      "area": "UIKit/UINavigationController",
+      "compileProbe": "UIKit/UINavigationController/compile_UINavigationItem_searchBarPlacementAllowsToolbarIntegration"
+    },
+    {
+      "name": "UINavigationItem.searchBarPlacementBarButtonItem",
+      "kind": "property",
+      "declaration": "var searchBarPlacementBarButtonItem: UIBarButtonItem { get }",
+      "availability": {
+        "iOS": "26.0",
+        "iPadOS": "26.0",
+        "macCatalyst": "26.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uinavigationitem/searchbarplacementbarbuttonitem",
+      "area": "UIKit/UINavigationController",
+      "compileProbe": "UIKit/UINavigationController/compile_UINavigationItem_searchBarPlacementBarButtonItem"
+    },
+    {
+      "name": "UINavigationItem.customizationIdentifier",
+      "kind": "property",
+      "declaration": "var customizationIdentifier: String? { get set }",
+      "availability": {
+        "iOS": "16.0",
+        "iPadOS": "16.0",
+        "macCatalyst": "16.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uinavigationitem/customizationidentifier",
+      "area": "UIKit/UINavigationController",
+      "compileProbe": "UIKit/UINavigationController/compile_UINavigationItem_customizationIdentifier"
+    },
+    {
+      "name": "UINavigationItem.additionalOverflowItems",
+      "kind": "property",
+      "declaration": "var additionalOverflowItems: UIDeferredMenuElement? { get set }",
+      "availability": {
+        "iOS": "16.0",
+        "iPadOS": "16.0",
+        "macCatalyst": "16.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uinavigationitem/additionaloverflowitems",
+      "area": "UIKit/UINavigationController",
+      "compileProbe": "UIKit/UINavigationController/compile_UINavigationItem_additionalOverflowItems"
+    },
+    {
+      "name": "UINavigationItem.overflowPresentationSource",
+      "kind": "property",
+      "declaration": "var overflowPresentationSource: (any UIPopoverPresentationControllerSourceItem)? { get }",
+      "availability": {
+        "iOS": "16.0",
+        "iPadOS": "16.0",
+        "macCatalyst": "16.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uinavigationitem/overflowpresentationsource",
+      "area": "UIKit/UINavigationController",
+      "compileProbe": "UIKit/UINavigationController/compile_UINavigationItem_overflowPresentationSource"
+    },
+    {
+      "name": "UINavigationItem.titleMenuProvider",
+      "kind": "property",
+      "declaration": "var titleMenuProvider: (([UIMenuElement]) -> UIMenu?)? { get set }",
+      "availability": {
+        "iOS": "16.0",
+        "iPadOS": "16.0",
+        "macCatalyst": "16.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uinavigationitem/titlemenuprovider",
+      "area": "UIKit/UINavigationController",
+      "compileProbe": "UIKit/UINavigationController/compile_UINavigationItem_titleMenuProvider"
+    },
+    {
+      "name": "UINavigationItem.documentProperties",
+      "kind": "property",
+      "declaration": "var documentProperties: UIDocumentProperties? { get set }",
+      "availability": {
+        "iOS": "16.0",
+        "iPadOS": "16.0",
+        "macCatalyst": "16.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uinavigationitem/documentproperties",
+      "area": "UIKit/UINavigationController",
+      "compileProbe": "UIKit/UINavigationController/compile_UINavigationItem_documentProperties"
+    },
+    {
+      "name": "UINavigationItem.renameDelegate",
+      "kind": "property",
+      "declaration": "@MainActor @preconcurrency weak var renameDelegate: (any UINavigationItemRenameDelegate)? { get set }",
+      "availability": {
+        "iOS": "16.0",
+        "iPadOS": "16.0",
+        "macCatalyst": "16.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uinavigationitem/renamedelegate-8jiuf",
+      "area": "UIKit/UINavigationController",
+      "compileProbe": "UIKit/UINavigationController/compile_UINavigationItem_renameDelegate"
+    },
+    {
+      "name": "UINavigationItem.encode(with:)",
+      "kind": "method",
+      "declaration": "func encode(with coder: NSCoder)",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/foundation/nscoding/encode(with:)",
+      "area": "UIKit/UINavigationController",
+      "compileProbe": "UIKit/UINavigationController/compile_UINavigationItem_encode_with",
+      "requirementOf": "NSCoding"
+    },
+    {
+      "name": "UINavigationControllerDelegate",
+      "kind": "protocol",
+      "declaration": "@MainActor protocol UINavigationControllerDelegate : NSObjectProtocol",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "tvOS": "9.0",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uinavigationcontrollerdelegate",
+      "area": "UIKit/UINavigationControllerDelegate",
+      "compileProbe": "UIKit/UINavigationController/compile_type_UINavigationControllerDelegate",
+      "membersTranscribed": false
+    },
+    {
+      "name": "UILabel",
+      "kind": "class",
+      "declaration": "@MainActor class UILabel : UIView",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uilabel",
+      "area": "UIKit/UILabel",
+      "compileProbe": "UIKit/UINavigationController/compile_type_UILabel",
+      "membersTranscribed": false
+    },
+    {
+      "name": "UILabel.text",
+      "kind": "property",
+      "declaration": "var text: String? { get set }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uilabel/text",
+      "area": "UIKit/UILabel",
+      "compileProbe": "UIKit/UINavigationController/compile_UILabel_text"
+    },
+    {
+      "name": "UILabel.font",
+      "kind": "property",
+      "declaration": "var font: UIFont! { get set }",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uilabel/font",
+      "area": "UIKit/UILabel",
+      "compileProbe": "UIKit/UINavigationController/compile_UILabel_font"
+    },
+    {
+      "name": "UILabel.init(frame:)",
+      "kind": "init",
+      "declaration": "init(frame: CGRect)",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiview/init(frame:)",
+      "area": "UIKit/UILabel",
+      "compileProbe": "UIKit/UINavigationController/compile_UILabel_init_frame"
+    },
+    {
+      "name": "UILabel.init(coder:)",
+      "kind": "init",
+      "declaration": "init?(coder: NSCoder)",
+      "availability": {
+        "iOS": "2.0",
+        "iPadOS": "2.0",
+        "macCatalyst": "13.1",
+        "visionOS": "1.0"
+      },
+      "deprecated": false,
+      "url": "https://developer.apple.com/documentation/uikit/uiview/init(coder:)",
+      "area": "UIKit/UILabel",
+      "compileProbe": "UIKit/UINavigationController/compile_UILabel_init_coder"
     }
   ]
 }

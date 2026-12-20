@@ -1,0 +1,276 @@
+<!-- SPDX-License-Identifier: Apache-2.0 -->
+# UIKit/UINavigationController
+
+Spec memo for a navigation stack: `UINavigationController` with its `UINavigationBar` and the `UINavigationItem` of each
+controller, pushed and popped, with the frames of bar and content for inline and large titles, the title and the back button.
+What the area leaves out is in `docs/known-gaps/UIKit/UINavigationController.md`.
+
+"Documented behavior" is an own-words summary of the cited pages. The oracle has not run for this area: no answer is recorded yet,
+and no number below is an observation of it unless a golden of another area is cited.
+
+## Sources
+
+Read 2026-12-20, one page at a time, in their JSON form under `https://developer.apple.com/tutorials/data/documentation/...`.
+`U` stands for `https://developer.apple.com/documentation/uikit`, `N` for `U/uinavigationcontroller`, `B` for `U/uinavigationbar`,
+`I` for `U/uinavigationitem`.
+
+| Tag | Page |
+|---|---|
+| [NC] | N |
+| [init] | N/init(rootviewcontroller:), N/init(navigationbarclass:toolbarclass:), N/init(nibname:bundle:) |
+| [stack] | N/viewcontrollers, N/topviewcontroller |
+| [set] | N/setviewcontrollers(_:animated:) |
+| [push] | N/pushviewcontroller(_:animated:) |
+| [pop] | N/popviewcontroller(animated:) |
+| [popTo] | N/poptorootviewcontroller(animated:), N/poptoviewcontroller(_:animated:) |
+| [visible] | N/visibleviewcontroller |
+| [show] | N/show(_:sender:) |
+| [bar] | N/navigationbar |
+| [NB] | B |
+| [items] | B/items, B/topitem, B/backitem |
+| [barPush] | B/pushitem(_:animated:), B/popitem(animated:) |
+| [barSet] | B/setitems(_:animated:) |
+| [large] | B/preferslargetitles |
+| [NI] | I |
+| [itemInit] | I/init(title:) |
+| [itemTitle] | I/title |
+| [mode] | I/largetitledisplaymode-swift.property, I/largetitledisplaymode-swift.enum, with /automatic, /always, /never, /inline |
+| [back] | I/backbuttontitle, I/backbarbuttonitem |
+| [backMode] | I/backbuttondisplaymode-swift.property, I/backbuttondisplaymode-swift.enum, with /default, /generic, /minimal |
+| [hides] | I/hidesbackbutton, I/sethidesbackbutton(_:animated:) |
+| [vcNav] | U/uiviewcontroller/navigationcontroller |
+| [vcItem] | U/uiviewcontroller/navigationitem |
+| [vcTitle] | U/uiviewcontroller/title |
+| [edges] | U/uiviewcontroller/edgesforextendedlayout, U/uiviewcontroller/extendedlayoutincludesopaquebars |
+| [inherited] | U/uiviewcontroller/loadview(), U/uiview/init(frame:), U/uiview/init(coder:), U/uiview/layoutsubviews() |
+| [label] | U/uilabel, with /text, /font |
+| [sample] | U/customizing-your-app-s-navigation-bar |
+| [behavior] | U/uiscrollview/contentinsetadjustmentbehavior-swift.enum/automatic |
+
+The other member pages of the three classes and of their nested types were read for their declarations only, or for what the gaps
+file says of them. Each is the `url` of its entry. The pages describe the current iOS; where they speak of iPhone Duo and of bars on
+a vertical axis (from iOS 27) they say nothing about the pinned iOS 26.2.
+
+## Scope
+
+- Behavior specified here:
+  - `UINavigationController`: `init(rootViewController:)`, the inherited `init()` and `init(nibName:bundle:)` without a nib,
+    `viewControllers`, `topViewController`, `visibleViewController`, `setViewControllers(_:animated:)`, push, the three pops,
+    `show(_:sender:)`, `navigationBar`, and the geometry of its view.
+  - `UINavigationBar`: `items`, `topItem`, `backItem`, `prefersLargeTitles`, and the item stack of a bar without a controller.
+  - `UINavigationItem`: `init(title:)`, `title`, `largeTitleDisplayMode`, `backButtonTitle`, `backButtonDisplayMode`,
+    `hidesBackButton`, `setHidesBackButton(_:animated:)`.
+  - `UIViewController.navigationController` and `UIViewController.navigationItem`, whose entries stand under `UIKit/UIViewController`.
+- An animated change ends at once on the target. What lies between start and end is not specified.
+- `api-docs/UIKit.json` holds under this area every member the three class pages list, the members on
+  `U/uinavigationbar-legacy-customizations`, the nested types with their members, and the conformances (ADR-0186).
+- `UINavigationControllerDelegate` is a name without members, since `delegate` needs the type; its entry stands under
+  `UIKit/UINavigationControllerDelegate` with `membersTranscribed` false.
+- `UILabel` is declared with `text`, `font` and its two initializers, with entries under `UIKit/UILabel` and `membersTranscribed` false.
+  No public API says what text the bar shows or where. A probe can find the label among the bar's subviews by a
+  cast to `UILabel` and read both. Both initializers trap on the target, so that an app's own label fails loudly instead of
+  staying blank; the bar makes its label through an internal initializer.
+
+## Declarations
+
+- All three classes and the delegate protocol are isolated to the main actor [NC] [NB] [NI].
+- Public overrides have an entry of their own: `UINavigationController.loadView()`, and `init(frame:)`, `init(coder:)` and
+  `layoutSubviews()` of `UINavigationBar`, with the URL of the inherited page [inherited]. The class pages do not list these four; the
+  entries say what the subclass offers a caller, not that Apple's class overrides the member. Work that needs another
+  override belongs in an internal type or an internal hook, since a public one needs an entry first.
+- `tintColor` is on the page of the bar and is inherited from `UIView` on the target. It has an entry but no declaration of its own.
+- The page gives `delegate` as weak: the implementation must not retain it.
+- The three pops that return something, and `popItem(animated:)`, are declared `@discardableResult`. The pages do not show the attribute; it
+  only silences a warning for a caller that drops the result.
+- `UINavigationItem.encode(with:)` carries out `NSCoding`; its entry cites the requirement's page.
+- `UINavigationItem.SearchBarPlacement.inline` is a deprecated static property, not a case.
+- The pages give every nested enumeration an initializer from `Int` and no numbers. Each raw-value domain is data of its own and must be
+  recorded whole (N1).
+
+## Documented behavior
+
+The stack
+
+- D1. A navigation controller is a container that shows one controller at a time. The array is the stack: index 0 is the root, the last
+  one is the top and is what is shown [NC] [stack].
+- D2. `init(rootViewController:)` makes the controller and pushes the root [init].
+- D3. A push makes the controller the top and embeds its view in the interface; without animation the view is simply in its final
+  place. The bar is updated with it [push].
+- D4. `popViewController(animated:)` removes the top and returns it; the one below becomes active. With only the root on the stack it does
+  nothing [pop].
+- D5. `popToRootViewController` leaves the root only, `popToViewController` stops at the given controller; both return the controllers
+  removed [popTo]. The order of that array is not said.
+- D6. Assigning `viewControllers` is `setViewControllers` without animation [stack].
+- D7. `setViewControllers` replaces the stack whole. Animated, it makes one transition: a pop if the new last one is in the stack below the
+  top, none if it is the top already, a push if it is not in the stack. After it the stack is the new array [set].
+- D8. `visibleViewController` is the top, or a controller presented modally over the navigation controller [visible].
+- D9. `show(_:sender:)` pushes, much as `pushViewController` does [show]. The page does not say whether with animation.
+- D10. `UIViewController.navigationController` is the nearest ancestor that is a navigation controller, nil where there is none [vcNav].
+
+Items
+
+- D11. Each controller has one `UINavigationItem` of its own, made at the first access. It is independent of the view, and the default one
+  shows the controller's title [vcItem].
+- D12. Assigning `UIViewController.title` updates the title of its navigation item where it has one [vcTitle]. A title
+  assigned to the item takes the place of the controller's in the bar [NC].
+- D13. `UINavigationItem.title` is nil by default [itemTitle]; `init(title:)` is the designated initializer [itemInit].
+- D14. The bar keeps a stack of items: the last is the top item, the one before it the back item, nil when there is only one [items].
+- D15. A controller's bar gets its items from the controllers on the stack [NC] [NI]. The controller makes the bar, is its delegate, and
+  an app must not change the bar's frame, bounds, alpha or subviews [bar] [NB].
+- D16. On a bar without a controller, push and pop change the item stack, pop returns the item removed [barPush], and `setItems` follows the
+  same rule as D7 [barSet].
+
+Title
+
+- D17. The title of the top item stands in the center of the bar [NC] [barPush].
+- D18. `prefersLargeTitles` lets the bar put the title out of line in a larger font; false keeps every title inline, whatever the item
+  says [large] [mode].
+- D19. With it true, `largeTitleDisplayMode` decides for the item: `always` large, `never` small, `automatic` (the default) the same as
+  the item before it [mode]. What `automatic` gives for the root item is not said.
+- D20. `inline`, from iOS 17, is described as a large title for the topmost item that turns into `always` when there is a back button
+  [mode]. The wording leaves the layout open.
+- D21. With a scroll view in the content, the large title stands at the top of the content and moves into the bar as a person
+  scrolls [sample].
+
+Back button
+
+- D22. Every item but the root's gets a back button at the leading edge, unless leading items replace it [NC].
+- D23. The text of the back button comes from the item below the top: `backBarButtonItem` first, then `backButtonTitle`, then `title`, then
+  a generic word [back] [itemTitle].
+- D24. `backButtonDisplayMode` of that lower item: `default` tries its own title, the generic one, then none, as space allows; `generic`
+  skips its own; `minimal` shows the indicator alone [backMode]. The overview of the class says instead that the default back
+  button shows an image [NC]. The two do not agree on whether a text is seen; N30 decides.
+- D25. `hidesBackButton`, false by default, hides the button while its own item is the top [hides].
+- D26. A tap on the back button pops the top controller [NC]. No probe can tap in the oracle's host app (ADR-0262). On the
+  target a unit test written after this point shows it, and the gaps file names it as not verified.
+
+Geometry
+
+- D27. A navigation controller's view holds the bar and the view of the top controller [NC]. No page gives a height or frame.
+- D28. The bar is translucent by default and the content extends under it: `edgesForExtendedLayout` is all edges by default
+  [edges]. The content learns what is covered from its safe area.
+- D29. `automatic` inset adjustment always adjusts vertically for the content scroll view of a controller in a navigation controller
+  [behavior] (D14 of `docs/spec/UIKit/UIScrollView.md`).
+
+The label
+
+- D30. `UILabel.text` is nil at first; `font` is the system font at 17 points at first and after nil is assigned [label].
+
+## Unspecified: confirm with a probe
+
+A, B, C and D are plain controllers with a colored view of class `UIView`. "The log" is the order of `loadView`, `viewDidLoad`, the appearance
+callbacks with their argument, the layout callbacks, `willMove(toParent:)`, `didMove(toParent:)` and the safe-area callback, over all
+controllers and the return of the call. "Shown" means that the navigation controller is the root of a visible window of the screen's size.
+
+Values
+
+- N1. The raw value of each case of `LargeTitleDisplayMode`, `BackButtonDisplayMode`, `ItemStyle`, `SearchBarPlacement`, `Operation` and
+  `NSToolbarSection`, each domain whole, and `init(rawValue:)` one below and one above it: nil, or a value.
+- N2. Defaults of a new `UINavigationItem(title:)` and of a new controller's item: `title`, `largeTitleDisplayMode`, `backButtonTitle`,
+  `backButtonDisplayMode`, `hidesBackButton`. And of a new bar: `items` (nil or empty), `topItem`, `backItem`, `prefersLargeTitles`, `frame`.
+- N3. `backButtonDisplayMode` and `largeTitleDisplayMode` read back after each case was assigned; `setHidesBackButton` with both flags read
+  back at once.
+
+Titles and items of a controller
+
+- N4. The controller's title and the item's in each order: title set before the first access of the item, after it; item title set, then the
+  controller's title set, then set to nil. Whether the item's assignment changes `UIViewController.title`. Copy at the moment of assignment
+  or a live fallback gives different results for "item title set, then nil".
+- N5. The same item object from each access, and the same object in `navigationBar.items` after a push.
+- N6. `navigationController` of: the navigation controller itself, the root, a child of the root, a controller in two nested containers where only
+  the outer is in a navigation controller, a popped controller after the pop, and a pushed one inside its `viewDidLoad` and
+  `willMove(toParent:)`.
+
+Stack
+
+- N7. After `init(rootViewController:)` and no view: `viewControllers`, `children`, `topViewController`, `visibleViewController`, the
+  root's `parent`, `isViewLoaded` of both, and the log so far.
+- N8. `UINavigationController()` with no root: the same properties, then a first push, before and after it is shown.
+- N9. Two pushes before anything is shown, then shown: which views are loaded, and the log. Only C loads, or A and B too.
+- N10. A push without animation while shown: what has changed when the call returns (`viewControllers`, `topViewController`, `children`, bar
+  items, the views in the hierarchy), and what comes only after a layout or a run-loop turn. The log, with `isMovingToParent` in B and in A.
+- N11. The same for each pop: the returned value, the returned order for two or more controllers, the log, `isMovingFromParent`, and whether the
+  popped view is out of the hierarchy and the popped `parent` nil at the return or later.
+- N12. A pop with only the root, popping to the root at the root, and popping to the top itself: nil or an empty array, and no callback.
+- N13. Animated push and pop, read at the return and after the run loop has settled: end state equal to the case without
+  animation or not, and the log's order with the argument true.
+- N14. Two pushes in one turn without animation; a push followed by a pop in one turn; an animated push followed at once by one
+  without animation. The end state and which controllers appeared.
+- N15. `setViewControllers` without animation for: [D, A, B] over [A, B, C] (the case of the page), the same array again, the same
+  top with another array below, a reversed stack, and the empty array. The stack, the bar items, the log, and whether a controller that was
+  never the top loads its view.
+- N16. The same [D, A, B] with animation, after it settled.
+- N17. Assigning `viewControllers` gives the log of N15 or another.
+- N18. `show(_:sender:)` on the navigation controller while shown: the stack, and whether the callbacks carry true or false.
+- N19. `visibleViewController` while a full-screen controller is presented by the navigation controller, by the top controller, and after its
+  dismissal. And when the presented one is a navigation controller itself: it, or its top.
+- N20. A push from the root's `viewDidLoad`, `viewWillAppear` and `viewDidAppear`: the end state and the log.
+- N21. The navigation controller taken out of the window by replacing the root of the window: only the top gets callbacks, or all.
+- N22. Children's order in `children` against `viewControllers` after N15's reversed stack.
+
+Bar without a controller
+
+- N23. `items`, `topItem`, `backItem` after two pushes, one pop, a pop with one item, a pop with none, `setItems(nil)`, `setItems([])`, and an
+  assignment to `items`. Whether a pop of the last item succeeds.
+
+Geometry. The pinned device is 402 by 874 with root insets 62, 0, 34, 0 (`docs/spec/UIKit/UIViewController.md`, I1, golden `root_safe_area`).
+
+- N24. Shown with one controller and a title, inline: the bar's frame in the navigation controller's view; its `bounds`; the frame of the
+  content's view in the window; `safeAreaInsets` of the content, of the navigation controller's view and of the bar.
+  The insets tell whether the content's top is the bar's lower edge.
+- N25. The same with `prefersLargeTitles` true and the item `automatic`, `always`, `never` and `inline`, each a probe.
+- N26. With large titles: a pushed second item in each mode over a root in each of `automatic`, `always` and `never`, then popped. This shows what
+  `automatic` takes over, and from which item: the one below in the stack, or the one shown last. `setViewControllers` with several
+  at once tells these two apart.
+- N27. Changes while shown: `prefersLargeTitles` switched on and off, `largeTitleDisplayMode` changed, the title set from nil to a text and
+  back. Read at once, after `layoutIfNeeded()`, and after a run-loop turn. Whether a large bar keeps its height without a title.
+- N28. The content's view as a `UIScrollView` with its default adjustment, with small and with tall content, inline and large: `contentOffset`,
+  `adjustedContentInset` and `safeAreaInsets` after showing; and a scroll view as a subview filling a plain content view. A large title may
+  change the top inset or not. Then the same after a push over it and the pop back.
+- N29. The geometry outside a shown window: the navigation controller's view given a size and laid out with no window (bar frame, content
+  frame, insets); in a window of 320 by 600 at the origin; and as a child of a plain controller, filling it, and as a child that starts 100
+  points below the top, where the status-bar inset may or may not count.
+
+Title and back button as seen. For the labels, walk the subviews of the bar depth first, take each `UILabel`, and record its text,
+`font.pointSize`, its bounds converted to the bar, and whether it or an ancestor up to the bar is hidden or has alpha 0.
+
+- N30. Labels for: a root with a title; B pushed over A with both titled; with A's `backButtonTitle` set before the push; with A's
+  `backButtonDisplayMode` in each case; with A untitled. The answers to tell apart: a back text exists and which, or the button has the
+  indicator alone.
+- N31. Labels with a large title, and for the same item shown inline after a push of a `never` item. Both labels may exist at once, one
+  of them hidden or transparent: the record of visibility decides which counts.
+- N32. Titles of unequal length at the inline size, one too long for the bar, with and without a back button: the label's frame is centered in
+  the bar, or shifted, or limited. Text with a composed character and a title of the empty string, against nil.
+- N33. The title after `navigationItem.title` and after `UIViewController.title` changes while shown, read at once and after a layout.
+- N34. The place of the back button through `navigationBar.hitTest(_:with:)` on a grid of points in the bar: the result is the bar, nil, or another
+  view, and for another view its bounds converted to the bar. For a root, for B over A, and for B with `hidesBackButton` true, set before
+  the push, after it, and through `setHidesBackButton` with each flag. A hit view is recorded by these relations, never by its class.
+- N35. The back button's hit region for a short, a long and an absent back title: it grows with the text or stays.
+
+Structural snapshots
+
+- N36. By `r.snapshotCurrent` of the navigation controller's view while shown, each a probe: an untitled root inline; an untitled root large; B
+  over A, both untitled, with `hidesBackButton` true; the same with the back button; a titled root inline; a titled root large; after a pop.
+  Order of bar and content among the subviews is part of the answer.
+
+Each as a probe of its own, since the process may end. If it does, only that fact and the precondition are recorded (R66).
+
+- N37. A push of a controller that is on the stack already; a push of a navigation controller; `setViewControllers` with one controller twice;
+  `popToViewController` with a controller that is not on the stack; `navigationBar.pushItem` and `setItems` on a controller's own bar.
+
+## Notes for the probes
+
+- Set window frames explicitly and hide the window at the end. Drive the run loop less than one second in all.
+- Read model values, never `presentation()`, and no intermediate value of an animation.
+- The bar's private subviews have no documented structure. Nothing may depend on a private class name; N30 to N35 use public types only.
+- A snapshot leaves nodes of private classes out of the comparison but keeps their public descendants. `UILabel` and `UIImageView` have entries,
+  so on the oracle the labels and any image of the back button are nodes of the record. On the target ProbeKit records neither a
+  label's text nor accessibility, and there is no `UIImageView`. So keep snapshots without labels or a back button apart from those with
+  them; the values of N30 to N35 are what compares the titles and the button.
+- Whether the glyphs of the title are drawn is not asked: no probe samples pixels of the bar.
+- `isNavigationBarHidden`, the toolbar members, `prompt`, `titleView` and the subtitles trap on the target; no behavior probe touches them.
+
+## Not probed
+
+- A tap on the back button, a swipe back, and the menu of a long press (D26). Only a person's touch settles them.
+- Two or more windows, rotation, and any device but the pinned one.

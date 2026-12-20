@@ -68,7 +68,8 @@ area's probes reported (see "Target diagnostics"); a later judge's output replac
 
 ## Other members without specified behavior
 
-- Containers to come: `navigationController`, `navigationItem`, the toolbar members, `hidesBottomBarWhenPushed`, `tabBarController`,
+- `navigationController` and `navigationItem` belong to `docs/spec/UIKit/UINavigationController.md`.
+- Containers to come: the toolbar members, `hidesBottomBarWhenPushed`, `tabBarController`,
   `tabBarItem`, `tab`, `splitViewController`, `editButtonItem`, `isEditing`, `setEditing(_:animated:)`, the content scroll view members.
 - Layout: the two margin members and their callback, `edgesForExtendedLayout`, `extendedLayoutIncludesOpaqueBars`,
   `updateViewConstraints()`, the property update pass. The safe area of `UIView` is in scope only as numbers: `safeAreaLayoutGuide`,
@@ -83,7 +84,7 @@ area's probes reported (see "Target diagnostics"); a later judge's output replac
 
 Their types are not in the module, so their compile probes fail there: `UIStoryboard` and the segue types,
 `NSDirectionalEdgeInsets`, `NSDirectionalRectEdge`, `UIRectEdge`, the interface orientation types, `UIModalTransitionStyle`, the
-transitioning protocols, the presentation controllers, `UISplitViewController`, `UINavigationController`, `UINavigationItem`,
+transitioning protocols, the presentation controllers, `UISplitViewController`,
 `UITabBarController`, `UITab`, `UITabBarItem`, `UIBarButtonItem`, `UIContentConfiguration`,
 `UIContentUnavailableConfigurationState`, `UIUserInterfaceStyle`, `UITraitOverrides`, the status bar types, `UIKeyCommand`,
 `UIViewControllerRestoration`. The nested types `Transition`, `ViewLoading` and `ShowDetailTargetDidChangeMessage` are not declared either.
@@ -95,8 +96,7 @@ The compile probes waiting for these types are named below (the
   `sheetPresentationController`, `popoverPresentationController`,
   `modalTransitionStyle`, `transitioningDelegate`, `transitionCoordinator`,
   `preferredTransition`.
-- Container types: `navigationController`, `navigationItem`,
-  `splitViewController`, `collapseSecondaryViewController_for`,
+- Container types: `splitViewController`, `collapseSecondaryViewController_for`,
   `separateSecondaryViewController_for`, `tabBarController`, `tabBarItem`, `tab`,
   `toolbarItems`, `setToolbarItems_animated`, `editButtonItem`.
 - Layout, traits and orientation types: `edgesForExtendedLayout`,
