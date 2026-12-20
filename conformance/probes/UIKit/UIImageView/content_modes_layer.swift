@@ -1,7 +1,9 @@
 // SPDX-License-Identifier: Apache-2.0
 import Foundation
 import UIKit
+#if !os(Linux)
 import CoreFoundation
+#endif
 import CoreGraphics
 import QuartzCore
 import ProbeKit
@@ -38,12 +40,16 @@ func probe_UIKit_UIImageView_content_modes_layer(_ r: Recorder) {
     }
     func layerRow(_ v: UIImageView, _ image: UIImage?) -> [String: Any] {
         let l = v.layer
+        #if os(Linux)
+        let cg = l.contents as? CGImage
+        #else
         let cg: CGImage?
-    if let contents = l.contents, CFGetTypeID(contents as CFTypeRef) == CGImage.typeID {
-        cg = (contents as! CGImage)
-    } else {
-        cg = nil
-    }
+        if let contents = l.contents, CFGetTypeID(contents as CFTypeRef) == CGImage.typeID {
+            cg = contents as! CGImage
+        } else {
+            cg = nil
+        }
+        #endif
         return ["kind": l.contents == nil ? "nil" : cg != nil ? "CGImage" : l.contents is UIImage ? "UIImage" : "other",
                 "pixels": cg.map { [$0.width, $0.height] } ?? [], "same": cg != nil && cg === image?.cgImage,
                 "gravity": l.contentsGravity.rawValue, "scale": Double(l.contentsScale),

@@ -9,7 +9,7 @@ https://developer.apple.com/documentation/uikit/uiimageview lists (read 2026-12-
 
 The area is on the target. On 2026-12-20 `make build` succeeded with zero errors and
 warnings, and `make conform FILTER=UIKit/UIImageView` exited 2. Final target judgement: `66/126 PASS (44 FAIL, 16 TRAP)`.
-The probes and their goldens remain unchanged. The following nonpassing probes are grouped
+At the time of this run the probes and their goldens were unchanged. The following nonpassing probes are grouped
 by the actual target result, with oracle answers cited from the area memo.
 
 ### Deferred animation
@@ -94,9 +94,10 @@ cannot compile `UIImage.SymbolConfiguration(pointSize:)`.
 
 ### Layer recorder setup
 
-The following probes fail at `import CoreFoundation`; the subjects are UIKit views and
-CoreGraphics images, so their recorder can use the target's image representation. This is
-reported to the probe author.
+The following probes failed at `import CoreFoundation` in that run. The recorder now
+uses a checked `CGImage` cast on Linux and keeps the simulator's CoreFoundation type
+check, preserving the recorded kind, dimensions, identity and all other layer fields.
+A fresh oracle answer and target run are pending.
 
 - `defaults`: Q2 records the empty view and layer defaults, including priorities which
   also await UIKit's layout priority declarations.

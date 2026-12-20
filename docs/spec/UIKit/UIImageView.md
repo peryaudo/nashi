@@ -217,7 +217,8 @@ What the layer holds
 - Q12. The layer row for each of the thirteen content modes with A: does the gravity follow the table above?
   This domain has to be recorded whole. Set before the image, and after it.
 - Q13. Samples for each of the thirteen modes with A, and for `scaleAspectFit`, `scaleAspectFill`, `center`,
-  `topLeft` and `bottomRight` with B: does the drawing follow the working model?
+  `topLeft` and `bottomRight` with B: does the drawing follow the working model? At a fractional
+  destination coordinate, does filtering depend on the source image’s `shouldInterpolate`?
 - Q14. The modes with an image larger than the view (A in a 16×8 view) and `clipsToBounds` false and true: is the
   overflow drawn?
 - Q15. `contentMode` after the layer's gravity is set directly, and the gravity after the next change of
@@ -235,7 +236,8 @@ Highlight
 - Q20. With A and H: the layer row and samples at `isHighlighted` false, true and false again.
 - Q21. With A alone and `isHighlighted` true: the samples of A. Are they A's colors, or changed as D6's default
   highlight would have it? With H alone and `isHighlighted` false: nothing?
-- Q22. `isHighlighted` and `highlightedImage` set in either order give the same result?
+- Q22. `isHighlighted` and `highlightedImage` set in either order give the same result? What happens
+  when replacing or clearing a displayed highlighted image, or assigning the same highlight flag again?
 
 Tint
 - Q23. `tintColor` of a fresh view, inherited from a superview, set to red, and set back to nil: is nil ever read,
@@ -491,13 +493,17 @@ invalidation without calling the view's drawing override. The view's layer rende
 contents with the existing bitmap compositor. Resizable image metadata follows UIImage
 U33 and the center and placement observations in Q17.
 
+### Additional observations awaiting the oracle
+
+- Q22: `highlight_replacement` uses three distinct opaque bitmaps. It records layer
+  contents identity immediately and after display, plus center pixels, when replacing
+  or clearing the highlighted image while highlighted, repeating the true flag after
+  each change, and finally setting the flag false.
+- Q13: `fractional_filtering` scales an 8×8 black and white bitmap to 19×19 points.
+  The source color boundary maps to x=7.125 at one pixel per point. Samples on both
+  sides of the boundary compare images with `shouldInterpolate` false and true.
+
 ### Not probed
 
-- A highlighted image replaced or cleared while the view is already displaying a
-  highlighted image, and a repeated assignment of the same highlight flag. Q22 observes
-  only the first assignment of a highlighted image while displaying the ordinary fallback.
-- The exact filtering at a source cell boundary when the destination has fractional
-  pixel coordinates. Q13 observes cell interiors. A two-color image scaled by a
-  nonintegral factor with samples on both sides of the boundary would distinguish filters.
 - A resizable image in a view smaller than its caps, or caps on an oriented image.
   The sampled rectangles of Q17 use an upright image and nonoverlapping caps.

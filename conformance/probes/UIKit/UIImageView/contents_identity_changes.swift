@@ -1,7 +1,9 @@
 // SPDX-License-Identifier: Apache-2.0
 import Foundation
 import UIKit
+#if !os(Linux)
 import CoreFoundation
+#endif
 import CoreGraphics
 import QuartzCore
 import ProbeKit
@@ -37,8 +39,12 @@ func probe_UIKit_UIImageView_contents_identity_changes(_ r: Recorder) {
         return UIImage(cgImage: cg, scale: scale, orientation: orientation)
     }
     func contents(_ v: UIImageView) -> CGImage? {
+        #if os(Linux)
+        return v.layer.contents as? CGImage
+        #else
         guard let contents = v.layer.contents, CFGetTypeID(contents as CFTypeRef) == CGImage.typeID else { return nil }
-        return (contents as! CGImage)
+        return contents as! CGImage
+        #endif
     }
     let v = UIImageView(image: bitmap())
     v.layer.displayIfNeeded()
