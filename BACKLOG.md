@@ -17,7 +17,6 @@ line is gone. A completed milestone is one line under "Completed milestones". Ot
 
 ## M6 First app first: trials and oracle (ADR-0261)
 
-- [ ] fix harness/first-app-trap-report -- `docs/first-app.md`, written by `tools/api-usage/first-app`, says for every framework symbol the first app refers to whether its declaration on main still has the body `nashiUnimplemented`, and covers the sources of the app's pinned packages under `apps/clean-architecture-swiftui/packages` as it covers the app's own, each row naming the file that refers to the symbol; a closing table lists the symbols that still trap, by module, and a unit test shows a trapping and an implemented symbol and a reference from a package.
 
 - [ ] fix harness/oracle-app-scenario-steps after=harness/oracle-app-scenario,FirstApp/FirstScreen -- The live run of the first app's scenario on the oracle passes every step after `launch` (search, open a country, open the flag sheet, close it, go back) and returns the tree after each, and `docs/first-app-trees.md` is written again from all of them; when a tap or the typing after it fails, the head of the step's error gives the point that was tapped and the views of the in-process snapshot under that point, since the search field may lie elsewhere than the frame chosen; taps and typing stay real XCUITest input.
 
