@@ -14648,7 +14648,7 @@
     {
       "name": "NavigationView.body",
       "kind": "property",
-      "declaration": "@MainActor @preconcurrency var body: NavigationView<Content>.Body { get }",
+      "declaration": "@MainActor @preconcurrency var body: Never { get }",
       "requirementOf": "View",
       "availability": {
         "iOS": "13.0",
@@ -14671,7 +14671,7 @@
       },
       "url": "https://developer.apple.com/documentation/swiftui/view/body-8kl5o",
       "area": "SwiftUI/NavigationView",
-      "note": "The member has no page under NavigationView; the page is that of the View requirement. Availability and deprecation are those of the entry NavigationView:View.",
+      "note": "Witness of View.body, which Swift needs public on the target. The body_kind golden records that Body is Never. The oracle compiler rejects direct access to NavigationView.body; the compile probe reads through the generic View requirement.",
       "compileProbe": "SwiftUI/NavigationView/compile_navigation_view"
     },
     {

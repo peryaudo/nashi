@@ -20,7 +20,6 @@ The behavior this area covers is in [the memo](../../spec/SwiftUI/NavigationView
 ## Not named by the goal
 
 - The attribute that the documentation shows on `NavigationViewStyle.stack` (declared without it).
-- Whether `NavigationView.Body` is `Never` (declared as an opaque view).
 
 ## Beyond the bound of the item
 
@@ -28,7 +27,7 @@ The behavior this area covers is in [the memo](../../spec/SwiftUI/NavigationView
 
 ## Public check differences
 
-No oracle values recorded yet. Two public compile probes cover documented styles outside the item's scope and wait for their declarations:
+The oracle compiled both public probes for documented styles outside the item's scope. They wait for their target declarations:
 
 - `compile_automatic_style.swift` checks `NavigationViewStyle.automatic`, which is absent on the target.
 - `compile_columns_style.swift` checks `NavigationViewStyle.columns`, which is absent on the target.

@@ -129,15 +129,16 @@ private func observe<V: View>(_ r: Recorder, _ journal: Journal, _ root: V,
         window.layoutIfNeeded()
         r.snapshotCurrent(phase + "Tree", host.view)
         r.record(phase + "Counts", journal.counts)
-        r.record(phase + "LocalFrames", journal.local, as: .geometry)
+        r.record(phase + "LocalFrames", journal.local, as: journal.local.isEmpty ? .value : .geometry)
         let outer = Dictionary(journal.outer.map { ($0.name, $0.frame) },
                                uniquingKeysWith: { _, new in new })
-        r.record(phase + "OuterFrames", outer, as: .geometry)
+        r.record(phase + "OuterFrames", outer, as: outer.isEmpty ? .value : .geometry)
         let navigation = controllers(host)
         r.record(phase + "ControllerCounts", navigation.map { $0.viewControllers.count })
         r.record(phase + "Titles", navigation.map { $0.topViewController?.navigationItem.title ?? "" })
         let found = bars(host.view)
-        r.record(phase + "BarFrames", found.map { frameValues($0.convert($0.bounds, to: window)) }, as: .geometry)
+        r.record(phase + "BarFrames", found.map { frameValues($0.convert($0.bounds, to: window)) },
+                 as: found.isEmpty ? .value : .geometry)
         r.record(phase + "BarLabelText", found.flatMap { labels($0) }.map { $0.text ?? "" })
     }
     capture("initial")

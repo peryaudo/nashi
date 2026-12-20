@@ -103,7 +103,7 @@ No golden of this area exists yet; nothing above is an oracle answer. Pushing in
 - Declared before: `NavigationViewStyle`, `StackNavigationViewStyle` with `init()` and the conformance, and `View.navigationViewStyle(_:)`.
 - Added with entries and trapping bodies: `NavigationView` with `init(content:)`, its conformance to `View` and `body`; `NavigationViewStyle.stack` where `Self` is `StackNavigationViewStyle`. The attribute that [stack]
   shows on the declaration of `stack` belongs to a later compiler and is left out.
-- Whether `NavigationView.Body` is `Never` on the oracle is not known; it is declared as an opaque view, like `NavigationStack.body`. Unspecified: confirm with a probe of the kind of `WitnessInventory`.
+- The oracle `body_kind` golden records `NavigationView<Text>.Body == Never.self`. The first compile probe was rejected because direct access to `NavigationView<Text>.body` is unavailable. The body entry is a witness of the `View` requirement and the repaired compile probe accesses it through a generic `View` constraint.
 
 ### Which area the entries are under
 
@@ -127,4 +127,4 @@ The entries under `SwiftUI/NavigationView` reference `compile_navigation_view`, 
 - E2 and E3: `title_change_default`, `title_change_styled`, and `item_resize` record mounting and one state change, including all three body counts and the geometry and title after each step.
 - The holdout covers titled mounting with the explicit stack style and a differently sized toolbar item, untitled fixed content, a title change with the shorthand style, and state-driven resizing of a toolbar item. Its public counterparts vary the inputs and record the same observations.
 
-The mounted probes record local and outer preference frames, navigation controller stack sizes and top titles, navigation bar frames and label texts, and the hosting view's structural snapshot after settling the run loop. The previous key window and animation setting are restored on return. No oracle observations have been recorded yet.
+The mounted probes record local and outer preference frames, navigation controller stack sizes and top titles, navigation bar frames and label texts, and the hosting view's structural snapshot after settling the run loop. The previous key window and animation setting are restored on return. The first oracle run recorded the body kind and rejected direct access to the body witness. The two probes that encountered an empty bar-frame array stopped inside ProbeKit because a geometry record requires a number. Their repaired record uses exact comparison for empty arrays and geometry comparison for nonempty arrays.
