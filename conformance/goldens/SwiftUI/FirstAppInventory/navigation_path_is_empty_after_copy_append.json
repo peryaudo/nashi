@@ -1,0 +1,18 @@
+{
+  "probe": "SwiftUI/FirstAppInventory/navigation_path_is_empty_after_copy_append",
+  "records": [
+    {
+      "key": "originalIsEmpty",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "copyIsEmpty",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "648202637148f01967da954c276fb2ec2e6defae923069e7a301aa5939c62f02"
+}

@@ -1,0 +1,13 @@
+{
+  "probe": "SwiftUI/FirstAppInventory/navigation_path_is_empty_after_hashable_append",
+  "records": [
+    {
+      "key": "isEmpty",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "1b1796d1d937f3ccbfe728df5051adeb9e19da1aeea0fadd74fabedebf47e146"
+}
