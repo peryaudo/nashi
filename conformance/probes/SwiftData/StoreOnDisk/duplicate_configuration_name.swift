@@ -70,19 +70,11 @@ func probe_SwiftData_StoreOnDisk_duplicate_configuration_name(_ r: Recorder) {
         try removeStore(first.url)
         try removeStore(second.url)
         defer { try? removeStore(first.url); try? removeStore(second.url) }
-        do {
-            let container = try ModelContainer(for: schema, configurations: [first, second])
-            let context = ModelContext(container)
-            context.autosaveEnabled = false
-            context.insert(Row(1, "row"))
-            context.insert(Other(7))
-            try context.save()
-        }
-        r.record("files", [first, second].map { FileManager.default.fileExists(atPath: $0.url.path) })
         let container = try ModelContainer(for: schema, configurations: [first, second])
         let context = ModelContext(container)
         context.autosaveEnabled = false
-        r.record("rows", try context.fetch(FetchDescriptor<Row>()).map { $0.label })
-        r.record("others", try context.fetch(FetchDescriptor<Other>()).map { $0.value })
+        r.record("opened", true)
+        r.record("configurationCount", container.configurations.count)
+        r.record("files", [first, second].map { FileManager.default.fileExists(atPath: $0.url.path) })
     } catch { recordError(error, r) }
 }

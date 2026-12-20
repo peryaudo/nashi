@@ -247,3 +247,15 @@ The holdout set in `conformance/holdout/` covers sorted and limited fetches, uns
 relationship membership and moves, unique replacement, sequential writers and a removed store, with
 other inputs. All of these behaviors have public probes. No observation in either set is credited as
 oracle evidence until a golden is produced.
+
+## Ended the process
+
+The first oracle request for `duplicate_configuration_name` ended in a fatal error when
+`ModelContext.insert(_:)` was asked to insert `Row(1, "row")` into a newly opened, empty on-disk
+container with two configurations of the same name and URL, one describing `Row` and the other
+`Other`. The diagnostic says a store that can hold the row could not be identified. In general,
+an insertion requires a store in the container that accepts the inserted model's entity; the
+observation does not show that configurations with duplicate URLs always fail at initialization.
+The repaired probe stops after container creation and records its configurations and file existence.
+`duplicate_configuration_same_schema` uses two equal configurations of the same schema and URL;
+`two_configurations` uses distinct names and URLs and exercises the inserts and reopening.
