@@ -23,7 +23,6 @@ line is gone. A completed milestone is one line under "Completed milestones". Ot
 
 ## M11 First app first: declarations (ADR-0261)
 
-- [ ] app FirstApp/Compiles -- `./nashi build apps/clean-architecture-swiftui/src` exits 0 and leaves the executable of the app.
 
 ## M6 First app first: images (ADR-0261)
 
