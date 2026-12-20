@@ -39,10 +39,14 @@ struct SymbolGraph: Decodable {
     }
 
     struct Symbol: Decodable {
+        struct Identifier: Decodable {
+            var precise: String
+        }
         struct Location: Decodable {
             var uri: String
         }
 
+        var identifier: Identifier
         var location: Location?
         var pathComponents: [String]
 
@@ -53,8 +57,15 @@ struct SymbolGraph: Decodable {
         var names: Names
     }
 
+    struct Relationship: Decodable {
+        var kind: String
+        var source: String
+        var target: String
+    }
+
     var module: Module
     var symbols: [Symbol]
+    var relationships: [Relationship]
 
     /// The file names in the `symbols` directory of a build, sorted, and the graph of the module itself.
     static func read(_ built: URL) throws -> (files: [String], graph: SymbolGraph) {
@@ -417,7 +428,8 @@ final class UIKitPublicSymbolTests: XCTestCase {
             .map(\.name).sorted()
         XCTAssertFalse(expected.isEmpty)
         XCTAssertEqual(Set(expected).count, expected.count)
-        let declared = try declaredSymbols(in: build.module, sources: repository.appendingPathComponent("Sources/UIKit"))
+        let declared = try declaredSymbols(in: build.module, sources: repository.appendingPathComponent("Sources/UIKit"),
+                                           documented: Set(docs.symbols.map(\.name)))
         let otherAreas = Set(docs.symbols.filter { $0.area != "UIKit/UIColor" }.map(\.name))
         XCTAssertEqual(declared.filter { !otherAreas.contains($0) }, expected)
     }
@@ -447,20 +459,39 @@ final class UIKitPublicSymbolTests: XCTestCase {
 
     private func undocumentedSymbols(in output: URL, sources: URL) throws -> [String] {
         let documented = Set(try apiDocs().symbols.map(\.name))
-        return try declaredSymbols(in: output, sources: sources).filter { !documented.contains($0) }
+        return try declaredSymbols(in: output, sources: sources, documented: documented).filter { !documented.contains($0) }
     }
 
-    private func declaredSymbols(in output: URL, sources: URL) throws -> [String] {
+    private func declaredSymbols(in output: URL, sources: URL, documented: Set<String> = []) throws -> [String] {
         let (files, _) = try SymbolGraph.read(output)
         let prefix = sources.standardizedFileURL.path + "/"
         var names: [String] = []
         for file in files {
             let path = output.appendingPathComponent("symbols").appendingPathComponent(file)
             let graph = try JSONDecoder().decode(SymbolGraph.self, from: Data(contentsOf: path))
+            let symbols = Dictionary(uniqueKeysWithValues: graph.symbols.map {
+                ($0.identifier.precise, $0.pathComponents.joined(separator: "."))
+            })
+            let overrides = Dictionary(grouping: graph.relationships.filter { $0.kind == "overrides" }, by: \.source)
+            // An override of a documented member can use its inherited inventory entry.
+            func inheritsDocumentedMember(_ identifier: String) -> Bool {
+                var current = identifier
+                var visited = Set<String>()
+                while visited.insert(current).inserted,
+                      let relations = overrides[current], relations.count == 1,
+                      let relation = relations.first, let name = symbols[relation.target] {
+                    if documented.contains(name) { return true }
+                    current = relation.target
+                }
+                return false
+            }
             for symbol in graph.symbols {
                 if let uri = symbol.location?.uri, let location = URL(string: uri), location.isFileURL,
                    location.standardizedFileURL.path.hasPrefix(prefix) {
-                    names.append(symbol.pathComponents.joined(separator: "."))
+                    let name = symbol.pathComponents.joined(separator: ".")
+                    if documented.contains(name) || !inheritsDocumentedMember(symbol.identifier.precise) {
+                        names.append(name)
+                    }
                 }
             }
         }
@@ -497,6 +528,33 @@ final class UIKitPublicSymbolTests: XCTestCase {
         let sources = documented.out.deletingLastPathComponent().appendingPathComponent("sources")
         XCTAssertEqual(try declaredSymbols(in: documented.out, sources: sources), ["UIView"])
         XCTAssertEqual(try undocumentedSymbols(in: documented.out, sources: sources), [])
+    }
+
+    func testDocumentedOverridesPassTheInventoryCheck() throws {
+        let build = try ModuleBuild.made()
+        let source = """
+            public class UIResponder {
+                public var next: UIResponder? { nil }
+                public var nashiUnknown: Int { 0 }
+            }
+            public class UIView: UIResponder {
+                public override var next: UIResponder? { nil }
+                public override var nashiUnknown: Int { 1 }
+            }
+            public class UIWindow: UIView {
+                public override var next: UIResponder? { nil }
+            }
+            """
+        let built = try build.build(["One.swift": source], name: "documented-overrides")
+        XCTAssertTrue(built.ended.silentSuccess, built.ended.everything)
+        let sources = built.out.deletingLastPathComponent().appendingPathComponent("sources")
+        XCTAssertEqual(try declaredSymbols(in: built.out, sources: sources), [
+            "UIResponder", "UIResponder.nashiUnknown", "UIResponder.next", "UIView", "UIView.nashiUnknown",
+            "UIView.next", "UIWindow", "UIWindow.next"
+        ])
+        XCTAssertEqual(try undocumentedSymbols(in: built.out, sources: sources), [
+            "UIResponder.nashiUnknown", "UIView.nashiUnknown"
+        ])
     }
 }
 
