@@ -1,0 +1,116 @@
+{
+  "probe": "SwiftData/Store/sort_optional_related_pending",
+  "records": [
+    {
+      "key": "saved.codes",
+      "kind": "value",
+      "value": [20, 10]
+    },
+    {
+      "key": "saved.scores",
+      "kind": "value",
+      "value": [1, 9]
+    },
+    {
+      "key": "saved.childIdentity",
+      "kind": "value",
+      "value": [
+        [true, false],
+        [false, true]
+      ]
+    },
+    {
+      "key": "saved.parentIdentity",
+      "kind": "value",
+      "value": [
+        [true, false],
+        [false, true]
+      ]
+    },
+    {
+      "key": "saved.heldScores",
+      "kind": "value",
+      "value": [1, 9]
+    },
+    {
+      "key": "saved.pending",
+      "kind": "value",
+      "value": [false, false, false]
+    },
+    {
+      "key": "including.codes",
+      "kind": "value",
+      "value": [10, 20]
+    },
+    {
+      "key": "including.scores",
+      "kind": "value",
+      "value": [0, 12]
+    },
+    {
+      "key": "including.childIdentity",
+      "kind": "value",
+      "value": [
+        [false, true],
+        [true, false]
+      ]
+    },
+    {
+      "key": "including.parentIdentity",
+      "kind": "value",
+      "value": [
+        [false, true],
+        [true, false]
+      ]
+    },
+    {
+      "key": "including.heldScores",
+      "kind": "value",
+      "value": [12, 0]
+    },
+    {
+      "key": "including.pending",
+      "kind": "value",
+      "value": [true, true, true]
+    },
+    {
+      "key": "excluding.codes",
+      "kind": "value",
+      "value": [20, 10]
+    },
+    {
+      "key": "excluding.scores",
+      "kind": "value",
+      "value": [12, 0]
+    },
+    {
+      "key": "excluding.childIdentity",
+      "kind": "value",
+      "value": [
+        [true, false],
+        [false, true]
+      ]
+    },
+    {
+      "key": "excluding.parentIdentity",
+      "kind": "value",
+      "value": [
+        [true, false],
+        [false, true]
+      ]
+    },
+    {
+      "key": "excluding.heldScores",
+      "kind": "value",
+      "value": [12, 0]
+    },
+    {
+      "key": "excluding.pending",
+      "kind": "value",
+      "value": [true, true, true]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "80f1340d93291d9ce1ddbe21f892adccd04f66391ccee3e181998e9dd22877d8"
+}

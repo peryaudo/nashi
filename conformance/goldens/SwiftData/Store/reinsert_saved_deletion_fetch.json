@@ -1,0 +1,118 @@
+{
+  "probe": "SwiftData/Store/reinsert_saved_deletion_fetch",
+  "records": [
+    {
+      "key": "beforeFetch.inserted",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "beforeFetch.attached",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "beforeFetch.deleted",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "beforeFetch.pending",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "true.values",
+      "kind": "value",
+      "value": [7]
+    },
+    {
+      "key": "true.sameObject",
+      "kind": "value",
+      "value": [true]
+    },
+    {
+      "key": "true.sameIdentifier",
+      "kind": "value",
+      "value": [true]
+    },
+    {
+      "key": "true.count",
+      "kind": "value",
+      "value": 1
+    },
+    {
+      "key": "true.afterFetch.inserted",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "true.afterFetch.attached",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "true.afterFetch.deleted",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "true.afterFetch.pending",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "false.values",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "false.sameObject",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "false.sameIdentifier",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "false.count",
+      "kind": "value",
+      "value": 0
+    },
+    {
+      "key": "false.afterFetch.inserted",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "false.afterFetch.attached",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "false.afterFetch.deleted",
+      "kind": "value",
+      "value": false
+    },
+    {
+      "key": "false.afterFetch.pending",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "stored",
+      "kind": "value",
+      "value": []
+    },
+    {
+      "key": "storedIdentifier",
+      "kind": "value",
+      "value": []
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4712a0bb0986168cb95320ad9457e06f364c742195753ca83a31b9b652c10bc7"
+}

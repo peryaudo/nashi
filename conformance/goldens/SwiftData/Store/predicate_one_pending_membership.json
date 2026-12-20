@@ -1,0 +1,104 @@
+{
+  "probe": "SwiftData/Store/predicate_one_pending_membership",
+  "records": [
+    {
+      "key": "saved.codes",
+      "kind": "value",
+      "value": [20]
+    },
+    {
+      "key": "saved.relatedScores",
+      "kind": "value",
+      "value": [2]
+    },
+    {
+      "key": "saved.rootIdentity",
+      "kind": "value",
+      "value": [
+        [false, true]
+      ]
+    },
+    {
+      "key": "saved.heldInverse",
+      "kind": "value",
+      "value": [false, true]
+    },
+    {
+      "key": "saved.heldMembership",
+      "kind": "value",
+      "value": [20]
+    },
+    {
+      "key": "saved.pending",
+      "kind": "value",
+      "value": [false, false, false, false]
+    },
+    {
+      "key": "including.codes",
+      "kind": "value",
+      "value": [10]
+    },
+    {
+      "key": "including.relatedScores",
+      "kind": "value",
+      "value": [2]
+    },
+    {
+      "key": "including.rootIdentity",
+      "kind": "value",
+      "value": [
+        [true, false]
+      ]
+    },
+    {
+      "key": "including.heldInverse",
+      "kind": "value",
+      "value": [true, false]
+    },
+    {
+      "key": "including.heldMembership",
+      "kind": "value",
+      "value": [10]
+    },
+    {
+      "key": "including.pending",
+      "kind": "value",
+      "value": [true, true, true, true]
+    },
+    {
+      "key": "excluding.codes",
+      "kind": "value",
+      "value": [20]
+    },
+    {
+      "key": "excluding.relatedScores",
+      "kind": "value",
+      "value": [2]
+    },
+    {
+      "key": "excluding.rootIdentity",
+      "kind": "value",
+      "value": [
+        [false, true]
+      ]
+    },
+    {
+      "key": "excluding.heldInverse",
+      "kind": "value",
+      "value": [true, true]
+    },
+    {
+      "key": "excluding.heldMembership",
+      "kind": "value",
+      "value": [10]
+    },
+    {
+      "key": "excluding.pending",
+      "kind": "value",
+      "value": [true, true, true, true]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "4e3f076b0c1c8b3345389fefbb05fa1555ba7a531ffa4c3af8df0db81706417b"
+}
