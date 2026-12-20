@@ -46,7 +46,7 @@ These get at most the probes that the first review round holds, and those may fa
 
 ## Open against the oracle
 
-The public probes have oracle goldens. The touch test is `testHostedFormControlBindingsByTouch` in UIKitModuleTests. The test passed in `make test`. Its results are target-only.
+The public probes have oracle goldens. The touch test is `testHostedFormControlBindingsByTouch` in UIKitModuleTests. The test passed in `make test`. Its results are target-only. The target-only `testSegmentedPickerStyleReachesDeferredGeometryContent` also passed in `make test`, exercising a segment tap and verifying that the binding and selected index update in a deferred geometry reader.
 
 After the oracle reruns with repaired `Color.blue` and `Color.green` setup, the area judge reported 58 of 65 passing. All public probes compile. The following seven probes remain open:
 

@@ -1732,6 +1732,51 @@ final class SwiftUIAppSceneTests: XCTestCase {
         XCTAssertTrue(ended.silentSuccess, ended.everything)
     }
 
+    func testSegmentedPickerStyleReachesDeferredGeometryContent() throws {
+        let build = try ModuleBuild.made()
+        var flags = try Flags.read(repository.appendingPathComponent(".build/nashi-target"))
+        flags.swiftc_flags += ["-package-name", "NashiUI"]
+        let source = """
+            import SwiftUI
+            import UIKit
+            import Foundation
+            @MainActor func verify() {
+                final class Model: @unchecked Sendable {
+                    var selection = 1
+                }
+                let model = Model()
+                let host = UIHostingController(rootView: GeometryReader { _ in
+                    Picker("Choice", selection: Binding(get: { model.selection }, set: { model.selection = $0 })) {
+                        Text("One").tag(1)
+                        Text("Two").tag(2)
+                    }
+                }.pickerStyle(.segmented))
+                let window = UIWindow(frame: UIScreen.main.bounds)
+                window.rootViewController = host
+                window.makeKeyAndVisible()
+                window.layoutIfNeeded()
+                let picker = host.view.subviews.compactMap { $0 as? UISegmentedControl }.first!
+                precondition(picker.numberOfSegments == 2 && picker.selectedSegmentIndex == 0)
+                precondition(picker.titleForSegment(at: 0) == "One" && picker.titleForSegment(at: 1) == "Two")
+                UIApplication.shared.injectTap(at: picker.convert(CGPoint(x: picker.bounds.width * 0.75, y: picker.bounds.midY), to: window), in: window)
+                precondition(model.selection == 2)
+                window.layoutIfNeeded()
+                let updated = host.view.subviews.compactMap { $0 as? UISegmentedControl }.first!
+                precondition(updated.selectedSegmentIndex == 1)
+            }
+            MainActor.assumeIsolated { verify() }
+            """
+        let (compiled, program) = try build.compile(source, name: "swiftui-deferred-picker-style", with: flags)
+        XCTAssertTrue(compiled.silentSuccess, compiled.everything)
+        guard compiled.silentSuccess else { return }
+        let fonts = repository.appendingPathComponent("conformance/fonts")
+        let ended = try execute(["/usr/bin/env",
+                                 "NASHI_SYSTEM_FONT_REGULAR=\(fonts.appendingPathComponent("LiberationSans-Regular.ttf").path)",
+                                 "NASHI_SYSTEM_FONT_BOLD=\(fonts.appendingPathComponent("LiberationSans-Bold.ttf").path)",
+                                 program.path])
+        XCTAssertTrue(ended.silentSuccess, ended.everything)
+    }
+
     func testHostedControlTapActions() throws {
         let build = try ModuleBuild.made()
         var flags = try Flags.read(repository.appendingPathComponent(".build/nashi-target"))

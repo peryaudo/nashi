@@ -2718,8 +2718,8 @@ extension Optional: PickerOptional {
     fileprivate static var wrappedType: Any.Type { Wrapped.self }
 }
 
-private enum SegmentedStyleScope {
-    @TaskLocal static var active = false
+private enum SegmentedPickerStyleKey: EnvironmentKey {
+    static let defaultValue = false
 }
 
 internal nonisolated struct PickerStyleLayoutView<Content: View, Style: PickerStyle>: View, LayoutView {
@@ -2727,9 +2727,9 @@ internal nonisolated struct PickerStyleLayoutView<Content: View, Style: PickerSt
     let style: Style
     var body: Never { nashiUnimplemented("PrimitiveView.body") }
     @MainActor fileprivate func layout(engine: ViewEngine, node: ViewNode, environment: EnvironmentValues, revision: Int) -> ViewLayout {
-        SegmentedStyleScope.$active.withValue(style is SegmentedPickerStyle) {
-            engine.build(content, node: node.child(0), environment: environment, revision: revision)
-        }
+        var next = environment
+        next[SegmentedPickerStyleKey.self] = style is SegmentedPickerStyle
+        return engine.build(content, node: node.child(0), environment: next, revision: revision)
     }
 }
 
@@ -2839,7 +2839,7 @@ extension Slider: LayoutView {
 
 extension Picker: LayoutView {
     @MainActor fileprivate func layout(engine: ViewEngine, node: ViewNode, environment: EnvironmentValues, revision: Int) -> ViewLayout {
-        guard SegmentedStyleScope.active else { nashiUnimplemented("Picker automatic style") }
+        guard environment[SegmentedPickerStyleKey.self] else { nashiUnimplemented("Picker automatic style") }
         let options = engine.build(content, node: node.child(0), environment: environment, revision: revision).options
         let selectedValue = EvaluationContext.evaluate(on: node) { selection.wrappedValue }
         let tags = options.map { option -> SelectionValue? in
