@@ -43,9 +43,7 @@ public protocol Animatable {}
     public nonisolated var customMirror: Mirror { nashiUnimplemented("Animation.customMirror") }
 }
 
-@frozen public nonisolated struct AnyView: View {
-    public var body: Never { return nashiUnimplemented("AnyView.body") }
-}
+@frozen public nonisolated struct AnyView {}
 
 @MainActor @preconcurrency public protocol App {
     associatedtype Body : Scene
@@ -70,11 +68,10 @@ public nonisolated struct CircularProgressViewStyle: ProgressViewStyle {
     public nonisolated init() { nashiUnimplemented("CircularProgressViewStyle.init()") }
 }
 
-@frozen public nonisolated struct Color: CustomStringConvertible, Equatable, Hashable, ShapeStyle, Sendable, View {
+@frozen public nonisolated struct Color: CustomStringConvertible, Equatable, Hashable, ShapeStyle, Sendable {
     public init(_ color: UIColor) { nashiUnimplemented("Color.init(_:)") }
     public static var clear: Color { nashiUnimplemented("Color.clear") }
     public static var red: Color { nashiUnimplemented("Color.red") }
-    public var body: Never { return nashiUnimplemented("Color.body") }
     public nonisolated static func == (lhs: Self, rhs: Self) -> Bool { nashiUnimplemented("Color.==") }
     public nonisolated func hash(into hasher: inout Hasher) { nashiUnimplemented("Color.hash(into:)") }
     public nonisolated var description: String { nashiUnimplemented("Color.description") }
@@ -108,9 +105,8 @@ public enum ContentSizeCategory: CaseIterable, Equatable, Hashable, Sendable {
     public static var allCases: [ContentSizeCategory] { nashiUnimplemented("ContentSizeCategory.allCases") }
 }
 
-public nonisolated struct Divider: View {
+public nonisolated struct Divider {
     public nonisolated init() { nashiUnimplemented("Divider.init()") }
-    public var body: Never { return nashiUnimplemented("Divider.body") }
 }
 
 public protocol DynamicProperty {
@@ -178,9 +174,7 @@ public struct EnvironmentValues: CustomStringConvertible {
     public nonisolated var description: String { nashiUnimplemented("EnvironmentValues.description") }
 }
 
-@frozen public nonisolated struct EquatableView<Content>: View where Content : Equatable, Content : View {
-    public var body: Never { return nashiUnimplemented("EquatableView.body") }
-}
+@frozen public nonisolated struct EquatableView<Content> where Content : Equatable, Content : View {}
 
 @frozen public struct FillStyle: BitwiseCopyable, Equatable, Sendable {
     public init(eoFill: Bool = false, antialiased: Bool = true) { nashiUnimplemented("FillStyle.init(eoFill:antialiased:)") }
@@ -213,13 +207,11 @@ public struct GeometryProxy {
     public var size: CGSize { nashiUnimplemented("GeometryProxy.size") }
 }
 
-@frozen public nonisolated struct GeometryReader<Content>: View where Content : View {
+@frozen public nonisolated struct GeometryReader<Content> where Content : View {
     public nonisolated init(@ViewBuilder content: @escaping (GeometryProxy) -> Content) { nashiUnimplemented("GeometryReader.init(content:)") }
-    public var body: Never { return nashiUnimplemented("GeometryReader.body") }
 }
 
 @frozen public struct Group<Content> {
-    @MainActor public var body: Never { return nashiUnimplemented("Group.body") }
     public nonisolated init(@ViewBuilder content: () -> Content) where Content : View { nashiUnimplemented("Group.init(content:)") }
 }
 
@@ -233,19 +225,17 @@ public struct GroupedListStyle: ListStyle {
     public nonisolated static func == (lhs: Self, rhs: Self) -> Bool { nashiUnimplemented("HorizontalAlignment.==") }
 }
 
-@frozen public nonisolated struct HStack<Content>: View where Content : View {
+@frozen public nonisolated struct HStack<Content> where Content : View {
     public nonisolated init(alignment: VerticalAlignment = .center, spacing: CGFloat? = nil, @ViewBuilder content: () -> Content) { nashiUnimplemented("HStack.init(alignment:spacing:content:)") }
-    public var body: Never { return nashiUnimplemented("HStack.body") }
 }
 
-@frozen public nonisolated struct Image: Equatable, Sendable, View {
+@frozen public nonisolated struct Image: Equatable, Sendable {
     public enum ResizingMode: Equatable, Hashable, Sendable {
         case stretch
         case tile
     }
     public init(uiImage: UIImage) { nashiUnimplemented("Image.init(uiImage:)") }
     public func resizable(capInsets: EdgeInsets = EdgeInsets(), resizingMode: Image.ResizingMode = .stretch) -> Image { nashiUnimplemented("Image.resizable(capInsets:resizingMode:)") }
-    public var body: Never { return nashiUnimplemented("Image.body") }
     public nonisolated static func == (lhs: Self, rhs: Self) -> Bool { nashiUnimplemented("Image.==") }
 }
 
@@ -262,7 +252,6 @@ public enum LayoutDirection: CaseIterable, Equatable, Hashable, Sendable {
 
 public nonisolated struct List<SelectionValue, Content>: View where SelectionValue : Hashable, Content : View {
     public nonisolated init(@ViewBuilder content: () -> Content) where SelectionValue == Never { nashiUnimplemented("List.init(content:)") }
-    public nonisolated init<Data, ID, RowContent>(_ data: Data, id: KeyPath<Data.Element, ID>, @ViewBuilder rowContent: @escaping (Data.Element) -> RowContent) where Content == ForEach<Data, ID, RowContent>, Data : RandomAccessCollection, ID : Hashable, RowContent : View, SelectionValue == Never { nashiUnimplemented("List.init(_:id:rowContent:)") }
     public var body: Never { return nashiUnimplemented("List.body") }
 }
 
@@ -321,8 +310,6 @@ public protocol NavigationViewStyle {}
 }
 
 public nonisolated struct Picker<Label, SelectionValue, Content>: View where Label : View, SelectionValue : Hashable, Content : View {
-    public nonisolated init(_ titleKey: LocalizedStringKey, selection: Binding<SelectionValue>, @ViewBuilder content: () -> Content) where Label == Text { nashiUnimplemented("Picker.init(_:selection:content:)") }
-    public nonisolated init<S>(_ title: S, selection: Binding<SelectionValue>, @ViewBuilder content: () -> Content) where S : StringProtocol, Label == Text { nashiUnimplemented("Picker.init(_:selection:content:)") }
     public var body: Never { return nashiUnimplemented("Picker.body") }
 }
 
@@ -407,9 +394,8 @@ public nonisolated struct Slider<Label, ValueLabel>: View where Label : View, Va
     public var body: Never { return nashiUnimplemented("Slider.body") }
 }
 
-@frozen public nonisolated struct Spacer: BitwiseCopyable, Sendable, View {
+@frozen public nonisolated struct Spacer: BitwiseCopyable, Sendable {
     public init(minLength: CGFloat? = nil) { nashiUnimplemented("Spacer.init(minLength:)") }
-    public var body: Never { return nashiUnimplemented("Spacer.body") }
 }
 
 public struct StackNavigationViewStyle: NavigationViewStyle {
@@ -427,13 +413,12 @@ public struct StackNavigationViewStyle: NavigationViewStyle {
     public nonisolated static func == (lhs: Self, rhs: Self) -> Bool { nashiUnimplemented("StrokeStyle.==") }
 }
 
-@frozen public nonisolated struct Text: Equatable, Sendable, View {
+@frozen public nonisolated struct Text: Equatable, Sendable {
     public init<S>(_ content: S) where S : StringProtocol { nashiUnimplemented("Text.init(_:)") }
     public init(_ key: LocalizedStringKey, tableName: String? = nil, bundle: Bundle? = nil, comment: StaticString? = nil) { nashiUnimplemented("Text.init(_:tableName:bundle:comment:)") }
     public nonisolated func bold() -> Text { nashiUnimplemented("Text.bold()") }
     public nonisolated func font(_ font: Font?) -> Text { nashiUnimplemented("Text.font(_:)") }
     public nonisolated func fontWeight(_ weight: Font.Weight?) -> Text { nashiUnimplemented("Text.fontWeight(_:)") }
-    public var body: Never { return nashiUnimplemented("Text.body") }
     public nonisolated static func == (lhs: Self, rhs: Self) -> Bool { nashiUnimplemented("Text.==") }
 }
 
@@ -459,18 +444,15 @@ public nonisolated struct Toggle<Label>: View where Label : View {
     public static func buildExpression<Content>(_ content: Content) -> Content where Content : ToolbarContent { nashiUnimplemented("ToolbarContentBuilder.buildExpression(_:)") }
 }
 
-public nonisolated struct ToolbarItem<ID, Content>: ToolbarContent where Content : View {
+public nonisolated struct ToolbarItem<ID, Content> where Content : View {
     public nonisolated init(placement: ToolbarItemPlacement = .automatic, @ViewBuilder content: () -> Content) where ID == Void { nashiUnimplemented("ToolbarItem.init(placement:content:)") }
-    public var body: Never { return nashiUnimplemented("ToolbarItem.body") }
 }
 
 public struct ToolbarItemPlacement {
     public static var automatic: ToolbarItemPlacement { nashiUnimplemented("ToolbarItemPlacement.automatic") }
 }
 
-@frozen public nonisolated struct TupleView<T>: View {
-    public var body: Never { return nashiUnimplemented("TupleView.body") }
-}
+@frozen public nonisolated struct TupleView<T> {}
 
 @MainActor @preconcurrency @propertyWrapper public struct UIApplicationDelegateAdaptor<DelegateType>: Sendable, DynamicProperty where DelegateType : NSObject, DelegateType : UIApplicationDelegate {
     @MainActor @preconcurrency public init(_ delegateType: DelegateType.Type = DelegateType.self) { nashiUnimplemented("UIApplicationDelegateAdaptor.init(_:)") }
@@ -514,9 +496,8 @@ public extension ViewModifier where Body == Never {
     @MainActor @preconcurrency func body(content: Content) -> Body { return nashiUnimplemented("ViewModifier.body(content:)") }
 }
 
-@frozen public nonisolated struct VStack<Content>: View where Content : View {
+@frozen public nonisolated struct VStack<Content> where Content : View {
     public nonisolated init(alignment: HorizontalAlignment = .center, spacing: CGFloat? = nil, @ViewBuilder content: () -> Content) { nashiUnimplemented("VStack.init(alignment:spacing:content:)") }
-    public var body: Never { return nashiUnimplemented("VStack.body") }
 }
 
 public nonisolated struct WindowGroup<Content>: Scene where Content : View {
@@ -525,9 +506,8 @@ public nonisolated struct WindowGroup<Content>: Scene where Content : View {
     public var body: Never { return nashiUnimplemented("WindowGroup.body") }
 }
 
-@frozen public nonisolated struct ZStack<Content>: View where Content : View {
+@frozen public nonisolated struct ZStack<Content> where Content : View {
     public nonisolated init(alignment: Alignment = .center, @ViewBuilder content: () -> Content) { nashiUnimplemented("ZStack.init(alignment:content:)") }
-    public var body: Never { return nashiUnimplemented("ZStack.body") }
 }
 
 public extension View {
@@ -588,19 +568,7 @@ public extension Shape {
     nonisolated func stroke<S>(_ content: S, style: StrokeStyle) -> some View where S : ShapeStyle { nashiUnimplemented("Shape.stroke(_:style:)") }
 }
 
-extension Group: View where Content: View {}
-
-extension Group: Scene where Content: Scene {}
-
-extension Group: ToolbarContent where Content: ToolbarContent {}
-
-extension ForEach: View where Content: View { public var body: Never { return nashiUnimplemented("ForEach.body") } }
-
 extension ModifiedContent: View where Content: View, Modifier: ViewModifier { public var body: Never { return nashiUnimplemented("ModifiedContent.body") } }
-
-extension Section: View where Parent: View, Content: View, Footer: View { public var body: Never { return nashiUnimplemented("Section.body") } }
-
-extension Optional: View where Wrapped: View { public var body: Never { return nashiUnimplemented("Optional.body") } }
 
 extension Never: View, Scene, ToolbarContent { public var body: Never { return nashiUnimplemented("Never.body") } }
 

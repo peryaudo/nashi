@@ -585,3 +585,14 @@ The interpolation overloads omit the `_FormatSpecifiable` constraint and
 witnesses and oracle observations remain as recorded above. The signature differences
 and the affected probes are in the known-gaps document. The explicit trapping
 `Binding.formIndex(after:)` and `formIndex(before:)` witnesses remain in place.
+
+### Explicit conformance witnesses
+
+The [WitnessInventory baseline](WitnessInventory.md) records explicit protocol
+members and the compiler diagnostics for concrete getters that were rejected.
+Under the declaration goal, the target declares the inventoried witnesses,
+including `EmptyView.body` and `Never.body` whose `Never` metatypes are established
+by `compile_EmptyView_Body` and `compile_Never_Body`. The conformances requiring
+an unentered concrete witness are omitted, together with initializer signatures
+that cannot be expressed without those conformances. The known-gaps document
+lists these conformances and their dependent probes.
