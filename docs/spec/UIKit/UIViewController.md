@@ -30,6 +30,8 @@ the question stays there as the description of its probe. In a log, "A > B" mean
 - C11. Outside a window, both forms return: the child's view put into the view of a controller that is not its parent
   (`wrong_view_parent`), and `addChild(_:)` after the view was put there (`wrong_controller_parent`). This is weaker than D7.
 - C12. The raw value of `hierarchyInconsistencyException` is `UIViewControllerHierarchyInconsistency` (`exception_name`).
+- C13. Explicit `didMove(toParent:)` after `addChild(_:)` without loaded views appends `did` to the previous `will` callback.
+  Parent identity and membership remain set, and neither view loads (`did_move_without_view`).
 
 ### Appearance
 
@@ -244,6 +246,7 @@ Every other member has an entry and, where its types exist, a declaration that t
   `@frozen`. This is a rule of Nashi's build and not a fact of the pages: without it the module's clients see a resilient type, and the
   compiler aborts without a diagnostic in a client that holds one in a `let` (ADR-0262, second amendment). Any value type added here
   with that conformance follows the rule, and its stored properties are then part of its fixed layout.
+  `compile_immutable_value_fields` records successful compilation of a client aggregate with both types as immutable stored fields.
 - `UIEdgeInsets` is `Codable`. No page says in what form it is encoded; E3 records it.
 
 ## Documented behavior
@@ -348,7 +351,7 @@ override calls super, as the pages require. "State" means, read inside each call
 - C12. `hierarchyInconsistencyException.rawValue`, whole.
 - C13. Completing containment without a transition or loaded views (D2): after `addChild(_:)`, call
   `didMove(toParent:)` explicitly. Record the callbacks before and after the call, membership and parent identity,
-  and whether either view loads (`did_move_without_view`). The holdout covers the same completion with an existing sibling.
+  and whether either view loads (`did_move_without_view`).
 
 ### Appearance in a visible window
 

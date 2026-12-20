@@ -26,8 +26,8 @@ area's probes reported (see "Target diagnostics"); a later judge's output replac
    - Oracle: the whole presentation with its completion, then B `viewWillDisappear`, A `viewWillAppear`, A `viewIsAppearing`, where
      the log ends. `completed` and `clear` are false: the dismissal was not over when the probe's 0.94-second bound was reached.
      With the root's setup the run-loop time is 0.97 seconds, so the one second a probe may last leaves no room for a longer wait.
-   - Target: the probe fails. The target ends both animations at once, so its dismissal runs to its completion and its log goes on
-     where the golden stops. The order after that point with both calls animated is not verified by any golden.
+   - Target: the probe fails. The target ends both animations at once, so `completed` and `clear` are true and its log has 22 events
+     rather than the oracle's 19. The order after that point with both calls animated is not verified by any golden.
    - `present_animated_then_dismiss_immediate` and `present_immediate_then_dismiss_animated`, each with one animated call, have
      complete goldens and are not of this kind: they have to pass.
 2. The safe-area insets of a window whose frame is smaller than the screen or reaches beyond it: `window_below_top`,
@@ -49,7 +49,9 @@ area's probes reported (see "Target diagnostics"); a later judge's output replac
 - The presentation styles `currentContext`, `overCurrentContext`, `popover` and `custom`, and the search for a presentation context.
 - `presentationController`, `activePresentationController`, `sheetPresentationController`, `popoverPresentationController` and the
   adaptive delegate.
-- The private views around a sheet are a gap (S1 of the memo, `sheet_structure`).
+- The private views around a sheet are a gap (S1 of the memo, `sheet_structure`). The oracle records a sheet wrapper with a
+  gray tint of alpha 0.8 and an additional UIView child in its second child. The target snapshot has its default blue tint
+  of alpha 1 and lacks that additional child.
 - `viewWillTransition(to:with:)` and `willTransition(to:with:)`, which the class has from `UIContentContainer`, and the requirements of
   `UITraitEnvironment` and `UITraitChangeObservable`. They belong to those protocols and have no entries.
 - `traitOverrides`, `updateTraitsIfNeeded()`, `overrideUserInterfaceStyle`, `setOverrideTraitCollection(_:forChild:)`,
@@ -154,7 +156,8 @@ The compile probes waiting for these types are named below (the
   pass. The full area run builds in two attempts and reports 88 compile failures,
   all in the groups of missing types listed above. The 19 recorder crashes are resolved,
   and all twelve probes of nonfinite additional insets pass. The latest judge reports
-  239/329 passing. The 90 failures consist of the 88 missing-type compile probes,
+  241/331 passing. Both newly recorded probes, `did_move_without_view` and
+  `compile_immutable_value_fields`, pass. The 90 failures consist of the 88 missing-type compile probes,
   `present_then_dismiss_animated` (incomplete oracle recording), and `sheet_structure` (private adaptive presentation views).
 - All public safe-area and root geometry probes pass, including `window_vertical_overlap`, the eight fixed-bottom sweeps and the four
   window-top sweeps. Both rapid-root probes and both manual-subtree probes also pass.
