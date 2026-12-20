@@ -313,7 +313,7 @@ unknown large title display mode. Precondition: use a documented large title dis
 with large titles enabled. Merely constructing and storing the unknown value succeeds, as `large_title_unknown_raw`
 records. `large_unknown_before_negative` and `large_unknown_before_above` observe the controller's stored mode and
 stack before enabling large titles or showing the window. `large_known_layout_lower` and `large_known_layout_upper`
-show the nearest valid raw values (0 and 3) with the same title and record the labels. Those four probes await the oracle.
+show the nearest valid raw values (0 and 3) with the same title and record the labels. Those four public probes have goldens that confirm the observation.
 
 ## Oracle observations used
 
@@ -327,12 +327,12 @@ show the nearest valid raw values (0 and 3) with the same title and record the l
 - N24–N26: `geometry_inline`, `geometry_large_always`, `geometry_large_automatic`, `geometry_large_inline`, `geometry_never_to_inline`, `geometry_never_to_automatic` show 54-point inline and 106-point expanded bars. Inline mode is small at the root and large with a previous item. Content fills the root and its safe-area top is the bar's bottom. The offscreen fallback in `geometry_offscreen` is 44 points at y=10, without a content safe-area adjustment. `geometry_child_100` gives y=10 for a visible child with no top safe inset.
 - N30–N35: `labels_back_default`, `labels_back_generic`, `labels_back_minimal`, `labels_large_to_inline`, `labels_empty`, `labels_nil`, `hits_back` show no implicit back-title label, 17-point inline title and 34-point large title with hidden inline title, no inline labels for nil or empty text (`snapshot_root_untitled_large` records a single space in the large label), and a 44-by-44 back hit region at x=16 when no explicit back title is supplied. `labels_custom_back_title` also records a 17-point back title label when one is supplied explicitly; `hits_short_back` and `hits_long_back` record wider buttons of 81.333333 and 205.666667 points respectively. This contradicts the documentation's suggestion that the default mode displays back text. The oracle font widths are not established by the available system font substitute.
 
-- N10–N14: `push_shown`, `pop_shown`, `push_pop_one_turn`, `two_pushes_one_turn` observe a committed stack before attachment and appearance callbacks, with nonanimated attachment occurring on the next layout turn. The animated probes `push_animated`, `pop_animated`, `show_controller` and `replace_animated` still observe unfinished transitions at their final recorded point, unlike the item's end-at-once scope.
+- N10–N14: `push_shown`, `pop_shown`, `push_pop_one_turn`, `two_pushes_one_turn` observe a committed stack before attachment and appearance callbacks, with nonanimated attachment occurring on the next layout turn. The revised `push_animated`, `pop_animated`, and `show_controller` goldens record completed appearance callbacks with the animated flag true. `replace_animated` and `mixed_pushes_one_turn` also record an intermediate return stack while animation is still active, which differs from the target scope.
 - N28: `scroll_root_200_inline`, `scroll_root_200_large`, `scroll_root_1400_inline`, and `scroll_root_1400_large` confirm that the content scroll view adjusts vertically even when its content is shorter than the viewport.
 
 - N32: `labels_long_title` records the text without its trailing space and caps the rendered label to the bar's margins. `labels_long_title_pushed` leaves 72 points on the leading side for the back button.
 
-### Follow-up probes awaiting oracle verification
+### Follow-up oracle observations
 
 - N30–N33: each label record now retains its text, visibility and frame and adds the font's ascender, descender and line height, the
   text size measured with `NSString.size(withAttributes:)`, the bar's safe rectangle and the label container's frame. The leading,
@@ -345,12 +345,18 @@ show the nearest valid raw values (0 and 3) with the same title and record the l
 - N13–N18: the animated push, pop, replacement, mixed push and show probes retain the returned model stack and record the full state and
   callback journal after the destination appears and the outgoing controller disappears, with a bounded run-loop wait. In a mixed push the
   destination is the actual top controller, since the earlier oracle result had only B on the stack. The completion flag exposes any timeout.
-  The intermediate attachment and appearance observations remain covered by the nonanimated probes. The prior oracle results above predate this repair.
-- N28: the subview scroll cases explicitly set the scroll view's frame to the controller's bounds. They no longer assign an autoresizing mask.
+  The intermediate attachment and appearance observations remain covered by the nonanimated probes. The new goldens confirm completion. Push and show send isAppearing and layout before didDisappear and didAppear. Pop back to an already laid-out controller sends no additional layout callbacks. Mixed push records [A,B] at return and [A,B,C] after completion, and animated replacement records [C,D,A,B] at return and [D,A,B] at completion. These return stacks are intermediate animation state.
+- N28: the subview scroll cases explicitly set the scroll view's frame to the controller's bounds. They no longer assign an autoresizing mask; their new goldens confirm the same navigation content insets for both short and tall scroll subviews.
 - N36: separate public value probes repeat the snapshot setups for titled, untitled-large and popped roots and record the label values. The original
   structural snapshots remain intact, including their label nodes and text fields. The target snapshot recorder's missing text support is a known gap.
 - N32 and N1: leading whitespace, an embedded newline and whitespace-only titles have distinct label probes. For both title and back-button
   display modes, unknown raw values immediately outside the domain and 42 are tested for construction and assignment; neighboring unknown raw values
   also have individual shown-layout probes when construction succeeds. The oracle confirmed construction and storage for both modes; the unknown back-button modes were accepted in the shown layout. The unknown large-title layouts ended the process, as recorded above.
+
+The new `labels_leading_whitespace`, `labels_embedded_newline` and `labels_whitespace_only` goldens show that surrounding whitespace is trimmed, embedded line breaks remain in the label text with a single-line frame narrower than the full measured string, and a whitespace-only title is quoted with curly quotation marks. `large_known_layout_upper` shows a 34-point title within the inline bar for a root in inline mode. `back_unknown_layout_negative` and `back_unknown_layout_above` show only the top title label even with an explicit back-button title and an unknown display mode.
+
+The goldens `hits_one_character_back`, `hits_short_back`, `hits_medium_back` and `hits_long_back` give minimum explicit-title button width 81 1/3, then a total width of label width plus 51 1/3 points. The short label is centered in the additional minimum-width space, and explicit titles which are too wide are omitted (`hits_wide_back`, `hits_very_long_back`). The exact fit boundary remains unmeasured because those probes do not measure the requested title when the label is omitted. The combined hit union includes the entire bar and therefore does not distinguish the width of the button. Use the individual descendant hit frames for that information.
+
+The title containers are observed in `labels_root`, `labels_large_to_inline`, `labels_custom_back_title`, `labels_long_title_pushed` and `large_known_layout_upper`: a centered inline label has a centered container, the expanded large title has a full-width lower container of height 52, and the explicit back-title container begins at y=6 with height 32 1/3. The absolute font-dependent measurements still differ between the configured substitute face and the oracle despite the new measurement records.
 
 Label layout with arbitrary Unicode outside the installed font repertoire and safe-area placement for other device idioms remain unprobed.

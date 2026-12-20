@@ -14,8 +14,8 @@ open class UINavigationBar: UIView {
     private let content = NavigationBarContent(frame: .zero)
     private let foreground = UIView(frame: .zero)
     private let backButton = NavigationBackButton(frame: .zero)
-    private var labels: [UILabel] = []
-    private var backTitleLabel: UILabel?
+    private var titleContainers: [UIView] = []
+    private var backTitleContainer: UIView?
     public override init(frame: CGRect) {
         super.init(frame: frame)
         addSubview(content)
@@ -30,17 +30,19 @@ open class UINavigationBar: UIView {
         content.frame = bounds
         foreground.frame = CGRect(x: 0, y: 0, width: bounds.width, height: min(bounds.height, 54))
         backButton.isHidden = !showsBackButton
-        backTitleLabel?.removeFromSuperview()
-        backTitleLabel = nil
+        backTitleContainer?.removeFromSuperview()
+        backTitleContainer = nil
         let backWidth = layoutBackTitle()
         backButton.frame = CGRect(x: 16, y: 0, width: backWidth, height: 44)
-        for label in labels { label.removeFromSuperview() }
-        labels.removeAll()
+        for container in titleContainers { container.removeFromSuperview() }
+        titleContainers.removeAll()
         guard let item = topItem else { return }
-        var title = item.title ?? ""
-        while let last = title.last, last.isWhitespace { title.removeLast() }
-        if usesLargeTitle { addTitle(title.isEmpty ? " " : title, size: 34, large: true) }
-        if !title.isEmpty { addTitle(title, size: 17, large: false) }
+        let originalTitle = item.title ?? ""
+        let trimmed = originalTitle.trimmingCharacters(in: .whitespacesAndNewlines)
+        let title = trimmed.isEmpty && !originalTitle.isEmpty ? "“" + originalTitle + "”" : trimmed
+        let largeInline = prefersLargeTitles && stack.count == 1 && item.largeTitleDisplayMode == .inline
+        if usesLargeTitle || largeInline { addTitle(title.isEmpty ? " " : title, size: 34, large: true) }
+        if !largeInline && !title.isEmpty { addTitle(title, size: 17, large: false) }
         content.insertSubview(backButton, belowSubview: foreground)
     }
     private func layoutBackTitle() -> CGFloat {
@@ -51,33 +53,56 @@ open class UINavigationBar: UIView {
         let measured = (title as NSString).size(withAttributes: [.font: font])
         // The explicit title occupies space beside the indicator. N35 records
         // the combined hit frame, while the label's leading offset is N30.
-        let width = max(0, min(bounds.width - 92, ceil(measured.width * 3) / 3))
-        let label = UILabel(navigationFrame: CGRect(x: 103 / 3, y: 12, width: width, height: 61 / 3))
+        let width = ceil(measured.width * 3) / 3
+        let buttonWidth = max(244 / 3, width + 154 / 3)
+        // Preserve space for the inline title when a back title fits.
+        let inlineTitleWidth = ((topItem?.title ?? "") as NSString).size(withAttributes: [.font: UIFont.systemFont(ofSize: 17, weight: .semibold)]).width
+        guard buttonWidth + inlineTitleWidth + 44 <= bounds.width else { return 44 }
+        let x = ceil((103 / 3 + (buttonWidth - width - 154 / 3) / 2) * 3) / 3
+        let container = NavigationBarContent(frame: CGRect(x: x, y: 6, width: width, height: 97 / 3))
+        container.isUserInteractionEnabled = false
+        let label = UILabel(navigationFrame: CGRect(x: 0, y: 6, width: width, height: 61 / 3))
         label.backgroundColor = .clear
         label.text = title
         label.font = font
         label.isUserInteractionEnabled = false
-        backButton.addSubview(label)
-        backTitleLabel = label
-        return width + 44 + 16
+        container.addSubview(label)
+        backButton.addSubview(container)
+        backTitleContainer = container
+        return buttonWidth
     }
     private var showsBackButton: Bool { backItem != nil && topItem?.hidesBackButton == false }
     private func addTitle(_ title: String, size: CGFloat, large: Bool) {
         let font = UIFont.systemFont(ofSize: size, weight: large ? .bold : .semibold)
-        let measured = (title as NSString).size(withAttributes: [.font: font])
+        let firstLine = String(title.split(omittingEmptySubsequences: false, whereSeparator: \.isNewline).first ?? "")
+        let measured = (firstLine as NSString).size(withAttributes: [.font: font])
         let left: CGFloat = large || !showsBackButton ? 16 : backButton.frame.maxX + 12
         let width = max(0, min(bounds.width - left - 16, ceil(measured.width * 3) / 3))
         let height: CGFloat = large ? 122 / 3 : 62 / 3
-        let x = large ? left : max(left, min(bounds.width - 16 - width, ((bounds.width - width) * 1.5).rounded() / 3))
-        let y: CGFloat = large ? 173 / 3 : usesLargeTitle ? 80 / 3 : 35 / 3
-        let label = UILabel(navigationFrame: CGRect(x: x, y: y, width: width, height: height))
+        let x = large ? left : max(left, min(bounds.width - 16 - width, floor((bounds.width - width) * 1.5) / 3))
+        let largeY: CGFloat = usesLargeTitle ? 173 / 3 : 5 / 3
+        let inlineY: CGFloat = usesLargeTitle ? 80 / 3 : 35 / 3
+        let y = large ? largeY : inlineY
+        let frame = CGRect(x: x, y: y, width: width, height: height)
+        let containerFrame: CGRect
+        if large && usesLargeTitle {
+            containerFrame = CGRect(x: 0, y: bounds.height - 52, width: bounds.width, height: 52)
+        } else if !large && abs(x - (bounds.width - width) / 2) <= CGFloat(1) / 3 {
+            containerFrame = CGRect(x: x, y: y, width: bounds.width - 2 * x, height: height)
+        } else {
+            containerFrame = frame
+        }
+        let container = NavigationBarContent(frame: containerFrame)
+        container.isUserInteractionEnabled = false
+        let label = UILabel(navigationFrame: frame.offsetBy(dx: -containerFrame.minX, dy: -containerFrame.minY))
         label.backgroundColor = .clear
         label.text = title
         label.font = font
         label.isHidden = !large && usesLargeTitle
         label.isUserInteractionEnabled = false
-        content.insertSubview(label, belowSubview: foreground)
-        labels.append(label)
+        container.addSubview(label)
+        content.insertSubview(container, belowSubview: foreground)
+        titleContainers.append(container)
     }
     open func pushItem(_ item: UINavigationItem, animated: Bool) {
         precondition(owner == nil)
@@ -122,7 +147,7 @@ open class UINavigationBar: UIView {
             case .always: large = true
             case .never: large = false
             case .inline: large = index > 0
-            default: break
+            default: preconditionFailure("Unknown large title display mode")
             }
         }
         return large

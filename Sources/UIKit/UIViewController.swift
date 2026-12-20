@@ -470,27 +470,27 @@ open class UIViewController: UIResponder, @preconcurrency NSCoding, NSExtensionR
         for child in appearanceChildren { child.forwardDidDisappear(false) }
         didMove(toParent: parent)
     }
-    internal func navigationWillDisappear(from navigation: UINavigationController, removing: Bool) {
+    internal func navigationWillDisappear(from navigation: UINavigationController, removing: Bool, animated: Bool) {
         navigationDuringRemoval = removing && navigation.topViewController != nil ? navigation : nil
         movingOut = removing
-        forwardWillDisappear(false)
+        forwardWillDisappear(animated)
         movingOut = false
         navigationDuringRemoval = nil
     }
-    internal func navigationDidDisappear(removing: Bool) {
+    internal func navigationDidDisappear(removing: Bool, animated: Bool) {
         movingOut = removing
-        viewDidDisappear(false)
+        viewDidDisappear(animated)
         movingOut = false
-        for child in appearanceChildren { child.forwardDidDisappear(false) }
+        for child in appearanceChildren { child.forwardDidDisappear(animated) }
         if removing { didMove(toParent: nil) }
     }
-    internal func navigationWillAppear(moving: Bool) {
+    internal func navigationWillAppear(moving: Bool, animated: Bool) {
         if !moving { awaitingMove = false }
         pendingAttachmentAppearance = (awaitingMove, false, true)
-        forwardWillAppear(false)
+        forwardWillAppear(animated)
     }
-    internal func navigationIsAppearing() { forwardIsAppearing(false) }
-    internal func navigationDidAppear() { forwardDidAppear(false) }
+    internal func navigationIsAppearing(animated: Bool) { forwardIsAppearing(animated) }
+    internal func navigationDidAppear(animated: Bool) { forwardDidAppear(animated) }
     internal func reorderNavigationChildren(_ controllers: [UIViewController]) {
         contained = controllers
     }
