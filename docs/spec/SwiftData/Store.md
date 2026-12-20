@@ -514,3 +514,41 @@ The following review variants remain unprobed:
 - U3: metadata defaults from a function, optional and collection default
   expressions, and originalName of explicitly renamed and implicit
   relationships. The latter implicit relationship name traps until observed.
+
+## Further review probes awaiting oracle
+
+- U14: `identifier_coding_saved`, `identifier_coding_temporary` and
+  `identifier_coding_factory` encode identifiers to JSON and decode them,
+  observing the coding structure (keys and value kinds), identity equality,
+  and comparison with the original. They do not record variable identifier
+  contents. The factory case also compares integer and string primary keys.
+  `identifier_temporary_order` observes reflexivity, distinctness, strict
+  ordering and repeated-comparison consistency of temporary identifiers, and
+  compares a temporary identifier with the resulting saved identifier. It
+  does not use the direction between two independently generated temporary
+  identifiers as a result. `identifier_order_twelve_saves` saves twelve
+  rows separately and records their value order when sorted by identifier,
+  distinguishing numeric and lexical ordering past the ninth save.
+- U3: `entity_expression_defaults` reads function-produced, optional and
+  collection defaults. `entity_relationship_original_names` compares the
+  explicit original name of a to-many relationship with the implicit
+  original name of its inverse.
+- U5: `configuration_missing_model_setup`, `configuration_missing_model_insert`
+  and `configuration_missing_model_save` isolate each step for a model present
+  in the container schema and absent from its sole configuration schema.
+  The setup case records the actual container and configuration schema
+  membership, and each subsequent case records context state and any error.
+- U8: `unique_reversed_declaration`, `unique_reversed_insertion` and
+  `unique_reversed_both` vary declaration and insertion orders independently
+  and jointly from `unique_two_attribute_collision`. Each records the
+  surviving stored identifiers and values.
+- U9: `relationship_initializer_one_early` assigns the child's parent before
+  the last required property, and `relationship_initializer_many_mutation`
+  removes an initially supplied child and appends a new child before insertion.
+  Both observe inverse and membership before insertion, after insertion and
+  after save. The latter also observes the state before mutation.
+- U13: `context_relationship_attribute_changes` and
+  `context_attribute_relationship_changes` save an attribute change and a
+  to-many relationship change to the same parent from different contexts, in
+  both save orders. They record the held and stored parent state, children and
+  stored inverse references.
