@@ -110,7 +110,11 @@ open class UIColor: NSObject, NSCopying, @unchecked Sendable {
     }
 
     public func resolvedColor(with traitCollection: UITraitCollection) -> UIColor {
-        dynamicProvider?(traitCollection) ?? self
+        var resolved: UIColor = self
+        while let provider = resolved.dynamicProvider {
+            resolved = provider(traitCollection)
+        }
+        return resolved
     }
 
     open var cgColor: CGColor {
@@ -245,6 +249,9 @@ open class UIColor: NSObject, NSCopying, @unchecked Sendable {
     open override func isEqual(_ object: Any?) -> Bool {
         guard let other = object as? UIColor else { return false }
         if self === other { return true }
+        if dynamicProvider != nil || other.dynamicProvider != nil {
+            nashiUnimplemented("UIColor.isEqual(_:) for dynamic colors")
+        }
         guard let quartz, let theirs = other.quartz else { return false }
         if !native && !other.native { return quartz == theirs }
         return componentAlpha == other.componentAlpha && quartz.colorSpace == theirs.colorSpace &&
@@ -265,6 +272,7 @@ open class UIColor: NSObject, NSCopying, @unchecked Sendable {
     }
 
     open override var description: String {
+        if dynamicProvider != nil { nashiUnimplemented("UIColor.description for dynamic colors") }
         guard let quartz, let space = quartz.colorSpace, let values = quartz.components else { return super.description }
         let label: String
         switch space.name {
@@ -280,7 +288,10 @@ open class UIColor: NSObject, NSCopying, @unchecked Sendable {
         return components
     }
 
-    open override var debugDescription: String { description }
+    open override var debugDescription: String {
+        if dynamicProvider != nil { nashiUnimplemented("UIColor.debugDescription for dynamic colors") }
+        return description
+    }
 
     private static let fixedclear = UIColor(white: 0, alpha: 0)
     open class var clear: UIColor { fixedclear }

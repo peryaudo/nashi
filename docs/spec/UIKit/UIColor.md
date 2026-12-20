@@ -49,13 +49,16 @@ The entries of this area in `api-docs/UIKit.json`, declared in two files:
   system colors by name and do not adapt [Text]. `init(dynamicProvider:)` is declared there too,
   because an extension cannot hold a designated initializer. It retains its provider for explicit resolution.
 - `resolvedColor(with:)` in `Sources/UIKit/UIColor.swift` passes the supplied collection to the
-  retained provider and returns its result. Fixed colors return themselves. This follows [Dyn].
+  retained provider and resolves any dynamic result with the same collection until a fixed color
+  is obtained. Fixed colors return themselves. This follows [Dyn].
 - `Sources/UIKit/UIColor+Dynamic.swift` implements the eighteen adaptable colors of [Std] and the twenty
   colors of [UI] but the two of [Text], using the observed palette in U33. The inventory in
   `UIKit/UITraitCollection` ([TraitStyleInventory.md](TraitStyleInventory.md)) includes the style
   initializer and getter of `UITraitCollection` and the three style cases of `UIUserInterfaceStyle`,
   along with the enum's other documented members and conformances. The inventory of other trait
-  collection members remains incomplete.
+  collection members remains incomplete. The six style entries have successful compilation
+  or style-roundtrip goldens in this area. Their availability metadata comes from the separate
+  trait inventory; the UIColor oracle observations establish compilation and round-trip behavior.
 
 How the entries were transcribed:
 
@@ -235,7 +238,10 @@ Compile probes
 ## Not probed
 
 - Dynamic color equality, descriptions, copying, alpha replacement and getters using current traits
-  remain unobserved. Interface level and accessibility contrast may also vary adaptable colors.
+  remain unobserved. The target traps for comparisons involving distinct UIColor instances where
+  either color is dynamic, and for description and debugDescription of dynamic colors. Interface
+  level and accessibility contrast may also vary adaptable colors.
+- The behavior of cyclic provider chains remains unobserved.
 
 - A pattern `CGColor`, which is the likely case of a space the getters refuse. The target declares no
   patterns. If every color of U8 converts, the false result and the untouched arguments stay unobserved.
@@ -310,8 +316,9 @@ resolution calls. All three new compile probes have successful oracle goldens.
   is preserved by the initializer and getter, without relying on raw values.
   All three golden rows confirm exact style preservation.
 
-The target judge reports 209/221 public probes passing. All eleven new
-compile, trait style, semantic palette and explicit resolution probes pass.
+The target judge reports 211/223 public probes passing. All thirteen new
+compile, trait style, semantic palette and explicit resolution probes pass,
+including both nested resolution probes.
 The twelve earlier failures remain listed in `docs/known-gaps/UIKit/UIColor.md`.
 - The holdout in UIKit/UIColor samples explicit resolution across palette categories
   with a changed style sequence and dynamic provider invocation and identity with

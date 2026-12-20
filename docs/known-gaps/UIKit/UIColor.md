@@ -1,8 +1,8 @@
 # UIColor known gaps
 
 After implementing trait styles and the semantic palette, the target judge reports
-209/221 public probes passing, with the same twelve failures. All eleven new
-style, palette and resolution probes pass.
+211/223 public probes passing, with the same twelve failures. All thirteen new
+style, palette and resolution probes pass, including nested resolution.
 
 The oracle and target values for the following unchanged public probes are
 recorded in the [UIColor section of the known-gaps document](../../known-gaps.md#uikituicolor).
