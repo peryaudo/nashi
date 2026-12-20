@@ -627,3 +627,25 @@ incoming replacement's unique key remain unprobed.
   excluded, the fetch and count are empty. Neither fetch changes the
   attachment, insertion or pending flags. The next save leaves no stored row,
   as in `reinsert_saved_deletion`.
+
+## Deletion review probes awaiting oracle
+
+- U9/U10: `delete_saved_required_child` deletes one of two saved children
+  whose parent reference is required. It records the parent's held array
+  membership immediately after deletion and after save, and the resulting
+  membership and stored children in a second context.
+- U10: `delete_unsaved_model` deletes a model inserted into the context
+  before its first save. `delete_unsaved_optional_child` and
+  `delete_unsaved_required_child` repeat this with a new child connected to
+  a saved parent with an existing saved child. They observe attachment,
+  isDeleted and hasChanges, the three pending arrays and the related
+  membership and reference (where present), immediately after insertion,
+  deletion and save, followed by reads of the stored rows.
+- U9/U10: `delete_required_parent_save` deletes a saved parent referenced by
+  a saved child with a required to-one property. It records whether the save
+  succeeds or throws (type, domain and code), the pending flags and stored
+  counts of both types without materializing the child. Separately,
+  `delete_required_parent_child_fetch` fetches children after the same save,
+  and `delete_required_parent_child_reference` additionally reads their
+  required relationship. The separate calls allow a process-ending fetch
+  or reference read to be bounded independently.
