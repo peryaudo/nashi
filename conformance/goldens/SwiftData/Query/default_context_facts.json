@@ -1,0 +1,46 @@
+{
+  "probe": "SwiftData/Query/default_context_facts",
+  "records": [
+    {
+      "key": "identity",
+      "kind": "value",
+      "value": [
+        [true, true, true]
+      ]
+    },
+    {
+      "key": "environmentEntities",
+      "kind": "value",
+      "value": [
+        []
+      ]
+    },
+    {
+      "key": "queryEntities",
+      "kind": "value",
+      "value": [
+        []
+      ]
+    },
+    {
+      "key": "autosave",
+      "kind": "value",
+      "value": [
+        [true, true]
+      ]
+    },
+    {
+      "key": "fetchErrorIsNil",
+      "kind": "value",
+      "value": [true]
+    },
+    {
+      "key": "counts",
+      "kind": "value",
+      "value": [0]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "8cee8578e6708851650fd152a83be44b175deee81e7976e01be3a18e056bb58f"
+}

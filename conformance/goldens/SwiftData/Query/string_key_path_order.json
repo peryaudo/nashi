@@ -1,0 +1,56 @@
+{
+  "probe": "SwiftData/Query/string_key_path_order",
+  "records": [
+    {
+      "key": "forward",
+      "kind": "value",
+      "value": [
+        ["B", "a", "item 10", "item 2", "nil value", "é"]
+      ]
+    },
+    {
+      "key": "reverse",
+      "kind": "value",
+      "value": [
+        ["é", "nil value", "item 2", "item 10", "a", "B"]
+      ]
+    },
+    {
+      "key": "optionalForward",
+      "kind": "value",
+      "value": [
+        ["nil value", "B", "a", "item 10", "item 2", "é"]
+      ]
+    },
+    {
+      "key": "optionalReverse",
+      "kind": "value",
+      "value": [
+        ["é", "item 2", "item 10", "a", "B", "nil value"]
+      ]
+    },
+    {
+      "key": "fetchForward",
+      "kind": "value",
+      "value": ["a", "B", "é", "item 2", "item 10", "nil value"]
+    },
+    {
+      "key": "fetchOptionalForward",
+      "kind": "value",
+      "value": ["nil value", "a", "B", "é", "item 2", "item 10"]
+    },
+    {
+      "key": "fetchReverse",
+      "kind": "value",
+      "value": ["nil value", "item 10", "item 2", "é", "B", "a"]
+    },
+    {
+      "key": "fetchOptionalReverse",
+      "kind": "value",
+      "value": ["item 10", "item 2", "é", "B", "a", "nil value"]
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "d7284d2ad4bf79d8f2e72b94aa1bc47cd83d16d16d041458e495c08cd648213a"
+}

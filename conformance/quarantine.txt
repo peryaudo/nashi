@@ -1,3 +1,4 @@
 Foundation/URLResponse/plain_secure_coding_fixture_capture oracle: 3 runs did not agree
 SwiftData/Query/remote_delete oracle: 3 runs did not agree
 SwiftData/Query/unordered_results oracle: 3 runs did not agree
+SwiftData/Query/saved_pending_ties oracle: 3 runs did not agree
