@@ -29,7 +29,6 @@ public final class CGImage: Hashable, @unchecked Sendable {
         self.colorSpace = space
         self.bitmapInfo = bitmap
         self.dataProvider = provider
-        provider.imageOwners += 1
         self.shouldInterpolate = interpolate
         self.renderingIntent = intent
         if let decode {
@@ -39,10 +38,7 @@ public final class CGImage: Hashable, @unchecked Sendable {
             decodeStorage = storage
         } else { decodeStorage = nil }
     }
-    deinit {
-        dataProvider?.imageOwners -= 1
-        decodeStorage?.deallocate()
-    }
+    deinit { decodeStorage?.deallocate() }
     private static func rowBytes(_ width: Int, _ pixel: Int) -> Int? {
         guard width > 0, pixel > 0 else { return nil }
         let (bits, overflow) = width.multipliedReportingOverflow(by: pixel)
@@ -136,8 +132,13 @@ public final class CGImage: Hashable, @unchecked Sendable {
                     cropped.append(sample)
                 }
                 let next = k + 1
-                if next == 1 && h * packedRow > bytesPerRow { offset += bytesPerRow }
-                else { offset += (h + 2 - next) * bytesPerRow - (h + 1 - next) * packedRow }
+                let crossesStride = h * packedRow > bytesPerRow
+                if next == 1 && crossesStride {
+                    offset += bytesPerRow
+                } else {
+                    let extra = next == 2 && crossesStride ? 1 : 0
+                    offset += (h + 2 - next + extra) * bytesPerRow - (h + 1 - next + extra) * packedRow
+                }
             }
         }
         guard let provider = CGDataProvider(data: cropped) else { return nil }
