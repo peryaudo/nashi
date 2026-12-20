@@ -7,10 +7,11 @@ cover property access, equality against a captured String, and an explicit
 `if`/`else` with `return` in both branches. That conditional checks `isEmpty` on
 a captured String and returns either literal `true` or localized standard
 search of an input property using the captured needle. The captured optional
-array probe covers explicit `flatMap` with `contains(input.code)` and comparison
-of its optional result with `true`. Localized search also has public StringProtocol
-probes in Foundation/String. Other current locales are outside that oracle
-coverage.
+array probes cover both explicit `flatMap` with `contains(input.code)` and
+named-parameter optional chaining (`country in captured?.contains(country.code)`),
+comparing the optional result with `true`. Localized search also has public
+StringProtocol probes in Foundation/String. Other current locales are outside
+that oracle coverage.
 
 ## Expressions without public oracle coverage
 
@@ -41,9 +42,9 @@ explicit `flatMap(_:)`. The repaired public probe has a golden for that form,
 including missing, empty, matching and nonmatching captures. The shorthand optional
 chaining form has no evaluation golden because the oracle compiler rejects it.
 The named-parameter form `country in captured?.contains(country.code) == true`
-compiles and runs on the target. The new public probe
-`captured_optional_codes_named_input` awaits an oracle result for the four
-capture cases checked locally by the target unit-test program.
+has its own oracle golden in `captured_optional_codes_named_input`, recording
+false, false, true and false for nil, empty, matching and nonmatching captures.
+The target unit-test program also checks those cases.
 
 ## Unavailable on the target
 

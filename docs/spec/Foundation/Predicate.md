@@ -60,16 +60,13 @@ properties, and capture values outside the predicate closure.
   recorded compiler diagnostic rejects optional chaining in that position
   and directs the caller to use `flatMap(_:)` explicitly, as this probe does.
   The golden records evaluation of the explicit `flatMap` form.
-
-## Named-parameter form awaiting oracle answer
-
-`captured_optional_codes_named_input` asks whether the oracle accepts
-`#Predicate<Country> { country in captured?.contains(country.code) == true }`
-and, if so, what it evaluates for code `AB` and captures nil, empty,
-`["CD", "AB"]`, and `["CD", "ab"]`. A target smoke test produced false,
-false, true and false for those four cases. The earlier oracle diagnostic
-concerns the shorthand `$0` form, and the existing golden concerns explicit
-`flatMap`. The named-parameter form awaits its own oracle answer.
+- `captured_optional_codes_named_input` evaluates
+  `#Predicate<Country> { country in captured?.contains(country.code) == true }`
+  for code `AB` and captures nil, empty, `["CD", "AB"]`, and `["CD", "ab"]`.
+  The oracle records false, false, true and false, respectively, the same
+  results as the explicit `flatMap` form. This establishes the app's named
+  parameter optional-chaining form. The earlier compiler diagnostic concerns
+  the shorthand `$0` form.
 
 ## Not probed
 
