@@ -1,0 +1,23 @@
+{
+  "probe": "SwiftUI/SignatureTypesInventory/compile_Binding_Index_identity",
+  "records": [
+    {
+      "key": "arrayMatchesValueIndex",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "dictionaryValuesMatchValueIndex",
+      "kind": "value",
+      "value": true
+    },
+    {
+      "key": "dictionaryValuesIndexIsInt",
+      "kind": "value",
+      "value": false
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "60663db5663a8e1196f16240964f46a908f8d4e9da9b17f64e9054abb7152a64"
+}

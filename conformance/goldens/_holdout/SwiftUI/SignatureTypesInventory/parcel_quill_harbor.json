@@ -1,0 +1,13 @@
+{
+  "probe": "SwiftUI/SignatureTypesInventory/parcel_quill_harbor",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "189a3088aaa6d4322ddf6ba8488b90091c7e0295b3dd6907ccdd48cdb6233c88"
+}

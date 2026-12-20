@@ -1,0 +1,13 @@
+{
+  "probe": "SwiftUI/SignatureTypesInventory/compile_Binding_formIndex_after",
+  "records": [
+    {
+      "key": "compiles",
+      "kind": "value",
+      "value": true
+    }
+  ],
+  "schema": 1,
+  "screenshots": [],
+  "source_sha256": "15ea3dfb3807d47769cc106997cdd3efc68e5683bf52c3a6cf44298562ed08f7"
+}
